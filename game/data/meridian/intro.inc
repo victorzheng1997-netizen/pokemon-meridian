@@ -1,0 +1,31 @@
+gText_Birch_Welcome::
+	.string "Welcome to MERIDIAN. I'm SEDGE.\n"
+	.string "I study the POKéMON on our coast.$"
+
+gText_Birch_Pokemon::
+	.string "LOTAD is a good survey partner.$"
+
+gText_Birch_MainSpeech::
+	.string "Most mornings I can hear WINGULL\n"
+	.string "from the lab at first light.\p"
+	.string "The last three mornings, the coast\n"
+	.string "has been strangely quiet.$"
+
+gText_Birch_AndYouAre::
+	.string "Let's fill in your field card.$"
+
+gText_Birch_BoyOrGirl::
+	.string "Which trainer are you?$"
+
+gText_Birch_WhatsYourName::
+	.string "What name goes on the card?$"
+
+gText_Birch_SoItsPlayer::
+	.string "Put down {PLAYER}?$"
+
+gText_Birch_YourePlayer::
+	.string "All set, {PLAYER}.$"
+
+gText_Birch_AreYouReady::
+	.string "Drop by the lab in BREAKWATER.\n"
+	.string "I could use another pair of eyes.$"

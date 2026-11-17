@@ -1,0 +1,46 @@
+mapscripts MeridianBreakwater_MapScripts {}
+
+script MeridianBreakwater_Dockhand {
+    msgbox(format("We used to set our clocks by the WINGULL. They've been coming in late all week."), MSGBOX_NPC)
+}
+
+script MeridianBreakwater_Tern {
+    lock
+    faceplayer
+    if (!flag(FLAG_SYS_POKEMON_GET)) {
+        msgbox(format("Tern: Sedge wanted you to have a partner before taking the path. The lab's across the square."))
+        release
+        return
+    }
+    msgbox(format("Tern: I'm checking the far gauges at dawn. I bet ROCKRUFF and I get there before you.\pLet's see how your new partner does in a match first."))
+    trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
+    special(HealPlayerParty)
+    setflag(FLAG_MERIDIAN_RIVAL_RESOLVED)
+    msgbox(format("Tern: Right. Gear checked, partners rested. I'll tell Sedge you made it through.\pLook for the red roof at the far end. They'll heal your team there."))
+    removeobject(LOCALID_MERIDIAN_TERN)
+    release
+}
+
+text MeridianBreakwater_TernLost {
+    "You and your partner found a rhythm."
+}
+
+text MeridianBreakwater_TernWon {
+    "ROCKRUFF practiced that all week!"
+}
+
+script MeridianBreakwater_Welcome {
+    msgbox("BREAKWATER REACH\nField station north of the square.", MSGBOX_SIGN)
+}
+
+script MeridianBreakwater_LabSign {
+    msgbox("SEDGE'S FIELD LAB\nCoastal migration survey", MSGBOX_SIGN)
+}
+
+script MeridianBreakwater_EastSign {
+    msgbox("East: BRACKISH PATH\nLantern Station ahead.", MSGBOX_SIGN)
+}
+
+script MeridianBreakwater_Gauge {
+    msgbox(format("A handwritten tag hangs from the gauge. 'Don't reset. Sedge checks this at first light.'"), MSGBOX_SIGN)
+}

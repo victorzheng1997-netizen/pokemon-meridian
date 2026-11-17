@@ -1,0 +1,63 @@
+mapscripts MeridianLab_MapScripts {}
+
+script MeridianLab_Sedge {
+    lock
+    faceplayer
+    if (flag(FLAG_SYS_POKEMON_GET)) {
+        msgbox(format("Lantern Station is east along Brackish Path. Ask the keeper there what came through on the last tide."))
+    } else {
+        msgbox(format("I'm Sedge. I count the POKéMON that pass the tide gauges. This week, three gauges went silent.\pI need someone to walk out to Lantern Station and check the records. Choose a partner from the three on the bench."))
+    }
+    release
+}
+
+script MeridianLab_Turtwig {
+    lock
+    msgbox(format("TURTWIG, the Grass-type partner.\nTravel with TURTWIG?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        givemon(SPECIES_TURTWIG, 5)
+        call(MeridianLab_FinishChoice)
+    }
+    release
+}
+
+script MeridianLab_Fennekin {
+    lock
+    msgbox(format("FENNEKIN, the Fire-type partner.\nTravel with FENNEKIN?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        givemon(SPECIES_FENNEKIN, 5)
+        call(MeridianLab_FinishChoice)
+    }
+    release
+}
+
+script MeridianLab_Mudkip {
+    lock
+    msgbox(format("MUDKIP, the Water-type partner.\nTravel with MUDKIP?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        givemon(SPECIES_MUDKIP, 5)
+        call(MeridianLab_FinishChoice)
+    }
+    release
+}
+
+script(local) MeridianLab_FinishChoice {
+    if (var(VAR_RESULT) != MON_GIVEN_TO_PARTY) {
+        msgbox(format("Make room in your party before you go out on the survey."))
+        return
+    }
+    setflag(FLAG_SYS_POKEMON_GET)
+    setflag(FLAG_SYS_POKEDEX_GET)
+    special(SetUnlockedPokedexFlags)
+    removeobject(LOCALID_MERIDIAN_TURTWIG)
+    removeobject(LOCALID_MERIDIAN_FENNEKIN)
+    removeobject(LOCALID_MERIDIAN_MUDKIP)
+    giveitem(ITEM_POKE_BALL, 10)
+    giveitem(ITEM_POTION, 3)
+    msgbox(format("Sedge: I loaded the species log into your POKéDEX. Those POKé BALLS are for fieldwork.\pTern's at the east gate. You two can compare notes before you head out."))
+    return
+}
+
+script MeridianLab_Log {
+    msgbox(format("Gauge 03. Yesterday, 05:40.\nSignal lost between tides."), MSGBOX_SIGN)
+}

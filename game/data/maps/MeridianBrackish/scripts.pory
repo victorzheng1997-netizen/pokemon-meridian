@@ -1,0 +1,49 @@
+mapscripts MeridianBrackish_MapScripts {}
+
+script MeridianBrackish_Pip {
+    trainerbattle_single(TRAINER_MERIDIAN_PIP, MeridianBrackish_PipIntro, MeridianBrackish_PipLost)
+    msgbox(format("I see SURSKIT out here more often when the grass is damp."), MSGBOX_NPC)
+}
+
+text MeridianBrackish_PipIntro {
+    "I found a dry spot to practice.\nWant to try a battle?"
+}
+
+text MeridianBrackish_PipLost {
+    "Next time I'll pack a POTION."
+}
+
+script MeridianBrackish_Lio {
+    trainerbattle_single(TRAINER_MERIDIAN_LIO, MeridianBrackish_LioIntro, MeridianBrackish_LioLost)
+    msgbox(format("Follow the gravel north for the station. The cove is south if you've got time to look around."), MSGBOX_NPC)
+}
+
+text MeridianBrackish_LioIntro {
+    "I got my shoes soaked by the pond.\nA battle will warm me up!"
+}
+
+text MeridianBrackish_LioLost {
+    "Still wet. Much warmer, though."
+}
+
+script MeridianBrackish_Cache {
+    lock
+    giveitem(ITEM_POTION, 1)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_COVE_CACHE)
+        removeobject(LOCALID_MERIDIAN_CACHE)
+    }
+    release
+}
+
+script MeridianBrackish_Start {
+    msgbox(format("BRACKISH PATH\nPlease stay clear of nesting grass."), MSGBOX_SIGN)
+}
+
+script MeridianBrackish_Station {
+    msgbox("LANTERN STATION\nPOKéMON CENTER", MSGBOX_SIGN)
+}
+
+script MeridianBrackish_Cove {
+    msgbox(format("SHELL COVE\nField crews leave supplies here."), MSGBOX_SIGN)
+}

@@ -1,0 +1,22 @@
+mapscripts MeridianCenter_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_MERIDIAN_CENTER)
+    }
+}
+
+script MeridianCenter_Nurse {
+    lock
+    faceplayer
+    msgbox(format("Welcome to Lantern Station. Shall I rest your POKéMON?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        playfanfare(MUS_HEAL)
+        special(HealPlayerParty)
+        waitfanfare
+        msgbox(format("All rested. Feel free to stop here before you take the path back."))
+    }
+    release
+}
+
+script MeridianCenter_Keeper {
+    msgbox(format("The lamp stayed lit. I was here the whole tide.\pBut it went quiet, all at once. Even the POKéMON out on the flats stopped calling. The meter's fine. Something made them move."), MSGBOX_NPC)
+}

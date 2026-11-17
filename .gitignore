@@ -1,0 +1,6 @@
+.local/
+*.gba
+*.elf
+*.sav
+*.ss[0-9]
+.DS_Store

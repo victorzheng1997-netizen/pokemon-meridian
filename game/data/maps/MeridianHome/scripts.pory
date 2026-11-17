@@ -1,0 +1,13 @@
+mapscripts MeridianHome_MapScripts {}
+
+script MeridianHome_Mara {
+    lock
+    faceplayer
+    if (flag(FLAG_SYS_POKEMON_GET)) {
+        special(HealPlayerParty)
+        msgbox(format("Give your partner a minute to catch its breath. You're both welcome here any time."))
+    } else {
+        msgbox(format("Morning, {PLAYER}. Professor Sedge asked you to drop by. Look for the station north of the square."))
+    }
+    release
+}

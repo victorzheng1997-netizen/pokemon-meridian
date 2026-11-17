@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+local_dir="$root/.local"
+engine="$local_dir/engine"
+tag=expansion/1.17.2
+revision=79dd436920845ebc145577649de624f65298c209
+integration="$root/patches/meridian.patch"
+poryscript="${PORYSCRIPT:-$local_dir/tools/poryscript/poryscript-mac/poryscript}"
+toolchain="${TOOLCHAIN:-${DEVKITARM:-$local_dir/tools/arm-gnu-toolchain-14.2.rel1-darwin-arm64-arm-none-eabi}}"
+
+if [[ ! -x "$poryscript" ]]; then
+    printf 'Poryscript is missing. Run scripts/setup-macos or set PORYSCRIPT.\n' >&2
+    exit 1
+fi
+if [[ -x "$toolchain/bin/arm-none-eabi-gcc" ]]; then
+    export PATH="$toolchain/bin:$PATH"
+fi
+if ! command -v arm-none-eabi-gcc >/dev/null || ! pkg-config --exists libpng; then
+    printf 'An ARM GCC toolchain and pkg-config with libpng are required. Run scripts/setup-macos.\n' >&2
+    exit 1
+fi
+
+mkdir -p "$local_dir"
+if [[ ! -d "$engine/.git" ]]; then
+    git -c advice.detachedHead=false clone --depth 1 --branch "$tag" \
+        https://github.com/rh-hideout/pokeemerald-expansion.git "$engine"
+fi
+if [[ "$(git -C "$engine" rev-parse HEAD)" != "$revision" ]]; then
+    printf 'Expected the expansion %s checkout in %s.\n' "$tag" "$engine" >&2
+    exit 1
+fi
+if ! git -C "$engine" apply --reverse --check "$integration" 2>/dev/null; then
+    git -C "$engine" apply --check "$integration"
+    git -C "$engine" apply "$integration"
+fi
+
+# Mirror original assets without touching unchanged inputs or overwriting editor changes.
+python3 "$root/scripts/sync-content.py" "$root" "$engine"
+poryscript_dir="$(dirname "$poryscript")"
+cd "$engine"
+for source in data/maps/Meridian*/scripts.pory; do
+    script="${source%.pory}.inc"
+    if [[ ! -f "$script" || "$source" -nt "$script" ]]; then
+        "$poryscript" -cc "$poryscript_dir/command_config.json" \
+            -fc "$poryscript_dir/font_config.json" -i "$source" -o "$script.tmp"
+        mv "$script.tmp" "$script"
+    fi
+done
+
+if [[ "${1:-}" == "--prepare" ]]; then
+    printf 'Meridian engine prepared in %s\n' "$engine"
+    exit
+fi
+jobs="${JOBS:-$(getconf _NPROCESSORS_ONLN)}"
+make -j"$jobs" TOOLCHAIN="$toolchain" TITLE=MERIDIAN GAME_CODE=MRDE "$@"

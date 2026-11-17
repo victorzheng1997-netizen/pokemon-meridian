@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+if [[ "$(uname -s)" != Darwin || "$(uname -m)" != arm64 ]]; then
+    printf 'This setup script targets Apple Silicon macOS. See the README for manual configuration.\n' >&2
+    exit 1
+fi
+if ! xcode-select -p >/dev/null 2>&1 || ! command -v brew >/dev/null; then
+    printf 'Install Xcode Command Line Tools and Homebrew before running this script.\n' >&2
+    exit 1
+fi
+if ! command -v pkg-config >/dev/null || ! pkg-config --exists libpng; then
+    HOMEBREW_NO_AUTO_UPDATE=1 brew install libpng pkgconf
+fi
+
+mkdir -p .local/tools .local/downloads
+download() {
+    local url="$1" file="$2" digest="$3"
+    if [[ ! -f "$file" ]]; then
+        curl --fail --location --silent --show-error --retry 2 "$url" -o "$file.tmp"
+        mv "$file.tmp" "$file"
+    fi
+    if [[ -n "$digest" ]]; then
+        printf '%s  %s\n' "$digest" "$file" | shasum -a 256 -c
+    fi
+}
+
+arm_archive=arm-gnu-toolchain-14.2.rel1-darwin-arm64-arm-none-eabi
+if [[ ! -x ".local/tools/$arm_archive/bin/arm-none-eabi-gcc" && -z "${TOOLCHAIN:-${DEVKITARM:-}}" ]]; then
+    download "https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/$arm_archive.tar.xz" \
+        .local/downloads/arm-gnu-14.2.tar.xz c7c78ffab9bebfce91d99d3c24da6bf4b81c01e16cf551eb2ff9f25b9e0a3818
+    tar -xJf .local/downloads/arm-gnu-14.2.tar.xz -C .local/tools
+fi
+
+if [[ ! -x .local/tools/poryscript/poryscript-mac/poryscript && -z "${PORYSCRIPT:-}" ]]; then
+    download https://github.com/huderlem/poryscript/releases/download/3.6.1/poryscript-mac.zip \
+        .local/downloads/poryscript.zip 7e211ef02a5b966f385f8ee7a7a10fff3caba5288df9837c2388519ecbb7422f
+    ditto -x -k .local/downloads/poryscript.zip .local/tools/poryscript
+fi
+
+copy_app() (
+    local dmg="$1" app="$2" mount
+    mount="$(mktemp -d "$root/.local/tools/mount.XXXXXX")"
+    trap 'hdiutil detach "$mount" >/dev/null 2>&1 || true; rmdir "$mount"' EXIT
+    hdiutil verify "$dmg" >/dev/null
+    hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$dmg" >/dev/null
+    ditto "$mount/$app" ".local/tools/$app"
+)
+
+if [[ ! -d .local/tools/Porymap.app ]]; then
+    download https://github.com/huderlem/porymap/releases/download/6.3.1/porymap-macos-latest.zip \
+        .local/downloads/porymap.zip e9b62e40829f3bd55e9454bb4e783413b94a4edc69775c64cad007c248990619
+    ditto -x -k .local/downloads/porymap.zip .local/tools/porymap
+    copy_app .local/tools/porymap/porymap-macos-latest/porymap.dmg Porymap.app
+fi
+if [[ ! -d .local/tools/mGBA.app ]]; then
+    download https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-macos.dmg \
+        .local/downloads/mgba.dmg 443b490ec728293dfcde1cb9db160f73d94c457cb1864f3ce0407e60e174b09c
+    copy_app .local/downloads/mgba.dmg mGBA.app
+fi
+codesign --verify .local/tools/mGBA.app
+printf 'Project tools are ready. Run scripts/build-rom to compile Meridian.\n'
