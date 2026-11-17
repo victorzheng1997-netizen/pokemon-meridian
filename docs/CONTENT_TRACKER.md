@@ -18,6 +18,19 @@
 | Music | Expansion audio cues | Silent overworld, existing battle and heal cues |
 | Regional map and title art | Engine assets | Planned Meridian replacements |
 
+## Saltwick extension
+
+| Content | Source | State |
+| --- | --- | --- |
+| Lantern Causeway | `MeridianCauseway` | Original boardwalk route with two gauges and two trainers |
+| Saltwick | `MeridianSaltwick` | Original town and salt beds with Neri, the survey lead |
+| Saltwick Supply | `MeridianSaltwickMart` | Buy and sell through the native shop. Stock includes reusable TM17 Protect. |
+| Saltwick Clinic | `MeridianSaltwickClinic` | Heal, use storage, and set the local whiteout checkpoint |
+| Causeway survey | West and east gauge flags and a turn-in flag | Read both gauges in either order, report to Neri, and earn three Great Balls once |
+| Sol and Nella | Trainers 858–859 | Shroomish Lv. 6, Tympole Lv. 7, and Marill Lv. 7 |
+| Route table | `gMeridianCauseway` | Marill, Tympole, Shroomish, Taillow, Wooper, and Wingull at Lv. 4–6 |
+| Meridian Pokédex | `game/include/constants/meridian_dex.h` | 34 entries. Both routes' encounter coverage is validated. |
+
 ## Planned campaign
 
 | Area | Planned scope |

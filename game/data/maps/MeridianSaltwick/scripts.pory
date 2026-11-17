@@ -1,0 +1,43 @@
+mapscripts MeridianSaltwick_MapScripts {}
+
+script MeridianSaltwick_Neri {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
+        msgbox(format("Neri: I'll get your readings to Sedge on the next supply boat. Something crossed the west gauge without reaching the east one."))
+    } else {
+        if (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
+            msgbox(format("Neri: Seven crossings on one bank and none on the other. That matches the keeper's timing.\pGood work. Take these for your next survey."))
+            giveitem(ITEM_GREAT_BALL, 3)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)
+                msgbox(format("Neri: I'll send the readings back to Sedge. The salt beds are open if you want a look."))
+            } else {
+                msgbox(format("Neri: Make some space for the supplies. I'll hold them here."))
+            }
+        } else {
+            msgbox(format("Neri: I keep Saltwick's survey logs. Check both gauges on the CAUSEWAY and tell me what each one recorded.\pLook for the brass cases on the sand tracks south of the bridge."))
+        }
+    }
+    release
+}
+
+script MeridianSaltwick_SaltWorker {
+    msgbox(format("Water comes into the beds at high tide. By the time we rake the salt, the little pools have their own tenants."), MSGBOX_NPC)
+}
+
+script MeridianSaltwick_Welcome {
+    msgbox("SALTWICK\nSupplies west. Clinic east.", MSGBOX_SIGN)
+}
+
+script MeridianSaltwick_SupplySign {
+    msgbox("SALTWICK SUPPLY\nField supplies and medicine", MSGBOX_SIGN)
+}
+
+script MeridianSaltwick_ClinicSign {
+    msgbox("SALTWICK CLINIC\nRest and storage", MSGBOX_SIGN)
+}
+
+script MeridianSaltwick_SaltBeds {
+    msgbox("SALT BEDS\nKeep the channels clear.", MSGBOX_SIGN)
+}

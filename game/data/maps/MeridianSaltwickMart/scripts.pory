@@ -1,0 +1,24 @@
+mapscripts MeridianSaltwickMart_MapScripts {}
+
+mart MeridianSaltwickMart_Stock {
+    ITEM_POKE_BALL
+    ITEM_POTION
+    ITEM_ANTIDOTE
+    ITEM_PARALYZE_HEAL
+    ITEM_REPEL
+    ITEM_TM_PROTECT
+}
+
+script MeridianSaltwickMart_Clerk {
+    lock
+    faceplayer
+    message(format("Morning. I've set out the field supplies. What do you need?"))
+    waitmessage
+    pokemart(MeridianSaltwickMart_Stock)
+    msgbox(format("Mind the tide on your way back."))
+    release
+}
+
+script MeridianSaltwickMart_Shopper {
+    msgbox(format("I always put an ANTIDOTE in my bag before I walk through the reeds."), MSGBOX_NPC)
+}

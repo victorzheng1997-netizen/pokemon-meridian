@@ -1,0 +1,18 @@
+mapscripts MeridianSaltwickClinic_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_MERIDIAN_SALTWICK_CLINIC)
+    }
+}
+
+script MeridianSaltwickClinic_Nurse {
+    lock
+    faceplayer
+    msgbox(format("Welcome to Saltwick. Would your POKéMON like a rest?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        playfanfare(MUS_HEAL)
+        special(HealPlayerParty)
+        waitfanfare
+        msgbox(format("There you go. The storage PC is by the map if you need it."))
+    }
+    release
+}

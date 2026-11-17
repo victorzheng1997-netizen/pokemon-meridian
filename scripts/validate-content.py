@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Check the opening's native map data and on-foot connectivity."""
 
-from collections import deque
+from collections import Counter, deque
 import json
 from pathlib import Path
+import re
 import struct
 import sys
 
@@ -116,6 +117,38 @@ def walk(maps, start, hidden_flags):
     return seen
 
 
+def validate_dex(source_maps):
+    header = (GAME / "include/constants/meridian_dex.h").read_text()
+    order = re.findall(r"^\s+F\(([A-Z0-9_]+)\)", header, re.MULTILINE)
+    require(order and len(order) == len(set(order)), "Regional Pokédex is empty or contains duplicates")
+    roster = set(order)
+
+    lab = (GAME / "data/maps/MeridianLab/scripts.pory").read_text()
+    starters = re.findall(r"\bgivemon\(SPECIES_([A-Z0-9_]+),\s*5\)", lab)
+    require(len(set(starters)) == 3 and set(starters) <= roster, "Starter choices must be in the regional Pokédex")
+
+    encounters = read_json(ENGINE / "src/data/wild_encounters.json")["wild_encounter_groups"]
+    wild = next(group for group in encounters if group["label"] == "gWildMonHeaders")
+    weights = next(field["encounter_rates"] for field in wild["fields"] if field["type"] == "land_mons")
+    require(sum(weights) == 100, "Land encounter weights must sum to 100")
+    tables = {entry["map"]: entry["land_mons"] for entry in wild["encounters"] if "land_mons" in entry}
+    print(f"Regional Pokédex: {len(order)} ordered entries. Starter choice: {', '.join(starters)}.")
+    for area in source_maps:
+        if not any(block & 0x3FF == 0x00D for block in area.blocks):
+            continue
+        slots = tables[area.id]["mons"]
+        require(len(slots) == len(weights), f"{area.name}: incorrect land encounter slot count")
+        rates = Counter()
+        for slot, weight in zip(slots, weights):
+            species = slot["species"].removeprefix("SPECIES_")
+            require(species in roster, f"{area.name}: {species} absent from regional Pokédex")
+            require(1 <= slot["min_level"] <= slot["max_level"] <= 100, f"{area.name}: invalid encounter level")
+            rates[species] += weight
+        levels = f"Lv. {min(slot['min_level'] for slot in slots)}–{max(slot['max_level'] for slot in slots)}"
+        summary = ", ".join(f"{species} {rate}%" for species, rate in rates.most_common())
+        print(f"{area.name} ({levels}): {summary}")
+
+
 def validate():
     groups = read_json(ENGINE / "data/maps/map_groups.json")
     require("gMapGroup_Meridian" in groups["group_order"], "Meridian map group is unregistered")
@@ -147,7 +180,7 @@ def validate():
     heals = read_json(ENGINE / "src/data/heal_locations.json")["heal_locations"]
     checkpoints = {}
     for heal in heals:
-        if heal["id"] in ("HEAL_LOCATION_MERIDIAN_HOME", "HEAL_LOCATION_MERIDIAN_CENTER"):
+        if heal["id"].startswith("HEAL_LOCATION_MERIDIAN_"):
             map_id, x, y = heal["map"], heal["x"], heal["y"]
             require(maps[map_id].walkable(x, y), f"Impassable heal location: {heal['id']}")
             checkpoints[heal["id"]] = map_id, x, y
@@ -158,7 +191,8 @@ def validate():
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
     require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Tern")
     require({map_id for map_id, _, _ in after} == set(maps), "Opening has an unreachable map after Tern")
-    require(checkpoints["HEAL_LOCATION_MERIDIAN_CENTER"] in after, "Center heal point is unreachable")
+    for checkpoint, location in checkpoints.items():
+        require(location in after, f"Unreachable heal point: {checkpoint}")
     for area in source_maps:
         for x, y in area.warp_tiles:
             require((area.id, x, y) in after, f"Unreachable warp in {area.name} at ({x}, {y})")
@@ -167,6 +201,12 @@ def validate():
     require(tern["flag"] == TERN, "Tern is missing the gate state flag")
     require(any((gate.id, tern["x"] + dx, tern["y"] + dy) in before for dx, dy in DIRECTIONS.values()),
             "Player cannot reach Tern")
+    for area in source_maps:
+        for event in area.data["bg_events"] + area.objects:
+            if event["script"] in ("MeridianCauseway_WestGauge", "MeridianCauseway_EastGauge", "MeridianSaltwick_Neri"):
+                require(any((area.id, event["x"] + dx, event["y"] + dy) in after for dx, dy in DIRECTIONS.values()),
+                        f"Unreachable survey interaction: {event['script']}")
+    validate_dex(source_maps)
     print(f"PASS: {len(maps)} registered native maps, valid warps and connections, and Tern gate reachability.")
 
 

@@ -8,7 +8,7 @@ Breakwater Reach sits on the southern shore of a peninsula. The main road climbs
 | --- | --- | --- | --- |
 | 1 | Breakwater Reach | Home, Sedge's lab, dock, and tide gauge | Opening |
 | 2 | Lantern Station | Red-roof Center, signal lamp, and survey keeper | Opening, on Brackish Path |
-| 3 | Saltwick | Salt pans and Mica Voss's Rock gym | Planned |
+| 3 | Saltwick | Salt pans, supply shop, and clinic. Mica Voss's Rock gym is planned. | Opening |
 | 4 | Fenrow | Raised marsh village and Isla Marsh's Grass gym | Planned |
 | 5 | Cinder Quay | Brick kilns and Tilda Kiln's Fire gym | Planned |
 | 6 | Bellmouth | Fog harbor and Orrin Bell's Normal gym | Planned |
@@ -19,14 +19,14 @@ Breakwater Reach sits on the southern shore of a peninsula. The main road climbs
 | 11 | Crown Landing | League gateway and headland ferry | Planned |
 | 12 | Gull's Rest | Postgame island with rematches and a battle facility | Planned |
 
-Place Centers on the player's line of travel and Marts near town entry or the gym. Small ports can share a clinic and supply counter. The first shop is planned in Saltwick.
+Place Centers on the player's line of travel and Marts near town entry or the gym. Small ports can share a clinic and supply counter. Saltwick's first shop and clinic are reachable from the main plaza.
 
 ## Routes
 
 | # | Route | Connects | Landmark or purpose |
 | --- | --- | --- | --- |
 | 1 | Brackish Path | Breakwater Reach ↔ Lantern Station | Grass pools, Shell Cove cache, and Center. Implemented. |
-| 2 | Lantern Causeway | Lantern Station ↔ Saltwick | Raised boardwalk across the mudflats |
+| 2 | Lantern Causeway | Lantern Station ↔ Saltwick | Raised boardwalk, two survey gauges, and reed habitat. Implemented. |
 | 3 | Tidetop Trail | Saltwick ↔ Fenrow | Tide caves beneath a fenced ridge |
 | 4 | Reedwater Loop | Fenrow ↔ Tidetop Trail | Optional marsh bypass and fishing platforms |
 | 5 | Sedge Flats | Fenrow ↔ Cinder Quay | Wooded wetland with an abandoned gauge |
@@ -44,7 +44,7 @@ Place Centers on the player's line of travel and Marts near town entry or the gy
 | 17 | Farwater Shoals | Gull's Rest ↔ Crown Landing | Postgame ocean loop with isolated islets |
 | 18 | Hush Trench | Crown Landing ↔ Drowned Gauge Station | The legendary location and a postgame return |
 
-Routes 2–18 are planned. Interiors, gyms, and dungeons are additional maps. Add a return path when unlocking one-way travel, and test the coast again when Surf becomes available.
+Routes 3–18 are planned. Interiors, gyms, and dungeons are additional maps. Add a return path when unlocking one-way travel, and test the coast again when Surf becomes available.
 
 ## Landmarks and dungeons
 

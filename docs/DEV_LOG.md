@@ -1,5 +1,22 @@
 # Development log
 
+## 2026-11-17 · Lantern Causeway and Saltwick
+
+Extended the opening with four original maps. Lantern Causeway links Lantern Station to Saltwick by a two-lane boardwalk, with two trainer battles, a second Lv. 4–6 encounter pool, and two survey readings. Neri exchanges both readings for three Great Balls once. Saltwick adds native shopping, healing, storage, and its own heal checkpoint.
+
+Added the initial 34-entry Meridian Pokédex and TM17 Protect to the shop. The existing save format and the original map and trainer IDs are unchanged. Upgrading a prepared engine checkout now applies the difference from the last installed integration patch. A test upgraded a copy of the opening checkout and preserved a separate local edit.
+
+### Verification
+
+- ROM built successfully using the pinned Apple Silicon toolchain. SHA-256 is `c557aa723481650543985b2fa49d330e478a386b30c17d5494ea541ecb693f91`.
+- The validator passed all nine maps and both route tables. Eight targeted battle tests and two Pokédex text tests passed.
+- A copy of the prior Lantern Station save continued in mGBA with its Lv. 7 Mudkip and caught record. The regional list displayed Mudkip as No. 007.
+- Traversed both banks of the Causeway and entered Saltwick's services. A loss to Sol returned to Lantern Station. Defeated Nella and encountered a Lv. 6 Taillow in Causeway grass.
+- Neri withheld the reward with one reading, granted three Great Balls after both, and kept the completed state across an in-game save and reload. Reload returned to Saltwick Clinic. The clinic restored Mudkip from 14/28 to 28/28, and its heal warp remained active after leaving the town.
+- Bought TM17, taught Protect, confirmed the TM stayed in the bag, and relearned Tackle from the summary screen. Sold one Potion after reloading. Replaced the shop's bright debug border and inspected the corrected interior on the final ROM.
+
+The opening's 20–40-minute pacing target still needs a fresh-player run. Home and Saltwick whiteout outcomes remain to be played through. The complete regional roster, its badge-by-badge availability, the first gym, and original title art are planned.
+
 ## 2026-11-17 · Foundation and first playable slice
 
 Pinned expansion 1.17.2 at `79dd436920845ebc145577649de624f65298c209`. Set up Apple Silicon ARM GCC, Porymap 6.3.1, Poryscript 3.6.1, and mGBA 0.10.5. The devkitARM instructions are linked from the architecture. This Mac built with the documented Arm GNU toolchain override. Upstream host tools and data generators ran successfully, and the first playable ROM from the setup is Meridian.

@@ -47,3 +47,7 @@ script MeridianBrackish_Station {
 script MeridianBrackish_Cove {
     msgbox(format("SHELL COVE\nField crews leave supplies here."), MSGBOX_SIGN)
 }
+
+script MeridianBrackish_Causeway {
+    msgbox("East: LANTERN CAUSEWAY\nCross the bridge to SALTWICK.", MSGBOX_SIGN)
+}

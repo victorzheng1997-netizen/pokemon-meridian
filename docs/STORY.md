@@ -21,7 +21,7 @@ Sluice Reclamation, led by Marlow Vane, installs equipment that dampens the sign
 
 ## Story beats
 
-1. **The quiet coast.** Mara sends the player to the lab. Sedge asks for a field check and supplies a starter. Tern's Rockruff battle opens Brackish Path regardless of outcome. Lantern Station confirms the missing calls. This much is implemented.
+1. **The quiet coast.** Mara sends the player to the lab. Sedge asks for a field check and supplies a starter. Tern's Rockruff battle opens Brackish Path regardless of outcome. Lantern Station confirms the missing calls. The player reads two gauges on the causeway and finds that only the west station registered crossings. Neri, Saltwick's survey lead, sends the readings to Sedge. This much is implemented.
 2. **The first three badges.** The player tests records at Saltwick and Fenrow before following a replacement gauge to Cinder Quay. Rusk's operation reveals that Sluice has been swapping functional parts, including on working stations. Tern initially argues the blanks are ordinary sampling errors.
 3. **The working coast.** At Bellmouth the player catches Pell altering a record. At Wrackford they find a submerged device under a dry dock. Tern helps compare surviving signal logs despite having to abandon their prediction about the missing Pokémon.
 4. **The storm.** Repairs at Copperhold restore power, and the ascent to Highmoor provides a coordinated rescue with Tern. The player wins the seventh badge and reconnects the tower. Pell hands over a raw survey showing the silent area around Hush Trench.

@@ -31,9 +31,47 @@ if [[ "$(git -C "$engine" rev-parse HEAD)" != "$revision" ]]; then
     printf 'Expected the expansion %s checkout in %s.\n' "$tag" "$engine" >&2
     exit 1
 fi
+applied_integration="$local_dir/applied-integration.patch"
+
+update_integration() (
+    scratch="$(mktemp -d "$local_dir/patch-update.XXXXXX")"
+    trap 'rm -r -- "$scratch"' EXIT
+
+    previous="$applied_integration"
+    if [[ ! -f "$previous" ]]; then
+        # The initial opening build did not record the patch it materialized.
+        previous="$scratch/opening.patch"
+        git -C "$root" show 72264d0a6a4abd21bc750a6083a0bd8d0a439786:patches/meridian.patch > "$previous"
+    fi
+
+    patch_tree() (
+        export GIT_INDEX_FILE="$scratch/index"
+        git -C "$engine" read-tree HEAD
+        git -C "$engine" apply --cached "$1"
+        git -C "$engine" write-tree
+    )
+
+    previous_tree="$(patch_tree "$previous")"
+    current_tree="$(patch_tree "$integration")"
+    # Apply just the change between versions, so unrelated editor work stays intact.
+    git -C "$engine" diff --no-color --no-ext-diff --binary "$previous_tree" "$current_tree" > "$scratch/update.patch"
+    if [[ ! -s "$scratch/update.patch" ]] || ! git -C "$engine" apply --check "$scratch/update.patch"; then
+        printf 'The engine patch conflicts with edits in %s. Resolve those edits before rebuilding.\n' "$engine" >&2
+        exit 1
+    fi
+    git -C "$engine" apply "$scratch/update.patch"
+)
+
 if ! git -C "$engine" apply --reverse --check "$integration" 2>/dev/null; then
-    git -C "$engine" apply --check "$integration"
-    git -C "$engine" apply "$integration"
+    if git -C "$engine" apply --check "$integration" 2>/dev/null; then
+        git -C "$engine" apply "$integration"
+    else
+        update_integration
+    fi
+fi
+if ! cmp -s "$integration" "$applied_integration"; then
+    cp "$integration" "$applied_integration.tmp"
+    mv "$applied_integration.tmp" "$applied_integration"
 fi
 
 # Mirror original assets without touching unchanged inputs or overwriting editor changes.

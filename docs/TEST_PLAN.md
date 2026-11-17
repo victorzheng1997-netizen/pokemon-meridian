@@ -27,3 +27,20 @@
 | Save and reset | Continue returns to the saved map, position, party and state. Tern and collected items stay resolved. |
 
 Inspect the maps at 240×160 during scrolling and transitions. Capture room edges, warps, sign readability, the beach and dock, the route canopy, and battle transitions. Test compile and play separately and record which ROM hash was tested.
+
+## Lantern Causeway and Saltwick acceptance
+
+| Step | Expected result |
+| --- | --- |
+| Continue a copy of a prior Lantern Station save | The player, party, location, items, and regional caught records carry over |
+| Walk from Brackish Path to Saltwick and back | Both new connections work in both directions. The bridge and clinic doors stay passable. |
+| Fight Sol and Nella | The expected parties load. Trainer wins persist on revisiting the route. |
+| Encounter Pokémon in Causeway tall grass | A listed species appears at Lv. 4–6 |
+| Visit Neri with no readings or only one | Neri prompts for both readings and grants no reward |
+| Read both gauges and visit Neri in either order | Three Great Balls are granted once. Repeat visits and reloads keep the turn-in state. |
+| Buy and sell at Saltwick Supply | Valid transactions update funds and inventory. A rejected purchase preserves both. |
+| Buy and use TM17 Protect | The learned move appears and the TM remains in the bag. Check summary-screen relearning independently. |
+| Heal and access storage at Saltwick Clinic | HP, PP, and status reset. The storage PC is reachable. A later whiteout returns to this clinic. |
+| Inspect the Pokédex on the prior save | The known starter appears under its new regional number and keeps its seen and caught state |
+
+Run the static verifier for the current encounter probabilities and roster coverage. Test both the engine-overlay upgrade and a clean build when changing the integration patch.

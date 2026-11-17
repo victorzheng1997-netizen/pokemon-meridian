@@ -12,9 +12,17 @@
 
 New Game initializes normal expansion save data, then starts on the home heal point at tile (5, 4). The lab grants a level 5 starter, enables the party and Pokédex, and adds 10 Poké Balls and 3 Potions. Flags use the engine's persistent flag storage. The three starter objects are suppressed by the standard party-unlock flag. Tern occupies the only connected exit tile before their battle resolves and is removed on either outcome. The cove cache uses its own permanent one-time flag.
 
-Meridian appends map group and layout IDs. Keep existing IDs stable for development saves. Trainer IDs 855–857 are assigned to the opening. The upstream Emerald trainer flag array leaves six spare IDs at this pin. Replace unreachable legacy trainer definitions or explicitly migrate the save format before exhausting the array.
+Meridian appends map group and layout IDs. Keep existing IDs stable for development saves. Trainer IDs 855–859 are assigned through Saltwick. The upstream Emerald trainer flag array leaves four spare IDs at this pin. Replace unreachable legacy trainer definitions or explicitly migrate the save format before exhausting the array.
 
 The engine distinguishes tutorial mode from healing after an early rival loss. Meridian checks the full tutorial mask so the heal bit alone starts an ordinary trainer battle. The Gen 3-style whiteout uses the last visited Meridian heal location. Opening music uses the engine's silent track, with standard battle and service cues. A regional map and bespoke title presentation remain planned.
+
+## Survey and regional Pokédex
+
+The two gauge readings use separate permanent flags. Neri checks both flags before offering the reward and sets the turn-in flag only when the bag accepts it. Entering Saltwick's clinic updates the whiteout destination. New map, trainer, flag, and heal IDs append to the existing opening data.
+
+The engine's Emerald regional order points to `game/include/constants/meridian_dex.h`. Caught and seen bits use national indices. The patch changes which entries appear in the regional list and their display numbers while keeping the save fields and national indices intact. The validator prints current wild coverage and verifies every weighted encounter slot against the regional roster.
+
+The build records the applied integration patch under `.local/`. When that patch changes, it computes and applies the difference in the engine checkout. A conflicting editor change blocks the update before the checkout is modified. The first opening commit is recognized when upgrading a pre-existing build that predates this record.
 
 ## Tooling and map edits
 

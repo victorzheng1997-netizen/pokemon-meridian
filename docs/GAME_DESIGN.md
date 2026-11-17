@@ -2,7 +2,7 @@
 
 Meridian is a classic GBA Pokémon adventure along a coast of tidal flats, working harbors, inland marshes, and wind-exposed uplands. The player starts as a volunteer on a small migration survey. Following the survey north leads to the Gym circuit and a conflict over the equipment that guides migrating Pokémon.
 
-The first slice is implemented through Lantern Station. The campaign, all gyms, and postgame below are planned.
+The opening is implemented through Saltwick. The campaign, all gyms, and postgame below are planned.
 
 ## Player experience
 
@@ -16,13 +16,14 @@ The first slice is implemented through Lantern Station. The campaign, all gyms, 
 
 Mara sends the player to Professor Sedge's field lab at Breakwater Reach. The three starters are **Turtwig**, **Fennekin**, and **Mudkip**, all level 5. Sedge equips the player with a Pokédex, 10 Poké Balls, and 3 Potions. At the east gate, Tern tests their level 4 Rockruff against the starter. Both outcomes open Brackish Path. The path has optional cove supplies, two trainers, and a Center at Lantern Station. The keeper confirms that the route's gauge is sound and the Pokémon went quiet first.
 
-To reach the 20–40-minute opening target, build the Lantern Causeway, add the first shop and a field objective, then measure pacing with new players. Keep teaching through encounters and the environment. Someone who already knows how to catch a Pokémon should be able to start doing so immediately.
+Lantern Causeway adds two survey gauges and a mixed Grass and Water encounter pool. Neri in Saltwick compares the readings and grants three Great Balls. Saltwick adds the first shop and a second clinic. The 20–40-minute target needs a fresh-player pacing run. Keep teaching through encounters and the environment. Someone who already knows how to catch a Pokémon should be able to start doing so immediately.
 
 ## Battle and progression
 
 | Milestone | Target level band | Planning focus |
 | --- | --- | --- |
 | Starter and Brackish Path | 2–5 | Capture practice and reading type matchups |
+| Lantern Causeway and Saltwick | 4–7 | Raising a second team member and stocking supplies |
 | Gyms 1–3 | 11–25 | Speed control, status, weatherless Fire pressure |
 | Gyms 4–6 | 29–39 | Coverage, mixed offense, paralysis |
 | Gyms 7–8 | 41–47 | Flying pivots, bulky Ice teams, status recovery |
@@ -37,7 +38,7 @@ Tern keeps Rockruff as their recognizable partner. Later encounters expand the t
 
 Maintain the Pokédex roster with each species' earliest legal source, form, evolution, and version or time restrictions. Reserve at least two practical answers to each gym before its badge, including a catch possible without beating the preceding optional dungeon. Design first for players with an underleveled starter and a few route catches. Use held items and smarter AI for challenge without making every normal trainer a boss fight.
 
-The opening's six species occupy the grassy salt margins, with Wingull and Zigzagoon common. Later areas add water, caves, ruins, woodland, ridge, industrial, and cold habitats. Add fishing and Surf tables when those field actions are obtainable. Review species availability before promising a finished regional Pokédex.
+The first two routes offer ten distinct wild species. Wingull and Zigzagoon are common on Brackish Path, while Marill and Tympole are common on Lantern Causeway. The current 34-entry Meridian Pokédex includes both routes, starter families, and trainer sightings. Some dex entries require later sources. Later areas add water, caves, ruins, woodland, ridge, industrial, and cold habitats. Add fishing and Surf tables when those field actions are obtainable. Review species availability before promising a finished regional Pokédex.
 
 ## Visual direction
 

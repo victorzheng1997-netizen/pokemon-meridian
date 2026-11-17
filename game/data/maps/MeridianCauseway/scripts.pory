@@ -1,0 +1,45 @@
+mapscripts MeridianCauseway_MapScripts {}
+
+script MeridianCauseway_WestSign {
+    msgbox("LANTERN CAUSEWAY\nEast: SALTWICK", MSGBOX_SIGN)
+}
+
+script MeridianCauseway_EastSign {
+    msgbox("West: LANTERN STATION\nEast: SALTWICK supplies and clinic", MSGBOX_SIGN)
+}
+
+script MeridianCauseway_WestGauge {
+    msgbox(format("WEST GAUGE\nSeven crossings before dawn.\pThe stylus stopped at 05:40."), MSGBOX_SIGN)
+    setflag(FLAG_MERIDIAN_WEST_GAUGE_READ)
+}
+
+script MeridianCauseway_EastGauge {
+    msgbox(format("EAST GAUGE\nThe drum is still turning.\pThe ribbon is blank."), MSGBOX_SIGN)
+    setflag(FLAG_MERIDIAN_EAST_GAUGE_READ)
+}
+
+script MeridianCauseway_Sol {
+    trainerbattle_single(TRAINER_MERIDIAN_SOL, MeridianCauseway_SolIntro, MeridianCauseway_SolLost)
+    msgbox(format("The west gauge is down the sand track. My SHROOMISH likes the shade there."), MSGBOX_NPC)
+}
+
+text MeridianCauseway_SolIntro {
+    "Let's battle before the tide turns!"
+}
+
+text MeridianCauseway_SolLost {
+    "Well, now I've got to catch my breath."
+}
+
+script MeridianCauseway_Nella {
+    trainerbattle_single(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaIntro, MeridianCauseway_NellaLost)
+    msgbox(format("The east gauge hasn't marked a crossing all morning. It still sounds like it's working."), MSGBOX_NPC)
+}
+
+text MeridianCauseway_NellaIntro {
+    "I came out to count TYMPOLE.\nWant to see the one I caught?"
+}
+
+text MeridianCauseway_NellaLost {
+    "I'll count that as practice."
+}

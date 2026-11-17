@@ -1,8 +1,8 @@
 diff --git a/data/event_scripts.s b/data/event_scripts.s
-index bc9688b6..e1be45f2 100644
+index bc9688b6..9e7e1c7d 100644
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -129,6 +129,12 @@ gStdScripts::
+@@ -129,6 +129,16 @@ gStdScripts::
  	.4byte Std_ReceivedItem            @ STD_RECEIVED_ITEM
  gStdScripts_End::
  
@@ -11,11 +11,15 @@ index bc9688b6..e1be45f2 100644
 +	.include "data/maps/MeridianLab/scripts.inc"
 +	.include "data/maps/MeridianBrackish/scripts.inc"
 +	.include "data/maps/MeridianCenter/scripts.inc"
++	.include "data/maps/MeridianCauseway/scripts.inc"
++	.include "data/maps/MeridianSaltwick/scripts.inc"
++	.include "data/maps/MeridianSaltwickMart/scripts.inc"
++	.include "data/maps/MeridianSaltwickClinic/scripts.inc"
 +
  
  	.include "data/maps/PetalburgCity/scripts.inc"
  	.include "data/maps/SlateportCity/scripts.inc"
-@@ -1733,7 +1739,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+@@ -1733,7 +1743,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
  	.include "data/scripts/test_signpost.inc"
  	.include "data/scripts/follower.inc"
  	.include "data/text/save.inc"
@@ -25,10 +29,10 @@ index bc9688b6..e1be45f2 100644
  	.include "data/scripts/battle_frontier.inc"
  	.include "data/scripts/apricorn_tree.inc"
 diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
-index 2b25587a..188f8fec 100644
+index 2b25587a..69aa9f7c 100644
 --- a/data/layouts/layouts.json
 +++ b/data/layouts/layouts.json
-@@ -9323,6 +9323,61 @@
+@@ -9323,6 +9323,105 @@
        "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
        "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
        "layout_version": "frlg"
@@ -87,11 +91,55 @@ index 2b25587a..188f8fec 100644
 +      "border_filepath": "data/layouts/MeridianCenter/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianCenter/map.bin",
 +      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CAUSEWAY",
++      "name": "MeridianCauseway_Layout",
++      "width": 48,
++      "height": 26,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Slateport",
++      "border_filepath": "data/layouts/MeridianCauseway/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCauseway/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SALTWICK",
++      "name": "MeridianSaltwick_Layout",
++      "width": 34,
++      "height": 26,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Slateport",
++      "border_filepath": "data/layouts/MeridianSaltwick/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSaltwick/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SALTWICK_MART",
++      "name": "MeridianSaltwickMart_Layout",
++      "width": 13,
++      "height": 10,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_Shop",
++      "border_filepath": "data/layouts/MeridianSaltwickMart/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSaltwickMart/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SALTWICK_CLINIC",
++      "name": "MeridianSaltwickClinic_Layout",
++      "width": 14,
++      "height": 11,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_PokemonCenter",
++      "border_filepath": "data/layouts/MeridianSaltwickClinic/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSaltwickClinic/map.bin",
++      "layout_version": "emerald"
      }
    ]
  }
 diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
-index d6320f48..b5be5c00 100644
+index d6320f48..05a55772 100644
 --- a/data/maps/map_groups.json
 +++ b/data/maps/map_groups.json
 @@ -74,7 +74,8 @@
@@ -104,7 +152,7 @@ index d6320f48..b5be5c00 100644
    ],
    "gMapGroup_TownsAndRoutes": [
      "PetalburgCity",
-@@ -1160,5 +1161,12 @@
+@@ -1160,5 +1161,16 @@
    ],
    "gMapGroup_IndoorSevenIslandRoute_Frlg": [
      "SevenIsland_SevaultCanyon_House_Frlg"
@@ -114,7 +162,11 @@ index d6320f48..b5be5c00 100644
 +    "MeridianHome",
 +    "MeridianLab",
 +    "MeridianBrackish",
-+    "MeridianCenter"
++    "MeridianCenter",
++    "MeridianCauseway",
++    "MeridianSaltwick",
++    "MeridianSaltwickMart",
++    "MeridianSaltwickClinic"
    ]
  }
 diff --git a/include/config/item.h b/include/config/item.h
@@ -144,30 +196,36 @@ index 08d0fc30..6ea0a196 100644
  #define OW_ROCK_CLIMB_FIELD_MOVE        FALSE      // If enabled, Rock Climb can be used as a Field Move as seen in DPPt.
  #define OW_CHOOSE_FROM_PC_AND_PARTY     TRUE       // If enabled, NPCs like move tutors or trainers asking for trade will let you pick a Pokémon from your PC or party instead of just your party
 diff --git a/include/constants/flags.h b/include/constants/flags.h
-index d7a02311..484399c3 100644
+index d7a02311..583d05ce 100644
 --- a/include/constants/flags.h
 +++ b/include/constants/flags.h
-@@ -51,8 +51,8 @@
+@@ -51,11 +51,11 @@
  
  #else
  
 -#define FLAG_UNUSED_0x020    0x20 // Unused Flag
 -#define FLAG_UNUSED_0x021    0x21 // Unused Flag
+-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
+-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
+-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
 +#define FLAG_MERIDIAN_RIVAL_RESOLVED 0x20
 +#define FLAG_MERIDIAN_COVE_CACHE     0x21
- #define FLAG_UNUSED_0x022    0x22 // Unused Flag
- #define FLAG_UNUSED_0x023    0x23 // Unused Flag
- #define FLAG_UNUSED_0x024    0x24 // Unused Flag
++#define FLAG_MERIDIAN_WEST_GAUGE_READ   0x22
++#define FLAG_MERIDIAN_EAST_GAUGE_READ   0x23
++#define FLAG_MERIDIAN_CAUSEWAY_REPORTED 0x24
+ #define FLAG_UNUSED_0x025    0x25 // Unused Flag
+ #define FLAG_UNUSED_0x026    0x26 // Unused Flag
+ #define FLAG_UNUSED_0x027    0x27 // Unused Flag
 diff --git a/include/constants/opponents.h b/include/constants/opponents.h
-index 0724da54..686f1ee7 100644
+index 0724da54..775a5480 100644
 --- a/include/constants/opponents.h
 +++ b/include/constants/opponents.h
-@@ -860,11 +860,15 @@
+@@ -860,11 +860,18 @@
  #define TRAINER_BRENDAN_PLACEHOLDER         853
  #define TRAINER_MAY_PLACEHOLDER             854
  
 -// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
-+// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 6 additional trainers before trainer flag space overflows
++// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 4 additional trainers before trainer flag space overflows
  //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
  //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
  
@@ -176,10 +234,47 @@ index 0724da54..686f1ee7 100644
 +#define TRAINER_MERIDIAN_PIP                856
 +#define TRAINER_MERIDIAN_LIO                857
 +
-+#define TRAINERS_COUNT_EMERALD     858
++#define TRAINER_MERIDIAN_SOL                858
++#define TRAINER_MERIDIAN_NELLA              859
++
++#define TRAINERS_COUNT_EMERALD     860
  #define MAX_TRAINERS_COUNT_EMERALD 864
  
  #if IS_FRLG
+diff --git a/include/constants/pokedex.h b/include/constants/pokedex.h
+index a7db2717..9b1a4570 100644
+--- a/include/constants/pokedex.h
++++ b/include/constants/pokedex.h
+@@ -1306,13 +1306,19 @@ enum NationalDexOrder
+     F(JIRACHI) \
+     F(DEOXYS)
+ 
+-// Hoenn Pokédex order
++#include "constants/meridian_dex.h"
++
++#undef FOREACH_SPECIES_IN_HOENN_DEX_ORDER
++#define FOREACH_SPECIES_IN_HOENN_DEX_ORDER(F) FOREACH_SPECIES_IN_MERIDIAN_DEX_ORDER(F)
++
++// The Emerald regional slots hold the Meridian Pokédex order.
+ enum HoennDexOrder
+ {
+     HOENN_DEX_NONE,
+     #define HOENN_DEX_ENUM(name) HOENN_DEX_ ##name,
+     FOREACH_SPECIES_IN_HOENN_DEX_ORDER(HOENN_DEX_ENUM)
+     #undef HOENN_DEX_ENUM
++    HOENN_DEX_END
+ };
+ 
+ 
+@@ -1525,7 +1531,7 @@ enum KantoDexOrder
+ };
+ 
+ #define KANTO_DEX_COUNT (KANTO_DEX_MEW + 1)
+-#define HOENN_DEX_COUNT (HOENN_DEX_DEOXYS + 1)
++#define HOENN_DEX_COUNT HOENN_DEX_END
+ 
+ #define REGIONAL_DEX_COUNT (IS_FRLG ? KANTO_DEX_COUNT : HOENN_DEX_COUNT)
+ 
 diff --git a/src/battle_setup.c b/src/battle_setup.c
 index 959a226a..c2f81111 100644
 --- a/src/battle_setup.c
@@ -196,10 +291,10 @@ index 959a226a..c2f81111 100644
  
      if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
 diff --git a/src/data/heal_locations.json b/src/data/heal_locations.json
-index ad1e5f1d..cfc314d3 100644
+index ad1e5f1d..3005b6dd 100644
 --- a/src/data/heal_locations.json
 +++ b/src/data/heal_locations.json
-@@ -349,6 +349,18 @@
+@@ -349,6 +349,24 @@
        "y": 12,
        "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
        "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
@@ -215,41 +310,20 @@ index ad1e5f1d..cfc314d3 100644
 +      "map": "MAP_MERIDIAN_CENTER",
 +      "x": 7,
 +      "y": 5
++    },
++    {
++      "id": "HEAL_LOCATION_MERIDIAN_SALTWICK_CLINIC",
++      "map": "MAP_MERIDIAN_SALTWICK_CLINIC",
++      "x": 7,
++      "y": 5
      }
    ]
  }
 diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
-index e1703383..6c668432 100644
+index e1703383..d37b5b90 100644
 --- a/src/data/region_map/region_map_sections.json
 +++ b/src/data/region_map/region_map_sections.json
-@@ -1072,7 +1072,7 @@
-     },
-     {
-       "id": "MAPSEC_POKEMON_MANSION",
--      "name": "POKéMON MANSION",
-+      "name": "POK\u00e9MON MANSION",
-       "x": 4,
-       "y": 14,
-       "width": 1,
-@@ -1088,7 +1088,7 @@
-     },
-     {
-       "id": "MAPSEC_POKEMON_LEAGUE",
--      "name": "POKéMON LEAGUE",
-+      "name": "POK\u00e9MON LEAGUE",
-       "x": 2,
-       "y": 3,
-       "width": 1,
-@@ -1112,7 +1112,7 @@
-     },
-     {
-       "id": "MAPSEC_POKEMON_TOWER",
--      "name": "POKéMON TOWER",
-+      "name": "POK\u00e9MON TOWER",
-       "x": 18,
-       "y": 6,
-       "width": 1,
-@@ -1630,6 +1630,22 @@
+@@ -1630,6 +1630,38 @@
        "y": 4,
        "width": 1,
        "height": 1
@@ -269,14 +343,30 @@ index e1703383..6c668432 100644
 +      "y": 11,
 +      "width": 1,
 +      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_CAUSEWAY",
++      "name": "LANTERN CAUSEWAY",
++      "x": 6,
++      "y": 11,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_SALTWICK",
++      "name": "SALTWICK",
++      "x": 7,
++      "y": 11,
++      "width": 1,
++      "height": 1
      }
    ]
  }
 diff --git a/src/data/trainers.party b/src/data/trainers.party
-index fbe4a37f..a66b465c 100644
+index fbe4a37f..ed9526e1 100644
 --- a/src/data/trainers.party
 +++ b/src/data/trainers.party
-@@ -16877,3 +16877,47 @@ Double Battle: No
+@@ -16877,3 +16877,79 @@ Double Battle: No
  Kyogre
  Level: 5
  IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
@@ -324,11 +414,43 @@ index fbe4a37f..a66b465c 100644
 +IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 +- Growl
 +- Quick Attack
++
++=== TRAINER_MERIDIAN_SOL ===
++Name: SOL
++Class: Youngster
++Pic: Youngster
++Gender: Male
++Music: Male
++
++Shroomish
++Level: 6
++IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++- Tackle
++- Absorb
++
++=== TRAINER_MERIDIAN_NELLA ===
++Name: NELLA
++Class: Picnicker
++Pic: Picnicker
++Gender: Female
++Music: Female
++
++Tympole
++Level: 7
++IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++- Bubble
++- Growl
++
++Marill
++Level: 7
++IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++- Tackle
++- Defense Curl
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
-index ac4c8a1f..02f6aab4 100755
+index ac4c8a1f..47819bf9 100755
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
-@@ -36577,6 +36577,75 @@
+@@ -36577,6 +36577,144 @@
                }
              ]
            }
@@ -398,6 +520,75 @@ index ac4c8a1f..02f6aab4 100755
 +                "min_level": 4,
 +                "max_level": 4,
 +                "species": "SPECIES_LOTAD"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_CAUSEWAY",
++          "base_label": "gMeridianCauseway",
++          "land_mons": {
++            "encounter_rate": 18,
++            "mons": [
++              {
++                "min_level": 4,
++                "max_level": 5,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 4,
++                "max_level": 5,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 4,
++                "max_level": 5,
++                "species": "SPECIES_SHROOMISH"
++              },
++              {
++                "min_level": 4,
++                "max_level": 6,
++                "species": "SPECIES_TAILLOW"
++              },
++              {
++                "min_level": 4,
++                "max_level": 6,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 4,
++                "max_level": 6,
++                "species": "SPECIES_WINGULL"
++              },
++              {
++                "min_level": 5,
++                "max_level": 6,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 5,
++                "max_level": 6,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 5,
++                "max_level": 6,
++                "species": "SPECIES_SHROOMISH"
++              },
++              {
++                "min_level": 5,
++                "max_level": 6,
++                "species": "SPECIES_TAILLOW"
++              },
++              {
++                "min_level": 6,
++                "max_level": 6,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 6,
++                "max_level": 6,
++                "species": "SPECIES_MARILL"
 +              }
 +            ]
 +          }
@@ -473,3 +664,16 @@ index 4d01b45e..bbf7d511 100644
      gFieldCallback2 = NULL;
      DoMapLoadLoop(&gMain.state);
      SetFieldVBlankCallback();
+diff --git a/src/pokedex.c b/src/pokedex.c
+index 026e235a..8f499707 100644
+--- a/src/pokedex.c
++++ b/src/pokedex.c
+@@ -1181,7 +1181,7 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
+ 
+ static const struct SearchOptionText sDexModeOptions[] =
+ {
+-    [DEX_MODE_HOENN]    = {COMPOUND_STRING("HOENN region's POKéDEX"),   COMPOUND_STRING("HOENN DEX")},
++    [DEX_MODE_HOENN]    = {COMPOUND_STRING("MERIDIAN region's POKéDEX"), COMPOUND_STRING("MERIDIAN DEX")},
+     [DEX_MODE_NATIONAL] = {COMPOUND_STRING("National edition POKéDEX"), COMPOUND_STRING("NATIONAL DEX")},
+     {},
+ };
