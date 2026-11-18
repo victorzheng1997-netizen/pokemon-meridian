@@ -36,6 +36,21 @@
     F(SHROOMISH) \
     F(BRELOOM) \
     F(TAILLOW) \
-    F(SWELLOW)
+    F(SWELLOW) \
+    F(MAKUHITA) \
+    F(HARIYAMA) \
+    F(SHELLOS) \
+    F(GASTRODON) \
+    F(GEODUDE) \
+    F(GRAVELER) \
+    F(GOLEM) \
+    F(ROGGENROLA) \
+    F(BOLDORE) \
+    F(GIGALITH) \
+    F(ZUBAT) \
+    F(GOLBAT) \
+    F(CROBAT) \
+    F(BINACLE) \
+    F(BARBARACLE)
 
 #endif

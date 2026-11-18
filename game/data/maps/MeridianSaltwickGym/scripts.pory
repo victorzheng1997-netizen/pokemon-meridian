@@ -1,0 +1,68 @@
+mapscripts MeridianSaltwickGym_MapScripts {}
+
+script MeridianSaltwickGym_Mica {
+    trainerbattle_single(TRAINER_MERIDIAN_MICA, MeridianSaltwickGym_MicaIntro, MeridianSaltwickGym_MicaLost, MeridianSaltwickGym_MicaWon, NO_MUSIC)
+    lock
+    faceplayer
+    if (!flag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)) {
+        call(MeridianSaltwickGym_GiveRockTomb)
+    } else {
+        msgbox(format("Mica: The pass above the tide line is yours to inspect. Look for the FENROW ledger on the inspection shelf in TIDE CAVES."))
+    }
+    release
+}
+
+script MeridianSaltwickGym_MicaWon {
+    setflag(FLAG_BADGE01_GET)
+    message("{PLAYER} received the\nSHOAL BADGE from MICA!")
+    waitmessage
+    call(Common_EventScript_PlayGymBadgeFanfare)
+    waitbuttonpress
+    msgbox(format("Mica: You've earned a survey permit. The cave warden will open the inspection shelf for you.\pI have one more thing for you."))
+    call(MeridianSaltwickGym_GiveRockTomb)
+    release
+}
+
+script MeridianSaltwickGym_GiveRockTomb {
+    giveitem(ITEM_TM_ROCK_TOMB)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)
+        msgbox(format("ROCK TOMB slows the target when it hits. You can teach it to more than one partner."))
+    } else {
+        msgbox(format("Mica: Your Bag is full. I'll hold the TM here for you."))
+    }
+    return
+}
+
+text MeridianSaltwickGym_MicaIntro {
+    format("Mica: I'm MICA VOSS. We cut these terraces one step at a time. I battle the same way.\pLet's see how you handle losing your footing!")
+}
+
+text MeridianSaltwickGym_MicaLost {
+    "You found your footing after all."
+}
+
+script MeridianSaltwickGym_Flint {
+    trainerbattle_single(TRAINER_MERIDIAN_FLINT, MeridianSaltwickGym_FlintIntro, MeridianSaltwickGym_FlintLost)
+    msgbox(format("If a partner gets slowed down, try switching out. Bring them back when the matchup is better."), MSGBOX_NPC)
+}
+
+text MeridianSaltwickGym_FlintIntro {
+    format("Try the middle lane if you'd like a warm-up. Ready?")
+}
+
+text MeridianSaltwickGym_FlintLost {
+    "That's one way up the terrace."
+}
+
+script MeridianSaltwickGym_Guide {
+    msgbox(format("Try a WATER or FIGHTING partner from TIDE CAVES, past the clinic. GRASS works well, too.\pThe side lanes here let you walk straight to MICA."), MSGBOX_NPC)
+}
+
+script MeridianSaltwickGym_CourtSign {
+    if (flag(FLAG_BADGE01_GET)) {
+        msgbox("SALTWICK GYM\nCertified: {PLAYER}", MSGBOX_SIGN)
+    } else {
+        msgbox("SALTWICK GYM\nLeader: MICA VOSS", MSGBOX_SIGN)
+    }
+}

@@ -4,30 +4,30 @@ script MeridianSaltwick_Neri {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
-        msgbox(format("Neri: I'll get your readings to Sedge on the next supply boat. Something crossed the west gauge without reaching the east one."))
+        msgbox(format("Neri: Your readings are going to Sedge on the next supply boat. Seven crossings west, none east. Curious, isn't it?"))
     } else {
         if (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-            msgbox(format("Neri: Seven crossings on one bank and none on the other. That matches the keeper's timing.\pGood work. Take these for your next survey."))
+            msgbox(format("Neri: Seven crossings west and none east. That fits the keeper's timing.\pGood work. Take these on your next survey."))
             giveitem(ITEM_GREAT_BALL, 3)
             if (var(VAR_RESULT) == TRUE) {
                 setflag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)
-                msgbox(format("Neri: I'll send the readings back to Sedge. The salt beds are open if you want a look."))
+                msgbox(format("Neri: I'll send the readings back to Sedge. MICA's GYM is north of the plaza. The TIDE CAVES are past the clinic."))
             } else {
                 msgbox(format("Neri: Make some space for the supplies. I'll hold them here."))
             }
         } else {
-            msgbox(format("Neri: I keep Saltwick's survey logs. Check both gauges on the CAUSEWAY and tell me what each one recorded.\pLook for the brass cases on the sand tracks south of the bridge."))
+            msgbox(format("Neri: I keep Saltwick's survey logs. Would you check both CAUSEWAY gauges for me?\pLook for brass cases on the sand tracks south of the bridge."))
         }
     }
     release
 }
 
 script MeridianSaltwick_SaltWorker {
-    msgbox(format("Water comes into the beds at high tide. By the time we rake the salt, the little pools have their own tenants."), MSGBOX_NPC)
+    msgbox(format("High tide fills the salt beds. By raking time, the little pools have tenants of their own!"), MSGBOX_NPC)
 }
 
 script MeridianSaltwick_Welcome {
-    msgbox("SALTWICK\nSupplies west. Clinic east.", MSGBOX_SIGN)
+    msgbox("SALTWICK\nGYM north. TIDE CAVES northeast.", MSGBOX_SIGN)
 }
 
 script MeridianSaltwick_SupplySign {
@@ -40,4 +40,12 @@ script MeridianSaltwick_ClinicSign {
 
 script MeridianSaltwick_SaltBeds {
     msgbox("SALT BEDS\nKeep the channels clear.", MSGBOX_SIGN)
+}
+
+script MeridianSaltwick_GymSign {
+    msgbox("SALTWICK GYM\nMICA VOSS, Rock specialist", MSGBOX_SIGN)
+}
+
+script MeridianSaltwick_CaveSign {
+    msgbox("TIDE CAVES\nOpen at low tide", MSGBOX_SIGN)
 }

@@ -44,3 +44,40 @@ Inspect the maps at 240×160 during scrolling and transitions. Capture room edge
 | Inspect the Pokédex on the prior save | The known starter appears under its new regional number and keeps its seen and caught state |
 
 Run the static verifier for the current encounter probabilities and roster coverage. Test both the engine-overlay upgrade and a clean build when changing the integration patch.
+
+## Saltwick Gym and Tide Caves acceptance
+
+| Step | Expected result |
+| --- | --- |
+| Continue a Saltwick Clinic save from the previous build | The existing party, inventory, Pokédex records, and location load |
+| Enter Tide Caves before the gym | Lv. 7–9 wild Pokémon spawn. The Saltwick exit and clinic remain available. |
+| Inspect the dry shelf cache twice | Exactly three Oran Berries are added. The empty tin remains empty after a save and reload. |
+| Approach the warden through the cave | The inspection shelf is blocked until the first badge. The return path stays open. |
+| Take the center lane in the gym | Flint challenges the player with Geodude and Makuhita at Lv. 9. Side approaches bypass Flint. |
+| Challenge Mica and lose | Whiteout returns to the last healing point. Mica remains available and no badge or TM has been awarded. |
+| Beat Mica | The trainer card shows one badge. Mica gives reusable TM39 Rock Tomb, or holds it if the Bag is full. Repeat visits give no duplicate. |
+| Revisit the caves after the win | The warden is gone. Read the Fenrow ledger, then return to Saltwick on foot. |
+| Save and reset | The badge, TM, cache, and trainer flags persist. |
+
+Time a first-time player separately from the guided regression route. Record game time at the survey turn-in and at the first badge along with the battles, catches, and optional stops taken.
+
+## Reproducible visual capture
+
+Use the headless mGBA frame runner with two disposable save sources. Choose a Meridian save with a starter and a second save with the Shoal Badge. The capture script reads both files, makes temporary continue-warp fixtures, checks the actual position in emulator memory, and writes native PNGs and a manifest. It does not write back to the source saves. This procedure covers fixed views and alternate animation frames. Use a normal playthrough to verify warps and progression.
+
+Compile the runner against a locally built mGBA 0.10.5 library. These paths match this workspace's local source and build folders. The capture script needs Python with Pillow.
+
+```sh
+clang -I .local/tools/mgba-source/include -I .local/tools/mgba-build/include \
+  -L .local/tools/mgba-build -Wl,-rpath,"$PWD/.local/tools/mgba-build" \
+  scripts/qa/mgba-capture.c -lmgba -o .local/qa/mgba-capture
+
+.local/venv/bin/python scripts/qa/capture-maps.py \
+  --runner .local/qa/mgba-capture \
+  --nm .local/tools/arm-gnu-toolchain-14.2.rel1-darwin-arm64-arm-none-eabi/bin/arm-none-eabi-nm \
+  --rom .local/engine/pokeemerald.gba --elf .local/engine/pokeemerald.elf \
+  --save .local/qa/pre-badge.sav --badge-save .local/qa/post-badge.sav \
+  --output .local/qa/visual/candidate
+```
+
+Preserve the baseline ROM and matching ELF, then capture with the same saves and coordinates for each candidate. A fixed midday clock prevents time-of-day palette changes from obscuring comparisons. Optional `--scenes` selects a smaller batch. Check framing and sprite layering at native resolution, compare water at both captured frames, and inspect the geometry before accepting a build. Record the ROM hash and review the affected scene again after each revision.

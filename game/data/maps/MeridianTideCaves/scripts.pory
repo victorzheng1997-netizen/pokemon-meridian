@@ -1,0 +1,53 @@
+mapscripts MeridianTideCaves_MapScripts {}
+
+script MeridianTideCaves_Reeve {
+    trainerbattle_single(TRAINER_MERIDIAN_REEVE, MeridianTideCaves_ReeveIntro, MeridianTideCaves_ReeveLost)
+    msgbox(format("The west wall stays dry. We leave berries for the survey crew on a shelf behind the first pool."), MSGBOX_NPC)
+}
+
+text MeridianTideCaves_ReeveIntro {
+    format("You're early enough to catch the low tide. How about a battle?")
+}
+
+text MeridianTideCaves_ReeveLost {
+    "I've still got my sea legs."
+}
+
+script MeridianTideCaves_Inlet {
+    trainerbattle_single(TRAINER_MERIDIAN_INLET, MeridianTideCaves_InletIntro, MeridianTideCaves_InletLost)
+    msgbox(format("MAKUHITA practice on the loose rock here. A partner like that could help against MICA."), MSGBOX_NPC)
+}
+
+text MeridianTideCaves_InletIntro {
+    format("I found these two where the pool meets the dry shelf. Let's see how they do on land!")
+}
+
+text MeridianTideCaves_InletLost {
+    "Back to the pool for us."
+}
+
+script MeridianTideCaves_Warden {
+    msgbox(format("The footing's narrow around the bend. Only SHOAL BADGE holders may reach the inspection shelf.\pMICA runs the GYM across the plaza."), MSGBOX_NPC)
+}
+
+script MeridianTideCaves_TideMarks {
+    msgbox(format("The dark bands mark old water levels. The newest one stops below a narrow channel in the rock."), MSGBOX_SIGN)
+}
+
+script MeridianTideCaves_ShelfCache {
+    lock
+    if (flag(FLAG_MERIDIAN_TIDE_CACHE)) {
+        msgbox(format("A dry shelf where the survey crew leaves supplies. The tin is empty."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("A dry tin holds berries and a note: FOR THE NEXT SURVEY CREW."), MSGBOX_SIGN)
+        giveitem(ITEM_ORAN_BERRY, 3)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_TIDE_CACHE)
+        }
+    }
+    release
+}
+
+script MeridianTideCaves_FenrowLedger {
+    msgbox(format("INSPECTION LEDGER\nThe FENROW gauge was replaced last week. Its latest ribbon is blank.\pA slip tucked inside reads: Keep the old drum. Compare it at the sluice works."), MSGBOX_SIGN)
+}

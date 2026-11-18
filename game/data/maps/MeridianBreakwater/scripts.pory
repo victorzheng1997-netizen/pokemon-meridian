@@ -8,15 +8,15 @@ script MeridianBreakwater_Tern {
     lock
     faceplayer
     if (!flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("Tern: Sedge wanted you to have a partner before taking the path. The lab's across the square."))
+        msgbox(format("Tern: Sedge wants you to have a partner first. The lab's across the square."))
         release
         return
     }
-    msgbox(format("Tern: I'm checking the far gauges at dawn. I bet ROCKRUFF and I get there before you.\pLet's see how your new partner does in a match first."))
+    msgbox(format("Tern: ROCKRUFF and I are checking the far gauges at dawn. Bet we get there first!\pBut first, let's see your new partner in a battle."))
     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
     special(HealPlayerParty)
     setflag(FLAG_MERIDIAN_RIVAL_RESOLVED)
-    msgbox(format("Tern: Right. Gear checked, partners rested. I'll tell Sedge you made it through.\pLook for the red roof at the far end. They'll heal your team there."))
+    msgbox(format("Tern: Gear checked, partners rested. I'll tell Sedge you made it through.\pLook for the red roof at the far end. They'll heal your team there."))
     removeobject(LOCALID_MERIDIAN_TERN)
     release
 }

@@ -2,6 +2,7 @@
 """Check the opening's native map data and on-foot connectivity."""
 
 from collections import Counter, deque
+from functools import cache
 import json
 from pathlib import Path
 import re
@@ -14,6 +15,9 @@ ENGINE = ROOT / ".local/engine"
 DIRECTIONS = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
 OPPOSITE = {"left": "right", "right": "left", "up": "down", "down": "up"}
 TERN = "FLAG_MERIDIAN_RIVAL_RESOLVED"
+FIRST_BADGE = "FLAG_BADGE01_GET"
+# Emerald encounter behaviors with no surfable-water flag.
+LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
 
 
 def require(condition, message):
@@ -23,6 +27,19 @@ def require(condition, message):
 
 def read_json(path):
     return json.loads(path.read_text())
+
+
+@cache
+def tileset_data(tileset):
+    definitions = (ENGINE / "src/data/tilesets/metatiles.h").read_text()
+    name = tileset.removeprefix("gTileset_")
+    attributes = re.search(rf'gMetatileAttributes_{name}\[\] = INCBIN_U16\("([^"]+)"\)', definitions)
+    graphics = re.search(rf'gMetatiles_{name}\[\] = INCBIN_U16\("([^"]+)"\)', definitions)
+    require(attributes is not None and graphics is not None, f"Missing Emerald tileset data for {tileset}")
+    behaviors = tuple(value & 0xFF for (value,) in struct.iter_unpack("<H", (ENGINE / attributes[1]).read_bytes()))
+    used = tuple(any(tiles) for tiles in struct.iter_unpack("<8H", (ENGINE / graphics[1]).read_bytes()))
+    require(len(behaviors) == len(used), f"{tileset}: graphics and attribute counts disagree")
+    return behaviors, used
 
 
 class Map:
@@ -37,12 +54,21 @@ class Map:
         self.connections = self.data["connections"] or []
         self.objects = self.data["object_events"]
         self.warp_tiles = {(event["x"], event["y"]): event for event in self.warps}
+        primary, secondary = (tileset_data(layout[key]) for key in ("primary_tileset", "secondary_tileset"))
+        self.behaviors = primary[0], secondary[0]
+        used = primary[1], secondary[1]
 
         blocks = (GAME / layout["blockdata_filepath"]).read_bytes()
         border = (GAME / layout["border_filepath"]).read_bytes()
         require(len(blocks) == self.width * self.height * 2, f"{self.name}: incorrect layout size")
         require(len(border) == 8, f"{self.name}: expected a 2 × 2 border")
         self.blocks = tuple(word for (word,) in struct.iter_unpack("<H", blocks))
+        # Empty native metatiles have rendered as bright debug fill in mGBA.
+        for section, words in (("layout", self.blocks), ("border", struct.unpack("<4H", border))):
+            for metatile in sorted({word & 0x3FF for word in words}):
+                bank, index = divmod(metatile, 512)
+                require(index < len(used[bank]) and used[bank][index],
+                        f"{self.name}: empty or undefined metatile 0x{metatile:03X} in {section}")
 
         for key in ("object_events", "warp_events", "coord_events", "bg_events"):
             for event in self.data[key]:
@@ -58,6 +84,11 @@ class Map:
         collision = (block >> 10) & 3
         elevation = block >> 12
         return collision == 0 and elevation in (0, 3, 15)
+
+    def land_encounter(self, x, y):
+        metatile = self.blocks[y * self.width + x] & 0x3FF
+        tileset, index = divmod(metatile, 512)
+        return self.behaviors[tileset][index] in LAND_ENCOUNTER_BEHAVIORS
 
 
 def crossing(source, dest, connection, x, y):
@@ -117,7 +148,7 @@ def walk(maps, start, hidden_flags):
     return seen
 
 
-def validate_dex(source_maps):
+def validate_dex(source_maps, before_badge):
     header = (GAME / "include/constants/meridian_dex.h").read_text()
     order = re.findall(r"^\s+F\(([A-Z0-9_]+)\)", header, re.MULTILINE)
     require(order and len(order) == len(set(order)), "Regional Pokédex is empty or contains duplicates")
@@ -133,10 +164,21 @@ def validate_dex(source_maps):
     require(sum(weights) == 100, "Land encounter weights must sum to 100")
     tables = {entry["map"]: entry["land_mons"] for entry in wild["encounters"] if "land_mons" in entry}
     print(f"Regional Pokédex: {len(order)} ordered entries. Starter choice: {', '.join(starters)}.")
+    catchable_before_badge = set()
     for area in source_maps:
-        if not any(block & 0x3FF == 0x00D for block in area.blocks):
+        encounter_tiles = {
+            (area.id, x, y)
+            for y in range(area.height)
+            for x in range(area.width)
+            if area.walkable(x, y) and area.land_encounter(x, y)
+        }
+        require(bool(encounter_tiles) == (area.id in tables),
+                f"{area.name}: encounter tiles and land table disagree")
+        if not encounter_tiles:
             continue
-        slots = tables[area.id]["mons"]
+        table = tables[area.id]
+        require(1 <= table["encounter_rate"] <= 100, f"{area.name}: invalid land encounter rate")
+        slots = table["mons"]
         require(len(slots) == len(weights), f"{area.name}: incorrect land encounter slot count")
         rates = Counter()
         for slot, weight in zip(slots, weights):
@@ -144,9 +186,19 @@ def validate_dex(source_maps):
             require(species in roster, f"{area.name}: {species} absent from regional Pokédex")
             require(1 <= slot["min_level"] <= slot["max_level"] <= 100, f"{area.name}: invalid encounter level")
             rates[species] += weight
+        if encounter_tiles & before_badge:
+            catchable_before_badge.update(rates)
         levels = f"Lv. {min(slot['min_level'] for slot in slots)}–{max(slot['max_level'] for slot in slots)}"
         summary = ", ".join(f"{species} {rate}%" for species, rate in rates.most_common())
         print(f"{area.name} ({levels}): {summary}")
+    require({"MAKUHITA", "SHELLOS", "WOOPER"} <= catchable_before_badge,
+            "Missing a pre-badge Rock-type counter")
+    print(f"Available before badge 1: {len(catchable_before_badge)} wild species, plus the starter choice.")
+
+
+def interaction_reachable(area, script, reachable):
+    event = next(event for event in area.data["bg_events"] + area.objects if event["script"] == script)
+    return any((area.id, event["x"] + dx, event["y"] + dy) in reachable for dx, dy in DIRECTIONS.values())
 
 
 def validate():
@@ -187,7 +239,9 @@ def validate():
     start = checkpoints["HEAL_LOCATION_MERIDIAN_HOME"]
 
     before = walk(maps, start, set())
-    after = walk(maps, start, {TERN, "FLAG_SYS_POKEMON_GET"})
+    opening_flags = {TERN, "FLAG_SYS_POKEMON_GET"}
+    after = walk(maps, start, opening_flags)
+    after_badge = walk(maps, start, opening_flags | {FIRST_BADGE})
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
     require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Tern")
     require({map_id for map_id, _, _ in after} == set(maps), "Opening has an unreachable map after Tern")
@@ -201,13 +255,23 @@ def validate():
     require(tern["flag"] == TERN, "Tern is missing the gate state flag")
     require(any((gate.id, tern["x"] + dx, tern["y"] + dy) in before for dx, dy in DIRECTIONS.values()),
             "Player cannot reach Tern")
-    for area in source_maps:
-        for event in area.data["bg_events"] + area.objects:
-            if event["script"] in ("MeridianCauseway_WestGauge", "MeridianCauseway_EastGauge", "MeridianSaltwick_Neri"):
-                require(any((area.id, event["x"] + dx, event["y"] + dy) in after for dx, dy in DIRECTIONS.values()),
-                        f"Unreachable survey interaction: {event['script']}")
-    validate_dex(source_maps)
-    print(f"PASS: {len(maps)} registered native maps, valid warps and connections, and Tern gate reachability.")
+    required_interactions = {
+        "MAP_MERIDIAN_CAUSEWAY": ("MeridianCauseway_WestGauge", "MeridianCauseway_EastGauge"),
+        "MAP_MERIDIAN_SALTWICK": ("MeridianSaltwick_Neri",),
+        "MAP_MERIDIAN_SALTWICK_GYM": ("MeridianSaltwickGym_Mica", "MeridianSaltwickGym_Flint"),
+        "MAP_MERIDIAN_TIDE_CAVES": (
+            "MeridianTideCaves_Warden", "MeridianTideCaves_ShelfCache", "MeridianTideCaves_TideMarks",
+        ),
+    }
+    for map_id, interactions in required_interactions.items():
+        for script in interactions:
+            require(interaction_reachable(maps[map_id], script, after), f"Unreachable interaction: {script}")
+    caves = maps["MAP_MERIDIAN_TIDE_CAVES"]
+    ledger = "MeridianTideCaves_FenrowLedger"
+    require(not interaction_reachable(caves, ledger, after), "Tide Caves ledger reachable before badge 1")
+    require(interaction_reachable(caves, ledger, after_badge), "Tide Caves ledger unreachable after badge 1")
+    validate_dex(source_maps, after)
+    print(f"PASS: {len(maps)} native maps, reciprocal warps and connections, and Tern and Shoal Badge gates.")
 
 
 if __name__ == "__main__":

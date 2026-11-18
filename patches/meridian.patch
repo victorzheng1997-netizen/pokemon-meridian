@@ -1,8 +1,8 @@
 diff --git a/data/event_scripts.s b/data/event_scripts.s
-index bc9688b6..9e7e1c7d 100644
+index bc9688b6..cc1a691e 100644
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -129,6 +129,16 @@ gStdScripts::
+@@ -129,6 +129,18 @@ gStdScripts::
  	.4byte Std_ReceivedItem            @ STD_RECEIVED_ITEM
  gStdScripts_End::
  
@@ -15,11 +15,13 @@ index bc9688b6..9e7e1c7d 100644
 +	.include "data/maps/MeridianSaltwick/scripts.inc"
 +	.include "data/maps/MeridianSaltwickMart/scripts.inc"
 +	.include "data/maps/MeridianSaltwickClinic/scripts.inc"
++	.include "data/maps/MeridianSaltwickGym/scripts.inc"
++	.include "data/maps/MeridianTideCaves/scripts.inc"
 +
  
  	.include "data/maps/PetalburgCity/scripts.inc"
  	.include "data/maps/SlateportCity/scripts.inc"
-@@ -1733,7 +1743,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+@@ -1733,7 +1745,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
  	.include "data/scripts/test_signpost.inc"
  	.include "data/scripts/follower.inc"
  	.include "data/text/save.inc"
@@ -29,10 +31,10 @@ index bc9688b6..9e7e1c7d 100644
  	.include "data/scripts/battle_frontier.inc"
  	.include "data/scripts/apricorn_tree.inc"
 diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
-index 2b25587a..69aa9f7c 100644
+index 2b25587a..cb2a82db 100644
 --- a/data/layouts/layouts.json
 +++ b/data/layouts/layouts.json
-@@ -9323,6 +9323,105 @@
+@@ -9323,6 +9323,127 @@
        "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
        "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
        "layout_version": "frlg"
@@ -74,7 +76,7 @@ index 2b25587a..69aa9f7c 100644
 +      "id": "LAYOUT_MERIDIAN_BRACKISH",
 +      "name": "MeridianBrackish_Layout",
 +      "width": 36,
-+      "height": 24,
++      "height": 28,
 +      "primary_tileset": "gTileset_General",
 +      "secondary_tileset": "gTileset_Slateport",
 +      "border_filepath": "data/layouts/MeridianBrackish/border.bin",
@@ -96,7 +98,7 @@ index 2b25587a..69aa9f7c 100644
 +      "id": "LAYOUT_MERIDIAN_CAUSEWAY",
 +      "name": "MeridianCauseway_Layout",
 +      "width": 48,
-+      "height": 26,
++      "height": 30,
 +      "primary_tileset": "gTileset_General",
 +      "secondary_tileset": "gTileset_Slateport",
 +      "border_filepath": "data/layouts/MeridianCauseway/border.bin",
@@ -135,11 +137,33 @@ index 2b25587a..69aa9f7c 100644
 +      "border_filepath": "data/layouts/MeridianSaltwickClinic/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianSaltwickClinic/map.bin",
 +      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SALTWICK_GYM",
++      "name": "MeridianSaltwickGym_Layout",
++      "width": 15,
++      "height": 17,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_RustboroGym",
++      "border_filepath": "data/layouts/MeridianSaltwickGym/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSaltwickGym/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_TIDE_CAVES",
++      "name": "MeridianTideCaves_Layout",
++      "width": 31,
++      "height": 22,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Cave",
++      "border_filepath": "data/layouts/MeridianTideCaves/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianTideCaves/map.bin",
++      "layout_version": "emerald"
      }
    ]
  }
 diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
-index d6320f48..05a55772 100644
+index d6320f48..762adbf8 100644
 --- a/data/maps/map_groups.json
 +++ b/data/maps/map_groups.json
 @@ -74,7 +74,8 @@
@@ -152,7 +176,7 @@ index d6320f48..05a55772 100644
    ],
    "gMapGroup_TownsAndRoutes": [
      "PetalburgCity",
-@@ -1160,5 +1161,16 @@
+@@ -1160,5 +1161,18 @@
    ],
    "gMapGroup_IndoorSevenIslandRoute_Frlg": [
      "SevenIsland_SevaultCanyon_House_Frlg"
@@ -166,7 +190,9 @@ index d6320f48..05a55772 100644
 +    "MeridianCauseway",
 +    "MeridianSaltwick",
 +    "MeridianSaltwickMart",
-+    "MeridianSaltwickClinic"
++    "MeridianSaltwickClinic",
++    "MeridianSaltwickGym",
++    "MeridianTideCaves"
    ]
  }
 diff --git a/include/config/item.h b/include/config/item.h
@@ -196,10 +222,10 @@ index 08d0fc30..6ea0a196 100644
  #define OW_ROCK_CLIMB_FIELD_MOVE        FALSE      // If enabled, Rock Climb can be used as a Field Move as seen in DPPt.
  #define OW_CHOOSE_FROM_PC_AND_PARTY     TRUE       // If enabled, NPCs like move tutors or trainers asking for trade will let you pick a Pokémon from your PC or party instead of just your party
 diff --git a/include/constants/flags.h b/include/constants/flags.h
-index d7a02311..583d05ce 100644
+index d7a02311..0f2ca751 100644
 --- a/include/constants/flags.h
 +++ b/include/constants/flags.h
-@@ -51,11 +51,11 @@
+@@ -51,13 +51,13 @@
  
  #else
  
@@ -208,24 +234,28 @@ index d7a02311..583d05ce 100644
 -#define FLAG_UNUSED_0x022    0x22 // Unused Flag
 -#define FLAG_UNUSED_0x023    0x23 // Unused Flag
 -#define FLAG_UNUSED_0x024    0x24 // Unused Flag
+-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
+-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
 +#define FLAG_MERIDIAN_RIVAL_RESOLVED 0x20
 +#define FLAG_MERIDIAN_COVE_CACHE     0x21
 +#define FLAG_MERIDIAN_WEST_GAUGE_READ   0x22
 +#define FLAG_MERIDIAN_EAST_GAUGE_READ   0x23
 +#define FLAG_MERIDIAN_CAUSEWAY_REPORTED 0x24
- #define FLAG_UNUSED_0x025    0x25 // Unused Flag
- #define FLAG_UNUSED_0x026    0x26 // Unused Flag
++#define FLAG_MERIDIAN_TIDE_CACHE         0x25
++#define FLAG_MERIDIAN_ROCK_TOMB_RECEIVED 0x26
  #define FLAG_UNUSED_0x027    0x27 // Unused Flag
+ #define FLAG_UNUSED_0x028    0x28 // Unused Flag
+ #define FLAG_UNUSED_0x029    0x29 // Unused Flag
 diff --git a/include/constants/opponents.h b/include/constants/opponents.h
-index 0724da54..775a5480 100644
+index 0724da54..8d5b9db6 100644
 --- a/include/constants/opponents.h
 +++ b/include/constants/opponents.h
-@@ -860,11 +860,18 @@
+@@ -860,11 +860,23 @@
  #define TRAINER_BRENDAN_PLACEHOLDER         853
  #define TRAINER_MAY_PLACEHOLDER             854
  
 -// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
-+// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 4 additional trainers before trainer flag space overflows
++// Trainer IDs through 863 use the last reserved Emerald trainer flags.
  //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
  //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
  
@@ -237,7 +267,12 @@ index 0724da54..775a5480 100644
 +#define TRAINER_MERIDIAN_SOL                858
 +#define TRAINER_MERIDIAN_NELLA              859
 +
-+#define TRAINERS_COUNT_EMERALD     860
++#define TRAINER_MERIDIAN_REEVE              860
++#define TRAINER_MERIDIAN_INLET              861
++#define TRAINER_MERIDIAN_FLINT              862
++#define TRAINER_MERIDIAN_MICA               863
++
++#define TRAINERS_COUNT_EMERALD     864
  #define MAX_TRAINERS_COUNT_EMERALD 864
  
  #if IS_FRLG
@@ -320,10 +355,10 @@ index ad1e5f1d..3005b6dd 100644
    ]
  }
 diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
-index e1703383..d37b5b90 100644
+index e1703383..467671ea 100644
 --- a/src/data/region_map/region_map_sections.json
 +++ b/src/data/region_map/region_map_sections.json
-@@ -1630,6 +1630,38 @@
+@@ -1630,6 +1630,46 @@
        "y": 4,
        "width": 1,
        "height": 1
@@ -359,14 +394,22 @@ index e1703383..d37b5b90 100644
 +      "y": 11,
 +      "width": 1,
 +      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_TIDE_CAVES",
++      "name": "TIDE CAVES",
++      "x": 8,
++      "y": 11,
++      "width": 1,
++      "height": 1
      }
    ]
  }
 diff --git a/src/data/trainers.party b/src/data/trainers.party
-index fbe4a37f..ed9526e1 100644
+index fbe4a37f..7166bb5f 100644
 --- a/src/data/trainers.party
 +++ b/src/data/trainers.party
-@@ -16877,3 +16877,79 @@ Double Battle: No
+@@ -16877,3 +16877,162 @@ Double Battle: No
  Kyogre
  Level: 5
  IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
@@ -394,8 +437,7 @@ index fbe4a37f..ed9526e1 100644
 +Surskit
 +Level: 4
 +IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-+- Quick Attack
-+- Bubble
++- Water Gun
 +
 +=== TRAINER_MERIDIAN_LIO ===
 +Name: LIO
@@ -438,7 +480,7 @@ index fbe4a37f..ed9526e1 100644
 +Tympole
 +Level: 7
 +IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-+- Bubble
++- Echoed Voice
 +- Growl
 +
 +Marill
@@ -446,11 +488,95 @@ index fbe4a37f..ed9526e1 100644
 +IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 +- Tackle
 +- Defense Curl
++
++=== TRAINER_MERIDIAN_REEVE ===
++Name: REEVE
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Hiker
++AI: Check Bad Move
++
++Geodude
++Level: 8
++- Tackle
++- Defense Curl
++
++Roggenrola
++Level: 8
++- Tackle
++- Sand Attack
++
++=== TRAINER_MERIDIAN_INLET ===
++Name: INLET
++Class: Picnicker
++Pic: Picnicker
++Gender: Female
++Music: Female
++AI: Check Bad Move
++
++Zubat
++Level: 8
++- Absorb
++- Astonish
++
++Shellos
++Level: 9
++- Water Gun
++- Mud Slap
++
++=== TRAINER_MERIDIAN_FLINT ===
++Name: FLINT
++Class: Black Belt
++Pic: Black Belt
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Geodude
++Level: 9
++- Rock Polish
++- Defense Curl
++- Tackle
++
++Makuhita
++Level: 9
++- Arm Thrust
++- Tackle
++
++=== TRAINER_MERIDIAN_MICA ===
++Name: MICA
++Class: Leader
++Pic: Expert F
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Roggenrola
++Level: 10
++IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++- Stealth Rock
++- Tackle
++- Harden
++
++Binacle
++Level: 11
++IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++- Water Gun
++- Scratch
++- Withdraw
++
++Rockruff @ Oran Berry
++Level: 12
++IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
++- Rock Tomb
++- Tackle
++- Leer
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
-index ac4c8a1f..47819bf9 100755
+index ac4c8a1f..0c5f6490 100755
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
-@@ -36577,6 +36577,144 @@
+@@ -36577,6 +36577,213 @@
                }
              ]
            }
@@ -589,6 +715,75 @@ index ac4c8a1f..47819bf9 100755
 +                "min_level": 6,
 +                "max_level": 6,
 +                "species": "SPECIES_MARILL"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_TIDE_CAVES",
++          "base_label": "gMeridianTideCaves",
++          "land_mons": {
++            "encounter_rate": 15,
++            "mons": [
++              {
++                "min_level": 7,
++                "max_level": 8,
++                "species": "SPECIES_MAKUHITA"
++              },
++              {
++                "min_level": 7,
++                "max_level": 8,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 7,
++                "max_level": 8,
++                "species": "SPECIES_GEODUDE"
++              },
++              {
++                "min_level": 7,
++                "max_level": 9,
++                "species": "SPECIES_ROGGENROLA"
++              },
++              {
++                "min_level": 7,
++                "max_level": 8,
++                "species": "SPECIES_ZUBAT"
++              },
++              {
++                "min_level": 7,
++                "max_level": 9,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 8,
++                "max_level": 9,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 8,
++                "max_level": 9,
++                "species": "SPECIES_GEODUDE"
++              },
++              {
++                "min_level": 8,
++                "max_level": 9,
++                "species": "SPECIES_MAKUHITA"
++              },
++              {
++                "min_level": 8,
++                "max_level": 9,
++                "species": "SPECIES_ZUBAT"
++              },
++              {
++                "min_level": 9,
++                "max_level": 9,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 9,
++                "max_level": 9,
++                "species": "SPECIES_ROGGENROLA"
 +              }
 +            ]
 +          }

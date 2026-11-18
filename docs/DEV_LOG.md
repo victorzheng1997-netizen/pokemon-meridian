@@ -1,5 +1,43 @@
 # Development log
 
+## 2026-11-18 · Existing-map quality pass
+
+Audited all 11 playable maps in mGBA. Used the pinned engine's Littleroot, Dewford, Route 101, Birch's Lab, Shoal Cave, and Rustboro Gym layouts for Emerald reference. Also inspected FireRed's Pallet Town, Oak's lab, and Pewter Gym map and tileset data. Kept Meridian's layouts original and used the stock metatile families with their native layers and collision.
+
+| Priority | Defect | Repair |
+| --- | --- | --- |
+| 1 | Earlier Tide Caves captures alternated between dark fill, debug texture, and water. The current pool also had hard, exposed end caps. | Reproduced the blue fill by restoring the historic `0x287` metatile in a disposable copy of the ROM. The border came from the build's tile selection. The actual cave has no tide-state switch. Retained solid dark `0x023` under the cave and built a separate recessed pool with rock banks. |
+| 1 | Breakwater's dock drew its surface over the player. A draft layout also let players cross the town boundary around Tern. | Used the native deck layer for the walkable center and collision on the two side rails. Sealed both ends of the town-to-route boundary except the original gate. |
+| 1 | Empty metatiles could draw debug fill. Saltwick's gym facade still used empty tile `0x2DF`, and an interim shop border rendered magenta. | Replaced both with matching defined tiles. The validator now rejects undefined and empty layout or border metatiles. |
+| 2 | Wide paving, abrupt terrain changes, and sparse landscaping weakened the town and route shapes. The Brackish shoreline showed the repeated tree border beyond the water. | Reworked the civic squares, path junctions, field edges, bridge approaches, and Saltwick saltworks and cave ridge. Extended background water beyond the visible shore on both routes. |
+| 2 | The house, lab, services, and gym lacked readable work areas and aisles. | Arranged the kitchen and sleeping area, added lab workstations, organized shop aisles, cleared the healing counters, and gave the gym separate display terraces and an open central lane. |
+| 3 | Directions and survey dialogue repeated information or made claims ahead of the evidence. | Tightened dialogue in eight maps. Aligned Sedge's starter prompt and Lio's directions with the layouts. The gym guide now distinguishes cave catches from earlier Grass-type options. |
+
+### Mechanics and save checks
+
+- `GEN_LATEST` resolves to Gen 9 with the per-move physical/special split. Audited the pinned source for species stats, HP and non-HP formulas, IVs, EV caps, Nature modifiers, abilities, damage and RNG, accuracy and stages, type effectiveness, move data and priority, status, experience, evolutions, capture modifiers, and held items. Breeding and trade evolution have no normal play path in the current slice.
+- Corrected level-up moves for Pip's Surskit, Nella's Tympole, Flint's Geodude, and Mica's team against the engine's selected data. Rockruff retains Rock Tomb through TM compatibility. The battle formulas and trainer levels remain in the pinned engine and content.
+- The pinned configuration includes reusable TMs, regional Pokédex-based critical capture counts, trainer item interactions, and extrapolated flags for legacy moves. Species absent from Scarlet and Violet use the latest supported learnsets supplied by the pin.
+- Passed 55 targeted engine tests covering damage, critical hits, type effectiveness, accuracy stages, burn, paralysis, capture, experience, and evolution tracking. Passed the content validator for all 11 maps and three encounter tables.
+- Walked a fresh Mudkip run from home past Sedge, Tern, Pip, and Lantern Station to the Saltwick survey turn-in. Crossed the causeway in both directions. Confirmed the shop opens, lost to Mica and returned to the clinic, then won with a separate copy of an earlier save. The final ROM continued both the completed survey and newly awarded Shoal Badge and Rock Tomb saves.
+- Compared 31 matched camera positions and five follow-up animation frames per build at 240 × 160. The fixed cave entrance and gate frames were identical 24 frames apart. Only the water region changed in the pool camera. Inspection also covered live text and transitions around the lab, gym, cave, shop, and route.
+
+Delivery ROM SHA-256 `b9a69a78e8ac4f4869ce116dfc85f7b6b4a15e26a6642cfd6ea3b87bd39bc09c`. The capture procedure is in the test plan. Next quality priorities are an unguided pacing run, other starter matchups, native-resolution title and portrait work, and repeat navigation checks from older saves. World expansion stays paused.
+
+## 2026-11-17 · Saltwick Gym and Tide Caves
+
+Saltwick now has its first gym. Mica Voss uses Roggenrola Lv. 10, Binacle Lv. 11, and Rockruff Lv. 12. The Shoal Badge opens the Tide Caves inspection shelf and its Fenrow survey clue. Mica awards reusable TM39 Rock Tomb. Tide Caves has two optional trainers, a dry-shelf Oran Berry cache, and six new wild species. Sixteen wild species are catchable before badge 1, and the regional Pokédex now has 49 entries.
+
+### Verification
+
+- Built the Meridian ROM at SHA-256 `730ad8df027f167c4236fa7a2d2487e114aaf98bc681c9fa70377ff1d7901095`. The content validator passed 11 maps and three land tables, and all eight targeted Absorb engine tests passed.
+- Loaded a copy of the previous Saltwick Clinic save. In mGBA, entered and exited Tide Caves, caught a Lv. 8 Shellos, and confirmed that the unearned badge blocked the inspection shelf. The berry cache granted three berries once.
+- Lost to Mica and returned to Saltwick Clinic with no badge or TM. Won later with a Mudkip starting at Lv. 12, Shellos at Lv. 8, and two Potions. Shellos finished Binacle after Mudkip fainted in one win. Mica awarded only one TM. The badge, Mica's defeat flag, Shellos, and the TM survived an in-game save and reset.
+- Re-entered Tide Caves after a win, read the Fenrow ledger, and walked back to Saltwick. Inspected the gym, cave entrance and inspection shelf at native resolution.
+- A guided fresh Fennekin save reached Neri's survey turn-in in 11:23 of game time. The run defeated Pip, lost to Lio, verified a home whiteout, and read both gauges. The 20–40 minute opening target still needs tuning and a first-time player test.
+
+Tidetop Trail and Fenrow are next. The first gym fills the last reserved trainer slot. Future trainers need save-compatible IDs before more battles are added. The title and temporary portraits still need original art.
+
 ## 2026-11-17 · Lantern Causeway and Saltwick
 
 Extended the opening with four original maps. Lantern Causeway links Lantern Station to Saltwick by a two-lane boardwalk, with two trainer battles, a second Lv. 4–6 encounter pool, and two survey readings. Neri exchanges both readings for three Great Balls once. Saltwick adds native shopping, healing, storage, and its own heal checkpoint.

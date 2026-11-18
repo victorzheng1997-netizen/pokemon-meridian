@@ -8,7 +8,7 @@ Breakwater Reach sits on the southern shore of a peninsula. The main road climbs
 | --- | --- | --- | --- |
 | 1 | Breakwater Reach | Home, Sedge's lab, dock, and tide gauge | Opening |
 | 2 | Lantern Station | Red-roof Center, signal lamp, and survey keeper | Opening, on Brackish Path |
-| 3 | Saltwick | Salt pans, supply shop, and clinic. Mica Voss's Rock gym is planned. | Opening |
+| 3 | Saltwick | Salt pans, supply shop, and clinic. Mica Voss leads the Rock gym. | Playable through badge 1 |
 | 4 | Fenrow | Raised marsh village and Isla Marsh's Grass gym | Planned |
 | 5 | Cinder Quay | Brick kilns and Tilda Kiln's Fire gym | Planned |
 | 6 | Bellmouth | Fog harbor and Orrin Bell's Normal gym | Planned |
@@ -27,7 +27,7 @@ Place Centers on the player's line of travel and Marts near town entry or the gy
 | --- | --- | --- | --- |
 | 1 | Brackish Path | Breakwater Reach ↔ Lantern Station | Grass pools, Shell Cove cache, and Center. Implemented. |
 | 2 | Lantern Causeway | Lantern Station ↔ Saltwick | Raised boardwalk, two survey gauges, and reed habitat. Implemented. |
-| 3 | Tidetop Trail | Saltwick ↔ Fenrow | Tide caves beneath a fenced ridge |
+| 3 | Tidetop Trail | Saltwick ↔ Fenrow | Tide Caves accessible from Saltwick. The trail to Fenrow is planned. |
 | 4 | Reedwater Loop | Fenrow ↔ Tidetop Trail | Optional marsh bypass and fishing platforms |
 | 5 | Sedge Flats | Fenrow ↔ Cinder Quay | Wooded wetland with an abandoned gauge |
 | 6 | Kiln Road | Cinder Quay ↔ Bellmouth | Brickworks, ash beds, and kiln chimneys |
@@ -44,11 +44,11 @@ Place Centers on the player's line of travel and Marts near town entry or the gy
 | 17 | Farwater Shoals | Gull's Rest ↔ Crown Landing | Postgame ocean loop with isolated islets |
 | 18 | Hush Trench | Crown Landing ↔ Drowned Gauge Station | The legendary location and a postgame return |
 
-Routes 3–18 are planned. Interiors, gyms, and dungeons are additional maps. Add a return path when unlocking one-way travel, and test the coast again when Surf becomes available.
+Tidetop Trail and Routes 4–18 are planned. Interiors, gyms, and dungeons are additional maps. Add a return path when unlocking one-way travel, and test the coast again when Surf becomes available.
 
 ## Landmarks and dungeons
 
-- **Saltwick Tide Caves:** visible water marks and small Rock Smash side rooms.
+- **Saltwick Tide Caves:** exposed tidal pools and an inspection shelf that opens with the Shoal Badge. Rock Smash side rooms are planned.
 - **Fenrow Sluice Works:** a marsh gate puzzle that changes traversable platforms.
 - **Cinder Quay kiln sheds:** the first Sluice operation, shown through altered records and field equipment.
 - **Wrackford Dry Dock:** hulls give the location its low silhouette and lead to the first hush device.

@@ -64,6 +64,20 @@
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_SALTWICK_CLINIC",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_SALTWICK_GYM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 30,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_TIDE_CAVES",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -99,6 +113,22 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianSaltwick_SaltBeds"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianSaltwick_GymSign"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianSaltwick_CaveSign"
     }
   ]
 }

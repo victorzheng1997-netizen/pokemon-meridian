@@ -31,6 +31,17 @@
 | Route table | `gMeridianCauseway` | Marill, Tympole, Shroomish, Taillow, Wooper, and Wingull at Lv. 4–6 |
 | Meridian Pokédex | `game/include/constants/meridian_dex.h` | 34 entries. Both routes' encounter coverage is validated. |
 
+## First badge
+
+| Content | Source | State |
+| --- | --- | --- |
+| Saltwick Gym | `MeridianSaltwickGym` | Optional warm-up battle, a side approach to Mica, and a native first badge flag |
+| Mica Voss | Trainer 863 | Roggenrola Lv. 10, Binacle Lv. 11, and Rockruff Lv. 12 with Rock Tomb and an Oran Berry |
+| Shoal Badge and Rock Tomb | Gym event scripts | Badge opens the inspection shelf. Reusable TM39 can be collected later if the Bag is full. |
+| Tide Caves | `MeridianTideCaves` | Two chambers, two optional trainers, a one-time Oran Berry cache, and the Fenrow survey ledger |
+| Cave encounter table | `gMeridianTideCaves` | Makuhita, Shellos, Geodude, Roggenrola, Zubat, and Binacle at Lv. 7–9 |
+| Pre-badge availability | `scripts/validate-content.py` | 49 regional entries, 16 unique wild species before badge 1, and one of three starters |
+
 ## Planned campaign
 
 | Area | Planned scope |

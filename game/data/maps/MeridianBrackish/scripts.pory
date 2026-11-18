@@ -15,7 +15,7 @@ text MeridianBrackish_PipLost {
 
 script MeridianBrackish_Lio {
     trainerbattle_single(TRAINER_MERIDIAN_LIO, MeridianBrackish_LioIntro, MeridianBrackish_LioLost)
-    msgbox(format("Follow the gravel north for the station. The cove is south if you've got time to look around."), MSGBOX_NPC)
+    msgbox(format("Follow the path north to the station. Got time? The cove's south of here."), MSGBOX_NPC)
 }
 
 text MeridianBrackish_LioIntro {

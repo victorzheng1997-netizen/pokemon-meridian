@@ -5,9 +5,9 @@ script MeridianHome_Mara {
     faceplayer
     if (flag(FLAG_SYS_POKEMON_GET)) {
         special(HealPlayerParty)
-        msgbox(format("Give your partner a minute to catch its breath. You're both welcome here any time."))
+        msgbox(format("Let your partner catch its breath. You're both welcome home any time."))
     } else {
-        msgbox(format("Morning, {PLAYER}. Professor Sedge asked you to drop by. Look for the station north of the square."))
+        msgbox(format("Morning, {PLAYER}! Professor Sedge asked you to stop by. The lab's north of the square."))
     }
     release
 }
