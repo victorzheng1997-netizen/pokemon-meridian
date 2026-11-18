@@ -21,6 +21,8 @@
 | Walk through tall grass, catch a Pokémon | A legal route species spawns in the listed level range and can be caught |
 | Battle Pip and Molly | Each starts and resolves with the expected party. Wins persist across map reload. |
 | Pick up the cove cache | One Potion is granted. Re-entering the route leaves the cache collected. |
+| Take the lower trail on Route 1 | Reach Lantern Center without battling Pip or Molly. Turning into their practice areas still offers their battles. |
+| Speak to the keeper and leave for Route 2 | The keeper identifies both gauges and Nora before the player crosses the bridge. A repeat visit gives the shorter reminder. |
 | White out before visiting Lantern Center | Respawn in the home with a healed party |
 | Heal and access storage at Lantern Center | Healing restores HP, status, and PP. Storage opens without a dead end. |
 | White out after visiting Lantern Center | Respawn in the Center with a healed party |
@@ -35,6 +37,7 @@ Inspect the maps at 240×160 during scrolling and transitions. Capture room edge
 | Continue a copy of a prior Lantern Center save | The player, party, location, items, and regional caught records carry over |
 | Continue a copy of a save made on the previous Causeway crossing at (27, 8) | The current layout loads and a saved position that is now underwater moves to dry ground on the same map. Movement, party state, and progression flags carry over. Saving on the new layout and restarting uses the new saved position. |
 | Walk from Route 1 to Saltbloom and back | Both new connections work in both directions. The bridge and clinic doors stay passable. |
+| Stay on Route 2's main trail | Reach the gauges and Saltbloom without entering Ollie or Lena's sight lines. Taking the side paths still offers their battles. |
 | Fight Ollie and Lena | The expected parties load. Trainer wins persist on revisiting the route. |
 | Encounter Pokémon in Causeway tall grass | A listed species appears at Lv. 4–6 |
 | Visit Nora with no readings or only one | Nora prompts for both readings and grants no reward |
@@ -53,6 +56,7 @@ Run the static verifier for the current encounter probabilities and roster cover
 | Continue a Saltbloom Clinic save from the previous build | The existing party, inventory, Pokédex records, and location load |
 | Enter Tidepool Cave before the gym | Lv. 7–9 wild Pokémon spawn. The Saltbloom exit and clinic remain available. |
 | Inspect the dry shelf cache twice | Exactly three Oran Berries are added. The empty tin remains empty after a save and reload. |
+| Follow the west shelf route with a Fire starter | Reach the berries without crossing Hank's sight line. Wild battles still occur. The player can return before facing Gemma. |
 | Approach the warden through the cave | The inspection shelf is blocked until the first badge. The return path stays open. |
 | Take the center lane in the gym | Cole challenges the player with Geodude and Makuhita at Lv. 9. Side approaches bypass Cole. |
 | Challenge Gemma and lose | Whiteout returns to the last healing point. Gemma remains available and no badge or TM has been awarded. |
@@ -61,6 +65,8 @@ Run the static verifier for the current encounter probabilities and roster cover
 | Save and reset | The badge, TM, cache, and trainer flags persist. |
 
 Time a first-time player separately from the guided regression route. Record game time at the survey turn-in and at the first badge along with the battles, catches, and optional stops taken.
+
+For a play-based review, begin with a fresh game and capture the choices made through the opening. Walk a dry route and a detour with real controller inputs. Record trainer choices, attempted catches, healing, and setbacks. Run unprepared and prepared gym attempts on separate copies of a save. Report a scripted or guided run as such, and use fixed-position screenshots for visual comparison only.
 
 ## Reproducible visual capture
 

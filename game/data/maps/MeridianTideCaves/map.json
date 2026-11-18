@@ -18,14 +18,14 @@
     {
       "local_id": "LOCALID_MERIDIAN_REEVE",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 19,
-      "y": 15,
+      "x": 20,
+      "y": 16,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
+      "trainer_sight_or_berry_tree_id": "2",
       "script": "MeridianTideCaves_Reeve",
       "flag": "0"
     },
@@ -56,6 +56,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianTideCaves_Warden",
       "flag": "FLAG_BADGE01_GET"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_DRY_TIN",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 7,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianTideCaves_ShelfCache",
+      "flag": "FLAG_MERIDIAN_TIDE_CACHE"
     }
   ],
   "warp_events": [

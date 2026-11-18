@@ -46,7 +46,7 @@ SCENES = {
     "saltwick-beds": (6, 17, 21),
     "saltwick-saltworks": (6, 8, 17),
     "saltbloom-sluice": (6, 14, 21),
-    "saltbloom-drying-beds": (6, 25, 21),
+    "saltbloom-drying-beds": (6, 28, 21),
     "saltwick-cave": (6, 30, 9),
     "mart": (7, 6, 6),
     "clinic": (8, 7, 5),

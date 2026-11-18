@@ -1,5 +1,27 @@
 # Development log
 
+## 2026-11-18 · Gameplay and shoreline pass
+
+Recorded the minimum map and dialogue standard in [AGENTS.md](../AGENTS.md). A Terra reviewer played the previous build in mGBA. A solo level 6 Fennekin lost to Hank's Geodude in Tidepool Cave, and a solo level 9 Mudkip lost to Gemma. The visual and dialogue reviews separately flagged the saltworks joins, a broken pond edge, repetitive props, and quest directions that stayed the same after the objectives changed.
+
+| Priority | Finding | Repair |
+| --- | --- | --- |
+| 1 | The Saltbloom screenshots showed isolated sand fragments inside the reservoir and a bank protruding into the settling pan. | Rebuilt the reservoir, channel, receiving pan, and lower berm as one footprint with native connecting corners. Made the sluice wheel readable and checked the shoreline and animation in mGBA. |
+| 1 | Players could miss a gauge and arrive in town before learning that both were needed. | The keeper explains the objective before Lantern Bridge. Nora names the missing reading. Larch and other characters give directions based on the readings, badge, and ledger. The survey and badge requirements still use their original triggers. |
+| 2 | Trainer sight lines crossed the through routes. The cave supplies looked like ordinary rock. | Moved the sight lines for Pip, Ollie, Lena, and Hank onto side approaches. Signed the Shell Cove detour at its fork, made the cave berries visible, and left the empty shelf readable from the same spot. |
+| 2 | Repeated cargo, plants, and seats competed with clear approaches. | Grouped the Seabell cargo at the quay, joined the pond shoreline, gave the bridge ends stone landings, and removed redundant fixtures in the lab, Centers, and gym. |
+
+### Controller play in mGBA
+
+- A fresh Mudkip run went from home through Finn, chose to fight Pip, visited the signed cove, collected its Potion, caught a Surskit, and healed at Lantern Center. A separate fresh run used the dry trail and reached Lantern Center without fighting Pip or Molly.
+- Continued the catch run across Route 2 without an optional trainer fight. Deliberately arrived with one gauge reading, got Nora's missing-gauge directions, returned for it, and turned in both. Started Ollie and Lena's battles separately from the revised side approaches.
+- Walked to the cave berries and warden before the badge and returned to town. Collected the visible berries and checked the empty shelf. A separate solo Fennekin run used the west approach and returned with 16 of 21 HP. Both gym side lanes remained usable after speaking to the guide.
+- From copies of a clinic save, lost to Gemma with a level 11 Mudkip and no in-battle healing, then won using Potions. Saved in the gym, reloaded, verified the badge and TM, and used the newly earned badge to read the ledger. Also recovered an older bridge save.
+
+These were guided runs rather than a blind pacing study. No full starter-by-starter difficulty comparison or full-Bag reward test was run this pass. Route 2 still has long open approaches, and the two service interiors could use more distinct silhouettes.
+
+The build and validator passed for all 11 maps, along with eight engine smoke tests. Inspected 47 fixed overworld viewpoints and 11 animation frames. ROM SHA-256 `3bbbc24a809cc48d412ecb46bec7642e3797639934dc691c1d03fb16cca59b6d`.
+
 ## 2026-11-18 · Seabell and Saltbloom naming and layout pass
 
 Renamed the opening to Seabell Town, Route 1, Lantern Center, Route 2, Saltbloom Town, and Tidepool Cave. The bridge on Route 2 is Lantern Bridge. Professor Larch, Finn, Nora, and Gemma now lead the opening, with shorter names for the supporting trainers. The cave ledger points to Reedbud Town. Updated dialogue, signs, map banners, and trainer labels while retaining the map and trainer IDs used by saves.

@@ -6,6 +6,8 @@ script MeridianSaltwickGym_Mica {
     faceplayer
     if (!flag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)) {
         call(MeridianSaltwickGym_GiveRockTomb)
+    } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
+        msgbox(format("Gemma: A new drum and no marks. That's odd. Nora keeps the delivery records. Tell her what you read."))
     } else {
         msgbox(format("Gemma: The warden will let you through. Check the shelf in TIDEPOOL CAVE for the REEDBUD TOWN ledger."))
     }
@@ -56,7 +58,11 @@ text MeridianSaltwickGym_FlintLost {
 }
 
 script MeridianSaltwickGym_Guide {
-    msgbox(format("Watch your step! COLE takes the middle lane. The sides go straight to GEMMA.\pBring WATER, GRASS, or FIGHTING moves if you can."), MSGBOX_NPC)
+    if (flag(FLAG_BADGE01_GET)) {
+        msgbox(format("Nice BADGE! If you skipped COLE, he's still happy to spar."), MSGBOX_NPC)
+    } else {
+        msgbox(format("COLE takes the middle lane. The sides go straight to GEMMA.\pBring a partner with WATER, GRASS, or FIGHTING moves. You can catch one on Route 2 or in the cave."), MSGBOX_NPC)
+    }
 }
 
 script MeridianSaltwickGym_CourtSign {

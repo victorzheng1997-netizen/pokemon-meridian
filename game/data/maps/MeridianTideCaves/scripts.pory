@@ -2,7 +2,7 @@ mapscripts MeridianTideCaves_MapScripts {}
 
 script MeridianTideCaves_Reeve {
     trainerbattle_single(TRAINER_MERIDIAN_REEVE, MeridianTideCaves_ReeveIntro, MeridianTideCaves_ReeveLost)
-    msgbox(format("The west wall stays dry. Look behind the first pool for the crew's berry shelf."), MSGBOX_NPC)
+    msgbox(format("If your boots get wet, stick to the west wall. You'll find the crew's berries behind the pool."), MSGBOX_NPC)
 }
 
 text MeridianTideCaves_ReeveIntro {
@@ -15,7 +15,11 @@ text MeridianTideCaves_ReeveLost {
 
 script MeridianTideCaves_Inlet {
     trainerbattle_single(TRAINER_MERIDIAN_INLET, MeridianTideCaves_InletIntro, MeridianTideCaves_InletLost)
-    msgbox(format("Hear that thumping? MAKUHITA train on the loose rock. They could give GEMMA trouble."), MSGBOX_NPC)
+    if (flag(FLAG_BADGE01_GET)) {
+        msgbox(format("Hear that thumping? The MAKUHITA never take a day off. I think they're trying to move the whole cave."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Hear that thumping? MAKUHITA train on the loose rock. A Fighting move could give GEMMA trouble."), MSGBOX_NPC)
+    }
 }
 
 text MeridianTideCaves_InletIntro {
@@ -43,11 +47,15 @@ script MeridianTideCaves_ShelfCache {
         giveitem(ITEM_ORAN_BERRY, 3)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_TIDE_CACHE)
+            removeobject(LOCALID_MERIDIAN_DRY_TIN)
         }
     }
     release
 }
 
 script MeridianTideCaves_FenrowLedger {
+    lock
     msgbox(format("A ledger is tucked under the rock.\pREEDBUD TOWN\nNew gauge fitted. No marks since.\pA note in the margin reads: Keep the old drum. Compare it at the sluice works."), MSGBOX_SIGN)
+    setflag(FLAG_MERIDIAN_LEDGER_READ)
+    release
 }

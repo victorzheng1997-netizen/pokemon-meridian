@@ -4,7 +4,13 @@ script MeridianSaltwick_Neri {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
-        msgbox(format("Nora: Seven west, none east. I checked twice.\pProfessor Larch gets the ribbons on the next supply boat."))
+        if (flag(FLAG_MERIDIAN_LEDGER_READ)) {
+            msgbox(format("Nora: A new gauge and a blank ribbon? I'll ask Larch who signed for that delivery."))
+        } elif (flag(FLAG_BADGE01_GET)) {
+            msgbox(format("Nora: That's a SHOAL BADGE! Try the high shelf in TIDEPOOL CAVE. The old records are there."))
+        } else {
+            msgbox(format("Nora: Seven west, none east. I've sent the readings to Larch.\pGemma's team came from TIDEPOOL CAVE. If you need a partner for the GYM, look in the grass or by the pool."))
+        }
     } else {
         if (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
             msgbox(format("Nora: Seven on the west ribbon. The east one's blank. Where did they all go?\pThanks for checking. Here, take these for the road."))
@@ -15,8 +21,12 @@ script MeridianSaltwick_Neri {
             } else {
                 msgbox(format("Nora: Your Bag's full. I'll keep the supplies safe until you make room."))
             }
+        } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ)) {
+            msgbox(format("Nora: You've read the west gauge. The east one's still missing.\pIt's in the brass case on this side of LANTERN BRIDGE."))
+        } elif (flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
+            msgbox(format("Nora: You've read the east gauge. The west one's still missing.\pLook for the brass case by the first bridge, on the LANTERN CENTER side."))
         } else {
-            msgbox(format("Nora: Would you read both ROUTE 2 gauges for me?\pLook for brass cases at either end of LANTERN BRIDGE."))
+            msgbox(format("Nora: Would you read both Route 2 gauges for me? Look for the brass cases at either end of LANTERN BRIDGE.\pThe near case is just west of town."))
         }
     }
     release
@@ -47,5 +57,9 @@ script MeridianSaltwick_GymSign {
 }
 
 script MeridianSaltwick_CaveSign {
-    msgbox("TIDEPOOL CAVE\nOpen at low tide", MSGBOX_SIGN)
+    msgbox(format("TIDEPOOL CAVE\nOpen at low tide\pFor the dry shelf, follow the west wall. A Water or Grass partner helps inside."), MSGBOX_SIGN)
+}
+
+script MeridianSaltwick_Sluice {
+    msgbox(format("The sluice wheel is marked HIGH TIDE. Brine runs along the channel to the settling pan."), MSGBOX_SIGN)
 }
