@@ -33,6 +33,7 @@ Inspect the maps at 240×160 during scrolling and transitions. Capture room edge
 | Step | Expected result |
 | --- | --- |
 | Continue a copy of a prior Lantern Station save | The player, party, location, items, and regional caught records carry over |
+| Continue a copy of a save made on the previous Causeway crossing at (27, 8) | The current layout loads and a saved position that is now underwater moves to dry ground on the same map. Movement, party state, and progression flags carry over. Saving on the new layout and restarting uses the new saved position. |
 | Walk from Brackish Path to Saltwick and back | Both new connections work in both directions. The bridge and clinic doors stay passable. |
 | Fight Sol and Nella | The expected parties load. Trainer wins persist on revisiting the route. |
 | Encounter Pokémon in Causeway tall grass | A listed species appears at Lv. 4–6 |
@@ -81,3 +82,5 @@ clang -I .local/tools/mgba-source/include -I .local/tools/mgba-build/include \
 ```
 
 Preserve the baseline ROM and matching ELF, then capture with the same saves and coordinates for each candidate. A fixed midday clock prevents time-of-day palette changes from obscuring comparisons. Optional `--scenes` selects a smaller batch. Check framing and sprite layering at native resolution, compare water at both captured frames, and inspect the geometry before accepting a build. Record the ROM hash and review the affected scene again after each revision.
+
+For a layout update, also save from the earlier ROM on a changed tile and continue that save in the candidate. Continue-warp captures load the current map directly and cannot reproduce a stale viewport from a normal save.

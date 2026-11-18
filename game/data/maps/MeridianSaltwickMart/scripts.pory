@@ -12,7 +12,7 @@ mart MeridianSaltwickMart_Stock {
 script MeridianSaltwickMart_Clerk {
     lock
     faceplayer
-    message(format("Morning. I've set out the field supplies. What do you need?"))
+    message(format("Welcome! Field supplies are on the shelf. What can I get you?"))
     waitmessage
     pokemart(MeridianSaltwickMart_Stock)
     msgbox(format("Mind the tide on your way back."))
@@ -20,5 +20,5 @@ script MeridianSaltwickMart_Clerk {
 }
 
 script MeridianSaltwickMart_Shopper {
-    msgbox(format("I always put an ANTIDOTE in my bag before I walk through the reeds."), MSGBOX_NPC)
+    msgbox(format("Reeds, muddy shoes, and poison. I never head out without an ANTIDOTE."), MSGBOX_NPC)
 }

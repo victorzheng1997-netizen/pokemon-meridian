@@ -43,7 +43,7 @@ index 2b25587a..cb2a82db 100644
 +      "id": "LAYOUT_MERIDIAN_BREAKWATER",
 +      "name": "MeridianBreakwater_Layout",
 +      "width": 32,
-+      "height": 24,
++      "height": 27,
 +      "primary_tileset": "gTileset_General",
 +      "secondary_tileset": "gTileset_Slateport",
 +      "border_filepath": "data/layouts/MeridianBreakwater/border.bin",
@@ -841,7 +841,6 @@ index 89a2bf4c..ba2beca4 100644
          RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
      else
 diff --git a/src/overworld.c b/src/overworld.c
-index 4d01b45e..bbf7d511 100644
 --- a/src/overworld.c
 +++ b/src/overworld.c
 @@ -1938,10 +1938,11 @@ void CB2_NewGame(void)
@@ -859,6 +858,74 @@ index 4d01b45e..bbf7d511 100644
      gFieldCallback2 = NULL;
      DoMapLoadLoop(&gMain.state);
      SetFieldVBlankCallback();
+@@ -2115,3 +2116,54 @@
++static bool32 SetContinueGameDestination(void)
++{
++    const struct WarpData *location = &gSaveBlock1Ptr->location;
++    const struct MapLayout *layout = gMapHeader.mapLayout;
++    struct Coords16 position = gSaveBlock1Ptr->pos;
++    u16 block;
++
++    if (UseContinueGameWarp() == TRUE)
++    {
++        ClearContinueGameWarpStatus();
++        SetWarpDestinationToContinueGameWarp();
++        return TRUE;
++    }
++
++    if (location->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER))
++        return FALSE;
++
++    // Meridian's fixed layouts can change between releases. Reload the map
++    // instead of keeping the old viewport and its collision from the save.
++    static const struct Coords16 sResumePositions[] = {
++        [MAP_NUM(MAP_MERIDIAN_BREAKWATER)] = {17, 8},
++        [MAP_NUM(MAP_MERIDIAN_HOME)] = {5, 4},
++        [MAP_NUM(MAP_MERIDIAN_LAB)] = {7, 8},
++        [MAP_NUM(MAP_MERIDIAN_BRACKISH)] = {29, 10},
++        [MAP_NUM(MAP_MERIDIAN_CENTER)] = {7, 5},
++        [MAP_NUM(MAP_MERIDIAN_CAUSEWAY)] = {23, 8},
++        [MAP_NUM(MAP_MERIDIAN_SALTWICK)] = {17, 12},
++        [MAP_NUM(MAP_MERIDIAN_SALTWICK_MART)] = {6, 6},
++        [MAP_NUM(MAP_MERIDIAN_SALTWICK_CLINIC)] = {7, 5},
++        [MAP_NUM(MAP_MERIDIAN_SALTWICK_GYM)] = {7, 14},
++        [MAP_NUM(MAP_MERIDIAN_TIDE_CAVES)] = {14, 19},
++    };
++
++    if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
++        return FALSE;
++
++    if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height)
++    {
++        position = sResumePositions[location->mapNum];
++    }
++    else
++    {
++        block = layout->map[position.y * layout->width + position.x];
++        if (UNPACK_COLLISION(block) != 0 || UNPACK_ELEVATION(block) == ELEVATION_SURF)
++            position = sResumePositions[location->mapNum];
++    }
++
++    SetWarpDestination(location->mapGroup, location->mapNum, WARP_ID_NONE, position.x, position.y);
++    return TRUE;
++}
++
+ void CB2_ContinueSavedGame(void)
+ {
+     u8 trainerHillMapId;
+@@ -2147,10 +2199,8 @@
+     UnlockPlayerFieldControls();
+     gExitStairsMovementDisabled = TRUE;
+     InitMatchCallCounters();
+-    if (UseContinueGameWarp() == TRUE)
+-    {
+-        ClearContinueGameWarpStatus();
+-        SetWarpDestinationToContinueGameWarp();
++    if (SetContinueGameDestination())
++    {
+         WarpIntoMap();
+         TryPutTodaysRivalTrainerOnAir();
+         SetMainCallback2(CB2_LoadMap);
 diff --git a/src/pokedex.c b/src/pokedex.c
 index 026e235a..8f499707 100644
 --- a/src/pokedex.c

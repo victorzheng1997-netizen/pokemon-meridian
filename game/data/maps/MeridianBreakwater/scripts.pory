@@ -1,36 +1,36 @@
 mapscripts MeridianBreakwater_MapScripts {}
 
 script MeridianBreakwater_Dockhand {
-    msgbox(format("We used to set our clocks by the WINGULL. They've been coming in late all week."), MSGBOX_NPC)
+    msgbox(format("We used to set our clocks by the WINGULL. This week, they'd make us late for breakfast."), MSGBOX_NPC)
 }
 
 script MeridianBreakwater_Tern {
     lock
     faceplayer
     if (!flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("Tern: Sedge wants you to have a partner first. The lab's across the square."))
+        msgbox(format("Tern: Racing off already? Get a partner at Sedge's lab across the square first!"))
         release
         return
     }
-    msgbox(format("Tern: ROCKRUFF and I are checking the far gauges at dawn. Bet we get there first!\pBut first, let's see your new partner in a battle."))
+    msgbox(format("Tern: ROCKRUFF and I were going to beat you to the gauges. But look at your new partner!\pOne quick battle first?"))
     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
     special(HealPlayerParty)
     setflag(FLAG_MERIDIAN_RIVAL_RESOLVED)
-    msgbox(format("Tern: Gear checked, partners rested. I'll tell Sedge you made it through.\pLook for the red roof at the far end. They'll heal your team there."))
+    msgbox(format("Tern: All rested? Good! I'll tell Sedge you made it through.\pThe red roof at the far end is a place to heal. Race you there sometime!"))
     removeobject(LOCALID_MERIDIAN_TERN)
     release
 }
 
 text MeridianBreakwater_TernLost {
-    "You and your partner found a rhythm."
+    "Whoa! You two are quick learners!"
 }
 
 text MeridianBreakwater_TernWon {
-    "ROCKRUFF practiced that all week!"
+    "Yes! ROCKRUFF, that practice paid off!"
 }
 
 script MeridianBreakwater_Welcome {
-    msgbox("BREAKWATER REACH\nField station north of the square.", MSGBOX_SIGN)
+    msgbox("BREAKWATER REACH\nLab north. Beacon south.", MSGBOX_SIGN)
 }
 
 script MeridianBreakwater_LabSign {
@@ -42,5 +42,5 @@ script MeridianBreakwater_EastSign {
 }
 
 script MeridianBreakwater_Gauge {
-    msgbox(format("A handwritten tag hangs from the gauge. 'Don't reset. Sedge checks this at first light.'"), MSGBOX_SIGN)
+    msgbox(format("A handwritten tag: 'Please don't reset. I read this at first light. - Sedge'"), MSGBOX_SIGN)
 }

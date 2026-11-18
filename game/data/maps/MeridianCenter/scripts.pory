@@ -12,11 +12,11 @@ script MeridianCenter_Nurse {
         playfanfare(MUS_HEAL)
         special(HealPlayerParty)
         waitfanfare
-        msgbox(format("All rested. Feel free to stop here before you take the path back."))
+        msgbox(format("All rested! We'll be here if you need us on the way back."))
     }
     release
 }
 
 script MeridianCenter_Keeper {
-    msgbox(format("The lamp stayed lit. I was here the whole tide.\pThen, all at once, the POKéMON on the flats stopped calling. The meter was still working, too."), MSGBOX_NPC)
+    msgbox(format("Sailors watch the lamp. I listen for the POKéMON.\pLast tide? Quiet as a shell. The gauge ticked all night, though."), MSGBOX_NPC)
 }

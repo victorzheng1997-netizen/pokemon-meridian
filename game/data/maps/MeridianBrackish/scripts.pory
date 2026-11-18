@@ -2,24 +2,24 @@ mapscripts MeridianBrackish_MapScripts {}
 
 script MeridianBrackish_Pip {
     trainerbattle_single(TRAINER_MERIDIAN_PIP, MeridianBrackish_PipIntro, MeridianBrackish_PipLost)
-    msgbox(format("I see SURSKIT out here more often when the grass is damp."), MSGBOX_NPC)
+    msgbox(format("When the grass is damp, SURSKIT come skimming out. I try not to step on their feet."), MSGBOX_NPC)
 }
 
 text MeridianBrackish_PipIntro {
-    "I found a dry spot to practice.\nWant to try a battle?"
+    "A dry patch! Battle me before\nthe puddles take it back!"
 }
 
 text MeridianBrackish_PipLost {
-    "Next time I'll pack a POTION."
+    "The puddles won. So did you."
 }
 
 script MeridianBrackish_Lio {
     trainerbattle_single(TRAINER_MERIDIAN_LIO, MeridianBrackish_LioIntro, MeridianBrackish_LioLost)
-    msgbox(format("Follow the path north to the station. Got time? The cove's south of here."), MSGBOX_NPC)
+    msgbox(format("The station's north. If your shoes are already wet, the cove is south."), MSGBOX_NPC)
 }
 
 text MeridianBrackish_LioIntro {
-    "I got my shoes soaked by the pond.\nA battle will warm me up!"
+    "My shoes are soaked! A battle\nwill warm the rest of me up!"
 }
 
 text MeridianBrackish_LioLost {
@@ -49,5 +49,5 @@ script MeridianBrackish_Cove {
 }
 
 script MeridianBrackish_Causeway {
-    msgbox("East: LANTERN CAUSEWAY\nCross the bridge to SALTWICK.", MSGBOX_SIGN)
+    msgbox("East: LANTERN CAUSEWAY\nSALTWICK across the spans.", MSGBOX_SIGN)
 }

@@ -7,7 +7,7 @@ script MeridianSaltwickGym_Mica {
     if (!flag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)) {
         call(MeridianSaltwickGym_GiveRockTomb)
     } else {
-        msgbox(format("Mica: The pass above the tide line is yours to inspect. Look for the FENROW ledger on the inspection shelf in TIDE CAVES."))
+        msgbox(format("Mica: The warden will let you through now. Check the inspection shelf in TIDE CAVES for the FENROW ledger."))
     }
     release
 }
@@ -18,7 +18,7 @@ script MeridianSaltwickGym_MicaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("Mica: You've earned a survey permit. The cave warden will open the inspection shelf for you.\pI have one more thing for you."))
+    msgbox(format("Mica: Good footing! Show the cave warden that BADGE and he'll let you up to the shelf.\pHere. You can use this, too."))
     call(MeridianSaltwickGym_GiveRockTomb)
     release
 }
@@ -27,7 +27,7 @@ script MeridianSaltwickGym_GiveRockTomb {
     giveitem(ITEM_TM_ROCK_TOMB)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)
-        msgbox(format("ROCK TOMB slows the target when it hits. You can teach it to more than one partner."))
+        msgbox(format("Mica: ROCK TOMB slows its target if it hits. The TM can teach more than one partner."))
     } else {
         msgbox(format("Mica: Your Bag is full. I'll hold the TM here for you."))
     }
@@ -35,7 +35,7 @@ script MeridianSaltwickGym_GiveRockTomb {
 }
 
 text MeridianSaltwickGym_MicaIntro {
-    format("Mica: I'm MICA VOSS. We cut these terraces one step at a time. I battle the same way.\pLet's see how you handle losing your footing!")
+    format("Mica: I'm MICA VOSS. We cut terraces one step at a time. I battle that way, too.\pReady? Let's see you hold your ground!")
 }
 
 text MeridianSaltwickGym_MicaLost {
@@ -44,11 +44,11 @@ text MeridianSaltwickGym_MicaLost {
 
 script MeridianSaltwickGym_Flint {
     trainerbattle_single(TRAINER_MERIDIAN_FLINT, MeridianSaltwickGym_FlintIntro, MeridianSaltwickGym_FlintLost)
-    msgbox(format("If a partner gets slowed down, try switching out. Bring them back when the matchup is better."), MSGBOX_NPC)
+    msgbox(format("If MICA slows your partner down, try switching out. The speed drop won't follow them back in."), MSGBOX_NPC)
 }
 
 text MeridianSaltwickGym_FlintIntro {
-    format("Try the middle lane if you'd like a warm-up. Ready?")
+    format("You took the middle lane! Want a\nwarm-up before MICA?")
 }
 
 text MeridianSaltwickGym_FlintLost {
@@ -56,7 +56,7 @@ text MeridianSaltwickGym_FlintLost {
 }
 
 script MeridianSaltwickGym_Guide {
-    msgbox(format("Try a WATER or FIGHTING partner from TIDE CAVES, past the clinic. GRASS works well, too.\pThe side lanes here let you walk straight to MICA."), MSGBOX_NPC)
+    msgbox(format("Watch your step! FLINT takes the middle lane. The sides go straight to MICA.\pBring WATER, GRASS, or FIGHTING moves if you can."), MSGBOX_NPC)
 }
 
 script MeridianSaltwickGym_CourtSign {

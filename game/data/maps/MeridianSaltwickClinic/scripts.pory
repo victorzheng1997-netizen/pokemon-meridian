@@ -12,7 +12,7 @@ script MeridianSaltwickClinic_Nurse {
         playfanfare(MUS_HEAL)
         special(HealPlayerParty)
         waitfanfare
-        msgbox(format("There you go. The storage PC is by the map if you need it."))
+        msgbox(format("There you go! The storage PC is by the map, if you need it."))
     }
     release
 }

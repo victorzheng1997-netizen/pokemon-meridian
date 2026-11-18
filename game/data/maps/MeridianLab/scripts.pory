@@ -4,9 +4,9 @@ script MeridianLab_Sedge {
     lock
     faceplayer
     if (flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("Lantern Station is east along Brackish Path. Ask the keeper there what came through on the last tide."))
+        msgbox(format("Sedge: Lantern Station lies east, along Brackish Path. Ask the keeper what came through on the last tide."))
     } else {
-        msgbox(format("I'm Sedge. I count POKéMON passing our tide gauges. This week, three went quiet.\pWould you check the records at Lantern Station? First, choose one of the three partners here."))
+        msgbox(format("Sedge: Ah, {PLAYER}! See these ribbons? The gauges mark a line when a POKéMON swims past.\pThree went quiet this week. Could you ask the keeper at Lantern Station?\pYou should take a partner. Pick any one!"))
     }
     release
 }
@@ -43,7 +43,7 @@ script MeridianLab_Mudkip {
 
 script(local) MeridianLab_FinishChoice {
     if (var(VAR_RESULT) != MON_GIVEN_TO_PARTY) {
-        msgbox(format("Make room in your party before you go out on the survey."))
+        msgbox(format("Sedge: Your party is full. Make a little room for your new partner first."))
         return
     }
     setflag(FLAG_SYS_POKEMON_GET)
@@ -54,7 +54,7 @@ script(local) MeridianLab_FinishChoice {
     removeobject(LOCALID_MERIDIAN_MUDKIP)
     giveitem(ITEM_POKE_BALL, 10)
     giveitem(ITEM_POTION, 3)
-    msgbox(format("Sedge: Your POKéDEX has the species log. The POKé BALLS are for fieldwork.\pTern's at the east gate. Compare notes before you head out."))
+    msgbox(format("Sedge: Your POKéDEX is ready. See what you find out there!\pTern's waiting by the east gate."))
     return
 }
 

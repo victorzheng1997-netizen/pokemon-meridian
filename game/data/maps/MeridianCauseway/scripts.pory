@@ -20,7 +20,7 @@ script MeridianCauseway_EastGauge {
 
 script MeridianCauseway_Sol {
     trainerbattle_single(TRAINER_MERIDIAN_SOL, MeridianCauseway_SolIntro, MeridianCauseway_SolLost)
-    msgbox(format("The west gauge is down the sand track. My SHROOMISH likes the shade there."), MSGBOX_NPC)
+    msgbox(format("The west gauge is down the sand track. My SHROOMISH naps in its shade."), MSGBOX_NPC)
 }
 
 text MeridianCauseway_SolIntro {
@@ -28,12 +28,12 @@ text MeridianCauseway_SolIntro {
 }
 
 text MeridianCauseway_SolLost {
-    "Well, now I've got to catch my breath."
+    "Whew! The tide can wait for me."
 }
 
 script MeridianCauseway_Nella {
     trainerbattle_single(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaIntro, MeridianCauseway_NellaLost)
-    msgbox(format("The east gauge hasn't marked a crossing all morning. It still sounds like it's working."), MSGBOX_NPC)
+    msgbox(format("Listen to the east gauge. It's ticking away, but it hasn't marked a crossing all morning."), MSGBOX_NPC)
 }
 
 text MeridianCauseway_NellaIntro {
@@ -41,5 +41,5 @@ text MeridianCauseway_NellaIntro {
 }
 
 text MeridianCauseway_NellaLost {
-    "I'll count that as practice."
+    "One battle, one loss. Still counting!"
 }

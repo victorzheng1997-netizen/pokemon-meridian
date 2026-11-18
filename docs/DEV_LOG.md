@@ -1,5 +1,23 @@
 # Development log
 
+## 2026-11-18 · Second visual and dialogue overhaul
+
+Revised all 11 implemented layouts and their NPC scripts. Used the pinned Emerald layouts to check marsh banks, pier layering, rock courts, seating, and cave mouths. The maps retain their event coordinates and warp IDs.
+
+| Priority | Defect | Repair and check |
+| --- | --- | --- |
+| 1 | Continue could restore the old map viewport and collision on top of a revised layout. | Reproduced the old straight bridge on the revised ROM with an in-game Causeway save. Continue now reloads Meridian's current layout. It retains a valid saved position or uses a walkable position on the same map when the saved tile is blocked or underwater. Verified an older bridge save's recovery and a new save and reload after moving. |
+| 1 | The end of Breakwater's dock showed the tree border under the ocean. Brackish's first revision also showed seams between water tiles. | Extended the nonwalkable ocean behind Breakwater's dock. Rebuilt Brackish's basin with moving water, native rock banks, and a shallow rim. Paired captures show the water animation. |
+| 2 | Oversized paving, one long bridge, and undifferentiated fields obscured landmarks. | Added Breakwater's beacon overlook and defined the lab approach, marsh and station approaches, and two offset crossings at Lantern Causeway. Saltwick's civic approach, covered yard, brine beds, and quarry ridge have distinct surfaces and circulation. |
+| 2 | Interior furniture floated in unused space. The gym and cave had abrupt exposed edges. | Grouped lab and shop work areas, differentiated the station and clinic seating, and fixed the home wall cap. Rebuilt the gym platform and checked both bypasses around Flint. Recessed the Tide Caves pool, fitted a native cave-mouth apron, and retained the badge gate. |
+| 3 | Directions and survey dialogue sounded alike across characters. | Revised Sedge, Tern, Neri, Mica, the keeper, wardens, and supporting NPCs. Updated directions for the current layouts and checked representative branches in mGBA text boxes. |
+
+The ROM and 11-map validator passed. A fresh Mudkip run reached Tern's battle and crossed the opening connection in both directions. Older station and clinic saves reached both gauges, Neri's turn-in, the cave, and the gym. Verified the cave return to town, both routes around Flint, and access to the ledger with a previously earned badge. Eight targeted expansion smoke tests passed with the Continue change.
+
+Inspected 41 fixed-position mGBA views plus nine nearby animation frames. Tide Caves water changed within the pool at both camera positions. The pass still falls short of the 9/10 visual target. The saltworks needs more believable working details, and the gym and outdoor areas can communicate their identities more strongly through the layouts.
+
+ROM SHA-256 `e630930e8452db1b0e322930a7af8813c6f2c84123ac720fb823dada9a97a615`.
+
 ## 2026-11-18 · Existing-map quality pass
 
 Audited all 11 playable maps in mGBA. Used the pinned engine's Littleroot, Dewford, Route 101, Birch's Lab, Shoal Cave, and Rustboro Gym layouts for Emerald reference. Also inspected FireRed's Pallet Town, Oak's lab, and Pewter Gym map and tileset data. Kept Meridian's layouts original and used the stock metatile families with their native layers and collision.

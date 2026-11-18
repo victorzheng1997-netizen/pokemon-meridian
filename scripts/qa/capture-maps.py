@@ -19,6 +19,8 @@ SCENES = {
     "breakwater-square": (0, 15, 12),
     "breakwater-dock": (0, 18, 17),
     "breakwater-dock-end": (0, 18, 19),
+    "breakwater-beacon": (0, 10, 17),
+    "breakwater-home-lane": (0, 7, 10),
     "breakwater-lab": (0, 17, 8),
     "breakwater-gate": (0, 27, 13),
     "lab": (2, 7, 8),
@@ -26,23 +28,31 @@ SCENES = {
     "lab-wall": (2, 6, 5),
     "brackish-west": (3, 8, 14),
     "brackish-pool": (3, 16, 10),
+    "brackish-bank": (3, 11, 11),
     "brackish-cove": (3, 25, 19),
     "brackish-station": (3, 29, 10),
+    "brackish-station-front": (3, 30, 8),
     "station": (4, 7, 5),
     "station-door": (4, 7, 9),
     "causeway-west": (5, 13, 10),
     "causeway-bridge": (5, 23, 8),
+    "causeway-landing": (5, 25, 12),
     "causeway-east": (5, 34, 14),
     "saltwick-entry": (6, 5, 16),
     "saltwick-square": (6, 17, 12),
+    "saltwick-gym-front": (6, 17, 9),
     "saltwick-beds": (6, 17, 21),
+    "saltwick-saltworks": (6, 8, 21),
     "saltwick-cave": (6, 30, 9),
     "mart": (7, 6, 6),
     "clinic": (8, 7, 5),
     "gym-entry": (9, 7, 14),
+    "gym-side-lane": (9, 6, 7),
+    "gym-right-lane": (9, 13, 8),
     "gym-leader": (9, 7, 5),
     "cave-entry": (10, 14, 19),
     "cave-pool": (10, 13, 15),
+    "cave-pool-north": (10, 15, 9),
     "cave-gate": (10, 24, 6),
     "cave-ledger": (10, 27, 3),
 }
@@ -58,7 +68,11 @@ SECTOR_SIGNATURE = 0x8012025
 CONTINUE_WARP = 0xC
 SAVE_FLAGS = 0x1270
 BEFORE_STARTER = {"home", "home-exit", "lab", "lab-counter", "lab-wall", "breakwater-gate"}
-ANIMATED = {"cave-entry", "cave-pool", "cave-gate", "causeway-bridge", "breakwater-dock"}
+ANIMATED = {
+    "breakwater-dock", "brackish-pool", "causeway-bridge", "causeway-landing",
+    "saltwick-saltworks",
+    "cave-entry", "cave-pool", "cave-pool-north", "cave-gate",
+}
 
 
 def fixture(source, mapping, position, sector_sizes, early):
