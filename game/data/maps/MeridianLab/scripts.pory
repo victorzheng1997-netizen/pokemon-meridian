@@ -3,10 +3,22 @@ mapscripts MeridianLab_MapScripts {}
 script MeridianLab_Sedge {
     lock
     faceplayer
-    if (flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("Larch: Lantern Center lies east, along Route 1. Ask the keeper what came through on the last tide."))
+    if (flag(FLAG_MERIDIAN_LEDGER_READ)) {
+        msgbox(format("Larch: The old drum may still have a record. Keep that note safe. I'll see who fitted the new gauge."))
+    } elif (flag(FLAG_BADGE01_GET)) {
+        msgbox(format("Larch: A SHOAL BADGE! Now you can check the ledger on the high shelf in TIDEPOOL CAVE."))
+    } elif (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
+        msgbox(format("Larch: Seven went west, and none came out east. Strange.\pGemma knows that cave better than anyone. You'll find her in SALTBLOOM GYM."))
+    } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
+        msgbox(format("Larch: Show those readings to Nora by the SALTBLOOM TOWN square. She'll know what to look for."))
+    } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD) || flag(FLAG_MERIDIAN_WEST_GAUGE_READ) || flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
+        msgbox(format("Larch: Read both gauges on Route 2, one at each end of the bridge. Then find Nora in SALTBLOOM TOWN."))
+    } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
+        msgbox(format("Larch: Ask the keeper at LANTERN CENTER what they heard last night. Follow Route 1 east."))
+    } elif (flag(FLAG_SYS_POKEMON_GET)) {
+        msgbox(format("Larch: Finn's still by the east gate. Say hello on your way out!"))
     } else {
-        msgbox(format("Larch: {PLAYER}! Our tide gauges have gone quiet, and the usual WINGULL are gone.\pAsk the keeper at LANTERN CENTER what they heard last night.\pFirst, pick a partner. Look at them! They can hardly wait."))
+        msgbox(format("Larch: {PLAYER}! Some tide gauge records are blank. Even the WINGULL are missing!\pAsk the keeper at LANTERN CENTER what they heard last night.\pFirst, pick a partner. Look at them! They can hardly wait."))
     }
     release
 }

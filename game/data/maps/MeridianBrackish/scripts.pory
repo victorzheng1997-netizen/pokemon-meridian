@@ -37,7 +37,7 @@ script MeridianBrackish_Cache {
 }
 
 script MeridianBrackish_Start {
-    msgbox(format("ROUTE 1\nPlease stay clear of nesting grass."), MSGBOX_SIGN)
+    msgbox("ROUTE 1\nStay on the trail for dry feet.", MSGBOX_SIGN)
 }
 
 script MeridianBrackish_Station {
@@ -45,7 +45,7 @@ script MeridianBrackish_Station {
 }
 
 script MeridianBrackish_Cove {
-    msgbox(format("SHELL COVE\nField crews leave supplies here."), MSGBOX_SIGN)
+    msgbox("North: LANTERN CENTER\nSouth: SHELL COVE", MSGBOX_SIGN)
 }
 
 script MeridianBrackish_Causeway {

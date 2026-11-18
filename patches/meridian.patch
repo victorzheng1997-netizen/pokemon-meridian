@@ -243,8 +243,10 @@ index d7a02311..0f2ca751 100644
 +#define FLAG_MERIDIAN_CAUSEWAY_REPORTED 0x24
 +#define FLAG_MERIDIAN_TIDE_CACHE         0x25
 +#define FLAG_MERIDIAN_ROCK_TOMB_RECEIVED 0x26
- #define FLAG_UNUSED_0x027    0x27 // Unused Flag
- #define FLAG_UNUSED_0x028    0x28 // Unused Flag
+-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
+-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
++#define FLAG_MERIDIAN_KEEPER_HEARD       0x27
++#define FLAG_MERIDIAN_LEDGER_READ        0x28
  #define FLAG_UNUSED_0x029    0x29 // Unused Flag
 diff --git a/include/constants/opponents.h b/include/constants/opponents.h
 index 0724da54..8d5b9db6 100644

@@ -12,7 +12,7 @@ script MeridianBreakwater_Tern {
         release
         return
     }
-    msgbox(format("Finn: Race you to the first gauge! Huh? ROCKRUFF wants to meet your new partner.\pYou know what that means. Battle first!"))
+    msgbox(format("Finn: Hey, you picked one! ROCKRUFF is itching to meet your new partner.\pYou know what that means. Battle first!"))
     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
     special(HealPlayerParty)
     setflag(FLAG_MERIDIAN_RIVAL_RESOLVED)

@@ -30,13 +30,13 @@
       "local_id": "LOCALID_MERIDIAN_PIP",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
       "x": 8,
-      "y": 11,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
+      "trainer_sight_or_berry_tree_id": "2",
       "script": "MeridianBrackish_Pip",
       "flag": "0"
     },
@@ -98,8 +98,8 @@
     },
     {
       "type": "sign",
-      "x": 8,
-      "y": 18,
+      "x": 23,
+      "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianBrackish_Cove"

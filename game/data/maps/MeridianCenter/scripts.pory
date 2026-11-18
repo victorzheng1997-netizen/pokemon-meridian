@@ -18,5 +18,17 @@ script MeridianCenter_Nurse {
 }
 
 script MeridianCenter_Keeper {
-    msgbox(format("Sailors watch the lamp. I listen for the POKéMON.\pLast tide? Quiet as a shell. The gauge ticked all night, though."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
+        msgbox(format("Nora sent a copy of the readings. Seven west, none east.\pI'll keep the lamp lit. Someone might still be looking for shore."))
+    } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
+        msgbox(format("Got both readings? Take them to Nora by the Saltbloom square."))
+    } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD)) {
+        msgbox(format("Look for a brass gauge at each end of Lantern Bridge. Nora needs both readings."))
+    } else {
+        msgbox(format("Sailors watch the lamp. I listen for POKéMON.\pLast night? Quiet as a shell. The gauge ticked all night, though.\pCheck the brass gauges at both ends of LANTERN BRIDGE. Tell Nora in SALTBLOOM TOWN what they say."))
+    }
+    setflag(FLAG_MERIDIAN_KEEPER_HEARD)
+    release
 }
