@@ -243,8 +243,8 @@ def validate():
     after = walk(maps, start, opening_flags)
     after_badge = walk(maps, start, opening_flags | {FIRST_BADGE})
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
-    require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Tern")
-    require({map_id for map_id, _, _ in after} == set(maps), "Opening has an unreachable map after Tern")
+    require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Finn")
+    require({map_id for map_id, _, _ in after} == set(maps), "Opening has an unreachable map after Finn")
     for checkpoint, location in checkpoints.items():
         require(location in after, f"Unreachable heal point: {checkpoint}")
     for area in source_maps:
@@ -252,9 +252,9 @@ def validate():
             require((area.id, x, y) in after, f"Unreachable warp in {area.name} at ({x}, {y})")
     gate = maps["MAP_MERIDIAN_BREAKWATER"]
     tern = next(event for event in gate.objects if event["local_id"] == "LOCALID_MERIDIAN_TERN")
-    require(tern["flag"] == TERN, "Tern is missing the gate state flag")
+    require(tern["flag"] == TERN, "Finn is missing the gate state flag")
     require(any((gate.id, tern["x"] + dx, tern["y"] + dy) in before for dx, dy in DIRECTIONS.values()),
-            "Player cannot reach Tern")
+            "Player cannot reach Finn")
     required_interactions = {
         "MAP_MERIDIAN_CAUSEWAY": ("MeridianCauseway_WestGauge", "MeridianCauseway_EastGauge"),
         "MAP_MERIDIAN_SALTWICK": ("MeridianSaltwick_Neri",),
@@ -268,10 +268,10 @@ def validate():
             require(interaction_reachable(maps[map_id], script, after), f"Unreachable interaction: {script}")
     caves = maps["MAP_MERIDIAN_TIDE_CAVES"]
     ledger = "MeridianTideCaves_FenrowLedger"
-    require(not interaction_reachable(caves, ledger, after), "Tide Caves ledger reachable before badge 1")
-    require(interaction_reachable(caves, ledger, after_badge), "Tide Caves ledger unreachable after badge 1")
+    require(not interaction_reachable(caves, ledger, after), "Tidepool Cave ledger reachable before badge 1")
+    require(interaction_reachable(caves, ledger, after_badge), "Tidepool Cave ledger unreachable after badge 1")
     validate_dex(source_maps, after)
-    print(f"PASS: {len(maps)} native maps, reciprocal warps and connections, and Tern and Shoal Badge gates.")
+    print(f"PASS: {len(maps)} native maps, reciprocal warps and connections, and Finn and Shoal Badge gates.")
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ script MeridianTideCaves_Reeve {
 }
 
 text MeridianTideCaves_ReeveIntro {
-    format("The tide's out! My POKéMON\nget first pick of the dry rocks.")
+    format("The tide's out. Time to see if\nyou can budge my GEODUDE!")
 }
 
 text MeridianTideCaves_ReeveLost {
@@ -15,7 +15,7 @@ text MeridianTideCaves_ReeveLost {
 
 script MeridianTideCaves_Inlet {
     trainerbattle_single(TRAINER_MERIDIAN_INLET, MeridianTideCaves_InletIntro, MeridianTideCaves_InletLost)
-    msgbox(format("Hear that thumping? MAKUHITA train on the loose rock. They could give MICA trouble."), MSGBOX_NPC)
+    msgbox(format("Hear that thumping? MAKUHITA train on the loose rock. They could give GEMMA trouble."), MSGBOX_NPC)
 }
 
 text MeridianTideCaves_InletIntro {
@@ -27,7 +27,7 @@ text MeridianTideCaves_InletLost {
 }
 
 script MeridianTideCaves_Warden {
-    msgbox(format("Hold there! Those ledges get slick. SHOAL BADGE holders only.\pTalk to MICA at the GYM."), MSGBOX_NPC)
+    msgbox(format("Hold there! Those ledges get slick. SHOAL BADGE holders only.\pTalk to GEMMA at the GYM."), MSGBOX_NPC)
 }
 
 script MeridianTideCaves_TideMarks {
@@ -49,5 +49,5 @@ script MeridianTideCaves_ShelfCache {
 }
 
 script MeridianTideCaves_FenrowLedger {
-    msgbox(format("A ledger is tucked under the rock.\pThe FENROW gauge was replaced last week. Its latest ribbon is blank.\pA slip tucked inside reads: Keep the old drum. Compare it at the sluice works."), MSGBOX_SIGN)
+    msgbox(format("A ledger is tucked under the rock.\pREEDBUD TOWN\nNew gauge fitted. No marks since.\pA note in the margin reads: Keep the old drum. Compare it at the sluice works."), MSGBOX_SIGN)
 }

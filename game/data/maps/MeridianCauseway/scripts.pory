@@ -1,11 +1,11 @@
 mapscripts MeridianCauseway_MapScripts {}
 
 script MeridianCauseway_WestSign {
-    msgbox("LANTERN CAUSEWAY\nEast: SALTWICK", MSGBOX_SIGN)
+    msgbox("ROUTE 2: LANTERN BRIDGE\nEast: SALTBLOOM TOWN", MSGBOX_SIGN)
 }
 
 script MeridianCauseway_EastSign {
-    msgbox("West: LANTERN STATION\nEast: SALTWICK supplies and clinic", MSGBOX_SIGN)
+    msgbox("West: LANTERN CENTER\nEast: SALTBLOOM TOWN", MSGBOX_SIGN)
 }
 
 script MeridianCauseway_WestGauge {
@@ -24,7 +24,7 @@ script MeridianCauseway_Sol {
 }
 
 text MeridianCauseway_SolIntro {
-    "Let's battle before the tide turns!"
+    "Ready, SHROOMISH?\nLet's see if we can keep dry!"
 }
 
 text MeridianCauseway_SolLost {
@@ -37,7 +37,7 @@ script MeridianCauseway_Nella {
 }
 
 text MeridianCauseway_NellaIntro {
-    "I came out to count TYMPOLE.\nWant to see the one I caught?"
+    "I count TYMPOLE by ear.\nWant to hear my favorite?"
 }
 
 text MeridianCauseway_NellaLost {

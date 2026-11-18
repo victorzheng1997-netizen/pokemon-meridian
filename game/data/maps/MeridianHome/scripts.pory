@@ -5,9 +5,9 @@ script MeridianHome_Mara {
     faceplayer
     if (flag(FLAG_SYS_POKEMON_GET)) {
         special(HealPlayerParty)
-        msgbox(format("There. A little rest does wonders. You and your partner can come home any time."))
+        msgbox(format("Aunt June: There! You two look much better. Come home whenever you need a rest."))
     } else {
-        msgbox(format("Morning, {PLAYER}! Sedge asked for you. The lab's north of the square. Don't forget to say hello!"))
+        msgbox(format("Aunt June: Morning, {PLAYER}! Professor Larch asked for you. His lab is north of the beacon square."))
     }
     release
 }

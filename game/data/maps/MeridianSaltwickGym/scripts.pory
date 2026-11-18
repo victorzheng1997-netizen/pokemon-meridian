@@ -7,18 +7,18 @@ script MeridianSaltwickGym_Mica {
     if (!flag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)) {
         call(MeridianSaltwickGym_GiveRockTomb)
     } else {
-        msgbox(format("Mica: The warden will let you through now. Check the inspection shelf in TIDE CAVES for the FENROW ledger."))
+        msgbox(format("Gemma: The warden will let you through. Check the shelf in TIDEPOOL CAVE for the REEDBUD TOWN ledger."))
     }
     release
 }
 
 script MeridianSaltwickGym_MicaWon {
     setflag(FLAG_BADGE01_GET)
-    message("{PLAYER} received the\nSHOAL BADGE from MICA!")
+    message("{PLAYER} received the\nSHOAL BADGE from GEMMA!")
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("Mica: Good footing! Show the cave warden that BADGE and he'll let you up to the shelf.\pHere. You can use this, too."))
+    msgbox(format("Gemma: Good footing! Show the cave warden that BADGE and he'll let you up to the shelf.\pHere. You can use this, too."))
     call(MeridianSaltwickGym_GiveRockTomb)
     release
 }
@@ -27,15 +27,15 @@ script MeridianSaltwickGym_GiveRockTomb {
     giveitem(ITEM_TM_ROCK_TOMB)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)
-        msgbox(format("Mica: ROCK TOMB slows its target if it hits. The TM can teach more than one partner."))
+        msgbox(format("Gemma: ROCK TOMB can slow down a fast foe. Try it!\pYou can use this TM again, too."))
     } else {
-        msgbox(format("Mica: Your Bag is full. I'll hold the TM here for you."))
+        msgbox(format("Gemma: Your Bag is full. I'll hold the TM here for you."))
     }
     return
 }
 
 text MeridianSaltwickGym_MicaIntro {
-    format("Mica: I'm MICA VOSS. We cut terraces one step at a time. I battle that way, too.\pReady? Let's see you hold your ground!")
+    format("GEMMA: My team hauled these stones out of TIDEPOOL CAVE. We built this court together!\pThink you can put a crack in our teamwork?")
 }
 
 text MeridianSaltwickGym_MicaLost {
@@ -44,25 +44,25 @@ text MeridianSaltwickGym_MicaLost {
 
 script MeridianSaltwickGym_Flint {
     trainerbattle_single(TRAINER_MERIDIAN_FLINT, MeridianSaltwickGym_FlintIntro, MeridianSaltwickGym_FlintLost)
-    msgbox(format("If MICA slows your partner down, try switching out. The speed drop won't follow them back in."), MSGBOX_NPC)
+    msgbox(format("If GEMMA slows your partner down, try switching out. The speed drop won't follow them back in."), MSGBOX_NPC)
 }
 
 text MeridianSaltwickGym_FlintIntro {
-    format("You took the middle lane! Want a\nwarm-up before MICA?")
+    format("Taking the middle lane, huh?\nTry moving my GEODUDE!")
 }
 
 text MeridianSaltwickGym_FlintLost {
-    "That's one way up the terrace."
+    "You stood firm on that stone court."
 }
 
 script MeridianSaltwickGym_Guide {
-    msgbox(format("Watch your step! FLINT takes the middle lane. The sides go straight to MICA.\pBring WATER, GRASS, or FIGHTING moves if you can."), MSGBOX_NPC)
+    msgbox(format("Watch your step! COLE takes the middle lane. The sides go straight to GEMMA.\pBring WATER, GRASS, or FIGHTING moves if you can."), MSGBOX_NPC)
 }
 
 script MeridianSaltwickGym_CourtSign {
     if (flag(FLAG_BADGE01_GET)) {
-        msgbox("SALTWICK GYM\nCertified: {PLAYER}", MSGBOX_SIGN)
+        msgbox("SALTBLOOM GYM\nCertified: {PLAYER}", MSGBOX_SIGN)
     } else {
-        msgbox("SALTWICK GYM\nLeader: MICA VOSS", MSGBOX_SIGN)
+        msgbox("SALTBLOOM GYM\nLeader: GEMMA", MSGBOX_SIGN)
     }
 }

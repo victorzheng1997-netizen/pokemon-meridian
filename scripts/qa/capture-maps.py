@@ -19,6 +19,8 @@ SCENES = {
     "breakwater-square": (0, 15, 12),
     "breakwater-dock": (0, 18, 17),
     "breakwater-dock-end": (0, 18, 19),
+    "seabell-pier-tip": (0, 18, 21),
+    "seabell-quay": (0, 23, 17),
     "breakwater-beacon": (0, 10, 17),
     "breakwater-home-lane": (0, 7, 10),
     "breakwater-lab": (0, 17, 8),
@@ -27,7 +29,7 @@ SCENES = {
     "lab-counter": (2, 7, 7),
     "lab-wall": (2, 6, 5),
     "brackish-west": (3, 8, 14),
-    "brackish-pool": (3, 16, 10),
+    "brackish-pool": (3, 16, 11),
     "brackish-bank": (3, 11, 11),
     "brackish-cove": (3, 25, 19),
     "brackish-station": (3, 29, 10),
@@ -42,7 +44,9 @@ SCENES = {
     "saltwick-square": (6, 17, 12),
     "saltwick-gym-front": (6, 17, 9),
     "saltwick-beds": (6, 17, 21),
-    "saltwick-saltworks": (6, 8, 21),
+    "saltwick-saltworks": (6, 8, 17),
+    "saltbloom-sluice": (6, 14, 21),
+    "saltbloom-drying-beds": (6, 25, 21),
     "saltwick-cave": (6, 30, 9),
     "mart": (7, 6, 6),
     "clinic": (8, 7, 5),
@@ -50,11 +54,13 @@ SCENES = {
     "gym-side-lane": (9, 6, 7),
     "gym-right-lane": (9, 13, 8),
     "gym-leader": (9, 7, 5),
+    "gym-sparring-dais": (9, 6, 8),
     "cave-entry": (10, 14, 19),
     "cave-pool": (10, 13, 15),
     "cave-pool-north": (10, 15, 9),
     "cave-gate": (10, 24, 6),
     "cave-ledger": (10, 27, 3),
+    "tidepool-shelf": (10, 7, 6),
 }
 
 # These offsets belong to the pinned expansion save format. Extract sector
@@ -69,8 +75,8 @@ CONTINUE_WARP = 0xC
 SAVE_FLAGS = 0x1270
 BEFORE_STARTER = {"home", "home-exit", "lab", "lab-counter", "lab-wall", "breakwater-gate"}
 ANIMATED = {
-    "breakwater-dock", "brackish-pool", "causeway-bridge", "causeway-landing",
-    "saltwick-saltworks",
+    "breakwater-dock", "seabell-pier-tip", "brackish-pool",
+    "causeway-bridge", "causeway-landing", "saltwick-saltworks", "saltbloom-sluice",
     "cave-entry", "cave-pool", "cave-pool-north", "cave-gate",
 }
 
@@ -150,6 +156,7 @@ def capture(configuration):
     rom = configuration.rom.read_bytes()
     symbol_list = subprocess.check_output([configuration.nm, configuration.elf], text=True)
     symbols = {cols[2]: int(cols[0], 16) for line in symbol_list.splitlines() if len(cols := line.split()) == 3}
+    overworld = {symbols["CB2_Overworld"], symbols["CB2_OverworldBasic"]}
     save_layout = symbols["sSaveSlotLayout"] - 0x08000000
     sizes = [struct.unpack_from("<HH", rom, save_layout + 4 * sector)[1] for sector in (0, 1)]
     saves = (configuration.save.read_bytes(), configuration.badge_save.read_bytes())
@@ -173,12 +180,17 @@ def capture(configuration):
                 actual = tuple(coord - 7 for coord in struct.unpack("<hh", gba.read(player, 4)))
                 if tuple(gba.read(block + 4, 2)) != mapping or actual != (x, y):
                     raise RuntimeError(f"{scene} did not load at {mapping} ({x}, {y})")
-                names = [f"{scene}.png"]
-                gba.capture(output / names[0])
-                if scene in ANIMATED:
-                    gba.command("run 0 24")
-                    names.append(f"{scene}-animation.png")
-                    gba.capture(output / names[-1])
+                names = []
+                suffixes = ("", "-animation") if scene in ANIMATED else ("",)
+                for suffix in suffixes:
+                    if suffix:
+                        gba.command("run 0 24")
+                    callback = int.from_bytes(gba.read(symbols["gMain"] + 4, 4), "little") & ~1
+                    if callback not in overworld:
+                        raise RuntimeError(f"{scene}{suffix} left the overworld before capture")
+                    name = f"{scene}{suffix}.png"
+                    gba.capture(output / name)
+                    names.append(name)
                 result.append({"scene": scene, "map": mapping, "position": actual, "images": names})
     manifest = {"rom_sha256": sha256(rom).hexdigest(), "clock": "2025-01-01T12:00:00Z", "scenes": result}
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

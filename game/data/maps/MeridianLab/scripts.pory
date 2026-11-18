@@ -4,9 +4,9 @@ script MeridianLab_Sedge {
     lock
     faceplayer
     if (flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("Sedge: Lantern Station lies east, along Brackish Path. Ask the keeper what came through on the last tide."))
+        msgbox(format("Larch: Lantern Center lies east, along Route 1. Ask the keeper what came through on the last tide."))
     } else {
-        msgbox(format("Sedge: Ah, {PLAYER}! See these ribbons? The gauges mark a line when a POKéMON swims past.\pThree went quiet this week. Could you ask the keeper at Lantern Station?\pYou should take a partner. Pick any one!"))
+        msgbox(format("Larch: {PLAYER}! Our tide gauges have gone quiet, and the usual WINGULL are gone.\pAsk the keeper at LANTERN CENTER what they heard last night.\pFirst, pick a partner. Look at them! They can hardly wait."))
     }
     release
 }
@@ -43,7 +43,7 @@ script MeridianLab_Mudkip {
 
 script(local) MeridianLab_FinishChoice {
     if (var(VAR_RESULT) != MON_GIVEN_TO_PARTY) {
-        msgbox(format("Sedge: Your party is full. Make a little room for your new partner first."))
+        msgbox(format("Larch: Your party is full. Make a little room for your new partner first."))
         return
     }
     setflag(FLAG_SYS_POKEMON_GET)
@@ -54,10 +54,10 @@ script(local) MeridianLab_FinishChoice {
     removeobject(LOCALID_MERIDIAN_MUDKIP)
     giveitem(ITEM_POKE_BALL, 10)
     giveitem(ITEM_POTION, 3)
-    msgbox(format("Sedge: Your POKéDEX is ready. See what you find out there!\pTern's waiting by the east gate."))
+    msgbox(format("Larch: Your POKéDEX is ready. See what you find out there!\pFinn's waiting by the east gate."))
     return
 }
 
 script MeridianLab_Log {
-    msgbox(format("Gauge 03. Yesterday, 05:40.\nSignal lost between tides."), MSGBOX_SIGN)
+    msgbox(format("Gauge 03. Yesterday, 05:40.\nLast mark before the ribbon fell quiet."), MSGBOX_SIGN)
 }

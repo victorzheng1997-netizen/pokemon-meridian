@@ -7,7 +7,7 @@ mapscripts MeridianCenter_MapScripts {
 script MeridianCenter_Nurse {
     lock
     faceplayer
-    msgbox(format("Welcome to Lantern Station. Shall I rest your POKéMON?"), MSGBOX_YESNO)
+    msgbox(format("Welcome to Lantern Center. Shall I rest your POKéMON?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         playfanfare(MUS_HEAL)
         special(HealPlayerParty)

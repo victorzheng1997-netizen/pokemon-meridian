@@ -4,38 +4,38 @@ script MeridianSaltwick_Neri {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
-        msgbox(format("Neri: Seven crossings west, none east. I've checked the figures twice.\pSedge gets the readings on the next supply boat."))
+        msgbox(format("Nora: Seven west, none east. I checked twice.\pProfessor Larch gets the ribbons on the next supply boat."))
     } else {
         if (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-            msgbox(format("Neri: Seven west, none east… That fits the keeper's timing.\pGood eyes. These should help on your next survey."))
+            msgbox(format("Nora: Seven on the west ribbon. The east one's blank. Where did they all go?\pThanks for checking. Here, take these for the road."))
             giveitem(ITEM_GREAT_BALL, 3)
             if (var(VAR_RESULT) == TRUE) {
                 setflag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)
-                msgbox(format("Neri: I'll send these to Sedge. MICA's GYM is north of the plaza, and TIDE CAVES are past the clinic."))
+                msgbox(format("Nora: I'll send the readings to Larch. SALTBLOOM GYM is north of the plaza. TIDEPOOL CAVE is past the clinic."))
             } else {
-                msgbox(format("Neri: Your Bag's full. I'll keep the supplies safe until you make room."))
+                msgbox(format("Nora: Your Bag's full. I'll keep the supplies safe until you make room."))
             }
         } else {
-            msgbox(format("Neri: I keep the survey logs here. Would you read both CAUSEWAY gauges for me?\pLook for the brass cases by the west and east landings."))
+            msgbox(format("Nora: Would you read both ROUTE 2 gauges for me?\pLook for brass cases at either end of LANTERN BRIDGE."))
         }
     }
     release
 }
 
 script MeridianSaltwick_SaltWorker {
-    msgbox(format("I rake the white salt into heaps. First I have to shoo out the SHELLOS. They think I built the beds for them!"), MSGBOX_NPC)
+    msgbox(format("Brine goes down that channel. Then the sun does the work.\pThe SHELLOS take all the credit!"), MSGBOX_NPC)
 }
 
 script MeridianSaltwick_Welcome {
-    msgbox("SALTWICK\nGYM north. TIDE CAVES northeast.", MSGBOX_SIGN)
+    msgbox("SALTBLOOM TOWN\nGYM north. CAVE northeast.", MSGBOX_SIGN)
 }
 
 script MeridianSaltwick_SupplySign {
-    msgbox("SALTWICK SUPPLY\nField supplies and medicine", MSGBOX_SIGN)
+    msgbox("SALTBLOOM SUPPLY\nField supplies and medicine", MSGBOX_SIGN)
 }
 
 script MeridianSaltwick_ClinicSign {
-    msgbox("SALTWICK CLINIC\nRest and storage", MSGBOX_SIGN)
+    msgbox("SALTBLOOM CLINIC\nRest and storage", MSGBOX_SIGN)
 }
 
 script MeridianSaltwick_SaltBeds {
@@ -43,9 +43,9 @@ script MeridianSaltwick_SaltBeds {
 }
 
 script MeridianSaltwick_GymSign {
-    msgbox("SALTWICK GYM\nMICA VOSS, Rock specialist", MSGBOX_SIGN)
+    msgbox("SALTBLOOM GYM\nGEMMA, Rock specialist", MSGBOX_SIGN)
 }
 
 script MeridianSaltwick_CaveSign {
-    msgbox("TIDE CAVES\nOpen at low tide", MSGBOX_SIGN)
+    msgbox("TIDEPOOL CAVE\nOpen at low tide", MSGBOX_SIGN)
 }

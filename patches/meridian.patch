@@ -365,7 +365,7 @@ index e1703383..467671ea 100644
 +    },
 +    {
 +      "id": "MAPSEC_MERIDIAN_BREAKWATER",
-+      "name": "BREAKWATER REACH",
++      "name": "SEABELL TOWN",
 +      "x": 4,
 +      "y": 11,
 +      "width": 1,
@@ -373,7 +373,7 @@ index e1703383..467671ea 100644
 +    },
 +    {
 +      "id": "MAPSEC_MERIDIAN_BRACKISH",
-+      "name": "BRACKISH PATH",
++      "name": "ROUTE 1",
 +      "x": 5,
 +      "y": 11,
 +      "width": 1,
@@ -381,7 +381,7 @@ index e1703383..467671ea 100644
 +    },
 +    {
 +      "id": "MAPSEC_MERIDIAN_CAUSEWAY",
-+      "name": "LANTERN CAUSEWAY",
++      "name": "ROUTE 2",
 +      "x": 6,
 +      "y": 11,
 +      "width": 1,
@@ -389,7 +389,7 @@ index e1703383..467671ea 100644
 +    },
 +    {
 +      "id": "MAPSEC_MERIDIAN_SALTWICK",
-+      "name": "SALTWICK",
++      "name": "SALTBLOOM TOWN",
 +      "x": 7,
 +      "y": 11,
 +      "width": 1,
@@ -397,7 +397,7 @@ index e1703383..467671ea 100644
 +    },
 +    {
 +      "id": "MAPSEC_MERIDIAN_TIDE_CAVES",
-+      "name": "TIDE CAVES",
++      "name": "TIDEPOOL CAVE",
 +      "x": 8,
 +      "y": 11,
 +      "width": 1,
@@ -415,7 +415,7 @@ index fbe4a37f..7166bb5f 100644
  IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 +
 +=== TRAINER_MERIDIAN_TERN ===
-+Name: TERN
++Name: FINN
 +Class: Camper
 +Pic: Camper
 +Gender: Male
@@ -440,7 +440,7 @@ index fbe4a37f..7166bb5f 100644
 +- Water Gun
 +
 +=== TRAINER_MERIDIAN_LIO ===
-+Name: LIO
++Name: MOLLY
 +Class: Picnicker
 +Pic: Picnicker
 +Gender: Female
@@ -458,7 +458,7 @@ index fbe4a37f..7166bb5f 100644
 +- Quick Attack
 +
 +=== TRAINER_MERIDIAN_SOL ===
-+Name: SOL
++Name: OLLIE
 +Class: Youngster
 +Pic: Youngster
 +Gender: Male
@@ -471,7 +471,7 @@ index fbe4a37f..7166bb5f 100644
 +- Absorb
 +
 +=== TRAINER_MERIDIAN_NELLA ===
-+Name: NELLA
++Name: LENA
 +Class: Picnicker
 +Pic: Picnicker
 +Gender: Female
@@ -490,7 +490,7 @@ index fbe4a37f..7166bb5f 100644
 +- Defense Curl
 +
 +=== TRAINER_MERIDIAN_REEVE ===
-+Name: REEVE
++Name: HANK
 +Class: Hiker
 +Pic: Hiker
 +Gender: Male
@@ -508,7 +508,7 @@ index fbe4a37f..7166bb5f 100644
 +- Sand Attack
 +
 +=== TRAINER_MERIDIAN_INLET ===
-+Name: INLET
++Name: IZZY
 +Class: Picnicker
 +Pic: Picnicker
 +Gender: Female
@@ -526,7 +526,7 @@ index fbe4a37f..7166bb5f 100644
 +- Mud Slap
 +
 +=== TRAINER_MERIDIAN_FLINT ===
-+Name: FLINT
++Name: COLE
 +Class: Black Belt
 +Pic: Black Belt
 +Gender: Male
@@ -545,7 +545,7 @@ index fbe4a37f..7166bb5f 100644
 +- Tackle
 +
 +=== TRAINER_MERIDIAN_MICA ===
-+Name: MICA
++Name: GEMMA
 +Class: Leader
 +Pic: Expert F
 +Gender: Female

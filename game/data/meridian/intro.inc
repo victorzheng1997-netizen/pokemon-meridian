@@ -1,5 +1,6 @@
 gText_Birch_Welcome::
-	.string "Welcome to MERIDIAN. I'm SEDGE.\n"
+	.string "Hi! I'm PROF. LARCH.\n"
+	.string "Welcome to MERIDIAN!\p"
 	.string "I study the POKéMON on our coast.$"
 
 gText_Birch_Pokemon::
@@ -27,5 +28,5 @@ gText_Birch_YourePlayer::
 	.string "All set, {PLAYER}.$"
 
 gText_Birch_AreYouReady::
-	.string "Drop by the lab in BREAKWATER.\n"
+	.string "Drop by the lab in SEABELL TOWN.\n"
 	.string "I could use another pair of eyes.$"

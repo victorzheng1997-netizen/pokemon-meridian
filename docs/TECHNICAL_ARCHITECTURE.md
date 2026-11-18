@@ -10,7 +10,7 @@
 
 ## Opening state
 
-New Game initializes normal expansion save data, then starts on the home heal point at tile (5, 4). The lab grants a level 5 starter, enables the party and Pokédex, and adds 10 Poké Balls and 3 Potions. Flags use the engine's persistent flag storage. The three starter objects are suppressed by the standard party-unlock flag. Tern occupies the only connected exit tile before their battle resolves and is removed on either outcome. The cove cache uses its own permanent one-time flag.
+New Game initializes normal expansion save data, then starts on the home heal point at tile (5, 4). The lab grants a level 5 starter, enables the party and Pokédex, and adds 10 Poké Balls and 3 Potions. Flags use the engine's persistent flag storage. The three starter objects are suppressed by the standard party-unlock flag. Finn occupies the only connected exit tile before their battle resolves and is removed on either outcome. The cove cache uses its own permanent one-time flag.
 
 Meridian appends map group and layout IDs. Keep existing IDs stable for development saves. Trainer IDs 855–863 cover the playable slice and exhaust the upstream Emerald trainer flag array. System flags begin immediately after it. Reclaim unused legacy trainer slots or design a save migration before expanding trainer capacity.
 
@@ -18,7 +18,7 @@ The engine distinguishes tutorial mode from healing after an early rival loss. M
 
 ## Survey and regional Pokédex
 
-The two gauge readings use separate permanent flags. Neri checks both flags before offering the reward and sets the turn-in flag only when the bag accepts it. Entering Saltwick's clinic updates the whiteout destination. New map, trainer, flag, and heal IDs append to the existing opening data.
+The two gauge readings use separate permanent flags. Nora checks both flags before offering the reward and sets the turn-in flag only when the bag accepts it. Entering Saltbloom's clinic updates the whiteout destination. New map, trainer, flag, and heal IDs append to the existing opening data.
 
 The engine's Emerald regional order points to `game/include/constants/meridian_dex.h`. Caught and seen bits use national indices. The patch changes which entries appear in the regional list and their display numbers while keeping the save fields and national indices intact. The validator reads native metatile behaviors, checks each weighted land encounter slot against the roster, and reports which wild species are reachable before the first badge. The Shoal Badge uses the engine's first badge flag. The cave warden uses that flag to clear the inspection shelf on entry.
 

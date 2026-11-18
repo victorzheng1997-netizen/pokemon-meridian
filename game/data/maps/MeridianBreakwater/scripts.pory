@@ -8,15 +8,15 @@ script MeridianBreakwater_Tern {
     lock
     faceplayer
     if (!flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("Tern: Racing off already? Get a partner at Sedge's lab across the square first!"))
+        msgbox(format("Finn: Hey, wait for me! Well, wait for a partner first. Larch's lab is across the square."))
         release
         return
     }
-    msgbox(format("Tern: ROCKRUFF and I were going to beat you to the gauges. But look at your new partner!\pOne quick battle first?"))
+    msgbox(format("Finn: Race you to the first gauge! Huh? ROCKRUFF wants to meet your new partner.\pYou know what that means. Battle first!"))
     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
     special(HealPlayerParty)
     setflag(FLAG_MERIDIAN_RIVAL_RESOLVED)
-    msgbox(format("Tern: All rested? Good! I'll tell Sedge you made it through.\pThe red roof at the far end is a place to heal. Race you there sometime!"))
+    msgbox(format("Finn: All rested? Good! I'll tell Larch you made it through.\pLantern Center has a red roof. Race you there sometime!"))
     removeobject(LOCALID_MERIDIAN_TERN)
     release
 }
@@ -30,17 +30,17 @@ text MeridianBreakwater_TernWon {
 }
 
 script MeridianBreakwater_Welcome {
-    msgbox("BREAKWATER REACH\nLab north. Beacon south.", MSGBOX_SIGN)
+    msgbox("SEABELL TOWN\nLab north. Beacon south.", MSGBOX_SIGN)
 }
 
 script MeridianBreakwater_LabSign {
-    msgbox("SEDGE'S FIELD LAB\nCoastal migration survey", MSGBOX_SIGN)
+    msgbox("LARCH'S FIELD LAB\nCoastal migration survey", MSGBOX_SIGN)
 }
 
 script MeridianBreakwater_EastSign {
-    msgbox("East: BRACKISH PATH\nLantern Station ahead.", MSGBOX_SIGN)
+    msgbox("East: ROUTE 1\nLantern Center ahead.", MSGBOX_SIGN)
 }
 
 script MeridianBreakwater_Gauge {
-    msgbox(format("A handwritten tag: 'Please don't reset. I read this at first light. - Sedge'"), MSGBOX_SIGN)
+    msgbox(format("A handwritten tag: 'Please don't reset. I read this at first light. - Larch'"), MSGBOX_SIGN)
 }

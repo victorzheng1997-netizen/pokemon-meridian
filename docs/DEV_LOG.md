@@ -1,5 +1,23 @@
 # Development log
 
+## 2026-11-18 · Seabell and Saltbloom naming and layout pass
+
+Renamed the opening to Seabell Town, Route 1, Lantern Center, Route 2, Saltbloom Town, and Tidepool Cave. The bridge on Route 2 is Lantern Bridge. Professor Larch, Finn, Nora, and Gemma now lead the opening, with shorter names for the supporting trainers. The cave ledger points to Reedbud Town. Updated dialogue, signs, map banners, and trainer labels while retaining the map and trainer IDs used by saves.
+
+| Priority | Finding | Repair |
+| --- | --- | --- |
+| 1 | Route 1's pond cut straight from water to grass. A dark square interrupted the near edge of the Tidepool Cave pool. | Added a native sloped sand bank to the pond and matched the cave tile to the adjacent animated water. Checked both sides of the cave pool and the route pond across animation frames. |
+| 1 | A gym camera started a battle before the screenshot, despite matching the intended coordinates. | Moved the sparring-dais view out of Cole's sight line and made the capture runner verify the overworld callback for each frame. |
+| 2 | The starting pier and town square lacked a clear relationship, and Saltbloom's basins looked independent of the drying beds. | Connected Larch's lab to the paved harbor and beacon, extended the pier, and built the stone quay. Reworked the saltworks into connected reservoirs, a sluice, a settling pan, and separate drying trays. |
+| 2 | The routes and interiors used repeated shapes and a few clipped furnishings. | Recut the coves and gauge landings, rebuilt the lab furniture, organized the clinic and shop aisles, and gave the gym a sparring dais with routes around Cole. Added rock shelves to frame the cave chamber. |
+| 3 | Character introductions sounded interchangeable and technical exposition slowed down the opening. | Tied Finn's rivalry to Rockruff, Larch's request to missing Wingull, Nora's reward to the gauge readings, and Gemma's dialogue to the new court. Checked representative text boxes and map banners in mGBA. |
+
+The ROM built and the map validator passed. Inspected 47 overworld positions and 11 alternate animation frames in mGBA. A fresh Mudkip run reached Finn's battle and crossed Route 1 in both directions. Continued older saves through both gauges, Nora's turn-in, both gym bypasses, the cave exit, and the post-badge ledger. Recovered a save made on the previous bridge, then saved and continued again from the updated position. Eight engine smoke tests passed. The trainer data matches the previous build apart from the display names.
+
+The remaining map-design review is on the longer stretches of Route 2 and how the two town squares guide a player who arrives without directions.
+
+ROM SHA-256 `db3567adf656e152c3fca21898fc56ff7fe3cc711242149facf00ad154977138`.
+
 ## 2026-11-18 · Second visual and dialogue overhaul
 
 Revised all 11 implemented layouts and their NPC scripts. Used the pinned Emerald layouts to check marsh banks, pier layering, rock courts, seating, and cave mouths. The maps retain their event coordinates and warp IDs.

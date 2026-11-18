@@ -15,7 +15,7 @@ text MeridianBrackish_PipLost {
 
 script MeridianBrackish_Lio {
     trainerbattle_single(TRAINER_MERIDIAN_LIO, MeridianBrackish_LioIntro, MeridianBrackish_LioLost)
-    msgbox(format("The station's north. If your shoes are already wet, the cove is south."), MSGBOX_NPC)
+    msgbox(format("Lantern Center is north. If your shoes are already wet, Shell Cove is south."), MSGBOX_NPC)
 }
 
 text MeridianBrackish_LioIntro {
@@ -37,11 +37,11 @@ script MeridianBrackish_Cache {
 }
 
 script MeridianBrackish_Start {
-    msgbox(format("BRACKISH PATH\nPlease stay clear of nesting grass."), MSGBOX_SIGN)
+    msgbox(format("ROUTE 1\nPlease stay clear of nesting grass."), MSGBOX_SIGN)
 }
 
 script MeridianBrackish_Station {
-    msgbox("LANTERN STATION\nPOKéMON CENTER", MSGBOX_SIGN)
+    msgbox("LANTERN CENTER\nPOKéMON CENTER", MSGBOX_SIGN)
 }
 
 script MeridianBrackish_Cove {
@@ -49,5 +49,5 @@ script MeridianBrackish_Cove {
 }
 
 script MeridianBrackish_Causeway {
-    msgbox("East: LANTERN CAUSEWAY\nSALTWICK across the spans.", MSGBOX_SIGN)
+    msgbox("East: ROUTE 2\nSALTBLOOM TOWN across the bridge.", MSGBOX_SIGN)
 }
