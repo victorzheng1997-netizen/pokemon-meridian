@@ -427,3 +427,25 @@ Per map: Wrackyard 6, Copperhold 5.5 before and about 7.5 after this pass, Coppe
 - New tool: `scripts/qa/check-trainer-legality.py` checks every Meridian trainer's moves, abilities and evolution levels against the pinned engine data. It now reports 0 problems.
 - The validator passed 49 maps.
 - Not tested: the Petra and Tilda battles were not replayed after the changes. Both are data-only changes to legal moves and levels.
+
+## Gameplay cells to preserve in the 8/10 pass
+
+Sol listed these cells for the blocking [8/10 pass](docs/ROADMAP.md#badges-58-and-the-league-approach). Before a layout change touches any of them, send Sol the old and new coordinates, so it can update the scripts, the validator, and the Continue fallbacks. Coordinates are (x, y).
+
+| Map | Cells and states to keep working |
+| --- | --- |
+| Copperline | Bridge at (20–21, 12–13) at elevation 4, with paired landings. Finn, the winch, and Hard Stone stay reachable before the rescue. |
+| Highmoor Town | Cloudstep gate lanes at (40, 14–15). The Clinic, Gym, and Tower entrances. |
+| Highmoor Gym | West deck (5–6, 11) and east deck (13–14, 6). The levers open them in order. |
+| Signal Tower | Receiver at (8, 5). Clear approaches to the reset, the log, and Pell. |
+| Wrackyard | Both route seams stay walkable. Soft Sand stays reachable. |
+| Cloudstep Path | Both route seams stay walkable. Runa and the shelter stay reachable. |
+| Coldrun Village | Cloudstep seam at (0, 18–19). Clinic (9, 15), Icehouse (18, 8), Gym (29, 11). The signed pass stays closed across (34–36, 14), with the approach at (35, 15) walkable. |
+| Coldrun Icehouse | Exit (10, 18) and landing (10, 17). Mina's log at (7, 14). The slide from (12, 12) to (12, 8) stops at the boulder at (12, 7). The slide from (14, 12) to (14, 5) reaches Never-Melt Ice at (14, 4). Both slides have a return path. |
+| Copperhold City | Scripted north fence at (29–31, 7). Relays at (9, 19), (23, 17), and (29, 20). Tram doors at (20, 17) and (20, 7), with landings at (20, 18) and (20, 8). Clinic (11, 18) and Gym (15, 7). |
+| Copperhold Gym | Beam bay (8–9, 7–8), switch and indicator at (8, 11), Halda (8, 4), exit mats (8–9, 16). The switch stays accessible while the beam blocks Halda. |
+| Coldrun Gym | Winter bridge (10–11, 8–9), summer control (5, 13), winter control (15, 13), Petra (10, 4), exit mats (10–11, 17). The bridge stays walkable in the base layout, so a save made with it open can Continue on it. |
+| Tidepool Cave | Saltbloom exit (14, 20), Tidetop ladder (28, 2), ledger (27, 2), cache (7, 5). Before Badge 1 the warden blocks passage at (24, 4). Afterward the warden stands at (25, 6). |
+
+Continue fallback cells must stay walkable: Coldrun Village (5, 18), Coldrun Icehouse (10, 17), Copperhold City (4, 22), Copperhold Gym (8, 14), Coldrun Gym (10, 16), and Tidepool Cave (14, 19). They're registered in `patches/meridian.patch`.
+
