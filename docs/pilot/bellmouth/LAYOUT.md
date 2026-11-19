@@ -110,6 +110,34 @@ Composed from Stern's Shipyard and Mossdeep Space Center assemblies. Both floors
 - **Wick** (optional): (1, 5), facing down. That gives the west aisle a purpose.
 - **Vane and Rusk:** start inside the vault, for example Vane at (5, 6) and Rusk at (7, 7). Exit path: (6, 10) gate → (6, 11) → east along row 11 to (10, 11) → north up x 10 to (10, 2) → east along row 2 to (14, 2) → stairs (14, 1). Every cell on it is walkable.
 
+## Remaining Bellmouth interiors (nine new maps)
+
+Composed by `.local/qa/claude-gate/interiors.py` from native Emerald furniture, in new arrangements, with every word copied from a native map with the same tilesets. Files are in `.local/qa/claude-gate/int/`. A flood fill from every entrance reaches every walkable cell except the clerk's spot behind the 1F counter (native, as in Lilycove's store) and the closed boarding area behind the ferry rail.
+
+| Map | Size | Tilesets | File (SHA-256 prefix) | Warps |
+| --- | --- | --- | --- | --- |
+| Department store 1F | 16 × 9 | Building + Shop | `store_1f.bin` (7d95661a19256379) | Exit (7, 8) and (8, 8) → Bellmouth slot 3 (42, 18). Stairs up (13, 1) → 2F (13, 1) |
+| Department store 2F | 16 × 9 | Building + Shop | `store_2f.bin` (ec15b23913c57818) | Stairs down (13, 1) → 1F (13, 1) |
+| Maritime museum | 20 × 9 | Building + OceanicMuseum | `museum.bin` (75ba1e0335fb6daf) | Exit (9, 8) and (10, 8) → Bellmouth slot 4 (35, 7) / (36, 7) |
+| Ferry office | 16 × 10 | General + Facility | `ferry.bin` (11c382764269b119) | Exit (7, 9) and (8, 9) → slot 6 (7, 20). Dock doorway (7, 1) has no warp until the postgame ferry |
+| Name Rater | 11 × 8 | Building + GenericBuilding | `namerater.bin` (d936f67d6cdaebd0) | Exit (4, 7) and (5, 7) → slot 7 (7, 36) |
+| House A (sail mender) | 11 × 8 | Building + GenericBuilding | `house_a.bin` (7d00fab7faf45180) | Exit (4, 7) and (5, 7) → slot 8 (13, 36) |
+| House B (tally clerk) | 11 × 8 | Building + GenericBuilding | `house_b.bin` (e0c8c49a0e12b912) | Exit (4, 7) and (5, 7) → slot 9 (35, 36) |
+| House C | 11 × 8 | Building + GenericBuilding | `house_c.bin` (ce8bf97587332cb9) | Exit (4, 7) and (5, 7) → slot 10 (41, 36) |
+| House D | 11 × 8 | Building + GenericBuilding | `house_d.bin` (d7688a052e2ccb98) | Exit (4, 7) and (5, 7) → slot 11 (47, 36) |
+
+| Map | People | Interactions |
+| --- | --- | --- |
+| Store 1F | Mae (4, 2) behind the counter, facing down; the player talks across the counter from (4, 4). Solly (10, 5) | Floor directory on the wall at (9, 1), read from (9, 2) |
+| Store 2F | Idra (7, 6) inside the U-counter, facing up; the player talks from (7, 4). Linnet (14, 8) | Floor directory (9, 1), read from (9, 2) |
+| Museum | Ina (15, 4), facing down, by her research table (14–17, 5–7). Umi (6, 3) | Plaques 1–4: the wall cases at (3, 1), (7, 1), (12, 1), (16, 1), each read from the row-2 cell below; add the x+1 twin for each case. Plaque 5, the gauge-network model case: (9, 5) and (10, 5), read from (9, 4) / (10, 4). Plaque 6, the storm bell table: (3, 5) and (4, 5), read from (3, 4) / (4, 4) |
+| Ferry office | Fen (2, 6) by the ticket desk, Doss (13, 6) by the mechanic's desk | Service-suspension placard on the boarding rail at (8, 4), read from (8, 5). The boarding gate is closed rail (collision 1). The postgame script opens it |
+| Name Rater | Lark (6, 4), facing left, at the desk (4–5, 4–5) | — |
+| House A | Sula (5, 4), facing left, at the mending table (3–4, 4–5); Tavi (8, 3) | Sail interaction on the table, (4, 5), read from (4, 6) |
+| House B | Len (8, 4), facing left, at the ledger table (6–7, 4–5); Fia (2, 5) | Tally book on the table, (7, 5), read from (7, 6) |
+| House C | (5, 4) and (8, 6) | — |
+| House D | (6, 4) and (2, 3) | — |
+
 ## Not yet verified
 
 These cells come from the layout data. Claude will walk the registered map in mGBA: both seams, every door, the gate both closed and open, the fallback, and the camera at the harbor and breakwater edges.
