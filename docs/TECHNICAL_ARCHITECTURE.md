@@ -86,3 +86,13 @@ The first checkout needs network access. Afterwards, a build uses the pinned che
 The Gen 6 key item and the in-game Options row both toggle permanent flag `0x68`. It starts off. The title-screen Options menu omits this save-specific setting. Proposed item pickup is from a researcher at Bellmouth's planned maritime museum, before Orrin and independent of the Sluice story. The item can serve as an introduction to the setting while players can toggle it earlier from Options.
 
 Run `python3 scripts/level-curve.py --exp-share off` to tune Gym arrival levels. Repeat with `--exp-share on` to check the extra experience. In the current two-member model with optional fights and eight wild wins per stretch, median arrivals with it off/on are Lv. 20/21 vs. 21/21 at Orrin, 23/23 vs. 23/24 at Renn, and 33/33 vs. 36/36 at Petra. The model gives non-participants half base experience before level scaling and assumes all modeled party members are eligible for experience. These results are arrival estimates for the current trainer roster.
+
+## Fishing and the real-time clock
+
+| Rod | Gift | Permanent claim flag |
+| --- | --- | --- |
+| Old Rod | Seabell dockhand after the opening battle with Finn | `0xE9` |
+| Good Rod | Bellmouth dock watch after the Kiln Badge | `0x1AA` |
+| Super Rod | Wrackford salvager after the Dock Badge | `0x1AB` |
+
+All three flags were unused in the pinned Emerald engine. The NPC records the claim only after the Bag accepts the rod. The tables cover Seabell, Routes 1 and 2, Saltbloom, Reedbud, Cinder Quay, Bellmouth, Wrackford and Coldrun. Fishing uses native rod slot weights and controls. Seabell and Bellmouth have distinct night tables from 20:00 to 05:59 on the in-game RTC. Other periods and maps use their default table. The availability report combines first shoreline access and rod milestones.

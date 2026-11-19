@@ -29,6 +29,17 @@ script MeridianWrackford_RoadSign {
 }
 
 script MeridianWrackford_Salvager {
+    if (flag(FLAG_BADGE05_GET) && !flag(FLAG_MERIDIAN_SUPER_ROD_RECEIVED)) {
+        lock
+        faceplayer
+        msgbox(format("Pulled this rod out of a wreck. Still good! You've earned a chance to see what else is down there."))
+        giveitem(ITEM_SUPER_ROD)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_SUPER_ROD_RECEIVED)
+        }
+        release
+        end
+    }
     if (flag(FLAG_BADGE05_GET)) {
         msgbox(format("Hull's settled. The road north is clear. Mind the crane tracks!"), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_DOCK_LOGS)) {

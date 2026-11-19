@@ -856,7 +856,7 @@ index d7a02311..cd3f8ac6 100644
  
  // Scripts
  #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
-@@ -106,8 +106,8 @@
+@@ -106,8 +106,11 @@
  #define FLAG_RESCUED_BIRCH                       0x52
  #define FLAG_LEGENDARIES_IN_SOOTOPOLIS           0x53
  
@@ -864,6 +864,9 @@ index d7a02311..cd3f8ac6 100644
 -#define FLAG_UNUSED_0x055                    0x55  // Unused Flag
 +#define FLAG_MERIDIAN_COLDRUN_NEVER_MELT_ICE 0x54
 +#define FLAG_MERIDIAN_COLDRUN_ICE_BEAM 0x55
++#define FLAG_MERIDIAN_OLD_ROD_RECEIVED 0x0E9
++#define FLAG_MERIDIAN_GOOD_ROD_RECEIVED 0x1AA
++#define FLAG_MERIDIAN_SUPER_ROD_RECEIVED 0x1AB
  
  #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
  #define FLAG_MET_RIVAL_MOM                   0x57
@@ -2023,10 +2026,9 @@ index fbe4a37f..f82e1ad8 100644
 +- Ice Shard
 +- Mud-Slap
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
-index ac4c8a1f..1a304285 100755
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
-@@ -36577,6 +36577,765 @@
+@@ -36577,6 +36577,1406 @@
                }
              ]
            }
@@ -2098,6 +2100,61 @@ index ac4c8a1f..1a304285 100755
 +                "species": "SPECIES_LOTAD"
 +              }
 +            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 5,
++                "max_level": 8,
++                "species": "SPECIES_SURSKIT"
++              },
++              {
++                "min_level": 5,
++                "max_level": 8,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_DEWPIDER"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_PALPITOAD"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_MASQUERAIN"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_ARAQUANID"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_MARSHTOMP"
++              }
++            ]
 +          }
 +        },
 +        {
@@ -2165,6 +2222,61 @@ index ac4c8a1f..1a304285 100755
 +                "min_level": 6,
 +                "max_level": 6,
 +                "species": "SPECIES_MARILL"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 6,
++                "max_level": 9,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 6,
++                "max_level": 9,
++                "species": "SPECIES_SURSKIT"
++              },
++              {
++                "min_level": 11,
++                "max_level": 14,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 11,
++                "max_level": 14,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 11,
++                "max_level": 14,
++                "species": "SPECIES_DEWPIDER"
++              },
++              {
++                "min_level": 24,
++                "max_level": 27,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 24,
++                "max_level": 27,
++                "species": "SPECIES_GASTRODON"
++              },
++              {
++                "min_level": 24,
++                "max_level": 27,
++                "species": "SPECIES_ARAQUANID"
++              },
++              {
++                "min_level": 24,
++                "max_level": 27,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 24,
++                "max_level": 27,
++                "species": "SPECIES_BARBARACLE"
 +              }
 +            ]
 +          }
@@ -2786,6 +2898,537 @@ index ac4c8a1f..1a304285 100755
 +                "min_level": 38,
 +                "max_level": 39,
 +                "species": "SPECIES_PILOSWINE"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_BREAKWATER",
++          "base_label": "gMeridianBreakwater",
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 5,
++                "max_level": 8,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 5,
++                "max_level": 8,
++                "species": "SPECIES_DEWPIDER"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_WINGULL"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_GASTRODON"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_ARAQUANID"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_PELIPPER"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_BARBARACLE"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_BREAKWATER",
++          "base_label": "gMeridianBreakwater_Night",
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 5,
++                "max_level": 8,
++                "species": "SPECIES_DEWPIDER"
++              },
++              {
++                "min_level": 5,
++                "max_level": 8,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_WINGULL"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_GASTRODON"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_ARAQUANID"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_PELIPPER"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_BARBARACLE"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_SALTWICK",
++          "base_label": "gMeridianSaltwick",
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 7,
++                "max_level": 10,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 7,
++                "max_level": 10,
++                "species": "SPECIES_DEWPIDER"
++              },
++              {
++                "min_level": 12,
++                "max_level": 15,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 12,
++                "max_level": 15,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 12,
++                "max_level": 15,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_GASTRODON"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_BARBARACLE"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_DEWPIDER"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_ARAQUANID"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_REEDBUD",
++          "base_label": "gMeridianReedbud",
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 9,
++                "max_level": 12,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 9,
++                "max_level": 12,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 14,
++                "max_level": 17,
++                "species": "SPECIES_CHEWTLE"
++              },
++              {
++                "min_level": 14,
++                "max_level": 17,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 14,
++                "max_level": 17,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_DREDNAW"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_PALPITOAD"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_SEISMITOAD"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_CINDER_QUAY",
++          "base_label": "gMeridianCinderQuay",
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 13,
++                "max_level": 16,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 13,
++                "max_level": 16,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 18,
++                "max_level": 21,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 18,
++                "max_level": 21,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 18,
++                "max_level": 21,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 31,
++                "max_level": 34,
++                "species": "SPECIES_BARBARACLE"
++              },
++              {
++                "min_level": 31,
++                "max_level": 34,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 31,
++                "max_level": 34,
++                "species": "SPECIES_GASTRODON"
++              },
++              {
++                "min_level": 31,
++                "max_level": 34,
++                "species": "SPECIES_DEWPIDER"
++              },
++              {
++                "min_level": 31,
++                "max_level": 34,
++                "species": "SPECIES_ARAQUANID"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_BELLMOUTH",
++          "base_label": "gMeridianBellmouth",
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 17,
++                "max_level": 20,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 17,
++                "max_level": 20,
++                "species": "SPECIES_DEWPIDER"
++              },
++              {
++                "min_level": 22,
++                "max_level": 25,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 22,
++                "max_level": 25,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 22,
++                "max_level": 25,
++                "species": "SPECIES_CHEWTLE"
++              },
++              {
++                "min_level": 35,
++                "max_level": 38,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 35,
++                "max_level": 38,
++                "species": "SPECIES_BARBARACLE"
++              },
++              {
++                "min_level": 35,
++                "max_level": 38,
++                "species": "SPECIES_DREDNAW"
++              },
++              {
++                "min_level": 35,
++                "max_level": 38,
++                "species": "SPECIES_GASTRODON"
++              },
++              {
++                "min_level": 35,
++                "max_level": 38,
++                "species": "SPECIES_ARAQUANID"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_BELLMOUTH",
++          "base_label": "gMeridianBellmouth_Night",
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 17,
++                "max_level": 20,
++                "species": "SPECIES_DEWPIDER"
++              },
++              {
++                "min_level": 17,
++                "max_level": 20,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 22,
++                "max_level": 25,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 22,
++                "max_level": 25,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 22,
++                "max_level": 25,
++                "species": "SPECIES_CHEWTLE"
++              },
++              {
++                "min_level": 35,
++                "max_level": 38,
++                "species": "SPECIES_ARAQUANID"
++              },
++              {
++                "min_level": 35,
++                "max_level": 38,
++                "species": "SPECIES_BARBARACLE"
++              },
++              {
++                "min_level": 35,
++                "max_level": 38,
++                "species": "SPECIES_DREDNAW"
++              },
++              {
++                "min_level": 35,
++                "max_level": 38,
++                "species": "SPECIES_GASTRODON"
++              },
++              {
++                "min_level": 35,
++                "max_level": 38,
++                "species": "SPECIES_ARAQUANID"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_WRACKFORD",
++          "base_label": "gMeridianWrackford",
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 20,
++                "max_level": 23,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 20,
++                "max_level": 23,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_CHEWTLE"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 38,
++                "max_level": 41,
++                "species": "SPECIES_BARBARACLE"
++              },
++              {
++                "min_level": 38,
++                "max_level": 41,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 38,
++                "max_level": 41,
++                "species": "SPECIES_DREDNAW"
++              },
++              {
++                "min_level": 38,
++                "max_level": 41,
++                "species": "SPECIES_GASTRODON"
++              },
++              {
++                "min_level": 38,
++                "max_level": 41,
++                "species": "SPECIES_ARAQUANID"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_COLDRUN",
++          "base_label": "gMeridianColdrun",
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 32,
++                "max_level": 35,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 32,
++                "max_level": 35,
++                "species": "SPECIES_CHEWTLE"
++              },
++              {
++                "min_level": 32,
++                "max_level": 35,
++                "species": "SPECIES_SPHEAL"
++              },
++              {
++                "min_level": 45,
++                "max_level": 48,
++                "species": "SPECIES_SEALEO"
++              },
++              {
++                "min_level": 45,
++                "max_level": 48,
++                "species": "SPECIES_AZUMARILL"
++              },
++              {
++                "min_level": 45,
++                "max_level": 48,
++                "species": "SPECIES_DREDNAW"
++              },
++              {
++                "min_level": 45,
++                "max_level": 48,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 45,
++                "max_level": 48,
++                "species": "SPECIES_SPHEAL"
 +              }
 +            ]
 +          }
@@ -3442,3 +4085,14 @@ diff --git a/src/option_menu.c b/src/option_menu.c
 +    }
      CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
  }
+diff --git a/include/config/overworld.h b/include/config/overworld.h
+--- a/include/config/overworld.h
++++ b/include/config/overworld.h
+@@ -92,6 +92,6 @@
+ #define OW_TIMES_OF_DAY                 GEN_LATEST   // Different generations have the times of day change at different times.
+ #define OW_USE_FAKE_RTC                 FALSE        // When TRUE, seconds on the in-game clock will only advance once every 60 playTimeVBlanks (every 60 frames).
+ #define OW_ALTERED_TIME_RATIO           GEN_LATEST   // In GEN_8_PLA, the time in game moves forward 60 seconds for every second in the RTC. In GEN_9, it is 20 seconds. TIME_DEBUG is 1:1, and meant for debugging purposes. This has no effect if OW_USE_FAKE_RTC is FALSE.
+-#define OW_TIME_OF_DAY_ENCOUNTERS       FALSE        // If TRUE, will allow the user to define and use different encounter tables based on the time of day.
++#define OW_TIME_OF_DAY_ENCOUNTERS       TRUE         // If TRUE, will allow the user to define and use different encounter tables based on the time of day.
+ #define OW_TIME_OF_DAY_DISABLE_FALLBACK FALSE        // If TRUE, if the encounter table for a specific map and time is empty, the area will have no encounters instead of falling back to the vanilla map and time.
+ #define OW_TIME_OF_DAY_FALLBACK         TIME_MORNING // The time of day that encounter tables fall back to. If you set OW_TIMES_OF_DAY to GEN_3, change this to TIME_DAY or you won't have any encounters!

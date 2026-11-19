@@ -34,6 +34,17 @@ script MeridianBellmouth_FoghornSign {
 }
 
 script MeridianBellmouth_DockWatch {
+    if (flag(FLAG_BADGE03_GET) && !flag(FLAG_MERIDIAN_GOOD_ROD_RECEIVED)) {
+        lock
+        faceplayer
+        msgbox(format("Boats are running late again. Might as well fish. Here, this line can reach the deeper water."))
+        giveitem(ITEM_GOOD_ROD)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_GOOD_ROD_RECEIVED)
+        }
+        release
+        end
+    }
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("If the manifest says WRACKFORD PORT, keep it dry. They work with water up to their knees down there."), MSGBOX_NPC)
     } else {

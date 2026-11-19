@@ -7,6 +7,17 @@ mapscripts MeridianBreakwater_MapScripts {
 }
 
 script MeridianBreakwater_Dockhand {
+    if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED) && !flag(FLAG_MERIDIAN_OLD_ROD_RECEIVED)) {
+        lock
+        faceplayer
+        msgbox(format("Finn's off already? They never did have the patience for fishing. Here, see what bites."))
+        giveitem(ITEM_OLD_ROD)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_OLD_ROD_RECEIVED)
+        }
+        release
+        end
+    }
     msgbox(format("I count Wingull from this pier every morning.\pThis week, I can count them on one hand."), MSGBOX_NPC)
 }
 

@@ -151,12 +151,12 @@ def item_sources(game, shop_stages, item_requirements, starter_count):
     return sources
 
 
-def wild_sources(engine, weights, tables):
+def wild_sources(engine, tables):
     file = engine / "src/data/region_map/region_map_sections.json"
     names = {entry["id"]: entry["name"].title()
              for entry in json.loads(file.read_text())["map_sections"] if "name" in entry}
     sources = defaultdict(list)
-    for section, badges, slots in sorted(tables, key=lambda entry: (entry[1], names[entry[0]])):
+    for section, badges, slots, weights, method in sorted(tables, key=lambda entry: (entry[1], names[entry[0]])):
         levels = defaultdict(set)
         rates = Counter()
         for slot, weight in zip(slots, weights):
@@ -170,11 +170,12 @@ def wild_sources(engine, weights, tables):
                 level_text = ", ".join(map(str, sorted(choices)))
             else:
                 level_text = str(low) if low == high else f"{low}–{high}"
-            sources[species].append((badges, f"{names[section]} (Lv. {level_text}, {rate}%)"))
+            prefix = f"{method}, " if method else ""
+            sources[species].append((badges, f"{names[section]} ({prefix}Lv. {level_text}, {rate}%)"))
     return sources
 
 
-def render(engine, game, order, starters, weights, tables, shop_stages):
+def render(engine, game, order, starters, tables, shop_stages):
     blocks, aliases = engine_species(engine)
     item_config = (engine / "include/config/item.h").read_text()
     held_item_mode = re.search(r"(?m)^#define\s+I_USE_EVO_HELD_ITEMS_FROM_BAG\s+(TRUE|FALSE)\b", item_config)
@@ -202,7 +203,7 @@ def render(engine, game, order, starters, weights, tables, shop_stages):
                 raise ValueError(f"{source} evolves into {target}, which is missing from the regional order")
             incoming[entry].append(describe_evolution(species, method, parameter, conditions, form))
 
-    wild = wild_sources(engine, weights, tables)
+    wild = wild_sources(engine, tables)
     item_requirements = {rule.item for options in incoming.values() for rule in options if rule.item}
     items = item_sources(game, shop_stages, item_requirements, len(starters))
     for species in wild:
@@ -248,7 +249,7 @@ def render(engine, game, order, starters, weights, tables, shop_stages):
         f"- {sum(stage == 5 for stage, _ in reachable.values())} regional entries first become obtainable after the Dock Badge opens Wrackyard.",
         f"- {sum(stage == 6 for stage, _ in reachable.values())} regional entries first become obtainable after the Copper Badge opens Copperline.",
         f"- {sum(stage == 7 for stage, _ in reachable.values())} regional entries first become obtainable after the Summit Badge and Pell's survey open Cloudstep Path.",
-        "- Wild percentages are shares of the map's land encounter slots. They describe the species selection after an encounter starts.",
+        "- Wild percentages describe species selection after an encounter starts. Fishing odds are per rod, with a time of day listed where fishing tables vary.",
         "- Friendship and time requirements use the pinned engine's rules. Time-dependent evolutions require a working in-game clock.",
         "- Trainer sightings can add seen records. Breeding and link trading have no playable entry point in this slice.",
         "- Wild Wooper and Zigzagoon are their original forms. The cave encounter is West Sea Shellos. Own Tempo Rockruff and Dusk Lycanroc have no fresh-save source.",

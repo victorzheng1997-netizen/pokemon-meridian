@@ -31,6 +31,12 @@ COLDRUN_PRESSURE_LOG = "FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG"
 LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 WARP_BEHAVIORS = {0x60, 0x61, 0x65, 0x69}
+FISHABLE_BEHAVIORS = {0x10, 0x11, 0x12, 0x14, 0x15, 0x20, 0x21, 0x22, 0x23}
+ROD_GIFTS = {
+    "old_rod": ("MeridianBreakwater", "MeridianBreakwater_Dockhand", 0),
+    "good_rod": ("MeridianBellmouth", "MeridianBellmouth_DockWatch", 3),
+    "super_rod": ("MeridianWrackford", "MeridianWrackford_Salvager", 5),
+}
 
 
 def require(condition, message):
@@ -225,14 +231,31 @@ def validate_dex(source_maps, badge_stages):
 
     encounters = read_json(ENGINE / "src/data/wild_encounters.json")["wild_encounter_groups"]
     wild = next(group for group in encounters if group["label"] == "gWildMonHeaders")
-    weights = next(field["encounter_rates"] for field in wild["fields"] if field["type"] == "land_mons")
+    fields = {field["type"]: field for field in wild["fields"]}
+    weights = fields["land_mons"]["encounter_rates"]
+    fishing = fields["fishing_mons"]
     require(sum(weights) == 100, "Land encounter weights must sum to 100")
     meridian_ids = {area.id for area in source_maps}
+    tables = {}
+    fishing_tables = {}
     for entry in wild["encounters"]:
-        if entry["map"] in meridian_ids:
-            require(set(entry) <= {"map", "base_label", "land_mons"},
-                    f"{entry['map']}: model the new encounter method in the availability report")
-    tables = {entry["map"]: entry["land_mons"] for entry in wild["encounters"] if "land_mons" in entry}
+        if entry["map"] not in meridian_ids:
+            continue
+        require(set(entry) <= {"map", "base_label", "land_mons", "fishing_mons"},
+                f"{entry['map']}: model the new encounter method in the availability report")
+        night = entry["base_label"].endswith("_Night")
+        if "land_mons" in entry:
+            require(not night, f"{entry['map']}: model time-specific land encounters")
+            tables[entry["map"]] = entry["land_mons"]
+        if "fishing_mons" in entry:
+            fishing_tables.setdefault(entry["map"], {})[night] = entry["fishing_mons"]
+
+    sources = {area.name: area for area in source_maps}
+    for rod, (name, script, stage) in ROD_GIFTS.items():
+        require(f"giveitem(ITEM_{rod.upper()})" in map_script(sources[name]),
+                f"{name}: missing {rod} gift")
+        require(any(count == stage and interaction_reachable(sources[name], script, tiles)
+                    for count, tiles in badge_stages), f"{name}: inaccessible {rod} gift")
     print(f"Regional Pokédex: {len(order)} ordered entries. Starter choice: {', '.join(starters)}.")
     reachable_tables = []
     for area in source_maps:
@@ -269,8 +292,47 @@ def validate_dex(source_maps, badge_stages):
     }
     require({"MAKUHITA", "SHELLOS", "WOOPER"} <= catchable_before_badge,
             "Missing a pre-badge Rock-type counter")
-    print(f"Available before badge 1: {len(catchable_before_badge)} wild species, plus the starter choice.")
-    return order, starters, weights, reachable_tables
+    print(f"Available before badge 1 on land: {len(catchable_before_badge)} wild species, plus the starter choice.")
+    availability_tables = [(section, badge, slots, weights, "")
+                           for section, badge, slots in reachable_tables]
+
+    for area in source_maps:
+        if area.id not in fishing_tables:
+            continue
+        shore = set()
+        for y in range(area.height):
+            for x in range(area.width):
+                if not area.walkable(x, y) or area.elevation(x, y) != 3:
+                    continue
+                for dx, dy in DIRECTIONS.values():
+                    tx, ty = x + dx, y + dy
+                    if (area.in_bounds(tx, ty)
+                            and area.behavior(tx, ty) in FISHABLE_BEHAVIORS
+                            and not compatible_elevations(3, area.elevation(tx, ty))
+                            and not ((area.blocks[ty * area.width + tx] >> 10) & 3)):
+                        shore.add((area.id, x, y))
+        shore_stage = next((badges for badges, tiles in badge_stages if shore & tiles), None)
+        require(shore_stage is not None, f"{area.name}: no reachable fishing bank")
+        period_tables = fishing_tables[area.id]
+        require(False in period_tables, f"{area.name}: fishing needs a daytime fallback")
+        for night, table in period_tables.items():
+            slots = table["mons"]
+            require(1 <= table["encounter_rate"] <= 100
+                    and len(slots) == len(fishing["encounter_rates"]), f"{area.name}: invalid fishing table")
+            for slot in slots:
+                require(slot["species"].removeprefix("SPECIES_") in roster
+                        and 1 <= slot["min_level"] <= slot["max_level"] <= 100,
+                        f"{area.name}: invalid fishing slot {slot}")
+            for rod, indices in fishing["groups"].items():
+                rates = [fishing["encounter_rates"][i] for i in indices]
+                require(sum(rates) == 100, f"{rod}: encounter weights must sum to 100")
+                stage = max(shore_stage, ROD_GIFTS[rod][2])
+                label = rod.replace("_", " ").title()
+                if True in period_tables:
+                    label += ", night" if night else ", day"
+                availability_tables.append((area.data["region_map_section"], stage,
+                                            [slots[i] for i in indices], rates, label))
+    return order, starters, availability_tables
 
 
 def interaction_reachable(area, script, reachable):
