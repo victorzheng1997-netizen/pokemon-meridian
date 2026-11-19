@@ -1,0 +1,141 @@
+{
+  "id": "MAP_MERIDIAN_BELLMOUTH_SLUICE_2F",
+  "name": "MeridianBellmouthSluice2F",
+  "layout": "LAYOUT_MERIDIAN_BELLMOUTH_SLUICE_2F",
+  "music": "MUS_DUMMY",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_BELLMOUTH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_SLUICE_ARDEN",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "x": 4,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianBellmouthSluice2F_Arden",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_SLUICE_TAMSIN",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 16,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianBellmouthSluice2F_Tamsin",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_SLUICE_WICK",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 1,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianBellmouthSluice2F_Wick",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_SLUICE_VANE",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 5,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianBellmouthSluice2F_Vane",
+      "flag": "FLAG_MERIDIAN_SLUICE_VAULT_SCENE"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_SLUICE_RUSK",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 7,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianBellmouthSluice2F_Rusk",
+      "flag": "FLAG_MERIDIAN_SLUICE_VAULT_SCENE"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 14,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_BELLMOUTH_SLUICE_1F",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianBellmouthSluice2F_CarbonCopy"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianBellmouthSluice2F_Phone"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianBellmouthSluice2F_Manifest"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianBellmouthSluice2F_Window"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_SOUTH",
+      "script": "MeridianBellmouthSluice2F_Tank"
+    }
+  ]
+}

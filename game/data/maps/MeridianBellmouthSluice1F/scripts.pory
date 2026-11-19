@@ -1,0 +1,60 @@
+mapscripts MeridianBellmouthSluice1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call_if_defeated(TRAINER_MERIDIAN_SLUICE_JORY, MeridianBellmouthSluice1F_JoryStepAside)
+    }
+}
+
+script MeridianBellmouthSluice1F_Publicity {
+    msgbox(format("SLUICE RECLAMATION\pNine boats out. Nine boats back. Ask about our new harbor signal."), MSGBOX_SIGN)
+}
+
+script MeridianBellmouthSluice1F_StaffDoor {
+    msgbox(format("STAFF ONLY\nUse the east stair for records."), MSGBOX_SIGN)
+}
+
+script MeridianBellmouthSluice1F_Moss {
+    trainerbattle_single(TRAINER_MERIDIAN_SLUICE_MOSS, MeridianBellmouthSluice1F_MossIntro, MeridianBellmouthSluice1F_MossLost)
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("Someone asked for the returns. The copy's upstairs, if nobody's taken it."))
+    } elif (flag(FLAG_BADGE04_GET)) {
+        msgbox(format("The big bell at the GYM? Believe me, I've thought about getting one."))
+    } else {
+        msgbox(format("Chewtle, I'm going to ring it once. Try not to take that personally."))
+    }
+    release
+}
+
+text MeridianBellmouthSluice1F_MossIntro {
+    format("No, Chewtle, you can't eat the bell. You'll have to get a job like the rest of us.\pOh! Are you here for a battle? Come on, Chewtle. Spit it out.")
+}
+
+text MeridianBellmouthSluice1F_MossLost {
+    format("You could've chewed the sign. I hate that sign.")
+}
+
+script MeridianBellmouthSluice1F_Jory {
+    trainerbattle_single(TRAINER_MERIDIAN_SLUICE_JORY, MeridianBellmouthSluice1F_JoryIntro, MeridianBellmouthSluice1F_JoryLost, MeridianBellmouthSluice1F_JoryWon)
+    msgbox(format("Go on, then. I was downstairs getting tea."), MSGBOX_NPC)
+}
+
+script MeridianBellmouthSluice1F_JoryWon {
+    setobjectxy(LOCALID_MERIDIAN_SLUICE_JORY, 11, 5)
+    call(MeridianBellmouthSluice1F_JoryStepAside)
+    msgbox(format("JORY: Go on, then. I was downstairs getting tea."))
+    release
+}
+
+script(local) MeridianBellmouthSluice1F_JoryStepAside {
+    setobjectxyperm(LOCALID_MERIDIAN_SLUICE_JORY, 11, 5)
+    return
+}
+
+text MeridianBellmouthSluice1F_JoryIntro {
+    format("Turn around. If you get caught up here, they'll ask who let you past.\pI can't have my mum hear I lost this job.")
+}
+
+text MeridianBellmouthSluice1F_JoryLost {
+    format("Go on, then. I was downstairs getting tea.")
+}

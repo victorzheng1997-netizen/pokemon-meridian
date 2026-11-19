@@ -113,3 +113,11 @@ On repeat:
 - On a loss, use standard whiteout and trainer defeat handling. Pair any scripted lock with release and a route back to Bellmouth Clinic. The boss for this office is Arden. Vane leaves without a battle.
 - The east cutoff still requires the Signal Badge and the lead. The lower-steps warning is story direction. Keep the existing Dry Dock device report and berth checks.
 - Add a short Finn beat at Dry Dock only when that stretch is in scope. This scene gives their location and motive without requiring a new battle or a new progression flag.
+
+## Registration
+
+The two floors append Meridian map numbers 49 and 50. Bellmouth outbound slot 5 goes to the right exit mat on 1F. Both exit mats return to that same exterior slot. Trainer IDs 895–899 are Moss, Jory, Tamsin, Wick and Arden, with native defeat flags 0x904–0x908. After Jory's win, he moves from (12, 5) to (11, 5) to clear the stair approach. Arden's native defeat flag opens the vault. The cutscene stages Rusk in the room as Vane takes the call, so both can leave along the same path without crossing the player at the ledger.
+
+The public shipping office gives a tip and the vault's carbon copy sets the original berth-three flag. Already-earned flags continue to open the east road on older saves. Two unused permanent flags record the vault scene and Pell's follow-up. The exterior initially keeps that Pell object hidden. The store and museum exits temporarily occupy disabled slots 3 and 4 until their interiors are registered.
+
+The field-office build at SHA-256 `eadca8d64083ff75b2bf9dd4ad036d34869888a1f007116d8d84a79362cd4e77` passed the 51-map validator and the Gen 9 trainer legality check. In mGBA, a disposable older save entered via Bellmouth, won both sight-triggered battles, read the copy, spoke to Pell, and retained the new state through Save and Continue. Both exit mats, both stair directions, the initially sealed vault, the repeat ledger, and an older save's Foghorn access were checked. Optional fights and whiteout were not exercised in this pass.

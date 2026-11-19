@@ -1,4 +1,10 @@
 mapscripts MeridianBellmouth_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE)) {
+            setflag(FLAG_TEMP_6)
+        }
+    }
+
     MAP_SCRIPT_ON_LOAD {
         if (!flag(FLAG_BADGE04_GET) || !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             setmetatile(58, 21, 0x33E, TRUE)
@@ -27,7 +33,7 @@ script MeridianBellmouth_FoghornSign {
     if (!flag(FLAG_BADGE04_GET)) {
         msgbox(format("FOGHORN WALK\pThis cut is closed in fog. SIGNAL BADGE holders may pass."), MSGBOX_SIGN)
     } elif (!flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("FOGHORN WALK\pCheck in at the shipping office for your berth number."), MSGBOX_SIGN)
+        msgbox(format("FOGHORN WALK\pAsk PELL at the shipping office about the missing return."), MSGBOX_SIGN)
     } else {
         msgbox(format("FOGHORN WALK\pFollow the old horn road east to WRACKFORD PORT."), MSGBOX_SIGN)
     }
@@ -352,6 +358,20 @@ script MeridianBellmouth_Ewan {
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("Everyone headed east on foot. I went back and checked the price of the bell again."))
         }
+    }
+    release
+}
+
+
+script MeridianBellmouth_PellOutside {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_SLUICE_PELL_BRIEFED)) {
+        msgbox(format("PELL: WRACKFORD PORT. Berth three. I can still smell the ink on that copy."))
+    } else {
+        msgbox(format("PELL: Oh, thank goodness. I was about to go in after you. I'd got as far as holding the door. Twice.\pDid you say the line went dead? Then we haven't got till morning."))
+        msgbox(format("PELL: Take FOGHORN WALK east. Stay on the crest. It takes you to WRACKFORD PORT.\pFINN went to the dry dock. They said they were only going to look. You know what they're like. Please catch up with them."))
+        setflag(FLAG_MERIDIAN_SLUICE_PELL_BRIEFED)
     }
     release
 }

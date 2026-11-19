@@ -31,6 +31,7 @@ COLDRUN_PRESSURE_LOG = "FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG"
 LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 ANIMATED_DOOR = 0x69
+RESERVED_WARP_ELEVATION = 255
 WARP_BEHAVIORS = {0x60, 0x61, 0x65, ANIMATED_DOOR}
 FISHABLE_BEHAVIORS = {0x10, 0x11, 0x12, 0x14, 0x15, 0x20, 0x21, 0x22, 0x23}
 ROD_GIFTS = {
@@ -47,6 +48,11 @@ def require(condition, message):
 
 def read_json(path):
     return json.loads(path.read_text())
+
+
+def reserved_warp(event):
+    # A door awaiting its interior keeps its index without a triggerable elevation.
+    return event["dest_map"] == "MAP_UNDEFINED" and event["elevation"] == RESERVED_WARP_ELEVATION
 
 
 def compatible_elevations(source, target):
@@ -78,8 +84,10 @@ class Map:
         self.warps = self.data["warp_events"]
         self.connections = self.data["connections"] or []
         self.objects = self.data["object_events"]
-        self.warp_tiles = {(event["x"], event["y"]): event for event in self.warps}
-        require(len(self.warp_tiles) == len(self.warps), f"{self.name}: duplicate warp coordinates")
+        active_warps = [event for event in self.warps if not reserved_warp(event)]
+        self.warp_tiles = {(event["x"], event["y"]): event for event in active_warps}
+        require(len({(event["x"], event["y"]) for event in self.warps}) == len(self.warps),
+                f"{self.name}: duplicate warp coordinates")
         require(len({event["local_id"] for event in self.objects}) == len(self.objects),
                 f"{self.name}: duplicate object local ID")
         primary, secondary = (tileset_data(layout[key]) for key in ("primary_tileset", "secondary_tileset"))
@@ -147,6 +155,7 @@ def destination(maps, warp):
     target_id = int(warp["dest_warp_id"])
     require(0 <= target_id < len(target.warps), f"Invalid warp index: {warp}")
     event = target.warps[target_id]
+    require(not reserved_warp(event), f"Warp returns to a reserved slot: {warp}")
     return target.id, event["x"], event["y"]
 
 
@@ -217,7 +226,7 @@ def trainer_sight_tiles(area, script, badge):
     trainer = next((event for event in area.objects if event["script"] == script), None)
     require(trainer is not None, f"{area.name}: missing required battle {script}")
     require(trainer["trainer_type"] == "TRAINER_TYPE_NORMAL" and trainer["flag"] == badge,
-            f"{area.name}: {script} needs directional sight and its legacy badge bypass")
+            f"{area.name}: {script} has the wrong sight type or visibility flag")
     prefix = "MOVEMENT_TYPE_FACE_"
     facing = trainer["movement_type"].removeprefix(prefix).lower()
     require(trainer["movement_type"].startswith(prefix) and facing in DIRECTIONS,
@@ -612,7 +621,7 @@ def validate(warning_limit=12):
                     f"{area.name} ({obj['x']}, {obj['y']}): {obj['graphics_id']} is FRLG-only and never draws in Emerald")
 
     for area in source_maps:
-        for warp in area.warps:
+        for warp in area.warp_tiles.values():
             x, y = warp["x"], warp["y"]
             require(area.walkable(*warp_access_position(area, x, y)),
                     f"{area.name}: impassable warp tile: {warp}")
@@ -752,8 +761,27 @@ def validate(warning_limit=12):
     require(len(ice_crossing) == 4 and all(cold_gym.walkable(x, y) for _, x, y in ice_crossing),
             "Coldrun Gym must open the full two-lane footbridge")
     cloudstep_closed = cloudstep_gate | ice_crossing
+    sluice_1f = maps["MAP_MERIDIAN_BELLMOUTH_SLUICE_1F"]
+    sluice_2f = maps["MAP_MERIDIAN_BELLMOUTH_SLUICE_2F"]
+    before_jory_moved = moved
+    moved = moved | moved_object(sluice_1f, "LOCALID_MERIDIAN_SLUICE_JORY")
     before_call = walk(maps, start, kiln_flags, moved, signal_gate | foghorn_gate)
     after_kiln = walk(maps, start, kiln_flags, moved, foghorn_gate)
+    jory_sight = trainer_sight_tiles(sluice_1f, "MeridianBellmouthSluice1F_Jory", "0")
+    arden_sight = trainer_sight_tiles(sluice_2f, "MeridianBellmouthSluice2F_Arden", "0")
+    vault_gate = {(sluice_2f.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x269,\s*TRUE\)", map_script(sluice_2f)
+    )}
+    require(len(vault_gate) == 1 and all(sluice_2f.walkable(x, y) for _, x, y in vault_gate),
+            "Sluice vault gate needs an open base tile")
+    before_jory = walk(maps, start, kiln_flags, before_jory_moved, foghorn_gate | jory_sight)
+    require(not any(map_id == sluice_2f.id for map_id, _, _ in before_jory),
+            "Jory must guard every path to the Sluice stairs")
+    before_arden = walk(maps, start, kiln_flags, moved, foghorn_gate | vault_gate | arden_sight)
+    copy = "MeridianBellmouthSluice2F_CarbonCopy"
+    require(not interaction_reachable(sluice_2f, copy, before_arden)
+            and interaction_reachable(sluice_2f, copy, after_kiln),
+            "Arden must guard the vault copy, with a reachable path once the gate opens")
     signal_flags = kiln_flags | {SIGNAL_BADGE, "FLAG_MERIDIAN_PELL_RECORD_READ"}
     before_bridge = walk(maps, start, signal_flags, moved, dock_bridge | yard_gate)
     after_bridge = walk(maps, start, signal_flags, moved, yard_gate)
