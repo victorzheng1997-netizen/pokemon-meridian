@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Estimate Badge 4–8 arrival levels from the prepared Meridian engine data."""
 
+import argparse
 from bisect import bisect_right
 from dataclasses import dataclass
 from functools import cache
@@ -82,7 +83,7 @@ def load_experience():
                    "B_TRAINER_EXP_MULTIPLIER": "GEN_LATEST"},
         "pokemon": {"P_UPDATED_EXP_YIELDS": "GEN_LATEST"},
         "caps": {"B_EXP_CAP_TYPE": "EXP_CAP_NONE"},
-        "item": {"I_EXP_SHARE_FLAG": "0"},
+        "item": {"I_EXP_SHARE_FLAG": "0x68", "I_EXP_SHARE_ITEM": "GEN_6"},
     }
     for file, settings in configs.items():
         text = (ENGINE / f"include/config/{file}.h").read_text()
@@ -108,9 +109,11 @@ def load_experience():
     initializer = battle_source.split("sExperienceScalingFactors[] =", 1)[1].split("};", 1)[0]
     factors = tuple(map(int, re.findall(r"\d+", initializer)))
 
-    def award(foe, recipient_level):
+    def award(foe, recipient_level, *, shared=False):
         species, foe_level = foe
         base = base_yield(species) * foe_level // 5
+        if shared:
+            base = max(1, base // 2)
         return base * factors[2 * foe_level + 10] // factors[foe_level + recipient_level + 10] + 1
 
     return award
@@ -128,7 +131,7 @@ def level_at(experience):
     return bisect_right(LEVEL_FLOORS, experience) - 1
 
 
-def project(stretches, start, members, wild_count, optionals, teams, wild, award, *, gym_switch=False):
+def project(stretches, start, members, wild_count, optionals, teams, wild, award, *, gym_switch=False, exp_share=False):
     rng = random.Random(20261119)
     arrivals = [[] for _ in stretches]
     for _ in range(SAMPLES):
@@ -138,11 +141,15 @@ def project(stretches, start, members, wild_count, optionals, teams, wild, award
         def gain(foes, switch_first=False):
             nonlocal turn
             for index, foe in enumerate(foes):
-                recipient = turn % members
-                experience[recipient] += award(foe, level_at(experience[recipient]))
+                participants = {turn % members}
                 if switch_first and index == 0:
-                    partner = (turn + 1) % members
-                    experience[partner] += award(foe, level_at(experience[partner]))
+                    participants.add((turn + 1) % members)
+                for recipient in range(members):
+                    shared = recipient not in participants
+                    if exp_share or not shared:
+                        level = level_at(experience[recipient])
+                        if level < 100:
+                            experience[recipient] += award(foe, level, shared=shared)
                 turn += 1
 
         for index, stretch in enumerate(stretches):
@@ -181,7 +188,7 @@ def print_budgets(teams, wild, award):
               f"{', '.join(required) or 'None'} | {', '.join(optional)} (Gym {gym}) | {', '.join(habitats)}")
 
 
-def print_projections(teams, wild, award):
+def print_projections(teams, wild, award, *, exp_share):
     scenarios = (
         ("2 Pokémon, required fights only", 20, 22, 2, 0, False, False),
         ("2 Pokémon, every optional", 20, 22, 2, 0, True, False),
@@ -195,9 +202,9 @@ def print_projections(teams, wild, award):
     print("Arrival levels (median per rank with middle 80% range if different)")
     print("Scenario | After Tilda | Orrin | After Orrin | Renn | Halda | Corwin | Petra")
     for label, before_four, after_four, members, wild_count, optionals, gym_switch in scenarios:
-        pre_four = project(STRETCHES[:1], before_four, members, wild_count, optionals, teams, wild, award)
+        pre_four = project(STRETCHES[:1], before_four, members, wild_count, optionals, teams, wild, award, exp_share=exp_share)
         late_game = project(STRETCHES[1:], after_four, members, wild_count, optionals, teams, wild, award,
-                            gym_switch=gym_switch)
+                            gym_switch=gym_switch, exp_share=exp_share)
         entries = []
         for rolls in pre_four + late_game:
             levels = []
@@ -211,12 +218,16 @@ def print_projections(teams, wild, award):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--exp-share", choices=("off", "on"), default="off")
+    args = parser.parse_args()
     teams = trainer_teams()
     wild = wild_tables()
     award = load_experience()
     print_budgets(teams, wild, award)
     print()
-    print_projections(teams, wild, award)
+    print(f"Party-wide Exp. Share {args.exp_share.upper()}")
+    print_projections(teams, wild, award, exp_share=args.exp_share == "on")
 
 
 if __name__ == "__main__":

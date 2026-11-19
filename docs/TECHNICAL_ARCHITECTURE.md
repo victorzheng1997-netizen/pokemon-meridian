@@ -80,3 +80,9 @@ The build records the applied integration patch under `.local/`. When that patch
 5. Run `./scripts/build-rom` and follow the test plan. Verify a fresh boot after map ID or save changes.
 
 The first checkout needs network access. Afterwards, a build uses the pinned checkout and the installed tools. The stock expansion campaign was used as a source dependency. Baseline validation covered upstream host tooling and source generation. The boot and gameplay checks use Meridian's ROM.
+
+## Optional Exp. Share
+
+The Gen 6 key item and the in-game Options row both toggle permanent flag `0x68`. It starts off. The title-screen Options menu omits this save-specific setting. Proposed item pickup is from a researcher at Bellmouth's planned maritime museum, before Orrin and independent of the Sluice story. The item can serve as an introduction to the setting while players can toggle it earlier from Options.
+
+Run `python3 scripts/level-curve.py --exp-share off` to tune Gym arrival levels. Repeat with `--exp-share on` to check the extra experience. In the current two-member model with optional fights and eight wild wins per stretch, median arrivals with it off/on are Lv. 20/21 vs. 21/21 at Orrin, 23/23 vs. 23/24 at Renn, and 33/33 vs. 36/36 at Petra. The model gives non-participants half base experience before level scaling and assumes all modeled party members are eligible for experience. These results are arrival estimates for the current trainer roster.
