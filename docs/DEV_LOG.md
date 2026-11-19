@@ -1,5 +1,7 @@
 # Development log
 
+Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
+
 ## 2026-11-19 · Battle Bond starter
 
 Larch's Froakie keeps Protean through its Lv. 16 evolution and gains Gen 7 Battle Bond as Greninja at Lv. 36. Verified the native evolutions, the alternate outcome for a Frogadier with a different met location, and Save and Continue in mGBA. In a singles trainer battle, a knockout triggered Ash-Greninja and applied its form stats. The battle ending restored Greninja. Verified the close-up back sprite with the wrapped scarf in a trainer battle in both the normal and shiny palettes. [Mechanics and sprite credits](TECHNICAL_ARCHITECTURE.md#mechanics-baseline)

@@ -1,12 +1,5 @@
 # Test plan
 
-## Pokédex and existing habitats
-
-- Regenerate [availability](AVAILABILITY.md) with `python3 scripts/validate-content.py --availability`. Check the original 106 entries retain their numbers and the four appended entries match the [roster plan](POKEDEX_ROSTER_PLAN.md).
-- In mGBA, catch Rockruff in Tidepool Cave, Pineco in Sedge Flats, Torkoal on Kiln Road, and Gligar on Foghorn Walk. Confirm each is registered, open its field note, and Save and Continue.
-- Buy the two stones at Reedbud Supply and the four items at Quay Supply. Test a purchased stone, the friendship level-up routes, and Gligar's nighttime level-up with and without a Razor Fang. Use an emulator clock with known local hours to verify the time gates and both ordinary Lycanroc forms.
-- Open a legacy Mudkip entry and a fresh Froakie entry on the rebuilt ROM. Compare location, party, and story flags when continuing a copy of the Desktop save on both builds.
-
 ## Build checks
 
 - Run `./scripts/build-rom` and check the compiler and linker output. A successful link is the start of a gameplay check.
@@ -199,11 +192,18 @@ For a play-based review, begin with a fresh game and capture the choices made th
 | Battle Petra, lose, win, and save before the reward | Whiteout goes to Coldrun Clinic. The log and crossing persist. Reopen after winning and claim the eighth badge and Ice Beam. With a full TM pocket, save the badge and claim the TM once when space is available. |
 | Face Runa and Skye and encounter wild Pokémon | Both optional battles have different permanent defeat flags. Native wild encounters and captures work on Cloudstep Path and in the Icehouse. |
 
+## Pokédex and existing habitats
+
+- Regenerate [availability](AVAILABILITY.md) with `python3 scripts/validate-content.py --availability`. Check the original 106 entries retain their numbers and the four appended entries match the [roster plan](POKEDEX_ROSTER_PLAN.md).
+- In mGBA, catch Rockruff in Tidepool Cave, Pineco in Sedge Flats, Torkoal on Kiln Road, and Gligar on Foghorn Walk. Confirm each is registered, open its field note, and Save and Continue.
+- Buy the two stones at Reedbud Supply and the four items at Quay Supply. Test a purchased stone, the friendship level-up routes, and Gligar's nighttime level-up with and without a Razor Fang. Use an emulator clock with known local hours to verify the time gates and both ordinary Lycanroc forms.
+- Open a legacy Mudkip entry and a fresh Froakie entry on the rebuilt ROM. Compare location, party, and story flags when continuing a copy of the Desktop save on both builds.
+
 ## Reproducible visual capture
 
 Use the headless mGBA frame runner with disposable saves from each stage. For Copperhold, supply a Dock Badge save from before tram repair and a save with all three relays and Halda's test bay open. The capture script makes temporary continue-warp fixtures, checks the actual position in emulator memory, and writes native PNGs and a manifest. This procedure covers fixed views and alternate animation frames. Use a normal playthrough to verify warps and progression.
 
-Compile the runner against a locally built mGBA 0.10.5 library. These paths match this workspace's local source and build folders. The capture script needs Python with Pillow.
+Supply your own disposable saves for the placeholders: one before the Shoal Badge, one after it, and one after the Reed Badge. The other paths are fixtures kept in this workspace. Compile the runner against a locally built mGBA 0.10.5 library. These paths match this workspace's local source and build folders. The capture script needs Python with Pillow.
 
 ```sh
 clang -I .local/tools/mgba-source/include -I .local/tools/mgba-build/include \
@@ -214,8 +214,8 @@ clang -I .local/tools/mgba-source/include -I .local/tools/mgba-build/include \
   --runner .local/qa/mgba-capture \
   --nm .local/tools/arm-gnu-toolchain-14.2.rel1-darwin-arm64-arm-none-eabi/bin/arm-none-eabi-nm \
   --rom .local/engine/pokeemerald.gba --elf .local/engine/pokeemerald.elf \
-  --save .local/qa/pre-badge.sav --badge-save .local/qa/post-badge.sav \
-  --reed-save .local/qa/post-reed.sav --kiln-save .local/qa/cinder/tilda-win.sav \
+  --save <pre-badge.sav> --badge-save <post-badge.sav> \
+  --reed-save <post-reed.sav> --kiln-save .local/qa/cinder/tilda-win.sav \
   --signal-save .local/qa/badge4/orrin-won.sav --dock-save .local/qa/badge5/tour.sav \
   --yard-save .local/qa/badge5/renn-won.sav --copper-save .local/qa/badge6/tour.sav \
   --output .local/qa/visual/candidate
@@ -236,6 +236,6 @@ python3 scripts/validate-content.py --all-advisories
 python3 scripts/qa/scan-assemblies.py
 ```
 
-The assembly scan lists tree caps, forest tips, rock bases, hedge fragments, forest over open water and blocked grass at map edges. Inspect each candidate in the render and in mGBA. [Map QA techniques](MAP_QA_TECHNIQUES.md) explains the method.
+Follow [Map QA techniques](MAP_QA_TECHNIQUES.md) to read the renders, scan candidates, and validator advisories.
 
-Use a map's tileset and the matching Emerald assembly to confirm furniture, windows, thresholds, and pier or bridge ends individually. The static render flattens the background layers. Inspect collision, object layering, changing water, and scripted tile changes in mGBA. Review each validator advisory at its coordinates and record the checked ROM and findings in [MAP_AUDIT.md](../MAP_AUDIT.md).
+Inspect collision, object layering, changing water, and scripted tile changes in mGBA, because the static render flattens the background layers. Record the checked ROM and findings in [MAP_AUDIT.md](../MAP_AUDIT.md).
