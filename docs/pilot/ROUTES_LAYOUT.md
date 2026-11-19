@@ -66,7 +66,7 @@ The lookout is a fenced terrace at (21–28, 3–9), reached by the stone steps 
 
 | Trainer | Cell | Facing / sight | Role |
 | --- | --- | --- | --- |
-| Ivo | (15, 9) | right, 2. Covers both road lanes (16–17, 9) at the quarry approach | Main road |
+| Ivo | (15, 3) | right, 2. Covers both road lanes (16–17, 3) at the north mouth of the rock cut. Rows 3–6 of that cut are the only link between the route and the Clayturn seam, so this fight is unavoidable from both directions. (15, 3) is plain grass, and the Clayturn sign at (18, 2) stays readable from (18, 3). | Required, main road |
 | Beck | (12, 8) | right, 2. Grass west of the cut | Optional |
 | Nell | (8, 18) | up | Optional, in the clay yard |
 | Sal | (15, 20) | up, 1. Covers the yard spur | Optional, on the haul spur |
@@ -106,7 +106,7 @@ The lookout is a fenced terrace at (21–28, 3–9), reached by the stone steps 
 | Trainer | Cell | Facing / sight | Role |
 | --- | --- | --- | --- |
 | Olin (existing; was the fisherman object at (21, 8)) | (9, 9) | right, 2. Grass beside the west detour | Optional, west end |
-| Alba | (25, 12) | down, 2. Covers both road lanes (25, 13–14) | Main cliff road |
+| Alba | (25, 12) | down, 2. Covers both road lanes (25, 13–14) | Main road, avoidable: the cliff-top field is open from rows 5 to 21. Ivo is the stretch's required fight. |
 | Eno | (14, 6) | left, 1. The beach end of the west detour | Optional overlook |
 | Bess | (61, 6) | left, 2. The beach end of the east detour | Optional overlook |
 | Kell | (66, 14) | up, by the shelter | Optional, east end |
