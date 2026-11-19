@@ -1,0 +1,75 @@
+=== TRAINER_MERIDIAN_COPPERLINE_LIS ===
+Name: LIS
+
+Electrike
+Level: 31
+Ability: Lightning Rod
+- Shock Wave
+- Bite
+- Thunder Wave
+
+Corvisquire
+Level: 32
+Ability: Keen Eye
+- Pluck
+- Taunt
+
+=== TRAINER_MERIDIAN_COPPERLINE_RHO ===
+Name: RHO
+
+Boldore
+Level: 32
+Ability: Sturdy
+- Rock Slide
+- Iron Defense
+
+Swellow
+Level: 32
+Ability: Guts
+- Wing Attack
+- Quick Attack
+
+=== TRAINER_MERIDIAN_CLOUDSTEP_SIV ===
+Name: SIV
+
+Snover
+Level: 37
+Ability: Snow Warning
+- Ice Shard
+- Razor Leaf
+
+Corvisquire
+Level: 36
+Ability: Keen Eye
+- Drill Peck
+- Taunt
+
+=== TRAINER_MERIDIAN_CLOUDSTEP_YARA ===
+Name: YARA
+
+Piloswine
+Level: 38
+Ability: Thick Fat
+- Ice Shard
+- Ice Fang
+
+Sealeo
+Level: 37
+Ability: Thick Fat
+- Aurora Beam
+- Water Pulse
+
+=== TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL_PROPOSAL ===
+Name: VAIL
+
+Sealeo
+Level: 39
+Ability: Thick Fat
+- Aurora Beam
+- Body Slam
+
+Piloswine
+Level: 39
+Ability: Thick Fat
+- Ice Fang
+- Ice Shard

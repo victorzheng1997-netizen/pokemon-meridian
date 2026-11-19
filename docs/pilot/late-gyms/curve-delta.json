@@ -1,0 +1,13 @@
+{
+  "Copperline": {
+    "add": ["Copperline Lis", "Copperline Rho"],
+    "required": ["Copperline Lis"]
+  },
+  "Cloudstep Path": {
+    "add": ["Cloudstep Siv", "Cloudstep Yara"],
+    "required": ["Cloudstep Siv"]
+  },
+  "Coldrun Gym juniors": {
+    "replace": {"Junior Petra Vail": "Junior Petra Vail Proposal"}
+  }
+}
