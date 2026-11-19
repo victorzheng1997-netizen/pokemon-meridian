@@ -544,6 +544,25 @@ Claude replaced the old layout (score 6): a rectangular river closed at both end
 - **Scores.** T 9, V 8, W 9, N 9, R 9, C 9, F 9, G 9. The map clears the 8/10 gate.
 - **Not tested.** Bram's battle (unchanged), wild battles, and the Hard Stone with a full Bag (unchanged script).
 
+## Wrackyard revision (8/10 pass)
+
+The old layout scored 6. Five stretched rock blobs and flat hedge fills surrounded the hull. ROM SHA-256 `5270e99a8f9b881713aa7f01a89a049fe5afcf808a982dbf82476f7e7ce8801c` is `7204cbf` plus this layout. [Grid render](.local/qa/claude-wrackyard/MeridianWrackyard-grid.png) · [With Wrackford and Copperhold](.local/qa/claude-wrackyard/stitched-with-neighbors.png) · [mGBA sheet](.local/qa/claude-wrackyard/final-sheet.png) · [Old layout](.local/qa/claude-wrackyard/baseline/MeridianWrackyard.png)
+
+- **Kept word for word:** the hull on Lift No. 2, the lift girders, the plaque at (16, 8) and the Soft Sand pad at (5, 10). The pad now extends one column west, and tree masses replace the rock band behind it.
+- **Scrap lot.** A paved lot south of the road, on Stern's Shipyard floor (`229`), holds stacks of salvaged steel (`21F`/`227`/`22F`) at several heights. Grass beds on both sides keep the Ground-type habitat.
+- **Around the lot.** North of the road, a single native rock outcrop and a grass bed replace two blobs, with Dax at (19, 8). The west lawn has a grass bed and tree pairs. The directions sign moved from (9, 19) to (10, 18).
+- **Mack's lane.** It is unchanged: (36, 8–10) is the only way east, with trees north of the lane and a short verge at (34–37, 11) beside Mack.
+- **Tileset rules.** No Facility tile lies within the Copperhold camera (x ≥ 32) or the Wrackford camera (rows ≥ 17, x ≤ 12).
+- **Validator catch.** It flagged walkable verge at (39, 11) against Copperhold's blocked edge, so the verge now stops at x 37. Validation passes all 49 maps, including Sol's no-bypass rule for Mack. The assembly scan finds no Wrackyard candidates.
+- **D-pad walk.** It ran on a disposable copy of `badge5/renn-won`.
+  - The south seam crosses to Wrackford and back.
+  - The hull base blocks, the Soft Sand pickup works, and Dax blocks from the road.
+  - Stepping right into (36, 9) let Mack spot the player, walk up, and start his battle.
+  - On the Summit Badge save, with Mack gone home, the east seam crosses to Copperhold and back.
+  - [Walk script](.local/qa/claude-wrackyard/walk.py)
+- **Scores.** T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 8. The map clears the 8/10 gate. G stays at 8 because the hull uses the Shipyard's indoor vessel assembly outdoors.
+- **Not tested.** Mack's and Dax's battles to completion (Sol's logs cover Mack), and wild battles.
+
 ## Gameplay cells to preserve in the 8/10 pass
 
 Sol listed these cells for the blocking [8/10 pass](docs/ROADMAP.md#badges-58-and-the-league-approach). Before a layout change touches any of them, send Sol the old and new coordinates, so it can update the scripts, the validator, and the Continue fallbacks. Coordinates are (x, y).
