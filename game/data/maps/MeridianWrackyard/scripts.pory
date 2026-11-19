@@ -21,6 +21,19 @@ text MeridianWrackyard_DaxLost {
     "That's enough heavy lifting."
 }
 
+script MeridianWrackyard_Mack {
+    trainerbattle_single(TRAINER_MERIDIAN_MACK, MeridianWrackyard_MackIntro, MeridianWrackyard_MackLost)
+    msgbox(format("I'm heading home. If you need to patch up, the clinic's on COPPERHOLD's lower street."), MSGBOX_NPC)
+}
+
+text MeridianWrackyard_MackIntro {
+    format("Mudbray hauled the last load. Before I clock out, care for a quick battle?")
+}
+
+text MeridianWrackyard_MackLost {
+    "Good thing I'm already off the clock!"
+}
+
 script MeridianWrackyard_SoftSand {
     lock
     giveitem(ITEM_SOFT_SAND)

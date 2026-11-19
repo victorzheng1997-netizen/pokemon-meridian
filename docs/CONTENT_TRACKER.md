@@ -110,7 +110,7 @@ Reedbud Supply stocks Water Stones and Shiny Stones. Quay Supply stocks Fire Sto
 
 | Content | Source | Details |
 | --- | --- | --- |
-| Wrackyard | `MeridianWrackyard` | Two-way road between Wrackford Port and Copperhold City, an optional fight with Dax, and Soft Sand at the retired lift. |
+| Wrackyard | `MeridianWrackyard` | Two-way road between Wrackford Port and Copperhold City. Mack challenges first-time players at the eastern road with Lv. 25 Magnemite and Lv. 27 Mudbray. Dax and Soft Sand are in the optional lift turnout. |
 | Wrackyard encounters | Land table | Mudbray, Sandile, and Drilbur at Lv. 26–29. Magnemite and Dedenne at Lv. 25–28. Dax's optional team adds Lv. 27 Mudbray. |
 | Copperhold City tram | `MeridianCopperhold` | Three persistent relay repairs enable the two-way ride. Finn compares the berth and power logs. |
 | Copperhold Clinic | `MeridianCopperholdClinic` | Healing, storage, and a whiteout checkpoint on the lower street. |
@@ -132,7 +132,7 @@ Reedbud Supply stocks Water Stones and Shiny Stones. Quay Supply stocks Fire Sto
 
 | Content | Source | Details |
 | --- | --- | --- |
-| Cloudstep Path | `MeridianCloudstep` | Snow, sheltered grass, a signed wind shelter, and Runa's optional battle with Lv. 37 Corvisquire. Land encounters at Lv. 32–38, including Vanillish with a 10% chance. |
+| Cloudstep Path | `MeridianCloudstep` | Tess challenges first-time players at the base of the west stairs with Lv. 34 Swellow and Lv. 36 Piloswine. The wind shelter is west of the stairs. Runa's optional ridge battle includes Lv. 37 Corvisquire. Land encounters span Lv. 32–38, including Vanillish with a 10% chance. |
 | Coldrun Village | `MeridianColdrun`, `MeridianColdrunClinic` | Reservoir and spillway, healing, storage, and whiteout checkpoint. Coldrun Pass is signed closed. |
 | Coldrun Icehouse | `MeridianColdrunIcehouse` | Mina's pressure log, Lv. 33–39 cold-adapted encounters including Lv. 35–39 Sealeo with a 16% chance, a native sliding-ice detour, and one Never-Melt Ice. |
 | Ice Gym | `MeridianColdrunGym` | The winter intake lowers the crossing after Mina's log. Skye's optional practice team includes Lv. 39 Vanillish. |

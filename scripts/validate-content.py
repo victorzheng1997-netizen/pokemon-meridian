@@ -190,6 +190,28 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=()):
     return seen
 
 
+def trainer_sight_tiles(area, script, badge):
+    trainer = next((event for event in area.objects if event["script"] == script), None)
+    require(trainer is not None, f"{area.name}: missing required battle {script}")
+    require(trainer["trainer_type"] == "TRAINER_TYPE_NORMAL" and trainer["flag"] == badge,
+            f"{area.name}: {script} needs directional sight and its legacy badge bypass")
+    prefix = "MOVEMENT_TYPE_FACE_"
+    facing = trainer["movement_type"].removeprefix(prefix).lower()
+    require(trainer["movement_type"].startswith(prefix) and facing in DIRECTIONS,
+            f"{area.name}: {script} needs a fixed facing direction")
+    dx, dy = DIRECTIONS[facing]
+    x, y = trainer["x"], trainer["y"]
+    length = int(trainer["trainer_sight_or_berry_tree_id"])
+    require(length > 0 and area.walkable(x, y) and trainer["elevation"] == area.elevation(x, y),
+            f"{area.name}: invalid placement for {script}")
+    sight = {(x + dx * step, y + dy * step) for step in range(1, length + 1)}
+    require(all(area.walkable(px, py) and area.elevation(px, py) == trainer["elevation"]
+                for px, py in sight)
+            and not sight.intersection((obj["x"], obj["y"]) for obj in area.objects),
+            f"{area.name}: an obstacle blocks {script}'s sight")
+    return {(area.id, px, py) for px, py in sight}
+
+
 def validate_dex(source_maps, badge_stages):
     header = (GAME / "include/constants/meridian_dex.h").read_text()
     order = re.findall(r"^\s+F\(([A-Z0-9_]+)\)", header, re.MULTILINE)
@@ -660,6 +682,20 @@ def validate(warning_limit=12):
     survey_flags = summit_flags | {HIGHMOOR_SURVEY}
     after_survey = walk(maps, start, survey_flags, moved, ice_crossing)
     after_intake = walk(maps, start, survey_flags | {COLDRUN_PRESSURE_LOG}, moved)
+    wrackyard = maps["MAP_MERIDIAN_WRACKYARD"]
+    mack_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Mack", COPPER_BADGE)
+    before_mack = walk(maps, start, dock_flags, moved, tram_gate | test_bay | copperline_gate | mack_sight)
+    require(not any(map_id == copperhold.id for map_id, _, _ in before_mack)
+            and any(map_id == copperhold.id for map_id, _, _ in before_tram),
+            "Mack's sight needs to cover every path to Copperhold before his battle")
+    require(interaction_reachable(wrackyard, "MeridianWrackyard_Dax", before_mack),
+            "Dax's optional turnout must remain reachable before Mack")
+    cloudstep = maps["MAP_MERIDIAN_CLOUDSTEP_PATH"]
+    tess_sight = trainer_sight_tiles(cloudstep, "MeridianCloudstep_Tess", "FLAG_BADGE08_GET")
+    before_tess = walk(maps, start, survey_flags, moved, ice_crossing | tess_sight)
+    require(not any(map_id == "MAP_MERIDIAN_COLDRUN" for map_id, _, _ in before_tess)
+            and any(map_id == "MAP_MERIDIAN_COLDRUN" for map_id, _, _ in after_survey),
+            "Tess's sight needs to cover every path to Coldrun before her battle")
     states = [
         (before, set(), {}),
         (after, opening_flags, {}),
@@ -757,7 +793,6 @@ def validate(warning_limit=12):
     for relay in ("RelayOne", "RelayTwo", "RelayThree"):
         require(interaction_reachable(copperhold, f"MeridianCopperhold_{relay}", before_tram),
                 f"Copperhold {relay} unreachable before repairing the tram")
-    wrackyard = maps["MAP_MERIDIAN_WRACKYARD"]
     require(interaction_reachable(wrackyard, "MeridianWrackyard_SoftSand", before_tram),
             "Wrackyard's lift turnout reward is unreachable")
     halda = "MeridianCopperholdGym_Halda"

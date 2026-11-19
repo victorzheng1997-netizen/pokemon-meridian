@@ -24,7 +24,7 @@ With the Signal Badge and Pell's berth number, leave Bellmouth City east along F
 
 ## Copper Badge
 
-After claiming the Dock Badge, take Wrackford Port’s north road through Wrackyard. Heal at Copperhold Clinic and reset the three relays beside the clinic, the tram station, and the east yard. Step through the red door at the lower depot to ride up. Step through the upper station's red door under the green roof to ride down. On the terrace, use the Gym's test switch to reach Halda Finch. Speak to her after the win for the Copper Badge and TM34 Shock Wave.
+After claiming the Dock Badge, take Wrackford Port’s north road through Wrackyard and battle Mack near the eastern exit. Heal at Copperhold Clinic and reset the three relays beside the clinic, the tram station, and the east yard. Step through the red door at the lower depot to ride up. Step through the upper station's red door under the green roof to ride down. On the terrace, use the Gym's test switch to reach Halda Finch. Speak to her after the win for the Copper Badge and TM34 Shock Wave.
 
 ## Summit Badge
 
@@ -32,7 +32,7 @@ With the Copper Badge, follow the trail north from the upper terrace into Copper
 
 ## Glacier Badge
 
-With the Summit Badge and survey, take Cloudstep Path east from Highmoor Town. Heal at Coldrun Village's clinic, ask Mina for the pressure log at the Icehouse, then use the winter intake inside the Gym. Speak to Petra after the battle for the Glacier Badge and reusable TM13 Ice Beam. Coldrun Pass remains closed while the crews clear the upper road.
+With the Summit Badge and survey, take Cloudstep Path east from Highmoor Town. Battle Tess at the foot of the west stairs. Heal at Coldrun Village's clinic, ask Mina for the pressure log at the Icehouse, then use the winter intake inside the Gym. Speak to Petra after the battle for the Glacier Badge and reusable TM13 Ice Beam. Coldrun Pass remains closed while the crews clear the upper road.
 
 ## Side trips
 

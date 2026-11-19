@@ -56,3 +56,9 @@ Run `./scripts/build-rom --prepare` followed by `python3 scripts/level-curve.py`
 | Before Petra | 3,518 → 5,606 | Cloudstep 500 → 532, Icehouse 557 → 593 | Lv. 31/32 → 32/33 |
 
 The before-and-after budgets use the same reference levels and assumptions as the baseline. Most of the extra pre-Petra EXP comes from the two added trainer Pokémon. The pair still reaches Lv. 35/35 at Petra with sixteen wild wins per stretch. [Revised simulation output](../.local/qa/level-tuning/final/level-curve.log)
+
+## Required route battles
+
+Mack gives about 716 EXP to one Lv. 27 participant from Lv. 25 Magnemite and Lv. 27 Mudbray. Tess gives about 2,088 EXP to one Lv. 37 participant from Lv. 34 Swellow and Lv. 36 Piloswine. Their native sight lines cover the through road. Players who already earned the Copper or Glacier Badge bypass the respective trainer on an older save.
+
+Under the same Lv. 22 starting assumptions, a rotating pair that skips all optional trainers and wild wins improves from Lv. 25/26 to Lv. 26/27 on arrival at Petra. With all optional trainers and eight wild wins per stretch, the projection moves from Lv. 32/33 to Lv. 33/33. The route now guarantees some preparation EXP. A full playthrough still needs to measure how often players take the optional fights and where they spend time training or healing. [Required-battle simulation](../.local/qa/route-trainer-trial/level-curve.log) · [mGBA evidence](../MAP_AUDIT.md#required-battles-in-wrackyard-and-cloudstep)

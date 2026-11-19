@@ -15,21 +15,22 @@ from availability import engine_species
 
 ENGINE = Path(__file__).resolve().parents[1] / ".local/engine"
 SAMPLES = 2_000
+REQUIRED_TRAINERS = {"Mack", "Tess"}
 
 
 @dataclass(frozen=True)
 class Stretch:
     leader: str
-    # Each habitat is followed by the optional battles on that part of the route.
+    # Each habitat is followed by the trainers on that part of the route.
     route: tuple[tuple[str, tuple[str, ...]], ...]
 
 
 STRETCHES = (
     Stretch("Orrin", (("Kiln Road", ("Mara",)),)),
     Stretch("Renn", (("Foghorn Walk", ("Olin", "Leda")),)),
-    Stretch("Halda", (("Wrackyard", ("Dax", "Luce")),)),
+    Stretch("Halda", (("Wrackyard", ("Dax", "Mack", "Luce")),)),
     Stretch("Corwin", (("Copperline", ("Bram", "Nila")),)),
-    Stretch("Petra", (("Cloudstep Path", ("Runa",)), ("Coldrun Icehouse", ("Skye",)))),
+    Stretch("Petra", (("Cloudstep Path", ("Tess", "Runa")), ("Coldrun Icehouse", ("Skye",)))),
 )
 
 
@@ -149,8 +150,8 @@ def project(stretches, start, members, wild_count, optionals, teams, wild, award
                 count, remainder = divmod(wild_count, len(stretch.route))
                 outcomes, weights = wild[identifier(habitat)]
                 gain(rng.choices(outcomes, weights, k=count + (habitat_index < remainder)))
-                if optionals:
-                    for trainer in trainers:
+                for trainer in trainers:
+                    if optionals or trainer in REQUIRED_TRAINERS:
                         gain(teams[identifier(trainer)])
             arrivals[index].append(sorted(map(level_at, experience)))
             gain(teams[identifier(stretch.leader)], switch_first=gym_switch)
@@ -159,14 +160,16 @@ def project(stretches, start, members, wild_count, optionals, teams, wild, award
 
 def print_budgets(teams, wild, award):
     print("One active Pokémon at a fixed reference level")
-    print("Leader | Ace | Recipient | Optional trainer EXP | Weighted wild EXP per win")
+    print("Leader | Ace | Recipient | Required EXP | Optional EXP | Weighted wild EXP per win")
     for stretch, reference in zip(STRETCHES, (20, 23, 27, 32, 37)):
         leader_team = teams[identifier(stretch.leader)]
-        trainers = []
+        required = []
+        optional = []
         habitats = []
         for habitat, names in stretch.route:
             for name in names:
                 total = sum(award(foe, reference) for foe in teams[identifier(name)])
+                trainers = required if name in REQUIRED_TRAINERS else optional
                 trainers.append(f"{name} {total}")
             outcomes, weights = wild[identifier(habitat)]
             mean = sum(award(foe, reference) * weight
@@ -175,12 +178,12 @@ def print_budgets(teams, wild, award):
             habitats.append(f"{habitat} {mean:.1f} (Lv. {min(levels)}–{max(levels)})")
         gym = sum(award(foe, reference) for foe in leader_team)
         print(f"{stretch.leader} | {max(level for _, level in leader_team)} | {reference} | "
-              f"{', '.join(trainers)} (Gym {gym}) | {', '.join(habitats)}")
+              f"{', '.join(required) or 'None'} | {', '.join(optional)} (Gym {gym}) | {', '.join(habitats)}")
 
 
 def print_projections(teams, wild, award):
     scenarios = (
-        ("2 Pokémon, Gym wins only", 20, 22, 2, 0, False, False),
+        ("2 Pokémon, required fights only", 20, 22, 2, 0, False, False),
         ("2 Pokémon, every optional", 20, 22, 2, 0, True, False),
         ("2 Pokémon, 8 wild wins", 20, 22, 2, 8, True, False),
         ("2 Pokémon, 8 wild wins, switch in Gyms", 20, 22, 2, 8, True, True),

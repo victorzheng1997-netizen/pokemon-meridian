@@ -882,10 +882,10 @@ index d7a02311..cd3f8ac6 100644
  // These flags are cleared once per day
  // The start and end are byte-aligned because the flags are cleared in byte increments
 diff --git a/include/constants/opponents.h b/include/constants/opponents.h
-index 0724da54..35315154 100644
+index 0724da54..d41901dd 100644
 --- a/include/constants/opponents.h
 +++ b/include/constants/opponents.h
-@@ -860,12 +860,46 @@
+@@ -860,12 +860,48 @@
  #define TRAINER_BRENDAN_PLACEHOLDER         853
  #define TRAINER_MAY_PLACEHOLDER             854
  
@@ -927,12 +927,14 @@ index 0724da54..35315154 100644
 +#define TRAINER_MERIDIAN_RUNA               883
 +#define TRAINER_MERIDIAN_SKYE               884
 +#define TRAINER_MERIDIAN_PETRA              885
++#define TRAINER_MERIDIAN_MACK               886
++#define TRAINER_MERIDIAN_TESS               887
 +
 +// Keep existing defeat flags at their saved indices. Additional trainer
 +// IDs use the permanent Meridian range in constants/flags.h.
 +#define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
 +#define MERIDIAN_EXTRA_TRAINER_COUNT 59
-+#define TRAINERS_COUNT_EMERALD     886
++#define TRAINERS_COUNT_EMERALD     888
 +#define MAX_TRAINERS_COUNT_EMERALD (LEGACY_TRAINER_FLAGS_COUNT_EMERALD + MERIDIAN_EXTRA_TRAINER_COUNT)
  
  #if IS_FRLG
@@ -1295,10 +1297,10 @@ index e1703383..811cd7ba 100644
    ]
  }
 diff --git a/src/data/trainers.party b/src/data/trainers.party
-index fbe4a37f..e673138f 100644
+index fbe4a37f..f82e1ad8 100644
 --- a/src/data/trainers.party
 +++ b/src/data/trainers.party
-@@ -16877,3 +16877,672 @@
+@@ -16877,3 +16877,714 @@ Double Battle: No
  Kyogre
  Level: 5
  IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
@@ -1971,6 +1973,48 @@ index fbe4a37f..e673138f 100644
 +- Surf
 +- Body Slam
 +- Encore
++
++=== TRAINER_MERIDIAN_MACK ===
++Name: MACK
++Class: Sailor
++Pic: Sailor
++Gender: Male
++Music: Male
++
++Magnemite
++Level: 25
++Ability: Sturdy
++- Spark
++- Gyro Ball
++- Screech
++
++Mudbray
++Level: 27
++Ability: Own Tempo
++- Bulldoze
++- Stomp
++- Iron Defense
++
++=== TRAINER_MERIDIAN_TESS ===
++Name: TESS
++Class: Picnicker
++Pic: Picnicker
++Gender: Female
++Music: Female
++
++Swellow
++Level: 34
++Ability: Guts
++- Wing Attack
++- Quick Attack
++- Focus Energy
++
++Piloswine
++Level: 36
++Ability: Thick Fat
++- Ice Fang
++- Ice Shard
++- Mud-Slap
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 index ac4c8a1f..1a304285 100755
 --- a/src/data/wild_encounters.json

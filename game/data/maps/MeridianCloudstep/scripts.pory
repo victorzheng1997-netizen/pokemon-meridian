@@ -24,3 +24,16 @@ text MeridianCloudstep_RunaIntro {
 text MeridianCloudstep_RunaLost {
     "Now my toes feel cold, too."
 }
+
+script MeridianCloudstep_Tess {
+    trainerbattle_single(TRAINER_MERIDIAN_TESS, MeridianCloudstep_TessIntro, MeridianCloudstep_TessLost)
+    msgbox(format("Take the stairs at the next bend. If you need to heal, HIGHMOOR's clinic is the way we came."), MSGBOX_NPC)
+}
+
+text MeridianCloudstep_TessIntro {
+    format("I'm checking the trail before the snow comes in. Let's see how your team handles a change of footing.")
+}
+
+text MeridianCloudstep_TessLost {
+    "You switch partners faster than I switch boots."
+}
