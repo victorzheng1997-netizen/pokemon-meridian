@@ -684,7 +684,9 @@ No event, warp, seam, sign coordinate or fallback moved. The validator passed wi
 | Wrackford Port | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
 | Dry Dock | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
 
-**Remaining.** Both warehouses show a door with no warp, at Wrackford (30, 9) and Dry Dock (12, 10). Sol should add a locked-door message, or an interior when the Badge 5–6 stretch is built. Wrackford's north lawn is still plain. It's scheduled for the Badge 5–6 expansion slice.
+**Pier fishing fix.** Sol found that a Super Rod cast facing south from each pier deck was rejected, because the tip curb (`0x25D`, behavior `0x00`) sat between the deck and the water. Each tip's two middle curb cells, at (10–11, 22) and (28–29, 24), are now walkable elevation-3 deck. A player standing on the curb faces open ocean water (`0x189`, behavior `0x15`). The pier keeps its look. On ROM `664a0e8273b7741b0d0f330f05aa9dd06888f6d4a9167bf9118e10deda25589a` (HEAD `ab649a3` plus this change), Sol's Super Rod harness started a wild battle facing south from (10, 22) and (28, 24), and still did at the Wrackford quay (2, 17) and the Bellmouth quay. [Log](.local/qa/claude-gate/fish/fish.log) · [Frames](.local/qa/claude-gate/pier-fishing.png)
+
+**Remaining.** Sol added locked-door notices to both warehouses in `91995e3`. Both warehouses show a door with no warp, at Wrackford (30, 9) and Dry Dock (12, 10). Sol should add a locked-door message, or an interior when the Badge 5–6 stretch is built. Wrackford's north lawn is still plain. It's scheduled for the Badge 5–6 expansion slice.
 
 ### Other unscored maps reviewed in this pass
 
