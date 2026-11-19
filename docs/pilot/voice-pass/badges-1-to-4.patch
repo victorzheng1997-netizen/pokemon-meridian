@@ -58,16 +58,16 @@ diff --git a/game/data/maps/MeridianLab/scripts.pory b/game/data/maps/MeridianLa
 +        msgbox(format("LARCH: You got the SHOAL BADGE! Don't put it away yet. They'll want to see it at TIDEPOOL CAVE.\pThe ledger's up on the high shelf."))
      } elif (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
 -        msgbox(format("LARCH: Seven marks on the west ribbon, and nothing on the east. Something's wrong out there.\pGEMMA knows TIDEPOOL CAVE best. Earn her BADGE, and she'll let you up to the survey shelf."))
-+        msgbox(format("LARCH: Seven to the west. None to the east. Even on a bad morning I get one.\pGEMMA knows TIDEPOOL CAVE. Earn her BADGE and ask her about the survey shelf."))
++        msgbox(format("LARCH: Seven to the west. None to the east. Even on a bad morning, the east gauge catches one.\pGEMMA knows TIDEPOOL CAVE. Earn her BADGE and ask her about the survey shelf."))
      } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
 -        msgbox(format("LARCH: Find NORA by the square in SALTBLOOM TOWN. She'll know what to look for in those readings."))
-+        msgbox(format("LARCH: Find NORA by the square in SALTBLOOM TOWN. I'd ask her to read those ribbons even if my eyes were half their age."))
++        msgbox(format("LARCH: Find NORA by the square in SALTBLOOM TOWN. Her eyes are sharper than mine on a ribbon."))
      } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD) || flag(FLAG_MERIDIAN_WEST_GAUGE_READ) || flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
 -        msgbox(format("LARCH: Read the gauge at each end of the bridge on ROUTE 2. Then find NORA in SALTBLOOM TOWN."))
 +        msgbox(format("LARCH: I need both ribbons, or I'm just guessing. There's a gauge at each end of the bridge on ROUTE 2.\pTake both readings to NORA in SALTBLOOM TOWN."))
      } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
 -        msgbox(format("LARCH: Ask the keeper at LANTERN CENTER what they heard last night. Follow ROUTE 1 east."))
-+        msgbox(format("LARCH: The keeper at LANTERN CENTER has ears like a Noibat. Ask them what they heard last night. Follow ROUTE 1 east."))
++        msgbox(format("LARCH: The keeper at LANTERN CENTER hears every cry on that road. Ask them what they heard last night. Follow ROUTE 1 east."))
      } elif (flag(FLAG_SYS_POKEMON_GET)) {
 @@ -28,3 +28,3 @@
      } else {
@@ -366,7 +366,7 @@ diff --git a/game/data/maps/MeridianSaltwickMart/scripts.pory b/game/data/maps/M
 @@ -22,3 +22,3 @@
  script MeridianSaltwickMart_Shopper {
 -    msgbox(format("Reeds, muddy shoes, and poison. I never head out without an Antidote."), MSGBOX_NPC)
-+    msgbox(format("Once, I went out for a walk and came home without a dry sock between us. The poison was worse. I pack an Antidote now."), MSGBOX_NPC)
++    msgbox(format("I went exploring past ROUTE 2 once and came home soaked and poisoned. The socks dried. The poison didn't. I pack an Antidote now."), MSGBOX_NPC)
  }
 diff --git a/game/data/maps/MeridianReedbudFieldHouse/scripts.pory b/game/data/maps/MeridianReedbudFieldHouse/scripts.pory
 --- a/game/data/maps/MeridianReedbudFieldHouse/scripts.pory
