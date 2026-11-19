@@ -623,6 +623,30 @@ Four Gym characters never drew in mGBA. The engine flagged each one off-screen e
 - `validate-content.py` now rejects any Meridian object that uses an FRLG-only graphic. It derives the range from `event_objects.h`.
 - Only the overworld sprites changed. Battle classes, scripts, positions and flags are untouched. The battles were not replayed.
 
+## Copperhold City and Copperhold Gym (8/10 pass)
+
+ROM SHA-256 `ae3877fcfa91615601bca83de352904edd031f9662826e017e4f71eee56cfdab` is `f45cb7f` plus these two layouts. [Town grid](.local/qa/claude-copperhold/MeridianCopperhold-grid.png) · [Gym grid](.local/qa/claude-copperhold/MeridianCopperholdGym-grid.png) · [mGBA sheet](.local/qa/claude-copperhold/final-sheet.png) · [Old layouts](.local/qa/claude-copperhold/baseline)
+
+| Map | Before (score) | Revision |
+| --- | --- | --- |
+| Copperhold City | about 7.5: flat hedge forest wrapped the town, and the upper lawn's trees sat off the grid. | Native tree masses replace the hedge fill. The upper lawn has even-aligned tree pairs at x 12, 16 and 24 beside the tram track, and the south lawn and relay yard have tidied edges. A one-column hedgerow stays on purpose at x 28 beside the Copperline road, because it closes the scripted north fence. The terrace, tram, relays, all doors, both seams and the (4, 22) fallback are unchanged. |
+| Copperhold Gym | 7: open upper and lower floors with nothing between the beam row and the walls. | Free-standing Mauville Gym pylons now frame the approach to Halda at x 4 and 13, rows 5–6. A second pair stands on the lower floor at x 5 and 12, rows 10–11, clear of the switch, Luce and the Guide. The beam bay, switch, mats and (8, 14) fallback are unchanged. |
+
+- **Validator catches.** Each was found by the validator and fixed:
+  - Opening the lawn edge at x 6 let players walk around the west end of the terrace and skip the tram.
+  - A roadside shoulder at x 28 walked around the north fence.
+  - A grass row above the relay yard made a four-tile spur.
+  - Validation now passes all 49 maps. The scan's one Copperhold advisory is that hedgerow, which is intentional.
+- **D-pad walk.** It ran on disposable copies of `highmoor-survey`.
+  - The west seam crosses to Wrackyard and back. The Clinic door works.
+  - The west terrace end holds at (6, 15).
+  - The lower tram door carries the player to the upper halt at (20, 8). The Gym door works.
+  - The north road reaches Copperline and back.
+  - In the Gym, Halda and Luce both draw. The upper pylon blocks, and the floor switch is reachable.
+  - [Walk script](.local/qa/claude-copperhold/walk.py)
+- **Scores.** Copperhold City: T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 9. Copperhold Gym: T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 9. Both clear the 8/10 gate.
+- **Not tested.** The relay resets and the beam toggle (unchanged, covered by the validator), and the Halda and Luce battles.
+
 ## Gameplay cells to preserve in the 8/10 pass
 
 Sol listed these cells for the blocking [8/10 pass](docs/ROADMAP.md#badges-58-and-the-league-approach). Before a layout change touches any of them, send Sol the old and new coordinates, so it can update the scripts, the validator, and the Continue fallbacks. Coordinates are (x, y).
