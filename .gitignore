@@ -4,3 +4,4 @@
 *.sav
 *.ss[0-9]
 .DS_Store
+__pycache__/
