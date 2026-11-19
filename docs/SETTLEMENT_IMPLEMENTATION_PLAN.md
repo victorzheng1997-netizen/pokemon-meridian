@@ -16,7 +16,7 @@ Each proposed through-town replaces one direct route connection with two joined 
 | **Crown Landing** | `MeridianColdrun` ends at the signed Coldrun Pass closure. | Coldrun Village → Coldrun Pass → Crown Landing under the eighth badge condition. Provide healing, Surf access, and Iona's clearance for Hush Trench as the campaign permits. Keep Victory Strait closed until the transmitter is shut down. Check the return to healing from the trench and Rayquaza's headland. |
 | **Gull’s Rest Island** | The story places a ferry link at Crown Landing after the Hall of Fame. | Test outbound and return ferry journeys together with postgame access. The playable arrival should have a distinct harbor and a reason to stay or return. |
 
-Routine movement through a new town should take one obvious public lane. Give optional activities a visible end and a clear return to that lane. Bypasses and additional routes between areas are [deferred](REGION_PLAN.md#deferred-shortcuts). Verify each approach in the relevant badge and story states and keep the original progression gates on the main route.
+Routine movement through a new town should take one obvious public lane. Give optional activities a visible end and a clear return to that lane. Optional [side routes](REGION_PLAN.md#side-routes) never replace the main lane through a town. Verify each approach in the relevant badge and story states and keep the original progression gates on the main route.
 
 ## Build sequence
 

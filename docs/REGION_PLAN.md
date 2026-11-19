@@ -18,7 +18,7 @@ The [map](maps/meridian-region-plan.svg) marks the full sixteen-settlement plan,
 
 ### Route scope
 
-**Shortcuts and alternate connections between areas are deferred.** Build one clear main journey through the planned towns. Keep local visits to shops, landmarks, overlooks, encounters, and story destinations, with a clear return to the approach. Keep deferred routes out of the active map and build milestones. Record future changes to the geography or route order in this plan and on the reference map together. [Deferred route ideas](#deferred-shortcuts)
+**One main journey, with optional side routes.** Build one clear main journey through the planned towns. The five [side routes](#side-routes) were approved on 2026-11-19 as optional connections with trainers, encounters, and a clear return to the main road. No Gym, story beat, or badge may depend on a side route. Keep local visits to shops, landmarks, overlooks, encounters, and story destinations, with a clear return to the approach. Record changes to the geography or route order in this plan and on the reference map together. [Expansion plan](EXPANSION_PLAN.md)
 
 ## Settlements
 
@@ -65,11 +65,11 @@ Place Centers on the player's line of travel and Marts near town entry or the gy
 
 The thirteen named routes in this table are in current scope. Coldrun Pass, Victory Strait, Ferry Run, and Hush Trench are planned. Interiors, Gyms, and dungeons are additional maps. Add a return path when unlocking one-way travel, and test the coast again when Surf becomes available.
 
-## Deferred shortcuts
+## Side routes
 
-These concepts are saved for a future design pass. The current campaign uses the main journey and existing routes back. Build playable terrain or clear closures at apparent exits, with no dependency on the connections below.
+These former shortcut concepts are approved as optional side routes. Build each one in the stretch the [expansion plan](EXPANSION_PLAN.md#order-of-work) assigns, and add it to the reference map in the same slice. Until a side route is built, keep playable terrain or a clear closure at its apparent exit. Open each side route at or after its story gate, so a player can't use it to skip a Gym or story beat.
 
-| Prior route # | Concept | Possible later connection |
+| Prior route # | Side route | Connection |
 | --- | --- | --- |
 | 4 | Reedwater Loop | Marsh bypass and fishing platforms between Reedbud Town and Tidetop Trail |
 | 7 | Old Quarry Road | Quarry shortcut between Cinder Quay and Saltbloom Town |

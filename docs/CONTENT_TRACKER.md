@@ -145,5 +145,5 @@ Reedbud Supply stocks Water Stones and Shiny Stones. Quay Supply stocks Fire Sto
 | Settlements and routes | Sixteen settlements, including eight without Gyms, and thirteen named routes in current scope. [World map north star](REGION_PLAN.md#world-map-north-star) |
 | Regional Pokédex | About 250 existing species with habitat, level, evolution, and availability verified. |
 | Gyms and League | Eight leaders, Victory Road, Elite Four, Champion, and credits. Rayquaza descends at the Victory Road headland after the Hush Trench shutdown. |
-| Exploration | Dungeons, short local detours, hidden items, and late-game revisits. [Deferred shortcuts](REGION_PLAN.md#deferred-shortcuts) |
+| Exploration | Dungeons, short local detours, hidden items, and late-game revisits. [Side routes](REGION_PLAN.md#side-routes) |
 | Postgame | Rematches, optional legends, extra exploration, and a Battle Tower-style challenge. |

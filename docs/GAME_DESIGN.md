@@ -9,7 +9,7 @@ The playable build reaches the Glacier Badge at Coldrun Village.
 - Explore a compact peninsula with sixteen planned settlements, split evenly between Gym and Gym-free towns. The current scope has thirteen named routes. Give each main-route town a landmark the player can recognize from the street. [World map north star](REGION_PLAN.md#world-map-north-star)
 - Form a team from about 250 existing Pokémon, with encounter tables tied to habitat and a full availability audit before content lock.
 - Follow eight gyms with short mechanical lessons. Major story scenes occur between stretches of uninterrupted exploration.
-- Return to earlier areas along the main roads and the planned ferry. Give field discoveries, optional encounters, and items readable local approaches with an easy return. [Deferred shortcuts](REGION_PLAN.md#deferred-shortcuts)
+- Return to earlier areas along the main roads and the planned ferry. Give field discoveries, optional encounters, and items readable local approaches with an easy return. [Side routes](REGION_PLAN.md#side-routes)
 - Run at 240 × 160 using native GBA palettes, tiles, and sprites. Check art in an emulator with scrolling, cutscenes, and characters present.
 
 ## Opening
