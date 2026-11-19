@@ -1,0 +1,429 @@
+# Pokémon Meridian world map audit
+
+Scope is the 22 maps in the playable Meridian map group, from Seabell Town through the Kiln Badge. The inherited engine maps are reference data and are outside Meridian's world progression. The baseline was built from the active source, including the in-progress Reedbud and Cinder work, at ROM SHA-256 `17aab4b5d871cca05400d67f3f4998332f8a43d79fcb469b375ed782059060f3`.
+
+## Priorities
+
+1. Preserve all doors, checkpoints, story gates, object identifiers and their return paths. Use controller inputs to check the gate and each connected seam. Terra's independent static review confirmed a one-sided pedestrian edge on the Route 1 beach at (35,19–20).
+2. Repair incomplete trees at Reedbud's east sign, the straight repeated canopy columns on the newer routes and the abrupt road widths at crossings. Keep Reedbud's single-tile gate physically readable before the badge.
+3. Shape tidal-channel banks and both bridge landings. Finish Cinder's loading quay and Reedbud's sluice basin with visible, coherent edges and working deck access.
+4. Correct the overlapping table in Reedbud Clinic. Group Kiln Shed storage with the workbench. Give the newer gym floors readable practice areas and finish the walls around the moving shutters.
+5. Review every existing map and significant branch, including established early areas and all service interiors. Preserve established reward pacing and verify native interactions, dynamic tiles, and matched before/after positions.
+
+## Reference layouts
+
+The full Emerald layouts were rendered locally from the pinned engine for Route 104, Route 109, Slateport, Shoal Cave high and low tide, Rustboro Gym, Fortree Gym, Lavaridge Gym, and Birch's lab. Route 104 separates trunk travel from shoreline detours using complete banks and vegetation. Slateport runs continuous retaining edges and leaves circulation between the pier and work buildings. Fortree and Lavaridge use complete fixtures and floor changes to frame distinct practice areas. Shoal Cave defines separate layouts for its documented states. Meridian's pool is part of a single layout.
+
+- [Emerald Route 104 source](https://github.com/pret/pokeemerald/blob/master/data/maps/Route104/map.json)
+- [Slateport source](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity/map.json)
+- [Shoal Cave low-tide room source](https://github.com/pret/pokeemerald/blob/master/data/maps/ShoalCave_LowTideEntranceRoom/map.json)
+
+The final pass also used Emerald's Petalburg and Mauville Gym exteriors as references. Their dedicated General tiles are already present in Meridian, including the labeled Gym entrance. All three Meridian Gyms now use that complete façade at their existing doors. The original town layouts and map events establish each approach.
+
+- [Emerald Petalburg City source](https://github.com/pret/pokeemerald/blob/master/data/maps/PetalburgCity/map.json)
+- [Emerald Mauville City source](https://github.com/pret/pokeemerald/blob/master/data/maps/MauvilleCity/map.json)
+- [Native metatile definitions](https://github.com/pret/pokeemerald/blob/master/include/constants/metatile_labels.h)
+
+## Map inventory and results
+
+All dimensions are metatiles at 16 × 16 pixels. Each link opens a complete static layout. [Stitched world overview](.local/qa/world-audit/after/layouts/world-overview.png) shows both outdoor sections at their registered offsets, the cave connection, and the interior layouts.
+
+| Map | Size | Finding and result |
+| --- | ---: | --- |
+| [Seabell Town](.local/qa/world-audit/after/layouts/MeridianBreakwater.png) | 32 × 27 | Removed building fragments that looked like rails at the Route 1 edge. Rebuilt the pier tip with a continuous cap and finished the grove behind the gate. The pier remains a scenic stop with the dockhand and a return to town. |
+| [Player's Home](.local/qa/world-audit/after/layouts/MeridianHome.png) | 12 × 10 | Reviewed the bed, table, kitchen, door mat, and Mara's standing space. The compact room works as furnished. A fresh start and the door in both directions passed. |
+| [Larch's Lab](.local/qa/world-audit/after/layouts/MeridianLab.png) | 15 × 11 | Reviewed the starter stations, research log, desks, and aisle. A fresh Froakie selection and both door directions passed. |
+| [Route 1](.local/qa/world-audit/after/layouts/MeridianBrackish.png) | 36 × 28 | Removed a clipped tree beside the pond, completed shoreline and route seams, and closed the misleading eastern beach edge. The Shell Cove Potion, Lantern Center approach, and two-way outdoor crossings passed. |
+| [Lantern Center](.local/qa/world-audit/after/layouts/MeridianCenter.png) | 14 × 11 | Removed an isolated furniture fragment. The keeper's nook, central healing counter, and PC remain readable. Healing, dialogue and the door passed. |
+| [Route 2](.local/qa/world-audit/after/layouts/MeridianCauseway.png) | 48 × 30 | Rebuilt the offshore boulders and continuous bridge edges. Closed empty tracks behind the northern bluffs. Both bridge crossings, both gauges, and a deliberately incomplete report passed. |
+| [Saltbloom Town](.local/qa/world-audit/after/layouts/MeridianSaltwick.png) | 34 × 26 | Completed trees around the town and closed the unmarked rear corridor. Replaced the house-shaped Gym with the native Gym assembly and retained the working salt beds and reservoir. Shop, clinic, Gym and cave doors passed. |
+| [Saltbloom Mart](.local/qa/world-audit/after/layouts/MeridianSaltwickMart.png) | 13 × 10 | Reviewed the shelf assemblies, counter and circulation. The compact stockroom and door are legible. Both door directions passed. |
+| [Saltbloom Clinic](.local/qa/world-audit/after/layouts/MeridianSaltwickClinic.png) | 14 × 11 | Cleared orphan foliage and furniture pieces around the waiting area. The desk, PC and room entrance read distinctly. An older save continued to the clinic and healed. |
+| [Saltbloom Gym](.local/qa/world-audit/after/layouts/MeridianSaltwickGym.png) | 20 × 17 | Reviewed the existing Rock court, trainer stations and side lanes at full size and in mGBA. The Gym door passed in both directions. Follow-up testing on the delivered ROM verified Cole and Gemma, pre- and post-badge dialogue, the Shoal Badge, Rock Tomb, and the ledger directions. |
+| [Tidepool Cave](.local/qa/world-audit/after/layouts/MeridianTideCaves.png) | 31 × 22 | Kept the dark rock boundary and animated interior pool. Reproduced and traced the old blue border defect. The western berry shelf, closed badge gate, cave entrance, and ladder in both directions passed. |
+| [Tidetop Trail](.local/qa/world-audit/after/layouts/MeridianTidetop.png) | 42 × 24 | Shaped both banks, repaired trees and the bridge edge, and closed the concealed strip behind the cliff. The western glade now has a Repel, with a short return to the trail. |
+| [Reedbud Town](.local/qa/world-audit/after/layouts/MeridianReedbud.png) | 38 × 24 | Removed the broken tree beside the east sign, framed the gate with complete trees, and finished the sluice basin and pier. Used the dedicated Gym façade and aligned the entrance. The wheel, plank, drum, badge gate and crossings passed. |
+| [Reedbud Clinic](.local/qa/world-audit/after/layouts/MeridianReedbudClinic.png) | 14 × 11 | Reassembled the overlapping table and cleared detached furniture and plant pieces. Checked circulation to the counter, table and exit. |
+| [Reedbud Supply](.local/qa/world-audit/after/layouts/MeridianReedbudMart.png) | 13 × 10 | Repaired the missing lower-right shelf half. Both door directions passed. |
+| [Reedbud Gym](.local/qa/world-audit/after/layouts/MeridianReedbudGym.png) | 18 × 16 | Replaced fragmented rail-and-post arrangements with complete raised beds and closed a purposeless perimeter pocket. Verified the side approach, Isla, Bullet Seed, and the Reed Badge unlocking the east road. |
+| [Sedge Flats](.local/qa/world-audit/after/layouts/MeridianSedgeFlats.png) | 46 × 24 | Replaced the stray gauge rails with a complete stone turnout. Shaped the tidal banks and bridge cap and finished Finn's lookout. Used complete trees at both route thresholds. The rematch cleared the same bridge and both crossings passed. |
+| [Cinder Quay](.local/qa/world-audit/after/layouts/MeridianCinderQuay.png) | 42 × 34 | Straightened the shore and loading dock cap, extended the water past the camera edge, rebuilt the Kiln Shed front, and installed the dedicated Gym façade. Cargo, dockhand dialogue, road closure, clinic, shop, shed and Gym approaches were exercised. |
+| [Cinder Clinic](.local/qa/world-audit/after/layouts/MeridianCinderClinic.png) | 14 × 11 | Removed detached foliage from the floor and preserved the waiting and recovery areas. Healing and both door directions passed. |
+| [Quay Supply](.local/qa/world-audit/after/layouts/MeridianCinderMart.png) | 13 × 10 | Repaired the same broken shelf found in Reedbud. The shop opened and sold three Super Potions in the runtime check. |
+| [Kiln Shed](.local/qa/world-audit/after/layouts/MeridianCinderShed.png) | 18 × 13 | Rebuilt the side wall and grouped desks, records, and equipment into work areas. Cleared stray desk fragments. The manifest conversation, Rusk's position change, and the return to town passed. |
+| [Cinder Gym](.local/qa/world-audit/after/layouts/MeridianCinderGym.png) | 20 × 19 | Resolved abrupt wall ends with complete shutter heads and differentiated the valve bays. Verified locked and open states, persistence, both doors, Tilda, and the Overheat reward. |
+
+## Findings from the assembly review
+
+The first visual pass missed several defects the player caught in full-map views. It treated some mismatched assemblies as scenery and put too much weight on how complete the area looked at a glance. Three follow-up Terra reviewers inspected the opening, inland and quay maps by object and tile family. Their coordinates led to the bridge and rock repairs, reordered plant and shelf pieces, and the corrections to façades, dock caps and decorative rails. The validator now checks known Gym thresholds, shelf halves, foliage bases, tree fragments and pier branches over water.
+
+The supplied blue cave screenshot traces to a separate historical ROM. A disposable copy of the baseline ROM changed only the cave's four border cells from `0x023` to `0x287`. This reproduced the tiled blue pattern at map 75:10, position (14,19). The selection used a repeating Cave metatile outside the playable floor. The current ROM uses `0x023` there and retains the continuously animated pool inside the cave. The [historical capture](.local/qa/visual/border-reproduction/cave-entry.png), [final entrance](.local/qa/world-audit/after/frames/cave-entry.png) and [final animated pool](.local/qa/world-audit/after/frames/cave-pool-animation.png) show the distinction. The validator rejects the known bad border value.
+
+## Exploration and reward checks
+
+- Seabell's pier leads to the dockhand. Shell Cove gives a single Potion and returns to the route past the Lantern Center turn.
+- The two Route 2 gauge turnouts support Nora's survey. The second reading and the successful report were exercised after deliberately reporting only the first reading.
+- Tidepool Cave's dry west shelf still rewards berries. The badge opens the ledger route and its ladder to Tidetop.
+- Tidetop's western grass glade now rewards one Repel. The native item is `ITEM_REPEL` (114). Its item event passed pickup, full-Bag failure, retry after freeing a slot, and save/Continue on disposable fixtures.
+- Reedbud's sluice branch leads to the old drum. Sedge's turnout leads to the old tide gauge, and Finn's boardwalk lookout doubles as the crossing gate. Cinder's pier leads to the Charcoal drum and has an unobstructed return. The revised dockhand responds after the Charcoal has been taken.
+- The 8 remaining spur advisories are short circulation strips around the Seabell lab, Kiln Shed storage, and the Saltbloom grove and drying beds. They have no progression events. The coordinates are in the validation log. They leave room for additional visual refinement around the edges of these locations.
+
+## Evidence-based ratings
+
+T is tile placement, V is environment, W is world fit, N is navigation, R is reward design, C is collision, F is functionality, and G is Gen 3 authenticity. A 9 means the category held up in the reviewed mGBA and full-layout evidence. An 8 reflects remaining visual repetition, a localized dry corner, or thinner test coverage. A 7 indicates a visible composition limitation that is still material. A dash indicates a service space with no separate exploration reward. These are review judgments for the tested build, with Terra's lower late-world visual assessment informing V and G.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Seabell Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
+| Player's Home | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| Larch's Lab | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Route 1 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Lantern Center | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| Route 2 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Saltbloom Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Saltbloom Mart | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 |
+| Saltbloom Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| Saltbloom Gym | 8 | 8 | 9 | 9 | 8 | 8 | 8 | 8 |
+| Tidepool Cave | 9 | 7 | 9 | 8 | 9 | 9 | 9 | 8 |
+| Tidetop Trail | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Reedbud Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Reedbud Clinic | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 |
+| Reedbud Supply | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 |
+| Reedbud Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Sedge Flats | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
+| Cinder Quay | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Cinder Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| Quay Supply | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| Kiln Shed | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Cinder Gym | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+
+The across-the-board 9/10 target remains open. The large rectangular water courses and single streets are still more uniform than the reference layouts. Tidepool's outer rock silhouette still gives some camera positions a broad dark margin. Additional first-time pacing evidence is needed between the Shoal and Kiln Badges. The final checks used a fresh opening plus guided milestone saves. They cover every map link and the named battles and branches, with other trainer rematches, alternate starter routes, and exhaustive time-of-day checks outside this pass's runtime coverage.
+
+## Final verification and artifacts
+
+Final ROM SHA-256 is `066013c97af7a34f63a2f05b3d8864d5ed0561f69c2dec830cc3a34313fa02a8`. The [built ROM](.local/qa/world-audit/after/pokeemerald.gba) was copied to the existing Desktop Pokémon Meridian folder. mGBA launched that exact copy and continued from a disposable copy of the player's save. The original Desktop save checksum stayed the same. A normal save made at the old quay's dock tip continued at the same coordinate in the final ROM, kept its badge and reward flags, and walked back to shore.
+
+- [Final full-world overview](.local/qa/world-audit/after/layouts/world-overview.png) and [baseline overview](.local/qa/world-audit/before/layouts/world-overview.png).
+- [Matched comparisons](.local/qa/world-audit/map-comparisons.png) for Reedbud's trees and Gym, the Sedge gauge, the Cinder dock tip, and the historical Tidepool Cave defect.
+- [Baseline frame manifest](.local/qa/world-audit/before/frames/manifest.json) and [final frame manifest](.local/qa/world-audit/after/frames/manifest.json). Each covers 85 matched scene positions across all 22 maps and 103 native 240 × 160 screenshots, including 18 follow-up animation frames.
+- [Validator output](.local/qa/world-audit/after/validation.log). All hard checks passed, with no assembly, seam, disconnected-region, or inaccessible-interaction findings in the sampled states. Eight short spur advisories remain. The generated Pokédex availability report matched the existing report.
+- [mGBA link checks](.local/qa/world-audit/after/links.log). Six outdoor seams and 15 door or ladder links passed in both directions with controller inputs. These runs used disposable saves near the approaches.
+- [Fresh opening and detours](.local/qa/world-audit/after/exploration.log), [Reedbud progression](.local/qa/world-audit/after/reedbud.log), and [Cinder progression](.local/qa/world-audit/after/cinder.log). The first Finn battle, Reedbud sluice, old drum, Cinder cargo and manifest, and both shutters ran through the game scripts.
+- [Reed Badge battle](.local/qa/world-audit/after/isla.log), [Finn rematch and Kiln Badge battle](.local/qa/world-audit/after/battles.log), [full-Bag retries](.local/qa/world-audit/after/rewards.log), and [save migration at the dock](.local/qa/world-audit/after/dock-upgrade.log). Full-Bag tests used synthetic full pockets on disposable saves and ordinary controller input for the reward interactions.
+- [Engine regression](.local/qa/world-audit/after/engine-test.log) for extended trainer flags passed. The audit changed map data and field dialogue, preserving the engine's Gen 9 configuration.
+- [Delivered-ROM Continue check](.local/qa/world-audit/after/delivered-rom.log).
+
+## Independent review and first Gym follow-up
+
+Terra checked all 22 full layouts, the matched mGBA captures, the map bytes in the final ROM, and the Desktop copy's checksum. The reviewer found no release-blocking map defect in the examined evidence. The Sedge Flats gauge pad still meets the surrounding grass abruptly, and Reedbud's sluice basin remains visually uniform. The navigation, collision, and functionality ratings describe the routes and states sampled in QA. First-time pacing from the Shoal Badge through the Kiln Badge remains open.
+
+The review identified a gap in the recorded first Gym tests. A follow-up on the exact delivered ROM used controller inputs and a disposable pre-badge clinic save. An initial attempt reached Gemma and returned to the clinic after a loss. The successful run used Shellos trained through normal encounters, defeated Cole and Gemma, and used two Potions against Gemma. It verified one copy of TM39 Rock Tomb, both trainer flags, and the Shoal Badge after an in-game save and Continue. After reading the cave ledger, the player returned to Gemma and confirmed the dialogue changed to direct them to Nora. Repeat conversations granted no duplicate TM.
+
+[First Gym test log](.local/qa/world-audit/after/first-gym-review.log) · [Rock Tomb reward](.local/qa/world-audit/play/first-gym-review-award-10.png) · [Gemma's directions after the ledger](.local/qa/world-audit/play/first-gym-review-gemma-after-ledger-3.png)
+
+## Town destinations and shoreline follow-up
+
+The playable world now contains 25 maps. The 22-map inventory and ratings above describe the previous build. Emerald's Petalburg, Dewford, Fallarbor and Slateport informed the new mix of houses, local work areas and optional conversations. Petalburg puts homes along the water, Dewford uses small community venues, Fallarbor gives a house a distinct service, and Slateport organizes buildings around the working waterfront. [Petalburg](https://github.com/pret/pokeemerald/blob/master/data/maps/PetalburgCity/map.json) · [Dewford](https://github.com/pret/pokeemerald/blob/master/data/maps/DewfordTown/map.json) · [Fallarbor](https://github.com/pret/pokeemerald/blob/master/data/maps/FallarborTown/map.json) · [Slateport](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity/map.json)
+
+| Changed map | Layout and purpose | Verification |
+| --- | --- | --- |
+| [Saltbloom Town](.local/qa/town-life/layouts/MeridianSaltwick.png) | The salt stall and Brine House share a side lane off the main street. | Entered the house and returned to the lane. |
+| [Brine House](.local/qa/town-life/layouts/MeridianSaltwickBrineHouse.png) | Etta shares two Oran Berries. The tally describes the saltworks. | Read the tally, claimed the berries, saved, continued, and confirmed the gift was one-time. |
+| [Reedbud Town](.local/qa/town-life/layouts/MeridianReedbud.png) | The Field House gets its own street approach. Shoals vary the sluice banks, and the opened boardwalk continues past the drum to the South Bank Nursery. The keeper gives two Pecha Berries. This follow-up replaces the nursery's repeated foreground foliage with staggered complete trees and rock banks and repairs two stray shoreline corners. | Walked the closed and open approaches, read the drum and nursery sign, claimed the berries once, and walked the return. Reloaded a native save from the previous nursery at the same position. |
+| [Field House](.local/qa/town-life/layouts/MeridianReedbudFieldHouse.png) | The field station adds a bird notice, training advice and two Super Potions. | Checked the notice, door, gift, full-Bag retry, and one-time claim after Continue. |
+| [Sedge Flats](.local/qa/town-life/layouts/MeridianSedgeFlats.png) | A signed sand turn leads to a compact gauge plinth. | Interacted with the gauge and returned to the main trail. Both outdoor connections passed. |
+| [Cinder Quay](.local/qa/town-life/layouts/MeridianCinderQuay.png) | The loading quay has a crew yard, a resident and a side lane to Crew House. | Walked the yard and used the house door both ways. |
+| [Crew House](.local/qa/town-life/layouts/MeridianCinderCrewHouse.png) | The bunk room and work roster give the quay a place for its crew. Milo explains the Gym's sun and offers two Burn Heals. | Read the roster, claimed the medicine, saved, continued, and confirmed the gift was one-time. |
+
+[All 25 layouts and stitched world overview](.local/qa/town-life/layouts/world-overview.png) · [Nursery before and after](.local/qa/town-life/reedbud-nursery-comparison.png) · [West nursery walk](.local/qa/town-life/nursery-walk-west.png) · [East nursery walk](.local/qa/town-life/nursery-walk-east.png) · [Gauge approach](.local/qa/town-life/frames/sedge-old-gauge.png)
+
+The new interiors give each town another reason to turn off the main street. The audited outdoor maps still have a dominant single thoroughfare. Reedbud's basin has more varied banks and a destination on the far side, with a straight central channel retained for the sluice. These changes address specific visual and navigation defects. The across-the-board 9/10 target remains open.
+
+The Desktop release is `dc2dce940db6531b77ded13406f9e94e97a33a3d4c2f6782d90f9cbfd3ce774d`. All 25 source layouts are present in the ROM. Eighteen full renders match the prior release byte for byte. The four revised exteriors and three new interiors were inspected at full size. The mGBA manifest covers 92 positions across 25 maps, with 110 frames including follow-up animation captures. All hard validator checks passed. Seven short spur advisories remain. The Pokédex availability report matches the prior version, and the engine's extended-trainer-flag regression passed.
+
+- [Final mGBA manifest](.local/qa/town-life/frames/manifest.json) and [map validator](.local/qa/town-life/validation.log).
+- [Controller-input link and older-save checks](.local/qa/town-life/regression.log). Six outdoor seams, fifteen existing doors or ladders, and the three new doors were exercised in both directions, with the new doors covered in the [town interaction checks](.local/qa/town-life/interactions.log).
+- [All four gift retries](.local/qa/town-life/gift-retries.log). Disposable full pockets preserved the unclaimed gifts. Each retry added exactly two items. Save and Continue preserved all four claims and blocked duplicates.
+- [Progression regressions](.local/qa/town-life/progression-regression.log). On the Desktop build, guided milestone saves verified the Reedbud and Cinder gates, Isla, Finn, Tilda, the Gym TMs, and the full-pocket retries for Repel and Overheat.
+- [Nursery save migration](.local/qa/town-life/nursery-save.log) and [Desktop ROM Continue](.local/qa/town-life/delivered-rom.log). The Desktop save hash stayed the same.
+
+Terra's controller-only run on the preceding town build (`baf6a322b3b8387816671e61f534acd94c9b908e215c43a7a193a0e26cbe14a6`) covered the new towns and earned the Reed and Kiln Badges from a native Shoal Badge save in one session. The route fought 17 wild battles to train Starly and 16 to train Buizel. It used three Super Potions and two Potions against Tilda and won with 4 HP. Continue confirmed all three badge flags and both later Gym TMs. This establishes that the tested route works with preparation. First-time pacing remains sensitive to the starting party, preparation route, and battle choices. [Continuous playtest](.local/qa/town-pacing/candidate04.log) · [Save and Continue](.local/qa/town-pacing/continue04.log)
+
+On the Desktop build, two continuous replays used the Reedbud Mart, won the Reed Badge, collected the new gifts, and cleared Finn and both valves. Both lost to Tilda and returned to Cinder Clinic. One used 29 wild battles before Isla and 28 before Tilda. The second used earlier healing against Torkoal and expended its Super Potions. The guided Tilda test from a more prepared native save won and verified Overheat, Continue, and the Gym return. These scripted routes used fixed move and item choices. Optional trainers and other party compositions still need a pacing comparison. [First continuous replay](.local/qa/town-pacing/release03.log) · [Second continuous replay](.local/qa/town-pacing/release05.log) · [Guided Tilda check](.local/qa/town-life/progression-regression.log)
+
+## Phase 3 closeout
+
+The closeout ROM is SHA-256 `b733610f79174f669c9edde572b03ca81461b31934ee38a6819f50e45ecace17`. The [matched mGBA comparison](.local/qa/phase3-closeout/map-comparison.png) uses the prior Desktop build (`dc2dce94…`) and the closeout ROM. The [whole-map overview](.local/qa/phase3-closeout/layouts/world-overview.png) includes all 25 native-resolution layouts and the registered outdoor seams.
+
+| Priority | Defect | Fix and evidence |
+| --- | --- | --- |
+| 1 | The intro left `ast` at the right edge of the text box. Starter confirmation defaulted to Yes. | Clear the entire tile-backed window. Show the starter description before the selection menu, with No preselected. Both intro appearances and all three starters passed mGBA checks. [Previous name prompt](.local/qa/phase3-closeout/baseline-froakie-name.png) · [Revised prompt](.local/qa/phase3-closeout/closeout-froakie-name.png) · [Starter confirmation](.local/qa/phase3-closeout/closeout-froakie-choice-Froakie-accept.png) |
+| 2 | The guide's suggested catches could arrive several levels behind the Gym, while the repeated pilot's healing choices created long loops. | Tidetop's Starly and Fletchling arrive at Lv. 13–14. Sedge's Buizel and Mudbray arrive at Lv. 16–17. Isla's Shroomish uses its legal Poison Heal ability and retains Stun Spore. Tilda's Torkoal is Lv. 19 and carries no held item. The Gym guides point to the existing optional matches, and Milo's hint describes special moves and Bulldoze. |
+| 3 | Sedge Flats repeated straight turf edges, and the old gauge pad met grass abruptly. Cinder Quay's eastern rail made the future exit hard to read. | Grouped the trees around a walkable shallow backwater, joined the gauge turnout to the path, and gave Linn a dry approach. At the quay, a paved turn beside the Gym reaches the closed north cut. Tested the shallow detour, approach to Linn, fence collision, and the return to town. [Sedge Flats](.local/qa/phase3-closeout/closeout-frames/sedge-backwater.png) · [Cinder north cut](.local/qa/phase3-closeout/closeout-frames/cinder-north-cut.png) |
+| 4 | An older save could resume on scenery added at Sedge Flats or Cinder Quay. | Continued native saves made in the prior build at Sedge (2,20) and Cinder (37,6). The closeout ROM placed them on dry paths in the same maps. Party, badges and story state matched, and movement worked. [Legacy Continue checks](.local/qa/phase3-closeout/verified-continues.log) |
+
+### Controller evidence
+
+- Fresh opening runs took Turtwig, Fennekin and Froakie through the survey, then saved and continued at Saltbloom Clinic. Each run inspected all three starters, declined without a gift, explicitly accepted one, met Finn, visited Shell Cove, and read both gauges. [Turtwig](.local/qa/phase3-closeout/opening-turtwig-closeout.log) · [Fennekin](.local/qa/phase3-closeout/opening-fennekin-closeout.log) · [Froakie](.local/qa/phase3-closeout/opening-froakie-closeout.log)
+- Milestone runs earned Gemma's Shoal Badge and Rock Tomb, Isla's Reed Badge and Bullet Seed, and Tilda's Kiln Badge and Overheat. Repeated Tilda dialogue yielded one Overheat total. A native Continue retained all three badges and the later TMs. The controller walked from Cinder Gym back to Tidepool Cave through the same map links. [Gemma](.local/qa/phase3-closeout/gemma-final.log) · [Isla](.local/qa/phase3-closeout/isla-final.log) · [Tilda](.local/qa/phase3-closeout/tilda-check.log) · [Continue and return](.local/qa/phase3-closeout/tidepool-return.log)
+- One guided Shoal-to-Kiln route used Taiga, Hollis, Finn, Linn and Kit, caught Starly and Buizel, and defeated one wild Pokémon for experience. Staravia entered Isla's fight at Lv. 14 and the run used one Super Potion and one Paralyze Heal. The emulator resumed from the same run's native pre-Kit save after the input script got stuck at the party-selection prompt. Buizel entered Tilda's fight at Lv. 17. The run used eight Super Potions and a Burn Heal. A separate prepared win used Lv. 19 Buizel and three Super Potions. These runs show the tradeoff between wild training and supplies with the tested parties. [Shoal through the Cinder Gym entrance](.local/qa/phase3-closeout/closeout16.log) · [Continue through Kit and Tilda](.local/qa/phase3-closeout/short-prep-kiln.log)
+- The [mGBA manifest](.local/qa/phase3-closeout/closeout-frames/manifest.json) contains 94 position-checked scenes, with additional animated frames for water and scripted states. The [validator](.local/qa/phase3-closeout/validation-closeout.log) passed all hard checks and left seven previously recorded short-spur advisories. The [Desktop test](.local/qa/phase3-closeout/desktop-check.log) verified the released ROM against the tested hash and continued from a copy of the existing Desktop save.
+
+Human first-time pacing through the entire act, alternate boss preparation routes, inherited title and portrait art, and the across-the-board 9/10 visual target remain open. The completion claim covers the playable first act and the tested corrections above.
+
+## Phase 4 handoff
+
+The handoff build is SHA-256 `934de46819181335b7265476359f2b53fb3bea228cb95861cdce666c76994a91`. The baseline is the Phase 3 closeout ROM above. The [matched mGBA comparison](.local/qa/phase4-start/handoff-comparison.png), [25 full layouts and seams](.local/qa/phase4-start/final-layouts/world-overview.png), and [capture manifest](.local/qa/phase4-start/final-frames/manifest.json) record 96 position-checked views and 115 frames. The ROM contains all 25 source layouts. Three layouts differ from closeout.
+
+| Priority | Finding | Change and verification |
+| --- | --- | --- |
+| 1 | The Reedbud sluice had a loose upper-bank tile visible in the water and long straight stretches on both sides of the deck. | Joined the upper recess at (24–31, 17–18), varied the bank on both sides of the deck, and tied the nursery sign to its planting beds. Walked in from Tidetop and checked the closed channel, wheel, plank, drum, nursery gift, native Continue, and return. The east seam passed both ways after the Reed Badge. [Open sluice](.local/qa/phase4-start/final-frames/reedbud-open-sluice.png) · [Nursery](.local/qa/phase4-start/final-frames/reedbud-nursery.png) |
+| 2 | Cinder Quay's mirror-image drum clusters gave the loading apron little structure. | Marked the west freight bay and placed a return-freight sign at the east edge. The central cart lane leads from the shed to the pier. Walked the Sedge seam in both directions, read the sign, collected the pier's Charcoal, returned from the pier, checked the closed north cut, and visited Cinder Clinic. An older native save at (26, 19) resumed on the main street at (21, 12) with its party and progression. [Freight view](.local/qa/phase4-start/final-frames/cinder-freight.png) · [Sign dialogue](.local/qa/phase4-start/freight-sign.png) |
+| 3 | Route 2's straight banks ran through the entire lower channel. | Built opposing sand shoulders at (17–18, 16–18) and (27–29, 15–18) using native shore corners. Walked both seams and bridges, read both gauges, verified the incomplete and complete survey with Nora, and checked the east shoulder's water collision. [East bank](.local/qa/phase4-start/final-frames/causeway-south-bank.png) · [Water animation](.local/qa/phase4-start/final-frames/causeway-south-bank-animation.png) |
+| 4 | Tidepool's boundary looks dark in some views. | Five matched cave positions and their alternate frames are pixel-identical to closeout. The two pool frames differ from each other, with continuous animated water inside the rock rim. Checked the Saltbloom entrance and the Tidetop ladder in both directions. The historical blue border and its reproduction remain documented above. [Entry](.local/qa/phase4-start/final-frames/cave-entry.png) · [Pool](.local/qa/phase4-start/final-frames/cave-pool.png) |
+
+Route 104 and Slateport guided the separation of through paths, shoreline turns, and working space. Shoal Cave informed the distinction between a solid cave border and animated water inside the layout. [Route 104 map](https://github.com/pret/pokeemerald/blob/master/data/maps/Route104/map.json) · [Slateport map](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity/map.json) · [Shoal Cave map](https://github.com/pret/pokeemerald/blob/master/data/maps/ShoalCave_LowTideEntranceRoom/map.json)
+
+The validator passed all hard checks and reported the seven previously recorded short spurs. The generated availability report matches the prior version. See [controller results](.local/qa/phase4-start/controller-final.log), [layout and animation checks](.local/qa/phase4-start/visual-final.log), and [validator output](.local/qa/phase4-start/validation-final.log).
+
+The Desktop ROM matches the handoff build. mGBA continued a disposable copy of the existing Desktop save at Saltbloom (16, 16). The original save matched its pre-test checksum. [Desktop verification](.local/qa/phase4-start/desktop-check.log)
+
+At this handoff, the visual gate remained open. The broad cave entrance margin, repeated tree belts on Route 2 and around Saltbloom, and the straight main streets in Reedbud and Cinder Quay limited the composition. The controller tests covered the changed surfaces and named branches. First-time pacing and alternate Gym preparation routes remain open.
+
+## Kiln Road and Bellmouth opening
+
+The existing-map pass used build `a311cbb0c377941642e0eaede733eacaca76eecf4c28740dd3a76065479cdce3` before adding the route. The [matched mGBA comparison](.local/qa/phase4-gate/gate-comparison.png) records the five revised maps. The [gate controller log](.local/qa/phase4-gate/controller-final.log) records the changed walking routes, both cave links, and the older-save cases.
+
+| Priority | Finding | Repair and evidence |
+| --- | --- | --- |
+| 1 | Tidepool's camera showed several rows of solid border immediately below the entrance. The first foreground revision repeated its ledge. | Extended the solid native rock foreground south of the fixed exit with one continuous threshold and staggered rock formations. Reviewed the final entry at (14, 19) and the pool animation. A native save made on the old entrance tile continued in place, with the return to Saltbloom intact. [Cave entry](.local/qa/phase4-gate/frames/cave-entry.png) |
+| 2 | Route 2 and Saltbloom showed long uniform tree belts. | Varied the Route 2 foreground with a complete rock outcrop and tree groups, closed three new narrow pockets, and extended Saltbloom's blocked east scenery with staggered trees and rocks. Both survey gauges, the drying-bed paths, clinic, and the cave approach passed. [Route 2](.local/qa/phase4-gate/frames/causeway-south-grove.png) · [Saltbloom](.local/qa/phase4-gate/frames/saltbloom-south-bank.png) |
+| 3 | Reedbud and Cinder Quay lacked distinct junctions for their working areas. | Joined the Reedbud promenade to the field-house and sluice approaches. Continued Cinder's paved freight lane across the street from the shed to the pier. The boardwalk states, nursery and pier detours, healing stops, and return paths passed. The older Cinder save at (16, 9) recovered to (21, 12) with its party and progression. |
+| 4 | The new road draft had several misleading terrain pockets, and the first Bellmouth fog hid the pavement and signs. | Closed the pockets with complete native scenery. The tested Bellmouth blend leaves the harbor, signs, and arrivals visible. Kiln Road uses clear weather, and the final controller walks followed the paved lane and sand road. [Release screenshots](.local/qa/phase4-open/bellmouth-screenshots.png) |
+
+Granite Cave and Shoal Cave supplied examples of blocking cave foreground below an exit. Route 104 and Slateport informed how to give a coast a through route, work area, and walkable waterfront. [Granite Cave](https://github.com/pret/pokeemerald/blob/master/data/maps/GraniteCave_1F/map.json) · [Route 104](https://github.com/pret/pokeemerald/blob/master/data/maps/Route104/map.json) · [Slateport](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity/map.json)
+
+The release ROM is `988f7c59959fd22489978c08c4a2d294a73ce7f4c9ed60981a01fc368e82b654`. It includes the foliage changes present at build time. The [29 full layouts and registered seams](.local/qa/phase4-open/layouts/world-overview.png) were rendered from that verified source snapshot. The [mGBA manifest](.local/qa/phase4-open/final-frames/manifest.json) records 108 validated positions and 128 frames including animations. The map validator passed, with six short-spur advisories. The compiled route uses the pinned battle and encounter mechanics. [Visual verification](.local/qa/phase4-open/visual-final.log) · [Map validator](.local/qa/phase4-open/validation.log)
+
+- Cinder's gate blocks all three tiles before the Kiln Badge and stays closed through Continue. A disposable native save from the preceding ROM opened the new road with the badge and a filled TM pocket with Overheat pending. [Controller results](.local/qa/phase4-open/controller-final.log)
+- Both outdoor connections passed in both directions. The controller visited the clinic, read Pell's carbon-copy scene and tested the repeat dialogue after a native Save and Continue. The harbor pier had a working return, and the Foghorn stairs were closed. [Controller results](.local/qa/phase4-open/controller-final.log)
+- A native wild battle on Kiln Road returned to Bellmouth Clinic after a loss. The disposable test used a low-HP lead to exercise the checkpoint. [Battle and whiteout](.local/qa/phase4-open/whiteout.log)
+- The release was retested from Saltbloom through Tidepool Cave, Reedbud and the Route 2 survey. The exact Desktop ROM continued a disposable copy of the existing save. [Earlier-map regression](.local/qa/phase4-open/earlier-maps.log) · [Desktop verification](.local/qa/phase4-open/desktop-check.log)
+
+The named pre-expansion visual issues cleared the north-cut gate. The across-the-board 9/10 target and first-time human pacing are still open. Bellmouth's Gym and fourth badge, the more detailed kiln stacks and ash beds, and the onward route to Wrackford remain planned. [Phase 4 checklist](docs/ROADMAP.md#phase-4-checklist)
+
+## Bellmouth Gym and the Signal Badge
+
+The Badge 4 ROM is SHA-256 `c468f07c61ba57bc6df8ff9916727ed26e7bc94eab6e8a4d69179840b236a24c`. The [full layouts and seams](.local/qa/badge4/layouts/world-overview.png) and [mGBA capture manifest](.local/qa/badge4/final-frames/manifest.json) identify the verified build. The Gym uses native Building and Petalburg Gym tiles in an original signal hall with two practice stations and a central court. Slateport informed the separate harbor and civic approaches. [Petalburg Gym reference](https://github.com/pret/pokeemerald/blob/master/data/maps/PetalburgCity_Gym/map.json) · [Slateport reference](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity/map.json)
+
+| Priority | Finding | Repair and evidence |
+| --- | --- | --- |
+| 1 | The first signal rail used a floor tile as an end piece and suggested a side opening. | Used the native rail panel across the blocked row. The short bell at (3, 11) followed by the long bell at (12, 10) opens exactly two tiles at (7–8, 8). Checked both states from (7, 9). [Draft rail](.local/qa/badge4/rail-draft-closed-matched.png) · [Closed rail](.local/qa/badge4/rail-closed-matched.png) · [Open rail](.local/qa/badge4/rail-open-matched.png) |
+| 2 | The early town arrangement crowded the shipping office approach. | Gave the Gym door at Bellmouth (29, 14) its own paved forecourt and sign, with a cliff along the east side. The office, clinic and quay have their own approaches. Walked from the clinic to the Gym, then through the door in both directions. [Bellmouth layout](.local/qa/badge4/layouts/MeridianBellmouth.png) · [Gym approach](.local/qa/badge4/final-frames/bellmouth-gym-front.png) |
+| 3 | The first trainer trial stalled on Loudred's escalating Echoed Voice. | Kept Echoed Voice on Mara's rehearsal team. Orrin uses Lv. 21–23 Staravia, Linoone and Loudred with legal moves and abilities checked against the pinned Gen 9 data. [Battle data check](.local/qa/badge4/legality.log) |
+
+The mGBA controller tests covered the wrong bell order, Continue between bells, the open rail after leaving and reentering, Mara's optional battle, and a loss to Orrin. The loss returned the player to Bellmouth Clinic and kept the practice call complete. Both wins yielded the Signal Badge and exactly one copy of Roar through repeated dialogue and native Save and Continue. With a full TM pocket, the badge arrived on victory and Roar stayed pending until the test freed a slot. The Foghorn steps remained closed. [Gym rail, loss and Mara](.local/qa/badge4/rail-and-loss-release.log) · [Both reward paths](.local/qa/badge4/rewards-release.log)
+
+The wins used a Carkol caught as Rolycoly on Kiln Road and evolved by battling on Tidetop Trail. Lv. 24 Hariyama and Lv. 22 Makuhita were generated by the native engine for the disposable test party. Earlier runs with fewer prepared party members lost. Unguided pacing for a player arriving from Cinder still needs a playthrough.
+
+The validator passed all 30 maps, including both signal-rail states, and reported six existing short spurs. All 30 map and border binaries match the compiled ROM. [Layout validator](.local/qa/badge4/validation.log) · [Visual verification](.local/qa/badge4/visual-final.log) · [mGBA screenshots](.local/qa/badge4/signal-badge-screenshots.png)
+
+The exact Desktop ROM continued a disposable copy of the existing save at Saltbloom (16, 16). The original save retained its pre-test checksum. [Desktop verification](.local/qa/badge4/desktop-check.log)
+
+## Full tile audit
+
+The audit covered all 30 Meridian maps with three kinds of evidence: native renders with coordinate grids, raw layout words, and matched mGBA captures. Every questionable tile was compared with the same assembly in official Emerald maps from the pinned engine. Baseline ROM `8514d9e914bff7c730de818d47014b3706fd0bc9bce942f797f0adda76efb81e`. Final ROM `c7fb4c21a30b588768b362c2614ffea05e9d057d253ba3e8d7d9993d3d3e50c0`, which also contains the Badge 4 work above. The method is written up for later passes in [Map QA techniques](docs/MAP_QA_TECHNIQUES.md).
+
+| Priority | Defect | Fix and evidence |
+| --- | --- | --- |
+| 1 | Every outdoor map used the forest hedge as its border, so coasts showed trees growing in the sea. This affected Seabell's west beach, the Sedge–Cinder coast, Cinder's east shore and Bellmouth's sides. | Added `IsOpenWaterEdge` to `src/fieldmap.c` through the integration patch. Off-map cells beside open water on outdoor General-tileset maps render as calm water `0x170`, and all other cells keep the border. Off-map cells stay impassable. Bellmouth now uses the shared `0x4C7` border. |
+| 1 | Coastline breaks. At the Route 1/Route 2 seam, a hedge column ran into the water with a sand stub. Route 2's channel banks ended in sand pillars in the sea. Cinder's east tree belt sat on the waterline. | Continued the shoreline lip and stepped the coast with native `0x145`/`0x123`/`0x12B` pieces. Ended both channel banks with `0x12D`/`0x12B` corners, and ran Cinder's lip under the belt. |
+| 1 | Reedbud's south edge was a strip of blocked grass that ran off the map like a path, framed by stretched rock pillars. | Rebuilt the frame with stacked complete trees, closed the edge with forest, and kept the nursery garden, keeper and sign unchanged. |
+| 2 | All 2×2 trees lacked the native canopy cap, and `0x0C7` forest edges lacked their rounded tips. Both read as flat-topped. | Added 240 caps (`0x1CE/0x1CF`, tall grass `0x1C6/0x1C7`) and 112 tips (`0x00E`, tall grass `0x025`). These are walkable normal-layer tiles, so collision and encounters are unchanged. |
+| 2 | Rock mounds used sand-base corners on grass. Two cave cliffs used stray side pieces in their faces. | Switched 71 corners to the grass-base row. Rebuilt the Saltbloom and Tidetop cave faces from Emerald's entrance assembly, keeping both doors in place. |
+| 2 | Rock blobs stood in town centers: between Seabell's home and lab, behind Saltbloom Mart, and inside Saltbloom's tree belt. | Replaced them with planted groves and forest. Saltbloom's cave cliff remains the only rock landmark in town. |
+| 2 | Kiln Road had six rectangular slabs built from repeated mound-center rows. | Rebuilt them as 3-row native mounds with meadow and trees. Closed the three new spurs this created. |
+| 3 | Smaller defects: water slivers at the Route 1 pond corners, one-tile channel banks on Route 2, hedge slivers in Seabell and Reedbud, blocked grass acting as an invisible wall at the Seabell–Route 1 seam, a stray shelf piece in Quay Supply, and a missing wall corner in Tidepool Cave. | Applied matching native pieces. Seam edges use forest wherever collision blocks. |
+| 3 | The Bellmouth Gym's floor ran past both sides of the hall, and Bellmouth Clinic and Office showed grey stone outside the room. | Set all three borders to black `0x001`, like every other interior. Verified at the hall edges and in the clinic in mGBA. |
+
+Reviewed and kept: Tidepool Cave's dark outer void. Filling it with Emerald's rock-top made floor and solid rock indistinguishable, because the cave's walls were drawn against a dark outside. Also kept the Cinder Gym aisle shading, which matches Lavaridge's native left-shade-only floor.
+
+### Verification
+
+- **Assembly scan.** `scripts/qa/scan-assemblies.py` reduced the outdoor candidates from 368 to 12. The remaining 12 are intentional forest filler, hedge rows that continue across a seam, and three Bellmouth items listed below. [Final scan](.local/qa/full-audit/final/scan.log)
+- **Validator.** `scripts/validate-content.py` passed all 30 maps. Short-spur advisories went from seven to six, all previously recorded. [Validation](.local/qa/full-audit/final/validation.log)
+- **Collision diff.** Every walkability change was diffed and explained. Newly blocked cells are limited to four bank tiles under the new Reedbud trees. Water and shore tiles keep collision 0 at elevation 1 for future Surf.
+- **Controller walks.** 14 real D-pad walks passed on the final ROM: both directions of the Seabell–Route 1 and Route 1–Route 2 seams, Reedbud–Sedge Flats, Cinder Quay–Kiln Road both ways, both cave doors, the new grove, pond-corner, bank and meadow tiles, and Reedbud's south-bank collision. [Walk log](.local/qa/full-audit/final/walk.log)
+- **mGBA captures.** All 111 matched scenes were captured on the final ROM. 59 differ from the baseline, and every changed view was reviewed. Twelve extra coast, seam and edge positions are included. [Matched scenes](.local/qa/full-audit/comparisons/matched-scenes.png) · [Coast and edge positions](.local/qa/full-audit/comparisons/edges.png) · [Final layouts](.local/qa/full-audit/final/layouts/world-overview.png)
+- **Desktop ROM.** The final ROM replaced the Desktop copy. A disposable copy of the Desktop save continued at Saltbloom (16, 16) in the overworld, and the original save checksum is unchanged (`4d685ccc…`). The previous Desktop ROM is kept as `.local/qa/full-audit/final/desktop-previous-c468f07c.gba`.
+
+### Remaining
+
+- **Bellmouth's Foghorn closure.** The fence at (29–31, 18) sits under the east cliff mound and doesn't show the steps it closes. Two sand-base corners at (32–33, 17) and a missing forest tip at (35, 16) are left for the next Bellmouth pass.
+- **Route repetition.** Routes 2 and 3 still repeat the same mound shape. Sedge Flats and Cinder Quay keep long straight banks and streets. These are composition limits rather than tile errors.
+- **Engine edge rule.** The water rule changed only what appears beyond the map edge. Its behavior during Surf can't be tested until Surf is obtainable.
+
+## Wrackford and the Dock Badge
+
+The Badge 5 ROM is SHA-256 `d89b424b21c40d0b5d39fb1b3a29adcf5d78c00e614869f5deb2a61426a50f06`. The prior Desktop release `c7fb4c21…` supplies the earlier-map baseline. The independent review used `bac99d02…` for the first Badge 5 maps. See the [matched mGBA screenshots](.local/qa/badge5/review-comparison.png), [map coordinates and ROM hashes](.local/qa/badge5/release-frames/manifest.json), and [35 full layouts and outdoor seams](.local/qa/badge5/layouts/world-overview.png).
+
+| Priority | Finding | Revision |
+| --- | --- | --- |
+| 1 | The initial automatic reward reset to the title after a win. The frame trace reached an invalid field sprite animation jump during the immediate presentation. | Let the native battle return finish and use the recorded trainer defeat for the reward conversation. Renn's defeat text tells the player to speak to him. Tested a win, a save before claiming, Continue, and one badge and TM with room or a full pocket. [Reward paths](.local/qa/badge5/rewards-release.log) · [Pending badge](.local/qa/badge5/pending-badge.log) |
+| 2 | The hull's light-blue rectangle sat abruptly in deep water, and the ends of the quay left a sand fleck and water notch. | Gave berth three a stone service pier and used the native shallow-to-deep animation family around the hull. Joined the sand banks to the quay ends at Wrackford (2–3, 18–19) and Dry Dock (25, 18–19). Retained the pier's story interaction and return. [Berth near (14, 20)](.local/qa/badge5/release-frames/dry-dock-ship.png) |
+| 3 | Isolated gangway tiles floated in the closed pool. Clinic cushions cut across a table and grey stone repeated beyond the room. | The winch now raises the whole two-tile-wide span. Added native animated spillways and restored the clinic table corner and separate cushions. Both interiors use the black border. [Closed gangway](.local/qa/badge5/release-frames/wrackford-gym-closed.png) · [Open gangway](.local/qa/badge5/release-frames/wrackford-gym-open.png) · [Clinic edge](.local/qa/badge5/release-frames/wrackford-clinic-edge.png) |
+| 4 | Large repeated mounds and continuous hedges flattened the route, and Dry Dock's east mounds overlapped. | Rebuilt compact rock assemblies, planted groves in Wrackford, finished the forest tips on Foghorn Walk, and closed the fragments and short spurs. The signal lookout has a Magnet and an on-foot return. [Signal lookout](.local/qa/badge5/release-frames/foghorn-signal.png) · [Tile scan](.local/qa/badge5/assemblies-final.log) |
+
+Slateport informed the continuous quay and the practice of giving the Gym and working yard different approaches. Route 108 supplied the native shallow-water transition family, and Sootopolis Gym supplied the native spillway and rim pieces. [Slateport](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity/map.json) · [Route 108](https://github.com/pret/pokeemerald/blob/master/data/maps/Route108/map.json) · [Sootopolis Gym](https://github.com/pret/pokeemerald/blob/master/data/maps/SootopolisCity_Gym_1F/map.json)
+
+- Controller runs covered Bellmouth's missing-badge and missing-lead gates, all three outdoor connections both ways, the two clinics, Magnet, both berth dialogue branches, and the locked and raised gangway. Save and Continue kept the report and resumed on the gangway. Olin and Leda's optional battles and Renn's loss and whiteout passed. [Controller results](.local/qa/badge5/route-release.log)
+- Catch tests used native Foghorn Walk encounters and capture RNG. The controlled Gym wins used a route-caught Electrike evolved to Lv. 26 Manectric with the lookout Magnet, a route-caught Shroomish evolved to Lv. 24 Breloom, and the retained party including Lv. 23 Staravia. Legal game-generated records and seeded supplies were used on disposable fixtures. A weaker prepared team lost. Unguided arrival and training time remain open. [Battle checks](.local/qa/badge5/rewards-release.log) · [Gen 9 team data](.local/qa/badge5/legality.log)
+- The validator passed 35 maps and left the six previously recorded short spurs. The compiled ROM matches all 35 source layouts and borders. [Validator](.local/qa/badge5/validation-final.log) · [ROM comparison](.local/qa/badge5/rom-verification.log)
+- Reviewed 137 exact-position mGBA scenes and 163 frames. The repeated captures show motion in the Dry Dock water and each Gym spillway view. [Visual checks](.local/qa/badge5/visual-release.log)
+- The exact Desktop ROM continued from a disposable copy of the existing save at Saltbloom (16, 16). The original save retained its checksum. [Desktop verification](.local/qa/badge5/desktop-release.log)
+
+## Kiln Road brickworks
+
+The candidate ROM is SHA-256 `901933a66e40b1617d65482978b1d5e03dd26fbd8563caf4556c42a37844f727`, built on top of the Badge 5 release `d89b424b…`. It also contains Sol's in-progress Copperhold files present at build time, so it is evidence for Kiln Road only and did not replace the Desktop ROM. Jagged Pass and Route 112 supplied the native assemblies: ash grass on volcanic ground, the rock-with-opening mound, ash-dusted trees, plateau edges on grass, and stairs in a cliff face. [Jagged Pass](https://github.com/pret/pokeemerald/blob/master/data/maps/JaggedPass/map.json) · [Route 112](https://github.com/pret/pokeemerald/blob/master/data/maps/Route112/map.json)
+
+| Priority | Finding | Repair and evidence |
+| --- | --- | --- |
+| 1 | The brickworks was a single market stall on a paved square. It had no kiln, chimney or ash, and nothing marked the first bend. | Moved Kiln Road to `gTileset_Lavaridge`. A raised ash yard at (3–13, 6–17) faces the first bend. The bank kiln `268–26A / 278 256 27A / 25E` sits in the yard face, with Lavaridge steps at (11–12, 17) and the BRICKWORKS sign at (13, 18). Emerald has no chimney tile, so the kiln dome is the landmark. [Comparison](.local/qa/kiln-scenery/kiln-comparison.png) |
+| 2 | The ash beds were missing. | Irregular `0x207` ash-grass clumps sit beside the work area. `MAP_SCRIPT_ON_RESUME` sets `STEP_CB_ASH`, so ash clears to `0x206` underfoot as on Route 113. The beds keep the route's land encounters. |
+| 3 | The brickmaker never appeared on screen. `OBJ_EVENT_GFX_WORKER_M` stays flagged offScreen beside the player, and Sol's earlier captures show the same empty spot. | Switched him to Emerald's `OBJ_EVENT_GFX_HIKER`, which renders, and moved him to (8, 13) in the yard. Wrackford and Wrackyard still use the worker graphic. [NPC check](.local/qa/kiln-scenery/walk/npc-debug-npctest.png) |
+| 4 | The first mGBA pass showed Cinder Quay's paved lane as Lavaridge scraps from Kiln Road. Connected maps render with the current map's tilesets. | Turned the lane north of the freight gate, Cinder (36–38, 0–6), and Bellmouth's forest cut (9–11, 22–25) into General sand road. Town paving now ends at the gate and at the edge of Bellmouth. |
+| 5 | Replacing the stall left a five-tile spur at (3–7, 6), a half tree at (2, 1–2) and a stray trunk at (3–4, 19). | A forest grove with a native tree line replaced the north-west mound. The west strip is now forest, and the fragments are gone. |
+
+- Real D-pad walks passed on the candidate. They covered Cinder → Kiln Road → Bellmouth and back, both signs, the kiln mouth, the blocked face from (4, 18), (8, 18) and (10, 18), both directions of the stairs, the brickmaker, the yard edges, and ash clearing before and after a native Save and Continue. [Controller log](.local/qa/kiln-scenery/controller.log) · [Walk frames](.local/qa/kiln-scenery/kiln-walk.png)
+- 16 matched mGBA scenes were captured on the baseline and candidate ROMs, including both map edges and Cinder's closed and open gate. [Frames](.local/qa/kiln-scenery/frames-candidate/manifest.json)
+- Before Copperhold appeared, `validate-content.py` passed 35 maps with no Kiln Road advisory, and `scan-assemblies.py` lists none for Kiln Road. The latest validator run fails only on Sol's in-progress Copperhold and Wrackyard maps. [Validator](.local/qa/kiln-scenery/validation.log) · [Assemblies](.local/qa/kiln-scenery/assemblies.log)
+- Not tested: a wild battle on ash grass, and the yard during in-game daytime. All captures used the fixture's evening tint.
+
+## Copperhold and the Copper Badge
+
+The Badge 6 ROM is SHA-256 `2b1f00d2c21f093e84df51c808429d714ce3132d29ece840bb2600fd07c1e3a0`. The previous Desktop ROM `d89b424b…` is the Wrackford comparison baseline. [Emulator screenshots](.local/qa/badge6/badge6-screenshots.png) · [Boundary and state comparisons](.local/qa/badge6/boundary-and-state-review.png) · [Coordinates and ROM hash](.local/qa/badge6/release-frames/manifest.json) · [World layouts and seam offsets](.local/qa/badge6/layouts/world-overview.png)
+
+| Priority | Finding | Revision and verification |
+| --- | --- | --- |
+| 1 | Wrackford's first open-cut draft let players walk around the closed fence from the yard. | Tied either end of the three-tile fence to the tree line and kept the open road in the base layout. Checked the locked approach with a four-badge save and the route with an existing Dock Badge save. A native save at (33, 8) on the old build recovered at (5, 15) with its party and badge. [Controller log](.local/qa/badge6/controller-release.log) · [Legacy position](.local/qa/badge6/legacy-and-catches.log) · [Collision changes](.local/qa/badge6/wrackford-collision-diff.txt) |
+| 2 | Facility and Slateport scenery use different secondary tilesets. Secondary paving near their join can draw the wrong graphics when viewed from the other map. | Used a continuous General sand road within the camera's reach of both new connections. Matched walkable lanes with the registered offsets and walked across in both directions. Replaced the Wrackford worker with a visible native sprite and used the same sprite family for Dax. [Wrackyard east approach](.local/qa/badge6/release-frames/wrackyard-east-seam.png) · [Copperhold west approach](.local/qa/badge6/release-frames/copperhold-west-seam.png) |
+| 3 | The lower station needed a readable closed state and an obvious route back from the terrace. | The shutter and three red or green relay indicators restore from the save flags. The third repair opens the lower door. Both doors pair with walkable landings, and Copperline ends at a signed fence. The ride uses the native door transition between stations. [Station closed](.local/qa/badge6/release-frames/copperhold-tram-closed.png) · [Station open](.local/qa/badge6/release-frames/copperhold-tram-open.png) |
+| 4 | The draft Gym used tiles from the wrong exit-mat family and a repeating wall outside the room. | Used native Mauville Gym walls and paired exit mats. The west and east beams stay active while the switch disables the two middle lanes. The center tiles resume correctly after Save and Continue. [Mat and edge](.local/qa/badge6/release-frames/copperhold-gym-entry.png) · [Beam animation](.local/qa/badge6/visual-release.log) |
+| 5 | Unfinished tree halves, straight forest fills, and a short spur made the road and work-yard edges hard to read. | Used complete tree assemblies and canopy tips. The lift turnout has a plaque, Soft Sand, and a short way back to the road. The tile scanner reports no candidates on the Badge 6 maps or revised Wrackford cut. [Whole Wrackyard with coordinates](.local/qa/badge6/layouts/MeridianWrackyard-grid.png) · [Assembly scan](.local/qa/badge6/assemblies.log) |
+
+The Emerald references were Stern's Shipyard for the retired hull and ironwork, Route 112's station for tram boarding and return, and Mauville Gym for paired beam, post, and wall assemblies. The original Meridian layouts use those native graphic families with different routes and event placements. [Stern's Shipyard](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity_SternsShipyard_1F/map.json) · [Route 112 station](https://github.com/pret/pokeemerald/blob/master/data/maps/Route112_CableCarStation/map.json) · [Mauville Gym](https://github.com/pret/pokeemerald/blob/master/data/maps/MauvilleCity_Gym/map.json)
+
+- Controller checks covered the two connections in both directions, a Clinic heal, the Soft Sand detour, relay order and repeat text, partial and complete repairs across Continue, both tram directions, the Gym's switch and native Continue on the open beam, and the return to Wrackford. The pickup stays available when the item pocket is full and vanishes after one claim. [Progression checks](.local/qa/badge6/controller-release.log) · [Pickup checks](.local/qa/badge6/pickup-space.log)
+- The route yielded native Sandile and Drilbur captures. A weaker team lost to Halda in the test build. The release win used a Lv. 30 Hariyama and a Wrackyard-caught Drilbur raised to Lv. 32 Excadrill on a disposable save with seeded Rare Candy. The native battle, stats, leveling, and capture rules ran in mGBA. Unguided arrival levels and training time remain open. [Capture and legacy checks](.local/qa/badge6/legacy-and-catches.log) · [Battle checks](.local/qa/badge6/controller-release.log)
+- Luce and Dax's optional battles passed. A Halda loss returned to Copperhold Clinic with the tram and test bay open. Winning, then saving before the reward conversation, kept the claim available after Continue. A full TM pocket allowed the Copper Badge and deferred Shock Wave. A second Continue retained one TM and six earned badges. [Battle and reward checks](.local/qa/badge6/controller-release.log)
+- The validator passed 39 maps and left the six previously recorded short spurs. All source layouts and borders match the compiled ROM. mGBA captured 153 position-checked scenes and 182 frames. The Gym's beam changed across alternate frames before and after the switch. [Validator](.local/qa/badge6/validation.log) · [ROM comparison](.local/qa/badge6/rom-verification.log) · [Visual checks](.local/qa/badge6/visual-release.log)
+- The exact Desktop ROM continued from a disposable copy of the existing save at Saltbloom (16, 16), matching the previous build's position, party, and badge flags. The original save retained its checksum. [Desktop verification](.local/qa/badge6/desktop-release.log)
+
+## Copperhold and Highmoor, Badge 7
+
+The release ROM is SHA-256 `277b83c3c0672d478bab731220e7546ca3a9148143357bd9932c06125adaf8ff`. The matched Copperhold baseline is the prior Desktop ROM `2b1f00d2…`. [Matched Copperhold views](.local/qa/badge7/copperhold-before-after.png) · [Badge 7 mGBA screenshots](.local/qa/badge7/badge7-screenshots.png) · [Positions, frames, and release hash](.local/qa/badge7/release-frames/manifest.json)
+
+| Priority | Finding | Correction |
+| --- | --- | --- |
+| 1 | Copperhold's duplicate facades, disconnected paved pads, straight cliff and short track made boarding and the return hard to read. The first revised apron also occluded the player. | Used a purple-roofed lower depot and green-roofed upper halt. Extended the track to the upper platform, joined the paved approaches, and used flat entrance tiles. Both signs tell the player to walk through the red door. The west overlook and east relay give the side branches destinations. [Lower platform](.local/qa/badge7/release-frames/lower-platform.png) · [Upper platform](.local/qa/badge7/release-frames/upper-platform.png) · [Whole Copperhold with grid](.local/qa/badge7/layouts/MeridianCopperhold-grid.png) |
+| 2 | The new bridge rendered the player's reflection and hid the body. The deck and the approaches occupied different elevations. | Used the Route 120 transitions and paired landings. Copperline's bridge fixes the deck at elevation 4. D-pad tests crossed both directions and continued in the middle with the player visible. [Damaged bridge](.local/qa/badge7/release-frames/copperline-bridge-broken.png) · [Repaired bridge](.local/qa/badge7/release-frames/copperline-bridge-repaired.png) |
+| 3 | The first Copperline cut left a possible path around the closed gate. Several draft trees and cliff pieces overlapped with the new paving. | Closed both flanks with solid woodland, rebuilt the cliff joins from complete sections, and replaced empty spurs with scenery. Kept the seam strips on the General tileset for both the Slateport and Fortree cameras. [Collision diff](.local/qa/badge7/copperhold-collision-diff.txt) · [Tile scan](.local/qa/badge7/assemblies.log) |
+| 4 | The draft Gym used an invalid exit mat and the draft route trainer name reused Kit's identifier from Bellmouth. | Used the paired native mats and gave Bram a new trainer ID. Bellmouth's Kit keeps trainer 870. Nila and Corwin have distinct flags. [ROM and layout checks](.local/qa/badge7/rom-verification.log) |
+
+The native references were Route 112's station for boarding and arrival, Lavaridge for foot-of-slope approaches, Route 120 for the deck and elevations, and Fortree Gym for the green posts and partitions. The Signal Tower uses the Weather Institute's console families. [Route 112 station](https://github.com/pret/pokeemerald/blob/master/data/maps/Route112_CableCarStation/map.json) · [Lavaridge](https://github.com/pret/pokeemerald/blob/master/data/maps/LavaridgeTown/map.json) · [Route 120](https://github.com/pret/pokeemerald/blob/master/data/maps/Route120/map.json) · [Fortree Gym](https://github.com/pret/pokeemerald/blob/master/data/maps/FortreeCity_Gym/map.json)
+
+- The six revised or new layouts have native renders, coordinate grids and raw word dumps. The Copperhold collision diff records 207 changed words across the cut, wooded grade, station street and outer paths. All 44 compiled layouts and borders match source. The validator reports the six earlier short spurs, and the assembly scanner reports its 12 earlier candidates. [Layout overview](.local/qa/badge7/layouts/world-overview.png) · [Validation](.local/qa/badge7/validation.log)
+- Inspected 32 position-checked mGBA scenes and 33 frames, including seven matched Copperhold views. Verified rain motion, the open and closed Gym gates, and the receiver's two states. [Frame checks](.local/qa/badge7/visual-release.log)
+- Controller checks covered all three relays, both tram directions, the Copper Badge gate, both new seams in both directions, the overlook, Finn's brace sequence, the repaired deck and its Continue, Highmoor Clinic, the tower lock, staged Gym levers and the return to Copperhold. A native Badge 6 save at a newly blocked Copperhold tile recovered at (4, 22) with the party and relays intact. Hard Stone stayed available with a full pocket and was claimed once. [Traversal and recovery](.local/qa/badge7/controller-final.log) · [Relay checks](.local/qa/badge7/station-controls.log)
+- The route yielded native Manectric and Boldore captures. The Corwin loss returned the party to Highmoor Clinic and kept both gates open. The win left a pending badge before the next conversation. The Summit Badge, TM retry, tower reset, and Pell's handoff survived their respective Continue checks. Nila and Bram's optional battles passed. The controlled battle used legal game-generated Pokémon and seeded supplies. Unguided training and resource use remain open. [Capture run](.local/qa/badge7/battle-release.log) · [Release battle and story checks](.local/qa/badge7/battle-final.log)
+- The exact Desktop ROM loaded a disposable copy of the existing Saltbloom save at (16, 16) with the same party, position, and badge flags as the prior Desktop build. The original save retained its checksum. [Desktop release check](.local/qa/badge7/desktop-release.log)
+
+## Cloudstep Path and Coldrun, Badge 8
+
+The Desktop ROM and the capture build are SHA-256 `06704ce876b7bbce06c4e6c9d55099595f2ce16470df9e8466424500927c109c`. Highmoor's comparison uses the prior release at `277b83c3…`. The separate Copperhold Claude review stays on the roadmap. [mGBA screenshots](.local/qa/badge8/badge8-screenshots.png) · [Matched Highmoor views](.local/qa/badge8/highmoor-before-after.png) · [Positions and ROM hash](.local/qa/badge8/final-frames/manifest.json)
+
+| Priority | Finding | Correction |
+| --- | --- | --- |
+| 1 | Highmoor's east turnout ended at forest. The first connected cut needed a readable barrier across both lanes, with a path that matched on both cameras. | Replaced the turnout with a shared General gravel lane. The two-cell gate appears until the Summit Badge and Pell's survey. The sign directs the player to Corwin or Pell as appropriate. [Highmoor collision changes](.local/qa/badge8/highmoor-collision-diff.txt) |
+| 2 | The first reservoir used the wrong corner at the east outlet. The lower bank had broken pale water tiles and overhanging foliage at the town approach. | Used the native widening corner and complete stone retaining courses. Aligned the connected gravel on both sides, cleared the arrival lane's canopy, and repaired the southwest forest edge. [Outlet in mGBA](.local/qa/badge8/final-frames/coldrun-spillway.png) · [Coldrun coordinate grid](.local/qa/badge8/layouts/MeridianColdrun-grid.png) |
+| 3 | An early Icehouse landing had a stranded blue corner below the exit. The slide needed a visible stop and clear return. | Used the native cave exit mat and continuous ice ledge. Boulder lane (12,12) stops at (12,8). The slide from (14,12) stops on rough floor at (14,5) and returns south along the same track. [Icehouse landing](.local/qa/badge8/final-frames/icehouse-landing.png) · [Icehouse tile words](.local/qa/badge8/layouts/MeridianColdrunIcehouse-tiles.txt) |
+| 4 | The Gym needed a visible change between the closed channel and usable bridge, plus a readable hint for the valve order. | The intake signs distinguish summer flow and winter flow. Mina's log enables the winter valve, which opens the entire two-by-two crossing. The base layout carries the open bridge, so Continue on the deck restores the player there. [Closed](.local/qa/badge8/final-frames/coldrun-gym-closed.png) · [Open](.local/qa/badge8/final-frames/coldrun-gym-open.png) |
+
+Native references included Sootopolis's pale retaining courses and water corners, the Shoal Cave Ice Room's ice behavior and boulders, and Sootopolis Gym's native wall, exit mat, and gauge assemblies. Cloudstep runs the engine's snow effect. Icehouse sliding runs the existing `MB_ICE` code, while the Gym's bridge uses ordinary passable floor after the intake. [Sootopolis layout](https://github.com/pret/pokeemerald/tree/master/data/layouts/SootopolisCity) · [Shoal Cave Ice Room layout](https://github.com/pret/pokeemerald/tree/master/data/layouts/ShoalCave_LowTideIceRoom) · [Sootopolis Gym layout](https://github.com/pret/pokeemerald/tree/master/data/layouts/SootopolisCity_Gym_1F)
+
+- Rendered the full region and reviewed the six changed or new layouts with coordinate grids and raw words. Inspected 26 position-checked mGBA scenes and 29 frames, including the two Highmoor gate states, both sides of both outdoor connections, snow motion, the Icehouse edge, and the Gym. All 49 native layouts and borders match the ROM. Static validation reports the same six short spurs and 12 assembly candidates as the prior release. [Visual checks](.local/qa/badge8/visual-release.log) · [Full map render](.local/qa/badge8/layouts/world-overview.png) · [Validation](.local/qa/badge8/validation-final.log)
+- D-pad runs covered the closed gate before the badge and before the survey, Pell's handoff, the wind shelter, both seams in both directions, Coldrun Clinic, the reservoir bank, the signed closure, Mina's log, real ice slides, and the return path. Closed and open Gym paths, Continue on the deck, and return walks passed. A prior Highmoor save at (39,16) recovered at (5,14) with its party and Summit Badge. [Controller checks](.local/qa/badge8/final-qa.log)
+- Confirmed native captures of Spheal and Snover, one Never-Melt Ice with full-Bag retry, and both optional battles with distinct permanent trainer flags. Petra's Snow Warning set the engine's Generation 9 snow state. Loss returned the player to Coldrun Clinic with the crossing open. Victory left the Glacier Badge pending across Continue. Ice Beam was awarded once with both immediate and full-TM-pocket retry paths. Battle wins used a prepared party with native stats, legal moves, and seeded supplies. Unguided arrival levels, training time, and resource balance remain open. [Pickups and catches](.local/qa/badge8/pickups-and-catches-final.log) · [Battle and reward log](.local/qa/badge8/final-qa.log)
+- Continued a disposable copy of the existing Desktop save on the Badge 7 baseline, Badge 8 candidate, and exact installed ROM. The three loaded the same coordinates, party, and badge flags. The original Desktop save retained its checksum. [Desktop verification](.local/qa/badge8/desktop-release.log)
+
+## Settlement names
+
+The Desktop ROM at SHA-256 `472605d96b2770b3c0940fd2f5fbf3686708e2ddf06b673b4ae35dc65686f00f` uses Bellmouth City, Wrackford Port, Copperhold City, Highmoor Town, and Coldrun Village. The [region plan](docs/REGION_PLAN.md#settlements) and [peninsula map](docs/maps/meridian-region-plan.svg) give all sixteen settlements their full names.
+
+- Walked into each renamed settlement from a connected route in mGBA and read both pages of each welcome sign. Checked the two longer destinations together on the Cloudstep Path sign. [Arrival and sign captures](.local/qa/settlement-names/arrival-and-signs.png) · [Positions and ROM hash](.local/qa/settlement-names/manifest.json)
+- Reset the Signal Tower receiver and read Pell's survey handoff through the line naming Coldrun Village. Confirmed the survey flag and the follow-up conversation. [Pell dialogue](.local/qa/settlement-names/pell-dialogue.png)
+- The validator passed all 49 maps. Their compiled layouts and borders match the previous Desktop ROM. Continue on the exact installed ROM retained location, party, and flags from a disposable save copy. The original save retained its checksum. [Desktop verification](.local/qa/settlement-names/release.log)
+
+## Pokédex and existing habitats
+
+The Desktop ROM is `d55a8e3a378c8d3bff52da1a49bfbd674fcf784ac5fefaeab9c59aac12e1e244`. All 49 compiled Meridian layouts and borders match the preceding release. The project validator passed the same 49 maps with the revised encounter data and shop sources. The 250-species plan keeps future habitat placements out of the 110-entry ROM. [Current availability](docs/AVAILABILITY.md) · [Roster plan](docs/POKEDEX_ROSTER_PLAN.md)
+
+- Walked the native encounter tiles in each edited habitat in mGBA. Captured Rockruff, Pineco, Torkoal, and Gligar with Master Balls supplied to disposable QA parties, then verified each catch after Save and Continue. Retained existing encounter species in all four habitats. [Catch log](.local/qa/dex-pass/captures.log)
+- Used both native shops to buy all six added items. Controlled level-up fixtures verified Crobat, daytime Roselia, Budew's night restriction, both ordinary Lycanroc forms, Forretress, and Gliscor's two required conditions. Direct bag use of the Razor Fang was refused. Evolved the captured Budew line through Roserade with a purchased Shiny Stone. [Evolution and shop log](.local/qa/dex-pass/evolutions.log)
+- Measured all sixteen original notes with the compiled GBA font and inspected the four affected wild species' owned pages. Opened Gliscor 108 and Forretress 110 and verified older Froakie 007 and Mudkip 050 pages. The first critical-capture eligibility now starts at six national caught records under the existing scaling. [Pokédex pages](.local/qa/dex-pass/dex-pages.png) · [Page checks](.local/qa/dex-pass/pages.log)
+- Continued a disposable copy of the existing Desktop save on the prior and exact new ROMs. Location, party, and flags matched, and the actual save retained its checksum. [Desktop verification](.local/qa/dex-pass/release.log)
+
+## Rayquaza campaign setup
+
+The Desktop ROM is `015f246910966ea2609f40d0af62b09a9f5bb8979a9c339597129824ee44099e`. The Signal Tower foreshadowing is playable after the Summit Badge. The Victory Road arrival and battle are planned campaign content. [Story and encounter plan](docs/STORY.md#rayquaza-encounter)
+
+- In mGBA, read the receiver log before the survey, reset the receiver, read both Pell conversations, and inspected the watch record after the handoff. Saved and continued at the log, reread it, and walked out to Cloudstep Path. A save from the earlier survey build could read the new record immediately. [Dialogue captures](.local/qa/rayquaza/rayquaza-foreshadowing.png) · [Controller log](.local/qa/rayquaza/watch.log)
+- Validated the 49 playable maps and regenerated the same 110-entry availability report. Rayquaza occupies 236 in the 250-species plan. Continue on the exact Desktop ROM matched the prior build's position, party, and flags on a disposable copy. The original save retained its checksum. [Desktop verification](.local/qa/rayquaza/release.log)
+
+## First-act dialogue and the Seabell gate
+
+The first candidate ROM was SHA-256 `4f4c2afd82c7c112d25776a7c170bec6a52a3a55943c33c22297128856bd77eb`, built from the shared checkout after Sol's Rayquaza release `015f2469…`. The Desktop release is `8a5e88c27924f3f2a31e9673f534b4e22f39522e1a6914a866258905cfc44c10`, which adds the all-chapter name convention below. A disposable copy of the Desktop save continued at SALTBLOOM TOWN (16, 16) with its party. The original save checksum `4d685ccc…` is unchanged, and the previous ROM is kept at `.local/qa/release/desktop-previous-015f2469.gba`. [Release log](.local/qa/release/desktop-release.log)
+
+| Priority | Finding | Revision |
+| --- | --- | --- |
+| 1 | Three lines printed a literal `p` where a page break belonged: Etta's tally, Wren's intro, and the field-house bird list. | Restored the `\p` breaks. A search across all maps finds no other case. [Pages](.local/qa/dialogue-pass/sheet-2.png) |
+| 2 | Dialogue wrote Pokémon, moves and items in Gen 3 caps, while battles, menus and item messages show the engine's names ("Rockruff", "Burn Heals", "Bag"). | Dialogue now uses the engine's spelling for Pokémon, moves, items, Bag, Pokémon and Pokédex, taken from the pinned species, move and item tables. People, places, badges and GYM stay in caps, matching trainer names, signs and map pop-ups. A follow-up pass applied the same convention to every map from Bellmouth City to Coldrun Village and to the Pokédex field notes. The shared build `8a5e88c27924f3f2a31e9673f534b4e22f39522e1a6914a866258905cfc44c10` is byte-identical to the checked private build. Measured Pokédex lines stay within the widest line already verified on screen (188 px). [Later-chapter reads](.local/qa/format-pass/sheet.png) [Casing check](.local/qa/dialogue-pass/sheet-casing.png) |
+| 3 | Directions went stale. Aunt June praised the SHOAL BADGE forever, Larch stopped at the ledger, and Nora stopped at badge 1. | Larch now has branches for the drum, the Reed Badge, the manifest and the Kiln Badge. June's line fits any badge count, and Nora has a later-game line. All use existing flags. [Larch after badge 3](.local/qa/dialogue-pass/sheet-merged.png) |
+| 4 | The Reedbud gate called Finn "him", but the story docs use they/them. A few lines were awkward or vague, including the Seabell dockhand, Finn's openers, Gemma's "REEDBUD TOWN ledger", and Linn's kiln line. | Rewrote them as short lines in each speaker's voice. Finn talks about schedules and rivalry, Rusk's crew loyalty shows, and the Overheat, Rock Tomb and Bullet Seed tips now state the actual effects. |
+| 5 | Seabell's east exit was a one-tile sand strip between flat single-row hedges, with a hedge column down the Route 1 seam. Finn blocked it by standing in the strip. | Removed the hedges and ran a native two-row road into Route 1's road. Shifted Route 1's edge tree to close the seam column. Finn now stands at (31, 13), and four trigger tiles at (31, 12/14/15/16) run the same scene as talking to him, as Littleroot's need-a-Pokémon triggers do. `VAR_TEMP_1` turns them off once the rival flag is set. `validate-content.py` treats the triggers as walls until then. [Gate frames](.local/qa/dialogue-pass/gate-sheet.png) |
+
+- 22 conversations were read page by page on disposable saves from four stages: before the starter, Shoal Badge, Reed Badge and Kiln Badge. They include branching repeats, the Rusk manifest scene and Finn's Sedge Flats intro. [Sheets](.local/qa/dialogue-pass/sheet-0.png)
+- Controller walks: every trigger row and Finn block the exit before the starter. Walking into a trigger after the starter runs Finn's battle, he leaves, and the exit stays open after a return trip to Route 1. [Gate script](.local/qa/dialogue-pass/gate.py)
+- `validate-content.py` passed 49 maps. The only Seabell advisory is the previously recorded (22, 3) spur. `scan-assemblies.py` finds nothing new at the gate.
+- Not tested: Larch's very first pre-starter speech and the starter-choice text, because the fixtures carry later flags. Finn's lines in Seabell were read through the gate tests.
+
+## Badge 6–8 review and Copperhold terrace
+
+Claude reviewed Sol's Badge 6–8 work against the map QA guide and the Gen 9 standards. The Desktop release is `4e3dce3ae7b3f2495f2602776ed0c4d0cdf4cbda7f04b16623d1c4f6f3e47581`. A disposable copy of the Desktop save continued at SALTBLOOM TOWN (16, 16), and the original save checksum is unchanged. The previous ROMs are kept in `.local/qa/release/`.
+
+### Scores (out of 10)
+
+| Area | Score | Evidence |
+| --- | --- | --- |
+| Verification and process | 9 | Matched mGBA frames, legacy-save recovery, full-Bag TM retries, both directions of every seam, ROM and layout hash checks |
+| Gates, puzzles and rewards | 8.5 | Relays and tram, beam switch, deck levers and valve order all restore across Continue. Badges stay pending until claimed. |
+| Mechanics and legality | 8.5 | Every Badge 6–8 trainer passed except Petra's Piloswine (High Horsepower, not learnable in Gen 9). Wild levels respect evolution levels. |
+| Dialogue | 7.5 | Short, useful directions. Name casing was inconsistent, since unified. |
+| Map composition | 6 | Repeated and stretched rock mounds, flat forest fills, a rectangular river on Copperline, a green "snow line" on Cloudstep, and a large empty meadow in Highmoor Town |
+| **Overall** | **7.5** | Mechanically solid and well tested. The landscapes need the same care as the systems. |
+
+Per map: Wrackyard 6, Copperhold 5.5 before and about 7.5 after this pass, Copperline 6, Highmoor Town 5.5, Signal Tower 6.5, Cloudstep Path 5, Coldrun Village 7, Coldrun Icehouse 7, Copperhold Gym 7, Highmoor Gym 6, Coldrun Gym 7.5.
+
+### Fixes in this pass
+
+| Priority | Finding | Revision |
+| --- | --- | --- |
+| 1 | Copperhold's hillside was four separate rock mounds joined by single-row hedge strips and a fence fragment. It did not read as one slope, and the tram ran through a gap. | Rebuilt rows 10–14 as one continuous two-row terrace (`0x07C` over `0x079`, `0x07B/0x078` and `0x07D/0x07A` ends), the Route 121 assembly. The tram runs down the face into the depot. The upper lawn has tree groups and an open overlook below the TRAM OVERLOOK sign. The scanner reports no Copperhold candidates. [Matched views](.local/qa/copperhold-review/compare-0.png) · [Terrace views](.local/qa/copperhold-review/compare-1.png) |
+| 2 | The relay yard's fence had a one-tile gap at (30, 18) that pointed into forest. | One continuous fence from x27 to x33. One cell became blocked, and 41 lawn cells became walkable. [Yard](.local/qa/copperhold-review/compare-2.png) |
+| 3 | Petra's Piloswine (Lv. 41) knew High Horsepower, which Swinub's line cannot learn in the pinned Gen 9 data. | Replaced it with Earthquake, which is in Piloswine's TM list (100 power vs. 95). |
+| 4 | Found by the new all-trainer check: Tilda's Torkoal was Lv. 19 with Flame Wheel, which Torkoal learns at Lv. 20. | Torkoal is now Lv. 20, so her ace leads the team by one level. |
+
+- D-pad checks covered both lawns, the face from above and below, both tram directions, and the closed fence gap. [Walk script](.local/qa/copperhold-review/walk.py)
+- New tool: `scripts/qa/check-trainer-legality.py` checks every Meridian trainer's moves, abilities and evolution levels against the pinned engine data. It now reports 0 problems.
+- The validator passed 49 maps.
+- Not tested: the Petra and Tilda battles were not replayed after the changes. Both are data-only changes to legal moves and levels.

@@ -3,12 +3,74 @@
 | Phase | Status | Playable acceptance criteria |
 | --- | --- | --- |
 | 0. Foundation | Local build established | Pin a stable expansion commit, document host and cross tools, generate engine data, compile Meridian, and confirm it boots in mGBA. |
-| 1. Playable opening | Playable through Saltbloom. Pacing and art polish pending. | The player can start at home, get any one starter, pass Finn on either outcome, capture Pokémon, battle route trainers, heal, use storage, save, and reload. Expand and tune the sequence to 20–40 minutes. A fresh-player test and a native-resolution art pass are required. |
-| 2. Core systems | Early systems verified. Regional coverage in progress. | Publish and test the regional Pokédex order, encounter coverage by badge, shops, progression flags, reusable TMs, and move relearning. Build a scripted first-to-last availability report. |
-| 3. First act | Saltbloom Gym and Tidepool Cave implemented | Reach and defeat the first three Gym Leaders through the intended routes and dungeons. Finish the first rival rematch and uncover the antagonist's first action. Test all early losses, gates, and routes home. |
-| 4. Region | Planned | Every main settlement, route, and navigable dungeon is linked. Defeat eight gyms and approach Victory Road. Validate field ability gates and routes back to healing. |
-| 5. Campaign | Planned | Resolve the legendary encounter and villain arc, clear Victory Road and the League, see the credits, and continue a Hall of Fame save. |
+| 1. Playable opening | Opening verified through the Saltbloom Town survey with all three starters. First-time human pacing and original artwork remain open. | The player can start at home, get any one starter, pass Finn on either outcome, capture Pokémon, battle route trainers, heal, use storage, save, and reload. Use an unguided run to evaluate the 20–40 minute opening target. Finish the native-resolution art pass. |
+| 2. Core systems | Core systems verified for the playable slice. The published report covers 110 entries through the eighth badge. | Publish and test the regional Pokédex order, encounter coverage by badge, shops, progression flags, reusable TMs, and move relearning. Extend the scripted availability report as new badges and sources become playable. |
+| 3. First act | Complete as a playable milestone. See the latest [map and playtest evidence](../MAP_AUDIT.md#phase-3-closeout). | Reach and defeat the first three Gym Leaders through the intended routes and dungeons. Finish the first rival rematch and uncover the antagonist's first action. Test early losses, gates, and return paths. |
+| 4. Region | All eight Gyms are playable through the Glacier Badge. See the [Phase 4 checklist](#phase-4-checklist). | Every main settlement, route, and navigable dungeon is linked. Defeat eight gyms and approach Victory Road. Validate field ability gates and routes back to healing. |
+| 5. Campaign | Planned | Shut down Sluice's Hush Trench transmitter, see Rayquaza descend at Victory Road, clear the League, and continue a Hall of Fame save. Verify the optional encounter and postgame retry. |
 | 6. Postgame | Planned | Enter a postgame area, find optional legendary encounters, rematch trainers, and complete a Battle Tower-style run from a campaign save. |
 | 7. Release | Planned | Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
 
-World expansion is paused while the existing opening and first badge receive further visual and gameplay validation. The current priorities are an unguided pacing run, the other starter matchups, and original title and portrait work. Before adding trainers later, allocate save-compatible trainer IDs.
+## Phase 1 closeout notes
+
+The closed-out build clears the whole intro text box and presents each starter's description before a confirmation that defaults to No. Guided mGBA runs tested both appearances, both ways to decline, all three starters, Finn, Shell Cove, both gauges, Nora's turn-in, and Continue at Saltbloom Clinic.
+
+1. **Measure first-time pacing.** A player following the in-game cues should record survey time, missed gauges, catches, trainer choices, healing stops, and the first badge time if they continue. The earlier human run ended after Finn. The guided [opening checks](TEST_PLAN.md#opening-acceptance) cover progression and save behavior.
+2. **Finish presentation.** Replace the inherited title backdrop and temporary portraits with original native-resolution art. The long hedges on Route 2 and around the saltworks remain on the visual polish list.
+
+## Phase 2 status
+
+- **Core systems verified at Phase 2 closeout.** mGBA displayed Froakie at No. 007 and an older save's caught Mudkip at No. 050. Buying and selling, repeat use of TM17, summary-screen move relearning, Continue, and the Shoal Badge ledger gate passed. The 110-entry order retains those numbers.
+- **Availability published.** The report lists the source or restriction for every entry through the Glacier Badge. One fresh save can obtain 100 entries, including the chosen starter line and its evolutions. [Regional availability](AVAILABILITY.md)
+- **Full roster designed.** The plan assigns all 250 species to playable sources or proposed habitats and milestones. Add entries as those sources become playable. [Regional roster plan](POKEDEX_ROSTER_PLAN.md)
+
+## Phase 3 milestones
+
+1. **First-badge handoff.** Keep the Saltbloom Town survey and Tidepool Cave return working for older saves. Reserve trainer IDs 864–922 for first-act battles. [Trainer allocation](TECHNICAL_ARCHITECTURE.md#opening-state)
+2. **Tidetop Trail and Reedbud Town.** The cave ladder leads to a two-way trail, a clinic and shop, and Bess's old drum at the Sluice Works. Starly and Fletchling are available before Isla. The Reed Badge and receipt set up Cinder Quay.
+3. **Reedbud Town to Cinder Quay.** The Reed Badge opens Sedge Flats. Finn clears the bridge after a rematch, Rusk's scene opens the gym, and two kiln valves lead to Tilda and the Kiln Badge. A guided win with a trained Buizel, separate loss runs, Continue, and the walk back to Tidepool Cave passed. [Development log](DEV_LOG.md#2026-11-18--cinder-quay-and-phase-3-closeout)
+
+The first act is ready to play through the Kiln Badge. The visual audit records the remaining maps below the target and the unguided playtest gap.
+
+## Phase 4 checklist
+
+The current ROM reaches Petra's Glacier Badge in Coldrun Village. The remaining Phase 4 milestone is the Victory Road approach through Crown Landing. [Region plan](REGION_PLAN.md) · [Story and Gym order](STORY.md#league-and-badges)
+
+### Existing-map quality gate
+
+- [x] Record the verified first-act comparison build. Fix and retest the Route 2 banks, Reedbud Town sluice and nursery, and Cinder Quay freight yard.
+- [x] Verify Tidepool Cave's animated pool and both map links. Document the historical border defect and the current rock boundary.
+- [x] Clear the north-cut visual gate. Refine the cave entrance, Route 2 and Saltbloom Town foliage, and the Reedbud Town and Cinder Quay junctions. Inspect the full layouts and matched mGBA captures. [Map evidence](../MAP_AUDIT.md#kiln-road-and-bellmouth-opening)
+- [x] **Copperhold City visual review (Opus or Claude).** Done 2026-11-19: the hillside is now one continuous terrace with the tram running down into the depot. [Review](../MAP_AUDIT.md#badge-68-review-and-copperhold-terrace) Review the current playable map against the flagged draft. Focus on whether the hillside reads as one landscape, whether the track and station approaches make both trip directions obvious, and whether the upper walk and relay yard have clear destinations. Follow the map QA guide and inspect both boarding approaches in mGBA. [Flagged draft](../.local/qa/badge7/review/user-flagged-copperhold.png) · [Latest comparison](../.local/qa/badge7/copperhold-before-after.png) · [Map QA guide](MAP_QA_TECHNIQUES.md)
+
+### Phase 4 first milestone
+
+- [x] **Cinder Quay north cut.** Open it with the existing Kiln Badge flag. The closed gate and an older badge save with Overheat pending passed.
+- [x] **Kiln Road connection.** Build the brickworks yard and wild habitat, link both ends in both directions, and verify the return to Cinder Clinic.
+- [x] **Bellmouth City harbor and records.** Open the clinic, harbor walk, and shipping office. Play through Pell's altered-record scene, Continue, and the return to Cinder. The east gate checks the Signal Badge and Pell's berth lead. [Bellmouth City layout](REGION_PLAN.md#kiln-road-and-bellmouth-city)
+- [x] **Badge 4.** Open Orrin Bell's Normal Gym, its two-bell signal, the optional warm-up battle, and the Signal Badge with reusable TM05 Roar. [Gym verification](../MAP_AUDIT.md#bellmouth-gym-and-the-signal-badge)
+- [x] **Kiln Road scenery.** Kiln Road uses the Lavaridge tileset for a raised brickworks yard with a bank kiln, ash-grass beds and ash-dusted trees. Emerald has no chimney tile, so the kiln dome marks the first bend. [Map evidence](../MAP_AUDIT.md#kiln-road-brickworks)
+
+### Badges 5–8 and the League approach
+
+- [x] **Wrackford Port and Badge 5.** Foghorn Walk, Wrackford Clinic, Dry Dock's berth-three report, and Renn Marlow's Water Gym are playable. Renn awards the Dock Badge and reusable TM03 Water Pulse. [Map and playtest evidence](../MAP_AUDIT.md#wrackford-and-the-dock-badge)
+- [x] **Copperhold City and Badge 6.** The Dock Badge opens Wrackyard. Reset three Copperhold City relays and take the hill tram to Halda Finch's Electric Gym. Halda awards the Copper Badge and reusable TM34 Shock Wave. [Map and playtest evidence](../MAP_AUDIT.md#copperhold-and-the-copper-badge)
+- [x] **Highmoor Town and Badge 7.** Copperline opens with the Copper Badge. Help Finn repair the storm-damaged footbridge, face Corwin Gale for the Summit Badge and TM40 Aerial Ace, then reset the Signal Tower and collect Pell’s survey. [Map and playtest evidence](../MAP_AUDIT.md#copperhold-and-highmoor-badge-7)
+- [x] **Coldrun Village and Badge 8.** Cloudstep Path leads to Coldrun Village's clinic, reservoir, and Icehouse. Mina's pressure log opens the winter intake at Petra Rime's Ice Gym. Petra awards the Glacier Badge and reusable TM13 Ice Beam. [Map and playtest evidence](../MAP_AUDIT.md#cloudstep-path-and-coldrun-badge-8)
+- [ ] **Crown Landing and Victory Road approach.** Connect Coldrun Pass, check the eighth-badge gate, and verify the return to healing. Crown Landing is the stop for trench clearance and Surf access. The Hush Trench shutdown opens Victory Strait and the approach to Rayquaza's headland scene in Phase 5. [Campaign plan](STORY.md#rayquaza-encounter)
+
+**Deferred.** Shortcuts and alternate links are outside the current map scope. The [north star map](REGION_PLAN.md#world-map-north-star) shows the active plan. [Future route ideas](REGION_PLAN.md#deferred-shortcuts) preserve the earlier concepts.
+
+### Gym-free settlements
+
+- [x] Document the eight Gym-free settlements, Emerald references, and designs for the four new towns between Gyms. [Settlement designs](GYM_FREE_SETTLEMENTS.md)
+- [ ] Pilot Clayturn Town as the first town on an existing main stretch. Verify through travel, old saves, and both native map seams before using the pattern elsewhere.
+- [ ] Add Reedcross Village, Fogwatch Village, Lantern Town, and Windbreak Village as individual slices. Build Crown Landing and Gull's Rest Island with their existing League and postgame milestones. [Implementation and QA plan](SETTLEMENT_IMPLEMENTATION_PLAN.md)
+
+### Acceptance checks for each stretch
+
+- [ ] Register maps, trainers, heal points, and story flags with save-compatible IDs. Verify older saves and a native Save and Continue through the new gates.
+- [ ] Add legal trainer teams and habitat-appropriate encounters under the pinned Generation 9 rules. Update the Pokédex availability report by badge, including any new field encounter methods and evolution sources.
+- [ ] Set and test field ability unlocks, pre-unlock blockers, and returns after each unlock. Check both directions of every seam and warp, clinic whiteouts, Gym losses and wins, and any one-time rewards through Continue.
+- [ ] Render every new and changed map and inspect mGBA captures of approaches, scripted terrain states, and animation. Run `scripts/validate-content.py` and resolve relevant findings before moving to the next stretch.
+- [ ] Walk from a three-badge save through Badges 4–8 to the Victory Road approach in mGBA. Save and Continue at the far end, then verify the return route and healing. Record the tested ROM and any untested branches in [MAP_AUDIT.md](../MAP_AUDIT.md).

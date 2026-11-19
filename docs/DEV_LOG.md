@@ -1,5 +1,174 @@
 # Development log
 
+## 2026-11-19 · Battle Bond starter
+
+Larch's Froakie keeps Protean through its Lv. 16 evolution and gains Gen 7 Battle Bond as Greninja at Lv. 36. Verified the native evolutions, the alternate outcome for a Frogadier with a different met location, and Save and Continue in mGBA. In a singles trainer battle, a knockout triggered Ash-Greninja and applied its form stats. The battle ending restored Greninja. Verified the close-up back sprite with the wrapped scarf in a trainer battle in both the normal and shiny palettes. [Mechanics and sprite credits](TECHNICAL_ARCHITECTURE.md#mechanics-baseline)
+
+## 2026-11-18 · Rayquaza campaign setup
+
+Made Rayquaza the campaign's main Legendary and planned its arrival on the Victory Road headland. The story leads through the last Sluice transmitter at Hush Trench. Pell now mentions the sighting during the playable survey handoff, and the Signal Tower's watch record identifies Rayquaza afterward. [Campaign plan](STORY.md#rayquaza-encounter)
+
+## 2026-11-18 · Pokédex and existing habitats
+
+Added Rockruff to Tidepool Cave, Pineco to Sedge Flats, Torkoal to Kiln Road, and Gligar to Foghorn Walk. Reedbud Supply and Quay Supply now stock evolution items. The availability report includes friendship, held items, and shop reachability, bringing the current count to 110 entries and 100 obtainable on one fresh save. Sixteen species have original Meridian field notes. The 250-species roster plan assigns future habitats and gates. [Playtest evidence](../MAP_AUDIT.md#pokédex-and-existing-habitats) · [Roster plan](POKEDEX_ROSTER_PLAN.md)
+
+## 2026-11-18 · Cloudstep Path and the Glacier Badge
+
+Opened Highmoor's east cut after Pell's survey and linked a snowy pass to Coldrun. The reservoir town adds a clinic, a sliding-ice habitat, and Mina's handwritten pressure log. Using the winter intake in the Gym lowers the bridge to Petra. Her victory dialogue awards the eighth badge and reusable TM13 Ice Beam. Eleven entries append to the regional Pokédex. [Map and playtest evidence](../MAP_AUDIT.md#cloudstep-path-and-coldrun-badge-8)
+
+## 2026-11-18 · Copperhold terraces and the Summit Badge
+
+Rebuilt Copperhold around a lower depot and upper green-roofed station, with a connected boarding approach and an overlook. The sixth badge opens Copperline's north cut. The route's storm rescue restores the footbridge, then Highmoor adds the clinic, two-lever Flying Gym, and Signal Tower receiver. Corwin's victory leads to the Summit Badge and Aerial Ace. Pell shares the raw survey once the receiver comes back online. [Map review and playtest evidence](../MAP_AUDIT.md#copperhold-and-highmoor-badge-7)
+
+## 2026-11-18 · Copperhold and the Copper Badge
+
+The Dock Badge opens the north road to Wrackyard. The lift turnout has Soft Sand and an optional trainer. Copperhold's three relays restore the hill tram between its lower street and the Gym terrace. Halda's test bay features an animated center beam and an optional match with Luce. Halda awards the sixth badge and reusable TM34 Shock Wave. Six Pokédex entries append to the prior roster. [Map review and playtest evidence](../MAP_AUDIT.md#copperhold-and-the-copper-badge)
+
+## 2026-11-18 · Wrackford and the Dock Badge
+
+The Signal Badge and Pell's berth lead open Foghorn Walk. Follow the quay past Wrackford Clinic to Finn and the submerged device at Dry Dock. The berth report enables the Gym's west winch. Renn's team is Pelipper, Lombre and Drednaw. Speak to him after the win for the Dock Badge and reusable TM03 Water Pulse. Four Pokédex entries append to the existing roster. [Map review and playtest evidence](../MAP_AUDIT.md#wrackford-and-the-dock-badge)
+
+## 2026-11-18 · Bellmouth Gym and the Signal Badge
+
+Bellmouth's Gym teaches the harbor's short-then-long signal. Mara runs an optional practice battle. Orrin Bell's three-Pokémon Normal team awards the fourth badge and reusable TM05 Roar. A full TM pocket leaves Roar available from Orrin on a return visit. Whismur now appears on Kiln Road, and its family follows the existing 79 Pokédex entries. [Map and playtest evidence](../MAP_AUDIT.md#bellmouth-gym-and-the-signal-badge)
+
+## 2026-11-18 · Kiln Road opens to Bellmouth
+
+Finished the north-cut visual pass and opened the freight gate with the native Kiln Badge. Kiln Road now connects in both directions to Cinder Quay and Bellmouth. The playable northbound stretch includes a brickworks yard, Bellmouth Clinic, the harbor pier, and Pell's shipping records scene. The existing Pokédex order and battle rules carry into the new route. See the [map and playtest evidence](../MAP_AUDIT.md#kiln-road-and-bellmouth-opening) and the [remaining Badge 4 work](ROADMAP.md#phase-4-first-milestone).
+
+## 2026-11-18 · Phase 4 handoff
+
+Started the Cinder Quay to Bellmouth milestone with a pass on three existing layouts. Route 2 has two sand shoulders. Reedbud's sluice recess has a continuous bank and a clearer nursery turn. Cinder's marked freight bay leaves a clear lane between the shed and pier. The revised layouts and the current Tidepool Cave were inspected in mGBA. The [handoff audit](../MAP_AUDIT.md#phase-4-handoff) records the ROM, comparisons, controller checks, and open findings. The [roadmap](ROADMAP.md#phase-4-first-milestone) specifies the third-badge gate, road connections, and Bellmouth acceptance checks.
+
+## 2026-11-18 · Phase 3 closeout verification
+
+Cleared the complete introduction dialogue window and moved starter acceptance to a separate No-default confirmation. Guided fresh games verified both intro appearances, all three starters through Nora's survey, and a native Continue.
+
+Shaped Sedge Flats around a shallow backwater and finished the gauge approach and dry turn to Linn. Cinder Quay now has a visible but closed north road. Continued older saves on both changed maps, preserving the party, badge and story state.
+
+Raised the levels of the catches the two late-act Gym guides recommend. Isla's Shroomish now uses Poison Heal and still uses Stun Spore. Tilda's Torkoal is Lv. 19 with no held item. These are encounter and trainer data choices under the same pinned battle rules. The closeout build passed all three Gym victories, native save checks and the return to Tidepool Cave. See the [map audit and pacing evidence](../MAP_AUDIT.md#phase-3-closeout).
+
+## 2026-11-18 · Cinder Quay and Phase 3 closeout
+
+The Reed Badge opens Reedbud's east gate to Sedge Flats. The flats have an old gauge, a training detour, and Finn's first rematch. At Cinder Quay, players can heal, shop, and visit the pier before inspecting the shipping manifest. Rusk steps over to discuss it and gives the player a lead on Sluice's replacement program. Two valves open the practice floor at Tilda's gym. Her third badge and Overheat reward close the first act and point toward Bellmouth.
+
+| Priority | Playtest or visual finding | Repair |
+| --- | --- | --- |
+| 1 | Walking onto the kiln shed mat left the player inside. The intended exit used the Building tileset's mat numbers under the Facility tileset. | Used the Facility tileset's matched exit mats, checked both directions in mGBA, and added a warp-behavior check to the map validator. |
+| 1 | The closed shutters looked like open floor, and the short sand strips beside the map seams suggested false exits. | Gave the shutters solid red panels and continued the terrain along each seam, with a single road opening. |
+| 2 | The old gauge read as loose equipment, and the pier's cargo text called the visible drum a sack. | Placed the dial on a railed apron overlooking the channel and named the drum in both pier interactions. |
+| 2 | Parts of the clinic furniture looked separated. | Moved the complete desk assembly and simplified the open floor. |
+
+Compared the placement of the town services and kiln shed with Emerald references. Captured 18 position-checked mGBA views and two additional water frames. The gameplay run supplied separate views of the closed and opened shutters and Rusk's movement. [Lavaridge map](https://github.com/pret/pokeemerald/blob/master/data/maps/LavaridgeTown/map.json), [Fallarbor map](https://github.com/pret/pokeemerald/blob/master/data/maps/FallarborTown/map.json), [Slateport shipyard](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity_SternsShipyard_1F/map.json), [Porymap connections](https://huderlem.github.io/porymap/manual/editing-map-connections.html)
+
+In mGBA, the Reedbud watchman blocked a pre-badge save and cleared the road for an existing Reed Badge save. Caught a Lv. 15 Buizel. Won Finn's rematch and crossed past his turnout. A separate rematch loss returned to Reedbud Clinic and left the bridge closed. In Cinder Quay, bought Super Potions, collected one Charcoal, played Rusk's scene, and continued on an open shutter. Defeated both optional trainers. A loss to Tilda returned to Cinder Clinic with both shutters open and the rewards still pending.
+
+Trained the same Buizel to Lv. 21 in ordinary encounters and beat Tilda's original team with one Super Potion. Continue retained all three badges, the story and trainer flags, and one copy of Overheat. A repeat visit granted no duplicate. Walked back through Sedge Flats, Reedbud, and Tidetop Trail to Tidepool Cave. A copy of the existing Desktop save continued and could walk in Saltbloom. These were guided runs on disposable saves. First-time pacing across the full act and the full-Bag Overheat retry remain playtest items.
+
+The validator passed all 22 maps. All 79 compiled Pokédex positions matched the source order, and the report lists 61 entries obtainable per fresh save. A clean pinned engine build matched the delivered ROM byte for byte. The extended trainer flag regression passed.
+
+ROM SHA-256 `17aab4b5d871cca05400d67f3f4998332f8a43d79fcb469b375ed782059060f3`.
+
+## 2026-11-18 · Tidetop Trail and the Reed Badge
+
+The Shoal Badge opens the Tidepool Cave ladder to Tidetop Trail. Reedbud has a clinic, a supply shop, and a Grass gym. At the Sluice Works, Bess points out the wheel that lowers the plank. The old drum and its replacement receipt advance the story and open the gym. Defeating Isla grants the Reed Badge and the reusable Bullet Seed TM. The receipt points to Cinder Quay, where the next chapter is planned.
+
+| Priority | Finding in the first layout | Repair |
+| --- | --- | --- |
+| 1 | The trail's cave exit looked like an isolated rock arch. | Extended the surrounding bluff and cleared the landing, so the cave mouth reads from the trail and remains an easy way back. |
+| 1 | The closed sluice looked like a small hole in an otherwise continuous deck. | Framed both ends of the lowerable plank with native end tiles and kept visible water between them until the wheel turns. |
+| 2 | Short repeated beds made the gym aisles hard to distinguish. | Grouped the beds, separated the side aisles from the practice match, and kept Isla visible from the front approach. |
+
+Checked official [Fortree City](https://github.com/pret/pokeemerald/blob/master/data/maps/FortreeCity/map.json) and [Shoal Cave](https://github.com/pret/pokeemerald/blob/master/data/maps/ShoalCave_LowTideInnerRoom/map.json) map data, the [Porymap bridge collision example](https://huderlem.github.io/porymap/manual/editing-map-collisions.html), and [Gaia's release screenshots](https://www.pokecommunity.com/threads/pok%C3%A9mon-gaia-version.326118/) while refining the original layouts. Captured 13 fixed viewpoints and two additional water animation frames in mGBA, as well as controller-driven views of the closed and open crossing.
+
+Walked the round trip from the cave to Reedbud, confirmed the warden stops players without the Shoal Badge, used the clinic and shop, and checked the blocked gym, the drum, and Continue from a save on the open plank. Caught Starly and Fletchling on Tidetop, beat Hollis, Ren, and Taiga, and tested a loss to Isla and the return to Reedbud Clinic. Trained Starly into Staravia in wild battles, defeated Isla, and verified the badge, the one-time TM, and the trainer defeat flags after Continue. A copy of the existing Desktop save continued and moved in Saltbloom. The map validator passed all 16 maps and the availability report regenerated byte for byte.
+
+The guided run used a Fennekin save. A fresh, unguided run with each starter and the full-Bag TM retry still need coverage.
+
+ROM SHA-256 `2b94150f835bc1336b19f3d770aa433916a48615547c1509ae43d7ca3d7752a5`.
+
+## 2026-11-18 · Phase 2 audit and Phase 3 start
+
+Reviewed the independent availability audit against the engine and the current event scripts. The report now marks unavailable evolution parents, lists the Own Tempo route to Dusk Lycanroc, and distinguishes 43 entries across starter choices from 37 obtainable on one fresh save. The validator rejects new encounter methods, and the report checks for new scripted gifts, static battles, hidden evolution items, and trade or breeding entry points that need their own availability rules. The older Timid Froakie entry describes an interim build. The shipped gift remains Naive.
+
+Nora gives one progression direction when visited after the badge with the survey incomplete. The Tidepool Cave warden stays visible after the badge and stands beside the passage. He directs the player to the ledger and has a return line after it is read. Confirmed both cave states, the revised Nora branch, the ledger, and Continue in mGBA on disposable copies of existing saves.
+
+Reserved trainer IDs 864–922 for Phase 3. Their defeat flags use previously unused permanent bits at `0x8E5–0x91F`. The engine regression test verified both ends of that range and preserved the existing trainer, starter, and badge flag values. A source snapshot that includes the title banner built from a fresh pinned engine checkout and produced a byte-identical ROM. Tidetop Trail and Reedbud Town are the next playable milestone.
+
+ROM SHA-256 `ed7eae928e5f8970cc566523a92d07de0eb7024d0ab80024fac84e10c54eece7`.
+
+## 2026-11-18 · Phase 2 core systems and availability
+
+Published the 52-entry regional availability report through the Shoal Badge. The generator uses validated map reachability and land encounter slots together with the pinned engine's configured evolution data. A fresh save can obtain 34 entries independent of starter choice plus the three from its chosen starter line. Sixteen species are direct wild catches. The badge clears the ledger gate and adds no encounter source. Later badges remain outside the playable build.
+
+Checked all 52 entries against the ordered national indices stored in the ROM. In mGBA, Froakie appeared as No. 007 and an earlier save's owned Mudkip appeared as No. 050. At Saltbloom Supply, bought TM17, verified a second purchase was rejected as sold out, and sold one Poké Ball. The one TM taught Protect to both Turtwig and Shellos. TM39 replaced Shellos's Mud-Slap, and the summary relearner restored Mud-Slap at full PP. The moves and TMs persisted after Continue. Also verified the cave warden before the badge and the ledger from a continued badge save.
+
+The map validator passed all 11 maps, and a second report generation matched the published file byte for byte. These checks used ROM SHA-256 `7c50af124f818bc715b597bb3a39a9f9df6222af65444c22a9182bf0aec9ba6e`.
+
+## 2026-11-18 · Paths and destinations
+
+| Priority | Finding | Repair |
+| --- | --- | --- |
+| 1 | From the lab, the gaps between the trees looked like the way to Finn. The first-time playtester followed them and had to double back. | Carried the lab's paving east into the sandy gate road and closed the false opening with trees. |
+| 2 | Seabell's pier invited a walk to the end, with its only interaction back at the landing. | Widened the deck and moved the dockhand to the end, where he explains why he watches for Wingull there. |
+| 2 | The long beach strips on Route 2 and the far bank of Saltbloom's saltworks read as paths. | Used trees and low vegetation to close the unused banks. The two survey approaches, optional trainer approaches, and saltworks apron remain reachable. |
+
+Compared 13 matched mGBA viewpoints and three follow-up animation frames. The guided fresh-game walk used the new bend to reach Finn, spoke with the dockhand and returned to shore, collected the Shell Cove Potion, reported both Route 2 gauges, visited the saltworks and clinic, and continued an in-game save. Old saves made on the removed Causeway and Saltbloom paths recovered to walkable positions on their respective maps with party and progression intact. The content validator passed all 11 maps. A separate visual review noted that the new hedge lines are still straight at both shorelines.
+
+ROM SHA-256 `7c50af124f818bc715b597bb3a39a9f9df6222af65444c22a9182bf0aec9ba6e`.
+
+## 2026-11-18 · Map placement pass after a player run
+
+| Priority | Finding | Repair |
+| --- | --- | --- |
+| 1 | A grass seam separated the two paved areas in Saltbloom, and grass-backed signs cut square holes into the paths. | Joined the gym, survey square, and saltworks on continuous paving. Set the lab, Lantern Center, cove, and salt beds signs in grass beside their approaches. |
+| 1 | The drying beds looked like pale ground patches. The sluice hardware stood on an isolated strip. | Framed both beds with native stone rims and set the sluice on a paved footing. Kept the reservoir and channel footprint and the worker's approach. |
+| 2 | Short rails ended abruptly at Seabell, stray bluff pieces sat beside the Route 1 pond, and cut corners interrupted paths and bridge joins. | Capped the rails across the town boundary, cleaned the pond edges and cove turn, and continued Lantern Bridge's landing stones past both rails. |
+| 2 | The gym's east lane put much of the camera outside the court. The display platforms and markers read as disconnected pieces. | Extended the gym eastward from 15 to 20 tiles, completed the practice platform cap, and grouped the fixtures. Existing exits, approaches, and trainer coordinates are intact. |
+| 2 | The dry shelf and ledger ledges bordered a flat cave void. | Added depth to their impassable rock boundaries. The original animated pool and badge gate are intact. |
+
+Compared 47 matched mGBA viewpoints and 11 animation frames. A fresh Froakie run covered Finn, Pip, the pier, Route 1 in both directions, the cove cache, healing, and the Route 2 survey, including a deliberate missing reading. A copy of the player's Saltbloom save continued at the same tile and reached the shop, clinic, moved saltworks sign, and both gym approaches. Gemma awarded the badge and Rock Tomb. The cave berries, pre-badge warden, post-badge ledger, and an older gym save also passed. The content validator passed all 11 maps.
+
+ROM SHA-256 `d903ce76e65b22e978f0a2c1ad37daf0b0ccaa5b6bdfc5c4e6d493be1525100a`.
+
+## 2026-11-18 · Naive Froakie and evolution audit
+
+Froakie's starter gift now uses Naive for increased Speed and reduced Special Defense. mGBA verified the gift, Protean against Finn, and the nature after Continue. Checked the regional roster against the pinned evolution tables and recorded the special conditions and item availability in the content tracker. ROM SHA-256 `074daf469fac93d1b37be4962862383d2f1f81f0236172a0dc5ca251c5f37851`.
+
+## 2026-11-18 · Froakie as the Water starter
+
+This interim build gave Larch's Lv. 5 Froakie its legal hidden ability, Protean, and a Timid nature. The subsequent Naive build is recorded above. The gift uses the native starter script and Froakie's regular level-up moves. Froakie, Frogadier, and Greninja occupy regional entries 007–009. The Mudkip line remains in the Pokédex at 050–052 for earlier saves. Seen and caught records are still stored by National Pokédex number.
+
+Protean uses the pinned Gen 9 battle rules. It changes Froakie's type before its first eligible off-type move each time it enters battle. In mGBA, Pound changed the starter from Water to Normal against Finn. Water Gun on the next turn left it Normal. The three upstream Protean test cases passed, including the switch-in reset. Verified starter selection and cancellation, the Timid summary, the Route 1 gate, Continue, and an older Mudkip badge save. ROM SHA-256 `ca7296f3201e78b4b992eaf58619fe32b8458d09496f121a8e6f9d9c6019f9a6`.
+
+## 2026-11-18 · Opening quality and starter balance
+
+| Priority | Finding | Repair |
+| --- | --- | --- |
+| 1 | An underprepared team could reach Gemma easily and then lose most of its HP to Rock Tomb. Stealth Rock also punished the switches the gym encouraged. | Removed Stealth Rock from Roggenrola and set Rockruff to Lv. 11. Rockruff keeps Rock Tomb and its Oran Berry. The gym guide names Shellos and Makuhita and the moves they already know. The game still uses the pinned Gen 9 battle rules. |
+| 1 | A full Ball pocket stopped Nora from recording the survey. Reporting after earning the badge could also give obsolete gym directions. | Record both readings independently of the item grant. Hold the three Great Balls for a later visit and give directions based on the badge and ledger. Existing saves retain their claimed reward state. |
+| 2 | The gauge pads looked separate from the bridge path. Both healing rooms had nearly identical furniture. | Connected the gauges to the trail with native sand transitions. Kept the bridge deck and abutments. Grouped Lantern Center's reading and waiting areas and cleared Saltbloom Clinic's storage aisle. |
+| 2 | Gemma asked the player to show the badge to a warden who leaves automatically. Larch inferred the direction of travel from the gauge counts. | Corrected the two instructions to match what the game shows. |
+| 2 | The title still said Emerald Version and exposed the developer quickstart. | Typeset Meridian in the existing GBA title banner and disabled quickstart. The title backdrop and character portraits still use inherited assets. |
+
+The build now stops if it cannot apply an integration patch to the pinned engine. A bad patch used to fall through and could reverse the installed overlay. A disposable checkout confirmed the failure leaves the prior overlay intact.
+
+### Controller play in mGBA
+
+Started a new game with each starter and used ordinary saves to resume the corresponding runs. Turtwig learned Absorb after fighting Route 2 trainers. Mudkip's team benefited from Cole's warm-up fight. Fennekin's team used Shellos and Makuhita from Tidepool Cave. All three won the badge, received Rock Tomb, and opened the ledger. The underprepared Turtwig and Mudkip attempts whiteouted to the clinic and could retry. The successful runs used four Potions each.
+
+| Starter | In-game clock at survey turn-in | In-game clock after Gemma |
+| --- | --- | --- |
+| Turtwig | 13:11 | 42:10 |
+| Fennekin | 11:47 | 36:26 |
+| Mudkip | 11:32 | 34:03 |
+
+The clock readings include scripted pauses and, where applicable, prior attempts. An unguided human playthrough remains open, along with original portraits and title backdrop art.
+
+Simulated full pockets on disposable saves and played the reward conversations through the regular UI. Nora recorded the readings while her reward was pending, and granted exactly three Great Balls after a slot was freed. Gemma awarded Rock Tomb once after room became available. Both rewards persisted after saving and continuing. An older bridge save loaded onto dry ground and could move in the current layout. Reopened both healing-room PCs and walked back to the central aisles.
+
+The content validator passed all 11 maps and the eight targeted engine smoke tests passed. Compared 47 fixed mGBA viewpoints and 11 follow-up animation frames. The Tidepool Cave pool still animates. The Desktop ROM booted to the title and continued all three badge saves in mGBA. ROM SHA-256 `a74de5a9e31d48ba0ca43ffe4f36d516ef09961bbcc78dae202790eff24b2e8f`.
+
 ## 2026-11-18 · Gameplay and shoreline pass
 
 Recorded the minimum map and dialogue standard in [AGENTS.md](../AGENTS.md). A Terra reviewer played the previous build in mGBA. A solo level 6 Fennekin lost to Hank's Geodude in Tidepool Cave, and a solo level 9 Mudkip lost to Gemma. The visual and dialogue reviews separately flagged the saltworks joins, a broken pond edge, repetitive props, and quest directions that stayed the same after the objectives changed.
