@@ -110,12 +110,19 @@ def describe_evolution(parent, method, parameter, conditions, form):
         }
         if condition in suffix and parameter.isdecimal() and int(parameter) > 0:
             return rule(f"Lv. {parameter}{suffix[condition]}")
-    if not conditions and method == "EVO_TRADE":
-        return rule("trade", supported=False)
+    if method == "EVO_TRADE":
+        if not conditions:
+            return rule("trade", supported=False)
+        held_item = re.fullmatch(r"\{IF_HOLD_ITEM,(ITEM_\w+)\}", re.sub(r"\s+", "", conditions))
+        if held_item:
+            name = held_item[1].removeprefix("ITEM_").replace("_", " ").title()
+            return rule(f"trade while holding a {name}", supported=False)
     if method == "EVO_ITEM" and parameter.startswith("ITEM_"):
         name = parameter.removeprefix("ITEM_").replace("_", " ").title()
         if not conditions:
             return rule(f"use a {name}", item=parameter)
+        if re.sub(r"\s+", "", conditions) == "{IF_GENDER,MON_MALE}":
+            return rule(f"use a {name} on a male {parent.title()}", item=parameter)
         if parameter == "ITEM_RAZOR_FANG" and re.sub(r"\s+", "", conditions) == "{IF_TIME,TIME_NIGHT}":
             return rule(f"use a {name} at night", item=parameter)
     raise ValueError(f"Availability needs a rule for {method}, {parameter}, {conditions}")
@@ -249,7 +256,7 @@ def render(engine, game, order, starters, tables, shop_stages):
         f"- {sum(stage == 5 for stage, _ in reachable.values())} regional entries first become obtainable after the Dock Badge opens Wrackyard.",
         f"- {sum(stage == 6 for stage, _ in reachable.values())} regional entries first become obtainable after the Copper Badge opens Copperline.",
         f"- {sum(stage == 7 for stage, _ in reachable.values())} regional entries first become obtainable after the Summit Badge and Pell's survey open Cloudstep Path.",
-        "- Wild percentages describe species selection after an encounter starts. Fishing odds are per rod, with a time of day listed where fishing tables vary.",
+        "- Wild percentages describe species selection after an encounter starts. Fishing odds are per rod. Locations list a time of day wherever a table varies.",
         "- Friendship and time requirements use the pinned engine's rules. Time-dependent evolutions require a working in-game clock.",
         "- Trainer sightings can add seen records. Breeding and link trading have no playable entry point in this slice.",
         "- Wild Wooper and Zigzagoon are their original forms. The cave encounter is West Sea Shellos. Own Tempo Rockruff and Dusk Lycanroc have no fresh-save source.",

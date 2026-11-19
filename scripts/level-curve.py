@@ -59,7 +59,9 @@ def wild_tables():
     tables = {}
     for entry in group["encounters"]:
         name = entry.get("map", "")
-        if not name.startswith("MAP_MERIDIAN_") or "land_mons" not in entry:
+        # Model the default habitat for each map.
+        if (not name.startswith("MAP_MERIDIAN_") or "land_mons" not in entry
+                or entry["base_label"].endswith("_Night")):
             continue
         outcomes = []
         weights = []

@@ -112,6 +112,16 @@
     F(GLIGAR) \
     F(GLISCOR) \
     F(PINECO) \
-    F(FORRETRESS)
+    F(FORRETRESS) \
+    F(RALTS) \
+    F(KIRLIA) \
+    F(GARDEVOIR) \
+    F(GALLADE) \
+    F(TRAPINCH) \
+    F(VIBRAVA) \
+    F(FLYGON) \
+    F(DUSKULL) \
+    F(DUSCLOPS) \
+    F(DUSKNOIR)
 
 #endif

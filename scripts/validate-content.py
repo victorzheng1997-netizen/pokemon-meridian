@@ -245,8 +245,9 @@ def validate_dex(source_maps, badge_stages):
                 f"{entry['map']}: model the new encounter method in the availability report")
         night = entry["base_label"].endswith("_Night")
         if "land_mons" in entry:
-            require(not night, f"{entry['map']}: model time-specific land encounters")
-            tables[entry["map"]] = entry["land_mons"]
+            periods = tables.setdefault(entry["map"], {})
+            require(night not in periods, f"{entry['map']}: duplicate land encounter period")
+            periods[night] = entry["land_mons"]
         if "fishing_mons" in entry:
             fishing_tables.setdefault(entry["map"], {})[night] = entry["fishing_mons"]
 
@@ -269,33 +270,33 @@ def validate_dex(source_maps, badge_stages):
                 f"{area.name}: encounter tiles and land table disagree")
         if not encounter_tiles:
             continue
-        table = tables[area.id]
-        require(1 <= table["encounter_rate"] <= 100, f"{area.name}: invalid land encounter rate")
-        slots = table["mons"]
-        require(len(slots) == len(weights), f"{area.name}: incorrect land encounter slot count")
-        rates = Counter()
-        for slot, weight in zip(slots, weights):
-            species = slot["species"].removeprefix("SPECIES_")
-            require(species in roster, f"{area.name}: {species} absent from regional Pokédex")
-            require(1 <= slot["min_level"] <= slot["max_level"] <= 100, f"{area.name}: invalid encounter level")
-            rates[species] += weight
         first_badge_count = next((badges for badges, tiles in badge_stages if encounter_tiles & tiles), None)
         require(first_badge_count is not None, f"{area.name}: no reachable land encounter tile")
-        reachable_tables.append((area.data["region_map_section"], first_badge_count, slots))
-        levels = f"Lv. {min(slot['min_level'] for slot in slots)}–{max(slot['max_level'] for slot in slots)}"
-        summary = ", ".join(f"{species} {rate}%" for species, rate in rates.most_common())
-        print(f"{area.name} ({levels}): {summary}")
+        periods = tables[area.id]
+        require(False in periods, f"{area.name}: land encounters need a daytime fallback")
+        for night, table in periods.items():
+            require(1 <= table["encounter_rate"] <= 100, f"{area.name}: invalid land encounter rate")
+            slots = table["mons"]
+            require(len(slots) == len(weights), f"{area.name}: incorrect land encounter slot count")
+            rates = Counter()
+            for slot, weight in zip(slots, weights):
+                species = slot["species"].removeprefix("SPECIES_")
+                require(species in roster, f"{area.name}: {species} absent from regional Pokédex")
+                require(1 <= slot["min_level"] <= slot["max_level"] <= 100, f"{area.name}: invalid encounter level")
+                rates[species] += weight
+            period = ("night" if night else "day") if len(periods) > 1 else ""
+            reachable_tables.append((area.data["region_map_section"], first_badge_count, slots, weights, period))
+            levels = f"Lv. {min(slot['min_level'] for slot in slots)}–{max(slot['max_level'] for slot in slots)}"
+            summary = ", ".join(f"{species} {rate}%" for species, rate in rates.most_common())
+            print(f"{area.name} ({period + ', ' if period else ''}{levels}): {summary}")
     catchable_before_badge = {
         slot["species"].removeprefix("SPECIES_")
-        for _, badges, slots in reachable_tables if badges == 0
+        for _, badges, slots, _, _ in reachable_tables if badges == 0
         for slot in slots
     }
     require({"MAKUHITA", "SHELLOS", "WOOPER"} <= catchable_before_badge,
             "Missing a pre-badge Rock-type counter")
     print(f"Available before badge 1 on land: {len(catchable_before_badge)} wild species, plus the starter choice.")
-    availability_tables = [(section, badge, slots, weights, "")
-                           for section, badge, slots in reachable_tables]
-
     for area in source_maps:
         if area.id not in fishing_tables:
             continue
@@ -330,9 +331,9 @@ def validate_dex(source_maps, badge_stages):
                 label = rod.replace("_", " ").title()
                 if True in period_tables:
                     label += ", night" if night else ", day"
-                availability_tables.append((area.data["region_map_section"], stage,
+                reachable_tables.append((area.data["region_map_section"], stage,
                                             [slots[i] for i in indices], rates, label))
-    return order, starters, availability_tables
+    return order, starters, reachable_tables
 
 
 def interaction_reachable(area, script, reachable):

@@ -2028,7 +2028,7 @@ index fbe4a37f..f82e1ad8 100644
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
-@@ -36577,6 +36577,1406 @@
+@@ -36577,6 +36577,1475 @@
                }
              ]
            }
@@ -2097,7 +2097,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +              {
 +                "min_level": 4,
 +                "max_level": 4,
-+                "species": "SPECIES_LOTAD"
++                "species": "SPECIES_AZURILL"
 +              }
 +            ]
 +          },
@@ -2221,7 +2221,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +              {
 +                "min_level": 6,
 +                "max_level": 6,
-+                "species": "SPECIES_MARILL"
++                "species": "SPECIES_DEWPIDER"
 +              }
 +            ]
 +          },
@@ -2345,7 +2345,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +              {
 +                "min_level": 9,
 +                "max_level": 9,
-+                "species": "SPECIES_ROGGENROLA"
++                "species": "SPECIES_MUDKIP"
 +              }
 +            ]
 +          }
@@ -2414,7 +2414,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +              {
 +                "min_level": 10,
 +                "max_level": 12,
-+                "species": "SPECIES_TAILLOW"
++                "species": "SPECIES_RALTS"
 +              }
 +            ]
 +          }
@@ -2433,57 +2433,57 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +              {
 +                "min_level": 16,
 +                "max_level": 17,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 16,
++                "max_level": 17,
++                "species": "SPECIES_MUDBRAY"
++              },
++              {
++                "min_level": 16,
++                "max_level": 17,
++                "species": "SPECIES_LOMBRE"
++              },
++              {
++                "min_level": 13,
++                "max_level": 15,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 13,
++                "max_level": 15,
++                "species": "SPECIES_CHEWTLE"
++              },
++              {
++                "min_level": 14,
++                "max_level": 16,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 14,
++                "max_level": 16,
++                "species": "SPECIES_VENIPEDE"
++              },
++              {
++                "min_level": 13,
++                "max_level": 15,
 +                "species": "SPECIES_BUIZEL"
 +              },
 +              {
-+                "min_level": 16,
-+                "max_level": 17,
-+                "species": "SPECIES_MUDBRAY"
-+              },
-+              {
-+                "min_level": 16,
-+                "max_level": 17,
-+                "species": "SPECIES_MUDBRAY"
++                "min_level": 13,
++                "max_level": 15,
++                "species": "SPECIES_DEWPIDER"
 +              },
 +              {
 +                "min_level": 13,
 +                "max_level": 15,
-+                "species": "SPECIES_SANDILE"
-+              },
-+              {
-+                "min_level": 13,
-+                "max_level": 15,
-+                "species": "SPECIES_ROLYCOLY"
-+              },
-+              {
-+                "min_level": 14,
-+                "max_level": 16,
-+                "species": "SPECIES_NUMEL"
-+              },
-+              {
-+                "min_level": 14,
-+                "max_level": 16,
-+                "species": "SPECIES_GROWLITHE"
-+              },
-+              {
-+                "min_level": 13,
-+                "max_level": 15,
-+                "species": "SPECIES_SANDILE"
++                "species": "SPECIES_WOOPER"
 +              },
 +              {
 +                "min_level": 13,
 +                "max_level": 15,
 +                "species": "SPECIES_PINECO"
-+              },
-+              {
-+                "min_level": 13,
-+                "max_level": 15,
-+                "species": "SPECIES_TYMPOLE"
-+              },
-+              {
-+                "min_level": 13,
-+                "max_level": 15,
-+                "species": "SPECIES_ROLYCOLY"
 +              }
 +            ]
 +          }
@@ -2552,7 +2552,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +              {
 +                "min_level": 17,
 +                "max_level": 18,
-+                "species": "SPECIES_TORKOAL"
++                "species": "SPECIES_TRAPINCH"
 +              }
 +            ]
 +          }
@@ -2596,7 +2596,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +              {
 +                "min_level": 22,
 +                "max_level": 24,
-+                "species": "SPECIES_GLIGAR"
++                "species": "SPECIES_TAILLOW"
 +              },
 +              {
 +                "min_level": 22,
@@ -2690,7 +2690,76 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +              {
 +                "min_level": 26,
 +                "max_level": 28,
++                "species": "SPECIES_BINACLE"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_WRACKYARD",
++          "base_label": "gMeridianWrackyard_Night",
++          "land_mons": {
++            "encounter_rate": 18,
++            "mons": [
++              {
++                "min_level": 26,
++                "max_level": 28,
++                "species": "SPECIES_MUDBRAY"
++              },
++              {
++                "min_level": 26,
++                "max_level": 28,
++                "species": "SPECIES_SANDILE"
++              },
++              {
++                "min_level": 26,
++                "max_level": 29,
++                "species": "SPECIES_DRILBUR"
++              },
++              {
++                "min_level": 25,
++                "max_level": 27,
++                "species": "SPECIES_MAGNEMITE"
++              },
++              {
++                "min_level": 28,
++                "max_level": 29,
++                "species": "SPECIES_MUDBRAY"
++              },
++              {
++                "min_level": 28,
++                "max_level": 29,
++                "species": "SPECIES_SANDILE"
++              },
++              {
++                "min_level": 27,
++                "max_level": 29,
++                "species": "SPECIES_DRILBUR"
++              },
++              {
++                "min_level": 26,
++                "max_level": 27,
++                "species": "SPECIES_MAGNEMITE"
++              },
++              {
++                "min_level": 25,
++                "max_level": 27,
 +                "species": "SPECIES_DEDENNE"
++              },
++              {
++                "min_level": 27,
++                "max_level": 29,
++                "species": "SPECIES_SANDILE"
++              },
++              {
++                "min_level": 26,
++                "max_level": 28,
++                "species": "SPECIES_MAGNEMITE"
++              },
++              {
++                "min_level": 26,
++                "max_level": 28,
++                "species": "SPECIES_DUSKULL"
 +              }
 +            ]
 +          }
@@ -2759,7 +2828,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +              {
 +                "min_level": 29,
 +                "max_level": 31,
-+                "species": "SPECIES_ROOKIDEE"
++                "species": "SPECIES_DRILBUR"
 +              }
 +            ]
 +          }
@@ -2828,7 +2897,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +              {
 +                "min_level": 36,
 +                "max_level": 37,
-+                "species": "SPECIES_CORVISQUIRE"
++                "species": "SPECIES_GLIGAR"
 +              }
 +            ]
 +          }
@@ -2897,7 +2966,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +              {
 +                "min_level": 38,
 +                "max_level": 39,
-+                "species": "SPECIES_PILOSWINE"
++                "species": "SPECIES_SNOVER"
 +              }
 +            ]
 +          }
