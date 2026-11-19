@@ -2,7 +2,7 @@ diff --git a/data/event_scripts.s b/data/event_scripts.s
 index bc9688b6..515d7b19 100644
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -129,6 +129,58 @@ gStdScripts::
+@@ -129,6 +129,67 @@ gStdScripts::
  	.4byte Std_ReceivedItem            @ STD_RECEIVED_ITEM
  gStdScripts_End::
  
@@ -57,6 +57,15 @@ index bc9688b6..515d7b19 100644
 +	.include "data/maps/MeridianColdrunGym/scripts.inc"
 +	.include "data/maps/MeridianBellmouthSluice1F/scripts.inc"
 +	.include "data/maps/MeridianBellmouthSluice2F/scripts.inc"
++	.include "data/maps/MeridianBellmouthStore1F/scripts.inc"
++	.include "data/maps/MeridianBellmouthStore2F/scripts.inc"
++	.include "data/maps/MeridianBellmouthMuseum/scripts.inc"
++	.include "data/maps/MeridianBellmouthFerry/scripts.inc"
++	.include "data/maps/MeridianBellmouthNameRater/scripts.inc"
++	.include "data/maps/MeridianBellmouthHouseA/scripts.inc"
++	.include "data/maps/MeridianBellmouthHouseB/scripts.inc"
++	.include "data/maps/MeridianBellmouthHouseC/scripts.inc"
++	.include "data/maps/MeridianBellmouthHouseD/scripts.inc"
 +
  
  	.include "data/maps/PetalburgCity/scripts.inc"
@@ -74,7 +83,7 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 index 2b25587a..859ee779 100644
 --- a/data/layouts/layouts.json
 +++ b/data/layouts/layouts.json
-@@ -9323,6 +9323,567 @@
+@@ -9323,6 +9323,666 @@
        "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
        "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
        "layout_version": "frlg"
@@ -639,6 +648,105 @@ index 2b25587a..859ee779 100644
 +      "border_filepath": "data/layouts/MeridianBellmouthSluice2F/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianBellmouthSluice2F/map.bin",
 +      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_BELLMOUTH_STORE_1F",
++      "name": "MeridianBellmouthStore1F_Layout",
++      "width": 16,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_Shop",
++      "border_filepath": "data/layouts/MeridianBellmouthStore1F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthStore1F/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_BELLMOUTH_STORE_2F",
++      "name": "MeridianBellmouthStore2F_Layout",
++      "width": 16,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_Shop",
++      "border_filepath": "data/layouts/MeridianBellmouthStore2F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthStore2F/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_BELLMOUTH_MUSEUM",
++      "name": "MeridianBellmouthMuseum_Layout",
++      "width": 20,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_OceanicMuseum",
++      "border_filepath": "data/layouts/MeridianBellmouthMuseum/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthMuseum/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_BELLMOUTH_FERRY",
++      "name": "MeridianBellmouthFerry_Layout",
++      "width": 16,
++      "height": 10,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Facility",
++      "border_filepath": "data/layouts/MeridianBellmouthFerry/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthFerry/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_BELLMOUTH_NAME_RATER",
++      "name": "MeridianBellmouthNameRater_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianBellmouthNameRater/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthNameRater/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_BELLMOUTH_HOUSE_A",
++      "name": "MeridianBellmouthHouseA_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianBellmouthHouseA/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthHouseA/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_BELLMOUTH_HOUSE_B",
++      "name": "MeridianBellmouthHouseB_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianBellmouthHouseB/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthHouseB/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_BELLMOUTH_HOUSE_C",
++      "name": "MeridianBellmouthHouseC_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianBellmouthHouseC/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthHouseC/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_BELLMOUTH_HOUSE_D",
++      "name": "MeridianBellmouthHouseD_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianBellmouthHouseD/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthHouseD/map.bin",
++      "layout_version": "emerald"
      }
    ]
  }
@@ -656,7 +764,7 @@ index d6320f48..4262388b 100644
    ],
    "gMapGroup_TownsAndRoutes": [
      "PetalburgCity",
-@@ -1160,5 +1161,58 @@
+@@ -1160,5 +1161,67 @@
    ],
    "gMapGroup_IndoorSevenIslandRoute_Frlg": [
      "SevenIsland_SevaultCanyon_House_Frlg"
@@ -712,7 +820,16 @@ index d6320f48..4262388b 100644
 +    "MeridianColdrunIcehouse",
 +    "MeridianColdrunGym",
 +    "MeridianBellmouthSluice1F",
-+    "MeridianBellmouthSluice2F"
++    "MeridianBellmouthSluice2F",
++    "MeridianBellmouthStore1F",
++    "MeridianBellmouthStore2F",
++    "MeridianBellmouthMuseum",
++    "MeridianBellmouthFerry",
++    "MeridianBellmouthNameRater",
++    "MeridianBellmouthHouseA",
++    "MeridianBellmouthHouseB",
++    "MeridianBellmouthHouseC",
++    "MeridianBellmouthHouseD"
    ]
  }
 diff --git a/include/battle_setup.h b/include/battle_setup.h
@@ -882,7 +999,7 @@ index d7a02311..cd3f8ac6 100644
  
  // Scripts
  #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
-@@ -106,8 +106,13 @@
+@@ -106,8 +106,14 @@
  #define FLAG_RESCUED_BIRCH                       0x52
  #define FLAG_LEGENDARIES_IN_SOOTOPOLIS           0x53
  
@@ -895,6 +1012,7 @@ index d7a02311..cd3f8ac6 100644
 +#define FLAG_MERIDIAN_SUPER_ROD_RECEIVED 0x1AB
 +#define FLAG_MERIDIAN_SLUICE_VAULT_SCENE 0x1DE
 +#define FLAG_MERIDIAN_SLUICE_PELL_BRIEFED 0x1DF
++#define FLAG_MERIDIAN_BELLMOUTH_EXP_SHARE_CLAIMED 0x1E0
  
  #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
  #define FLAG_MET_RIVAL_MOM                   0x57
@@ -3841,7 +3959,7 @@ index 4d01b45e..dbcee220 100644
      gFieldCallback2 = NULL;
      DoMapLoadLoop(&gMain.state);
      SetFieldVBlankCallback();
-@@ -2112,6 +2113,97 @@ static void FieldCB_FadeTryShowMapPopup(void)
+@@ -2112,6 +2113,106 @@ static void FieldCB_FadeTryShowMapPopup(void)
      FieldCB_WarpExitFadeFromBlack();
  }
  
@@ -3916,6 +4034,15 @@ index 4d01b45e..dbcee220 100644
 +        [MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM)] = {10, 16},
 +        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_SLUICE_1F)] = {8, 11},
 +        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_SLUICE_2F)] = {14, 2},
++        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_STORE_1F)] = {8, 7},
++        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_STORE_2F)] = {13, 2},
++        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_MUSEUM)] = {10, 7},
++        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_FERRY)] = {8, 8},
++        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_NAME_RATER)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_HOUSE_A)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_HOUSE_B)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_HOUSE_C)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_HOUSE_D)] = {5, 6},
 +    };
 +
 +    if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))

@@ -1,0 +1,58 @@
+mapscripts MeridianBellmouthNameRater_MapScripts {}
+
+script BellmouthNameRater_Service {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("My partner turns its head when I say my own name. I may have spent too many years at this desk."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("ORRIN named his first boat twice. The second name took."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("PELL says he never wants a nickname. I haven't told him what the dock crew calls him."))
+        }
+    }
+    msgbox(format("I'm the NAME RATER. Say a name often enough, and it'll tell you who you miss. Want me to hear one?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Fair enough. A good name can stay between friends."))
+        release
+        end
+    }
+    msgbox(format("Bring up the Pokémon whose name you'd like me to hear."))
+    chooseboxmon
+    waitstate
+    if (var(VAR_0x8004) == PARTY_NOTHING_CHOSEN) {
+        release
+        end
+    }
+    specialvar(VAR_RESULT, ScriptGetPartyMonSpecies)
+    if (var(VAR_RESULT) == SPECIES_EGG) {
+        msgbox(format("Let's hear what hatches first. Then you'll have something to call it."))
+        release
+        end
+    }
+    special(BufferMonNickname)
+    special(IsMonOTIDNotPlayers)
+    if (var(VAR_RESULT) == TRUE) {
+        goto(BellmouthNameRater_KeepName)
+    }
+    specialvar(VAR_RESULT, MonOTNameNotPlayer)
+    special(BufferMonNickname)
+    if (var(VAR_RESULT) == TRUE) {
+        goto(BellmouthNameRater_KeepName)
+    }
+    msgbox(format("{STR_VAR_1} sounds like a name you've said a thousand times. Want to try a different one?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        msgbox(format("All right. What shall we call them?"))
+        call(Common_EventScript_NameReceivedPartyMon)
+        special(BufferMonNickname)
+        msgbox(format("{STR_VAR_1}. There. Try saying it once out loud."))
+    }
+    release
+}
+
+script(local) BellmouthNameRater_KeepName {
+    msgbox(format("Someone else gave {STR_VAR_1} that name. I'd keep it. It came a long way."))
+    release
+}

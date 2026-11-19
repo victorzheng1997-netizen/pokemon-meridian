@@ -1,0 +1,48 @@
+mapscripts MeridianBellmouthStore2F_MapScripts {}
+
+mart BellmouthStore2F_Stock {
+    ITEM_HEAL_BALL
+    ITEM_NET_BALL
+    ITEM_AWAKENING
+    ITEM_ICE_HEAL
+    ITEM_FULL_HEAL
+    ITEM_REVIVE
+    ITEM_SUPER_REPEL
+}
+
+script MeridianBellmouthStore2F_Idra {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("If you're going fishing, the Net Balls are up here. I should have put that sign downstairs."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("Drills are over. Got enough to get from here to your next bed?"))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("Take what you can spare room for. FOGHORN WALK has no counter halfway along."))
+        }
+    }
+    pokemart(BellmouthStore2F_Stock)
+    release
+}
+
+script MeridianBellmouthStore2F_Linnet {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("I wrote a list. I left it downstairs. I'll make a new list, starting with stairs."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("If I wore a badge I could pin the list under it."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("The last crate of Full Heals came in dry. Wish I could say the same for my coat."))
+        }
+    }
+    release
+}
+
+script MeridianBellmouthStore2F_Directory {
+    msgbox(format("DEPARTMENT STORE\n2F: Harbor and field supplies\pStairs down to the main entrance."), MSGBOX_SIGN)
+}

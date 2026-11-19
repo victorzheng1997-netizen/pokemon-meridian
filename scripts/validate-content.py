@@ -32,6 +32,10 @@ LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 ANIMATED_DOOR = 0x69
 RESERVED_WARP_ELEVATION = 255
+INTENTIONAL_DISCONNECTED_AREAS = {
+    ("MeridianBellmouthStore1F", (3, 2), 4): "staff space behind Mae's counter",
+    ("MeridianBellmouthFerry", (7, 1), 31): "boarding area closed until postgame ferry service",
+}
 WARP_BEHAVIORS = {0x60, 0x61, 0x65, ANIMATED_DOOR}
 FISHABLE_BEHAVIORS = {0x10, 0x11, 0x12, 0x14, 0x15, 0x20, 0x21, 0x22, 0x23}
 ROD_GIFTS = {
@@ -519,8 +523,12 @@ def deep_map_warnings(source_maps, maps, states, limit):
                         component.add(q)
                         queue.append(q)
             if not component <= stationary_objects and not any((area.id, x, y) in union for x, y in component):
-                dynamic = bool(component & mutable)
-                warn("disconnected component", f"{area.name} {start}: {len(component)} walkable tiles, no sampled story-state access" + ("; contains scripted tiles" if dynamic else ""))
+                reason = INTENTIONAL_DISCONNECTED_AREAS.get((area.name, start, len(component)))
+                if reason:
+                    warn("intentional disconnected component", f"{area.name} {start}: {reason}")
+                else:
+                    dynamic = bool(component & mutable)
+                    warn("disconnected component", f"{area.name} {start}: {len(component)} walkable tiles, no sampled story-state access" + ("; contains scripted tiles" if dynamic else ""))
 
         # A short, one-tile-wide spur is only suspicious if no event, warp,
         # encounter, map edge, or scripted tile can give it a purpose.

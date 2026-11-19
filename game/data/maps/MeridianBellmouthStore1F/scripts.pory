@@ -1,0 +1,49 @@
+mapscripts MeridianBellmouthStore1F_MapScripts {}
+
+mart BellmouthStore1F_Stock {
+    ITEM_POKE_BALL
+    ITEM_GREAT_BALL
+    ITEM_POTION
+    ITEM_SUPER_POTION
+    ITEM_ANTIDOTE
+    ITEM_BURN_HEAL
+    ITEM_PARALYZE_HEAL
+    ITEM_REPEL
+}
+
+script MeridianBellmouthStore1F_Mae {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("If you came for one Potion, I'll sell you one Potion. My boss won't hear a word from me."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("Let me clear a bit of counter for that badge."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("For the cliff road? Put the medicine somewhere it won't get wet."))
+        }
+    }
+    pokemart(BellmouthStore1F_Stock)
+    release
+}
+
+script MeridianBellmouthStore1F_Solly {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("I bought six Poké Balls for my first trip. I dropped two just trying to get one out of the bag."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("My first badge was a lot less shiny after a week in my pocket."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("PELL's usually the one who tells us to slow down. Did you see him go?"))
+        }
+    }
+    release
+}
+
+script MeridianBellmouthStore1F_Directory {
+    msgbox(format("DEPARTMENT STORE\n1F: Balls and medicine\p2F: Harbor and field supplies"), MSGBOX_SIGN)
+}

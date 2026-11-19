@@ -1,0 +1,37 @@
+mapscripts MeridianBellmouthHouseA_MapScripts {}
+
+script MeridianBellmouthHouseA_Sula {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("My mother taught me to stitch a wet sail. When it dries, every mistake comes up like a knot."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("That cloth on the hook is from ORRIN's first boat. The patch is the bit that lasted."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("Going to WRACKFORD PORT? The lower steps disappear quicker than you'd think."))
+        }
+    }
+    release
+}
+
+script MeridianBellmouthHouseA_Tavi {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("Gran says I can learn to mend a sail when I stop sewing my sleeves to it."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("I made my partner a badge out of scrap cloth. They ate the backing."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("I saw PELL cut past the window. Gran says we can leave the lamp on."))
+        }
+    }
+    release
+}
+
+script MeridianBellmouthHouseA_Sail {
+    msgbox(format("The patch is newer than the sail. On the corner, in faded ink: ORRIN."), MSGBOX_SIGN)
+}

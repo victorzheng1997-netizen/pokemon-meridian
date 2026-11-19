@@ -35,3 +35,11 @@ The Name Rater proposal follows the pinned engine's Slateport flow for party cho
 The shipping office is Pell's existing public workplace. The Sluice field office is a separate dungeon. Pell can point a visitor to it, but only the vault's carbon copy grants the berth lead. Preserve the existing state on older saves with the lead.
 
 Read the full event list before allocating object slots. The 18 outdoor residents are spread between districts. The engine allows 16 active objects including the player, so check camera loads around Harbor Street, the market and the clinic at integration. For Continue and gate changes, use Claude's upcoming coordinate handoff.
+
+## Interior registration
+
+The nine service and household maps occupy Meridian map numbers 51–59. Bellmouth's original door slots and office slot 5 remain stable. The museum's second entrance appends slot 12 and shares the primary return at slot 4. House D has Della and an apprentice, Renna. The ferry boarding rail and the staff space behind Mae's counter are intentional isolated components.
+
+The museum's one-time gift uses unused permanent flag `0x1E0`. It keeps the existing Exp. Share setting. The store and naming service use the native menus. The ferry has no boarding route in this build.
+
+The 60-map build passed reciprocal warp and progression validation. In mGBA, both museum entrance cells, the other seven public doors, both store stairs, one purchase per floor, six exhibit reads, the Exp. Share claim and full-pocket retry, native nickname entry, and the closed ferry rail were exercised. All route and door tests used controller inputs. The Poké Ball cost 200 and the Heal Ball 300. The gift and its existing toggle state persisted through Save and Continue. The interior resident branches and Name Rater's Egg and traded-Pokémon paths still need in-game reads. ROM SHA-256 `1d178f3a3ac77df2d744687d0bfcf7c441e1cc886c1fcc027b9c5433c8b31c4f`.

@@ -1,0 +1,75 @@
+mapscripts MeridianBellmouthMuseum_MapScripts {}
+
+script BellmouthMuseum_ExpShare {
+    lock
+    faceplayer
+    if (!flag(FLAG_MERIDIAN_BELLMOUTH_EXP_SHARE_CLAIMED)) {
+        checkitem(ITEM_EXP_SHARE, 1)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_BELLMOUTH_EXP_SHARE_CLAIMED)
+        } else {
+            msgbox(format("I used to bring only my strongest partner on survey trips. The little ones never got any practice. Here."))
+            giveitem(ITEM_EXP_SHARE, 1)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_MERIDIAN_BELLMOUTH_EXP_SHARE_CLAIMED)
+                msgbox(format("Use Exp. Share in your Bag to switch it on or off. You can change it in OPTIONS, too."))
+            } else {
+                msgbox(format("I'll keep it at the desk until you've got room."))
+            }
+            release
+            end
+        }
+    }
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("The pen scratches louder when the drum's dry. I can hear from here when it needs oil."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("ORRIN comes in to tap the old storm bell. He listens till it fades."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("The tide didn't stop just because the pen did. That's what bothers me."))
+        }
+    }
+    msgbox(format("How's everyone keeping up? You can change Exp. Share in OPTIONS whenever you like."))
+    release
+}
+
+script MeridianBellmouthMuseum_Umi {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("Read the little note next to the bell. Everyone reads the dates and walks right past the pillow."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("Children always try the long note first. Try stopping them once they've started."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("Someone asked for the WRACKFORD PORT chart in a hurry. I made them take a dry copy."))
+        }
+    }
+    release
+}
+
+script BellmouthMuseum_GaugeDrum {
+    msgbox(format("The tide moves the float. The float moves the pen.\pThe drum keeps turning, even when the pen has nothing to say."), MSGBOX_SIGN)
+}
+
+script BellmouthMuseum_BridgeReadings {
+    msgbox(format("LANTERN BRIDGE has a gauge at each landing. Surveyors read the west and east strips together.\pOne line tells you what happened at that bank. It takes both to follow the tide across."), MSGBOX_SIGN)
+}
+
+script BellmouthMuseum_WingullRoute {
+    msgbox(format("These dots trace Wingull from SEABELL TOWN along the coast. Some birds stop over the marshes.\pObserve from shore. A tired flock can spend its last strength trying to shake a following boat."), MSGBOX_SIGN)
+}
+
+script BellmouthMuseum_EmptySky {
+    msgbox(format("The keeper made one mark for every passing flock. Some mornings the page is crowded.\pOn one blank page: Checked again at noon. Still quiet."), MSGBOX_SIGN)
+}
+
+script BellmouthMuseum_StormBell {
+    msgbox(format("This bell once hung where KILN AVENUE meets HARBOR STREET. On bad nights they could hear it over the storm.\pA child's note beside it reads: I used to sleep with a pillow on each ear."), MSGBOX_SIGN)
+}
+
+script BellmouthMuseum_Homecoming {
+    msgbox(format("Nine boats went out that spring morning. The last one came in after dark.\pThe keeper wrote SAFE beside each name. Next to the last one: Kettle's still hot."), MSGBOX_SIGN)
+}

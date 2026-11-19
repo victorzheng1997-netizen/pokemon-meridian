@@ -1,0 +1,33 @@
+mapscripts MeridianBellmouthHouseD_MapScripts {}
+
+script MeridianBellmouthHouseD_Della {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("Grab either end. Now pull. See how the join tightens? That old rope's got a few trips left in it."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("ORRIN made me show his class that splice. They all wanted to pull at once."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("A boat went out in a hurry. I hope somebody thought to coil a spare line."))
+        }
+    }
+    release
+}
+
+script MeridianBellmouthHouseD_Renna {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("DELLA says a good splice is hard to find by feel. I can always find mine."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("I tied a knot round my finger to remember the long note. Now I can't remember what the knot was for."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("I left a dry rope by the door. Tell Della I remembered the coil this time."))
+        }
+    }
+    release
+}

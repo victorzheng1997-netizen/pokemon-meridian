@@ -1,0 +1,37 @@
+mapscripts MeridianBellmouthHouseB_MapScripts {}
+
+script MeridianBellmouthHouseB_Len {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("The figures are all lined up till a boat's late. Then you write very small to fit the reason in."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("A bell used to mean one more line in the book. Nowadays it means I'm late for lunch."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("Carbon paper gets blue on your hands. PELL never could get it all off."))
+        }
+    }
+    release
+}
+
+script MeridianBellmouthHouseB_Fia {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("Len keeps all his old ledgers. When the table wobbles, he puts another one under it."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("If you lose that badge behind the couch, you'll find about ten others and a teaspoon."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("Len took the old WRACKFORD PORT ledger down again. His lunch's gone cold."))
+        }
+    }
+    release
+}
+
+script MeridianBellmouthHouseB_Ledger {
+    msgbox(format("The last boat still has an empty line beside it. Someone has put the kettle on."), MSGBOX_SIGN)
+}

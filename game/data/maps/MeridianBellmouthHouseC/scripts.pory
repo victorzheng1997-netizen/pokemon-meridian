@@ -1,0 +1,33 @@
+mapscripts MeridianBellmouthHouseC_MapScripts {}
+
+script MeridianBellmouthHouseC_Merrit {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("The trick is trimming the wick when it isn't lit. I learned that on the other hand."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("Those GYM bells get everyone's attention. My little lamp has to work twice as hard."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("If PELL looks this way from the road, I hope he sees the window lit."))
+        }
+    }
+    release
+}
+
+script MeridianBellmouthHouseC_Teo {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("I counted all the spare wicks. There were eleven till I found out one was my shoelace."))
+    } else {
+        if (flag(FLAG_BADGE04_GET)) {
+            msgbox(format("I made a practice call with a cup and a spoon. The cup's in two pieces now."))
+        }
+        if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            msgbox(format("Mum says the harbor light tells people where home is. I turned the one in my room on too."))
+        }
+    }
+    release
+}
