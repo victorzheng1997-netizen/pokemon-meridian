@@ -601,12 +601,27 @@ ROM SHA-256 `dd15676fdc1726c3dd03533ffca9e5e2b5218948d065ad0c963d5a65774dc309` i
   - In the Gym, the entrance statue blocks, and the route reaches Petra.
   - The walker flees any wild Icehouse battle that triggers.
   - [Walk script](.local/qa/claude-coldrun-interiors/walk.py)
-- **For Sol, pre-existing.** Petra's object (`OBJ_EVENT_GFX_COOLTRAINER_F`) at (10, 4) is flagged off-screen even two tiles from the player, so her sprite never draws. She still blocks movement. The badge 8 capture `.local/qa/badge8/final-frames/coldrun-gym-petra.png` shows the same. A native graphic that renders, as with the Kiln Road worker, should fix it.
+- **Petra's sprite (fixed after this review).** Petra's object never drew. This build compiles every graphic after `OBJ_EVENT_GFX_RED_NORMAL` only under `#if IS_FRLG`, and `COOLTRAINER_F` falls in that range. A scan found three more invisible characters, Luce, Nila and Leda. See [Invisible FRLG-only characters](#invisible-frlg-only-characters).
 - **Scores.**
   - Icehouse: T 9, V 8, W 9, N 9, R 9, C 9, F 9, G 9.
-  - Gym: T 9, V 8, W 9, N 9, R 8, C 9, F 8, G 9.
-  - Both clear the 8/10 gate. The Gym's F stays at 8 until Petra draws.
+  - Gym: T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 9, with F raised to 9 once Petra draws.
+  - Both clear the 8/10 gate.
 - **Not tested.** The Gym intake states, which are unchanged and covered by the validator, and the Petra and Skye battles.
+
+## Invisible FRLG-only characters
+
+Four Gym characters never drew in mGBA. The engine flagged each one off-screen even beside the player, but they still blocked movement and could be talked to. The cause is in the pinned expansion: `object_event_graphics.h` compiles every graphic after `OBJ_EVENT_GFX_RED_NORMAL` only under `#if IS_FRLG`, so those IDs have no image in an Emerald build. The Kiln Road worker problem recorded earlier has the same cause. ROM SHA-256 `db60f75392f3791f8c77c58001a438c67810a517543042399c46b1b8e1af81c9`. [mGBA check](.local/qa/claude-sprite-fix/sheet.png) · [Check script](.local/qa/claude-sprite-fix/check.py)
+
+| Character | Cell | Before | After |
+| --- | --- | --- | --- |
+| Petra, Coldrun Gym | (10, 4) | `COOLTRAINER_F` | `WOMAN_5`, Emerald's female Cooltrainer (Brooke, Cristin) |
+| Luce, Copperhold Gym | (13, 10) | `COOLTRAINER_F` | `WOMAN_5` |
+| Nila, Highmoor Gym | (4, 8) | `COOLTRAINER_F` | `WOMAN_5` |
+| Leda, Wrackford Gym | (12, 12) | `SWIMMER_F_LAND` | `BEAUTY`. Emerald's Swimmer sprite is a swimmer in the water, and Leda stands on the Gym floor. |
+
+- In mGBA on `glacier-badge`, all four now load with the off-screen flag clear and draw on screen.
+- `validate-content.py` now rejects any Meridian object that uses an FRLG-only graphic. It derives the range from `event_objects.h`.
+- Only the overworld sprites changed. Battle classes, scripts, positions and flags are untouched. The battles were not replayed.
 
 ## Gameplay cells to preserve in the 8/10 pass
 

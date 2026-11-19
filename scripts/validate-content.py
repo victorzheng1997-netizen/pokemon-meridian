@@ -522,6 +522,15 @@ def validate(warning_limit=12):
     require(len(maps) == len(source_maps), "Duplicate map ID")
     require(len({area.data["layout"] for area in source_maps}) == len(source_maps), "Duplicate opening layout ID")
 
+    # Graphics after OBJ_EVENT_GFX_RED_NORMAL only exist in FRLG builds
+    # (#if IS_FRLG in object_event_graphics.h); in Emerald they never draw.
+    gfx_names = re.findall(r"^\s*(OBJ_EVENT_GFX_\w+),", (ENGINE / "include/constants/event_objects.h").read_text(), re.M)
+    frlg_only = set(gfx_names[gfx_names.index("OBJ_EVENT_GFX_RED_NORMAL"):])
+    for area in source_maps:
+        for obj in area.data["object_events"]:
+            require(obj["graphics_id"] not in frlg_only,
+                    f"{area.name} ({obj['x']}, {obj['y']}): {obj['graphics_id']} is FRLG-only and never draws in Emerald")
+
     for area in source_maps:
         for warp in area.warps:
             require(area.walkable(warp["x"], warp["y"]), f"{area.name}: impassable warp tile: {warp}")
