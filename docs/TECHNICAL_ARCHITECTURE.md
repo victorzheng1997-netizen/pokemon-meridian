@@ -23,11 +23,14 @@ Allocate overworld trainer IDs sequentially. The existing 35 spare IDs and 93 ad
 | 0–863 | `0x500 + id` | Existing native mapping, including Meridian's opening at 855–863 |
 | 864–887 | `0x8E5 + (id - 864)` | Existing Meridian trainers |
 | 888–922 | `0x8E5 + (id - 864)` | Available in the current ROM |
-| 923–1015 | `0x493 + (id - 923)` | Reserved for the second bank |
+| 923–1015 | `0x493 + (id - 923)` | Available in the second bank |
 
 The second bank uses the 93 contiguous unused permanent flags between Emerald's last visible-item flag at `0x492` and its first Gym completion flag at `0x4F0`. Every bit in the bank has an unused declaration in the pinned Emerald header. The matching symbols have no Emerald engine or Meridian callers. Reserve the bank from future item, object and quest flags. Each bit already fits in the existing 300-byte flag array. The daily clear begins at `0x920` and ends at `0x95F`. The temporary clear also lies outside both banks. Existing save offsets and trainer defeat mappings carry forward unchanged.
 
-The pilot's 17–19 new trainers fit in the first bank. Before assigning trainer 923, extend `GetTrainerDefeatFlag` with the second bank, preserve the original branch boundary at 923, and raise `MAX_TRAINERS_COUNT_EMERALD` to 1016. Update `TRAINERS_COUNT_EMERALD` to one past the highest assigned trainer when adding each party. Recheck partner pseudo-IDs derived from the maximum and rebuild all consumers together. Verify a disposable pre-change save retains existing wins and that defeats at both ends of the new bank persist through Save, Continue and an RTC day change. Compare adjacent item, Gym and daily flags as controls.
+The pilot fits in the first bank. The engine supports both banks with a maximum of 1016 overworld trainer slots. Update `TRAINERS_COUNT_EMERALD` to one past the highest assigned trainer as parties are registered. Partner pseudo-IDs derive from the configured maximum, so rebuild all consumers together.
+
+The disposable trainer 923 ROM was tested in mGBA using an older Badge 5 save. A real battle set `0x493`. Using the in-game Save command and restarting through Continue on the same RTC day preserved that bit, both original trainer ranges, and seeded daily flags `0x920` and `0x95F`. Interacting again returned to ordinary NPC dialogue. Continuing the same save with the RTC advanced one day cleared both daily sentinels and preserved all trainer flags. The test trainer and its event are excluded from the normal ROM. The upper boundary is covered by compile-time range checks.
+
 
 
 The engine distinguishes tutorial mode from healing after an early rival loss. Meridian checks the full tutorial mask so the heal bit alone starts an ordinary trainer battle. The Gen 3-style whiteout uses the last visited Meridian heal location. Opening music uses the engine's silent track, with standard battle and service cues. The in-game region map and bespoke title presentation remain planned. [Geographic design reference](REGION_PLAN.md#world-map-north-star)

@@ -879,7 +879,7 @@ index d7a02311..cd3f8ac6 100644
  
  // System Flags
  
-@@ -1567,6 +1567,11 @@
+@@ -1567,6 +1567,15 @@
  #define FLAG_UNUSED_0x91E                           (SYSTEM_FLAGS + 0xBE) // Unused Flag
  #define FLAG_UNUSED_0x91F                           (SYSTEM_FLAGS + 0xBF) // Unused Flag
  
@@ -887,6 +887,10 @@ index d7a02311..cd3f8ac6 100644
 +// and occupy existing save bytes before the daily-reset range.
 +#define MERIDIAN_TRAINER_FLAGS_START                 FLAG_UNUSED_0x8E5
 +#define MERIDIAN_TRAINER_FLAGS_END                   FLAG_UNUSED_0x91F
++
++// Reserved for trainer IDs 923 through 1015, outside the daily-reset range.
++#define MERIDIAN_TRAINER_FLAGS_2_START               FLAG_UNUSED_0x493
++#define MERIDIAN_TRAINER_FLAGS_2_END                 FLAG_UNUSED_0x4EF
 +
  // Daily Flags
  // These flags are cleared once per day
@@ -941,11 +945,11 @@ index 0724da54..d41901dd 100644
 +#define TRAINER_MERIDIAN_TESS               887
 +
 +// Keep existing defeat flags at their saved indices. Additional trainer
-+// IDs use the permanent Meridian range in constants/flags.h.
++// IDs use the permanent Meridian banks in constants/flags.h.
 +#define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
-+#define MERIDIAN_EXTRA_TRAINER_COUNT 59
++#define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
 +#define TRAINERS_COUNT_EMERALD     888
-+#define MAX_TRAINERS_COUNT_EMERALD (LEGACY_TRAINER_FLAGS_COUNT_EMERALD + MERIDIAN_EXTRA_TRAINER_COUNT)
++#define MAX_TRAINERS_COUNT_EMERALD 1016
  
  #if IS_FRLG
  #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
@@ -987,16 +991,22 @@ diff --git a/src/battle_setup.c b/src/battle_setup.c
 index 959a226a..26afaa2f 100644
 --- a/src/battle_setup.c
 +++ b/src/battle_setup.c
-@@ -1056,14 +1056,25 @@ static void TryUpdateGymLeaderRematchFromTrainer(void)
+@@ -1056,14 +1056,31 @@ static void TryUpdateGymLeaderRematchFromTrainer(void)
          UpdateGymLeaderRematch();
  }
  
 +u16 GetTrainerDefeatFlag(u16 trainerId)
 +{
 +#if !IS_FRLG
-+    STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_START + MERIDIAN_EXTRA_TRAINER_COUNT - 1 == MERIDIAN_TRAINER_FLAGS_END,
-+                  MeridianTrainerFlagCapacity);
-+    if (trainerId >= LEGACY_TRAINER_FLAGS_COUNT_EMERALD && trainerId < MAX_TRAINERS_COUNT_EMERALD)
++    STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_END - MERIDIAN_TRAINER_FLAGS_START + 1
++                  == MERIDIAN_TRAINER_BANK_2_FIRST_ID - LEGACY_TRAINER_FLAGS_COUNT_EMERALD, MeridianTrainerBankOneSize);
++    STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_2_END - MERIDIAN_TRAINER_FLAGS_2_START + 1
++                  == MAX_TRAINERS_COUNT_EMERALD - MERIDIAN_TRAINER_BANK_2_FIRST_ID, MeridianTrainerBankTwoSize);
++    STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_2_END < TRAINER_FLAGS_START, MeridianTrainerBankTwoBeforeLegacy);
++    STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_END < DAILY_FLAGS_START, MeridianTrainerBankOneBeforeDaily);
++    if (trainerId >= MERIDIAN_TRAINER_BANK_2_FIRST_ID && trainerId < MAX_TRAINERS_COUNT_EMERALD)
++        return MERIDIAN_TRAINER_FLAGS_2_START + trainerId - MERIDIAN_TRAINER_BANK_2_FIRST_ID;
++    if (trainerId >= LEGACY_TRAINER_FLAGS_COUNT_EMERALD && trainerId < MERIDIAN_TRAINER_BANK_2_FIRST_ID)
 +        return MERIDIAN_TRAINER_FLAGS_START + trainerId - LEGACY_TRAINER_FLAGS_COUNT_EMERALD;
 +#endif
 +    return TRAINER_FLAGS_START + trainerId;
