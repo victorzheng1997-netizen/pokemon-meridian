@@ -48,7 +48,7 @@ Claude will compose the new interiors next and send their sizes. Until then, you
 | Gym | (25, 17) | (50, 30) |
 | Ferry office (hours closure) | new | (11, 20) |
 | Department store directory | new | (39, 19) |
-| Maritime museum | new | (31, 7), Slateport's own sign tile on the platform |
+| Maritime museum | new | (33, 9), beside the museum stairs (moved from (31, 7) so the platform ring connects) |
 | Sluice field office | new | (37, 30) |
 | Name Rater | new | (10, 36) |
 | Clinic lane | new | (22, 36) |

@@ -713,3 +713,24 @@ The south chamber's west lobe was a side pocket with no event, so travel between
 | Map | T | V | W | N | R | C | F | G |
 | --- | -: | -: | -: | -: | -: | -: | -: | -: |
 | Tidepool Cave | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 |
+
+## Bellmouth City hub (pilot, first review)
+
+Victor approved the 60 × 44 zoning on 2026-11-19. Claude composed the layout from native Slateport and General assemblies. Sol wired it in `060e320`.
+- **Harbor:** stone quay, ferry and fishing piers with fishable tips, a breakwater with the fog-bell beacon, and the maritime museum on Slateport's own harbor platform. The platform carries the museum roof's only top edge, so the museum stands on it.
+- **Streets:** Harbor Street and Kiln Avenue, with a central plaza holding the bell pavilion and two gardens.
+- **Buildings:** a market with two stalls that have vendor cells, the ferry office, Pell's shipping office, a department store, the Sluice field office facing the shipping office across Harbor Street, and Orrin's Gym on its own lane. A residential row holds the clinic, the Name Rater and four houses, and there's a park.
+
+Two fixes since the handoff:
+- **Gate bypass:** a grass row at (57–59, 23) let players walk around the crate gate. Sol's validator caught it. It's now forest.
+- **Platform pocket:** the museum sign at (31, 7) cut off five cells of the platform ring. The sign moved to (33, 9), beside the stairs.
+
+The validator's only note is the temporary Kiln Road seam at (31, 43), which Clayturn Town replaces.
+
+mGBA ROM SHA-256 `4311306064efdf54a5937a9dcbf44a1354d610e6a9a60755ded09b90c3ceb4ec` (`060e320` plus the sign fix). The review covered 15 native frames across every district and both harbor edges, under fog. A D-pad walk reached the platform's west corner, both pier tips, and the beacon lookout read from (49, 7), and went east through the open gate into Foghorn Walk. Sol's walks covered the three existing doors, both seams, all four badge/lead gate states, the closed bypass, the fallback, and the Good Rod. [Frames](.local/qa/claude-gate/bellmouth-frames.png) · [Walk log](.local/qa/claude-gate/walk/bellmouth.log)
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Bellmouth City | 9 | 9 | 9 | 9 | 8 | 9 | 7 | 9 |
+
+Function stays at 7 until the eight new doors have interiors and warps: department store, museum, field office, ferry office, Name Rater and Houses A–D. Each resident's dialogue branches haven't been played through yet.
