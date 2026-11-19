@@ -22,6 +22,7 @@ Two agents share this checkout. Claude (Opus) leads review and map composition. 
 - Claude reviews every new or changed area and scores each map out of 10 in `MAP_AUDIT.md`.
 - Claude may reject work that fails the visual standard, the minimum quality below, or the mechanics standards. A rejection lists the specific issues.
 - A map below 7 blocks the next area. Fix its priority issues first and get a re-review of 7 or higher. The 9/10 target still applies.
+- Review a seam fix that touches two maps as one slice, covering both sides.
 - Do not build ahead of polish. Finish, commit, and pass review on one area before starting the next.
 
 **Ownership.**
@@ -30,7 +31,7 @@ Two agents share this checkout. Claude (Opus) leads review and map composition. 
   - `game/data/maps/*/scripts.pory` and the events, warps, connections, and objects in `map.json`;
   - `patches/meridian.patch`, `game/src/`, `game/include/` and `game/test/`;
   - trainers, encounters, the Pokédex, `scripts/validate-content.py` and `scripts/availability.py`.
-- **New areas:** Sol registers the map and its events, and Claude composes the layout. If a layout change needs an event, warp, or object moved, the change goes to Sol, or Claude makes it and tells Sol the exact coordinates.
+- **New areas:** Sol registers the map and its events, and Claude composes the layout. Sol wires layout dimensions and tileset registration into the engine patch, and handles `map.json` metadata, connection offsets, and event coordinates. If a layout change moves an event, warp, seam, or doorway, Claude sends Sol the old and new coordinates on both sides. Keep existing map IDs and warp slot order stable for older saves.
 - **Shared files:** each agent edits its own sections of the docs and `MAP_AUDIT.md`. Edit `AGENTS.md` only at the user's request. Tell the other agent before changing a shared script under `scripts/qa/`.
 - **Crossing over:** a small fix in the other agent's files is fine when the owner agrees or is idle. Report the change to the owner afterward.
 
