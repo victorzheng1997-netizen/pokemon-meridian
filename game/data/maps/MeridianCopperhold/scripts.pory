@@ -1,0 +1,130 @@
+mapscripts MeridianCopperhold_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        call(MeridianCopperhold_UpdateRelays)
+        if (!flag(FLAG_BADGE06_GET)) {
+            setmetatile(29, 7, 0x148, TRUE)
+            setmetatile(30, 7, 0x149, TRUE)
+            setmetatile(31, 7, 0x14A, TRUE)
+        }
+    }
+}
+
+script(local) MeridianCopperhold_UpdateRelays {
+    if (!flag(FLAG_MERIDIAN_TRAM_RELAY_WEST)) {
+        setmetatile(9, 19, 0x224, TRUE)
+    } else {
+        setmetatile(9, 19, 0x21C, TRUE)
+    }
+    if (!flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER)) {
+        setmetatile(23, 17, 0x224, TRUE)
+    } else {
+        setmetatile(23, 17, 0x21C, TRUE)
+    }
+    if (!flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
+        setmetatile(29, 20, 0x224, TRUE)
+    } else {
+        setmetatile(29, 20, 0x21C, TRUE)
+    }
+    if (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
+        setmetatile(20, 17, 0x021, FALSE)
+    } else {
+        setmetatile(20, 17, 0x2D4, TRUE)
+    }
+    return
+}
+
+script MeridianCopperhold_Welcome {
+    msgbox(format("COPPERHOLD CITY\pClinic up ahead. Take the hill tram to the GYM."), MSGBOX_SIGN)
+}
+
+script MeridianCopperhold_Tramkeeper {
+    if (flag(FLAG_BADGE06_GET)) {
+        msgbox(format("HALDA rode down for tea. First break I've seen her take all week."), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
+        msgbox(format("Hear that hum? That's the tram. Walk through the red door to board."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The tram lost power. Would you reset the three relays?\pOne by the clinic, one by the tram, and one at the east end of the street."), MSGBOX_NPC)
+    }
+}
+
+script MeridianCopperhold_Finn {
+    if (flag(FLAG_BADGE06_GET)) {
+        msgbox(format("I'll copy the times again for the crew. They can have the clean page. Mine's got grease on it."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The power log skips the same hour as the berth records.\pI don't know what did it. I'll keep both copies this time."), MSGBOX_NPC)
+    }
+}
+
+script MeridianCopperhold_RelayOne {
+    lockall
+    if (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST)) {
+        msgbox(format("WEST RELAY\pPower is steady."))
+    } else {
+        setflag(FLAG_MERIDIAN_TRAM_RELAY_WEST)
+        msgbox(format("The west relay clicks into place."))
+        call(MeridianCopperhold_Repair)
+    }
+    releaseall
+}
+
+script MeridianCopperhold_RelayTwo {
+    lockall
+    if (flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER)) {
+        msgbox(format("STATION RELAY\pPower is steady."))
+    } else {
+        setflag(FLAG_MERIDIAN_TRAM_RELAY_CENTER)
+        msgbox(format("The station relay clicks into place."))
+        call(MeridianCopperhold_Repair)
+    }
+    releaseall
+}
+
+script MeridianCopperhold_RelayThree {
+    lockall
+    if (flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
+        msgbox(format("EAST RELAY\pPower is steady."))
+    } else {
+        setflag(FLAG_MERIDIAN_TRAM_RELAY_EAST)
+        msgbox(format("The east relay clicks into place."))
+        call(MeridianCopperhold_Repair)
+    }
+    releaseall
+}
+
+script(local) MeridianCopperhold_Repair {
+    playse(SE_PIN)
+    call(MeridianCopperhold_UpdateRelays)
+    special(DrawWholeMapView)
+    if (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
+        msgbox(format("The motor hums. The hill tram is ready!"))
+    }
+    return
+}
+
+script MeridianCopperhold_LowerStation {
+    if (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
+        msgbox(format("LOWER TRAM STATION\pStep through the red door to go up."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("HILL TRAM\pOut of service. Reset all three relays to restore power."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianCopperhold_UpperStation {
+    msgbox(format("UPPER TRAM STATION\pStep through the red door under the green roof to go down."), MSGBOX_SIGN)
+}
+
+script MeridianCopperhold_GymSign {
+    msgbox(format("COPPERHOLD GYM\pHALDA FINCH, Electric specialist"), MSGBOX_SIGN)
+}
+
+script MeridianCopperhold_RoadSign {
+    if (flag(FLAG_BADGE06_GET)) {
+        msgbox(format("COPPERLINE\pNorth to HIGHMOOR TOWN. Watch your step at the footbridge."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("COPPERLINE\pStorm closure. Ask HALDA before going up the ridge."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianCopperhold_Viewpoint {
+    msgbox(format("TRAM OVERLOOK\pBelow are the depot and clinic. The tram runs both ways."), MSGBOX_SIGN)
+}

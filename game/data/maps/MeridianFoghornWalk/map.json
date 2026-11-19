@@ -1,0 +1,86 @@
+{
+  "id": "MAP_MERIDIAN_FOGHORN_WALK",
+  "name": "MeridianFoghornWalk",
+  "layout": "LAYOUT_MERIDIAN_FOGHORN_WALK",
+  "music": "MUS_DUMMY",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_FOGHORN_WALK",
+  "requires_flash": false,
+  "weather": "WEATHER_FOG_HORIZONTAL",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MERIDIAN_BELLMOUTH",
+      "offset": -8,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_MERIDIAN_WRACKFORD",
+      "offset": -4,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGHORN_OLIN",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 21,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFoghornWalk_Olin",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGHORN_MAGNET",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 8,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFoghornWalk_Magnet",
+      "flag": "FLAG_MERIDIAN_FOGHORN_MAGNET"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianFoghornWalk_West"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianFoghornWalk_Horn"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianFoghornWalk_East"
+    }
+  ]
+}

@@ -1,24 +1,47 @@
-mapscripts MeridianBreakwater_MapScripts {}
+mapscripts MeridianBreakwater_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+}
 
 script MeridianBreakwater_Dockhand {
-    msgbox(format("We used to set our clocks by the WINGULL. This week, they'd make us late for breakfast."), MSGBOX_NPC)
+    msgbox(format("I count Wingull from this pier every morning.\pThis week, I can count them on one hand."), MSGBOX_NPC)
 }
 
 script MeridianBreakwater_Tern {
     lock
     faceplayer
+    goto(MeridianBreakwater_TernMeet)
+}
+
+script MeridianBreakwater_TernTrigger {
+    lockall
+    applymovement(LOCALID_MERIDIAN_TERN, moves(face_player))
+    waitmovement(0)
+    goto(MeridianBreakwater_TernMeet)
+}
+
+script(local) MeridianBreakwater_TernMeet {
     if (!flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("Finn: Hey, wait for me! Well, wait for a partner first. Larch's lab is across the square."))
-        release
-        return
+        msgbox(format("FINN: No partner yet? You can't head out like that!\pGo see PROF. LARCH. The lab's across the square."))
+        closemessage
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_left))
+        waitmovement(0)
+        releaseall
+        end
     }
-    msgbox(format("Finn: Hey, you picked one! ROCKRUFF is itching to meet your new partner.\pYou know what that means. Battle first!"))
+    msgbox(format("FINN: You picked a partner! Rockruff's been itching to meet one.\pWe've got time for one battle before my gauge round. Ready?"))
     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
     special(HealPlayerParty)
     setflag(FLAG_MERIDIAN_RIVAL_RESOLVED)
-    msgbox(format("Finn: All rested? Good! I'll tell Larch you made it through.\pLantern Center has a red roof. Race you there sometime!"))
+    setvar(VAR_TEMP_1, 1)
+    msgbox(format("FINN: All patched up? Good. I'm due at the gauges by noon.\pLANTERN CENTER is the red roof up ROUTE 1. Race you there!"))
+    closemessage
     removeobject(LOCALID_MERIDIAN_TERN)
-    release
+    releaseall
+    end
 }
 
 text MeridianBreakwater_TernLost {
@@ -26,7 +49,7 @@ text MeridianBreakwater_TernLost {
 }
 
 text MeridianBreakwater_TernWon {
-    "Yes! ROCKRUFF, that practice paid off!"
+    "Yes! Rockruff, that practice paid off!"
 }
 
 script MeridianBreakwater_Welcome {
@@ -38,9 +61,9 @@ script MeridianBreakwater_LabSign {
 }
 
 script MeridianBreakwater_EastSign {
-    msgbox("East: ROUTE 1\nLantern Center ahead.", MSGBOX_SIGN)
+    msgbox("East: ROUTE 1\nLANTERN CENTER ahead.", MSGBOX_SIGN)
 }
 
 script MeridianBreakwater_Gauge {
-    msgbox(format("A handwritten tag: 'Please don't reset. I read this at first light. - Larch'"), MSGBOX_SIGN)
+    msgbox(format("A handwritten tag:\nPlease don't reset. I read this at first light.\p- LARCH"), MSGBOX_SIGN)
 }

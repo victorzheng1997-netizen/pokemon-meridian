@@ -1,0 +1,109 @@
+mapscripts MeridianCinderGym_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_MERIDIAN_CINDER_LOWER_VENT)) {
+            setmetatile(8, 11, 0x220, TRUE)
+            setmetatile(9, 11, 0x221, TRUE)
+            setmetatile(10, 11, 0x224, TRUE)
+        }
+        if (!flag(FLAG_MERIDIAN_CINDER_UPPER_VENT)) {
+            setmetatile(8, 6, 0x220, TRUE)
+            setmetatile(9, 6, 0x221, TRUE)
+            setmetatile(10, 6, 0x224, TRUE)
+        }
+    }
+}
+
+script MeridianCinderGym_LowerValve {
+    lock
+    if (flag(FLAG_MERIDIAN_CINDER_LOWER_VENT)) {
+        msgbox("The lower vent is open.")
+    } else {
+        playse(SE_SLIDING_DOOR)
+        setmetatile(8, 11, 0x202, FALSE)
+        setmetatile(9, 11, 0x202, FALSE)
+        setmetatile(10, 11, 0x202, FALSE)
+        special(DrawWholeMapView)
+        setflag(FLAG_MERIDIAN_CINDER_LOWER_VENT)
+        msgbox(format("Air rushes into the lower vent. The first shutter lifts."))
+    }
+    release
+}
+
+script MeridianCinderGym_UpperValve {
+    lock
+    if (flag(FLAG_MERIDIAN_CINDER_UPPER_VENT)) {
+        msgbox("The upper vent is open.")
+    } else {
+        playse(SE_SLIDING_DOOR)
+        setmetatile(8, 6, 0x202, FALSE)
+        setmetatile(9, 6, 0x202, FALSE)
+        setmetatile(10, 6, 0x202, FALSE)
+        special(DrawWholeMapView)
+        setflag(FLAG_MERIDIAN_CINDER_UPPER_VENT)
+        msgbox(format("Heat rolls out of the upper vent. The last shutter lifts."))
+    }
+    release
+}
+
+script MeridianCinderGym_Guide {
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(format("You can leave both vents open. We like a little air in here."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Turn the valve on your left. The next one's on your right past the shutter.\pA Buizel from SEDGE FLATS will know Water Gun. A Mudbray can use Bulldoze. Try one against KIT before you face TILDA."), MSGBOX_NPC)
+    }
+}
+
+script MeridianCinderGym_Kit {
+    trainerbattle_single(TRAINER_MERIDIAN_KIT, MeridianCinderGym_KitIntro, MeridianCinderGym_KitLost)
+    msgbox(format("When you hear the draft, the next shutter's ready to lift."), MSGBOX_NPC)
+}
+
+text MeridianCinderGym_KitIntro {
+    "Care for a warm-up?"
+}
+
+text MeridianCinderGym_KitLost {
+    "That cooled things off fast!"
+}
+
+script MeridianCinderGym_Tilda {
+    trainerbattle_single(TRAINER_MERIDIAN_TILDA, MeridianCinderGym_TildaIntro, MeridianCinderGym_TildaLost, MeridianCinderGym_TildaWon)
+    lock
+    faceplayer
+    if (!flag(FLAG_MERIDIAN_CINDER_OVERHEAT_RECEIVED)) {
+        call(MeridianCinderGym_GiveTM)
+    } else {
+        msgbox(format("BELLMOUTH CITY keeps the shipping records. The freight gate north of the GYM opens for your KILN BADGE.\pFind out who signed those orders."))
+    }
+    release
+}
+
+script MeridianCinderGym_TildaWon {
+    setflag(FLAG_BADGE03_GET)
+    message("{PLAYER} received the\nKILN BADGE from TILDA!")
+    waitmessage
+    call(Common_EventScript_PlayGymBadgeFanfare)
+    waitbuttonpress
+    msgbox(format("That was a clean win. Leave the vents open on your way out.\pI've seen VANE's seal on invoices from BELLMOUTH CITY. That BADGE opens KILN ROAD. I'd start at the shipping office."))
+    call(MeridianCinderGym_GiveTM)
+    release
+}
+
+script MeridianCinderGym_GiveTM {
+    giveitem(ITEM_TM_OVERHEAT)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_CINDER_OVERHEAT_RECEIVED)
+        msgbox(format("Overheat hits hard, but it sharply lowers your Pokémon's Sp. Atk afterward. Save it for the finish."))
+    } else {
+        msgbox(format("Your Bag's full. I'll keep the TM here for you."))
+    }
+    return
+}
+
+text MeridianCinderGym_TildaIntro {
+    format("Good, you know how to draw air through a kiln.\pI read that return sheet. A bad drum I'd understand. A good one is somebody's decision.\pCome on, then. Show me how you handle the heat.")
+}
+
+text MeridianCinderGym_TildaLost {
+    "You kept a cool head."
+}

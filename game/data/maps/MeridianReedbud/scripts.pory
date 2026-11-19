@@ -1,0 +1,133 @@
+mapscripts MeridianReedbud_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_BADGE02_GET)) {
+            setobjectxyperm(LOCALID_MERIDIAN_REEDBUD_GATE, 35, 10)
+            setobjectmovementtype(LOCALID_MERIDIAN_REEDBUD_GATE, MOVEMENT_TYPE_FACE_DOWN)
+        }
+    }
+
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_MERIDIAN_REEDBUD_SLUICE_OPEN)) {
+            setmetatile(19, 18, 0x1B8, TRUE)
+            setmetatile(20, 18, 0x1B9, FALSE)
+            setmetatile(21, 18, 0x1B9, FALSE)
+            setmetatile(22, 18, 0x1BC, TRUE)
+            setmetatile(19, 19, 0x170, TRUE)
+            setmetatile(20, 19, 0x170, TRUE)
+            setmetatile(21, 19, 0x170, TRUE)
+            setmetatile(22, 19, 0x170, TRUE)
+            setmetatile(19, 20, 0x1AA, TRUE)
+            setmetatile(20, 20, 0x1AB, FALSE)
+            setmetatile(21, 20, 0x1AB, FALSE)
+            setmetatile(22, 20, 0x1AC, TRUE)
+        }
+    }
+}
+
+script MeridianReedbud_Welcome {
+    msgbox("REEDBUD TOWN\nClinic north. Trail west.", MSGBOX_SIGN)
+}
+
+script MeridianReedbud_MarketSign {
+    msgbox("REEDBUD SUPPLY\nNorth, beside the clinic.", MSGBOX_SIGN)
+}
+
+script MeridianReedbud_SluiceSign {
+    msgbox("SLUICE WORKS\nSouth to the wheel.", MSGBOX_SIGN)
+}
+
+script MeridianReedbud_GymSign {
+    msgbox("REEDBUD GYM\nISLA MARSH, Grass specialist", MSGBOX_SIGN)
+}
+
+script MeridianReedbud_EastSign {
+    msgbox("SEDGE FLATS\nCINDER QUAY east", MSGBOX_SIGN)
+}
+
+script MeridianReedbud_EastGate {
+    if (flag(FLAG_BADGE02_GET)) {
+        msgbox(format("FINN headed out with the morning crew. You'll catch up on SEDGE FLATS."), MSGBOX_NPC)
+    } else {
+        msgbox(format("It's slippery out there. ISLA only sends REED BADGE holders through. Her GYM's just up the road."), MSGBOX_NPC)
+    }
+}
+
+script MeridianReedbud_Bess {
+    if (flag(FLAG_BADGE02_GET)) {
+        msgbox(format("You'll find CINDER QUAY past the east gate. I'll stay and keep this wheel oiled."), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
+        msgbox(format("The old drum still turns. That's what I kept telling them. Take the receipt to ISLA at the GYM."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Good thing I kept the old drum. It's across the channel. Give the wheel beside me a turn to lower the plank."), MSGBOX_NPC)
+    }
+}
+
+script MeridianReedbud_GymWatch {
+    msgbox(format("ISLA asked me to look out for the old drum. BESS is at the SLUICE WORKS, just south of here."), MSGBOX_NPC)
+}
+
+script(local) MeridianReedbud_LowerPlank {
+    setmetatile(19, 18, 0x1B2, TRUE)
+    setmetatile(20, 18, 0x1B3, FALSE)
+    setmetatile(21, 18, 0x1B3, FALSE)
+    setmetatile(22, 18, 0x1B4, TRUE)
+    setmetatile(19, 19, 0x1B2, TRUE)
+    setmetatile(20, 19, 0x1B3, FALSE)
+    setmetatile(21, 19, 0x1B3, FALSE)
+    setmetatile(22, 19, 0x1B4, TRUE)
+    setmetatile(19, 20, 0x1B2, TRUE)
+    setmetatile(20, 20, 0x1B3, FALSE)
+    setmetatile(21, 20, 0x1B3, FALSE)
+    setmetatile(22, 20, 0x1B4, TRUE)
+    return
+}
+
+script MeridianReedbud_Lever {
+    lock
+    if (flag(FLAG_MERIDIAN_REEDBUD_SLUICE_OPEN)) {
+        msgbox(format("The sluice wheel holds the plank in place."))
+    } else {
+        setflag(FLAG_MERIDIAN_REEDBUD_SLUICE_OPEN)
+        call(MeridianReedbud_LowerPlank)
+        special(DrawWholeMapView)
+        msgbox(format("The wheel turns. A plank settles across the channel."))
+    }
+    release
+}
+
+script MeridianReedbud_Drum {
+    lock
+    if (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
+        msgbox(format("The old drum still turns. A receipt on the side is stamped CINDER QUAY."))
+    } else {
+        msgbox(format("The old drum turns cleanly. It still carries a full ribbon of tide marks.\pA replacement receipt is tucked under the latch. It bears a CINDER QUAY stamp.\pISLA will want to see this."))
+        setflag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)
+        removeobject(LOCALID_MERIDIAN_REEDBUD_GUIDE)
+    }
+    release
+}
+
+script MeridianReedbud_TownHouseSign {
+    msgbox("FIELD HOUSE\nTrail notes and supplies", MSGBOX_SIGN)
+}
+
+script MeridianReedbud_NurserySign {
+    msgbox("SOUTH BANK NURSERY\nReeds for the river's edge", MSGBOX_SIGN)
+}
+
+script MeridianReedbud_NurseryKeeper {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_REEDBUD_NURSERY_BERRIES)) {
+        msgbox(format("The reeds break the current. Without them, last spring's seedlings would be halfway to the quay."))
+    } else {
+        msgbox(format("Careful where you step! These are the little ones. The Pecha Berries are ready, though. Have a couple."))
+        giveitem(ITEM_PECHA_BERRY, 2)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_REEDBUD_NURSERY_BERRIES)
+        } else {
+            msgbox("I'll keep them in the shade for you.")
+        }
+    }
+    release
+}

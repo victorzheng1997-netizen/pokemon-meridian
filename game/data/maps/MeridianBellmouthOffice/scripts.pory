@@ -1,0 +1,21 @@
+mapscripts MeridianBellmouthOffice_MapScripts {}
+
+script MeridianBellmouthOffice_Pell {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("WRACKFORD PORT, berth three. If anyone asks, you found the carbon copy yourself."))
+    } else {
+        msgbox(format("Don't lean on that. The ink's still wet.\pYou came from CINDER QUAY? Put your receipt next to this one. See? Same crates. Different destination.\pSLUICE told me to write SCRAP. The carbon copy still says WRACKFORD PORT, berth three. Read it before they come back."))
+        setflag(FLAG_MERIDIAN_PELL_RECORD_READ)
+    }
+    release
+}
+
+script MeridianBellmouthOffice_Records {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("The carbon copy reads WRACKFORD PORT, BERTH THREE. The line above it has been written over."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("A shipping sheet is drying beside the ledger."), MSGBOX_SIGN)
+    }
+}

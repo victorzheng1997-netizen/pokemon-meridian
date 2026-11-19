@@ -1,13 +1,13 @@
 gText_Birch_Welcome::
 	.string "Hi! I'm PROF. LARCH.\n"
 	.string "Welcome to MERIDIAN!\p"
-	.string "I study the POKéMON on our coast.$"
+	.string "I study the Pokémon on our coast.$"
 
 gText_Birch_Pokemon::
-	.string "LOTAD is a good survey partner.$"
+	.string "Lotad is a good survey partner.$"
 
 gText_Birch_MainSpeech::
-	.string "Most mornings I can hear WINGULL\n"
+	.string "Most mornings I can hear Wingull\n"
 	.string "from the lab at first light.\p"
 	.string "The last three mornings, the coast\n"
 	.string "has been strangely quiet.$"

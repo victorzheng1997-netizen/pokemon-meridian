@@ -1,0 +1,22 @@
+mapscripts MeridianSaltwickBrineHouse_MapScripts {}
+
+script MeridianSaltwickBrineHouse_Etta {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_BRINE_HOUSE_SUPPLIES)) {
+        msgbox(format("ETTA: When the wind turns, I can smell rain in the pans. My Shellos always beats me home."))
+    } else {
+        msgbox(format("ETTA: Salt keeps a lunch good till sundown. Berries won't keep that long, so take two for the road."))
+        giveitem(ITEM_ORAN_BERRY, 2)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_BRINE_HOUSE_SUPPLIES)
+        } else {
+            msgbox("ETTA: I'll set them by the stove.")
+        }
+    }
+    release
+}
+
+script MeridianSaltwickBrineHouse_Notice {
+    msgbox(format("A salt tally is pinned to the wall.\pSomeone drew a Shellos in the column for spoiled batches."), MSGBOX_SIGN)
+}

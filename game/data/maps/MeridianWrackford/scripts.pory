@@ -1,0 +1,39 @@
+mapscripts MeridianWrackford_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_BADGE05_GET)) {
+            setmetatile(34, 8, 0x148, TRUE)
+            setmetatile(35, 8, 0x149, TRUE)
+            setmetatile(36, 8, 0x14A, TRUE)
+        }
+    }
+}
+
+script MeridianWrackford_Welcome {
+    msgbox(format("WRACKFORD PORT\pClinic west. GYM uphill. DRY DOCK east along the quay."), MSGBOX_SIGN)
+}
+
+script MeridianWrackford_GymSign {
+    msgbox(format("WRACKFORD GYM\pRENN MARLOW, Water specialist"), MSGBOX_SIGN)
+}
+
+script MeridianWrackford_DockSign {
+    msgbox(format("DRY DOCK this way\pVisitors keep to the quay."), MSGBOX_SIGN)
+}
+
+script MeridianWrackford_RoadSign {
+    if (flag(FLAG_BADGE05_GET)) {
+        msgbox(format("WRACKYARD ROAD\pNorth to COPPERHOLD CITY. Walk around the lifting yard."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("WRACKYARD ROAD\pClosed until RENN clears the crane crew."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianWrackford_Salvager {
+    if (flag(FLAG_BADGE05_GET)) {
+        msgbox(format("Hull's settled. The road north is clear. Mind the crane tracks!"), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
+        msgbox(format("I've got an eye on berth three. Off to see RENN? The GYM's up the middle lane."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Berth three? Past the hoist, down by the water. Mind the edge."), MSGBOX_NPC)
+    }
+}

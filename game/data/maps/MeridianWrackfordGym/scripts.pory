@@ -1,0 +1,94 @@
+mapscripts MeridianWrackfordGym_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_MERIDIAN_DOCK_BRIDGE)) {
+            setmetatile(8, 7, 0x202, TRUE)
+            setmetatile(9, 7, 0x202, TRUE)
+            setmetatile(8, 8, 0x202, TRUE)
+            setmetatile(9, 8, 0x202, TRUE)
+            setmetatile(8, 9, 0x202, TRUE)
+            setmetatile(9, 9, 0x202, TRUE)
+        }
+    }
+}
+
+script MeridianWrackfordGym_Guide {
+    if (flag(FLAG_BADGE05_GET)) {
+        msgbox(format("Nice work. Even LEDA stayed dry for the match."), MSGBOX_NPC)
+    } elif (!flag(FLAG_MERIDIAN_DOCK_LOGS)) {
+        msgbox(format("RENN's waiting for a report from berth three. Walk east along the quay and look for FINN."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Raise the gangway with the west winch.\pAn Electrike from FOGHORN WALK can handle Pelipper. Save a Grass move for Drednaw."), MSGBOX_NPC)
+    }
+}
+
+script MeridianWrackfordGym_Winch {
+    lock
+    if (flag(FLAG_MERIDIAN_DOCK_BRIDGE)) {
+        msgbox(format("GANGWAY WINCH\pThe deck is secure."))
+    } elif (!flag(FLAG_MERIDIAN_DOCK_LOGS)) {
+        msgbox(format("A tag hangs from the winch.\pHold for berth three report."))
+    } else {
+        playse(SE_PIN)
+        setflag(FLAG_MERIDIAN_DOCK_BRIDGE)
+        setmetatile(8, 7, 0x23E, FALSE)
+        setmetatile(9, 7, 0x23E, FALSE)
+        setmetatile(8, 8, 0x23E, FALSE)
+        setmetatile(9, 8, 0x23E, FALSE)
+        setmetatile(8, 9, 0x23E, FALSE)
+        setmetatile(9, 9, 0x23E, FALSE)
+        special(DrawWholeMapView)
+        msgbox(format("The winch clicks. The gangway rises into place."))
+    }
+    release
+}
+
+script MeridianWrackfordGym_Leda {
+    trainerbattle_single(TRAINER_MERIDIAN_LEDA, MeridianWrackfordGym_LedaIntro, MeridianWrackfordGym_LedaLost)
+    msgbox(format("Shellos has different forms on different coasts. Ours fits right in by the wharf."), MSGBOX_NPC)
+}
+
+text MeridianWrackfordGym_LedaIntro {
+    format("I teach the deck crew to swim. My Shellos takes a little more convincing.")
+}
+
+text MeridianWrackfordGym_LedaLost {
+    "Good thing I can float."
+}
+
+script MeridianWrackfordGym_Renn {
+    trainerbattle_single(TRAINER_MERIDIAN_RENN, MeridianWrackfordGym_RennIntro, MeridianWrackfordGym_RennLost)
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE05_GET)) {
+        setflag(FLAG_BADGE05_GET)
+        playfanfare(MUS_OBTAIN_BADGE)
+        msgbox(format("RENN handed you the DOCK BADGE!"))
+        waitfanfare
+        msgbox(format("You read the current. That's what keeps a crew on its feet.\pI'll keep watch at berth three. The yard road's clear now. Follow it north to COPPERHOLD CITY."))
+        call(MeridianWrackfordGym_GiveTM)
+    } elif (!flag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED)) {
+        call(MeridianWrackfordGym_GiveTM)
+    } else {
+        msgbox(format("I'll watch berth three. The road north through WRACKYARD is clear."))
+    }
+    release
+}
+
+script(local) MeridianWrackfordGym_GiveTM {
+    giveitem(ITEM_TM_WATER_PULSE)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED)
+        msgbox(format("Water Pulse can leave a foe confused. Try it next time the tide turns against you."))
+    } else {
+        msgbox(format("Your Bag's full. I'll keep the TM here for you."))
+    }
+    return
+}
+
+text MeridianWrackfordGym_RennIntro {
+    format("Good eye spotting that cable. I'll send a crew down when we're done here.\pA dock changes with the tide. Let's see how your team handles the current!")
+}
+
+text MeridianWrackfordGym_RennLost {
+    "You read that current well.\pCome see me for your badge."
+}

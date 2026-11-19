@@ -1,0 +1,64 @@
+mapscripts MeridianReedbudGym_MapScripts {}
+
+script MeridianReedbudGym_Isla {
+    trainerbattle_single(TRAINER_MERIDIAN_ISLA, MeridianReedbudGym_IslaIntro, MeridianReedbudGym_IslaLost, MeridianReedbudGym_IslaWon)
+    lock
+    faceplayer
+    if (!flag(FLAG_MERIDIAN_BULLET_SEED_RECEIVED)) {
+        call(MeridianReedbudGym_GiveTM)
+    } else {
+        msgbox(format("The old drum worked. Someone had a reason to take it out. We need to ask who sent the replacement from CINDER QUAY."))
+    }
+    release
+}
+
+script MeridianReedbudGym_IslaWon {
+    setflag(FLAG_BADGE02_GET)
+    message("{PLAYER} received the\nREED BADGE from ISLA!")
+    waitmessage
+    call(Common_EventScript_PlayGymBadgeFanfare)
+    waitbuttonpress
+    msgbox(format("That was a good match. If the old drum worked, why replace it?\pTake the east road to CINDER QUAY. Their KILN SHED keeps the shipping records."))
+    call(MeridianReedbudGym_GiveTM)
+    release
+}
+
+script MeridianReedbudGym_GiveTM {
+    giveitem(ITEM_TM_BULLET_SEED)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_BULLET_SEED_RECEIVED)
+        msgbox(format("Bullet Seed hits two to five times in a row. Nothing hides from a full volley!"))
+    } else {
+        msgbox(format("Your Bag's packed. I'll keep the TM here until you have space."))
+    }
+    return
+}
+
+text MeridianReedbudGym_IslaIntro {
+    format("I can tell a sick reed from a thirsty one. But that receipt has me stumped.\pFirst, a match. Then we'll figure out what that old drum was trying to tell us.")
+}
+
+text MeridianReedbudGym_IslaLost {
+    "You saw a way through the reeds."
+}
+
+script MeridianReedbudGym_Taiga {
+    trainerbattle_single(TRAINER_MERIDIAN_TAIGA, MeridianReedbudGym_TaigaIntro, MeridianReedbudGym_TaigaLost)
+    msgbox(format("Keep both your feet under you. ISLA likes a match that lasts awhile."), MSGBOX_NPC)
+}
+
+text MeridianReedbudGym_TaigaIntro {
+    format("A little water goes a long way. So does a short practice match!")
+}
+
+text MeridianReedbudGym_TaigaLost {
+    "I think I watered that one enough."
+}
+
+script MeridianReedbudGym_Guide {
+    if (flag(FLAG_BADGE02_GET)) {
+        msgbox(format("That's the REED BADGE! Come practice any time."), MSGBOX_NPC)
+    } else {
+        msgbox(format("TAIGA runs warm-up matches. ISLA's up front if you're ready.\pTry the grass on TIDETOP TRAIL. Starly know Wing Attack, and Fletchling know Ember."), MSGBOX_NPC)
+    }
+}

@@ -1,0 +1,46 @@
+mapscripts MeridianHighmoor_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_BADGE07_GET) || !flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
+            setmetatile(40, 14, 0x234, TRUE)
+            setmetatile(40, 15, 0x234, TRUE)
+        }
+    }
+}
+
+script MeridianHighmoor_Welcome {
+    msgbox(format("HIGHMOOR TOWN\pClinic first. GYM uphill. SIGNAL TOWER at the end of the street."), MSGBOX_SIGN)
+}
+
+script MeridianHighmoor_ClinicSign {
+    msgbox(format("HIGHMOOR CLINIC\pThe wind can wait. Come in and rest."), MSGBOX_SIGN)
+}
+
+script MeridianHighmoor_GymSign {
+    msgbox(format("HIGHMOOR GYM\pCORWIN GALE, Flying specialist"), MSGBOX_SIGN)
+}
+
+script MeridianHighmoor_TowerSign {
+    msgbox(format("SIGNAL TOWER\pGround station and receiver room."), MSGBOX_SIGN)
+}
+
+script MeridianHighmoor_Cloudstep {
+    if (!flag(FLAG_BADGE07_GET)) {
+        msgbox(format("CLOUDSTEP PATH\pClosed after the storm. Ask CORWIN at the GYM."), MSGBOX_SIGN)
+    } elif (!flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
+        msgbox(format("CLOUDSTEP PATH\pCheck in with PELL at the SIGNAL TOWER before crossing."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("CLOUDSTEP PATH\pEast to COLDRUN VILLAGE. Stay on the trail above the snow line."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianHighmoor_Finn {
+    if (flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
+        msgbox(format("PELL kept the original! I bet someone at the COLDRUN ICEHOUSE has seen a reading like that."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Wingull's putting weight on that foot again.\pGood thing we didn't try that bridge alone."), MSGBOX_NPC)
+    }
+}
+
+script MeridianHighmoor_Wingull {
+    msgbox(format("Wingull: Kree!"), MSGBOX_NPC)
+}

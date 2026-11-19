@@ -1,0 +1,23 @@
+mapscripts MeridianReedbudMart_MapScripts {}
+
+mart MeridianReedbudMart_Stock {
+    ITEM_POKE_BALL
+    ITEM_GREAT_BALL
+    ITEM_POTION
+    ITEM_SUPER_POTION
+    ITEM_ANTIDOTE
+    ITEM_PARALYZE_HEAL
+    ITEM_REPEL
+    ITEM_WATER_STONE
+    ITEM_SHINY_STONE
+}
+
+script MeridianReedbudMart_Clerk {
+    lock
+    faceplayer
+    message(format("Dry goods and evolution stones, right by the marsh. What can I get you?"))
+    waitmessage
+    pokemart(MeridianReedbudMart_Stock)
+    msgbox(format("See you after the tide turns!"))
+    release
+}

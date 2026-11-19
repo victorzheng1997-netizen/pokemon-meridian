@@ -1,0 +1,36 @@
+mapscripts MeridianCinderShed_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
+            setobjectxyperm(LOCALID_MERIDIAN_RUSK, 11, 5)
+            setobjectmovementtype(LOCALID_MERIDIAN_RUSK, MOVEMENT_TYPE_FACE_LEFT)
+        }
+    }
+}
+
+script MeridianCinderShed_Manifest {
+    lockall
+    msgbox(format("RETURN MANIFEST\pREEDBUD TOWN and SEDGE FLATS. Both old drums tested and found working. Both replaced on order from SLUICE RECLAMATION."))
+    if (!flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
+        playse(SE_PIN)
+        applymovement(LOCALID_MERIDIAN_RUSK, moves(walk_left * 2, walk_down, face_left))
+        waitmovement(0)
+        msgbox(format("RUSK: Hey, that's my return sheet. Where'd you get that receipt?"))
+        msgbox(format("Director VANE says the new heads keep a steadier beat. I fitted every one he sent.\pThe old drums spun fine when I pulled them. I'll give you that."))
+        msgbox(format("Keep a copy. Show TILDA at the GYM if you like. My crew still has a boat to unload."))
+        setobjectxyperm(LOCALID_MERIDIAN_RUSK, 11, 5)
+        setflag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)
+    }
+    releaseall
+}
+
+script MeridianCinderShed_Rusk {
+    if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
+        msgbox(format("Those orders were signed in BELLMOUTH CITY. That's all I know. I do the fittings and pay the crew."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Here about a return? Check the sheet on the dispatch bench. I've got three more crates to count."), MSGBOX_NPC)
+    }
+}
+
+script MeridianCinderShed_Equipment {
+    msgbox(format("New recorder heads sit in padded slots. Each one bears the same brass SLUICE seal."), MSGBOX_SIGN)
+}

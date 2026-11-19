@@ -1,0 +1,30 @@
+mapscripts MeridianColdrunIcehouse_MapScripts {}
+
+script MeridianColdrunIcehouse_Chart {
+    msgbox(format("ICEHOUSE SAFETY\pOn clear ice you'll slide until you hit rock or rough ground. Follow a clear line back to the door."), MSGBOX_SIGN)
+}
+
+script MeridianColdrunIcehouse_Mina {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
+        msgbox(format("Winter intake for the GYM. And don't lose the log. Paper doesn't grow back like ice does."))
+    } else {
+        msgbox(format("That blank on PELL's survey? My gauge showed a steady flow that whole hour. I wrote it down myself.\pTake a copy. PETRA can read it. Tell her the reservoir's on winter intake."))
+        setflag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)
+        msgbox(format("{PLAYER} took a copy of MINA's pressure log."))
+    }
+    release
+}
+
+script MeridianColdrunIcehouse_Ice {
+    lock
+    giveitem(ITEM_NEVER_MELT_ICE)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_COLDRUN_NEVER_MELT_ICE)
+        removeobject(LOCALID_MERIDIAN_ICEHOUSE_NEVER_MELT_ICE)
+    } else {
+        msgbox(format("There's no room in the Bag."))
+    }
+    release
+}

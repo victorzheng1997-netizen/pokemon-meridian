@@ -55,7 +55,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianTideCaves_Warden",
-      "flag": "FLAG_BADGE01_GET"
+      "flag": "0"
     },
     {
       "local_id": "LOCALID_MERIDIAN_DRY_TIN",
@@ -79,6 +79,13 @@
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_SALTWICK",
       "dest_warp_id": "3"
+    },
+    {
+      "x": 28,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_TIDETOP",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

@@ -1,0 +1,42 @@
+mapscripts MeridianBellmouth_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_BADGE04_GET) || !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+            setmetatile(34, 19, 0x234, TRUE)
+            setmetatile(34, 20, 0x234, TRUE)
+        }
+    }
+}
+
+script MeridianBellmouth_Welcome {
+    msgbox(format("BELLMOUTH CITY\pClinic west. Shipping office and GYM east."), MSGBOX_SIGN)
+}
+
+script MeridianBellmouth_OfficeSign {
+    msgbox("SHIPPING RECORDS\nManifests and return slips", MSGBOX_SIGN)
+}
+
+script MeridianBellmouth_GymSign {
+    msgbox("BELLMOUTH GYM\nORRIN BELL, Normal specialist", MSGBOX_SIGN)
+}
+
+script MeridianBellmouth_Lookout {
+    msgbox(format("HARBOR WALK\pThree rings means a boat is coming in."), MSGBOX_SIGN)
+}
+
+script MeridianBellmouth_FoghornSign {
+    if (!flag(FLAG_BADGE04_GET)) {
+        msgbox(format("FOGHORN WALK\pThis cut is closed in fog. SIGNAL BADGE holders may pass."), MSGBOX_SIGN)
+    } elif (!flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("FOGHORN WALK\pCheck in at the shipping office for your berth number."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("FOGHORN WALK\pFollow the old horn road east to WRACKFORD PORT."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianBellmouth_DockWatch {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("If the manifest says WRACKFORD PORT, keep it dry. They work with water up to their knees down there."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Can't see the mouth of the harbor today. Listen for three rings. Then you'll know who's coming in."), MSGBOX_NPC)
+    }
+}

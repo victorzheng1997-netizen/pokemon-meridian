@@ -1,0 +1,25 @@
+mapscripts MeridianKilnRoad_MapScripts {
+    MAP_SCRIPT_ON_RESUME {
+        setstepcallback(STEP_CB_ASH)
+    }
+}
+
+script MeridianKilnRoad_South {
+    msgbox("KILN ROAD\nCINDER QUAY to the south", MSGBOX_SIGN)
+}
+
+script MeridianKilnRoad_Yard {
+    msgbox("BRICKWORKS\nKiln yard up the steps", MSGBOX_SIGN)
+}
+
+script MeridianKilnRoad_North {
+    msgbox("BELLMOUTH CITY\nFollow the road north", MSGBOX_SIGN)
+}
+
+script MeridianKilnRoad_Brickmaker {
+    msgbox(format("We rake the kiln ash over these beds to keep the clay warm. Wild Numel keep napping in it, so watch your step!"), MSGBOX_NPC)
+}
+
+script MeridianKilnRoad_Kiln {
+    msgbox(format("The kiln's mouth is bricked shut. Warm air seeps out through the cracks."), MSGBOX_SIGN)
+}

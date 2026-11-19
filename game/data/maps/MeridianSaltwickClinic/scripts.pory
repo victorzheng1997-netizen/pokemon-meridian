@@ -7,7 +7,7 @@ mapscripts MeridianSaltwickClinic_MapScripts {
 script MeridianSaltwickClinic_Nurse {
     lock
     faceplayer
-    msgbox(format("Welcome to Saltbloom Town. Would your POKéMON like a rest?"), MSGBOX_YESNO)
+    msgbox(format("Welcome to SALTBLOOM TOWN. Would your Pokémon like a rest?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         playfanfare(MUS_HEAL)
         special(HealPlayerParty)

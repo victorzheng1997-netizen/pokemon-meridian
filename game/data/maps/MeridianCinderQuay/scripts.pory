@@ -1,0 +1,87 @@
+mapscripts MeridianCinderQuay_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
+            setobjectxyperm(LOCALID_MERIDIAN_CINDER_FOREMAN, 34, 10)
+            setobjectmovementtype(LOCALID_MERIDIAN_CINDER_FOREMAN, MOVEMENT_TYPE_FACE_DOWN)
+        }
+    }
+
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_BADGE03_GET)) {
+            setmetatile(36, 6, 0x1C8, TRUE)
+            setmetatile(37, 6, 0x1C9, TRUE)
+            setmetatile(38, 6, 0x1CA, TRUE)
+        }
+    }
+}
+
+script MeridianCinderQuay_Welcome {
+    msgbox("CINDER QUAY\nClinic just north", MSGBOX_SIGN)
+}
+
+script MeridianCinderQuay_ShopSign {
+    msgbox("QUAY SUPPLY\nBurn Heal in stock", MSGBOX_SIGN)
+}
+
+script MeridianCinderQuay_ShedSign {
+    msgbox("KILN SHED\nFreight and returns", MSGBOX_SIGN)
+}
+
+script MeridianCinderQuay_GymSign {
+    msgbox("CINDER QUAY GYM\nTILDA KILN, Fire specialist", MSGBOX_SIGN)
+}
+
+script MeridianCinderQuay_BellmouthSign {
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(format("KILN ROAD\pBELLMOUTH CITY lies beyond the brickworks."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("KILN ROAD\pKILN BADGE required beyond the freight gate."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianCinderQuay_FreightSign {
+    msgbox(format("RETURN FREIGHT\pCheck the tag at the shed. Stack drums inside the yellow marks."), MSGBOX_SIGN)
+}
+
+script MeridianCinderQuay_Foreman {
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(format("TILDA gave you the badge? Good. Take the lane beside the GYM. It goes right past the brickworks to BELLMOUTH CITY."), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
+        msgbox(format("You found the return sheet. TILDA's inside. She's opened the practice floor."), MSGBOX_NPC)
+    } else {
+        msgbox(format("TILDA's waiting on the KILN SHED's return sheet. If you've got a receipt, ask RUSK at the shed west of here."), MSGBOX_NPC)
+    }
+}
+
+script MeridianCinderQuay_Dockhand {
+    if (flag(FLAG_MERIDIAN_CINDER_CHARCOAL_RECEIVED)) {
+        msgbox(format("Thanks for clearing that drum. One less thing for me to haul."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Two drums went back before breakfast. That one at the end of the pier still has Charcoal. Help yourself."), MSGBOX_NPC)
+    }
+}
+
+script MeridianCinderQuay_Cargo {
+    lock
+    if (flag(FLAG_MERIDIAN_CINDER_CHARCOAL_RECEIVED)) {
+        msgbox("An empty drum.")
+    } else {
+        giveitem(ITEM_CHARCOAL)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_CINDER_CHARCOAL_RECEIVED)
+        }
+    }
+    release
+}
+
+script MeridianCinderQuay_TownHouseSign {
+    msgbox("CREW HOUSE\nDock workers' quarters", MSGBOX_SIGN)
+}
+
+script MeridianCinderQuay_CrewMate {
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(format("You beat TILDA? I can barely keep my gloves dry in that room."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The pier crew eats here between loads. If you see a Buizel, hold on to your lunch."), MSGBOX_NPC)
+    }
+}

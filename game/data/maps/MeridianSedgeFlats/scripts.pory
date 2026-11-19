@@ -1,0 +1,59 @@
+mapscripts MeridianSedgeFlats_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_FINN_CROSSING_CLEAR)) {
+            setobjectxyperm(LOCALID_MERIDIAN_FINN_REMATCH, 21, 11)
+            setobjectmovementtype(LOCALID_MERIDIAN_FINN_REMATCH, MOVEMENT_TYPE_FACE_DOWN)
+        }
+    }
+}
+
+script MeridianSedgeFlats_Finn {
+    trainerbattle_single(TRAINER_MERIDIAN_FINN_REMATCH, MeridianSedgeFlats_FinnIntro, MeridianSedgeFlats_FinnLost, MeridianSedgeFlats_FinnWon)
+    if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
+        msgbox(format("FINN: They pulled a working drum off these flats, too? I signed off on this station myself.\pI'm going back through my old sheets."), MSGBOX_NPC)
+    } else {
+        msgbox(format("FINN: Take your receipt to the KILN SHED. I'm timing this old gauge against the tide."), MSGBOX_NPC)
+    }
+}
+
+script MeridianSedgeFlats_FinnWon {
+    msgbox(format("FINN: Fine, you get first look at the records. The KILN SHED is up the road.\pI'll stay and watch this old gauge. I want to see when it moves."))
+    applymovement(LOCALID_MERIDIAN_FINN_REMATCH, moves(walk_up, face_down))
+    waitmovement(0)
+    setobjectxyperm(LOCALID_MERIDIAN_FINN_REMATCH, 21, 11)
+    setflag(FLAG_MERIDIAN_FINN_CROSSING_CLEAR)
+    release
+}
+
+text MeridianSedgeFlats_FinnIntro {
+    format("FINN: {PLAYER}! You beat ISLA already? Rockruff and I have been training on schedule, too.\pSomebody swapping gauges on purpose? Nah. Most blank ribbons are just a sticky pen.\pNow, let's see who trained harder!")
+}
+
+text MeridianSedgeFlats_FinnLost {
+    "You kept your footing that time!"
+}
+
+script MeridianSedgeFlats_GaugeSign {
+    msgbox("OLD TIDE GAUGE\nUp the short track", MSGBOX_SIGN)
+}
+
+script MeridianSedgeFlats_Gauge {
+    msgbox(format("The paper ends mid-line. Someone has unbolted the recording head, but the dial still follows the tide."), MSGBOX_SIGN)
+}
+
+script MeridianSedgeFlats_QuaySign {
+    msgbox("CINDER QUAY east\nREEDBUD TOWN west", MSGBOX_SIGN)
+}
+
+script MeridianSedgeFlats_Linn {
+    trainerbattle_single(TRAINER_MERIDIAN_LINN, MeridianSedgeFlats_LinnIntro, MeridianSedgeFlats_LinnLost)
+    msgbox(format("A Buizel's Water Gun can cool off a hot kiln. Just ask TILDA's team!"), MSGBOX_NPC)
+}
+
+text MeridianSedgeFlats_LinnIntro {
+    "Buizel! Leave the tailspin for battle!"
+}
+
+text MeridianSedgeFlats_LinnLost {
+    "You really sent us spinning!"
+}

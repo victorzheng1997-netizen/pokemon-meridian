@@ -2,7 +2,7 @@ mapscripts MeridianBrackish_MapScripts {}
 
 script MeridianBrackish_Pip {
     trainerbattle_single(TRAINER_MERIDIAN_PIP, MeridianBrackish_PipIntro, MeridianBrackish_PipLost)
-    msgbox(format("When the grass is damp, SURSKIT come skimming out. I try not to step on their feet."), MSGBOX_NPC)
+    msgbox(format("When the grass is damp, Surskit come skimming out. I try not to step on their feet."), MSGBOX_NPC)
 }
 
 text MeridianBrackish_PipIntro {
@@ -15,7 +15,7 @@ text MeridianBrackish_PipLost {
 
 script MeridianBrackish_Lio {
     trainerbattle_single(TRAINER_MERIDIAN_LIO, MeridianBrackish_LioIntro, MeridianBrackish_LioLost)
-    msgbox(format("Lantern Center is north. If your shoes are already wet, Shell Cove is south."), MSGBOX_NPC)
+    msgbox(format("LANTERN CENTER is north. If your shoes are already wet, SHELL COVE is south."), MSGBOX_NPC)
 }
 
 text MeridianBrackish_LioIntro {
@@ -41,7 +41,7 @@ script MeridianBrackish_Start {
 }
 
 script MeridianBrackish_Station {
-    msgbox("LANTERN CENTER\nPOKéMON CENTER", MSGBOX_SIGN)
+    msgbox("LANTERN CENTER\nPokémon Center", MSGBOX_SIGN)
 }
 
 script MeridianBrackish_Cove {

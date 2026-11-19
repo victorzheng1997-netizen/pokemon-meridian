@@ -1,0 +1,18 @@
+mapscripts MeridianHighmoorClinic_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_MERIDIAN_HIGHMOOR_CLINIC)
+    }
+}
+
+script MeridianHighmoorClinic_Nurse {
+    lock
+    faceplayer
+    msgbox(format("The ridge takes it out of you. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        playfanfare(MUS_HEAL)
+        special(HealPlayerParty)
+        waitfanfare
+        msgbox(format("All rested. Mind the wind out there."))
+    }
+    release
+}

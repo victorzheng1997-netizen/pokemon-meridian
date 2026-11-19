@@ -1,0 +1,18 @@
+mapscripts MeridianReedbudClinic_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_MERIDIAN_REEDBUD_CLINIC)
+    }
+}
+
+script MeridianReedbudClinic_Nurse {
+    lock
+    faceplayer
+    msgbox(format("Welcome to REEDBUD TOWN. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        playfanfare(MUS_HEAL)
+        special(HealPlayerParty)
+        waitfanfare
+        msgbox(format("All rested. Watch for slick boards on your way out!"))
+    }
+    release
+}

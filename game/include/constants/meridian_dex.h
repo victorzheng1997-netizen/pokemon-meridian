@@ -1,7 +1,7 @@
 #ifndef GUARD_CONSTANTS_MERIDIAN_DEX_H
 #define GUARD_CONSTANTS_MERIDIAN_DEX_H
 
-// Initial regional order. Append families as their habitats become playable.
+// Current starter families come first. Append other families as their habitats become playable.
 #define FOREACH_SPECIES_IN_MERIDIAN_DEX_ORDER(F) \
     F(TURTWIG) \
     F(GROTLE) \
@@ -9,9 +9,9 @@
     F(FENNEKIN) \
     F(BRAIXEN) \
     F(DELPHOX) \
-    F(MUDKIP) \
-    F(MARSHTOMP) \
-    F(SWAMPERT) \
+    F(FROAKIE) \
+    F(FROGADIER) \
+    F(GRENINJA) \
     F(ROCKRUFF) \
     F(LYCANROC) \
     F(WINGULL) \
@@ -51,6 +51,67 @@
     F(GOLBAT) \
     F(CROBAT) \
     F(BINACLE) \
-    F(BARBARACLE)
+    F(BARBARACLE) \
+    F(MUDKIP) \
+    F(MARSHTOMP) \
+    F(SWAMPERT) \
+    F(STARLY) \
+    F(STARAVIA) \
+    F(STARAPTOR) \
+    F(FLETCHLING) \
+    F(FLETCHINDER) \
+    F(TALONFLAME) \
+    F(BUDEW) \
+    F(ROSELIA) \
+    F(ROSERADE) \
+    F(VENIPEDE) \
+    F(WHIRLIPEDE) \
+    F(SCOLIPEDE) \
+    F(BUIZEL) \
+    F(FLOATZEL) \
+    F(MUDBRAY) \
+    F(MUDSDALE) \
+    F(SANDILE) \
+    F(KROKOROK) \
+    F(KROOKODILE) \
+    F(ROLYCOLY) \
+    F(CARKOL) \
+    F(COALOSSAL) \
+    F(NUMEL) \
+    F(CAMERUPT) \
+    F(GROWLITHE) \
+    F(ARCANINE) \
+    F(TORKOAL) \
+    F(WHISMUR) \
+    F(LOUDRED) \
+    F(EXPLOUD) \
+    F(ELECTRIKE) \
+    F(MANECTRIC) \
+    F(CHEWTLE) \
+    F(DREDNAW) \
+    F(MAGNEMITE) \
+    F(MAGNETON) \
+    F(MAGNEZONE) \
+    F(DRILBUR) \
+    F(EXCADRILL) \
+    F(DEDENNE) \
+    F(ROOKIDEE) \
+    F(CORVISQUIRE) \
+    F(CORVIKNIGHT) \
+    F(SNOVER) \
+    F(ABOMASNOW) \
+    F(SWINUB) \
+    F(PILOSWINE) \
+    F(MAMOSWINE) \
+    F(VANILLITE) \
+    F(VANILLISH) \
+    F(VANILLUXE) \
+    F(SPHEAL) \
+    F(SEALEO) \
+    F(WALREIN) \
+    F(GLIGAR) \
+    F(GLISCOR) \
+    F(PINECO) \
+    F(FORRETRESS)
 
 #endif

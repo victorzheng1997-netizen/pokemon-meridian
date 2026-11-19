@@ -1,0 +1,103 @@
+mapscripts MeridianHighmoorGym_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_MERIDIAN_HIGHMOOR_WEST_DECK)) {
+            setmetatile(5, 11, 0x20D, TRUE)
+            setmetatile(6, 11, 0x20D, TRUE)
+        }
+        if (!flag(FLAG_MERIDIAN_HIGHMOOR_EAST_DECK)) {
+            setmetatile(13, 6, 0x20D, TRUE)
+            setmetatile(14, 6, 0x20D, TRUE)
+        }
+    }
+}
+
+script MeridianHighmoorGym_Guide {
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("CORWIN will want to hear that tower chime again. The station's east of here."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Two gates, two levers. Start on the west side.\pElectric and Rock moves can give Flying Pokémon trouble."), MSGBOX_NPC)
+    }
+}
+
+script MeridianHighmoorGym_WestControl {
+    lockall
+    if (!flag(FLAG_MERIDIAN_HIGHMOOR_WEST_DECK)) {
+        setflag(FLAG_MERIDIAN_HIGHMOOR_WEST_DECK)
+        playse(SE_SWITCH)
+        setmetatile(5, 11, 0x202, FALSE)
+        setmetatile(6, 11, 0x202, FALSE)
+        special(DrawWholeMapView)
+        msgbox(format("The west gate slides open."))
+    } else {
+        msgbox(format("WEST LEVER\pThe lower passage is open."))
+    }
+    releaseall
+}
+
+script MeridianHighmoorGym_EastControl {
+    lockall
+    if (!flag(FLAG_MERIDIAN_HIGHMOOR_EAST_DECK)) {
+        setflag(FLAG_MERIDIAN_HIGHMOOR_EAST_DECK)
+        playse(SE_SWITCH)
+        setmetatile(13, 6, 0x202, FALSE)
+        setmetatile(14, 6, 0x202, FALSE)
+        special(DrawWholeMapView)
+        msgbox(format("The east gate slides open."))
+    } else {
+        msgbox(format("EAST LEVER\pThe upper passage is open."))
+    }
+    releaseall
+}
+
+script MeridianHighmoorGym_Nila {
+    trainerbattle_single(TRAINER_MERIDIAN_NILA, MeridianHighmoorGym_NilaIntro, MeridianHighmoorGym_NilaLost)
+    msgbox(format("Tailwind doubles your side's Speed for four turns. Keep an eye on the turn order."), MSGBOX_NPC)
+}
+
+text MeridianHighmoorGym_NilaIntro {
+    format("I do the morning wind readings. My team likes the updraft.")
+}
+
+text MeridianHighmoorGym_NilaLost {
+    "I should've read that gust."
+}
+
+script MeridianHighmoorGym_Corwin {
+    trainerbattle_single(TRAINER_MERIDIAN_CORWIN, MeridianHighmoorGym_CorwinIntro, MeridianHighmoorGym_CorwinLost)
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE07_GET)) {
+        setflag(FLAG_BADGE07_GET)
+        playfanfare(MUS_OBTAIN_BADGE)
+        msgbox(format("CORWIN handed you the SUMMIT BADGE!"))
+        waitfanfare
+        msgbox(format("Fine flying! I checked the line. It's safe to reset the tower now.\pTell PELL I said to listen for the second chime."))
+        call(MeridianHighmoorGym_GiveTM)
+    } elif (!flag(FLAG_MERIDIAN_HIGHMOOR_AERIAL_ACE)) {
+        call(MeridianHighmoorGym_GiveTM)
+    } elif (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+        msgbox(format("Hear that signal? HIGHMOOR TOWN sounds like home again."))
+    } else {
+        msgbox(format("The reset switch is at the station east of here. Ask for PELL."))
+    }
+    release
+}
+
+script(local) MeridianHighmoorGym_GiveTM {
+    giveitem(ITEM_TM_AERIAL_ACE)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_HIGHMOOR_AERIAL_ACE)
+        msgbox(format("Aerial Ace skips the accuracy check. Good when your opponent's hard to pin down."))
+    } else {
+        msgbox(format("Your TM pocket's full. I'll keep this one here for you."))
+    }
+    return
+}
+
+text MeridianHighmoorGym_CorwinIntro {
+    format("The wind changes without asking. A good Trainer knows when to change with it.\pShow me how your team flies!")
+}
+
+text MeridianHighmoorGym_CorwinLost {
+    "Ha! You caught the current.\pCome see me for your badge."
+}

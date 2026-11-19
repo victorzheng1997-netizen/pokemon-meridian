@@ -1,0 +1,49 @@
+mapscripts MeridianSignalTower_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+            setmetatile(8, 5, 0x241, TRUE)
+        }
+    }
+}
+
+script MeridianSignalTower_Reset {
+    lockall
+    if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+        msgbox(format("SIGNAL RESET\pThe receiver is holding steady."))
+    } elif (!flag(FLAG_BADGE07_GET)) {
+        msgbox(format("SIGNAL RESET\pCORWIN has the go-ahead for the reset. Ask him at the GYM."))
+    } else {
+        setflag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)
+        playse(SE_DING_DONG)
+        setmetatile(8, 5, 0x241, TRUE)
+        special(DrawWholeMapView)
+        msgbox(format("The receiver lights up. The signal is back!\pPELL: There it is. Now look at this survey."))
+    }
+    releaseall
+}
+
+script MeridianSignalTower_Log {
+    if (flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
+        msgbox(format("HEADLAND WATCH RECORD\pPELL filed this with the survey.\pA green shape crossed the sky\nabove HUSH TRENCH.\pThe watch recognized Rayquaza."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("RECEIVER LOG\pLast clear signal before the storm.\pOriginal survey held by PELL."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianSignalTower_Pell {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
+        msgbox(format("Take CLOUDSTEP PATH east. The icehouse keeps its own records. Ask if they've seen a blank like that."))
+    } elif (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+        msgbox(format("I kept the raw survey. No corrections this time.\pSee the blank over HUSH TRENCH?\nA green shape crossed just then."))
+        setflag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)
+        msgbox(format("{PLAYER} took a copy of the raw survey."))
+        msgbox(format("PELL: The east gate's cleared. Try the icehouse in COLDRUN VILLAGE. They keep their own records."))
+    } elif (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("CORWIN cleared the reset? Good. The switch is under the receiver."))
+    } else {
+        msgbox(format("The ridge relay is down. CORWIN's checking the lines from the GYM.\pI'll be here with the receiver."))
+    }
+    release
+}

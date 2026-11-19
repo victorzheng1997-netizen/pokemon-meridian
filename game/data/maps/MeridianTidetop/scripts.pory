@@ -1,0 +1,45 @@
+mapscripts MeridianTidetop_MapScripts {}
+
+script MeridianTidetop_WestSign {
+    msgbox("TIDETOP TRAIL\nEast: REEDBUD TOWN", MSGBOX_SIGN)
+}
+
+script MeridianTidetop_EastSign {
+    msgbox("East: REEDBUD TOWN\nWest: TIDEPOOL CAVE", MSGBOX_SIGN)
+}
+
+script MeridianTidetop_Hollis {
+    trainerbattle_single(TRAINER_MERIDIAN_HOLLIS, MeridianTidetop_HollisIntro, MeridianTidetop_HollisLost)
+    msgbox(format("Hear that wingbeat? Starly skim the bank after bugs. Blink and you'll miss them."), MSGBOX_NPC)
+}
+
+text MeridianTidetop_HollisIntro {
+    format("Quiet, now. My Starly has its eye on you. Let's see if you can keep up!")
+}
+
+text MeridianTidetop_HollisLost {
+    "Well, that went by in a flap!"
+}
+
+script MeridianTidetop_Ren {
+    trainerbattle_single(TRAINER_MERIDIAN_REN, MeridianTidetop_RenIntro, MeridianTidetop_RenLost)
+    msgbox(format("Tiny legs get you pretty far when you have that many of them."), MSGBOX_NPC)
+}
+
+script MeridianTidetop_Repel {
+    lock
+    giveitem(ITEM_REPEL, 1)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_TIDETOP_REPEL)
+        removeobject(LOCALID_MERIDIAN_TIDETOP_REPEL)
+    }
+    release
+}
+
+text MeridianTidetop_RenIntro {
+    format("I counted my Venipede's legs again. Then I caught it counting yours!")
+}
+
+text MeridianTidetop_RenLost {
+    "Guess two legs were plenty."
+}

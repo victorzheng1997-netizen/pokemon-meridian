@@ -1,0 +1,92 @@
+mapscripts MeridianColdrunGym_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING)) {
+            setmetatile(10, 8, 0x20D, TRUE)
+            setmetatile(11, 8, 0x20D, TRUE)
+            setmetatile(10, 9, 0x20D, TRUE)
+            setmetatile(11, 9, 0x20D, TRUE)
+        }
+    }
+}
+
+script MeridianColdrunGym_Guide {
+    if (flag(FLAG_BADGE08_GET)) {
+        msgbox(format("Eight badges! PETRA usually sticks around to hear how the next match goes."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Match an intake to the day's pressure log and the footbridge drops. MINA has today's log at the ICEHOUSE."), MSGBOX_NPC)
+    }
+}
+
+script MeridianColdrunGym_Summer {
+    msgbox(format("SUMMER INTAKE\pThe high-flow valve is shut for winter."), MSGBOX_SIGN)
+}
+
+script MeridianColdrunGym_Winter {
+    lockall
+    if (flag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING)) {
+        msgbox(format("WINTER INTAKE\pThe footbridge is down."))
+    } elif (!flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
+        msgbox(format("WINTER INTAKE\pCheck today's pressure with MINA at the ICEHOUSE before opening."))
+    } else {
+        setflag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING)
+        playse(SE_SWITCH)
+        setmetatile(10, 8, 0x23E, FALSE)
+        setmetatile(11, 8, 0x23E, FALSE)
+        setmetatile(10, 9, 0x23E, FALSE)
+        setmetatile(11, 9, 0x23E, FALSE)
+        special(DrawWholeMapView)
+        msgbox(format("The pressure settles. The footbridge drops into place."))
+    }
+    releaseall
+}
+
+script MeridianColdrunGym_Skye {
+    trainerbattle_single(TRAINER_MERIDIAN_SKYE, MeridianColdrunGym_SkyeIntro, MeridianColdrunGym_SkyeLost)
+    msgbox(format("Ice types in snow take physical hits better. Try a special move if your first hit barely leaves a mark."), MSGBOX_NPC)
+}
+
+text MeridianColdrunGym_SkyeIntro {
+    format("I clear the ice off this bridge. Bet I can sweep your team just as fast.")
+}
+
+text MeridianColdrunGym_SkyeLost {
+    "All right. Back to shoveling."
+}
+
+script MeridianColdrunGym_Petra {
+    trainerbattle_single(TRAINER_MERIDIAN_PETRA, MeridianColdrunGym_PetraIntro, MeridianColdrunGym_PetraLost)
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE08_GET)) {
+        setflag(FLAG_BADGE08_GET)
+        playfanfare(MUS_OBTAIN_BADGE)
+        msgbox(format("PETRA handed you the GLACIER BADGE!"))
+        waitfanfare
+        msgbox(format("That's eight. You earned every one.\pI'll send MINA's reading on to PELL. Someone ought to explain that missing hour."))
+        call(MeridianColdrunGym_GiveTM)
+    } elif (!flag(FLAG_MERIDIAN_COLDRUN_ICE_BEAM)) {
+        call(MeridianColdrunGym_GiveTM)
+    } else {
+        msgbox(format("The crews are clearing COLDRUN PASS. Rest your team while they work."))
+    }
+    release
+}
+
+script(local) MeridianColdrunGym_GiveTM {
+    giveitem(ITEM_TM_ICE_BEAM)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_COLDRUN_ICE_BEAM)
+        msgbox(format("Ice Beam hits hard and can freeze. I wouldn't count on the freeze."))
+    } else {
+        msgbox(format("Your TM pocket's full. I'll keep Ice Beam here for you."))
+    }
+    return
+}
+
+text MeridianColdrunGym_PetraIntro {
+    format("You read the pressure before you touched the valve. Good.\pNow let's see how you handle a little pressure of your own.")
+}
+
+text MeridianColdrunGym_PetraLost {
+    "Well handled. Come get your badge."
+}

@@ -1,0 +1,32 @@
+mapscripts MeridianWrackyard_MapScripts {}
+
+script MeridianWrackyard_Directions {
+    msgbox(format("WRACKYARD\pEast to COPPERHOLD CITY. The old hull is on display by the crane."), MSGBOX_SIGN)
+}
+
+script MeridianWrackyard_Hull {
+    msgbox(format("LIFT NO. 2\pThey cut away the rust and kept the bow. The steel went into the hill tram."), MSGBOX_SIGN)
+}
+
+script MeridianWrackyard_Dax {
+    trainerbattle_single(TRAINER_MERIDIAN_DAX, MeridianWrackyard_DaxIntro, MeridianWrackyard_DaxLost)
+    msgbox(format("Sandile digs under the scrap. Give it time and it'll turn up with half a ship."), MSGBOX_NPC)
+}
+
+text MeridianWrackyard_DaxIntro {
+    format("Shift's over. I've got time for one more round, if you do.")
+}
+
+text MeridianWrackyard_DaxLost {
+    "That's enough heavy lifting."
+}
+
+script MeridianWrackyard_SoftSand {
+    lock
+    giveitem(ITEM_SOFT_SAND)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_WRACKYARD_SOFT_SAND)
+        removeobject(LOCALID_MERIDIAN_WRACKYARD_SOFT_SAND)
+    }
+    release
+}

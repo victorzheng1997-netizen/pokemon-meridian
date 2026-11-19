@@ -1,0 +1,18 @@
+mapscripts MeridianColdrunClinic_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_MERIDIAN_COLDRUN_CLINIC)
+    }
+}
+
+script MeridianColdrunClinic_Nurse {
+    lock
+    faceplayer
+    msgbox(format("Come in out of the cold. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        playfanfare(MUS_HEAL)
+        special(HealPlayerParty)
+        waitfanfare
+        msgbox(format("All rested. Watch your footing outside."))
+    }
+    release
+}

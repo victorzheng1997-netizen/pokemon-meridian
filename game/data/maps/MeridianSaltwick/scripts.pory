@@ -3,37 +3,49 @@ mapscripts MeridianSaltwick_MapScripts {}
 script MeridianSaltwick_Neri {
     lock
     faceplayer
+    if (!flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED) && flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
+        msgbox(format("NORA: Seven marks on the west ribbon, and the east one's blank. I'll send both readings to LARCH.\pHere. Every survey needs a few of these."))
+        setflag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)
+        setflag(FLAG_MERIDIAN_SURVEY_SUPPLIES_PENDING)
+    }
     if (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
-        if (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-            msgbox(format("Nora: A new gauge and a blank ribbon? I'll ask Larch who signed for that delivery."))
-        } elif (flag(FLAG_BADGE01_GET)) {
-            msgbox(format("Nora: That's a SHOAL BADGE! Try the high shelf in TIDEPOOL CAVE. The old records are there."))
-        } else {
-            msgbox(format("Nora: Seven west, none east. I've sent the readings to Larch.\pGemma's team came from TIDEPOOL CAVE. If you need a partner for the GYM, look in the grass or by the pool."))
-        }
-    } else {
-        if (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-            msgbox(format("Nora: Seven on the west ribbon. The east one's blank. Where did they all go?\pThanks for checking. Here, take these for the road."))
+        if (flag(FLAG_MERIDIAN_SURVEY_SUPPLIES_PENDING)) {
             giveitem(ITEM_GREAT_BALL, 3)
             if (var(VAR_RESULT) == TRUE) {
-                setflag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)
-                msgbox(format("Nora: I'll send the readings to Larch. SALTBLOOM GYM is north of the plaza. TIDEPOOL CAVE is past the clinic."))
+                clearflag(FLAG_MERIDIAN_SURVEY_SUPPLIES_PENDING)
             } else {
-                msgbox(format("Nora: Your Bag's full. I'll keep the supplies safe until you make room."))
+                msgbox(format("NORA: I'll hold your three Great Balls until there's room in your Bag."))
             }
-        } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ)) {
-            msgbox(format("Nora: You've read the west gauge. The east one's still missing.\pIt's in the brass case on this side of LANTERN BRIDGE."))
+        }
+        call(MeridianSaltwick_NextStep)
+    } elif (flag(FLAG_BADGE01_GET)) {
+        call(MeridianSaltwick_NextStep)
+    } else {
+        if (flag(FLAG_MERIDIAN_WEST_GAUGE_READ)) {
+            msgbox(format("NORA: I still need the east reading. Check the brass case where LANTERN BRIDGE reaches SALTBLOOM TOWN."))
         } elif (flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-            msgbox(format("Nora: You've read the east gauge. The west one's still missing.\pLook for the brass case by the first bridge, on the LANTERN CENTER side."))
+            msgbox(format("NORA: I still need the west reading. Check the brass case at the LANTERN CENTER end of the bridge."))
         } else {
-            msgbox(format("Nora: Would you read both Route 2 gauges for me? Look for the brass cases at either end of LANTERN BRIDGE.\pThe near case is just west of town."))
+            msgbox(format("NORA: Could you check the two gauges on ROUTE 2? There's a brass case at each end of LANTERN BRIDGE."))
         }
     }
     release
 }
 
+script(local) MeridianSaltwick_NextStep {
+    if (flag(FLAG_BADGE02_GET)) {
+        msgbox(format("NORA: LARCH keeps me posted on your survey. Come back and tell me everything when it's done!"))
+    } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
+        msgbox(format("NORA: A new gauge and a blank ribbon? I'll ask LARCH who signed for that delivery."))
+    } elif (flag(FLAG_BADGE01_GET)) {
+        msgbox(format("NORA: A SHOAL BADGE! The high shelf in TIDEPOOL CAVE is open to you now. Check the old ledger there."))
+    } else {
+        msgbox(format("NORA: The GYM is north of the square, and TIDEPOOL CAVE is past the clinic.\pGEMMA trains Rock types. Try a Shellos from the cave or a Shroomish from ROUTE 2."))
+    }
+}
+
 script MeridianSaltwick_SaltWorker {
-    msgbox(format("Brine goes down that channel. Then the sun does the work.\pThe SHELLOS take all the credit!"), MSGBOX_NPC)
+    msgbox(format("Brine goes down that channel. Then the sun does the work.\pThe Shellos take all the credit!"), MSGBOX_NPC)
 }
 
 script MeridianSaltwick_Welcome {
@@ -57,9 +69,17 @@ script MeridianSaltwick_GymSign {
 }
 
 script MeridianSaltwick_CaveSign {
-    msgbox(format("TIDEPOOL CAVE\nOpen at low tide\pFor the dry shelf, follow the west wall. A Water or Grass partner helps inside."), MSGBOX_SIGN)
+    msgbox(format("TIDEPOOL CAVE\nFollow the west wall to the dry shelf.\pShellos and Makuhita live by the pool."), MSGBOX_SIGN)
 }
 
 script MeridianSaltwick_Sluice {
     msgbox(format("The sluice wheel is marked HIGH TIDE. Brine runs along the channel to the settling pan."), MSGBOX_SIGN)
+}
+
+script MeridianSaltwick_TownHouseSign {
+    msgbox("BRINE HOUSE\nETTA keeps the salt tally.", MSGBOX_SIGN)
+}
+
+script MeridianSaltwick_BrineVendor {
+    msgbox(format("The white salt goes to the kitchens. The pink batch goes in ETTA's jar. She swears it tastes the same."), MSGBOX_NPC)
 }

@@ -1,0 +1,32 @@
+mapscripts MeridianDryDock_MapScripts {}
+
+script MeridianDryDock_Berth {
+    msgbox(format("DRY DOCK\pBerth three below the hoist. Keep clear of suspended loads."), MSGBOX_SIGN)
+}
+
+script MeridianDryDock_Hoist {
+    msgbox(format("The sling is empty. The hook is lashed to the frame."), MSGBOX_SIGN)
+}
+
+script MeridianDryDock_Finn {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
+        msgbox(format("I'll copy the times while they're still legible. RENN's GYM is up from the quay."))
+    } else {
+        msgbox(format("You found the berth! I brought my old gauge sheets.\pRockruff carried one. It's a little damp. See anything under the quay?"))
+    }
+    release
+}
+
+script MeridianDryDock_Device {
+    lockall
+    if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
+        msgbox(format("The cable under the quay hums. FINN's copied the time from both logs."))
+    } else {
+        msgbox(format("A box hums just below the water. A new cable runs from it into the old hull."))
+        msgbox(format("FINN: Look at these logs. Same blank, same hour.\pI figured the Pokémon had moved on. My own sheet says I was wrong.\pI'll make a copy here. RENN can send word if anyone comes for the box."))
+        setflag(FLAG_MERIDIAN_DOCK_LOGS)
+    }
+    releaseall
+}

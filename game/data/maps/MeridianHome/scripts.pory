@@ -6,12 +6,12 @@ script MeridianHome_Mara {
     if (flag(FLAG_SYS_POKEMON_GET)) {
         special(HealPlayerParty)
         if (flag(FLAG_BADGE01_GET)) {
-            msgbox(format("Aunt June: A SHOAL BADGE! Your partner looks proud enough to burst.\pCome in. Both of you have earned a rest."))
+            msgbox(format("AUNT JUNE: Look at that BADGE! Your partner looks proud enough to burst.\pCome in. You've both earned a rest."))
         } else {
-            msgbox(format("Aunt June: There! You two look much better. Come home whenever you need a rest."))
+            msgbox(format("AUNT JUNE: There! You two look much better. Come home whenever you need a rest."))
         }
     } else {
-        msgbox(format("Aunt June: Morning, {PLAYER}! Professor Larch asked for you. His lab is north of the beacon square."))
+        msgbox(format("AUNT JUNE: Morning, {PLAYER}! PROF. LARCH asked for you. His lab is north of the beacon square."))
     }
     release
 }

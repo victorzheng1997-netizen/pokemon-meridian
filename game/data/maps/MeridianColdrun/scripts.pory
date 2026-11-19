@@ -1,0 +1,39 @@
+mapscripts MeridianColdrun_MapScripts {}
+
+script MeridianColdrun_Arrival {
+    msgbox(format("COLDRUN VILLAGE\pClinic by the road. ICEHOUSE and GYM above the reservoir."), MSGBOX_SIGN)
+}
+
+script MeridianColdrun_Icehouse {
+    msgbox(format("ICEHOUSE\pFollow the upper court to the slate roof. Ask MINA for the pressure log."), MSGBOX_SIGN)
+}
+
+script MeridianColdrun_Gym {
+    msgbox(format("COLDRUN GYM\pPETRA RIME, Ice specialist"), MSGBOX_SIGN)
+}
+
+script MeridianColdrun_Reservoir {
+    msgbox(format("COLDRUN RESERVOIR\pSnowmelt comes in here. The spillway keeps the level steady."), MSGBOX_SIGN)
+}
+
+script MeridianColdrun_Pass {
+    if (flag(FLAG_BADGE08_GET)) {
+        msgbox(format("COLDRUN PASS\pClosed while crews clear the upper pass. The west road to HIGHMOOR TOWN is open."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("COLDRUN PASS\pClosed for winter clearance. Check in at the GYM."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianColdrun_Finn {
+    if (flag(FLAG_BADGE08_GET)) {
+        msgbox(format("Eight badges! I'll take a copy of MINA's log back to PELL. Keep yours dry, okay?"), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
+        msgbox(format("Ours missed a whole hour. MINA had water moving through it the whole time. How does a gauge forget that?"), MSGBOX_NPC)
+    } else {
+        msgbox(format("I asked around. MINA keeps the icehouse log by hand. Bet hers doesn't have any missing pages."), MSGBOX_NPC)
+    }
+}
+
+script MeridianColdrun_Tender {
+    msgbox(format("I check the little basin after every thaw. Too quiet means a frozen pipe. Too loud means I'm getting wet."), MSGBOX_NPC)
+}

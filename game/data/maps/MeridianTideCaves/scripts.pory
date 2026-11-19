@@ -1,4 +1,11 @@
-mapscripts MeridianTideCaves_MapScripts {}
+mapscripts MeridianTideCaves_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_BADGE01_GET)) {
+            setobjectxyperm(LOCALID_MERIDIAN_CAVE_WARDEN, 25, 6)
+            setobjectmovementtype(LOCALID_MERIDIAN_CAVE_WARDEN, MOVEMENT_TYPE_FACE_LEFT)
+        }
+    }
+}
 
 script MeridianTideCaves_Reeve {
     trainerbattle_single(TRAINER_MERIDIAN_REEVE, MeridianTideCaves_ReeveIntro, MeridianTideCaves_ReeveLost)
@@ -6,7 +13,7 @@ script MeridianTideCaves_Reeve {
 }
 
 text MeridianTideCaves_ReeveIntro {
-    format("The tide's out. Time to see if\nyou can budge my GEODUDE!")
+    format("The tide's out. Time to see if\nyou can budge my Geodude!")
 }
 
 text MeridianTideCaves_ReeveLost {
@@ -16,9 +23,9 @@ text MeridianTideCaves_ReeveLost {
 script MeridianTideCaves_Inlet {
     trainerbattle_single(TRAINER_MERIDIAN_INLET, MeridianTideCaves_InletIntro, MeridianTideCaves_InletLost)
     if (flag(FLAG_BADGE01_GET)) {
-        msgbox(format("Hear that thumping? The MAKUHITA never take a day off. I think they're trying to move the whole cave."), MSGBOX_NPC)
+        msgbox(format("Hear that thumping? The Makuhita never take a day off. I think they're trying to move the whole cave."), MSGBOX_NPC)
     } else {
-        msgbox(format("Hear that thumping? MAKUHITA train on the loose rock. A Fighting move could give GEMMA trouble."), MSGBOX_NPC)
+        msgbox(format("Hear that thumping? Makuhita train on the loose rock. A Fighting move could give GEMMA trouble."), MSGBOX_NPC)
     }
 }
 
@@ -31,7 +38,13 @@ text MeridianTideCaves_InletLost {
 }
 
 script MeridianTideCaves_Warden {
-    msgbox(format("Hold there! Those ledges get slick. SHOAL BADGE holders only.\pTalk to GEMMA at the GYM."), MSGBOX_NPC)
+    if (flag(FLAG_MERIDIAN_LEDGER_READ)) {
+        msgbox(format("The ladder beside the ledger takes you onto TIDETOP TRAIL. Keep east for REEDBUD TOWN. Mind the slick patch on your way back."), MSGBOX_NPC)
+    } elif (flag(FLAG_BADGE01_GET)) {
+        msgbox(format("That's GEMMA's badge. The shelf is just up that ledge. Watch your footing!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("Hold there! Those ledges get slick. SHOAL BADGE holders only.\pTalk to GEMMA at the GYM."), MSGBOX_NPC)
+    }
 }
 
 script MeridianTideCaves_TideMarks {
@@ -55,7 +68,7 @@ script MeridianTideCaves_ShelfCache {
 
 script MeridianTideCaves_FenrowLedger {
     lock
-    msgbox(format("A ledger is tucked under the rock.\pREEDBUD TOWN\nNew gauge fitted. No marks since.\pA note in the margin reads: Keep the old drum. Compare it at the sluice works."), MSGBOX_SIGN)
+    msgbox(format("A ledger is tucked under the rock.\pREEDBUD TOWN\nNew gauge fitted. No marks since.\pA note in the margin reads: Keep the old drum. Compare it at the SLUICE WORKS.\pA ladder beside the ledger leads up to TIDETOP TRAIL."), MSGBOX_SIGN)
     setflag(FLAG_MERIDIAN_LEDGER_READ)
     release
 }

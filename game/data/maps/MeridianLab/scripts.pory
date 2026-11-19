@@ -3,30 +3,41 @@ mapscripts MeridianLab_MapScripts {}
 script MeridianLab_Sedge {
     lock
     faceplayer
-    if (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("Larch: The old drum may still have a record. Keep that note safe. I'll see who fitted the new gauge."))
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(format("LARCH: SLUICE RECLAMATION pulled out working drums, and someone signed for every one.\pFollow that paper trail, {PLAYER}. I'll keep watching the gauges here."))
+    } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
+        msgbox(format("LARCH: Both old drums worked, and SLUICE replaced them anyway? That was no accident.\pTILDA at the CINDER QUAY GYM should hear about this."))
+    } elif (flag(FLAG_BADGE02_GET)) {
+        msgbox(format("LARCH: A receipt from CINDER QUAY? The KILN SHED there keeps the shipping records.\pFollow it east across SEDGE FLATS."))
+    } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
+        msgbox(format("LARCH: The old drum still turns? Then why replace it?\pShow that receipt to ISLA at the REEDBUD GYM."))
+    } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
+        msgbox(format("LARCH: A new gauge at REEDBUD TOWN and no marks since? Find the old drum.\pThe ladder by the ledger leads up to TIDETOP TRAIL."))
     } elif (flag(FLAG_BADGE01_GET)) {
-        msgbox(format("Larch: A SHOAL BADGE! Now you can check the ledger on the high shelf in TIDEPOOL CAVE."))
+        msgbox(format("LARCH: A SHOAL BADGE! Now you can reach the ledger on the high shelf in TIDEPOOL CAVE."))
     } elif (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
-        msgbox(format("Larch: Seven went west, and none came out east. Strange.\pGemma knows that cave better than anyone. You'll find her in SALTBLOOM GYM."))
+        msgbox(format("LARCH: Seven marks on the west ribbon, and nothing on the east. Something's wrong out there.\pGEMMA knows TIDEPOOL CAVE best. Earn her BADGE, and she'll let you up to the survey shelf."))
     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("Larch: Show those readings to Nora by the SALTBLOOM TOWN square. She'll know what to look for."))
+        msgbox(format("LARCH: Find NORA by the square in SALTBLOOM TOWN. She'll know what to look for in those readings."))
     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD) || flag(FLAG_MERIDIAN_WEST_GAUGE_READ) || flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("Larch: Read both gauges on Route 2, one at each end of the bridge. Then find Nora in SALTBLOOM TOWN."))
+        msgbox(format("LARCH: Read the gauge at each end of the bridge on ROUTE 2. Then find NORA in SALTBLOOM TOWN."))
     } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
-        msgbox(format("Larch: Ask the keeper at LANTERN CENTER what they heard last night. Follow Route 1 east."))
+        msgbox(format("LARCH: Ask the keeper at LANTERN CENTER what they heard last night. Follow ROUTE 1 east."))
     } elif (flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("Larch: Finn's still by the east gate. Say hello on your way out!"))
+        msgbox(format("LARCH: FINN's waiting by the east gate. Say hello on your way out!"))
     } else {
-        msgbox(format("Larch: {PLAYER}! Some tide gauge records are blank. Even the WINGULL are missing!\pAsk the keeper at LANTERN CENTER what they heard last night.\pFirst, pick a partner. Look at them! They can hardly wait."))
+        msgbox(format("LARCH: {PLAYER}! Our tide gauges have gone blank, and the Wingull are missing!\pAsk the keeper at LANTERN CENTER what they heard last night.\pBut first, pick a partner. Look at them. They can hardly wait!"))
     }
     release
 }
 
 script MeridianLab_Turtwig {
     lock
-    msgbox(format("TURTWIG, the Grass-type partner.\nTravel with TURTWIG?"), MSGBOX_YESNO)
-    if (var(VAR_RESULT) == YES) {
+    msgbox(format("Turtwig is a Grass-type partner.\pTake your time. You can meet all three!"))
+    message(format("Choose Turtwig as your partner?"))
+    waitmessage
+    multichoicedefault(20, 8, MULTI_YESNO, 1, FALSE)
+    if (var(VAR_RESULT) == 0) {
         givemon(SPECIES_TURTWIG, 5)
         call(MeridianLab_FinishChoice)
     }
@@ -35,19 +46,25 @@ script MeridianLab_Turtwig {
 
 script MeridianLab_Fennekin {
     lock
-    msgbox(format("FENNEKIN, the Fire-type partner.\nTravel with FENNEKIN?"), MSGBOX_YESNO)
-    if (var(VAR_RESULT) == YES) {
+    msgbox(format("Fennekin is a Fire-type partner.\pTake your time. You can meet all three!"))
+    message(format("Choose Fennekin as your partner?"))
+    waitmessage
+    multichoicedefault(20, 8, MULTI_YESNO, 1, FALSE)
+    if (var(VAR_RESULT) == 0) {
         givemon(SPECIES_FENNEKIN, 5)
         call(MeridianLab_FinishChoice)
     }
     release
 }
 
-script MeridianLab_Mudkip {
+script MeridianLab_Froakie {
     lock
-    msgbox(format("MUDKIP, the Water-type partner.\nTravel with MUDKIP?"), MSGBOX_YESNO)
-    if (var(VAR_RESULT) == YES) {
-        givemon(SPECIES_MUDKIP, 5)
+    msgbox(format("Froakie is a Water-type partner.\pTake your time. You can meet all three!"))
+    message(format("Choose Froakie as your partner?"))
+    waitmessage
+    multichoicedefault(20, 8, MULTI_YESNO, 1, FALSE)
+    if (var(VAR_RESULT) == 0) {
+        givemon(SPECIES_FROAKIE, 5, nature=NATURE_NAIVE, abilityNum=NUM_NORMAL_ABILITY_SLOTS)
         call(MeridianLab_FinishChoice)
     }
     release
@@ -55,7 +72,7 @@ script MeridianLab_Mudkip {
 
 script(local) MeridianLab_FinishChoice {
     if (var(VAR_RESULT) != MON_GIVEN_TO_PARTY) {
-        msgbox(format("Larch: Your party is full. Make a little room for your new partner first."))
+        msgbox(format("LARCH: Your party is full. Make a little room for your new partner first."))
         return
     }
     setflag(FLAG_SYS_POKEMON_GET)
@@ -63,10 +80,10 @@ script(local) MeridianLab_FinishChoice {
     special(SetUnlockedPokedexFlags)
     removeobject(LOCALID_MERIDIAN_TURTWIG)
     removeobject(LOCALID_MERIDIAN_FENNEKIN)
-    removeobject(LOCALID_MERIDIAN_MUDKIP)
+    removeobject(LOCALID_MERIDIAN_FROAKIE)
     giveitem(ITEM_POKE_BALL, 10)
     giveitem(ITEM_POTION, 3)
-    msgbox(format("Larch: Your POKéDEX is ready. See what you find out there!\pFinn's waiting by the east gate."))
+    msgbox(format("LARCH: Your Pokédex is ready. See what you find out there!\pFINN's waiting by the east gate."))
     return
 }
 

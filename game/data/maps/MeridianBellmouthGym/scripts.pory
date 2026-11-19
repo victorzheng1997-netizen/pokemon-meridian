@@ -1,0 +1,112 @@
+mapscripts MeridianBellmouthGym_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_MERIDIAN_SIGNAL_GATE)) {
+            setmetatile(7, 8, 0x231, TRUE)
+            setmetatile(8, 8, 0x231, TRUE)
+        }
+    }
+}
+
+script MeridianBellmouthGym_Guide {
+    if (flag(FLAG_BADGE04_GET)) {
+        msgbox(format("The next time a boat comes in, you'll know the call by ear."), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_SIGNAL_GATE)) {
+        msgbox(format("Clear signal. ORRIN's ready. Save your Fighting moves for the two on the ground. His Staravia can turn the tables with Wing Attack."), MSGBOX_NPC)
+    } else {
+        msgbox(format("A practice call is short, then long. Short bell on your left. Long bell on your right.\pWant a warm-up? MARA keeps the right station. A Makuhita from TIDEPOOL CAVE can learn Force Palm."), MSGBOX_NPC)
+    }
+}
+
+script MeridianBellmouthGym_ShortBell {
+    if (flag(FLAG_MERIDIAN_SHORT_BELL)) {
+        msgbox(format("SHORT BELL\pThe first note is already recorded."), MSGBOX_SIGN)
+    } else {
+        lock
+        playse(SE_PIN)
+        setflag(FLAG_MERIDIAN_SHORT_BELL)
+        msgbox(format("A short note. The long bell is ready."))
+        release
+    }
+}
+
+script MeridianBellmouthGym_LongBell {
+    if (flag(FLAG_MERIDIAN_SIGNAL_GATE)) {
+        msgbox(format("LONG BELL\pThe signal gate is open."), MSGBOX_SIGN)
+    } elif (!flag(FLAG_MERIDIAN_SHORT_BELL)) {
+        msgbox(format("LONG BELL\pStart the practice call at the short bell on the west side."), MSGBOX_SIGN)
+    } else {
+        lock
+        playse(SE_DING_DONG)
+        setflag(FLAG_MERIDIAN_SIGNAL_GATE)
+        setmetatile(7, 8, 0x201, FALSE)
+        setmetatile(8, 8, 0x201, FALSE)
+        special(DrawWholeMapView)
+        msgbox(format("The long note carries across the hall. The center rail opens."))
+        release
+    }
+}
+
+script MeridianBellmouthGym_Mara {
+    trainerbattle_single(TRAINER_MERIDIAN_MARA, MeridianBellmouthGym_MaraIntro, MeridianBellmouthGym_MaraLost)
+    msgbox(format("My Whismur starts quiet. Give her a second and the whole hall will hear."), MSGBOX_NPC)
+}
+
+text MeridianBellmouthGym_MaraIntro {
+    format("Can you hear my Whismur from down there? You will in a minute!")
+}
+
+text MeridianBellmouthGym_MaraLost {
+    "You cut our rehearsal short!"
+}
+
+script MeridianBellmouthGym_Orrin {
+    trainerbattle_single(TRAINER_MERIDIAN_ORRIN, MeridianBellmouthGym_OrrinIntro, MeridianBellmouthGym_OrrinLost, MeridianBellmouthGym_OrrinWon)
+    lock
+    faceplayer
+    if (!flag(FLAG_MERIDIAN_ROAR_RECEIVED)) {
+        call(MeridianBellmouthGym_GiveTM)
+    } else {
+        call(MeridianBellmouthGym_ShippingLead)
+    }
+    release
+}
+
+script MeridianBellmouthGym_OrrinWon {
+    setflag(FLAG_BADGE04_GET)
+    message("{PLAYER} received the\nSIGNAL BADGE from ORRIN!")
+    waitmessage
+    call(Common_EventScript_PlayGymBadgeFanfare)
+    waitbuttonpress
+    msgbox(format("You kept your head when it got loud. That's what I ask of anyone on my watch."))
+    call(MeridianBellmouthGym_ShippingLead)
+    call(MeridianBellmouthGym_GiveTM)
+    release
+}
+
+script(local) MeridianBellmouthGym_ShippingLead {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("Berth three. Take PELL's lead east through FOGHORN WALK. The road follows the cliff to WRACKFORD PORT."))
+    } else {
+        msgbox(format("Looking for a shipment from CINDER QUAY? Ask PELL for the returns at the shipping office next door."))
+    }
+    return
+}
+
+script(local) MeridianBellmouthGym_GiveTM {
+    giveitem(ITEM_TM_ROAR)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_ROAR_RECEIVED)
+        msgbox(format("Roar can scare off a wild Pokémon. In a trainer battle, it can force a switch."))
+    } else {
+        msgbox(format("Your Bag's full. I'll keep the TM at the station for you."))
+    }
+    return
+}
+
+text MeridianBellmouthGym_OrrinIntro {
+    format("Out on the water, you turn when you hear the bell. Here, you get to decide how to answer it.\pLet's see how well you listen.")
+}
+
+text MeridianBellmouthGym_OrrinLost {
+    "Loud and clear."
+}

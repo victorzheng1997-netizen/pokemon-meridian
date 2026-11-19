@@ -1,0 +1,36 @@
+mapscripts MeridianFoghornWalk_MapScripts {}
+
+script MeridianFoghornWalk_West {
+    msgbox(format("FOGHORN WALK\pBELLMOUTH CITY west. WRACKFORD PORT east."), MSGBOX_SIGN)
+}
+
+script MeridianFoghornWalk_Horn {
+    msgbox(format("The horn points out to sea. Salt has crusted around its bolts."), MSGBOX_SIGN)
+}
+
+script MeridianFoghornWalk_East {
+    msgbox(format("WRACKFORD PORT ahead\pClinic by the west gate. DRY DOCK along the quay."), MSGBOX_SIGN)
+}
+
+script MeridianFoghornWalk_Olin {
+    trainerbattle_single(TRAINER_MERIDIAN_OLIN, MeridianFoghornWalk_OlinIntro, MeridianFoghornWalk_OlinLost)
+    msgbox(format("The little Electrike here can use Shock Wave. I keep my tackle box shut when they come sniffing."), MSGBOX_NPC)
+}
+
+text MeridianFoghornWalk_OlinIntro {
+    format("I left my rod at home. A battle will keep my hands warm!")
+}
+
+text MeridianFoghornWalk_OlinLost {
+    "Well, my hands are warm."
+}
+
+script MeridianFoghornWalk_Magnet {
+    lock
+    giveitem(ITEM_MAGNET)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_FOGHORN_MAGNET)
+        removeobject(LOCALID_MERIDIAN_FOGHORN_MAGNET)
+    }
+    release
+}

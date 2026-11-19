@@ -7,9 +7,9 @@ script MeridianSaltwickGym_Mica {
     if (!flag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)) {
         call(MeridianSaltwickGym_GiveRockTomb)
     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("Gemma: A new drum and no marks. That's odd. Nora keeps the delivery records. Tell her what you read."))
+        msgbox(format("GEMMA: A new drum with no marks? That's odd. Tell NORA what you read. She keeps the delivery records."))
     } else {
-        msgbox(format("Gemma: The warden will let you through. Check the shelf in TIDEPOOL CAVE for the REEDBUD TOWN ledger."))
+        msgbox(format("GEMMA: Your BADGE opens the high shelf in TIDEPOOL CAVE. There's a survey ledger up there."))
     }
     release
 }
@@ -20,7 +20,7 @@ script MeridianSaltwickGym_MicaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("Gemma: Good footing! Show the cave warden that BADGE and he'll let you up to the shelf.\pHere. You can use this, too."))
+    msgbox(format("GEMMA: Good footing! That BADGE gets you up to the high shelf in TIDEPOOL CAVE.\pHere. You can use this, too."))
     call(MeridianSaltwickGym_GiveRockTomb)
     release
 }
@@ -29,9 +29,9 @@ script MeridianSaltwickGym_GiveRockTomb {
     giveitem(ITEM_TM_ROCK_TOMB)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)
-        msgbox(format("Gemma: ROCK TOMB can slow down a fast foe. Try it!\pYou can use this TM again, too."))
+        msgbox(format("GEMMA: Rock Tomb lowers the target's Speed. It's great against a fast foe!\pYou can use this TM as often as you like."))
     } else {
-        msgbox(format("Gemma: Your Bag is full. I'll hold the TM here for you."))
+        msgbox(format("GEMMA: Your Bag is full. I'll hold the TM here for you."))
     }
     return
 }
@@ -50,7 +50,7 @@ script MeridianSaltwickGym_Flint {
 }
 
 text MeridianSaltwickGym_FlintIntro {
-    format("Taking the middle lane, huh?\nTry moving my GEODUDE!")
+    format("Taking the middle lane, huh?\nTry moving my Geodude!")
 }
 
 text MeridianSaltwickGym_FlintLost {
@@ -61,7 +61,7 @@ script MeridianSaltwickGym_Guide {
     if (flag(FLAG_BADGE01_GET)) {
         msgbox(format("Nice BADGE! If you skipped COLE, he's still happy to spar."), MSGBOX_NPC)
     } else {
-        msgbox(format("COLE takes the middle lane. The sides go straight to GEMMA.\pBring a partner with WATER, GRASS, or FIGHTING moves. You can catch one on Route 2 or in the cave."), MSGBOX_NPC)
+        msgbox(format("COLE takes the middle lane. The sides go straight to GEMMA.\pRock types are weak to Water, Grass, and Fighting moves.\pTry Shellos's Water Gun or Makuhita's Arm Thrust. Both live in TIDEPOOL CAVE."), MSGBOX_NPC)
     }
 }
 

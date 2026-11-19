@@ -1,0 +1,26 @@
+mapscripts MeridianCloudstep_MapScripts {}
+
+script MeridianCloudstep_West {
+    msgbox(format("CLOUDSTEP PATH\pHIGHMOOR TOWN west. COLDRUN VILLAGE over the ridge."), MSGBOX_SIGN)
+}
+
+script MeridianCloudstep_Overlook {
+    msgbox(format("WIND SHELTER\pWhen the flakes blow sideways, rest here. The trail bends uphill to the northeast."), MSGBOX_SIGN)
+}
+
+script MeridianCloudstep_East {
+    msgbox(format("COLDRUN VILLAGE AHEAD\pClinic at the foot of the reservoir road."), MSGBOX_SIGN)
+}
+
+script MeridianCloudstep_Runa {
+    trainerbattle_single(TRAINER_MERIDIAN_RUNA, MeridianCloudstep_RunaIntro, MeridianCloudstep_RunaLost)
+    msgbox(format("The sheltered grass has Snover. Listen for it shaking snow off its branches."), MSGBOX_NPC)
+}
+
+text MeridianCloudstep_RunaIntro {
+    format("Cold hands? A battle warms mine right up.")
+}
+
+text MeridianCloudstep_RunaLost {
+    "Now my toes feel cold, too."
+}

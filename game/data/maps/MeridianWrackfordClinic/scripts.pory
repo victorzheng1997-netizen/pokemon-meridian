@@ -1,0 +1,18 @@
+mapscripts MeridianWrackfordClinic_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_MERIDIAN_WRACKFORD_CLINIC)
+    }
+}
+
+script MeridianWrackfordClinic_Nurse {
+    lock
+    faceplayer
+    msgbox(format("You can leave your boots by the door. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        playfanfare(MUS_HEAL)
+        special(HealPlayerParty)
+        waitfanfare
+        msgbox(format("All rested. DRY DOCK is along the quay."))
+    }
+    release
+}

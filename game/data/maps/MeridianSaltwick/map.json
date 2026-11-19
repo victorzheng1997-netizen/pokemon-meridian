@@ -48,6 +48,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianSaltwick_SaltWorker",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_BRINE_VENDOR",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 6,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianSaltwick_BrineVendor",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -77,6 +91,13 @@
       "y": 6,
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_TIDE_CAVES",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_SALTWICK_BRINE_HOUSE",
       "dest_warp_id": "0"
     }
   ],
@@ -108,8 +129,8 @@
     },
     {
       "type": "sign",
-      "x": 18,
-      "y": 19,
+      "x": 22,
+      "y": 17,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianSaltwick_SaltBeds"
@@ -137,6 +158,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianSaltwick_Sluice"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianSaltwick_TownHouseSign"
     }
   ]
 }

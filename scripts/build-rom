@@ -46,13 +46,15 @@ update_integration() (
 
     patch_tree() (
         export GIT_INDEX_FILE="$scratch/index"
-        git -C "$engine" read-tree HEAD
-        git -C "$engine" apply --cached "$1"
+        git -C "$engine" read-tree HEAD || return 1
+        git -C "$engine" apply --cached "$1" || return 1
         git -C "$engine" write-tree
     )
 
-    previous_tree="$(patch_tree "$previous")"
-    current_tree="$(patch_tree "$integration")"
+    if ! previous_tree="$(patch_tree "$previous")" || ! current_tree="$(patch_tree "$integration")"; then
+        printf 'Could not apply the saved or current integration patch to the pinned engine.\n' >&2
+        exit 1
+    fi
     # Apply just the change between versions, so unrelated editor work stays intact.
     git -C "$engine" diff --no-color --no-ext-diff --binary "$previous_tree" "$current_tree" > "$scratch/update.patch"
     if [[ ! -s "$scratch/update.patch" ]] || ! git -C "$engine" apply --check "$scratch/update.patch"; then

@@ -1,0 +1,27 @@
+mapscripts MeridianCinderCrewHouse_MapScripts {}
+
+script MeridianCinderCrewHouse_Milo {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_CREW_HOUSE_SUPPLIES)) {
+        if (flag(FLAG_BADGE03_GET)) {
+            msgbox(format("MILO: The KILN BADGE, eh? The road crew will want to hear all about it."))
+        } else {
+            msgbox(format("MILO: Torkoal's shell can take a kick. Special moves like Water Gun get right past it.\pMudbray's Bulldoze can shake the floor, too."))
+        }
+    } else {
+        msgbox(format("MILO: We keep Burn Heals by the door. First lesson on the quay: watch where you put your hands."))
+        giveitem(ITEM_BURN_HEAL, 2)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_CREW_HOUSE_SUPPLIES)
+            msgbox(format("MILO: If you're here about the returned drums, RUSK keeps the papers at the KILN SHED."))
+        } else {
+            msgbox("MILO: They'll be here when you need them.")
+        }
+    }
+    release
+}
+
+script MeridianCinderCrewHouse_Notice {
+    msgbox(format("A roster lists the dock crews and their partners.\pUnder Buizel: Keep away from the lunch tin."), MSGBOX_SIGN)
+}
