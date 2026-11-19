@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Estimate Gym arrival levels from the prepared engine and optional pilot drafts."""
+"""Estimate Gym arrival levels for the current game, pilot, and expansion plan."""
+
+from __future__ import annotations
 
 import argparse
 from bisect import bisect_right
@@ -22,8 +24,8 @@ REQUIRED_TRAINERS = {"Mack", "Tess"}
 @dataclass(frozen=True)
 class Stretch:
     leader: str
-    # Each habitat is followed by the trainers on that part of the route.
-    route: tuple[tuple[str, tuple[str, ...]], ...]
+    # An encounter habitat, when present, is followed by that section's trainers.
+    route: tuple[tuple[str | None, tuple[str, ...]], ...]
     before_route: tuple[str, ...] = ()
     after_route: tuple[str, ...] = ()
 
@@ -45,17 +47,16 @@ PILOT = (
             after_route=("Leda",)),
 )
 PILOT_REQUIRED = {"Kiln Ivo", "Sluice Jory", "Sluice Arden", "Foghorn Alba"}
-PILOT_PARTIES = ENGINE.parents[1] / "docs/pilot/teams.party"
+DRAFTS = ENGINE.parents[1] / "docs/pilot"
 
 
 def identifier(name):
     return re.sub(r"[^A-Z0-9]+", "_", name.upper()).strip("_")
 
 
-def trainer_teams(*, pilot=False):
-    party = (ENGINE / "src/data/trainers.party").read_text()
-    if pilot:
-        party += "\n" + PILOT_PARTIES.read_text()
+def trainer_teams(*draft_parties):
+    sources = (ENGINE / "src/data/trainers.party", *draft_parties)
+    party = "\n".join(path.read_text() for path in sources)
     fields = re.split(r"(?m)^=== TRAINER_MERIDIAN_(\w+) ===\s*\n", party)
     teams = {}
     for trainer, block in zip(fields[1::2], fields[2::2]):
@@ -64,6 +65,27 @@ def trainer_teams(*, pilot=False):
             (identifier(name.split(" @ ")[0]), int(level)) for name, level in mons
         ]
     return teams
+
+
+def expansion_stretches(teams):
+    plan = json.loads((DRAFTS / "expansion-curve.json").read_text())
+    required = set()
+    stretches = []
+    for gym in plan:
+        leader = gym["leader"]
+        sections = []
+        for section in gym["sections"]:
+            names = list(section.get("trainers", ()))
+            required.update(section.get("required", ()))
+            for index, party in enumerate(section.get("draft", ())):
+                name = f"{leader} {section['name']} {index + 1}"
+                teams[identifier(name)] = party
+                names.append(name)
+                if index < section.get("required_drafts", 0):
+                    required.add(name)
+            sections.append((section.get("habitat"), tuple(names)))
+        stretches.append(Stretch(leader, tuple(sections)))
+    return stretches, required
 
 
 def wild_tables():
@@ -151,6 +173,7 @@ def level_at(experience):
 def project(stretches, start, members, wild_count, optionals, teams, wild, award, *, gym_switch=False, exp_share=False, required=REQUIRED_TRAINERS):
     rng = random.Random(20261119)
     arrivals = [[] for _ in stretches]
+    habitats_per_stretch = [sum(habitat is not None for habitat, _ in stretch.route) for stretch in stretches]
     for _ in range(SAMPLES):
         experience = [LEVEL_FLOORS[start]] * members
         turn = 0
@@ -176,10 +199,12 @@ def project(stretches, start, members, wild_count, optionals, teams, wild, award
 
         for index, stretch in enumerate(stretches):
             fight(stretch.before_route)
-            for habitat_index, (habitat, trainers) in enumerate(stretch.route):
-                count, remainder = divmod(wild_count, len(stretch.route))
-                outcomes, weights = wild[identifier(habitat)]
-                gain(rng.choices(outcomes, weights, k=count + (habitat_index < remainder)))
+            count, remainder = divmod(wild_count, habitats_per_stretch[index])
+            for habitat, trainers in stretch.route:
+                if habitat is not None:
+                    outcomes, weights = wild[identifier(habitat)]
+                    gain(rng.choices(outcomes, weights, k=count + (remainder > 0)))
+                    remainder -= 1
                 fight(trainers)
             fight(stretch.after_route)
             arrivals[index].append(sorted(map(level_at, experience)))
@@ -249,17 +274,46 @@ def print_pilot_projections(teams, wild, award, *, exp_share):
         print(f"{count} Pokémon, {wild_wins} wild wins per stretch, {fights} | 20 | " + " | ".join(arrivals))
 
 
+def print_expansion_projections(teams, wild, award, *, exp_share):
+    stretches, required = expansion_stretches(teams)
+    scenarios = (
+        ("Required fights, no wild wins", 0, False),
+        ("All main-route trainers, no wild wins", 0, True),
+        ("All main-route trainers, 8 wild wins per stretch", 8, True),
+    )
+    for label, wild_wins, optionals in scenarios:
+        rolls = project(stretches, 5, 2, wild_wins, optionals, teams, wild, award,
+                        exp_share=exp_share, required=required)
+        print(f"\n{label}")
+        print("Gym | Ace | Median pair | Ace above higher level | Review")
+        for index, (stretch, gym_rolls) in enumerate(zip(stretches, rolls), start=1):
+            ace = max(level for _, level in teams[identifier(stretch.leader)])
+            low, high = (median_low(rank) for rank in zip(*gym_rolls))
+            leader = "Gemma" if stretch.leader == "Mica" else stretch.leader
+            gap = ace - high
+            print(f"{index}. {leader} | {ace} | {low}/{high} | {gap:+} | {'>3' if gap > 3 else ''}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exp-share", choices=("off", "on"), default="off")
-    parser.add_argument("--pilot", action="store_true", help="include drafted teams through the Dock Badge")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--pilot", action="store_true", help="include drafted teams through the Dock Badge")
+    scope.add_argument("--expansion", action="store_true", help="model expansion densities for all eight Gyms")
     args = parser.parse_args()
-    teams = trainer_teams(pilot=args.pilot)
+    drafts = []
+    if args.pilot or args.expansion:
+        drafts.append(DRAFTS / "teams.party")
+    if args.expansion:
+        drafts.append(DRAFTS / "expansion-juniors.party")
+    teams = trainer_teams(*drafts)
     wild = wild_tables()
     award = load_experience()
     exp_share = args.exp_share == "on"
     print(f"Party-wide Exp. Share {args.exp_share.upper()}")
-    if args.pilot:
+    if args.expansion:
+        print_expansion_projections(teams, wild, award, exp_share=exp_share)
+    elif args.pilot:
         print_pilot_projections(teams, wild, award, exp_share=exp_share)
     else:
         print_budgets(teams, wild, award)

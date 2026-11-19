@@ -1,0 +1,67 @@
+[
+  {
+    "leader": "Mica",
+    "sections": [
+      {"name": "Route 1", "habitat": "Brackish", "trainers": ["Pip", "Lio"], "required": ["Pip"], "draft": [[["SURSKIT", 5], ["WOOPER", 6]], [["WINGULL", 6]], [["DEWPIDER", 6], ["ZIGZAGOON", 6]]]},
+      {"name": "Route 2", "habitat": "Causeway", "trainers": ["Sol", "Nella"], "required": ["Sol"], "draft": [[["TYMPOLE", 7], ["WOOPER", 7]], [["MARILL", 8]], [["TAILLOW", 7], ["SHROOMISH", 8]]]},
+      {"name": "Tidepool Cave", "habitat": "Tide Caves", "trainers": ["Reeve", "Inlet"]},
+      {"name": "Saltbloom Gym juniors", "trainers": ["Flint", "Junior Gemma Ash", "Junior Gemma Bramble"]}
+    ]
+  },
+  {
+    "leader": "Isla",
+    "sections": [
+      {"name": "Tidetop Trail", "habitat": "Tidetop", "trainers": ["Hollis", "Ren"], "required": ["Hollis"], "draft": [[["FLETCHLING", 10], ["STARLY", 11]], [["BUDEW", 11]], [["VENIPEDE", 12], ["LOTAD", 12]]]},
+      {"name": "Reedbud Pump House", "required_drafts": 2, "draft": [[["DEWPIDER", 11]], [["SHELLOS", 12], ["TYMPOLE", 12]], [["WOOPER", 12], ["CHEWTLE", 12]], [["BUIZEL", 13]]]},
+      {"name": "Reedbud Gym juniors", "trainers": ["Taiga", "Junior Isla Sorrel", "Junior Isla Mallow"]}
+    ]
+  },
+  {
+    "leader": "Tilda",
+    "sections": [
+      {"name": "Sedge Flats", "habitat": "Sedge Flats", "trainers": ["Linn"], "required_drafts": 1, "draft": [[["TYMPOLE", 14], ["BUIZEL", 15]], [["MARILL", 15]], [["WOOPER", 15], ["MUDBRAY", 15]], [["PINECO", 16], ["LOMBRE", 16]], [["CHEWTLE", 16], ["VENIPEDE", 16]]]},
+      {"name": "Finn rematch", "trainers": ["Finn Rematch"], "required": ["Finn Rematch"]},
+      {"name": "Cinder Quay Gym juniors", "trainers": ["Kit", "Junior Tilda Pyra", "Junior Tilda Clay"]}
+    ]
+  },
+  {
+    "leader": "Orrin",
+    "sections": [
+      {"name": "Kiln Road", "habitat": "Kiln Road", "trainers": ["Kiln Ivo", "Kiln Beck", "Kiln Nell", "Kiln Sal", "Kiln Edda"], "required": ["Kiln Ivo"]},
+      {"name": "Bellmouth Gym juniors", "trainers": ["Mara", "Gym Rue", "Gym Kit"]}
+    ]
+  },
+  {
+    "leader": "Renn",
+    "sections": [
+      {"name": "Sluice field office", "trainers": ["Sluice Moss", "Sluice Jory", "Sluice Tamsin", "Sluice Wick", "Sluice Arden"], "required": ["Sluice Jory", "Sluice Arden"]},
+      {"name": "Foghorn Walk", "habitat": "Foghorn Walk", "trainers": ["Olin", "Foghorn Alba", "Foghorn Eno", "Foghorn Bess", "Foghorn Kell"], "required": ["Foghorn Alba"]},
+      {"name": "Dry Dock salvage barge", "required_drafts": 2, "draft": [[["BINACLE", 23], ["SHELLOS", 23]], [["CHEWTLE", 23], ["WHISMUR", 23]], [["BUIZEL", 23]], [["DREDNAW", 24], ["MAGNEMITE", 24]], [["ELECTRIKE", 24], ["CARKOL", 24]]]},
+      {"name": "Wrackford Gym juniors", "trainers": ["Leda", "Junior Renn Jett", "Junior Renn Neri", "Junior Renn Cove"]}
+    ]
+  },
+  {
+    "leader": "Halda",
+    "sections": [
+      {"name": "Wrackyard", "habitat": "Wrackyard", "trainers": ["Dax", "Mack"], "required": ["Mack"], "draft": [[["SANDILE", 25], ["DRILBUR", 25]], [["MUDBRAY", 26], ["MAGNEMITE", 26]], [["DEDENNE", 26]], [["CARKOL", 27], ["MAGNEMITE", 27]]]},
+      {"name": "Copperhold relay headquarters", "required_drafts": 2, "draft": [[["MAGNEMITE", 26], ["ELECTRIKE", 26]], [["MUDBRAY", 27]], [["DRILBUR", 27], ["CARKOL", 27]], [["MANECTRIC", 28]], [["MAGNETON", 30], ["NUMEL", 29]]]},
+      {"name": "Copperhold Gym juniors", "trainers": ["Luce", "Junior Halda Coil", "Junior Halda Mica", "Junior Halda Ohm"]}
+    ]
+  },
+  {
+    "leader": "Corwin",
+    "sections": [
+      {"name": "Copperline", "habitat": "Copperline", "trainers": ["Bram"], "required_drafts": 1, "draft": [[["BOLDORE", 30], ["ROOKIDEE", 30]], [["MANECTRIC", 30], ["CORVISQUIRE", 31]], [["SWELLOW", 31]], [["CORVISQUIRE", 31], ["MAGNEMITE", 31]], [["GLIGAR", 32], ["SWELLOW", 32]]]},
+      {"name": "Highmoor Gym juniors", "trainers": ["Nila", "Junior Corwin Finch", "Junior Corwin Shear", "Junior Corwin Kite", "Junior Corwin Eider"]}
+    ]
+  },
+  {
+    "leader": "Petra",
+    "sections": [
+      {"name": "Signal Tower", "required_drafts": 2, "draft": [[["CORVISQUIRE", 32], ["ELECTRIKE", 32]], [["MAGNETON", 33]], [["PELIPPER", 33], ["DEDENNE", 33]], [["MANECTRIC", 34], ["BINACLE", 34]], [["CARKOL", 34], ["SWELLOW", 34]], [["MAGNETON", 35], ["CORVISQUIRE", 35]]]},
+      {"name": "Cloudstep Path", "habitat": "Cloudstep Path", "trainers": ["Tess", "Runa"], "required": ["Tess"], "draft": [[["SNOVER", 34], ["SWINUB", 34]], [["VANILLITE", 35], ["CORVISQUIRE", 35]], [["GLIGAR", 36], ["VANILLISH", 36]], [["SNOVER", 37], ["STARAPTOR", 37]]]},
+      {"name": "Coldrun Icehouse", "habitat": "Coldrun Icehouse"},
+      {"name": "Coldrun Gym juniors", "trainers": ["Skye", "Junior Petra Elsie", "Junior Petra Neve", "Junior Petra Ross", "Junior Petra Vail"]}
+    ]
+  }
+]

@@ -1,0 +1,293 @@
+=== TRAINER_MERIDIAN_JUNIOR_GEMMA_ASH ===
+Name: ASH
+
+Rockruff
+Level: 8
+Ability: Keen Eye
+- Tackle
+- Leer
+
+Roggenrola
+Level: 8
+Ability: Sturdy
+- Tackle
+- Harden
+
+=== TRAINER_MERIDIAN_JUNIOR_GEMMA_BRAMBLE ===
+Name: BRAMBLE
+
+Geodude
+Level: 9
+Ability: Rock Head
+- Tackle
+- Defense Curl
+
+Binacle
+Level: 9
+Ability: Tough Claws
+- Scratch
+- Water Gun
+
+=== TRAINER_MERIDIAN_JUNIOR_ISLA_SORREL ===
+Name: SORREL
+
+Lotad
+Level: 12
+Ability: Swift Swim
+- Absorb
+- Growl
+
+Budew
+Level: 13
+Ability: Natural Cure
+- Absorb
+- Growth
+
+=== TRAINER_MERIDIAN_JUNIOR_ISLA_MALLOW ===
+Name: MALLOW
+
+Shroomish
+Level: 13
+Ability: Effect Spore
+- Absorb
+- Stun Spore
+
+Grotle
+Level: 14
+Ability: Overgrow
+- Razor Leaf
+- Withdraw
+
+=== TRAINER_MERIDIAN_JUNIOR_TILDA_PYRA ===
+Name: PYRA
+
+Numel
+Level: 16
+Ability: Simple
+- Incinerate
+- Bulldoze
+
+=== TRAINER_MERIDIAN_JUNIOR_TILDA_CLAY ===
+Name: CLAY
+
+Growlithe
+Level: 16
+Ability: Intimidate
+- Ember
+- Bite
+
+Torkoal
+Level: 17
+Ability: White Smoke
+- Ember
+- Clear Smog
+
+=== TRAINER_MERIDIAN_JUNIOR_RENN_JETT ===
+Name: JETT
+
+Buizel
+Level: 23
+Ability: Swift Swim
+- Water Gun
+- Quick Attack
+
+Shellos
+Level: 23
+Ability: Sticky Hold
+- Water Pulse
+- Mud-Slap
+
+=== TRAINER_MERIDIAN_JUNIOR_RENN_NERI ===
+Name: NERI
+
+Wingull
+Level: 23
+Ability: Keen Eye
+- Water Pulse
+- Wing Attack
+
+Marill
+Level: 24
+Ability: Huge Power
+- Bubble Beam
+- Rollout
+
+=== TRAINER_MERIDIAN_JUNIOR_RENN_COVE ===
+Name: COVE
+
+Chewtle
+Level: 23
+Ability: Strong Jaw
+- Headbutt
+- Bite
+
+Lombre
+Level: 24
+Ability: Rain Dish
+- Mega Drain
+- Astonish
+
+=== TRAINER_MERIDIAN_JUNIOR_HALDA_COIL ===
+Name: COIL
+
+Magnemite
+Level: 26
+Ability: Sturdy
+- Supersonic
+- Thunder Shock
+
+Electrike
+Level: 26
+Ability: Lightning Rod
+- Shock Wave
+- Thunder Fang
+
+=== TRAINER_MERIDIAN_JUNIOR_HALDA_MICA ===
+Name: MICA
+
+Dedenne
+Level: 27
+Ability: Cheek Pouch
+- Nuzzle
+- Parabolic Charge
+
+Electrike
+Level: 27
+Ability: Static
+- Shock Wave
+- Quick Attack
+
+=== TRAINER_MERIDIAN_JUNIOR_HALDA_OHM ===
+Name: OHM
+
+Manectric
+Level: 27
+Ability: Lightning Rod
+- Shock Wave
+- Bite
+
+Magneton
+Level: 30
+Ability: Sturdy
+- Electro Ball
+- Thunder Wave
+
+=== TRAINER_MERIDIAN_JUNIOR_CORWIN_FINCH ===
+Name: FINCH
+
+Rookidee
+Level: 29
+Ability: Keen Eye
+- Pluck
+- Hone Claws
+
+Swellow
+Level: 30
+Ability: Guts
+- Wing Attack
+- Quick Attack
+
+=== TRAINER_MERIDIAN_JUNIOR_CORWIN_SHEAR ===
+Name: SHEAR
+
+Wingull
+Level: 29
+Ability: Hydration
+- Water Pulse
+- Wing Attack
+
+Fletchinder
+Level: 30
+Ability: Flame Body
+- Flame Charge
+- Quick Attack
+
+=== TRAINER_MERIDIAN_JUNIOR_CORWIN_KITE ===
+Name: KITE
+
+Corvisquire
+Level: 31
+Ability: Unnerve
+- Pluck
+- Taunt
+
+Staravia
+Level: 31
+Ability: Intimidate
+- Wing Attack
+- Quick Attack
+
+=== TRAINER_MERIDIAN_JUNIOR_CORWIN_EIDER ===
+Name: EIDER
+
+Pelipper
+Level: 32
+Ability: Keen Eye
+- Water Pulse
+- Wing Attack
+
+Swellow
+Level: 32
+Ability: Guts
+- Aerial Ace
+- Quick Attack
+
+=== TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE ===
+Name: ELSIE
+
+Snover
+Level: 33
+Ability: Snow Warning
+- Razor Leaf
+- Icy Wind
+
+Swinub
+Level: 33
+Ability: Oblivious
+- Ice Shard
+- Mud-Slap
+
+=== TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE ===
+Name: NEVE
+
+Sealeo
+Level: 34
+Ability: Thick Fat
+- Aurora Beam
+- Water Pulse
+
+Vanillite
+Level: 34
+Ability: Ice Body
+- Icy Wind
+- Mist
+
+=== TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS ===
+Name: ROSS
+
+Swinub
+Level: 35
+Ability: Snow Cloak
+- Ice Shard
+- Powder Snow
+
+Vanillish
+Level: 35
+Ability: Ice Body
+- Icy Wind
+- Avalanche
+
+=== TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL ===
+Name: VAIL
+
+Sealeo
+Level: 37
+Ability: Thick Fat
+- Aurora Beam
+- Body Slam
+
+Piloswine
+Level: 38
+Ability: Thick Fat
+- Ice Fang
+- Ice Shard
