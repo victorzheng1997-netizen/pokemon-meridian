@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Check the opening's native map data and on-foot connectivity."""
+"""Validate Meridian's map data, on-foot progression and regional encounters."""
 
+from argparse import ArgumentParser
 from collections import Counter, deque
+from contextlib import redirect_stdout
 from functools import cache
 import json
 from pathlib import Path
@@ -15,9 +17,20 @@ ENGINE = ROOT / ".local/engine"
 DIRECTIONS = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
 OPPOSITE = {"left": "right", "right": "left", "up": "down", "down": "up"}
 TERN = "FLAG_MERIDIAN_RIVAL_RESOLVED"
+GATE_TRIGGERS = {"MeridianBreakwater_TernTrigger": TERN}
 FIRST_BADGE = "FLAG_BADGE01_GET"
+REED_BADGE = "FLAG_BADGE02_GET"
+KILN_BADGE = "FLAG_BADGE03_GET"
+SIGNAL_BADGE = "FLAG_BADGE04_GET"
+DOCK_BADGE = "FLAG_BADGE05_GET"
+COPPER_BADGE = "FLAG_BADGE06_GET"
+SUMMIT_BADGE = "FLAG_BADGE07_GET"
+HIGHMOOR_SURVEY = "FLAG_MERIDIAN_HIGHMOOR_SURVEY"
+COLDRUN_PRESSURE_LOG = "FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG"
 # Emerald encounter behaviors with no surfable-water flag.
 LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
+# Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
+WARP_BEHAVIORS = {0x60, 0x61, 0x65, 0x69}
 
 
 def require(condition, message):
@@ -27,6 +40,11 @@ def require(condition, message):
 
 def read_json(path):
     return json.loads(path.read_text())
+
+
+def compatible_elevations(source, target):
+    # Static reachability treats transition and multilevel tiles as compatible.
+    return source in (0, 15) or target in (0, 15) or source == target
 
 
 @cache
@@ -54,7 +72,12 @@ class Map:
         self.connections = self.data["connections"] or []
         self.objects = self.data["object_events"]
         self.warp_tiles = {(event["x"], event["y"]): event for event in self.warps}
+        require(len(self.warp_tiles) == len(self.warps), f"{self.name}: duplicate warp coordinates")
+        require(len({event["local_id"] for event in self.objects}) == len(self.objects),
+                f"{self.name}: duplicate object local ID")
         primary, secondary = (tileset_data(layout[key]) for key in ("primary_tileset", "secondary_tileset"))
+        self.primary_tileset = layout["primary_tileset"]
+        self.secondary_tileset = layout["secondary_tileset"]
         self.behaviors = primary[0], secondary[0]
         used = primary[1], secondary[1]
 
@@ -63,8 +86,9 @@ class Map:
         require(len(blocks) == self.width * self.height * 2, f"{self.name}: incorrect layout size")
         require(len(border) == 8, f"{self.name}: expected a 2 × 2 border")
         self.blocks = tuple(word for (word,) in struct.iter_unpack("<H", blocks))
+        self.border = struct.unpack("<4H", border)
         # Empty native metatiles have rendered as bright debug fill in mGBA.
-        for section, words in (("layout", self.blocks), ("border", struct.unpack("<4H", border))):
+        for section, words in (("layout", self.blocks), ("border", self.border)):
             for metatile in sorted({word & 0x3FF for word in words}):
                 bank, index = divmod(metatile, 512)
                 require(index < len(used[bank]) and used[bank][index],
@@ -83,12 +107,18 @@ class Map:
         block = self.blocks[y * self.width + x]
         collision = (block >> 10) & 3
         elevation = block >> 12
-        return collision == 0 and elevation in (0, 3, 15)
+        return collision == 0 and elevation in (0, 3, 4, 15)
 
-    def land_encounter(self, x, y):
+    def elevation(self, x, y):
+        return self.blocks[y * self.width + x] >> 12
+
+    def behavior(self, x, y):
         metatile = self.blocks[y * self.width + x] & 0x3FF
         tileset, index = divmod(metatile, 512)
-        return self.behaviors[tileset][index] in LAND_ENCOUNTER_BEHAVIORS
+        return self.behaviors[tileset][index]
+
+    def land_encounter(self, x, y):
+        return self.behavior(x, y) in LAND_ENCOUNTER_BEHAVIORS
 
 
 def crossing(source, dest, connection, x, y):
@@ -113,13 +143,22 @@ def destination(maps, warp):
     return target.id, event["x"], event["y"]
 
 
-def walk(maps, start, hidden_flags):
+def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=()):
+    moved_objects = moved_objects or {}
     blocked = {
-        (area.id, event["x"], event["y"])
+        (area.id, *moved_objects.get((area.id, event["local_id"]), (event["x"], event["y"])))
         for area in maps.values()
         for event in area.objects
         if event["flag"] not in hidden_flags
     }
+    # Step triggers that turn the player back act as walls until their state flag is set.
+    blocked.update(
+        (area.id, event["x"], event["y"])
+        for area in maps.values()
+        for event in area.data["coord_events"]
+        if event["script"] in GATE_TRIGGERS and GATE_TRIGGERS[event["script"]] not in hidden_flags
+    )
+    blocked.update(blocked_tiles)
     seen = {start}
     queue = deque([start])
     while queue:
@@ -132,12 +171,15 @@ def walk(maps, start, hidden_flags):
         for dx, dy in DIRECTIONS.values():
             nx, ny = x + dx, y + dy
             if area.in_bounds(nx, ny):
-                neighbors.add((map_id, nx, ny))
+                if compatible_elevations(area.elevation(x, y), area.elevation(nx, ny)):
+                    neighbors.add((map_id, nx, ny))
                 continue
             for connection in area.connections:
                 dest = maps[connection["map"]]
                 landing = crossing(area, dest, connection, nx, ny)
-                if landing is not None:
+                if landing is not None and dest.in_bounds(*landing) and compatible_elevations(
+                    area.elevation(x, y), dest.elevation(*landing)
+                ):
                     neighbors.add((dest.id, *landing))
 
         for node in neighbors - seen - blocked:
@@ -148,23 +190,29 @@ def walk(maps, start, hidden_flags):
     return seen
 
 
-def validate_dex(source_maps, before_badge):
+def validate_dex(source_maps, badge_stages):
     header = (GAME / "include/constants/meridian_dex.h").read_text()
     order = re.findall(r"^\s+F\(([A-Z0-9_]+)\)", header, re.MULTILINE)
     require(order and len(order) == len(set(order)), "Regional Pokédex is empty or contains duplicates")
     roster = set(order)
 
     lab = (GAME / "data/maps/MeridianLab/scripts.pory").read_text()
-    starters = re.findall(r"\bgivemon\(SPECIES_([A-Z0-9_]+),\s*5\)", lab)
-    require(len(set(starters)) == 3 and set(starters) <= roster, "Starter choices must be in the regional Pokédex")
+    starters = re.findall(r"\bgivemon\(SPECIES_([A-Z0-9_]+),\s*5\s*(?=[,)])", lab)
+    require(len(starters) == len(set(starters)) == 3 and set(starters) <= roster,
+            "Starter choices must be in the regional Pokédex")
 
     encounters = read_json(ENGINE / "src/data/wild_encounters.json")["wild_encounter_groups"]
     wild = next(group for group in encounters if group["label"] == "gWildMonHeaders")
     weights = next(field["encounter_rates"] for field in wild["fields"] if field["type"] == "land_mons")
     require(sum(weights) == 100, "Land encounter weights must sum to 100")
+    meridian_ids = {area.id for area in source_maps}
+    for entry in wild["encounters"]:
+        if entry["map"] in meridian_ids:
+            require(set(entry) <= {"map", "base_label", "land_mons"},
+                    f"{entry['map']}: model the new encounter method in the availability report")
     tables = {entry["map"]: entry["land_mons"] for entry in wild["encounters"] if "land_mons" in entry}
     print(f"Regional Pokédex: {len(order)} ordered entries. Starter choice: {', '.join(starters)}.")
-    catchable_before_badge = set()
+    reachable_tables = []
     for area in source_maps:
         encounter_tiles = {
             (area.id, x, y)
@@ -186,14 +234,21 @@ def validate_dex(source_maps, before_badge):
             require(species in roster, f"{area.name}: {species} absent from regional Pokédex")
             require(1 <= slot["min_level"] <= slot["max_level"] <= 100, f"{area.name}: invalid encounter level")
             rates[species] += weight
-        if encounter_tiles & before_badge:
-            catchable_before_badge.update(rates)
+        first_badge_count = next((badges for badges, tiles in badge_stages if encounter_tiles & tiles), None)
+        require(first_badge_count is not None, f"{area.name}: no reachable land encounter tile")
+        reachable_tables.append((area.data["region_map_section"], first_badge_count, slots))
         levels = f"Lv. {min(slot['min_level'] for slot in slots)}–{max(slot['max_level'] for slot in slots)}"
         summary = ", ".join(f"{species} {rate}%" for species, rate in rates.most_common())
         print(f"{area.name} ({levels}): {summary}")
+    catchable_before_badge = {
+        slot["species"].removeprefix("SPECIES_")
+        for _, badges, slots in reachable_tables if badges == 0
+        for slot in slots
+    }
     require({"MAKUHITA", "SHELLOS", "WOOPER"} <= catchable_before_badge,
             "Missing a pre-badge Rock-type counter")
     print(f"Available before badge 1: {len(catchable_before_badge)} wild species, plus the starter choice.")
+    return order, starters, weights, reachable_tables
 
 
 def interaction_reachable(area, script, reachable):
@@ -201,7 +256,231 @@ def interaction_reachable(area, script, reachable):
     return any((area.id, event["x"] + dx, event["y"] + dy) in reachable for dx, dy in DIRECTIONS.values())
 
 
-def validate():
+def map_script(area):
+    return (GAME / "data/maps" / area.name / "scripts.pory").read_text()
+
+
+def moved_object(area, local_id):
+    move = re.search(rf"setobjectxyperm\({local_id},\s*(\d+),\s*(\d+)\)", map_script(area))
+    require(move is not None, f"{area.name}: missing moved position for {local_id}")
+    position = tuple(map(int, move.groups()))
+    require(area.walkable(*position), f"{area.name}: {local_id} moves to an impassable tile")
+    return {(area.id, local_id): position}
+
+
+
+def deep_map_warnings(source_maps, maps, states, limit):
+    """Advisory static audit. Story snapshots are not a full script interpreter.
+
+    Coordinates are map-local. Dynamic tiles and mobile/conditional objects make
+    these candidates for emulator review, not proof of a playability defect.
+    """
+    findings = {}
+    # Native pairs used in Meridian. Report the suspect placement so an
+    # intentional variant can be checked against the tileset and emulator.
+    required_neighbors = {
+        "gTileset_PokemonCenter": {0x25E: (0, 1, 0x266)},
+        "gTileset_Shop": {0x233: (1, 0, 0x234), 0x234: (-1, 0, 0x233)},
+        "gTileset_Slateport": {0x2DC: (0, -1, 0x2D4)},
+    }
+
+    def warn(kind, text):
+        findings.setdefault(kind, []).append(text)
+
+    def z(area, x, y):
+        return area.elevation(x, y)
+
+    def tile(area, x, y):
+        return area.blocks[y * area.width + x] & 0x3FF
+
+    def interaction(area, event, x, y, seen, is_object):
+        facing = event.get("player_facing_dir", "BG_EVENT_PLAYER_FACING_ANY")
+        names = {(0, -1): "NORTH", (0, 1): "SOUTH", (1, 0): "EAST", (-1, 0): "WEST"}
+        for (dx, dy), name in names.items():
+            if not is_object and facing not in ("BG_EVENT_PLAYER_FACING_ANY", "BG_EVENT_PLAYER_FACING_" + name):
+                continue
+            # dx,dy is the direction the player faces towards the event.
+            for distance in ((1, 2) if is_object else (1,)):
+                px, py = x - dx * distance, y - dy * distance
+                if (area.id, px, py) not in seen or not compatible_elevations(z(area, px, py), int(event.get("elevation", 0))):
+                    continue
+                if distance == 2 and (not area.in_bounds(x - dx, y - dy)
+                                      or area.behavior(x - dx, y - dy) != 0x80):
+                    continue
+                return True
+        return False
+
+    scripts = {area.id: map_script(area) for area in source_maps}
+    mutable_tiles = {
+        map_id: {(int(x), int(y)) for x, y in re.findall(r"setmetatile\(\s*(\d+)\s*,\s*(\d+)\s*,", script)}
+        for map_id, script in scripts.items()
+    }
+    union = set().union(*(seen for seen, _, _ in states))
+    for area in source_maps:
+        script = scripts[area.id]
+        mutable = mutable_tiles[area.id]
+        for x, y in sorted(mutable):
+            require(area.in_bounds(x, y), f"{area.name}: scripted tile outside the layout at ({x}, {y})")
+        positions = {}
+        for local_id, x, y in re.findall(r"setobjectxyperm\(\s*(\w+)\s*,\s*(\d+)\s*,\s*(\d+)", script):
+            positions.setdefault(local_id, set()).add((int(x), int(y)))
+        # Check each event against a snapshot in which it is actually visible.
+        for event in area.objects + area.data["bg_events"]:
+            is_object = "local_id" in event
+            if is_object and event["script"] == "0x0":
+                continue
+            candidates = {(event["x"], event["y"])}
+            if is_object:
+                candidates |= positions.get(event["local_id"], set())
+            accessible = False
+            for seen, hidden, moved in states:
+                if is_object and event["flag"] in hidden:
+                    continue
+                location = moved.get((area.id, event["local_id"]), (event["x"], event["y"])) if is_object else (event["x"], event["y"])
+                if interaction(area, event, *location, seen, is_object):
+                    accessible = True
+                    break
+            if not accessible:
+                label = event.get("local_id", event.get("script", "background event"))
+                extra = " (scripted positions: " + ", ".join(map(str, sorted(candidates))) + ")" if len(candidates) > 1 else ""
+                warn("interaction", f"{area.name} ({event['x']}, {event['y']}): {label}{extra}")
+
+        # The native General tree is a fixed four-metatile assembly.
+        tree = {0x1D4: (0, 0), 0x1D5: (1, 0), 0x1DC: (0, 1), 0x1DD: (1, 1)}
+        expected = {(0, 0): 0x1D4, (1, 0): 0x1D5, (0, 1): 0x1DC, (1, 1): 0x1DD}
+        tile_pairs = required_neighbors.get(area.secondary_tileset, {})
+        for y in range(area.height):
+            for x in range(area.width):
+                t = tile(area, x, y)
+                if (x, y) in mutable:
+                    continue
+                if t in tile_pairs:
+                    dx, dy, neighbor = tile_pairs[t]
+                    nx, ny = x + dx, y + dy
+                    if not area.in_bounds(nx, ny) or tile(area, nx, ny) != neighbor:
+                        warn("assembly joint", f"{area.name} ({x}, {y}): 0x{t:03X} expects 0x{neighbor:03X} at ({nx}, {ny})")
+                if area.primary_tileset != "gTileset_General":
+                    continue
+                if t == 0x1CD and (y == 0 or tile(area, x, y - 1) != 0x1C5):
+                    warn("assembly joint", f"{area.name} ({x}, {y}): native Gym door is missing its entrance header")
+                if t in (0x1BA, 0x1BB) and area.in_bounds(x, y + 1) and z(area, x, y + 1) == 1:
+                    warn("dock edge", f"{area.name} ({x}, {y}): branch piece 0x{t:03X} ends over water")
+                if (t == 0x1B9 and area.walkable(x, y) and 1 < area.height - y <= 5
+                        and z(area, x, y + 1) == 1 and any(word & 0x3FF != 0x170 for word in area.border)):
+                    warn("camera border", f"{area.name} ({x}, {y}): waterfront may expose the non-water map border")
+                if t not in tree:
+                    continue
+                ox, oy = tree[t]
+                root = (x - ox, y - oy)
+                for (tx, ty), wanted in expected.items():
+                    nx, ny = root[0] + tx, root[1] + ty
+                    if not area.in_bounds(nx, ny) or ((nx, ny) not in mutable and tile(area, nx, ny) != wanted):
+                        warn("tree joint", f"{area.name} ({x}, {y}): 0x{t:03X} expects 0x{wanted:03X} at ({nx}, {ny})")
+                if (area.blocks[y * area.width + x] >> 10) & 3 != 1:
+                    warn("tree collision", f"{area.name} ({x}, {y}): 0x{t:03X} has collision {(area.blocks[y * area.width + x] >> 10) & 3}, expected 1")
+
+        # Geometric components intentionally ignore temporary object blockers.
+        stationary_objects = {
+            (obj["x"], obj["y"]) for obj in area.objects
+            if obj["flag"] == "0" and obj["movement_type"].startswith("MOVEMENT_TYPE_FACE_")
+            and obj["local_id"] not in positions
+        }
+        remaining = {(x, y) for y in range(area.height) for x in range(area.width) if area.walkable(x, y)}
+        while remaining:
+            start = min(remaining, key=lambda point: (point[1], point[0]))
+            component = {start}
+            remaining.remove(start)
+            queue = deque([start])
+            while queue:
+                x, y = queue.popleft()
+                for dx, dy in DIRECTIONS.values():
+                    q = (x + dx, y + dy)
+                    if q in remaining and compatible_elevations(z(area, x, y), z(area, *q)):
+                        remaining.remove(q)
+                        component.add(q)
+                        queue.append(q)
+            if not component <= stationary_objects and not any((area.id, x, y) in union for x, y in component):
+                dynamic = bool(component & mutable)
+                warn("disconnected component", f"{area.name} {start}: {len(component)} walkable tiles, no sampled story-state access" + ("; contains scripted tiles" if dynamic else ""))
+
+        # A short, one-tile-wide spur is only suspicious if no event, warp,
+        # encounter, map edge, or scripted tile can give it a purpose.
+        walkable = {(x, y) for y in range(area.height) for x in range(area.width) if area.walkable(x, y)}
+        def neighbors(point):
+            x, y = point
+            return {(x + dx, y + dy) for dx, dy in DIRECTIONS.values()} & walkable
+        event_points = {(e["x"], e["y"]) for e in area.objects + area.data["bg_events"] + area.data["coord_events"] + area.warps}
+        for endpoint in sorted(walkable, key=lambda p: (p[1], p[0])):
+            if (area.id, *endpoint) not in union or len(neighbors(endpoint)) != 1:
+                continue
+            path, prev, cur = [], None, endpoint
+            while len(path) < 20:
+                path.append(cur)
+                options = neighbors(cur) - ({prev} if prev else set())
+                if len(options) != 1:
+                    break
+                prev, cur = cur, next(iter(options))
+                if len(neighbors(cur)) != 2:
+                    break
+            if len(path) < 3 or cur in path or len(path) >= 20:
+                continue
+            vicinity = set(path)
+            for point in path:
+                vicinity |= {(point[0] + dx, point[1] + dy) for dx, dy in DIRECTIONS.values()}
+            if vicinity & event_points or vicinity & mutable or any(area.land_encounter(*p) or p[0] in (0, area.width - 1) or p[1] in (0, area.height - 1) for p in path):
+                continue
+            warn("possible dead-end", f"{area.name} {endpoint}: {len(path)}-tile spur, no nearby event or land encounter")
+
+        for connection in area.connections:
+            target = maps[connection["map"]]
+            if area.id > target.id:
+                continue
+            direction = connection["direction"]
+            edges = ([(0, y, -1, y) for y in range(area.height)] if direction == "left" else
+                     [(area.width - 1, y, area.width, y) for y in range(area.height)] if direction == "right" else
+                     [(x, 0, x, -1) for x in range(area.width)] if direction == "up" else
+                     [(x, area.height - 1, x, area.height) for x in range(area.width)])
+            for x, y, nx, ny in edges:
+                landing = crossing(area, target, connection, nx, ny)
+                if landing is None or not target.in_bounds(*landing):
+                    continue
+                lx, ly = landing
+                reverse = next((c for c in target.connections if c["map"] == area.id and c["direction"] == OPPOSITE[direction] and c["offset"] == -connection["offset"]), None)
+                back = crossing(target, area, reverse, lx + DIRECTIONS[OPPOSITE[direction]][0], ly + DIRECTIONS[OPPOSITE[direction]][1]) if reverse else None
+                if back != (x, y):
+                    warn("seam geometry", f"{area.name} ({x}, {y}) to {target.name} ({lx}, {ly}): reverse crossing is {back}")
+                if (x, y) in mutable or (lx, ly) in mutable_tiles[target.id]:
+                    continue
+                if area.walkable(x, y) != target.walkable(lx, ly):
+                    warn("seam collision", f"{area.name} ({x}, {y}) to {target.name} ({lx}, {ly}): walkability differs")
+                elif area.walkable(x, y) and not compatible_elevations(z(area, x, y), z(target, lx, ly)):
+                    warn("seam elevation", f"{area.name} ({x}, {y}) to {target.name} ({lx}, {ly}): elevations {z(area, x, y)}/{z(target, lx, ly)}")
+                # Compare only unambiguous material IDs/behaviors, not arbitrary
+                # ground graphics, bridge edges, or path-like normal behaviors.
+                def material(a, px, py):
+                    behavior = a.behavior(px, py)
+                    if behavior in (0x10, 0x11, 0x12, 0x15):
+                        return "water"
+                    if tile(a, px, py) in (0x00D, 0x015):
+                        return "vegetation"
+                    if behavior == 0x21:
+                        return "sand/path"
+                    return None
+                a, b = material(area, x, y), material(target, lx, ly)
+                if a and b and a != b:
+                    warn("seam material", f"{area.name} ({x}, {y}) {a} to {target.name} ({lx}, {ly}) {b}")
+
+    print("Deep map QA: advisory static checks; verify candidates in mGBA (dynamic scripts, Z, and one-way terrain may affect results).")
+    for kind, entries in sorted(findings.items()):
+        print(f"  {kind}: {len(entries)} candidate(s)")
+        for entry in entries[:limit]:
+            print(f"    {entry}")
+        if limit is not None and len(entries) > limit:
+            print(f"    ... {len(entries) - limit} more omitted")
+    if not findings:
+        print("  No candidates found in sampled states.")
+
+def validate(warning_limit=12):
     groups = read_json(ENGINE / "data/maps/map_groups.json")
     require("gMapGroup_Meridian" in groups["group_order"], "Meridian map group is unregistered")
     registered = set(groups["gMapGroup_Meridian"])
@@ -216,6 +495,8 @@ def validate():
     for area in source_maps:
         for warp in area.warps:
             require(area.walkable(warp["x"], warp["y"]), f"{area.name}: impassable warp tile: {warp}")
+            require(area.behavior(warp["x"], warp["y"]) in WARP_BEHAVIORS,
+                    f"{area.name}: no warp behavior at ({warp['x']}, {warp['y']})")
             target_id, x, y = destination(maps, warp)
             target = maps[target_id]
             require(target.walkable(x, y), f"{area.name}: impassable destination in {target.name}")
@@ -241,15 +522,289 @@ def validate():
     before = walk(maps, start, set())
     opening_flags = {TERN, "FLAG_SYS_POKEMON_GET"}
     after = walk(maps, start, opening_flags)
-    after_badge = walk(maps, start, opening_flags | {FIRST_BADGE})
+    caves = maps["MAP_MERIDIAN_TIDE_CAVES"]
+    require(all(word & 0x3FF != 0x287 for word in caves.border),
+            "Tidepool Cave: the 0x287 border repeats blue patterned fill outside the cave")
+    reedbud = maps["MAP_MERIDIAN_REEDBUD"]
+    plank_tiles = {(reedbud.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x170,\s*TRUE\)", map_script(reedbud)
+    )}
+    require(sum(reedbud.walkable(x, y) for _, x, y in plank_tiles) == 2,
+            "Reedbud's opened walkway must have two walkable plank tiles")
+    moved = moved_object(caves, "LOCALID_MERIDIAN_CAVE_WARDEN")
+    drum_flags = opening_flags | {FIRST_BADGE, "FLAG_MERIDIAN_REEDBUD_DRUM_READ"}
+    after_badge = walk(maps, start, opening_flags | {FIRST_BADGE}, moved, plank_tiles)
+    after_sluice = walk(maps, start, opening_flags | {FIRST_BADGE}, moved)
+    after_drum = walk(maps, start, drum_flags, moved)
+    sedge = maps["MAP_MERIDIAN_SEDGE_FLATS"]
+    cinder = maps["MAP_MERIDIAN_CINDER_QUAY"]
+    kiln_gate = {(cinder.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x1C[89A],\s*TRUE\)", map_script(cinder)
+    )}
+    require(len(kiln_gate) == 3 and all(cinder.walkable(x, y) for _, x, y in kiln_gate),
+            "Cinder north cut must open three walkable freight gate tiles")
+    shed = maps["MAP_MERIDIAN_CINDER_SHED"]
+    cinder_gym = maps["MAP_MERIDIAN_CINDER_GYM"]
+    shutter_tiles = {(cinder_gym.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x22[014],\s*TRUE\)", map_script(cinder_gym)
+    )}
+    shutter_rows = sorted({y for _, _, y in shutter_tiles})
+    require(len(shutter_tiles) == 6 and len(shutter_rows) == 2
+            and all(cinder_gym.walkable(x, y) for _, x, y in shutter_tiles),
+            "Cinder's two shutters must each open three walkable tiles")
+    upper_shutter = {tile for tile in shutter_tiles if tile[2] == shutter_rows[0]}
+    moved |= moved_object(reedbud, "LOCALID_MERIDIAN_REEDBUD_GATE")
+    reed_flags = drum_flags | {REED_BADGE}
+    after_reed = walk(maps, start, reed_flags, moved, kiln_gate)
+    moved |= moved_object(sedge, "LOCALID_MERIDIAN_FINN_REMATCH")
+    after_rematch = walk(maps, start, reed_flags, moved, kiln_gate)
+    moved |= moved_object(cinder, "LOCALID_MERIDIAN_CINDER_FOREMAN")
+    moved |= moved_object(shed, "LOCALID_MERIDIAN_RUSK")
+    after_manifest = walk(maps, start, reed_flags, moved, shutter_tiles | kiln_gate)
+    after_lower_vent = walk(maps, start, reed_flags, moved, upper_shutter | kiln_gate)
+    after_upper_vent = walk(maps, start, reed_flags, moved, kiln_gate)
+    kiln_flags = reed_flags | {KILN_BADGE}
+    bellmouth_gym = maps["MAP_MERIDIAN_BELLMOUTH_GYM"]
+    signal_gate = {(bellmouth_gym.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x231,\s*TRUE\)", map_script(bellmouth_gym)
+    )}
+    require(len(signal_gate) == 2 and all(bellmouth_gym.walkable(x, y) for _, x, y in signal_gate),
+            "Bellmouth's signal gate must open two walkable rail tiles")
+    bellmouth = maps["MAP_MERIDIAN_BELLMOUTH"]
+    foghorn_gate = {(bellmouth.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x234,\s*TRUE\)", map_script(bellmouth)
+    )}
+    require(len(foghorn_gate) == 2 and all(bellmouth.walkable(x, y) for _, x, y in foghorn_gate),
+            "Bellmouth's east gate must open both lanes to Foghorn Walk")
+    wrackford_gym = maps["MAP_MERIDIAN_WRACKFORD_GYM"]
+    dock_bridge = {(wrackford_gym.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x202,\s*TRUE\)", map_script(wrackford_gym)
+    )}
+    require(len(dock_bridge) == 6 and all(wrackford_gym.walkable(x, y) for _, x, y in dock_bridge),
+            "Wrackford's gangway must open the full two-lane span to Renn")
+    wrackford = maps["MAP_MERIDIAN_WRACKFORD"]
+    yard_gate = {(wrackford.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x14[89A],\s*TRUE\)", map_script(wrackford)
+    )}
+    require(len(yard_gate) == 3 and all(wrackford.walkable(x, y) for _, x, y in yard_gate),
+            "Wrackford's north gate must open all three yard road tiles")
+    copperhold = maps["MAP_MERIDIAN_COPPERHOLD"]
+    tram_gate = {(copperhold.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x2D4,\s*TRUE\)", map_script(copperhold)
+    )}
+    require(len(tram_gate) == 1 and all((x, y) in copperhold.warp_tiles for _, x, y in tram_gate),
+            "Copperhold's shutter must block the lower tram door before repairs")
+    copperhold_gym = maps["MAP_MERIDIAN_COPPERHOLD_GYM"]
+    test_bay = {(copperhold_gym.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x22[23AB],\s*TRUE\)", map_script(copperhold_gym)
+    ) if copperhold_gym.walkable(int(x), int(y))}
+    require(len(test_bay) == 4, "Copperhold Gym's center beam must open all four test bay tiles")
+    copperline_gate = {(copperhold.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x14[89A],\s*TRUE\)", map_script(copperhold)
+    )}
+    require(len(copperline_gate) == 3 and all(copperhold.walkable(x, y) for _, x, y in copperline_gate),
+            "Copperhold's north fence must open all three Copperline tiles")
+    copperline = maps["MAP_MERIDIAN_COPPERLINE"]
+    storm_gap = {(copperline.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x0A1,\s*TRUE\)", map_script(copperline)
+    )}
+    require(len(storm_gap) == 4 and all(copperline.walkable(x, y) for _, x, y in storm_gap),
+            "The rescue must repair the full Copperline footbridge")
+    highmoor_gym = maps["MAP_MERIDIAN_HIGHMOOR_GYM"]
+    decks = {(highmoor_gym.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x20D,\s*TRUE\)", map_script(highmoor_gym)
+    )}
+    deck_rows = sorted({y for _, _, y in decks})
+    require(len(decks) == 4 and len(deck_rows) == 2
+            and all(highmoor_gym.walkable(x, y) for _, x, y in decks),
+            "Highmoor Gym must open two complete two-tile gates")
+    east_deck = {cell for cell in decks if cell[2] == deck_rows[0]}
+    highmoor = maps["MAP_MERIDIAN_HIGHMOOR"]
+    cloudstep_gate = {(highmoor.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x234,\s*TRUE\)", map_script(highmoor)
+    )}
+    require(len(cloudstep_gate) == 2 and all(highmoor.walkable(x, y) for _, x, y in cloudstep_gate),
+            "Highmoor must open both lanes to Cloudstep Path")
+    cold_gym = maps["MAP_MERIDIAN_COLDRUN_GYM"]
+    ice_crossing = {(cold_gym.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x20D,\s*TRUE\)", map_script(cold_gym)
+    )}
+    require(len(ice_crossing) == 4 and all(cold_gym.walkable(x, y) for _, x, y in ice_crossing),
+            "Coldrun Gym must open the full two-lane footbridge")
+    cloudstep_closed = cloudstep_gate | ice_crossing
+    before_call = walk(maps, start, kiln_flags, moved, signal_gate | foghorn_gate)
+    after_kiln = walk(maps, start, kiln_flags, moved, foghorn_gate)
+    signal_flags = kiln_flags | {SIGNAL_BADGE, "FLAG_MERIDIAN_PELL_RECORD_READ"}
+    before_bridge = walk(maps, start, signal_flags, moved, dock_bridge | yard_gate)
+    after_bridge = walk(maps, start, signal_flags, moved, yard_gate)
+    dock_flags = signal_flags | {DOCK_BADGE}
+    before_tram = walk(maps, start, dock_flags, moved, tram_gate | test_bay | copperline_gate)
+    after_tram = walk(maps, start, dock_flags, moved, test_bay | copperline_gate)
+    after_test = walk(maps, start, dock_flags, moved, copperline_gate)
+    copper_flags = dock_flags | {COPPER_BADGE}
+    rescue_flags = copper_flags | {"FLAG_MERIDIAN_COPPERLINE_RESCUE"}
+    before_rescue = walk(maps, start, copper_flags, moved, storm_gap | decks | cloudstep_closed)
+    after_rescue = walk(maps, start, rescue_flags, moved, decks | cloudstep_closed)
+    after_west_deck = walk(maps, start, rescue_flags, moved, east_deck | cloudstep_closed)
+    after_east_deck = walk(maps, start, rescue_flags, moved, cloudstep_closed)
+    summit_flags = rescue_flags | {SUMMIT_BADGE}
+    after_summit = walk(maps, start, summit_flags, moved, cloudstep_closed)
+    survey_flags = summit_flags | {HIGHMOOR_SURVEY}
+    after_survey = walk(maps, start, survey_flags, moved, ice_crossing)
+    after_intake = walk(maps, start, survey_flags | {COLDRUN_PRESSURE_LOG}, moved)
+    states = [
+        (before, set(), {}),
+        (after, opening_flags, {}),
+        (after_badge, opening_flags | {FIRST_BADGE}, moved_object(caves, "LOCALID_MERIDIAN_CAVE_WARDEN")),
+        (after_sluice, opening_flags | {FIRST_BADGE}, moved_object(caves, "LOCALID_MERIDIAN_CAVE_WARDEN")),
+        (after_drum, drum_flags, moved_object(caves, "LOCALID_MERIDIAN_CAVE_WARDEN")),
+        (after_reed, reed_flags, moved_object(caves, "LOCALID_MERIDIAN_CAVE_WARDEN") | moved_object(reedbud, "LOCALID_MERIDIAN_REEDBUD_GATE")),
+        (after_rematch, reed_flags, {k: v for k, v in moved.items() if k[0] not in (cinder.id, shed.id)}),
+        (after_manifest, reed_flags, moved),
+        (after_lower_vent, reed_flags, moved),
+        (after_upper_vent, reed_flags, moved),
+        (before_call, kiln_flags, moved),
+        (after_kiln, kiln_flags, moved),
+        (before_bridge, signal_flags, moved),
+        (after_bridge, signal_flags, moved),
+        (before_tram, dock_flags, moved),
+        (after_tram, dock_flags, moved),
+        (after_test, dock_flags, moved),
+        (before_rescue, copper_flags, moved),
+        (after_rescue, rescue_flags, moved),
+        (after_west_deck, rescue_flags, moved),
+        (after_east_deck, rescue_flags, moved),
+        (after_summit, summit_flags, moved),
+        (after_survey, survey_flags, moved),
+        (after_intake, survey_flags | {COLDRUN_PRESSURE_LOG}, moved),
+    ]
+    deep_map_warnings(source_maps, maps, states, warning_limit)
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
     require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Finn")
-    require({map_id for map_id, _, _ in after} == set(maps), "Opening has an unreachable map after Finn")
+    second_badge_maps = {sedge.id} | {name for name in maps if name.startswith("MAP_MERIDIAN_CINDER")}
+    first_badge_maps = {"MAP_MERIDIAN_TIDETOP"} | {name for name in maps if name.startswith("MAP_MERIDIAN_REEDBUD")}
+    third_badge_maps = {"MAP_MERIDIAN_KILN_ROAD"} | {name for name in maps if name.startswith("MAP_MERIDIAN_BELLMOUTH")}
+    fourth_badge_maps = {"MAP_MERIDIAN_FOGHORN_WALK", "MAP_MERIDIAN_DRY_DOCK"} | {
+        name for name in maps if name.startswith("MAP_MERIDIAN_WRACKFORD")
+    }
+    fifth_badge_maps = {"MAP_MERIDIAN_WRACKYARD"} | {
+        name for name in maps if name.startswith("MAP_MERIDIAN_COPPERHOLD")
+    }
+    sixth_badge_maps = {copperline.id, "MAP_MERIDIAN_SIGNAL_TOWER"} | {
+        name for name in maps if name.startswith("MAP_MERIDIAN_HIGHMOOR")
+    }
+    seventh_badge_maps = {"MAP_MERIDIAN_CLOUDSTEP_PATH"} | {
+        name for name in maps if name.startswith("MAP_MERIDIAN_COLDRUN")
+    }
+    through_highmoor = set(maps) - seventh_badge_maps
+    through_copperhold = through_highmoor - sixth_badge_maps
+    first_act = through_copperhold - third_badge_maps - fourth_badge_maps - fifth_badge_maps
+    require({map_id for map_id, _, _ in after} == first_act - first_badge_maps - second_badge_maps,
+            "Unexpected map reachability before the Shoal Badge")
+    reed_gym = "MAP_MERIDIAN_REEDBUD_GYM"
+    require({map_id for map_id, _, _ in after_badge} == first_act - second_badge_maps - {reed_gym},
+            "Unexpected map reachability before inspecting the old drum")
+    require({map_id for map_id, _, _ in after_drum} == first_act - second_badge_maps,
+            "Unexpected reachability before the Reed Badge")
+    require({map_id for map_id, _, _ in after_reed} == first_act - (second_badge_maps - {sedge.id}),
+            "Unexpected reachability before the rematch")
+    require({map_id for map_id, _, _ in after_rematch} == first_act - {cinder_gym.id},
+            "Unexpected reachability before the manifest")
+    require({map_id for map_id, _, _ in after_manifest} == first_act, "Unexpected reachability after the manifest")
+    require({map_id for map_id, _, _ in after_upper_vent} == first_act,
+            "The freight gate must hold until the Kiln Badge")
+    require({map_id for map_id, _, _ in after_kiln} == through_copperhold - fourth_badge_maps - fifth_badge_maps,
+            "Foghorn Walk must be the next stretch after the Signal Badge")
+    require({map_id for map_id, _, _ in after_bridge} == through_copperhold - fifth_badge_maps,
+            "The Dock Badge must gate Wrackyard and Copperhold")
+    require({map_id for map_id, _, _ in before_tram} == through_copperhold - {copperhold_gym.id}
+            and {map_id for map_id, _, _ in after_tram} == through_copperhold,
+            "The repaired tram must open the route to Copperhold Gym")
+    require({map_id for map_id, _, _ in before_rescue} == through_copperhold | {copperline.id}
+            and {map_id for map_id, _, _ in after_rescue} == through_highmoor,
+            "The Copper Badge must open Copperline and the repaired bridge must open Highmoor")
+    require({map_id for map_id, _, _ in after_summit} == through_highmoor
+            and {map_id for map_id, _, _ in after_survey} == set(maps),
+            "The Summit Badge and Pell's survey must gate Cloudstep Path and Coldrun")
+    for bell in ("ShortBell", "LongBell"):
+        require(interaction_reachable(bellmouth_gym, "MeridianBellmouthGym_" + bell, before_call),
+                f"Bellmouth's {bell} is unreachable before the practice call")
+    orrin = "MeridianBellmouthGym_Orrin"
+    require(not interaction_reachable(bellmouth_gym, orrin, before_call)
+            and interaction_reachable(bellmouth_gym, orrin, after_kiln),
+            "Bellmouth's practice call must gate Orrin")
+    dry_dock = maps["MAP_MERIDIAN_DRY_DOCK"]
+    foghorn = maps["MAP_MERIDIAN_FOGHORN_WALK"]
+    for area, label in (
+        (dry_dock, "MeridianDryDock_Device"),
+        (wrackford_gym, "MeridianWrackfordGym_Winch"),
+        (foghorn, "MeridianFoghornWalk_Magnet"),
+    ):
+        require(interaction_reachable(area, label, before_bridge),
+                f"{area.name}: {label} unreachable before raising the gym gangway")
+    renn = "MeridianWrackfordGym_Renn"
+    require(not interaction_reachable(wrackford_gym, renn, before_bridge)
+            and interaction_reachable(wrackford_gym, renn, after_bridge),
+            "Wrackford's gangway must gate Renn")
+    for relay in ("RelayOne", "RelayTwo", "RelayThree"):
+        require(interaction_reachable(copperhold, f"MeridianCopperhold_{relay}", before_tram),
+                f"Copperhold {relay} unreachable before repairing the tram")
+    wrackyard = maps["MAP_MERIDIAN_WRACKYARD"]
+    require(interaction_reachable(wrackyard, "MeridianWrackyard_SoftSand", before_tram),
+            "Wrackyard's lift turnout reward is unreachable")
+    halda = "MeridianCopperholdGym_Halda"
+    require(interaction_reachable(copperhold_gym, "MeridianCopperholdGym_TestSwitch", after_tram)
+            and not interaction_reachable(copperhold_gym, halda, after_tram)
+            and interaction_reachable(copperhold_gym, halda, after_test),
+            "The test bay switch must gate Halda")
+    for event in ("Finn", "Winch", "HardStone"):
+        require(interaction_reachable(copperline, f"MeridianCopperline_{event}", before_rescue),
+                f"Copperline {event} unreachable before the footbridge repair")
+    east_control = "MeridianHighmoorGym_EastControl"
+    corwin = "MeridianHighmoorGym_Corwin"
+    require(interaction_reachable(highmoor_gym, "MeridianHighmoorGym_WestControl", after_rescue)
+            and not interaction_reachable(highmoor_gym, east_control, after_rescue)
+            and interaction_reachable(highmoor_gym, east_control, after_west_deck)
+            and not interaction_reachable(highmoor_gym, corwin, after_west_deck)
+            and interaction_reachable(highmoor_gym, corwin, after_east_deck),
+            "Highmoor's levers must open the lower and upper bays in order")
+    tower = maps["MAP_MERIDIAN_SIGNAL_TOWER"]
+    for event in ("Reset", "Pell"):
+        require(interaction_reachable(tower, f"MeridianSignalTower_{event}", after_rescue),
+                f"Signal Tower {event} is unreachable")
+    icehouse = maps["MAP_MERIDIAN_COLDRUN_ICEHOUSE"]
+    for event in ("Mina", "Ice"):
+        require(interaction_reachable(icehouse, f"MeridianColdrunIcehouse_{event}", after_survey),
+                f"Coldrun Icehouse {event} is unreachable")
+    petra = "MeridianColdrunGym_Petra"
+    require(interaction_reachable(cold_gym, "MeridianColdrunGym_Winter", after_survey)
+            and not interaction_reachable(cold_gym, petra, after_survey)
+            and interaction_reachable(cold_gym, petra, after_intake),
+            "Coldrun's winter intake must gate Petra")
+    require(interaction_reachable(reedbud, "MeridianReedbud_Lever", after_badge), "Sluice wheel unreachable")
+    require(not interaction_reachable(reedbud, "MeridianReedbud_Drum", after_badge), "Old drum reachable before the wheel")
+    require(interaction_reachable(reedbud, "MeridianReedbud_Drum", after_sluice), "Old drum unreachable after the wheel")
+    nursery = "MeridianReedbud_NurseryKeeper"
+    require(not interaction_reachable(reedbud, nursery, after_badge)
+            and interaction_reachable(reedbud, nursery, after_sluice),
+            "Reedbud's south bank must be reachable after lowering the plank")
+    require(interaction_reachable(sedge, "MeridianSedgeFlats_Finn", after_reed), "Finn's rematch unreachable")
+    require(interaction_reachable(sedge, "MeridianSedgeFlats_Gauge", after_reed), "Sedge Flats gauge unreachable")
+    require(interaction_reachable(shed, "MeridianCinderShed_Manifest", after_rematch), "Cinder manifest unreachable")
+    require(interaction_reachable(cinder, "MeridianCinderQuay_Cargo", after_rematch), "Cinder pier cache unreachable")
+    require(interaction_reachable(cinder_gym, "MeridianCinderGym_LowerValve", after_manifest),
+            "Lower Cinder valve unreachable")
+    require(not interaction_reachable(cinder_gym, "MeridianCinderGym_UpperValve", after_manifest)
+            and interaction_reachable(cinder_gym, "MeridianCinderGym_UpperValve", after_lower_vent),
+            "The first shutter must gate the upper Cinder valve")
+    require(not interaction_reachable(cinder_gym, "MeridianCinderGym_Tilda", after_lower_vent)
+            and interaction_reachable(cinder_gym, "MeridianCinderGym_Tilda", after_upper_vent),
+            "The second shutter must gate Tilda")
     for checkpoint, location in checkpoints.items():
-        require(location in after, f"Unreachable heal point: {checkpoint}")
+        require(location in after_intake, f"Unreachable heal point: {checkpoint}")
     for area in source_maps:
         for x, y in area.warp_tiles:
-            require((area.id, x, y) in after, f"Unreachable warp in {area.name} at ({x}, {y})")
+            require((area.id, x, y) in after_intake, f"Unreachable warp in {area.name} at ({x}, {y})")
     gate = maps["MAP_MERIDIAN_BREAKWATER"]
     tern = next(event for event in gate.objects if event["local_id"] == "LOCALID_MERIDIAN_TERN")
     require(tern["flag"] == TERN, "Finn is missing the gate state flag")
@@ -266,17 +821,52 @@ def validate():
     for map_id, interactions in required_interactions.items():
         for script in interactions:
             require(interaction_reachable(maps[map_id], script, after), f"Unreachable interaction: {script}")
-    caves = maps["MAP_MERIDIAN_TIDE_CAVES"]
+    for map_id, script, stage in (
+        ("MAP_MERIDIAN_SALTWICK_BRINE_HOUSE", "MeridianSaltwickBrineHouse_Etta", after),
+        ("MAP_MERIDIAN_REEDBUD_FIELD_HOUSE", "MeridianReedbudFieldHouse_Wren", after_badge),
+        ("MAP_MERIDIAN_CINDER_CREW_HOUSE", "MeridianCinderCrewHouse_Milo", after_rematch),
+        ("MAP_MERIDIAN_KILN_ROAD", "MeridianKilnRoad_Brickmaker", after_kiln),
+        ("MAP_MERIDIAN_BELLMOUTH_OFFICE", "MeridianBellmouthOffice_Pell", after_kiln),
+    ):
+        require(interaction_reachable(maps[map_id], script, stage), f"Unreachable interaction: {script}")
     ledger = "MeridianTideCaves_FenrowLedger"
     require(not interaction_reachable(caves, ledger, after), "Tidepool Cave ledger reachable before badge 1")
     require(interaction_reachable(caves, ledger, after_badge), "Tidepool Cave ledger unreachable after badge 1")
-    validate_dex(source_maps, after)
-    print(f"PASS: {len(maps)} native maps, reciprocal warps and connections, and Finn and Shoal Badge gates.")
+    trail = maps["MAP_MERIDIAN_TIDETOP"]
+    require(interaction_reachable(trail, "MeridianTidetop_Repel", after_badge),
+            "Tidetop trail detour reward unreachable")
+    badge_stages = (
+        (0, after), (1, after_drum), (2, after_upper_vent), (3, after_kiln),
+        (4, before_bridge), (5, before_tram), (6, after_rescue), (7, after_survey)
+    )
+    dex = validate_dex(source_maps, badge_stages)
+    print(f"PASS: {len(maps)} native maps, reciprocal warps and connections, and gates through Coldrun Gym.")
+    return dex, source_maps, badge_stages
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--availability", action="store_true", help="print the current regional availability report as Markdown")
+    parser.add_argument("--all-advisories", action="store_true", help="print every coordinate flagged by the map audit")
+    args = parser.parse_args()
+    warning_limit = None if args.all_advisories else 12
     try:
-        validate()
+        if args.availability:
+            from availability import EVOLUTION_SHOPS, render
+
+            with redirect_stdout(sys.stderr):
+                dex, maps, badge_stages = validate(warning_limit)
+                shop_stages = {}
+                for area in maps:
+                    if area.name not in EVOLUTION_SHOPS:
+                        continue
+                    _, _, clerk = EVOLUTION_SHOPS[area.name]
+                    stage = next((count for count, tiles in badge_stages if interaction_reachable(area, clerk, tiles)), None)
+                    require(stage is not None, f"Unreachable evolution shop: {area.name}")
+                    shop_stages[area.name] = stage
+            print(render(ENGINE, GAME, *dex, shop_stages))
+        else:
+            validate(warning_limit)
     except (OSError, ValueError, KeyError, StopIteration) as error:
         print(f"Map validation failed: {error}", file=sys.stderr)
         sys.exit(1)
