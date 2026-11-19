@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_CENTER",
   "name": "MeridianCenter",
   "layout": "LAYOUT_MERIDIAN_CENTER",
-  "music": "MUS_DUMMY",
+  "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_BRACKISH",
   "requires_flash": false,

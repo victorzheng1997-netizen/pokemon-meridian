@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_SALTWICK_MART",
   "name": "MeridianSaltwickMart",
   "layout": "LAYOUT_MERIDIAN_SALTWICK_MART",
-  "music": "MUS_DUMMY",
+  "music": "MUS_POKE_MART",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_SALTWICK",
   "requires_flash": false,

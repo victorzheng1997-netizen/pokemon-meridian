@@ -15,7 +15,7 @@
 | Route table | `gMeridianBrackish` | Wingull, Zigzagoon, Dewpider, Surskit, Wooper, and Lotad at Lv. 2–4 |
 | Save and whiteout | Expansion save and map APIs | Original home and Center respawn points |
 | Visual assets | Expansion tiles and NPC sprites | Temporary reused palette components and sprites composed into original maps |
-| Music | Expansion audio cues | Silent overworld, existing battle and heal cues |
+| Music | Emerald cues in the pinned engine | Opening themes assigned from Seabell through Saltbloom, with native battle and healing cues |
 | Regional map and title art | Engine assets | Planned Meridian replacements |
 
 ## Saltbloom Town extension

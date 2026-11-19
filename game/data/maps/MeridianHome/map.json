@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_HOME",
   "name": "MeridianHome",
   "layout": "LAYOUT_MERIDIAN_HOME",
-  "music": "MUS_DUMMY",
+  "music": "MUS_LITTLEROOT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_BREAKWATER",
   "requires_flash": false,

@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_SALTWICK",
   "name": "MeridianSaltwick",
   "layout": "LAYOUT_MERIDIAN_SALTWICK",
-  "music": "MUS_DUMMY",
+  "music": "MUS_DEWFORD",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_SALTWICK",
   "requires_flash": false,

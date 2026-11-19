@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_LAB",
   "name": "MeridianLab",
   "layout": "LAYOUT_MERIDIAN_LAB",
-  "music": "MUS_DUMMY",
+  "music": "MUS_BIRCH_LAB",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_BREAKWATER",
   "requires_flash": false,

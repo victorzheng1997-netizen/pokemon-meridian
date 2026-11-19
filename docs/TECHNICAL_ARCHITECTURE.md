@@ -33,7 +33,9 @@ The disposable trainer 923 ROM was tested in mGBA using an older Badge 5 save. A
 
 
 
-The engine distinguishes tutorial mode from healing after an early rival loss. Meridian checks the full tutorial mask so the heal bit alone starts an ordinary trainer battle. The Gen 3-style whiteout uses the last visited Meridian heal location. Opening music uses the engine's silent track, with standard battle and service cues. The in-game region map and bespoke title presentation remain planned. [Geographic design reference](REGION_PLAN.md#world-map-north-star)
+The engine distinguishes tutorial mode from healing after an early rival loss. Meridian checks the full tutorial mask so the heal bit alone starts an ordinary trainer battle. The Gen 3-style whiteout uses the last visited Meridian heal location. The in-game region map and bespoke title presentation remain planned. [Geographic design reference](REGION_PLAN.md#world-map-north-star)
+
+Opening music uses the map headers and Emerald's existing tracks. Seabell and the player's home share Littleroot's hometown cue. Larch's lab uses the lab theme. Routes 1 and 2 use Route 101's first-route theme and Route 104's coastal-road theme. Saltbloom and Brine House share Dewford's small-port theme. Lantern Center, Saltbloom Clinic and Saltbloom Supply use the standard Center and Mart cues. Map transitions, battles and healing use the engine's native music handling.
 
 ## Sluice Worker trainers
 

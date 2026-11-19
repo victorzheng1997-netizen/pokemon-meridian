@@ -2,6 +2,12 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-11-19 · Opening music
+
+Assigned existing Emerald themes to ten map headers from Seabell through Saltbloom. The houses share their town themes. The lab, health services and shop use their original location cues, and Routes 1 and 2 use distinct early-journey and coastal-road themes. [Cue assignments](TECHNICAL_ARCHITECTURE.md#opening-state)
+
+Headless mGBA controller checks read the active song from the sound engine. Verified New Game, the uninterrupted home-to-Seabell theme, doors and route crossings in both directions, Finn's battle and field return, the clinic fanfare and field return, and Continue on a copy of an older Lantern Center save. Host audio stayed muted. The 65-map validator passed. ROM SHA-256 is `d962cc9d806eac1220ce7570782c5b90f7eb6e5033e899c2ea2b55546ff3cb52`. [Seabell checks](../.local/qa/opening-music/controller-opening.log) · [Lantern and Saltbloom checks](../.local/qa/opening-music/controller-saltbloom.log)
+
 ## 2026-11-19 · Battle Bond starter
 
 Larch's Froakie keeps Protean through its Lv. 16 evolution and gains Gen 7 Battle Bond as Greninja at Lv. 36. Verified the native evolutions, the alternate outcome for a Frogadier with a different met location, and Save and Continue in mGBA. In a singles trainer battle, a knockout triggered Ash-Greninja and applied its form stats. The battle ending restored Greninja. Verified the close-up back sprite with the wrapped scarf in a trainer battle in both the normal and shiny palettes. [Mechanics and sprite credits](TECHNICAL_ARCHITECTURE.md#mechanics-baseline)

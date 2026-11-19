@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_BRACKISH",
   "name": "MeridianBrackish",
   "layout": "LAYOUT_MERIDIAN_BRACKISH",
-  "music": "MUS_DUMMY",
+  "music": "MUS_ROUTE101",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_BRACKISH",
   "requires_flash": false,
