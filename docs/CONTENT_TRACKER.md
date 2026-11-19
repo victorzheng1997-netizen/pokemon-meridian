@@ -65,7 +65,7 @@
 | Cinder Quay | `MeridianCinderQuay` | Clinic, supply shop, pier reward, kiln shed, and a north freight gate that opens with the Kiln Badge |
 | Crew House and yard | `MeridianCinderCrewHouse`, `MeridianCinderQuay` | Working quarters by the quay. Milo offers two Burn Heals and advice for Tilda's team. |
 | First Sluice scene | `MeridianCinderShed` | Rusk and the return manifest establish that the old drums worked. Inspecting the manifest opens the gym. |
-| Cinder Quay Gym | `MeridianCinderGym` | Two ventilation valves, optional Kit battle, and Tilda's Growlithe Lv. 18, Numel Lv. 19, and Torkoal Lv. 19 |
+| Cinder Quay Gym | `MeridianCinderGym` | Two ventilation valves, optional Kit battle, and Tilda's Growlithe Lv. 18, Numel Lv. 19, and Torkoal Lv. 20 |
 | Kiln Badge and Overheat | Gym events | Third badge, reusable TM50, and a shipping-record lead to Bellmouth City |
 
 ## Beyond the Kiln Badge
