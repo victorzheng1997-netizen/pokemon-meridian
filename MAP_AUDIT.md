@@ -693,5 +693,11 @@ No event, warp, seam, sign coordinate or fallback moved. The validator passed wi
 | Bellmouth, Wrackford, Copperhold, Highmoor and Coldrun clinics | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | Same native Center interior as Cinder Clinic |
 | Brine House, Crew House | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | Complete native house furniture |
 | Wrackford Gym | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | Gangway and basin read clearly. Juniors come with the Badge 5–6 slice. |
-| Reedbud Field House | 9 | 7 | 9 | 9 | 8 | 9 | 9 | 8 | Sparse open floor. Fix in this pass. |
+| Reedbud Field House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | Rebuilt in this pass. See below. |
 | Kiln Road, Bellmouth City, Shipping Records, Bellmouth Gym, Foghorn Walk | — | — | — | — | — | — | — | — | Rebuilt in the pilot stretch, so they're scored after that rebuild |
+
+### Reedbud Field House rebuild
+
+The back wall's lower row was a strip of bookshelf-top tiles (`0x210`), so white boxes ran along the wall. Both shelves lacked their tops and cut off the cabinet below. The room now uses the native assemblies from Birch's lab. Two complete shelves stand against the wall, each with its cabinet and floor shadow. A PC desk and Wren's book desk sit against the wall, with the notice board between them at (5, 1). A trail-supply shelf replaces the second tea table, to match Wren's handout. Wren (7, 3), the notice and its reading cell (5, 2), and the door mats are unchanged.
+
+mGBA ROM SHA-256 `a9184b2b90acb2075b2d3e9168fbc1185509b9a25f972810a479f5705197b052` (`db7a61c` plus this pass's layouts). A D-pad walk reached Wren from (7, 4), read the notice from (5, 2), confirmed the shelves block, and used the door in both directions. [Walk log](.local/qa/claude-gate/walk/fieldhouse.log) · [Frames](.local/qa/claude-gate/fieldhouse-frames.png) · [Notice](.local/qa/claude-gate/walk/f3-notice-read.png)
