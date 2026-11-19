@@ -430,6 +430,25 @@ Per map: Wrackyard 6, Copperhold 5.5 before and about 7.5 after this pass, Coppe
 - Petra's Lv. 41 Piloswine used Earthquake in the winning replay. Snow activated, and the win stayed pending across Continue until the player spoke to Petra. The Glacier Badge and one Ice Beam persisted after a second Continue. This used the previously prepared party, led by Lv. 43 Pokémon trained with seeded Rare Candy, and three seeded Hyper Potions. [Petra replay](.local/qa/legality-replay-level-curve/petra.log) · [Piloswine used Earthquake](.local/qa/legality-replay-level-curve/move-text/piloswine-used-earthquake.png)
 - The [Badge 4–8 level-curve audit](docs/BADGE_LEVEL_CURVE.md) models route and Gym experience with the pinned engine's Gen 9 rules. Clearing both optional battles and winning eight wild encounters per stretch puts a rotating pair roughly 12–13 levels below Petra's ace. A continuous, unseeded playthrough remains open.
 
+## Cloudstep Path rebuild (8/10 pass)
+
+Claude replaced the old layout (score 5): stretched rock slabs on green grass under the snow weather, and flat forest fills. The new route climbs over a snow line. ROM SHA-256 `376566722fdab248ec31138944c12d0fac1ed45a80449ae29a8495e8253d5130`, built from `HEAD` patch plus this layout. [Grid render](.local/qa/claude-cloudstep/MeridianCloudstep-grid.png) · [With Highmoor and Coldrun at their offsets](.local/qa/claude-cloudstep/stitched-with-neighbors.png) · [mGBA sheet](.local/qa/claude-cloudstep/final-sheet.png) · [Old layout](.local/qa/claude-cloudstep/baseline/MeridianCloudstep.png)
+
+| Area | Composition |
+| --- | --- |
+| Alpine woods (x 0–13) | Highmoor road at rows 11–12. Windbreak trees frame the sheltered grass at (5–10, 7–9). The wind shelter nook sits behind a rail at (2–5, 15), with grass at (2–6, 16–17) and its sign at (8, 14). |
+| The climb | Native Sootopolis assembly: path, stairs in the cliff base (16–17, 13), a walkable brown rock shoulder (rows 10–12), then stairs through the grey ridge (18–19, 9) onto the snowfield. |
+| Snowfield (rows 5–8) | Ridge ring with two rock outcrops. The textured snowy crag above (rows 0–3) reads as higher, blocked ground. Runa stands at (23, 6) beside the outcrop. |
+| Descent | Ridge stairs (30–31, 9), the east shoulder, base stairs (31–32, 13), then the meadow with grass at (26–33, 16–17). The path turns north to Coldrun at rows 8–9. The sign is at (35, 16). |
+
+- The secondary tileset is now Sootopolis, the same as Coldrun's, in `6c0d798`. Emerald has no snow tiles. Its white crater ground and ridges are the closest native match, and Coldrun already uses them. Seam strips toward Highmoor (x 0–7) use only General tiles.
+- Tree masses use the native `1D4–1E7` pieces with caps, aligned so that there are no stray hedge cells. The validator's tree check now accepts those native edge pieces.
+- Events moved: Runa (23, 10) → (23, 6), and the east sign (35, 7) → (35, 16). The Continue fallback (4, 11) stays walkable.
+- **Checks.** `validate-content.py` passed all 49 maps. The assembly scan finds no Cloudstep candidates. 20 position-checked mGBA scenes are recorded, including the snowfield's top row. Walkable snow starts at row 5, so the off-map border never shows. [Frames](.local/qa/claude-cloudstep/final-frames/manifest.json)
+- **D-pad walk.** It crossed both seams in both directions and climbed both stair sets each way. Blocks checked: the cliff base at (15, 13), the ridge at (22, 9), Runa from (23, 7), and the shelter rail at (5, 15). It found the first sign placement on the path and moved it. [Walk script](.local/qa/claude-cloudstep/walk.py) · [Walk frames](.local/qa/claude-cloudstep/walk)
+- **Scores.** T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 8. The map clears the 8/10 gate.
+- **Not tested.** Runa's battle and a wild battle; Sol is replaying them with the balance pass. The tree style also changes at both seams, because Highmoor and Coldrun still use hedge fill. Those maps are next in the queue.
+
 ## Gameplay cells to preserve in the 8/10 pass
 
 Sol listed these cells for the blocking [8/10 pass](docs/ROADMAP.md#badges-58-and-the-league-approach). Before a layout change touches any of them, send Sol the old and new coordinates, so it can update the scripts, the validator, and the Continue fallbacks. Coordinates are (x, y).
