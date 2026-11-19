@@ -30,7 +30,8 @@ COLDRUN_PRESSURE_LOG = "FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG"
 # Emerald encounter behaviors with no surfable-water flag.
 LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
-WARP_BEHAVIORS = {0x60, 0x61, 0x65, 0x69}
+ANIMATED_DOOR = 0x69
+WARP_BEHAVIORS = {0x60, 0x61, 0x65, ANIMATED_DOOR}
 FISHABLE_BEHAVIORS = {0x10, 0x11, 0x12, 0x14, 0x15, 0x20, 0x21, 0x22, 0x23}
 ROD_GIFTS = {
     "old_rod": ("MeridianBreakwater", "MeridianBreakwater_Dockhand", 0),
@@ -149,6 +150,20 @@ def destination(maps, warp):
     return target.id, event["x"], event["y"]
 
 
+def blocked_door(area, x, y):
+    return (x, y) in area.warp_tiles and area.behavior(x, y) == ANIMATED_DOOR and not area.walkable(x, y)
+
+
+def warp_access_position(area, x, y):
+    # A solid animated door is entered from the south and returns onto the same approach.
+    return x, y + 1 if blocked_door(area, x, y) else y
+
+
+def warp_landing(maps, warp):
+    map_id, x, y = destination(maps, warp)
+    return (map_id, *warp_access_position(maps[map_id], x, y))
+
+
 def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=()):
     moved_objects = moved_objects or {}
     blocked = {
@@ -172,12 +187,14 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=()):
         area = maps[map_id]
         neighbors = set()
         if (x, y) in area.warp_tiles:
-            neighbors.add(destination(maps, area.warp_tiles[x, y]))
+            neighbors.add(warp_landing(maps, area.warp_tiles[x, y]))
 
         for dx, dy in DIRECTIONS.values():
             nx, ny = x + dx, y + dy
             if area.in_bounds(nx, ny):
-                if compatible_elevations(area.elevation(x, y), area.elevation(nx, ny)):
+                if dy == -1 and blocked_door(area, nx, ny):
+                    neighbors.add(warp_landing(maps, area.warp_tiles[nx, ny]))
+                elif compatible_elevations(area.elevation(x, y), area.elevation(nx, ny)):
                     neighbors.add((map_id, nx, ny))
                 continue
             for connection in area.connections:
@@ -596,12 +613,13 @@ def validate(warning_limit=12):
 
     for area in source_maps:
         for warp in area.warps:
-            require(area.walkable(warp["x"], warp["y"]), f"{area.name}: impassable warp tile: {warp}")
+            x, y = warp["x"], warp["y"]
+            require(area.walkable(*warp_access_position(area, x, y)),
+                    f"{area.name}: impassable warp tile: {warp}")
             require(area.behavior(warp["x"], warp["y"]) in WARP_BEHAVIORS,
                     f"{area.name}: no warp behavior at ({warp['x']}, {warp['y']})")
             target_id, x, y = destination(maps, warp)
             target = maps[target_id]
-            require(target.walkable(x, y), f"{area.name}: impassable destination in {target.name}")
             require(target.warp_tiles[x, y]["dest_map"] == area.id, f"{area.name}: no return warp from {target.name}")
         for connection in area.connections:
             target = maps[connection["map"]]
@@ -674,7 +692,7 @@ def validate(warning_limit=12):
             "Bellmouth's signal gate must open two walkable rail tiles")
     bellmouth = maps["MAP_MERIDIAN_BELLMOUTH"]
     foghorn_gate = {(bellmouth.id, int(x), int(y)) for x, y in re.findall(
-        r"setmetatile\((\d+),\s*(\d+),\s*0x234,\s*TRUE\)", map_script(bellmouth)
+        r"setmetatile\((\d+),\s*(\d+),\s*0x33[EF],\s*TRUE\)", map_script(bellmouth)
     )}
     require(len(foghorn_gate) == 2 and all(bellmouth.walkable(x, y) for _, x, y in foghorn_gate),
             "Bellmouth's east gate must open both lanes to Foghorn Walk")
@@ -919,7 +937,8 @@ def validate(warning_limit=12):
         require(location in after_intake, f"Unreachable heal point: {checkpoint}")
     for area in source_maps:
         for x, y in area.warp_tiles:
-            require((area.id, x, y) in after_intake, f"Unreachable warp in {area.name} at ({x}, {y})")
+            require((area.id, *warp_access_position(area, x, y)) in after_intake,
+                    f"Unreachable warp in {area.name} at ({x}, {y})")
     gate = maps["MAP_MERIDIAN_BREAKWATER"]
     tern = next(event for event in gate.objects if event["local_id"] == "LOCALID_MERIDIAN_TERN")
     require(tern["flag"] == TERN, "Finn is missing the gate state flag")

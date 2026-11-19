@@ -56,3 +56,13 @@ Use the [field-office scene](../FIELD_OFFICE.md) for battle and story dialogue. 
 | Tamsin, sample tanks | If a sample looks still, I put my hand on the pipe. You can feel it moving through. | A clean bell carries through two floors. I wish this pump made half as much sense. | I keep listening for something in that pipe. Might be time to get off shift. |
 | Wick, sorting room | I keep two pencils in case one breaks. So far I've lost both. | When I hear that bell, it feels like somebody called my name. | You remember the records they ask you to misplace. |
 | Arden, vault approach | I don't like the phone in there. When nobody answers, it just keeps ringing. | That note from the GYM sounds like a reply. The office phone doesn't. | If he asks, I knocked. I should've knocked. |
+
+### Optional Houses C and D
+
+| Interior and speaker | Arrival | Signal Badge | After Pell's scene |
+| --- | --- | --- | --- |
+| House C, lamp repairer Merrit | The trick is trimming the wick when it isn't lit. I learned that on the other hand. | Those GYM bells get everyone's attention. My little lamp has to work twice as hard. | If PELL looks this way from the road, I hope he sees the window lit. |
+| House C, child Teo | I counted all the spare wicks. There were eleven till I found out one was my shoelace. | I made a practice call with a cup and a spoon. The cup's in two pieces now. | Mum says the harbor light tells people where home is. I turned the one in my room on too. |
+| House D, rope splicer Della | Grab either end. Now pull. See how the join tightens? That old rope's got a few trips left in it. | ORRIN made me show his class that splice. They all wanted to pull at once. | A boat went out in a hurry. I hope somebody thought to coil a spare line. |
+
+House C needs two talk objects and its return door. Put Merrit near the work surface and Teo near the window without blocking the exit. House D needs one talk object and its return door. Give Della a clear approach beside a coil of rope.

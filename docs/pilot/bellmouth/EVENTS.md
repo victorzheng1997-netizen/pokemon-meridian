@@ -4,7 +4,7 @@
 | --- | --- |
 | Connections | South to Clayturn along Kiln Avenue. East to Foghorn Walk along Harbor Street. Keep the reciprocal offsets and approaches in the layout handoff. |
 | Ten door warps | Existing clinic, shipping office, and Gym retain their IDs and exterior warp slot order. Append department store 1F, maritime museum, Sluice field office 1F, ferry office, Name Rater, House A, House B. |
-| Resident objects | All 18 numbered-by-order outdoor roles in the [cast](RESIDENTS.md). Keep the existing Dock Watch object identity, service and Good Rod claim. |
+| Resident objects | All 18 outdoor roles in the [cast](RESIDENTS.md). Keep the existing Dock Watch object identity, service and Good Rod claim. |
 | Scene object | Pell outside the field office, temporarily present after the vault. Reuse his existing role at the shipping office before the scene. Preserve the public counter and its earlier clue. |
 | Signs | Arrival and city wayfinding, shipping records, clinic, Gym, market/store floors, museum, Sluice field office, ferry hours closure, Name Rater, House A sail mender, House B tally clerk, harbor overlook and east-road gate. Reuse the returning city, office, Gym, harbor and Foghorn sign scripts where they fit. |
 | Gate | Preserve the east-road restriction until both Signal Badge and Pell's lead. Update the blocking metatiles and sign interaction from the coordinate handoff. |
@@ -25,5 +25,7 @@
 | Name Rater | Exterior return and Lark. |
 | House A | Exterior return, Sula, Tavi, and optional sail interaction. |
 | House B | Exterior return, Len, Fia, and optional tally-book interaction. |
+| Optional House C | Exterior return, Merrit and Teo. |
+| Optional House D | Exterior return and Della. |
 
 Optional household flavor interactions: “The patch is newer than the sail. On the corner, in faded ink: ORRIN.” and “The last boat still has an empty line beside it. Someone has put the kettle on.”

@@ -21,7 +21,7 @@
     },
     {
       "map": "MAP_MERIDIAN_BELLMOUTH",
-      "offset": 14,
+      "offset": -6,
       "direction": "up"
     }
   ],
