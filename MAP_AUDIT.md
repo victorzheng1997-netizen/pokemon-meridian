@@ -487,6 +487,26 @@ Claude replaced the old layout (score 5.5): two stretched rock slabs, a straight
 - **Scores.** T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 9. The map clears the 8/10 gate.
 - **Not tested.** Interior dialogue and the Corwin battle (unchanged), and the gate's closed tile viewed from Cloudstep. A save with the gate closed can't reach Cloudstep.
 
+## Highmoor Gym and Signal Tower (8/10 pass)
+
+ROM SHA-256 `41e04df6dbe696f76c89a78eddc3c62a8c00b7fbe8e132b1c9e561d7060af679` is `431cd0b` plus these two layouts and the console tile. [Gym grid](.local/qa/claude-highmoor-interiors/MeridianHighmoorGym-grid.png) · [Tower grid](.local/qa/claude-highmoor-interiors/MeridianSignalTower-grid.png) · [mGBA walk sheet](.local/qa/claude-highmoor-interiors/walk-sheet.png) · [Old layouts](.local/qa/claude-highmoor-interiors/baseline)
+
+| Map | Before (score) | Revision |
+| --- | --- | --- |
+| Highmoor Gym | 6: a flat floor with two thin rails. Statues served as the entrance pair and the levers at once. | Native Fortree Gym bushes (`209` cap, `21A` body, `211` base, with `203/205/207` floor shading) shape each deck. The east hedge sends arrivals west to the lower lever. The middle island leaves a corridor at x 8, and the route runs along its south side to the upper lever. The levers are native consoles (`004`) at (4, 14) and (16, 8). A statue pair now flanks the entrance at x 7 and 12. The gate posts, gates, Corwin, Nila, the Guide, the exit mats and the (9, 16) fallback are unchanged. |
+| Signal Tower | 6.5: three loose desk pairs in an empty room. The reset cell was a desk end that turned into a green chair (`0x241`). | A Weather Institute receiver rack spans the back wall. The operator desk sits beside the reset console at (8, 5), off (`004`) until the reset and lit (`005`) afterward. The log desk is at (3–4, 4–6), with the log at (4, 6). Pell's survey table is on the east side. The door, Pell, the reset and the log keep their cells. |
+
+- **Script change.** `MeridianSignalTower/scripts.pory` sets (8, 5) to `0x005` instead of `0x241` in both places. The old value drew a green chair over the receiver.
+- **Validator catch.** The first Gym draft sealed off the east lever behind the middle island and the (7, 10) gate post. The validator failed it, and the island moved one tile east. Validation now passes all 49 maps, and the assembly scan has nothing on either map.
+- **D-pad walk.** It ran on `no-summit` with both deck flags cleared on a disposable copy.
+  - Both gates loaded closed (`0x20D`, blocked). Each console opened its own gate, and the east gate stayed shut until its console was used.
+  - The route reached Corwin.
+  - Tower: before the badge the console stays `004`. After the badge the reset lights it (`004` → `005`), and a survey save loads it lit.
+  - The log desk and Pell block from their approach cells.
+  - [Walk script](.local/qa/claude-highmoor-interiors/walk.py)
+- **Scores.** Highmoor Gym: T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 9. Signal Tower: T 9, V 8, W 9, N 9, R —, C 9, F 9, G 9. Both clear the gate.
+- **Not tested.** The Nila and Corwin battles (unchanged).
+
 ## Gameplay cells to preserve in the 8/10 pass
 
 Sol listed these cells for the blocking [8/10 pass](docs/ROADMAP.md#badges-58-and-the-league-approach). Before a layout change touches any of them, send Sol the old and new coordinates, so it can update the scripts, the validator, and the Continue fallbacks. Coordinates are (x, y).

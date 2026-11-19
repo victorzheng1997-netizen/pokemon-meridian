@@ -1,7 +1,7 @@
 mapscripts MeridianSignalTower_MapScripts {
     MAP_SCRIPT_ON_LOAD {
         if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
-            setmetatile(8, 5, 0x241, TRUE)
+            setmetatile(8, 5, 0x005, TRUE)
         }
     }
 }
@@ -15,7 +15,7 @@ script MeridianSignalTower_Reset {
     } else {
         setflag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)
         playse(SE_DING_DONG)
-        setmetatile(8, 5, 0x241, TRUE)
+        setmetatile(8, 5, 0x005, TRUE)
         special(DrawWholeMapView)
         msgbox(format("The receiver lights up. The signal is back!\pPELL: There it is. Now look at this survey."))
     }
