@@ -3214,3 +3214,36 @@ diff --git a/src/data/graphics/pokemon.h b/src/data/graphics/pokemon.h
 +    const u32 gMonBackPic_GreninjaAsh[] = INCGFX_U32("graphics/pokemon/greninja/ash/meridian_back.png", ".4bpp.smol");
      const u16 gMonShinyPalette_GreninjaAsh[] = INCGFX_U16("graphics/pokemon/greninja/ash/shiny.pal", ".gbapal");
      const u8 gMonIcon_GreninjaAsh[] = INCGFX_U8("graphics/pokemon/greninja/ash/icon.png", ".4bpp");
+diff --git a/include/constants/trainers.h b/include/constants/trainers.h
+--- a/include/constants/trainers.h
++++ b/include/constants/trainers.h
+@@ -522,6 +522,7 @@
+     TRAINER_CLASS_LADY_FRLG,
+     TRAINER_CLASS_PAINTER_FRLG,
+
++    TRAINER_CLASS_SLUICE_WORKER,
+     TRAINER_CLASS_COUNT,
+ };
+
+diff --git a/src/battle_main.c b/src/battle_main.c
+--- a/src/battle_main.c
++++ b/src/battle_main.c
+@@ -414,6 +414,7 @@
+     [TRAINER_CLASS_RUIN_MANIAC_FRLG] =     { _("RUIN MANIAC"), 12 },
+     [TRAINER_CLASS_LADY_FRLG] =            { _("LADY"), 50 },
+     [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
++    [TRAINER_CLASS_SLUICE_WORKER] =        { _("SLUICE WORKER"), 8 },
+ };
+
+ static void (*const sTurnActionsFuncsTable[])(void) =
+diff --git a/include/data.h b/include/data.h
+--- a/include/data.h
++++ b/include/data.h
+@@ -150,6 +150,6 @@
+ struct TrainerClass
+ {
+-    u8 name[13];
++    u8 name[14];
+     u8 money;
+     u16 ball;
+ };

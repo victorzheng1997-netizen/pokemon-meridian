@@ -32,6 +32,10 @@ The pilot's 17–19 new trainers fit in the first bank. Before assigning trainer
 
 The engine distinguishes tutorial mode from healing after an early rival loss. Meridian checks the full tutorial mask so the heal bit alone starts an ordinary trainer battle. The Gen 3-style whiteout uses the last visited Meridian heal location. Opening music uses the engine's silent track, with standard battle and service cues. The in-game region map and bespoke title presentation remain planned. [Geographic design reference](REGION_PLAN.md#world-map-north-star)
 
+## Sluice Worker trainers
+
+Use `TRAINER_CLASS_SLUICE_WORKER`, the native Emerald Sailor front pic (`TRAINER_PIC_SAILOR`), and his standard encounter cue (`TRAINER_ENCOUNTER_MUSIC_MALE`) in each Sluice Worker party record. The class uses the default Poké Ball and a payout rate of 8, the same as Sailor. This class has no battle mechanics overrides.
+
 ## Survey and regional Pokédex
 
 The two gauge readings use separate permanent flags. Nora records the turn-in when both are present. If the Ball pocket is full, she holds the three Great Balls behind a separate pending flag until there is room. Entering Saltbloom's clinic updates the whiteout destination. New map, trainer, flag, and heal IDs append to the existing opening data.
