@@ -1295,10 +1295,10 @@ index e1703383..811cd7ba 100644
    ]
  }
 diff --git a/src/data/trainers.party b/src/data/trainers.party
-index fbe4a37f..833293b8 100644
+index fbe4a37f..e673138f 100644
 --- a/src/data/trainers.party
 +++ b/src/data/trainers.party
-@@ -16877,3 +16877,651 @@ Double Battle: No
+@@ -16877,3 +16877,672 @@
  Kyogre
  Level: 5
  IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
@@ -1750,6 +1750,13 @@ index fbe4a37f..833293b8 100644
 +- Bite
 +- Sand Tomb
 +
++Mudbray
++Level: 27
++Ability: Own Tempo
++- Bulldoze
++- Stomp
++- Double Kick
++
 +=== TRAINER_MERIDIAN_LUCE ===
 +Name: LUCE
 +Class: Cooltrainer
@@ -1898,6 +1905,13 @@ index fbe4a37f..833293b8 100644
 +- Ice Beam
 +- Uproar
 +
++Corvisquire
++Level: 37
++Ability: Keen Eye
++- Pluck
++- Taunt
++- Hone Claws
++
 +=== TRAINER_MERIDIAN_SKYE ===
 +Name: SKYE
 +Class: Picnicker
@@ -1918,6 +1932,13 @@ index fbe4a37f..833293b8 100644
 +- Aurora Beam
 +- Water Pulse
 +- Body Slam
++
++Vanillish
++Level: 39
++Ability: Ice Body
++- Icy Wind
++- Icicle Spear
++- Mirror Coat
 +
 +=== TRAINER_MERIDIAN_PETRA ===
 +Name: PETRA
@@ -1951,7 +1972,7 @@ index fbe4a37f..833293b8 100644
 +- Body Slam
 +- Encore
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
-index ac4c8a1f..868dd845 100755
+index ac4c8a1f..1a304285 100755
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
 @@ -36577,6 +36577,765 @@
@@ -2449,18 +2470,18 @@ index ac4c8a1f..868dd845 100755
 +            "encounter_rate": 18,
 +            "mons": [
 +              {
-+                "min_level": 24,
-+                "max_level": 26,
++                "min_level": 26,
++                "max_level": 28,
 +                "species": "SPECIES_MUDBRAY"
 +              },
 +              {
-+                "min_level": 24,
-+                "max_level": 26,
++                "min_level": 26,
++                "max_level": 28,
 +                "species": "SPECIES_SANDILE"
 +              },
 +              {
-+                "min_level": 24,
-+                "max_level": 27,
++                "min_level": 26,
++                "max_level": 29,
 +                "species": "SPECIES_DRILBUR"
 +              },
 +              {
@@ -2469,18 +2490,18 @@ index ac4c8a1f..868dd845 100755
 +                "species": "SPECIES_MAGNEMITE"
 +              },
 +              {
-+                "min_level": 26,
-+                "max_level": 27,
++                "min_level": 28,
++                "max_level": 29,
 +                "species": "SPECIES_MUDBRAY"
 +              },
 +              {
-+                "min_level": 26,
-+                "max_level": 27,
++                "min_level": 28,
++                "max_level": 29,
 +                "species": "SPECIES_SANDILE"
 +              },
 +              {
-+                "min_level": 25,
-+                "max_level": 27,
++                "min_level": 27,
++                "max_level": 29,
 +                "species": "SPECIES_DRILBUR"
 +              },
 +              {
@@ -2494,8 +2515,8 @@ index ac4c8a1f..868dd845 100755
 +                "species": "SPECIES_DEDENNE"
 +              },
 +              {
-+                "min_level": 25,
-+                "max_level": 27,
++                "min_level": 27,
++                "max_level": 29,
 +                "species": "SPECIES_SANDILE"
 +              },
 +              {
@@ -2617,9 +2638,9 @@ index ac4c8a1f..868dd845 100755
 +                "species": "SPECIES_CORVISQUIRE"
 +              },
 +              {
-+                "min_level": 34,
-+                "max_level": 35,
-+                "species": "SPECIES_VANILLITE"
++                "min_level": 36,
++                "max_level": 38,
++                "species": "SPECIES_VANILLISH"
 +              },
 +              {
 +                "min_level": 34,
@@ -2691,9 +2712,9 @@ index ac4c8a1f..868dd845 100755
 +                "species": "SPECIES_SWINUB"
 +              },
 +              {
-+                "min_level": 34,
-+                "max_level": 36,
-+                "species": "SPECIES_SPHEAL"
++                "min_level": 36,
++                "max_level": 39,
++                "species": "SPECIES_SEALEO"
 +              },
 +              {
 +                "min_level": 36,

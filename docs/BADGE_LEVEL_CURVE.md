@@ -1,6 +1,6 @@
 # Badge 4–8 level curve
 
-On the current ROM, a pair at Lv. 22 after Orrin that alternates knockouts, clears every optional trainer, and wins eight wild encounters per stretch reaches Renn at Lv. 23, Halda at Lv. 25, Corwin at Lv. 29, and Petra at Lv. 31–32. The gap to the ace grows from four levels at Renn to 12–13 at Petra. Even doubling the wild wins puts the pair at Lv. 34–35 against Walrein at Lv. 44.
+On the baseline ROM tested in `871f09c`, a pair at Lv. 22 after Orrin that alternates knockouts, clears every optional trainer, and wins eight wild encounters per stretch reaches Renn at Lv. 23, Halda at Lv. 25, Corwin at Lv. 29, and Petra at Lv. 31–32. The gap to the ace grows from four levels at Renn to 12–13 at Petra. Even doubling the wild wins puts the pair at Lv. 34–35 against Walrein at Lv. 44. The first tuning pass is recorded below. The original budget and projections are retained as the baseline.
 
 ## Experience available before each Gym
 
@@ -41,4 +41,18 @@ The model uses the pinned engine's Gen 9 EXP yields, Medium Slow growth for the 
 
 Two replay observations matched the calculation exactly. Lv. 21 Buizel gained 1,054 EXP from Tilda's three opponents, and the leading Lv. 43 Manectric gained 4,897 EXP from Petra's three opponents. The battle replays used disposable fixtures and tested the legality fixes. The projections help locate pacing pressure without those prepared teams. A no-candy run through the full route, including ordinary catches and party switches, is still needed to measure arrival levels and establish whether any encounter or team levels need adjusting. [Battle evidence](../MAP_AUDIT.md#badge-68-review-and-copperhold-terrace)
 
-Run `./scripts/build-rom --prepare` followed by `python3 scripts/level-curve.py` to reproduce the tables. [Level-curve script](../scripts/level-curve.py)
+Run `./scripts/build-rom --prepare` followed by `python3 scripts/level-curve.py` to calculate the tables for the prepared data. Use the data from commit `871f09c` for the original projections. [Level-curve script](../scripts/level-curve.py)
+
+## Targeted route tuning
+
+- Wrackyard's common Ground catches, Mudbray, Sandile, and Drilbur, now arrive at Lv. 26–29. Dax adds a Lv. 27 Mudbray with Bulldoze, Stomp, and Double Kick.
+- Cloudstep's 5% high-level Vanillite slot now yields Lv. 36–38 Vanillish. Combined Vanillish odds are 10%. Runa adds Lv. 37 Corvisquire with Pluck, Taunt, and Hone Claws.
+- The Icehouse's 5% Spheal slot now yields Lv. 36–39 Sealeo. Combined Sealeo odds are 16%. Skye adds Lv. 39 Vanillish with Icy Wind, Icicle Spear, and Mirror Coat.
+
+| Stretch | Optional trainer EXP before → after | Wild EXP per win before → after | Eight-wild-win pair before → after |
+| --- | ---: | --- | --- |
+| Before Halda | 1,266 → 1,682 | Wrackyard 346 → 389 | Lv. 25/25 → 25/26 |
+| Before Corwin | 3,679 → 3,679 | Copperline 910 → 910 | Lv. 29/29 → 29/30 |
+| Before Petra | 3,518 → 5,606 | Cloudstep 500 → 532, Icehouse 557 → 593 | Lv. 31/32 → 32/33 |
+
+The before-and-after budgets use the same reference levels and assumptions as the baseline. Most of the extra pre-Petra EXP comes from the two added trainer Pokémon. The pair still reaches Lv. 35/35 at Petra with sixteen wild wins per stretch. [Revised simulation output](../.local/qa/level-tuning/final/level-curve.log)
