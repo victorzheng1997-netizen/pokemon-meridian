@@ -4,12 +4,21 @@ Claude owns these coordinates. Sol owns registration, `map.json`, scripts, and t
 
 ## Clayturn Town (new map)
 
-- **File:** `.local/qa/claude-gate/clay/map.bin`, SHA-256 `1e6f272734ec8b08957f90a632a137d6e20f48e1e14d68e2385dd6ef99e7884c`.
+- **File:** `.local/qa/claude-gate/clay/map.bin`, SHA-256 `93eec2485acc2997b3e751598d343102615237c34ef374e89d1156ee71db2679`.
 - **Size:** 34 × 24. Tilesets: `gTileset_General` + `gTileset_Slateport`. Use the Bellmouth border. Rows 18–23 are General-only for the Lavaridge seam.
 - **North:** Bellmouth. The road is (16–17, 0), meeting Kiln Avenue (29–30, 43). Clayturn `up` offset **−13**, Bellmouth `down` offset **+13**. This replaces Bellmouth's temporary Kiln Road connection.
 - **South:** Kiln Road. The road is (16–17, 23), meeting the new Kiln Road (16–17, 0). Clayturn `down` offset **0**, Kiln `up` offset **0**.
 - **Continue fallback:** (16, 13).
 - **Optional house:** Osa's door is at **(10, 6)**. For the interior, register a map that shares the House D layout (`.local/qa/claude-gate/int/house_d.bin`, 11 × 8), with exits at (4, 7) and (5, 7).
+
+**Revision 2:** Victor asked for more buildings, so Clayturn now has four. Use the hash above.
+
+| Door | Cell | Interior |
+| --- | --- | --- |
+| Osa's house | (10, 6) | Shares the House D layout. Exits (4, 7) and (5, 7) |
+| Yard cottage (new) | (5, 6) | Shares the House A layout. Exits (4, 7) and (5, 7). One or two freight-family residents |
+| East cottage (new) | (20, 16) | Shares the House B layout. Exits (4, 7) and (5, 7). One or two residents |
+| Drivers' rest (new) | (27, 16), green-roof hall with a porch on row 17 | New layout `.local/qa/claude-gate/int/clayturn_rest.bin` (af5f523c09c436bf), 13 × 8, Building + GenericBuilding. Exits (5, 7) and (6, 7). A crew common room with two tables. Good for Rafe's crew, a cook, and the Mudbray handler |
 
 | Sign / inspection | Cell | Read from |
 | --- | --- | --- |
