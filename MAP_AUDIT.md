@@ -563,6 +563,23 @@ The old layout scored 6. Five stretched rock blobs and flat hedge fills surround
 - **Scores.** T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 8. The map clears the 8/10 gate. G stays at 8 because the hull uses the Shipyard's indoor vessel assembly outdoors.
 - **Not tested.** Mack's and Dax's battles to completion (Sol's logs cover Mack), and wild battles.
 
+## Coldrun Village revision (8/10 pass)
+
+The old layout scored 7. Flat hedge forest ran straight against the white court, two rock blobs sat on the west lawn, and nothing framed the court as high ground. ROM SHA-256 `2dc12dcec4c6ae195bdfd06c9db4025c109b9c4baf6efa334a6809cddacbaf41` is `e9eb33e` plus this layout. [Grid render](.local/qa/claude-coldrun/MeridianColdrun-grid.png) · [With Cloudstep](.local/qa/claude-coldrun/stitched-with-cloudstep.png) · [mGBA sheet](.local/qa/claude-coldrun/final-sheet.png) · [Old layout](.local/qa/claude-coldrun/baseline/MeridianColdrun.png)
+
+- **Snowy rim.** The court sits under a band of textured snowy crag (rows 0–3), the Sootopolis rim treatment used on Cloudstep. A ridge rim runs along row 4, down x 12 above the clinic trees, and down x 37 on the east. Native tree masses stand beyond the east rim, so the off-map forest reads as a treeline.
+- **Green side.** The west lawn, the arrival lane and the south wood use native tree masses that match Cloudstep's across the seam. Tree groups and flower beds replace the two rock blobs.
+- **Unchanged:** all buildings, the three doors, the reservoir and its fence, the closed pass fence at (34–36, 14) with its approach (35, 15) and sign, Finn, the Tender, all signs, the seam and the (5, 18) Continue fallback. Old row-4 court cells are now rim, and a save made there recovers at the fallback.
+- **Validator catch.** The first draft left a two-cell spur at (4–5, 22), now closed with trees. Validation passes all 49 maps, and the assembly scan finds no Coldrun candidates.
+- **D-pad walk.** It ran on a disposable copy of `highmoor-survey`.
+  - The seam crosses to Cloudstep and back.
+  - The Clinic, Icehouse and Gym doors work in and out.
+  - The north rim (14, 4), the west rim (12, 5) and the east rim (37, 15) block.
+  - The pass fence holds from (35, 15).
+  - [Walk script](.local/qa/claude-coldrun/walk.py)
+- **Scores.** T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 8. The map clears the 8/10 gate. G stays at 8 because the clinic path still meets the white court directly at (12–13, 13–17), which has no native transition piece.
+- **Not tested.** The Tender and Finn dialogue (unchanged).
+
 ## Gameplay cells to preserve in the 8/10 pass
 
 Sol listed these cells for the blocking [8/10 pass](docs/ROADMAP.md#badges-58-and-the-league-approach). Before a layout change touches any of them, send Sol the old and new coordinates, so it can update the scripts, the validator, and the Continue fallbacks. Coordinates are (x, y).
