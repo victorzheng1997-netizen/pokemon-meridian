@@ -567,7 +567,7 @@ index 2b25587a..859ee779 100644
 +      "width": 42,
 +      "height": 25,
 +      "primary_tileset": "gTileset_General",
-+      "secondary_tileset": "gTileset_Fortree",
++      "secondary_tileset": "gTileset_Sootopolis",
 +      "border_filepath": "data/layouts/MeridianCloudstep/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianCloudstep/map.bin",
 +      "layout_version": "emerald"

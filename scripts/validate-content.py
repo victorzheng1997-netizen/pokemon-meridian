@@ -346,8 +346,11 @@ def deep_map_warnings(source_maps, maps, states, limit):
                 warn("interaction", f"{area.name} ({event['x']}, {event['y']}): {label}{extra}")
 
         # The native General tree is a fixed four-metatile assembly.
-        tree = {0x1D4: (0, 0), 0x1D5: (1, 0), 0x1DC: (0, 1), 0x1DD: (1, 1)}
-        expected = {(0, 0): 0x1D4, (1, 0): 0x1D5, (0, 1): 0x1DC, (1, 1): 0x1DD}
+        # Native tree masses use edge variants in the same slots: 0x1D6/0x1D7
+        # for exposed top corners, 0x1E4-0x1E7 for a mass's bottom row.
+        slots = {(0, 0): (0x1D4, 0x1D6), (1, 0): (0x1D5, 0x1D7),
+                 (0, 1): (0x1DC, 0x1E4, 0x1E6), (1, 1): (0x1DD, 0x1E5, 0x1E7)}
+        tree = {piece: slot for slot, pieces in slots.items() for piece in pieces}
         tile_pairs = required_neighbors.get(area.secondary_tileset, {})
         for y in range(area.height):
             for x in range(area.width):
@@ -372,10 +375,15 @@ def deep_map_warnings(source_maps, maps, states, limit):
                     continue
                 ox, oy = tree[t]
                 root = (x - ox, y - oy)
-                for (tx, ty), wanted in expected.items():
+                for (tx, ty), wanted in slots.items():
                     nx, ny = root[0] + tx, root[1] + ty
-                    if not area.in_bounds(nx, ny) or ((nx, ny) not in mutable and tile(area, nx, ny) != wanted):
-                        warn("tree joint", f"{area.name} ({x}, {y}): 0x{t:03X} expects 0x{wanted:03X} at ({nx}, {ny})")
+                    if not area.in_bounds(nx, ny):
+                        # A tree may continue past the top or bottom map edge.
+                        if 0 <= nx < area.width:
+                            continue
+                        warn("tree joint", f"{area.name} ({x}, {y}): 0x{t:03X} is cut off at the map edge")
+                    elif (nx, ny) not in mutable and tile(area, nx, ny) not in wanted:
+                        warn("tree joint", f"{area.name} ({x}, {y}): 0x{t:03X} expects 0x{wanted[0]:03X} at ({nx}, {ny})")
                 if (area.blocks[y * area.width + x] >> 10) & 3 != 1:
                     warn("tree collision", f"{area.name} ({x}, {y}): 0x{t:03X} has collision {(area.blocks[y * area.width + x] >> 10) & 3}, expected 1")
 
