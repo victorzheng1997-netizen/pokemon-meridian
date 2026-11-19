@@ -48,3 +48,7 @@ script MeridianWrackford_Salvager {
         msgbox(format("Berth three? Past the hoist, down by the water. Mind the edge."), MSGBOX_NPC)
     }
 }
+
+script MeridianWrackford_WarehouseDoor {
+    msgbox(format("Locked. A SLUICE notice reads:\pNight crew: draw keys at berth three."), MSGBOX_SIGN)
+}

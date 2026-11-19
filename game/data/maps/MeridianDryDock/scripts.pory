@@ -30,3 +30,7 @@ script MeridianDryDock_Device {
     }
     releaseall
 }
+
+script MeridianDryDock_WarehouseDoor {
+    msgbox(format("Locked. A SLUICE notice reads:\pBarge gear stays sealed until the night shift."), MSGBOX_SIGN)
+}
