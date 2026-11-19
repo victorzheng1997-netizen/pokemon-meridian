@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_TIDETOP",
   "name": "MeridianTidetop",
   "layout": "LAYOUT_MERIDIAN_TIDETOP",
-  "music": "MUS_DUMMY",
+  "music": "MUS_ROUTE119",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_TIDETOP",
   "requires_flash": false,

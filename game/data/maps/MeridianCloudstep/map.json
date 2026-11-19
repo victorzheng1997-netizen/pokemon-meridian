@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_CLOUDSTEP_PATH",
   "name": "MeridianCloudstep",
   "layout": "LAYOUT_MERIDIAN_CLOUDSTEP_PATH",
-  "music": "MUS_DUMMY",
+  "music": "MUS_ROUTE120",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_CLOUDSTEP_PATH",
   "requires_flash": false,

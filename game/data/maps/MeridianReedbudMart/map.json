@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_REEDBUD_MART",
   "name": "MeridianReedbudMart",
   "layout": "LAYOUT_MERIDIAN_REEDBUD_MART",
-  "music": "MUS_DUMMY",
+  "music": "MUS_POKE_MART",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_REEDBUD",
   "requires_flash": false,

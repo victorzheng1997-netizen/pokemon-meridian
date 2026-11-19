@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_BELLMOUTH_CLINIC",
   "name": "MeridianBellmouthClinic",
   "layout": "LAYOUT_MERIDIAN_BELLMOUTH_CLINIC",
-  "music": "MUS_DUMMY",
+  "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_BELLMOUTH",
   "requires_flash": false,

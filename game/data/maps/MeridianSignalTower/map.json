@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_SIGNAL_TOWER",
   "name": "MeridianSignalTower",
   "layout": "LAYOUT_MERIDIAN_SIGNAL_TOWER",
-  "music": "MUS_DUMMY",
+  "music": "MUS_MT_PYRE_EXTERIOR",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_HIGHMOOR",
   "requires_flash": false,

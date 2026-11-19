@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_WRACKFORD_CLINIC",
   "name": "MeridianWrackfordClinic",
   "layout": "LAYOUT_MERIDIAN_WRACKFORD_CLINIC",
-  "music": "MUS_DUMMY",
+  "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_WRACKFORD",
   "requires_flash": false,

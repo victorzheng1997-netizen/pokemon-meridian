@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_CINDER_CLINIC",
   "name": "MeridianCinderClinic",
   "layout": "LAYOUT_MERIDIAN_CINDER_CLINIC",
-  "music": "MUS_DUMMY",
+  "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_CINDER_QUAY",
   "requires_flash": false,

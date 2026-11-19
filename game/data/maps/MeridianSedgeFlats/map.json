@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_SEDGE_FLATS",
   "name": "MeridianSedgeFlats",
   "layout": "LAYOUT_MERIDIAN_SEDGE_FLATS",
-  "music": "MUS_DUMMY",
+  "music": "MUS_ROUTE110",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_SEDGE_FLATS",
   "requires_flash": false,

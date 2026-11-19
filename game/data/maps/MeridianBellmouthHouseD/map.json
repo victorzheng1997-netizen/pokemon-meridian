@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_BELLMOUTH_HOUSE_D",
   "name": "MeridianBellmouthHouseD",
   "layout": "LAYOUT_MERIDIAN_BELLMOUTH_HOUSE_D",
-  "music": "MUS_DUMMY",
+  "music": "MUS_SLATEPORT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_BELLMOUTH",
   "requires_flash": false,

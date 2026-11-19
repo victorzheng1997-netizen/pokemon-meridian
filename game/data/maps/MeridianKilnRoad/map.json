@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_KILN_ROAD",
   "name": "MeridianKilnRoad",
   "layout": "LAYOUT_MERIDIAN_KILN_ROAD",
-  "music": "MUS_DUMMY",
+  "music": "MUS_ROUTE113",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_KILN_ROAD",
   "requires_flash": false,

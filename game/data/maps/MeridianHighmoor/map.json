@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_HIGHMOOR",
   "name": "MeridianHighmoor",
   "layout": "LAYOUT_MERIDIAN_HIGHMOOR",
-  "music": "MUS_DUMMY",
+  "music": "MUS_FORTREE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_HIGHMOOR",
   "requires_flash": false,

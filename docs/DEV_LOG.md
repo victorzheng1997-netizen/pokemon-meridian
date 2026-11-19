@@ -2,9 +2,15 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-11-19 · Regional music
+
+Assigned Emerald music to the 47 remaining silent maps. The 65 registered maps now use 25 tracks. Examples include Route 113 for Kiln Road, Slateport for Bellmouth, the Aqua/Magma Hideout theme for the Sluice office, Abandoned Ship for Dry Dock, and Sootopolis for Coldrun. [Cue assignments](TECHNICAL_ARCHITECTURE.md#map-music)
+
+The 65-map validator passed. Using disposable Continue fixtures and muted mGBA, verified the active song and advancing playback clock in every map. Controller checks crossed seven outdoor seams and nine door or stair pairs in both directions. The clock kept advancing across Clayturn's cottage doorway and between the floors of Bellmouth's store and Sluice office. ROM SHA-256 is `e4a507738ee56092b9f35a956c37045658cde56cd9b37a7981df11219723f649`. [Map sweep](../.local/qa/region-music/sweep.log) · [Outdoor seams](../.local/qa/region-music/seams.log) · [Doors and stairs](../.local/qa/region-music/doors.log)
+
 ## 2026-11-19 · Opening music
 
-Assigned existing Emerald themes to ten map headers from Seabell through Saltbloom. The houses share their town themes. The lab, health services and shop use their original location cues, and Routes 1 and 2 use distinct early-journey and coastal-road themes. [Cue assignments](TECHNICAL_ARCHITECTURE.md#opening-state)
+Assigned existing Emerald themes to ten map headers from Seabell through Saltbloom. The houses share their town themes. The lab, health services and shop use their original location cues, and Routes 1 and 2 use distinct early-journey and coastal-road themes. [Cue assignments](TECHNICAL_ARCHITECTURE.md#map-music)
 
 Headless mGBA controller checks read the active song from the sound engine. Verified New Game, the uninterrupted home-to-Seabell theme, doors and route crossings in both directions, Finn's battle and field return, the clinic fanfare and field return, and Continue on a copy of an older Lantern Center save. Host audio stayed muted. The 65-map validator passed. ROM SHA-256 is `d962cc9d806eac1220ce7570782c5b90f7eb6e5033e899c2ea2b55546ff3cb52`. [Seabell checks](../.local/qa/opening-music/controller-opening.log) · [Lantern and Saltbloom checks](../.local/qa/opening-music/controller-saltbloom.log)
 

@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_TIDE_CAVES",
   "name": "MeridianTideCaves",
   "layout": "LAYOUT_MERIDIAN_TIDE_CAVES",
-  "music": "MUS_DUMMY",
+  "music": "MUS_MT_PYRE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_TIDE_CAVES",
   "requires_flash": false,

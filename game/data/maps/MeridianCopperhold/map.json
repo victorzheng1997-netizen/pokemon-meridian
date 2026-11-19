@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_COPPERHOLD",
   "name": "MeridianCopperhold",
   "layout": "LAYOUT_MERIDIAN_COPPERHOLD",
-  "music": "MUS_DUMMY",
+  "music": "MUS_RUSTBORO",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_COPPERHOLD",
   "requires_flash": false,

@@ -35,7 +35,18 @@ The disposable trainer 923 ROM was tested in mGBA using an older Badge 5 save. A
 
 The engine distinguishes tutorial mode from healing after an early rival loss. Meridian checks the full tutorial mask so the heal bit alone starts an ordinary trainer battle. The Gen 3-style whiteout uses the last visited Meridian heal location. The in-game region map and bespoke title presentation remain planned. [Geographic design reference](REGION_PLAN.md#world-map-north-star)
 
-Opening music uses the map headers and Emerald's existing tracks. Seabell and the player's home share Littleroot's hometown cue. Larch's lab uses the lab theme. Routes 1 and 2 use Route 101's first-route theme and Route 104's coastal-road theme. Saltbloom and Brine House share Dewford's small-port theme. Lantern Center, Saltbloom Clinic and Saltbloom Supply use the standard Center and Mart cues. Map transitions, battles and healing use the engine's native music handling.
+## Map music
+
+Meridian assigns the pinned engine's Emerald tracks in each map header. Clinics and shops use the standard Center and Mart themes. The eight Gyms use the Gym theme. Homes and ordinary civic interiors generally share their settlement's track. The engine carries a shared track across the doorway and plays its native battle music and fanfares when appropriate.
+
+| Stretch | Cues and location fit |
+| --- | --- |
+| Seabell to Saltbloom | Littleroot for Seabell and home, Birch's lab theme for Larch, Routes 101 and 104 for the first route and coastal boardwalk, and Dewford for Saltbloom and Brine House. |
+| Tidepool and Reedbud | Shoal Cave's Mt. Pyre cue for the tidal cave, Route 119 for the marsh trail, and Verdanturf for Reedbud and its field house. |
+| Sedge Flats to Clayturn | Route 110 for the lowland road and Finn's rematch stretch, the Oldale theme used at Lavaridge for Cinder Quay and its working interiors, Route 113 for the ash and kiln road, and Fallarbor for the freight village. |
+| Bellmouth | Slateport for the harbor, records, ferry and residential interiors. The Oceanic Museum theme marks the museum. The Aqua/Magma Hideout theme carries across both Sluice floors, and the Mart theme across both store floors. |
+| Foghorn Walk to Copperhold | Route 104 returns along the coast, Lilycove marks Wrackford's port, Abandoned Ship underscores Dry Dock's salvaged hulls and hidden device, and Route 110 leads through Wrackyard to Copperhold's Rustboro industrial-town cue. |
+| Copperline to Coldrun | Route 119 fits Copperline's rain and footbridge. Fortree marks Highmoor, and Mt. Pyre's summit theme marks the Signal Tower. Route 120 plays on the exposed Cloudstep climb. Sootopolis fits the enclosed Coldrun reservoir, and Shoal Cave's theme returns in the Icehouse. |
 
 ## Sluice Worker trainers
 

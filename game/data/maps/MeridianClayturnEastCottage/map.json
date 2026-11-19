@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_CLAYTURN_EAST_COTTAGE",
   "name": "MeridianClayturnEastCottage",
   "layout": "LAYOUT_MERIDIAN_CLAYTURN_EAST_COTTAGE",
-  "music": "MUS_DUMMY",
+  "music": "MUS_FALLARBOR",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_CLAYTURN",
   "requires_flash": false,

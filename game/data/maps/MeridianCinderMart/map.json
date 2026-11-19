@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_CINDER_MART",
   "name": "MeridianCinderMart",
   "layout": "LAYOUT_MERIDIAN_CINDER_MART",
-  "music": "MUS_DUMMY",
+  "music": "MUS_POKE_MART",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_CINDER_QUAY",
   "requires_flash": false,

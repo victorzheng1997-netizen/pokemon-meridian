@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_COPPERLINE",
   "name": "MeridianCopperline",
   "layout": "LAYOUT_MERIDIAN_COPPERLINE",
-  "music": "MUS_DUMMY",
+  "music": "MUS_ROUTE119",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_COPPERLINE",
   "requires_flash": false,

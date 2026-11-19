@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_REEDBUD_CLINIC",
   "name": "MeridianReedbudClinic",
   "layout": "LAYOUT_MERIDIAN_REEDBUD_CLINIC",
-  "music": "MUS_DUMMY",
+  "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_REEDBUD",
   "requires_flash": false,

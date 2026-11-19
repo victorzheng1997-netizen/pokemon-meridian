@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_WRACKYARD",
   "name": "MeridianWrackyard",
   "layout": "LAYOUT_MERIDIAN_WRACKYARD",
-  "music": "MUS_DUMMY",
+  "music": "MUS_ROUTE110",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_WRACKYARD",
   "requires_flash": false,

@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_WRACKFORD",
   "name": "MeridianWrackford",
   "layout": "LAYOUT_MERIDIAN_WRACKFORD",
-  "music": "MUS_DUMMY",
+  "music": "MUS_LILYCOVE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_WRACKFORD",
   "requires_flash": false,

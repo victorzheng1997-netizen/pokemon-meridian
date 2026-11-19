@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_REEDBUD",
   "name": "MeridianReedbud",
   "layout": "LAYOUT_MERIDIAN_REEDBUD",
-  "music": "MUS_DUMMY",
+  "music": "MUS_VERDANTURF",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_REEDBUD",
   "requires_flash": false,

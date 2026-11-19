@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_COLDRUN_ICEHOUSE",
   "name": "MeridianColdrunIcehouse",
   "layout": "LAYOUT_MERIDIAN_COLDRUN_ICEHOUSE",
-  "music": "MUS_DUMMY",
+  "music": "MUS_MT_PYRE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_COLDRUN_ICEHOUSE",
   "requires_flash": false,
