@@ -10,7 +10,7 @@ script MeridianTidetop_EastSign {
 
 script MeridianTidetop_Hollis {
     trainerbattle_single(TRAINER_MERIDIAN_HOLLIS, MeridianTidetop_HollisIntro, MeridianTidetop_HollisLost)
-    msgbox(format("Hear that wingbeat? Starly skim the bank after bugs. Blink and you'll miss them."), MSGBOX_NPC)
+    msgbox(format("There! Did you catch the wingbeat? That's a Starly coming in low for bugs. By the time you point, it's gone."), MSGBOX_NPC)
 }
 
 text MeridianTidetop_HollisIntro {
@@ -23,7 +23,7 @@ text MeridianTidetop_HollisLost {
 
 script MeridianTidetop_Ren {
     trainerbattle_single(TRAINER_MERIDIAN_REN, MeridianTidetop_RenIntro, MeridianTidetop_RenLost)
-    msgbox(format("Tiny legs get you pretty far when you have that many of them."), MSGBOX_NPC)
+    msgbox(format("You wouldn't think legs that small could keep up. Try following a Venipede home."), MSGBOX_NPC)
 }
 
 script MeridianTidetop_Repel {

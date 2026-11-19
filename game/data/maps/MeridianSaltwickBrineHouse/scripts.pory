@@ -6,7 +6,7 @@ script MeridianSaltwickBrineHouse_Etta {
     if (flag(FLAG_MERIDIAN_BRINE_HOUSE_SUPPLIES)) {
         msgbox(format("ETTA: When the wind turns, I can smell rain in the pans. My Shellos always beats me home."))
     } else {
-        msgbox(format("ETTA: Salt keeps a lunch good till sundown. Berries won't keep that long, so take two for the road."))
+        msgbox(format("ETTA: Salt keeps your lunch good till sundown. Berries are better eaten fresh. Here, two for the road."))
         giveitem(ITEM_ORAN_BERRY, 2)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_BRINE_HOUSE_SUPPLIES)

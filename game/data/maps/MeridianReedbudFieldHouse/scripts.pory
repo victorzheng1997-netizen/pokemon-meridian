@@ -5,12 +5,12 @@ script MeridianReedbudFieldHouse_Wren {
     faceplayer
     if (flag(FLAG_MERIDIAN_FIELD_HOUSE_SUPPLIES)) {
         if (flag(FLAG_BADGE02_GET)) {
-            msgbox(format("WREN: Heading east? The flats are good ground for a Mudbray. Check the grass by the old boardwalk."))
+            msgbox(format("WREN: Heading east? Look in the grass by the old boardwalk. My boots got stuck there once. A Mudbray went by like it was dry pavement."))
         } else {
             msgbox(format("WREN: ISLA's Shroomish likes a long match. Bring a partner that can hit Grass types hard."))
         }
     } else {
-        msgbox(format("WREN: My Starly learned Wing Attack just flying up and down TIDETOP TRAIL.\pIf you're training for ISLA, take these. The clinic's just west of here."))
+        msgbox(format("WREN: My Starly flew TIDETOP TRAIL so often I could hear when it learned Wing Attack. The whole hedge jumped.\pYou're training for ISLA? Take these. The clinic's just west of here."))
         giveitem(ITEM_SUPER_POTION, 2)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_FIELD_HOUSE_SUPPLIES)

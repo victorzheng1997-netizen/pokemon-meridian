@@ -18,7 +18,7 @@ script MeridianBreakwater_Dockhand {
         release
         end
     }
-    msgbox(format("I count Wingull from this pier every morning.\pThis week, I can count them on one hand."), MSGBOX_NPC)
+    msgbox(format("I keep a tally of Wingull on this pier. Used to need both hands just for the first flock.\pThis week? One hand does it."), MSGBOX_NPC)
 }
 
 script MeridianBreakwater_Tern {
@@ -36,19 +36,19 @@ script MeridianBreakwater_TernTrigger {
 
 script(local) MeridianBreakwater_TernMeet {
     if (!flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("FINN: No partner yet? You can't head out like that!\pGo see PROF. LARCH. The lab's across the square."))
+        msgbox(format("FINN: Wait. Where's your partner? Rockruff, quit looking so pleased.\pGo see PROF. LARCH. His lab's across the square. I'll be right here."))
         closemessage
         applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_left))
         waitmovement(0)
         releaseall
         end
     }
-    msgbox(format("FINN: You picked a partner! Rockruff's been itching to meet one.\pWe've got time for one battle before my gauge round. Ready?"))
+    msgbox(format("FINN: Oh, look at you two! Rockruff, remember what we practiced?\pI've got a gauge round at noon. Plenty of time to find out who's quicker."))
     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
     special(HealPlayerParty)
     setflag(FLAG_MERIDIAN_RIVAL_RESOLVED)
     setvar(VAR_TEMP_1, 1)
-    msgbox(format("FINN: All patched up? Good. I'm due at the gauges by noon.\pLANTERN CENTER is the red roof up ROUTE 1. Race you there!"))
+    msgbox(format("FINN: Everyone in one piece? Good. I'd hate to win our next one by default.\pI'm due at the gauges by noon. See the red roof up ROUTE 1? That's LANTERN CENTER. Race you!"))
     closemessage
     removeobject(LOCALID_MERIDIAN_TERN)
     releaseall
@@ -76,5 +76,5 @@ script MeridianBreakwater_EastSign {
 }
 
 script MeridianBreakwater_Gauge {
-    msgbox(format("A handwritten tag:\nPlease don't reset. I read this at first light.\p- LARCH"), MSGBOX_SIGN)
+    msgbox(format("A tag in LARCH's handwriting:\pLeave this running, please. I'll be here at first light, even if the gauge is the only thing awake.\p- LARCH"), MSGBOX_SIGN)
 }

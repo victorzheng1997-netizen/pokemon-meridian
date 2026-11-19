@@ -9,7 +9,7 @@ mapscripts MeridianTideCaves_MapScripts {
 
 script MeridianTideCaves_Reeve {
     trainerbattle_single(TRAINER_MERIDIAN_REEVE, MeridianTideCaves_ReeveIntro, MeridianTideCaves_ReeveLost)
-    msgbox(format("If your boots get wet, stick to the west wall. You'll find the crew's berries behind the pool."), MSGBOX_NPC)
+    msgbox(format("Get your boots wet and you'll feel it all the way home. Stick to the west wall. We left berries behind the pool."), MSGBOX_NPC)
 }
 
 text MeridianTideCaves_ReeveIntro {
@@ -23,9 +23,9 @@ text MeridianTideCaves_ReeveLost {
 script MeridianTideCaves_Inlet {
     trainerbattle_single(TRAINER_MERIDIAN_INLET, MeridianTideCaves_InletIntro, MeridianTideCaves_InletLost)
     if (flag(FLAG_BADGE01_GET)) {
-        msgbox(format("Hear that thumping? The Makuhita never take a day off. I think they're trying to move the whole cave."), MSGBOX_NPC)
+        msgbox(format("Hear that thumping? The Makuhita are at it again. I wouldn't stand under a loose stone when they get going."), MSGBOX_NPC)
     } else {
-        msgbox(format("Hear that thumping? Makuhita train on the loose rock. A Fighting move could give GEMMA trouble."), MSGBOX_NPC)
+        msgbox(format("Hear that thumping? That's Makuhita training on the loose rock.\pI'd like to see GEMMA's face when one of those Fighting moves lands."), MSGBOX_NPC)
     }
 }
 
@@ -39,11 +39,11 @@ text MeridianTideCaves_InletLost {
 
 script MeridianTideCaves_Warden {
     if (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("The ladder beside the ledger takes you onto TIDETOP TRAIL. Keep east for REEDBUD TOWN. Mind the slick patch on your way back."), MSGBOX_NPC)
+        msgbox(format("You want TIDETOP TRAIL? Take the ladder by the ledger, then head east for REEDBUD TOWN.\pComing back, hang on to the wall by that slick patch."), MSGBOX_NPC)
     } elif (flag(FLAG_BADGE01_GET)) {
         msgbox(format("That's GEMMA's badge. The shelf is just up that ledge. Watch your footing!"), MSGBOX_NPC)
     } else {
-        msgbox(format("Hold there! Those ledges get slick. SHOAL BADGE holders only.\pTalk to GEMMA at the GYM."), MSGBOX_NPC)
+        msgbox(format("Easy! I watched a sailor go down on that ledge yesterday. SHOAL BADGE holders only.\pTalk to GEMMA at the GYM. She knows this cave better than I do."), MSGBOX_NPC)
     }
 }
 

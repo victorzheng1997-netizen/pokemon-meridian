@@ -49,7 +49,7 @@ script MeridianCinderGym_Guide {
     if (flag(FLAG_BADGE03_GET)) {
         msgbox(format("You can leave both vents open. We like a little air in here."), MSGBOX_NPC)
     } else {
-        msgbox(format("Turn the valve on your left. The next one's on your right past the shutter.\pA Buizel from SEDGE FLATS will know Water Gun. A Mudbray can use Bulldoze. Try one against KIT before you face TILDA."), MSGBOX_NPC)
+        msgbox(format("Valve on your left first. When the shutter lifts, the next one's on your right.\pA Buizel from SEDGE FLATS can cool things down with Water Gun. Mudbray's Bulldoze shakes the floor. Try one on KIT before you face TILDA."), MSGBOX_NPC)
     }
 }
 
@@ -84,7 +84,7 @@ script MeridianCinderGym_TildaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("That was a clean win. Leave the vents open on your way out.\pI've seen VANE's seal on invoices from BELLMOUTH CITY. That BADGE opens KILN ROAD. I'd start at the shipping office."))
+    msgbox(format("TILDA: You kept your head. Leave those vents open, will you?\pI've seen VANE's seal on invoices from BELLMOUTH CITY. Your BADGE opens KILN ROAD. Try the shipping office."))
     call(MeridianCinderGym_GiveTM)
     release
 }
@@ -101,7 +101,7 @@ script MeridianCinderGym_GiveTM {
 }
 
 text MeridianCinderGym_TildaIntro {
-    format("Good, you know how to draw air through a kiln.\pI read that return sheet. A bad drum I'd understand. A good one is somebody's decision.\pCome on, then. Show me how you handle the heat.")
+    format("TILDA: Hear that draft? That's what a kiln should sound like.\pI read the return sheet. I'd replace a bad drum in a heartbeat. A good one? I'd want to know who told me to.\pCome on. Show me what you do when the heat comes up.")
 }
 
 text MeridianCinderGym_TildaLost {

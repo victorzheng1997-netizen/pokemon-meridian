@@ -45,11 +45,11 @@ script MeridianCinderQuay_FreightSign {
 
 script MeridianCinderQuay_Foreman {
     if (flag(FLAG_BADGE03_GET)) {
-        msgbox(format("TILDA gave you the badge? Good. Take the lane beside the GYM. It goes right past the brickworks to BELLMOUTH CITY."), MSGBOX_NPC)
+        msgbox(format("TILDA gave you the badge? Nice work. Take the lane beside the GYM. It'll carry you past the brickworks to BELLMOUTH CITY."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
-        msgbox(format("You found the return sheet. TILDA's inside. She's opened the practice floor."), MSGBOX_NPC)
+        msgbox(format("You found the return sheet? TILDA's already thrown open the practice floor. Go on in."), MSGBOX_NPC)
     } else {
-        msgbox(format("TILDA's waiting on the KILN SHED's return sheet. If you've got a receipt, ask RUSK at the shed west of here."), MSGBOX_NPC)
+        msgbox(format("If you've got a receipt, don't wave it about out here. Take it to RUSK at the KILN SHED, west of here.\pTILDA's waiting on his return sheet."), MSGBOX_NPC)
     }
 }
 
@@ -57,7 +57,7 @@ script MeridianCinderQuay_Dockhand {
     if (flag(FLAG_MERIDIAN_CINDER_CHARCOAL_RECEIVED)) {
         msgbox(format("Thanks for clearing that drum. One less thing for me to haul."), MSGBOX_NPC)
     } else {
-        msgbox(format("Two drums went back before breakfast. That one at the end of the pier still has Charcoal. Help yourself."), MSGBOX_NPC)
+        msgbox(format("I rolled two drums back before breakfast. There's one left at the end of the pier with Charcoal in it.\pTake it. My back will thank you."), MSGBOX_NPC)
     }
 }
 
@@ -82,6 +82,6 @@ script MeridianCinderQuay_CrewMate {
     if (flag(FLAG_BADGE03_GET)) {
         msgbox(format("You beat TILDA? I can barely keep my gloves dry in that room."), MSGBOX_NPC)
     } else {
-        msgbox(format("The pier crew eats here between loads. If you see a Buizel, hold on to your lunch."), MSGBOX_NPC)
+        msgbox(format("The pier crew eats here between loads. Set your lunch down and a Buizel'll eat it before you hear the splash."), MSGBOX_NPC)
     }
 }

@@ -4,29 +4,29 @@ script MeridianLab_Sedge {
     lock
     faceplayer
     if (flag(FLAG_BADGE03_GET)) {
-        msgbox(format("LARCH: SLUICE RECLAMATION pulled out working drums, and someone signed for every one.\pFollow that paper trail, {PLAYER}. I'll keep watching the gauges here."))
+        msgbox(format("LARCH: I keep thinking about the names on those forms. You don't sign off on a working drum by mistake.\pKeep following SLUICE RECLAMATION's paperwork, {PLAYER}. I'll watch the gauges here."))
     } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
-        msgbox(format("LARCH: Both old drums worked, and SLUICE replaced them anyway? That was no accident.\pTILDA at the CINDER QUAY GYM should hear about this."))
+        msgbox(format("LARCH: Both of them still worked? I could have forgiven one bad reading.\pTake that to TILDA at the CINDER QUAY GYM. She knows what good equipment sounds like."))
     } elif (flag(FLAG_BADGE02_GET)) {
-        msgbox(format("LARCH: A receipt from CINDER QUAY? The KILN SHED there keeps the shipping records.\pFollow it east across SEDGE FLATS."))
+        msgbox(format("LARCH: Let me see the stamp. CINDER QUAY! I know that bench. They keep the shipping records at the KILN SHED.\pGo east across SEDGE FLATS and see what they wrote down."))
     } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
-        msgbox(format("LARCH: The old drum still turns? Then why replace it?\pShow that receipt to ISLA at the REEDBUD GYM."))
+        msgbox(format("LARCH: It turns? Good old thing. So what did they take it out for?\pShow the receipt to ISLA at the REEDBUD GYM. She'll know who to ask."))
     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("LARCH: A new gauge at REEDBUD TOWN and no marks since? Find the old drum.\pThe ladder by the ledger leads up to TIDETOP TRAIL."))
+        msgbox(format("LARCH: A new gauge in REEDBUD TOWN, and the ribbon's been blank ever since? See if anyone kept the old drum.\pTake the ladder by the ledger. It comes out on TIDETOP TRAIL."))
     } elif (flag(FLAG_BADGE01_GET)) {
-        msgbox(format("LARCH: A SHOAL BADGE! Now you can reach the ledger on the high shelf in TIDEPOOL CAVE."))
+        msgbox(format("LARCH: You got the SHOAL BADGE! Don't put it away yet. They'll want to see it at TIDEPOOL CAVE.\pThe ledger's up on the high shelf."))
     } elif (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
-        msgbox(format("LARCH: Seven marks on the west ribbon, and nothing on the east. Something's wrong out there.\pGEMMA knows TIDEPOOL CAVE best. Earn her BADGE, and she'll let you up to the survey shelf."))
+        msgbox(format("LARCH: Seven to the west. None to the east. Even on a bad morning, the east gauge catches one.\pGEMMA knows TIDEPOOL CAVE. Earn her BADGE and ask her about the survey shelf."))
     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("LARCH: Find NORA by the square in SALTBLOOM TOWN. She'll know what to look for in those readings."))
+        msgbox(format("LARCH: Find NORA by the square in SALTBLOOM TOWN. Her eyes are sharper than mine on a ribbon."))
     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD) || flag(FLAG_MERIDIAN_WEST_GAUGE_READ) || flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("LARCH: Read the gauge at each end of the bridge on ROUTE 2. Then find NORA in SALTBLOOM TOWN."))
+        msgbox(format("LARCH: I need both ribbons, or I'm just guessing. There's a gauge at each end of the bridge on ROUTE 2.\pTake both readings to NORA in SALTBLOOM TOWN."))
     } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
-        msgbox(format("LARCH: Ask the keeper at LANTERN CENTER what they heard last night. Follow ROUTE 1 east."))
+        msgbox(format("LARCH: The keeper at LANTERN CENTER hears every cry on that road. Ask them what they heard last night. Follow ROUTE 1 east."))
     } elif (flag(FLAG_SYS_POKEMON_GET)) {
         msgbox(format("LARCH: FINN's waiting by the east gate. Say hello on your way out!"))
     } else {
-        msgbox(format("LARCH: {PLAYER}! Our tide gauges have gone blank, and the Wingull are missing!\pAsk the keeper at LANTERN CENTER what they heard last night.\pBut first, pick a partner. Look at them. They can hardly wait!"))
+        msgbox(format("LARCH: {PLAYER}! I came in expecting to hear the Wingull fussing over the roof. Nothing. Then I checked the tide gauges. Blank.\pAsk the keeper at LANTERN CENTER what they heard last night.\pYou'd better take a partner. See that one leaning out? They've been doing that since you walked in."))
     }
     release
 }

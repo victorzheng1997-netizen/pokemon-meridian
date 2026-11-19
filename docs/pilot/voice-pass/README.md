@@ -4,7 +4,9 @@
 
 Finn talks like a rival who has put in the work and feels responsible for the survey. Larch speaks as someone who knows what a healthy gauge sounds like. Rusk keeps going back to the people who need their pay, and Pell keeps looking over his shoulder. Route residents get room to talk about the places they actually live.
 
-The patches change dialogue literals only. Each revised script compiled with the pinned Poryscript and original font config. Both patches passed `git apply --check` against the source they were drafted from. The live scripts have not been edited. Check text timing and all revised branches in mGBA once the edited dialogue is integrated.
+The approved opening-through-Cinder Quay patch is integrated. All 20 scripts compiled, and the 65-map validator passed. The source diff changes only string literals.
+
+On ROM `33164fd025607f1ab4b04af968ecaa87b1d2a89cb92272cc73041816936e8599`, mGBA checks read Larch's 11 revised branches, Finn's opening and rematch scenes and repeat conversations, Rusk's manifest and return dialogue through Save and Continue, the Saltbloom Mart customer, and Tidepool Cave's Inlet and warden before and after progression. The rest of the revised conversations were checked in source and compilation. Screenshots and playback logs are in `.local/qa/voice-pass-sol/`.
 
 ## Claude's edit pass (2026-11-19)
 

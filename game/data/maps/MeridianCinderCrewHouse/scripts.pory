@@ -10,7 +10,7 @@ script MeridianCinderCrewHouse_Milo {
             msgbox(format("MILO: Torkoal's shell can take a kick. Special moves like Water Gun get right past it.\pMudbray's Bulldoze can shake the floor, too."))
         }
     } else {
-        msgbox(format("MILO: We keep Burn Heals by the door. First lesson on the quay: watch where you put your hands."))
+        msgbox(format("MILO: See the Burn Heals by the door? I put those there after I picked up a bar I only thought had cooled.\pTake two. Give the brickwork a little room."))
         giveitem(ITEM_BURN_HEAL, 2)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_CREW_HOUSE_SUPPLIES)

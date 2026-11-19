@@ -20,5 +20,5 @@ script MeridianSaltwickMart_Clerk {
 }
 
 script MeridianSaltwickMart_Shopper {
-    msgbox(format("Reeds, muddy shoes, and poison. I never head out without an Antidote."), MSGBOX_NPC)
+    msgbox(format("I went exploring past ROUTE 2 once and came home soaked and poisoned. The socks dried. The poison didn't. I pack an Antidote now."), MSGBOX_NPC)
 }

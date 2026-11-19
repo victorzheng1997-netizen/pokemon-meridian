@@ -46,9 +46,9 @@ script MeridianReedbud_EastSign {
 
 script MeridianReedbud_EastGate {
     if (flag(FLAG_BADGE02_GET)) {
-        msgbox(format("FINN headed out with the morning crew. You'll catch up on SEDGE FLATS."), MSGBOX_NPC)
+        msgbox(format("FINN left with the morning crew. They looked back twice. Catch them on SEDGE FLATS if you hurry."), MSGBOX_NPC)
     } else {
-        msgbox(format("It's slippery out there. ISLA only sends REED BADGE holders through. Her GYM's just up the road."), MSGBOX_NPC)
+        msgbox(format("See the shine on those boards? That's how slick they are. ISLA only lets REED BADGE holders through.\pHer GYM's up the road."), MSGBOX_NPC)
     }
 }
 
@@ -56,14 +56,14 @@ script MeridianReedbud_Bess {
     if (flag(FLAG_BADGE02_GET)) {
         msgbox(format("You'll find CINDER QUAY past the east gate. I'll stay and keep this wheel oiled."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
-        msgbox(format("The old drum still turns. That's what I kept telling them. Take the receipt to ISLA at the GYM."), MSGBOX_NPC)
+        msgbox(format("Hear it? Same little catch on every turn. I told them it still worked.\pTake that receipt to ISLA at the GYM. She'll listen."), MSGBOX_NPC)
     } else {
-        msgbox(format("Good thing I kept the old drum. It's across the channel. Give the wheel beside me a turn to lower the plank."), MSGBOX_NPC)
+        msgbox(format("They wanted me to put the old drum out with the scrap. But I've oiled that thing for years. It's across the channel.\pTurn this wheel and the plank will come down."), MSGBOX_NPC)
     }
 }
 
 script MeridianReedbud_GymWatch {
-    msgbox(format("ISLA asked me to look out for the old drum. BESS is at the SLUICE WORKS, just south of here."), MSGBOX_NPC)
+    msgbox(format("ISLA told me to keep an eye out for anyone asking about the drum. That's me, keeping an eye out.\pBESS is at the SLUICE WORKS, south of here."), MSGBOX_NPC)
 }
 
 script(local) MeridianReedbud_LowerPlank {
@@ -121,7 +121,7 @@ script MeridianReedbud_NurseryKeeper {
     if (flag(FLAG_MERIDIAN_REEDBUD_NURSERY_BERRIES)) {
         msgbox(format("The reeds break the current. Without them, last spring's seedlings would be halfway to the quay."))
     } else {
-        msgbox(format("Careful where you step! These are the little ones. The Pecha Berries are ready, though. Have a couple."))
+        msgbox(format("Ah! One more step and you'd have got a whole spring's work on your boot.\pThe Pecha Berries are already ripe. Here, have a couple."))
         giveitem(ITEM_PECHA_BERRY, 2)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_REEDBUD_NURSERY_BERRIES)

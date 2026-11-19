@@ -20,7 +20,7 @@ script MeridianCauseway_EastGauge {
 
 script MeridianCauseway_Sol {
     trainerbattle_single(TRAINER_MERIDIAN_SOL, MeridianCauseway_SolIntro, MeridianCauseway_SolLost)
-    msgbox(format("The west gauge is down the sand track. My Shroomish naps in its shade."), MSGBOX_NPC)
+    msgbox(format("The west gauge? Down the sand track. Tell my Shroomish he can't have the whole shade to himself."), MSGBOX_NPC)
 }
 
 text MeridianCauseway_SolIntro {
@@ -33,7 +33,7 @@ text MeridianCauseway_SolLost {
 
 script MeridianCauseway_Nella {
     trainerbattle_single(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaIntro, MeridianCauseway_NellaLost)
-    msgbox(format("The east gauge keeps ticking. Still no marks.\pTympole are easier to hear in the grass below the trail."), MSGBOX_NPC)
+    msgbox(format("Tick. Tick. Still a blank ribbon. Makes you want to give it a shake, doesn't it?\pAt least the Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
 }
 
 text MeridianCauseway_NellaIntro {

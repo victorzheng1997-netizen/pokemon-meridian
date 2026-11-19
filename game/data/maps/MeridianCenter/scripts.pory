@@ -21,13 +21,13 @@ script MeridianCenter_Keeper {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
-        msgbox(format("NORA sent me a copy of the readings. Seven west, none east.\pI'll keep the lamp lit. Someone might still be looking for shore."))
+        msgbox(format("NORA sent the numbers. Seven west, none east. I read them twice.\pI'll keep the lamp lit. I don't like the thought of someone out there looking for it."))
     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("Got both readings? NORA's by the square in SALTBLOOM TOWN."))
+        msgbox(format("Two readings? Good. NORA's by the square in SALTBLOOM TOWN. Give her the numbers while they're fresh in your head."))
     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD)) {
-        msgbox(format("Look for a brass gauge at each end of LANTERN BRIDGE. NORA needs both readings."))
+        msgbox(format("Brass case at each end of LANTERN BRIDGE. Easy to walk past if you're watching the water. NORA needs both readings."))
     } else {
-        msgbox(format("Sailors watch the lamp. I listen for Pokémon.\pLast night? Quiet as a shell. The gauge ticked all night, though.\pCheck the brass gauges at both ends of LANTERN BRIDGE. Tell NORA in SALTBLOOM TOWN what they say."))
+        msgbox(format("Sailors look for the lamp. I know who's coming by the cries. Last night I kept thinking I'd heard one. Just the gauge ticking.\pRead the brass gauges at both ends of LANTERN BRIDGE. Tell NORA in SALTBLOOM TOWN what they say."))
     }
     setflag(FLAG_MERIDIAN_KEEPER_HEARD)
     release

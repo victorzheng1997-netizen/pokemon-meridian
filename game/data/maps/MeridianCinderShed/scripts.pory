@@ -14,9 +14,9 @@ script MeridianCinderShed_Manifest {
         playse(SE_PIN)
         applymovement(LOCALID_MERIDIAN_RUSK, moves(walk_left * 2, walk_down, face_left))
         waitmovement(0)
-        msgbox(format("RUSK: Hey, that's my return sheet. Where'd you get that receipt?"))
-        msgbox(format("Director VANE says the new heads keep a steadier beat. I fitted every one he sent.\pThe old drums spun fine when I pulled them. I'll give you that."))
-        msgbox(format("Keep a copy. Show TILDA at the GYM if you like. My crew still has a boat to unload."))
+        msgbox(format("RUSK: Hey! Careful with that sheet. Let me see the stamp on your receipt."))
+        msgbox(format("RUSK: Director VANE said the new heads would keep a steadier beat. So I put them in. All of them.\pThe old drums spun fine when I pulled them. I heard them myself."))
+        msgbox(format("RUSK: Here. Take a copy to TILDA at the GYM if you want.\pI've got a crew waiting on that boat. I need to get back out there."))
         setobjectxyperm(LOCALID_MERIDIAN_RUSK, 11, 5)
         setflag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)
     }
@@ -25,9 +25,9 @@ script MeridianCinderShed_Manifest {
 
 script MeridianCinderShed_Rusk {
     if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
-        msgbox(format("Those orders were signed in BELLMOUTH CITY. That's all I know. I do the fittings and pay the crew."), MSGBOX_NPC)
+        msgbox(format("RUSK: The orders came signed from BELLMOUTH CITY. I do the fittings and make sure the crew gets paid.\pAsk someone in a dry coat if you want to know more."), MSGBOX_NPC)
     } else {
-        msgbox(format("Here about a return? Check the sheet on the dispatch bench. I've got three more crates to count."), MSGBOX_NPC)
+        msgbox(format("Here for a return? Sheet's on the dispatch bench. Leave it flat when you're done. I still have three crates to count."), MSGBOX_NPC)
     }
 }
 

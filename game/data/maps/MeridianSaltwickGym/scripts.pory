@@ -20,7 +20,7 @@ script MeridianSaltwickGym_MicaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("GEMMA: Good footing! That BADGE gets you up to the high shelf in TIDEPOOL CAVE.\pHere. You can use this, too."))
+    msgbox(format("GEMMA: You knew when to give ground. Took me years to learn that.\pShow your BADGE at TIDEPOOL CAVE. It'll get you to the high shelf. Here, take this too."))
     call(MeridianSaltwickGym_GiveRockTomb)
     release
 }
@@ -37,7 +37,7 @@ script MeridianSaltwickGym_GiveRockTomb {
 }
 
 text MeridianSaltwickGym_MicaIntro {
-    format("GEMMA: My team hauled these stones out of TIDEPOOL CAVE. We built this court together!\pThink you can put a crack in our teamwork?")
+    format("GEMMA: My team hauled every stone on this court out of TIDEPOOL CAVE. That chipped one? Geodude dropped it on my boot.\pWe got it in the end. Let's see how well the two of you hold up.")
 }
 
 text MeridianSaltwickGym_MicaLost {

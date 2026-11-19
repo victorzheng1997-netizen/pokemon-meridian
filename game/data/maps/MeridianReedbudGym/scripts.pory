@@ -18,7 +18,7 @@ script MeridianReedbudGym_IslaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("That was a good match. If the old drum worked, why replace it?\pTake the east road to CINDER QUAY. Their KILN SHED keeps the shipping records."))
+    msgbox(format("ISLA: You gave me some room to think. Thanks. If the old drum worked, somebody wanted it gone.\pGo east to CINDER QUAY. The KILN SHED keeps the shipping records."))
     call(MeridianReedbudGym_GiveTM)
     release
 }
@@ -35,7 +35,7 @@ script MeridianReedbudGym_GiveTM {
 }
 
 text MeridianReedbudGym_IslaIntro {
-    format("I can tell a sick reed from a thirsty one. But that receipt has me stumped.\pFirst, a match. Then we'll figure out what that old drum was trying to tell us.")
+    format("ISLA: Give me a sick reed and I can tell you what it needs. This receipt? I've read it three times and I'm angrier each time.\pBattle me a minute. Then we'll talk about that drum.")
 }
 
 text MeridianReedbudGym_IslaLost {
@@ -44,7 +44,7 @@ text MeridianReedbudGym_IslaLost {
 
 script MeridianReedbudGym_Taiga {
     trainerbattle_single(TRAINER_MERIDIAN_TAIGA, MeridianReedbudGym_TaigaIntro, MeridianReedbudGym_TaigaLost)
-    msgbox(format("Keep both your feet under you. ISLA likes a match that lasts awhile."), MSGBOX_NPC)
+    msgbox(format("ISLA likes a match that lasts. She'd let the whole marsh grow up around you if you stayed standing that long."), MSGBOX_NPC)
 }
 
 text MeridianReedbudGym_TaigaIntro {
