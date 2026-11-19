@@ -1,0 +1,383 @@
+diff --git a/game/data/maps/MeridianBreakwater/scripts.pory b/game/data/maps/MeridianBreakwater/scripts.pory
+--- a/game/data/maps/MeridianBreakwater/scripts.pory
++++ b/game/data/maps/MeridianBreakwater/scripts.pory
+@@ -20,3 +20,3 @@
+     }
+-    msgbox(format("I count Wingull from this pier every morning.\pThis week, I can count them on one hand."), MSGBOX_NPC)
++    msgbox(format("I keep a tally of Wingull on this pier. Used to need both hands just for the first flock.\pThis week? One hand does it."), MSGBOX_NPC)
+ }
+@@ -38,3 +38,3 @@
+     if (!flag(FLAG_SYS_POKEMON_GET)) {
+-        msgbox(format("FINN: No partner yet? You can't head out like that!\pGo see PROF. LARCH. The lab's across the square."))
++        msgbox(format("FINN: Wait. Where's your partner? Rockruff, quit looking so pleased.\pGo see PROF. LARCH. His lab's across the square. I'll be right here."))
+         closemessage
+@@ -45,3 +45,3 @@
+     }
+-    msgbox(format("FINN: You picked a partner! Rockruff's been itching to meet one.\pWe've got time for one battle before my gauge round. Ready?"))
++    msgbox(format("FINN: Oh, look at you two! Rockruff, remember what we practiced?\pI've got a gauge round at noon. Plenty of time to find out who's quicker."))
+     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
+@@ -50,3 +50,3 @@
+     setvar(VAR_TEMP_1, 1)
+-    msgbox(format("FINN: All patched up? Good. I'm due at the gauges by noon.\pLANTERN CENTER is the red roof up ROUTE 1. Race you there!"))
++    msgbox(format("FINN: Everyone in one piece? Good. I'd hate to win our next one by default.\pI'm due at the gauges by noon. See the red roof up ROUTE 1? That's LANTERN CENTER. Race you!"))
+     closemessage
+@@ -78,3 +78,3 @@
+ script MeridianBreakwater_Gauge {
+-    msgbox(format("A handwritten tag:\nPlease don't reset. I read this at first light.\p- LARCH"), MSGBOX_SIGN)
++    msgbox(format("A tag in LARCH's handwriting:\pLeave this running, please. I'll be here at first light, even if the gauge is the only thing awake.\p- LARCH"), MSGBOX_SIGN)
+ }
+diff --git a/game/data/maps/MeridianHome/scripts.pory b/game/data/maps/MeridianHome/scripts.pory
+--- a/game/data/maps/MeridianHome/scripts.pory
++++ b/game/data/maps/MeridianHome/scripts.pory
+@@ -13,3 +13,3 @@
+     } else {
+-        msgbox(format("AUNT JUNE: Morning, {PLAYER}! PROF. LARCH asked for you. His lab is north of the beacon square."))
++        msgbox(format("AUNT JUNE: Up already, {PLAYER}? PROF. LARCH came by before I'd put the kettle on.\pHis lab's north of the beacon square. Go see what couldn't wait."))
+     }
+diff --git a/game/data/maps/MeridianLab/scripts.pory b/game/data/maps/MeridianLab/scripts.pory
+--- a/game/data/maps/MeridianLab/scripts.pory
++++ b/game/data/maps/MeridianLab/scripts.pory
+@@ -6,21 +6,21 @@
+     if (flag(FLAG_BADGE03_GET)) {
+-        msgbox(format("LARCH: SLUICE RECLAMATION pulled out working drums, and someone signed for every one.\pFollow that paper trail, {PLAYER}. I'll keep watching the gauges here."))
++        msgbox(format("LARCH: I keep thinking about the names on those forms. You don't sign off on a working drum by mistake.\pKeep following SLUICE RECLAMATION's paperwork, {PLAYER}. I'll watch the gauges here."))
+     } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
+-        msgbox(format("LARCH: Both old drums worked, and SLUICE replaced them anyway? That was no accident.\pTILDA at the CINDER QUAY GYM should hear about this."))
++        msgbox(format("LARCH: Both of them still worked? I could have forgiven one bad reading.\pTake that to TILDA at the CINDER QUAY GYM. She knows what good equipment sounds like."))
+     } elif (flag(FLAG_BADGE02_GET)) {
+-        msgbox(format("LARCH: A receipt from CINDER QUAY? The KILN SHED there keeps the shipping records.\pFollow it east across SEDGE FLATS."))
++        msgbox(format("LARCH: Let me see the stamp. CINDER QUAY! I know that bench. They keep the shipping records at the KILN SHED.\pGo east across SEDGE FLATS and see what they wrote down."))
+     } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
+-        msgbox(format("LARCH: The old drum still turns? Then why replace it?\pShow that receipt to ISLA at the REEDBUD GYM."))
++        msgbox(format("LARCH: It turns? Good old thing. So what did they take it out for?\pShow the receipt to ISLA at the REEDBUD GYM. She'll know who to ask."))
+     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
+-        msgbox(format("LARCH: A new gauge at REEDBUD TOWN and no marks since? Find the old drum.\pThe ladder by the ledger leads up to TIDETOP TRAIL."))
++        msgbox(format("LARCH: A new gauge in REEDBUD TOWN, and the ribbon's been blank ever since? See if anyone kept the old drum.\pTake the ladder by the ledger. It comes out on TIDETOP TRAIL."))
+     } elif (flag(FLAG_BADGE01_GET)) {
+-        msgbox(format("LARCH: A SHOAL BADGE! Now you can reach the ledger on the high shelf in TIDEPOOL CAVE."))
++        msgbox(format("LARCH: You got the SHOAL BADGE! Don't put it away yet. They'll want to see it at TIDEPOOL CAVE.\pThe ledger's up on the high shelf."))
+     } elif (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
+-        msgbox(format("LARCH: Seven marks on the west ribbon, and nothing on the east. Something's wrong out there.\pGEMMA knows TIDEPOOL CAVE best. Earn her BADGE, and she'll let you up to the survey shelf."))
++        msgbox(format("LARCH: Seven to the west. None to the east. Even on a bad morning I get one.\pGEMMA knows TIDEPOOL CAVE. Earn her BADGE and ask her about the survey shelf."))
+     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
+-        msgbox(format("LARCH: Find NORA by the square in SALTBLOOM TOWN. She'll know what to look for in those readings."))
++        msgbox(format("LARCH: Find NORA by the square in SALTBLOOM TOWN. I'd ask her to read those ribbons even if my eyes were half their age."))
+     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD) || flag(FLAG_MERIDIAN_WEST_GAUGE_READ) || flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
+-        msgbox(format("LARCH: Read the gauge at each end of the bridge on ROUTE 2. Then find NORA in SALTBLOOM TOWN."))
++        msgbox(format("LARCH: I need both ribbons, or I'm just guessing. There's a gauge at each end of the bridge on ROUTE 2.\pTake both readings to NORA in SALTBLOOM TOWN."))
+     } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
+-        msgbox(format("LARCH: Ask the keeper at LANTERN CENTER what they heard last night. Follow ROUTE 1 east."))
++        msgbox(format("LARCH: The keeper at LANTERN CENTER has ears like a Noibat. Ask them what they heard last night. Follow ROUTE 1 east."))
+     } elif (flag(FLAG_SYS_POKEMON_GET)) {
+@@ -28,3 +28,3 @@
+     } else {
+-        msgbox(format("LARCH: {PLAYER}! Our tide gauges have gone blank, and the Wingull are missing!\pAsk the keeper at LANTERN CENTER what they heard last night.\pBut first, pick a partner. Look at them. They can hardly wait!"))
++        msgbox(format("LARCH: {PLAYER}! I came in expecting to hear the Wingull fussing over the roof. Nothing. Then I checked the tide gauges. Blank.\pAsk the keeper at LANTERN CENTER what they heard last night.\pYou'd better take a partner. See that one leaning out? They've been doing that since you walked in."))
+     }
+diff --git a/game/data/maps/MeridianBrackish/scripts.pory b/game/data/maps/MeridianBrackish/scripts.pory
+--- a/game/data/maps/MeridianBrackish/scripts.pory
++++ b/game/data/maps/MeridianBrackish/scripts.pory
+@@ -4,3 +4,3 @@
+     trainerbattle_single(TRAINER_MERIDIAN_PIP, MeridianBrackish_PipIntro, MeridianBrackish_PipLost)
+-    msgbox(format("When the grass is damp, Surskit come skimming out. I try not to step on their feet."), MSGBOX_NPC)
++    msgbox(format("When the grass gets damp, Surskit come out like they're late for something. I look down before I put my feet anywhere."), MSGBOX_NPC)
+ }
+@@ -17,3 +17,3 @@
+     trainerbattle_single(TRAINER_MERIDIAN_LIO, MeridianBrackish_LioIntro, MeridianBrackish_LioLost)
+-    msgbox(format("LANTERN CENTER is north. If your shoes are already wet, SHELL COVE is south."), MSGBOX_NPC)
++    msgbox(format("Dry socks? LANTERN CENTER is north. Already soaked? Might as well see SHELL COVE to the south."), MSGBOX_NPC)
+ }
+diff --git a/game/data/maps/MeridianCenter/scripts.pory b/game/data/maps/MeridianCenter/scripts.pory
+--- a/game/data/maps/MeridianCenter/scripts.pory
++++ b/game/data/maps/MeridianCenter/scripts.pory
+@@ -23,9 +23,9 @@
+     if (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
+-        msgbox(format("NORA sent me a copy of the readings. Seven west, none east.\pI'll keep the lamp lit. Someone might still be looking for shore."))
++        msgbox(format("NORA sent the numbers. Seven west, none east. I read them twice.\pI'll keep the lamp lit. I don't like the thought of someone out there looking for it."))
+     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
+-        msgbox(format("Got both readings? NORA's by the square in SALTBLOOM TOWN."))
++        msgbox(format("Two readings? Good. NORA's by the square in SALTBLOOM TOWN. Give her the numbers while they're fresh in your head."))
+     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD)) {
+-        msgbox(format("Look for a brass gauge at each end of LANTERN BRIDGE. NORA needs both readings."))
++        msgbox(format("Brass case at each end of LANTERN BRIDGE. Easy to walk past if you're watching the water. NORA needs both readings."))
+     } else {
+-        msgbox(format("Sailors watch the lamp. I listen for Pokémon.\pLast night? Quiet as a shell. The gauge ticked all night, though.\pCheck the brass gauges at both ends of LANTERN BRIDGE. Tell NORA in SALTBLOOM TOWN what they say."))
++        msgbox(format("Sailors look for the lamp. I know who's coming by the cries. Last night I kept thinking I'd heard one. Just the gauge ticking.\pRead the brass gauges at both ends of LANTERN BRIDGE. Tell NORA in SALTBLOOM TOWN what they say."))
+     }
+diff --git a/game/data/maps/MeridianCauseway/scripts.pory b/game/data/maps/MeridianCauseway/scripts.pory
+--- a/game/data/maps/MeridianCauseway/scripts.pory
++++ b/game/data/maps/MeridianCauseway/scripts.pory
+@@ -22,3 +22,3 @@
+     trainerbattle_single(TRAINER_MERIDIAN_SOL, MeridianCauseway_SolIntro, MeridianCauseway_SolLost)
+-    msgbox(format("The west gauge is down the sand track. My Shroomish naps in its shade."), MSGBOX_NPC)
++    msgbox(format("The west gauge? Down the sand track. Tell my Shroomish he can't have the whole shade to himself."), MSGBOX_NPC)
+ }
+@@ -35,3 +35,3 @@
+     trainerbattle_single(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaIntro, MeridianCauseway_NellaLost)
+-    msgbox(format("The east gauge keeps ticking. Still no marks.\pTympole are easier to hear in the grass below the trail."), MSGBOX_NPC)
++    msgbox(format("Tick. Tick. Still a blank ribbon. Makes you want to give it a shake, doesn't it?\pAt least the Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
+ }
+diff --git a/game/data/maps/MeridianSaltwick/scripts.pory b/game/data/maps/MeridianSaltwick/scripts.pory
+--- a/game/data/maps/MeridianSaltwick/scripts.pory
++++ b/game/data/maps/MeridianSaltwick/scripts.pory
+@@ -6,3 +6,3 @@
+     if (!flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED) && flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
+-        msgbox(format("NORA: Seven marks on the west ribbon, and the east one's blank. I'll send both readings to LARCH.\pHere. Every survey needs a few of these."))
++        msgbox(format("NORA: Seven in the west and a clean ribbon in the east. Feel that paper. There isn't even a scratch.\pI'll send both readings to LARCH. Here, you'll want a few of these."))
+         setflag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)
+@@ -24,7 +24,7 @@
+         if (flag(FLAG_MERIDIAN_WEST_GAUGE_READ)) {
+-            msgbox(format("NORA: I still need the east reading. Check the brass case where LANTERN BRIDGE reaches SALTBLOOM TOWN."))
++            msgbox(format("NORA: I've got the west. Can you bring me the east? Check the brass case where LANTERN BRIDGE reaches SALTBLOOM TOWN."))
+         } elif (flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
+-            msgbox(format("NORA: I still need the west reading. Check the brass case at the LANTERN CENTER end of the bridge."))
++            msgbox(format("NORA: I've got the east. Can you bring me the west? Check the brass case at the LANTERN CENTER end of the bridge."))
+         } else {
+-            msgbox(format("NORA: Could you check the two gauges on ROUTE 2? There's a brass case at each end of LANTERN BRIDGE."))
++            msgbox(format("NORA: Would you take a look at the gauges on ROUTE 2? I've got space for two readings right here. Brass case at each end of LANTERN BRIDGE."))
+         }
+@@ -38,7 +38,7 @@
+     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
+-        msgbox(format("NORA: A new gauge and a blank ribbon? I'll ask LARCH who signed for that delivery."))
++        msgbox(format("NORA: A brand-new gauge and it never made a mark? I'd be sending that straight back. I'll ask LARCH who signed for it."))
+     } elif (flag(FLAG_BADGE01_GET)) {
+-        msgbox(format("NORA: A SHOAL BADGE! The high shelf in TIDEPOOL CAVE is open to you now. Check the old ledger there."))
++        msgbox(format("NORA: A SHOAL BADGE! Show that to the warden in TIDEPOOL CAVE. Then see what the old ledger says up on the high shelf."))
+     } else {
+-        msgbox(format("NORA: The GYM is north of the square, and TIDEPOOL CAVE is past the clinic.\pGEMMA trains Rock types. Try a Shellos from the cave or a Shroomish from ROUTE 2."))
++        msgbox(format("NORA: GEMMA's GYM is north of the square. TIDEPOOL CAVE is past the clinic.\pShe likes Rock types. A Shellos from the cave could give her a surprise. So could a Shroomish from ROUTE 2."))
+     }
+@@ -47,3 +47,3 @@
+ script MeridianSaltwick_SaltWorker {
+-    msgbox(format("Brine goes down that channel. Then the sun does the work.\pThe Shellos take all the credit!"), MSGBOX_NPC)
++    msgbox(format("I clear that channel before breakfast. The sun dries the brine, and the Shellos sleep on the warm stones.\pGuess which of us never gets tired?"), MSGBOX_NPC)
+ }
+@@ -83,3 +83,3 @@
+ script MeridianSaltwick_BrineVendor {
+-    msgbox(format("The white salt goes to the kitchens. The pink batch goes in ETTA's jar. She swears it tastes the same."), MSGBOX_NPC)
++    msgbox(format("Kitchens get the white salt. ETTA keeps the pink batch in her jar. I've caught her turning the jar so the light hits it.\pShe still says it tastes the same."), MSGBOX_NPC)
+ }
+diff --git a/game/data/maps/MeridianSaltwickBrineHouse/scripts.pory b/game/data/maps/MeridianSaltwickBrineHouse/scripts.pory
+--- a/game/data/maps/MeridianSaltwickBrineHouse/scripts.pory
++++ b/game/data/maps/MeridianSaltwickBrineHouse/scripts.pory
+@@ -8,3 +8,3 @@
+     } else {
+-        msgbox(format("ETTA: Salt keeps a lunch good till sundown. Berries won't keep that long, so take two for the road."))
++        msgbox(format("ETTA: Salt keeps your lunch good till sundown. Berries are better eaten fresh. Here, two for the road."))
+         giveitem(ITEM_ORAN_BERRY, 2)
+diff --git a/game/data/maps/MeridianSaltwickGym/scripts.pory b/game/data/maps/MeridianSaltwickGym/scripts.pory
+--- a/game/data/maps/MeridianSaltwickGym/scripts.pory
++++ b/game/data/maps/MeridianSaltwickGym/scripts.pory
+@@ -22,3 +22,3 @@
+     waitbuttonpress
+-    msgbox(format("GEMMA: Good footing! That BADGE gets you up to the high shelf in TIDEPOOL CAVE.\pHere. You can use this, too."))
++    msgbox(format("GEMMA: You knew when to give ground. Took me years to learn that.\pShow your BADGE at TIDEPOOL CAVE. It'll get you to the high shelf. Here, take this too."))
+     call(MeridianSaltwickGym_GiveRockTomb)
+@@ -39,3 +39,3 @@
+ text MeridianSaltwickGym_MicaIntro {
+-    format("GEMMA: My team hauled these stones out of TIDEPOOL CAVE. We built this court together!\pThink you can put a crack in our teamwork?")
++    format("GEMMA: My team hauled every stone on this court out of TIDEPOOL CAVE. That chipped one? Geodude dropped it on my boot.\pWe got it in the end. Let's see how well the two of you hold up.")
+ }
+diff --git a/game/data/maps/MeridianTidetop/scripts.pory b/game/data/maps/MeridianTidetop/scripts.pory
+--- a/game/data/maps/MeridianTidetop/scripts.pory
++++ b/game/data/maps/MeridianTidetop/scripts.pory
+@@ -12,3 +12,3 @@
+     trainerbattle_single(TRAINER_MERIDIAN_HOLLIS, MeridianTidetop_HollisIntro, MeridianTidetop_HollisLost)
+-    msgbox(format("Hear that wingbeat? Starly skim the bank after bugs. Blink and you'll miss them."), MSGBOX_NPC)
++    msgbox(format("There! Did you catch the wingbeat? That's a Starly coming in low for bugs. By the time you point, it's gone."), MSGBOX_NPC)
+ }
+@@ -25,3 +25,3 @@
+     trainerbattle_single(TRAINER_MERIDIAN_REN, MeridianTidetop_RenIntro, MeridianTidetop_RenLost)
+-    msgbox(format("Tiny legs get you pretty far when you have that many of them."), MSGBOX_NPC)
++    msgbox(format("You wouldn't think legs that small could keep up. Try following a Venipede home."), MSGBOX_NPC)
+ }
+diff --git a/game/data/maps/MeridianReedbud/scripts.pory b/game/data/maps/MeridianReedbud/scripts.pory
+--- a/game/data/maps/MeridianReedbud/scripts.pory
++++ b/game/data/maps/MeridianReedbud/scripts.pory
+@@ -48,5 +48,5 @@
+     if (flag(FLAG_BADGE02_GET)) {
+-        msgbox(format("FINN headed out with the morning crew. You'll catch up on SEDGE FLATS."), MSGBOX_NPC)
++        msgbox(format("FINN left with the morning crew. They looked back twice. Catch them on SEDGE FLATS if you hurry."), MSGBOX_NPC)
+     } else {
+-        msgbox(format("It's slippery out there. ISLA only sends REED BADGE holders through. Her GYM's just up the road."), MSGBOX_NPC)
++        msgbox(format("See the shine on those boards? That's how slick they are. ISLA only lets REED BADGE holders through.\pHer GYM's up the road."), MSGBOX_NPC)
+     }
+@@ -58,5 +58,5 @@
+     } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
+-        msgbox(format("The old drum still turns. That's what I kept telling them. Take the receipt to ISLA at the GYM."), MSGBOX_NPC)
++        msgbox(format("Hear it? Same little catch on every turn. I told them it still worked.\pTake that receipt to ISLA at the GYM. She'll listen."), MSGBOX_NPC)
+     } else {
+-        msgbox(format("Good thing I kept the old drum. It's across the channel. Give the wheel beside me a turn to lower the plank."), MSGBOX_NPC)
++        msgbox(format("They wanted me to put the old drum out with the scrap. But I've oiled that thing for years. It's across the channel.\pTurn this wheel and the plank will come down."), MSGBOX_NPC)
+     }
+@@ -65,3 +65,3 @@
+ script MeridianReedbud_GymWatch {
+-    msgbox(format("ISLA asked me to look out for the old drum. BESS is at the SLUICE WORKS, just south of here."), MSGBOX_NPC)
++    msgbox(format("ISLA told me to keep an eye out for anyone asking about the drum. That's me, keeping an eye out.\pBESS is at the SLUICE WORKS, south of here."), MSGBOX_NPC)
+ }
+@@ -123,3 +123,3 @@
+     } else {
+-        msgbox(format("Careful where you step! These are the little ones. The Pecha Berries are ready, though. Have a couple."))
++        msgbox(format("Ah! One more step and you'd have got a whole spring's work on your boot.\pThe Pecha Berries are already ripe. Here, have a couple."))
+         giveitem(ITEM_PECHA_BERRY, 2)
+diff --git a/game/data/maps/MeridianReedbudGym/scripts.pory b/game/data/maps/MeridianReedbudGym/scripts.pory
+--- a/game/data/maps/MeridianReedbudGym/scripts.pory
++++ b/game/data/maps/MeridianReedbudGym/scripts.pory
+@@ -20,3 +20,3 @@
+     waitbuttonpress
+-    msgbox(format("That was a good match. If the old drum worked, why replace it?\pTake the east road to CINDER QUAY. Their KILN SHED keeps the shipping records."))
++    msgbox(format("ISLA: You gave me some room to think. Thanks. If the old drum worked, somebody wanted it gone.\pGo east to CINDER QUAY. The KILN SHED keeps the shipping records."))
+     call(MeridianReedbudGym_GiveTM)
+@@ -37,3 +37,3 @@
+ text MeridianReedbudGym_IslaIntro {
+-    format("I can tell a sick reed from a thirsty one. But that receipt has me stumped.\pFirst, a match. Then we'll figure out what that old drum was trying to tell us.")
++    format("ISLA: Give me a sick reed and I can tell you what it needs. This receipt? I've read it three times and I'm angrier each time.\pBattle me a minute. Then we'll talk about that drum.")
+ }
+@@ -46,3 +46,3 @@
+     trainerbattle_single(TRAINER_MERIDIAN_TAIGA, MeridianReedbudGym_TaigaIntro, MeridianReedbudGym_TaigaLost)
+-    msgbox(format("Keep both your feet under you. ISLA likes a match that lasts awhile."), MSGBOX_NPC)
++    msgbox(format("ISLA likes a match that lasts. She'd let the whole marsh grow up around you if you stayed standing that long."), MSGBOX_NPC)
+ }
+diff --git a/game/data/maps/MeridianSedgeFlats/scripts.pory b/game/data/maps/MeridianSedgeFlats/scripts.pory
+--- a/game/data/maps/MeridianSedgeFlats/scripts.pory
++++ b/game/data/maps/MeridianSedgeFlats/scripts.pory
+@@ -12,5 +12,5 @@
+     if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
+-        msgbox(format("FINN: They pulled a working drum off these flats, too? I signed off on this station myself.\pI'm going back through my old sheets."), MSGBOX_NPC)
++        msgbox(format("FINN: They took a working drum from here, too? I put my name on this station. I was proud of it.\pI'm going back through my old sheets. I need to see what I missed."), MSGBOX_NPC)
+     } else {
+-        msgbox(format("FINN: Take your receipt to the KILN SHED. I'm timing this old gauge against the tide."), MSGBOX_NPC)
++        msgbox(format("FINN: Take the receipt to the KILN SHED. Shh. It's about to move. I want to see if I've got the timing right."), MSGBOX_NPC)
+     }
+@@ -19,3 +19,3 @@
+ script MeridianSedgeFlats_FinnWon {
+-    msgbox(format("FINN: Fine, you get first look at the records. The KILN SHED is up the road.\pI'll stay and watch this old gauge. I want to see when it moves."))
++    msgbox(format("FINN: All right, you win. You get first look at the KILN SHED records. It's up the road.\pI'm staying till this needle moves. I want to see it for myself."))
+     applymovement(LOCALID_MERIDIAN_FINN_REMATCH, moves(walk_up, face_down))
+@@ -28,3 +28,3 @@
+ text MeridianSedgeFlats_FinnIntro {
+-    format("FINN: {PLAYER}! You beat ISLA already? Rockruff and I have been training on schedule, too.\pSomebody swapping gauges on purpose? Nah. Most blank ribbons are just a sticky pen.\pNow, let's see who trained harder!")
++    format("FINN: {PLAYER}! You beat ISLA? Rockruff, did you hear that? We've been out before breakfast every day.\pSomeone's swapping gauges on purpose? I've cleaned enough pens to know how easily they stick.\pAnyway, let's see if all those early mornings were worth it!")
+ }
+@@ -49,3 +49,3 @@
+     trainerbattle_single(TRAINER_MERIDIAN_LINN, MeridianSedgeFlats_LinnIntro, MeridianSedgeFlats_LinnLost)
+-    msgbox(format("A Buizel's Water Gun can cool off a hot kiln. Just ask TILDA's team!"), MSGBOX_NPC)
++    msgbox(format("Saw a Buizel hit a hot brick with Water Gun once. You could hear the hiss from the road.\pI'd like to try that on TILDA's team."), MSGBOX_NPC)
+ }
+diff --git a/game/data/maps/MeridianCinderQuay/scripts.pory b/game/data/maps/MeridianCinderQuay/scripts.pory
+--- a/game/data/maps/MeridianCinderQuay/scripts.pory
++++ b/game/data/maps/MeridianCinderQuay/scripts.pory
+@@ -47,7 +47,7 @@
+     if (flag(FLAG_BADGE03_GET)) {
+-        msgbox(format("TILDA gave you the badge? Good. Take the lane beside the GYM. It goes right past the brickworks to BELLMOUTH CITY."), MSGBOX_NPC)
++        msgbox(format("TILDA gave you the badge? Nice work. Take the lane beside the GYM. It'll carry you past the brickworks to BELLMOUTH CITY."), MSGBOX_NPC)
+     } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
+-        msgbox(format("You found the return sheet. TILDA's inside. She's opened the practice floor."), MSGBOX_NPC)
++        msgbox(format("You found the return sheet? TILDA's already thrown open the practice floor. Go on in."), MSGBOX_NPC)
+     } else {
+-        msgbox(format("TILDA's waiting on the KILN SHED's return sheet. If you've got a receipt, ask RUSK at the shed west of here."), MSGBOX_NPC)
++        msgbox(format("If you've got a receipt, don't wave it about out here. Take it to RUSK at the KILN SHED, west of here.\pTILDA's waiting on his return sheet."), MSGBOX_NPC)
+     }
+@@ -59,3 +59,3 @@
+     } else {
+-        msgbox(format("Two drums went back before breakfast. That one at the end of the pier still has Charcoal. Help yourself."), MSGBOX_NPC)
++        msgbox(format("I rolled two drums back before breakfast. There's one left at the end of the pier with Charcoal in it.\pTake it. My back will thank you."), MSGBOX_NPC)
+     }
+@@ -84,3 +84,3 @@
+     } else {
+-        msgbox(format("The pier crew eats here between loads. If you see a Buizel, hold on to your lunch."), MSGBOX_NPC)
++        msgbox(format("The pier crew eats here between loads. Set your lunch down and a Buizel'll eat it before you hear the splash."), MSGBOX_NPC)
+     }
+diff --git a/game/data/maps/MeridianCinderCrewHouse/scripts.pory b/game/data/maps/MeridianCinderCrewHouse/scripts.pory
+--- a/game/data/maps/MeridianCinderCrewHouse/scripts.pory
++++ b/game/data/maps/MeridianCinderCrewHouse/scripts.pory
+@@ -12,3 +12,3 @@
+     } else {
+-        msgbox(format("MILO: We keep Burn Heals by the door. First lesson on the quay: watch where you put your hands."))
++        msgbox(format("MILO: See the Burn Heals by the door? I put those there after I picked up a bar I only thought had cooled.\pTake two. Give the brickwork a little room."))
+         giveitem(ITEM_BURN_HEAL, 2)
+diff --git a/game/data/maps/MeridianCinderGym/scripts.pory b/game/data/maps/MeridianCinderGym/scripts.pory
+--- a/game/data/maps/MeridianCinderGym/scripts.pory
++++ b/game/data/maps/MeridianCinderGym/scripts.pory
+@@ -51,3 +51,3 @@
+     } else {
+-        msgbox(format("Turn the valve on your left. The next one's on your right past the shutter.\pA Buizel from SEDGE FLATS will know Water Gun. A Mudbray can use Bulldoze. Try one against KIT before you face TILDA."), MSGBOX_NPC)
++        msgbox(format("Valve on your left first. When the shutter lifts, the next one's on your right.\pA Buizel from SEDGE FLATS can cool things down with Water Gun. Mudbray's Bulldoze shakes the floor. Try one on KIT before you face TILDA."), MSGBOX_NPC)
+     }
+@@ -86,3 +86,3 @@
+     waitbuttonpress
+-    msgbox(format("That was a clean win. Leave the vents open on your way out.\pI've seen VANE's seal on invoices from BELLMOUTH CITY. That BADGE opens KILN ROAD. I'd start at the shipping office."))
++    msgbox(format("TILDA: You kept your head. Leave those vents open, will you?\pI've seen VANE's seal on invoices from BELLMOUTH CITY. Your BADGE opens KILN ROAD. Try the shipping office."))
+     call(MeridianCinderGym_GiveTM)
+@@ -103,3 +103,3 @@
+ text MeridianCinderGym_TildaIntro {
+-    format("Good, you know how to draw air through a kiln.\pI read that return sheet. A bad drum I'd understand. A good one is somebody's decision.\pCome on, then. Show me how you handle the heat.")
++    format("TILDA: Hear that draft? That's what a kiln should sound like.\pI read the return sheet. I'd replace a bad drum in a heartbeat. A good one? I'd want to know who told me to.\pCome on. Show me what you do when the heat comes up.")
+ }
+diff --git a/game/data/maps/MeridianCinderShed/scripts.pory b/game/data/maps/MeridianCinderShed/scripts.pory
+--- a/game/data/maps/MeridianCinderShed/scripts.pory
++++ b/game/data/maps/MeridianCinderShed/scripts.pory
+@@ -16,5 +16,5 @@
+         waitmovement(0)
+-        msgbox(format("RUSK: Hey, that's my return sheet. Where'd you get that receipt?"))
+-        msgbox(format("Director VANE says the new heads keep a steadier beat. I fitted every one he sent.\pThe old drums spun fine when I pulled them. I'll give you that."))
+-        msgbox(format("Keep a copy. Show TILDA at the GYM if you like. My crew still has a boat to unload."))
++        msgbox(format("RUSK: Hey! Careful with that sheet. Let me see the stamp on your receipt."))
++        msgbox(format("RUSK: Director VANE said the new heads would keep a steadier beat. So I put them in. All of them.\pThe old drums spun fine when I pulled them. I heard them myself."))
++        msgbox(format("RUSK: Here. Take a copy to TILDA at the GYM if you want.\pI've got a crew waiting on that boat. I need to get back out there."))
+         setobjectxyperm(LOCALID_MERIDIAN_RUSK, 11, 5)
+@@ -27,5 +27,5 @@
+     if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
+-        msgbox(format("Those orders were signed in BELLMOUTH CITY. That's all I know. I do the fittings and pay the crew."), MSGBOX_NPC)
++        msgbox(format("RUSK: The orders came signed from BELLMOUTH CITY. I do the fittings and make sure the crew gets paid.\pAsk someone in a dry coat if you want to know more."), MSGBOX_NPC)
+     } else {
+-        msgbox(format("Here about a return? Check the sheet on the dispatch bench. I've got three more crates to count."), MSGBOX_NPC)
++        msgbox(format("Here for a return? Sheet's on the dispatch bench. Leave it flat when you're done. I still have three crates to count."), MSGBOX_NPC)
+     }
+diff --git a/game/data/maps/MeridianTideCaves/scripts.pory b/game/data/maps/MeridianTideCaves/scripts.pory
+--- a/game/data/maps/MeridianTideCaves/scripts.pory
++++ b/game/data/maps/MeridianTideCaves/scripts.pory
+@@ -11,3 +11,3 @@
+     trainerbattle_single(TRAINER_MERIDIAN_REEVE, MeridianTideCaves_ReeveIntro, MeridianTideCaves_ReeveLost)
+-    msgbox(format("If your boots get wet, stick to the west wall. You'll find the crew's berries behind the pool."), MSGBOX_NPC)
++    msgbox(format("Get your boots wet and you'll feel it all the way home. Stick to the west wall. We left berries behind the pool."), MSGBOX_NPC)
+ }
+@@ -25,5 +25,5 @@
+     if (flag(FLAG_BADGE01_GET)) {
+-        msgbox(format("Hear that thumping? The Makuhita never take a day off. I think they're trying to move the whole cave."), MSGBOX_NPC)
++        msgbox(format("Hear that thumping? The Makuhita are at it again. I wouldn't stand under a loose stone when they get going."), MSGBOX_NPC)
+     } else {
+-        msgbox(format("Hear that thumping? Makuhita train on the loose rock. A Fighting move could give GEMMA trouble."), MSGBOX_NPC)
++        msgbox(format("Hear that thumping? That's Makuhita training on the loose rock.\pI'd like to see GEMMA's face when one of those Fighting moves lands."), MSGBOX_NPC)
+     }
+@@ -41,3 +41,3 @@
+     if (flag(FLAG_MERIDIAN_LEDGER_READ)) {
+-        msgbox(format("The ladder beside the ledger takes you onto TIDETOP TRAIL. Keep east for REEDBUD TOWN. Mind the slick patch on your way back."), MSGBOX_NPC)
++        msgbox(format("You want TIDETOP TRAIL? Take the ladder by the ledger, then head east for REEDBUD TOWN.\pComing back, hang on to the wall by that slick patch."), MSGBOX_NPC)
+     } elif (flag(FLAG_BADGE01_GET)) {
+@@ -45,3 +45,3 @@
+     } else {
+-        msgbox(format("Hold there! Those ledges get slick. SHOAL BADGE holders only.\pTalk to GEMMA at the GYM."), MSGBOX_NPC)
++        msgbox(format("Easy! I watched a sailor go down on that ledge yesterday. SHOAL BADGE holders only.\pTalk to GEMMA at the GYM. She knows this cave better than I do."), MSGBOX_NPC)
+     }
+diff --git a/game/data/maps/MeridianSaltwickMart/scripts.pory b/game/data/maps/MeridianSaltwickMart/scripts.pory
+--- a/game/data/maps/MeridianSaltwickMart/scripts.pory
++++ b/game/data/maps/MeridianSaltwickMart/scripts.pory
+@@ -22,3 +22,3 @@
+ script MeridianSaltwickMart_Shopper {
+-    msgbox(format("Reeds, muddy shoes, and poison. I never head out without an Antidote."), MSGBOX_NPC)
++    msgbox(format("Once, I went out for a walk and came home without a dry sock between us. The poison was worse. I pack an Antidote now."), MSGBOX_NPC)
+ }
+diff --git a/game/data/maps/MeridianReedbudFieldHouse/scripts.pory b/game/data/maps/MeridianReedbudFieldHouse/scripts.pory
+--- a/game/data/maps/MeridianReedbudFieldHouse/scripts.pory
++++ b/game/data/maps/MeridianReedbudFieldHouse/scripts.pory
+@@ -7,3 +7,3 @@
+         if (flag(FLAG_BADGE02_GET)) {
+-            msgbox(format("WREN: Heading east? The flats are good ground for a Mudbray. Check the grass by the old boardwalk."))
++            msgbox(format("WREN: Heading east? Look in the grass by the old boardwalk. My boots got stuck there once. A Mudbray went by like it was dry pavement."))
+         } else {
+@@ -12,3 +12,3 @@
+     } else {
+-        msgbox(format("WREN: My Starly learned Wing Attack just flying up and down TIDETOP TRAIL.\pIf you're training for ISLA, take these. The clinic's just west of here."))
++        msgbox(format("WREN: My Starly flew TIDETOP TRAIL so often I could hear when it learned Wing Attack. The whole hedge jumped.\pYou're training for ISLA? Take these. The clinic's just west of here."))
+         giveitem(ITEM_SUPER_POTION, 2)

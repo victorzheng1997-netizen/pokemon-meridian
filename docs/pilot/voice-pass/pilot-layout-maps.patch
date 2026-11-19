@@ -1,0 +1,69 @@
+diff --git a/game/data/maps/MeridianKilnRoad/scripts.pory b/game/data/maps/MeridianKilnRoad/scripts.pory
+--- a/game/data/maps/MeridianKilnRoad/scripts.pory
++++ b/game/data/maps/MeridianKilnRoad/scripts.pory
+@@ -19,3 +19,3 @@
+ script MeridianKilnRoad_Brickmaker {
+-    msgbox(format("We rake the kiln ash over these beds to keep the clay warm. Wild Numel keep napping in it, so watch your step!"), MSGBOX_NPC)
++    msgbox(format("We rake the ash over the clay so it holds the heat. So far I've moved three Numel off it.\pThere's the first one coming back. Mind your feet."), MSGBOX_NPC)
+ }
+diff --git a/game/data/maps/MeridianBellmouth/scripts.pory b/game/data/maps/MeridianBellmouth/scripts.pory
+--- a/game/data/maps/MeridianBellmouth/scripts.pory
++++ b/game/data/maps/MeridianBellmouth/scripts.pory
+@@ -39,3 +39,3 @@
+         faceplayer
+-        msgbox(format("Boats are running late again. Might as well fish. Here, this line can reach the deeper water."))
++        msgbox(format("Late again. I brought this rod to pass the time, but I've got to listen for the bell.\pHere. It'll reach the deeper water."))
+         giveitem(ITEM_GOOD_ROD)
+@@ -48,5 +48,5 @@
+     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+-        msgbox(format("If the manifest says WRACKFORD PORT, keep it dry. They work with water up to their knees down there."), MSGBOX_NPC)
++        msgbox(format("WRACKFORD PORT? Put that manifest somewhere dry. Last time I went down there, the crew didn't even look up when the water hit their knees."), MSGBOX_NPC)
+     } else {
+-        msgbox(format("Can't see the mouth of the harbor today. Listen for three rings. Then you'll know who's coming in."), MSGBOX_NPC)
++        msgbox(format("Fog's swallowed the harbor mouth again. Hold still a second.\pThree rings and you know there's a boat coming, even if you can't see the bow."), MSGBOX_NPC)
+     }
+diff --git a/game/data/maps/MeridianBellmouthGym/scripts.pory b/game/data/maps/MeridianBellmouthGym/scripts.pory
+--- a/game/data/maps/MeridianBellmouthGym/scripts.pory
++++ b/game/data/maps/MeridianBellmouthGym/scripts.pory
+@@ -13,5 +13,5 @@
+     } elif (flag(FLAG_MERIDIAN_SIGNAL_GATE)) {
+-        msgbox(format("Clear signal. ORRIN's ready. Save your Fighting moves for the two on the ground. His Staravia can turn the tables with Wing Attack."), MSGBOX_NPC)
++        msgbox(format("That's a clean call. ORRIN heard it. Save your Fighting moves for the two on the ground. His Staravia can catch you with Wing Attack."), MSGBOX_NPC)
+     } else {
+-        msgbox(format("A practice call is short, then long. Short bell on your left. Long bell on your right.\pWant a warm-up? MARA keeps the right station. A Makuhita from TIDEPOOL CAVE can learn Force Palm."), MSGBOX_NPC)
++        msgbox(format("Listen. Short, then long. That's how a boat calls in. Short bell on your left, long bell on your right.\pMARA's at the right station if you want a warm-up. A Makuhita from TIDEPOOL CAVE can learn Force Palm."), MSGBOX_NPC)
+     }
+@@ -50,3 +50,3 @@
+     trainerbattle_single(TRAINER_MERIDIAN_MARA, MeridianBellmouthGym_MaraIntro, MeridianBellmouthGym_MaraLost)
+-    msgbox(format("My Whismur starts quiet. Give her a second and the whole hall will hear."), MSGBOX_NPC)
++    msgbox(format("My Whismur makes a little sound like a floorboard at first. Wait till she gets going. The whole hall hears it."), MSGBOX_NPC)
+ }
+@@ -79,3 +79,3 @@
+     waitbuttonpress
+-    msgbox(format("You kept your head when it got loud. That's what I ask of anyone on my watch."))
++    msgbox(format("ORRIN: Whole hall ringing and you still knew what to do. I'd take you on my watch."))
+     call(MeridianBellmouthGym_ShippingLead)
+@@ -87,5 +87,5 @@
+     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+-        msgbox(format("Berth three. Take PELL's lead east through FOGHORN WALK. The road follows the cliff to WRACKFORD PORT."))
++        msgbox(format("Berth three. That's across the mouth of the harbor. Take PELL's lead east through FOGHORN WALK. The cliff road goes straight to WRACKFORD PORT."))
+     } else {
+-        msgbox(format("Looking for a shipment from CINDER QUAY? Ask PELL for the returns at the shipping office next door."))
++        msgbox(format("CINDER QUAY sent the crates? Go next door. PELL keeps the returns in the shipping office. He'll know what to look for."))
+     }
+@@ -106,3 +106,3 @@
+ text MeridianBellmouthGym_OrrinIntro {
+-    format("Out on the water, you turn when you hear the bell. Here, you get to decide how to answer it.\pLet's see how well you listen.")
++    format("ORRIN: On the water, I turn when the bell tells me. In here, you get to choose what you do when it rings.\pHear that? Your turn.")
+ }
+diff --git a/game/data/maps/MeridianBellmouthOffice/scripts.pory b/game/data/maps/MeridianBellmouthOffice/scripts.pory
+--- a/game/data/maps/MeridianBellmouthOffice/scripts.pory
++++ b/game/data/maps/MeridianBellmouthOffice/scripts.pory
+@@ -6,5 +6,5 @@
+     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+-        msgbox(format("WRACKFORD PORT, berth three. If anyone asks, you found the carbon copy yourself."))
++        msgbox(format("PELL: WRACKFORD PORT, berth three. You found the carbon copy yourself, remember?\pI mean, if anyone asks. Please."))
+     } else {
+-        msgbox(format("Don't lean on that. The ink's still wet.\pYou came from CINDER QUAY? Put your receipt next to this one. See? Same crates. Different destination.\pSLUICE told me to write SCRAP. The carbon copy still says WRACKFORD PORT, berth three. Read it before they come back."))
++        msgbox(format("PELL: Careful! That ink's wet. You're from CINDER QUAY? Quick, put your receipt beside mine.\pSame crates. See the numbers? SLUICE told me to write SCRAP. I did. I kept the carbon copy.\pWRACKFORD PORT, berth three. Read it now, please. I don't know when they'll come back."))
+         setflag(FLAG_MERIDIAN_PELL_RECORD_READ)
