@@ -12,7 +12,23 @@
 
 New Game initializes normal expansion save data, then starts on the home heal point at tile (5, 4). The lab grants a level 5 starter, enables the party and Pokédex, and adds 10 Poké Balls and 3 Potions. Flags use the engine's persistent flag storage. The three starter objects are suppressed by the standard party-unlock flag. Finn occupies the only connected exit tile before their battle resolves and is removed on either outcome. The cove cache uses its own permanent one-time flag.
 
-Meridian appends map group and layout IDs. Keep existing IDs stable for development saves. Trainer IDs 855–863 cover the opening and retain defeat flags `0x857–0x85F`. Allocate new trainer IDs sequentially from 864 through 922. `GetTrainerDefeatFlag` maps those IDs to the reserved permanent range `0x8E5–0x91F`. System flags still begin at `0x860`, and the save structure keeps its original size and layout. Update `TRAINERS_COUNT_EMERALD` to one past the highest assigned ID when adding a trainer party.
+Meridian appends map group and layout IDs. Keep existing IDs stable for development saves.
+
+## Expansion trainer allocation
+
+Allocate overworld trainer IDs sequentially. The existing 35 spare IDs and 93 additional bits provide **128 slots** after trainer 887.
+
+| Trainer IDs | Permanent defeat flags | Status |
+| --- | --- | --- |
+| 0–863 | `0x500 + id` | Existing native mapping, including Meridian's opening at 855–863 |
+| 864–887 | `0x8E5 + (id - 864)` | Existing Meridian trainers |
+| 888–922 | `0x8E5 + (id - 864)` | Available in the current ROM |
+| 923–1015 | `0x493 + (id - 923)` | Reserved for the second bank |
+
+The second bank uses the 93 contiguous unused permanent flags between Emerald's last visible-item flag at `0x492` and its first Gym completion flag at `0x4F0`. Every bit in the bank has an unused declaration in the pinned Emerald header. The matching symbols have no Emerald engine or Meridian callers. Reserve the bank from future item, object and quest flags. Each bit already fits in the existing 300-byte flag array. The daily clear begins at `0x920` and ends at `0x95F`. The temporary clear also lies outside both banks. Existing save offsets and trainer defeat mappings carry forward unchanged.
+
+The pilot's 17–19 new trainers fit in the first bank. Before assigning trainer 923, extend `GetTrainerDefeatFlag` with the second bank, preserve the original branch boundary at 923, and raise `MAX_TRAINERS_COUNT_EMERALD` to 1016. Update `TRAINERS_COUNT_EMERALD` to one past the highest assigned trainer when adding each party. Recheck partner pseudo-IDs derived from the maximum and rebuild all consumers together. Verify a disposable pre-change save retains existing wins and that defeats at both ends of the new bank persist through Save, Continue and an RTC day change. Compare adjacent item, Gym and daily flags as controls.
+
 
 The engine distinguishes tutorial mode from healing after an early rival loss. Meridian checks the full tutorial mask so the heal bit alone starts an ordinary trainer battle. The Gen 3-style whiteout uses the last visited Meridian heal location. Opening music uses the engine's silent track, with standard battle and service cues. The in-game region map and bespoke title presentation remain planned. [Geographic design reference](REGION_PLAN.md#world-map-north-star)
 
