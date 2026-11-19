@@ -218,10 +218,16 @@ def fixture(source, mapping, position, sector_sizes, early):
     data[slot[0] + 9] |= 1
     data[slot[0] + 0x98:slot[0] + 0xA0] = bytes(8)
     struct.pack_into("<bbbxhh", data, slot[1] + CONTINUE_WARP, *mapping, -1, *position)
+    touched = {0, 1}
     if early:
         for flag in (0x20, 0x860):
-            data[slot[1] + SAVE_FLAGS + flag // 8] &= ~(1 << (flag % 8))
-    for sector, base in ((0, slot[0]), (1, slot[1])):
+            # SaveBlock1 is split into full-size chunks across sectors 1-4, so
+            # its flags do not sit at a fixed offset from sector 1.
+            chunk, offset = divmod(SAVE_FLAGS + flag // 8, sector_sizes[1])
+            data[slot[1 + chunk] + offset] &= ~(1 << (flag % 8))
+            touched.add(1 + chunk)
+    for sector in sorted(touched):
+        base = slot[sector]
         words = struct.unpack_from(f"<{sector_sizes[sector] // 4}I", data, base)
         checksum = sum(words) & 0xFFFFFFFF
         struct.pack_into("<H", data, base + SECTOR_FOOTER + 2, ((checksum >> 16) + checksum) & 0xFFFF)
@@ -277,7 +283,7 @@ def capture(configuration):
     symbols = {cols[2]: int(cols[0], 16) for line in symbol_list.splitlines() if len(cols := line.split()) == 3}
     overworld = {symbols["CB2_Overworld"], symbols["CB2_OverworldBasic"]}
     save_layout = symbols["sSaveSlotLayout"] - 0x08000000
-    sizes = [struct.unpack_from("<HH", rom, save_layout + 4 * sector)[1] for sector in (0, 1)]
+    sizes = [struct.unpack_from("<HH", rom, save_layout + 4 * sector)[1] for sector in range(5)]
     early = configuration.save.read_bytes()
     shoal = configuration.badge_save.read_bytes()
     reed_path = getattr(configuration, "reed_save", None)

@@ -203,7 +203,7 @@ For a play-based review, begin with a fresh game and capture the choices made th
 
 Use the headless mGBA frame runner with disposable saves from each stage. For Copperhold, supply a Dock Badge save from before tram repair and a save with all three relays and Halda's test bay open. The capture script makes temporary continue-warp fixtures, checks the actual position in emulator memory, and writes native PNGs and a manifest. This procedure covers fixed views and alternate animation frames. Use a normal playthrough to verify warps and progression.
 
-Supply your own disposable saves for the placeholders: one before the Shoal Badge, one after it, and one after the Reed Badge. The other paths are fixtures kept in this workspace. Compile the runner against a locally built mGBA 0.10.5 library. These paths match this workspace's local source and build folders. The capture script needs Python with Pillow.
+The saves are fixtures kept in this workspace. `release-froakie.sav` has the survey done and no badge, `gemma-milestone.sav` has the Shoal Badge with the sluice closed, and `isla-milestone.sav` has the Reed Badge with the sluice open and Cinder Gym still closed. The script copies each save before warping, so the fixtures stay unchanged. Compile the runner against a locally built mGBA 0.10.5 library. These paths match this workspace's local source and build folders. The capture script needs Python with Pillow.
 
 ```sh
 clang -I .local/tools/mgba-source/include -I .local/tools/mgba-build/include \
@@ -214,8 +214,9 @@ clang -I .local/tools/mgba-source/include -I .local/tools/mgba-build/include \
   --runner .local/qa/mgba-capture \
   --nm .local/tools/arm-gnu-toolchain-14.2.rel1-darwin-arm64-arm-none-eabi/bin/arm-none-eabi-nm \
   --rom .local/engine/pokeemerald.gba --elf .local/engine/pokeemerald.elf \
-  --save <pre-badge.sav> --badge-save <post-badge.sav> \
-  --reed-save <post-reed.sav> --kiln-save .local/qa/cinder/tilda-win.sav \
+  --save .local/qa/phase3-closeout/release-froakie.sav \
+  --badge-save .local/qa/phase3-closeout/gemma-milestone.sav \
+  --reed-save .local/qa/phase3-closeout/isla-milestone.sav --kiln-save .local/qa/cinder/tilda-win.sav \
   --signal-save .local/qa/badge4/orrin-won.sav --dock-save .local/qa/badge5/tour.sav \
   --yard-save .local/qa/badge5/renn-won.sav --copper-save .local/qa/badge6/tour.sav \
   --output .local/qa/visual/candidate
