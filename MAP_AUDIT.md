@@ -580,6 +580,34 @@ The old layout scored 7. Flat hedge forest ran straight against the white court,
 - **Scores.** T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 8. The map clears the 8/10 gate. G stays at 8 because the clinic path still meets the white court directly at (12–13, 13–17), which has no native transition piece.
 - **Not tested.** The Tender and Finn dialogue (unchanged).
 
+## Coldrun Icehouse and Coldrun Gym (8/10 pass)
+
+ROM SHA-256 `dd15676fdc1726c3dd03533ffca9e5e2b5218948d065ad0c963d5a65774dc309` is `07df534` plus these two layouts. [Icehouse grid](.local/qa/claude-coldrun-interiors/MeridianColdrunIcehouse-grid.png) · [Gym grid](.local/qa/claude-coldrun-interiors/MeridianColdrunGym-grid.png) · [mGBA sheet](.local/qa/claude-coldrun-interiors/final-sheet.png) · [Old layouts](.local/qa/claude-coldrun-interiors/baseline)
+
+| Map | Before (score) | Revision |
+| --- | --- | --- |
+| Coldrun Icehouse | 7: the safety chart was a wooden signpost on grass, and the lower floor was a bare field. | The chart at (6, 15) now hangs on the native metal board (`003`). Rows of cut ice blocks (`277/287/27F`, the Shoal Cave ice ledge, with floor shadow) line the lower floor at (15–18, 16) and (3–5, 17), away from the exit, Mina and both slide approaches. The slides, boulder, shelf, exit and landing are unchanged. |
+| Coldrun Gym | 7.5: the entrance had no statues, and wall jogs at (3, 10–11) and (17, 10–11) ended abruptly. | A native Sootopolis Gym statue pair (`217/21F/257` with `24F/25F` shadows) now flanks the walkway at x 8 and 12. The ledges run straight to the side walls. The bridge, both controls, Petra, Skye, the Guide, the mats and the (10, 16) fallback are unchanged. |
+
+- **Validator catches.**
+  - A first statue placement at x 14 sealed a 12-tile corner behind the east fountain.
+  - Opening (3, 11) made a dead-end strip.
+  - Both are fixed. Validation passes all 49 maps, and the assembly scan has nothing on either map.
+- **A dais that was removed.** I tried the native Sootopolis leader dais under Petra and took it out. Its pieces use the covered layer, which would draw over the leader.
+- **D-pad walk.** The Icehouse ran on a disposable copy of `no-summit` with Never-Melt Ice restored, the Gym on `glacier-badge`.
+  - Mina and the chart board block.
+  - The real ice slide from (14, 12) stops at (14, 5) below the shelf and slides back to (14, 12). The boulder lane from (12, 12) stops at (12, 8).
+  - The exit arrow warp returns to Coldrun.
+  - In the Gym, the entrance statue blocks, and the route reaches Petra.
+  - The walker flees any wild Icehouse battle that triggers.
+  - [Walk script](.local/qa/claude-coldrun-interiors/walk.py)
+- **For Sol, pre-existing.** Petra's object (`OBJ_EVENT_GFX_COOLTRAINER_F`) at (10, 4) is flagged off-screen even two tiles from the player, so her sprite never draws. She still blocks movement. The badge 8 capture `.local/qa/badge8/final-frames/coldrun-gym-petra.png` shows the same. A native graphic that renders, as with the Kiln Road worker, should fix it.
+- **Scores.**
+  - Icehouse: T 9, V 8, W 9, N 9, R 9, C 9, F 9, G 9.
+  - Gym: T 9, V 8, W 9, N 9, R 8, C 9, F 8, G 9.
+  - Both clear the 8/10 gate. The Gym's F stays at 8 until Petra draws.
+- **Not tested.** The Gym intake states, which are unchanged and covered by the validator, and the Petra and Skye battles.
+
 ## Gameplay cells to preserve in the 8/10 pass
 
 Sol listed these cells for the blocking [8/10 pass](docs/ROADMAP.md#badges-58-and-the-league-approach). Before a layout change touches any of them, send Sol the old and new coordinates, so it can update the scripts, the validator, and the Continue fallbacks. Coordinates are (x, y).
