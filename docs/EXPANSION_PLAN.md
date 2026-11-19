@@ -23,7 +23,7 @@ The 124 wild wins in the [continuous Badge 4–8 run](BADGE_LEVEL_CURVE.md#conti
 1. **Bring back the five shortcut concepts as optional side routes.** Each side route opens in its stretch with trainers, encounters, and a clear return to the main road. The main journey stays the only required path. Add each one to the [peninsula map](maps/meridian-region-plan.svg) in the slice that builds it. [Side routes](REGION_PLAN.md#side-routes)
 2. **Party-wide Exp. Share is optional.** Use the engine's Gen 6+ Exp. Share key item (`I_EXP_SHARE_ITEM`, `I_EXP_SHARE_FLAG`). Add an Options menu row bound to the same flag so the player can switch it on or off without the item. Tune Gyms with the share off, then confirm leaders still need preparation with it on. This is official Generation 6–9 behavior, not a deviation.
 3. **Start with the pilot stretch:** Kiln Road → Clayturn Town → Bellmouth City hub → Sluice field office → Foghorn Walk.
-4. **Blind writing test.** Claude and Sol each wrote the same field-office scene. Victor reads both without names. The chosen writer drafts story dialogue, and the other edits it.
+4. **Story dialogue: Sol drafts and Claude edits.** Victor chose Sol's draft in a blind test of the field-office scene on 2026-11-19. He found both drafts robotic and procedural. Write the story dialogue for feeling first, with a distinct voice for each character, before cutting it to fit the text boxes. [Dialogue voice](#dialogue-voice)
 
 ## Ownership
 
@@ -98,6 +98,15 @@ Each stretch is one slice: build, commit, review to 8/10, then start the next. T
 ## Level curve
 
 Sol's read-only estimate: 6 trainers per route and 4 per Gym raise a rotating pair from Lv. 32–33 to about Lv. 37–38 at Petra, and a trio to Lv. 34–35, assuming all fights and eight wild wins per stretch. Keep leader teams for the first retest. If Piloswine and Walrein still force long detours, tune the matchup and the resources available before the Gym, not the stats. Walrein's legal evolution floor is Lv. 44. [Mechanics standards](../AGENTS.md#mandatory-pokémon-mechanics-and-battle-accuracy-standards)
+
+## Dialogue voice
+
+House rules like "short exchanges" and the evidence-trail plot pushed both drafts toward clipped, procedural lines. Generation 3 dialogue is short too, but it has exclamations, trailing ellipses, jokes, odd residents, and villains who enjoy the stage.
+
+- **Write for feeling first, then fit the box.** A line can run over two text boxes when the emotion needs room.
+- **Give each speaker a voice.** Vane is warm, persuasive, and theatrical, a man who believes he saves lives. Rusk is gruff and protective of his crews. Pell talks fast and is afraid of getting caught. Finn is competitive and eager to prove a point, and uses they/them.
+- **Show reactions.** People interrupt, hesitate, laugh, and get angry. Pokémon cry out and react. Ordinary residents can be strange, funny, or unrelated to the plot.
+- **Keep the facts.** Clues, directions, flags, and names stay correct. Feeling is added around them, never in place of them.
 
 ## Additional improvements
 
