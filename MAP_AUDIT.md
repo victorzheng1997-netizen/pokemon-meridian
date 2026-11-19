@@ -458,6 +458,35 @@ Claude replaced the old layout (score 5): stretched rock slabs on green grass un
 - **Scores.** T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 8. The map clears the 8/10 gate.
 - **Not tested.** Runa's battle and a wild battle; Sol is replaying them with the balance pass. The tree style also changes at both seams, because Highmoor and Coldrun still use hedge fill. Those maps are next in the queue.
 
+## Highmoor Town rebuild (8/10 pass)
+
+Claude replaced the old layout (score 5.5): two stretched rock slabs, a straight paved strip, and a large empty meadow. ROM SHA-256 `f4586836b51fc2a73e2859b6d1d080da180875bc69869dce06ad14cba22a7211` is `30665a9` plus this layout. [Grid render](.local/qa/claude-highmoor/MeridianHighmoor-grid.png) · [With Copperline and Cloudstep](.local/qa/claude-highmoor/stitched-with-neighbors.png) · [mGBA sheet](.local/qa/claude-highmoor/final-sheet.png) · [Old layout](.local/qa/claude-highmoor/baseline/MeridianHighmoor.png)
+
+| Area | Composition |
+| --- | --- |
+| Arrival street | The Copperline road at rows 13–15 becomes a two-row gravel street. The Clinic faces it from a forecourt, door (10, 11). The welcome sign is at (7, 12) and the clinic sign at (13, 12). |
+| Central uphill turn | A native ledge (`068 07C 06A` over `078 091 07A`) with `0AF/0CF` stairs at (19–20, 11–12), as at Mt. Pyre. The stairs lead straight to the Gym door at (20, 8) on its terrace. The gym sign is at (18, 10). |
+| East end | The Signal Tower, door (27, 10), and the beacon form one landmark over a forecourt. The tower sign is at (25, 11). The gate lane continues to (40, 14–15), with the Cloudstep sign at (36, 13). |
+| South moor | A tarn at (13–18, 17–20) gives Finn and Wingull at (11–12, 17) a resting place. Tree pairs, a three-row native rock mound and flower beds break up the moor. The wood edge rises at both ends, with a bay in the middle. |
+
+- **Moved cells, for Sol:**
+  - Clinic warp (11, 11) → (10, 11).
+  - Gym warp (20, 11) → (20, 8).
+  - Tower warp (31, 10) → (27, 10).
+  - Signs: (8, 13) → (7, 12), (15, 13) → (13, 12), (20, 13) → (18, 10), (28, 12) → (25, 11), and (37, 13) → (36, 13).
+  - Unchanged: warp order, the gate cells, Finn, Wingull, and the (5, 14) Continue fallback.
+- **Tileset rules.** Slateport tiles stay at x ≤ 34, so Cloudstep's camera shows only General tiles. Trees pair on odd columns. The single hedge column at x 0 matches Copperline's hedge edge.
+- **Checks.** `validate-content.py` passed all 49 maps. The assembly scan finds no Highmoor candidates. 16 mGBA scenes were captured, including the view from Cloudstep and the tarn animation. [Frames](.local/qa/claude-highmoor/final-frames/manifest.json)
+- **D-pad walk.**
+  - The Clinic, Gym and Signal Tower doors work in and out.
+  - The ledge end and terrace edge block.
+  - Both seams cross in both directions.
+  - Wingull blocks at the tarn.
+  - On the `no-summit` save, the gate holds closed at (40, 14) and (40, 15).
+  - [Walk script](.local/qa/claude-highmoor/walk.py) · [Walk frames](.local/qa/claude-highmoor/walk)
+- **Scores.** T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 9. The map clears the 8/10 gate.
+- **Not tested.** Interior dialogue and the Corwin battle (unchanged), and the gate's closed tile viewed from Cloudstep. A save with the gate closed can't reach Cloudstep.
+
 ## Gameplay cells to preserve in the 8/10 pass
 
 Sol listed these cells for the blocking [8/10 pass](docs/ROADMAP.md#badges-58-and-the-league-approach). Before a layout change touches any of them, send Sol the old and new coordinates, so it can update the scripts, the validator, and the Continue fallbacks. Coordinates are (x, y).
