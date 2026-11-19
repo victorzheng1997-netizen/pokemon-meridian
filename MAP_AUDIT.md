@@ -517,6 +517,33 @@ ROM SHA-256 `41e04df6dbe696f76c89a78eddc3c62a8c00b7fbe8e132b1c9e561d7060af679` i
 - **Scores.** Highmoor Gym: T 9, V 8, W 9, N 9, R 8, C 9, F 9, G 9. Signal Tower: T 9, V 8, W 9, N 9, R —, C 9, F 9, G 9. Both clear the gate.
 - **Not tested.** The Nila and Corwin battles (unchanged).
 
+## Copperline rebuild (8/10 pass)
+
+Claude replaced the old layout (score 6): a rectangular river closed at both ends, rock blobs and flat hedge fills. ROM SHA-256 `ac802f15e1162dd6dae7d55aec0b6f8a7463c30a01671fa3620fbef246a3349d` is `f5ac4f8` plus this layout. [Grid render](.local/qa/claude-copperline/MeridianCopperline-grid.png) · [With Copperhold and Highmoor](.local/qa/claude-copperline/stitched-with-neighbors.png) · [mGBA sheet](.local/qa/claude-copperline/final-sheet.png) · [Old layout](.local/qa/claude-copperline/baseline/MeridianCopperline.png)
+
+| Area | Composition |
+| --- | --- |
+| Gorge | Native Route 120 cliffs (`075`/`073`, two wide) and water edges (`0B8`/`0BA`) run off both map edges. Below the bridge, the gorge opens into a pool through the native step pieces (`0C3 0B1 0C0` and `0C2 0B1 0C4`). A rock island (`098–0AA`, without the cave) breaks up the open water. The bridge, its landings and the gap cells at (20–21, 12–13) keep their exact words. |
+| West bank | The Copperhold road at x 5–7 turns east to the landing. A ledge with stairs at (6–7, 10–11) climbs to the western bluff, where trees screen the Hard Stone at (3, 7). A riverside meadow with grass, a grass bed and a rock mound sit beside the road. The directions sign is at (4, 19). |
+| East bank | From the landing, stairs at (31–32, 10–11) climb a ledge to the high side. Bram stands there at (34, 7), above the road to Highmoor at rows 8–10. The east sign is at (38, 7). Below the ledge, the lower bank holds a grass bed and Boldore's rocks. |
+
+- **Moved cells, for Sol:**
+  - Hard Stone (4, 10) → (3, 7).
+  - Bram (33, 12) → (34, 7).
+  - Signs: (5, 20) → (4, 19) and (34, 8) → (38, 7).
+  - Unchanged: Finn, Wingull, the winch (15, 11), the bridge cells, both seams, and the (6, 24) Continue fallback.
+- **Ledge bases.** Ledge bottoms use the grass base `079` over grass and `091` over the road, after the assembly scan flagged sand bases on grass. Trees close the high side at the Highmoor seam, where the validator found walkable grass against Highmoor's hedge.
+- **Checks.** `validate-content.py` passed all 49 maps. The assembly scan finds no Copperline candidates. 15 mGBA scenes were captured. [Frames](.local/qa/claude-copperline/final-frames/manifest.json)
+- **D-pad walk.** It ran on a disposable copy of `highmoor-survey` with flags `0x46`–`0x48` cleared.
+  - The bridge loads broken.
+  - The south seam crosses to Copperhold and back, and the ledge face blocks.
+  - The stairs reach the bluff, and the Hard Stone pickup sets its flag.
+  - Finn blocks the deck and his talk sets the brace. The winch then repairs the gap (`0x0A1` → `0x297`) and sets the rescue flag.
+  - The walk crossed the bridge, climbed to the high side, crossed into Highmoor and came back. Bram blocks from the road.
+  - [Walk script](.local/qa/claude-copperline/walk.py)
+- **Scores.** T 9, V 8, W 9, N 9, R 9, C 9, F 9, G 9. The map clears the 8/10 gate.
+- **Not tested.** Bram's battle (unchanged), wild battles, and the Hard Stone with a full Bag (unchanged script).
+
 ## Gameplay cells to preserve in the 8/10 pass
 
 Sol listed these cells for the blocking [8/10 pass](docs/ROADMAP.md#badges-58-and-the-league-approach). Before a layout change touches any of them, send Sol the old and new coordinates, so it can update the scripts, the validator, and the Continue fallbacks. Coordinates are (x, y).
