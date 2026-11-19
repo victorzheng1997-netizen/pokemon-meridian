@@ -1,0 +1,209 @@
+=== TRAINER_MERIDIAN_KILN_IVO ===
+Name: IVO
+
+Rolycoly
+Level: 17
+Ability: Heatproof
+- Smack Down
+- Rapid Spin
+
+Numel
+Level: 17
+Ability: Simple
+- Ember
+- Bulldoze
+
+=== TRAINER_MERIDIAN_KILN_BECK ===
+Name: BECK
+
+Growlithe
+Level: 18
+Ability: Intimidate
+- Ember
+- Bite
+
+=== TRAINER_MERIDIAN_KILN_NELL ===
+Name: NELL
+
+Whismur
+Level: 17
+Ability: Soundproof
+- Echoed Voice
+- Astonish
+
+Roggenrola
+Level: 18
+Ability: Sturdy
+- Smack Down
+- Mud-Slap
+
+=== TRAINER_MERIDIAN_KILN_SAL ===
+Name: SAL
+
+Sandile
+Level: 18
+Ability: Moxie
+- Sand Tomb
+- Bite
+
+Mudbray
+Level: 18
+Ability: Stamina
+- Mud-Slap
+- Bulldoze
+
+=== TRAINER_MERIDIAN_KILN_EDDA ===
+Name: EDDA
+
+Torkoal
+Level: 19
+Ability: White Smoke
+- Ember
+- Clear Smog
+
+=== TRAINER_MERIDIAN_GYM_RUE ===
+Name: RUE
+
+Taillow
+Level: 19
+Ability: Guts
+- Quick Attack
+- Wing Attack
+
+Zigzagoon
+Level: 19
+Ability: Pickup
+- Headbutt
+- Sand Attack
+
+=== TRAINER_MERIDIAN_GYM_KIT ===
+Name: KIT
+
+Rookidee
+Level: 19
+Ability: Keen Eye
+- Peck
+- Hone Claws
+
+Linoone
+Level: 20
+Ability: Gluttony
+- Headbutt
+- Sand Attack
+
+=== TRAINER_MERIDIAN_SLUICE_MOSS ===
+Name: MOSS
+
+Chewtle
+Level: 21
+Ability: Strong Jaw
+- Water Gun
+- Bite
+
+=== TRAINER_MERIDIAN_SLUICE_JORY ===
+Name: JORY
+
+Magnemite
+Level: 21
+Ability: Sturdy
+- Thunder Shock
+- Supersonic
+
+Whismur
+Level: 20
+Ability: Soundproof
+- Echoed Voice
+- Astonish
+
+=== TRAINER_MERIDIAN_SLUICE_TAMSIN ===
+Name: TAMSIN
+
+Shellos
+Level: 21
+Ability: Sticky Hold
+- Water Pulse
+- Mud-Slap
+
+Dewpider
+Level: 21
+Ability: Water Bubble
+- Bubble Beam
+- Bug Bite
+
+=== TRAINER_MERIDIAN_SLUICE_WICK ===
+Name: WICK
+
+Binacle
+Level: 22
+Ability: Tough Claws
+- Fury Cutter
+- Water Gun
+
+=== TRAINER_MERIDIAN_SLUICE_ARDEN ===
+Name: ARDEN
+
+Carkol
+Level: 22
+Ability: Steam Engine
+- Flame Charge
+- Smack Down
+
+Electrike
+Level: 22
+Ability: Lightning Rod
+- Shock Wave
+- Quick Attack
+
+=== TRAINER_MERIDIAN_FOGHORN_ALBA ===
+Name: ALBA
+
+Wingull
+Level: 22
+Ability: Keen Eye
+- Water Pulse
+- Wing Attack
+
+Buizel
+Level: 22
+Ability: Swift Swim
+- Water Gun
+- Quick Attack
+
+=== TRAINER_MERIDIAN_FOGHORN_ENO ===
+Name: ENO
+
+Lombre
+Level: 22
+Ability: Rain Dish
+- Mega Drain
+- Astonish
+
+=== TRAINER_MERIDIAN_FOGHORN_BESS ===
+Name: BESS
+
+Shroomish
+Level: 23
+Ability: Effect Spore
+- Mega Drain
+- Stun Spore
+
+Taillow
+Level: 23
+Ability: Guts
+- Wing Attack
+- Quick Attack
+
+=== TRAINER_MERIDIAN_FOGHORN_KELL ===
+Name: KELL
+
+Gligar
+Level: 23
+Ability: Hyper Cutter
+- Quick Attack
+- Acrobatics
+
+Drednaw
+Level: 23
+Ability: Strong Jaw
+- Razor Shell
+- Bite

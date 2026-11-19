@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Estimate Badge 4–8 arrival levels from the prepared Meridian engine data."""
+"""Estimate Gym arrival levels from the prepared engine and optional pilot drafts."""
 
 import argparse
 from bisect import bisect_right
@@ -24,6 +24,8 @@ class Stretch:
     leader: str
     # Each habitat is followed by the trainers on that part of the route.
     route: tuple[tuple[str, tuple[str, ...]], ...]
+    before_route: tuple[str, ...] = ()
+    after_route: tuple[str, ...] = ()
 
 
 STRETCHES = (
@@ -35,12 +37,25 @@ STRETCHES = (
 )
 
 
+PILOT = (
+    Stretch("Orrin", (("Kiln Road", ("Kiln Ivo", "Kiln Beck", "Kiln Nell", "Kiln Sal", "Kiln Edda")),),
+            after_route=("Mara", "Gym Rue", "Gym Kit")),
+    Stretch("Renn", (("Foghorn Walk", ("Olin", "Foghorn Alba", "Foghorn Eno", "Foghorn Bess", "Foghorn Kell")),),
+            before_route=("Sluice Moss", "Sluice Jory", "Sluice Tamsin", "Sluice Wick", "Sluice Arden"),
+            after_route=("Leda",)),
+)
+PILOT_REQUIRED = {"Kiln Ivo", "Sluice Jory", "Sluice Arden", "Foghorn Alba"}
+PILOT_PARTIES = ENGINE.parents[1] / "docs/pilot/teams.party"
+
+
 def identifier(name):
     return re.sub(r"[^A-Z0-9]+", "_", name.upper()).strip("_")
 
 
-def trainer_teams():
+def trainer_teams(*, pilot=False):
     party = (ENGINE / "src/data/trainers.party").read_text()
+    if pilot:
+        party += "\n" + PILOT_PARTIES.read_text()
     fields = re.split(r"(?m)^=== TRAINER_MERIDIAN_(\w+) ===\s*\n", party)
     teams = {}
     for trainer, block in zip(fields[1::2], fields[2::2]):
@@ -133,7 +148,7 @@ def level_at(experience):
     return bisect_right(LEVEL_FLOORS, experience) - 1
 
 
-def project(stretches, start, members, wild_count, optionals, teams, wild, award, *, gym_switch=False, exp_share=False):
+def project(stretches, start, members, wild_count, optionals, teams, wild, award, *, gym_switch=False, exp_share=False, required=REQUIRED_TRAINERS):
     rng = random.Random(20261119)
     arrivals = [[] for _ in stretches]
     for _ in range(SAMPLES):
@@ -154,14 +169,19 @@ def project(stretches, start, members, wild_count, optionals, teams, wild, award
                             experience[recipient] += award(foe, level, shared=shared)
                 turn += 1
 
+        def fight(trainers):
+            for trainer in trainers:
+                if optionals or trainer in required:
+                    gain(teams[identifier(trainer)])
+
         for index, stretch in enumerate(stretches):
+            fight(stretch.before_route)
             for habitat_index, (habitat, trainers) in enumerate(stretch.route):
                 count, remainder = divmod(wild_count, len(stretch.route))
                 outcomes, weights = wild[identifier(habitat)]
                 gain(rng.choices(outcomes, weights, k=count + (habitat_index < remainder)))
-                for trainer in trainers:
-                    if optionals or trainer in REQUIRED_TRAINERS:
-                        gain(teams[identifier(trainer)])
+                fight(trainers)
+            fight(stretch.after_route)
             arrivals[index].append(sorted(map(level_at, experience)))
             gain(teams[identifier(stretch.leader)], switch_first=gym_switch)
     return arrivals
@@ -219,17 +239,32 @@ def print_projections(teams, wild, award, *, exp_share):
         print(f"{label} | {before_four} | {entries[0]} | {after_four} | " + " | ".join(entries[1:]))
 
 
+def print_pilot_projections(teams, wild, award, *, exp_share):
+    print("Pilot draft | Starting level | Orrin | Renn")
+    for count, wild_wins, optionals in ((2, 0, False), (2, 0, True), (2, 8, True), (3, 8, True)):
+        rolls = project(PILOT, 20, count, wild_wins, optionals, teams, wild, award,
+                        exp_share=exp_share, required=PILOT_REQUIRED)
+        arrivals = ["/".join(str(median_low(rank)) for rank in zip(*gym)) for gym in rolls]
+        fights = "all trainers" if optionals else "required trainers"
+        print(f"{count} Pokémon, {wild_wins} wild wins per stretch, {fights} | 20 | " + " | ".join(arrivals))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exp-share", choices=("off", "on"), default="off")
+    parser.add_argument("--pilot", action="store_true", help="include drafted teams through the Dock Badge")
     args = parser.parse_args()
-    teams = trainer_teams()
+    teams = trainer_teams(pilot=args.pilot)
     wild = wild_tables()
     award = load_experience()
-    print_budgets(teams, wild, award)
-    print()
+    exp_share = args.exp_share == "on"
     print(f"Party-wide Exp. Share {args.exp_share.upper()}")
-    print_projections(teams, wild, award, exp_share=args.exp_share == "on")
+    if args.pilot:
+        print_pilot_projections(teams, wild, award, exp_share=exp_share)
+    else:
+        print_budgets(teams, wild, award)
+        print()
+        print_projections(teams, wild, award, exp_share=exp_share)
 
 
 if __name__ == "__main__":
