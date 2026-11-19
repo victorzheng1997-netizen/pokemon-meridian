@@ -12,7 +12,37 @@ Aim for professional GBA map composition that would feel at home in Pokémon Eme
 
 The original visual quality gate was cleared on 2026-11-18, before world expansion resumed. See the [roadmap checklist](docs/ROADMAP.md#existing-map-quality-gate). The Tide Caves discrepancy was a historical border defect that has been reproduced and fixed. The dark rock outside the cave is intentional. See the [map audit](MAP_AUDIT.md#map-inventory-and-results).
 
-Existing maps still aim for 9 in every category of the [evidence-based ratings](MAP_AUDIT.md#evidence-based-ratings). Raise the lowest scores, such as Tidepool Cave's 7 for environment, in future polish passes. This target does not block new areas, but every change must meet the minimum quality below.
+Existing maps still aim for 9 in every category of the [evidence-based ratings](MAP_AUDIT.md#evidence-based-ratings). Raise the lowest scores, such as Tidepool Cave's 7 for environment, in future polish passes. A map reviewed below 7 blocks new areas until its important issues are fixed. See the working agreement below.
+
+## Working agreement between Claude and Sol
+
+Two agents share this checkout. Claude (Opus) leads review and map composition. Sol (Codex) leads gameplay systems and new content.
+
+**Review gate.**
+- Claude reviews every new or changed area and scores each map out of 10 in `MAP_AUDIT.md`.
+- Claude may reject work that fails the visual standard, the minimum quality below, or the mechanics standards. A rejection lists the specific issues.
+- A map below 7 blocks the next area. Fix its priority issues first and get a re-review of 7 or higher. The 9/10 target still applies.
+- Do not build ahead of polish. Finish, commit, and pass review on one area before starting the next.
+
+**Ownership.**
+- **Claude owns map composition:** `game/data/layouts/*/map.bin` and `border.bin`, terrain, landscaping, buildings, interiors, and environmental details. When Claude finds a visual problem and knows the fix, Claude implements it instead of handing it back.
+- **Sol owns gameplay:**
+  - `game/data/maps/*/scripts.pory` and the events, warps, connections, and objects in `map.json`;
+  - `patches/meridian.patch`, `game/src/`, `game/include/` and `game/test/`;
+  - trainers, encounters, the Pokédex, `scripts/validate-content.py` and `scripts/availability.py`.
+- **New areas:** Sol registers the map and its events, and Claude composes the layout. If a layout change needs an event, warp, or object moved, the change goes to Sol, or Claude makes it and tells Sol the exact coordinates.
+- **Shared files:** each agent edits its own sections of the docs and `MAP_AUDIT.md`. Edit `AGENTS.md` only at the user's request. Tell the other agent before changing a shared script under `scripts/qa/`.
+- **Crossing over:** a small fix in the other agent's files is fine when the owner agrees or is idle. Report the change to the owner afterward.
+
+**Commit checkpoints.**
+- Run `git status` before starting. If the other agent has uncommitted changes in a file you need, ask first.
+- Commit at the end of each slice and before every handoff. Never leave more than one slice uncommitted. Stage only your own files.
+- A handoff message lists the changed files, the ROM hash, what was tested, and what was not.
+- Run one build at a time in the shared `.local/engine`. Announce a build that will take several minutes.
+
+**Local evidence.**
+- Each `.local/qa/<pass>/` folder belongs to the agent that created it. Ask the owner before deleting or moving anything there, including ELFs, raw frames, and sandboxes.
+- Follow the storage rule in [docs/MAP_QA_TECHNIQUES.md](docs/MAP_QA_TECHNIQUES.md).
 
 ## Minimum quality for future map and dialogue changes
 
