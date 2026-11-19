@@ -46,7 +46,7 @@ PILOT = (
             before_route=("Sluice Moss", "Sluice Jory", "Sluice Tamsin", "Sluice Wick", "Sluice Arden"),
             after_route=("Leda",)),
 )
-PILOT_REQUIRED = {"Kiln Ivo", "Sluice Jory", "Sluice Arden", "Foghorn Alba"}
+PILOT_REQUIRED = {"Kiln Ivo", "Sluice Jory", "Sluice Arden"}
 DRAFTS = ENGINE.parents[1] / "docs/pilot"
 
 

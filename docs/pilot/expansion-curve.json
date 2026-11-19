@@ -35,7 +35,7 @@
     "leader": "Renn",
     "sections": [
       {"name": "Sluice field office", "trainers": ["Sluice Moss", "Sluice Jory", "Sluice Tamsin", "Sluice Wick", "Sluice Arden"], "required": ["Sluice Jory", "Sluice Arden"]},
-      {"name": "Foghorn Walk", "habitat": "Foghorn Walk", "trainers": ["Olin", "Foghorn Alba", "Foghorn Eno", "Foghorn Bess", "Foghorn Kell"], "required": ["Foghorn Alba"]},
+      {"name": "Foghorn Walk", "habitat": "Foghorn Walk", "trainers": ["Olin", "Foghorn Alba", "Foghorn Eno", "Foghorn Bess", "Foghorn Kell"]},
       {"name": "Dry Dock salvage barge", "required_drafts": 2, "draft": [[["BINACLE", 23], ["SHELLOS", 23]], [["CHEWTLE", 23], ["WHISMUR", 23]], [["BUIZEL", 23]], [["DREDNAW", 24], ["MAGNEMITE", 24]], [["ELECTRIKE", 24], ["CARKOL", 24]]]},
       {"name": "Wrackford Gym juniors", "trainers": ["Leda", "Junior Renn Jett", "Junior Renn Neri", "Junior Renn Cove"]}
     ]

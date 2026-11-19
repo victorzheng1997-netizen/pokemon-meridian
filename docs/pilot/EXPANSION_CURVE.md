@@ -22,7 +22,7 @@ The [route and dungeon inputs](expansion-curve.json) reuse existing and pilot pa
 | Corwin | Copperline: 6 | | Nila, Finch, Shear, Kite, Eider |
 | Petra | Cloudstep Path: 6 | Signal Tower: 6. Coldrun Icehouse contributes wild encounters. | Skye, Elsie, Neve, Ross, Vail |
 
-The route counts target five early trainers and five or six thereafter. The forecast follows the main journey and excludes side routes and destinations after the Glacier Badge. The Signal Tower is after Corwin, consistent with his receiver reset and Pell's survey opening Cloudstep Path. This model assumes the expanded Dry Dock report still precedes Renn and the relay headquarters precedes Halda.
+The route counts target five early trainers and five or six thereafter. The forecast follows the main journey and excludes side routes and destinations after the Glacier Badge. Foghorn Walk's five trainers are optional. The Signal Tower is after Corwin, consistent with his receiver reset and Pell's survey opening Cloudstep Path. This model assumes the expanded Dry Dock report still precedes Renn and the relay headquarters precedes Halda.
 
 ## Projected median arrival levels
 
@@ -44,4 +44,4 @@ The pair starts at Lv. 5 after the opening battle with Finn. The model rotates o
 - **Required fights only, zero wild wins** flags all eight leaders in both sharing modes. Use the required-only output as a lower bound for a player who skips most battles.
 - **All main stretch fights and eight wild wins, sharing on** puts the pair one or two levels above the ace at Gyms 1–7. Test those matchups before adding higher-level trainer parties to the mandatory path.
 
-Parties and density inputs are planning data. No draft party is registered in the ROM.
+The expansion-only parties and density inputs are planning data. The model also includes the pilot teams registered on Kiln Road, in the Sluice field office, and on Foghorn Walk.
