@@ -99,3 +99,11 @@ Run `python3 scripts/level-curve.py --exp-share off` to tune Gym arrival levels.
 | Super Rod | Wrackford salvager after the Dock Badge | `0x1AB` |
 
 All three flags were unused in the pinned Emerald engine. The NPC records the claim only after the Bag accepts the rod. The tables cover Seabell, Routes 1 and 2, Saltbloom, Reedbud, Cinder Quay, Bellmouth, Wrackford and Coldrun. Fishing uses native rod slot weights and controls. Seabell and Bellmouth have distinct night tables from 20:00 to 05:59 on the in-game RTC. Other periods and maps use their default table. The availability report combines first shoreline access and rod milestones.
+
+### Expansion systems emulator checks
+
+On a disposable copy of an older save, the Exp. Share Key Item was provided as test inventory. Using it from the Bag switched sharing on and off. Each state persisted through the in-game Save command and a fresh Continue.
+
+With the revised Wrackford piers, the Super Rod started battles from (10, 22) and (28, 24) facing south. It also worked at the west quay from (2, 17) facing south. The Good Rod started a battle from Bellmouth (13, 5) facing north. The validator derives bank reachability from the map blocks.
+
+A controller-driven grass encounter on Tidetop Trail produced the 1% Lv. 11 Ralts. The disposable test varied mGBA's initial RNG state between attempts so the case could be reproduced. A Master Ball added Ralts to the party through the normal battle Bag. ROM SHA-256: `b3c1d58a368b399ec799c51268d38942566611243e581ede101b16664cafd0bb`.
