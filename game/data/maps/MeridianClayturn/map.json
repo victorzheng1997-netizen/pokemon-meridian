@@ -1,0 +1,183 @@
+{
+  "id": "MAP_MERIDIAN_CLAYTURN",
+  "name": "MeridianClayturn",
+  "layout": "LAYOUT_MERIDIAN_CLAYTURN",
+  "music": "MUS_DUMMY",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_CLAYTURN",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MERIDIAN_BELLMOUTH",
+      "offset": -13,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_MERIDIAN_KILN_ROAD",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_CLAYTURN_ADA",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 10,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianClayturn_Ada",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CLAYTURN_RAFE",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "x": 12,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianClayturn_Rafe",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CLAYTURN_TOMA",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 6,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianClayturn_Toma",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CLAYTURN_NELLIE",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+      "x": 23,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianClayturn_Nellie",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_CLAYTURN_OSA_HOUSE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_CLAYTURN_YARD_COTTAGE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 20,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_CLAYTURN_EAST_COTTAGE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 27,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_CLAYTURN_DRIVERS_REST",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianClayturn_Arrival"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianClayturn_South"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianClayturn_Yard"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianClayturn_Tally"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianClayturn_Scale"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianClayturn_Fork"
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianClayturn_Rail"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianClayturn_OsaSign"
+    }
+  ]
+}

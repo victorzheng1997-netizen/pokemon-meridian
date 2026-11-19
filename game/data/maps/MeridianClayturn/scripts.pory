@@ -1,0 +1,65 @@
+mapscripts MeridianClayturn_MapScripts {}
+
+script MeridianClayturn_Arrival {
+    msgbox(format("CLAYTURN TOWN\nPublic road to BELLMOUTH CITY."), MSGBOX_SIGN)
+}
+
+script MeridianClayturn_South {
+    msgbox(format("KILN ROAD\nSouth to CINDER QUAY."), MSGBOX_SIGN)
+}
+
+script MeridianClayturn_Yard {
+    msgbox(format("CART SCALE\nFreight only past this point."), MSGBOX_SIGN)
+}
+
+script MeridianClayturn_Tally {
+    msgbox(format("CART TALLY\nTwo loads of clay. One load of bricks.\pThe steward has underlined the last column: Keep a copy for the harbor."), MSGBOX_SIGN)
+}
+
+script MeridianClayturn_Scale {
+    msgbox(format("The needle rests at zero. Someone wore a groove in the floor waiting for it to settle."), MSGBOX_SIGN)
+}
+
+script MeridianClayturn_Fork {
+    msgbox(format("PUBLIC LOOKOUT\nGo up the steps. Return to this fork."), MSGBOX_SIGN)
+}
+
+script MeridianClayturn_Rail {
+    msgbox(format("The road runs past the scale toward BELLMOUTH CITY. You can follow it all the way to the harbor."), MSGBOX_SIGN)
+}
+
+script MeridianClayturn_OsaSign {
+    msgbox(format("OSA'S HOUSE\nCart crew welcome."), MSGBOX_SIGN)
+}
+
+script MeridianClayturn_Ada {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("That driver's still in a rush. The weights haven't changed their minds."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Hold it there. The cart has a weight before it has a load. If I forget to take that off, you pay freight on your own wheels."), MSGBOX_NPC)
+    }
+}
+
+script MeridianClayturn_Rafe {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("Got a receipt? Keep it dry all the way to BELLMOUTH CITY. I've had to read my own handwriting through a wet pocket."), MSGBOX_NPC)
+    } else {
+        msgbox(format("If I miss the harbor departure I'll have a cart full of clay and nobody to feed my Mudbray. Come on, old girl. Shift your feet."), MSGBOX_NPC)
+    }
+}
+
+script MeridianClayturn_Toma {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("I came back empty from the harbor for once. I kept turning around to see if I'd lost something."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Two loads of clay, one load of bricks. You can hear the brick cart coming. Nothing on it ever stops knocking."), MSGBOX_NPC)
+    }
+}
+
+script MeridianClayturn_Nellie {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("I came up here to see the harbor lights come on. Stayed to see if anyone was coming back."), MSGBOX_NPC)
+    } else {
+        msgbox(format("You can tell which cart's empty by the way it climbs. See that one hurrying? They're both walking."), MSGBOX_NPC)
+    }
+}

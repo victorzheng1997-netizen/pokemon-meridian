@@ -16,7 +16,7 @@
   "connections": [
     {
       "map": "MAP_MERIDIAN_FOGHORN_WALK",
-      "offset": 4,
+      "offset": 3,
       "direction": "left"
     },
     {

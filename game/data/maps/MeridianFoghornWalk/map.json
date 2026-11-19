@@ -16,12 +16,12 @@
   "connections": [
     {
       "map": "MAP_MERIDIAN_BELLMOUTH",
-      "offset": -10,
+      "offset": -8,
       "direction": "left"
     },
     {
       "map": "MAP_MERIDIAN_WRACKFORD",
-      "offset": -4,
+      "offset": -3,
       "direction": "right"
     }
   ],
@@ -29,22 +29,22 @@
     {
       "local_id": "LOCALID_MERIDIAN_FOGHORN_OLIN",
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
-      "x": 21,
-      "y": 8,
+      "x": 9,
+      "y": 9,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
       "script": "MeridianFoghornWalk_Olin",
       "flag": "0"
     },
     {
       "local_id": "LOCALID_MERIDIAN_FOGHORN_MAGNET",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 8,
-      "y": 5,
+      "x": 33,
+      "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -53,6 +53,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianFoghornWalk_Magnet",
       "flag": "FLAG_MERIDIAN_FOGHORN_MAGNET"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGHORN_ALBA",
+      "graphics_id": "OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F",
+      "x": 25,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianFoghornWalk_Alba",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGHORN_ENO",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 14,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "MeridianFoghornWalk_Eno",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGHORN_BESS",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 61,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianFoghornWalk_Bess",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGHORN_KELL",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 66,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFoghornWalk_Kell",
+      "flag": "0"
     }
   ],
   "warp_events": [],
@@ -61,26 +117,50 @@
     {
       "type": "sign",
       "x": 3,
-      "y": 10,
+      "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianFoghornWalk_West"
     },
     {
       "type": "sign",
-      "x": 9,
-      "y": 6,
+      "x": 31,
+      "y": 10,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "MeridianFoghornWalk_Horn"
     },
     {
       "type": "sign",
-      "x": 31,
-      "y": 10,
+      "x": 68,
+      "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianFoghornWalk_East"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianFoghornWalk_WestOverlook"
+    },
+    {
+      "type": "sign",
+      "x": 36,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianFoghornWalk_SignalSign"
+    },
+    {
+      "type": "sign",
+      "x": 60,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianFoghornWalk_EastOverlook"
     }
   ]
 }

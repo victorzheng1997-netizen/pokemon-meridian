@@ -1,0 +1,17 @@
+mapscripts MeridianClayturnDriversRest_MapScripts {}
+
+script MeridianClayturnDriversRest_Peta {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("The stew's still hot. I didn't know when the east crew would get back, so I made enough for two shifts."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I'm off shift. That means I stir the pot only if I feel like it. Which is about every ten seconds."), MSGBOX_NPC)
+    }
+}
+
+script MeridianClayturnDriversRest_Hen {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("She keeps looking at the door when a cart pulls up. That's my cue to put another scoop out."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Put the feed down and step back. Mudbray's gentle. The trouble is she doesn't know I have toes."), MSGBOX_NPC)
+    }
+}

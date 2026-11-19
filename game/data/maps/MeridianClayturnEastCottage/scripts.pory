@@ -1,0 +1,9 @@
+mapscripts MeridianClayturnEastCottage_MapScripts {}
+
+script MeridianClayturnEastCottage_Ira {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("Heard one go past before sunrise. I got out of bed to oil the next wheel myself."), MSGBOX_NPC)
+    } else {
+        msgbox(format("This is the quiet side. You only hear the carts if somebody forgets to oil a wheel. So, most of the time."), MSGBOX_NPC)
+    }
+}

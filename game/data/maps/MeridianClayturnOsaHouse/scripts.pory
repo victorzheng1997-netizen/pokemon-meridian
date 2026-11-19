@@ -1,0 +1,9 @@
+mapscripts MeridianClayturnOsaHouse_MapScripts {}
+
+script MeridianClayturnOsaHouse_Osa {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("I used to copy the board for ADA. Press too hard and the next sheet remembers every word."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Come in. The kettle's on. Leave your boots by the door unless you'd like me to weigh the mud."), MSGBOX_NPC)
+    }
+}

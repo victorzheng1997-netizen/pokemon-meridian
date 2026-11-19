@@ -13,7 +13,7 @@ script MeridianKilnRoad_Yard {
 }
 
 script MeridianKilnRoad_North {
-    msgbox("BELLMOUTH CITY\nFollow the road north", MSGBOX_SIGN)
+    msgbox("CLAYTURN TOWN\nNorth along the haul road", MSGBOX_SIGN)
 }
 
 script MeridianKilnRoad_Brickmaker {
@@ -22,4 +22,87 @@ script MeridianKilnRoad_Brickmaker {
 
 script MeridianKilnRoad_Kiln {
     msgbox(format("The kiln's mouth is bricked shut. Warm air seeps out through the cracks."), MSGBOX_SIGN)
+}
+
+script MeridianKilnRoad_Clayturn {
+    msgbox(format("CLAYTURN TOWN\nCart scale and public lookout north."), MSGBOX_SIGN)
+}
+
+script MeridianKilnRoad_ClayYard {
+    msgbox(format("CLAY YARD\nKeep the lane clear for loaded carts."), MSGBOX_SIGN)
+}
+
+script MeridianKilnRoad_HaulTurnout {
+    msgbox(format("KILN ROAD\nTurnout west. North to CLAYTURN TOWN."), MSGBOX_SIGN)
+}
+
+script MeridianKilnRoad_Ivo {
+    trainerbattle_single(TRAINER_MERIDIAN_KILN_IVO, MeridianKilnRoad_IvoIntro, MeridianKilnRoad_IvoLost, MeridianKilnRoad_IvoWon)
+    msgbox(format("Road's clear now. Stay on it north to CLAYTURN TOWN."), MSGBOX_NPC)
+}
+
+text MeridianKilnRoad_IvoIntro {
+    format("Mind the cut. Last wagon left a groove right down the middle.\pWhile we wait for the dust to settle, let's have a battle.")
+}
+
+text MeridianKilnRoad_IvoLost {
+    format("I put both feet right in that groove.")
+}
+
+script MeridianKilnRoad_IvoWon {
+    setobjectxy(LOCALID_MERIDIAN_KILN_IVO, 15, 9)
+    msgbox(format("Road's clear now. Stay on it north to CLAYTURN TOWN."))
+    release
+}
+
+script MeridianKilnRoad_Beck {
+    trainerbattle_single(TRAINER_MERIDIAN_KILN_BECK, MeridianKilnRoad_BeckIntro, MeridianKilnRoad_BeckLost)
+    msgbox(format("She'll be back listening as soon as her paws cool off."), MSGBOX_NPC)
+}
+
+text MeridianKilnRoad_BeckIntro {
+    format("Hush. My Growlithe's trying to hear the kiln. Want to see what makes her ears stand up?")
+}
+
+text MeridianKilnRoad_BeckLost {
+    format("She heard that coming. I didn't.")
+}
+
+script MeridianKilnRoad_Nell {
+    trainerbattle_single(TRAINER_MERIDIAN_KILN_NELL, MeridianKilnRoad_NellIntro, MeridianKilnRoad_NellLost)
+    msgbox(format("Stand at the edge of the load while it's tipping. I learned that part first."), MSGBOX_NPC)
+}
+
+text MeridianKilnRoad_NellIntro {
+    format("See that mark on the clay? Mine. I dropped a whole load learning that turn.\pI'm a bit steadier in a battle.")
+}
+
+text MeridianKilnRoad_NellLost {
+    format("There goes my claim to being steady.")
+}
+
+script MeridianKilnRoad_Sal {
+    trainerbattle_single(TRAINER_MERIDIAN_KILN_SAL, MeridianKilnRoad_SalIntro, MeridianKilnRoad_SalLost)
+    msgbox(format("I'll keep her hooked up till my hands stop shaking."), MSGBOX_NPC)
+}
+
+text MeridianKilnRoad_SalIntro {
+    format("Don't lean on the cart. My Mudbray thinks leaning means push. Want to see?")
+}
+
+text MeridianKilnRoad_SalLost {
+    format("Push, not that hard!")
+}
+
+script MeridianKilnRoad_Edda {
+    trainerbattle_single(TRAINER_MERIDIAN_KILN_EDDA, MeridianKilnRoad_EddaIntro, MeridianKilnRoad_EddaLost)
+    msgbox(format("If you go north, don't cut through the ash. You'll carry it all the way to town."), MSGBOX_NPC)
+}
+
+text MeridianKilnRoad_EddaIntro {
+    format("The kiln takes its time. Good thing I've got my Torkoal to keep me company. How about a battle?")
+}
+
+text MeridianKilnRoad_EddaLost {
+    format("Plenty of heat left in those bricks.")
 }

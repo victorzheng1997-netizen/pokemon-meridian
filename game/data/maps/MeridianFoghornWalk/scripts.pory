@@ -34,3 +34,73 @@ script MeridianFoghornWalk_Magnet {
     }
     release
 }
+
+script MeridianFoghornWalk_WestOverlook {
+    msgbox(format("WEST OVERLOOK\nSteps down to the shore. Return here to rejoin the road."), MSGBOX_SIGN)
+}
+
+script MeridianFoghornWalk_SignalSign {
+    msgbox(format("FOG SIGNAL\nThe garden is open. Keep clear of the horn."), MSGBOX_SIGN)
+}
+
+script MeridianFoghornWalk_EastOverlook {
+    msgbox(format("EAST OVERLOOK\nShelter and WRACKFORD PORT ahead."), MSGBOX_SIGN)
+}
+
+script MeridianFoghornWalk_Alba {
+    trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_ALBA, MeridianFoghornWalk_AlbaIntro, MeridianFoghornWalk_AlbaLost, MeridianFoghornWalk_AlbaWon)
+    msgbox(format("Keep to the crest. The far shelter's where the road stays level."), MSGBOX_NPC)
+}
+
+text MeridianFoghornWalk_AlbaIntro {
+    format("Hold up. Let that fog blow across. I can still see your shoes.\pWhile I've got you, let's find out how steady you are on the crest.")
+}
+
+text MeridianFoghornWalk_AlbaLost {
+    format("You could do this in thicker fog than I can.")
+}
+
+script MeridianFoghornWalk_AlbaWon {
+    setobjectxy(LOCALID_MERIDIAN_FOGHORN_ALBA, 25, 12)
+    msgbox(format("Keep to the crest. The far shelter's where the road stays level."))
+    release
+}
+
+script MeridianFoghornWalk_Eno {
+    trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_ENO, MeridianFoghornWalk_EnoIntro, MeridianFoghornWalk_EnoLost)
+    msgbox(format("The steps take you back to FOGHORN WALK. Don't try climbing the wet rocks."), MSGBOX_NPC)
+}
+
+text MeridianFoghornWalk_EnoIntro {
+    format("My Lombre likes that cold water. I'd go in with it if I could feel my feet. Battle instead?")
+}
+
+text MeridianFoghornWalk_EnoLost {
+    format("Now I can't feel my hands either.")
+}
+
+script MeridianFoghornWalk_Bess {
+    trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_BESS, MeridianFoghornWalk_BessIntro, MeridianFoghornWalk_BessLost)
+    msgbox(format("The road back up is by the steps. Leave the low rocks to the birds."), MSGBOX_NPC)
+}
+
+text MeridianFoghornWalk_BessIntro {
+    format("My Taillow flew right into that fog, then came back and waited for me. Let's see how we do together.")
+}
+
+text MeridianFoghornWalk_BessLost {
+    format("I'd follow that bird anywhere.")
+}
+
+script MeridianFoghornWalk_Kell {
+    trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_KELL, MeridianFoghornWalk_KellIntro, MeridianFoghornWalk_KellLost)
+    msgbox(format("Keep east for WRACKFORD PORT. The clinic's near the west gate when you come in."), MSGBOX_NPC)
+}
+
+text MeridianFoghornWalk_KellIntro {
+    format("I've been getting warm under this roof. So has my Drednaw. We've both had about enough of sitting.")
+}
+
+text MeridianFoghornWalk_KellLost {
+    format("Whew. Back under the roof for me.")
+}

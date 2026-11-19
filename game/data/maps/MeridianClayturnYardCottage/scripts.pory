@@ -1,0 +1,17 @@
+mapscripts MeridianClayturnYardCottage_MapScripts {}
+
+script MeridianClayturnYardCottage_Minae {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("Nobody wants the late run into the fog. I leave a lamp by the gate till the last cart's home."), MSGBOX_NPC)
+    } else {
+        msgbox(format("When the cart comes back empty, I hear the wheel with the loose peg. When it's full, I hear everything else."), MSGBOX_NPC)
+    }
+}
+
+script MeridianClayturnYardCottage_Ett {
+    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("I put my brick by the lamp so Dad can see it from the yard."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Mum said I could load one brick. I picked the prettiest one. She says that's no way to build a wall."), MSGBOX_NPC)
+    }
+}

@@ -791,6 +791,11 @@ def validate(warning_limit=12):
             and interaction_reachable(sluice_2f, copy, after_kiln),
             "Arden must guard the vault copy, with a reachable path once the gate opens")
     signal_flags = kiln_flags | {SIGNAL_BADGE, "FLAG_MERIDIAN_PELL_RECORD_READ"}
+    kiln_road = maps["MAP_MERIDIAN_KILN_ROAD"]
+    ivo_sight = trainer_sight_tiles(kiln_road, "MeridianKilnRoad_Ivo", "0")
+    before_ivo = walk(maps, start, kiln_flags, moved, foghorn_gate | ivo_sight)
+    require(not any(map_id == "MAP_MERIDIAN_CLAYTURN" for map_id, _, _ in before_ivo),
+            "Ivo must guard every route to Clayturn")
     before_bridge = walk(maps, start, signal_flags, moved, dock_bridge | yard_gate)
     after_bridge = walk(maps, start, signal_flags, moved, yard_gate)
     dock_flags = signal_flags | {DOCK_BADGE}
@@ -853,7 +858,9 @@ def validate(warning_limit=12):
     require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Finn")
     second_badge_maps = {sedge.id} | {name for name in maps if name.startswith("MAP_MERIDIAN_CINDER")}
     first_badge_maps = {"MAP_MERIDIAN_TIDETOP"} | {name for name in maps if name.startswith("MAP_MERIDIAN_REEDBUD")}
-    third_badge_maps = {"MAP_MERIDIAN_KILN_ROAD"} | {name for name in maps if name.startswith("MAP_MERIDIAN_BELLMOUTH")}
+    third_badge_maps = {"MAP_MERIDIAN_KILN_ROAD"} | {
+        name for name in maps if name.startswith(("MAP_MERIDIAN_BELLMOUTH", "MAP_MERIDIAN_CLAYTURN"))
+    }
     fourth_badge_maps = {"MAP_MERIDIAN_FOGHORN_WALK", "MAP_MERIDIAN_DRY_DOCK"} | {
         name for name in maps if name.startswith("MAP_MERIDIAN_WRACKFORD")
     }

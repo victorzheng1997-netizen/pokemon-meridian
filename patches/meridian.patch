@@ -2,7 +2,7 @@ diff --git a/data/event_scripts.s b/data/event_scripts.s
 index bc9688b6..515d7b19 100644
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -129,6 +129,67 @@ gStdScripts::
+@@ -129,6 +129,72 @@ gStdScripts::
  	.4byte Std_ReceivedItem            @ STD_RECEIVED_ITEM
  gStdScripts_End::
  
@@ -66,6 +66,11 @@ index bc9688b6..515d7b19 100644
 +	.include "data/maps/MeridianBellmouthHouseB/scripts.inc"
 +	.include "data/maps/MeridianBellmouthHouseC/scripts.inc"
 +	.include "data/maps/MeridianBellmouthHouseD/scripts.inc"
++	.include "data/maps/MeridianClayturn/scripts.inc"
++	.include "data/maps/MeridianClayturnOsaHouse/scripts.inc"
++	.include "data/maps/MeridianClayturnYardCottage/scripts.inc"
++	.include "data/maps/MeridianClayturnEastCottage/scripts.inc"
++	.include "data/maps/MeridianClayturnDriversRest/scripts.inc"
 +
  
  	.include "data/maps/PetalburgCity/scripts.inc"
@@ -83,7 +88,7 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 index 2b25587a..859ee779 100644
 --- a/data/layouts/layouts.json
 +++ b/data/layouts/layouts.json
-@@ -9323,6 +9323,666 @@
+@@ -9323,6 +9323,721 @@
        "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
        "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
        "layout_version": "frlg"
@@ -367,7 +372,7 @@ index 2b25587a..859ee779 100644
 +      "id": "LAYOUT_MERIDIAN_KILN_ROAD",
 +      "name": "MeridianKilnRoad_Layout",
 +      "width": 33,
-+      "height": 27,
++      "height": 55,
 +      "primary_tileset": "gTileset_General",
 +      "secondary_tileset": "gTileset_Lavaridge",
 +      "border_filepath": "data/layouts/MeridianKilnRoad/border.bin",
@@ -421,8 +426,8 @@ index 2b25587a..859ee779 100644
 +    {
 +      "id": "LAYOUT_MERIDIAN_FOGHORN_WALK",
 +      "name": "MeridianFoghornWalk_Layout",
-+      "width": 36,
-+      "height": 23,
++      "width": 72,
++      "height": 26,
 +      "primary_tileset": "gTileset_General",
 +      "secondary_tileset": "gTileset_Slateport",
 +      "border_filepath": "data/layouts/MeridianFoghornWalk/border.bin",
@@ -747,6 +752,61 @@ index 2b25587a..859ee779 100644
 +      "border_filepath": "data/layouts/MeridianBellmouthHouseD/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianBellmouthHouseD/map.bin",
 +      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CLAYTURN",
++      "name": "MeridianClayturn_Layout",
++      "width": 34,
++      "height": 24,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Slateport",
++      "border_filepath": "data/layouts/MeridianClayturn/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianClayturn/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CLAYTURN_OSA_HOUSE",
++      "name": "MeridianClayturnOsaHouse_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianBellmouthHouseD/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthHouseD/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CLAYTURN_YARD_COTTAGE",
++      "name": "MeridianClayturnYardCottage_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianBellmouthHouseA/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthHouseA/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CLAYTURN_EAST_COTTAGE",
++      "name": "MeridianClayturnEastCottage_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianBellmouthHouseB/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBellmouthHouseB/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CLAYTURN_DRIVERS_REST",
++      "name": "MeridianClayturnDriversRest_Layout",
++      "width": 13,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianClayturnDriversRest/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianClayturnDriversRest/map.bin",
++      "layout_version": "emerald"
      }
    ]
  }
@@ -764,7 +824,7 @@ index d6320f48..4262388b 100644
    ],
    "gMapGroup_TownsAndRoutes": [
      "PetalburgCity",
-@@ -1160,5 +1161,67 @@
+@@ -1160,5 +1161,72 @@
    ],
    "gMapGroup_IndoorSevenIslandRoute_Frlg": [
      "SevenIsland_SevaultCanyon_House_Frlg"
@@ -829,7 +889,12 @@ index d6320f48..4262388b 100644
 +    "MeridianBellmouthHouseA",
 +    "MeridianBellmouthHouseB",
 +    "MeridianBellmouthHouseC",
-+    "MeridianBellmouthHouseD"
++    "MeridianBellmouthHouseD",
++    "MeridianClayturn",
++    "MeridianClayturnOsaHouse",
++    "MeridianClayturnYardCottage",
++    "MeridianClayturnEastCottage",
++    "MeridianClayturnDriversRest"
    ]
  }
 diff --git a/include/battle_setup.h b/include/battle_setup.h
@@ -1045,7 +1110,7 @@ diff --git a/include/constants/opponents.h b/include/constants/opponents.h
 index 0724da54..d41901dd 100644
 --- a/include/constants/opponents.h
 +++ b/include/constants/opponents.h
-@@ -860,12 +860,53 @@
+@@ -860,12 +860,62 @@
  #define TRAINER_BRENDAN_PLACEHOLDER         853
  #define TRAINER_MAY_PLACEHOLDER             854
  
@@ -1094,12 +1159,21 @@ index 0724da54..d41901dd 100644
 +#define TRAINER_MERIDIAN_SLUICE_TAMSIN    897
 +#define TRAINER_MERIDIAN_SLUICE_WICK      898
 +#define TRAINER_MERIDIAN_SLUICE_ARDEN     899
++#define TRAINER_MERIDIAN_KILN_IVO             888
++#define TRAINER_MERIDIAN_KILN_BECK            889
++#define TRAINER_MERIDIAN_KILN_NELL            890
++#define TRAINER_MERIDIAN_KILN_SAL             891
++#define TRAINER_MERIDIAN_KILN_EDDA            892
++#define TRAINER_MERIDIAN_FOGHORN_ALBA         900
++#define TRAINER_MERIDIAN_FOGHORN_ENO          901
++#define TRAINER_MERIDIAN_FOGHORN_BESS         902
++#define TRAINER_MERIDIAN_FOGHORN_KELL         903
 +
 +// Keep existing defeat flags at their saved indices. Additional trainer
 +// IDs use the permanent Meridian banks in constants/flags.h.
 +#define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
 +#define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
-+#define TRAINERS_COUNT_EMERALD     900
++#define TRAINERS_COUNT_EMERALD     904
 +#define MAX_TRAINERS_COUNT_EMERALD 1016
  
  #if IS_FRLG
@@ -1292,7 +1366,7 @@ diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/
 index e1703383..811cd7ba 100644
 --- a/src/data/region_map/region_map_sections.json
 +++ b/src/data/region_map/region_map_sections.json
-@@ -1630,6 +1630,174 @@
+@@ -1630,6 +1630,182 @@
        "y": 4,
        "width": 1,
        "height": 1
@@ -1464,6 +1538,14 @@ index e1703383..811cd7ba 100644
 +      "y": 6,
 +      "width": 1,
 +      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_CLAYTURN",
++      "name": "CLAYTURN TOWN",
++      "x": 11,
++      "y": 9,
++      "width": 1,
++      "height": 1
      }
    ]
  }
@@ -1471,7 +1553,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 index fbe4a37f..f82e1ad8 100644
 --- a/src/data/trainers.party
 +++ b/src/data/trainers.party
-@@ -16877,3 +16877,797 @@ Double Battle: No
+@@ -16877,3 +16877,950 @@ Double Battle: No
  Kyogre
  Level: 5
  IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
@@ -2269,6 +2351,159 @@ index fbe4a37f..f82e1ad8 100644
 +Ability: Lightning Rod
 +- Shock Wave
 +- Quick Attack
++
++=== TRAINER_MERIDIAN_KILN_IVO ===
++Name: IVO
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Male
++
++Rolycoly
++Level: 17
++Ability: Heatproof
++- Smack Down
++- Rapid Spin
++
++Numel
++Level: 17
++Ability: Simple
++- Ember
++- Bulldoze
++
++=== TRAINER_MERIDIAN_KILN_BECK ===
++Name: BECK
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Male
++
++Growlithe
++Level: 18
++Ability: Intimidate
++- Ember
++- Bite
++
++=== TRAINER_MERIDIAN_KILN_NELL ===
++Name: NELL
++Class: Picnicker
++Pic: Picnicker
++Gender: Female
++Music: Female
++
++Whismur
++Level: 17
++Ability: Soundproof
++- Echoed Voice
++- Astonish
++
++Roggenrola
++Level: 18
++Ability: Sturdy
++- Smack Down
++- Mud-Slap
++
++=== TRAINER_MERIDIAN_KILN_SAL ===
++Name: SAL
++Class: Camper
++Pic: Camper
++Gender: Male
++Music: Male
++
++Sandile
++Level: 18
++Ability: Moxie
++- Sand Tomb
++- Bite
++
++Mudbray
++Level: 18
++Ability: Stamina
++- Mud-Slap
++- Bulldoze
++
++=== TRAINER_MERIDIAN_KILN_EDDA ===
++Name: EDDA
++Class: Expert
++Pic: Expert F
++Gender: Female
++Music: Female
++
++Torkoal
++Level: 19
++Ability: White Smoke
++- Ember
++- Clear Smog
++
++=== TRAINER_MERIDIAN_FOGHORN_ALBA ===
++Name: ALBA
++Class: Swimmer F
++Pic: Swimmer F
++Gender: Female
++Music: Female
++
++Wingull
++Level: 22
++Ability: Keen Eye
++- Water Pulse
++- Wing Attack
++
++Buizel
++Level: 22
++Ability: Swift Swim
++- Water Gun
++- Quick Attack
++
++=== TRAINER_MERIDIAN_FOGHORN_ENO ===
++Name: ENO
++Class: Fisherman
++Pic: Fisherman
++Gender: Male
++Music: Male
++
++Lombre
++Level: 22
++Ability: Rain Dish
++- Mega Drain
++- Astonish
++
++=== TRAINER_MERIDIAN_FOGHORN_BESS ===
++Name: BESS
++Class: Picnicker
++Pic: Picnicker
++Gender: Female
++Music: Female
++
++Shroomish
++Level: 23
++Ability: Effect Spore
++- Mega Drain
++- Stun Spore
++
++Taillow
++Level: 23
++Ability: Guts
++- Wing Attack
++- Quick Attack
++
++=== TRAINER_MERIDIAN_FOGHORN_KELL ===
++Name: KELL
++Class: Sailor
++Pic: Sailor
++Gender: Male
++Music: Male
++
++Gligar
++Level: 23
++Ability: Hyper Cutter
++- Quick Attack
++- Acrobatics
++
++Drednaw
++Level: 23
++Ability: Strong Jaw
++- Razor Shell
++- Bite
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
@@ -3959,7 +4194,7 @@ index 4d01b45e..dbcee220 100644
      gFieldCallback2 = NULL;
      DoMapLoadLoop(&gMain.state);
      SetFieldVBlankCallback();
-@@ -2112,6 +2113,106 @@ static void FieldCB_FadeTryShowMapPopup(void)
+@@ -2112,6 +2113,111 @@ static void FieldCB_FadeTryShowMapPopup(void)
      FieldCB_WarpExitFadeFromBlack();
  }
  
@@ -4008,12 +4243,12 @@ index 4d01b45e..dbcee220 100644
 +        [MAP_NUM(MAP_MERIDIAN_SALTWICK_BRINE_HOUSE)] = {7, 8},
 +        [MAP_NUM(MAP_MERIDIAN_REEDBUD_FIELD_HOUSE)] = {7, 7},
 +        [MAP_NUM(MAP_MERIDIAN_CINDER_CREW_HOUSE)] = {8, 7},
-+        [MAP_NUM(MAP_MERIDIAN_KILN_ROAD)] = {10, 24},
++        [MAP_NUM(MAP_MERIDIAN_KILN_ROAD)] = {10, 52},
 +        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH)] = {29, 40},
 +        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_CLINIC)] = {7, 5},
 +        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_OFFICE)] = {7, 9},
 +        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_GYM)] = {7, 13},
-+        [MAP_NUM(MAP_MERIDIAN_FOGHORN_WALK)] = {4, 11},
++        [MAP_NUM(MAP_MERIDIAN_FOGHORN_WALK)] = {4, 13},
 +        [MAP_NUM(MAP_MERIDIAN_WRACKFORD)] = {5, 15},
 +        [MAP_NUM(MAP_MERIDIAN_DRY_DOCK)] = {5, 16},
 +        [MAP_NUM(MAP_MERIDIAN_WRACKFORD_CLINIC)] = {7, 5},
@@ -4043,6 +4278,11 @@ index 4d01b45e..dbcee220 100644
 +        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_HOUSE_B)] = {5, 6},
 +        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_HOUSE_C)] = {5, 6},
 +        [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_HOUSE_D)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_CLAYTURN)] = {16, 13},
++        [MAP_NUM(MAP_MERIDIAN_CLAYTURN_OSA_HOUSE)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_CLAYTURN_YARD_COTTAGE)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_CLAYTURN_EAST_COTTAGE)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_CLAYTURN_DRIVERS_REST)] = {6, 6},
 +    };
 +
 +    if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
