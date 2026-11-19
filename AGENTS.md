@@ -12,7 +12,7 @@ Aim for professional GBA map composition that would feel at home in Pokémon Eme
 
 The original visual quality gate was cleared on 2026-11-18, before world expansion resumed. See the [roadmap checklist](docs/ROADMAP.md#existing-map-quality-gate). The Tide Caves discrepancy was a historical border defect that has been reproduced and fixed. The dark rock outside the cave is intentional. See the [map audit](MAP_AUDIT.md#map-inventory-and-results).
 
-Existing maps still aim for 9 in every category of the [evidence-based ratings](MAP_AUDIT.md#evidence-based-ratings). Raise the lowest scores, such as Tidepool Cave's 7 for environment, in future polish passes. A map reviewed below 7 blocks new areas until its important issues are fixed. See the working agreement below.
+Every map must reach 8 out of 10 before the next area starts. Aim for 9 in every category of the [evidence-based ratings](MAP_AUDIT.md#evidence-based-ratings) during the final world-polishing pass. See the working agreement below.
 
 ## Working agreement between Claude and Sol
 
@@ -21,7 +21,8 @@ Two agents share this checkout. Claude (Opus) leads review and map composition. 
 **Review gate.**
 - Claude reviews every new or changed area and scores each map out of 10 in `MAP_AUDIT.md`.
 - Claude may reject work that fails the visual standard, the minimum quality below, or the mechanics standards. A rejection lists the specific issues.
-- A map below 7 blocks the next area. Fix its priority issues first and get a re-review of 7 or higher. The 9/10 target still applies.
+- A map below 8 blocks the next area. Fix its priority issues first and get a re-review of 8 or higher. For maps rated by category, every category must reach 8. A map with no score needs a review before the next area starts.
+- Aim for 9 out of 10 during the final world-polishing pass, before release.
 - Review a seam fix that touches two maps as one slice, covering both sides.
 - Do not build ahead of polish. Finish, commit, and pass review on one area before starting the next.
 
