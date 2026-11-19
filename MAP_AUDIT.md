@@ -668,3 +668,30 @@ Sol listed these cells for the blocking [8/10 pass](docs/ROADMAP.md#badges-58-an
 
 Continue fallback cells must stay walkable: Coldrun Village (5, 18), Coldrun Icehouse (10, 17), Copperhold City (4, 22), Copperhold Gym (8, 14), Coldrun Gym (10, 16), and Tidepool Cave (14, 19). They're registered in `patches/meridian.patch`.
 
+
+## Wrackford Port and Dry Dock (8/10 pass)
+
+Claude reviewed both maps on 2026-11-19 against Slateport's harbor in the pinned engine. Neither had a score before. Both now pass. Victor rejected the first draft because its piers used Gym-roof tiles, its bollards and boats were scattered, and both warehouses were broken. The second draft fixed all of that.
+
+**Wrackford Port.** The 9-row harbor was open water behind a straight quay. It now has two stone finger piers in the quay's own wall family (`234`/`23C` walls, `2FE`/`25D`/`2FF` tips, `188`/`190`/`189`/`198` water shadows), as at Dry Dock's berth three. There is a fishing pier at (9–12, 18–22) below the clinic and a cargo pier at (27–30, 18–24) below the loading yard. One sailboat is moored off each pier, with a mooring post on each deck at (11, 21) and (29, 23). A crate stack waits at the head of the fishing pier. Crates in the loading yard replace a stray rug piece inside the paved border. The warehouse roof had a forest tile in place of its top-right corner at (32, 6), now restored. The piers give the salvager's Super Rod (Sol, `8b8dc1a`) a place to fish.
+
+**Dry Dock.** The warehouse base at (10–11, 10) was covered by orange rugs, and pots sat on the rugs. The "hoist" was a pot, a machinery fragment and half a market tent. The yard is now one paved rectangle (8–19, 11–14) with two crate stacks and two barrels. The rowboat on trestles is Slateport's native `220–222` over `228–22A`, on grass at (20–22, 12–13). Both quay signs use the paved native sign `0x003` instead of the grass-backed `0x01B`. A rug fragment on berth three, a shadow hook under the berth tip, and a paving stub at (23–25, 14) were removed.
+
+No event, warp, seam, sign coordinate or fallback moved. The validator passed with no advisories for either map. mGBA ROM SHA-256 `79dbf64345547b771ee1a59bd504b1fb42770b7334357033c46cb013c1032f03`, built from `db7a61c` with these layouts. A D-pad walk on a disposable Summit Badge save covered both Foghorn and Dry Dock seams in both directions, both piers to their tips (with tip walls and posts blocking), the clinic and Gym doors both ways, the north road to Wrackyard, both yards, berth three, and both Continue fallbacks. [Walk log](.local/qa/claude-gate/walk/wrackford.log) · [Frames](.local/qa/claude-gate/wrackford-frames.png) · [Stitched layouts](.local/qa/claude-gate/wrackford-drydock-v2.png)
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Wrackford Port | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
+| Dry Dock | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
+
+**Remaining.** Both warehouses show a door with no warp, at Wrackford (30, 9) and Dry Dock (12, 10). Sol should add a locked-door message, or an interior when the Badge 5–6 stretch is built. Wrackford's north lawn is still plain. It's scheduled for the Badge 5–6 expansion slice.
+
+### Other unscored maps reviewed in this pass
+
+| Map | T | V | W | N | R | C | F | G | Note |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: | --- |
+| Bellmouth, Wrackford, Copperhold, Highmoor and Coldrun clinics | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | Same native Center interior as Cinder Clinic |
+| Brine House, Crew House | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | Complete native house furniture |
+| Wrackford Gym | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | Gangway and basin read clearly. Juniors come with the Badge 5–6 slice. |
+| Reedbud Field House | 9 | 7 | 9 | 9 | 8 | 9 | 9 | 8 | Sparse open floor. Fix in this pass. |
+| Kiln Road, Bellmouth City, Shipping Records, Bellmouth Gym, Foghorn Walk | — | — | — | — | — | — | — | — | Rebuilt in the pilot stretch, so they're scored after that rebuild |
