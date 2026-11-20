@@ -58,3 +58,37 @@ All eight drafts are approved, with one fix: the town has no well. The older kid
 > "I can make it from the CENTER to the lamp without stepping on a crack. Want to see? Wait! That one doesn't count!"
 
 The rest stand as written: the angler's three states, the younger kid's Wingull game, the volunteer and partner, the Wooper-in-a-soup-pot parent, the grandparent mending coats for the bridge crews, and the passer-by pointing to LANTERN BRIDGE.
+
+## Route 1 (56 × 28)
+
+Binary: `.local/qa/claude-gate/route1/map.bin`, SHA-256 `0c2e12c5…c9bc`, General + Slateport. Composition script: `.local/qa/claude-gate/route1.py`. Seam view: `.local/qa/claude-gate/lantern/seam-strip.png`.
+
+**Kept columns.** Columns 0–21 match the original 36 × 28 layout except for four path cells:
+- (21, 9–11) open toward a new connector, so the pond-side road now joins the new road.
+- (21, 19) is the beach's grass-edge tile, which closes an old grass gap.
+
+The Seabell seam (rows 12–16), the sloped pond, Pip (8, 10), Lio (22, 13) and the Start sign (3, 12) are unchanged. Lio still stands at the road junction, as in the original.
+
+**New east half (x 22–55):**
+- **Main road:** from the junction it runs east on rows 12–13, turns north at x 32–33, and runs east on rows 8–9 to Lantern Town.
+- **Connector:** at (22–23, 9–11), joining the pond-side road.
+- **North nook:** the grass north of the pond, (16–23, 2–6), is reachable again through x 22–23. It's a candidate spot for a hidden item.
+- **North spur:** tall grass at (34–41, 3–6), entered from row 7.
+- **Shell Cove:** sand at (22–29, 14–17), opening onto the beach. The tree headland at (30–33, 14–17) closes it to the east.
+- **South field:** tall grass at (39–47, 13–16).
+- **One-way ledge:** row 11 at x 34–49, built from Route 102's native south ledge (`0x0D5`, `0x087`, `0x0D6`). Jump south from row 10 to row 12. The field is also reachable on foot from the road at x 32–33, rows 12–13.
+- **Beach:** top edge on row 18 and sand on row 19 from x 24, waterline on row 20, sea from row 21. The waterline steps up one row at x 24 (`0x146` over `0x12D`) to meet Lantern Town. A sea rock sits at (40–41, 23–24).
+- **East edge (x 55):** walkable only on rows 8–9 (road) and 18–19 (beach). Every other cell is forest.
+- **Reachability:** a flood fill from (24, 12) reaches every walkable land cell.
+
+| What | Cell | Notes |
+| --- | --- | --- |
+| Bug Catcher Kitto | (37, 4) | Faces down, sight 2: covers (37, 5–6) in the spur grass. Off the main lane. |
+| Fisher Bram | (29, 16) | Faces left, sight 3: covers (26–28, 16) in the cove. Off the main lane. |
+| Cove item (existing Potion flag) | (28, 17) | Moved from (29, 18) |
+| Cove sign | (28, 14) | Replaces the Cove sign at (24, 15). Read facing up from (28, 15). |
+| LANTERN TOWN sign | (51, 10) | Replaces the Causeway sign at (33, 10). Read facing down from road cell (51, 9). |
+| Removed | Station sign (26, 7), Center door (29, 6) | That ground is now tall grass. The Center moves to Lantern Town. |
+| Migration safe cell | (24, 12) | A road cell just east of the kept columns |
+
+**Wild grass:** the patches at (22–24, 7–8), (26–30, 7–10), the spur and the south field.
