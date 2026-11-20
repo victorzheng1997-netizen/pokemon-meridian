@@ -15,7 +15,7 @@ text MeridianBrackish_PipLost {
 
 script MeridianBrackish_Lio {
     trainerbattle_single(TRAINER_MERIDIAN_LIO, MeridianBrackish_LioIntro, MeridianBrackish_LioLost)
-    msgbox(format("Dry socks? LANTERN CENTER is north. Already soaked? Might as well see SHELL COVE to the south."), MSGBOX_NPC)
+    msgbox(format("Dry socks? LANTERN CENTER is east, in town. Already soaked? Might as well see SHELL COVE to the south."), MSGBOX_NPC)
 }
 
 text MeridianBrackish_LioIntro {
@@ -40,14 +40,36 @@ script MeridianBrackish_Start {
     msgbox("ROUTE 1\nStay on the trail for dry feet.", MSGBOX_SIGN)
 }
 
-script MeridianBrackish_Station {
-    msgbox("LANTERN CENTER\nPokémon Center", MSGBOX_SIGN)
-}
-
 script MeridianBrackish_Cove {
-    msgbox("North: LANTERN CENTER\nSouth: SHELL COVE", MSGBOX_SIGN)
+    msgbox("SHELL COVE\nLANTERN TOWN is up the east road.", MSGBOX_SIGN)
 }
 
-script MeridianBrackish_Causeway {
-    msgbox("East: ROUTE 2\nSALTBLOOM TOWN across the bridge.", MSGBOX_SIGN)
+script MeridianBrackish_Lantern {
+    msgbox("East: LANTERN TOWN\nROUTE 2 is across town.", MSGBOX_SIGN)
+}
+
+script MeridianBrackish_Kitto {
+    trainerbattle_single(TRAINER_MERIDIAN_KITTO, MeridianBrackish_KittoIntro, MeridianBrackish_KittoLost)
+    msgbox(format("I wish I could skate across a puddle like Surskit. Last time I tried, I came home in one shoe."), MSGBOX_NPC)
+}
+
+text MeridianBrackish_KittoIntro {
+    format("Shh! I heard six little feet. Maybe eight. Oh, it's you! Want to battle?")
+}
+
+text MeridianBrackish_KittoLost {
+    "Well, I heard you coming!"
+}
+
+script MeridianBrackish_FisherBram {
+    trainerbattle_single(TRAINER_MERIDIAN_FISHER_BRAM, MeridianBrackish_FisherBramIntro, MeridianBrackish_FisherBramLost)
+    msgbox(format("I like this cove. I can watch the bobber and still see the lamp come on."), MSGBOX_NPC)
+}
+
+text MeridianBrackish_FisherBramIntro {
+    format("My line's been still all morning. Bet my Shellos could use a little exercise.")
+}
+
+text MeridianBrackish_FisherBramLost {
+    "There goes my quiet morning!"
 }

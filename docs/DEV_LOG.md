@@ -2,6 +2,14 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-11-19 · Route 1 expansion and Center move
+
+Integrated the 56 × 28 Route 1 layout. Added Kitto and Fisher Bram as optional trainers with legal Lv. 5 Gen 9 teams. The Lantern Center keeps its interior map, heal location, scripts, and both exit slots. The new town door opens at slot 0.
+
+Muted mGBA checks crossed the Seabell, Lantern and Route 2 road seams and the Route 1–Lantern beach seam in both directions. Both trainer sight lines started battles off the main road. Repeat dialogue, the one-way ledge, the relocated Potion, keeper dialogue, nurse healing, the PC menu and both Center exits passed. Old Rod fishing worked on the Route 1 coast. The preserved pond bank rejected casts where tested. All 69 maps passed validation, and the regenerated availability report matches the checked-in copy. [Walk](../.local/qa/route1-wiring-sol/walk.log) · [Route render](../.local/qa/route1-wiring-sol/maps/MeridianBrackish.png) · [Validator](../.local/qa/route1-wiring-sol/validator.log)
+
+Native saves in Route 1's former east section resumed at (24, 12). The west-side and Center saves kept their positions. Pending Continue, a second save in the rebuilt area, and a whiteout with the old Center as the heal point all passed. ROM SHA-256 `e8c0193d23b4fc5b0089c6a71f80d068455284c81ee41e034791ea51a335588d`. [Older saves](../.local/qa/route1-wiring-sol/legacy.log) · [Whiteout](../.local/qa/route1-wiring-sol/whiteout.log)
+
 ## 2026-11-19 · Lantern Town wiring
 
 Registered Lantern Town as map 75:65, followed by its three houses at 75:66–68. The current Route 1 and Route 2 connect through the town. The new Center door reserves slot 0. The original Route 1 Center remains open pending the resize and Continue migration.

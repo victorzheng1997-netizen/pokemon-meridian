@@ -36,10 +36,6 @@ script MeridianLanternTown_Passerby {
     msgbox(format("Heading east? Follow this road straight onto LANTERN BRIDGE. The CENTER's right here if your Pokémon need a breather."), MSGBOX_NPC)
 }
 
-script MeridianLanternTown_CenterClosed {
-    msgbox("LANTERN CENTER\nPlease use the Center on ROUTE 1.", MSGBOX_SIGN)
-}
-
 script MeridianLanternTown_TownSign {
     msgbox("LANTERN TOWN\nFollow the lamp home.", MSGBOX_SIGN)
 }
