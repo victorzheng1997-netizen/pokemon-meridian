@@ -2,6 +2,10 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-11-19 · Gym leader sprites
+
+All eight new field sprites and battle portraits drew in mGBA on `bf751aa`. Isla currently uses Phoebe in the field and Erika in battle. Erika's FireRed/LeafGreen battle portrait draws, while her field sprite is invisible in this Emerald build. Give Isla matching original art in the original-portrait pass. [Overworld frames](../.local/qa/leader-sprites-sol/overworld-sheet.png) · [Battle intros](../.local/qa/leader-sprites-sol/intro-3-sheet.png)
+
 ## 2026-11-19 · Regional music
 
 Assigned Emerald music to the 47 remaining silent maps. The 65 registered maps now use 25 tracks. Examples include Route 113 for Kiln Road, Slateport for Bellmouth, the Aqua/Magma Hideout theme for the Sluice office, Abandoned Ship for Dry Dock, and Sootopolis for Coldrun. [Cue assignments](TECHNICAL_ARCHITECTURE.md#map-music)
