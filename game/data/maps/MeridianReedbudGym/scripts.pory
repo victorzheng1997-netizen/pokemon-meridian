@@ -85,6 +85,6 @@ script MeridianReedbudGym_Guide {
     if (flag(FLAG_BADGE02_GET)) {
         msgbox(format("That's the REED BADGE! Come practice any time."), MSGBOX_NPC)
     } else {
-        msgbox(format("TAIGA, SORREL and MALLOW run warm-up matches. ISLA's up front if you're ready.\pTry the grass on TIDETOP TRAIL. Starly know Wing Attack, and Fletchling know Ember."), MSGBOX_NPC)
+        msgbox(format("TAIGA, SORREL and MALLOW run warm-up matches. ISLA's up front if you're ready.\pTry the grass on TIDETOP TRAIL. Starly's Wing Attack hits every one of ISLA's Pokémon hard.\pBrought a Fletchling? Try Peck on Lombre. I'd carry a PARALYZE HEAL, too."), MSGBOX_NPC)
     }
 }

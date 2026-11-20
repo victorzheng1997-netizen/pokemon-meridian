@@ -84,7 +84,7 @@ script MeridianReedbud_GymWatch {
 }
 
 script MeridianReedbud_PumpLookout {
-    msgbox(format("This old thing? Scrap. Soon as the cart rolls in, it's gone.\pGot a problem with that? Take it up with MERRIT in the pump house. Right behind me."), MSGBOX_NPC)
+    msgbox(format("This old thing? Scrap. Soon as the cart rolls in, it's gone.\pGot a problem with that? Take it up with MERRIT in the pump house. Right behind me.\pWatch your boots by the intake. ETTA's TYMPOLE slings mud clear to the rails.\pThe STARLY from TIDETOP fly right over it. Lucky things."), MSGBOX_NPC)
 }
 
 script(local) MeridianReedbud_LowerPlank {

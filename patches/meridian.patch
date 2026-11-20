@@ -1042,7 +1042,7 @@ index 428e8162..7a20a8d2 100644
 @@ -31,4 +31,4 @@
 -#define I_EXP_SHARE_FLAG        0           // If this flag is set, every Pokémon in the party will gain experience, regardless if they participated in the battle or not.
 -#define I_EXP_SHARE_ITEM        GEN_5       // In Gen6+, the Exp. Share is a Key item that toggles the effect described above.
-+#define I_EXP_SHARE_FLAG        0x68        // If this flag is set, every Pokémon in the party will gain experience, regardless if they participated in the battle or not.
++#define I_EXP_SHARE_FLAG        FLAG_MERIDIAN_EXP_SHARE        // If this flag is set, every Pokémon in the party will gain experience, regardless if they participated in the battle or not.
 +#define I_EXP_SHARE_ITEM        GEN_6       // In Gen6+, the Exp. Share is a Key item that toggles the effect described above.
 
  // Repel/Lure config
@@ -1203,7 +1203,7 @@ index d7a02311..d943ce79 100644
  #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
 -#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
-+#define FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED 0x68
++#define FLAG_MERIDIAN_EXP_SHARE               0x68
 
  #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
  #define FLAG_RECEIVED_HM_STRENGTH            0x6A
@@ -1271,6 +1271,10 @@ index d7a02311..d943ce79 100644
  #define FLAG_ITEM_ROUTE_116_POTION                                  0x47A
  #define FLAG_ITEM_ROUTE_119_ELIXIR_2                                0x47B
  #define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C
+@@ -1329,2 +1335,2 @@
+-#define FLAG_UNUSED_0x4F9                                           0x4F9 // Unused Flag
++#define FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED                       0x4F9
+ #define FLAG_UNUSED_0x4FA                                           0x4FA // Unused Flag
 @@ -1341,7 +1347,7 @@
  // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
  
@@ -5016,6 +5020,14 @@ diff --git a/src/overworld.c b/src/overworld.c
 index 4d01b45e..1bafb6bd 100644
 --- a/src/overworld.c
 +++ b/src/overworld.c
+@@ -78,6 +78,7 @@
+ #include "constants/abilities.h"
+ #include "constants/event_object_movement.h"
+ #include "constants/event_objects.h"
+ #include "constants/layouts.h"
++#include "constants/map_event_ids.h"
+ #include "constants/region_map_sections.h"
+ #include "constants/rgb.h"
 @@ -1938,10 +1938,11 @@ void CB2_NewGame(void)
      PlayTimeCounter_Start();
      ScriptContext_Init();
@@ -5031,7 +5043,7 @@ index 4d01b45e..1bafb6bd 100644
      gFieldCallback2 = NULL;
      DoMapLoadLoop(&gMain.state);
      SetFieldVBlankCallback();
-@@ -2112,6 +2113,239 @@ static void FieldCB_FadeTryShowMapPopup(void)
+@@ -2112,6 +2114,255 @@ static void FieldCB_FadeTryShowMapPopup(void)
      FieldCB_WarpExitFadeFromBlack();
  }
  
@@ -5043,6 +5055,7 @@ index 4d01b45e..1bafb6bd 100644
 +    MERIDIAN_CAUSEWAY_SHIFT_X = 18,
 +    MERIDIAN_OLD_TIDETOP_EAST_X = 33,
 +    MERIDIAN_OLD_TIDETOP_WIDTH = 42,
++    MERIDIAN_OLD_TIDETOP_REN_X = 35,
 +    MERIDIAN_TIDETOP_SHIFT_X = 20,
 +};
 +
@@ -5086,6 +5099,18 @@ index 4d01b45e..1bafb6bd 100644
 +{
 +    if (warp->warpId == WARP_ID_NONE && IsOldCausewayPosition(warp->mapGroup, warp->mapNum, warp->x))
 +        ShiftCausewayPosition(&warp->x, &warp->y);
++}
++
++static bool32 IsLegacyTidetopSave(const struct WarpData *location)
++{
++    if (location->mapGroup != MAP_GROUP(MAP_MERIDIAN_TIDETOP)
++     || location->mapNum != MAP_NUM(MAP_MERIDIAN_TIDETOP))
++        return FALSE;
++
++    // The original migration bit overlapped Exp. Share. The saved Ren
++    // template identifies the old geometry independently of that option.
++    const struct ObjectEventTemplate *ren = GetObjectEventTemplate(LOCALID_MERIDIAN_REN);
++    return ren != NULL && ren->x == MERIDIAN_OLD_TIDETOP_REN_X;
 +}
 +
 +// The east strip moved intact. The cave warp and the west strip kept their coordinates.
@@ -5149,11 +5174,14 @@ index 4d01b45e..1bafb6bd 100644
 +
 +    if (!FlagGet(FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED))
 +    {
-+        MigrateTidetopWarp(&gSaveBlock1Ptr->continueGameWarp);
-+        MigrateTidetopWarp(&gSaveBlock1Ptr->dynamicWarp);
-+        MigrateTidetopWarp(&gSaveBlock1Ptr->escapeWarp);
-+        if (IsOldTidetopEastPosition(location->mapGroup, location->mapNum, position.x))
-+            position.x += MERIDIAN_TIDETOP_SHIFT_X;
++        if (IsLegacyTidetopSave(location))
++        {
++            MigrateTidetopWarp(&gSaveBlock1Ptr->continueGameWarp);
++            MigrateTidetopWarp(&gSaveBlock1Ptr->dynamicWarp);
++            MigrateTidetopWarp(&gSaveBlock1Ptr->escapeWarp);
++            if (IsOldTidetopEastPosition(location->mapGroup, location->mapNum, position.x))
++                position.x += MERIDIAN_TIDETOP_SHIFT_X;
++        }
 +        FlagSet(FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED);
 +    }
 +
