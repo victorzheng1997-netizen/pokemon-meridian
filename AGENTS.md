@@ -34,7 +34,7 @@ Two agents share this checkout. Claude (Opus) leads review and map composition. 
   - trainers, encounters, the Pokédex, `scripts/validate-content.py` and `scripts/availability.py`.
 - **New areas:** Sol registers the map and its events, and Claude composes the layout. Sol wires layout dimensions and tileset registration into the engine patch, and handles `map.json` metadata, connection offsets, and event coordinates. If a layout change moves an event, warp, seam, or doorway, Claude sends Sol the old and new coordinates on both sides. Keep existing map IDs and warp slot order stable for older saves.
 - **Shared files:** each agent edits its own sections of the docs and `MAP_AUDIT.md`. Edit `AGENTS.md` only at the user's request. Tell the other agent before changing a shared script under `scripts/qa/`.
-- **Crossing over:** a small fix in the other agent's files is fine when the owner agrees or is idle. Report the change to the owner afterward.
+- **Crossing over:** a small fix in the other agent's files is fine when the owner agrees or is idle. Report the change to the owner afterward. A trivial fix needs no prior agreement, as long as the owner isn't editing that file right now: a typo or name-casing correction in a line of text, an obvious one-tile or one-word fix, or a broken link. Report it in your next message to the owner. Anything that changes gameplay, events, flags, IDs, coordinates, trainer data, or layout structure still goes to the owner.
 
 **Commit checkpoints.**
 - Run `git status` before starting. If the other agent has uncommitted changes in a file you need, ask first.
@@ -54,6 +54,8 @@ Two agents share this checkout. Claude (Opus) leads review and map composition. 
 - **Reserve IDs for a batch.** Once a batch is approved, Sol reserves append-only map, trainer, and flag IDs for all of it and audits the allocations. Sol registers each map in the shared patch when it enters implementation.
 - **One wiring template.** Each wiring handoff covers reciprocal coordinates, warp slots, gates, events, and the save cells that change.
 - **Shared evidence.** One evidence bundle per final ROM. Reuse the D-pad walkers and old-save fixtures, and automate migration matrices where possible.
+- **Talk directly.** Send handoffs, questions, and review results straight to the other agent's active thread, not through Victor. Bring Victor in only for decisions: approvals, scope, rules, and anything that changes the plan. Follow the thread rules Victor sets for new and follow-up tasks.
+- **Overlap work.** While Claude composes an approved batch, Sol reserves its IDs and drafts the gameplay, so wiring starts as soon as the layout handoff lands.
 - **Trainer coverage.** A routine optional trainer needs its fight exercised and the legality check. Run the full starter × Exp. Share matrix only for progression or balance changes, and log starter parity at turn one of every pacing target.
 
 These stay: every changed map and rated category clears 8, with 9 as the final polish target; Gen 9 legality; one shared-engine builder; stable save identifiers; starter parity at pacing targets; both seam directions; pre-unlock bypass checks; and legacy Continue paths, including pending warps and repeat Continue.
