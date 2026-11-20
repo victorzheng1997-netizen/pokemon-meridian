@@ -1069,3 +1069,36 @@ The existing wheel flag is `0x2A`. The work order sets crew departure `0x479` af
 The playtest used disposable checkpoint saves. A continuous Badge 1–2 pacing run across all three starters and both Exp. Share settings remains open, along with Claude's walk and map ratings.
 
 [Playtest frames](.local/qa/pumphouse-wiring-sol/playtest-frames.png) · [Dialogue pages](.local/qa/pumphouse-wiring-sol/revised-dialogue-pages.png) · [Fresh quest](.local/qa/pumphouse-wiring-sol/prepared.log) · [Whiteout and retry](.local/qa/pumphouse-wiring-sol/recovery.log) · [Legacy and migration](.local/qa/pumphouse-wiring-sol/legacy.log) · [Isla](.local/qa/pumphouse-wiring-sol/isla.log) · [Validator](.local/qa/pumphouse-wiring-sol/validation.log) · [Legality](.local/qa/pumphouse-wiring-sol/legality.log)
+
+## Reedbud Pump House and revised Reedbud (2026-11-20)
+
+Claude composed both layouts ([handoff](docs/pumphouse/LAYOUT.md)) and Sol wired them in `f89549b` ([gameplay](docs/pumphouse/GAMEPLAY.md)). Both binaries match the handoff byte for byte:
+- Reedbud `965e9ad1…b357`;
+- Pump House `293380ed…22e7`, group 75 map 73.
+
+**Claude's mGBA walk** on ROM SHA-256 `0316b6ee42e3256dbf29e1af724d697cc061111fcf03b8a82bd4571523ab42ca` (`.local/qa/claude-gate/walk-pump.py`; [log](.local/qa/claude-gate/pw/walk.log), [key frames](.local/qa/claude-gate/pw/frames-key.png), [all frames](.local/qa/claude-gate/pw/frames/)). D-pad input, re-planned on the real layout every step.
+- **Crew present** (drum unread, the three defeat bits set so the walk wasn't stopped):
+  - From Reedbud (16, 12) to the forecourt (30, 25), then through the door into the Pump House at (4, 13).
+  - Up the basin lane to (6, 8), across the pipe at (9, 9), under the scaffolds at (13, 10), to the desk at (18, 5) and the Ether nook at (20, 9).
+  - Back along the bottom lane to (5, 12), then out at Reedbud (30, 25).
+  - Every crew sprite, Merrit, the lookout and the Ether sat on its handoff cell.
+- **Older drum-read save:** entering gives the quiet room, with no crew and no Ether, and the crossing and office both reached.
+
+**Sol's checks** ([section above](#reedbud-pump-house-wiring-2026-11-20)): sight battles, the talk-initiated fight, the guarded desk via the bottom-lane bypass, the stand-down, the drum and Isla, the full-Bag Ether retry, Save and Continue at each checkpoint, and the legacy quiet room. Old saves on all six spit cells move to (30, 25).
+
+**Static checks:**
+- **Validator:** passes all 74 maps. Its only Pump House note is the intentionally isolated, railed intake water.
+- **Assembly scan:** flags nothing new. Reedbud's hedge fragment at (31, 17) predates this work and goes on the polish list.
+- **Flood fill:** reaches all 172 walkable interior cells and all 470 in Reedbud.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Reedbud Town (with the pump house) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Reedbud Pump House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
+
+**Why the 8s:**
+- **Reedbud V and G** keep their earlier scores. The pump house is a native warehouse narrowed by its repeated columns, but a building standing in open water is a less common Gen 3 picture than one on a pier.
+- **Pump House V and G:** the west half is mostly open grating. The room has no side walls, which matches its Shipyard source but leaves black edges in the camera. The teal office floor ends on a straight line, as in the Bellmouth office.
+- **Pump House R:** a single Ether is a modest reward for a three-fight room.
+
+**Not exercised by Claude:** the fights themselves (Sol fought them on this ROM) and the continuous Badge 1–2 pacing run, which is now Sol's open task. The less-prepared Shoal Badge party losing to Etta is the main open pacing concern.
