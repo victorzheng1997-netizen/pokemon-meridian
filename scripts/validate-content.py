@@ -21,6 +21,9 @@ GATE_TRIGGERS = {"MeridianBreakwater_TernTrigger": TERN}
 FIRST_BADGE = "FLAG_BADGE01_GET"
 REED_BADGE = "FLAG_BADGE02_GET"
 KILN_BADGE = "FLAG_BADGE03_GET"
+QUARRY_LATCH_FLAG = "FLAG_MERIDIAN_QUARRY_LATCH_OPEN"
+QUARRY_LATCH = ("MAP_MERIDIAN_LANTERN_TUNNEL", 19, 2)
+QUARRY_PORTAL = ("MAP_MERIDIAN_OLD_QUARRY_ROAD", 11, 9)
 SIGNAL_BADGE = "FLAG_BADGE04_GET"
 DOCK_BADGE = "FLAG_BADGE05_GET"
 COPPER_BADGE = "FLAG_BADGE06_GET"
@@ -169,8 +172,10 @@ def blocked_door(area, x, y):
 
 
 def warp_access_position(area, x, y):
-    # A solid animated door is entered from the south and returns onto the same approach.
-    return x, y + 1 if blocked_door(area, x, y) else y
+    # Solid animated doors and the quarry's paired cave doors return one tile south.
+    if blocked_door(area, x, y) or (area.id, x, y) in (QUARRY_PORTAL, QUARRY_LATCH):
+        return x, y + 1
+    return x, y
 
 
 def warp_landing(maps, warp):
@@ -206,7 +211,9 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=()):
         for dx, dy in DIRECTIONS.values():
             nx, ny = x + dx, y + dy
             if area.in_bounds(nx, ny):
-                if dy == -1 and blocked_door(area, nx, ny):
+                opens_quarry_latch = ((area.id, nx, ny) == QUARRY_LATCH
+                                      and QUARRY_LATCH_FLAG in hidden_flags)
+                if dy == -1 and (blocked_door(area, nx, ny) or opens_quarry_latch):
                     neighbors.add(warp_landing(maps, area.warp_tiles[nx, ny]))
                 elif compatible_elevations(area.elevation(x, y), area.elevation(nx, ny)):
                     neighbors.add((map_id, nx, ny))
@@ -638,7 +645,7 @@ def validate(warning_limit=12):
             x, y = warp["x"], warp["y"]
             require(area.walkable(*warp_access_position(area, x, y)),
                     f"{area.name}: impassable warp tile: {warp}")
-            require(area.behavior(warp["x"], warp["y"]) in WARP_BEHAVIORS,
+            require(area.behavior(x, y) in WARP_BEHAVIORS or (area.id, x, y) == QUARRY_LATCH,
                     f"{area.name}: no warp behavior at ({warp['x']}, {warp['y']})")
             target_id, x, y = destination(maps, warp)
             target = maps[target_id]
@@ -735,6 +742,30 @@ def validate(warning_limit=12):
     after_lower_vent = walk(maps, start, reed_flags, moved, upper_shutter | kiln_gate)
     after_upper_vent = walk(maps, start, reed_flags, moved, kiln_gate)
     kiln_flags = reed_flags | {KILN_BADGE}
+    quarry = maps[QUARRY_PORTAL[0]]
+    closed_tiles = {(quarry.id, x, y) for x in (44, 45) for y in range(23, 27)}
+    require({cell for cell in after_upper_vent if cell[0] == quarry.id} == closed_tiles
+            and not any(quarry.land_encounter(x, y) for _, x, y in closed_tiles),
+            "Old Quarry Road: the foreman must hold both grass-free approach lanes before the Kiln Badge")
+    _, latch_x, latch_y = QUARRY_LATCH
+    require(tunnel.blocks[latch_y * tunnel.width + latch_x] == 0x3637,
+            "Lantern Tunnel: the quarry latch must default to its solid elevation-3 slab")
+    require(len(tunnel.warps) == 3 and (tunnel.warps[2]["x"], tunnel.warps[2]["y"]) == (latch_x, latch_y),
+            "Lantern Tunnel: the quarry exit must append at slot 2")
+    require(tunnel.warps[2]["dest_warp_id"] == "0" and quarry.warps[0]["dest_warp_id"] == "2",
+            "Old Quarry Road: the new doors must connect quarry slot 0 and tunnel slot 2")
+    moved |= moved_object(quarry, "LOCALID_MERIDIAN_QUARRY_FOREMAN")
+    from_cinder = walk(maps, start, kiln_flags, moved)
+    require(QUARRY_PORTAL in from_cinder, "Old Quarry Road: the haul tunnel must be reachable from Cinder before unlatching")
+    tunnel_approach = (tunnel.id, latch_x, latch_y + 1)
+    cinder_mouth = {(cinder.id, x, 0) for x in (15, 16)}
+    from_tunnel = walk(maps, tunnel_approach, kiln_flags, moved, cinder_mouth)
+    require(not any(map_id == quarry.id for map_id, _, _ in from_tunnel),
+            "Lantern Tunnel: the latch must prevent entry before the first quarry-side arrival")
+    kiln_flags.add(QUARRY_LATCH_FLAG)
+    from_tunnel = walk(maps, tunnel_approach, kiln_flags, moved, cinder_mouth)
+    require((quarry.id, 11, 10) in from_tunnel,
+            "Lantern Tunnel: the released latch must allow the return to Old Quarry Road")
     bellmouth_gym = maps["MAP_MERIDIAN_BELLMOUTH_GYM"]
     signal_gate = {(bellmouth_gym.id, int(x), int(y)) for x, y in re.findall(
         r"setmetatile\((\d+),\s*(\d+),\s*0x231,\s*TRUE\)", map_script(bellmouth_gym)
@@ -809,6 +840,13 @@ def validate(warning_limit=12):
     moved = moved | moved_object(sluice_1f, "LOCALID_MERIDIAN_SLUICE_JORY")
     before_call = walk(maps, start, kiln_flags, moved, signal_gate | foghorn_gate)
     after_kiln = walk(maps, start, kiln_flags, moved, foghorn_gate)
+    quarry_trainer_lanes = set().union(*(trainer_sight_tiles(quarry, f"MeridianOldQuarryRoad_{name}", "0")
+                                        for name in ("Lorne", "Dene", "Pia", "Soren", "Marn")))
+    require(quarry_trainer_lanes <= after_kiln, "Old Quarry Road: a trainer sight lane is unreachable")
+    require(QUARRY_PORTAL in walk(maps, (quarry.id, 45, 26), kiln_flags, moved, quarry_trainer_lanes),
+            "Old Quarry Road: the haul tunnel must have a route around all trainer sight lanes")
+    for event in quarry.objects[1:] + quarry.data["bg_events"]:
+        require(interaction_position_reachable(quarry, event, after_kiln), f"Unreachable Old Quarry event: {event}")
     jory_sight = trainer_sight_tiles(sluice_1f, "MeridianBellmouthSluice1F_Jory", "0")
     arden_sight = trainer_sight_tiles(sluice_2f, "MeridianBellmouthSluice2F_Arden", "0")
     vault_gate = {(sluice_2f.id, int(x), int(y)) for x, y in re.findall(
@@ -890,7 +928,7 @@ def validate(warning_limit=12):
     deep_map_warnings(source_maps, maps, states, warning_limit)
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
     require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Finn")
-    second_badge_maps = {sedge.id} | {name for name in maps if name.startswith("MAP_MERIDIAN_CINDER")}
+    second_badge_maps = {sedge.id, quarry.id} | {name for name in maps if name.startswith("MAP_MERIDIAN_CINDER")}
     first_badge_maps = {"MAP_MERIDIAN_TIDETOP", tunnel.id, loop.id} | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_REEDBUD", "MAP_MERIDIAN_REEDCROSS"))
     }

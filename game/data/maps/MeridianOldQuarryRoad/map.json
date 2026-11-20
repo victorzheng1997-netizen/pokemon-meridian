@@ -1,0 +1,167 @@
+{
+  "id": "MAP_MERIDIAN_OLD_QUARRY_ROAD",
+  "name": "MeridianOldQuarryRoad",
+  "layout": "LAYOUT_MERIDIAN_OLD_QUARRY_ROAD",
+  "music": "MUS_ROUTE113",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_OLD_QUARRY_ROAD",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MERIDIAN_CINDER_QUAY",
+      "direction": "down",
+      "offset": 29
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_QUARRY_FOREMAN",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 45,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianOldQuarryRoad_Foreman",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_QUARRY_LORNE",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 9,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "MeridianOldQuarryRoad_Lorne",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_QUARRY_DENE",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 32,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianOldQuarryRoad_Dene",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_QUARRY_PIA",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 24,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianOldQuarryRoad_Pia",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_QUARRY_SOREN",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 21,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianOldQuarryRoad_Soren",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_QUARRY_MARN",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 43,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianOldQuarryRoad_Marn",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_QUARRY_REVIVE",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 23,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianOldQuarryRoad_Revive",
+      "flag": "FLAG_ITEM_MERIDIAN_QUARRY_REVIVE"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_LANTERN_TUNNEL",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianOldQuarryRoad_GateSign"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianOldQuarryRoad_HaulSign"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianOldQuarryRoad_CoveSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 8,
+      "y": 16,
+      "elevation": 3,
+      "item": "ITEM_STARDUST",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_QUARRY_STARDUST"
+    }
+  ]
+}

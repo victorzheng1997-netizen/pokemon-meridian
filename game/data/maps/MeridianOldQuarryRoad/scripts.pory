@@ -1,0 +1,106 @@
+mapscripts MeridianOldQuarryRoad_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_BADGE03_GET)) {
+            setobjectxyperm(LOCALID_MERIDIAN_QUARRY_FOREMAN, 46, 22)
+        }
+    }
+}
+
+script MeridianOldQuarryRoad_GateSign {
+    msgbox("OLD QUARRY ROAD\nNorth: HAUL TUNNEL", MSGBOX_SIGN)
+}
+
+script MeridianOldQuarryRoad_Foreman {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE03_GET)) {
+        msgbox(format("The quarry crew knocked off years ago. I still check the haul road every morning.\pShow me your KILN BADGE and I'll let you through."), MSGBOX_DEFAULT)
+    } elif (!flag(FLAG_ITEM_MERIDIAN_QUARRY_FOREMAN_REPEL)) {
+        msgbox(format("The road's clear, but the grass by the old winch is crawling. Take this for the walk."), MSGBOX_DEFAULT)
+        giveitem(ITEM_SUPER_REPEL)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_ITEM_MERIDIAN_QUARRY_FOREMAN_REPEL)
+        }
+    } else {
+        msgbox(format("The old haul tunnel comes out near LANTERN TOWN. The latch only lifts from this end the first time."), MSGBOX_DEFAULT)
+    }
+    release
+}
+
+
+script MeridianOldQuarryRoad_Lorne {
+    trainerbattle_single(TRAINER_MERIDIAN_QUARRY_LORNE, MeridianOldQuarryRoad_LorneIntro, MeridianOldQuarryRoad_LorneLost)
+    msgbox(format("My Geodude can tell a loose stone from a solid one by knocking. I'm still learning to hear the difference."), MSGBOX_NPC)
+}
+
+text MeridianOldQuarryRoad_LorneIntro {
+    format("Hear that? Geodude's knocking already. I think it wants a go at your team.")
+}
+
+text MeridianOldQuarryRoad_LorneLost {
+    "Well, that settled it."
+}
+
+script MeridianOldQuarryRoad_Dene {
+    trainerbattle_single(TRAINER_MERIDIAN_QUARRY_DENE, MeridianOldQuarryRoad_DeneIntro, MeridianOldQuarryRoad_DeneLost)
+    msgbox(format("If you see a cart up the road, that one's ours. Getting it back down is the easy part."), MSGBOX_NPC)
+}
+
+text MeridianOldQuarryRoad_DeneIntro {
+    format("I bet my Mudbray a whole apple we could get a cart up here. Look at him. He's still waiting for the apple!")
+}
+
+text MeridianOldQuarryRoad_DeneLost {
+    "I guess I owe him two."
+}
+
+script MeridianOldQuarryRoad_Pia {
+    trainerbattle_single(TRAINER_MERIDIAN_QUARRY_PIA, MeridianOldQuarryRoad_PiaIntro, MeridianOldQuarryRoad_PiaLost)
+    msgbox(format("Numel was cold on the walk up. Rockruff curled up beside it, and now neither of them wants to leave."), MSGBOX_NPC)
+}
+
+text MeridianOldQuarryRoad_PiaIntro {
+    format("I packed three sandwiches. My Rockruff found all three! Want to tire it out before it finds my pockets, too?")
+}
+
+text MeridianOldQuarryRoad_PiaLost {
+    "Guess I'll share the crusts."
+}
+
+script MeridianOldQuarryRoad_Soren {
+    trainerbattle_single(TRAINER_MERIDIAN_QUARRY_SOREN, MeridianOldQuarryRoad_SorenIntro, MeridianOldQuarryRoad_SorenLost)
+    msgbox(format("They used to hear that winch down at CINDER QUAY. Imagine what a relief it was when it stopped for lunch."), MSGBOX_NPC)
+}
+
+text MeridianOldQuarryRoad_SorenIntro {
+    format("I came to sketch the winch. My Trapinch took a bite out of the sketch. Let's give it something else to do.")
+}
+
+text MeridianOldQuarryRoad_SorenLost {
+    "I'll just turn the page."
+}
+
+script MeridianOldQuarryRoad_Marn {
+    trainerbattle_single(TRAINER_MERIDIAN_QUARRY_MARN, MeridianOldQuarryRoad_MarnIntro, MeridianOldQuarryRoad_MarnLost)
+    msgbox(format("The sea looks still from this far up. You can tell it's moving by watching the little white edge."), MSGBOX_NPC)
+}
+
+text MeridianOldQuarryRoad_MarnIntro {
+    format("Carkol got to the top first. It's warm, at least. Want a battle while I catch my breath?")
+}
+
+text MeridianOldQuarryRoad_MarnLost {
+    "Whew. Let's both sit a spell."
+}
+
+script MeridianOldQuarryRoad_Revive {
+    finditem(ITEM_REVIVE)
+}
+
+script MeridianOldQuarryRoad_HaulSign {
+    msgbox("HAUL TUNNEL\nTo LANTERN TUNNEL", MSGBOX_SIGN)
+}
+
+script MeridianOldQuarryRoad_CoveSign {
+    msgbox(format("KILN COVE\pOn a clear day you can watch the boats round the stacks."), MSGBOX_SIGN)
+}

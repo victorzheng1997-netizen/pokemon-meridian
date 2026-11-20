@@ -1,4 +1,20 @@
-mapscripts MeridianLanternTunnel_MapScripts {}
+mapscripts MeridianLanternTunnel_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        special(MeridianTryOpenOldQuarryLatch)
+    }
+
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_QUARRY_LATCH_OPEN)) {
+            setmetatile(19, 2, 0x214, FALSE)
+        }
+    }
+}
+
+script MeridianLanternTunnel_QuarryLatch {
+    if (!flag(FLAG_MERIDIAN_QUARRY_LATCH_OPEN)) {
+        msgbox(format("There's a latch on the other side. Someone will have to come through from the quarry road."), MSGBOX_SIGN)
+    }
+}
 
 script MeridianLanternTunnel_Orlo {
     trainerbattle_single(TRAINER_MERIDIAN_TUNNEL_ORLO, MeridianLanternTunnel_OrloIntro, MeridianLanternTunnel_OrloLost)

@@ -1232,3 +1232,9 @@ The final rule adds one case: a walkable cell directly below a blocked side piec
 
 All four tile scores are back to their earlier values. No map is below 8, so Old Quarry Road is unblocked.
 
+
+## Old Quarry Road gameplay verification (2026-11-20)
+
+Sol installed Claude's three layouts and the quarry border, preserving Lantern Tunnel's two original warp slots and Cinder's original Kiln Road connection. The Cinder gate opens with the Kiln Badge. The haul tunnel opens for return trips after the first arrival into Lantern Tunnel from the quarry. [Layout](docs/sideroutes/OLD_QUARRY_LAYOUT.md) · [Wiring and evidence](docs/sideroutes/OLD_QUARRY_WIRING.md)
+
+On ROM `898d989e…17a3`, real D-pad checks covered both directions of the new seam and door, the closed and opened latch, and both original Lantern Tunnel doors. All five optional fights, three one-time rewards with full-pocket retries, and a wild encounter passed. Ten native and pending old saves passed both Continues. The validator passed 77 maps and the trainer legality check found zero problems. The assembly scan flags two forest tips below the foreman pocket for the visual review.

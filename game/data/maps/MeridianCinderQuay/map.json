@@ -23,6 +23,11 @@
       "map": "MAP_MERIDIAN_KILN_ROAD",
       "offset": 27,
       "direction": "up"
+    },
+    {
+      "map": "MAP_MERIDIAN_OLD_QUARRY_ROAD",
+      "direction": "up",
+      "offset": -29
     }
   ],
   "object_events": [
