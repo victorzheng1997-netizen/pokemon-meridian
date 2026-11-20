@@ -56,6 +56,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianReedbudGym_Guide",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_GYM_SORREL",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 6,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "MeridianReedbudGym_Sorrel",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_GYM_MALLOW",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 11,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianReedbudGym_Mallow",
+      "flag": "0"
     }
   ],
   "warp_events": [

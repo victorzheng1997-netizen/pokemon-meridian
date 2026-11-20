@@ -2,6 +2,23 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-11-19 · Reedbud and Cinder Gym juniors
+
+Each Gym now has three juniors. The expansion curve reads the four budgeted teams from the registered trainer data. All four use legal Gen 9 level-up moves and abilities from the pinned engine. [Legality audit](../.local/qa/reedbud-cinder-juniors-sol/legality.log)
+
+| Junior | Standing cell, sight | ID, defeat flag | Party |
+| --- | --- | --- | --- |
+| Sorrel | (6, 5), right 5 | 911, `0x914` | Lotad 12, Budew 13 |
+| Mallow | (11, 14), left 2 | 912, `0x915` | Shroomish 13, Grotle 14 |
+| Pyra | (12, 8), left 4 | 913, `0x916` | Numel 16 |
+| Clay | (12, 5), left 3 | 914, `0x917` | Growlithe 16, Torkoal 17 |
+
+Muted mGBA runs from prepared saves entered both Gyms through their normal doors. All four sprites drew, all four trainers triggered at maximum sight range, and all four defeat flags and repeat lines persisted through Continue. Native saves from the previous build on the four new standing cells resumed and could step away. [Reedbud frames](../.local/qa/reedbud-cinder-juniors-sol/reedbud-junior-frames.png) · [Cinder frames](../.local/qa/reedbud-cinder-juniors-sol/cinder-junior-frames.png) · [Older saves](../.local/qa/reedbud-cinder-juniors-sol/legacy.log)
+
+Reedbud's column 8 clears Mallow, and the far east perimeter at x 16 clears Sorrel. The test reached and started Isla's battle with all juniors unfought. In Cinder, all three lower lanes were blocked with both shutters closed. Pyra triggered after opening the lower shutter while the upper shutter was still closed. The middle hall allows a walk around Pyra via x 7, and x 8 clears Clay above the open upper shutter. This route started Tilda's battle with all juniors unfought. Leader checks ended at battle entry. [Reedbud walk](../.local/qa/reedbud-cinder-juniors-sol/reedbud.log) · [Cinder shutters and walk](../.local/qa/reedbud-cinder-juniors-sol/cinder.log)
+
+All 69 maps passed validation, and the regenerated availability report matched the checked-in report. ROM SHA-256 `72fb94f3554f9788c5d9f42770835611d51ef6b96ef4c4d4ba636039841a6615`. [Validator](../.local/qa/reedbud-cinder-juniors-sol/validator.log)
+
 ## 2026-11-19 · Saltbloom Gym juniors
 
 Hiker Ellis (909, flag `0x912`) faces east at (5, 5) with four tiles of sight. Picnicker Nava (910, flag `0x913`) faces west at (15, 8) with two. Ellis moved one row south with Claude's approval so the east corridor can turn along row 4 after the restored dais closed the row 3 approach. Cole stays in the middle. Ellis brings Lv. 8 Roggenrola and Rockruff. Nava brings Lv. 9 Binacle and Geodude. Both use the planned two-Pokémon budget with Gen 9 level-up moves and normal abilities. The expansion curve reads these teams from the registered trainer data. [Legality audit](../.local/qa/saltbloom-juniors-sol/legality.log)

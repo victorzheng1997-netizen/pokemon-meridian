@@ -52,7 +52,7 @@
 | Reedbud Town | `MeridianReedbud` | Clinic, shop, Sluice Works, and the South Bank Nursery. Bess's wheel opens the boardwalk to the old drum and the nursery keeper's two Pecha Berries. |
 | Clinic and shop | `MeridianReedbudClinic`, `MeridianReedbudMart` | Healing, storage, a local whiteout checkpoint, Great Balls, Super Potions, and field supplies |
 | Field House | `MeridianReedbudFieldHouse` | A field station with bird sightings, training advice, and two Super Potions from Wren. |
-| Reedbud Gym | `MeridianReedbudGym` | Opens after the old drum is inspected. Taiga offers a warm-up battle. Isla uses Shroomish Lv. 14, Lombre Lv. 15, and Roselia Lv. 16. |
+| Reedbud Gym | `MeridianReedbudGym` | Opens after the old drum is inspected. Mallow watches the entrance, Taiga the center, and Sorrel the approach to Isla. Isla uses Shroomish Lv. 14, Lombre Lv. 15, and Roselia Lv. 16. |
 | Reed Badge and Bullet Seed | Gym events | The native second badge flag and one reusable TM09. The receipt points to Cinder Quay. |
 
 ## Third badge
@@ -65,7 +65,7 @@
 | Cinder Quay | `MeridianCinderQuay` | Clinic, supply shop, pier reward, kiln shed, and a north freight gate that opens with the Kiln Badge |
 | Crew House and yard | `MeridianCinderCrewHouse`, `MeridianCinderQuay` | Working quarters by the quay. Milo offers two Burn Heals and advice for Tilda's team. |
 | First Sluice scene | `MeridianCinderShed` | Rusk and the return manifest establish that the old drums worked. Inspecting the manifest opens the gym. |
-| Cinder Quay Gym | `MeridianCinderGym` | Two ventilation valves, optional Kit battle, and Tilda's Growlithe Lv. 18, Numel Lv. 19, and Torkoal Lv. 20 |
+| Cinder Quay Gym | `MeridianCinderGym` | Two ventilation valves. Kit waits below the shutters, Pyra between them, and Clay in the upper hall. Tilda uses Growlithe Lv. 18, Numel Lv. 19, and Torkoal Lv. 20. |
 | Kiln Badge and Overheat | Gym events | Third badge, reusable TM50, and a shipping-record lead to Bellmouth City |
 
 ## Beyond the Kiln Badge

@@ -66,6 +66,32 @@ text MeridianCinderGym_KitLost {
     "That cooled things off fast!"
 }
 
+script MeridianCinderGym_Pyra {
+    trainerbattle_single(TRAINER_MERIDIAN_GYM_PYRA, MeridianCinderGym_PyraIntro, MeridianCinderGym_PyraLost)
+    msgbox(format("Numel's part Ground. Water hits it even harder than most Fire types."), MSGBOX_NPC)
+}
+
+text MeridianCinderGym_PyraIntro {
+    format("PYRA: I judge the heat by how close Numel wants to stand. It's got a better nose for the kiln than I do!\pNow let's see how you handle the heat.")
+}
+
+text MeridianCinderGym_PyraLost {
+    "You gave us a proper cooling."
+}
+
+script MeridianCinderGym_Clay {
+    trainerbattle_single(TRAINER_MERIDIAN_GYM_CLAY, MeridianCinderGym_ClayIntro, MeridianCinderGym_ClayLost)
+    msgbox(format("Torkoal's shell can take quite a pounding. I've had better luck with special moves like Water Gun."), MSGBOX_NPC)
+}
+
+text MeridianCinderGym_ClayIntro {
+    format("CLAY: My Growlithe barks when the kiln's too hot. Torkoal sits there like it owns the place!\pLet's see which one makes you sweat.")
+}
+
+text MeridianCinderGym_ClayLost {
+    "Phew! Time to open a window."
+}
+
 script MeridianCinderGym_Tilda {
     trainerbattle_single(TRAINER_MERIDIAN_TILDA, MeridianCinderGym_TildaIntro, MeridianCinderGym_TildaLost, MeridianCinderGym_TildaWon)
     lock

@@ -976,6 +976,13 @@ def validate(warning_limit=12):
     require(not interaction_reachable(cinder_gym, "MeridianCinderGym_Tilda", after_lower_vent)
             and interaction_reachable(cinder_gym, "MeridianCinderGym_Tilda", after_upper_vent),
             "The second shutter must gate Tilda")
+    for script, before_gate, after_gate in (
+        ("MeridianCinderGym_Pyra", after_manifest, after_lower_vent),
+        ("MeridianCinderGym_Clay", after_lower_vent, after_upper_vent),
+    ):
+        require(not interaction_reachable(cinder_gym, script, before_gate)
+                and interaction_reachable(cinder_gym, script, after_gate),
+                f"Cinder shutter must gate {script}")
     for checkpoint, location in checkpoints.items():
         require(location in after_intake, f"Unreachable heal point: {checkpoint}")
     for area in source_maps:
@@ -1003,6 +1010,8 @@ def validate(warning_limit=12):
             require(interaction_reachable(maps[map_id], script, after), f"Unreachable interaction: {script}")
     for map_id, script, stage in (
         ("MAP_MERIDIAN_SALTWICK_BRINE_HOUSE", "MeridianSaltwickBrineHouse_Etta", after),
+        (reed_gym, "MeridianReedbudGym_Sorrel", after_drum),
+        (reed_gym, "MeridianReedbudGym_Mallow", after_drum),
         ("MAP_MERIDIAN_REEDBUD_FIELD_HOUSE", "MeridianReedbudFieldHouse_Wren", after_badge),
         ("MAP_MERIDIAN_CINDER_CREW_HOUSE", "MeridianCinderCrewHouse_Milo", after_rematch),
         ("MAP_MERIDIAN_KILN_ROAD", "MeridianKilnRoad_Brickmaker", after_kiln),
