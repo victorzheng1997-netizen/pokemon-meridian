@@ -734,3 +734,49 @@ mGBA ROM SHA-256 `4311306064efdf54a5937a9dcbf44a1354d610e6a9a60755ded09b90c3ceb4
 | Bellmouth City | 9 | 9 | 9 | 9 | 8 | 9 | 7 | 9 |
 
 Function stays at 7 until the eight new doors have interiors and warps: department store, museum, field office, ferry office, Name Rater and Houses A–D. Each resident's dialogue branches haven't been played through yet.
+
+## Pilot stretch review: Kiln Road to Wrackford (2026-11-20)
+
+Claude reviewed the pilot stretch from Cinder Quay through Kiln Road, Clayturn Town, Bellmouth City and its interiors, and Foghorn Walk to the Wrackford seam. The review used native renders with 2× coordinate grids, the assembly scanner, the 65-map validator, and four mGBA passes on candidate ROM SHA-256 `91787ac10d48f10502bea6c5d6c7652f66d3cbd4caf9b87e66d0a7ba38d0136f`. That ROM is HEAD `aff553f` plus the fixes below.
+- **Terra walks:** three Terra walkers (gpt-6.1-terra, high effort) ran D-pad walks. Their evidence is in `.local/qa/terra-pilot-{A,B,C}/`.
+- **Claude's frames:** Claude captured the coastal corners and seam frames in `.local/qa/claude-gate/pilot/corners.png`.
+- **Sol's checks:** Sol checked balance and older saves on ROM `7d13ef69…` (`docs/pilot/README.md`).
+
+**Fixes in this pass:**
+- **Ivo's sight line:** Kiln Road's only natural choke is the two-tile rock cut, so Ivo moved to its north mouth at (15, 3). He is now unavoidable from both directions (`56b29df`). Alba on Foghorn Walk is now optional, because the clifftop field is open from rows 5 to 21.
+- **Foghorn Walk west sign:** the sign tile had been cut into a tree trunk at (3, 12). The tree is restored, and the sign now stands on the grass at (6, 12) (`4a52bab`).
+- **Forest tips:** missing forest tips added at Kiln Road (22, 27) (`4a52bab`) and Bellmouth (28, 39) (`e0027ec`). The assembly scan is now clean on every pilot map.
+
+**Exercised in mGBA:**
+- **Seams:** all six pilot seams in both directions: Cinder Quay–Kiln Road, Kiln Road–Clayturn, Clayturn–Bellmouth, Bellmouth–Foghorn Walk, and Foghorn Walk–Wrackford.
+- **Routes:** Kiln Road walked end to end in both directions. Foghorn Walk walked end to end in both directions, plus both beach branches out and back.
+- **Trainers:** every trainer's sight line triggered. Ivo was tested from x 16 and 17, approaching from both north and south, and a collision search found no bypass. Sol won all nine optional battles and confirmed that their flags survive Save and Continue.
+- **Doors:** all 13 Bellmouth doors and all 4 Clayturn doors, in and out. The store and field-office stairs both ways. The field office path to the vault and back, before and after its scene.
+- **Interactions:** the Magnet pickup and its persistence, the Horn, every route and town sign, the cart scale, the lookout and its return path, and both pier tips.
+- **Saves:** Save and Continue on every pilot map. Older saves loaded on the lengthened routes: obstructed positions fall back to (10, 52) and (4, 13).
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Kiln Road | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
+| Clayturn Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Clayturn interiors (Osa, Yard, East, Drivers' Rest) | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 |
+| Bellmouth City | 9 | 9 | 9 | 9 | 8 | 9 | 8 | 9 |
+| Bellmouth Store 1F/2F, Ferry, Name Rater, Houses A–D | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| Bellmouth Museum | 9 | 9 | 9 | 9 | 8 | 9 | 8 | 9 |
+| Sluice field office 1F/2F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
+| Foghorn Walk | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 |
+
+**Verdict:** every pilot map now reaches at least 8 in every category. Bellmouth Gym stays unscored until its two new juniors are wired and walked; the placement was handed to Sol on 2026-11-20 at (4, 5) and (11, 6).
+
+**Why scores sit at 8:**
+- **Kiln Road T and V:** the north half's round-tree border meets the older hedge fill abruptly at rows 27–28. The quarry reads as three rock mounds on open grass, with wide empty grass from (11–23, 12–17).
+- **Foghorn Walk V and N:** the field from row 5 to row 21 is one wide open space with repeated mounds and grass patches. The road is readable, but the field has no natural channel.
+- **Clayturn interiors G:** three of the four cottages reuse Bellmouth house layouts.
+- **Bellmouth and Museum F:** the museum's two door cells share one warp pair. Entering from (36, 8) returns the player to (35, 8). Sol owns the fix: pair museum warp 0 with Bellmouth warp 4 and museum warp 1 with Bellmouth warp 12.
+
+**Not exercised:**
+- every alternate path around the optional trainers;
+- multi-page text from every resident;
+- the field-office Sluice battles in the walker run;
+- tile-by-tile frames of upper-floor furniture, which were checked in native renders only;
+- an uninterrupted Cinder Quay–Wrackford walk in one session. The stretch was walked in seam-linked segments.
