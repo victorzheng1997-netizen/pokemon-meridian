@@ -110,7 +110,7 @@ These former shortcut concepts are approved as optional side routes. Build each 
 
 ## Landmarks and dungeons
 
-- **Saltbloom Tidepool Cave:** exposed tidal pools and an inspection shelf that opens with the Shoal Badge. Rock Smash side rooms are planned.
+- **Saltbloom Tidepool Cave:** exposed tidal pools and an inspection shelf that opens with the Shoal Badge. Side rooms reached on foot are planned. Meridian uses no Cut, Rock Smash or similar field-move obstacles. Surf is the only field move that opens new ground.
 - **Reedbud Town Sluice Works:** turn Bess's wheel to lower the plank, inspect the old drum, and take its receipt to Isla.
 - **Cinder Quay kiln shed:** the return manifest and Rusk's account show which working gauges Sluice replaced.
 - **Wrackford Port Dry Dock:** hulls give the location its low silhouette and lead to the first hush device.

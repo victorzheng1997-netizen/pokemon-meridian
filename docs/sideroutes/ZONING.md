@@ -1,6 +1,6 @@
 # Reedwater Loop and Old Quarry Road zoning
 
-Victor approved this batch on 2026-11-20. Old Quarry Road's west end branches from Lantern Tunnel and does not add a third cave mouth to Saltbloom Town. Victor has not yet decided whether Rock Smash is the quarry reward. [Mouth sketch](../../.local/qa/claude-gate/sideroutes/mouths.png)
+Victor approved this batch on 2026-11-20. Old Quarry Road's west end branches from Lantern Tunnel and does not add a third cave mouth to Saltbloom Town. Victor declined Rock Smash: Meridian uses no Cut, Rock Smash or similar field-move obstacles, and Surf stays the only field move that opens new ground. [Mouth sketch](../../.local/qa/claude-gate/sideroutes/mouths.png)
 
 Both routes are optional. Each opens at or after its approved badge and is traversable in both directions once open. No existing walkable cell becomes blocked, so no saved position needs migrating.
 
@@ -28,7 +28,7 @@ This is the stone haul road from the old quarry down to Cinder Quay's kilns. It 
 | Cinder gate | A quarry foreman stands in a gate just inside the road until the Kiln Badge. |
 | West end | A haul-tunnel mouth leads to a new exit on the north wall of Lantern Tunnel's dig alcove, at about (19–20, 2): a ladder or a north-wall opening, appended as warp slot 2. |
 | Latch | The tunnel exit stays latched until the player first arrives from the road side, and it reads as clearly closed before then. |
-| Content | 5 trainers (about Lv. 18–21), 2 visible items and 1 hidden item, and a Rock/Ground land table. Rock Smash as the foreman's reward is pending Victor's decision. |
+| Content | 5 trainers (about Lv. 18–21), 2 visible items and 1 hidden item, and a Rock/Ground land table. The foreman's reward is an ordinary item that Sol picks. |
 
 ## IDs and checks
 

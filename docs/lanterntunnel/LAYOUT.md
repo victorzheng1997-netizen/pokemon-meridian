@@ -59,7 +59,7 @@ Nothing else in either town moved: no warp, sign, NPC, seam or connection.
   - the west quarry shelf at x 3–10, rows 3–6, reached by a passage at x 6–7, rows 7–8;
   - the dig-face alcove at x 14–21, rows 3–5, reached by a passage at x 17–18, rows 6–7;
   - the east shelf at x 26–36, rows 3–5, reached by a passage at x 29–30, rows 6–8.
-- **Rubble cut:** x 36, rows 6–8. It's a one-cell passage from the east shelf down to the road. Please put a Rock Smash rock object at **(36, 7)**. Until Rock Smash, both ends are short spurs.
+- **Rubble cut:** x 36, rows 6–8. It's a one-cell passage from the east shelf down to the road. The Rock Smash rock at (36, 7) was removed on 2026-11-20, after Victor ruled out field-move obstacles, so the cut is a plain second way up to the shelf.
 - **Exits:** Tidepool Cave's mouth assembly (`0x258`/`0x259`/`0x25A`) sits in the south lip, with the arrow-warp floor `0x207` above it. The warp cells:
   - **(4, 12)** → Lantern Town (29, 6), facing south;
   - **(35, 12)** → Saltbloom Town (11, 6), facing south.
@@ -74,7 +74,6 @@ Nothing else in either town moved: no warp, sign, NPC, seam or connection.
 | Quarry worker | (17, 3) | In the dig alcove, facing down. Talk-only or a trainer, your call. |
 | Item, west shelf | (4, 5) | |
 | Item, east shelf | (32, 3) | |
-| Rock Smash rock | (36, 7) | Opens the shortcut later |
 | Shoal Badge gate | your design | For example, a quarry worker who stands aside at the Saltbloom mouth, or one inside by the east exit |
 
 Please give the tunnel its own wild table in your file (a quarry cave, for example Roggenrola or Geodude with Zubat), and check it against the Badge 1–2 curve.
