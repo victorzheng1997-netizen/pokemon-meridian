@@ -765,8 +765,17 @@ Claude reviewed the pilot stretch from Cinder Quay through Kiln Road, Clayturn T
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 8 | 9 | 8 | 9 |
 | Sluice field office 1F/2F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
 | Foghorn Walk | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 |
+| Bellmouth Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
 
-**Verdict:** every pilot map now reaches at least 8 in every category. Bellmouth Gym stays unscored until its two new juniors are wired and walked; the placement was handed to Sol on 2026-11-20 at (4, 5) and (11, 6).
+**Verdict:** every pilot map, including Bellmouth Gym, reaches at least 8 in every category.
+
+**Bellmouth Gym:** scored on Sol's ROM `9fcfa6dd2d20c062526736ada880dfb5c40640c7542f1dca52139df2c7ec6fd4` (`6979cc8`).
+- **Juniors:** Rue (4, 5) and Nico (11, 6) join Mara, for three juniors.
+- **Sight lines:** in mGBA, walking up column 7 from (7, 9), Rue spots the player at (7, 5). Walking up column 8, Nico spots the player at (8, 6). Both intro lines read cleanly.
+- **Bypasses:** Sol reached Orrin along each wall without triggering either junior. That's intended: like most Gen 3 Gym juniors, they're skippable.
+- **Wall ends:** the darker end piece at (0, 2) is Petalburg Gym's native `0x212`, placed the same way in Emerald.
+- **V and R at 8:** the compact 16 × 16 hall leaves the upper floor mostly open beyond the mat.
+- **Frames:** `.local/qa/claude-gate/pilot/gym-frames.png`.
 
 **Why scores sit at 8:**
 - **Kiln Road T and V:** the north half's round-tree border meets the older hedge fill abruptly at rows 27–28. The quarry reads as three rock mounds on open grass, with wide empty grass from (11–23, 12–17).
