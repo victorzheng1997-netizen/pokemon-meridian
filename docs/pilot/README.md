@@ -66,7 +66,7 @@ The party won all five Kiln Road battles, caught a Lv. 19 Mudbray, and taught it
 
 After Orrin, the party won all five Sluice and all five Foghorn battles. It caught a Lv. 24 Electrike, picked up the Foghorn Magnet, and resupplied in Bellmouth after a whiteout to Bess. It collected the berth three evidence, raised the Wrackford gangway, and beat Leda. Renn's Drednaw stopped the first attempt with Electrike at Lv. 24 and Mudbray at Lv. 24. The next attempt added a local Lv. 22 Lombre and also stopped at Drednaw. [Sluice and Foghorn](../../.local/qa/pilot-pacing-sol/foghorn-resume.log) · [Wrackford first attempt](../../.local/qa/pilot-pacing-sol/wrackford.log) · [Lombre attempt](../../.local/qa/pilot-pacing-sol/rematch.log)
 
-Electrike evolved at Lv. 26 after ten wild wins. On the third attempt Manectric took Pelipper and left Drednaw at 33 HP before fainting. The party caught a Lv. 23 Shroomish and evolved it into Lv. 24 Breloom during five more wild wins. On the fourth attempt Manectric used Shock Wave against Pelipper and Drednaw, then Breloom finished Drednaw with Mach Punch and Lombre with Headbutt. The win used no battle items and Manectric was the only faint. In this run, the extra route trainers and a local catch got the party through Orrin with one wild win. Renn still took three leader whiteouts and 15 wild wins in his stretch, with Drednaw stopping each loss. That identifies where this party needed extra preparation. The Froakie and Turtwig runs remain separate pacing checks. [Manectric attempt](../../.local/qa/pilot-pacing-sol/training.log) · [Shroomish catch](../../.local/qa/pilot-pacing-sol/breloom.log) · [Renn win](../../.local/qa/pilot-pacing-sol/breloom-switch.log) · [Counts](../../.local/qa/pilot-pacing-sol/counts.json)
+Electrike evolved at Lv. 26 after ten wild wins. On the third attempt Manectric took Pelipper and left Drednaw at 33 HP before fainting. The party caught a Lv. 23 Shroomish and evolved it into Lv. 24 Breloom during five more wild wins. On the fourth attempt Manectric used Shock Wave against Pelipper and Drednaw, then Breloom finished Drednaw with Mach Punch and Lombre with Headbutt. The win used no battle items and Manectric was the only faint. In this run, the extra route trainers and a local catch got the party through Orrin with one wild win. Renn still took three leader whiteouts and 15 wild wins in his stretch, with Drednaw stopping each loss. That identifies where this party needed extra preparation. [Manectric attempt](../../.local/qa/pilot-pacing-sol/training.log) · [Shroomish catch](../../.local/qa/pilot-pacing-sol/breloom.log) · [Renn win](../../.local/qa/pilot-pacing-sol/breloom-switch.log) · [Counts](../../.local/qa/pilot-pacing-sol/counts.json)
 
 Native Save and Continue restored the Signal and Dock Badges, Roar and Water Pulse, the pilot story flags, and all 21 trainer defeat flags across the stretch. The party walked out of Wrackford Gym and healed at the port clinic. [Continue log](../../.local/qa/pilot-pacing-sol/continue.log) · [Completed save](../../.local/qa/pilot-pacing-sol/route.sav)
 
@@ -83,14 +83,39 @@ Loaded the same native Kiln Badge save and enabled sharing through Options. Used
 
 Electrike chipped Drednaw with Shock Wave and Mudbray finished it with Bulldoze. Staravia finished Lombre after Mudbray weakened it. The party arrived with Electrike and Mudbray ready, with no dedicated training detour. The replay used the same starting party but different battle RNG, catches, and choices. Native Continue verified Exp. Share on, both new badges, both TM rewards, the pilot story flags and all 21 trainer defeat flags. The party walked out and healed in Wrackford. [Controller log](../../.local/qa/pilot-pacing-on-sol/run.log) · [Continue log](../../.local/qa/pilot-pacing-on-sol/continue.log)
 
+### Froakie and Turtwig with Exp. Share off
+
+Both pilot runs use the [Reedbud and Cinder juniors ROM](../../.local/qa/reedbud-cinder-juniors-sol/pokeemerald.gba) from `4c78e6f`, SHA-256 `72fb94f3554f9788c5d9f42770835611d51ef6b96ef4c4d4ba636039841a6615`. Froakie started from New Game on that ROM. Turtwig used an earlier native Shoal Badge save. Both earned the Reed and Kiln Badges in mGBA on this build. The totals below start after Tilda awarded the Kiln Badge. The runner used native controller input and read emulator state, as in the Fennekin run. Each route took all 21 trainer fights and kept Exp. Share off. [Froakie earned Badge 3](../../.local/qa/pilot-starter-runs-sol/froakie/tilda-retry3.log) · [Turtwig earned Badge 3](../../.local/qa/pilot-starter-runs-sol/turtwig/pre-kiln2.log)
+
+#### Froakie
+
+The [earned checkpoint](../../.local/qa/pilot-starter-runs-sol/froakie/kiln-badge.sav) held Buizel 20, Staravia 19, Shellos 15, Froakie 10 and Wingull 2. The run caught a Lv. 17 Mudbray on Kiln Road and taught it Rock Tomb. Orrin caused five whiteouts. The party trained Mudbray to Lv. 26 and went back to Reedbud for Wren's two free Super Potions after running out of healing and spending money. It sold six spare Poké Balls and Great Balls during the resupply attempts. On the win, Rock Tomb handled Staravia, and Bulldoze slowed Linoone and Loudred for Double Kick. The route recorded 9 trainer wins and 51 wild wins through Orrin, including two wild wins before the first attempt. [First Orrin attempt](../../.local/qa/pilot-starter-runs-sol/froakie/pilot-a.log) · [Wren resupply](../../.local/qa/pilot-starter-runs-sol/froakie/pilot-e.log) · [Orrin win](../../.local/qa/pilot-starter-runs-sol/froakie/pilot-f.log)
+
+| Leader | First arrival | Winning arrival | Winning battle |
+| --- | --- | --- | --- |
+| Orrin | Mudbray 18, Wingull 2, Shellos 17, Froakie 10, Staravia 20, Buizel 21 | Mudbray 26, Wingull 2, Shellos 18, Froakie 10, Staravia 21, Buizel 21 | Sixth attempt, one Super Potion, Staravia fainted |
+| Renn | Manectric 26, Shellos 18, Froakie 13, Buizel 21, Mudbray 28, Staravia 22 | Same | First attempt, zero battle items or faints |
+
+The party resupplied at Bellmouth after the Sluice office, stored Wingull, and caught Lv. 21 Electrike on Foghorn Walk. Kell caused two whiteouts, one with a depleted party and the other after a clinic heal. The party used Wrackford Clinic as a base to train Electrike into Manectric at Lv. 26 before retrying Kell. Renn then fell to Manectric's Shock Wave, including two hits on Drednaw. The route recorded 12 trainer wins and 41 wild wins from Orrin to the Dock Badge. Native Continue restored both badges, both TM rewards, all pilot story flags and all 21 trainer defeat flags. The party walked out and healed. [Foghorn catches and fights](../../.local/qa/pilot-starter-runs-sol/froakie/pilot-g.log) · [Kell and Renn wins](../../.local/qa/pilot-starter-runs-sol/froakie/pilot-j.log) · [Continue](../../.local/qa/pilot-starter-runs-sol/froakie/continue.log) · [Counts](../../.local/qa/pilot-starter-runs-sol/froakie/pilot-counts.json)
+
+#### Turtwig
+
+The [earned checkpoint](../../.local/qa/pilot-starter-runs-sol/turtwig/kiln-badge.sav) held Buizel 19, Staravia 17, Turtwig 13 and Shellos 10. The run caught Mudbray at Lv. 17 on Kiln Road and taught it Rock Tomb. It recorded 9 trainer wins and 41 wild wins through Orrin. One junior whiteout came against Nico. Orrin caused five more while the party trained Mudbray and ran short on healing. Selling five Great Balls and the Cinder pier's Charcoal funded two separate Super Potion purchases. Rock Tomb slowed Loudred on the winning attempt, and Staravia finished Linoone with 1 HP left. [First Orrin attempt](../../.local/qa/pilot-starter-runs-sol/turtwig/pilot-b.log) · [Orrin win](../../.local/qa/pilot-starter-runs-sol/turtwig/pilot-i.log)
+
+| Leader | First arrival | Winning arrival | Winning battle |
+| --- | --- | --- | --- |
+| Orrin | Mudbray 18, Shellos 11, Staravia 18, Turtwig 13, Buizel 20 | Mudbray 25, Shellos 11, Staravia 18, Turtwig 13, Buizel 22 | Sixth attempt, one Super Potion |
+| Renn | Manectric 26, Shellos 11, Turtwig 15, Mudbray 27, Staravia 21, Buizel 22 | Manectric 27, Turtwig 15, Mudbray 27, Staravia 21, Buizel 22, Lombre 23 | Second attempt, zero battle items, Manectric and Turtwig fainted |
+
+From Orrin to the Dock Badge the run recorded 12 trainer wins, 29 wild wins, four whiteouts to Kell and one to Renn. The party caught a Lv. 23 Electrike, gave it the Foghorn Magnet, and evolved it before finishing Kell. Drednaw stopped the first Renn attempt. The retry added a Lv. 23 Lombre and stored Shellos. Manectric weakened Drednaw, Lombre finished it with Mega Drain, and Staravia took Renn's Lombre. Native Continue restored both badges, both TM rewards, all pilot story flags and all 21 trainer defeat flags, then the party walked out and healed. [First Renn attempt](../../.local/qa/pilot-starter-runs-sol/turtwig/pilot-p.log) · [Renn win](../../.local/qa/pilot-starter-runs-sol/turtwig/pilot-r.log) · [Continue](../../.local/qa/pilot-starter-runs-sol/turtwig/continue.log) · [Counts](../../.local/qa/pilot-starter-runs-sol/turtwig/pilot-counts.json)
+
+Orrin was the largest recovery cost for both parties. Each first arrived with a Lv. 18 Mudbray and eventually won with it at Lv. 25 or 26. Froakie and Turtwig played supporting roles, and both parties relied on their catches. Their different parties, supplies, choices, and battle rolls limit the starter-to-starter comparison. [Native checkpoint and completed save verification](../../.local/qa/pilot-starter-runs-sol/checkpoints.log)
+
 ### Pacing test queue
 
-- [ ] Froakie, Exp. Share off. Start from a native Kiln Badge save earned on that starter route.
-- [ ] Turtwig, Exp. Share off. Use the same start and finish milestones.
+- [x] Froakie, Exp. Share off. Completed through the Dock Badge and native Continue.
+- [x] Turtwig, Exp. Share off. Completed through the Dock Badge and native Continue.
 - [x] Fennekin, Exp. Share on. Replayed from the recorded starting save.
-
-For each run, record both Gym arrival parties, local catches, trainer and wild wins, whiteouts, and any resupply or training detours. Finish with the Dock Badge and native Save and Continue.
-
 
 ### Approved Renn hint
 
