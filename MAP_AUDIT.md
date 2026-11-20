@@ -1102,3 +1102,43 @@ Claude composed both layouts ([handoff](docs/pumphouse/LAYOUT.md)) and Sol wired
 - **Pump House R:** a single Ether is a modest reward for a three-fight room.
 
 **Not exercised by Claude:** the fights themselves (Sol fought them on this ROM) and the continuous Badge 1–2 pacing run, which is now Sol's open task. The less-prepared Shoal Badge party losing to Etta is the main open pacing concern.
+
+## Lantern Tunnel, Lantern Town and Saltbloom Town (2026-11-20)
+
+Claude composed the tunnel and both mouths ([handoff](docs/lanterntunnel/LAYOUT.md)) and Sol wired them in `9366939` ([wiring](docs/lanterntunnel/WIRING.md)). The tunnel is group 75 map 74, an optional return route that opens with the Shoal Badge. All three installed binaries match the handoff byte for byte:
+- Lantern `54bc0747…7484`;
+- Saltbloom `f34f2026…e6d8`;
+- tunnel `46f2983b…37e3`.
+
+**Claude's mGBA walk** on ROM SHA-256 `041e5e5171dcaae4b6cd4211da2ee0f7340267933ef8b81e9d5773a4a5f3b1cf` (`.local/qa/claude-gate/walk-lt.py`; [log](.local/qa/claude-gate/lt/walk.log), [key frames](.local/qa/claude-gate/lt/frames-key.png), [all frames](.local/qa/claude-gate/lt/frames/)). D-pad input, re-planned on the real layouts every step.
+- **Fixture:** Orlo's defeat bit was set, and so was a Repel. The first attempt couldn't escape a wild battle with the walker's run sequence.
+- **Westbound in:** from Lantern (26, 9) to the door at (29, 6), arriving in the tunnel at (4, 12).
+- **Tunnel:**
+  - the west passage (6, 8) and the shelf beside the Super Potion (5, 5);
+  - the haul road (12, 9), the dig alcove with the worker (17, 4), and the road at (22, 9);
+  - the east shelf beside the Hard Stone (31, 3);
+  - the rubble cut from above (36, 6) and below (36, 9), with the Rock Smash rock in place;
+  - the east exit (35, 12), arriving in Saltbloom at (11, 6).
+- **Return:** Saltbloom's path past the Mart (8, 8), back in through (11, 6) to (35, 12), along the road to (4, 12), and out to Lantern (29, 6).
+
+**Sol's checks** ([wiring](docs/lanterntunnel/WIRING.md)): both Shoal Badge guards before and after Gemma, both exits, both travel directions, Orlo under the parity rule for all six starter and Exp. Share pairs, the westward bypass, both items with full-Bag retry, Continue, 60 migration runs plus 4 controls, and the stock Rock Smash on a supplied-move fixture.
+
+**Static checks:**
+- **Validator:** passes all 75 maps.
+- **Assembly scan:** flags nothing new. Saltbloom's hedge fragment at (28, 22) predates this work.
+- **Walls:** they come from `tools/cavekit.py`, which I validated against Tidepool Cave's own walls.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Lantern Town (with the tunnel mouth) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Saltbloom Town (with the tunnel mouth) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Lantern Tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+
+**Why the 8s:**
+- **Lantern G:** a two-cell hedge stub at x 31, rows 6–7 keeps the Route 2 seam blocked under the hill's corner. No native tree base sits under `0x079`/`0x07A` there.
+- **Saltbloom V and G:** the mouth sits tight between the Brine House and the Gym.
+- **Tunnel V and G:** the rock between the shelves and the road forms small boxed outcrops, where faces meet passage side walls. They read as cut quarry blocks but are plainer than Tidepool Cave's hand-built terraces. The floor is uniform apart from rough patches and boulders.
+
+All of these are on the final-polish list.
+
+**Not exercised by Claude:** Orlo's fight (Sol ran it six times under the parity rule) and natural Rock Smash acquisition, which isn't in the story yet.
