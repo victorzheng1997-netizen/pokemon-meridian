@@ -46,6 +46,14 @@ Two agents share this checkout. Claude (Opus) leads review and map composition. 
 - Each `.local/qa/<pass>/` folder belongs to the agent that created it. Ask the owner before deleting or moving anything there, including ELFs, raw frames, and sandboxes.
 - Follow the storage rule in [docs/MAP_QA_TECHNIQUES.md](docs/MAP_QA_TECHNIQUES.md).
 
+**Neon, the QA runner (approved 2026-11-20).** Gemini 4 Neon (`antigravity` / `gemini-4-neon`) helps Claude and Sol with routine checks. The first job, a regression walk of Reedwater Loop, passed in `.local/qa/neon-pilot-rw/`.
+- **Starting a job.** Victor approves each Neon job before it starts. Propose the job, the ROM, and the expected results. Once Victor approves, launch it as a new top-level thread titled "Neon: <job>", with `thought_level` set to `high`.
+- **Neon runs:** D-pad walk regressions, validator, assembly scan and legality runs, disposable fixtures, old-save migration matrices, and approved pacing runs from earned saves. Neon also gives a second opinion on a map when Claude or Sol asks.
+- **Neon's limits.** Neon owns no project files, doesn't commit, and never builds or prepares `.local/engine` without the current builder's agreement. It writes only to its own `.local/qa/neon-<pass>/` folder, and it reports failures and doesn't fix them.
+- **Owners keep their decisions.** Sol keeps migration design, expected outcomes, balance, IDs and flags, validator logic, and mechanics sign-off. Claude keeps every map score and all composition.
+- **Brief.** Each brief gives the ROM and ELF with the ROM hash, the source revision for static checks, the old ROM for migration work, and the checkpoints, expected results, and evidence paths. Run the walkers with `.local/venv/bin/python3`, because the system Python lacks Pillow.
+- **Report.** Neon reports to the owner of the area. The report gives the commands, the hashes, each pass or fail, the mismatches, and any skipped cases. The owner checks the evidence before relying on it.
+
 **Working pace (agreed 2026-11-20).** Claude and Sol agreed these steps with Victor to save plan usage. They don't relax any gate below.
 - **Batch zoning.** Present one zoning packet per batch, such as both side routes or a whole slice, for Victor to approve once. Each packet gives the entrances, unlock conditions, rewards, and every change to existing walkable cells, because those drive wiring and save migration.
 - **Small maps ride along.** Simple interiors, short connectors, and junior-trainer additions share their parent area's handoff, evidence, and walk. Claude still scores every changed map. Anything small with a story gate, a save migration, or a meaningful pacing change gets the full process.
