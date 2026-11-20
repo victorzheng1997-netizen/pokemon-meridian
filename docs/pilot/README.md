@@ -24,3 +24,26 @@ Run `python3 scripts/level-curve.py --pilot --exp-share off`, then repeat with `
 | Trio, all trainers, eight wild wins | 21/21/21 | 23/24/24 | 22/22/22 | 26/26/26 |
 
 Keep Orrin's Lv. 23 ace and Renn's Lv. 27 ace for the first playtest. With sharing off, a pair taking optional fights arrives within two levels of each ace. With sharing on, a pair taking every fight and eight wild wins reaches ace level. Test matchup difficulty in mGBA with all three starters once maps and placements are ready. The model estimates experience and does not simulate battle decisions, faints, items, or matchup difficulty.
+
+## Pilot balance and older saves
+
+The full proposed roster above includes Rue and Kit. The live-roster rerun excluded those two draft Gym juniors. It included the registered route fights, the Sluice field office crews, Mara and Leda. Alba is optional in both models.
+
+| Live pilot, two Pokémon starting at Lv. 20 | Orrin off | Renn off | Orrin on | Renn on |
+| --- | --- | --- | --- | --- |
+| Required fights, zero wild wins | 20/20 | 21/21 | 20/20 | 22/22 |
+| All trainers, zero wild wins | 21/21 | 24/24 | 21/21 | 25/25 |
+| All trainers, eight wild wins per stretch | 21/21 | 25/25 | 22/22 | 26/27 |
+
+The pinned Gen 9 legality audit reported zero problems. Native battles against Beck, Nell, Sal, Edda, Olin, Eno, Bess, Kell and Alba all set their expected defeat flags. Save and Continue retained those flags, and speaking again showed repeat dialogue. These isolated flag checks used a late-game party. [Legality audit](../../.local/qa/pilot-balance-sol/legality.log) · [Optional battle log](../../.local/qa/pilot-balance-sol/optionals.log)
+
+| Leader | Exp. Share off | Exp. Share on |
+| --- | --- | --- |
+| Orrin | Win in 9 turns, 0 healing items, 0 faints | Win in 20 turns, 2 healing items, 4 faints |
+| Renn | Win in 9 turns, 2 healing items, 1 faint | Win in 13 turns, 3 healing items, 3 faints |
+
+Each leader's two runs started from copies of the same prepared save. Orrin's team used Lv. 20 Carkol and Lv. 24 Hariyama as its lead and main answer. Renn's team led with Lv. 25 Electrike and also brought Lv. 23 Staravia, Lv. 24 Hariyama and Lv. 24 Breloom. Exp. Share was set through Options and persisted with the badges, TM rewards and defeat flags through Save and Continue. Bench Pokémon gained experience with sharing on. Battle RNG and choices differed across the four runs. Both leaders required real damage management with these parties, so keep their current teams. Continuous pacing with a newly raised party and the remaining starter matchups still need playtesting. [Orrin runs](../../.local/qa/pilot-balance-sol/orrin.log) · [Renn runs](../../.local/qa/pilot-balance-sol/renn.log)
+
+Native saves made on the pre-pilot ROM loaded on the new ROM at walkable cells. Kiln Road's obstructed (11, 4) fell back to (10, 52) and its walkable (10, 4) stayed in place. Foghorn Walk's obstructed (3, 9) fell back to (4, 13) and its walkable (12, 6) stayed in place. All four saves preserved their parties, tested Bag contents, badge and story flags, and trainer defeat flags. Controller movement and a second Save and Continue passed. [Legacy save log](../../.local/qa/pilot-balance-sol/legacy.log)
+
+ROM SHA-256 `7d13ef69de9d3b2b61d1b1004134b54fd2b0a015c5b187c96737479e1b319f0b`. All 65 maps passed validation. Foghorn's west sign read from (6, 13) facing up, and neither adjusted route produced an assembly candidate. [Validator](../../.local/qa/pilot-balance-sol/validator.log) · [Sign capture](../../.local/qa/pilot-balance-sol/west-sign-read.png)
