@@ -16,10 +16,10 @@ All files are in `.local/qa/claude-gate/reedwater/`. Please install them with th
 
 | Map | File | Size | Tilesets | SHA-256 |
 | --- | --- | --- | --- | --- |
-| Reedwater Loop | `map.bin` | **76 × 22** | General + Slateport | `6b64e12c…e4fc` (revision 2) |
+| Reedwater Loop | `map.bin` | **76 × 22** | General + Slateport | `8a990a00…0220` (revision 3) |
 | Reedwater Loop border | `border.bin` | 2 × 2 | | `dfab29d8…1356`, Tidetop's `0x0C7` hedge |
-| Tidetop Trail (revised) | `tidetop.bin` | 62 × 32 (unchanged) | General + Slateport | `e8ce7f3d…d11d` (revision 2) |
-| Reedbud Town (revised) | `reedbud.bin` | 38 × 32 (unchanged) | General + Slateport | `286e1ab2…7b67` (revision 2) |
+| Tidetop Trail (revised) | `tidetop.bin` | 62 × 32 (unchanged) | General + Slateport | `e8ce7f3d…d11d` (revision 2, unchanged in revision 3) |
+| Reedbud Town (revised) | `reedbud.bin` | 38 × 32 (unchanged) | General + Slateport | `1d3603d9…a243` (revision 3) |
 
 The padded size is (76 + 15) × (22 + 14) = 3,276, under the 10,240 limit.
 
@@ -33,13 +33,15 @@ The fix follows Copperline's z4 deck and Mossdeep's `41AB` pier top. It's applie
 
 Every other deck cell stays z3, so both platform tips remain at the elevation fishing needs.
 
+**Revision 3.** Claude's walk on ROM `2f3b7c42…7eff` found one more case. A walkable cap also hides the player standing on it: only the hat shows at (14, 13), (61, 13) and Reedbud's (20, 15). [Frames](../../.local/qa/claude-gate/walk/rw2-caps.png) So revision 3 raises the walkable cap cells to z4 as well.
+
 | Map | z4 | z0 |
 | --- | --- | --- |
 | Reedwater Loop, bridge | (34–41, 10) | landings (33, 10) and (42, 10); deck (34–41, 11) |
-| Reedwater Loop, west pier | (13–15, 14) | cap (13–15, 13); deck (13–15, 15) |
-| Reedwater Loop, east pier | (60–62, 14) | cap (60–62, 13); deck (60–62, 15) |
+| Reedwater Loop, west pier | cap (13–15, 13) and deck (13–15, 14) | stub (13–15, 12); deck (13–15, 15) |
+| Reedwater Loop, east pier | cap (60–62, 13) and deck (60–62, 14) | stub (60–62, 12); deck (60–62, 15) |
 | Tidetop Trail, bridge | (18–25, 12) | landings (17, 12) and (26, 12); deck (18–25, 13) |
-| Reedbud Town, sluice crossing | (20–21, 16) | cap (20–21, 15); deck (20–21, 17) |
+| Reedbud Town, sluice crossing | cap (20–21, 15) and deck (20–21, 16) | paving (20–21, 14); deck (20–21, 17) |
 
 - **Unchanged:** the platform tips (13–15, 17) and (60–62, 16) stay z3. The fishers at (14, 17) and (61, 16) keep event elevation 3. No event sits on a changed cell in any of the three maps.
 - **Reachability:** the elevation-aware flood fill is unchanged. It reaches all 681 cells in the Loop, 1,089 in Tidetop Trail and 480 in Reedbud Town.
