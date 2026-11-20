@@ -1142,3 +1142,7 @@ Claude composed the tunnel and both mouths ([handoff](docs/lanterntunnel/LAYOUT.
 All of these are on the final-polish list.
 
 **Not exercised by Claude:** Orlo's fight (Sol ran it six times under the parity rule) and natural Rock Smash acquisition, which isn't in the story yet.
+
+## Reedwater Loop gameplay wiring (2026-11-20)
+
+Sol checked both mouth crossings and Reed Badge gates, the optional route bypass, the four trainer fights, all three rewards, and fishing at both pier tips. Older saves beside the mouths and Lantern Tunnel’s newly open east shelf cut continued twice. The layering revision passed controller walks on both weir bridge rows, both pier entrances, the Tidetop bridge, and the upper Reedbud sluice deck. A save made before the fix on the affected bridge row continued with the player drawn above the rail. [Wiring and evidence](docs/sideroutes/REEDWATER_WIRING.md)

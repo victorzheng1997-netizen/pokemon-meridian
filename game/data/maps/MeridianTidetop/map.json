@@ -18,6 +18,11 @@
       "map": "MAP_MERIDIAN_REEDCROSS",
       "offset": 0,
       "direction": "right"
+    },
+    {
+      "map": "MAP_MERIDIAN_REEDWATER_LOOP",
+      "offset": 36,
+      "direction": "down"
     }
   ],
   "object_events": [

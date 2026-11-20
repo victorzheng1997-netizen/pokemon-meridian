@@ -1,0 +1,81 @@
+mapscripts MeridianReedwaterLoop_MapScripts {}
+
+script MeridianReedwaterLoop_WestWarden {
+    msgbox(format("That bridge looks solid from here, doesn't it? It took the whole crew to get it to sit still.\pBring me your REED BADGE and I'll let you cross."), MSGBOX_NPC)
+}
+
+script MeridianReedwaterLoop_EastWarden {
+    msgbox(format("The old weir still catches the current. I nearly lost my boots checking it.\pIsla lets REED BADGE holders through. Come back when you've earned yours!"), MSGBOX_NPC)
+}
+
+script MeridianReedwaterLoop_WestSign {
+    msgbox("REEDWATER LOOP\nNorth: TIDETOP TRAIL", MSGBOX_SIGN)
+}
+
+script MeridianReedwaterLoop_EastSign {
+    msgbox("REEDWATER LOOP\nNorth: REEDBUD TOWN", MSGBOX_SIGN)
+}
+
+script MeridianReedwaterLoop_WeirSign {
+    msgbox(format("WEIR POOL\pThese stones slow the water so the reeds can take root. Please leave them where they lie."), MSGBOX_SIGN)
+}
+
+script MeridianReedwaterLoop_Moss {
+    trainerbattle_single(TRAINER_MERIDIAN_REEDWATER_MOSS, MeridianReedwaterLoop_MossIntro, MeridianReedwaterLoop_MossLost)
+    msgbox(format("See where the little ripples stop? Drop your line just past there."), MSGBOX_NPC)
+}
+
+text MeridianReedwaterLoop_MossIntro {
+    format("A Wooper followed my line all the way to the pier. Now it follows me home, too!")
+}
+
+text MeridianReedwaterLoop_MossLost {
+    "Should've let it pick the moves!"
+}
+
+script MeridianReedwaterLoop_Pike {
+    trainerbattle_single(TRAINER_MERIDIAN_REEDWATER_PIKE, MeridianReedwaterLoop_PikeIntro, MeridianReedwaterLoop_PikeLost)
+    msgbox(format("My brother fishes off the other platform. He won't say it, but he taught me everything I know."), MSGBOX_NPC)
+}
+
+text MeridianReedwaterLoop_PikeIntro {
+    format("My Buizel stole my float again. Looks like I'll have to settle this with a battle!")
+}
+
+text MeridianReedwaterLoop_PikeLost {
+    "And there goes my last excuse."
+}
+
+script MeridianReedwaterLoop_Sana {
+    trainerbattle_single(TRAINER_MERIDIAN_REEDWATER_SANA, MeridianReedwaterLoop_SanaIntro, MeridianReedwaterLoop_SanaLost)
+    msgbox(format("I put a blanket down by the pond once. By the time I had my lunch out, three Lotad had joined me."), MSGBOX_NPC)
+}
+
+text MeridianReedwaterLoop_SanaIntro {
+    format("Wait! That Budew is with me. It just likes to walk five paces ahead!")
+}
+
+text MeridianReedwaterLoop_SanaLost {
+    "Now it's eyeing your lunch."
+}
+
+script MeridianReedwaterLoop_Nico {
+    trainerbattle_single(TRAINER_MERIDIAN_REEDWATER_NICO, MeridianReedwaterLoop_NicoIntro, MeridianReedwaterLoop_NicoLost)
+    msgbox(format("If you stand really still by the reeds, Surskit come out and skate. You're allowed to blink."), MSGBOX_NPC)
+}
+
+text MeridianReedwaterLoop_NicoIntro {
+    format("I tried to count a Venipede's feet. I got to three before it ran up my sleeve!")
+}
+
+text MeridianReedwaterLoop_NicoLost {
+    "I lost count again!"
+}
+
+script MeridianReedwaterLoop_NetBall {
+    finditem(ITEM_NET_BALL)
+}
+
+script MeridianReedwaterLoop_Ether {
+    finditem(ITEM_ETHER)
+}

@@ -687,7 +687,9 @@ def validate(warning_limit=12):
             "Lantern Tunnel: the haul road must reach Orlo's sight lane")
     for script in ("Worker", "SuperPotion", "HardStone"):
         require(interaction_reachable(tunnel, f"MeridianLanternTunnel_{script}", after_badge),
-                f"Lantern Tunnel: {script} must be reachable without Rock Smash")
+                f"Lantern Tunnel: {script} must be reachable on foot")
+    require(all((tunnel.id, 36, y) in after_badge for y in range(6, 9)),
+            "Lantern Tunnel: the east shelf cut must be open on foot")
     after_sluice = walk(maps, start, opening_flags | {FIRST_BADGE}, moved)
     after_drum = walk(maps, start, drum_flags, moved)
     sedge = maps["MAP_MERIDIAN_SEDGE_FLATS"]
@@ -710,6 +712,16 @@ def validate(warning_limit=12):
     moved |= moved_object(reedbud, "LOCALID_MERIDIAN_REEDBUD_GATE")
     reed_flags = drum_flags | {REED_BADGE}
     after_reed = walk(maps, start, reed_flags, moved, kiln_gate)
+    loop = maps["MAP_MERIDIAN_REEDWATER_LOOP"]
+    closed_loop = {(x, y) for map_id, x, y in after_drum if map_id == loop.id}
+    mouth_lanes = {(x, y) for x in (4, 5, 72, 73) for y in range(4)}
+    require(closed_loop == mouth_lanes and not any(loop.land_encounter(*xy) for xy in closed_loop),
+            "Reedwater Loop: both pre-badge mouths must stop at the wardens before the grass")
+    for trainer in ("Moss", "Pike", "Sana", "Nico"):
+        script = f"MeridianReedwaterLoop_{trainer}"
+        require(trainer_sight_tiles(loop, script, "0") <= after_reed, f"Unreachable sight line: {script}")
+    for event in loop.objects[2:] + loop.data["bg_events"]:
+        require(interaction_position_reachable(loop, event, after_reed), f"Unreachable Reedwater event: {event}")
     moved |= moved_object(sedge, "LOCALID_MERIDIAN_FINN_REMATCH")
     after_rematch = walk(maps, start, reed_flags, moved, kiln_gate)
     moved |= moved_object(cinder, "LOCALID_MERIDIAN_CINDER_FOREMAN")
@@ -874,7 +886,7 @@ def validate(warning_limit=12):
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
     require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Finn")
     second_badge_maps = {sedge.id} | {name for name in maps if name.startswith("MAP_MERIDIAN_CINDER")}
-    first_badge_maps = {"MAP_MERIDIAN_TIDETOP", tunnel.id} | {
+    first_badge_maps = {"MAP_MERIDIAN_TIDETOP", tunnel.id, loop.id} | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_REEDBUD", "MAP_MERIDIAN_REEDCROSS"))
     }
     third_badge_maps = {"MAP_MERIDIAN_KILN_ROAD"} | {
