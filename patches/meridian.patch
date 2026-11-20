@@ -1141,6 +1141,11 @@ index d7a02311..a579afe3 100644
 +#define FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED 0x1E1
  #define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
  #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
+@@ -668,3 +674,3 @@
+ #define FLAG_UNUSED_0x265  0x265 // Unused Flag
+-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
++#define FLAG_HIDDEN_ITEM_MERIDIAN_ROUTE1_ANTIDOTE 0x266
+ #define FLAG_UNUSED_0x267  0x267 // Unused Flag
 @@ -1341,7 +1347,7 @@
  // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
  

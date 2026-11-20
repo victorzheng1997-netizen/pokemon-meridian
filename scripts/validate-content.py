@@ -227,7 +227,7 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=()):
 
 
 def trainer_sight_tiles(area, script, badge):
-    trainer = next((event for event in area.objects if event["script"] == script), None)
+    trainer = next((event for event in area.objects if event.get("script") == script), None)
     require(trainer is not None, f"{area.name}: missing required battle {script}")
     require(trainer["trainer_type"] == "TRAINER_TYPE_NORMAL" and trainer["flag"] == badge,
             f"{area.name}: {script} has the wrong sight type or visibility flag")
@@ -456,7 +456,7 @@ def deep_map_warnings(source_maps, maps, states, limit):
                     accessible = True
                     break
             if not accessible:
-                label = event.get("local_id", event.get("script", "background event"))
+                label = event.get("local_id", event.get("script") or event.get("item", "background event"))
                 extra = " (scripted positions: " + ", ".join(map(str, sorted(candidates))) + ")" if len(candidates) > 1 else ""
                 warn("interaction", f"{area.name} ({event['x']}, {event['y']}): {label}{extra}")
 

@@ -123,6 +123,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_SOUTH",
       "script": "MeridianBrackish_Lantern"
+    },
+    {
+      "type": "hidden_item",
+      "x": 19,
+      "y": 3,
+      "elevation": 3,
+      "item": "ITEM_ANTIDOTE",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_ROUTE1_ANTIDOTE"
     }
   ]
 }

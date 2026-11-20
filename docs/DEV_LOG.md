@@ -2,6 +2,10 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-11-19 · Route 1 pond nook
+
+A hidden Antidote sits at the base of the tree at (19, 3), reached from the reopened north bank. It uses the engine's hidden-item interaction and permanent flag `0x266`. Muted mGBA checks walked from the road to the tree and back. A full Bag left the Antidote available. After pickup, repeat interaction and native Continue awarded no duplicate. All 69 maps passed validation. ROM SHA-256 `b66aab189b5e4fd8fbe1744cccbdceda1f9d6e7ac11ec57d123f22008d831edd`. [Pickup and Continue](../.local/qa/route1-nook-sol/pickup.log) · [Full Bag retry](../.local/qa/route1-nook-sol/full-bag.log)
+
 ## 2026-11-19 · Route 1 expansion and Center move
 
 Integrated the 56 × 28 Route 1 layout. Added Kitto and Fisher Bram as optional trainers with legal Lv. 5 Gen 9 teams. The Lantern Center keeps its interior map, heal location, scripts, and both exit slots. The new town door opens at slot 0.
