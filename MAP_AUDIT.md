@@ -79,7 +79,7 @@ T is tile placement, V is environment, W is world fit, N is navigation, R is rew
 | Larch's Lab | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Route 1 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Lantern Center | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
-| Route 2 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Route 2 | 7 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Saltbloom Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
 | Saltbloom Mart | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 |
 | Saltbloom Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
@@ -87,11 +87,12 @@ T is tile placement, V is environment, W is world fit, N is navigation, R is rew
 | Tidepool Cave | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 |
 | Tidetop Trail | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Reedbud Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Reedwater Loop | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Reedbud Clinic | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 |
 | Reedbud Supply | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 |
 | Reedbud Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
-| Sedge Flats | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
-| Cinder Quay | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Sedge Flats | 7 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
+| Cinder Quay | 7 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Cinder Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
 | Quay Supply | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
 | Kiln Shed | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
@@ -1146,3 +1147,57 @@ All of these are on the final-polish list.
 ## Reedwater Loop gameplay wiring (2026-11-20)
 
 Sol checked both mouth crossings and Reed Badge gates, the optional route bypass, the four trainer fights, all three rewards, and fishing at both pier tips. Older saves beside the mouths and Lantern Tunnel’s newly open east shelf cut continued twice. The layering revision passed controller walks on both weir bridge rows, both pier entrances, the Tidetop bridge, and the upper Reedbud sluice deck. A save made before the fix on the affected bridge row continued with the player drawn above the rail. [Wiring and evidence](docs/sideroutes/REEDWATER_WIRING.md)
+
+## Reedwater Loop, Tidetop Trail and Reedbud Town (2026-11-20)
+
+Claude composed the Loop and both mouths ([layout](docs/sideroutes/REEDWATER_LAYOUT.md)), and Sol wired them in `f328fbb` ([wiring](docs/sideroutes/REEDWATER_WIRING.md)). Victor found the player's head clipped on the bridge's north deck row. Two layout revisions fixed it: revision 2 raised the rows below the rail and cap pieces, and revision 3 raised the walkable caps themselves. Sol installed revision 3 in `bd4f213`. The rule is in `.local/qa/claude-gate/tools/bridgez.py`:
+- walkable `0x1AA`–`0x1AC` caps, and walkable cells directly below a cap or rail, move to z4;
+- the z3 cells beside them become z0;
+- fishing tips stay z3.
+
+**Claude's mGBA walk on `2f3b7c42…7eff`** (`.local/qa/claude-gate/walk-rw.py`; [log](.local/qa/claude-gate/walk/rw2.log)):
+- **Route:** D-pad input from Tidetop's flats (40, 29) through the mouth to the Loop (4, 0). It continued through the open west gate and along the trail, out and back on the west pier to (14, 16), and over both bridge rows. At (38, 10) the full sprite was drawn. It took the east landing, the east and south shores, the weir view at (39, 18), the west shore back to the trail, and the east pier to (61, 15). It left by the east lane to Reedbud (12, 31) and came back in. [Decks](.local/qa/claude-gate/walk/rw2-decks.png) · [Seams and gates](.local/qa/claude-gate/walk/rw2-seams.png) · [Scenes](.local/qa/claude-gate/walk/rw2-scenes.png)
+- **Badge gate:** with the badge flag cleared, both wardens held at (5, 4) and (72, 4), and the player walked back up to Tidetop.
+- **Lantern Tunnel:** the cut was walkable from (36, 9) up to the east shelf.
+- **Camera:** edge captures under Reedcross (55, 5) and Tidetop (21, 6), and in both south corners.
+- **Defect:** this walk found the cap occlusion that revision 3 fixes. [Frames](.local/qa/claude-gate/walk/rw2-caps.png)
+
+**Claude's recheck on revision 3, `522fd884…a315`** (`.local/qa/claude-gate/walk-rw3.py`; [log](.local/qa/claude-gate/walk/rw3.log)). D-pad steps from stub to cap to deck and back drew the full sprite on every cell at (14, 13), (61, 13) and Reedbud's (20, 15). [Frames](.local/qa/claude-gate/walk/rw3-caps.png)
+
+**Sol's checks** ([wiring](docs/sideroutes/REEDWATER_WIRING.md)):
+- all four trainers and both badge gates;
+- all three pickups, with full-Bag retry and Continue;
+- the Old Rod at both tips, plus spot checks of the Good and Super Rods;
+- older saves at both mouths, the tunnel cut and all three caps, through a repeat Continue;
+- the validator on 76 maps, the assembly scan and the Gen 9 legality check.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Reedwater Loop | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Tidetop Trail (with the Loop mouth and the bridge fix) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Reedbud Town (with the Loop mouth and the crossing fix) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+
+**Why the 8s on the Loop:**
+- **T:** the pond lobes are rectangles joined at native inner corners, and the two reed beds are uniform fills.
+- **V:** the grass between the west pond and the Weir Pool, at x 21–27 on rows 15–19, is plain.
+- **G:** the weir is a line of 2 × 2 sea rocks rather than a built structure, and the platforms reuse Cinder's pier assembly.
+
+These are on the final-polish list. The mouths keep both towns' previous scores.
+
+**The same deck defect on older maps lowers four tile scores to 7.** Reedcross Village, Route 2, Sedge Flats and Cinder Quay's pier use the same `0x1AA`–`0x1BC` pieces at z3.
+- **Evidence:** Reedcross's north deck row clipped the head on ROM `37dd2db8…52d7`. [Frame](.local/qa/claude-gate/walk/rw1-bridges.png) The other three have identical words, and Cinder's pier also has a walkable cap.
+- **Scores:** each map's T drops to 7 until the fix lands. Reedcross Village, last scored 9 in every category above, now has T 7 and is otherwise unchanged.
+- **Fix:** the bridgez rule. Scratch binaries are in `.local/qa/claude-gate/bridgez/`:
+
+  | Map | Cells | SHA-256 prefix |
+  | --- | -: | --- |
+  | Reedcross Village | 36 | `31b975b4` |
+  | Route 2 | 20 | `5e160aa0` |
+  | Sedge Flats | 10 | `37c8a168` |
+  | Cinder Quay | 16 | `220b5044` |
+
+  Reachability is unchanged on all four. On Sedge Flats, the camper at (21, 12) stands on a changed cell and needs a new event elevation.
+- **Order:** under the review gate, this fix comes before Old Quarry Road.
+
+**Not exercised by Claude:** the four trainer fights, fishing, the pickups and the Continue matrix (Sol ran them on these ROMs), and a pacing run, which an optional route doesn't need.
+
