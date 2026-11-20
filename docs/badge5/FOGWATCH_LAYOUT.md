@@ -58,7 +58,7 @@ All four offsets are 0. Replace the old Foghorn `right` −3 / Wrackford `left` 
 | Warp slot 1, cottage door | (16, 8) | To cottage slot 0. Arrival and approach at (16, 9). |
 | Sign, main road (`MeridianFogwatch_Directions`) | (24, 11) | Solid. Read from (24, 10) on the lane. |
 | Sign, market (`MeridianFogwatch_MarketSign`) | (11, 12) | Solid, beside the gateway. Read from (11, 11). |
-| Crate tender (`CRATE_TENDER`) | (21, 17) | Facing left, toward the crates at (18–19, 17), lashing them down. Talk from (20, 17). This keeps the stall cell (20, 16) reachable. |
+| Crate tender (`CRATE_TENDER`) | (17, 17) | Facing right, toward the crates at (18–19, 17), lashing them down. Talk from (16, 17). This is Sol's correction: (21, 17) would have cut off (20, 16–17). The fill then reaches all 323 remaining cells. |
 | Port directions (`PORT_DIRECTIONS`) | (31, 11) | Facing down, beside the exit lane (rows 12–13 stay clear). Talk from (31, 12). |
 | Beach (optional) | (18, 21) | **Request:** please add one ambient resident here, such as a keeper watching the fog bank, facing down. The beach is a side path, so it needs something to find. Neon could draft the line under the new drafting role if you prefer. |
 
