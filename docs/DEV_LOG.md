@@ -2,6 +2,21 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-11-19 · Fresh opening through Gemma
+
+Started from a blank save in muted mGBA on ROM SHA-256 `b66aab189b5e4fd8fbe1744cccbdceda1f9d6e7ac11ec57d123f22008d831edd` (`c9c1e0d`). Chose Fennekin and left Exp. Share off. Used a guided controller run with native captures, battles, purchases and saves.
+
+| Checkpoint | Party | Pacing |
+| --- | --- | --- |
+| Lantern arrival | Fennekin 8, Wingull 2 | Beat Finn and all four Route 1 trainers. Caught Wingull on Route 1. Went into Fisher Bram after Molly with Fennekin at 7/24 HP and a whiteout sent the party home. Beat Bram from full health on the retry, using three Potions. |
+| Saltbloom arrival | Fennekin 10, Shellos 7, Wingull 2 | Healed in Lantern, got the Old Rod, then hooked and caught Shellos off the jetty. Read both gauges, beat Ollie and Lena, and reported to Nora. Shellos fainted against Lena's Tympole. |
+| First Gemma attempt | Fennekin 10, Shellos 8, Wingull 2 | Bought five Potions and spent four on optional Cole. Healed before the leader. Shellos beat Roggenrola, then Rockruff stopped the party. |
+| Second Gemma attempt | Fennekin 11, Shellos 8, Makuhita 8, Wingull 2 | Caught Makuhita in Tidepool Cave and won one wild battle on the way out. Restocked and healed. Shellos beat Roggenrola and finished Binacle. Makuhita took out Rockruff with Arm Thrust. The win used three Potions and Makuhita was the only faint. |
+
+The Old Rod supplied a useful Gym answer without a cave trip before the first attempt. The new Route 1 fights supplied experience for Fennekin and one early recovery trip. Shellos joined after those fights and got its pre-Gym trainer experience from Cole. One early catch, one fishing catch and all pre-Gym route trainers still left this Fennekin party needing a Fighting answer for Rockruff. No dedicated grinding was needed. The route test deliberately took optional battles and covers one starter and one sequence of battle rolls.
+
+A native Continue restored the Shoal Badge, Rock Tomb, Old Rod, trainer flags and survey flags. The player spoke to Gemma again, walked out and healed at Saltbloom Clinic. [New Game](../.local/qa/lantern-opening-sol/start.log) · [Route 1](../.local/qa/lantern-opening-sol/route1.log) · [Fishing and Route 2](../.local/qa/lantern-opening-sol/bridge.log) · [Gym](../.local/qa/lantern-opening-sol/gym.log) · [Cave detour](../.local/qa/lantern-opening-sol/cave.log) · [Continue](../.local/qa/lantern-opening-sol/continue.log)
+
 ## 2026-11-19 · Route 1 pond nook
 
 A hidden Antidote sits at the base of the tree at (19, 3), reached from the reopened north bank. It uses the engine's hidden-item interaction and permanent flag `0x266`. Muted mGBA checks walked from the road to the tree and back. A full Bag left the Antidote available. After pickup, repeat interaction and native Continue awarded no duplicate. All 69 maps passed validation. ROM SHA-256 `b66aab189b5e4fd8fbe1744cccbdceda1f9d6e7ac11ec57d123f22008d831edd`. [Pickup and Continue](../.local/qa/route1-nook-sol/pickup.log) · [Full Bag retry](../.local/qa/route1-nook-sol/full-bag.log)
