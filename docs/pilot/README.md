@@ -1,16 +1,16 @@
 # Kiln Road to Foghorn Walk pilot
 
-The [pilot parties](teams.party) use the pinned Gen 9 move and ability data. The route and field office teams are registered in the original Meridian flag bank. Rue and Kit are still drafts. Mara, Olin, and Leda keep their original IDs and teams. New parties have no held items or custom IVs or EVs.
+The [pilot parties](teams.party) use the pinned Gen 9 move and ability data. The route, field office, and Bellmouth Gym junior teams are registered in the original Meridian flag bank. Mara, Olin, and Leda keep their original IDs and teams. New parties have no held items or custom IVs or EVs.
 
 | Location | Trainers in order | Placement brief |
 | --- | --- | --- |
 | Kiln Road | Ivo (888), Beck (889), Nell (890), Sal (891), Edda (892) | Ivo guards the rock cut on the main road. The other four are optional, around the cut, clay yard, haul road, and kiln turnout. |
-| Bellmouth Gym | Mara (existing), Rue (893), Kit (894) | All three optional. Rue on a side practice lane. Kit at the last signal station. Keep Orrin's normal route readable. |
+| Bellmouth Gym | Mara (existing), Rue (893), Nico (894) | All three optional. Rue calls the short bell from the west side of the upper hall. Nico keeps the long-bell log on the east side. |
 | Sluice field office | Moss (895), Jory (896), Tamsin (897), Wick (898), Arden (899) | Jory and Arden on the route to the vault. The other three optional. See the [scene draft](FIELD_OFFICE.md). |
 | Foghorn Walk | Olin (existing), Alba (900), Eno (901), Bess (902), Kell (903) | All five optional. Alba watches the cliff road. Olin is at the western end, Eno and Bess at the overlooks, and Kell near the east-end shelter. |
 | Wrackford Gym | Leda (existing) | Retain the existing junior. Count her battle as optional before Renn in the curve. |
 
-Use the Sluice Worker class, Emerald Sailor front pic and standard Sailor encounter cue for all five crew. The Gym juniors practice the matchups Orrin uses. Mara demonstrates sound moves, Rue leads with a fast Flying type, and Kit uses Hone Claws before the Linoone matchup. The route and office fights introduce Ground, Water, and Electric coverage without changing Gym teams. The office needs clear return access to Bellmouth Clinic.
+Use the Sluice Worker class, Emerald Sailor front pic and standard Sailor encounter cue for all five crew. The Gym juniors practice the matchups Orrin uses. Mara demonstrates sound moves, Rue leads with a fast Flying type, and Nico uses Hone Claws before the Linoone matchup. The route and office fights introduce Ground, Water, and Electric coverage ahead of the leaders. The office needs clear return access to Bellmouth Clinic.
 
 ## Arrival model
 
@@ -23,13 +23,13 @@ Run `python3 scripts/level-curve.py --pilot --exp-share off`, then repeat with `
 | Pair, all trainers, eight wild wins | 22/22 | 25/25 | 23/23 | 27/27 |
 | Trio, all trainers, eight wild wins | 21/21/21 | 23/24/24 | 22/22/22 | 26/26/26 |
 
-Keep Orrin's Lv. 23 ace and Renn's Lv. 27 ace for the first playtest. With sharing off, a pair taking optional fights arrives within two levels of each ace. With sharing on, a pair taking every fight and eight wild wins reaches ace level. Test matchup difficulty in mGBA with all three starters once maps and placements are ready. The model estimates experience and does not simulate battle decisions, faints, items, or matchup difficulty.
+Keep Orrin's Lv. 23 ace and Renn's Lv. 27 ace for the first playtest. With sharing off, a pair taking every fight and eight wild wins per stretch arrives within two levels of each ace. With sharing on, the same pair reaches ace level. Test matchup difficulty in mGBA with all three starters. The model estimates experience and omits battle decisions, faints, items, and matchup difficulty.
 
 ## Pilot balance and older saves
 
-The full proposed roster above includes Rue and Kit. The live-roster rerun excluded those two draft Gym juniors. It included the registered route fights, the Sluice field office crews, Mara and Leda. Alba is optional in both models.
+The pre-junior baseline used the registered route fights, the Sluice field office crews, Mara and Leda. It predates the two new Bellmouth Gym fights. Alba is optional in both models.
 
-| Live pilot, two Pokémon starting at Lv. 20 | Orrin off | Renn off | Orrin on | Renn on |
+| Pilot before Rue and Nico, two Pokémon starting at Lv. 20 | Orrin off | Renn off | Orrin on | Renn on |
 | --- | --- | --- | --- | --- |
 | Required fights, zero wild wins | 20/20 | 21/21 | 20/20 | 22/22 |
 | All trainers, zero wild wins | 21/21 | 24/24 | 21/21 | 25/25 |
@@ -47,3 +47,13 @@ Each leader's two runs started from copies of the same prepared save. Orrin's te
 Native saves made on the pre-pilot ROM loaded on the new ROM at walkable cells. Kiln Road's obstructed (11, 4) fell back to (10, 52) and its walkable (10, 4) stayed in place. Foghorn Walk's obstructed (3, 9) fell back to (4, 13) and its walkable (12, 6) stayed in place. All four saves preserved their parties, tested Bag contents, badge and story flags, and trainer defeat flags. Controller movement and a second Save and Continue passed. [Legacy save log](../../.local/qa/pilot-balance-sol/legacy.log)
 
 ROM SHA-256 `7d13ef69de9d3b2b61d1b1004134b54fd2b0a015c5b187c96737479e1b319f0b`. All 65 maps passed validation. Foghorn's west sign read from (6, 13) facing up, and neither adjusted route produced an assembly candidate. [Validator](../../.local/qa/pilot-balance-sol/validator.log) · [Sign capture](../../.local/qa/pilot-balance-sol/west-sign-read.png)
+
+## Bellmouth upper hall
+
+Rue (893, flag `0x902`) calls the short bell from (4, 5) and faces east with four tiles of sight. Nico (894, flag `0x903`) keeps the long-bell log at (11, 6) and faces west with three tiles of sight. Nico uses the previously drafted east junior party. The new name distinguishes him from Kit in Cinder Quay. Both parties passed the pinned Gen 9 legality check.
+
+Muted mGBA checks opened the rail with both bells, walked straight up column 8, fought Nico and Rue through their sight lines, and reached Orrin. Native Save and Continue preserved both flags and the repeat dialogue. Separate west- and east-side walks reached Orrin with both juniors still available. [Controller log](../../.local/qa/bellmouth-juniors-sol/controller.log)
+
+The live pilot model now includes both new trainers and reproduces the original full-roster projections above. With all available fights and eight wild wins per stretch, a pair starting at Lv. 20 reaches Orrin at 22/22 with sharing off or 23/23 with sharing on. That is one level per Pokémon above the pre-junior projections. The required-only projection stays at 20/20. [Sharing off](../../.local/qa/bellmouth-juniors-sol/curve-off.log) · [Sharing on](../../.local/qa/bellmouth-juniors-sol/curve-on.log)
+
+Tested ROM SHA-256 `9fcfa6dd2d20c062526736ada880dfb5c40640c7542f1dca52139df2c7ec6fd4`. All 65 maps passed validation.

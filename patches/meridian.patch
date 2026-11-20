@@ -1107,10 +1107,10 @@ index d7a02311..cd3f8ac6 100644
  // These flags are cleared once per day
  // The start and end are byte-aligned because the flags are cleared in byte increments
 diff --git a/include/constants/opponents.h b/include/constants/opponents.h
-index 0724da54..d41901dd 100644
+index 0724da54..f0b30265 100644
 --- a/include/constants/opponents.h
 +++ b/include/constants/opponents.h
-@@ -860,12 +860,62 @@
+@@ -860,12 +860,64 @@
  #define TRAINER_BRENDAN_PLACEHOLDER         853
  #define TRAINER_MAY_PLACEHOLDER             854
  
@@ -1164,6 +1164,8 @@ index 0724da54..d41901dd 100644
 +#define TRAINER_MERIDIAN_KILN_NELL            890
 +#define TRAINER_MERIDIAN_KILN_SAL             891
 +#define TRAINER_MERIDIAN_KILN_EDDA            892
++#define TRAINER_MERIDIAN_GYM_RUE              893
++#define TRAINER_MERIDIAN_GYM_NICO             894
 +#define TRAINER_MERIDIAN_FOGHORN_ALBA         900
 +#define TRAINER_MERIDIAN_FOGHORN_ENO          901
 +#define TRAINER_MERIDIAN_FOGHORN_BESS         902
@@ -1550,10 +1552,10 @@ index e1703383..811cd7ba 100644
    ]
  }
 diff --git a/src/data/trainers.party b/src/data/trainers.party
-index fbe4a37f..f82e1ad8 100644
+index fbe4a37f..b50c9205 100644
 --- a/src/data/trainers.party
 +++ b/src/data/trainers.party
-@@ -16877,3 +16877,950 @@ Double Battle: No
+@@ -16877,3 +16877,988 @@ Double Battle: No
  Kyogre
  Level: 5
  IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
@@ -2268,6 +2270,44 @@ index fbe4a37f..f82e1ad8 100644
 +- Ice Fang
 +- Ice Shard
 +- Mud-Slap
++
++=== TRAINER_MERIDIAN_GYM_RUE ===
++Name: RUE
++Class: Expert
++Pic: Expert F
++Gender: Female
++Music: Female
++
++Taillow
++Level: 19
++Ability: Guts
++- Quick Attack
++- Wing Attack
++
++Zigzagoon
++Level: 19
++Ability: Pickup
++- Headbutt
++- Sand Attack
++
++=== TRAINER_MERIDIAN_GYM_NICO ===
++Name: NICO
++Class: Sailor
++Pic: Sailor
++Gender: Male
++Music: Male
++
++Rookidee
++Level: 19
++Ability: Keen Eye
++- Peck
++- Hone Claws
++
++Linoone
++Level: 20
++Ability: Gluttony
++- Headbutt
++- Sand Attack
 +
 +=== TRAINER_MERIDIAN_SLUICE_MOSS ===
 +Name: MOSS

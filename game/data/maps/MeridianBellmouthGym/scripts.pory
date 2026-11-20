@@ -59,6 +59,32 @@ text MeridianBellmouthGym_MaraLost {
     "You cut our rehearsal short!"
 }
 
+script MeridianBellmouthGym_Rue {
+    trainerbattle_single(TRAINER_MERIDIAN_GYM_RUE, MeridianBellmouthGym_RueIntro, MeridianBellmouthGym_RueLost)
+    msgbox(format("My Taillow gets out fast. If you're bringing Fighting moves for ORRIN, keep an answer for his Staravia."), MSGBOX_NPC)
+}
+
+text MeridianBellmouthGym_RueIntro {
+    format("RUE: I call the short bell. I only get one note, so it had better carry!\pTaillow, let's hear yours!")
+}
+
+text MeridianBellmouthGym_RueLost {
+    "You were ready before the echo."
+}
+
+script MeridianBellmouthGym_Nico {
+    trainerbattle_single(TRAINER_MERIDIAN_GYM_NICO, MeridianBellmouthGym_NicoIntro, MeridianBellmouthGym_NicoLost)
+    msgbox(format("My Rookidee likes to take a turn to sharpen its claws. Give it a free turn and see what happens."), MSGBOX_NPC)
+}
+
+text MeridianBellmouthGym_NicoIntro {
+    format("NICO: I keep the long-bell log. Some nights there's one mark on the whole page.\pRookidee, give me something to write down!")
+}
+
+text MeridianBellmouthGym_NicoLost {
+    "That one's going in the log."
+}
+
 script MeridianBellmouthGym_Orrin {
     trainerbattle_single(TRAINER_MERIDIAN_ORRIN, MeridianBellmouthGym_OrrinIntro, MeridianBellmouthGym_OrrinLost, MeridianBellmouthGym_OrrinWon)
     lock

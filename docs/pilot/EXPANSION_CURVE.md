@@ -7,7 +7,7 @@ python3 scripts/level-curve.py --expansion --exp-share off
 python3 scripts/level-curve.py --expansion --exp-share on
 ```
 
-The [route and dungeon inputs](expansion-curve.json) reuse existing and pilot parties where available. Other route and dungeon parties supply species and levels for experience estimates. The [junior parties](expansion-juniors.party) specify abilities and moves for all proposed juniors outside Bellmouth. Bellmouth reuses Rue and Kit from the [pilot parties](teams.party). All eight existing juniors stay in the model. Draft teams use the pinned Gen 9 data without custom stats or held items.
+The [route and dungeon inputs](expansion-curve.json) reuse existing and pilot parties where available. Other route and dungeon parties supply species and levels for experience estimates. The [junior parties](expansion-juniors.party) specify abilities and moves for all proposed juniors outside Bellmouth. Bellmouth uses the registered Mara, Rue and Nico teams. The draft teams use the pinned Gen 9 data without custom stats or held items.
 
 ## Density and order
 
@@ -16,7 +16,7 @@ The [route and dungeon inputs](expansion-curve.json) reuse existing and pilot pa
 | Gemma | Route 1: 5. Route 2: 5. | Tidepool Cave: 2 existing fights | Cole, Ash, Bramble |
 | Isla | Tidetop Trail: 5 | Reedbud Pump House: 4 | Taiga, Sorrel, Mallow |
 | Tilda | Sedge Flats: 6 | Finn rematch: 1 | Kit, Pyra, Clay |
-| Orrin | Kiln Road: 5 | | Mara, Rue, Kit |
+| Orrin | Kiln Road: 5 | | Mara, Rue, Nico |
 | Renn | Foghorn Walk: 5 | Bellmouth field office: 5. Dry Dock salvage barge: 5. | Leda, Jett, Neri, Cove |
 | Halda | Wrackyard: 6 | Copperhold relay headquarters: 5 | Luce, Coil, Mica, Ohm |
 | Corwin | Copperline: 6 | | Nila, Finch, Shear, Kite, Eider |
@@ -44,4 +44,4 @@ The pair starts at Lv. 5 after the opening battle with Finn. The model rotates o
 - **Required fights only, zero wild wins** flags all eight leaders in both sharing modes. Use the required-only output as a lower bound for a player who skips most battles.
 - **All main stretch fights and eight wild wins, sharing on** puts the pair one or two levels above the ace at Gyms 1–7. Test those matchups before adding higher-level trainer parties to the mandatory path.
 
-The expansion-only parties and density inputs are planning data. The model also includes the pilot teams registered on Kiln Road, in the Sluice field office, and on Foghorn Walk.
+The expansion-only parties and density inputs are planning data. The model also includes the pilot teams registered on Kiln Road, in Bellmouth Gym and the Sluice field office, and on Foghorn Walk.

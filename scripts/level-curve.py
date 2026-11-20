@@ -41,7 +41,7 @@ STRETCHES = (
 
 PILOT = (
     Stretch("Orrin", (("Kiln Road", ("Kiln Ivo", "Kiln Beck", "Kiln Nell", "Kiln Sal", "Kiln Edda")),),
-            after_route=("Mara", "Gym Rue", "Gym Kit")),
+            after_route=("Mara", "Gym Rue", "Gym Nico")),
     Stretch("Renn", (("Foghorn Walk", ("Olin", "Foghorn Alba", "Foghorn Eno", "Foghorn Bess", "Foghorn Kell")),),
             before_route=("Sluice Moss", "Sluice Jory", "Sluice Tamsin", "Sluice Wick", "Sluice Arden"),
             after_route=("Leda",)),
@@ -265,7 +265,7 @@ def print_projections(teams, wild, award, *, exp_share):
 
 
 def print_pilot_projections(teams, wild, award, *, exp_share):
-    print("Pilot draft | Starting level | Orrin | Renn")
+    print("Pilot roster | Starting level | Orrin | Renn")
     for count, wild_wins, optionals in ((2, 0, False), (2, 0, True), (2, 8, True), (3, 8, True)):
         rolls = project(PILOT, 20, count, wild_wins, optionals, teams, wild, award,
                         exp_share=exp_share, required=PILOT_REQUIRED)
@@ -298,14 +298,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exp-share", choices=("off", "on"), default="off")
     scope = parser.add_mutually_exclusive_group()
-    scope.add_argument("--pilot", action="store_true", help="include drafted teams through the Dock Badge")
+    scope.add_argument("--pilot", action="store_true", help="model registered teams through the Dock Badge")
     scope.add_argument("--expansion", action="store_true", help="model expansion densities for all eight Gyms")
     args = parser.parse_args()
-    drafts = []
-    if args.pilot or args.expansion:
-        drafts.append(DRAFTS / "teams.party")
-    if args.expansion:
-        drafts.append(DRAFTS / "expansion-juniors.party")
+    drafts = [DRAFTS / "expansion-juniors.party"] if args.expansion else []
     teams = trainer_teams(*drafts)
     wild = wild_tables()
     award = load_experience()

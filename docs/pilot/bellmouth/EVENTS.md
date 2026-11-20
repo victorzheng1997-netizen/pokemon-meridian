@@ -14,7 +14,7 @@
 | --- | --- |
 | Clinic | Keep entry return, nurse, heal point, and PC. |
 | Shipping office | Keep entry return, Pell's public counter and records interaction. The pre-lead version points to the field office and leaves the lead unset. Return dialogue for saves that already have the lead. |
-| Gym | Keep entry return, guide, short and long bell interactions, signal rail, Mara, Orrin and badge/TM rewards. Add drafted Rue and Kit optional objects after layout handoff. |
+| Gym | Keep entry return, guide, short and long bell interactions, signal rail, Mara, Orrin and badge/TM rewards. Rue faces east from (4, 5) with four tiles of sight. Nico faces west from (11, 6) with three. Both have bypasses in the upper hall. |
 | Department store 1F | Exterior return, up stairs, Mae and Solly, floor directory. Mae opens stock menu. |
 | Department store 2F | Down stairs, Idra and Linnet, floor directory. Idra opens stock menu. |
 | Maritime museum | Exterior return, Ina, Umi and all six [exhibits](README.md#museum-exhibit-placement). Place plaques to be readable from the public aisle. |

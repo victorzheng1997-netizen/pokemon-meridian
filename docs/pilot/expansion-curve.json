@@ -28,7 +28,7 @@
     "leader": "Orrin",
     "sections": [
       {"name": "Kiln Road", "habitat": "Kiln Road", "trainers": ["Kiln Ivo", "Kiln Beck", "Kiln Nell", "Kiln Sal", "Kiln Edda"], "required": ["Kiln Ivo"]},
-      {"name": "Bellmouth Gym juniors", "trainers": ["Mara", "Gym Rue", "Gym Kit"]}
+      {"name": "Bellmouth Gym juniors", "trainers": ["Mara", "Gym Rue", "Gym Nico"]}
     ]
   },
   {
