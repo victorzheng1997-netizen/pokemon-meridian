@@ -846,3 +846,27 @@ Sol also verified:
 **Why V is 8:** the old route's interior hedge columns east of the bridges still read as filler walls.
 
 **Not exercised:** the fresh opening through Gemma on the longer route. Sol's baseline run (`88b4e8e`) used the old Route 2.
+
+## Saltbloom Gym juniors and dais (2026-11-20)
+
+**Layout:** Claude restored Rustboro Gym's native five-tile dais under Gemma in `d294c01`, replacing a stretched nine-tile version. In `5b07cc3` the unreachable floor behind the left cap became solid.
+
+**Juniors:** Sol added Ellis and Nava in `3a39647`. Ellis moved from my handoff cell (5, 4) to (5, 5): the restored dais cap closed row 3, so the east bypass had to run along row 4. Sol caught this in mGBA.
+
+**Claude's mGBA walk** on ROM SHA-256 `34e6cd7e93de83bbc92d71f7594d279e9085a1a97a2183617c94189dd399ed58` (log `.local/qa/claude-gate/walk/sgym.log`, frames `.local/qa/claude-gate/lantern/sgym-sheet.png`):
+- Stepping from (9, 6) to (9, 5) triggers Ellis, who walks over to the player.
+- Stepping from (13, 9) to (13, 8) triggers Nava.
+- From the east corridor, up to row 4, west along row 4 and up to (7, 3) in front of Gemma: no trigger.
+
+**Sol's pacing:** with both juniors, Shellos arrives at Lv. 10. Gemma still took one loss and a cave catch to beat.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Saltbloom Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+
+**Tile-pair audit:** an OpenCode audit of tile pairs across all 69 maps (`.local/qa/oc-native-pairs/`) was too noisy to use. Several Gym tilesets have only one native reference map, so most flags were ordinary floor and wall fills.
+
+Claude's narrower filter looked for secondary tiles that never touch a copy of themselves in Emerald but do in Meridian (script: the inline check recorded in this session; renders in `.local/qa/claude-gate/audit/`). Its hits were checked by eye:
+- **The dais:** the only defect confirmed so far, and fixed above.
+- **Reedbud Gym's floor and railings, and the Lab's `0x210` wall band:** these render as intended.
+- **Copperhold, Cinder, Highmoor and Bellmouth Gym hits:** queued for the final polish pass.
