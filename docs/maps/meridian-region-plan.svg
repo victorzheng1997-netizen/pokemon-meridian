@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 811" width="690" height="811" role="img" aria-labelledby="meridian-sketch-title meridian-sketch-desc">
     <title id="meridian-sketch-title">Meridian Coast regional design reference</title>
-    <desc id="meridian-sketch-desc">North is up. The main route passes Seabell Town, Lantern Town, Saltbloom Town, Tidepool Cave, Reedcross Village, Reedbud Town, Cinder Quay, Clayturn Town, Bellmouth City, Fogwatch Village, Wrackford Port, Copperhold City, Windbreak Village, Highmoor Town, and Coldrun Village. Crown Landing connects to the planned League approach and Gull’s Rest Island. Circles number the Gyms in badge order. Squares mark the eight Gym-free settlements.</desc>
+    <desc id="meridian-sketch-desc">North is up. The main route passes Seabell Town, Lantern Town, Saltbloom Town, Tidepool Cave, Reedcross Village, Reedbud Town, Cinder Quay, Clayturn Town, Bellmouth City, Fogwatch Village, Wrackford Port, Copperhold City, Windbreak Village, Highmoor Town, and Coldrun Village. Crown Landing connects to the planned League approach and Gull’s Rest Island. Circles number the Gyms in badge order. Squares mark the eight Gym-free settlements. A thinner line marks Reedwater Loop, an optional side route south of Reedcross Village.</desc>
   <style>
     .shore { fill: #3b4d3b; stroke: #7dac9f; stroke-width: 2; stroke-linejoin: round; }
     .shoreline { fill: none; stroke: #7dac9f; stroke-width: 1.5; opacity: .32; }
@@ -16,6 +16,8 @@
     }
     .existing { stroke: #d5e8d4; }
     .trail { stroke: #ffd0a7; stroke-dasharray: 6 5; }
+    .side { stroke-width: 2.2; }
+    .side-label { font-size: 12px; }
 
     .sea-route { stroke: #a9daf6; stroke-dasharray: 1 6; stroke-width: 2.5; }
     .node { fill: #0c0c0c; stroke-width: 2.4; stroke-dasharray: none; }
@@ -97,6 +99,7 @@
       <path class="line existing" d="M87 655C127 655 139 643 166 647L219 655q42 0 61-9t68 9q12 1 22-12t27-18q20-13 46-5l39 3q23 0 41-11t34-1l33 12"/>
       <path class="line existing" d="M590 623c6-40-5-72-35-90s-75-23-87-49-7-48-7-77q26-24 55-15t82-6c-1-31-24-54-43-63s-41-23-44-48q-27-22-62-18t-73-14c-18-17-17-42-39-52s-41-50-41-80"/>
       <path class="line trail" d="M296 111q-45-17-68 16t-75 31"/>
+      <path class="line existing side" d="M424 619q2 20 29 21t29-17"/>
       <path class="line existing" d="M598 386q19-7 36 13"/>
       <path class="line existing" d="m474 466-10-10-7 12"/>
       <path class="line" stroke="#a9daf6" d="m104 258 5 10 10-4"/>
@@ -114,6 +117,7 @@
       <text class="on-land minor" x="276" y="636" text-anchor="middle">Route 2</text>
       <text class="on-land minor" x="441" y="572" text-anchor="middle">Tidetop Trail</text>
       <text class="on-land minor" x="565" y="588" text-anchor="middle">Sedge Flats</text>
+      <text class="on-land minor side-label" x="453" y="654" text-anchor="middle">Reedwater Loop</text>
 
 
 
@@ -148,7 +152,7 @@
         <text class="on-land" x="449" y="607" text-anchor="middle">Reedcross Village</text>
       </g>
       <circle class="gym-existing" cx="482" cy="623" r="10"/><text class="badge" x="482" y="623">2</text>
-      <text class="on-land" x="475" y="649" text-anchor="middle">Reedbud Town</text>
+      <text class="on-land" x="500" y="673" text-anchor="middle">Reedbud Town</text>
       <circle class="gym-existing" cx="590" cy="623" r="10"/><text class="badge" x="590" y="623">3</text>
       <text class="on-land" x="605" y="650" text-anchor="middle">Cinder Quay</text>
       <g class="gym-free planned" data-town="Clayturn Town" role="img" aria-label="Clayturn Town, planned settlement without a Gym">
