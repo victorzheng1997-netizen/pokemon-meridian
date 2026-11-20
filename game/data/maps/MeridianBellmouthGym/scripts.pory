@@ -11,9 +11,9 @@ script MeridianBellmouthGym_Guide {
     if (flag(FLAG_BADGE04_GET)) {
         msgbox(format("The next time a boat comes in, you'll know the call by ear."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_SIGNAL_GATE)) {
-        msgbox(format("Clear signal. ORRIN's ready. Save your Fighting moves for the two on the ground. His Staravia can turn the tables with Wing Attack."), MSGBOX_NPC)
+        msgbox(format("That's a clean call. ORRIN heard it. Save your Fighting moves for the two on the ground. His Staravia can catch you with Wing Attack."), MSGBOX_NPC)
     } else {
-        msgbox(format("A practice call is short, then long. Short bell on your left. Long bell on your right.\pWant a warm-up? MARA keeps the right station. A Makuhita from TIDEPOOL CAVE can learn Force Palm."), MSGBOX_NPC)
+        msgbox(format("Listen. Short, then long. That's how a boat calls in. Short bell on your left, long bell on your right.\pMARA's at the right station if you want a warm-up. A Makuhita from TIDEPOOL CAVE can learn Force Palm."), MSGBOX_NPC)
     }
 }
 
@@ -48,7 +48,7 @@ script MeridianBellmouthGym_LongBell {
 
 script MeridianBellmouthGym_Mara {
     trainerbattle_single(TRAINER_MERIDIAN_MARA, MeridianBellmouthGym_MaraIntro, MeridianBellmouthGym_MaraLost)
-    msgbox(format("My Whismur starts quiet. Give her a second and the whole hall will hear."), MSGBOX_NPC)
+    msgbox(format("My Whismur starts off squeaking like a loose floorboard. Wait till she gets going. The whole hall hears it!"), MSGBOX_NPC)
 }
 
 text MeridianBellmouthGym_MaraIntro {
@@ -77,7 +77,7 @@ script MeridianBellmouthGym_OrrinWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("You kept your head when it got loud. That's what I ask of anyone on my watch."))
+    msgbox(format("ORRIN: Whole hall ringing and you still knew what to do. I'd take you on my watch."))
     call(MeridianBellmouthGym_ShippingLead)
     call(MeridianBellmouthGym_GiveTM)
     release
@@ -85,9 +85,9 @@ script MeridianBellmouthGym_OrrinWon {
 
 script(local) MeridianBellmouthGym_ShippingLead {
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("Berth three. Take PELL's lead east through FOGHORN WALK. The road follows the cliff to WRACKFORD PORT."))
+        msgbox(format("Berth three. That's across the mouth of the harbor. Take PELL's lead east through FOGHORN WALK. The cliff road goes straight to WRACKFORD PORT."))
     } else {
-        msgbox(format("Looking for a shipment from CINDER QUAY? Ask PELL for the returns at the shipping office next door."))
+        msgbox(format("CINDER QUAY sent the crates? Go next door. PELL keeps the returns in the shipping office. He'll know what to look for."))
     }
     return
 }
@@ -104,7 +104,7 @@ script(local) MeridianBellmouthGym_GiveTM {
 }
 
 text MeridianBellmouthGym_OrrinIntro {
-    format("Out on the water, you turn when you hear the bell. Here, you get to decide how to answer it.\pLet's see how well you listen.")
+    format("ORRIN: On the water, I turn when the bell tells me. In here, you get to choose what you do when it rings.\pHear that? Your turn.")
 }
 
 text MeridianBellmouthGym_OrrinLost {

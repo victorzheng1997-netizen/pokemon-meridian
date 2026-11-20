@@ -17,7 +17,7 @@ script MeridianKilnRoad_North {
 }
 
 script MeridianKilnRoad_Brickmaker {
-    msgbox(format("We rake the kiln ash over these beds to keep the clay warm. Wild Numel keep napping in it, so watch your step!"), MSGBOX_NPC)
+    msgbox(format("We rake the ash over the clay so it holds the heat. I've shooed three Numel off it already today!\pAnd there's the first one coming back... Mind your feet."), MSGBOX_NPC)
 }
 
 script MeridianKilnRoad_Kiln {

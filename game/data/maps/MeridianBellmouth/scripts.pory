@@ -43,7 +43,7 @@ script MeridianBellmouth_DockWatch {
     if (flag(FLAG_BADGE03_GET) && !flag(FLAG_MERIDIAN_GOOD_ROD_RECEIVED)) {
         lock
         faceplayer
-        msgbox(format("Boats are running late again. Might as well fish. Here, this line can reach the deeper water."))
+        msgbox(format("Late again. I brought this rod to pass the time, but I can't hear the bell over my own reel.\pHere, you take it. It'll reach the deeper water."))
         giveitem(ITEM_GOOD_ROD)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_GOOD_ROD_RECEIVED)
@@ -54,13 +54,13 @@ script MeridianBellmouth_DockWatch {
     lock
     faceplayer
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("Fog's swallowed the harbor mouth. Three rings means a boat's coming in."))
+        msgbox(format("Fog's swallowed the harbor mouth again. Hold still a second.\pThree rings and you know there's a boat coming, even if you can't see the bow."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
             msgbox(format("If the signal's clear, you can turn a boat before you see the rocks."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("If your manifest says WRACKFORD PORT, put it somewhere dry. Water gets right up the quay."))
+            msgbox(format("WRACKFORD PORT? Put that manifest somewhere dry. Last time I went down there, the crew didn't even look up when the water hit their knees."))
         }
     }
     release
