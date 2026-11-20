@@ -1,5 +1,6 @@
 mapscripts MeridianReedbud_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        call(MeridianReedbud_SyncLegacyPumpHouse)
         if (flag(FLAG_BADGE02_GET)) {
             setobjectxyperm(LOCALID_MERIDIAN_REEDBUD_GATE, 35, 10)
             setobjectmovementtype(LOCALID_MERIDIAN_REEDBUD_GATE, MOVEMENT_TYPE_FACE_DOWN)
@@ -22,6 +23,14 @@ mapscripts MeridianReedbud_MapScripts {
             setmetatile(22, 20, 0x1AC, TRUE)
         }
     }
+}
+
+script MeridianReedbud_SyncLegacyPumpHouse {
+    if (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ) && !flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
+        setflag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)
+        setflag(FLAG_ITEM_MERIDIAN_PUMP_ETHER)
+    }
+    return
 }
 
 script MeridianReedbud_Welcome {
@@ -57,13 +66,25 @@ script MeridianReedbud_Bess {
         msgbox(format("You'll find CINDER QUAY past the east gate. I'll stay and keep this wheel oiled."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
         msgbox(format("Hear it? Same little catch on every turn. I told them it still worked.\pTake that receipt to ISLA at the GYM. She'll listen."), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
+        msgbox(format("They called off the cart? Ha! Go on, then. The drum's across the plank. Put an ear to it."), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_REEDBUD_SLUICE_OPEN)) {
+        msgbox(format("The plank's down. Did you see the SLUICE crew waiting by the pool? Ask them why they need a cart for a drum that still turns."), MSGBOX_NPC)
     } else {
-        msgbox(format("They wanted me to put the old drum out with the scrap. But I've oiled that thing for years. It's across the channel.\pTurn this wheel and the plank will come down."), MSGBOX_NPC)
+        msgbox(format("I know that rattle. I've oiled the SLUICE WORKS drum myself since I was knee-high.\pTurn this wheel and the plank'll come down. Go hear it for yourself."), MSGBOX_NPC)
     }
 }
 
 script MeridianReedbud_GymWatch {
-    msgbox(format("ISLA told me to keep an eye out for anyone asking about the drum. That's me, keeping an eye out.\pBESS is at the SLUICE WORKS, south of here."), MSGBOX_NPC)
+    if (flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
+        msgbox(format("The SLUICE crew cleared off? Then go see what they were in such a rush to take. ISLA's right here when you get back."), MSGBOX_NPC)
+    } else {
+        msgbox(format("ISLA said to send anyone asking about the drum to BESS. She's down at the SLUICE WORKS. Mind the wet boards."), MSGBOX_NPC)
+    }
+}
+
+script MeridianReedbud_PumpLookout {
+    msgbox(format("This old thing? Scrap. Soon as the cart rolls in, it's gone.\pGot a problem with that? Take it up with MERRIT in the pump house. Right behind me."), MSGBOX_NPC)
 }
 
 script(local) MeridianReedbud_LowerPlank {
@@ -99,6 +120,8 @@ script MeridianReedbud_Drum {
     lock
     if (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
         msgbox(format("The old drum still turns. A receipt on the side is stamped CINDER QUAY."))
+    } elif (!flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
+        msgbox(format("The drum gives a little clack… It's still turning just fine.\pA SLUICE crew is waiting to haul it away. Their pump house is just east of the deck."))
     } else {
         msgbox(format("The old drum turns cleanly. It still carries a full ribbon of tide marks.\pA replacement receipt is tucked under the latch. It bears a CINDER QUAY stamp.\pISLA will want to see this."))
         setflag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)

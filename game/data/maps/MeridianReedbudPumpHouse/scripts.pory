@@ -1,0 +1,91 @@
+mapscripts MeridianReedbudPumpHouse_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(MeridianReedbud_SyncLegacyPumpHouse)
+    }
+}
+
+script MeridianReedbudPumpHouse_Noll {
+    trainerbattle_single(TRAINER_MERIDIAN_PUMP_NOLL, MeridianReedbudPumpHouse_NollIntro, MeridianReedbudPumpHouse_NollLost)
+    msgbox(format("My orders just said mind the door. They never said what was wrong with the drum."), MSGBOX_NPC)
+}
+
+text MeridianReedbudPumpHouse_NollIntro {
+    format("I was told to mind the door. Usually that means I get to finish my sandwich.\pAll right, MACHOP. Up you get.")
+}
+
+text MeridianReedbudPumpHouse_NollLost {
+    format("Well, there goes my break.")
+}
+
+script MeridianReedbudPumpHouse_Etta {
+    trainerbattle_single(TRAINER_MERIDIAN_PUMP_ETTA, MeridianReedbudPumpHouse_EttaIntro, MeridianReedbudPumpHouse_EttaLost)
+    msgbox(format("BESS can tell how the old drum's running just by the sound. I've been trying to learn that."), MSGBOX_NPC)
+}
+
+text MeridianReedbudPumpHouse_EttaIntro {
+    format("Hear that gurgle? That's a happy pump. If it goes quiet, shout. If it bangs, run!\pTYMPOLE! Give 'em a song louder than the pump!")
+}
+
+text MeridianReedbudPumpHouse_EttaLost {
+    format("Hah! You heard that one.")
+}
+
+script MeridianReedbudPumpHouse_Nibs {
+    trainerbattle_single(TRAINER_MERIDIAN_PUMP_NIBS, MeridianReedbudPumpHouse_NibsIntro, MeridianReedbudPumpHouse_NibsLost)
+    msgbox(format("That's a good set of parts. Too good, maybe…\pWhy send brand-new collars for a drum that never broke?"), MSGBOX_NPC)
+}
+
+text MeridianReedbudPumpHouse_NibsIntro {
+    format("See those shiny brass collars? I polished every one! Go on, have a look.\pA look! I never said you could touch!")
+}
+
+text MeridianReedbudPumpHouse_NibsLost {
+    format("Now I've got prints all over them.")
+}
+
+script MeridianReedbudPumpHouse_Merrit {
+    lock
+    faceplayer
+    goto_if_not_defeated(TRAINER_MERIDIAN_PUMP_NOLL, MeridianReedbudPumpHouse_MerritBusy)
+    goto_if_not_defeated(TRAINER_MERIDIAN_PUMP_ETTA, MeridianReedbudPumpHouse_MerritBusy)
+    goto_if_not_defeated(TRAINER_MERIDIAN_PUMP_NIBS, MeridianReedbudPumpHouse_MerritBusy)
+    msgbox(format("Didn't think you'd get past NIBS. He's been itching to show somebody those parts.\pWell? My copy of the order's on the desk. Go on and read it."))
+    release
+}
+
+script(local) MeridianReedbudPumpHouse_MerritBusy {
+    msgbox(format("I trust my crew with that pump. If they tell you to step back, you step back.\pNOLL's by the door. ETTA's at the intake. NIBS is in the parts."))
+    release
+}
+
+script MeridianReedbudPumpHouse_Desk {
+    lockall
+    if (flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
+        msgbox(format("REEDBUD DRUM. Bench test passed. Scrap pickup canceled.\pA copy of the replacement receipt is still tucked under the drum's latch."))
+    } else {
+        goto_if_not_defeated(TRAINER_MERIDIAN_PUMP_NOLL, MeridianReedbudPumpHouse_DeskHeld)
+        goto_if_not_defeated(TRAINER_MERIDIAN_PUMP_ETTA, MeridianReedbudPumpHouse_DeskHeld)
+        goto_if_not_defeated(TRAINER_MERIDIAN_PUMP_NIBS, MeridianReedbudPumpHouse_DeskHeld)
+        msgbox(format("SLUICE WORKS ORDER\pREEDBUD GAUGE DRUM. Bench test passed. Drum turns freely.\pSCRAP ON COLLECTION. Replacement dispatched from CINDER QUAY."))
+        applymovement(LOCALID_MERIDIAN_PUMP_MERRIT, moves(face_left))
+        waitmovement(LOCALID_MERIDIAN_PUMP_MERRIT)
+        msgbox(format("MERRIT: I was there for the bench test. It passed clean. They sent the cart anyway.\p…Ah, forget the cart. Call it off. BESS can keep her drum."))
+        fadescreen(FADE_TO_BLACK)
+        setflag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)
+        removeobject(LOCALID_MERIDIAN_PUMP_NOLL)
+        removeobject(LOCALID_MERIDIAN_PUMP_ETTA)
+        removeobject(LOCALID_MERIDIAN_PUMP_NIBS)
+        removeobject(LOCALID_MERIDIAN_PUMP_MERRIT)
+        fadescreen(FADE_FROM_BLACK)
+    }
+    releaseall
+}
+
+script(local) MeridianReedbudPumpHouse_DeskHeld {
+    msgbox(format("MERRIT: Leave my papers be a minute, will you? Once my crew's heard you out, I'll show you the order."))
+    releaseall
+}
+
+script MeridianReedbudPumpHouse_Ether {
+    finditem(ITEM_ETHER)
+}

@@ -1,8 +1,8 @@
 diff --git a/data/event_scripts.s b/data/event_scripts.s
-index bc9688b6..1eace592 100644
+index bc9688b6..b8bb4dcb 100644
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -129,6 +129,80 @@ gStdScripts::
+@@ -129,6 +129,81 @@ gStdScripts::
  	.4byte Std_ReceivedItem            @ STD_RECEIVED_ITEM
  gStdScripts_End::
  
@@ -79,11 +79,12 @@ index bc9688b6..1eace592 100644
 +	.include "data/maps/MeridianReedcrossWestHouse/scripts.inc"
 +	.include "data/maps/MeridianReedcrossMenderHouse/scripts.inc"
 +	.include "data/maps/MeridianReedcrossEastHouse/scripts.inc"
++	.include "data/maps/MeridianReedbudPumpHouse/scripts.inc"
 +
  
  	.include "data/maps/PetalburgCity/scripts.inc"
  	.include "data/maps/SlateportCity/scripts.inc"
-@@ -1733,7 +1807,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+@@ -1733,7 +1808,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
  	.include "data/scripts/test_signpost.inc"
  	.include "data/scripts/follower.inc"
  	.include "data/text/save.inc"
@@ -93,10 +94,10 @@ index bc9688b6..1eace592 100644
  	.include "data/scripts/battle_frontier.inc"
  	.include "data/scripts/apricorn_tree.inc"
 diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
-index 2b25587a..5455a655 100644
+index 2b25587a..36322add 100644
 --- a/data/layouts/layouts.json
 +++ b/data/layouts/layouts.json
-@@ -9323,6 +9323,809 @@
+@@ -9323,6 +9323,820 @@
        "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
        "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
        "layout_version": "frlg"
@@ -903,11 +904,22 @@ index 2b25587a..5455a655 100644
 +      "border_filepath": "data/layouts/MeridianReedcrossEastHouse/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianReedcrossEastHouse/map.bin",
 +      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_REEDBUD_PUMP_HOUSE",
++      "name": "MeridianReedbudPumpHouse_Layout",
++      "width": 22,
++      "height": 14,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Facility",
++      "border_filepath": "data/layouts/MeridianBellmouthSluice1F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianReedbudPumpHouse/map.bin",
++      "layout_version": "emerald"
      }
    ]
  }
 diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
-index d6320f48..3d282bb9 100644
+index d6320f48..5237b122 100644
 --- a/data/maps/map_groups.json
 +++ b/data/maps/map_groups.json
 @@ -74,7 +74,8 @@
@@ -920,7 +932,7 @@ index d6320f48..3d282bb9 100644
    ],
    "gMapGroup_TownsAndRoutes": [
      "PetalburgCity",
-@@ -1160,5 +1161,80 @@
+@@ -1160,5 +1161,81 @@
    ],
    "gMapGroup_IndoorSevenIslandRoute_Frlg": [
      "SevenIsland_SevaultCanyon_House_Frlg"
@@ -998,7 +1010,8 @@ index d6320f48..3d282bb9 100644
 +    "MeridianReedcross",
 +    "MeridianReedcrossWestHouse",
 +    "MeridianReedcrossMenderHouse",
-+    "MeridianReedcrossEastHouse"
++    "MeridianReedcrossEastHouse",
++    "MeridianReedbudPumpHouse"
    ]
  }
 diff --git a/include/battle_setup.h b/include/battle_setup.h
@@ -1062,7 +1075,7 @@ index 0f7c2206..e2445733 100644
  
  #define QUICKSTART_HUD_X             (DISPLAY_WIDTH - 32) // Quickstart HUD X Position
 diff --git a/include/constants/flags.h b/include/constants/flags.h
-index d7a02311..76e353ac 100644
+index d7a02311..d943ce79 100644
 --- a/include/constants/flags.h
 +++ b/include/constants/flags.h
 @@ -51,54 +51,54 @@
@@ -1185,11 +1198,15 @@ index d7a02311..76e353ac 100644
  
  #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
  #define FLAG_MET_RIVAL_MOM                   0x57
-@@ -130,3 +136,3 @@
+@@ -128,7 +134,7 @@
+ #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
+ #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
 -#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
 +#define FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED 0x68
 
+ #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
+ #define FLAG_RECEIVED_HM_STRENGTH            0x6A
 @@ -518,7 +524,7 @@
  #define FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL 0x1D8
  #define FLAG_ENABLE_JUAN_MATCH_CALL          0x1D9
@@ -1212,27 +1229,48 @@ index d7a02311..76e353ac 100644
  
  // Mystery Gift Flags (Unknown)
  #define FLAG_MYSTERY_GIFT_DONE               0x1E4
-@@ -666,7 +672,7 @@
+@@ -666,9 +672,9 @@
  
  #define FLAG_UNUSED_0x264  0x264 // Unused Flag
  #define FLAG_UNUSED_0x265  0x265 // Unused Flag
 -#define FLAG_UNUSED_0x266  0x266 // Unused Flag
 -#define FLAG_UNUSED_0x267  0x267 // Unused Flag
+-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_ROUTE1_ANTIDOTE 0x266
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_REEDCROSS_PARALYZE_HEAL 0x267
--#define FLAG_UNUSED_0x268  0x268 // Unused Flag
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_TIDETOP_PEARL 0x268
  #define FLAG_UNUSED_0x269  0x269 // Unused Flag
-@@ -1180,3 +1186,3 @@
+ #define FLAG_UNUSED_0x26A  0x26A // Unused Flag
+ #define FLAG_UNUSED_0x26B  0x26B // Unused Flag
+@@ -1178,7 +1184,7 @@
+ #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
+ #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
  #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
 -#define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
 +#define FLAG_ITEM_MERIDIAN_TIDETOP_LOOKOUT 0x468
  #define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
-@@ -1188,3 +1194,3 @@
+ #define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
+ #define FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE                 0x46B
+@@ -1186,16 +1192,16 @@
+ #define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
+ #define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E
  #define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
 -#define FLAG_UNUSED_0x470                                           0x470 // Unused Flag
 +#define FLAG_ITEM_MERIDIAN_TIDETOP_TIDEPOOL 0x470
  #define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
+-#define FLAG_UNUSED_0x472                                           0x472 // Unused Flag
++#define FLAG_ITEM_MERIDIAN_PUMP_ETHER 0x472
+ #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
+ #define FLAG_ITEM_ROUTE_109_POTION                                  0x474
+ #define FLAG_ITEM_ROUTE_110_ELIXIR                                  0x475
+ #define FLAG_ITEM_ROUTE_111_ELIXIR                                  0x476
+ #define FLAG_ITEM_ROUTE_113_HYPER_POTION                            0x477
+ #define FLAG_ITEM_ROUTE_115_HEAL_POWDER                             0x478
+-#define FLAG_UNUSED_0x479                                           0x479 // Unused Flag
++#define FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE 0x479
+ #define FLAG_ITEM_ROUTE_116_POTION                                  0x47A
+ #define FLAG_ITEM_ROUTE_119_ELIXIR_2                                0x47B
+ #define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C
 @@ -1341,7 +1347,7 @@
  // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
  
@@ -1259,10 +1297,10 @@ index d7a02311..76e353ac 100644
  // These flags are cleared once per day
  // The start and end are byte-aligned because the flags are cleared in byte increments
 diff --git a/include/constants/opponents.h b/include/constants/opponents.h
-index 0724da54..fcf4c13a 100644
+index 0724da54..51e1eff6 100644
 --- a/include/constants/opponents.h
 +++ b/include/constants/opponents.h
-@@ -860,12 +860,78 @@
+@@ -860,12 +860,81 @@
  #define TRAINER_BRENDAN_PLACEHOLDER         853
  #define TRAINER_MAY_PLACEHOLDER             854
  
@@ -1336,12 +1374,15 @@ index 0724da54..fcf4c13a 100644
 +#define TRAINER_MERIDIAN_TIDETOP_POSY          915
 +#define TRAINER_MERIDIAN_TIDETOP_OATES         916
 +#define TRAINER_MERIDIAN_TIDETOP_PERCY         917
++#define TRAINER_MERIDIAN_PUMP_NOLL              918
++#define TRAINER_MERIDIAN_PUMP_ETTA              919
++#define TRAINER_MERIDIAN_PUMP_NIBS              920
 +
 +// Keep existing defeat flags at their saved indices. Additional trainer
 +// IDs use the permanent Meridian banks in constants/flags.h.
 +#define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
 +#define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
-+#define TRAINERS_COUNT_EMERALD     918
++#define TRAINERS_COUNT_EMERALD     921
 +#define MAX_TRAINERS_COUNT_EMERALD 1016
  
  #if IS_FRLG
@@ -1734,10 +1775,10 @@ index e1703383..ebe7453f 100644
    ]
  }
 diff --git a/src/data/trainers.party b/src/data/trainers.party
-index fbe4a37f..18467c22 100644
+index fbe4a37f..4e950182 100644
 --- a/src/data/trainers.party
 +++ b/src/data/trainers.party
-@@ -16877,3 +16877,1214 @@ Double Battle: No
+@@ -16877,3 +16877,1266 @@ Double Battle: No
  Kyogre
  Level: 5
  IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
@@ -2952,6 +2993,58 @@ index fbe4a37f..18467c22 100644
 +Ability: White Smoke
 +- Ember
 +- Clear Smog
++
++=== TRAINER_MERIDIAN_PUMP_NOLL ===
++Name: NOLL
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Machop
++Level: 12
++Ability: Guts
++- Low Kick
++- Leer
++- Focus Energy
++
++=== TRAINER_MERIDIAN_PUMP_ETTA ===
++Name: ETTA
++Class: Sluice Worker
++Pic: Sailor
++Gender: Female
++Music: Male
++AI: Basic Trainer
++
++Tympole
++Level: 13
++Ability: Hydration
++- Echoed Voice
++- Acid
++- Mud Shot
++
++=== TRAINER_MERIDIAN_PUMP_NIBS ===
++Name: NIBS
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Rolycoly
++Level: 13
++Ability: Heatproof
++- Smack Down
++- Rapid Spin
++- Tackle
++
++Chewtle
++Level: 12
++Ability: Strong Jaw
++- Water Gun
++- Bite
++- Tackle
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
@@ -4920,7 +5013,7 @@ index 89a2bf4c..9e2118a6 100644
          RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
      else
 diff --git a/src/overworld.c b/src/overworld.c
-index 4d01b45e..11859983 100644
+index 4d01b45e..1bafb6bd 100644
 --- a/src/overworld.c
 +++ b/src/overworld.c
 @@ -1938,10 +1938,11 @@ void CB2_NewGame(void)
@@ -4938,7 +5031,7 @@ index 4d01b45e..11859983 100644
      gFieldCallback2 = NULL;
      DoMapLoadLoop(&gMain.state);
      SetFieldVBlankCallback();
-@@ -2112,6 +2113,221 @@ static void FieldCB_FadeTryShowMapPopup(void)
+@@ -2112,6 +2113,239 @@ static void FieldCB_FadeTryShowMapPopup(void)
      FieldCB_WarpExitFadeFromBlack();
  }
  
@@ -5009,9 +5102,22 @@ index 4d01b45e..11859983 100644
 +        warp->x += MERIDIAN_TIDETOP_SHIFT_X;
 +}
 +
++// The Pump House occupies the former sand spit in Reedbud's east pool.
++static void MigrateReedbudSpitPosition(s8 group, s8 map, s16 *x, s16 *y)
++{
++    if (group == MAP_GROUP(MAP_MERIDIAN_REEDBUD)
++     && map == MAP_NUM(MAP_MERIDIAN_REEDBUD)
++     && *x >= 28 && *x <= 29 && *y >= 20 && *y <= 22)
++    {
++        *x = 30;
++        *y = 25;
++    }
++}
++
 +static bool32 SetContinueGameDestination(void)
 +{
 +    const struct WarpData *location = &gSaveBlock1Ptr->location;
++    struct WarpData *continueWarp = &gSaveBlock1Ptr->continueGameWarp;
 +    const struct MapLayout *layout = gMapHeader.mapLayout;
 +    struct Coords16 position = gSaveBlock1Ptr->pos;
 +    u16 block;
@@ -5050,6 +5156,10 @@ index 4d01b45e..11859983 100644
 +            position.x += MERIDIAN_TIDETOP_SHIFT_X;
 +        FlagSet(FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED);
 +    }
++
++    MigrateReedbudSpitPosition(location->mapGroup, location->mapNum, &position.x, &position.y);
++    if (continueWarp->warpId == WARP_ID_NONE)
++        MigrateReedbudSpitPosition(continueWarp->mapGroup, continueWarp->mapNum, &continueWarp->x, &continueWarp->y);
 +
 +    if (UseContinueGameWarp() == TRUE)
 +    {
@@ -5137,6 +5247,7 @@ index 4d01b45e..11859983 100644
 +        [MAP_NUM(MAP_MERIDIAN_REEDCROSS_WEST_HOUSE)] = {5, 5},
 +        [MAP_NUM(MAP_MERIDIAN_REEDCROSS_MENDER_HOUSE)] = {6, 5},
 +        [MAP_NUM(MAP_MERIDIAN_REEDCROSS_EAST_HOUSE)] = {4, 6},
++        [MAP_NUM(MAP_MERIDIAN_REEDBUD_PUMP_HOUSE)] = {4, 12},
 +    };
 +
 +    if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
@@ -5160,7 +5271,7 @@ index 4d01b45e..11859983 100644
  void CB2_ContinueSavedGame(void)
  {
      u8 trainerHillMapId;
-@@ -2147,10 +2363,8 @@ void CB2_ContinueSavedGame(void)
+@@ -2147,10 +2381,8 @@ void CB2_ContinueSavedGame(void)
      UnlockPlayerFieldControls();
      gExitStairsMovementDisabled = TRUE;
      InitMatchCallCounters();

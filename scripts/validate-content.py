@@ -35,6 +35,7 @@ RESERVED_WARP_ELEVATION = 255
 INTENTIONAL_DISCONNECTED_AREAS = {
     ("MeridianBellmouthStore1F", (3, 2), 4): "staff space behind Mae's counter",
     ("MeridianBellmouthFerry", (7, 1), 31): "boarding area closed until postgame ferry service",
+    ("MeridianReedbudPumpHouse", (2, 4), 15): "intake water surrounded by railing",
 }
 WARP_BEHAVIORS = {0x60, 0x61, 0x65, ANIMATED_DOOR}
 FISHABLE_BEHAVIORS = {0x10, 0x11, 0x12, 0x14, 0x15, 0x20, 0x21, 0x22, 0x23}
@@ -667,13 +668,15 @@ def validate(warning_limit=12):
     require(all(word & 0x3FF != 0x287 for word in caves.border),
             "Tidepool Cave: the 0x287 border repeats blue patterned fill outside the cave")
     reedbud = maps["MAP_MERIDIAN_REEDBUD"]
+    pump = maps["MAP_MERIDIAN_REEDBUD_PUMP_HOUSE"]
     plank_tiles = {(reedbud.id, int(x), int(y)) for x, y in re.findall(
         r"setmetatile\((\d+),\s*(\d+),\s*0x170,\s*TRUE\)", map_script(reedbud)
     )}
     require(sum(reedbud.walkable(x, y) for _, x, y in plank_tiles) == 2,
             "Reedbud's opened walkway must have two walkable plank tiles")
     moved = moved_object(caves, "LOCALID_MERIDIAN_CAVE_WARDEN")
-    drum_flags = opening_flags | {FIRST_BADGE, "FLAG_MERIDIAN_REEDBUD_DRUM_READ"}
+    pump_crew_gone = "FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE"
+    drum_flags = opening_flags | {FIRST_BADGE, "FLAG_MERIDIAN_REEDBUD_DRUM_READ", pump_crew_gone}
     after_badge = walk(maps, start, opening_flags | {FIRST_BADGE}, moved, plank_tiles)
     after_sluice = walk(maps, start, opening_flags | {FIRST_BADGE}, moved)
     after_drum = walk(maps, start, drum_flags, moved)
@@ -885,7 +888,8 @@ def validate(warning_limit=12):
     require({map_id for map_id, _, _ in after} == first_act - first_badge_maps - second_badge_maps,
             "Unexpected map reachability before the Shoal Badge")
     reed_gym = "MAP_MERIDIAN_REEDBUD_GYM"
-    require({map_id for map_id, _, _ in after_badge} == first_act - second_badge_maps - {reed_gym},
+    require({map_id for map_id, _, _ in after_badge} == first_act - second_badge_maps - {reed_gym, pump.id}
+            and {map_id for map_id, _, _ in after_sluice} == first_act - second_badge_maps - {reed_gym},
             "Unexpected map reachability before inspecting the old drum")
     require({map_id for map_id, _, _ in after_drum} == first_act - second_badge_maps,
             "Unexpected reachability before the Reed Badge")
@@ -966,6 +970,16 @@ def validate(warning_limit=12):
     require(interaction_reachable(reedbud, "MeridianReedbud_Lever", after_badge), "Sluice wheel unreachable")
     require(not interaction_reachable(reedbud, "MeridianReedbud_Drum", after_badge), "Old drum reachable before the wheel")
     require(interaction_reachable(reedbud, "MeridianReedbud_Drum", after_sluice), "Old drum unreachable after the wheel")
+    require(all((pump.id, *mat) in after_sluice for mat in ((4, 13), (5, 13))),
+            "The wheel must open the route to both Pump House exit mats")
+    for name in ("Noll", "Etta", "Nibs"):
+        script = f"MeridianReedbudPumpHouse_{name}"
+        require(trainer_sight_tiles(pump, script, pump_crew_gone) <= after_sluice,
+                f"Pump House: unreachable sight lane for {name}")
+    require((pump.id, 18, 5) in after_sluice and (pump.id, 18, 5) in after_drum,
+            "The Pump House desk approach must work before and after reading the drum")
+    require(interaction_reachable(pump, "MeridianReedbudPumpHouse_Ether", after_sluice),
+            "Pump House Ether is unreachable")
     nursery = "MeridianReedbud_NurseryKeeper"
     require(not interaction_reachable(reedbud, nursery, after_badge)
             and interaction_reachable(reedbud, nursery, after_sluice),

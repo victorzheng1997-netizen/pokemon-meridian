@@ -1040,3 +1040,32 @@ Sol tested both rods in mGBA 0.10.5 with disposable Continue fixtures and the na
 - The full content validator passed all 73 maps. Fixtures supplied the rods and covered fishing from land. This pass did not replay rod gifts, Survey or Gym pacing, or fishing while Surfing.
 
 [Slot matrix](.local/qa/rod-tables-sol/matrix.log) · [Level endpoints](.local/qa/rod-tables-sol/endpoints.log) · [Save and Continue](.local/qa/rod-tables-sol/flows.log) · [Banks](.local/qa/rod-tables-sol/banks.png) · [Sedge before the fix](.local/qa/rod-tables-sol/sedge-before.log) · [Validator](.local/qa/rod-tables-sol/validation.log)
+
+## Reedbud Pump House wiring (2026-11-20)
+
+Sol wired Claude's approved [layout](docs/pumphouse/LAYOUT.md) and [gameplay draft](docs/pumphouse/GAMEPLAY.md), including the revised dialogue from the handoff. The mGBA ROM SHA-256 is `0316b6ee42e3256dbf29e1af724d697cc061111fcf03b8a82bd4571523ab42ca`. Both installed layouts are byte-identical to the handoff binaries in source and in the compiled ROM. Reedbud's prior warp slots 0–3, local IDs 1–4, and east and west seam cells match the baseline.
+
+| Event | Registered position and state |
+| --- | --- |
+| Reedbud door | (30, 24), warp slot 4. Enter from (30, 25). |
+| Lookout and nursery keeper | Lookout (24, 23), local ID 5, facing south. Nursery keeper (26, 24). |
+| Pump House | Group 75, map 73. General + Facility with the Bellmouth Sluice 1F border. |
+| Interior mats | (4, 13) and (5, 13). Both return to Reedbud (30, 25), facing south. |
+| Noll | (7, 11), west sight 3. Trainer 918, defeat `0x91B`. |
+| Etta | (7, 3), south sight 4. Trainer 919, defeat `0x91C`. |
+| Nibs | (15, 11), west sight 3. Trainer 920, defeat `0x91D`. |
+| Merrit and work order | Merrit (20, 5). Order (18, 4), read from (18, 5) facing north. |
+| Ether | (20, 10), one-time pickup flag `0x472`. |
+
+The existing wheel flag is `0x2A`. The work order sets crew departure `0x479` after all three wins. Reading the drum sets the existing completion flag `0x2B` and removes the Gym watcher. A pre-wiring save with `0x2B` already set initializes `0x479` and retires the Ether before the room populates. A player who clears the new quest can still collect the Ether after reading the drum.
+
+- On a Shoal Badge fixture, walked to Bess, lowered the plank, read the guarded drum and lookout, and crossed both ways through the door using each mat. Walked the bottom lane to the desk before the fights and confirmed that Merrit still guarded the order.
+- Won all three sight battles on a prepared pre-drum fixture with a Lv. 15 Staravia and a Lv. 7–11 supporting party. Tested Noll's talk-initiated battle on a separate fixture. The less prepared Shoal Badge party won Noll and lost to Etta, including a retry. The clinic recovery and native Continue kept the wheel and Noll's win and left Etta available.
+- Read the revised Bess, lookout, drum, Etta, Nibs and Merrit lines in native text boxes and inspected their page breaks. Read the filed note, recovered the drum receipt, started and won Isla's battle on a copy of the completed quest save, and read Bess after earning the Reed Badge.
+- Used native Save and Continue after Noll, after the stand-down, after reading the drum, after claiming the Ether, and after the Reed Badge. With a synthetic full Items pocket the Ether ball remained and its flag stayed clear. After freeing space, the next interaction gave one Ether. The collected flag and count persisted through Continue.
+- Saved on the pre-wiring ROM with the drum already read, then continued on the candidate. The lookout and crew were gone, the desk showed the filed note, both exits worked, and the party, Bag and previous story flags persisted. Disposable old-save fixtures at each of (28–29, 20–22) moved to (30, 25) through both the saved-position and pending-warp Continue paths. Re-saving there allowed normal Continue and movement.
+- Rechecked both rods at Reedbud's east pool from (29, 16) facing south. The content validator passed 74 maps, and the Gen 9 trainer legality check found zero problems. The whole-map renders show the railed intake, which the validator records as intentionally isolated. The assembly scanner's Reedbud candidate at (31, 17) matches the pre-wiring tiles. No Pump House trainer or item cell moved from the handoff.
+
+The playtest used disposable checkpoint saves. A continuous Badge 1–2 pacing run across all three starters and both Exp. Share settings remains open, along with Claude's walk and map ratings.
+
+[Playtest frames](.local/qa/pumphouse-wiring-sol/playtest-frames.png) · [Dialogue pages](.local/qa/pumphouse-wiring-sol/revised-dialogue-pages.png) · [Fresh quest](.local/qa/pumphouse-wiring-sol/prepared.log) · [Whiteout and retry](.local/qa/pumphouse-wiring-sol/recovery.log) · [Legacy and migration](.local/qa/pumphouse-wiring-sol/legacy.log) · [Isla](.local/qa/pumphouse-wiring-sol/isla.log) · [Validator](.local/qa/pumphouse-wiring-sol/validation.log) · [Legality](.local/qa/pumphouse-wiring-sol/legality.log)
