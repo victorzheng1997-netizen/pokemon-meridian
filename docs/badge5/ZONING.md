@@ -1,6 +1,6 @@
 # Badge 5 zoning: Fogwatch Village, the salvage barge and Wrackford Gym juniors
 
-**Status:** waiting for Victor's approval (drafted 2026-11-20). This is the first of two Slice 3 batches. The longer Wrackyard, the Copperhold City hub and the relay headquarters follow as the Badge 6 batch. Claude drafted the maps, and Sol checked the gameplay constraints read-only against `c332dc0`.
+**Status:** Victor approved this batch on 2026-11-20, with option A for the houses, the required barge battle, and the split into two batches. This is the first of two Slice 3 batches. The longer Wrackyard, the Copperhold City hub and the relay headquarters follow as the Badge 6 batch. Claude drafted the maps, and Sol checked the gameplay constraints read-only against `c332dc0`.
 
 Across all three pieces, no existing walkable cell becomes blocked and no existing map ID, warp slot, seam cell or flag moves. Sol expects no saved position to need migrating.
 
@@ -19,7 +19,7 @@ Signal keepers and merchants share a sheltered market behind a rock shoulder. Th
 | People | A keeper who explains why the sound signal matters and points the player to the clinic and berth three. Foghorn's east-facing directions are updated to name Fogwatch. |
 | Rewards | None beyond the shop. Foghorn's Magnet stays the route's reward. |
 
-**Decision for Victor: what the houses are.** A town whose houses have doors that never open reads as fake, so pick one:
+**Houses (approved: A).** A town whose houses have doors that never open reads as fake, so Victor chose between:
 - **A (recommended):** the shop plus one keeper's cottage interior, a small map that shares the town's handoff and walk. The other households face away from the lane, with no door on screen. That's 5 maps in the batch.
 - **B:** the shop only, with every household facing away from the lane. That's 4 maps, matching the original brief exactly.
 
@@ -36,7 +36,7 @@ This is an Abandoned Ship-style hulk moored at Dry Dock's berth three, holding t
 | Access | Open day and night. No wild encounters aboard in this batch. Dry Dock keeps its planned night Shuppet and Corphish (rod) for later Dex work. |
 | Old saves | If the report is already set, the barge is a quiet optional visit: the crew have withdrawn and the device shows as inspected. Saves in Dry Dock or the Gym resume at their exact tile, including next to the old device. Nothing forces a warp or files the report automatically. |
 
-**Decision for Victor:** this adds one **required** battle to the Badge 5 story (the guard pair). Renn's team stays Lv. 25/25/27 for the first retest.
+**Approved:** this adds one **required** battle to the Badge 5 story (the guard pair). Renn's team stays Lv. 25/25/27 for the first retest.
 
 ## Wrackford Gym juniors
 
@@ -44,11 +44,11 @@ This is an Abandoned Ship-style hulk moored at Dry Dock's berth three, holding t
 - Their sight lines sit in lanes the player can avoid, off the route from the entrance to the west winch to Renn.
 - Claude places them in the existing Gym layout. No walkable cell changes.
 
-## IDs (reserved only after approval)
+## IDs (Sol reserves them now)
 
 | What | Count | Candidates |
 | --- | -: | --- |
-| Maps and layouts | 4 (B) or 5 (A) | Group 75 indices 77–80 (or 81) and layouts 863–866 (or 867) |
+| Maps and layouts | 5: town, shop, cottage, deck and hold | Group 75 indices 77–81 and layouts 863–867 |
 | Trainers | 6 | 931–936, defeat flags 0x49B–0x4A0 |
 | Flags | 1 | the device evidence flag, first candidate 0x270 |
 
