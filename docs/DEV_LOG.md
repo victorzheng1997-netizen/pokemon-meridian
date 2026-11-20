@@ -2,6 +2,14 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-11-19 · Lantern Bridge expansion
+
+Integrated the 66 × 30 Route 2 layout. All 1,440 original cells preserve collision and elevation after shifting 18 columns east. Both existing trainers, both gauges and both direction signs moved with the original road. Three optional battles use Gen 9 legal parties. Fern's marsh sight line catches the player in the reeds. Rill and Walt are talk-to battles. Walt stands on sand at (42, 6), one tile south of the handed-off water cell.
+
+Older Route 2 saves and pending warps shift 18 columns east once. A save from old sandbar cell (24, 6) resumes at (42, 7) to clear Walt's standing tile. Native Continue verified saves at both old seams, both gauges and the sandbar, then resaved without a second shift. Party, Bag and progression flags carried forward. New Game marks the migration complete. [Older saves](../.local/qa/route2-wiring-sol/legacy.log)
+
+The Oran and Cheri trees use the pinned engine's native berry interaction. The plot seeds once per save when first entering the route. Harvested both trees and replanted an Oran Berry in mGBA. Continue preserved the empty and replanted plots. The inlet produced an Old Rod encounter from (13, 12). Walked both seams in both directions, won all five trainer battles, and completed the survey with Nora from the shifted gauges. All 69 maps passed validation. The regenerated availability report matched the checked-in report. The fresh opening run below is the baseline for the shorter Route 2. ROM SHA-256 `6f15ae7c338a490357a1c85f51cc8fe5390cb516ab588f84bf54305eb97e1bb2`. [Walk](../.local/qa/route2-wiring-sol/walk.log) · [Fishing](../.local/qa/route2-wiring-sol/inlet.log) · [Replant](../.local/qa/route2-wiring-sol/replant.log) · [Validator](../.local/qa/route2-wiring-sol/validator.log)
+
 ## 2026-11-19 · Fresh opening through Gemma
 
 Started from a blank save in muted mGBA on ROM SHA-256 `b66aab189b5e4fd8fbe1744cccbdceda1f9d6e7ac11ec57d123f22008d831edd` (`c9c1e0d`). Chose Fennekin and left Exp. Share off. Used a guided controller run with native captures, battles, purchases and saves.

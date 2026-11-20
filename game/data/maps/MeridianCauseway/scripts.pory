@@ -1,4 +1,12 @@
-mapscripts MeridianCauseway_MapScripts {}
+mapscripts MeridianCauseway_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_MERIDIAN_CAUSEWAY_BERRIES_PLANTED)) {
+            setberrytree(BERRY_TREE_MERIDIAN_CAUSEWAY_ORAN, BERRY_ID_ORAN, BERRY_STAGE_BERRIES)
+            setberrytree(BERRY_TREE_MERIDIAN_CAUSEWAY_CHERI, BERRY_ID_CHERI, BERRY_STAGE_BERRIES)
+            setflag(FLAG_MERIDIAN_CAUSEWAY_BERRIES_PLANTED)
+        }
+    }
+}
 
 script MeridianCauseway_WestSign {
     msgbox(format("ROUTE 2: LANTERN BRIDGE\nEast: SALTBLOOM TOWN\pSurvey gauges: one at each landing."), MSGBOX_SIGN)
@@ -42,4 +50,47 @@ text MeridianCauseway_NellaIntro {
 
 text MeridianCauseway_NellaLost {
     "One battle, one loss. Still counting!"
+}
+
+script MeridianCauseway_MarshSign {
+    msgbox(format("REED MARSH\nThe inlet is east of the grass.\pCast from the bank. Please leave the reeds standing."), MSGBOX_SIGN)
+}
+
+script MeridianCauseway_MarshLass {
+    trainerbattle_single(TRAINER_MERIDIAN_MARSH_LASS, MeridianCauseway_MarshLassIntro, MeridianCauseway_MarshLassLost)
+    msgbox(format("I thought Lotad was a leaf until it sneezed. I sneezed back. Now it follows me everywhere."), MSGBOX_NPC)
+}
+
+text MeridianCauseway_MarshLassIntro {
+    format("Oh! I heard the reeds rustle. I thought you were another Lotad!")
+}
+
+text MeridianCauseway_MarshLassLost {
+    "Lotad, duck! ...Too late."
+}
+
+script MeridianCauseway_InletFisher {
+    trainerbattle_single(TRAINER_MERIDIAN_INLET_FISHER, MeridianCauseway_InletFisherIntro, MeridianCauseway_InletFisherLost)
+    msgbox(format("That angler in LANTERN TOWN taught me to fish here. Took me a week to learn to sit still."), MSGBOX_NPC)
+}
+
+text MeridianCauseway_InletFisherIntro {
+    format("Shh! My bobber just dipped... Oh, it's only Wooper again. Want a battle?")
+}
+
+text MeridianCauseway_InletFisherLost {
+    "Back in the water, Wooper."
+}
+
+script MeridianCauseway_SandbarFisher {
+    trainerbattle_single(TRAINER_MERIDIAN_SANDBAR_FISHER, MeridianCauseway_SandbarFisherIntro, MeridianCauseway_SandbarFisherLost)
+    msgbox(format("See the ripples coming off the bridge pilings? I try to land my line just past them."), MSGBOX_NPC)
+}
+
+text MeridianCauseway_SandbarFisherIntro {
+    format("I reeled in a rock this morning. Then the rock reeled me in! Want to meet it?")
+}
+
+text MeridianCauseway_SandbarFisherLost {
+    "Binacle! Let go of my sleeve!"
 }

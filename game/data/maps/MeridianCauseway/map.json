@@ -29,7 +29,7 @@
     {
       "local_id": "LOCALID_MERIDIAN_SOL",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 9,
+      "x": 27,
       "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -43,7 +43,7 @@
     {
       "local_id": "LOCALID_MERIDIAN_NELLA",
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
-      "x": 39,
+      "x": 57,
       "y": 19,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -53,6 +53,76 @@
       "trainer_sight_or_berry_tree_id": "3",
       "script": "MeridianCauseway_Nella",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CAUSEWAY_MARSH_LASS",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 5,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianCauseway_MarshLass",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CAUSEWAY_INLET_FISHER",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 12,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCauseway_InletFisher",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CAUSEWAY_SANDBAR_FISHER",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 42,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCauseway_SandbarFisher",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CAUSEWAY_ORAN_TREE",
+      "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
+      "x": 12,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MERIDIAN_CAUSEWAY_ORAN",
+      "script": "BerryTreeScript",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CAUSEWAY_CHERI_TREE",
+      "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
+      "x": 13,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_MERIDIAN_CAUSEWAY_CHERI",
+      "script": "BerryTreeScript",
+      "flag": "0"
     }
   ],
   "warp_events": [],
@@ -60,7 +130,7 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 3,
+      "x": 21,
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -68,7 +138,7 @@
     },
     {
       "type": "sign",
-      "x": 15,
+      "x": 33,
       "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -76,7 +146,7 @@
     },
     {
       "type": "sign",
-      "x": 32,
+      "x": 50,
       "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -84,11 +154,19 @@
     },
     {
       "type": "sign",
-      "x": 42,
+      "x": 60,
       "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianCauseway_EastSign"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_SOUTH",
+      "script": "MeridianCauseway_MarshSign"
     }
   ]
 }
