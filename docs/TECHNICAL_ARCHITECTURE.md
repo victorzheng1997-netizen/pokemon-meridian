@@ -44,6 +44,27 @@ Reedwater uses `FLAG_BADGE02_GET` and Old Quarry uses `FLAG_BADGE03_GET`. Keep L
 
 The engine fills all cardinal connections and selects a walking transition by direction and coordinate. On Reedwater, the planned north offsets of −36 and 60 put the Tidetop and Reedbud mouths at x 4–5 and x 72–73 respectively. Walk both mouths in both directions on the wired ROM. In Cinder Quay, keep the existing Kiln Road connection before the new quarry connection. The engine's inclusive upper bounds check can match the quarry at x 27, where Kiln Road begins. Keep their rendered spans disjoint at x 26/27 and check the existing Kiln Road crossing during quarry review.
 
+### Badge 5 reservations
+
+Victor approved this batch in [Badge 5 zoning](badge5/ZONING.md). Reserve the following slots and append the entries in this order as the maps enter implementation.
+
+| Map | Group 75 index | Layout ID |
+| --- | ---: | ---: |
+| Fogwatch Village | 77 | 863 |
+| Fogwatch Shop | 78 | 864 |
+| Fogwatch Keeper's Cottage | 79 | 865 |
+| Salvage Barge Deck | 80 | 866 |
+| Salvage Barge Hold | 81 | 867 |
+
+| Trainers | Trainer IDs | Permanent defeat flags |
+| --- | --- | --- |
+| Barge guard and three optional crew | 931–934 | `0x49B`–`0x49E` |
+| Two optional Wrackford Gym juniors | 935–936 | `0x49F`–`0x4A0` |
+
+Reserve `0x270` as `FLAG_MERIDIAN_BARGE_DEVICE_READ`. The hold records this evidence and Finn uses it to file the existing `FLAG_MERIDIAN_DOCK_LOGS` report (`0x3C`). The guard uses its native defeat flag. Dock Bridge, Dock Badge, and Water Pulse TM flags keep their existing meanings.
+
+The reservation audit found 77 registered maps in group 75 (indices 0–76), 862 layouts, and trainer IDs assigned through 930. The six trainer bits are in the existing second bank and `0x270` was unused.
+
 
 
 The engine distinguishes tutorial mode from healing after an early rival loss. Meridian checks the full tutorial mask so the heal bit alone starts an ordinary trainer battle. The Gen 3-style whiteout uses the last visited Meridian heal location. The in-game region map and bespoke title presentation remain planned. [Geographic design reference](REGION_PLAN.md#world-map-north-star)
