@@ -31,6 +31,19 @@ The pilot fits in the first bank. The engine supports both banks with a maximum 
 
 The disposable trainer 923 ROM was tested in mGBA using an older Badge 5 save. A real battle set `0x493`. Using the in-game Save command and restarting through Continue on the same RTC day preserved that bit, both original trainer ranges, and seeded daily flags `0x920` and `0x95F`. Interacting again returned to ordinary NPC dialogue. Continuing the same save with the RTC advanced one day cleared both daily sentinels and preserved all trainer flags. The test trainer and its event are excluded from the normal ROM. The upper boundary is covered by compile-time range checks.
 
+### Side route reservations
+
+Reserve these IDs for the approved Reedwater Loop and Old Quarry Road batch. Append the entries to the integration patch when each route enters implementation.
+
+| Route | Group 75 map ID | Layout ID | Trainer IDs | Trainer defeat flags | Visible item flags | Hidden item flag | Latch flag |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Reedwater Loop | 75 | 861 | 922–925 | `0x91F`, `0x493`–`0x495` | `0x269`, `0x26A` | `0x26B` | |
+| Old Quarry Road | 76 | 862 | 926–930 | `0x496`–`0x49A` | `0x26C`, `0x26D` | `0x26E` | `0x26F` |
+
+Reedwater uses `FLAG_BADGE02_GET` and Old Quarry uses `FLAG_BADGE03_GET`. Keep Lantern Tunnel's existing warp slots 0 and 1 and append the quarry exit at slot 2.
+
+The engine fills all cardinal connections and selects a walking transition by direction and coordinate. On Reedwater, the planned north offsets of −36 and 60 put the Tidetop and Reedbud mouths at x 4–5 and x 72–73 respectively. Walk both mouths in both directions on the wired ROM. In Cinder Quay, keep the existing Kiln Road connection before the new quarry connection. The engine's inclusive upper bounds check can match the quarry at x 27, where Kiln Road begins. Keep their rendered spans disjoint at x 26/27 and check the existing Kiln Road crossing during quarry review.
+
 
 
 The engine distinguishes tutorial mode from healing after an early rival loss. Meridian checks the full tutorial mask so the heal bit alone starts an ordinary trainer battle. The Gen 3-style whiteout uses the last visited Meridian heal location. The in-game region map and bespoke title presentation remain planned. [Geographic design reference](REGION_PLAN.md#world-map-north-star)
