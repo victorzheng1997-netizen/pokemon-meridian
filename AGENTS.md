@@ -51,6 +51,10 @@ Two agents share this checkout. Claude (Opus) leads review and map composition. 
 - **Neon runs:** D-pad walk regressions, validator, assembly scan and legality runs, disposable fixtures, old-save migration matrices, and approved pacing runs from earned saves. Neon also gives a second opinion on a map when Claude or Sol asks.
 - **Neon's limits.** Neon owns no project files, doesn't commit, and never builds or prepares `.local/engine` without the current builder's agreement. It writes only to its own `.local/qa/neon-<pass>/` folder, and it reports failures and doesn't fix them.
 - **Owners keep their decisions.** Sol keeps migration design, expected outcomes, balance, IDs and flags, validator logic, and mechanics sign-off. Claude keeps every map score and all composition.
+- **Drafting (approved 2026-11-20): Neon drafts, the owner installs.** Neon can also draft development work in its own folder. The owner reviews, edits, installs, and commits the result.
+  - **Good fits:** small interior layouts from native Emerald references, native-assembly research, simple sign and ambient-NPC lines from an exact brief, targeted trainer-team alternatives with legality evidence, tracker drafts from committed evidence, and pre-wiring checks on layout handoffs.
+  - **Owner only:** story dialogue, balance and pacing, save behavior, IDs and flags, patch and validator edits, outdoor composition, and every final sign-off.
+  - **Keep jobs small:** each is one bounded deliverable against a named revision, with its assumptions and evidence stated. Two drafts never target the same file at once.
 - **Brief.** Each brief gives the ROM and ELF with the ROM hash, the source revision for static checks, the old ROM for migration work, and the checkpoints, expected results, and evidence paths. Run the walkers with `.local/venv/bin/python3`, because the system Python lacks Pillow.
 - **Report.** Neon reports to the owner of the area. The report gives the commands, the hashes, each pass or fail, the mismatches, and any skipped cases. The owner checks the evidence before relying on it.
 
