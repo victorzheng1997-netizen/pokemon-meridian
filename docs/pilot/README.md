@@ -71,3 +71,11 @@ Electrike evolved at Lv. 26 after ten wild wins. On the third attempt Manectric 
 Native Save and Continue restored the Signal and Dock Badges, Roar and Water Pulse, the pilot story flags, and all 21 trainer defeat flags across the stretch. The party walked out of Wrackford Gym and healed at the port clinic. [Continue log](../../.local/qa/pilot-pacing-sol/continue.log) · [Completed save](../../.local/qa/pilot-pacing-sol/route.sav)
 
 The run used the [museum-fix ROM](../../.local/qa/bellmouth-museum-sol/pokeemerald.gba) from `5eee882`, SHA-256 `e9d0bbbb865b0045a39bc3059b0df845c9cc6fb25a1592e57104b96034660789`. Starting save SHA-256 `1bcb38eb605c16ceb0a40642dcc20e48295f6be14cb38c627a491f3c084873ef`.
+
+### Pacing test queue
+
+- [ ] Froakie, Exp. Share off. Start from a native Kiln Badge save earned on that starter route.
+- [ ] Turtwig, Exp. Share off. Use the same start and finish milestones.
+- [ ] Fennekin, Exp. Share on. Replay from a copy of the recorded starting save to compare modes with the same party.
+
+For each run, record both Gym arrival parties, local catches, trainer and wild wins, whiteouts, and any resupply or training detours. Finish with the Dock Badge and native Save and Continue.

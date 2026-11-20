@@ -43,7 +43,7 @@ script MeridianWrackford_Salvager {
     if (flag(FLAG_BADGE05_GET)) {
         msgbox(format("Hull's settled. The road north is clear. Mind the crane tracks!"), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
-        msgbox(format("I've got an eye on berth three. Off to see RENN? The GYM's up the middle lane."), MSGBOX_NPC)
+        msgbox(format("I've got an eye on berth three. Off to see RENN? The GYM's up the middle lane.\pI caught an Electrike and a Shroomish in the grass on FOGHORN WALK. Electrike gives his Pelipper fits.\pThat Shroomish is a Breloom now. It gets a punch in before Drednaw can bite."), MSGBOX_NPC)
     } else {
         msgbox(format("Berth three? Past the hoist, down by the water. Mind the edge."), MSGBOX_NPC)
     }
