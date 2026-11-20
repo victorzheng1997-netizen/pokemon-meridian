@@ -678,6 +678,16 @@ def validate(warning_limit=12):
     pump_crew_gone = "FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE"
     drum_flags = opening_flags | {FIRST_BADGE, "FLAG_MERIDIAN_REEDBUD_DRUM_READ", pump_crew_gone}
     after_badge = walk(maps, start, opening_flags | {FIRST_BADGE}, moved, plank_tiles)
+    tunnel = maps["MAP_MERIDIAN_LANTERN_TUNNEL"]
+    require(not any(map_id == tunnel.id for map_id, _, _ in after),
+            "Lantern Tunnel: both town mouths must require the Shoal Badge")
+    require(all((tunnel.id, *exit_tile) in after_badge for exit_tile in ((4, 12), (35, 12))),
+            "Lantern Tunnel: both exits must be reachable after the Shoal Badge")
+    require(trainer_sight_tiles(tunnel, "MeridianLanternTunnel_Orlo", "0") <= after_badge,
+            "Lantern Tunnel: the haul road must reach Orlo's sight lane")
+    for script in ("Worker", "SuperPotion", "HardStone"):
+        require(interaction_reachable(tunnel, f"MeridianLanternTunnel_{script}", after_badge),
+                f"Lantern Tunnel: {script} must be reachable without Rock Smash")
     after_sluice = walk(maps, start, opening_flags | {FIRST_BADGE}, moved)
     after_drum = walk(maps, start, drum_flags, moved)
     sedge = maps["MAP_MERIDIAN_SEDGE_FLATS"]
@@ -864,7 +874,7 @@ def validate(warning_limit=12):
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
     require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Finn")
     second_badge_maps = {sedge.id} | {name for name in maps if name.startswith("MAP_MERIDIAN_CINDER")}
-    first_badge_maps = {"MAP_MERIDIAN_TIDETOP"} | {
+    first_badge_maps = {"MAP_MERIDIAN_TIDETOP", tunnel.id} | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_REEDBUD", "MAP_MERIDIAN_REEDCROSS"))
     }
     third_badge_maps = {"MAP_MERIDIAN_KILN_ROAD"} | {

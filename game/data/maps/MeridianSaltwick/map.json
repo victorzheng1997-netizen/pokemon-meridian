@@ -62,6 +62,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianSaltwick_BrineVendor",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_TUNNEL_EAST_GUARD",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 11,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianSaltwick_TunnelGuard",
+      "flag": "FLAG_BADGE01_GET"
     }
   ],
   "warp_events": [
@@ -99,6 +113,13 @@
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_SALTWICK_BRINE_HOUSE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_LANTERN_TUNNEL",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

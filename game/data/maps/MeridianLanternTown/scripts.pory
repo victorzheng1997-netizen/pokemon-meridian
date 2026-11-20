@@ -51,3 +51,7 @@ script MeridianLanternTown_JettySign {
 script MeridianLanternTown_SignalLamp {
     msgbox(format("The lamp glass is warm. You can hear the sea below."), MSGBOX_SIGN)
 }
+
+script MeridianLanternTown_TunnelGuard {
+    msgbox(format("The carts stopped running when the rock started coming down.\pI can let you through once you have the SHOAL BADGE."), MSGBOX_NPC)
+}

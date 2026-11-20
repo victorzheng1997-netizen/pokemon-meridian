@@ -83,3 +83,7 @@ script MeridianSaltwick_TownHouseSign {
 script MeridianSaltwick_BrineVendor {
     msgbox(format("Kitchens get the white salt. ETTA keeps the pink batch in her jar. I've caught her turning the jar so the light hits it.\pShe still says it tastes the same."), MSGBOX_NPC)
 }
+
+script MeridianSaltwick_TunnelGuard {
+    msgbox(format("We cleared the haul road as far as LANTERN TOWN.\pGEMMA says I can let SHOAL BADGE holders through."), MSGBOX_NPC)
+}

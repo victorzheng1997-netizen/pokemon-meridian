@@ -1,0 +1,26 @@
+mapscripts MeridianLanternTunnel_MapScripts {}
+
+script MeridianLanternTunnel_Orlo {
+    trainerbattle_single(TRAINER_MERIDIAN_TUNNEL_ORLO, MeridianLanternTunnel_OrloIntro, MeridianLanternTunnel_OrloLost)
+    msgbox(format("There used to be two carts on this road. When they met, one of us had to pull all the way back. I got good at walking backward."), MSGBOX_NPC)
+}
+
+text MeridianLanternTunnel_OrloIntro {
+    format("See that black stripe? The last cart scraped it right into the wall.\pMy Geodude could pull a cart like that. Let's see what your team can do!")
+}
+
+text MeridianLanternTunnel_OrloLost {
+    "I'd better back up a bit."
+}
+
+script MeridianLanternTunnel_Worker {
+    msgbox(format("That loose rock on the east shelf would go with Rock Smash.\pThe haul road gets you out either way. It's a longer walk, but you can take it with your hands in your pockets."), MSGBOX_NPC)
+}
+
+script MeridianLanternTunnel_SuperPotion {
+    finditem(ITEM_SUPER_POTION)
+}
+
+script MeridianLanternTunnel_HardStone {
+    finditem(ITEM_HARD_STONE)
+}
