@@ -92,3 +92,41 @@ The Seabell seam (rows 12–16), the sloped pond, Pip (8, 10), Lio (22, 13) and 
 | Migration safe cell | (24, 12) | A road cell just east of the kept columns |
 
 **Wild grass:** the patches at (22–24, 7–8), (26–30, 7–10), the spur and the south field.
+
+## Route 2 / LANTERN BRIDGE (66 × 30)
+
+Victor approved the [zoning](../../.local/qa/claude-gate/lantern/route2-zoning.png) on 2026-11-20. Binary: `.local/qa/claude-gate/route2/map.bin`, SHA-256 `a86c5fe9…3193`, General + Slateport. Composition script: `.local/qa/claude-gate/route2.py`. Render: `.local/qa/claude-gate/route2/grid.png`.
+
+**The original route moves +18 columns.** Old x 0–47 becomes x 18–65, unchanged except for the old edge columns:
+- Old x 0–1 (now x 18–19) were edge hedge filler. On rows 0–7 and 10–19 they're now proper tree pairs, because they sit inside the map. No collision changed.
+- The road cells at (18, 8–9) are recomputed as a through road.
+
+The Saltbloom seam (east edge, rows 16–17) is unchanged. Every existing event moves +18:
+
+| Event | Old | New |
+| --- | --- | --- |
+| Youngster (Sol) | (9, 7) | (27, 7) |
+| Picnicker (Nella) | (39, 19) | (57, 19) |
+| West sign | (3, 7) | (21, 7) |
+| West gauge | (15, 12) | (33, 12) |
+| East gauge | (32, 12) | (50, 12) |
+| East sign | (42, 15) | (60, 15) |
+
+**New west section (x 0–17):**
+- **West edge:** walkable only on the road, rows 8–9. Forest covers rows 0–7 and 10–18, the waterline is on row 19 and the sea starts at row 20. This matches Lantern Town's east edge.
+- **Road:** rows 8–9, joining the original road at x 18.
+- **North clearing:** (2–15, 3–7), with tall grass at (3–8, 5–6) and a tree at (4–5, 3–4).
+- **Berry plot:** Route 104's native soil assembly. Soil row 5: `0x14B 0x14C 0x14C 0x14D` at x 11–14. Rim row 6: `0x113 0x114 0x114 0x115`. The two soil cells (12, 5) and (13, 5) are blocked, ready for berry tree objects, and are reached from (12–13, 4) or (12–13, 6).
+- **Reed marsh:** tall grass at (2–9, 11–16).
+- **Estuary inlet:** water at (11–14, 14–19), open to the sea. The head lip is on row 13, the banks are x 10 (`0x125`) and x 15 (`0x123`), and the corner pieces are `0x146`/`0x145` at the head and `0x12D`/`0x12B` at the mouth. It's fishable from the head, rows 12–13.
+- **Reachability:** a flood fill from the road reaches every walkable land cell.
+
+| New object | Cell | Notes |
+| --- | --- | --- |
+| Lass (marsh) | (5, 13) | Faces right, sight 3: covers (6–8, 13). Off the road. |
+| Fisher (inlet) | (12, 12) | Faces down toward the inlet. A talk-to fight or sight 1, your call. Off the road. |
+| Fisher (sandbar) | (42, 5) | On the sandbar's north tip (old (24, 5)), facing up toward the estuary, so effectively a talk-to fight. Off the bridge crossing. |
+| Berry trees | (12, 5), (13, 5) | If berry trees are enabled in this build. Otherwise leave the plot as it is and tell me. |
+| Marsh sign | (9, 10) | Read facing down from (9, 9) |
+
+That makes five trainers: the two existing ones plus the Lass and two Fishers. The new grass patches are the clearing and the marsh, and the inlet is a new Old Rod spot.
