@@ -1028,10 +1028,11 @@ def validate(warning_limit=12):
     require(not interaction_reachable(caves, ledger, after), "Tidepool Cave ledger reachable before badge 1")
     require(interaction_reachable(caves, ledger, after_badge), "Tidepool Cave ledger unreachable after badge 1")
     trail = maps["MAP_MERIDIAN_TIDETOP"]
-    require(interaction_reachable(trail, "MeridianTidetop_Repel", after_badge),
-            "Tidetop trail detour reward unreachable")
+    for trainer in ("Posy", "Oates", "Percy"):
+        script = f"MeridianTidetop_{trainer}"
+        require(trainer_sight_tiles(trail, script, "0") <= after_badge, f"Unreachable sight line: {script}")
     for area in source_maps:
-        if area.name.startswith("MeridianReedcross"):
+        if area is trail or area.name.startswith("MeridianReedcross"):
             for event in area.objects + area.data["bg_events"]:
                 label = event.get("script", event.get("flag"))
                 require(interaction_position_reachable(area, event, after_badge), f"Unreachable interaction: {label}")

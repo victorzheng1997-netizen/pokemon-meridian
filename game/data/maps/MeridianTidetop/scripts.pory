@@ -43,3 +43,50 @@ text MeridianTidetop_RenIntro {
 text MeridianTidetop_RenLost {
     "Guess two legs were plenty."
 }
+
+script MeridianTidetop_Posy {
+    trainerbattle_single(TRAINER_MERIDIAN_TIDETOP_POSY, MeridianTidetop_PosyIntro, MeridianTidetop_PosyLost)
+    msgbox(format("Up on the lookout, even Shinx sits still. For about three breaths."), MSGBOX_NPC)
+}
+
+text MeridianTidetop_PosyIntro {
+    format("My Shinx keeps chasing its own shadow. I bet it'd rather chase you!")
+}
+
+text MeridianTidetop_PosyLost {
+    format("Ha! You left us both behind.")
+}
+
+script MeridianTidetop_Oates {
+    trainerbattle_single(TRAINER_MERIDIAN_TIDETOP_OATES, MeridianTidetop_OatesIntro, MeridianTidetop_OatesLost)
+    msgbox(format("Take the path around the east side of the bluff. The view's worth the climb. The way down's one good hop!"), MSGBOX_NPC)
+}
+
+text MeridianTidetop_OatesIntro {
+    format("I packed a lunch for that climb. Makuhita packed two. Guess who got hungry first?")
+}
+
+text MeridianTidetop_OatesLost {
+    format("Whew! Time for second lunch.")
+}
+
+script MeridianTidetop_Percy {
+    trainerbattle_single(TRAINER_MERIDIAN_TIDETOP_PERCY, MeridianTidetop_PercyIntro, MeridianTidetop_PercyLost)
+    msgbox(format("Got a rod? Try a cast farther up the bank. I'll mind this spot. I'm good at sitting."), MSGBOX_NPC)
+}
+
+text MeridianTidetop_PercyIntro {
+    format("My Wooper can sit still all day. I make it take a battle break. Up for one?")
+}
+
+text MeridianTidetop_PercyLost {
+    format("Well, that woke us both up!")
+}
+
+script MeridianTidetop_LookoutPotion {
+    finditem(ITEM_SUPER_POTION)
+}
+
+script MeridianTidetop_TidepoolBall {
+    finditem(ITEM_GREAT_BALL)
+}

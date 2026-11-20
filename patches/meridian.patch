@@ -225,8 +225,8 @@ index 2b25587a..5455a655 100644
 +    {
 +      "id": "LAYOUT_MERIDIAN_TIDETOP",
 +      "name": "MeridianTidetop_Layout",
-+      "width": 42,
-+      "height": 24,
++      "width": 62,
++      "height": 32,
 +      "primary_tileset": "gTileset_General",
 +      "secondary_tileset": "gTileset_Slateport",
 +      "border_filepath": "data/layouts/MeridianTidetop/border.bin",
@@ -1185,6 +1185,11 @@ index d7a02311..76e353ac 100644
  
  #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
  #define FLAG_MET_RIVAL_MOM                   0x57
+@@ -130,3 +136,3 @@
+
+-#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
++#define FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED 0x68
+
 @@ -518,7 +524,7 @@
  #define FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL 0x1D8
  #define FLAG_ENABLE_JUAN_MATCH_CALL          0x1D9
@@ -1215,8 +1220,19 @@ index d7a02311..76e353ac 100644
 -#define FLAG_UNUSED_0x267  0x267 // Unused Flag
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_ROUTE1_ANTIDOTE 0x266
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_REEDCROSS_PARALYZE_HEAL 0x267
- #define FLAG_UNUSED_0x268  0x268 // Unused Flag
+-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
++#define FLAG_HIDDEN_ITEM_MERIDIAN_TIDETOP_PEARL 0x268
  #define FLAG_UNUSED_0x269  0x269 // Unused Flag
+@@ -1180,3 +1186,3 @@
+ #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
+-#define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
++#define FLAG_ITEM_MERIDIAN_TIDETOP_LOOKOUT 0x468
+ #define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
+@@ -1188,3 +1194,3 @@
+ #define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
+-#define FLAG_UNUSED_0x470                                           0x470 // Unused Flag
++#define FLAG_ITEM_MERIDIAN_TIDETOP_TIDEPOOL 0x470
+ #define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
 @@ -1341,7 +1347,7 @@
  // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
  
@@ -1246,7 +1262,7 @@ diff --git a/include/constants/opponents.h b/include/constants/opponents.h
 index 0724da54..fcf4c13a 100644
 --- a/include/constants/opponents.h
 +++ b/include/constants/opponents.h
-@@ -860,12 +860,75 @@
+@@ -860,12 +860,78 @@
  #define TRAINER_BRENDAN_PLACEHOLDER         853
  #define TRAINER_MAY_PLACEHOLDER             854
  
@@ -1317,12 +1333,15 @@ index 0724da54..fcf4c13a 100644
 +#define TRAINER_MERIDIAN_GYM_MALLOW            912
 +#define TRAINER_MERIDIAN_GYM_PYRA              913
 +#define TRAINER_MERIDIAN_GYM_CLAY              914
++#define TRAINER_MERIDIAN_TIDETOP_POSY          915
++#define TRAINER_MERIDIAN_TIDETOP_OATES         916
++#define TRAINER_MERIDIAN_TIDETOP_PERCY         917
 +
 +// Keep existing defeat flags at their saved indices. Additional trainer
 +// IDs use the permanent Meridian banks in constants/flags.h.
 +#define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
 +#define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
-+#define TRAINERS_COUNT_EMERALD     915
++#define TRAINERS_COUNT_EMERALD     918
 +#define MAX_TRAINERS_COUNT_EMERALD 1016
  
  #if IS_FRLG
@@ -1718,7 +1737,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 index fbe4a37f..18467c22 100644
 --- a/src/data/trainers.party
 +++ b/src/data/trainers.party
-@@ -16877,3 +16877,1172 @@ Double Battle: No
+@@ -16877,3 +16877,1214 @@ Double Battle: No
  Kyogre
  Level: 5
  IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
@@ -1906,6 +1925,48 @@ index fbe4a37f..18467c22 100644
 +- Poison Tail
 +- Rollout
 +- Defense Curl
++
++=== TRAINER_MERIDIAN_TIDETOP_POSY ===
++Name: POSY
++Class: Lass
++Pic: Lass
++Gender: Female
++Music: Female
++
++Shinx
++Level: 11
++Ability: Rivalry
++- Thunder Shock
++- Tackle
++- Charge
++
++=== TRAINER_MERIDIAN_TIDETOP_OATES ===
++Name: OATES
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Hiker
++
++Makuhita
++Level: 12
++Ability: Thick Fat
++- Fake Out
++- Arm Thrust
++- Tackle
++
++=== TRAINER_MERIDIAN_TIDETOP_PERCY ===
++Name: PERCY
++Class: Fisherman
++Pic: Fisherman
++Gender: Male
++Music: Male
++
++Wooper
++Level: 12
++Ability: Damp
++- Water Gun
++- Mud Shot
++- Tail Whip
 +
 +=== TRAINER_MERIDIAN_TAIGA ===
 +Name: TAIGA
@@ -2895,7 +2956,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 index ac4c8a1f..247437c5 100755
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
-@@ -36577,6 +36577,1658 @@
+@@ -36577,6 +36577,1713 @@
                }
              ]
            }
@@ -3282,6 +3343,61 @@ index ac4c8a1f..247437c5 100755
 +                "min_level": 10,
 +                "max_level": 12,
 +                "species": "SPECIES_RALTS"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 9,
++                "max_level": 12,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 9,
++                "max_level": 12,
++                "species": "SPECIES_SURSKIT"
++              },
++              {
++                "min_level": 14,
++                "max_level": 17,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 14,
++                "max_level": 17,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 14,
++                "max_level": 17,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_PALPITOAD"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_MASQUERAIN"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_LOMBRE"
 +              }
 +            ]
 +          }
@@ -4732,7 +4848,7 @@ index 89a2bf4c..9e2118a6 100644
      WarpIntoMap();
  }
  
-@@ -211,7 +212,14 @@ void NewGameInitData(void)
+@@ -211,7 +212,15 @@ void NewGameInitData(void)
      ResetFanClub();
      ResetLotteryCorner();
      UpdateDailySeed();
@@ -4742,6 +4858,7 @@ index 89a2bf4c..9e2118a6 100644
 +    {
 +        FlagSet(FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED);
 +        FlagSet(FLAG_MERIDIAN_CAUSEWAY_EXPANSION_MIGRATED);
++        FlagSet(FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED);
 +        SetLastHealLocationWarp(HEAL_LOCATION_MERIDIAN_HOME);
 +        FlagSet(FLAG_SYS_B_DASH);
 +    }
@@ -4767,7 +4884,7 @@ index 4d01b45e..11859983 100644
      gFieldCallback2 = NULL;
      DoMapLoadLoop(&gMain.state);
      SetFieldVBlankCallback();
-@@ -2112,6 +2113,194 @@ static void FieldCB_FadeTryShowMapPopup(void)
+@@ -2112,6 +2113,221 @@ static void FieldCB_FadeTryShowMapPopup(void)
      FieldCB_WarpExitFadeFromBlack();
  }
  
@@ -4777,6 +4894,9 @@ index 4d01b45e..11859983 100644
 +    MERIDIAN_ROUTE1_RESUME_Y = 12,
 +    MERIDIAN_OLD_CAUSEWAY_WIDTH = 48,
 +    MERIDIAN_CAUSEWAY_SHIFT_X = 18,
++    MERIDIAN_OLD_TIDETOP_EAST_X = 33,
++    MERIDIAN_OLD_TIDETOP_WIDTH = 42,
++    MERIDIAN_TIDETOP_SHIFT_X = 20,
 +};
 +
 +static bool32 IsOldRoute1EastPosition(s16 x)
@@ -4821,6 +4941,20 @@ index 4d01b45e..11859983 100644
 +        ShiftCausewayPosition(&warp->x, &warp->y);
 +}
 +
++// The east strip moved intact. The cave warp and the west strip kept their coordinates.
++static bool32 IsOldTidetopEastPosition(s8 group, s8 map, s16 x)
++{
++    return group == MAP_GROUP(MAP_MERIDIAN_TIDETOP)
++        && map == MAP_NUM(MAP_MERIDIAN_TIDETOP)
++        && x >= MERIDIAN_OLD_TIDETOP_EAST_X && x < MERIDIAN_OLD_TIDETOP_WIDTH;
++}
++
++static void MigrateTidetopWarp(struct WarpData *warp)
++{
++    if (warp->warpId == WARP_ID_NONE && IsOldTidetopEastPosition(warp->mapGroup, warp->mapNum, warp->x))
++        warp->x += MERIDIAN_TIDETOP_SHIFT_X;
++}
++
 +static bool32 SetContinueGameDestination(void)
 +{
 +    const struct WarpData *location = &gSaveBlock1Ptr->location;
@@ -4851,6 +4985,16 @@ index 4d01b45e..11859983 100644
 +        if (IsOldCausewayPosition(location->mapGroup, location->mapNum, position.x))
 +            ShiftCausewayPosition(&position.x, &position.y);
 +        FlagSet(FLAG_MERIDIAN_CAUSEWAY_EXPANSION_MIGRATED);
++    }
++
++    if (!FlagGet(FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED))
++    {
++        MigrateTidetopWarp(&gSaveBlock1Ptr->continueGameWarp);
++        MigrateTidetopWarp(&gSaveBlock1Ptr->dynamicWarp);
++        MigrateTidetopWarp(&gSaveBlock1Ptr->escapeWarp);
++        if (IsOldTidetopEastPosition(location->mapGroup, location->mapNum, position.x))
++            position.x += MERIDIAN_TIDETOP_SHIFT_X;
++        FlagSet(FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED);
 +    }
 +
 +    if (UseContinueGameWarp() == TRUE)
@@ -4962,7 +5106,7 @@ index 4d01b45e..11859983 100644
  void CB2_ContinueSavedGame(void)
  {
      u8 trainerHillMapId;
-@@ -2147,10 +2336,8 @@ void CB2_ContinueSavedGame(void)
+@@ -2147,10 +2363,8 @@ void CB2_ContinueSavedGame(void)
      UnlockPlayerFieldControls();
      gExitStairsMovementDisabled = TRUE;
      InitMatchCallCounters();

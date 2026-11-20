@@ -38,7 +38,7 @@
     {
       "local_id": "LOCALID_MERIDIAN_REN",
       "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
-      "x": 35,
+      "x": 55,
       "y": 16,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -62,6 +62,76 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianTidetop_Repel",
       "flag": "FLAG_MERIDIAN_TIDETOP_REPEL"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_TIDETOP_POSY",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 40,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianTidetop_Posy",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_TIDETOP_OATES",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 46,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianTidetop_Oates",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_TIDETOP_PERCY",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 17,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianTidetop_Percy",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_TIDETOP_LOOKOUT_POTION",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 44,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianTidetop_LookoutPotion",
+      "flag": "FLAG_ITEM_MERIDIAN_TIDETOP_LOOKOUT"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_TIDETOP_TIDEPOOL_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 37,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianTidetop_TidepoolBall",
+      "flag": "FLAG_ITEM_MERIDIAN_TIDETOP_TIDEPOOL"
     }
   ],
   "warp_events": [
@@ -85,11 +155,19 @@
     },
     {
       "type": "sign",
-      "x": 37,
+      "x": 57,
       "y": 11,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianTidetop_EastSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 26,
+      "y": 29,
+      "elevation": 3,
+      "item": "ITEM_PEARL",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_TIDETOP_PEARL"
     }
   ]
 }
