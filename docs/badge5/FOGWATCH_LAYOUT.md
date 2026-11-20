@@ -58,7 +58,7 @@ All four offsets are 0. Replace the old Foghorn `right` −3 / Wrackford `left` 
 | Warp slot 1, cottage door | (16, 8) | To cottage slot 0. Arrival and approach at (16, 9). |
 | Sign, main road (`MeridianFogwatch_Directions`) | (24, 11) | Solid. Read from (24, 10) on the lane. |
 | Sign, market (`MeridianFogwatch_MarketSign`) | (11, 12) | Solid, beside the gateway. Read from (11, 11). |
-| Crate tender (`CRATE_TENDER`) | (20, 17) | Suggested facing left, toward the crates at (18–19, 17), lashing them down. Talk from (21, 17). |
+| Crate tender (`CRATE_TENDER`) | (21, 17) | Facing left, toward the crates at (18–19, 17), lashing them down. Talk from (20, 17). This keeps the stall cell (20, 16) reachable. |
 | Port directions (`PORT_DIRECTIONS`) | (31, 11) | Facing down, beside the exit lane (rows 12–13 stay clear). Talk from (31, 12). |
 | Beach (optional) | (18, 21) | **Request:** please add one ambient resident here, such as a keeper watching the fog bank, facing down. The beach is a side path, so it needs something to find. Neon could draft the line under the new drafting role if you prefer. |
 
@@ -70,3 +70,23 @@ All four offsets are 0. Replace the old Foghorn `right` −3 / Wrackford `left` 
 - sprite layering under the awning and next to the mounds;
 
 and then score the village.
+
+## Shop and cottage interiors
+
+Neon drafted both interiors from native Emerald layouts under the drafting role. Claude reviewed them and made one change: the shop's back-wall stockroom door, `0x611`/`0x619` at (8, 0–1), became plain wall `0x613`/`0x61B`, because a door that never opens suggests an interaction the room doesn't have. Binaries are in `.local/qa/claude-gate/fogwatch-int/`. Neon's draft notes are in `.local/qa/neon-fogwatch-int/REPORT.md`.
+
+| Map | Size | Tilesets | `map.bin` | `border.bin` |
+| --- | --- | --- | --- | --- |
+| Fogwatch Shop (map 78, layout 864) | **11 × 8** | Building + Shop | `d9710acd…036d` | `efef8d5a…9d70` |
+| Keeper's Cottage (map 79, layout 865) | **10 × 9** | Building + GenericBuilding | `f2373a10…58c8` | `9ff63640…a24d` |
+
+- **Shop:** this is `LAYOUT_MART` with the native counter, a varied back wall, one freestanding shelf, two palms and a stool.
+  - **Door mat:** (3, 7) and (4, 7), native z0, warp slots 0 and 1, both returning to village warp 0. Arrive at slot 0. The approach is (3–4, 6).
+  - **Clerk:** at (1, 3), facing down behind the counter. Talk from (1, 5) across the counter, or from (3, 3).
+- **Cottage:** `LAYOUT_HOUSE4`'s timber and tatami family. No Bellmouth or Clayturn house uses it.
+  - **Furniture:** a bookshelf, porthole windows either side of a hanging chart, a cabinet, a low table with cushions, and jars.
+  - **Door mat:** (3, 8) and (4, 8), native z0, warp slots 0 and 1, both returning to village warp 1. Arrive at slot 0. The approach is (3–4, 7).
+  - **Keeper:** at (4, 3), facing down. Talk from (4, 4).
+- **Reachability:** every walkable cell is reachable from the mats, apart from the shop's native closed clerk bay at (0–1, 2–3). That matches `LAYOUT_MART`.
+
+**Region map:** (12, 9) for Fogwatch is fine with Claude.
