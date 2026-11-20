@@ -36,7 +36,7 @@
 
 | Content | Source | State |
 | --- | --- | --- |
-| Saltbloom Gym | `MeridianSaltwickGym` | Optional warm-up battle, a side approach to Gemma, and a native first badge flag |
+| Saltbloom Gym | `MeridianSaltwickGym` | Optional warm-ups with Cole in the middle lane, Ellis on the west and Nava on the east |
 | Gemma | Trainer 863 | Roggenrola Lv. 10, Binacle Lv. 11, and Rockruff Lv. 11 with Rock Tomb and an Oran Berry |
 | Shoal Badge and Rock Tomb | Gym event scripts | Badge opens the inspection shelf. Reusable TM39 can be collected later if the Bag is full. |
 | Tidepool Cave | `MeridianTideCaves` | Two chambers, two optional trainers, a one-time Oran Berry cache, and the Reedbud Town survey ledger |

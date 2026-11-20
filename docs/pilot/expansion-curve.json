@@ -5,7 +5,7 @@
       {"name": "Route 1", "habitat": "Brackish", "trainers": ["Pip", "Lio"], "required": ["Pip"], "draft": [[["SURSKIT", 5], ["WOOPER", 6]], [["WINGULL", 6]], [["DEWPIDER", 6], ["ZIGZAGOON", 6]]]},
       {"name": "Route 2", "habitat": "Causeway", "trainers": ["Sol", "Nella"], "required": ["Sol"], "draft": [[["TYMPOLE", 7], ["WOOPER", 7]], [["MARILL", 8]], [["TAILLOW", 7], ["SHROOMISH", 8]]]},
       {"name": "Tidepool Cave", "habitat": "Tide Caves", "trainers": ["Reeve", "Inlet"]},
-      {"name": "Saltbloom Gym juniors", "trainers": ["Flint", "Junior Gemma Ash", "Junior Gemma Bramble"]}
+      {"name": "Saltbloom Gym juniors", "trainers": ["Flint", "Gym Ellis", "Gym Nava"]}
     ]
   },
   {

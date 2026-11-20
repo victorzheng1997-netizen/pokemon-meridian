@@ -2,6 +2,23 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-11-19 · Saltbloom Gym juniors
+
+Hiker Ellis (909, flag `0x912`) faces east at (5, 5) with four tiles of sight. Picnicker Nava (910, flag `0x913`) faces west at (15, 8) with two. Ellis moved one row south with Claude's approval so the east corridor can turn along row 4 after the restored dais closed the row 3 approach. Cole stays in the middle. Ellis brings Lv. 8 Roggenrola and Rockruff. Nava brings Lv. 9 Binacle and Geodude. Both use the planned two-Pokémon budget with Gen 9 level-up moves and normal abilities. The expansion curve reads these teams from the registered trainer data. [Legality audit](../.local/qa/saltbloom-juniors-sol/legality.log)
+
+In mGBA, both sprites drew fully. Walking into (9, 5) and (13, 8) triggered the respective battles at maximum sight range. Both corridors reached Gemma with the opposite junior still available. Defeat flags and repeat dialogue persisted through Save and Continue. Saves made on the prior build at both new trainer cells resumed and could move away. All 69 maps passed validation and the availability report matched. ROM SHA-256 `34e6cd7e93de83bbc92d71f7594d279e9085a1a97a2183617c94189dd399ed58`. [Corridor frames](../.local/qa/saltbloom-juniors-sol/corridors.png) · [Controller checks](../.local/qa/saltbloom-juniors-sol/controller-final.log) · [Validator](../.local/qa/saltbloom-juniors-sol/validator-final.log)
+
+Started a fresh Fennekin opening with Exp. Share off and beat all nine route trainers between Seabell and Saltbloom. After Cole and a clinic heal, copied that native save into three branches and loaded each on the final ROM. Fennekin stayed Lv. 11 and Wingull Lv. 3 throughout. Shellos earned all the junior battle EXP. Healed before recording each arrival.
+
+| Checkpoint | Shellos | Potions |
+| --- | --- | --- |
+| After Cole, before the new juniors | Lv. 8 (612 EXP) | 2 |
+| At Gemma after Ellis | Lv. 9 (792 EXP) | 2 |
+| At Gemma after Nava | Lv. 9 (841 EXP) | 1 |
+| At Gemma after both | Lv. 10 (1,011 EXP) | 1 |
+
+The both-juniors branch beat Roggenrola and Rockruff before Binacle stopped the first attempt. A Lv. 7 Makuhita from Tidepool Cave and a Potion restock got the party through the rematch with two Potions used. No dedicated grinding. Native Continue restored the badge, Rock Tomb and all three junior defeat flags. The single-junior runs stopped at arrival. [Shared checkpoint](../.local/qa/saltbloom-juniors-sol/opening/gym-prep.log) · [West](../.local/qa/saltbloom-juniors-sol/opening/west-final.log) · [East](../.local/qa/saltbloom-juniors-sol/opening/east-final.log) · [Both](../.local/qa/saltbloom-juniors-sol/opening/both-final.log) · [First attempt](../.local/qa/saltbloom-juniors-sol/opening/gemma-final.log) · [Rematch](../.local/qa/saltbloom-juniors-sol/opening/rematch-final.log) · [Continue](../.local/qa/saltbloom-juniors-sol/opening/continue-final.log)
+
 ## 2026-11-19 · Fennekin opening after the Lantern Bridge expansion
 
 Started a blank save in muted mGBA with Fennekin and Exp. Share off on Route 2 build `2f1e0ad`, ROM SHA-256 `6f15ae7c338a490357a1c85f51cc8fe5390cb516ab588f84bf54305eb97e1bb2`. Caught Lv. 2 Wingull on Route 1 and Lv. 7 Shellos with Lantern's Old Rod in both runs. Beat all five Route 2 trainers on the expanded build, including Fern, Rill and Walt, read both gauges and reported to Nora. Both first-arrival checkpoints are in front of Gemma after beating Cole and healing at Saltbloom Clinic.

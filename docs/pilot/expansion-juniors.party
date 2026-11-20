@@ -1,33 +1,3 @@
-=== TRAINER_MERIDIAN_JUNIOR_GEMMA_ASH ===
-Name: ASH
-
-Rockruff
-Level: 8
-Ability: Keen Eye
-- Tackle
-- Leer
-
-Roggenrola
-Level: 8
-Ability: Sturdy
-- Tackle
-- Harden
-
-=== TRAINER_MERIDIAN_JUNIOR_GEMMA_BRAMBLE ===
-Name: BRAMBLE
-
-Geodude
-Level: 9
-Ability: Rock Head
-- Tackle
-- Defense Curl
-
-Binacle
-Level: 9
-Ability: Tough Claws
-- Scratch
-- Water Gun
-
 === TRAINER_MERIDIAN_JUNIOR_ISLA_SORREL ===
 Name: SORREL
 

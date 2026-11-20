@@ -57,11 +57,37 @@ text MeridianSaltwickGym_FlintLost {
     "You stood firm on that stone court."
 }
 
+script MeridianSaltwickGym_Ellis {
+    trainerbattle_single(TRAINER_MERIDIAN_GYM_ELLIS, MeridianSaltwickGym_EllisIntro, MeridianSaltwickGym_EllisLost)
+    msgbox(format("Harden stops a good shove. Try a special move like Water Gun and it'll go right through."), MSGBOX_NPC)
+}
+
+text MeridianSaltwickGym_EllisIntro {
+    format("ELLIS: Hauled a rock up from TIDEPOOL CAVE. Halfway home, it started wriggling!\pCome on out, Roggenrola!")
+}
+
+text MeridianSaltwickGym_EllisLost {
+    "That's one rock I couldn't budge."
+}
+
+script MeridianSaltwickGym_Nava {
+    trainerbattle_single(TRAINER_MERIDIAN_GYM_NAVA, MeridianSaltwickGym_NavaIntro, MeridianSaltwickGym_NavaLost)
+    msgbox(format("Binacle is part Water, too. A Grass move gives both its claws something to worry about!"), MSGBOX_NPC)
+}
+
+text MeridianSaltwickGym_NavaIntro {
+    format("NAVA: My Binacle came off a rock by the bridge. Now it hangs on to my lunch pail!\pLet go a second, Binacle. It's your turn!")
+}
+
+text MeridianSaltwickGym_NavaLost {
+    "Guess it's lunchtime after all."
+}
+
 script MeridianSaltwickGym_Guide {
     if (flag(FLAG_BADGE01_GET)) {
-        msgbox(format("Nice BADGE! If you skipped COLE, he's still happy to spar."), MSGBOX_NPC)
+        msgbox(format("Nice BADGE! If you passed any of the crew, they're still happy to spar."), MSGBOX_NPC)
     } else {
-        msgbox(format("COLE takes the middle lane. The sides go straight to GEMMA.\pRock types are weak to Water, Grass, and Fighting moves.\pTry Shellos's Water Gun or Makuhita's Arm Thrust. Both live in TIDEPOOL CAVE."), MSGBOX_NPC)
+        msgbox(format("COLE takes the middle lane. ELLIS is on the left and NAVA is on the right.\pRock types are weak to Water, Grass, and Fighting moves.\pTry Shellos's Water Gun or Makuhita's Arm Thrust. Both live in TIDEPOOL CAVE."), MSGBOX_NPC)
     }
 }
 

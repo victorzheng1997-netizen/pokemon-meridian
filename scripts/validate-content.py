@@ -990,7 +990,10 @@ def validate(warning_limit=12):
     required_interactions = {
         "MAP_MERIDIAN_CAUSEWAY": ("MeridianCauseway_WestGauge", "MeridianCauseway_EastGauge"),
         "MAP_MERIDIAN_SALTWICK": ("MeridianSaltwick_Neri",),
-        "MAP_MERIDIAN_SALTWICK_GYM": ("MeridianSaltwickGym_Mica", "MeridianSaltwickGym_Flint"),
+        "MAP_MERIDIAN_SALTWICK_GYM": (
+            "MeridianSaltwickGym_Mica", "MeridianSaltwickGym_Flint",
+            "MeridianSaltwickGym_Ellis", "MeridianSaltwickGym_Nava",
+        ),
         "MAP_MERIDIAN_TIDE_CAVES": (
             "MeridianTideCaves_Warden", "MeridianTideCaves_ShelfCache", "MeridianTideCaves_TideMarks",
         ),
