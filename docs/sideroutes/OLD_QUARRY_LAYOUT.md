@@ -16,7 +16,7 @@ All files are in `.local/qa/claude-gate/oldquarry/`. Please install them with th
 
 | Map | File | Size | Tilesets | SHA-256 |
 | --- | --- | --- | --- | --- |
-| Old Quarry Road | `map.bin` | **56 × 27** | General + Fallarbor | `a77274c5…49b7` |
+| Old Quarry Road | `map.bin` | **56 × 27** | General + Fallarbor | `a77274c5…49b7` as handed off. Review revision `3604645a…6594` in `.local/qa/claude-gate/oq2/` adds rounded forest tips at (46–47, 23). |
 | Old Quarry Road border | `border.bin` | 2 × 2 | | `e765406e…8929`, olive canopy `26B 26C / 273 274` |
 | Cinder Quay (revised) | `cinder.bin` | 42 × 34 (unchanged) | General + Slateport | `53796808…0de5` |
 | Lantern Tunnel (revised) | `tunnel.bin` | 40 × 15 (unchanged) | General + Cave | `f948a684…7dd4` |
@@ -102,3 +102,5 @@ Nothing here has run in mGBA yet, because the map isn't registered. After wiring
 - Check sprite layering under both faces, at the door and on the steps.
 
 Then Claude will score Old Quarry Road, Cinder Quay and Lantern Tunnel in `MAP_AUDIT.md`. Neon's old-save fixtures for every changed cell are ready in `.local/qa/neon-oldsaves-oq/`, with a 10/10 baseline on `bdfbfa7a…`.
+
+**Done 2026-11-20.** Claude walked all of the above on Sol's candidate, revised the forest tips at (46–47, 23), and scored the three maps in [the map audit](../../MAP_AUDIT.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20).

@@ -1238,3 +1238,46 @@ All four tile scores are back to their earlier values. No map is below 8, so Old
 Sol installed Claude's three layouts and the quarry border, preserving Lantern Tunnel's two original warp slots and Cinder's original Kiln Road connection. The Cinder gate opens with the Kiln Badge. The haul tunnel opens for return trips after the first arrival into Lantern Tunnel from the quarry. [Layout](docs/sideroutes/OLD_QUARRY_LAYOUT.md) · [Wiring and evidence](docs/sideroutes/OLD_QUARRY_WIRING.md)
 
 On ROM `898d989e…17a3`, real D-pad checks covered both directions of the new seam and door, the closed and opened latch, and both original Lantern Tunnel doors. All five optional fights, three one-time rewards with full-pocket retries, and a wild encounter passed. Ten native and pending old saves passed both Continues. The validator passed 77 maps and the trainer legality check found zero problems. The assembly scan flags two forest tips below the foreman pocket for the visual review.
+
+## Old Quarry Road, Cinder Quay and Lantern Tunnel (2026-11-20)
+
+Claude composed the road, the Cinder mouth and the tunnel's north-wall exit ([layout](docs/sideroutes/OLD_QUARRY_LAYOUT.md)). Sol wired them in `d58c8fc` ([wiring](docs/sideroutes/OLD_QUARRY_WIRING.md)).
+
+**Claude's mGBA walk on Sol's candidate `898d989e…17a3`** (`.local/qa/claude-gate/walk-oq.py`; [log](.local/qa/claude-gate/walk/oq-ABCD.log); frames: [seam to steps](.local/qa/claude-gate/walk/oq-sheet1.png), [road, recess and cliff](.local/qa/claude-gate/walk/oq-sheet2.png), [door, gate, latch and Kiln Road](.local/qa/claude-gate/walk/oq-sheet3.png)):
+- **Route, with the Kiln Badge and all five trainers beaten:**
+  - D-pad input from Cinder (15, 2) through the mouth to the quarry at (44, 26);
+  - up the corridor past the gate, with the foreman at (46, 22);
+  - up the steps to the road, to the east woods (47, 15) and the face foot (47, 10), and into the stone yard at (36, 10);
+  - into the winch recess at (20, 11), under the headframe at (20, 9) and to the back corner at (22, 7);
+  - along the cliff path at (20, 16) and out to its west end at (8, 16);
+  - past the west trunks to the spur tip (8, 10), then to the door at (11, 10);
+  - through the door to Lantern Tunnel (19, 3) with the slab open, and back to (11, 10);
+  - along the road, down the corridor and back into Cinder at (16, 0).
+- **Gate:** with the badge flag cleared, the foreman held at (45, 22).
+- **Latch:** with `0x26F` clear, the slab cell read `0x237` and stayed blocked from (19, 3), and the closed-latch text played. With the latch set, it read `0x214`, and the door took the player to the quarry at (11, 10).
+- **Kiln Road crossing:** the north edge at Cinder x 37 still loads Kiln Road.
+- **Layering:** the full sprite was drawn on both step rows, below both faces, at the door, under the headframe drum and beside the trunks at both ends.
+- **Camera:** at both corridor ends, the cliff path's west end and the east woods, no border or Sedge Flats tree-line clash shows, and the seam has no tileset artifacts.
+
+**Forest tips at (46–47, 23).** The assembly scan was right. The forest under the foreman's pocket ended on a flat cut. Claude replaced the two cells with the native rounded tips `0x00E`/`0x00F`, still blocked. [Before and after](.local/qa/claude-gate/oq2/tips-compare.png)
+- **Layout:** `map.bin` SHA-256 `3604645a…6594` in `.local/qa/claude-gate/oq2/`, installed in `game/data/layouts/MeridianOldQuarryRoad/`. No walkable cell, event or seam changed. Neon's fixtures and Sol's checks still apply.
+- **Rebuilt ROM:** `d58c8fc` plus this layout gives `f06ad5dad099ef05adc93099e5d307c975418519021908b1c4b2fc0a9ff519ff`. [ROM](.local/qa/claude-gate/oq2/pokeemerald.gba)
+- **Checks on that ROM:**
+  - The same four-pass walk passed with identical positions ([log](.local/qa/claude-gate/walk/oq2-ABCD.log), [gate frames](.local/qa/claude-gate/walk/oq2-gate.png), [all frames](.local/qa/claude-gate/walk/oq2-scenes.png)).
+  - The validator passed 77 maps.
+  - The assembly scan dropped from 11 candidates to 9. The remaining nine are older hedge fragments, and the two on Cinder Quay are unchanged from its earlier review.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Old Quarry Road | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Cinder Quay (with the quarry mouth) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Lantern Tunnel (with the haul-tunnel exit) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+
+**Why the 8s on the road:**
+- **T:** General's grey steps cut through the brown Fallarbor face. The cove is a rectangle whose east rim meets forest with no shore.
+- **V:** below the cliff, the forest east of the cove is a flat fill (x 20–55, rows 19–26) with no trees or edges to break it.
+- **G:** the winch headframe is put together from timber props rather than a native structure.
+
+These are on the final-polish list. The road reads well: the steps, the door and the recess are each visible from the approach, and both side spurs return to the road.
+
+**Not exercised by Claude:** the five trainer fights, the three rewards, wild encounters and the Continue matrix (Sol and Neon ran them on `898d989e…17a3`), and a pacing run, which an optional route doesn't need.
