@@ -1,6 +1,6 @@
 # Lantern Tunnel gameplay handoff
 
-Lantern Tunnel is an optional return route between Lantern Town and Saltbloom Town after the Shoal Badge. The installed and compiled layouts match all three [approved binaries](LAYOUT.md#binaries). The ROM SHA-256 is `041e5e5171dcaae4b6cd4211da2ee0f7340267933ef8b81e9d5773a4a5f3b1cf`. [ROM](../../.local/qa/lantern-tunnel-sol/candidate/pokeemerald.gba)
+Lantern Tunnel is an optional return route between Lantern Town and Saltbloom Town after the Shoal Badge. The installed and compiled layouts match all three [approved binaries](LAYOUT.md#binaries). The original wiring ROM SHA-256 was `041e5e5171dcaae4b6cd4211da2ee0f7340267933ef8b81e9d5773a4a5f3b1cf`. [Original ROM](../../.local/qa/lantern-tunnel-sol/candidate/pokeemerald.gba)
 
 ## Entries, events, and flags
 
@@ -16,9 +16,9 @@ Lantern Tunnel is an optional return route between Lantern Town and Saltbloom To
 | Quarry worker | (17, 3), local ID 2, faces down and explains the rubble cut. |
 | Super Potion | (4, 5), local ID 3, one-time flag `0x264`. |
 | Hard Stone | (32, 3), local ID 4, one-time flag `0x265`. |
-| Rock Smash rock | (36, 7), local ID 5, native Rock Smash and per-visit flag `0x13`. |
+| East shelf cut | (36, 6–8), open on foot. Local ID 5 and its temporary flag `0x13` were retired with the rock. |
 
-The two town event arrays append the guards and doors. The preexisting event entries, connections, warp indices, and town dimensions match the baseline. The tunnel border references Tidepool Cave's existing border file. I used the pinned engine's Rusturf Tunnel Rock Smash interaction and music cue. [Rusturf Tunnel map data](https://github.com/rh-hideout/pokeemerald-expansion/blob/79dd436920845ebc145577649de624f65298c209/data/maps/RusturfTunnel/map.json)
+The two town event arrays append the guards and doors. The preexisting event entries, connections, warp indices, and town dimensions match the baseline. The tunnel border references Tidepool Cave's existing border file.
 
 ## Encounters and pacing
 
@@ -45,7 +45,10 @@ Lantern saves on (25, 2–5) move to (25, 6). Saltbloom saves from the [listed b
 
 - mGBA loaded all 30 affected coordinates from the prior ROM and the candidate, through both native saved positions and pending coordinate warps. Each result survived a native re-save and Continue with party, Bag, money, and story state preserved. Two unaffected cells supplied four controls across the same paths. [Lantern log](../../.local/qa/lantern-tunnel-sol/migration-lantern.log) · [Saltbloom log](../../.local/qa/lantern-tunnel-sol/migration-saltbloom.log)
 - Real D-pad inputs checked both doors before and after victory against Gemma, both south-facing exits, both directions through the tunnel, and Orlo's repeat dialogue. Both item balls remained when the Items pocket was full and each granted one item after space was freed. Save and Continue retained both rewards. [Gate and warp log](../../.local/qa/lantern-tunnel-sol/gates.log) · [Rewards and casing log](../../.local/qa/lantern-tunnel-sol/items.log)
-- The rubble blocked the cut without Rock Smash. A separate disposable fixture gave a compatible Makuhita the move and set the native third badge flag. The stock interaction removed the rock, the player crossed (36, 7) and (36, 8), and the rock returned after re-entry. [Rock Smash log](../../.local/qa/lantern-tunnel-sol/rock.log)
 - All 75 maps passed the content validator. The assembly scan's Saltbloom hedge fragment at (28, 22) predates this pass. [Validator](../../.local/qa/lantern-tunnel-sol/validation.log) · [Native map renders](../../.local/qa/lantern-tunnel-sol/rendered/MeridianLanternTunnel.png) · [Assembly scan](../../.local/qa/lantern-tunnel-sol/assemblies.log)
 
-The current story does not grant Rock Smash, so its unlock and acquisition were outside this pass. The detour comparison ended at Tidetop and did not replay the remainder of the Reed Badge route. Visual scoring is Claude's next review.
+The detour comparison ended at Tidetop before the remainder of the Reed Badge route.
+
+## Open east shelf cut
+
+The Reedwater build removes the rock and points the quarry worker's dialogue to both footpaths. The compiled layout, earlier local IDs, warp slots, and permanent flags stay the same. No Meridian script or event referenced the removed object or depended on its temporary flag. Older saves made beside the rock from both directions continued at the same coordinates and walked through (36, 7) before the Kiln Badge. The native save and pending coordinate warp paths both preserved the party, Bag, money, and story flags through a second Continue. [Save and walk evidence](../../.local/qa/reedwater-sol/old_saves.log)

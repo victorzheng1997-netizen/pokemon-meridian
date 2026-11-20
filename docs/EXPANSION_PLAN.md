@@ -13,7 +13,7 @@ The comparison figures come from pokeemerald's map data in `.local/engine/data/m
 | Gym trainers | One junior per Gym | 3–8. Mossdeep Gym has 12. |
 | Town population | 1–4 objects and 2–5 warps | Slateport has 35 objects and 11 warps, Lilycove 22 and 14, Rustboro 16 and 12 |
 | Building dungeons | None | Weather Institute, Oceanic Museum, Space Center, Magma and Aqua Hideouts, Mt. Pyre, Abandoned Ship |
-| Wild methods | Land tables only, 5–8 species each. Sedge Flats and Kiln Road share five species. | Land, Surf, three rods, and Rock Smash |
+| Wild methods | Land tables only, 5–8 species each. Sedge Flats and Kiln Road share five species. | Land, Surf, and three rods |
 | Total trainers | 33, including eight leaders and the rival | Over 300 |
 
 The 124 wild wins in the [continuous Badge 4–8 run](BADGE_LEVEL_CURVE.md#continuous-badge-48-playthrough) come mostly from the thin trainer budget. The story's antagonist, Marlow Vane, appears in only two lines, and Sluice has no trainers.
@@ -31,7 +31,7 @@ The 124 wild wins in the [continuous Badge 4–8 run](BADGE_LEVEL_CURVE.md#conti
 | --- | --- |
 | Route, town, hub, and dungeon layouts and borders | Map registration, warps, connections, and event coordinates |
 | Buildings, interiors, landscaping, and environmental detail | Trainer IDs, the Sluice Worker class, legal Gen 9 teams, and AI flags |
-| Trainer positions and sight lines, NPC and item placement | Encounter tables, rods, Surf, Rock Smash, and day and night |
+| Trainer positions and sight lines, NPC and item placement | Encounter tables, rods, Surf, and day and night |
 | Dungeon floor plans and puzzle layouts | Scripts, flags, story events, and older-save compatibility |
 | `MAP_AUDIT.md` scores and the review gate | Level-curve modeling, the validator, the availability report, and mGBA playthroughs |
 
@@ -81,7 +81,8 @@ Sluice crews are the trainers in each one. Every dungeon keeps the flag that old
 ## Wild habitats
 
 - Give each area its own table and one rare signature slot.
-- Add the Old Rod, Good Rod, and Super Rod; Surf tables; Rock Smash pockets, including Tidepool Cave's planned side rooms; and day and night tables.
+- Add the Old Rod, Good Rod, and Super Rod, along with Surf and day and night encounter tables. Reach Tidepool Cave's planned side rooms on foot.
+- Keep Surf for water travel. Leave Cut, Rock Smash, and similar field-move obstacles out of Meridian.
 - Place Psychic, Ghost, and Dragon families from the [roster plan](POKEDEX_ROSTER_PLAN.md) before the Elite Four (Ghost, Steel, Dragon, Fairy). Candidates include Ralts, Gastly, Duskull, Shuppet, Litwick, Dratini, and Bagon.
 - Regenerate the [availability report](AVAILABILITY.md) with each slice.
 

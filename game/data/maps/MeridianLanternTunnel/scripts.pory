@@ -14,7 +14,7 @@ text MeridianLanternTunnel_OrloLost {
 }
 
 script MeridianLanternTunnel_Worker {
-    msgbox(format("That loose rock on the east shelf would go with Rock Smash.\pThe haul road gets you out either way. It's a longer walk, but you can take it with your hands in your pockets."), MSGBOX_NPC)
+    msgbox(format("I swept the narrow cut by the east shelf. Should save you a few steps!\pThe haul road's wider, if you'd rather keep your hands in your pockets."), MSGBOX_NPC)
 }
 
 script MeridianLanternTunnel_SuperPotion {
