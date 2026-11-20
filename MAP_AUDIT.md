@@ -1201,3 +1201,10 @@ These are on the final-polish list. The mouths keep both towns' previous scores.
 
 **Not exercised by Claude:** the four trainer fights, fishing, the pickups and the Continue matrix (Sol ran them on these ROMs), and a pacing run, which an optional route doesn't need.
 
+## Older deck repairs and Reedbud's south landing (2026-11-20)
+
+Sol installed Claude's elevation fixes for Reedcross, Route 2, Sedge Flats, Cinder Quay, and Reedbud. The installed layouts and compiled ROM match the five handoff hashes. Only elevation bits changed in the layouts. Finn's event now matches the raised bridge and the lookout at elevation 4. ROM SHA-256 `bdfbfa7a25787f2c92017f91bb85f05a6c62b9a0d0694766ef6bd29c269e1a1c`. [ROM](.local/qa/older-decks-sol/pokeemerald.gba)
+
+- D-pad checks crossed both rows and landings of all four spans in Reedcross and Route 2. They also crossed Sedge's single-row bridge, walked Cinder's pier to the tip and back, and crossed Reedbud's south landing through (19, 23) and (22, 23) in both directions. The captured frames show the full player sprite. [Bridge walks](.local/qa/older-decks-sol/route_decks.log) · [Pier and landing walks](.local/qa/older-decks-sol/piers.log) · [Frames](.local/qa/older-decks-sol/deck-checks.png)
+- A native save from the previous ROM at Sedge (20, 12) resumed at the same coordinates with party, Bag, money, and story flags intact. Finn blocked the crossing and accepted the rematch. After the win, Finn moved to (21, 11), the deck opened, and the new state and repeat conversation survived Save and Continue. This was an interaction regression using the archived rematch party. [Finn and Continue](.local/qa/older-decks-sol/finn.log)
+- The Cinder tip at (22, 25) kept elevation 3 and hooked a Lv. 13 Shellos with the Old Rod. The validator passed all 76 maps, the Gen 9 legality check found zero issues, and the assembly scan matched the prior ROM's results. [Fishing](.local/qa/older-decks-sol/fisher.log) · [Validator](.local/qa/older-decks-sol/validation.log) · [Legality](.local/qa/older-decks-sol/legality.log)

@@ -722,7 +722,12 @@ def validate(warning_limit=12):
         require(trainer_sight_tiles(loop, script, "0") <= after_reed, f"Unreachable sight line: {script}")
     for event in loop.objects[2:] + loop.data["bg_events"]:
         require(interaction_position_reachable(loop, event, after_reed), f"Unreachable Reedwater event: {event}")
-    moved |= moved_object(sedge, "LOCALID_MERIDIAN_FINN_REMATCH")
+    finn_id = "LOCALID_MERIDIAN_FINN_REMATCH"
+    finn = next(event for event in sedge.objects if event["local_id"] == finn_id)
+    finn_lookout = moved_object(sedge, finn_id)
+    require(finn["elevation"] == sedge.elevation(finn["x"], finn["y"]) == sedge.elevation(*finn_lookout[sedge.id, finn_id]),
+            "Sedge Flats: Finn must share the bridge and lookout elevation")
+    moved |= finn_lookout
     after_rematch = walk(maps, start, reed_flags, moved, kiln_gate)
     moved |= moved_object(cinder, "LOCALID_MERIDIAN_CINDER_FOREMAN")
     moved |= moved_object(shed, "LOCALID_MERIDIAN_RUSK")
