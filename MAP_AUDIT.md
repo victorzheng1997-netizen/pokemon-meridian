@@ -821,3 +821,28 @@ Claude composed both layouts ([handoff](docs/lantern/LAYOUT.md)). Sol wired them
 - **Lantern houses G:** they share the GenericBuilding furniture set used by the other houses.
 
 **Not exercised by Claude:** the full opening through the first Gym on this build. Sol didn't play it either.
+
+## Route 2 / LANTERN BRIDGE expansion (2026-11-20)
+
+Claude composed the 66 × 30 layout ([handoff](docs/lantern/LAYOUT.md#route-2--lantern-bridge-66--30)). Sol wired it in `2f1e0ad`, and the layout binary matches the handoff. One placement correction: the sandbar Fisher Walt moved from my handed-off cell (42, 5), which is water in-game, to (42, 6). That was Claude's error.
+
+**Claude's mGBA walk** on ROM SHA-256 `6f15ae7c338a490357a1c85f51cc8fe5390cb516ab588f84bf54305eb97e1bb2`. Fixtures had flags `0x1E1` and `0x1E2` set. Log in `.local/qa/claude-gate/walk/r2.log`, frames in `.local/qa/claude-gate/lantern/r2-walk-sheet.png`.
+- **Through walk:** D-pad input, re-planned on the real collision each step. It went from Lantern Town (29, 8) across the seam into Route 2 (0, 8), through the west section, over both bridges and the sandbar, and out at (65, 16) into Saltbloom (1, 16).
+- **Return seams:** Saltbloom → Route 2 (65, 16), and Route 2 → Lantern (31, 8).
+- **Frames:** the marsh, inlet head, berry plot (both trees drawn), sandbar Fisher, west bridge, east gauge and east road. Rill's sight line at the inlet head triggered a real battle.
+
+Sol also verified:
+- all five battles and their flags;
+- both shifted gauges and signs, and Nora's report;
+- an Old Rod encounter at the inlet;
+- the Oran and Cheri harvest and replant;
+- older saves at both seams and both gauges shifting once, plus normal and pending Continue;
+- the 69-map validator.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Route 2 / LANTERN BRIDGE | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+
+**Why V is 8:** the old route's interior hedge columns east of the bridges still read as filler walls.
+
+**Not exercised:** the fresh opening through Gemma on the longer route. Sol's baseline run (`88b4e8e`) used the old Route 2.
