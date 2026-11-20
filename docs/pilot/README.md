@@ -66,16 +66,32 @@ The party won all five Kiln Road battles, caught a Lv. 19 Mudbray, and taught it
 
 After Orrin, the party won all five Sluice and all five Foghorn battles. It caught a Lv. 24 Electrike, picked up the Foghorn Magnet, and resupplied in Bellmouth after a whiteout to Bess. It collected the berth three evidence, raised the Wrackford gangway, and beat Leda. Renn's Drednaw stopped the first attempt with Electrike at Lv. 24 and Mudbray at Lv. 24. The next attempt added a local Lv. 22 Lombre and also stopped at Drednaw. [Sluice and Foghorn](../../.local/qa/pilot-pacing-sol/foghorn-resume.log) · [Wrackford first attempt](../../.local/qa/pilot-pacing-sol/wrackford.log) · [Lombre attempt](../../.local/qa/pilot-pacing-sol/rematch.log)
 
-Electrike evolved at Lv. 26 after ten wild wins. On the third attempt Manectric took Pelipper and left Drednaw at 33 HP before fainting. The party caught a Lv. 23 Shroomish and evolved it into Lv. 24 Breloom during five more wild wins. On the fourth attempt Manectric used Shock Wave against Pelipper and Drednaw, then Breloom finished Drednaw with Mach Punch and Lombre with Headbutt. The win used no battle items and Manectric was the only faint. In this run, the extra route trainers and a local catch got the party through Orrin with one wild win. Renn still took three leader whiteouts and 15 wild wins in his stretch, with Drednaw stopping each loss. That identifies where this party needed extra preparation. Froakie, Turtwig, and a run with Exp. Share on remain separate pacing checks. [Manectric attempt](../../.local/qa/pilot-pacing-sol/training.log) · [Shroomish catch](../../.local/qa/pilot-pacing-sol/breloom.log) · [Renn win](../../.local/qa/pilot-pacing-sol/breloom-switch.log) · [Counts](../../.local/qa/pilot-pacing-sol/counts.json)
+Electrike evolved at Lv. 26 after ten wild wins. On the third attempt Manectric took Pelipper and left Drednaw at 33 HP before fainting. The party caught a Lv. 23 Shroomish and evolved it into Lv. 24 Breloom during five more wild wins. On the fourth attempt Manectric used Shock Wave against Pelipper and Drednaw, then Breloom finished Drednaw with Mach Punch and Lombre with Headbutt. The win used no battle items and Manectric was the only faint. In this run, the extra route trainers and a local catch got the party through Orrin with one wild win. Renn still took three leader whiteouts and 15 wild wins in his stretch, with Drednaw stopping each loss. That identifies where this party needed extra preparation. The Froakie and Turtwig runs remain separate pacing checks. [Manectric attempt](../../.local/qa/pilot-pacing-sol/training.log) · [Shroomish catch](../../.local/qa/pilot-pacing-sol/breloom.log) · [Renn win](../../.local/qa/pilot-pacing-sol/breloom-switch.log) · [Counts](../../.local/qa/pilot-pacing-sol/counts.json)
 
 Native Save and Continue restored the Signal and Dock Badges, Roar and Water Pulse, the pilot story flags, and all 21 trainer defeat flags across the stretch. The party walked out of Wrackford Gym and healed at the port clinic. [Continue log](../../.local/qa/pilot-pacing-sol/continue.log) · [Completed save](../../.local/qa/pilot-pacing-sol/route.sav)
 
 The run used the [museum-fix ROM](../../.local/qa/bellmouth-museum-sol/pokeemerald.gba) from `5eee882`, SHA-256 `e9d0bbbb865b0045a39bc3059b0df845c9cc6fb25a1592e57104b96034660789`. Starting save SHA-256 `1bcb38eb605c16ceb0a40642dcc20e48295f6be14cb38c627a491f3c084873ef`.
 
+### Fennekin replay with Exp. Share on
+
+Loaded the same native Kiln Badge save and enabled sharing through Options. Used muted mGBA controller input and the same museum-fix ROM and encounter route as the off run. The party won 9 trainer battles through Orrin and 12 from the Sluice office through Renn. It caught Lv. 18 Mudbray on Kiln Road and Lv. 23 Electrike on Foghorn Walk. It recorded one wild win before Orrin and zero between the leaders. The replay used supplies from Cinder and Bellmouth, including a Bellmouth resupply and heal after one whiteout to Bess. The recovery resumed from the native Magnet checkpoint and replayed the walk back to Bellmouth before retrying Bess.
+
+| Leader | Arrival party | Result |
+| --- | --- | --- |
+| Orrin | Mudbray 20, Braixen 16, Makuhita 17, Shellos 15, Staravia 21, Buizel 20 | First attempt, three Super Potions, no faints |
+| Renn | Electrike 24, Braixen 21, Shellos 20, Mudbray 24, Staravia 23, Buizel 23 | First attempt, two Super Potions, Electrike and Mudbray fainted |
+
+Electrike chipped Drednaw with Shock Wave and Mudbray finished it with Bulldoze. Staravia finished Lombre after Mudbray weakened it. The party arrived with Electrike and Mudbray ready, with no dedicated training detour. The replay used the same starting party but different battle RNG, catches, and choices. Native Continue verified Exp. Share on, both new badges, both TM rewards, the pilot story flags and all 21 trainer defeat flags. The party walked out and healed in Wrackford. [Controller log](../../.local/qa/pilot-pacing-on-sol/run.log) · [Continue log](../../.local/qa/pilot-pacing-on-sol/continue.log)
+
 ### Pacing test queue
 
 - [ ] Froakie, Exp. Share off. Start from a native Kiln Badge save earned on that starter route.
 - [ ] Turtwig, Exp. Share off. Use the same start and finish milestones.
-- [ ] Fennekin, Exp. Share on. Replay from a copy of the recorded starting save to compare modes with the same party.
+- [x] Fennekin, Exp. Share on. Replayed from the recorded starting save.
 
 For each run, record both Gym arrival parties, local catches, trainer and wild wins, whiteouts, and any resupply or training detours. Finish with the Dock Badge and native Save and Continue.
+
+
+### Approved Renn hint
+
+On ROM SHA-256 `37920acf004ac59ddf50eb0b5fe07bf03517a793fd0259f56a1694d9f00c68c3` (`a47ae33`), the player walked to the salvager from a native pre-Renn save with berth three logged. The approved three paragraphs read in full, with one normal two-line scroll in the middle paragraph. The final jolt line opens its own box and the dialogue returns control to the player. The validator passed all 65 maps. [First box](../../.local/qa/renn-hint-sol/renn-hint-page-1.png) · [Middle scroll](../../.local/qa/renn-hint-sol/renn-hint-page-3.png) · [Final box](../../.local/qa/renn-hint-sol/renn-hint-page-4.png)
