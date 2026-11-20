@@ -1,0 +1,37 @@
+mapscripts MeridianReedcross_MapScripts {}
+
+script MeridianReedcross_NetMender {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_REEDCROSS_NET_BALL)) {
+        msgbox(format("One knot, two knots… Oops. Talking and counting don't mix."))
+    } else {
+        msgbox(format("A Corphish got into my net once. Snip, snip! I had holes big enough to put my boots through.\pHere, try a Net Ball. Much easier on the boots!"))
+        checkitemspace(ITEM_NET_BALL, 1)
+        if (var(VAR_RESULT) == TRUE) {
+            giveitem(ITEM_NET_BALL, 1)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_MERIDIAN_REEDCROSS_NET_BALL)
+            }
+        } else {
+            msgbox(format("Your Bag's full? I'll tuck it under my spool. Come back when you've made room."))
+        }
+    }
+    release
+}
+
+script MeridianReedcross_TideChecker {
+    msgbox(format("See that dark line on the post down by the nets? The water got that high once. Had to untie my boat from the porch!"), MSGBOX_NPC)
+}
+
+script MeridianReedcross_FloodMarks {
+    msgbox("FLOOD MARKS\nTop notch: the spring flood.", MSGBOX_SIGN)
+}
+
+script MeridianReedcross_WestSign {
+    msgbox("REEDCROSS VILLAGE\nEast: REEDBUD TOWN", MSGBOX_SIGN)
+}
+
+script MeridianReedcross_EastSign {
+    msgbox("REEDCROSS VILLAGE\nWest: TIDETOP TRAIL", MSGBOX_SIGN)
+}

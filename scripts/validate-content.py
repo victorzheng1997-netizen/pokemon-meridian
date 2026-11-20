@@ -366,9 +366,13 @@ def validate_dex(source_maps, badge_stages):
     return order, starters, reachable_tables
 
 
-def interaction_reachable(area, script, reachable):
-    event = next(event for event in area.data["bg_events"] + area.objects if event["script"] == script)
+def interaction_position_reachable(area, event, reachable):
     return any((area.id, event["x"] + dx, event["y"] + dy) in reachable for dx, dy in DIRECTIONS.values())
+
+
+def interaction_reachable(area, script, reachable):
+    event = next(event for event in area.data["bg_events"] + area.objects if event.get("script") == script)
+    return interaction_position_reachable(area, event, reachable)
 
 
 def map_script(area):
@@ -857,7 +861,9 @@ def validate(warning_limit=12):
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
     require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Finn")
     second_badge_maps = {sedge.id} | {name for name in maps if name.startswith("MAP_MERIDIAN_CINDER")}
-    first_badge_maps = {"MAP_MERIDIAN_TIDETOP"} | {name for name in maps if name.startswith("MAP_MERIDIAN_REEDBUD")}
+    first_badge_maps = {"MAP_MERIDIAN_TIDETOP"} | {
+        name for name in maps if name.startswith(("MAP_MERIDIAN_REEDBUD", "MAP_MERIDIAN_REEDCROSS"))
+    }
     third_badge_maps = {"MAP_MERIDIAN_KILN_ROAD"} | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_BELLMOUTH", "MAP_MERIDIAN_CLAYTURN"))
     }
@@ -1024,6 +1030,11 @@ def validate(warning_limit=12):
     trail = maps["MAP_MERIDIAN_TIDETOP"]
     require(interaction_reachable(trail, "MeridianTidetop_Repel", after_badge),
             "Tidetop trail detour reward unreachable")
+    for area in source_maps:
+        if area.name.startswith("MeridianReedcross"):
+            for event in area.objects + area.data["bg_events"]:
+                label = event.get("script", event.get("flag"))
+                require(interaction_position_reachable(area, event, after_badge), f"Unreachable interaction: {label}")
     badge_stages = (
         (0, after), (1, after_drum), (2, after_upper_vent), (3, after_kiln),
         (4, before_bridge), (5, before_tram), (6, after_rescue), (7, after_survey)

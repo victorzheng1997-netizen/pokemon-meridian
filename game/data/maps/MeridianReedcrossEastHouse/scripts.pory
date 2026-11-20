@@ -1,0 +1,5 @@
+mapscripts MeridianReedcrossEastHouse_MapScripts {}
+
+script MeridianReedcrossEastHouse_Resident {
+    msgbox(format("If you're bound for REEDBUD TOWN, keep east across the boards. If you're bound for supper, take your wet boots off first!"), MSGBOX_NPC)
+}

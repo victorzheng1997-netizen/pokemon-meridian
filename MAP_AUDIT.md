@@ -929,3 +929,16 @@ Pell (8, 4), the records sign (6, 5), both door mats and Bellmouth's door are un
 
 **Gate:** every one of the 69 maps now has a score of at least 8 in every category, so the [8/10 world gate](docs/ROADMAP.md#badges-58-and-the-league-approach) is closed.
 
+## Reedcross Village wiring
+
+The final wiring ROM SHA-256 is `0188383dfbb687fceb9c368223176559a267de7078ff0e4855d20712da94e55d`. The pre-Reedcross comparison uses the Shipping Records build above. Group 75 appends the village and the west, mender's, and east houses at IDs 69–72, in exterior door order. The four installed map binaries match [Claude's handoff](docs/reedcross/LAYOUT.md#binaries). Tidetop and Reedbud's layout binaries match the baseline. The houses share the village map section, and the village uses Dewford's field music.
+
+- Walked Tidetop → Reedcross → Reedbud on row 12 and back on row 13 with mGBA D-pad input before the Reed Badge. Both seams use offset 0, and the walkable edge rows match at 7–17. The existing Reedbud road caps at (0, 11) and (0, 14) are visible in both builds.
+- Opened the doors at (5, 7), (20, 7), and (27, 7) and returned through each house's two exit mats. Read all seven approved dialogue lines and the three village signs. The two road signs face north from row 11 toward their sign tiles on row 10.
+- Saved on each neighbor's edge using the older ROM. Continued those saves at Tidetop (41, 12) and Reedbud (0, 12) on the new ROM and crossed directly into the village. Continued a native village save at (16, 12) and recovered a disposable save with an invalid position to the same anchor.
+- Exercised the Net Ball gift with a synthetic full 16-slot Ball pocket. A failed claim left the flag clear. After a native Save and Continue, clearing a slot allowed one claim. Repeat interactions before and after another Continue left exactly one Net Ball in the Bag.
+- Fished Surskit from (9, 8) and (23, 8) with the Old Rod facing south and from the work deck at (19, 17) facing east. The bridge rail at (9, 11) blocked casting north from (9, 12). Both reed patches produced wild encounters. The two plain-grass corner cells at (5, 15) and (28, 15) use their authored field behavior.
+- Walked behind the west roof and found one hidden Paralyze Heal at (7, 4) from (6, 4) facing east. Verified the normal pickup, a retry after freeing a slot in a synthetic full Items pocket, repeat after Save and Continue, and the walk back to (16, 12). The item is already sold in Saltbloom and Reedbud.
+- The full validator passed 73 maps and the assembly scan produced no Reedcross candidates. The hidden item resolves the former dead-end advisory at (7, 4).
+
+The final ROM, native layout renders, logs, and frame sheets are in `.local/qa/reedcross-wiring-sol/final/`. See `travel-and-houses.png`, `gift-and-encounters.png`, and `dialogue-and-cache.png`. Good Rod and Super Rod play and Claude's map ratings remain pending.

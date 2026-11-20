@@ -1,0 +1,5 @@
+mapscripts MeridianReedcrossWestHouse_MapScripts {}
+
+script MeridianReedcrossWestHouse_Resident {
+    msgbox(format("My kid carries a Lotad around like an umbrella. The Lotad's thrilled. The kid still comes home soaked!"), MSGBOX_NPC)
+}

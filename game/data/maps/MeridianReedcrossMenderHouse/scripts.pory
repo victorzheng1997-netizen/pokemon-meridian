@@ -1,0 +1,5 @@
+mapscripts MeridianReedcrossMenderHouse_MapScripts {}
+
+script MeridianReedcrossMenderHouse_Resident {
+    msgbox(format("I make the floats. If one rolls under the table, leave it there. My Skitty thinks she's got a secret stash."), MSGBOX_NPC)
+}

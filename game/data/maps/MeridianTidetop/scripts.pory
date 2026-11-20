@@ -1,11 +1,11 @@
 mapscripts MeridianTidetop_MapScripts {}
 
 script MeridianTidetop_WestSign {
-    msgbox("TIDETOP TRAIL\nEast: REEDBUD TOWN", MSGBOX_SIGN)
+    msgbox("TIDETOP TRAIL\nEast: REEDCROSS VILLAGE", MSGBOX_SIGN)
 }
 
 script MeridianTidetop_EastSign {
-    msgbox("East: REEDBUD TOWN\nWest: TIDEPOOL CAVE", MSGBOX_SIGN)
+    msgbox("East: REEDCROSS VILLAGE\nWest: TIDEPOOL CAVE", MSGBOX_SIGN)
 }
 
 script MeridianTidetop_Hollis {

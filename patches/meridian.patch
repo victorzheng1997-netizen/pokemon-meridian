@@ -1,8 +1,8 @@
 diff --git a/data/event_scripts.s b/data/event_scripts.s
-index bc9688b6..986a9538 100644
+index bc9688b6..1eace592 100644
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -129,6 +129,76 @@ gStdScripts::
+@@ -129,6 +129,80 @@ gStdScripts::
  	.4byte Std_ReceivedItem            @ STD_RECEIVED_ITEM
  gStdScripts_End::
  
@@ -75,11 +75,15 @@ index bc9688b6..986a9538 100644
 +	.include "data/maps/MeridianLanternWestHouse/scripts.inc"
 +	.include "data/maps/MeridianLanternEastHouse/scripts.inc"
 +	.include "data/maps/MeridianLanternSurveyHouse/scripts.inc"
++	.include "data/maps/MeridianReedcross/scripts.inc"
++	.include "data/maps/MeridianReedcrossWestHouse/scripts.inc"
++	.include "data/maps/MeridianReedcrossMenderHouse/scripts.inc"
++	.include "data/maps/MeridianReedcrossEastHouse/scripts.inc"
 +
  
  	.include "data/maps/PetalburgCity/scripts.inc"
  	.include "data/maps/SlateportCity/scripts.inc"
-@@ -1733,7 +1803,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+@@ -1733,7 +1807,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
  	.include "data/scripts/test_signpost.inc"
  	.include "data/scripts/follower.inc"
  	.include "data/text/save.inc"
@@ -89,10 +93,10 @@ index bc9688b6..986a9538 100644
  	.include "data/scripts/battle_frontier.inc"
  	.include "data/scripts/apricorn_tree.inc"
 diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
-index 2b25587a..9497d5ab 100644
+index 2b25587a..5455a655 100644
 --- a/data/layouts/layouts.json
 +++ b/data/layouts/layouts.json
-@@ -9323,6 +9323,765 @@
+@@ -9323,6 +9323,809 @@
        "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
        "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
        "layout_version": "frlg"
@@ -855,11 +859,55 @@ index 2b25587a..9497d5ab 100644
 +      "border_filepath": "data/layouts/MeridianLanternSurveyHouse/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianLanternSurveyHouse/map.bin",
 +      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_REEDCROSS",
++      "name": "MeridianReedcross_Layout",
++      "width": 34,
++      "height": 26,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Slateport",
++      "border_filepath": "data/layouts/MeridianReedcross/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianReedcross/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_REEDCROSS_WEST_HOUSE",
++      "name": "MeridianReedcrossWestHouse_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianReedcrossWestHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianReedcrossWestHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_REEDCROSS_MENDER_HOUSE",
++      "name": "MeridianReedcrossMenderHouse_Layout",
++      "width": 13,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianReedcrossMenderHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianReedcrossMenderHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_REEDCROSS_EAST_HOUSE",
++      "name": "MeridianReedcrossEastHouse_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianReedcrossEastHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianReedcrossEastHouse/map.bin",
++      "layout_version": "emerald"
      }
    ]
  }
 diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
-index d6320f48..1dfbfa2f 100644
+index d6320f48..3d282bb9 100644
 --- a/data/maps/map_groups.json
 +++ b/data/maps/map_groups.json
 @@ -74,7 +74,8 @@
@@ -872,7 +920,7 @@ index d6320f48..1dfbfa2f 100644
    ],
    "gMapGroup_TownsAndRoutes": [
      "PetalburgCity",
-@@ -1160,5 +1161,76 @@
+@@ -1160,5 +1161,80 @@
    ],
    "gMapGroup_IndoorSevenIslandRoute_Frlg": [
      "SevenIsland_SevaultCanyon_House_Frlg"
@@ -946,7 +994,11 @@ index d6320f48..1dfbfa2f 100644
 +    "MeridianLanternTown",
 +    "MeridianLanternWestHouse",
 +    "MeridianLanternEastHouse",
-+    "MeridianLanternSurveyHouse"
++    "MeridianLanternSurveyHouse",
++    "MeridianReedcross",
++    "MeridianReedcrossWestHouse",
++    "MeridianReedcrossMenderHouse",
++    "MeridianReedcrossEastHouse"
    ]
  }
 diff --git a/include/battle_setup.h b/include/battle_setup.h
@@ -1010,7 +1062,7 @@ index 0f7c2206..e2445733 100644
  
  #define QUICKSTART_HUD_X             (DISPLAY_WIDTH - 32) // Quickstart HUD X Position
 diff --git a/include/constants/flags.h b/include/constants/flags.h
-index d7a02311..03c0f9dd 100644
+index d7a02311..76e353ac 100644
 --- a/include/constants/flags.h
 +++ b/include/constants/flags.h
 @@ -51,54 +51,54 @@
@@ -1133,6 +1185,15 @@ index d7a02311..03c0f9dd 100644
  
  #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
  #define FLAG_MET_RIVAL_MOM                   0x57
+@@ -518,7 +524,7 @@
+ #define FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL 0x1D8
+ #define FLAG_ENABLE_JUAN_MATCH_CALL          0x1D9
+ 
+-#define FLAG_UNUSED_0x1DA                    0x1DA // Unused Flag
++#define FLAG_MERIDIAN_REEDCROSS_NET_BALL 0x1DA
+ 
+ #define FLAG_SHOWN_MYSTIC_TICKET             0x1DB
+ #define FLAG_DEFEATED_HO_OH                  0x1DC
 @@ -527,9 +533,9 @@
  #define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
  #define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
@@ -1143,16 +1204,17 @@ index d7a02311..03c0f9dd 100644
 +#define FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED 0x1E1
 +#define FLAG_MERIDIAN_CAUSEWAY_EXPANSION_MIGRATED 0x1E2
 +#define FLAG_MERIDIAN_CAUSEWAY_BERRIES_PLANTED 0x1E3
-
+ 
  // Mystery Gift Flags (Unknown)
  #define FLAG_MYSTERY_GIFT_DONE               0x1E4
 @@ -666,7 +672,7 @@
-
+ 
  #define FLAG_UNUSED_0x264  0x264 // Unused Flag
  #define FLAG_UNUSED_0x265  0x265 // Unused Flag
 -#define FLAG_UNUSED_0x266  0x266 // Unused Flag
+-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_ROUTE1_ANTIDOTE 0x266
- #define FLAG_UNUSED_0x267  0x267 // Unused Flag
++#define FLAG_HIDDEN_ITEM_MERIDIAN_REEDCROSS_PARALYZE_HEAL 0x267
  #define FLAG_UNUSED_0x268  0x268 // Unused Flag
  #define FLAG_UNUSED_0x269  0x269 // Unused Flag
 @@ -1341,7 +1347,7 @@
@@ -1450,10 +1512,10 @@ index ad1e5f1d..9b170f42 100644
    ]
  }
 diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
-index e1703383..8b436683 100644
+index e1703383..ebe7453f 100644
 --- a/src/data/region_map/region_map_sections.json
 +++ b/src/data/region_map/region_map_sections.json
-@@ -1630,6 +1630,190 @@
+@@ -1630,6 +1630,198 @@
        "y": 4,
        "width": 1,
        "height": 1
@@ -1638,6 +1700,14 @@ index e1703383..8b436683 100644
 +      "id": "MAPSEC_MERIDIAN_LANTERN_TOWN",
 +      "name": "LANTERN TOWN",
 +      "x": 5,
++      "y": 10,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_REEDCROSS",
++      "name": "REEDCROSS VILLAGE",
++      "x": 9,
 +      "y": 10,
 +      "width": 1,
 +      "height": 1
@@ -2822,10 +2892,10 @@ index fbe4a37f..18467c22 100644
 +- Ember
 +- Clear Smog
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
-index ac4c8a1f..775c19d2 100755
+index ac4c8a1f..247437c5 100755
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
-@@ -36577,6 +36577,1534 @@
+@@ -36577,6 +36577,1658 @@
                }
              ]
            }
@@ -3212,6 +3282,130 @@ index ac4c8a1f..775c19d2 100755
 +                "min_level": 10,
 +                "max_level": 12,
 +                "species": "SPECIES_RALTS"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_REEDCROSS",
++          "base_label": "gMeridianReedcross",
++          "land_mons": {
++            "encounter_rate": 16,
++            "mons": [
++              {
++                "min_level": 11,
++                "max_level": 13,
++                "species": "SPECIES_LOTAD"
++              },
++              {
++                "min_level": 10,
++                "max_level": 12,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 11,
++                "max_level": 13,
++                "species": "SPECIES_LOTAD"
++              },
++              {
++                "min_level": 9,
++                "max_level": 11,
++                "species": "SPECIES_BUDEW"
++              },
++              {
++                "min_level": 10,
++                "max_level": 12,
++                "species": "SPECIES_VENIPEDE"
++              },
++              {
++                "min_level": 10,
++                "max_level": 12,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 11,
++                "max_level": 13,
++                "species": "SPECIES_LOTAD"
++              },
++              {
++                "min_level": 10,
++                "max_level": 12,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 9,
++                "max_level": 11,
++                "species": "SPECIES_BUDEW"
++              },
++              {
++                "min_level": 9,
++                "max_level": 11,
++                "species": "SPECIES_BUDEW"
++              },
++              {
++                "min_level": 12,
++                "max_level": 13,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 12,
++                "max_level": 13,
++                "species": "SPECIES_MARILL"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 9,
++                "max_level": 12,
++                "species": "SPECIES_SURSKIT"
++              },
++              {
++                "min_level": 9,
++                "max_level": 12,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 14,
++                "max_level": 17,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 14,
++                "max_level": 17,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 14,
++                "max_level": 17,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_PALPITOAD"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_MASQUERAIN"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_ARAQUANID"
++              },
++              {
++                "min_level": 27,
++                "max_level": 30,
++                "species": "SPECIES_LOMBRE"
 +              }
 +            ]
 +          }
@@ -4555,7 +4749,7 @@ index 89a2bf4c..9e2118a6 100644
          RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
      else
 diff --git a/src/overworld.c b/src/overworld.c
-index 4d01b45e..eb47b7c7 100644
+index 4d01b45e..11859983 100644
 --- a/src/overworld.c
 +++ b/src/overworld.c
 @@ -1938,10 +1938,11 @@ void CB2_NewGame(void)
@@ -4573,7 +4767,7 @@ index 4d01b45e..eb47b7c7 100644
      gFieldCallback2 = NULL;
      DoMapLoadLoop(&gMain.state);
      SetFieldVBlankCallback();
-@@ -2112,6 +2113,190 @@ static void FieldCB_FadeTryShowMapPopup(void)
+@@ -2112,6 +2113,194 @@ static void FieldCB_FadeTryShowMapPopup(void)
      FieldCB_WarpExitFadeFromBlack();
  }
  
@@ -4741,6 +4935,10 @@ index 4d01b45e..eb47b7c7 100644
 +        [MAP_NUM(MAP_MERIDIAN_LANTERN_WEST_HOUSE)] = {5, 5},
 +        [MAP_NUM(MAP_MERIDIAN_LANTERN_EAST_HOUSE)] = {5, 5},
 +        [MAP_NUM(MAP_MERIDIAN_LANTERN_SURVEY_HOUSE)] = {6, 5},
++        [MAP_NUM(MAP_MERIDIAN_REEDCROSS)] = {16, 12},
++        [MAP_NUM(MAP_MERIDIAN_REEDCROSS_WEST_HOUSE)] = {5, 5},
++        [MAP_NUM(MAP_MERIDIAN_REEDCROSS_MENDER_HOUSE)] = {6, 5},
++        [MAP_NUM(MAP_MERIDIAN_REEDCROSS_EAST_HOUSE)] = {4, 6},
 +    };
 +
 +    if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
@@ -4764,7 +4962,7 @@ index 4d01b45e..eb47b7c7 100644
  void CB2_ContinueSavedGame(void)
  {
      u8 trainerHillMapId;
-@@ -2147,10 +2332,8 @@ void CB2_ContinueSavedGame(void)
+@@ -2147,10 +2336,8 @@ void CB2_ContinueSavedGame(void)
      UnlockPlayerFieldControls();
      gExitStairsMovementDisabled = TRUE;
      InitMatchCallCounters();
