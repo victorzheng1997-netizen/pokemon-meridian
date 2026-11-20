@@ -1266,6 +1266,7 @@ Claude composed the road, the Cinder mouth and the tunnel's north-wall exit ([la
   - The same four-pass walk passed with identical positions ([log](.local/qa/claude-gate/walk/oq2-ABCD.log), [gate frames](.local/qa/claude-gate/walk/oq2-gate.png), [all frames](.local/qa/claude-gate/walk/oq2-scenes.png)).
   - The validator passed 77 maps.
   - The assembly scan dropped from 11 candidates to 9. The remaining nine are older hedge fragments, and the two on Cinder Quay are unchanged from its earlier review.
+  - Neon reran its 10 old saves on this ROM, including the four pending warps. All 10 passed both Continues with no telemetry or frame difference from `898d989e…17a3`. All three rewards were claimed once each and kept through Save and Continue. [Report](.local/qa/neon-oq-final/REPORT.md)
 
 | Map | T | V | W | N | R | C | F | G |
 | --- | -: | -: | -: | -: | -: | -: | -: | -: |
