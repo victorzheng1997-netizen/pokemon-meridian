@@ -969,3 +969,45 @@ Claude composed the village ([handoff](docs/reedcross/LAYOUT.md)). Sol wired it 
 **Why the houses' V and G are 8:** they share the GenericBuilding furniture set used by the other towns' houses.
 
 **Not exercised:** the Good Rod and Super Rod casts, whose tables Sol validated statically, and a Surf visit.
+
+## Tidetop Trail expansion (2026-11-20)
+
+Claude composed the 62 × 32 trail ([handoff](docs/tidetop/LAYOUT.md)) and Sol wired it in `7e69b8f`. The new content:
+- three trainers: Lass Posy (40, 9), Hiker Oates (46, 15) and Fisherman Percy (17, 26);
+- a Super Potion on the lookout shelf (44, 2), a Great Ball between the tidepools (37, 27) and a hidden Pearl behind the beach rock (26, 29);
+- Ren at (55, 16), the east sign at (57, 11), and a one-time migration (flag `0x068`) that shifts older saves at old x 33–41 by +20.
+
+**After wiring, Claude revised the bluff.** The 14 blocked cells changed don't move any event or walkable cell, and collision is identical:
+- A native terrace step (`0x06B`/`0x06C`/`0x06D`, with flat top above) on row 1 at x 36–41, so the bluff keeps climbing past the map edge (Route 116's treatment). Before, its flat top met the hedge border on a hard line.
+- Its bottom row at (36–41, 6) switched from `0x091` to the grass-base `0x079`, which clears the `scan-assemblies.py` rock-base flag. Both are native under `0x07C`.
+
+Final layout SHA-256 `40657f28…3822`, final ROM SHA-256 `5fd7719fee4f280e2bea0ae12f36d7d788c9231978b0c95b0f7685973f37a26d`.
+
+**Claude's mGBA walk on the final ROM** (`.local/qa/claude-gate/walk-tt.py`; [log](.local/qa/claude-gate/tt3/walk.log), [key frames](.local/qa/claude-gate/tt3/frames-key.png), [all frames](.local/qa/claude-gate/tt3/frames/)): D-pad input, re-planned on the real layout every step, with the new trainers' defeat flags set so their sight lines don't stop the walk.
+- **Seams:** it entered from Reedcross (2, 12) to Tidetop (61, 12), and at the end left from (60, 12) to Reedcross (0, 12).
+- **Bluffs:** it followed the road to (33, 12), passed through the gap at (52, 3) onto the shelf, and stopped beside the Super Potion at (45, 2). It jumped the ledge from (45, 6) to (45, 8), and the ledge then blocked north.
+- **East flats:** it took the east opening (29, 22) to the tidepools (37, 26), the beach (28, 25), the meadow (50, 24) and the far-east opening (55, 22).
+- **West flats:** it crossed the bridge to the west opening (13, 21), then went to the reeds (13, 25), the Fisherman's bank (17, 25) and the west flats (5, 26).
+
+**Sol's checks on the original wired ROM** (`4ca10483…`): all three sight battles and their repeat dialogue after Continue, full-Bag retry and persistence for all three rewards, older saves at x 32, 33 and 41 with a one-time resave, both crossings, encounters in the new grass, and Old Rod and Surf at the river and both pools. [Evidence](.local/qa/tidetop-wiring-sol/candidate/)
+
+**Static checks:**
+- **Validator:** passes all 73 maps with no Tidetop advisory. The hidden Pearl resolves the (26, 29) spur.
+- **Assembly scan:** no Tidetop candidates.
+- **Flood fill:** reaches all 1,085 walkable cells, with ledges treated as south-only.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Tidetop Trail (62 × 32) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+
+**Why V is 8:**
+- **Road:** the 34-tile straight from the bridge to Reedcross is long, although it now has a landmark and trainers.
+- **Hedge band:** the old south band (rows 22–23) is still a flat run between the openings.
+- **Tidepools:** the pools are rectangles, matching the Reedcross ponds.
+
+These go on the final-polish list.
+
+**Not exercised:**
+- the Good Rod and Super Rod;
+- a continuous Badge 1–2 pacing run;
+- the fights against the new trainers on the final ROM. Sol fought them on `4ca10483…`, and the final build changes only blocked bluff tiles.

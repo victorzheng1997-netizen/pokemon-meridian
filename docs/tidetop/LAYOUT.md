@@ -9,10 +9,16 @@ Victor approved the [zoning](../../.local/qa/claude-gate/lantern/tidetop-zoning.
 
 | Map | File | Size | Tilesets | SHA-256 |
 | --- | --- | --- | --- | --- |
-| Tidetop Trail | `.local/qa/claude-gate/tidetop/map.bin` | 62 × 32 | General + Slateport | `1a374bc8…2260` |
+| Tidetop Trail | `game/data/layouts/MeridianTidetop/map.bin` | 62 × 32 | General + Slateport | `40657f28…3822` (final) |
 
 - **Border:** `border.bin` is unchanged (`0x0C7` hedge, `dfab29d8…1356`).
 - **Padded size:** (62 + 15) × (32 + 14) = 3,542, under the 10,240 limit.
+
+**Revision after wiring:** this binary replaces the handoff's `1a374bc8…2260`. It changes 14 blocked bluff cells and nothing else:
+- the terrace step on row 1 at x 36–41;
+- the grass-base bottom row (`0x079`) at (36–41, 6).
+
+No event or walkable cell moved. The score is in [MAP_AUDIT.md](../../MAP_AUDIT.md#tidetop-trail-expansion-2026-11-20).
 
 ## How the old map moves
 
