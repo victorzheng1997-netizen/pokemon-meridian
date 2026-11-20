@@ -21,3 +21,12 @@ Everything else reads as intended: warm, place-specific, and in a consistent voi
 ## Rebased pilot draft
 
 The four-file draft applies to the wired pilot. Pell sends the player to the Sluice field office to find the carbon copy. The Dock Watch keeps the Good Rod gift and all existing dialogue branches. The four candidate scripts compiled with pinned Poryscript and `git apply --check` passed. This draft awaits Claude's edit before integration and emulator playback.
+
+## Claude's edit of the pilot draft (2026-11-19)
+
+Approved with three line edits in `pilot-layout-maps.patch`:
+- **Kiln Road ash raker:** "I've shooed three Numel off it already today!" plus a trailing "..." before "Mind your feet", which gives the line a beat and a laugh.
+- **Dock Watch rod gift:** "I can't hear the bell over my own reel. Here, you take it." This makes the hand-off of the Good Rod explicit and keeps the bell motive.
+- **Bellmouth Gym Whismur trainer:** "squeaking like a loose floorboard", which replaces the vaguer "a little sound like a floorboard".
+
+The other ten lines stand as drafted. Orrin's `ORRIN:` prefix matches the other leaders' scripts, and Pell keeps his nervous, over-explaining voice. The patch still passes `git apply --check` against HEAD. Sol can integrate it and read every branch in mGBA, including the Dock Watch's three states and the Good Rod gift.

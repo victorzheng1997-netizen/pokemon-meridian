@@ -4,7 +4,7 @@ diff --git a/game/data/maps/MeridianKilnRoad/scripts.pory b/game/data/maps/Merid
 @@ -19,3 +19,3 @@
  script MeridianKilnRoad_Brickmaker {
 -    msgbox(format("We rake the kiln ash over these beds to keep the clay warm. Wild Numel keep napping in it, so watch your step!"), MSGBOX_NPC)
-+    msgbox(format("We rake the ash over the clay so it holds the heat. So far I've moved three Numel off it.\pThere's the first one coming back. Mind your feet."), MSGBOX_NPC)
++    msgbox(format("We rake the ash over the clay so it holds the heat. I've shooed three Numel off it already today!\pAnd there's the first one coming back... Mind your feet."), MSGBOX_NPC)
  }
 diff --git a/game/data/maps/MeridianBellmouth/scripts.pory b/game/data/maps/MeridianBellmouth/scripts.pory
 --- a/game/data/maps/MeridianBellmouth/scripts.pory
@@ -12,7 +12,7 @@ diff --git a/game/data/maps/MeridianBellmouth/scripts.pory b/game/data/maps/Meri
 @@ -45,3 +45,3 @@
          faceplayer
 -        msgbox(format("Boats are running late again. Might as well fish. Here, this line can reach the deeper water."))
-+        msgbox(format("Late again. I brought this rod to pass the time, but I've got to listen for the bell.\pHere. It'll reach the deeper water."))
++        msgbox(format("Late again. I brought this rod to pass the time, but I can't hear the bell over my own reel.\pHere, you take it. It'll reach the deeper water."))
          giveitem(ITEM_GOOD_ROD)
 @@ -56,3 +56,3 @@
      if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
@@ -38,7 +38,7 @@ diff --git a/game/data/maps/MeridianBellmouthGym/scripts.pory b/game/data/maps/M
 @@ -50,3 +50,3 @@
      trainerbattle_single(TRAINER_MERIDIAN_MARA, MeridianBellmouthGym_MaraIntro, MeridianBellmouthGym_MaraLost)
 -    msgbox(format("My Whismur starts quiet. Give her a second and the whole hall will hear."), MSGBOX_NPC)
-+    msgbox(format("My Whismur makes a little sound like a floorboard at first. Wait till she gets going. The whole hall hears it."), MSGBOX_NPC)
++    msgbox(format("My Whismur starts off squeaking like a loose floorboard. Wait till she gets going. The whole hall hears it!"), MSGBOX_NPC)
  }
 @@ -79,3 +79,3 @@
      waitbuttonpress
