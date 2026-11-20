@@ -79,7 +79,7 @@ T is tile placement, V is environment, W is world fit, N is navigation, R is rew
 | Larch's Lab | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Route 1 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Lantern Center | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
-| Route 2 | 7 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Route 2 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Saltbloom Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
 | Saltbloom Mart | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 |
 | Saltbloom Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
@@ -91,8 +91,8 @@ T is tile placement, V is environment, W is world fit, N is navigation, R is rew
 | Reedbud Clinic | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 |
 | Reedbud Supply | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 |
 | Reedbud Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
-| Sedge Flats | 7 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
-| Cinder Quay | 7 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Sedge Flats | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
+| Cinder Quay | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Cinder Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
 | Quay Supply | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
 | Kiln Shed | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
@@ -1208,3 +1208,27 @@ Sol installed Claude's elevation fixes for Reedcross, Route 2, Sedge Flats, Cind
 - D-pad checks crossed both rows and landings of all four spans in Reedcross and Route 2. They also crossed Sedge's single-row bridge, walked Cinder's pier to the tip and back, and crossed Reedbud's south landing through (19, 23) and (22, 23) in both directions. The captured frames show the full player sprite. [Bridge walks](.local/qa/older-decks-sol/route_decks.log) · [Pier and landing walks](.local/qa/older-decks-sol/piers.log) · [Frames](.local/qa/older-decks-sol/deck-checks.png)
 - A native save from the previous ROM at Sedge (20, 12) resumed at the same coordinates with party, Bag, money, and story flags intact. Finn blocked the crossing and accepted the rematch. After the win, Finn moved to (21, 11), the deck opened, and the new state and repeat conversation survived Save and Continue. This was an interaction regression using the archived rematch party. [Finn and Continue](.local/qa/older-decks-sol/finn.log)
 - The Cinder tip at (22, 25) kept elevation 3 and hooked a Lv. 13 Shellos with the Old Rod. The validator passed all 76 maps, the Gen 9 legality check found zero issues, and the assembly scan matched the prior ROM's results. [Fishing](.local/qa/older-decks-sol/fisher.log) · [Validator](.local/qa/older-decks-sol/validation.log) · [Legality](.local/qa/older-decks-sol/legality.log)
+
+## Older deck layering fix (2026-11-20)
+
+Victor asked for the deck fix on the four older maps before the break. Sol installed the bridgez binaries in `48bcd8c`. Sol's checks are in the evidence section above.
+
+The final rule adds one case: a walkable cell directly below a blocked side piece (`0x1B2`/`0x1B4`) also clips the head. On ROM `522fd884…a315`, Reedbud's crossing clipped at (19, 23) and (22, 23) but not at (20, 23). [Frames](.local/qa/claude-gate/walk/rw3-sides.png) So Reedbud got a fourth revision. The Loop and Tidetop are unchanged under the final rule. Sedge Flats' one-row deck is z4 along its whole length, and Finn's event elevation is 4.
+
+**Claude's recheck on `bdfbfa7a…1a1c`** (`.local/qa/claude-gate/walk-od1.py` and `walk-od1c.py`; [log](.local/qa/claude-gate/walk/od1.log), [frames](.local/qa/claude-gate/walk/od1-decks.png)). D-pad crossings drew the full sprite on every raised row, every row below it, and every landing:
+- **Reedcross Village:** both bridges, rows 12 and 13.
+- **Route 2:** both bridges.
+- **Sedge Flats:** the deck row next to Finn, out to the east landing.
+- **Cinder Quay:** the pier cap (20, 20) through (20, 21), (20, 22) and the tip at (20, 25). A dock NPC stands at (21, 23).
+- **Reedbud Town:** (19, 23) and (22, 23).
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Reedcross Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Route 2 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Sedge Flats | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
+| Cinder Quay | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Reedbud Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+
+All four tile scores are back to their earlier values. No map is below 8, so Old Quarry Road is unblocked.
+
