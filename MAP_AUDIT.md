@@ -760,9 +760,9 @@ Claude reviewed the pilot stretch from Cinder Quay through Kiln Road, Clayturn T
 | Kiln Road | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
 | Clayturn Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
 | Clayturn interiors (Osa, Yard, East, Drivers' Rest) | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 |
-| Bellmouth City | 9 | 9 | 9 | 9 | 8 | 9 | 8 | 9 |
+| Bellmouth City | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 |
 | Bellmouth Store 1F/2F, Ferry, Name Rater, Houses A–D | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
-| Bellmouth Museum | 9 | 9 | 9 | 9 | 8 | 9 | 8 | 9 |
+| Bellmouth Museum | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 |
 | Sluice field office 1F/2F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
 | Foghorn Walk | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 |
 | Bellmouth Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
@@ -781,7 +781,7 @@ Claude reviewed the pilot stretch from Cinder Quay through Kiln Road, Clayturn T
 - **Kiln Road T and V:** the north half's round-tree border meets the older hedge fill abruptly at rows 27–28. The quarry reads as three rock mounds on open grass, with wide empty grass from (11–23, 12–17).
 - **Foghorn Walk V and N:** the field from row 5 to row 21 is one wide open space with repeated mounds and grass patches. The road is readable, but the field has no natural channel.
 - **Clayturn interiors G:** three of the four cottages reuse Bellmouth house layouts.
-- **Bellmouth and Museum F:** the museum's two door cells share one warp pair. Entering from (36, 8) returns the player to (35, 8). Sol owns the fix: pair museum warp 0 with Bellmouth warp 4 and museum warp 1 with Bellmouth warp 12.
+- **Bellmouth and Museum F:** the museum's two door cells share one warp pair. Entering from (36, 8) returns the player to (35, 8). Fixed by Sol in `5eee882`. Claude re-walked both cells in mGBA on ROM `e9d0bbbb865b0045a39bc3059b0df845c9cc6fb25a1592e57104b96034660789`. (35, 8) returns to (35, 8) and (36, 8) returns to (36, 8), so both F scores rose from 8 to 9.
 
 **Not exercised:**
 - every alternate path around the optional trainers;
