@@ -95,4 +95,5 @@ Use Generation 9 battle mechanics by default wherever the pinned `pokeemerald-ex
 - Verify the engine configuration and current behavior before claiming accuracy. Test important calculations and interactions against known official mechanics when implementing or auditing them.
 - Document every intentional deviation from official mechanics and its reason. Silent invention, simplification, and approximation are prohibited.
 - Keep official mechanics intact when addressing trainer AI and game balance. Improve trainer decisions, team composition, or encounter design within the ruleset.
+- For pacing and battle balance tests, the player's starter or its evolution must be the highest-level party member or tied for highest at the first turn of each target battle. Record the starter's level and the party maximum at that turn. Use normal gameplay to reach parity and record any additional training. Tests of an unprepared party can provide diagnostic evidence alongside the parity results.
 - Include these standards in future subagent briefs for mechanics-related work. Verify compliance when integrating delegated changes.
