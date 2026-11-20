@@ -789,3 +789,35 @@ Claude reviewed the pilot stretch from Cinder Quay through Kiln Road, Clayturn T
 - the field-office Sluice battles in the walker run;
 - tile-by-tile frames of upper-floor furniture, which were checked in native renders only;
 - an uninterrupted Cinder Quay–Wrackford walk in one session. The stretch was walked in seam-linked segments.
+
+## Lantern Town and Route 1 (Badges 1–3 stretch, first slice, 2026-11-20)
+
+Claude composed both layouts ([handoff](docs/lantern/LAYOUT.md)). Sol wired them in `3f5ed61` and `324910c`. Claude closed Lantern's east edge at row 10 in `c692b33`. The review used ROM SHA-256 `e8c0193d23b4fc5b0089c6a71f80d068455284c81ee41e034791ea51a335588d`.
+
+**Claude's mGBA walk** (fixtures had migration flag `0x1E1` set; log in `.local/qa/claude-gate/walk/r1.log`, frames in `.local/qa/claude-gate/lantern/walk-sheet.png`):
+- **Main road:** walked with D-pad input from Route 1 (1, 13) along the road through the bend at x 32–33, into Lantern Town at (0, 8), along its street, and into Route 2 at (0, 8).
+- **Seams:** Lantern's beach to Route 1 (55, 18), and Route 1's west edge into Seabell (31, 13).
+- **Ledge:** hopping from (40, 10) lands south of the ledge, and walking north from (40, 12) is blocked.
+- **Center:** entering at (14, 6) goes into the Center interior, and leaving returns to (14, 7).
+- **Frames:** the north nook, spur, cove, south field, junction, lamp, jetty and green. Fisher Bram's sight line triggered from the cove fixture.
+
+**Sol's checks** (`.local/qa/route1-wiring-sol/`, `.local/qa/lantern-wiring-sol/`):
+- every seam in both directions;
+- all doors and exit mats;
+- both new trainers, with their flags preserved;
+- the Old Rod gift, its full-Bag retry and the legacy Seabell claim, plus real fishing;
+- legacy saves migrating to (24, 12), the whiteout exit into Lantern, and the validator on all 69 maps.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Route 1 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Lantern Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Lantern houses (west, east, survey) | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 |
+
+**Why some scores sit at 8:**
+- **Route 1 V:** the east half's road runs straight for 24 tiles between a uniform tree wall and the ledge.
+- **Lantern Town V:** the signal lamp reuses Seabell's beacon assembly, and the strip north of the houses is plain grass.
+- **Lantern Town R:** the rewards are the Old Rod and the lamp interaction.
+- **Lantern houses G:** they share the GenericBuilding furniture set used by the other houses.
+
+**Not exercised by Claude:** the full opening through the first Gym on this build. Sol didn't play it either.
