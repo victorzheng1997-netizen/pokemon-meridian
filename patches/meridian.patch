@@ -1,8 +1,8 @@
 diff --git a/data/event_scripts.s b/data/event_scripts.s
-index bc9688b6..b7bc8200 100644
+index bc9688b6..652c6f26 100644
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -129,6 +129,84 @@ gStdScripts::
+@@ -129,6 +129,87 @@ gStdScripts::
  	.4byte Std_ReceivedItem            @ STD_RECEIVED_ITEM
  gStdScripts_End::
  
@@ -83,11 +83,14 @@ index bc9688b6..b7bc8200 100644
 +	.include "data/maps/MeridianLanternTunnel/scripts.inc"
 +	.include "data/maps/MeridianReedwaterLoop/scripts.inc"
 +	.include "data/maps/MeridianOldQuarryRoad/scripts.inc"
++	.include "data/maps/MeridianFogwatch/scripts.inc"
++	.include "data/maps/MeridianFogwatchShop/scripts.inc"
++	.include "data/maps/MeridianFogwatchCottage/scripts.inc"
 +
  
  	.include "data/maps/PetalburgCity/scripts.inc"
  	.include "data/maps/SlateportCity/scripts.inc"
-@@ -1733,7 +1811,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+@@ -1733,7 +1814,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
  	.include "data/scripts/test_signpost.inc"
  	.include "data/scripts/follower.inc"
  	.include "data/text/save.inc"
@@ -97,10 +100,10 @@ index bc9688b6..b7bc8200 100644
  	.include "data/scripts/battle_frontier.inc"
  	.include "data/scripts/apricorn_tree.inc"
 diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
-index 2b25587a..e05022a2 100644
+index 2b25587a..3f71856d 100644
 --- a/data/layouts/layouts.json
 +++ b/data/layouts/layouts.json
-@@ -9323,6 +9323,853 @@
+@@ -9323,6 +9323,886 @@
        "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
        "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
        "layout_version": "frlg"
@@ -951,11 +954,44 @@ index 2b25587a..e05022a2 100644
 +      "border_filepath": "data/layouts/MeridianOldQuarryRoad/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianOldQuarryRoad/map.bin",
 +      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_FOGWATCH",
++      "name": "MeridianFogwatch_Layout",
++      "width": 36,
++      "height": 28,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Slateport",
++      "border_filepath": "data/layouts/MeridianFogwatch/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianFogwatch/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_FOGWATCH_SHOP",
++      "name": "MeridianFogwatchShop_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_Shop",
++      "border_filepath": "data/layouts/MeridianFogwatchShop/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianFogwatchShop/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_FOGWATCH_COTTAGE",
++      "name": "MeridianFogwatchCottage_Layout",
++      "width": 10,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianFogwatchCottage/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianFogwatchCottage/map.bin",
++      "layout_version": "emerald"
      }
    ]
  }
 diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
-index d6320f48..b13f6245 100644
+index d6320f48..6fb0e9e0 100644
 --- a/data/maps/map_groups.json
 +++ b/data/maps/map_groups.json
 @@ -74,7 +74,8 @@
@@ -968,7 +1004,7 @@ index d6320f48..b13f6245 100644
    ],
    "gMapGroup_TownsAndRoutes": [
      "PetalburgCity",
-@@ -1160,5 +1161,84 @@
+@@ -1160,5 +1161,87 @@
    ],
    "gMapGroup_IndoorSevenIslandRoute_Frlg": [
      "SevenIsland_SevaultCanyon_House_Frlg"
@@ -1050,7 +1086,10 @@ index d6320f48..b13f6245 100644
 +    "MeridianReedbudPumpHouse",
 +    "MeridianLanternTunnel",
 +    "MeridianReedwaterLoop",
-+    "MeridianOldQuarryRoad"
++    "MeridianOldQuarryRoad",
++    "MeridianFogwatch",
++    "MeridianFogwatchShop",
++    "MeridianFogwatchCottage"
    ]
  }
 diff --git a/include/battle_setup.h b/include/battle_setup.h
@@ -1649,10 +1688,10 @@ index ad1e5f1d..9b170f42 100644
    ]
  }
 diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
-index e1703383..fa743583 100644
+index e1703383..25859909 100644
 --- a/src/data/region_map/region_map_sections.json
 +++ b/src/data/region_map/region_map_sections.json
-@@ -1630,6 +1630,222 @@
+@@ -1630,6 +1630,230 @@
        "y": 4,
        "width": 1,
        "height": 1
@@ -1870,6 +1909,14 @@ index e1703383..fa743583 100644
 +      "name": "OLD QUARRY ROAD",
 +      "x": 9,
 +      "y": 8,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_FOGWATCH",
++      "name": "FOGWATCH VILLAGE",
++      "x": 12,
++      "y": 9,
 +      "width": 1,
 +      "height": 1
      }
@@ -5581,7 +5628,7 @@ index 89a2bf4c..9e2118a6 100644
          RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
      else
 diff --git a/src/overworld.c b/src/overworld.c
-index 4d01b45e..927bf903 100644
+index 4d01b45e..a40be169 100644
 --- a/src/overworld.c
 +++ b/src/overworld.c
 @@ -79,6 +79,7 @@
@@ -5607,7 +5654,7 @@ index 4d01b45e..927bf903 100644
      gFieldCallback2 = NULL;
      DoMapLoadLoop(&gMain.state);
      SetFieldVBlankCallback();
-@@ -2112,6 +2114,286 @@ static void FieldCB_FadeTryShowMapPopup(void)
+@@ -2112,6 +2114,289 @@ static void FieldCB_FadeTryShowMapPopup(void)
      FieldCB_WarpExitFadeFromBlack();
  }
  
@@ -5871,6 +5918,9 @@ index 4d01b45e..927bf903 100644
 +        [MAP_NUM(MAP_MERIDIAN_LANTERN_TUNNEL)] = {4, 11},
 +        [MAP_NUM(MAP_MERIDIAN_REEDWATER_LOOP)] = {42, 10},
 +        [MAP_NUM(MAP_MERIDIAN_OLD_QUARRY_ROAD)] = {44, 23},
++        [MAP_NUM(MAP_MERIDIAN_FOGWATCH)] = {18, 10},
++        [MAP_NUM(MAP_MERIDIAN_FOGWATCH_SHOP)] = {3, 6},
++        [MAP_NUM(MAP_MERIDIAN_FOGWATCH_COTTAGE)] = {3, 7},
 +    };
 +
 +    if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
@@ -5894,7 +5944,7 @@ index 4d01b45e..927bf903 100644
  void CB2_ContinueSavedGame(void)
  {
      u8 trainerHillMapId;
-@@ -2147,10 +2429,8 @@ void CB2_ContinueSavedGame(void)
+@@ -2147,10 +2432,8 @@ void CB2_ContinueSavedGame(void)
      UnlockPlayerFieldControls();
      gExitStairsMovementDisabled = TRUE;
      InitMatchCallCounters();

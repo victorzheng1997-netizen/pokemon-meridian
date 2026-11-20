@@ -1,0 +1,19 @@
+mapscripts MeridianFogwatchShop_MapScripts {}
+
+mart MeridianFogwatchShop_Stock {
+    ITEM_GREAT_BALL
+    ITEM_NET_BALL
+    ITEM_DUSK_BALL
+    ITEM_SUPER_POTION
+    ITEM_AWAKENING
+    ITEM_FULL_HEAL
+    ITEM_SUPER_REPEL
+}
+
+script MeridianFogwatchShop_Clerk {
+    lock
+    faceplayer
+    msgbox(format("Come in. You can set your wet things by the door.\pThe dark Balls on the shelf are Dusk Balls. Worth packing if you'll be out after dark."))
+    pokemart(MeridianFogwatchShop_Stock)
+    release
+}

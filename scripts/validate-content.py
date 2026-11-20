@@ -34,9 +34,11 @@ COLDRUN_PRESSURE_LOG = "FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG"
 LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 ANIMATED_DOOR = 0x69
+COUNTER = 0x80
 RESERVED_WARP_ELEVATION = 255
 INTENTIONAL_DISCONNECTED_AREAS = {
     ("MeridianBellmouthStore1F", (3, 2), 4): "staff space behind Mae's counter",
+    ("MeridianFogwatchShop", (0, 2), 4): "staff space behind the Fogwatch counter",
     ("MeridianBellmouthFerry", (7, 1), 31): "boarding area closed until postgame ferry service",
     ("MeridianReedbudPumpHouse", (2, 4), 15): "intake water surrounded by railing",
 }
@@ -432,7 +434,7 @@ def deep_map_warnings(source_maps, maps, states, limit):
                 if (area.id, px, py) not in seen or not compatible_elevations(z(area, px, py), int(event.get("elevation", 0))):
                     continue
                 if distance == 2 and (not area.in_bounds(x - dx, y - dy)
-                                      or area.behavior(x - dx, y - dy) != 0x80):
+                                      or area.behavior(x - dx, y - dy) != COUNTER):
                     continue
                 return True
         return False
@@ -936,7 +938,7 @@ def validate(warning_limit=12):
         name for name in maps if name.startswith(("MAP_MERIDIAN_BELLMOUTH", "MAP_MERIDIAN_CLAYTURN"))
     }
     fourth_badge_maps = {"MAP_MERIDIAN_FOGHORN_WALK", "MAP_MERIDIAN_DRY_DOCK"} | {
-        name for name in maps if name.startswith("MAP_MERIDIAN_WRACKFORD")
+        name for name in maps if name.startswith(("MAP_MERIDIAN_FOGWATCH", "MAP_MERIDIAN_WRACKFORD"))
     }
     fifth_badge_maps = {"MAP_MERIDIAN_WRACKYARD"} | {
         name for name in maps if name.startswith("MAP_MERIDIAN_COPPERHOLD")
@@ -987,6 +989,21 @@ def validate(warning_limit=12):
             "Bellmouth's practice call must gate Orrin")
     dry_dock = maps["MAP_MERIDIAN_DRY_DOCK"]
     foghorn = maps["MAP_MERIDIAN_FOGHORN_WALK"]
+    fogwatch = maps["MAP_MERIDIAN_FOGWATCH"]
+    shop = maps["MAP_MERIDIAN_FOGWATCH_SHOP"]
+    cottage = maps["MAP_MERIDIAN_FOGWATCH_COTTAGE"]
+    require({fogwatch.id, shop.id, cottage.id} <= {map_id for map_id, _, _ in before_bridge},
+            "Fogwatch and both interiors must be reachable before raising the Wrackford gangway")
+    for area, script in (
+        (fogwatch, "MeridianFogwatch_BeachResident"),
+        (cottage, "MeridianFogwatchCottage_Keeper"),
+    ):
+        require(interaction_reachable(area, script, before_bridge),
+                f"{area.name}: {script} unreachable on first arrival from Foghorn")
+    clerk, = [obj for obj in shop.objects if obj["script"] == "MeridianFogwatchShop_Clerk"]
+    x, y = clerk["x"], clerk["y"]
+    require(shop.behavior(x, y + 1) == COUNTER and (shop.id, x, y + 2) in before_bridge,
+            "Fogwatch Shop: the clerk must be reachable across the counter")
     for area, label in (
         (dry_dock, "MeridianDryDock_Device"),
         (wrackford_gym, "MeridianWrackfordGym_Winch"),

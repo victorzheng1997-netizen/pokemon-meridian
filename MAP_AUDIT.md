@@ -1282,3 +1282,9 @@ Claude composed the road, the Cinder mouth and the tunnel's north-wall exit ([la
 These are on the final-polish list. The road reads well: the steps, the door and the recess are each visible from the approach, and both side spurs return to the road.
 
 **Not exercised by Claude:** the five trainer fights, the three rewards, wild encounters and the Continue matrix (Sol and Neon ran them on `898d989e…17a3`), and a pacing run, which an optional route doesn't need.
+
+## Fogwatch Village gameplay verification (2026-11-20)
+
+Sol wired the village, shop and keeper's cottage. Foghorn Walk and Wrackford Port keep their layouts and saved positions, with Fogwatch inserted between the old approaches at offset zero. [Layout](docs/badge5/FOGWATCH_LAYOUT.md) · [Wiring and evidence](docs/badge5/FOGWATCH_WIRING.md)
+
+On ROM `8ac7020c…246f`, controller input checked both lanes at both seams, the shop and cottage doors, all seven shop purchases, the village interactions and the route to Wrackford Clinic and Dry Dock. Bellmouth still required both the Signal Badge and Pell's lead. All eight native and pending legacy saves resumed on the exact original apron cells through both Continues. The validator passed 80 maps and the assembly scan had no new candidates.

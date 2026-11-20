@@ -20,8 +20,8 @@
       "direction": "left"
     },
     {
-      "map": "MAP_MERIDIAN_WRACKFORD",
-      "offset": -3,
+      "map": "MAP_MERIDIAN_FOGWATCH",
+      "offset": 0,
       "direction": "right"
     }
   ],

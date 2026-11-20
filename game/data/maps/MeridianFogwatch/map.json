@@ -1,0 +1,107 @@
+{
+  "id": "MAP_MERIDIAN_FOGWATCH",
+  "name": "MeridianFogwatch",
+  "layout": "LAYOUT_MERIDIAN_FOGWATCH",
+  "music": "MUS_SLATEPORT",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_FOGWATCH",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MERIDIAN_FOGHORN_WALK",
+      "offset": 0,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_MERIDIAN_WRACKFORD",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGWATCH_CRATE_TENDER",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFogwatch_CrateTender",
+      "flag": "0",
+      "x": 17,
+      "y": 17
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGWATCH_PORT_DIRECTIONS",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFogwatch_PortDirections",
+      "flag": "0",
+      "x": 31,
+      "y": 11
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGWATCH_BEACH_RESIDENT",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFogwatch_BeachResident",
+      "flag": "0",
+      "x": 18,
+      "y": 21
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_FOGWATCH_SHOP",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_FOGWATCH_COTTAGE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_SOUTH",
+      "script": "MeridianFogwatch_Directions",
+      "x": 24,
+      "y": 11
+    },
+    {
+      "type": "sign",
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_SOUTH",
+      "script": "MeridianFogwatch_MarketSign",
+      "x": 11,
+      "y": 12
+    }
+  ]
+}

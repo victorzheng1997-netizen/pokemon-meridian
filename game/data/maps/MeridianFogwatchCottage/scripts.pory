@@ -1,0 +1,5 @@
+mapscripts MeridianFogwatchCottage_MapScripts {}
+
+script MeridianFogwatchCottage_Keeper {
+    msgbox(format("My brother steers a freight boat. If he can hear the horn, I can go back to sleep.\pWhen it goes quiet, we don't wait for the fog to lift. Somebody goes up to check it."), MSGBOX_NPC)
+}

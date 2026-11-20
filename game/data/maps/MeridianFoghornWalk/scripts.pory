@@ -1,7 +1,7 @@
 mapscripts MeridianFoghornWalk_MapScripts {}
 
 script MeridianFoghornWalk_West {
-    msgbox(format("FOGHORN WALK\pBELLMOUTH CITY west. WRACKFORD PORT east."), MSGBOX_SIGN)
+    msgbox(format("FOGHORN WALK\pBELLMOUTH CITY west. FOGWATCH VILLAGE east."), MSGBOX_SIGN)
 }
 
 script MeridianFoghornWalk_Horn {
@@ -9,7 +9,7 @@ script MeridianFoghornWalk_Horn {
 }
 
 script MeridianFoghornWalk_East {
-    msgbox(format("WRACKFORD PORT ahead\pClinic by the west gate. DRY DOCK along the quay."), MSGBOX_SIGN)
+    msgbox(format("FOGWATCH VILLAGE ahead\pSupplies by the lane. Continue east to WRACKFORD PORT."), MSGBOX_SIGN)
 }
 
 script MeridianFoghornWalk_Olin {
@@ -44,7 +44,7 @@ script MeridianFoghornWalk_SignalSign {
 }
 
 script MeridianFoghornWalk_EastOverlook {
-    msgbox(format("EAST OVERLOOK\nShelter and WRACKFORD PORT ahead."), MSGBOX_SIGN)
+    msgbox(format("EAST OVERLOOK\nShelter and FOGWATCH VILLAGE ahead."), MSGBOX_SIGN)
 }
 
 script MeridianFoghornWalk_Alba {
@@ -94,7 +94,7 @@ text MeridianFoghornWalk_BessLost {
 
 script MeridianFoghornWalk_Kell {
     trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_KELL, MeridianFoghornWalk_KellIntro, MeridianFoghornWalk_KellLost)
-    msgbox(format("Keep east for WRACKFORD PORT. The clinic's near the west gate when you come in."), MSGBOX_NPC)
+    msgbox(format("FOGWATCH is just east. If you've used up your Potions, there's a counter by the road."), MSGBOX_NPC)
 }
 
 text MeridianFoghornWalk_KellIntro {

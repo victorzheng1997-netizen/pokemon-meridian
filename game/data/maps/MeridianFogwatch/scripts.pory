@@ -1,0 +1,21 @@
+mapscripts MeridianFogwatch_MapScripts {}
+
+script MeridianFogwatch_Directions {
+    msgbox(format("FOGWATCH VILLAGE\pWest: FOGHORN WALK\pEast: WRACKFORD PORT"), MSGBOX_SIGN)
+}
+
+script MeridianFogwatch_MarketSign {
+    msgbox(format("FOGWATCH SUPPLY\pBalls, medicine and field supplies."), MSGBOX_SIGN)
+}
+
+script MeridianFogwatch_CrateTender {
+    msgbox(format("Hold that corner a moment! No, I've got it.\pMy dad tied these knots one-handed. I need a crate that agrees to sit still."), MSGBOX_NPC)
+}
+
+script MeridianFogwatch_PortDirections {
+    msgbox(format("The clinic's the first open door when you reach WRACKFORD PORT.\pFor berth three, keep east along the quay until you see the hoist."), MSGBOX_NPC)
+}
+
+script MeridianFogwatch_BeachResident {
+    msgbox(format("I used to bring my rod down here. Now I bring a chair.\pIf you're after fish, the water's calmer off the piers in WRACKFORD."), MSGBOX_NPC)
+}
