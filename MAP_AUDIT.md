@@ -942,3 +942,30 @@ The final wiring ROM SHA-256 is `0188383dfbb687fceb9c368223176559a267de7078ff0e4
 - The full validator passed 73 maps and the assembly scan produced no Reedcross candidates. The hidden item resolves the former dead-end advisory at (7, 4).
 
 The final ROM, native layout renders, logs, and frame sheets are in `.local/qa/reedcross-wiring-sol/final/`. See `travel-and-houses.png`, `gift-and-encounters.png`, and `dialogue-and-cache.png`. Good Rod and Super Rod play and Claude's map ratings remain pending.
+
+## Reedcross Village (2026-11-20)
+
+Claude composed the village ([handoff](docs/reedcross/LAYOUT.md)). Sol wired it in `b4828b9`, including the edited dialogue, the Net Ball gift and a hidden Paralyze Heal behind the west roof at (7, 4).
+
+**Claude's mGBA walk** on ROM SHA-256 `0188383dfbb687fceb9c368223176559a267de7078ff0e4855d20712da94e55d` (log `.local/qa/claude-gate/walk/rx.log`, frames `.local/qa/claude-gate/reedcross/walk-sheet.png`):
+- **Through walk:** D-pad input, re-planned on the real collision each step. It went from Tidetop (40, 12) into Reedcross at (0, 12), across both boardwalks and the peninsula street, and out at (33, 12) into Reedbud (1, 12).
+- **Return seams:** Reedbud → Reedcross (33, 12) and Reedcross → Tidetop (41, 12).
+- **Roof spur:** walking east from (5, 4) reaches (6, 4) behind the west house's roof.
+- **Frames:** the work deck with the net mender, the shelf lane, the west pond, the east reeds and the east bridge.
+
+**Sol's checks:**
+- every door and both exit mats per house;
+- crossing in from older saves at both neighbor edges;
+- the Continue anchor and fallback;
+- the Net Ball and the roof cache, each with full-Bag retry, repeat and persistence;
+- both reed patches and all three Old Rod banks;
+- the 73-map validator, with no Reedcross advisory.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Reedcross Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Reedcross houses (west, mender, east) | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 |
+
+**Why the houses' V and G are 8:** they share the GenericBuilding furniture set used by the other towns' houses.
+
+**Not exercised:** the Good Rod and Super Rod casts, whose tables Sol validated statically, and a Surf visit.
