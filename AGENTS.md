@@ -55,6 +55,7 @@ Two agents share this checkout. Claude (Opus) leads review and map composition. 
   - **Good fits:** small interior layouts from native Emerald references, native-assembly research, simple sign and ambient-NPC lines from an exact brief, targeted trainer-team alternatives with legality evidence, tracker drafts from committed evidence, and pre-wiring checks on layout handoffs.
   - **Owner only:** story dialogue, balance and pacing, save behavior, IDs and flags, patch and validator edits, outdoor composition, and every final sign-off.
   - **Keep jobs small:** each is one bounded deliverable against a named revision, with its assumptions and evidence stated. Two drafts never target the same file at once.
+  - **Standing approval (2026-11-20):** inside a slice Victor has approved, routine jobs need no separate approval: interior drafts, native-assembly research, tracker drafts, pre-wiring checks, and QA re-walks on a named ROM. The sender tells Victor what was sent. Anything else still needs his approval first.
 - **Brief.** Each brief gives the ROM and ELF with the ROM hash, the source revision for static checks, the old ROM for migration work, and the checkpoints, expected results, and evidence paths. Run the walkers with `.local/venv/bin/python3`, because the system Python lacks Pillow.
 - **Report.** Neon reports to the owner of the area. The report gives the commands, the hashes, each pass or fail, the mismatches, and any skipped cases. The owner checks the evidence before relying on it.
 
