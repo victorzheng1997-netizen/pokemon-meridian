@@ -2953,10 +2953,9 @@ index fbe4a37f..18467c22 100644
 +- Ember
 +- Clear Smog
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
-index ac4c8a1f..247437c5 100755
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
-@@ -36577,6 +36577,1713 @@
+@@ -36577,6 +36577,1768 @@
                }
              ]
            }
@@ -3063,7 +3062,7 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_QUAGSIRE"
 +              },
 +              {
-+                "min_level": 23,
++                "min_level": 25,
 +                "max_level": 26,
 +                "species": "SPECIES_PALPITOAD"
 +              },
@@ -3182,13 +3181,13 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_DEWPIDER"
 +              },
 +              {
-+                "min_level": 24,
++                "min_level": 26,
 +                "max_level": 27,
 +                "species": "SPECIES_FLOATZEL"
 +              },
 +              {
-+                "min_level": 24,
-+                "max_level": 27,
++                "min_level": 30,
++                "max_level": 30,
 +                "species": "SPECIES_GASTRODON"
 +              },
 +              {
@@ -3202,8 +3201,8 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_BINACLE"
 +              },
 +              {
-+                "min_level": 24,
-+                "max_level": 27,
++                "min_level": 39,
++                "max_level": 39,
 +                "species": "SPECIES_BARBARACLE"
 +              }
 +            ]
@@ -3591,6 +3590,61 @@ index ac4c8a1f..247437c5 100755
 +                "min_level": 13,
 +                "max_level": 15,
 +                "species": "SPECIES_PINECO"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 12,
++                "max_level": 15,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 12,
++                "max_level": 15,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 17,
++                "max_level": 20,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 17,
++                "max_level": 20,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 17,
++                "max_level": 20,
++                "species": "SPECIES_DEWPIDER"
++              },
++              {
++                "min_level": 28,
++                "max_level": 31,
++                "species": "SPECIES_PALPITOAD"
++              },
++              {
++                "min_level": 28,
++                "max_level": 31,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 28,
++                "max_level": 31,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 28,
++                "max_level": 31,
++                "species": "SPECIES_MASQUERAIN"
++              },
++              {
++                "min_level": 28,
++                "max_level": 31,
++                "species": "SPECIES_AZUMARILL"
 +              }
 +            ]
 +          }
@@ -4110,8 +4164,8 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_BINACLE"
 +              },
 +              {
-+                "min_level": 23,
-+                "max_level": 26,
++                "min_level": 30,
++                "max_level": 30,
 +                "species": "SPECIES_GASTRODON"
 +              },
 +              {
@@ -4120,7 +4174,7 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_ARAQUANID"
 +              },
 +              {
-+                "min_level": 23,
++                "min_level": 25,
 +                "max_level": 26,
 +                "species": "SPECIES_PELIPPER"
 +              },
@@ -4130,8 +4184,8 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_BINACLE"
 +              },
 +              {
-+                "min_level": 23,
-+                "max_level": 26,
++                "min_level": 39,
++                "max_level": 39,
 +                "species": "SPECIES_BARBARACLE"
 +              }
 +            ]
@@ -4169,8 +4223,8 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_BINACLE"
 +              },
 +              {
-+                "min_level": 23,
-+                "max_level": 26,
++                "min_level": 30,
++                "max_level": 30,
 +                "species": "SPECIES_GASTRODON"
 +              },
 +              {
@@ -4179,7 +4233,7 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_ARAQUANID"
 +              },
 +              {
-+                "min_level": 23,
++                "min_level": 25,
 +                "max_level": 26,
 +                "species": "SPECIES_PELIPPER"
 +              },
@@ -4189,8 +4243,8 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_BINACLE"
 +              },
 +              {
-+                "min_level": 23,
-+                "max_level": 26,
++                "min_level": 39,
++                "max_level": 39,
 +                "species": "SPECIES_BARBARACLE"
 +              }
 +            ]
@@ -4228,8 +4282,8 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_BINACLE"
 +              },
 +              {
-+                "min_level": 23,
-+                "max_level": 26,
++                "min_level": 30,
++                "max_level": 30,
 +                "species": "SPECIES_GASTRODON"
 +              },
 +              {
@@ -4238,7 +4292,7 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_ARAQUANID"
 +              },
 +              {
-+                "min_level": 23,
++                "min_level": 25,
 +                "max_level": 26,
 +                "species": "SPECIES_PELIPPER"
 +              },
@@ -4248,8 +4302,8 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_BINACLE"
 +              },
 +              {
-+                "min_level": 23,
-+                "max_level": 26,
++                "min_level": 39,
++                "max_level": 39,
 +                "species": "SPECIES_BARBARACLE"
 +              }
 +            ]
@@ -4287,18 +4341,18 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_BUIZEL"
 +              },
 +              {
-+                "min_level": 25,
-+                "max_level": 28,
++                "min_level": 30,
++                "max_level": 30,
 +                "species": "SPECIES_GASTRODON"
 +              },
 +              {
-+                "min_level": 25,
++                "min_level": 26,
 +                "max_level": 28,
 +                "species": "SPECIES_FLOATZEL"
 +              },
 +              {
-+                "min_level": 25,
-+                "max_level": 28,
++                "min_level": 39,
++                "max_level": 39,
 +                "species": "SPECIES_BARBARACLE"
 +              },
 +              {
@@ -4366,8 +4420,8 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_PALPITOAD"
 +              },
 +              {
-+                "min_level": 27,
-+                "max_level": 30,
++                "min_level": 36,
++                "max_level": 36,
 +                "species": "SPECIES_SEISMITOAD"
 +              }
 +            ]
@@ -4405,8 +4459,8 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_SHELLOS"
 +              },
 +              {
-+                "min_level": 31,
-+                "max_level": 34,
++                "min_level": 39,
++                "max_level": 39,
 +                "species": "SPECIES_BARBARACLE"
 +              },
 +              {
@@ -4469,8 +4523,8 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_FLOATZEL"
 +              },
 +              {
-+                "min_level": 35,
-+                "max_level": 38,
++                "min_level": 39,
++                "max_level": 39,
 +                "species": "SPECIES_BARBARACLE"
 +              },
 +              {
@@ -4528,8 +4582,8 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_ARAQUANID"
 +              },
 +              {
-+                "min_level": 35,
-+                "max_level": 38,
++                "min_level": 39,
++                "max_level": 39,
 +                "species": "SPECIES_BARBARACLE"
 +              },
 +              {
@@ -4582,7 +4636,7 @@ index ac4c8a1f..247437c5 100755
 +                "species": "SPECIES_BUIZEL"
 +              },
 +              {
-+                "min_level": 38,
++                "min_level": 39,
 +                "max_level": 41,
 +                "species": "SPECIES_BARBARACLE"
 +              },

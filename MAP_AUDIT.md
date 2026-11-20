@@ -1011,3 +1011,32 @@ These go on the final-polish list.
 - the Good Rod and Super Rod;
 - a continuous Badge 1–2 pacing run;
 - the fights against the new trainers on the final ROM. Sol fought them on `4ca10483…`, and the final build changes only blocked bluff tiles.
+
+## Good Rod and Super Rod playtest (2026-11-20)
+
+Sol tested both rods in mGBA 0.10.5 with disposable Continue fixtures and the native registered-item and reel inputs. The baseline was Claude's reviewed Tidetop ROM `5fd7719fee4f280e2bea0ae12f36d7d788c9231978b0c95b0f7685973f37a26d`. The tested fishing build SHA-256 is `692a9f95c5de3a0ae70e0a9b736ae945935a36dd39f5649b945fd04776a813ec`. Its slot and level changes are in [the integration patch](patches/meridian.patch), and the regenerated [availability report](docs/AVAILABILITY.md) includes Sedge and the existing Tidetop tables.
+
+| Map | Cast from |
+| --- | --- |
+| Route 1 | Coast (41, 19) south |
+| Route 2 | Bank (10, 12) south |
+| Seabell Town | Pier (17, 21) south, day and night |
+| Lantern Town | Jetty (9, 24) south |
+| Saltbloom Town | West pool (8, 17) south |
+| Tidetop Trail | River (17, 24) east, west pool (32, 24) south, east pool (39, 25) south |
+| Reedcross Village | West pond (9, 8) south, east pond (23, 8) south, work deck (19, 17) east |
+| Reedbud Town | East pool (29, 16) south |
+| Sedge Flats | Backwater (39, 20) south, bridge bank (25, 14) west |
+| Cinder Quay | Dock tip (22, 25) south |
+| Bellmouth City | Harbor pier (11, 4) north, day and night |
+| Wrackford Port | Fishing pier (10, 22) south |
+| Coldrun Village | Reservoir (30, 17) south |
+
+- All 40 spot, time and rod combinations hooked a naturally rolled encounter. The follow-up replay seeded the selector draw in the emulator only. On Route 1 it replayed all 100 rolls per rod. At the other banks it checked the first and last roll of every slot. All 485 replays selected the ROM table and slot expected from the source data, with the correct battle species and in-range level.
+- Good Rod slots 2–4 are weighted 60/20/20. Super Rod slots 5–9 are weighted 40/40/15/4/1. Tidetop's two Quagsire slots total 80%. Bellmouth's night table uses Araquanid in place of the day table's first-slot Floatzel. Separate replays exercised actual min and max levels on Route 1, Sedge and Coldrun and the fixed Lv. 36 Seismitoad in Reedbud.
+- On Route 1 a Good Rod cast returned “Not even a nibble…” and a deliberately missed Super Rod reel returned “It got away…”. Run from a naturally hooked Super Rod Palpitoad Lv. 26 returned to the same bank. A Net Ball caught a naturally hooked Good Rod Wooper Lv. 13. Native Save and Continue retained the location, rod, captured Pokémon, level and personality.
+- Before the fix both rods could cast at Sedge's two deep-water banks, but each cast returned no bite because the map had only a land table. Sedge now has its own freshwater table. The two Old Rod slots were also exercised at the bridge bank. Facing east at (39, 20) still rejects both rods at the shallow edge. Facing south from that same cell reaches deep water. The shallow strip looks continuous with the pool in the camera frame. The bank frames show a working cast elsewhere on each sampled shore.
+- Applied a conservative Meridian level floor to 21 existing Super Rod slots, using the pin's official level-up evolution thresholds. Existing species and slot weights are preserved. For a range entirely below its threshold, the slot now uses the threshold as a fixed level. This is a content choice. The engine still selects slots and levels with its stock RNG. Combat and capture use the Gen 9 baseline. The pin uses the Gen 3 reel minigame with its later-generation base bite odds of 50% for Good Rod and 75% for Super Rod. [Pinned engine release](https://github.com/rh-hideout/pokeemerald-expansion/releases/tag/expansion%2F1.17.2) · [Fishing configuration](https://github.com/rh-hideout/pokeemerald-expansion/blob/79dd436920845ebc145577649de624f65298c209/include/config/fishing.h)
+- The full content validator passed all 73 maps. Fixtures supplied the rods and covered fishing from land. This pass did not replay rod gifts, Survey or Gym pacing, or fishing while Surfing.
+
+[Slot matrix](.local/qa/rod-tables-sol/matrix.log) · [Level endpoints](.local/qa/rod-tables-sol/endpoints.log) · [Save and Continue](.local/qa/rod-tables-sol/flows.log) · [Banks](.local/qa/rod-tables-sol/banks.png) · [Sedge before the fix](.local/qa/rod-tables-sol/sedge-before.log) · [Validator](.local/qa/rod-tables-sol/validation.log)
