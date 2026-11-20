@@ -1,0 +1,9 @@
+mapscripts MeridianLanternSurveyHouse_MapScripts {}
+
+script MeridianLanternSurveyHouse_Volunteer {
+    msgbox(format("I let the kids call out the numbers while I write. They shout zero loudest. That's how I know they've got it right."), MSGBOX_NPC)
+}
+
+script MeridianLanternSurveyHouse_Partner {
+    msgbox(format("We used to go down to the bridge together. Now I put the kettle on when I see that little lantern coming home."), MSGBOX_NPC)
+}

@@ -1,0 +1,65 @@
+{
+  "id": "MAP_MERIDIAN_LANTERN_SURVEY_HOUSE",
+  "name": "MeridianLanternSurveyHouse",
+  "layout": "LAYOUT_MERIDIAN_LANTERN_SURVEY_HOUSE",
+  "music": "MUS_SLATEPORT",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_LANTERN_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_LANTERN_VOLUNTEER",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
+      "x": 3,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianLanternSurveyHouse_Volunteer",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_LANTERN_PARTNER",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "x": 8,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianLanternSurveyHouse_Partner",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_LANTERN_TOWN",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_LANTERN_TOWN",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

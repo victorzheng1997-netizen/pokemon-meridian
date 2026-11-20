@@ -1,0 +1,57 @@
+mapscripts MeridianLanternTown_MapScripts {}
+
+script MeridianLanternTown_Angler {
+    lock
+    faceplayer
+    checkitem(ITEM_OLD_ROD, 1)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_OLD_ROD_RECEIVED)
+    }
+    if (flag(FLAG_MERIDIAN_OLD_ROD_RECEIVED)) {
+        msgbox(format("I tried fishing from the beach once. Spent the whole morning catching my own boot."))
+    } else {
+        msgbox(format("See that float? I've been watching it since breakfast. I could use another pair of eyes! Here, take my OLD ROD. When you get a bite, reel it in quick!"))
+        checkitemspace(ITEM_OLD_ROD, 1)
+        if (var(VAR_RESULT) == TRUE) {
+            giveitem(ITEM_OLD_ROD)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_MERIDIAN_OLD_ROD_RECEIVED)
+            }
+        } else {
+            msgbox(format("Your BAG's packed solid. I'll keep the rod right here."))
+        }
+    }
+    release
+}
+
+script MeridianLanternTown_OlderKid {
+    msgbox(format("I can make it from the CENTER to the lamp without stepping on a crack. Want to see? Wait! That one doesn't count!"), MSGBOX_NPC)
+}
+
+script MeridianLanternTown_YoungerKid {
+    msgbox(format("I'm the Wingull. You have to be the hat that blows away. Ready? Kyaaah!"), MSGBOX_NPC)
+}
+
+script MeridianLanternTown_Passerby {
+    msgbox(format("Heading east? Follow this road straight onto LANTERN BRIDGE. The CENTER's right here if your Pokémon need a breather."), MSGBOX_NPC)
+}
+
+script MeridianLanternTown_CenterClosed {
+    msgbox("LANTERN CENTER\nPlease use the Center on ROUTE 1.", MSGBOX_SIGN)
+}
+
+script MeridianLanternTown_TownSign {
+    msgbox("LANTERN TOWN\nFollow the lamp home.", MSGBOX_SIGN)
+}
+
+script MeridianLanternTown_LampSign {
+    msgbox("SIGNAL LAMP\nMind your step on the headland.", MSGBOX_SIGN)
+}
+
+script MeridianLanternTown_JettySign {
+    msgbox("LANTERN JETTY\nWalk to the tip to cast a line.", MSGBOX_SIGN)
+}
+
+script MeridianLanternTown_SignalLamp {
+    msgbox(format("The lamp glass is warm. You can hear the sea below."), MSGBOX_SIGN)
+}

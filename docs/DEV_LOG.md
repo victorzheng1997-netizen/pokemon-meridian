@@ -2,6 +2,12 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-11-19 · Lantern Town wiring
+
+Registered Lantern Town as map 75:65, followed by its three houses at 75:66–68. The current Route 1 and Route 2 connect through the town. The new Center door reserves slot 0. The original Route 1 Center remains open pending the resize and Continue migration.
+
+Muted mGBA checks crossed the road seams in both directions, used both exit mats in each house, read all eight residents and both sides of the signal lamp, and verified the reserved Center door. The Old Rod moved from Seabell to the Lantern jetty. Tested receipt, full Bag retry, repeat dialogue, an existing Seabell claim, and native Continue. The jetty and beach both produced fishing battles. The validator passed 69 maps. The beach seam still differs on rows 18–19 on the temporary Route 1, and the east seam has a collision advisory at row 10. The jetty capture shows water continuing below the pier. ROM SHA-256 `c4d108b79b1f9aa522eec73e7c62b71e8447f379d3b384df6a711e9a1fa3ee78`. [Walk](../.local/qa/lantern-wiring-sol/walk.log) · [Validator](../.local/qa/lantern-wiring-sol/validator.log) · [Jetty capture](../.local/qa/lantern-wiring-sol/jetty-cast.png)
+
 ## 2026-11-19 · Gym leader sprites
 
 All eight new field sprites and battle portraits drew in mGBA on `bf751aa`. Isla currently uses Phoebe in the field and Erika in battle. Erika's FireRed/LeafGreen battle portrait draws, while her field sprite is invisible in this Emerald build. Give Isla matching original art in the original-portrait pass. [Overworld frames](../.local/qa/leader-sprites-sol/overworld-sheet.png) · [Battle intros](../.local/qa/leader-sprites-sol/intro-3-sheet.png)

@@ -1,8 +1,8 @@
 diff --git a/data/event_scripts.s b/data/event_scripts.s
-index bc9688b6..515d7b19 100644
+index bc9688b6..986a9538 100644
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -129,6 +129,72 @@ gStdScripts::
+@@ -129,6 +129,76 @@ gStdScripts::
  	.4byte Std_ReceivedItem            @ STD_RECEIVED_ITEM
  gStdScripts_End::
  
@@ -71,11 +71,15 @@ index bc9688b6..515d7b19 100644
 +	.include "data/maps/MeridianClayturnYardCottage/scripts.inc"
 +	.include "data/maps/MeridianClayturnEastCottage/scripts.inc"
 +	.include "data/maps/MeridianClayturnDriversRest/scripts.inc"
++	.include "data/maps/MeridianLanternTown/scripts.inc"
++	.include "data/maps/MeridianLanternWestHouse/scripts.inc"
++	.include "data/maps/MeridianLanternEastHouse/scripts.inc"
++	.include "data/maps/MeridianLanternSurveyHouse/scripts.inc"
 +
  
  	.include "data/maps/PetalburgCity/scripts.inc"
  	.include "data/maps/SlateportCity/scripts.inc"
-@@ -1733,7 +1783,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+@@ -1733,7 +1803,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
  	.include "data/scripts/test_signpost.inc"
  	.include "data/scripts/follower.inc"
  	.include "data/text/save.inc"
@@ -85,10 +89,10 @@ index bc9688b6..515d7b19 100644
  	.include "data/scripts/battle_frontier.inc"
  	.include "data/scripts/apricorn_tree.inc"
 diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
-index 2b25587a..859ee779 100644
+index 2b25587a..a63919dd 100644
 --- a/data/layouts/layouts.json
 +++ b/data/layouts/layouts.json
-@@ -9323,6 +9323,721 @@
+@@ -9323,6 +9323,765 @@
        "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
        "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
        "layout_version": "frlg"
@@ -807,11 +811,55 @@ index 2b25587a..859ee779 100644
 +      "border_filepath": "data/layouts/MeridianClayturnDriversRest/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianClayturnDriversRest/map.bin",
 +      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_LANTERN_TOWN",
++      "name": "MeridianLanternTown_Layout",
++      "width": 32,
++      "height": 28,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Slateport",
++      "border_filepath": "data/layouts/MeridianLanternTown/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianLanternTown/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_LANTERN_WEST_HOUSE",
++      "name": "MeridianLanternWestHouse_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianLanternWestHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianLanternWestHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_LANTERN_EAST_HOUSE",
++      "name": "MeridianLanternEastHouse_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianLanternEastHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianLanternEastHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_LANTERN_SURVEY_HOUSE",
++      "name": "MeridianLanternSurveyHouse_Layout",
++      "width": 13,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianLanternSurveyHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianLanternSurveyHouse/map.bin",
++      "layout_version": "emerald"
      }
    ]
  }
 diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
-index d6320f48..4262388b 100644
+index d6320f48..1dfbfa2f 100644
 --- a/data/maps/map_groups.json
 +++ b/data/maps/map_groups.json
 @@ -74,7 +74,8 @@
@@ -824,7 +872,7 @@ index d6320f48..4262388b 100644
    ],
    "gMapGroup_TownsAndRoutes": [
      "PetalburgCity",
-@@ -1160,5 +1161,72 @@
+@@ -1160,5 +1161,76 @@
    ],
    "gMapGroup_IndoorSevenIslandRoute_Frlg": [
      "SevenIsland_SevaultCanyon_House_Frlg"
@@ -894,7 +942,11 @@ index d6320f48..4262388b 100644
 +    "MeridianClayturnOsaHouse",
 +    "MeridianClayturnYardCottage",
 +    "MeridianClayturnEastCottage",
-+    "MeridianClayturnDriversRest"
++    "MeridianClayturnDriversRest",
++    "MeridianLanternTown",
++    "MeridianLanternWestHouse",
++    "MeridianLanternEastHouse",
++    "MeridianLanternSurveyHouse"
    ]
  }
 diff --git a/include/battle_setup.h b/include/battle_setup.h
@@ -1365,10 +1417,10 @@ index ad1e5f1d..9b170f42 100644
    ]
  }
 diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
-index e1703383..811cd7ba 100644
+index e1703383..8b436683 100644
 --- a/src/data/region_map/region_map_sections.json
 +++ b/src/data/region_map/region_map_sections.json
-@@ -1630,6 +1630,182 @@
+@@ -1630,6 +1630,190 @@
        "y": 4,
        "width": 1,
        "height": 1
@@ -1546,6 +1598,14 @@ index e1703383..811cd7ba 100644
 +      "name": "CLAYTURN TOWN",
 +      "x": 11,
 +      "y": 9,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_LANTERN_TOWN",
++      "name": "LANTERN TOWN",
++      "x": 5,
++      "y": 10,
 +      "width": 1,
 +      "height": 1
      }
@@ -2545,9 +2605,10 @@ index fbe4a37f..b50c9205 100644
 +- Razor Shell
 +- Bite
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+index ac4c8a1f..775c19d2 100755
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
-@@ -36577,6 +36577,1475 @@
+@@ -36577,6 +36577,1534 @@
                }
              ]
            }
@@ -3491,6 +3552,65 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 +          }
 +        },
 +        {
++          "map": "MAP_MERIDIAN_LANTERN_TOWN",
++          "base_label": "gMeridianLanternTown",
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 5,
++                "max_level": 8,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 5,
++                "max_level": 8,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_WINGULL"
++              },
++              {
++                "min_level": 10,
++                "max_level": 13,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_GASTRODON"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_ARAQUANID"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_PELIPPER"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_BARBARACLE"
++              }
++            ]
++          }
++        },
++        {
 +          "map": "MAP_MERIDIAN_BREAKWATER",
 +          "base_label": "gMeridianBreakwater",
 +          "fishing_mons": {
@@ -4216,7 +4336,7 @@ index 89a2bf4c..ba2beca4 100644
          RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
      else
 diff --git a/src/overworld.c b/src/overworld.c
-index 4d01b45e..dbcee220 100644
+index 4d01b45e..38179d07 100644
 --- a/src/overworld.c
 +++ b/src/overworld.c
 @@ -1938,10 +1938,11 @@ void CB2_NewGame(void)
@@ -4234,7 +4354,7 @@ index 4d01b45e..dbcee220 100644
      gFieldCallback2 = NULL;
      DoMapLoadLoop(&gMain.state);
      SetFieldVBlankCallback();
-@@ -2112,6 +2113,111 @@ static void FieldCB_FadeTryShowMapPopup(void)
+@@ -2112,6 +2113,115 @@ static void FieldCB_FadeTryShowMapPopup(void)
      FieldCB_WarpExitFadeFromBlack();
  }
  
@@ -4323,6 +4443,10 @@ index 4d01b45e..dbcee220 100644
 +        [MAP_NUM(MAP_MERIDIAN_CLAYTURN_YARD_COTTAGE)] = {5, 6},
 +        [MAP_NUM(MAP_MERIDIAN_CLAYTURN_EAST_COTTAGE)] = {5, 6},
 +        [MAP_NUM(MAP_MERIDIAN_CLAYTURN_DRIVERS_REST)] = {6, 6},
++        [MAP_NUM(MAP_MERIDIAN_LANTERN_TOWN)] = {14, 9},
++        [MAP_NUM(MAP_MERIDIAN_LANTERN_WEST_HOUSE)] = {5, 5},
++        [MAP_NUM(MAP_MERIDIAN_LANTERN_EAST_HOUSE)] = {5, 5},
++        [MAP_NUM(MAP_MERIDIAN_LANTERN_SURVEY_HOUSE)] = {6, 5},
 +    };
 +
 +    if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
@@ -4346,7 +4470,7 @@ index 4d01b45e..dbcee220 100644
  void CB2_ContinueSavedGame(void)
  {
      u8 trainerHillMapId;
-@@ -2147,10 +2237,8 @@ void CB2_ContinueSavedGame(void)
+@@ -2147,10 +2257,8 @@ void CB2_ContinueSavedGame(void)
      UnlockPlayerFieldControls();
      gExitStairsMovementDisabled = TRUE;
      InitMatchCallCounters();

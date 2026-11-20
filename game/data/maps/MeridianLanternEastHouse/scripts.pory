@@ -1,0 +1,5 @@
+mapscripts MeridianLanternEastHouse_MapScripts {}
+
+script MeridianLanternEastHouse_Grandparent {
+    msgbox(format("I mend coats for the bridge crews. Every pocket comes back full of sand. I could make myself a beach."), MSGBOX_NPC)
+}

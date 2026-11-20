@@ -1,0 +1,5 @@
+mapscripts MeridianLanternWestHouse_MapScripts {}
+
+script MeridianLanternWestHouse_Parent {
+    msgbox(format("My kid brought a Wooper home in a soup pot. It's got the run of the house now. We eat sandwiches."), MSGBOX_NPC)
+}

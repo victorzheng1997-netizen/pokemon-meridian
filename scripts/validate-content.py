@@ -39,7 +39,7 @@ INTENTIONAL_DISCONNECTED_AREAS = {
 WARP_BEHAVIORS = {0x60, 0x61, 0x65, ANIMATED_DOOR}
 FISHABLE_BEHAVIORS = {0x10, 0x11, 0x12, 0x14, 0x15, 0x20, 0x21, 0x22, 0x23}
 ROD_GIFTS = {
-    "old_rod": ("MeridianBreakwater", "MeridianBreakwater_Dockhand", 0),
+    "old_rod": ("MeridianLanternTown", "MeridianLanternTown_Angler", 0),
     "good_rod": ("MeridianBellmouth", "MeridianBellmouth_DockWatch", 3),
     "super_rod": ("MeridianWrackford", "MeridianWrackford_Salvager", 5),
 }
