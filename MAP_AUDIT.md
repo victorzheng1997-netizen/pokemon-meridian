@@ -870,3 +870,30 @@ Claude's narrower filter looked for secondary tiles that never touch a copy of t
 - **The dais:** the only defect confirmed so far, and fixed above.
 - **Reedbud Gym's floor and railings, and the Lab's `0x210` wall band:** these render as intended.
 - **Copperhold, Cinder, Highmoor and Bellmouth Gym hits:** queued for the final polish pass.
+
+## Reedbud and Cinder Gym juniors (2026-11-20)
+
+Claude placed the juniors, and Sol wired them in `4c78e6f`. Neither layout changed. Each Gym now has three juniors:
+- **Reedbud:** Taiga, plus Sorrel at (6, 5) and Mallow at (11, 14).
+- **Cinder:** Kit, plus Pyra at (12, 8) and Clay at (12, 5).
+
+**Claude's mGBA walk** on ROM SHA-256 `72fb94f3554f9788c5d9f42770835611d51ef6b96ef4c4d4ba636039841a6615` (log `.local/qa/claude-gate/walk/rcgym.log`, frames `.local/qa/claude-gate/lantern/rcgym-sheet.png`). Each junior approached and opened its intro:
+- Mallow, on stepping onto (9, 14);
+- Sorrel, from (11, 6) to (11, 5);
+- Pyra, from (8, 9) to (8, 8);
+- Clay, on stepping onto (9, 5).
+
+**Sol's checks:**
+- every junior can be bypassed (Reedbud x 8 and x 16, Cinder x 7 and x 8);
+- Pyra stays idle while both shutters are shut;
+- flags and repeat dialogue survive Continue;
+- older saves standing on the new NPC cells can move away;
+- the 69-map validator passes.
+
+Pyra is avoidable through x 7 in the middle hall, so all three juniors in each Gym are optional, as in most Gen 3 Gyms.
+
+**Scores:** unchanged from the [evidence-based ratings](#evidence-based-ratings), because the layouts are unchanged:
+- Reedbud Gym: T9 V8 W9 N9 R9 C9 F9 G8.
+- Cinder Gym: T8 V8 W9 N9 R9 C9 F9 G8.
+
+The new junior placements meet the Badge 2 and Badge 3 targets.
