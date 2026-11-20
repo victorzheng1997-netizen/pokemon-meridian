@@ -12,7 +12,7 @@ Design reservations pending the composed layouts and coordinate handoff. [Zoning
 
 ## Continue migration
 
-Reserve a permanent, unused migration flag after checking the finalized registry. In the existing Continue entry point, recognize the first load on the expanded ROM. Redirect old Route 1 positions in columns 24–35 to a verified walkable road cell near the join with the preserved west portion. The existing fallback for invalid Route 1 cells should use that same safe cell. On subsequent saves, legitimate positions on the new east half resume normally. Set the migration marker on new games before Route 1 can be saved and persist it through normal saving for migrated games.
+Reserve permanent migration flag `0x1E1` (unused in the pinned registry). In the existing Continue entry point, recognize the first load on the expanded ROM. Redirect old Route 1 positions in columns 24–35 to a verified walkable road cell near the join with the preserved west portion. The existing fallback for invalid Route 1 cells should use that same safe cell. On subsequent saves, legitimate positions on the new east half resume normally. Set the migration marker on new games before Route 1 can be saved and persist it through normal saving for migrated games.
 
 Keep a valid Center interior position, falling back to (7, 5) if needed. Center exits resolve through the new map scripts and static exit targets, including after whiteout. Audit pending Continue warps and saved dynamic/return warp records for targets in the old Route 1 range before deciding which fields need normalization. Preserve badge, survey, Berry, cache and defeated-trainer flags, party and storage data. Test native saves from both Route 1 halves, the old Center approach, both Center exit lanes, and a new save in the rebuilt east half. Test a whiteout using the old Center respawn, then a second native Save and Continue.
 
@@ -20,8 +20,8 @@ Keep a valid Center interior position, falling back to (7, 5) if needed. Center 
 
 | Placement | Trainer and defeat flag | Proposed party |
 | --- | --- | --- |
-| North grass spur | Bug Catcher Kitto, 904 / `0x90D` | Lv. 5 Wurmple, Shield Dust, Tackle / String Shot / Poison Sting |
-| Shell Cove spur | Fisher Bram, 905 / `0x90E` | Lv. 5 Goldeen, Swift Swim, Peck / Tail Whip / Supersonic |
+| North grass spur | Bug Catcher Kitto, 904 / `0x90D` | Lv. 5 Surskit, Swift Swim, Water Gun |
+| Shell Cove spur | Fisher Bram, 905 / `0x90E` | Lv. 5 Shellos, Sticky Hold, Mud-Slap / Water Gun / Harden |
 
 The moves match the pinned Gen 9 level-up tables at Lv. 5. Use normal trainer stats, with default IVs and EVs and no held items. Keep both fights off the main lane and check the sight lines, repeat dialogue and defeat-flag persistence in mGBA. Recheck abilities, opposing-team legality and the Badge 1 curve after wiring.
 
@@ -29,7 +29,7 @@ The moves match the pinned Gen 9 level-up tables at Lv. 5. Use normal trainer st
 
 Move the current Seabell dockhand gift to the Lantern jetty. Use `ITEM_OLD_ROD` (709) and existing permanent `FLAG_MERIDIAN_OLD_ROD_RECEIVED` (`0x0E9`). A save with the claim flag gets repeat dialogue. If the Rod is already in the Bag with a clear flag, set the flag and use the same repeat dialogue. Otherwise give the item with the standard Bag receipt script and set the flag only when it succeeds. On a full Bag keep the gift available for retry. Retain the Seabell dockhand's Wingull dialogue. Test receipt, repeat, full Bag retry and Continue, including old Seabell claims.
 
-- **Lantern sea and jetty:** Lv. 5–8 Magikarp (70%) and Finneon (30%) in the two Old Rod slots. These waters can share the native map-level table. Populate remainder slots as legal data for later rods, after checking the roster and progression.
+- **Lantern sea and jetty:** Lv. 5–8 Shellos (70%) and Binacle (30%) in the two Old Rod slots. These waters can share the native map-level table. Populate remainder slots as legal data for later rods, after checking the roster and progression.
 - **Route 1 pond and coast:** keep the current native shared Old Rod table, Lv. 5–8 Surskit (70%) and Wooper (30%). The current fishing lookup uses one table per map and time of day. Check whether each bank and the cove actually accept casts. Keep the current land, Good Rod and Super Rod slots intact on Route 1.
 - Render the availability report once wired. Check the first rod milestone, habitat names, rates and all listed fishing methods. Keep early availability behind the same reachable story route in the report.
 
