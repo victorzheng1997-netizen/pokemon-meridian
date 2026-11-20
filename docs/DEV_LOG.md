@@ -2,6 +2,21 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-11-19 · Fennekin opening after the Lantern Bridge expansion
+
+Started a blank save in muted mGBA with Fennekin and Exp. Share off on Route 2 build `2f1e0ad`, ROM SHA-256 `6f15ae7c338a490357a1c85f51cc8fe5390cb516ab588f84bf54305eb97e1bb2`. Caught Lv. 2 Wingull on Route 1 and Lv. 7 Shellos with Lantern's Old Rod in both runs. Beat all five Route 2 trainers on the expanded build, including Fern, Rill and Walt, read both gauges and reported to Nora. Both first-arrival checkpoints are in front of Gemma after beating Cole and healing at Saltbloom Clinic.
+
+| Route 2 build | Fennekin | Shellos | Wingull | Potions on first arrival |
+| --- | --- | --- | --- | --- |
+| 48 × 30, two trainers (`c9c1e0d`) | Lv. 10 (681 EXP) | Lv. 8 (576 EXP) | Lv. 2 (8 EXP) | 1 |
+| 66 × 30, five trainers (`2f1e0ad`) | Lv. 10 (612 EXP) | Lv. 9 (839 EXP) | Lv. 2 (8 EXP) | 3 |
+
+Shellos beat Roggenrola on both first attempts, and Rockruff stopped both parties. On the longer route's rematch, Fennekin entered at Lv. 10, Shellos at Lv. 9, Wingull at Lv. 2 and the newly caught Tidepool Cave Makuhita at Lv. 7. Makuhita weakened Rockruff with Arm Thrust before fainting. Shellos finished Rockruff and Binacle, using three Potions against Binacle. No dedicated grinding was needed.
+
+The expanded run had two Route 1 whiteouts, against Bram and Kitto, and one on Route 2. Walt's Binacle knocked out Shellos, then Lena beat the depleted party. After healing at Lantern, Shellos returned and beat Lena. This guided run used different battle rolls, catch timing and experience distribution from the baseline. It shows the arrival levels for two runs. To measure the effect of the three new fights alone would require controlling those differences.
+
+Native Continue restored the Shoal Badge, Rock Tomb, Old Rod, survey and trainer progress, and the Exp. Share setting. Gemma's post-badge dialogue and the clinic visit passed. [New Game](../.local/qa/route2-opening-sol/start.log) · [Route 1](../.local/qa/route2-opening-sol/route1.log) · [Route 2](../.local/qa/route2-opening-sol/bridge.log) · [First Gym attempt](../.local/qa/route2-opening-sol/gym.log) · [Cave catch](../.local/qa/route2-opening-sol/cave.log) · [Rematch](../.local/qa/route2-opening-sol/rematch.log) · [Continue](../.local/qa/route2-opening-sol/continue.log)
+
 ## 2026-11-19 · Lantern Bridge expansion
 
 Integrated the 66 × 30 Route 2 layout. All 1,440 original cells preserve collision and elevation after shifting 18 columns east. Both existing trainers, both gauges and both direction signs moved with the original road. Three optional battles use Gen 9 legal parties. Fern's marsh sight line catches the player in the reeds. Rill and Walt are talk-to battles. Walt stands on sand at (42, 6), one tile south of the handed-off water cell.
