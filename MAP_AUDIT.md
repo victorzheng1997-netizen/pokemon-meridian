@@ -84,7 +84,7 @@ T is tile placement, V is environment, W is world fit, N is navigation, R is rew
 | Saltbloom Mart | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 |
 | Saltbloom Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
 | Saltbloom Gym | 8 | 8 | 9 | 9 | 8 | 8 | 8 | 8 |
-| Tidepool Cave | 9 | 7 | 9 | 8 | 9 | 9 | 9 | 8 |
+| Tidepool Cave | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 |
 | Tidetop Trail | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Reedbud Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
 | Reedbud Clinic | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 |
@@ -897,3 +897,35 @@ Pyra is avoidable through x 7 in the middle hall, so all three juniors in each G
 - Cinder Gym: T8 V8 W9 N9 R9 C9 F9 G8.
 
 The new junior placements meet the Badge 2 and Badge 3 targets.
+
+## Shipping Records and the 8/10 gate (2026-11-20)
+
+Pell's shipping office (`MeridianBellmouthOffice`) was the last map without a score. The [Badge 6–8 pass](#other-unscored-maps-reviewed-in-this-pass) deferred it to the pilot review, and the pilot table left it out. The Tidepool Cave row in the [evidence-based ratings](#evidence-based-ratings) also still showed the old Environment 7. It now matches the [second tide pool review](#tidepool-cave-second-tide-pool-810-pass).
+
+**Before:** the room used native Lab shelves and desks, but its right half and lower floor were empty, and nothing in it said "shipping". The validator found no other issues.
+
+**Fix (layout only):**
+- **Records desk:** the Lab's free-standing book desk (`20C`/`20D`/`24B` over `222`/`222`/`223`) now stands at (6–8, 2–3), between the two shelf pairs.
+- **Archive stack:** the Field House's crate-topped shelves (`224`/`225`/`236`/`237`, `22C`/`22D`, `234`/`235`) now fill (9–12, 6–8). Every cell keeps its source's collision and elevation.
+- **Plants:** one plant moved from (5, 3) to (5, 2). That closes the floor pocket the validator flagged once the desk went in. The other moved from (10, 7) to (12, 4).
+
+Pell (8, 4), the records sign (6, 5), both door mats and Bellmouth's door are unchanged. No events, warps or seams moved.
+
+**Claude's mGBA walk** on ROM SHA-256 `f100bb4ff199dc6646d41c74ca1ce214e4ffacb1e1b6cd7e1a846a0a566649dc` (`078a7a8` plus this layout). The fixture was a Badge 8 save with Pell's record already read. Log in `.local/qa/claude-gate/walk/office.log`, frames in `.local/qa/claude-gate/office-review/walk-sheet.png`, and the before/after render in `.local/qa/claude-gate/office-review/before-after.png`.
+- **Door:** entered from Bellmouth (34, 20) and arrived at (7, 10). Left from the (7, 10) mat back to (34, 20).
+- **Interactions:** read the records sign from (6, 6) and spoke to Pell from (8, 5). Both showed their post-record lines.
+- **Collision:** the crate stack blocks from (8, 7). The crate top row at (9, 6) is walkable behind the boxes, as in the Field House. Both plants block, and the (5, 3) nook is open.
+- **Validator:** passes all 69 maps with no office advisory.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Shipping Records | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+
+**Why some scores sit at 8:**
+- **V:** the side desk and chairs repeat the main desk assembly.
+- **R:** the room's payoff is Pell's lead and the record sign. It has no pickup.
+
+**Not exercised:** Pell's first-visit lines and the scene before the record flag is set. The layout didn't touch them, and the pilot walk covered them.
+
+**Gate:** every one of the 69 maps now has a score of at least 8 in every category, so the [8/10 world gate](docs/ROADMAP.md#badges-58-and-the-league-approach) is closed.
+
