@@ -1368,4 +1368,12 @@ Claude composed the Dry Dock gangway and the hold. Neon drafted the deck, and Cl
   - **V:** the east lane is open grate.
 - **Gym:** the T, V and G scores carry over. R rises to 9 now that the Gym has its three juniors.
 
-**Not exercised by Claude:** the battles themselves, whiteout, and the Continue matrix, which Sol ran on the same ROM. Neon's camera-edge and assembly pass on this ROM is still running, and its results will be added here.
+**Neon's QA pass on the same ROM** ([report](.local/qa/neon-barge-qa/REPORT.md); sheets: [Dry Dock](.local/qa/neon-barge-qa/sheet-drydock.png), [deck](.local/qa/neon-barge-qa/sheet-deck.png), [hold](.local/qa/neon-barge-qa/sheet-hold.png), [Gym](.local/qa/neon-barge-qa/sheet-gym.png)) found no failures, and Claude checked the hold sheet.
+- **Walk:** Neon's rerun of Claude's four-pass walk matched it.
+- **Camera edges and layering:**
+  - At the corners of every barge floor, at both hull holes, in the bay, on the east lane and at Dry Dock's arm end, only the native ship border or Dry Dock's own shore shows.
+  - On the crate lid at (8, 5), the sprite draws behind the lid, as in the native S.S. Tidal hold.
+  - Breck's gate layers cleanly in both states.
+- **Static checks:** the assembly scan found 0 candidates on all four maps, and the repo total stays at 9 older hedge fragments. The validator passed 82 maps with no new advisories.
+
+**Not exercised by Claude:** the battles themselves, whiteout, and the Continue matrix, which Sol ran on the same ROM.
