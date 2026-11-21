@@ -54,7 +54,7 @@ The native reference is S.S. Tidal's lower deck (`SSTidalLowerDeck`):
 
 | Item | Cell | Notes |
 | --- | --- | --- |
-| Hold warp **0** | **(18, 2)** `0x3215` | Up-stair to deck warp 2. Native east-arrow: stand on it and press right. Arrival lands on it. |
+| Hold warp **0** | **(18, 2)** `0x3215` | Up-stair to deck warp 1. Native east-arrow: stand on it and press right. Arrival lands on it. |
 | **Breck** | **(6, 10)**, facing **right**, sight **3** | Sight cells (7–9, 10). He stands on the entry side next to the gate cell (5, 10) and can be talked to from (7, 10) or from (6, 9). If he walks to the player along row 10, row 9 stays clear for the retreat. The opened gate is reached from (6, 9) → (5, 9) without passing his cell, so his position doesn't need saving. |
 | **Gann** (optional) | **(6, 4)**, facing **right**, sight **4** | Sight cells (7–10, 4), in the north aisle's west end. The route from the stair down the east lane to Breck never enters them. |
 | **Device** | bg event at **(0, 2)**, drum `0x067F` | Read from (0, 3) facing up or from (1, 2) facing left. The drum is `MB_TRASH_CAN`, so the bg event must stay on this cell. Without it, the native "It's empty." plays. It is the hold's only drum. |
@@ -70,7 +70,7 @@ The native reference is S.S. Tidal's lower deck (`SSTidalLowerDeck`):
 
 - **Closed:** a 2 × 2 native crate stack in line with the crate wall.
 - **Open:** grate floor, shadowed under the crate at (4–5, 8).
-- **Scripts:** the close and open scripts each need four `setmetatile` calls, then `DrawWholeMapView` on the open path.
+- **Scripts:** Sol writes the closed words with `setmetatileinrange`, because plain `setmetatile` keeps the existing elevation and would not write the z0 crate words exactly. The open path restores the grate in two row operations, then calls `DrawWholeMapView`.
 - **Reachability (BFS from the stair):**
   - gate open: both device read cells are reachable;
   - gate closed: no bay cell is reachable, and nothing else is lost.
@@ -98,13 +98,13 @@ The main lane runs along rows 10–11 from the mat, then up x 15–16 to the sta
 | Item | Cell | Notes |
 | --- | --- | --- |
 | Deck warp **0** | **(0, 11)** `0x329B` | Exit mat leading to Dry Dock warp 0. Arrival lands here. Native south-arrow mat from Corridors_1F (0–1, 11). |
-| Deck warp **1** | **(1, 11)** `0x329C` | The mat's other half, also leading to Dry Dock warp 0. |
-| Deck warp **2** | **(16, 2)** `0x320A` | Down-stair to hold warp 0. Native east-arrow, with treads `0x360B` at (17, 2) and rail `0x3213` at (17, 3). Arrival from the hold lands here. |
+| Deck warp **1** | **(16, 2)** `0x320A` | Down-stair to hold warp 0. Native east-arrow, with treads `0x360B` at (17, 2) and rail `0x3213` at (17, 3). Arrival from the hold lands here. |
+| Deck warp **2** | **(1, 11)** `0x329C` | The mat's other half, also leading to Dry Dock warp 0. |
 | **Tove** (optional) | **(2, 5)**, facing down, sight 2 | Sight cells (2, 6–7), in the west salvage alcove |
 | **Hob** (optional) | **(11, 6)**, facing down, sight 1 | Sight cell (11, 7), beside the east crate pile |
 | Return sign | bg event at **(4, 9)** | The cabin block's west end, facing the main lane |
 
-**Warp correction:** the deck's stair is warp **2**, not 1, because the mat pair takes warps 0 and 1. Hold warp 0 therefore leads to **deck warp 2**.
+**Warp slots (Sol's order):** the stair stays warp 1, as Sol staged it, so hold warp 0 leads to deck warp 1. The mat's second cell is appended as warp 2.
 
 **Reachability:** Claude reran the BFS independently on `f37dafa4…`. The stair is reachable from the mat without entering either trainer's sight cells.
 
