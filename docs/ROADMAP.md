@@ -75,3 +75,13 @@ The current ROM reaches Petra's Glacier Badge in Coldrun Village. The remaining 
 - [ ] Set and test field ability unlocks, pre-unlock blockers, and returns after each unlock. Check both directions of every seam and warp, clinic whiteouts, Gym losses and wins, and any one-time rewards through Continue.
 - [ ] Render every new and changed map and inspect mGBA captures of approaches, scripted terrain states, and animation. Run `scripts/validate-content.py` and resolve relevant findings before moving to the next stretch.
 - [ ] Walk from a three-badge save through Badges 4–8 to the Victory Road approach in mGBA. Save and Continue at the far end, then verify the return route and healing. Record the tested ROM and any untested branches in [MAP_AUDIT.md](../MAP_AUDIT.md).
+
+## Notes for the final polish pass (Phase 7)
+
+Victor decided to leave these items until the release polish pass.
+
+- **Renn and the Froakie line (2026-11-21).** In Sol's Badge 5 pacing runs, Frogadier lost to Renn four times in each Exp. Share mode at Lv. 23–25. It won at Lv. 26 with Manectric. Renn's Lombre takes a quarter of the damage from Water moves and answers with Mega Drain. The coverage already exists before Wrackford:
+  - **Lombre:** Lotad → Ludicolo (Water Stone from Reedbud Supply) or Budew → Roselia.
+  - **Pelipper and Drednaw:** Electrike → Manectric from Foghorn Walk.
+  - **Victor's decision:** keep Renn's team (Pelipper 25, Lombre 25, Drednaw 27).
+  - **Polish options:** a short hint before Wrackford, for example from a Fogwatch or Wrackford local ("Renn's Lombre shrugs off Water"). Or rerun the Froakie case at parity with a Ludicolo or Roselia party. [Pacing evidence](badge5/BARGE_WIRING.md)
