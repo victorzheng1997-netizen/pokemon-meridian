@@ -1,7 +1,7 @@
 mapscripts MeridianDryDock_MapScripts {}
 
 script MeridianDryDock_Berth {
-    msgbox(format("DRY DOCK\pBerth three below the hoist. Keep clear of suspended loads."), MSGBOX_SIGN)
+    msgbox(format("DRY DOCK\pBerth three below the hoist. Use the marked gangplank."), MSGBOX_SIGN)
 }
 
 script MeridianDryDock_Hoist {
@@ -13,24 +13,24 @@ script MeridianDryDock_Finn {
     faceplayer
     if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
         msgbox(format("I'll copy the times while they're still legible. RENN's GYM is up from the quay."))
+    } elif (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ)) {
+        msgbox(format("FINN: That's the time off the canister? Here, hold this corner down.\pSame blank. Same hour. I wrote they'd moved on. I was so sure.\pI'll leave a copy for RENN before anyone comes for that canister."))
+        setflag(FLAG_MERIDIAN_DOCK_LOGS)
+        msgbox(format("RENN's GYM is up from the quay. The west winch should be clear once I send word."))
     } else {
-        msgbox(format("You found the berth! I brought my old gauge sheets.\pRockruff carried one. It's a little damp. See anything under the quay?"))
+        msgbox(format("You found the berth! I brought my old gauge sheets.\pRockruff carried one. It's a little damp.\pSee the cable? It goes into the barge. I'll stay here with the sheets. Can you see what it's hooked to?"))
     }
     release
 }
 
 script MeridianDryDock_Device {
-    lockall
     if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
-        msgbox(format("The cable under the quay hums. FINN's copied the time from both logs."))
+        msgbox(format("The cable leads into the barge. FINN has the matching times from both logs."), MSGBOX_SIGN)
     } else {
-        msgbox(format("A box hums just below the water. A new cable runs from it into the old hull."))
-        msgbox(format("FINN: Look at these logs. Same blank, same hour.\pI figured the Pokémon had moved on. My own sheet says I was wrong.\pI'll make a copy here. RENN can send word if anyone comes for the box."))
-        setflag(FLAG_MERIDIAN_DOCK_LOGS)
+        msgbox(format("A new cable runs under the quay and disappears into the barge.\pThe gangplank is just past the end of the pier."), MSGBOX_SIGN)
     }
-    releaseall
 }
 
 script MeridianDryDock_WarehouseDoor {
-    msgbox(format("Locked. A SLUICE notice reads:\pBarge gear stays sealed until the night shift."), MSGBOX_SIGN)
+    msgbox(format("Locked. A SLUICE notice reads:\pNight shift: gear moved aboard. Leave the warehouse locked."), MSGBOX_SIGN)
 }

@@ -1,0 +1,73 @@
+mapscripts MeridianSalvageBargeHold_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_MERIDIAN_DOCK_LOGS)) {
+            call_if_not_defeated(TRAINER_MERIDIAN_BARGE_BRECK, MeridianSalvageBargeHold_CloseGate)
+        }
+    }
+}
+
+script(local) MeridianSalvageBargeHold_CloseGate {
+    setmetatileinrange(4, 9, 4, 9, 0x06E8)
+    setmetatileinrange(5, 9, 5, 9, 0x06EA)
+    setmetatileinrange(4, 10, 4, 10, 0x06F0)
+    setmetatileinrange(5, 10, 5, 10, 0x06F2)
+    return
+}
+
+script MeridianSalvageBargeHold_Breck {
+    trainerbattle_single(TRAINER_MERIDIAN_BARGE_BRECK, MeridianSalvageBargeHold_BreckIntro, MeridianSalvageBargeHold_BreckLost, MeridianSalvageBargeHold_BreckWon)
+    msgbox(format("If you lean in close, you can hear it ticking against the hull."), MSGBOX_NPC)
+}
+
+script MeridianSalvageBargeHold_BreckWon {
+    setmetatileinrange(4, 9, 5, 9, 0x32E7)
+    setmetatileinrange(4, 10, 5, 10, 0x320D)
+    special(DrawWholeMapView)
+    msgbox(format("BRECK shoves the crates aside.\pBRECK: They said it was a depth gauge. I grew up on boats. I've never heard a gauge do that."))
+    release
+}
+
+text MeridianSalvageBargeHold_BreckIntro {
+    format("That sound went right through my bunk last night. They told me to keep people out till the shift changed.\pThat's you, I'm afraid.")
+}
+
+text MeridianSalvageBargeHold_BreckLost {
+    "Guess I can stop checking the clock."
+}
+
+script MeridianSalvageBargeHold_Gann {
+    trainerbattle_single(TRAINER_MERIDIAN_BARGE_GANN, MeridianSalvageBargeHold_GannIntro, MeridianSalvageBargeHold_GannLost)
+    msgbox(format("Carkol can sleep through that racket. Mind telling me how it does it?"), MSGBOX_NPC)
+}
+
+text MeridianSalvageBargeHold_GannIntro {
+    format("I found a dry corner for Carkol. Took me three laps of the hold.\pCare for a battle while its feet are still warm?")
+}
+
+text MeridianSalvageBargeHold_GannLost {
+    "Back to our bit of dry floor."
+}
+
+script MeridianSalvageBargeHold_Device {
+    lockall
+    if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
+        msgbox(format("The canister keeps ticking. FINN has already copied its time beside the old gauge reading."))
+    } elif (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ)) {
+        msgbox(format("You have the time from the strip. FINN is waiting with the gauge sheets at DRY DOCK."))
+    } else {
+        call_if_not_defeated(TRAINER_MERIDIAN_BARGE_BRECK, MeridianSalvageBargeHold_DeviceGuarded)
+        call_if_defeated(TRAINER_MERIDIAN_BARGE_BRECK, MeridianSalvageBargeHold_RecordDevice)
+    }
+    releaseall
+}
+
+script(local) MeridianSalvageBargeHold_DeviceGuarded {
+    msgbox(format("The crew still has the device under guard."))
+    return
+}
+
+script(local) MeridianSalvageBargeHold_RecordDevice {
+    msgbox(format("The canister ticks a beat ahead of the water against the hull.\pA paper strip feeds out the side. There is one time printed over and over, with a blank beneath it.\pYou make a note of the time for FINN."))
+    setflag(FLAG_MERIDIAN_BARGE_DEVICE_READ)
+    return
+}

@@ -56,6 +56,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianWrackfordGym_Guide",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_WRACKFORD_IVA",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianWrackfordGym_Iva",
+      "flag": "0",
+      "x": 13,
+      "y": 13
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_WRACKFORD_ORLA",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianWrackfordGym_Orla",
+      "flag": "0",
+      "x": 4,
+      "y": 4
     }
   ],
   "warp_events": [

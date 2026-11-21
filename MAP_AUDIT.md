@@ -1320,3 +1320,9 @@ Claude composed the village and installed Neon's interior drafts ([layout](docs/
 Foghorn Walk's N rises from 8 to 9 because its east end now opens into a town in view, instead of meeting the port at an offset. Wrackford's scores are unchanged: its layout didn't change, and its west seam lines up.
 
 **Not exercised by Claude:** the shop purchases and the old-save Continues (Sol ran them on the same ROM).
+
+## Salvage barge gameplay verification (2026-11-21)
+
+Sol wired the Dry Dock gangway, both barge floors, the device and report sequence, and Wrackford Gym's two optional juniors. The original Dry Dock report still controls the Gym winch. [Layout](docs/badge5/BARGE_LAYOUT.md) · [Wiring and evidence](docs/badge5/BARGE_WIRING.md)
+
+On ROM `097f656f…e0cf`, controller checks covered all four warp departures, a failed and successful trip past Breck, both device read cells, Save and Continue before filing the report, and the Gym route with both juniors bypassed. All five optional fights triggered and persisted through Save. All eight native and pending old saves passed both Continues. The validator passed 82 maps and the legality audit found zero problems.

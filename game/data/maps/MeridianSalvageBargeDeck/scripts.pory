@@ -1,0 +1,31 @@
+mapscripts MeridianSalvageBargeDeck_MapScripts {}
+
+script MeridianSalvageBargeDeck_ReturnSign {
+    msgbox(format("Gangplank to DRY DOCK.\pThe hold stairs are farther along the deck."), MSGBOX_SIGN)
+}
+
+script MeridianSalvageBargeDeck_Tove {
+    trainerbattle_single(TRAINER_MERIDIAN_BARGE_TOVE, MeridianSalvageBargeDeck_ToveIntro, MeridianSalvageBargeDeck_ToveLost)
+    msgbox(format("I keep untangling the same three wires. One of them isn't even hooked up."), MSGBOX_NPC)
+}
+
+text MeridianSalvageBargeDeck_ToveIntro {
+    format("If you have a spare hand, could you hold this coil?\pOh! Magnemite likes you. That's a problem if you have a zipper.")
+}
+
+text MeridianSalvageBargeDeck_ToveLost {
+    "All right. I'll carry the coil."
+}
+
+script MeridianSalvageBargeDeck_Hob {
+    trainerbattle_single(TRAINER_MERIDIAN_BARGE_HOB, MeridianSalvageBargeDeck_HobIntro, MeridianSalvageBargeDeck_HobLost)
+    msgbox(format("I joined up to haul scrap. Today they had me carry the same locked box three times."), MSGBOX_NPC)
+}
+
+text MeridianSalvageBargeDeck_HobIntro {
+    format("We've been told to stand by this pile since breakfast. How about we do something while we're still awake?")
+}
+
+text MeridianSalvageBargeDeck_HobLost {
+    "Think I woke the whole dock."
+}

@@ -1,8 +1,8 @@
 diff --git a/data/event_scripts.s b/data/event_scripts.s
-index bc9688b6..652c6f26 100644
+index bc9688b6..3ee305ee 100644
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -129,6 +129,87 @@ gStdScripts::
+@@ -129,6 +129,89 @@ gStdScripts::
  	.4byte Std_ReceivedItem            @ STD_RECEIVED_ITEM
  gStdScripts_End::
  
@@ -86,11 +86,13 @@ index bc9688b6..652c6f26 100644
 +	.include "data/maps/MeridianFogwatch/scripts.inc"
 +	.include "data/maps/MeridianFogwatchShop/scripts.inc"
 +	.include "data/maps/MeridianFogwatchCottage/scripts.inc"
++	.include "data/maps/MeridianSalvageBargeDeck/scripts.inc"
++	.include "data/maps/MeridianSalvageBargeHold/scripts.inc"
 +
  
  	.include "data/maps/PetalburgCity/scripts.inc"
  	.include "data/maps/SlateportCity/scripts.inc"
-@@ -1733,7 +1814,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+@@ -1733,7 +1816,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
  	.include "data/scripts/test_signpost.inc"
  	.include "data/scripts/follower.inc"
  	.include "data/text/save.inc"
@@ -100,10 +102,10 @@ index bc9688b6..652c6f26 100644
  	.include "data/scripts/battle_frontier.inc"
  	.include "data/scripts/apricorn_tree.inc"
 diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
-index 2b25587a..3f71856d 100644
+index 2b25587a..597918b5 100644
 --- a/data/layouts/layouts.json
 +++ b/data/layouts/layouts.json
-@@ -9323,6 +9323,886 @@
+@@ -9323,6 +9323,908 @@
        "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
        "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
        "layout_version": "frlg"
@@ -464,7 +466,7 @@ index 2b25587a..3f71856d 100644
 +      "id": "LAYOUT_MERIDIAN_DRY_DOCK",
 +      "name": "MeridianDryDock_Layout",
 +      "width": 28,
-+      "height": 27,
++      "height": 30,
 +      "primary_tileset": "gTileset_General",
 +      "secondary_tileset": "gTileset_Slateport",
 +      "border_filepath": "data/layouts/MeridianDryDock/border.bin",
@@ -987,11 +989,33 @@ index 2b25587a..3f71856d 100644
 +      "border_filepath": "data/layouts/MeridianFogwatchCottage/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianFogwatchCottage/map.bin",
 +      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SALVAGE_BARGE_DECK",
++      "name": "MeridianSalvageBargeDeck_Layout",
++      "width": 18,
++      "height": 12,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_InsideShip",
++      "border_filepath": "data/layouts/MeridianSalvageBargeDeck/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSalvageBargeDeck/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SALVAGE_BARGE_HOLD",
++      "name": "MeridianSalvageBargeHold_Layout",
++      "width": 20,
++      "height": 14,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_InsideShip",
++      "border_filepath": "data/layouts/MeridianSalvageBargeHold/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSalvageBargeHold/map.bin",
++      "layout_version": "emerald"
      }
    ]
  }
 diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
-index d6320f48..6fb0e9e0 100644
+index d6320f48..99fc65bc 100644
 --- a/data/maps/map_groups.json
 +++ b/data/maps/map_groups.json
 @@ -74,7 +74,8 @@
@@ -1004,7 +1028,7 @@ index d6320f48..6fb0e9e0 100644
    ],
    "gMapGroup_TownsAndRoutes": [
      "PetalburgCity",
-@@ -1160,5 +1161,87 @@
+@@ -1160,5 +1161,89 @@
    ],
    "gMapGroup_IndoorSevenIslandRoute_Frlg": [
      "SevenIsland_SevaultCanyon_House_Frlg"
@@ -1089,7 +1113,9 @@ index d6320f48..6fb0e9e0 100644
 +    "MeridianOldQuarryRoad",
 +    "MeridianFogwatch",
 +    "MeridianFogwatchShop",
-+    "MeridianFogwatchCottage"
++    "MeridianFogwatchCottage",
++    "MeridianSalvageBargeDeck",
++    "MeridianSalvageBargeHold"
    ]
  }
 diff --git a/include/battle_setup.h b/include/battle_setup.h
@@ -1153,7 +1179,7 @@ index 0f7c2206..e2445733 100644
  
  #define QUICKSTART_HUD_X             (DISPLAY_WIDTH - 32) // Quickstart HUD X Position
 diff --git a/include/constants/flags.h b/include/constants/flags.h
-index d7a02311..c45304d2 100644
+index d7a02311..0ec52963 100644
 --- a/include/constants/flags.h
 +++ b/include/constants/flags.h
 @@ -51,54 +51,54 @@
@@ -1307,7 +1333,7 @@ index d7a02311..c45304d2 100644
  
  // Mystery Gift Flags (Unknown)
  #define FLAG_MYSTERY_GIFT_DONE               0x1E4
-@@ -664,18 +670,18 @@
+@@ -664,19 +670,19 @@
  #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
  #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
  
@@ -1323,6 +1349,7 @@ index d7a02311..c45304d2 100644
 -#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
 -#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
 -#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
+-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
 +#define FLAG_ITEM_MERIDIAN_TUNNEL_POTION 0x264
 +#define FLAG_ITEM_MERIDIAN_TUNNEL_STONE 0x265
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_ROUTE1_ANTIDOTE 0x266
@@ -1335,9 +1362,10 @@ index d7a02311..c45304d2 100644
 +#define FLAG_ITEM_MERIDIAN_QUARRY_REVIVE 0x26D
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_QUARRY_STARDUST 0x26E
 +#define FLAG_MERIDIAN_QUARRY_LATCH_OPEN 0x26F
- #define FLAG_UNUSED_0x270  0x270 // Unused Flag
++#define FLAG_MERIDIAN_BARGE_DEVICE_READ 0x270
  #define FLAG_UNUSED_0x271  0x271 // Unused Flag
  #define FLAG_UNUSED_0x272  0x272 // Unused Flag
+ #define FLAG_UNUSED_0x273  0x273 // Unused Flag
 @@ -1178,7 +1184,7 @@
  #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
  #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
@@ -1402,10 +1430,10 @@ index d7a02311..c45304d2 100644
  // These flags are cleared once per day
  // The start and end are byte-aligned because the flags are cleared in byte increments
 diff --git a/include/constants/opponents.h b/include/constants/opponents.h
-index 0724da54..5d9d4a1f 100644
+index 0724da54..7e07c79f 100644
 --- a/include/constants/opponents.h
 +++ b/include/constants/opponents.h
-@@ -860,12 +860,92 @@
+@@ -860,12 +860,99 @@
  #define TRAINER_BRENDAN_PLACEHOLDER         853
  #define TRAINER_MAY_PLACEHOLDER             854
  
@@ -1494,11 +1522,18 @@ index 0724da54..5d9d4a1f 100644
 +#define TRAINER_MERIDIAN_QUARRY_SOREN        929
 +#define TRAINER_MERIDIAN_QUARRY_MARN         930
 +
++#define TRAINER_MERIDIAN_BARGE_BRECK                931
++#define TRAINER_MERIDIAN_BARGE_TOVE                 932
++#define TRAINER_MERIDIAN_BARGE_HOB                  933
++#define TRAINER_MERIDIAN_BARGE_GANN                 934
++#define TRAINER_MERIDIAN_WRACKFORD_JUNIOR_IVA       935
++#define TRAINER_MERIDIAN_WRACKFORD_JUNIOR_ORLA      936
++
 +// Keep existing defeat flags at their saved indices. Additional trainer
 +// IDs use the permanent Meridian banks in constants/flags.h.
 +#define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
 +#define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
-+#define TRAINERS_COUNT_EMERALD     931
++#define TRAINERS_COUNT_EMERALD     937
 +#define MAX_TRAINERS_COUNT_EMERALD 1016
  
  #if IS_FRLG
@@ -1923,10 +1958,10 @@ index e1703383..25859909 100644
    ]
  }
 diff --git a/src/data/trainers.party b/src/data/trainers.party
-index fbe4a37f..1091a34a 100644
+index fbe4a37f..61cde13d 100644
 --- a/src/data/trainers.party
 +++ b/src/data/trainers.party
-@@ -16877,3 +16877,1470 @@ Double Battle: No
+@@ -16877,3 +16877,1576 @@ Double Battle: No
  Kyogre
  Level: 5
  IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
@@ -3397,6 +3432,112 @@ index fbe4a37f..1091a34a 100644
 +- Bite
 +- Dig
 +- Leer
++
++=== TRAINER_MERIDIAN_BARGE_BRECK ===
++Name: BRECK
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Loudred
++Level: 22
++Ability: Soundproof
++- Echoed Voice
++- Bite
++- Howl
++- Pound
++
++Binacle
++Level: 23
++Ability: Tough Claws
++- Water Gun
++- Ancient Power
++- Fury Cutter
++- Withdraw
++
++=== TRAINER_MERIDIAN_BARGE_TOVE ===
++Name: TOVE
++Class: Sluice Worker
++Pic: Sailor
++Gender: Female
++Music: Male
++AI: Basic Trainer
++
++Magnemite
++Level: 21
++Ability: Sturdy
++- Spark
++- Gyro Ball
++- Tackle
++
++=== TRAINER_MERIDIAN_BARGE_HOB ===
++Name: HOB
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Makuhita
++Level: 22
++Ability: Thick Fat
++- Force Palm
++- Knock Off
++- Arm Thrust
++
++=== TRAINER_MERIDIAN_BARGE_GANN ===
++Name: GANN
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Carkol
++Level: 24
++Ability: Flame Body
++- Flame Charge
++- Smack Down
++- Rapid Spin
++
++=== TRAINER_MERIDIAN_WRACKFORD_JUNIOR_IVA ===
++Name: IVA
++Class: Swimmer F
++Pic: Swimmer F
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Tympole
++Level: 23
++Ability: Swift Swim
++- Bubble Beam
++- Mud Shot
++- Echoed Voice
++
++=== TRAINER_MERIDIAN_WRACKFORD_JUNIOR_ORLA ===
++Name: ORLA
++Class: Swimmer F
++Pic: Swimmer F
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Wingull
++Level: 23
++Ability: Keen Eye
++- Wing Attack
++- Water Pulse
++- Quick Attack
++
++Marill
++Level: 24
++Ability: Thick Fat
++- Aqua Tail
++- Slam
++- Charm
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 index ac4c8a1f..f4c07251 100755
 --- a/src/data/wild_encounters.json
@@ -5628,7 +5769,7 @@ index 89a2bf4c..9e2118a6 100644
          RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
      else
 diff --git a/src/overworld.c b/src/overworld.c
-index 4d01b45e..a40be169 100644
+index 4d01b45e..b445470d 100644
 --- a/src/overworld.c
 +++ b/src/overworld.c
 @@ -79,6 +79,7 @@
@@ -5654,7 +5795,7 @@ index 4d01b45e..a40be169 100644
      gFieldCallback2 = NULL;
      DoMapLoadLoop(&gMain.state);
      SetFieldVBlankCallback();
-@@ -2112,6 +2114,289 @@ static void FieldCB_FadeTryShowMapPopup(void)
+@@ -2112,6 +2114,291 @@ static void FieldCB_FadeTryShowMapPopup(void)
      FieldCB_WarpExitFadeFromBlack();
  }
  
@@ -5921,6 +6062,8 @@ index 4d01b45e..a40be169 100644
 +        [MAP_NUM(MAP_MERIDIAN_FOGWATCH)] = {18, 10},
 +        [MAP_NUM(MAP_MERIDIAN_FOGWATCH_SHOP)] = {3, 6},
 +        [MAP_NUM(MAP_MERIDIAN_FOGWATCH_COTTAGE)] = {3, 7},
++        [MAP_NUM(MAP_MERIDIAN_SALVAGE_BARGE_DECK)] = {2, 11},
++        [MAP_NUM(MAP_MERIDIAN_SALVAGE_BARGE_HOLD)] = {17, 2},
 +    };
 +
 +    if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
@@ -5944,7 +6087,7 @@ index 4d01b45e..a40be169 100644
  void CB2_ContinueSavedGame(void)
  {
      u8 trainerHillMapId;
-@@ -2147,10 +2432,8 @@ void CB2_ContinueSavedGame(void)
+@@ -2147,10 +2434,8 @@ void CB2_ContinueSavedGame(void)
      UnlockPlayerFieldControls();
      gExitStairsMovementDisabled = TRUE;
      InitMatchCallCounters();

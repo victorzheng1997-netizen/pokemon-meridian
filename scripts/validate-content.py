@@ -26,12 +26,18 @@ QUARRY_LATCH = ("MAP_MERIDIAN_LANTERN_TUNNEL", 19, 2)
 QUARRY_PORTAL = ("MAP_MERIDIAN_OLD_QUARRY_ROAD", 11, 9)
 SIGNAL_BADGE = "FLAG_BADGE04_GET"
 DOCK_BADGE = "FLAG_BADGE05_GET"
+DOCK_LOGS = "FLAG_MERIDIAN_DOCK_LOGS"
 COPPER_BADGE = "FLAG_BADGE06_GET"
 SUMMIT_BADGE = "FLAG_BADGE07_GET"
 HIGHMOOR_SURVEY = "FLAG_MERIDIAN_HIGHMOOR_SURVEY"
 COLDRUN_PRESSURE_LOG = "FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG"
 # Emerald encounter behaviors with no surfable-water flag.
 LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
+# These story interiors use native ship grates but have no wild encounters.
+NO_WILD_ENCOUNTERS = {
+    "MAP_MERIDIAN_SALVAGE_BARGE_DECK",
+    "MAP_MERIDIAN_SALVAGE_BARGE_HOLD",
+}
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 ANIMATED_DOOR = 0x69
 COUNTER = 0x80
@@ -42,7 +48,9 @@ INTENTIONAL_DISCONNECTED_AREAS = {
     ("MeridianBellmouthFerry", (7, 1), 31): "boarding area closed until postgame ferry service",
     ("MeridianReedbudPumpHouse", (2, 4), 15): "intake water surrounded by railing",
 }
-WARP_BEHAVIORS = {0x60, 0x61, 0x65, ANIMATED_DOOR}
+SHIP_BOARDING_STAIRS = 0x1B
+EAST_ARROW_WARP = 0x62
+WARP_BEHAVIORS = {0x60, 0x61, EAST_ARROW_WARP, 0x65, ANIMATED_DOOR, SHIP_BOARDING_STAIRS}
 FISHABLE_BEHAVIORS = {0x10, 0x11, 0x12, 0x14, 0x15, 0x20, 0x21, 0x22, 0x23}
 ROD_GIFTS = {
     "old_rod": ("MeridianLanternTown", "MeridianLanternTown_Angler", 0),
@@ -300,6 +308,10 @@ def validate_dex(source_maps, badge_stages):
     print(f"Regional Pokédex: {len(order)} ordered entries. Starter choice: {', '.join(starters)}.")
     reachable_tables = []
     for area in source_maps:
+        if area.id in NO_WILD_ENCOUNTERS:
+            require(area.id not in tables and area.id not in fishing_tables,
+                    f"{area.name}: the salvage barge must have no wild encounters")
+            continue
         encounter_tiles = {
             (area.id, x, y)
             for y in range(area.height)
@@ -870,9 +882,16 @@ def validate(warning_limit=12):
     before_ivo = walk(maps, start, kiln_flags, moved, foghorn_gate | ivo_sight)
     require(not any(map_id == "MAP_MERIDIAN_CLAYTURN" for map_id, _, _ in before_ivo),
             "Ivo must guard every route to Clayturn")
+    hold = maps["MAP_MERIDIAN_SALVAGE_BARGE_HOLD"]
+    deck = maps["MAP_MERIDIAN_SALVAGE_BARGE_DECK"]
+    barge_gate = {(hold.id, x, y) for x in (4, 5) for y in (9, 10)}
+    require(all(hold.walkable(x, y) for _, x, y in barge_gate),
+            "Salvage Barge: the crate gate must default to walkable grate")
+    before_breck = walk(maps, start, signal_flags, moved, dock_bridge | yard_gate | barge_gate)
     before_bridge = walk(maps, start, signal_flags, moved, dock_bridge | yard_gate)
-    after_bridge = walk(maps, start, signal_flags, moved, yard_gate)
-    dock_flags = signal_flags | {DOCK_BADGE}
+    report_flags = signal_flags | {DOCK_LOGS}
+    after_bridge = walk(maps, start, report_flags, moved, yard_gate)
+    dock_flags = report_flags | {DOCK_BADGE}
     before_tram = walk(maps, start, dock_flags, moved, tram_gate | test_bay | copperline_gate)
     after_tram = walk(maps, start, dock_flags, moved, test_bay | copperline_gate)
     after_test = walk(maps, start, dock_flags, moved, copperline_gate)
@@ -914,8 +933,9 @@ def validate(warning_limit=12):
         (after_upper_vent, reed_flags, moved),
         (before_call, kiln_flags, moved),
         (after_kiln, kiln_flags, moved),
+        (before_breck, signal_flags, moved),
         (before_bridge, signal_flags, moved),
-        (after_bridge, signal_flags, moved),
+        (after_bridge, report_flags, moved),
         (before_tram, dock_flags, moved),
         (after_tram, dock_flags, moved),
         (after_test, dock_flags, moved),
@@ -938,7 +958,7 @@ def validate(warning_limit=12):
         name for name in maps if name.startswith(("MAP_MERIDIAN_BELLMOUTH", "MAP_MERIDIAN_CLAYTURN"))
     }
     fourth_badge_maps = {"MAP_MERIDIAN_FOGHORN_WALK", "MAP_MERIDIAN_DRY_DOCK"} | {
-        name for name in maps if name.startswith(("MAP_MERIDIAN_FOGWATCH", "MAP_MERIDIAN_WRACKFORD"))
+        name for name in maps if name.startswith(("MAP_MERIDIAN_FOGWATCH", "MAP_MERIDIAN_WRACKFORD", "MAP_MERIDIAN_SALVAGE_BARGE"))
     }
     fifth_badge_maps = {"MAP_MERIDIAN_WRACKYARD"} | {
         name for name in maps if name.startswith("MAP_MERIDIAN_COPPERHOLD")
@@ -1006,12 +1026,34 @@ def validate(warning_limit=12):
             "Fogwatch Shop: the clerk must be reachable across the counter")
     for area, label in (
         (dry_dock, "MeridianDryDock_Device"),
+        (dry_dock, "MeridianDryDock_Finn"),
         (wrackford_gym, "MeridianWrackfordGym_Winch"),
         (foghorn, "MeridianFoghornWalk_Magnet"),
     ):
         require(interaction_reachable(area, label, before_bridge),
                 f"{area.name}: {label} unreachable before raising the gym gangway")
+    device = "MeridianSalvageBargeHold_Device"
+    require(not interaction_reachable(hold, device, before_breck)
+            and interaction_reachable(hold, device, before_bridge)
+            and interaction_reachable(hold, device, after_bridge),
+            "Salvage Barge: Breck must guard the device until defeated or the old report is present")
+    require(interaction_reachable(hold, "MeridianSalvageBargeHold_Breck", before_breck),
+            "Salvage Barge: Breck must be reachable with the crate gate closed")
+    barge_sides = trainer_sight_tiles(deck, "MeridianSalvageBargeDeck_Tove", DOCK_LOGS)
+    barge_sides |= trainer_sight_tiles(deck, "MeridianSalvageBargeDeck_Hob", DOCK_LOGS)
+    barge_sides |= trainer_sight_tiles(hold, "MeridianSalvageBargeHold_Gann", DOCK_LOGS)
+    barge_short_path = walk(maps, start, signal_flags, moved, dock_bridge | yard_gate | barge_gate | barge_sides)
+    require(barge_sides <= before_breck
+            and interaction_reachable(hold, "MeridianSalvageBargeHold_Breck", barge_short_path),
+            "Salvage Barge: all crew must be reachable, with an optional-free route to Breck")
+    junior_sights = trainer_sight_tiles(wrackford_gym, "MeridianWrackfordGym_Iva", "0")
+    junior_sights |= trainer_sight_tiles(wrackford_gym, "MeridianWrackfordGym_Orla", "0")
     renn = "MeridianWrackfordGym_Renn"
+    gym_short_path = walk(maps, start, report_flags, moved, yard_gate | junior_sights)
+    require(junior_sights <= after_bridge
+            and interaction_reachable(wrackford_gym, "MeridianWrackfordGym_Winch", gym_short_path)
+            and interaction_reachable(wrackford_gym, renn, gym_short_path),
+            "Wrackford: the junior battles must be reachable and avoidable")
     require(not interaction_reachable(wrackford_gym, renn, before_bridge)
             and interaction_reachable(wrackford_gym, renn, after_bridge),
             "Wrackford's gangway must gate Renn")

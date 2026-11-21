@@ -92,3 +92,29 @@ text MeridianWrackfordGym_RennIntro {
 text MeridianWrackfordGym_RennLost {
     "You read that current well.\pCome see me for your badge."
 }
+
+script MeridianWrackfordGym_Iva {
+    trainerbattle_single(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_IVA, MeridianWrackfordGym_IvaIntro, MeridianWrackfordGym_IvaLost)
+    msgbox(format("I judge the water by my ankles. Tympole doesn't have ankles. It still beats me to the warm spots."), MSGBOX_NPC)
+}
+
+text MeridianWrackfordGym_IvaIntro {
+    format("I was going to swim another lap. Tympole already wants out.\pGive us a battle and I'll call it practice.")
+}
+
+text MeridianWrackfordGym_IvaLost {
+    "Dry land's growing on me."
+}
+
+script MeridianWrackfordGym_Orla {
+    trainerbattle_single(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_ORLA, MeridianWrackfordGym_OrlaIntro, MeridianWrackfordGym_OrlaLost)
+    msgbox(format("Flying over the basin is allowed. Flying off with my whistle is something I'll have to take up with Renn."), MSGBOX_NPC)
+}
+
+text MeridianWrackfordGym_OrlaIntro {
+    format("My Marill can do a turn without making a ripple. Wingull makes up for it.\pWant to see both?")
+}
+
+text MeridianWrackfordGym_OrlaLost {
+    "I saw that wave coming and still got soaked."
+}
