@@ -1326,3 +1326,44 @@ Foghorn Walk's N rises from 8 to 9 because its east end now opens into a town in
 Sol wired the Dry Dock gangway, both barge floors, the device and report sequence, and Wrackford Gym's two optional juniors. The original Dry Dock report still controls the Gym winch. [Layout](docs/badge5/BARGE_LAYOUT.md) · [Wiring and evidence](docs/badge5/BARGE_WIRING.md)
 
 On ROM `097f656f…e0cf`, controller checks covered all four warp departures, a failed and successful trip past Breck, both device read cells, Save and Continue before filing the report, and the Gym route with both juniors bypassed. All five optional fights triggered and persisted through Save. All eight native and pending old saves passed both Continues. The validator passed 82 maps and the legality audit found zero problems.
+
+## Salvage barge, Dry Dock gangway and Wrackford Gym juniors (2026-11-21)
+
+Claude composed the Dry Dock gangway and the hold. Neon drafted the deck, and Claude reviewed and accepted it ([layout](docs/badge5/BARGE_LAYOUT.md)). Sol wired them in `ec30f64` (above).
+
+**Claude's mGBA walk on Sol's ROM `097f656f…e0cf`** (`.local/qa/claude-gate/walk-barge.py`; [log](.local/qa/claude-gate/walk/bg-bgc-log.txt); frames: [boarding, deck and hold](.local/qa/claude-gate/walk/bg-sheet1.png), [gate, device, return, report-set visit and Gym](.local/qa/claude-gate/walk/bg-sheet2.png)):
+- **Report clear, all crew unbeaten:**
+  - D-pad input from Finn (12, 17) down the pier extension to (12, 24), along the arm to (18, 24) and onto the ladder (18, 23). Pressing up boarded the deck at the mat (0, 11).
+  - On the deck, the main lane along row 11 and up x 16 to the stair at (16, 2) drew no battle from Tove or Hob. Pressing right took the player to the hold at (18, 2).
+  - In the hold, down the east lane and west along row 9 to (6, 9) drew no battle from Gann or Breck.
+  - The gate read `0x2E8`/`0x2F2` (closed) and held at (5, 9).
+  - The player stood at (6, 5) beside Gann without being spotted.
+- **Breck beaten, report clear:**
+  - The gate read `0x2E7`/`0x20D` (open). The player walked through (4, 9) into the bay and read the canister from (0, 3), which set `0x270`.
+  - The retreat ran back along row 9, up the east lane and up the stair to the deck at (16, 2), then to the mat and down to Dry Dock's ladder (18, 23). From there it went along the arm and back to Finn.
+- **Report set:** the crew had withdrawn and the gate was open. The canister played its repeat line.
+- **Gym, Iva and Orla unbeaten:**
+  - The walk from the mat to the winch approach (5, 12), then up the gangway to (8, 4) beside Orla, drew no battle.
+  - Stepping into (10, 13) made Iva spot the player and walk over to start her intro.
+- **Layering and camera:**
+  - The ladder draws the native up-arrow under the player.
+  - The new rows 27–29 keep open sea in frame below the arm, so no hedge border shows.
+  - Both barge floors show the native black border beyond their edges, like Emerald's ship interiors.
+  - Breck and Gann draw in full beside the crate wall.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Dry Dock (gangway) | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Salvage barge deck | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Salvage barge hold | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Wrackford Gym (juniors) | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+
+**Why the 8s:**
+- **Dry Dock:** T and G are unchanged from its earlier review. R and N rise because berth three now leads somewhere, by Emerald's own ship ladder.
+- **Deck:** V and R. The deck is one corridor with shut cabins and no find. Its job is to stage the two optional fights.
+- **Hold:**
+  - **T:** the aft crate wall stacks native crate parts lid-on-base to keep the bay closed. S.S. Tidal never stacks them that way.
+  - **V:** the east lane is open grate.
+- **Gym:** the T, V and G scores carry over. R rises to 9 now that the Gym has its three juniors.
+
+**Not exercised by Claude:** the battles themselves, whiteout, and the Continue matrix, which Sol ran on the same ROM. Neon's camera-edge and assembly pass on this ROM is still running, and its results will be added here.
