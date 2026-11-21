@@ -15,7 +15,7 @@
 | Route table | `gMeridianBrackish` | Wingull, Zigzagoon, Dewpider, Surskit, Wooper, and Lotad at Lv. 2–4 |
 | Save and whiteout | Expansion save and map APIs | Original home and Center respawn points |
 | Visual assets | Expansion tiles and NPC sprites | Temporary reused palette components and sprites composed into original maps |
-| Music | Emerald cues in the pinned engine | All 65 registered maps have a theme, with native battle and healing cues |
+| Music | Emerald cues in the pinned engine | All registered maps have a theme, with native battle and healing cues |
 | Regional map and title art | Engine assets | Planned Meridian replacements |
 
 ## Saltbloom Town extension
@@ -41,15 +41,15 @@
 | Shoal Badge and Rock Tomb | Gym event scripts | Badge opens the inspection shelf. Reusable TM39 can be collected later if the Bag is full. |
 | Tidepool Cave | `MeridianTideCaves` | Two chambers, two optional trainers, a one-time Oran Berry cache, and the Reedbud Town survey ledger |
 | Cave encounter table | `gMeridianTideCaves` | Makuhita, Shellos, Geodude, Roggenrola, Zubat, Binacle, and Rockruff at Lv. 7–9 |
-| Regional availability | [Generated report](AVAILABILITY.md) | 110 indexed entries through Badge 8. One fresh save can obtain 100. |
+| Regional availability | [Generated report](AVAILABILITY.md) | 120 indexed entries through Badge 8. One fresh save can obtain 112. |
 
 ## Second badge
 
 | Content | Source | State |
 | --- | --- | --- |
-| Tidetop Trail | `MeridianTidetop` | Cave ladder and marsh crossing, two optional trainers, and a two-way connection to Reedbud Town |
+| Tidetop Trail | `MeridianTidetop` | Cave ladder and marsh crossing, three optional trainers, a two-way connection to Reedbud Town, and the south mouth to Reedwater Loop (`(40–41, 30–31)`) with raised bridge layering ([wiring](sideroutes/REEDWATER_WIRING.md), [audit](../MAP_AUDIT.md#reedwater-loop-tidetop-trail-and-reedbud-town-2026-11-20)) |
 | Trail encounters | `gMeridianTidetop` | Starly, Fletchling, Budew, Venipede, Taillow, and Lotad at Lv. 9–14. Starly and Fletchling are Lv. 13–14. |
-| Reedbud Town | `MeridianReedbud` | Clinic, shop, Sluice Works, and the South Bank Nursery. Bess's wheel opens the boardwalk to the old drum and the nursery keeper's two Pecha Berries. |
+| Reedbud Town | `MeridianReedbud` | Clinic, shop, Sluice Works, and the South Bank Nursery. Bess's wheel opens the boardwalk to the old drum and the nursery keeper's two Pecha Berries. South mouth (`(12–13, 27–31)`) connects to Reedwater Loop, and the sluice crossing, walkable cap, and south landing use raised z4 layering ([wiring](sideroutes/REEDWATER_WIRING.md), [audit](../MAP_AUDIT.md#older-deck-layering-fix-2026-11-20)). |
 | Clinic and shop | `MeridianReedbudClinic`, `MeridianReedbudMart` | Healing, storage, a local whiteout checkpoint, Great Balls, Super Potions, and field supplies |
 | Field House | `MeridianReedbudFieldHouse` | A field station with bird sightings, training advice, and two Super Potions from Wren. |
 | Reedbud Gym | `MeridianReedbudGym` | Opens after the old drum is inspected. Mallow watches the entrance, Taiga the center, and Sorrel the approach to Isla. Isla uses Shroomish Lv. 14, Lombre Lv. 15, and Roselia Lv. 16. |
@@ -62,7 +62,7 @@
 | Sedge Flats | `MeridianSedgeFlats` | Reed Badge gate, the tide-gauge turnout, a shallow wooded backwater, and a dry approach to Linn's optional battle |
 | Finn's rematch | Trainer 868 | Wingull Lv. 15 and Rockruff Lv. 16. Finn clears the bridge after a win. |
 | Flats encounters | `gMeridianSedgeFlats` | Buizel, Mudbray, Sandile, Rolycoly, Numel, Growlithe, Tympole, and Pineco at Lv. 13–17. Buizel and Mudbray are Lv. 16–17. |
-| Cinder Quay | `MeridianCinderQuay` | Clinic, supply shop, pier reward, kiln shed, and a north freight gate that opens with the Kiln Badge |
+| Cinder Quay | `MeridianCinderQuay` | Clinic, supply shop, pier reward with raised pier layering, kiln shed, north freight gate to Kiln Road that opens with the Kiln Badge, and northwest quarry mouth (`(15–16, 0–1)`) to Old Quarry Road ([wiring](sideroutes/OLD_QUARRY_WIRING.md), [audit](../MAP_AUDIT.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20)) |
 | Crew House and yard | `MeridianCinderCrewHouse`, `MeridianCinderQuay` | Working quarters by the quay. Milo offers two Burn Heals and advice for Tilda's team. |
 | First Sluice scene | `MeridianCinderShed` | Rusk and the return manifest establish that the old drums worked. Inspecting the manifest opens the gym. |
 | Cinder Quay Gym | `MeridianCinderGym` | Two ventilation valves. Kit waits below the shutters, Pyra between them, and Clay in the upper hall. Tilda uses Growlithe Lv. 18, Numel Lv. 19, and Torkoal Lv. 20. |
@@ -137,6 +137,17 @@ Reedbud Supply stocks Water Stones and Shiny Stones. Quay Supply stocks Fire Sto
 | Coldrun Icehouse | `MeridianColdrunIcehouse` | Mina's pressure log, Lv. 33–39 cold-adapted encounters including Lv. 35–39 Sealeo with a 16% chance, a native sliding-ice detour, and one Never-Melt Ice. |
 | Ice Gym | `MeridianColdrunGym` | The winter intake lowers the crossing after Mina's log. Skye's optional practice team includes Lv. 39 Vanillish. |
 | Glacier Badge | Trainer 885 | Petra Rime fields Abomasnow Lv. 40, Piloswine Lv. 41, and Walrein Lv. 44. The badge and reusable TM13 Ice Beam are awarded through follow-up dialogue. |
+
+## Optional side routes
+
+| Content | Source | Details |
+| --- | --- | --- |
+| Reedwater Loop | `MeridianReedwaterLoop`, `MeridianTidetop`, `MeridianReedbud` | Optional post-Reed-Badge return path between Tidetop Trail (`(40–41, 31)`) and Reedbud Town (`(12–13, 31)`), gated at both mouths by wardens until `FLAG_BADGE02_GET`. Includes Weir Pool bridge, south shore walk, two fishing platforms, four optional trainers (`Trainers 922–925`: Fisherman Moss, Fisherman Pike, Picnicker Sana, and Bug Catcher Nico at Lv. 14–16), Net Ball (`0x269`), Ether (`0x26A`), and hidden Tiny Mushroom (`0x26B`). [Layout](sideroutes/REEDWATER_LAYOUT.md) · [Wiring](sideroutes/REEDWATER_WIRING.md) · [Audit](../MAP_AUDIT.md#reedwater-loop-tidetop-trail-and-reedbud-town-2026-11-20) |
+| Reedwater encounters | `gMeridianReedwaterLoop` | Land table (rate 18, Lv. 13–16): Wooper, Tympole, Lotad, Surskit, Venipede, Marill, Dewpider, and 1% Budew. Fishing table (rate 30): Old Rod Wooper (70%, Lv. 12–14) and Tympole (30%, Lv. 13–15), plus Good Rod (Lv. 17–20 Wooper, Dewpider, Marill) and Super Rod (Lv. 27–30 Quagsire, Palpitoad, Masquerain, Araquanid, Lombre). [Availability](AVAILABILITY.md) · [Wiring](sideroutes/REEDWATER_WIRING.md) |
+| Bridge and deck layering | `MeridianReedwaterLoop`, `MeridianTidetop`, `MeridianReedbud`, `MeridianReedcross`, `MeridianCauseway`, `MeridianSedgeFlats`, `MeridianCinderQuay` | Raised walkable deck rows below rail, cap, and side pieces (`0x1AA`–`0x1BC`) and walkable caps to elevation 4 with elevation 0 transitions, keeping fishing tips at elevation 3 and matching Finn's Sedge Flats bridge event at elevation 4. Verified on ROMs `522fd884…a315` and `bdfbfa7a…1a1c`. [Wiring](sideroutes/REEDWATER_WIRING.md) · [Audit](../MAP_AUDIT.md#older-deck-layering-fix-2026-11-20) |
+| Old Quarry Road | `MeridianOldQuarryRoad`, `MeridianCinderQuay` | Optional post-Kiln-Badge route from Cinder Quay's north-west mouth (`(15–16, 0)`) to Lantern Tunnel, gated at `(45, 22)` until `FLAG_BADGE03_GET`. Includes five bypassable optional trainers (`Trainers 926–930`: Hiker Lorne, Camper Dene, Picnicker Pia, Ruin Maniac Soren, and Hiker Marn at Lv. 18–21), Foreman's Super Repel (`0x26C`), Revive (`0x26D`), hidden Stardust (`0x26E`), rounded forest tips below the foreman pocket, and region-map coverage. [Layout](sideroutes/OLD_QUARRY_LAYOUT.md) · [Wiring](sideroutes/OLD_QUARRY_WIRING.md) · [Audit](../MAP_AUDIT.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
+| Old Quarry encounters | `gMeridianOldQuarryRoad` | Land table (rate 16, Lv. 17–20): Roggenrola, Geodude, Mudbray, Rolycoly, Sandile, Rockruff, Carkol, and 1% Trapinch. [Availability](AVAILABILITY.md) · [Wiring](sideroutes/OLD_QUARRY_WIRING.md) |
+| Lantern Tunnel haul exit | `MeridianLanternTunnel` | Latched north-wall door (`warp 2` at `(19, 2)` ↔ Old Quarry Road `(11, 9–10)`), preserving both original warp slots (`0`–`1`) and old-save coordinates. Starts solid (`0x3637`) until the first Kiln-Badge-qualified arrival from Old Quarry Road sets `0x26F`, then loads open (`0x3214`) across Save and Continue. Verified on ROMs `898d989e…17a3` and `f06ad5da…19ff`. [Wiring](sideroutes/OLD_QUARRY_WIRING.md) · [Audit](../MAP_AUDIT.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
 
 ## Planned campaign
 
