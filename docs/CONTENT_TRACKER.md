@@ -84,9 +84,11 @@
 | Content | Source | State |
 | --- | --- | --- |
 | Foghorn Walk | `MeridianFoghornWalk` | Cliff road, fog signal with a Magnet, Fisherman Olin, and Lv. 21–24 Electrike, Wingull, Chewtle, Lombre, Shroomish, and Gligar |
-| Wrackford Port and Dry Dock | `MeridianWrackford`, `MeridianDryDock` | Quay, service pier, submerged device, and Finn's signal-log comparison. The north work gate opens with the Dock Badge. |
+| Fogwatch Village | `MeridianFogwatch`, `MeridianFogwatchShop`, `MeridianFogwatchCottage` | Through-town between Foghorn Walk and Wrackford with a market, beach and keeper. The shop sells Great, Net and Dusk Balls, Super Potion, Awakening, Full Heal and Super Repel. |
+| Wrackford Port and Dry Dock | `MeridianWrackford`, `MeridianDryDock` | Quay, service pier and the gangplank to the salvage barge. Finn files the berth report after comparing the recovered device reading. The north work gate opens with the Dock Badge. |
+| Salvage barge | `MeridianSalvageBargeDeck`, `MeridianSalvageBargeHold` | Breck's Lv. 22–23 team guards the hush device. Three optional crew fights can be bypassed. After the report, both floors remain open for a quiet visit. |
 | Wrackford Clinic | `MeridianWrackfordClinic` | Healing, storage, and a whiteout checkpoint |
-| Wrackford Gym | `MeridianWrackfordGym` | The berth report enables the west winch. An optional battle with Leda is available beside the gangway. |
+| Wrackford Gym | `MeridianWrackfordGym` | The berth report enables the west winch. Leda, Iva and Orla offer optional battles off the main route to Renn. |
 | Renn Marlow and Badge 5 | Trainer 876 and Gym events | Pelipper and Lombre Lv. 25, Drednaw Lv. 27. Victory awards the Dock Badge and reusable TM03 Water Pulse. |
 
 ## Evolution in the playable build

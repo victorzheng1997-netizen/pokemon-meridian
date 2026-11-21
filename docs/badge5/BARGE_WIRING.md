@@ -48,3 +48,20 @@ Dry Dock gains three rows beneath its original layout. The berth clue and Finn k
 - `legacy-baseline.log` and `legacy-candidate.log` cover four native and four pending-warp saves on the prior Fogwatch ROM and the candidate. All eight kept the same position, party, Bag, money and story state through Continue, in-game Save and repeat Continue.
 - `validation.log` covers 82 maps, `legality.log` reports zero trainer legality problems, and `assemblies.log` contains the same nine hedge advisories. The generated availability table is unchanged. Whole-map renders are in `renders/`.
 - `scenes.log` records camera captures around the gangway, deck mats, closed and open gate, and device bay. Claude's review covers independent visual inspection and scores.
+
+## Badge 5 pacing
+
+Six mGBA runs used earned parties and set Exp. Share in the native Options menu. Starter and party maximum matched at turn one of both target battles. All six beat Breck on their first attempt and bypassed the optional fights. Renn's existing team stayed at Lv. 25/25/27. In each combination we verified the Dock Badge and Water Pulse TM after a Renn win, then saved and confirmed both rewards on Continue.
+
+| Starter | Exp. Share | Breck level / party max | Winning Renn level / party max | Route to the verified rewards |
+| --- | --- | --- | --- | --- |
+| Grotle | Off | 23 / 23 | 23 / 23 | First-try win on the initial run and the post-report replay |
+| Grotle | On | 23 / 23 | 23 / 23 | First-try win on the initial run and the post-report replay |
+| Braixen | Off | 24 / 24 | 25 / 25 | First-try win initially, second try on the replay |
+| Braixen | On | 25 / 25 | 26 / 26 | Third-try win initially, first try with a trained Manectric holding Magnet on the replay |
+| Frogadier | Off | 23 / 23 | 26 / 26 | Four losses at Lv. 23–24, then a first-try win after 25 wild wins in the preparation replay |
+| Frogadier | On | 23 / 23 | 26 / 26 | Four losses at Lv. 24–25, then a first-try win after nine wild wins in the preparation replay |
+
+Both Frogadier wins used a Lv. 26 Manectric holding Foghorn Walk's Magnet. Frogadier also trained to Lv. 26 for starter parity. Braixen started behind a teammate in the older earned checkpoint and won 13 wild battles with Exp. Share off or 19 with it on to reach parity before Breck. The disposable Braixen start cleared only the old report and bridge bits to replay the replacement quest. The original saves, parties and levels were preserved.
+
+The original `<starter>-<mode>.log` files show both battle checkpoints. `turtwig-*-post-report.log`, `fennekin-*-post-report.log`, and `froakie-*-trained.log` cover the verified reward and repeat Continue runs. The reward replay corrected the walker to advance Renn's post-battle dialogue after the battle result.

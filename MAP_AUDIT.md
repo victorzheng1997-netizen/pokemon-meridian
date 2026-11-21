@@ -1327,6 +1327,8 @@ Sol wired the Dry Dock gangway, both barge floors, the device and report sequenc
 
 On ROM `097f656f…e0cf`, controller checks covered all four warp departures, a failed and successful trip past Breck, both device read cells, Save and Continue before filing the report, and the Gym route with both juniors bypassed. All five optional fights triggered and persisted through Save. All eight native and pending old saves passed both Continues. The validator passed 82 maps and the legality audit found zero problems.
 
+All six starter × Exp. Share combinations recorded starter parity at Breck and Renn. Each beat Breck on its first attempt and kept the Dock Badge and Water Pulse TM after Save and Continue. Both Frogadier parties lost four times to Renn before returning at Lv. 26 with Manectric and Foghorn's Magnet. [Pacing table and evidence](docs/badge5/BARGE_WIRING.md#badge-5-pacing)
+
 ## Salvage barge, Dry Dock gangway and Wrackford Gym juniors (2026-11-21)
 
 Claude composed the Dry Dock gangway and the hold. Neon drafted the deck, and Claude reviewed and accepted it ([layout](docs/badge5/BARGE_LAYOUT.md)). Sol wired them in `ec30f64` (above).
