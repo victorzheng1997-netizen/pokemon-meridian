@@ -1,6 +1,6 @@
 # Salvage barge, Dry Dock gangway and Wrackford Gym juniors: layout handoff
 
-This follows the approved [Badge 5 zoning](ZONING.md) and Sol's IDs (`977a4fa`). Claude composed the Dry Dock berth, the hold and the Gym junior cells. Neon is drafting the deck, which Claude will review and add here before wiring starts.
+This follows the approved [Badge 5 zoning](ZONING.md) and Sol's IDs (`977a4fa`). Claude composed the Dry Dock berth, the hold and the Gym junior cells. Neon drafted the deck, and Claude reviewed and accepted it.
 
 - **Composition scripts:** `.local/qa/claude-gate/barge-dock.py` and `.local/qa/claude-gate/barge-hold.py`
 - **Renders:**
@@ -54,7 +54,7 @@ The native reference is S.S. Tidal's lower deck (`SSTidalLowerDeck`):
 
 | Item | Cell | Notes |
 | --- | --- | --- |
-| Hold warp **0** | **(18, 2)** `0x3215` | Up-stair to deck warp 1. Native east-arrow: stand on it and press right. Arrival lands on it. |
+| Hold warp **0** | **(18, 2)** `0x3215` | Up-stair to deck warp 2. Native east-arrow: stand on it and press right. Arrival lands on it. |
 | **Breck** | **(6, 10)**, facing **right**, sight **3** | Sight cells (7–9, 10). He stands on the entry side next to the gate cell (5, 10) and can be talked to from (7, 10) or from (6, 9). If he walks to the player along row 10, row 9 stays clear for the retreat. The opened gate is reached from (6, 9) → (5, 9) without passing his cell, so his position doesn't need saving. |
 | **Gann** (optional) | **(6, 4)**, facing **right**, sight **4** | Sight cells (7–10, 4), in the north aisle's west end. The route from the stair down the east lane to Breck never enters them. |
 | **Device** | bg event at **(0, 2)**, drum `0x067F` | Read from (0, 3) facing up or from (1, 2) facing left. The drum is `MB_TRASH_CAN`, so the bg event must stay on this cell. Without it, the native "It's empty." plays. It is the hold's only drum. |
@@ -78,13 +78,35 @@ The native reference is S.S. Tidal's lower deck (`SSTidalLowerDeck`):
 
 ## Deck (map 80, layout 866)
 
-Neon is drafting this in `.local/qa/neon-barge-deck/`, to Claude's brief:
-- warp 0 is a south-wall exit mat pair, back to Dry Dock warp 0;
-- warp 1 is a native `0x320A` down-stair to hold warp 0;
-- Tove and Hob stand in avoidable side lanes;
-- the retreat lane to the mat is clear.
+Neon drafted the deck to Claude's brief. Claude reviewed it against the native `AbandonedShip_Corridors_1F` and accepted it unchanged ([Neon's report](../../.local/qa/neon-barge-deck/REPORT.md), [cells](../../.local/qa/neon-barge-deck/CELLS.md)).
 
-Claude will review and edit the draft and add its cells here.
+**Renders:** [grid](../../.local/qa/claude-gate/barge/deck-grid.png), [plain](../../.local/qa/claude-gate/barge/deck-plain.png), [events and sight cells](../../.local/qa/claude-gate/barge/deck-events.png)
+
+| File | Size | Tilesets | SHA-256 |
+| --- | --- | --- | --- |
+| `.local/qa/claude-gate/barge/deck-map.bin` → `MeridianSalvageBargeDeck/map.bin` | **18 × 12** | General + InsideShip | `f37dafa4…d0fd` |
+| `.local/qa/claude-gate/barge/deck-border.bin` | 2 × 2 | | `9ff63640…a24d`, `0201` ×4 |
+
+**Layout:**
+- the native corridor wall with portholes;
+- a shut cabin block at x 4–9, rows 3–9, whose two doors at (5, 9) and (8, 9) are the native locked bottom `0x3633`, a non-warp tile;
+- a crate stack in the NW corner and a crate pile at x 12–14, rows 5–7;
+- two rusted hull holes on the edges.
+
+The main lane runs along rows 10–11 from the mat, then up x 15–16 to the stair. The map has no `MB_TRASH_CAN` tile. Its only warp-behavior cells are the three below.
+
+| Item | Cell | Notes |
+| --- | --- | --- |
+| Deck warp **0** | **(0, 11)** `0x329B` | Exit mat leading to Dry Dock warp 0. Arrival lands here. Native south-arrow mat from Corridors_1F (0–1, 11). |
+| Deck warp **1** | **(1, 11)** `0x329C` | The mat's other half, also leading to Dry Dock warp 0. |
+| Deck warp **2** | **(16, 2)** `0x320A` | Down-stair to hold warp 0. Native east-arrow, with treads `0x360B` at (17, 2) and rail `0x3213` at (17, 3). Arrival from the hold lands here. |
+| **Tove** (optional) | **(2, 5)**, facing down, sight 2 | Sight cells (2, 6–7), in the west salvage alcove |
+| **Hob** (optional) | **(11, 6)**, facing down, sight 1 | Sight cell (11, 7), beside the east crate pile |
+| Return sign | bg event at **(4, 9)** | The cabin block's west end, facing the main lane |
+
+**Warp correction:** the deck's stair is warp **2**, not 1, because the mat pair takes warps 0 and 1. Hold warp 0 therefore leads to **deck warp 2**.
+
+**Reachability:** Claude reran the BFS independently on `f37dafa4…`. The stair is reachable from the mat without entering either trainer's sight cells.
 
 ## Wrackford Gym juniors
 
