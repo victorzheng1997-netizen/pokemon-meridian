@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 811" width="690" height="811" role="img" aria-labelledby="meridian-sketch-title meridian-sketch-desc">
     <title id="meridian-sketch-title">Meridian Coast regional design reference</title>
-    <desc id="meridian-sketch-desc">North is up. The main route passes Seabell Town, Lantern Town, Saltbloom Town, Tidepool Cave, Reedcross Village, Reedbud Town, Cinder Quay, Clayturn Town, Bellmouth City, Fogwatch Village, Wrackford Port, Copperhold City, Windbreak Village, Highmoor Town, and Coldrun Village. Crown Landing connects to the planned League approach and Gull’s Rest Island. Circles number the Gyms in badge order. Squares mark the eight Gym-free settlements. Thinner lines mark the optional side routes: Reedwater Loop south of Reedcross Village, and Old Quarry Road from Cinder Quay to Lantern Tunnel near Saltbloom Town.</desc>
+    <desc id="meridian-sketch-desc">North is up. The main route passes Seabell Town, Lantern Town, Saltbloom Town, Tidepool Cave, Reedcross Village, Reedbud Town, Cinder Quay, Clayturn Town, Bellmouth City, Fogwatch Village, Wrackford Port, Copperhold City, Windbreak Village, Highmoor Town, and Coldrun Village. Crown Landing connects to the planned League approach and Gull’s Rest Island. Circles number the Gyms in badge order. Squares mark the eight Gym-free settlements; filled squares are playable. Thinner lines mark the optional side routes: Reedwater Loop south of Reedcross Village, and Old Quarry Road from Cinder Quay to Lantern Tunnel near Saltbloom Town.</desc>
   <style>
     .shore { fill: #3b4d3b; stroke: #7dac9f; stroke-width: 2; stroke-linejoin: round; }
     .shoreline { fill: none; stroke: #7dac9f; stroke-width: 1.5; opacity: .32; }
@@ -141,7 +141,7 @@
         <text class="on-land" x="87" y="682" text-anchor="middle">Seabell Town</text>
       </g>
       <text class="poi on-land" x="87" y="704" text-anchor="middle">Start</text>
-      <g class="gym-free planned" data-town="Lantern Town" role="img" aria-label="Lantern Town, planned settlement without a Gym, with a playable Center at the site">
+      <g class="gym-free playable" data-town="Lantern Town" role="img" aria-label="Lantern Town, playable settlement without a Gym">
         <rect class="town-pin" x="212.5" y="648.5" width="13" height="13" rx="1.8"/>
         <text class="on-land" x="215" y="680" text-anchor="middle">Lantern Town</text>
       </g>
@@ -149,7 +149,7 @@
       <text class="on-land" x="355" y="679" text-anchor="middle">Saltbloom Town</text>
       <rect class="node existing" x="393" y="621" width="8" height="8" transform="rotate(45 397 625)"/>
       <text class="poi on-land" x="407" y="590" text-anchor="end">Tidepool Cave</text>
-      <g class="gym-free planned" data-town="Reedcross Village" role="img" aria-label="Reedcross Village, planned settlement without a Gym">
+      <g class="gym-free playable" data-town="Reedcross Village" role="img" aria-label="Reedcross Village, playable settlement without a Gym">
         <rect class="town-pin" x="443.5" y="614.04" width="13" height="13" rx="1.8"/>
         <text class="on-land" x="449" y="607" text-anchor="middle">Reedcross Village</text>
       </g>
@@ -157,14 +157,14 @@
       <text class="on-land" x="500" y="673" text-anchor="middle">Reedbud Town</text>
       <circle class="gym-existing" cx="590" cy="623" r="10"/><text class="badge" x="590" y="623">3</text>
       <text class="on-land" x="605" y="650" text-anchor="middle">Cinder Quay</text>
-      <g class="gym-free planned" data-town="Clayturn Town" role="img" aria-label="Clayturn Town, planned settlement without a Gym">
+      <g class="gym-free playable" data-town="Clayturn Town" role="img" aria-label="Clayturn Town, playable settlement without a Gym">
         <rect class="town-pin" x="453.9" y="440.5" width="13" height="13" rx="1.8"/>
         <text class="on-land" x="479" y="452" text-anchor="start">Clayturn Town</text>
       </g>
       <circle class="gym-existing" cx="461" cy="407" r="10"/><text class="badge" x="461" y="407">4</text>
       <text class="on-land" x="445" y="395" text-anchor="end">Bellmouth City</text>
       <text class="poi on-land" x="443" y="415" text-anchor="end">Fog harbor</text>
-      <g class="gym-free planned" data-town="Fogwatch Village" role="img" aria-label="Fogwatch Village, planned settlement without a Gym">
+      <g class="gym-free playable" data-town="Fogwatch Village" role="img" aria-label="Fogwatch Village, playable settlement without a Gym">
         <rect class="town-pin" x="534.5" y="388.7" width="13" height="13" rx="1.8"/>
         <text class="on-land" x="547" y="377" text-anchor="middle">Fogwatch Village</text>
       </g>

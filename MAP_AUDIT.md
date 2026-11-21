@@ -1288,3 +1288,35 @@ These are on the final-polish list. The road reads well: the steps, the door and
 Sol wired the village, shop and keeper's cottage. Foghorn Walk and Wrackford Port keep their layouts and saved positions, with Fogwatch inserted between the old approaches at offset zero. [Layout](docs/badge5/FOGWATCH_LAYOUT.md) · [Wiring and evidence](docs/badge5/FOGWATCH_WIRING.md)
 
 On ROM `8ac7020c…246f`, controller input checked both lanes at both seams, the shop and cottage doors, all seven shop purchases, the village interactions and the route to Wrackford Clinic and Dry Dock. Bellmouth still required both the Signal Badge and Pell's lead. All eight native and pending legacy saves resumed on the exact original apron cells through both Continues. The validator passed 80 maps and the assembly scan had no new candidates.
+
+## Fogwatch Village, its shop and cottage, and both seam neighbors (2026-11-21)
+
+Claude composed the village and installed Neon's interior drafts ([layout](docs/badge5/FOGWATCH_LAYOUT.md)). Sol wired them in `8c1cfff` (above).
+
+**Claude's mGBA walk on Sol's candidate `8ac7020c…246f`** (`.local/qa/claude-gate/walk-fw.py`; [log](.local/qa/claude-gate/walk/fw-log.txt); frames: [seam, shop and cottage](.local/qa/claude-gate/walk/fw-sheet1.png), [market, spurs and beach](.local/qa/claude-gate/walk/fw-sheet2.png), [east square, seams and awning](.local/qa/claude-gate/walk/fw-sheet3.png)):
+- **West to east:** D-pad input from Foghorn Walk (68, 9) across the seam to Fogwatch (0, 9), along the sand lane and the paved lane, and into the shop from (10, 9) and the cottage from (16, 9). Both doors returned the player to their front cells. The keeper's conversation played from (4, 4).
+- **Market:** down through the market gate at x 14 into the court, into both stall spurs at (11, 16) and (20, 16), and to the crate tender from (16, 17).
+- **Beach:** around the east mound to (22, 21), the beach resident from (19, 21), and both beach corners at (6, 22) and (31, 22).
+- **East seam:** up column 26 to the east square, then out at (35, 13) into Wrackford at (0, 13).
+- **East to west:** from Wrackford (3, 12) into Fogwatch at (35, 12), the port directions from (31, 12), then the lane back to Foghorn Walk at (71, 10).
+- **Camera:** the west pocket at (2, 12) and (7, 12), both beach corners and the east exit show no border. At the beach's east corner, the frame's last column shows Wrackford's harbor water past the hedge, which fits the coast. The Foghorn fog stops at the seam, as each map sets its own weather.
+
+**Two open questions from Sol, both accepted as native:**
+- **Market-gate awning.** Under the canopy at (14, 11) only the hair tuft shows, and at (14, 12) the canopy hides the whole sprite. The player reappears at (14, 13), on the gate's paving. That is how Slateport's market gate behaves, and the aisle runs straight, so the player never loses their place.
+- **Stall spurs.** The walkable `0x285` cell in each stall front matches native Slateport, where the same cell is walkable (`0x3285`) in all eight stalls. The full sprite draws there in mGBA.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Fogwatch Village | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Fogwatch shop | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| Keeper's cottage | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| Foghorn Walk (east seam) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+| Wrackford Port (west seam) | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 |
+
+**Why the 8s on the village:**
+- **V:** the west pocket (x 2–7, rows 11–13) and the grass strip down to the beach are plain grass.
+- **R:** the beach is a viewpoint with a resident but no find.
+
+Foghorn Walk's N rises from 8 to 9 because its east end now opens into a town in view, instead of meeting the port at an offset. Wrackford's scores are unchanged: its layout didn't change, and its west seam lines up.
+
+**Not exercised by Claude:** the shop purchases and the old-save Continues (Sol ran them on the same ROM).
