@@ -17,7 +17,7 @@ Sol was short on budget, so Victor approved Claude doing the mechanical Badge 6 
 - **Interiors:** each has map JSON, scripts and the installed layouts from [INTERIORS_LAYOUT.md](INTERIORS_LAYOUT.md). Exit mats go back to warps 4–7. Every NPC and object from that handoff has a line.
   - **Bike shop:** the clerk gives the Mach Bike once, with a full-Bag fallback line.
   - **Trainer School:** the teacher and the boards cover the Electric matchups and the Ground immunity.
-- **Cycling:** Copperhold, Wrackyard and Copperline now allow cycling. Every Meridian map had `allow_cycling: false`, which would have made the bike unusable. ZONING's check "riding the bike back over Wrackyard and Copperline" assumes cycling is allowed. **Sol and Victor decide** whether other outdoor maps allow it.
+- **Cycling:** Every Meridian map had `allow_cycling: false`, which would have made the bike unusable. Emerald allows cycling in all 35 towns and cities and 91 of its 94 routes; the three exceptions are unused or special. On 2026-11-23 Victor approved matching that: all 25 Meridian routes and towns now allow cycling. Caves (3) and interiors stay off. Sol decides the caves, because a cave puzzle may depend on walking.
 - **Validator:**
   - The bike shop is in `NO_WILD_ENCOUNTERS`, because the native Mauville bike shop floor (BikeShop `0x23F`) has the indoor-encounter behaviour and no table.
   - The bike shop's staff lane behind the counter is listed as intentional.
