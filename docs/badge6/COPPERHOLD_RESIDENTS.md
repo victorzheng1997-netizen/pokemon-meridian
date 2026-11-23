@@ -11,7 +11,7 @@ These are the outdoor residents for the 54 × 44 [Copperhold layout](COPPERHOLD_
 - Every home cell, front cell and wander box is walkable. None touches a door, a door front, a sign or relay reading cell, the clinic lane (x 10–12, rows 23–33), the street core (rows 21–22) or the Copperline cut (x 29–31, rows 0–8).
 - With every object and every wander cell treated as solid, all doors, signs, relays and resident front cells stay reachable from the Wrackyard seam, and the upper ones from the upper tram landing.
 
-Neon's pre-wiring check (`.local/qa/neon-badge6-prewire/REPORT.md`, at `cf6facb`) re-ran the BFS with every event in place and ran every line through the workspace Poryscript at Emerald's 208-pixel line width. No box scrolls to a third line after Claude's split of R2, R5 and R8. Neon's `proposed-map-events.json` there lists the old and new events in `map.json` form for Sol.
+Neon's pre-wiring check (`.local/qa/neon-badge6-prewire/REPORT.md`, at `cf6facb`) re-ran the BFS with every event in place and ran every line through the workspace Poryscript at Emerald's 208-pixel line width. Three boxes (R2, R5 and R8) scrolled to a third line, so Claude split each at a sentence break. The split lines haven't been re-run through Poryscript yet. Neon's `proposed-map-events.json` there lists the old and new events in `map.json` form for Sol.
 
 Claude checks the real objects, wander and text boxes in the mGBA walk after wiring.
 
