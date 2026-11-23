@@ -26,7 +26,7 @@ Copperhold grows from a tram stop into the Badge 6 hub that the [expansion plan]
 
 | Item | Plan |
 | --- | --- |
-| Map | 38 × 31 → **about 60 × 45**, General + Slateport (unchanged). That's 22 new columns to the **east** and 14 new rows to the **south**. Every existing cell, event and warp keeps its coordinates. |
+| Map | 38 × 31 → **54 × 44** (planned as about 60 × 45; see the [layout handoff](COPPERHOLD_LAYOUT.md)), General + Slateport (unchanged). That's 16 new columns to the **east** and 13 new rows to the **south**. Every existing cell, event and warp keeps its coordinates. |
 | Seams | Copperhold `left` 13 / Wrackyard `right` −13 and Copperhold `up` 24 / Copperline `down` −24 stay the same. No new connections. |
 | Cells that change | Blocked cells east of the lower street (x = 34–37, rows 19–23) and below the clinic square (rows 25–30, around x = 8–15) open into the new districts. See Neon's before-collision map, `.local/qa/neon-badge6-baseline/collision/MeridianCopperhold.txt`. No walkable cell is blocked. The east relay at (29, 20) stays, so its "east end of the street" wording needs **Sol** to update it. |
 | Districts | **Lower street (existing):** the clinic, the three relays and the lower tram depot. **East works (new):** the relay HQ in its own fenced yard, facing the street. **South row (new):** the bike shop, the trainer school, the move tutor's house and one more house, around a small square with a fountain or tram-bench landmark. **Gym terrace (existing):** unchanged, still reached only by tram. |
