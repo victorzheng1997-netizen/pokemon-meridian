@@ -55,7 +55,7 @@ All existing events keep their coordinates: Dax (19, 8), Mack (36, 11), the Soft
 | --- | --- | --- |
 | Entrance sign | (8, 60) | Read from (7, 60). Suggested text: "WRACKYARD / North to COPPERHOLD CITY." |
 | Yard sign | (21, 53) | Read from (21, 54) or (20, 53). Suggested text: "BREAKERS' YARD / Hull plates sorted for scrap. Keep clear of the stacks." |
-| Trainer 1, **main road** | (29, 45), facing **right** | Sight line crosses the east leg (x 30–32), so it can't be bypassed. This is the stretch's second main-path fight after Mack. |
+| Trainer 1, **main road** | (9, 26), facing **left**, sight ≥ 5 | Covers the west leg's whole crossing (row 26 is walkable only at x 4–9), so it can't be bypassed. This is the stretch's second main-path fight after Mack. The first proposal, (29, 45) facing right, could be skipped by dropping off the terrace ledge (x 33, rows 39–44) onto the east leg north of its lane. Sol caught this during wiring. |
 | Trainer 2, yard | (12, 49), facing **right** | Sight line runs along the clear yard aisle, row 49 (x 13–23). It can be avoided by staying out of the yard. |
 | Trainer 3, terrace | (36, 50), facing **up** | Watches column 36 of the terrace. It can be avoided by skipping the terrace, or by walking up x 34–35. |
 | Trainer 4, grass verge | (10, 29), facing **right** | Sight line runs across the upper grass bed (row 29). It can be avoided from the upper road. |
