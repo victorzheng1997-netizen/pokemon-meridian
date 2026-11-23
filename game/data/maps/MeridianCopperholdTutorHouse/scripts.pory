@@ -1,0 +1,13 @@
+mapscripts MeridianCopperholdTutorHouse_MapScripts {}
+
+script MeridianCopperholdTutorHouse_Tutor {
+    msgbox(format("Ah, a Trainer! I teach Pokémon moves they'd never pick up on their own.\pI'm still sorting through my notes, though. Come back another time, won't you?"), MSGBOX_NPC)
+}
+
+script MeridianCopperholdTutorHouse_Shelf {
+    msgbox(format("Rows of notebooks, each labeled with a Pokémon and a move."), MSGBOX_SIGN)
+}
+
+script MeridianCopperholdTutorHouse_Manual {
+    msgbox(format("An open manual. The margins are packed with notes about Electric moves."), MSGBOX_SIGN)
+}

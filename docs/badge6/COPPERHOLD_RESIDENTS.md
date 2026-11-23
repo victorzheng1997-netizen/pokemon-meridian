@@ -1,6 +1,6 @@
 # Copperhold residents handoff
 
-These are the outdoor residents for the 54 × 44 [Copperhold layout](COPPERHOLD_LAYOUT.md) (`a013c4fa…e27b`). Neon drafted the cast, cells, sprites and density checks in `.local/qa/neon-badge6-residents/` (report, `residents.json` and an annotated render). Claude reviewed the placements on the render and rewrote the lines for a Gen 3 voice and the house style: `format()` wrapping, people and places in capitals, "Pokémon", "Electric", "clinic" and "hill tram" as in the existing script.
+These are the outdoor residents for the 54 × 44 [Copperhold layout](COPPERHOLD_LAYOUT.md) (`ad6aadf6…5001`). Neon drafted the cast, cells, sprites and density checks in `.local/qa/neon-badge6-residents/` (report, `residents.json` and an annotated render). Claude reviewed the placements on the render and rewrote the lines for a Gen 3 voice and the house style: `format()` wrapping, people and places in capitals, "Pokémon", "Electric", "clinic" and "hill tram" as in the existing script.
 
 **For Sol:** install these with the Copperhold wiring (task 3). The cells, facings, movement types and sprites are Neon's, unchanged. The only flag used is `FLAG_BADGE06_GET`. Local IDs, script names and object order are yours.
 
@@ -49,7 +49,7 @@ Sprites are `OBJ_EVENT_GFX_*`.
 - After the badge: "You beat HALDA?! Did your hair stand straight up?\pMine did once, just from touching the tram's handrail!"
 
 **R4, old man**
-- "When I was a boy, we carried ore up that cliff on our backs.\pNow the tram does it in a minute. My knees are grateful!"
+- "When I was a boy, we hauled ore up that cliff by Mudbray cart.\pNow the tram does it in a minute. My knees are grateful!"
 
 **R5, relay crew**
 - "Another double shift at the substation.\pAnd my tea's gone cold again.\pMind the drums, kid. I've got enough paperwork as it is."
@@ -88,7 +88,6 @@ Sprites are `OBJ_EVENT_GFX_*`.
 
 - Lines use `format()` instead of hand-placed `\n`, to match the rest of the script.
 - "HILL TRAM" became "tram" or "hill tram", as in the existing signs.
-- R4: the Mudbray cart became carrying ore by hand, so no Pokémon from outside the regional plan is named.
 - R5: "coffee" and "incident forms" became tea and paperwork. Without the "Sluice" label, the line reads as a tired worker, which leaves the HQ story to the HQ.
 - R7: the bike is a gift (ZONING), so the line no longer implies buying one.
 - R10: the badge line now nods to the tramkeeper's "HALDA rode down for tea".

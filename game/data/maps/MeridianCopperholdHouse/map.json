@@ -1,0 +1,74 @@
+{
+  "id": "MAP_MERIDIAN_COPPERHOLD_HOUSE",
+  "name": "MeridianCopperholdHouse",
+  "layout": "LAYOUT_MERIDIAN_COPPERHOLD_HOUSE",
+  "music": "MUS_RUSTBORO",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_COPPERHOLD",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_COPPERHOLD_HOUSE_PARENT",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 7,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCopperholdHouse_Parent",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COPPERHOLD_HOUSE_CHILD",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 2,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCopperholdHouse_Child",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COPPERHOLD",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COPPERHOLD",
+      "dest_warp_id": "7"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianCopperholdHouse_Television"
+    }
+  ]
+}

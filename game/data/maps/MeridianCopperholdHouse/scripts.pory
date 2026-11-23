@@ -1,0 +1,13 @@
+mapscripts MeridianCopperholdHouse_MapScripts {}
+
+script MeridianCopperholdHouse_Parent {
+    msgbox(format("I fix tram cables for a living. I come home with grease up to my elbows!\pThe kids think it's the funniest thing in the world."), MSGBOX_NPC)
+}
+
+script MeridianCopperholdHouse_Child {
+    msgbox(format("When I grow up, I'm going to ride the tram all day long!\pUp and down, up and down... Forever!"), MSGBOX_NPC)
+}
+
+script MeridianCopperholdHouse_Television {
+    msgbox(format("A show about bicycles is on. The host is pedaling very, very fast."), MSGBOX_SIGN)
+}

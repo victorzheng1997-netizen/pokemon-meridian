@@ -1,0 +1,25 @@
+mapscripts MeridianCopperholdSchool_MapScripts {}
+
+script MeridianCopperholdSchool_Teacher {
+    msgbox(format("Welcome to the Trainer School! This week, we're studying Electric types.\pElectric moves hit Water and Flying types hard.\pBut a Ground type won't feel them at all. Remember that before you visit the GYM!"), MSGBOX_NPC)
+}
+
+script MeridianCopperholdSchool_StudentOne {
+    msgbox(format("I'm copying the board so I don't forget.\pElectric is great against Water and Flying...\pBut Grass, Electric and Dragon types shrug it off. And Ground ignores it completely!"), MSGBOX_NPC)
+}
+
+script MeridianCopperholdSchool_StudentTwo {
+    msgbox(format("My partner is a Water type, so HALDA's GYM scares me.\pTeacher says I should train up a Ground type. I just have to find one first!"), MSGBOX_NPC)
+}
+
+script MeridianCopperholdSchool_BoardWest {
+    msgbox(format("ELECTRIC TYPES\pSuper effective against Water and Flying.\pNot very effective against Grass, Electric and Dragon."), MSGBOX_SIGN)
+}
+
+script MeridianCopperholdSchool_BoardEast {
+    msgbox(format("It's underlined twice:\pElectric moves have no effect on Ground types!"), MSGBOX_SIGN)
+}
+
+script MeridianCopperholdSchool_Notebook {
+    msgbox(format("A notebook full of doodles. One margin says GROUND BEATS ELECTRIC!!!"), MSGBOX_SIGN)
+}

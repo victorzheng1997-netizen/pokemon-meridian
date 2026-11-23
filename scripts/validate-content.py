@@ -38,6 +38,8 @@ LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
 NO_WILD_ENCOUNTERS = {
     "MAP_MERIDIAN_SALVAGE_BARGE_DECK",
     "MAP_MERIDIAN_SALVAGE_BARGE_HOLD",
+    # The native Mauville bike shop floor (BikeShop 0x23F) is an indoor-encounter tile with no table.
+    "MAP_MERIDIAN_COPPERHOLD_BIKE_SHOP",
 }
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 ANIMATED_DOOR = 0x69
@@ -46,6 +48,7 @@ RESERVED_WARP_ELEVATION = 255
 INTENTIONAL_DISCONNECTED_AREAS = {
     ("MeridianBellmouthStore1F", (3, 2), 4): "staff space behind Mae's counter",
     ("MeridianFogwatchShop", (0, 2), 4): "staff space behind the Fogwatch counter",
+    ("MeridianCopperholdBikeShop", (3, 2), 3): "staff space behind the bike shop counter",
     ("MeridianBellmouthFerry", (7, 1), 31): "boarding area closed until postgame ferry service",
     ("MeridianReedbudPumpHouse", (2, 4), 15): "intake water surrounded by railing",
 }

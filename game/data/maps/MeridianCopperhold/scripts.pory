@@ -43,7 +43,7 @@ script MeridianCopperhold_Tramkeeper {
     } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
         msgbox(format("Hear that hum? That's the tram. Walk through the red door to board."), MSGBOX_NPC)
     } else {
-        msgbox(format("The tram lost power. Would you reset the three relays?\pOne by the clinic, one by the tram, and one at the east end of the street."), MSGBOX_NPC)
+        msgbox(format("The tram lost power. Would you reset the three relays?\pOne by the clinic, one by the tram, and one just past the lower station."), MSGBOX_NPC)
     }
 }
 
@@ -127,4 +127,88 @@ script MeridianCopperhold_RoadSign {
 
 script MeridianCopperhold_Viewpoint {
     msgbox(format("TRAM OVERLOOK\pBelow are the depot and clinic. The tram runs both ways."), MSGBOX_SIGN)
+}
+
+script MeridianCopperhold_Hiker {
+    msgbox(format("Whew! WRACKYARD is nothing but grit and gravel.\pIf your Pokémon are worn out, the clinic is just up the street."), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_LaneWoman {
+    msgbox(format("This lane runs down to the COMMONS.\pBike shop, Trainer School, move tutor...\pMy kids would live down there if I let them!"), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_TramFan {
+    if (flag(FLAG_BADGE06_GET)) {
+        msgbox(format("You beat HALDA?! Did your hair stand straight up?\pMine did once, just from touching the tram's handrail!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("I counted thirty-seven rivets on the tram car yesterday!\pWhen it climbs, you can hear the cables sing all the way down here."), MSGBOX_NPC)
+    }
+}
+
+script MeridianCopperhold_OldMiner {
+    msgbox(format("When I was a boy, we hauled ore up that cliff by Mudbray cart.\pNow the tram does it in a minute. My knees are grateful!"), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_RelayCrew {
+    msgbox(format("Another double shift at the substation.\pAnd my tea's gone cold again.\pMind the drums, kid. I've got enough paperwork as it is."), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_Hauler {
+    msgbox(format("Forty crates of copper wire, and they went and built the city on a hill!\pNext load, they can push the cart themselves. Oof, my back..."), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_Cyclist {
+    msgbox(format("The bike shop owner gives Mach Bikes to Trainers passing through!\pGo on in. Racing down WRACKYARD's road is the best feeling there is!"), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_SchoolKid {
+    msgbox(format("This is the Trainer School! We're doing Electric types all week.\pWait... Ground types don't mind Electric moves at all, right?\pI'd better check the board again!"), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_TutorFan {
+    msgbox(format("See the cottage next to the school? A move tutor lives there!\pMy Pokémon came out knowing a move I'd never even heard of!"), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_Gardener {
+    if (flag(FLAG_BADGE06_GET)) {
+        msgbox(format("Oh my, HALDA's Badge! Well done, dear.\pShe finally came down for tea, too. Tell her the marigolds are out!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("Everyone talks about the tram and the wires. Nobody talks about my marigolds!\pThe hill keeps the soil warm, you see. That's why they bloom so bright."), MSGBOX_NPC)
+    }
+}
+
+script MeridianCopperhold_Artist {
+    msgbox(format("Everyone walks right past this rock.\pNot me! At sunset, it glows like an old copper kettle."), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_Sightseer {
+    msgbox(format("You can see the whole city from up here!\pMy hat nearly blew away when I stepped off the tram."), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_Challenger {
+    if (flag(FLAG_BADGE06_GET)) {
+        msgbox(format("You beat HALDA already?! You're not even singed!\pRight. That settles it. I'm going in! ...Right after I heal up one more time."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I rode the tram up to challenge HALDA, and now my knees are jelly!\pJust give me a minute... Okay, maybe five."), MSGBOX_NPC)
+    }
+}
+
+script MeridianCopperhold_Runner {
+    if (flag(FLAG_BADGE06_GET)) {
+        msgbox(format("The trail's open! COPPERLINE runs clear all the way to the footbridge.\pHold on to your hat up top. The wind nearly took my visor last week!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("The ridge up COPPERLINE stays closed until HALDA gives the all-clear.\pI'll just keep stretching until the wind dies down!"), MSGBOX_NPC)
+    }
+}
+
+script MeridianCopperhold_HqDoorman {
+    msgbox(format("Sorry, the substation's crew only.\pThe relays out on the street are all yours, though. The tram can't run without them."), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_HqGateSign {
+    msgbox(format("SLUICE RELAY STATION\pAuthorized crews only."), MSGBOX_SIGN)
+}
+
+script MeridianCopperhold_CommonsSign {
+    msgbox(format("COPPERHOLD COMMONS\pBike shop, Trainer School and move tutor."), MSGBOX_SIGN)
 }

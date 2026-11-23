@@ -1,0 +1,27 @@
+mapscripts MeridianCopperholdBikeShop_MapScripts {}
+
+script MeridianCopperholdBikeShop_Clerk {
+    lock
+    faceplayer
+    if (flag(FLAG_RECEIVED_MERIDIAN_MACH_BIKE)) {
+        msgbox(format("How's the Mach Bike treating you? Give the chain some oil now and then!"))
+    } else {
+        msgbox(format("Welcome! Did you walk all the way up from WRACKFORD?\pWell, that won't do. Here, take this one. It's on the house!"))
+        giveitem(ITEM_MACH_BIKE)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_RECEIVED_MERIDIAN_MACH_BIKE)
+            msgbox(format("That's a Mach Bike. Keep pedaling and it really flies!\pJust ease off before the corners. It doesn't like sharp turns at full speed."))
+        } else {
+            msgbox(format("Oh, your Bag's stuffed! Come back once you've made some room."))
+        }
+    }
+    release
+}
+
+script MeridianCopperholdBikeShop_Mechanic {
+    msgbox(format("I've put a new chain on this bike three times this week. The hill roads chew right through them.\pWRACKYARD's gravel is even worse. Mind your tires out there!"), MSGBOX_NPC)
+}
+
+script MeridianCopperholdBikeShop_Handbook {
+    msgbox(format("A thick handbook lies open on the workbench.\pMACH BIKE CARE: Keep the chain oiled. Never brake hard going downhill!"), MSGBOX_SIGN)
+}
