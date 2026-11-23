@@ -1377,3 +1377,37 @@ Claude composed the Dry Dock gangway and the hold. Neon drafted the deck, and Cl
 - **Static checks:** the assembly scan found 0 candidates on all four maps, and the repo total stays at 9 older hedge fragments. The validator passed 82 maps with no new advisories.
 
 **Not exercised by Claude:** the battles themselves, whiteout, and the Continue matrix, which Sol ran on the same ROM.
+
+## Lengthened Wrackyard (2026-11-23)
+
+Claude composed the new rows 24–63 ([layout](docs/badge6/WRACKYARD_LAYOUT.md)). Sol wired it in `b51ced5` ([wiring](docs/badge6/WRACKYARD_WIRING.md)). Sol's validator flagged an incomplete tree pair at x 38–39, rows 23–24: the old row 23 ends in tree tops in those two columns, and the new row 24 put tops under them. Claude fixed it by putting trunks at row 24 and re-phasing that column pair (`.local/qa/claude-badge6/wy2/map.bin`). Only x 38–39, rows 24–63, change. Then Claude rebuilt once.
+
+**Claude's mGBA walk on ROM `aaa1d41a…655b`** (ELF `3e8865d0…c74b`; `.local/qa/claude-badge6/walk-wy.py`; [frames](.local/qa/claude-badge6/wy-walk-sheet.png)):
+- **Setup:** Neon's earned fixture `wrackford-north-edge.sav` (Badges 1–5), with the four new trainers' defeat flags set. Sol had already exercised the fights and sight lines.
+- **North seam:** D-pad from Wrackford (35, 2) north across the seam arrived at Wrackyard (6, 63).
+- **Route:** the walk ran up the entrance lane, east along the haul road to the yard view (18, 56), and through the gate to (18, 45) among the stacks. Then back out and east to the terrace entrance (34, 56), up the terrace past the grass bed to (35, 39), and a jump west off the ledge column onto the east leg at (32, 40). From there it went up to the upper road, west along it, up the west leg past Venn's cell, and into the old lane at (6, 23).
+- **South seam:** from (6, 61), going south crossed into Wrackford (35, 0).
+- **Frames:**
+  - The yard fence, gate and sign read at a glance from the haul road.
+  - The hull-plate stacks continue the old yard's motif.
+  - The terrace ledge is the thin native Route 116 west ledge.
+  - No hedge filler or broken tree shows anywhere in frame. That includes the fixed junction at x 38–39 and the old/new join at rows 23–24.
+- **Static checks:**
+  - The validator passed 82 maps.
+  - The assembly scan reports one Wrackyard forest tip at (4, 62). That's the two-cell `0C7` hedge stub matching Wrackford's hedge-lined lane across the seam, the same arrangement the old map had at (4, 21–23). It's intentional.
+  - Sol's run found zero legality problems.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Wrackyard (lengthened) | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 |
+
+**Why the 8s:**
+- **T:** the hedge stub at the seam, and the terrace's ledge reads as a thin line rather than a raised shelf.
+- **V:** the yard interior repeats one floor and three prop types across a 16 × 12 area.
+- **G:** Emerald routes of this length usually mix in one more terrain type, such as water or sand.
+
+N and R reach 9:
+- the main road stays three wide and readable at every bend;
+- the yard and the terrace each have a payoff (Bryn and the hidden Iron, Ned and the Rocky Helmet) and a clear return.
+
+**Not exercised by Claude:** the battles, the Continue matrix and the item pickups, which Sol ran on ROM `bc5f09dc…959b`. The only change after that ROM is the x 38–39 tree phase, which doesn't touch any walkable cell.
