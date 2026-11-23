@@ -111,12 +111,14 @@ text MeridianCopperholdRelayHqB1F_RuskLost {
 
 script MeridianCopperholdRelayHqB1F_PowerLog {
     lockall
-    if (!defeated(TRAINER_MERIDIAN_RELAY_HQ_RUSK)) {
+    if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("SUBSTATION POWER LOG\pOne line is blank. The next entry is an hour later."), MSGBOX_SIGN)
+    } elif (!defeated(TRAINER_MERIDIAN_RELAY_HQ_RUSK)) {
         applymovement(LOCALID_MERIDIAN_RELAY_HQ_RUSK, moves(face_right))
         waitmovement(0)
         msgbox(format("RUSK: Hey! Hands off that console."))
         call(MeridianCopperholdRelayHqB1F_RuskBattle)
-    } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+    } else {
         msgbox(format("SUBSTATION POWER LOG\pFEED NORMAL. FEED NORMAL. FEED NORMAL...\pOne line is blank.\pThe next entry is an hour later. FEED NORMAL, like nothing happened."))
         msgbox(format("RUSK: Same as the berth records. A whole hour, gone.\pThe gauges didn't fail. Something switched them off. Or somebody did."))
         msgbox(format("RUSK: Well. There's no reason to keep this feed off now."))
@@ -127,8 +129,6 @@ script MeridianCopperholdRelayHqB1F_PowerLog {
         setflag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)
         msgbox(format("RUSK flipped the red switch. The generator hummed back to life!"))
         msgbox(format("RUSK: There. The street relays will hold now. Go and get your tram running."))
-    } else {
-        msgbox(format("SUBSTATION POWER LOG\pOne line is blank. The next entry is an hour later."), MSGBOX_SIGN)
     }
     releaseall
 }

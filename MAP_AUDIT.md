@@ -1453,3 +1453,41 @@ Claude composed the layouts and did the wiring; Victor approved Claude covering 
   - **House, R:** no reward, which suits an ambient home.
 
 **Not exercised yet:** the relay HQ (task 7), the Gym juniors (task 6), and a re-read of the five split text boxes in mGBA.
+
+## Copperhold relay HQ (1F, B1F) and the Gym juniors (2026-11-23)
+
+Claude did the wiring ([notes](docs/badge6/COPPERHOLD_WIRING.md)) and Neon walked ROM `76769004…49df` with D-pad input (`.local/qa/neon-badge6-hq-walk/`, 110 frames). Eight of the nine checkpoints passed.
+
+- **Gate:**
+  - With no relays set, all three relays refuse and the tram stays shut.
+  - After RUSK and the log, all three latch and the tram runs.
+  - The tramkeeper's and FINN's lines follow the feed.
+- **1F:**
+  - Drew can be passed at x 16.
+  - The blast-door console opens the shortcut, and the door stays open after Save and Continue.
+  - The door frame draws over the player at (9, 7) as it does natively.
+- **B1F:**
+  - The green button swaps the barriers, and the swap survives Save and Continue.
+  - VERN fires from both (17, 4) and (17, 5). After a whiteout he's still unbeaten and fires again.
+  - Touching the log first starts RUSK's battle. Reading it afterwards turns the generator on and sets the feed flag, which persists.
+  - The crew has left on re-entry.
+- **Gym juniors:** all three spot, battle and give their post-battle lines. The main route up columns 8–9 triggers none of them.
+- **Text:** 40 dialogues, with no third-line scrolls and no glyph errors.
+- **Failed and fixed in ROM `9c67ef7e…95a1`:**
+  - On legacy saves, the log started a battle with the hidden RUSK. The log now checks the feed flag first.
+  - Kent (11, 11) faced down and caught the player on the way back through G1. He now faces east, watching row 11.
+  - Neither fix has been re-walked in mGBA.
+- **Static checks:**
+  - The validator passes. It still flags room R as unreachable, because its story model has no green-button state; that's Sol's to model.
+  - Legality: 0 problems.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Copperhold Relay HQ 1F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Copperhold Relay HQ B1F | 9 | 8 | 9 | 9 | 8 | 9 | 8 | 9 |
+| Copperhold Gym (juniors added) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+
+**Why the 8s:**
+- **V, both floors:** the native New Mauville generator barely changes between off and on. The red switch and the log text carry the moment.
+- **R, both floors:** the payoff is the story and the tram, with no item.
+- **B1F, F:** the two fixes above haven't been re-walked yet.
