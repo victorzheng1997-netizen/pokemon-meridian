@@ -8,6 +8,14 @@ script MeridianWrackyard_Hull {
     msgbox(format("LIFT NO. 2\pThey cut away the rust and kept the bow. The steel went into the hill tram."), MSGBOX_SIGN)
 }
 
+script MeridianWrackyard_Entrance {
+    msgbox(format("WRACKYARD\pFollow the haul road to COPPERHOLD CITY."), MSGBOX_SIGN)
+}
+
+script MeridianWrackyard_BreakersYard {
+    msgbox(format("BREAKERS' YARD\pHull plates sorted for scrap. Keep clear of the stacks."), MSGBOX_SIGN)
+}
+
 script MeridianWrackyard_Dax {
     trainerbattle_single(TRAINER_MERIDIAN_DAX, MeridianWrackyard_DaxIntro, MeridianWrackyard_DaxLost)
     msgbox(format("Sandile digs under the scrap. Give it time and it'll turn up with half a ship."), MSGBOX_NPC)
@@ -40,6 +48,68 @@ script MeridianWrackyard_SoftSand {
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_WRACKYARD_SOFT_SAND)
         removeobject(LOCALID_MERIDIAN_WRACKYARD_SOFT_SAND)
+    }
+    release
+}
+
+script MeridianWrackyard_Venn {
+    trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_VENN, MeridianWrackyard_VennIntro, MeridianWrackyard_VennLost)
+    msgbox(format("Keep climbing. The road bends east at the old lift."), MSGBOX_NPC)
+}
+
+text MeridianWrackyard_VennIntro {
+    format("You made it up the switchback. Let's see what you've got left in you!")
+}
+
+text MeridianWrackyard_VennLost {
+    "Plenty left, I'd say."
+}
+
+script MeridianWrackyard_Bryn {
+    trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_BRYN, MeridianWrackyard_BrynIntro, MeridianWrackyard_BrynLost)
+    msgbox(format("We pull the rivets before we cut the plates. Miss one and the saw lets you know."), MSGBOX_NPC)
+}
+
+text MeridianWrackyard_BrynIntro {
+    format("Mind the stack on your left. If you want a battle, we've got room right here.")
+}
+
+text MeridianWrackyard_BrynLost {
+    "I'll call that my break."
+}
+
+script MeridianWrackyard_Ned {
+    trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_NED, MeridianWrackyard_NedIntro, MeridianWrackyard_NedLost)
+    msgbox(format("You can hop west off the ledge to get back to the haul road."), MSGBOX_NPC)
+}
+
+text MeridianWrackyard_NedIntro {
+    format("Shh. I'm hiding from my brother. One quick battle before he finds me?")
+}
+
+text MeridianWrackyard_NedLost {
+    "He must've heard that."
+}
+
+script MeridianWrackyard_Gus {
+    trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_GUS, MeridianWrackyard_GusIntro, MeridianWrackyard_GusLost)
+    msgbox(format("I come up here to get away from the saws. You can hear the gulls from this far up."), MSGBOX_NPC)
+}
+
+text MeridianWrackyard_GusIntro {
+    format("I've stopped to shake gravel out of both boots. Still got enough breath to battle, though!")
+}
+
+text MeridianWrackyard_GusLost {
+    "Now I need a sit."
+}
+
+script MeridianWrackyard_RockyHelmet {
+    lock
+    giveitem(ITEM_ROCKY_HELMET)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_ITEM_MERIDIAN_WRACKYARD_ROCKY_HELMET)
+        removeobject(LOCALID_MERIDIAN_WRACKYARD_ROCKY_HELMET)
     }
     release
 }

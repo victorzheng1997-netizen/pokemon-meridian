@@ -16,6 +16,7 @@ GAME = ROOT / "game"
 ENGINE = ROOT / ".local/engine"
 DIRECTIONS = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
 OPPOSITE = {"left": "right", "right": "left", "up": "down", "down": "up"}
+LEDGE_JUMPS = {0x38: (1, 0), 0x39: (-1, 0), 0x3A: (0, -1), 0x3B: (0, 1)}
 TERN = "FLAG_MERIDIAN_RIVAL_RESOLVED"
 GATE_TRIGGERS = {"MeridianBreakwater_TernTrigger": TERN}
 FIRST_BADGE = "FLAG_BADGE01_GET"
@@ -221,6 +222,9 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=()):
         for dx, dy in DIRECTIONS.values():
             nx, ny = x + dx, y + dy
             if area.in_bounds(nx, ny):
+                if LEDGE_JUMPS.get(area.behavior(nx, ny)) == (dx, dy):
+                    neighbors.add((map_id, nx + dx, ny + dy))
+                    continue
                 opens_quarry_latch = ((area.id, nx, ny) == QUARRY_LATCH
                                       and QUARRY_LATCH_FLAG in hidden_flags)
                 if dy == -1 and (blocked_door(area, nx, ny) or opens_quarry_latch):
@@ -907,6 +911,22 @@ def validate(warning_limit=12):
     after_survey = walk(maps, start, survey_flags, moved, ice_crossing)
     after_intake = walk(maps, start, survey_flags | {COLDRUN_PRESSURE_LOG}, moved)
     wrackyard = maps["MAP_MERIDIAN_WRACKYARD"]
+    venn_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Venn", COPPER_BADGE)
+    optional_yard_sights = set().union(*(trainer_sight_tiles(wrackyard, f"MeridianWrackyard_{name}", "0")
+                                        for name in ("Bryn", "Ned", "Gus")))
+    tram_closed = tram_gate | test_bay | copperline_gate
+    before_venn = walk(maps, start, dock_flags, moved, tram_closed | venn_sight)
+    short_yard = walk(maps, start, dock_flags, moved, tram_closed | optional_yard_sights)
+    require(venn_sight <= before_tram and not any(map_id == copperhold.id for map_id, _, _ in before_venn)
+            and any(map_id == copperhold.id for map_id, _, _ in short_yard),
+            "Wrackyard must require Venn's battle and allow all three new optional battles to be skipped")
+    require(optional_yard_sights <= before_tram
+            and all(interaction_reachable(wrackyard, f"MeridianWrackyard_{event}", short_yard)
+                    for event in ("Entrance", "BreakersYard", "RockyHelmet")),
+            "Wrackyard's new trainer lanes, signs and rewards need reachable approaches")
+    scrap = next(event for event in wrackyard.data["bg_events"]
+                 if event.get("flag") == "FLAG_HIDDEN_ITEM_MERIDIAN_WRACKYARD_IRON")
+    require(interaction_position_reachable(wrackyard, scrap, short_yard), "Wrackyard's scrap pit reward is unreachable")
     mack_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Mack", COPPER_BADGE)
     before_mack = walk(maps, start, dock_flags, moved, tram_gate | test_bay | copperline_gate | mack_sight)
     require(not any(map_id == copperhold.id for map_id, _, _ in before_mack)

@@ -18,7 +18,7 @@ from availability import engine_species
 
 ENGINE = Path(__file__).resolve().parents[1] / ".local/engine"
 SAMPLES = 2_000
-REQUIRED_TRAINERS = {"Mack", "Tess"}
+REQUIRED_TRAINERS = {"Wrackyard Venn", "Mack", "Tess"}
 
 
 @dataclass(frozen=True)
@@ -33,7 +33,8 @@ class Stretch:
 STRETCHES = (
     Stretch("Orrin", (("Kiln Road", ("Mara",)),)),
     Stretch("Renn", (("Foghorn Walk", ("Olin", "Leda")),)),
-    Stretch("Halda", (("Wrackyard", ("Dax", "Mack", "Luce")),)),
+    Stretch("Halda", (("Wrackyard", ("Wrackyard Bryn", "Wrackyard Ned", "Wrackyard Gus",
+                                  "Wrackyard Venn", "Dax", "Mack", "Luce")),)),
     Stretch("Corwin", (("Copperline", ("Bram", "Nila")),)),
     Stretch("Petra", (("Cloudstep Path", ("Tess", "Runa")), ("Coldrun Icehouse", ("Skye",)))),
 )
@@ -122,7 +123,7 @@ def load_experience():
                    "B_TRAINER_EXP_MULTIPLIER": "GEN_LATEST"},
         "pokemon": {"P_UPDATED_EXP_YIELDS": "GEN_LATEST"},
         "caps": {"B_EXP_CAP_TYPE": "EXP_CAP_NONE"},
-        "item": {"I_EXP_SHARE_FLAG": "0x68", "I_EXP_SHARE_ITEM": "GEN_6"},
+        "item": {"I_EXP_SHARE_FLAG": "FLAG_MERIDIAN_EXP_SHARE", "I_EXP_SHARE_ITEM": "GEN_6"},
     }
     for file, settings in configs.items():
         text = (ENGINE / f"include/config/{file}.h").read_text()

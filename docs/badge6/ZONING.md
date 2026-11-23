@@ -12,12 +12,12 @@ Today the road climbs past a retired lift and a stripped hull, then turns east t
 | --- | --- |
 | Map | 40 × 24 → **about 40 × 64**, General + Facility (unchanged). The 40 new rows are added at the **bottom**. Rows 0–23 keep their coordinates and content, and the lift, the hull, Dax, Mack, the Soft Sand and both signs stay where they are. |
 | Seams | Wrackyard `down` −29 / Wrackford `up` 29 stays the same. The offset is horizontal, so the seam's columns don't change, and the new bottom row reuses today's seam columns. The `right` −13 seam with Copperhold doesn't move. |
-| Cells that change | Wrackyard's old seam lane at (5–7, 22–23) becomes ordinary road continuing south. They stay walkable, and only their edge dressing changes. Wrackford doesn't change. |
+| Cells that change | Wrackyard's old seam lane at (5–7, 22–23) becomes ordinary road continuing south. Its tiles and collision remain identical. Wrackford's cells stay in place. |
 | Landmark | A fenced breakers' yard with stacked hull plates and cargo crates, seen from the haul road just past the Wrackford gate. (The planned gantry crane was dropped because Emerald has no outdoor crane assembly. See the [layout handoff](WRACKYARD_LAYOUT.md).) |
 | Layout | The main road climbs in two switchbacks with grass pockets between them. An optional spoil-heap terrace on the west side (Route 116 one-way ledges and Route 110 rock walls) holds an item and one trainer, and you drop back onto the main road by a ledge. Fences are General white rails. The crates are the Aqua Hideout cargo stacks, which Wrackyard's tilesets can load. |
-| Trainers | 6 in total: Dax and Mack stay, and **4 are new**. One new trainer stands on the main road. The other three are in lanes you can walk around or up on the terrace. Mack stays the required fight near the Copperhold end. **Sol:** teams from the [curve drafts](../pilot/expansion-curve.json) (Sandile/Drilbur 25, Mudbray/Magnemite 26, Dedenne 26, Carkol/Magnemite 27). |
-| Items | One visible item on the terrace and one hidden item in the scrap pit. **Sol** picks the items and flags. |
-| Wild | The whole map shares the current Wrackyard land table. **Sol** decides whether the new grass needs any change. |
+| Trainers | 6 in total. Venn (Sandile and Drilbur, Lv. 25) is required on the west leg before Mack. Bryn (Mudbray and Magnemite, Lv. 26), Ned (Dedenne, Lv. 26), Gus (Carkol and Magnemite, Lv. 27), and the existing Dax are optional. |
+| Items | A visible Rocky Helmet at the top of the terrace and a hidden Iron in the scrap pit. |
+| Wild | The new grass shares Wrackyard's existing day and night encounter tables, including the Ground types available before Halda. |
 | North star | Claude redraws Wrackyard's longer footprint on the [peninsula map](../maps/meridian-region-plan.svg). The coastline doesn't change. |
 
 ## Copperhold City (hub)
@@ -62,19 +62,52 @@ This is Sluice's substation, which feeds the city's relays. It holds the power l
 - Luce stays. Add **3 optional juniors**: Coil, Mica and Ohm, which makes 4. That meets the 4–5 target for Gyms 6–8. **Sol:** their teams from `docs/pilot/expansion-juniors.party`.
 - Claude places them in lanes the player can avoid, inside the existing Gym layout. No walkable cell changes, and Halda's test bay flow is unchanged.
 
-## IDs (Sol reserves once approved)
+## ID reservations
 
-| What | Count |
-| --- | -: |
-| Maps and layouts | 6: the bike shop, school, tutor house, house, HQ 1F and HQ B1F |
-| Trainers | 12: four on Wrackyard, five in the HQ and three Gym juniors |
-| Flags | **Sol**'s count: the HQ feed or log flag, the bike gift, the school gift, Wrackyard's two items, and any puzzle state the scripts can't derive from the button metatiles |
+The map IDs below append to group 75 after Salvage Barge Hold (index 81, layout 867). The six entries are reserved for their respective wiring slices.
+
+| Map | Group 75 index | Layout |
+| --- | ---: | ---: |
+| Copperhold Bike Shop | 82 | 868 |
+| Copperhold Trainer School | 83 | 869 |
+| Copperhold Move Tutor House | 84 | 870 |
+| Copperhold House | 85 | 871 |
+| Copperhold Relay HQ 1F | 86 | 872 |
+| Copperhold Relay HQ B1F | 87 | 873 |
+
+| Trainer | ID | Permanent defeat flag |
+| --- | ---: | --- |
+| Wrackyard Venn | 937 | `0x4A1` |
+| Wrackyard Bryn | 938 | `0x4A2` |
+| Wrackyard Ned | 939 | `0x4A3` |
+| Wrackyard Gus | 940 | `0x4A4` |
+| Relay HQ Rusk | 941 | `0x4A5` |
+| Relay HQ required guard | 942 | `0x4A6` |
+| Relay HQ optional worker 1 | 943 | `0x4A7` |
+| Relay HQ optional worker 2 | 944 | `0x4A8` |
+| Relay HQ optional worker 3 | 945 | `0x4A9` |
+| Copperhold Gym Coil | 946 | `0x4AA` |
+| Copperhold Gym Mica | 947 | `0x4AB` |
+| Copperhold Gym Ohm | 948 | `0x4AC` |
+
+| Flag purpose | ID |
+| --- | --- |
+| Wrackyard Rocky Helmet | `0x271` |
+| Wrackyard hidden Iron | `0x272` |
+| HQ feed restored and power log read | `0x273` |
+| Copperhold Mach Bike gift | `0x274` |
+| Copperhold Trainer School gift | `0x275` |
+| HQ 1F blast door open | `0x276` |
+| HQ B1F barrier colour state | `0x277` |
+
+The HQ switch flags let map-load scripts reconstruct the tiles after a floor transition or Continue. Trainer IDs append after Orla (936) and use the existing second trainer-flag bank. All event-flag slots were unused. Wrackyard uses its four trainer IDs and two item flags now.
 
 The relay flags, `FLAG_MERIDIAN_HALDA_TEST_BAY`, `FLAG_BADGE06_GET` and the Soft Sand flag are reused unchanged.
 
 ## Checks
 
 - **Wrackyard:**
+  - [Wiring and verification](WRACKYARD_WIRING.md);
   - the Wrackford seam in both directions, including a native Continue and a pending Continue on Wrackford's north edge cells;
   - an old save standing in Wrackyard's old rows 20–23;
   - the terrace loop and its return.
