@@ -19,7 +19,7 @@ script MeridianCopperholdBikeShop_Clerk {
 }
 
 script MeridianCopperholdBikeShop_Mechanic {
-    msgbox(format("I've put a new chain on this bike three times this week. The hill roads chew right through them.\pWRACKYARD's gravel is even worse. Mind your tires out there!"), MSGBOX_NPC)
+    msgbox(format("I've put a new chain on this bike three times this week.\pThe hill roads chew right through them.\pWRACKYARD's gravel is even worse. Mind your tires out there!"), MSGBOX_NPC)
 }
 
 script MeridianCopperholdBikeShop_Handbook {

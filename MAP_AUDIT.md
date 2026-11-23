@@ -1411,3 +1411,45 @@ N and R reach 9:
 - the yard and the terrace each have a payoff (Bryn and the hidden Iron, Ned and the Rocky Helmet) and a clear return.
 
 **Not exercised by Claude:** the battles, the Continue matrix and the item pickups, which Sol ran on ROM `bc5f09dc…959b`. The only change after that ROM is the x 38–39 tree phase, which doesn't touch any walkable cell.
+
+## Copperhold at 54 × 44 and its four interiors (2026-11-23)
+
+Claude composed the layouts and did the wiring; Victor approved Claude covering Sol's mechanical wiring while Sol is short on budget. See [the wiring notes](docs/badge6/COPPERHOLD_WIRING.md). Neon walked ROM `c8330475…16de74` with D-pad input (`.local/qa/neon-badge6-copperhold-walk/`, 144 frames).
+
+- **Old saves:** all five Copperhold fixtures Continue, Save and Continue again at the same map and cell.
+- **Doors:** all four new doors enter cleanly. Both exit-mat cells return to the right door.
+- **Seams and cycling:**
+  - Wrackyard ↔ Copperhold and Copperhold ↔ Copperline were crossed both ways, on foot and by Mach Bike.
+  - The bike is refused indoors.
+- **Mach Bike gift:**
+  - The gift sets `0x274`, and the bike stays after Save and Continue.
+  - With a full Key Items pocket (30 of 30) the clerk gives the fallback line and no flag. After a slot is freed, the gift goes through.
+- **Gym route:** the tram up, the Gym door, and the tram back down still work.
+- **Text:**
+  - All 14 residents (with and without the badge), the HQ doorman, 8 interior NPCs and 9 signs were read, with no glyph errors.
+  - Five interior and doorman boxes scrolled to a third line. Claude split them at sentence breaks in ROM `20065921…278e`, and Poryscript now shows no scrolls in the new scripts. That ROM changes only text, and its boxes haven't been re-read in mGBA.
+  - FINN's existing line still scrolls once (Sol's text).
+- **Static checks:**
+  - The validator passes. It has two notes for the bike shop: its native floor has the encounter behaviour, and the staff lane is closed off on purpose.
+  - The assembly scan's only Copperhold finding is the existing hedge column at the Copperline cut, (28, 7).
+- **Frames:** the Slateport fronts read as a terrace, a club and cottages around one square. The interiors keep their native assemblies.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Copperhold (54 × 44) | 8 | 9 | 8 | 9 | 8 | 9 | 8 | 9 |
+| Copperhold Bike Shop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Copperhold Trainer School | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Copperhold Move Tutor House | 9 | 8 | 9 | 9 | 8 | 9 | 8 | 9 |
+| Copperhold House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+
+**Why the 8s:**
+- **Copperhold:**
+  - **T:** the hedge column at the Copperline cut, which predates this change.
+  - **W:** Copperline's river runs into the north woods with no bank. Neon's pre-wiring check found it, and it's a polish-pass item.
+  - **R and F:** the HQ door has a temporary doorman, the tutor has no moves yet, and the school gift isn't wired.
+- **Interiors:**
+  - **School and tutor house, R and F:** the gift and the tutor moves wait on Sol's picks.
+  - **Tutor house and house, V:** small native rooms with one focal piece each.
+  - **House, R:** no reward, which suits an ambient home.
+
+**Not exercised yet:** the relay HQ (task 7), the Gym juniors (task 6), and a re-read of the five split text boxes in mGBA.

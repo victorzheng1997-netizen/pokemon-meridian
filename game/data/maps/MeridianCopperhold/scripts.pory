@@ -202,7 +202,7 @@ script MeridianCopperhold_Runner {
 }
 
 script MeridianCopperhold_HqDoorman {
-    msgbox(format("Sorry, the substation's crew only.\pThe relays out on the street are all yours, though. The tram can't run without them."), MSGBOX_NPC)
+    msgbox(format("Sorry, the substation's crew only.\pThe relays out on the street are all yours, though.\pThe tram can't run without them."), MSGBOX_NPC)
 }
 
 script MeridianCopperhold_HqGateSign {

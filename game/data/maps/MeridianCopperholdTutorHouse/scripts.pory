@@ -1,7 +1,7 @@
 mapscripts MeridianCopperholdTutorHouse_MapScripts {}
 
 script MeridianCopperholdTutorHouse_Tutor {
-    msgbox(format("Ah, a Trainer! I teach Pokémon moves they'd never pick up on their own.\pI'm still sorting through my notes, though. Come back another time, won't you?"), MSGBOX_NPC)
+    msgbox(format("Ah, a Trainer! I teach Pokémon moves they'd never pick up on their own.\pI'm still sorting through my notes, though.\pCome back another time, won't you?"), MSGBOX_NPC)
 }
 
 script MeridianCopperholdTutorHouse_Shelf {
