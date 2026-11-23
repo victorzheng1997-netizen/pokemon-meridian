@@ -11,6 +11,8 @@ These are the outdoor residents for the 54 × 44 [Copperhold layout](COPPERHOLD_
 - Every home cell, front cell and wander box is walkable. None touches a door, a door front, a sign or relay reading cell, the clinic lane (x 10–12, rows 23–33), the street core (rows 21–22) or the Copperline cut (x 29–31, rows 0–8).
 - With every object and every wander cell treated as solid, all doors, signs, relays and resident front cells stay reachable from the Wrackyard seam, and the upper ones from the upper tram landing.
 
+Neon's pre-wiring check (`.local/qa/neon-badge6-prewire/REPORT.md`, at `cf6facb`) re-ran the BFS with every event in place and ran every line through the workspace Poryscript at Emerald's 208-pixel line width. No box scrolls to a third line after Claude's split of R2, R5 and R8. Neon's `proposed-map-events.json` there lists the old and new events in `map.json` form for Sol.
+
 Claude checks the real objects, wander and text boxes in the mGBA walk after wiring.
 
 ## Cast
@@ -40,7 +42,7 @@ Sprites are `OBJ_EVENT_GFX_*`.
 - "Whew! WRACKYARD is nothing but grit and gravel.\pIf your Pokémon are worn out, the clinic is just up the street."
 
 **R2, woman at the lane**
-- "This lane runs down to the COMMONS.\pBike shop, Trainer School, move tutor... My kids would live down there if I let them!"
+- "This lane runs down to the COMMONS.\pBike shop, Trainer School, move tutor...\pMy kids would live down there if I let them!"
 
 **R3, tram fan**
 - Default: "I counted thirty-seven rivets on the tram car yesterday!\pWhen it climbs, you can hear the cables sing all the way down here."
@@ -50,7 +52,7 @@ Sprites are `OBJ_EVENT_GFX_*`.
 - "When I was a boy, we carried ore up that cliff on our backs.\pNow the tram does it in a minute. My knees are grateful!"
 
 **R5, relay crew**
-- "Another double shift at the substation, and my tea's gone cold again.\pMind the drums, kid. I've got enough paperwork as it is."
+- "Another double shift at the substation.\pAnd my tea's gone cold again.\pMind the drums, kid. I've got enough paperwork as it is."
 
 **R6, freight hauler**
 - "Forty crates of copper wire, and they went and built the city on a hill!\pNext load, they can push the cart themselves. Oof, my back..."
@@ -59,7 +61,7 @@ Sprites are `OBJ_EVENT_GFX_*`.
 - "The bike shop owner gives Mach Bikes to Trainers passing through!\pGo on in. Racing down WRACKYARD's road is the best feeling there is!"
 
 **R8, school kid**
-- "This is the Trainer School! We're doing Electric types all week.\pWait... Ground types don't mind Electric moves at all, right? I'd better check the board again!"
+- "This is the Trainer School! We're doing Electric types all week.\pWait... Ground types don't mind Electric moves at all, right?\pI'd better check the board again!"
 
 **R9, tutor fan**
 - "See the cottage next to the school? A move tutor lives there!\pMy Pokémon came out knowing a move I'd never even heard of!"
