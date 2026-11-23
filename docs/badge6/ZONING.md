@@ -1,6 +1,6 @@
 # Badge 6 zoning: the longer Wrackyard, the Copperhold City hub and the relay headquarters
 
-**Status:** Draft for Victor's approval, 2026-11-22. This is the second Slice 3 batch, following the [Badge 5 batch](../badge5/ZONING.md). Claude drafted it from Neon's read-only research against `c054e6b` (`.local/qa/neon-badge6-research/REPORT.md`; Claude spot-checked the tilesets and the New Mauville `setmetatile` calls). Sol hasn't reviewed the gameplay rows yet. Rows marked **Sol** are proposals that Sol confirms or replaces before IDs are reserved.
+**Status:** Victor approved this batch on 2026-11-22, with option A for the exteriors, option A for the HQ gate (required) and the Mach Bike only. This is the second Slice 3 batch, following the [Badge 5 batch](../badge5/ZONING.md). Claude drafted it from Neon's read-only research against `c054e6b` (`.local/qa/neon-badge6-research/REPORT.md`; Claude spot-checked the tilesets and the New Mauville `setmetatile` calls). Sol hasn't reviewed the gameplay rows yet. Rows marked **Sol** are proposals that Sol confirms or replaces before IDs are reserved.
 
 **Save safety across all pieces.** Both resized maps grow only to the south or east. So no existing coordinate, connection offset, seam cell, map ID, warp slot or flag moves, and no existing walkable cell becomes blocked. A few blocked edge cells become walkable openings into the new space. They're listed in each section. No saved position should need migrating. Sol confirms this against Neon's baseline inventory (`.local/qa/neon-badge6-baseline/`).
 
@@ -32,12 +32,12 @@ Copperhold grows from a tram stop into the Badge 6 hub that the [expansion plan]
 | Districts | **Lower street (existing):** the clinic, the three relays and the lower tram depot. **East works (new):** the relay HQ in its own fenced yard, facing the street. **South row (new):** the bike shop, the trainer school, the move tutor's house and one more house, around a small square with a fountain or tram-bench landmark. **Gym terrace (existing):** unchanged, still reached only by tram. |
 | Doors | 9 in total. The 4 existing ones stay: the clinic, both tram stations and the Gym. Five are new: the bike shop, the school, the tutor house, a house, and the relay HQ. That meets the 8–12 target. |
 | Residents | About 16 outdoors, spread between the districts so the camera never shows more than 15 objects at once. Ambient lines can be Neon drafts written to an exact brief. Story lines follow the [dialogue rule](../EXPANSION_PLAN.md#dialogue-voice). |
-| Bike shop | **Sol:** gives the player one bike. Claude suggests the **Mach Bike only**, because Meridian has no Acro Bike rails or jump tiles. It's a one-time gift with no badge gate beyond reaching Copperhold. The interior comes from `LAYOUT_MAUVILLE_CITY_BIKE_SHOP` (12 × 9, General + BikeShop). |
+| Bike shop | **Sol:** gives the player one bike. Victor approved the **Mach Bike only**, because Meridian has no Acro Bike rails or jump tiles. It's a one-time gift with no badge gate beyond reaching Copperhold. The interior comes from `LAYOUT_MAUVILLE_CITY_BIKE_SHOP` (12 × 9, General + BikeShop). |
 | Trainer school | A teacher and two students. The blackboards cover Electric matchups, including the Ground immunity, as fair warning before Halda. **Sol:** one optional gift and whether either student battles. Interior from `LAYOUT_RUSTBORO_CITY_POKEMON_SCHOOL` (12 × 11, Building + PokemonSchool). |
 | Move tutor | **Sol:** the tutor moves and their cost, using the engine's tutor flow and legal Gen 9 learnsets. Interior from `LAYOUT_HOUSE2` (11 × 8, Building + GenericBuilding). |
 | House | One household interior from `LAYOUT_HOUSE1` (10 × 9). |
 
-**Building exteriors — Victor's choice.** Neon found that Emerald's bike shop, Trainer's School, Devon and Fallarbor exteriors belong to the Mauville, Rustboro and Fallarbor tilesets. Copperhold's General + Slateport can't load them.
+**Building exteriors (approved: A).** Neon found that Emerald's bike shop, Trainer's School, Devon and Fallarbor exteriors belong to the Mauville, Rustboro and Fallarbor tilesets. Copperhold's General + Slateport can't load them.
 - **A (recommended):** keep General + Slateport. The new buildings use the Slateport-family exteriors Copperhold can already load: the townhomes and green and purple houses for the shops and houses, and the shipyard hall for the relay HQ. Signs and storefront props tell the buildings apart. Copperhold's existing art and its 8+ scores aren't touched.
 - **B:** switch Copperhold's secondary tileset to Mauville or Rustboro to get the native bike shop and school fronts. Every existing Copperhold tile would have to be redrawn and re-reviewed, including the tram stations and the terrace.
 
@@ -53,7 +53,7 @@ This is Sluice's substation, which feeds the city's relays. It holds the power l
 | Trainers | 5 in total: Rusk and one guard are **required**, and three Sluice workers can be bypassed. **Sol:** teams from the curve drafts (Magnemite/Electrike 26 up to Magneton 30/Numel 29), and whether Rusk uses the last draft. |
 | Return | Each floor has a clear walk back to the street and the clinic. |
 
-**Story gate — Victor's choice.**
+**Story gate (approved: A).**
 - **A (recommended):** the HQ is required. The street relays won't latch until the HQ feed flag is set. On older saves with any relay flag, a running tram or the Copper Badge, the HQ becomes a quiet optional visit: the crew has left, the log shows it's been read, and nothing forces a warp. This matches the curve, which counts two required HQ fights before Halda, and follows the barge pattern.
 - **B:** the HQ is an optional side dungeon with Rusk and a reward. The relays work as they do today. Halda's arrival level would drop by the two required fights, so **Sol** would rerun the curve.
 
