@@ -1491,3 +1491,19 @@ Claude did the wiring ([notes](docs/badge6/COPPERHOLD_WIRING.md)) and Neon walke
 - **V, both floors:** the native New Mauville generator barely changes between off and on. The red switch and the log text carry the moment.
 - **R, both floors:** the payoff is the story and the tram, with no item.
 - **B1F, F:** the two fixes above haven't been re-walked yet.
+
+### Badge 6 re-walks and score updates (2026-11-23)
+
+- **HQ fixes:** on ROM `9c67ef7e…95a1` (`.local/qa/neon-badge6-hq-rewalk/`), the legacy log shows only its sign and starts no battle. The new-game log still requires RUSK, and Kent can be avoided on the way back. 3/3 PASS.
+- **Tutor and Air Balloon:** on ROM `4b46965b…4233` (`.local/qa/neon-badge6-tutor-walk/`, 117 frames), 3/3 PASS.
+  - **Tutor:** all three moves taught to the starter lines; NEVER MIND and B both exit; refusal, already-known and replace/cancel all work. The menu repeats, and the moves are kept after Save and Continue.
+  - **Air Balloon:** given once, and the full-Bag case holds the gift until there's room.
+  - **Text:** the new lines have no scrolls or glyph errors.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Copperhold Relay HQ B1F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Copperhold Trainer School | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Copperhold Move Tutor House | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+
+These replace the earlier rows for those three maps. Copperhold itself keeps R 8 and F 8: its placeholders are resolved, but the river seam and the earned pacing runs are still open.
