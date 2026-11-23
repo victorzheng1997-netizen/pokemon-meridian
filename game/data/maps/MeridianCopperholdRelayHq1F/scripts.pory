@@ -1,0 +1,45 @@
+mapscripts MeridianCopperholdRelayHq1F_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_RELAY_HQ_BLAST_DOOR) || flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+            call(MeridianCopperholdRelayHq1F_OpenBlastDoor)
+        }
+    }
+}
+
+script(local) MeridianCopperholdRelayHq1F_OpenBlastDoor {
+    setmetatile(8, 7, 0x2C3, TRUE)
+    setmetatile(9, 7, 0x2C4, FALSE)
+    setmetatile(10, 7, 0x2C5, TRUE)
+    setmetatile(8, 8, 0x2CB, TRUE)
+    setmetatile(9, 8, 0x2CC, FALSE)
+    setmetatile(10, 8, 0x2CD, TRUE)
+    return
+}
+
+script MeridianCopperholdRelayHq1F_DoorConsole {
+    lockall
+    if (flag(FLAG_MERIDIAN_RELAY_HQ_BLAST_DOOR) || flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("BLAST DOOR\pOPEN. The way back to the lobby is clear."))
+    } else {
+        msgbox(format("BLAST DOOR\pA big switch is labeled LOBBY SHORTCUT. You pressed it!"))
+        playse(SE_UNLOCK)
+        call(MeridianCopperholdRelayHq1F_OpenBlastDoor)
+        special(DrawWholeMapView)
+        setflag(FLAG_MERIDIAN_RELAY_HQ_BLAST_DOOR)
+        msgbox(format("The blast door rumbled open!"))
+    }
+    releaseall
+}
+
+script MeridianCopperholdRelayHq1F_Drew {
+    trainerbattle_single(TRAINER_MERIDIAN_RELAY_HQ_WORKER_1, MeridianCopperholdRelayHq1F_DrewIntro, MeridianCopperholdRelayHq1F_DrewLost)
+    msgbox(format("The turbines are fine. It's the feed downstairs that's off. Not my call, kid."), MSGBOX_NPC)
+}
+
+text MeridianCopperholdRelayHq1F_DrewIntro {
+    format("Hey! Visitors sign in at the gate. You didn't sign in, did you?")
+}
+
+text MeridianCopperholdRelayHq1F_DrewLost {
+    format("Fine, fine. Consider yourself signed in.")
+}

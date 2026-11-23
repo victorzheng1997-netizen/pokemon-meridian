@@ -1,5 +1,6 @@
 mapscripts MeridianCopperhold_MapScripts {
     MAP_SCRIPT_ON_LOAD {
+        call(MeridianCopperhold_LegacyFeed)
         call(MeridianCopperhold_UpdateRelays)
         if (!flag(FLAG_BADGE06_GET)) {
             setmetatile(29, 7, 0x148, TRUE)
@@ -7,6 +8,16 @@ mapscripts MeridianCopperhold_MapScripts {
             setmetatile(31, 7, 0x14A, TRUE)
         }
     }
+}
+
+# Saves from before the relay HQ already had power: any relay, a running tram or the badge.
+script(local) MeridianCopperhold_LegacyFeed {
+    if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        if (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) || flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) || flag(FLAG_MERIDIAN_TRAM_RELAY_EAST) || flag(FLAG_BADGE06_GET)) {
+            setflag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)
+        }
+    }
+    return
 }
 
 script(local) MeridianCopperhold_UpdateRelays {
@@ -42,14 +53,18 @@ script MeridianCopperhold_Tramkeeper {
         msgbox(format("HALDA rode down for tea. First break I've seen her take all week."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
         msgbox(format("Hear that hum? That's the tram. Walk through the red door to board."), MSGBOX_NPC)
+    } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("The tram's dead. The whole line lost power last night.\pThe feed comes from the substation at the east end of the street.\pSomebody there ought to know what happened."), MSGBOX_NPC)
     } else {
-        msgbox(format("The tram lost power. Would you reset the three relays?\pOne by the clinic, one by the tram, and one just past the lower station."), MSGBOX_NPC)
+        msgbox(format("The power's back! Now would you reset the three relays?\pOne by the clinic, one by the tram, and one just past the lower station."), MSGBOX_NPC)
     }
 }
 
 script MeridianCopperhold_Finn {
     if (flag(FLAG_BADGE06_GET)) {
         msgbox(format("I'll copy the times again for the crew. They can have the clean page. Mine's got grease on it."), MSGBOX_NPC)
+    } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("The whole street's dark, and the substation crew won't open up.\pIf anybody can get a look at that power log, it's you."), MSGBOX_NPC)
     } else {
         msgbox(format("The power log skips the same hour as the berth records.\pI don't know what did it. I'll keep both copies this time."), MSGBOX_NPC)
     }
@@ -57,7 +72,9 @@ script MeridianCopperhold_Finn {
 
 script MeridianCopperhold_RelayOne {
     lockall
-    if (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST)) {
+    if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("The relay won't latch. No power is coming in from the substation."))
+    } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST)) {
         msgbox(format("WEST RELAY\pPower is steady."))
     } else {
         setflag(FLAG_MERIDIAN_TRAM_RELAY_WEST)
@@ -69,7 +86,9 @@ script MeridianCopperhold_RelayOne {
 
 script MeridianCopperhold_RelayTwo {
     lockall
-    if (flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER)) {
+    if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("The relay won't latch. No power is coming in from the substation."))
+    } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER)) {
         msgbox(format("STATION RELAY\pPower is steady."))
     } else {
         setflag(FLAG_MERIDIAN_TRAM_RELAY_CENTER)
@@ -81,7 +100,9 @@ script MeridianCopperhold_RelayTwo {
 
 script MeridianCopperhold_RelayThree {
     lockall
-    if (flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
+    if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("The relay won't latch. No power is coming in from the substation."))
+    } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
         msgbox(format("EAST RELAY\pPower is steady."))
     } else {
         setflag(FLAG_MERIDIAN_TRAM_RELAY_EAST)
@@ -199,10 +220,6 @@ script MeridianCopperhold_Runner {
     } else {
         msgbox(format("The ridge up COPPERLINE stays closed until HALDA gives the all-clear.\pI'll just keep stretching until the wind dies down!"), MSGBOX_NPC)
     }
-}
-
-script MeridianCopperhold_HqDoorman {
-    msgbox(format("Sorry, the substation's crew only.\pThe relays out on the street are all yours, though.\pThe tram can't run without them."), MSGBOX_NPC)
 }
 
 script MeridianCopperhold_HqGateSign {

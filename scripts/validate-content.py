@@ -40,6 +40,8 @@ NO_WILD_ENCOUNTERS = {
     "MAP_MERIDIAN_SALVAGE_BARGE_HOLD",
     # The native Mauville bike shop floor (BikeShop 0x23F) is an indoor-encounter tile with no table.
     "MAP_MERIDIAN_COPPERHOLD_BIKE_SHOP",
+    # The relay HQ switch floor uses the same BikeShop/New Mauville floors.
+    "MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F",
 }
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 ANIMATED_DOOR = 0x69

@@ -113,7 +113,7 @@ text MeridianCopperholdGym_MicaLost {
 }
 script MeridianCopperholdGym_Ohm {
     trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_HALDA_OHM, MeridianCopperholdGym_OhmIntro, MeridianCopperholdGym_OhmLost)
-    msgbox(format("Electro Ball hits harder the faster its user is. Speed is everything with Electric types."), MSGBOX_NPC)
+    msgbox(format("Electro Ball hits harder the faster its user is.\pSpeed is everything with Electric types."), MSGBOX_NPC)
 }
 
 text MeridianCopperholdGym_OhmIntro {

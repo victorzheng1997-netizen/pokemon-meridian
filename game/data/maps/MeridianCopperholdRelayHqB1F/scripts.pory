@@ -1,0 +1,160 @@
+mapscripts MeridianCopperholdRelayHqB1F_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_RELAY_HQ_GREEN_PRESSED) || flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+            call(MeridianCopperholdRelayHqB1F_GreenDown)
+            setvar(VAR_TEMP_2, 1)
+        }
+        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+            call(MeridianCopperholdRelayHqB1F_GeneratorOn)
+        }
+        if (defeated(TRAINER_MERIDIAN_RELAY_HQ_GUARD) || flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+}
+
+script(local) MeridianCopperholdRelayHqB1F_GreenDown {
+    setmetatile(13, 2, 0x2B7, TRUE)
+    setmetatile(13, 3, 0x2BF, TRUE)
+    setmetatile(13, 4, 0x2C7, TRUE)
+    setmetatile(13, 5, 0x2CF, TRUE)
+    setmetatile(9, 9, 0x269, TRUE)
+    setmetatile(9, 10, 0x271, TRUE)
+    setmetatile(9, 11, 0x26D, FALSE)
+    setmetatile(9, 12, 0x281, FALSE)
+    setmetatile(17, 2, 0x269, TRUE)
+    setmetatile(17, 3, 0x271, TRUE)
+    setmetatile(17, 4, 0x26D, FALSE)
+    setmetatile(17, 5, 0x281, FALSE)
+    setmetatile(17, 12, 0x24F, FALSE)
+    return
+}
+
+script(local) MeridianCopperholdRelayHqB1F_GeneratorOn {
+    setmetatile(20, 2, 0x2D8, TRUE)
+    setmetatile(21, 2, 0x2D9, TRUE)
+    setmetatile(22, 2, 0x2DA, TRUE)
+    setmetatile(23, 2, 0x2DB, TRUE)
+    setmetatile(20, 3, 0x2E0, TRUE)
+    setmetatile(21, 3, 0x2E1, TRUE)
+    setmetatile(22, 3, 0x2E2, TRUE)
+    setmetatile(23, 3, 0x2E3, TRUE)
+    setmetatile(22, 6, 0x24F, FALSE)
+    return
+}
+
+script MeridianCopperholdRelayHqB1F_GreenButton {
+    lockall
+    setflag(FLAG_MERIDIAN_RELAY_HQ_GREEN_PRESSED)
+    setvar(VAR_TEMP_2, 1)
+    playse(SE_PIN)
+    call(MeridianCopperholdRelayHqB1F_GreenDown)
+    special(DrawWholeMapView)
+    msgbox(format("Click! The green barriers dropped, and the blue one went up."))
+    releaseall
+}
+
+script MeridianCopperholdRelayHqB1F_VernTrigger {
+    lockall
+    applymovement(LOCALID_MERIDIAN_RELAY_HQ_VERN, moves(face_left))
+    waitmovement(0)
+    call(MeridianCopperholdRelayHqB1F_VernBattle)
+    releaseall
+}
+
+script MeridianCopperholdRelayHqB1F_Vern {
+    lock
+    faceplayer
+    if (defeated(TRAINER_MERIDIAN_RELAY_HQ_GUARD)) {
+        msgbox(format("VERN: The boss is by the generator. Don't say I didn't warn you."))
+    } else {
+        call(MeridianCopperholdRelayHqB1F_VernBattle)
+    }
+    release
+}
+
+script(local) MeridianCopperholdRelayHqB1F_VernBattle {
+    msgbox(format("VERN: Whoa, how'd you get past the barriers?\pThis room's closed. Orders from up top. Manectric, see our guest out!"))
+    trainerbattle_no_intro(TRAINER_MERIDIAN_RELAY_HQ_GUARD, MeridianCopperholdRelayHqB1F_VernLost)
+    setvar(VAR_TEMP_1, 1)
+    msgbox(format("VERN: Go on, then. The boss is by the generator. Don't say I didn't warn you."))
+    return
+}
+
+text MeridianCopperholdRelayHqB1F_VernLost {
+    format("Some guard I turned out to be.")
+}
+
+script MeridianCopperholdRelayHqB1F_Rusk {
+    lock
+    faceplayer
+    if (!defeated(TRAINER_MERIDIAN_RELAY_HQ_RUSK)) {
+        call(MeridianCopperholdRelayHqB1F_RuskBattle)
+    } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("RUSK: The log's on the console behind me. Go on. Read it."))
+    } else {
+        msgbox(format("RUSK: The feed's back on. Your tram will run.\pI've got a call to make about Cal's shift. Go on, now."))
+    }
+    release
+}
+
+script(local) MeridianCopperholdRelayHqB1F_RuskBattle {
+    msgbox(format("RUSK: {PLAYER}. I should've known it'd be you.\pI got orders to keep this room shut until the inspectors come.\pFeed off, log locked.\pI don't like it. But my crew still needs paying. So let's get this over with."))
+    trainerbattle_no_intro(TRAINER_MERIDIAN_RELAY_HQ_RUSK, MeridianCopperholdRelayHqB1F_RuskLost)
+    msgbox(format("RUSK: ...All right. The power log's on that console. Go ahead, read it.\pI already know what it says."))
+    return
+}
+
+text MeridianCopperholdRelayHqB1F_RuskLost {
+    format("That's that, then. I'm too tired to argue with you.")
+}
+
+script MeridianCopperholdRelayHqB1F_PowerLog {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_RELAY_HQ_RUSK)) {
+        applymovement(LOCALID_MERIDIAN_RELAY_HQ_RUSK, moves(face_right))
+        waitmovement(0)
+        msgbox(format("RUSK: Hey! Hands off that console."))
+        call(MeridianCopperholdRelayHqB1F_RuskBattle)
+    } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("SUBSTATION POWER LOG\pFEED NORMAL. FEED NORMAL. FEED NORMAL...\pOne line is blank.\pThe next entry is an hour later. FEED NORMAL, like nothing happened."))
+        msgbox(format("RUSK: Same as the berth records. A whole hour, gone.\pThe gauges didn't fail. Something switched them off. Or somebody did."))
+        msgbox(format("RUSK: Well. There's no reason to keep this feed off now."))
+        closemessage
+        playse(SE_PIN)
+        call(MeridianCopperholdRelayHqB1F_GeneratorOn)
+        special(DrawWholeMapView)
+        setflag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)
+        msgbox(format("RUSK flipped the red switch. The generator hummed back to life!"))
+        msgbox(format("RUSK: There. The street relays will hold now. Go and get your tram running."))
+    } else {
+        msgbox(format("SUBSTATION POWER LOG\pOne line is blank. The next entry is an hour later."), MSGBOX_SIGN)
+    }
+    releaseall
+}
+
+script MeridianCopperholdRelayHqB1F_Cora {
+    trainerbattle_single(TRAINER_MERIDIAN_RELAY_HQ_WORKER_2, MeridianCopperholdRelayHqB1F_CoraIntro, MeridianCopperholdRelayHqB1F_CoraLost)
+    msgbox(format("The barriers run on colors. Press one button and the other color pops up.\pSimple, once you've stubbed your toe on it."), MSGBOX_NPC)
+}
+
+text MeridianCopperholdRelayHqB1F_CoraIntro {
+    format("I've been counting floor tiles for three hours. A battle sounds great, actually!")
+}
+
+text MeridianCopperholdRelayHqB1F_CoraLost {
+    format("Two hundred and twelve tiles. And one loss.")
+}
+
+script MeridianCopperholdRelayHqB1F_Kent {
+    trainerbattle_single(TRAINER_MERIDIAN_RELAY_HQ_WORKER_3, MeridianCopperholdRelayHqB1F_KentIntro, MeridianCopperholdRelayHqB1F_KentLost)
+    msgbox(format("Nobody tells us why the feed's off. They just say keep quiet and wait."), MSGBOX_NPC)
+}
+
+text MeridianCopperholdRelayHqB1F_KentIntro {
+    format("You lost? This isn't the clinic, you know. But since you're here...")
+}
+
+text MeridianCopperholdRelayHqB1F_KentLost {
+    format("Yeah, you're definitely not lost.")
+}

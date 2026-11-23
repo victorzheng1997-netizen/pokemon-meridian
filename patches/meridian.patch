@@ -6896,3 +6896,95 @@ index 414dbf3c..b0f87664 100644
 +Ability: Sturdy
 +- Electro Ball
 +- Thunder Wave
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+index f8460e42..2084e0a1 100644
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -215,6 +215,8 @@ gStdScripts_End::
+ 	.include "data/maps/MeridianCopperholdSchool/scripts.inc"
+ 	.include "data/maps/MeridianCopperholdTutorHouse/scripts.inc"
+ 	.include "data/maps/MeridianCopperholdHouse/scripts.inc"
++	.include "data/maps/MeridianCopperholdRelayHq1F/scripts.inc"
++	.include "data/maps/MeridianCopperholdRelayHqB1F/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+index f9f73b8a..68a23f8d 100644
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10269,6 +10269,28 @@
+       "border_filepath": "data/layouts/MeridianCopperholdHouse/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianCopperholdHouse/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COPPERHOLD_RELAY_HQ_1F",
++      "name": "MeridianCopperholdRelayHq1F_Layout",
++      "width": 22,
++      "height": 14,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Facility",
++      "border_filepath": "data/layouts/MeridianCopperholdRelayHq1F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCopperholdRelayHq1F/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F",
++      "name": "MeridianCopperholdRelayHqB1F_Layout",
++      "width": 26,
++      "height": 16,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_BikeShop",
++      "border_filepath": "data/layouts/MeridianCopperholdRelayHqB1F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCopperholdRelayHqB1F/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+index 6f975cf8..e22ba085 100644
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1248,6 +1248,8 @@
+     "MeridianCopperholdBikeShop",
+     "MeridianCopperholdSchool",
+     "MeridianCopperholdTutorHouse",
+-    "MeridianCopperholdHouse"
++    "MeridianCopperholdHouse",
++    "MeridianCopperholdRelayHq1F",
++    "MeridianCopperholdRelayHqB1F"
+   ]
+ }
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index 9f40e41b..2e07fb14 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -685,11 +685,11 @@
+ #define FLAG_MERIDIAN_BARGE_DEVICE_READ 0x270
+ #define FLAG_ITEM_MERIDIAN_WRACKYARD_ROCKY_HELMET 0x271
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_WRACKYARD_IRON 0x272
+-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
++#define FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED 0x273
+ #define FLAG_RECEIVED_MERIDIAN_MACH_BIKE 0x274
+ #define FLAG_UNUSED_0x275  0x275 // Unused Flag
+-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
+-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
++#define FLAG_MERIDIAN_RELAY_HQ_BLAST_DOOR 0x276
++#define FLAG_MERIDIAN_RELAY_HQ_GREEN_PRESSED 0x277
+ #define FLAG_UNUSED_0x278  0x278 // Unused Flag
+ #define FLAG_UNUSED_0x279  0x279 // Unused Flag
+ #define FLAG_UNUSED_0x27A  0x27A // Unused Flag
+diff --git a/src/overworld.c b/src/overworld.c
+index c4eaae0a..89f2deab 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2383,6 +2383,8 @@ static bool32 SetContinueGameDestination(void)
+         [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_SCHOOL)] = {6, 9},
+         [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_TUTOR_HOUSE)] = {4, 6},
+         [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_HOUSE)] = {4, 7},
++        [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_1F)] = {9, 12},
++        [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F)] = {6, 11},
+     };
+ 
+     if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))

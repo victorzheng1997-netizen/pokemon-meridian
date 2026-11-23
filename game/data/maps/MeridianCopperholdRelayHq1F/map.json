@@ -1,0 +1,67 @@
+{
+  "id": "MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_1F",
+  "name": "MeridianCopperholdRelayHq1F",
+  "layout": "LAYOUT_MERIDIAN_COPPERHOLD_RELAY_HQ_1F",
+  "music": "MUS_MT_PYRE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_COPPERHOLD",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_RELAY_HQ_DREW",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 15,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianCopperholdRelayHq1F_Drew",
+      "flag": "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COPPERHOLD",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 10,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COPPERHOLD",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianCopperholdRelayHq1F_DoorConsole"
+    }
+  ]
+}
