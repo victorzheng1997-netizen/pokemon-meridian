@@ -86,3 +86,40 @@ text MeridianCopperholdGym_HaldaIntro {
 text MeridianCopperholdGym_HaldaLost {
     "You kept up just fine.\pCome see me for your badge."
 }
+
+script MeridianCopperholdGym_Coil {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_HALDA_COIL, MeridianCopperholdGym_CoilIntro, MeridianCopperholdGym_CoilLost)
+    msgbox(format("HALDA says every circuit needs a ground wire. I just play louder."), MSGBOX_NPC)
+}
+
+text MeridianCopperholdGym_CoilIntro {
+    format("My amp's turned all the way up! Can you handle the feedback?")
+}
+
+text MeridianCopperholdGym_CoilLost {
+    format("Whoa... I snapped a string.")
+}
+script MeridianCopperholdGym_Mica {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_HALDA_MICA, MeridianCopperholdGym_MicaIntro, MeridianCopperholdGym_MicaLost)
+    msgbox(format("Dedenne stores electricity in its cheeks. I store snacks in mine!"), MSGBOX_NPC)
+}
+
+text MeridianCopperholdGym_MicaIntro {
+    format("Dedenne's cheeks are fully charged! Ready or not!")
+}
+
+text MeridianCopperholdGym_MicaLost {
+    format("Aww, we ran out of spark.")
+}
+script MeridianCopperholdGym_Ohm {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_HALDA_OHM, MeridianCopperholdGym_OhmIntro, MeridianCopperholdGym_OhmLost)
+    msgbox(format("Electro Ball hits harder the faster its user is. Speed is everything with Electric types."), MSGBOX_NPC)
+}
+
+text MeridianCopperholdGym_OhmIntro {
+    format("Resistance is what I measure. Let's see how much you've got.")
+}
+
+text MeridianCopperholdGym_OhmLost {
+    format("Hm. Lower than I expected. Mine, I mean.")
+}

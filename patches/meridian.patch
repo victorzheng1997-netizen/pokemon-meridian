@@ -6700,3 +6700,199 @@ index b445470d..c4eaae0a 100644
      };
  
      if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+index 1fa67065..17e29a1c 100644
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -952,11 +952,20 @@
+ #define TRAINER_MERIDIAN_WRACKYARD_NED              939
+ #define TRAINER_MERIDIAN_WRACKYARD_GUS              940
+ 
++#define TRAINER_MERIDIAN_RELAY_HQ_RUSK                 941
++#define TRAINER_MERIDIAN_RELAY_HQ_GUARD                942
++#define TRAINER_MERIDIAN_RELAY_HQ_WORKER_1             943
++#define TRAINER_MERIDIAN_RELAY_HQ_WORKER_2             944
++#define TRAINER_MERIDIAN_RELAY_HQ_WORKER_3             945
++#define TRAINER_MERIDIAN_JUNIOR_HALDA_COIL             946
++#define TRAINER_MERIDIAN_JUNIOR_HALDA_MICA             947
++#define TRAINER_MERIDIAN_JUNIOR_HALDA_OHM              948
++
+ // Keep existing defeat flags at their saved indices. Additional trainer
+ // IDs use the permanent Meridian banks in constants/flags.h.
+ #define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
+ #define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
+-#define TRAINERS_COUNT_EMERALD     941
++#define TRAINERS_COUNT_EMERALD     949
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+ 
+ #if IS_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 414dbf3c..b0f87664 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18531,3 +18531,165 @@ Ability: Sturdy
+ - Spark
+ - Gyro Ball
+ - Screech
++
++=== TRAINER_MERIDIAN_RELAY_HQ_RUSK ===
++Name: RUSK
++Class: Sluice Worker
++Pic: Hiker
++Gender: Male
++Music: Intense
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Numel
++Level: 29
++Ability: Oblivious
++- Lava Plume
++- Earth Power
++- Bulldoze
++- Amnesia
++
++Magneton
++Level: 30
++Ability: Sturdy
++- Spark
++- Tri Attack
++- Gyro Ball
++- Thunder Wave
++
++=== TRAINER_MERIDIAN_RELAY_HQ_GUARD ===
++Name: VERN
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Manectric
++Level: 28
++Ability: Lightning Rod
++- Thunder Fang
++- Shock Wave
++- Bite
++- Quick Attack
++
++=== TRAINER_MERIDIAN_RELAY_HQ_WORKER_1 ===
++Name: DREW
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Magnemite
++Level: 26
++Ability: Sturdy
++- Spark
++- Gyro Ball
++- Supersonic
++
++Electrike
++Level: 26
++Ability: Lightning Rod
++- Shock Wave
++- Bite
++- Howl
++
++=== TRAINER_MERIDIAN_RELAY_HQ_WORKER_2 ===
++Name: CORA
++Class: Sluice Worker
++Pic: Sailor
++Gender: Female
++Music: Male
++AI: Basic Trainer
++
++Mudbray
++Level: 27
++Ability: Stamina
++- Bulldoze
++- Strength
++- Double Kick
++- Iron Defense
++
++=== TRAINER_MERIDIAN_RELAY_HQ_WORKER_3 ===
++Name: KENT
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Drilbur
++Level: 27
++Ability: Sand Force
++- Dig
++- Crush Claw
++- Metal Claw
++- Hone Claws
++
++Carkol
++Level: 27
++Ability: Steam Engine
++- Flame Charge
++- Ancient Power
++- Smack Down
++- Rapid Spin
++
++=== TRAINER_MERIDIAN_JUNIOR_HALDA_COIL ===
++Name: COIL
++Class: Guitarist
++Pic: Guitarist
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Magnemite
++Level: 26
++Ability: Sturdy
++- Supersonic
++- Thunder Shock
++
++Electrike
++Level: 26
++Ability: Lightning Rod
++- Shock Wave
++- Thunder Fang
++
++=== TRAINER_MERIDIAN_JUNIOR_HALDA_MICA ===
++Name: MICA
++Class: Lass
++Pic: Lass
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Dedenne
++Level: 27
++Ability: Cheek Pouch
++- Nuzzle
++- Parabolic Charge
++
++Electrike
++Level: 27
++Ability: Static
++- Shock Wave
++- Quick Attack
++
++=== TRAINER_MERIDIAN_JUNIOR_HALDA_OHM ===
++Name: OHM
++Class: Cooltrainer
++Pic: Cooltrainer M
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Manectric
++Level: 27
++Ability: Lightning Rod
++- Shock Wave
++- Bite
++
++Magneton
++Level: 30
++Ability: Sturdy
++- Electro Ball
++- Thunder Wave
