@@ -44,7 +44,7 @@
     "leader": "Halda",
     "sections": [
       {"name": "Wrackyard", "habitat": "Wrackyard", "trainers": ["Wrackyard Bryn", "Wrackyard Ned", "Wrackyard Gus", "Wrackyard Venn", "Dax", "Mack"], "required": ["Wrackyard Venn", "Mack"]},
-      {"name": "Copperhold relay headquarters", "required_drafts": 2, "draft": [[["MAGNEMITE", 26], ["ELECTRIKE", 26]], [["MUDBRAY", 27]], [["DRILBUR", 27], ["CARKOL", 27]], [["MANECTRIC", 28]], [["MAGNETON", 30], ["NUMEL", 29]]]},
+      {"name": "Copperhold relay headquarters", "trainers": ["Relay HQ Worker 1", "Relay HQ Worker 2", "Relay HQ Worker 3", "Relay HQ Guard", "Relay HQ Rusk"], "required": ["Relay HQ Guard", "Relay HQ Rusk"]},
       {"name": "Copperhold Gym juniors", "trainers": ["Luce", "Junior Halda Coil", "Junior Halda Mica", "Junior Halda Ohm"]}
     ]
   },

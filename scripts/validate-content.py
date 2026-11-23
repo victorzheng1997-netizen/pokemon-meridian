@@ -939,6 +939,57 @@ def validate(warning_limit=12):
             "Mack's sight needs to cover every path to Copperhold before his battle")
     require(interaction_reachable(wrackyard, "MeridianWrackyard_Dax", before_mack),
             "Dax's optional turnout must remain reachable before Mack")
+    # Relay HQ B1F: the green button (FLAG_MERIDIAN_RELAY_HQ_GREEN_PRESSED) drops G1 and G2 and raises B1.
+    relay_hq = maps["MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F"]
+    hq_script = map_script(relay_hq)
+    green_down = hq_script.split("script(local) MeridianCopperholdRelayHqB1F_GreenDown {")[1].split("return")[0]
+    green_tiles = {(int(x), int(y)): impassable == "TRUE" for x, y, impassable in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x[0-9A-Fa-f]+,\s*(TRUE|FALSE)\)", green_down)}
+    hq_crew = {(event["x"], event["y"]) for event in relay_hq.objects}
+    hq_stairs = (relay_hq.warps[0]["x"], relay_hq.warps[0]["y"])
+
+    def relay_hq_reach(pressed, closed=frozenset()):
+        def open_tile(x, y):
+            if (x, y) in closed or (x, y) in hq_crew:
+                return False
+            if pressed and (x, y) in green_tiles:
+                return not green_tiles[x, y]
+            return relay_hq.walkable(x, y)
+        seen, queue = {hq_stairs}, deque([hq_stairs])
+        while queue:
+            x, y = queue.popleft()
+            for dx, dy in DIRECTIONS.values():
+                q = (x + dx, y + dy)
+                if q not in seen and open_tile(*q):
+                    seen.add(q)
+                    queue.append(q)
+        return seen
+
+    hq_button = next((event["x"], event["y"]) for event in relay_hq.data["coord_events"]
+                     if event["script"] == "MeridianCopperholdRelayHqB1F_GreenButton")
+    vern_cells = frozenset((event["x"], event["y"]) for event in relay_hq.data["coord_events"]
+                           if event["script"] == "MeridianCopperholdRelayHqB1F_VernTrigger")
+    room_r = ("MeridianCopperholdRelayHqB1F_Vern", "MeridianCopperholdRelayHqB1F_Rusk",
+              "MeridianCopperholdRelayHqB1F_PowerLog")
+
+    def hq_tiles(points):
+        return {(relay_hq.id, x, y) for x, y in points}
+
+    def room_r_open(points):
+        return [interaction_reachable(relay_hq, script, hq_tiles(points)) for script in room_r]
+
+    hq_before, hq_after = relay_hq_reach(False), relay_hq_reach(True)
+    require(hq_button in hq_before and len(vern_cells) == 2 and not any(room_r_open(hq_before - vern_cells)),
+            "Relay HQ: the green button must be reachable from the stairs with the generator room closed")
+    require(all(room_r_open(hq_after)) and vern_cells <= hq_after and hq_button in hq_after,
+            "Relay HQ: after the green button, the generator room and the return stairs must be reachable")
+    require(not any(room_r_open(relay_hq_reach(True, vern_cells))[1:]),
+            "Relay HQ: VERN's triggers must cover every way to RUSK and the power log")
+    require("elif (!defeated(TRAINER_MERIDIAN_RELAY_HQ_RUSK))" in hq_script.split("MeridianCopperholdRelayHqB1F_PowerLog {")[1],
+            "Relay HQ: the power log must start RUSK's battle until he is beaten")
+    require(map_script(copperhold).count("if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {\n        msgbox(format(\"The relay won't latch") == 3,
+            "Copperhold: all three relays must wait for the relay HQ feed")
+    hq_after_green = hq_tiles(hq_after)
     cloudstep = maps["MAP_MERIDIAN_CLOUDSTEP_PATH"]
     tess_sight = trainer_sight_tiles(cloudstep, "MeridianCloudstep_Tess", "FLAG_BADGE08_GET")
     before_tess = walk(maps, start, survey_flags, moved, ice_crossing | tess_sight)
@@ -946,6 +997,7 @@ def validate(warning_limit=12):
             and any(map_id == "MAP_MERIDIAN_COLDRUN" for map_id, _, _ in after_survey),
             "Tess's sight needs to cover every path to Coldrun before her battle")
     states = [
+        (hq_after_green, dock_flags, moved),
         (before, set(), {}),
         (after, opening_flags, {}),
         (after_badge, opening_flags | {FIRST_BADGE}, moved_object(caves, "LOCALID_MERIDIAN_CAVE_WARDEN")),

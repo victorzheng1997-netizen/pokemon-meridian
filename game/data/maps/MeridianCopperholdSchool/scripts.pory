@@ -1,7 +1,20 @@
 mapscripts MeridianCopperholdSchool_MapScripts {}
 
 script MeridianCopperholdSchool_Teacher {
-    msgbox(format("Welcome to the Trainer School! This week, we're studying Electric types.\pElectric moves hit Water and Flying types hard.\pBut a Ground type won't feel them at all.\pRemember that before you visit the GYM!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    msgbox(format("Welcome to the Trainer School! This week, we're studying Electric types.\pElectric moves hit Water and Flying types hard.\pBut a Ground type won't feel them at all.\pRemember that before you visit the GYM!"))
+    if (!flag(FLAG_RECEIVED_MERIDIAN_AIR_BALLOON)) {
+        msgbox(format("Here, a little homework. Have your Pokémon hold this."))
+        giveitem(ITEM_AIR_BALLOON)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_RECEIVED_MERIDIAN_AIR_BALLOON)
+            msgbox(format("An Air Balloon floats its holder over Ground moves, just like a Flying type.\pBut any other hit will pop it! So use it wisely."))
+        } else {
+            msgbox(format("Oh dear, your Bag is full. Come back when you've made room."))
+        }
+    }
+    release
 }
 
 script MeridianCopperholdSchool_StudentOne {

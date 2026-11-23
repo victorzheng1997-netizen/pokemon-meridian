@@ -18,7 +18,7 @@ from availability import engine_species
 
 ENGINE = Path(__file__).resolve().parents[1] / ".local/engine"
 SAMPLES = 2_000
-REQUIRED_TRAINERS = {"Wrackyard Venn", "Mack", "Tess"}
+REQUIRED_TRAINERS = {"Wrackyard Venn", "Mack", "Relay HQ Guard", "Relay HQ Rusk", "Tess"}
 
 
 @dataclass(frozen=True)
@@ -34,7 +34,11 @@ STRETCHES = (
     Stretch("Orrin", (("Kiln Road", ("Mara",)),)),
     Stretch("Renn", (("Foghorn Walk", ("Olin", "Leda")),)),
     Stretch("Halda", (("Wrackyard", ("Wrackyard Bryn", "Wrackyard Ned", "Wrackyard Gus",
-                                  "Wrackyard Venn", "Dax", "Mack", "Luce")),)),
+                                  "Wrackyard Venn", "Dax", "Mack",
+                                  # Copperhold relay HQ, then the Gym juniors.
+                                  "Relay HQ Worker 1", "Relay HQ Worker 2", "Relay HQ Worker 3",
+                                  "Relay HQ Guard", "Relay HQ Rusk", "Luce", "Junior Halda Coil",
+                                  "Junior Halda Mica", "Junior Halda Ohm")),)),
     Stretch("Corwin", (("Copperline", ("Bram", "Nila")),)),
     Stretch("Petra", (("Cloudstep Path", ("Tess", "Runa")), ("Coldrun Icehouse", ("Skye",)))),
 )

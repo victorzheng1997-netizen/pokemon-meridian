@@ -1,7 +1,63 @@
 mapscripts MeridianCopperholdTutorHouse_MapScripts {}
 
 script MeridianCopperholdTutorHouse_Tutor {
-    msgbox(format("Ah, a Trainer! I teach Pokémon moves they'd never pick up on their own.\pI'm still sorting through my notes, though.\pCome back another time, won't you?"), MSGBOX_NPC)
+    lock
+    faceplayer
+    msgbox(format("Ah, a Trainer! I teach Pokémon moves they'd never pick up on their own.\pAnd I don't charge a thing. Which move shall it be?"))
+    dynmultichoice(0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, MeridianCopperholdTutorHouse_ThunderPunchName, MeridianCopperholdTutorHouse_LightScreenName, MeridianCopperholdTutorHouse_DigName, MeridianCopperholdTutorHouse_NeverMindName)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            move_tutor(MOVE_THUNDER_PUNCH, MeridianCopperholdTutorHouse_ThunderPunchAsk, MeridianCopperholdTutorHouse_WhichMon, MeridianCopperholdTutorHouse_Declined, MeridianCopperholdTutorHouse_Taught)
+        case 1:
+            move_tutor(MOVE_LIGHT_SCREEN, MeridianCopperholdTutorHouse_LightScreenAsk, MeridianCopperholdTutorHouse_WhichMon, MeridianCopperholdTutorHouse_Declined, MeridianCopperholdTutorHouse_Taught)
+        case 2:
+            move_tutor(MOVE_DIG, MeridianCopperholdTutorHouse_DigAsk, MeridianCopperholdTutorHouse_WhichMon, MeridianCopperholdTutorHouse_Declined, MeridianCopperholdTutorHouse_Taught)
+    }
+    goto(MeridianCopperholdTutorHouse_Declined)
+}
+
+script MeridianCopperholdTutorHouse_Declined {
+    msgbox(format("No? Well, my door's always open. Come back anytime."))
+    release
+    end
+}
+
+script MeridianCopperholdTutorHouse_Taught {
+    msgbox(format("Splendid! Come back whenever another of your Pokémon wants a lesson."))
+    release
+    end
+}
+
+text MeridianCopperholdTutorHouse_ThunderPunchName {
+    "THUNDER PUNCH"
+}
+
+text MeridianCopperholdTutorHouse_LightScreenName {
+    "LIGHT SCREEN"
+}
+
+text MeridianCopperholdTutorHouse_DigName {
+    "DIG"
+}
+
+text MeridianCopperholdTutorHouse_NeverMindName {
+    "NEVER MIND"
+}
+
+text MeridianCopperholdTutorHouse_ThunderPunchAsk {
+    format("Thunder Punch! It may even paralyze the foe. Shall I teach it?")
+}
+
+text MeridianCopperholdTutorHouse_LightScreenAsk {
+    format("Light Screen! It shields your team from special moves. Teach it?")
+}
+
+text MeridianCopperholdTutorHouse_DigAsk {
+    format("Dig! A Ground move. Electric types won't enjoy it one bit. Shall I teach it?")
+}
+
+text MeridianCopperholdTutorHouse_WhichMon {
+    format("Which Pokémon should learn it?")
 }
 
 script MeridianCopperholdTutorHouse_Shelf {

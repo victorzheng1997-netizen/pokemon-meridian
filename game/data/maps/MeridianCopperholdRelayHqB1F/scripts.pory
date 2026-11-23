@@ -120,7 +120,7 @@ script MeridianCopperholdRelayHqB1F_PowerLog {
         call(MeridianCopperholdRelayHqB1F_RuskBattle)
     } else {
         msgbox(format("SUBSTATION POWER LOG\pFEED NORMAL. FEED NORMAL. FEED NORMAL...\pOne line is blank.\pThe next entry is an hour later. FEED NORMAL, like nothing happened."))
-        msgbox(format("RUSK: Same as the berth records. A whole hour, gone.\pThe gauges didn't fail. Something switched them off. Or somebody did."))
+        msgbox(format("RUSK: Same as the berth records. A whole hour, gone.\pI checked those gauges myself. They were working when I left."))
         msgbox(format("RUSK: Well. There's no reason to keep this feed off now."))
         closemessage
         playse(SE_PIN)
@@ -135,7 +135,7 @@ script MeridianCopperholdRelayHqB1F_PowerLog {
 
 script MeridianCopperholdRelayHqB1F_Cora {
     trainerbattle_single(TRAINER_MERIDIAN_RELAY_HQ_WORKER_2, MeridianCopperholdRelayHqB1F_CoraIntro, MeridianCopperholdRelayHqB1F_CoraLost)
-    msgbox(format("The barriers run on colors. Press one button and the other color pops up.\pSimple, once you've stubbed your toe on it."), MSGBOX_NPC)
+    msgbox(format("Step on the green button, and the green barriers drop.\pThe blue one pops up instead.\pSimple, once you've stubbed your toe on it."), MSGBOX_NPC)
 }
 
 text MeridianCopperholdRelayHqB1F_CoraIntro {

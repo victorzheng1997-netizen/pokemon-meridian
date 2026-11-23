@@ -223,7 +223,7 @@ script MeridianCopperhold_Runner {
 }
 
 script MeridianCopperhold_HqGateSign {
-    msgbox(format("SLUICE RELAY STATION\pAuthorized crews only."), MSGBOX_SIGN)
+    msgbox(format("SLUICE RELAY STATION\pAuthorized crews only.\pCrews clock out once the feed is restored."), MSGBOX_SIGN)
 }
 
 script MeridianCopperhold_CommonsSign {

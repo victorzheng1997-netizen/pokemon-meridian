@@ -44,16 +44,26 @@ Sol was short on budget, so Victor approved Claude doing the mechanical Badge 6 
   - **Old saves:** Copperhold's on-load sets the feed flag for saves that already had any relay, a running tram or the Copper Badge. That makes the HQ the quiet optional visit ZONING describes: crew gone, door open, generator running, and no forced warp.
 - **Story text:** RUSK's lines, the log and the crew lines are Claude's drafts. They're for Sol to review as story dialogue.
 
-## Still open
+## Sol's review (2026-11-23) and follow-ups
 
-- **Move tutor:** says "come back later" until Sol picks the moves from Neon's options. Claude suggests Thunder Punch, Light Screen and Dig.
-- **School gift (`0x275`):** not wired. Claude suggests the Air Balloon.
-- **Validator, Sol's call:** the story-state walk doesn't model the green button, so it flags room R (25 tiles) and its three interactions as unreachable. It also flags a 4-tile turbine-hall spur on 1F (20, 2).
-- **Optional workers:** undefeated ones also leave once the feed is restored. That's a small loss of optional battles, for Sol to decide.
+Sol approved the wiring, the teams, the legacy feed rule and the story text. Claude made the changes Sol asked for:
+- **Move tutor:** Thunder Punch, Light Screen and Dig, free and repeatable. A menu offers the three moves plus NEVER MIND, and the native `move_tutor` chooser handles cancelling, incompatible Pokémon, moves already known and replacing a move. Eligibility comes from the pinned engine's teachable learnsets (`teachable_learnsets.h`, built by `make_teachables.py`). Those follow Gen 9 where the species is in SV, and the expansion's latest-generation data otherwise.
+- **School gift:** one Air Balloon from the teacher. `0x275` is set only after the item is delivered, and a full Bag keeps the gift waiting. Her line explains that any non-Ground hit pops it.
+- **Curve model:**
+  - `docs/pilot/expansion-curve.json` now names the real HQ trainers, with VERN and RUSK required.
+  - `scripts/level-curve.py` counts them, and the Gym juniors, in the standard Halda projection.
+  - Required-only arrival at Halda is 24/24, every optional fight gives 27/28, and 8 wild wins give 28/29 (`.local/qa/claude-badge6/wire5/curve.log`). These are projections; the earned runs are still pending.
+- **Text:**
+  - RUSK's log line now leaves the cause open: "I checked those gauges myself. They were working when I left."
+  - Cora names the green button.
+  - The gate sign adds "Crews clock out once the feed is restored."
+- **Validator:** a scoped green-button model. It checks that the button is reachable before the press and the generator room is closed. After the press, VERN, RUSK, the log and the return stairs must be reachable. VERN's two triggers must cover every way to RUSK and the log, the log must start RUSK's battle until he's beaten, and all three relays must wait for the feed. Removing VERN's (17, 5) trigger makes the check fail. The room R advisory is gone. The 4-tile 1F spur stays a composition advisory.
+- **Caves:** cycling stays off in this batch.
 
 ## Evidence
 
-- **ROM:** `.local/qa/claude-badge6/wire1/pokeemerald.gba`, SHA-256 `c833047521f998f8477b031321763ec37489402b66359fb1adfbfaeafa16de74`.
+- **Latest ROM (`wire5`):** `4b46965b41d12567fcf1b8fccf6438b52c9d9cad64bc9cf1c3b7d329b8294233`, ELF `6a48aab655a72f303835308dc8d87153da514ca817e60bb3de96ebd07f738581`.
+- **First wiring ROM:** `.local/qa/claude-badge6/wire1/pokeemerald.gba`, SHA-256 `c833047521f998f8477b031321763ec37489402b66359fb1adfbfaeafa16de74`.
 - **ELF:** SHA-256 `4dd9145d76e56d5b45088747dbd5b56ab709e47a40ce88b12a687538a0ab3964`.
 - **Validator:** passes (`wire1/validator.log`).
 - **Assembly scan:** its only Copperhold finding is the existing hedge column at the Copperline cut, (28, 7).

@@ -6988,3 +6988,16 @@ index c4eaae0a..89f2deab 100644
      };
  
      if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index 2e07fb14..22046a18 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -687,7 +687,7 @@
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_WRACKYARD_IRON 0x272
+ #define FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED 0x273
+ #define FLAG_RECEIVED_MERIDIAN_MACH_BIKE 0x274
+-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
++#define FLAG_RECEIVED_MERIDIAN_AIR_BALLOON 0x275
+ #define FLAG_MERIDIAN_RELAY_HQ_BLAST_DOOR 0x276
+ #define FLAG_MERIDIAN_RELAY_HQ_GREEN_PRESSED 0x277
+ #define FLAG_UNUSED_0x278  0x278 // Unused Flag
