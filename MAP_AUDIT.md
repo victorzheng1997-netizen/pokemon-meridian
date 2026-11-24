@@ -1742,3 +1742,32 @@ Victor caught two more on the first Crown Landing draft:
 - **R on all three:** the items are placeholders, and the hub's services arrive in 5B.
 - **Chart house (V):** the Oceanic Museum furniture is unchanged.
 - **Coldrun Village (T):** the snow edge at x 37 simply stops above and below the new lane, with no end piece. The rest is carried from its review.
+
+## Slice 5B: Crown Landing's hub (2026-11-24)
+
+Claude wired the six interiors and the town's residents under the extended arrangement ([wiring](docs/slice5/WIRING_5B.md)). Neon walked ROM `e063e9e3…6ac1` with D-pad input (`.local/qa/neon-s5b-walk/`, 137 frames, 4 sheets). Every checkpoint passed with no issues.
+
+- **Doors:** all six work both ways, and Save and Continue inside the tutor house returns cleanly.
+- **Late market:** both counters buy and sell. The walled-over elevator and escalator are solid wall with no warp. The native "1F" floor mat stays as a harmless cosmetic note.
+- **Tutor house:** the Move Deleter, on Emerald's script, deleted three moves in turn and refused the last one.
+- **Changing lines:** the ferry clerk, the lamp keeper and the fisher each change after Iona's clearance.
+- **Battle hall:** its back doors don't warp anywhere.
+- **Residents:** none of the eight new outdoor residents blocks a door, the stairs, the avenue or the quay. The high road stays at least two cells wide, and three past FINN.
+- **Old save:** an `a3` save loads, and every new door works.
+- **Text and tiles:** no text is clipped and no tile is garbled in any of the six rooms.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Crown Landing (re-score) | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Late market | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Tutor house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Ferry office | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| Battle hall preview | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| House A | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| House B | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+
+**Why the 8s:**
+- **Crown Landing:** F rises to 9 now that every door works. V and R stay at 8: the grass is still open in places, and the items and market stock are placeholders.
+- **The interiors (V):** each is a native Emerald room with its furniture unchanged. That's queued for the final polish pass.
+
+**Phase 4 is complete:** all 44 pieces are built, walked and scored at 8 or higher.
