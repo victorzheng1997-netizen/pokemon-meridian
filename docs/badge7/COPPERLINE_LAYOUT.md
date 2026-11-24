@@ -84,3 +84,10 @@ Victor had Claude wire this batch while Sol is out of budget. The IDs are in [ZO
 
 - Windbreak Village's layout, its offsets and its interiors (Neon is researching the tileset and drafting the rooms).
 - The mGBA walk and the scores.
+
+## River source (2026-11-23)
+
+The river used to run off Copperline's north edge into the woods. Rows 0–4 of the water (x 18–23) are now Route 119's native waterfall: lip `0BB`/`0B3`, body `0B9` and foam `02C`/`034`/`03C`, all water at elevation 1, as in Route 119. The gorge walls and everything else are unchanged.
+- **Layout:** `map.bin` SHA-256 `04db902fd3a5c3d26b27fd5526bc6b9d2f9f6bd0c1ee59884d3858e535bcc860`.
+- **ROM `wire7`:** `6b1de67151e4c20c5b79e95c291d95e69009eab7417c9a5e561598eefc9f9d56`.
+- **Validator:** passes.

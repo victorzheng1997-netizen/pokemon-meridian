@@ -1552,7 +1552,7 @@ Claude composed the layouts and did the wiring for Sol's audit ([Copperline](doc
 **Why the 8s:**
 - **Copperline:**
   - **T and V:** the saddle's two rock masses are square blocks with a repeated middle row, and the new ledge band is long and straight.
-  - **W:** the river still runs off the north edge into the woods with no bank. The zoning said this would be fixed with this pass, and it hasn't been yet.
+  - **W:** the river ran off the north edge into the woods with no bank. ROM `6b1de671…9d56` adds Route 119's native waterfall (lip `0BB`/`0B3`, body `0B9`, foam `02C`/`034`/`03C`) at (18–23, 0–4) between the gorge walls, so the river now starts from a fall. W stays at 8 until an mGBA frame shows the animation.
   - **F:** waits on Neon's recheck of Lis on the fixed ROM.
 - **Windbreak:**
   - **T:** the stone rim's open south ends stop without an end cap. Emerald has no end piece for this rim.
@@ -1563,4 +1563,4 @@ Claude composed the layouts and did the wiring for Sol's audit ([Copperline](doc
 - **Clayturn (V):** keeps its earlier 8, and the new plot doesn't change that.
 - **Highmoor Gym (V):** keeps its earlier 8.
 
-**Not exercised yet:** Neon's Lis recheck on `7efcc852…43e6`, the Badge 7 earned pacing runs (queued), and the Copperline river seam.
+**Not exercised yet:** Neon's Lis recheck on `7efcc852…43e6`, the Badge 7 earned pacing runs (queued), and an mGBA frame of the new waterfall.
