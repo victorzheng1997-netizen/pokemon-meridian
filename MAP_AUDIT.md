@@ -1656,3 +1656,37 @@ Claude placed and wired four optional juniors in the existing 21 × 18 Gym, with
 | Coldrun Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
 
 The juniors stand in the four corners the Gym already had, by the two intakes and at either end of the upper hall, so each one adds a fight without blocking the bridge or the intakes.
+
+## Moor Road, with the Highmoor and Bellmouth mouths (2026-11-24)
+
+Claude composed and wired the route under the extended arrangement, for Sol's audit ([wiring](docs/sideroutes/MOOR_ROAD_WIRING.md), [zoning](docs/sideroutes/MOOR_ROAD_ZONING.md)). Neon researched the native moorland assemblies, drafted the six teams, and walked both builds with D-pad input.
+
+- **First walk, ROM `1ce346a2…d561`** (`.local/qa/neon-moor-walk/`, 84 frames): everything passed except two defects, both fixed in `db7f5bc`.
+  - **The drovers' gate shut again after Continue.** At x 39 it sat inside the view that Bellmouth's connection snapshots when the player crosses. `MoveMapViewToBackup` pasted the closed tiles back over `ON_LOAD`'s reopening. The gate now sits at x 33, ten cells in, at the head of a tree-lined drove lane.
+  - **Garbled tiles across the east seam.** Moor Road was on Fortree, so Bellmouth's Slateport pavement and building drew as garbage. The route now shares General + Slateport with both towns. Its stones are General's 2 × 2 rock, and its cliff ends are primary tiles.
+- **Re-walk, ROM `b0868221…f2d3`** (`.local/qa/neon-moor-rewalk/`, 32 frames): every checkpoint passed.
+  - The gate is closed from Bellmouth before the badge.
+  - Unlatching it, then Continue on either side of the seam, leaves it open both times.
+  - Both seams are clean both ways, with no garbled or wrong-palette tile.
+  - The outlook shows Bellmouth's harbor, quay and moored boat.
+- **Carried from the first walk, unchanged by the fix:**
+  - The warden holds the north gap until the Summit Badge.
+  - The pen, the ring, the far bank, the outlook spur, the ledge shortcut and its stairs back, and the rough-grass flat all return to the main track.
+  - All six trainers can be skipped, start their battles from their sight lines, and were beaten.
+  - All three items work, including the full-Bag case, and stay collected after Continue.
+  - Wild Mudbray Lv. 36 appeared in the grass.
+  - Old `g1` saves in Highmoor and Bellmouth resume in place.
+  - No text is clipped.
+- **Static checks:** the validator passes on all 96 maps with no new advisories, including the new gate stages. Legality finds 0 problems.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Moor Road | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Highmoor Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Bellmouth City | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 |
+
+**Why the 8s:**
+- **Moor Road (V):** the upper moor and the ring's clearing are wide, plain grass, and the tarn is a hard rectangle.
+- **Moor Road (R):** the Star Piece, Sharp Beak and Revive are placeholders until Sol's item pass.
+- **Highmoor (V, R):** carried from its rebuild. The new south lane is a clean two-wide cut through whole tree pairs.
+- **Bellmouth (R):** carried. Its new west track continues the street past the pavement caps, and the edge trees were re-paired so none is split.
