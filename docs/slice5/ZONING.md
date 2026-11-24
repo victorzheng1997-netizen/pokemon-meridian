@@ -1,6 +1,6 @@
 # Slice 5 zoning: Coldrun Pass and Crown Landing
 
-**Status:** a draft for Victor's approval, 2026-11-24. Slice 5 is the Phase 4 part of the League approach, the last two pieces of the Phase 4 plan: Coldrun Pass with the eighth-badge gate, and the Crown Landing hub. The source plans are:
+**Status:** Victor approved this packet as drafted on 2026-11-24. He chose to bring Surf with the Hush Trench batch, extended the wiring arrangement to Slice 5 (Claude reserves the IDs and wires the slice, then Sol audits), and approved a Neon job to draft the teams. He plans to celebrate finishing Phase 4 once Slice 5 is done. Slice 5 is the Phase 4 part of the League approach, the last two pieces of the Phase 4 plan: Coldrun Pass with the eighth-badge gate, and the Crown Landing hub. The source plans are:
 - [roadmap](../ROADMAP.md#badges-58-and-the-league-approach): "Connect Coldrun Pass, check the eighth-badge gate, and verify the return to healing. Crown Landing is the stop for trench clearance and Surf access."
 - [region plan](../REGION_PLAN.md) and [settlement briefs](../GYM_FREE_SETTLEMENTS.md#crown-landing)
 - [hub targets](../EXPANSION_PLAN.md#hub-cities)
@@ -53,9 +53,9 @@ Today the pass is only a sign at (35, 16) and a fence at (34–36, 14) beside th
 | Closed exits | **Victory Strait** (until the transmitter falls), **Hush Trench** (needs Surf, Phase 5) and **Ferry Run** (until the Hall of Fame). Each is sea from the quays, closed by water until Surf. A ferry clerk and a harbor notice say why each is shut. |
 | Night | Litwick appears at night around the chart house lamp, per the roster. **Sol:** whether it's a land slot here or later. |
 
-## Surf (needs a decision)
+## Surf (decided: with Hush Trench)
 
-The roadmap makes Crown Landing "the stop for Surf access". Surf, though, opens every coast and river already built, and AGENTS.md requires checking each one when Surf arrives. **Recommendation:** in this slice, Iona's clearance names the trench and Surf comes with the Hush Trench batch (Phase 5), together with the full-coast Surf audit and Lapras. The other option is to give the Surf HM at Crown Landing now and run the regional coast audit inside this slice.
+The roadmap makes Crown Landing "the stop for Surf access". Surf, though, opens every coast and river already built, and AGENTS.md requires checking each one when Surf arrives. **Victor's decision:** in this slice, Iona's clearance names the trench. Surf comes with the Hush Trench batch (Phase 5), together with the full-coast Surf audit and Lapras.
 
 ## Save safety
 
@@ -64,9 +64,9 @@ The roadmap makes Crown Landing "the stop for Surf access". Surf, though, opens 
 - Crown Landing's clinic adds a heal location.
 - **Old saves to check:** a post-Glacier Badge save standing in Coldrun near the east bank, and one in Coldrun's clinic. Both should load in place, see the open lane, and reach Crown Landing.
 
-## ID reservations (after approval)
+## ID reservations
 
-These are the next append-only IDs, to be confirmed unused in the prepared engine before reserving them:
+Claude reserved these on 2026-11-24 as the next append-only IDs. Each was checked as unused in the prepared engine at `6c0f232`: group 75 holds 0–95, there are 881 layouts, `TRAINERS_COUNT_EMERALD` is 982, and `0x283` and up are `FLAG_UNUSED`.
 
 | Kind | IDs |
 | --- | --- |
