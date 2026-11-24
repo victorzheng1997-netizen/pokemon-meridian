@@ -1,6 +1,6 @@
 # Badge 8 zoning: the three-floor Signal Tower, the longer Cloudstep Path and the Coldrun Gym juniors
 
-**Status:** a draft for Victor's approval (2026-11-24). This is Slice 4 batch 2, the second of the three packets in the [Badge 7 zoning](../badge7/ZONING.md#slice-4-in-three-batches). Claude drafted it from the maps at `b5c4efa`, Sol's [late-Gym proposal](../pilot/late-gyms/README.md), the [curve drafts](../pilot/expansion-curve.json) and the [junior drafts](../pilot/expansion-juniors.party). Sol is out until its budget resets, so Victor extended the Badge 7 arrangement: Claude reserves the IDs and wires this batch, and Sol audits the IDs and wiring and gives the balance sign-off afterward ([why](../badge7/ZONING.md#id-reservations)). Neon is researching the native multi-floor assemblies for the tower in `.local/qa/neon-badge8-tower-research/`. Rows marked **Sol** keep the current curve drafts until Sol's audit.
+**Status:** Victor approved this batch as drafted on 2026-11-24, with the tower crew as Highmoor's storm-watch staff. This is Slice 4 batch 2, the second of the three packets in the [Badge 7 zoning](../badge7/ZONING.md#slice-4-in-three-batches). Claude drafted it from the maps at `b5c4efa`, Sol's [late-Gym proposal](../pilot/late-gyms/README.md), the [curve drafts](../pilot/expansion-curve.json) and the [junior drafts](../pilot/expansion-juniors.party). Sol is out until its budget resets, so Victor extended the Badge 7 arrangement: Claude reserves the IDs and wires this batch, and Sol audits the IDs and wiring and gives the balance sign-off afterward ([why](../badge7/ZONING.md#id-reservations)). Neon is researching the native multi-floor assemblies for the tower in `.local/qa/neon-badge8-tower-research/`. Rows marked **Sol** keep the current curve drafts until Sol's audit.
 
 **Order on the main journey (unchanged):** Corwin → Signal Tower (receiver reset, Pell's survey) → Highmoor's east gate → Cloudstep Path → Coldrun Village → Petra. The curve already counts the tower crew and Cloudstep before Petra ([curve](../pilot/EXPANSION_CURVE.md)).
 
@@ -54,14 +54,44 @@ Today it's 42 × 25, General + Sootopolis. The trail leaves Highmoor west at row
 
 ## ID reservations
 
-After approval, Claude reserves the next append-only IDs and checks each one as unused in the prepared engine. Expected:
+Victor extended the Badge 7 arrangement, so Claude reserved these on 2026-11-24 as the next append-only IDs. Each one was checked as unused in the prepared engine and the patch at `367af47`. Sol audits them after its reset.
 
-| What | IDs |
+| Map | Group 75 index | Layout |
+| --- | ---: | ---: |
+| Signal Tower 2F | 93 | 879 |
+| Signal Tower 3F | 94 | 880 |
+
+The tower's 1F keeps `MAP_MERIDIAN_SIGNAL_TOWER` and its layout.
+
+| Trainer | ID | Permanent defeat flag |
+| --- | ---: | --- |
+| Tower 1F stair guard (required) | 960 | `0x4B8` |
+| Tower 1F crew | 961 | `0x4B9` |
+| Tower 2F lane (required) | 962 | `0x4BA` |
+| Tower 2F crew | 963 | `0x4BB` |
+| Tower 3F crew A | 964 | `0x4BC` |
+| Tower 3F crew B | 965 | `0x4BD` |
+| Cloudstep Siv (required) | 966 | `0x4BE` |
+| Cloudstep Yara | 967 | `0x4BF` |
+| Cloudstep draft A | 968 | `0x4C0` |
+| Cloudstep draft B | 969 | `0x4C1` |
+| Cloudstep draft C | 970 | `0x4C2` |
+| Cloudstep draft D | 971 | `0x4C3` |
+| Coldrun Gym Elsie | 972 | `0x4C4` |
+| Coldrun Gym Neve | 973 | `0x4C5` |
+| Coldrun Gym Ross | 974 | `0x4C6` |
+| Coldrun Gym Vail | 975 | `0x4C7` |
+
+`TRAINERS_COUNT_EMERALD` becomes 976, which is still under the bank limit of 1016. Defeat flags come from the second Meridian bank (`0x493 + id − 923`).
+
+| Flag purpose | ID |
 | --- | --- |
-| Maps | group 75 indexes 93 and 94: Signal Tower 2F and 3F |
-| Layouts | 879 and 880 |
-| Trainers | 960–973: six tower crew, Siv, Yara, four Cloudstep drafts, and Elsie, Neve, Ross and Vail. None of these exist yet; the prepared engine ends at 959. The bank limit, 1016, leaves room. |
-| Flags | `0x27A` onward: the two tower items and the two Cloudstep items |
+| Tower 2F item | `0x27A` |
+| Tower 1F hidden item | `0x27B` |
+| Cloudstep cairn item | `0x27C` |
+| Cloudstep hidden item | `0x27D` |
+
+Existing flags are reused unchanged: `FLAG_BADGE07_GET`, `FLAG_MERIDIAN_HIGHMOOR_SIGNAL`, `FLAG_MERIDIAN_HIGHMOOR_SURVEY` and `FLAG_BADGE08_GET`.
 
 ## Checks
 
