@@ -18,7 +18,8 @@ DIRECTIONS = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
 OPPOSITE = {"left": "right", "right": "left", "up": "down", "down": "up"}
 LEDGE_JUMPS = {0x38: (1, 0), 0x39: (-1, 0), 0x3A: (0, -1), 0x3B: (0, 1)}
 TERN = "FLAG_MERIDIAN_RIVAL_RESOLVED"
-GATE_TRIGGERS = {"MeridianBreakwater_TernTrigger": TERN}
+GATE_TRIGGERS = {"MeridianBreakwater_TernTrigger": TERN,
+                 "MeridianSignalTower_HaleTrigger": "FLAG_BADGE07_GET"}
 FIRST_BADGE = "FLAG_BADGE01_GET"
 REED_BADGE = "FLAG_BADGE02_GET"
 KILN_BADGE = "FLAG_BADGE03_GET"
@@ -1042,8 +1043,9 @@ def validate(warning_limit=12):
     fifth_badge_maps = {"MAP_MERIDIAN_WRACKYARD"} | {
         name for name in maps if name.startswith("MAP_MERIDIAN_COPPERHOLD")
     }
-    sixth_badge_maps = {copperline.id, "MAP_MERIDIAN_SIGNAL_TOWER"} | {
-        name for name in maps if name.startswith(("MAP_MERIDIAN_HIGHMOOR", "MAP_MERIDIAN_WINDBREAK"))
+    sixth_badge_maps = {copperline.id} | {
+        name for name in maps if name.startswith(("MAP_MERIDIAN_HIGHMOOR", "MAP_MERIDIAN_WINDBREAK",
+                                                  "MAP_MERIDIAN_SIGNAL_TOWER"))
     }
     seventh_badge_maps = {"MAP_MERIDIAN_CLOUDSTEP_PATH"} | {
         name for name in maps if name.startswith("MAP_MERIDIAN_COLDRUN")
@@ -1073,8 +1075,9 @@ def validate(warning_limit=12):
     require({map_id for map_id, _, _ in before_tram} == through_copperhold - {copperhold_gym.id}
             and {map_id for map_id, _, _ in after_tram} == through_copperhold,
             "The repaired tram must open the route to Copperhold Gym")
+    tower_upper = {"MAP_MERIDIAN_SIGNAL_TOWER_2F", "MAP_MERIDIAN_SIGNAL_TOWER_3F"}
     require({map_id for map_id, _, _ in before_rescue} == through_copperhold | {copperline.id}
-            and {map_id for map_id, _, _ in after_rescue} == through_highmoor,
+            and {map_id for map_id, _, _ in after_rescue} == through_highmoor - tower_upper,
             "The Copper Badge must open Copperline and the repaired bridge must open Highmoor")
     require({map_id for map_id, _, _ in after_summit} == through_highmoor
             and {map_id for map_id, _, _ in after_survey} == set(maps),
@@ -1157,10 +1160,29 @@ def validate(warning_limit=12):
             and not interaction_reachable(highmoor_gym, corwin, after_west_deck)
             and interaction_reachable(highmoor_gym, corwin, after_east_deck),
             "Highmoor's levers must open the lower and upper bays in order")
+    # Signal Tower: HALE's stair trigger holds 1F until the Summit Badge and his battle;
+    # LARK's sight covers the 2F catwalk to the 3F stairs; Pell and the reset are on 3F.
     tower = maps["MAP_MERIDIAN_SIGNAL_TOWER"]
-    for event in ("Reset", "Pell"):
+    tower_2f = maps["MAP_MERIDIAN_SIGNAL_TOWER_2F"]
+    tower_3f = maps["MAP_MERIDIAN_SIGNAL_TOWER_3F"]
+    for event in ("Hale", "Log"):
         require(interaction_reachable(tower, f"MeridianSignalTower_{event}", after_rescue),
-                f"Signal Tower {event} is unreachable")
+                f"Signal Tower {event} is unreachable before the Summit Badge")
+    require(not any(map_id in (tower_2f.id, tower_3f.id) for map_id, _, _ in after_rescue),
+            "Signal Tower: HALE must hold the stairs until the Summit Badge")
+    hale_cells = {(tower.id, event["x"], event["y"]) for event in tower.data["coord_events"]
+                  if event["script"] == "MeridianSignalTower_HaleTrigger"}
+    before_hale = walk(maps, start, summit_flags, moved, cloudstep_closed | hale_cells)
+    require(hale_cells and not any(map_id == tower_2f.id for map_id, _, _ in before_hale),
+            "Signal Tower: HALE's trigger must cover every way to the stairs")
+    lark_sight = trainer_sight_tiles(tower_2f, "MeridianSignalTower2F_Lark", "0")
+    before_lark = walk(maps, start, summit_flags, moved, cloudstep_closed | lark_sight)
+    require(lark_sight <= after_summit and not any(map_id == tower_3f.id for map_id, _, _ in before_lark),
+            "Signal Tower: LARK's sight must cover every way to the 3F stairs")
+    for area, event in ((tower_3f, "Reset"), (tower_3f, "Pell"), (tower_3f, "WatchLog"),
+                        (tower_2f, "Magnet"), (tower_2f, "Board")):
+        require(interaction_reachable(area, f"{area.name}_{event}", after_summit),
+                f"Signal Tower {event} is unreachable after the Summit Badge")
     icehouse = maps["MAP_MERIDIAN_COLDRUN_ICEHOUSE"]
     for event in ("Mina", "Ice"):
         require(interaction_reachable(icehouse, f"MeridianColdrunIcehouse_{event}", after_survey),

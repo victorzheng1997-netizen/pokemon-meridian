@@ -1,0 +1,45 @@
+mapscripts MeridianSignalTower2F_MapScripts {}
+
+script MeridianSignalTower2F_Lark {
+    trainerbattle_single(TRAINER_MERIDIAN_SIGNAL_TOWER_LARK, MeridianSignalTower2F_LarkIntro, MeridianSignalTower2F_LarkLost)
+    msgbox(format("The stairs to 3F are up past the west rail. Keep a hand on it when the lights flicker!"), MSGBOX_NPC)
+}
+
+text MeridianSignalTower2F_LarkIntro {
+    format("Hear the wind howling up the shaft? Perfect flying weather!\pNobody crosses my catwalk till they prove they can read a crosswind!")
+}
+
+text MeridianSignalTower2F_LarkLost {
+    format("Whew! My Pelipper barely got its wings open!")
+}
+
+script MeridianSignalTower2F_Otto {
+    trainerbattle_single(TRAINER_MERIDIAN_SIGNAL_TOWER_OTTO, MeridianSignalTower2F_OttoIntro, MeridianSignalTower2F_OttoLost)
+    msgbox(format("Half these relays are older than me, and twice as stubborn. Good thing PELL knows their moods."), MSGBOX_NPC)
+}
+
+text MeridianSignalTower2F_OttoIntro {
+    format("Listen! The backup coils hum in B-flat when a gale hits.\pLet's see if your team can keep time with the surge!")
+}
+
+text MeridianSignalTower2F_OttoLost {
+    format("Oof! You blew my fuse right on the downbeat!")
+}
+
+script MeridianSignalTower2F_Magnet {
+    lock
+    giveitem(ITEM_MAGNET)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_ITEM_MERIDIAN_SIGNAL_TOWER_MAGNET)
+        removeobject(LOCALID_MERIDIAN_SIGNAL_TOWER_MAGNET)
+    }
+    release
+}
+
+script MeridianSignalTower2F_Board {
+    if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+        msgbox(format("RELAY STATUS\pRIDGE LINE: OK\nRECEIVER: OK\pAll lights green."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("RELAY STATUS\pRIDGE LINE: OK\nRECEIVER: NO SIGNAL\pReset from the console on 3F."), MSGBOX_SIGN)
+    }
+}

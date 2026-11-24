@@ -16,17 +16,31 @@
   "connections": null,
   "object_events": [
     {
-      "local_id": "LOCALID_MERIDIAN_SIGNAL_TOWER_PELL",
-      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
-      "x": 11,
-      "y": 6,
+      "local_id": "LOCALID_MERIDIAN_SIGNAL_TOWER_HALE",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 12,
+      "y": 2,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MeridianSignalTower_Pell",
+      "script": "MeridianSignalTower_Hale",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_SIGNAL_TOWER_VERA",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 14,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianSignalTower_Vera",
       "flag": "0"
     }
   ],
@@ -44,25 +58,42 @@
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_HIGHMOOR",
       "dest_warp_id": "2"
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_SIGNAL_TOWER_2F",
+      "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 2,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianSignalTower_HaleTrigger"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
-      "x": 8,
-      "y": 5,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "MeridianSignalTower_Reset"
-    },
-    {
-      "type": "sign",
-      "x": 4,
-      "y": 6,
+      "x": 1,
+      "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianSignalTower_Log"
+    },
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 11,
+      "elevation": 3,
+      "item": "ITEM_ULTRA_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_SIGNAL_TOWER_ULTRA_BALL"
     }
   ]
 }

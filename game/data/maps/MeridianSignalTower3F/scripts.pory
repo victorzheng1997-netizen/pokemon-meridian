@@ -1,0 +1,71 @@
+mapscripts MeridianSignalTower3F_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+            setmetatile(11, 5, 0x005, TRUE)
+        }
+    }
+}
+
+script MeridianSignalTower3F_Reset {
+    lockall
+    if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+        msgbox(format("SIGNAL RESET\pThe receiver is holding steady."))
+    } elif (!flag(FLAG_BADGE07_GET)) {
+        msgbox(format("SIGNAL RESET\pCORWIN has the go-ahead for the reset. Ask him at the GYM."))
+    } else {
+        setflag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)
+        playse(SE_DING_DONG)
+        setmetatile(11, 5, 0x005, TRUE)
+        special(DrawWholeMapView)
+        msgbox(format("The receiver lights up. The signal is back!\pPELL: There it is. Now look at this survey."))
+    }
+    releaseall
+}
+
+script MeridianSignalTower3F_Pell {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
+        msgbox(format("Take CLOUDSTEP PATH east. The icehouse keeps its own records. Ask if they've seen a blank like that."))
+    } elif (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+        msgbox(format("I kept the raw survey. No corrections this time.\pSee the blank over HUSH TRENCH?\nA green shape crossed just then."))
+        setflag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)
+        msgbox(format("{PLAYER} took a copy of the raw survey."))
+        msgbox(format("PELL: The east gate's cleared. Try the icehouse in COLDRUN VILLAGE. They keep their own records."))
+    } elif (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("You climbed all the way up in this? Good. CORWIN cleared the reset.\pThe switch is on the console, right there."))
+    } else {
+        msgbox(format("The ridge relay is down. CORWIN's checking the lines from the GYM.\pI'll be here with the receiver."))
+    }
+    release
+}
+
+script MeridianSignalTower3F_WatchLog {
+    msgbox(format("STORM WATCH ROTA\pHALE: lobby and stairs.\nLARK: shaft catwalk.\nBRANT, ASTRID: receiver deck.\pNobody sleeps until the signal's back."), MSGBOX_SIGN)
+}
+
+script MeridianSignalTower3F_Brant {
+    trainerbattle_single(TRAINER_MERIDIAN_SIGNAL_TOWER_BRANT, MeridianSignalTower3F_BrantIntro, MeridianSignalTower3F_BrantLost)
+    msgbox(format("When the storm clears, you can see right down the ridge from these windows."), MSGBOX_NPC)
+}
+
+text MeridianSignalTower3F_BrantIntro {
+    format("My Carkol's working double shifts as a space heater up here.\pWarm up with a quick battle before you see PELL?")
+}
+
+text MeridianSignalTower3F_BrantLost {
+    format("Ha! Who needs a heater? That got my blood moving!")
+}
+
+script MeridianSignalTower3F_Astrid {
+    trainerbattle_single(TRAINER_MERIDIAN_SIGNAL_TOWER_ASTRID, MeridianSignalTower3F_AstridIntro, MeridianSignalTower3F_AstridLost)
+    msgbox(format("PELL's right by the console. That static's been driving him up the wall all afternoon."), MSGBOX_NPC)
+}
+
+text MeridianSignalTower3F_AstridIntro {
+    format("You got past HALE and LARK without even looking winded?\pThen one last storm-watch check before the receiver!")
+}
+
+text MeridianSignalTower3F_AstridLost {
+    format("Clean sweep! No wonder CORWIN cleared you to climb.")
+}

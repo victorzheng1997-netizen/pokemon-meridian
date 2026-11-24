@@ -7418,3 +7418,250 @@ index 89f2deab..17cb5048 100644
      };
  
      if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -222,6 +222,8 @@ gStdScripts_End::
+ 	.include "data/maps/MeridianWindbreakHearthHouse/scripts.inc"
+ 	.include "data/maps/MeridianWindbreakBunkhouse/scripts.inc"
+ 	.include "data/maps/MeridianClayturnDayCare/scripts.inc"
++	.include "data/maps/MeridianSignalTower2F/scripts.inc"
++	.include "data/maps/MeridianSignalTower3F/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9792,7 +9792,7 @@
+       "width": 16,
+       "height": 12,
+       "primary_tileset": "gTileset_Building",
+-      "secondary_tileset": "gTileset_Lab",
++      "secondary_tileset": "gTileset_Facility",
+       "border_filepath": "data/layouts/MeridianSignalTower/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianSignalTower/map.bin",
+       "layout_version": "emerald"
+@@ -10346,6 +10346,28 @@
+       "border_filepath": "data/layouts/MeridianClayturnDayCare/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianClayturnDayCare/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SIGNAL_TOWER_2F",
++      "name": "MeridianSignalTower2F_Layout",
++      "width": 20,
++      "height": 12,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_Facility",
++      "border_filepath": "data/layouts/MeridianSignalTower2F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSignalTower2F/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SIGNAL_TOWER_3F",
++      "name": "MeridianSignalTower3F_Layout",
++      "width": 16,
++      "height": 10,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_Facility",
++      "border_filepath": "data/layouts/MeridianSignalTower3F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSignalTower3F/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1255,6 +1255,8 @@
+     "MeridianWindbreakWatchHouse",
+     "MeridianWindbreakHearthHouse",
+     "MeridianWindbreakBunkhouse",
+-    "MeridianClayturnDayCare"
++    "MeridianClayturnDayCare",
++    "MeridianSignalTower2F",
++    "MeridianSignalTower3F"
+   ]
+ }
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -692,8 +692,8 @@
+ #define FLAG_MERIDIAN_RELAY_HQ_GREEN_PRESSED 0x277
+ #define FLAG_ITEM_MERIDIAN_COPPERLINE_PP_UP 0x278
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_COPPERLINE_REVIVE 0x279
+-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
+-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
++#define FLAG_ITEM_MERIDIAN_SIGNAL_TOWER_MAGNET 0x27A
++#define FLAG_HIDDEN_ITEM_MERIDIAN_SIGNAL_TOWER_ULTRA_BALL 0x27B
+ #define FLAG_UNUSED_0x27C  0x27C // Unused Flag
+ #define FLAG_UNUSED_0x27D  0x27D // Unused Flag
+ #define FLAG_UNUSED_0x27E  0x27E // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -971,12 +971,18 @@
+ #define TRAINER_MERIDIAN_JUNIOR_CORWIN_SHEAR             957
+ #define TRAINER_MERIDIAN_JUNIOR_CORWIN_KITE              958
+ #define TRAINER_MERIDIAN_JUNIOR_CORWIN_EIDER             959
++#define TRAINER_MERIDIAN_SIGNAL_TOWER_HALE               960
++#define TRAINER_MERIDIAN_SIGNAL_TOWER_VERA               961
++#define TRAINER_MERIDIAN_SIGNAL_TOWER_LARK               962
++#define TRAINER_MERIDIAN_SIGNAL_TOWER_OTTO               963
++#define TRAINER_MERIDIAN_SIGNAL_TOWER_BRANT              964
++#define TRAINER_MERIDIAN_SIGNAL_TOWER_ASTRID             965
+ 
+ // Keep existing defeat flags at their saved indices. Additional trainer
+ // IDs use the permanent Meridian banks in constants/flags.h.
+ #define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
+ #define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
+-#define TRAINERS_COUNT_EMERALD     960
++#define TRAINERS_COUNT_EMERALD     966
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+ 
+ #if IS_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18880,3 +18880,128 @@ Level: 32
+ Ability: Guts
+ - Aerial Ace
+ - Quick Attack
++
++=== TRAINER_MERIDIAN_SIGNAL_TOWER_HALE ===
++Name: HALE
++Class: Expert
++Pic: Expert M
++Gender: Male
++Music: Cool
++AI: Check Bad Move
++
++Corvisquire
++Level: 32
++Ability: Keen Eye
++- Pluck
++- Taunt
++- Scary Face
++
++Electrike
++Level: 32
++Ability: Lightning Rod
++- Shock Wave
++- Bite
++- Quick Attack
++
++=== TRAINER_MERIDIAN_SIGNAL_TOWER_VERA ===
++Name: VERA
++Class: Cooltrainer
++Pic: Cooltrainer F
++Gender: Female
++Music: Cool
++AI: Basic Trainer
++
++Magneton
++Level: 33
++Ability: Sturdy
++- Spark
++- Tri Attack
++- Thunder Wave
++
++=== TRAINER_MERIDIAN_SIGNAL_TOWER_LARK ===
++Name: LARK
++Class: Bird Keeper
++Pic: Bird Keeper
++Gender: Male
++Music: Cool
++AI: Check Bad Move
++
++Pelipper
++Level: 33
++Ability: Keen Eye
++- Water Pulse
++- Wing Attack
++- Protect
++
++Dedenne
++Level: 33
++Ability: Cheek Pouch
++- Parabolic Charge
++- Nuzzle
++- Charm
++
++=== TRAINER_MERIDIAN_SIGNAL_TOWER_OTTO ===
++Name: OTTO
++Class: Guitarist
++Pic: Guitarist
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Manectric
++Level: 34
++Ability: Static
++- Thunder Fang
++- Bite
++- Fire Fang
++
++Binacle
++Level: 34
++Ability: Tough Claws
++- Rock Tomb
++- Slash
++- Hone Claws
++
++=== TRAINER_MERIDIAN_SIGNAL_TOWER_BRANT ===
++Name: BRANT
++Class: Bird Keeper
++Pic: Bird Keeper
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Carkol
++Level: 34
++Ability: Flame Body
++- Incinerate
++- Ancient Power
++- Flame Charge
++
++Swellow
++Level: 34
++Ability: Guts
++- Aerial Ace
++- Quick Attack
++- Agility
++
++=== TRAINER_MERIDIAN_SIGNAL_TOWER_ASTRID ===
++Name: ASTRID
++Class: Pkmn Ranger
++Pic: Pokemon Ranger F
++Gender: Female
++Music: Cool
++AI: Basic Trainer
++
++Magneton
++Level: 35
++Ability: Sturdy
++- Flash Cannon
++- Spark
++- Light Screen
++
++Corvisquire
++Level: 35
++Ability: Unnerve
++- Drill Peck
++- Hone Claws
++- Taunt
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2390,6 +2390,8 @@ static bool32 SetContinueGameDestination(void)
+         [MAP_NUM(MAP_MERIDIAN_WINDBREAK_HEARTH_HOUSE)] = {3, 6},
+         [MAP_NUM(MAP_MERIDIAN_WINDBREAK_BUNKHOUSE)] = {3, 7},
+         [MAP_NUM(MAP_MERIDIAN_CLAYTURN_DAY_CARE)] = {2, 7},
++        [MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER_2F)] = {16, 2},
++        [MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER_3F)] = {3, 2},
+     };
+ 
+     if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
