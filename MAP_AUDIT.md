@@ -1629,3 +1629,30 @@ Claude composed the extension and wired it for Sol's audit ([wiring](docs/badge8
 **Why the 8s:**
 - **V:** the snowfield between the snow blocks is open, plain white. Its upper tier repeats the west tier, although the two are never on screen together. At the exit, Cloudstep's east sign and Coldrun's entrance sign can both show in one frame.
 - **R:** Sol chose Icy Rock for the cairn in place of my placeholder Never-Melt Ice. It isn't installed yet.
+
+## Badge 8: the Coldrun Gym juniors and Sol's calls (2026-11-24)
+
+Claude placed and wired four optional juniors in the existing 21 × 18 Gym, with no walkable cell changed. Sol's balance and item calls went in at the same time: Mina gives TM Brick Break after the pressure log, the guide gives a FIGHTING and ELECTRIC hint, and the Cloudstep cairn gives Icy Rock. Neon walked ROM `ea5afc46…6bf9` with D-pad input (`.local/qa/neon-badge8-gym-walk/`, 78 frames, 4 sheets). Every checkpoint passed.
+
+- **Avoidable:** with all four juniors unbeaten, the guide, both intake signs, the footbridge and Petra were all reached without entering a junior's sight.
+- **Juniors:**
+  - Each one's sight line starts the battle: Vail from (12, 5), Ross from (3, 5), Neve from (17, 14) and Elsie from (3, 14).
+  - All four were beaten with the starter at the top level or tied for it, at Delphox 37–38.
+  - The repeat talks give each junior's after-battle line.
+- **Petra:**
+  - Beaten at parity on the third try, Delphox 42/42, after 36 wild wins in Cloudstep's meadow. The first two tries, at 38/38 and 40/40, were losses.
+  - Then the badge and Ice Beam, followed by Save and Continue twice on the Gym floor.
+  - This is a pacing reading for Sol's balance call, not a map defect. It's logged for the Badge 8 earned pacing runs.
+- **Mina:**
+  - On a fresh talk she gives the log, then the TM.
+  - With a full TM pocket she keeps the TM and the flag stays clear. The next talk gives it.
+  - A `cs5` save that already had the log gets the TM on the next talk.
+  - Her repeat line hasn't changed.
+- **Text:** no line in the 78 frames is clipped.
+- **Static checks:** the validator passes on all 95 maps, including the new check that the juniors can be avoided. Legality finds 0 problems.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Coldrun Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+
+The juniors stand in the four corners the Gym already had, by the two intakes and at either end of the upper hall, so each one adds a fight without blocking the bridge or the intakes.
