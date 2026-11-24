@@ -76,6 +76,23 @@ The current ROM reaches Petra's Glacier Badge in Coldrun Village. The remaining 
 - [ ] Render every new and changed map and inspect mGBA captures of approaches, scripted terrain states, and animation. Run `scripts/validate-content.py` and resolve relevant findings before moving to the next stretch.
 - [ ] Walk from a three-badge save through Badges 4–8 to the Victory Road approach in mGBA. Save and Continue at the far end, then verify the return route and healing. Record the tested ROM and any untested branches in [MAP_AUDIT.md](../MAP_AUDIT.md).
 
+## Gym curve closer to Emerald (Victor, 2026-11-23)
+
+Victor wants the Gym Leaders and their juniors more in line with Emerald. Route trainers and wild Pokémon then get rebalanced around the new Gym curve.
+
+- **The gap now.** Meridian's Gym aces are 11, 16, 20, 23, 27, 32, 37 and 44. Emerald's are 15, 19, 24, 29, 31, 33, 42 and 46. So Meridian runs 1–6 levels lower, with the largest gap at Badge 4. Every Meridian Leader has three Pokémon. Emerald's Leaders have four from Wattson on, and Winona and Juan have five.
+- **Scope:**
+  - Leader levels and team sizes.
+  - Junior levels and counts. Meridian's juniors start in the native Emerald Gyms' range.
+  - Then route trainers, wild levels and the [level-curve model](BADGE_LEVEL_CURVE.md), so the experience available before each Gym still reaches it.
+- **Standards that still apply:**
+  - Gen 9 legality.
+  - Legitimate stats, with no stat inflation.
+  - Starter parity at the first turn of every pacing target.
+  - The full starter × Exp. Share matrix, because this changes progression.
+- **Owners:** Sol owns the teams, the balance and the pacing runs. Claude reviews the dialogue and maps the change touches.
+- **Timing:** proposed as one balance pass after the last Phase 4 slice and before the Phase 7 map polish. Victor still has to confirm it. Until then, new Badge 7–8 content follows the current curve, so every badge is retuned and re-paced together, once.
+
 ## Notes for the final polish pass (Phase 7)
 
 Victor decided to leave these items until the release polish pass. The pass brings every map to at least 9 in every rated category, not only the maps named here (Victor, 2026-11-23). High-priority items come first.
