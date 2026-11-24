@@ -78,7 +78,7 @@ The current ROM reaches Petra's Glacier Badge in Coldrun Village. The remaining 
 
 ## Notes for the final polish pass (Phase 7)
 
-Victor decided to leave these items until the release polish pass.
+Victor decided to leave these items until the release polish pass. The pass brings every map to 9 in every rated category, not only the maps named here (Victor, 2026-11-23). High-priority items come first.
 
 - **High priority: Copperhold City (2026-11-23).** Victor marked it high priority. It's the Badge 6 hub, and it scores 8 in four categories: T, W, R and F ([review](../MAP_AUDIT.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23)). The goal is 9 in every category.
   - **W, the river seam:** Copperline's river gorge (x 14–27, row 25) runs into Copperhold's north woods with no bank. Give it a real course, for example into the relay HQ's turbine intake. See the [seam note](badge6/COPPERHOLD_LAYOUT.md). The approved [Badge 7 zoning](badge7/ZONING.md) fixes it early, while Copperline's layout is open.
@@ -87,8 +87,8 @@ Victor decided to leave these items until the release polish pass.
   - **Also:** re-read the five split text boxes in mGBA (ROM `20065921…278e` changed only text), and re-check the Copperhold Gym tile-pair hits queued [earlier](../MAP_AUDIT.md#saltbloom-gym-juniors-and-dais-2026-11-20).
 - **Map items deferred in reviews (gathered 2026-11-23).** Several [map audit](../MAP_AUDIT.md) reviews say an item "goes on the final-polish list", but until now the list existed only in those reviews. These are all the named items. Each map's remaining 8s are explained in its review section, and the goal is 9 in every category.
   - **Missed by an earlier slice:**
-    - **Wrackford Port's north lawn** is still plain. It was [scheduled for the Badge 5–6 slice](../MAP_AUDIT.md#wrackford-port-and-dry-dock-810-pass), but that slice didn't change Wrackford's layout.
-    - **Gym tile-pair hits** in Copperhold, Cinder, Highmoor and Bellmouth Gyms were [queued](../MAP_AUDIT.md#saltbloom-gym-juniors-and-dais-2026-11-20) but never checked.
+    - **High priority: Wrackford Port's north lawn** is still plain. It was [scheduled for the Badge 5–6 slice](../MAP_AUDIT.md#wrackford-port-and-dry-dock-810-pass), but that slice didn't change Wrackford's layout.
+    - **High priority: Gym tile-pair hits** in Copperhold, Cinder, Highmoor and Bellmouth Gyms were [queued](../MAP_AUDIT.md#saltbloom-gym-juniors-and-dais-2026-11-20) but never checked.
     - **Bellmouth's old items:** the fence at (29–31, 18), the sand corners at (32–33, 17) and the forest tip at (35, 16) from the [full tile audit](../MAP_AUDIT.md#remaining). The pilot rebuild probably replaced them, so confirm before working on them.
   - **Hedge fragments and stubs:**
     - The assembly scan's older hedge candidates: Reedbud (31, 17), Saltbloom (28, 22), Lantern Town's stub at x 31, rows 6–7, Copperhold (28, 7), Wrackyard (4, 62) and the two on Cinder Quay.
