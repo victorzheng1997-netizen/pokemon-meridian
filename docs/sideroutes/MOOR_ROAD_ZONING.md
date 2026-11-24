@@ -1,6 +1,6 @@
 # Moor Road zoning (Slice 4, batch 3)
 
-**Status:** a draft for Victor's approval, 2026-11-24. This is the third and last packet of [Slice 4](../badge7/ZONING.md#slice-4-in-three-batches). Claude drafted it from the maps at `58903aa`, the [side-route rules](../REGION_PLAN.md#side-routes) and the [two earlier side routes](ZONING.md). Sol is low on budget until about 2026-11-26. If Victor extends the Badge 7–8 arrangement, Claude reserves the IDs and wires the route, and Sol audits them and makes the balance calls afterward. Rows marked **Sol** are proposals that Sol confirms or replaces at that audit.
+**Status:** Victor approved this packet as drafted on 2026-11-24. He also extended the Badge 7–8 arrangement, so Claude reserves the IDs and wires the route, and Sol audits afterward. He approved a Neon job to draft the six teams. This is the third and last packet of [Slice 4](../badge7/ZONING.md#slice-4-in-three-batches). Claude drafted it from the maps at `58903aa`, the [side-route rules](../REGION_PLAN.md#side-routes) and the [two earlier side routes](ZONING.md). Sol is low on budget until about 2026-11-26. If Victor extends the Badge 7–8 arrangement, Claude reserves the IDs and wires the route, and Sol audits them and makes the balance calls afterward. Rows marked **Sol** are proposals that Sol confirms or replaces at that audit.
 
 ## What it is
 
@@ -40,9 +40,9 @@ Bellmouth's north edge is the harbor, so the road leaves Bellmouth to the **west
 - Moor Road is a new map, so no old save can stand on it.
 - **Old saves to check:** one standing in Highmoor beside the new lane, and one in Bellmouth on the west end of the street. Both should load in place and see the new lanes, with the warden's gate and the latched gate closed until the badge or the latch.
 
-## ID reservations (after approval)
+## ID reservations
 
-These are the next append-only IDs. Each is to be confirmed as unused in the prepared engine before it's reserved.
+Claude reserved these on 2026-11-24 as the next append-only IDs. Each was checked as unused in the prepared engine at `58903aa`: group 75 holds indices 0–94, and flags `0x27F`–`0x282` are `FLAG_UNUSED`.
 
 | Kind | IDs |
 | --- | --- |
