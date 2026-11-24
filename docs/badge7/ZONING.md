@@ -1,6 +1,6 @@
 # Badge 7 zoning: the longer Copperline, Windbreak Village and the Highmoor Gym juniors
 
-**Status:** draft for Victor's approval, 2026-11-23. This is the first batch of Slice 4 (Badges 7–8 in the [expansion plan](../EXPANSION_PLAN.md#order-of-work)). Claude drafted it from the maps at `b661b6c`, Sol's earlier late-Gym proposal ([late-gyms](../pilot/late-gyms/README.md)) and the curve drafts in [`expansion-curve.json`](../pilot/expansion-curve.json). Rows marked **Sol** are proposals that Sol confirms or replaces before reserving IDs.
+**Status:** Victor approved this batch on 2026-11-23 with **option A** (Windbreak's third door is a Day Care). Claude drafted it from the maps at `b661b6c`, Sol's earlier late-Gym proposal ([late-gyms](../pilot/late-gyms/README.md)) and the curve drafts in [`expansion-curve.json`](../pilot/expansion-curve.json). Rows marked **Sol** are proposals that Sol confirms or replaces before reserving IDs. This is the first batch of Slice 4 (Badges 7–8 in the [expansion plan](../EXPANSION_PLAN.md#order-of-work)).
 
 ## Slice 4 in three batches
 
@@ -46,7 +46,7 @@ The [settlement design](../GYM_FREE_SETTLEMENTS.md#windbreak-village--copperhold
 | Healing | None. Highmoor Clinic is one seam away. The route board points to it. |
 
 **Day Care option (Sol and Victor).** The expansion plan says to "put Day Care at a nearby through-town". Windbreak is the first through-town after the mid-game, and Emerald's Day Care sits on a quiet route near a small town.
-- **A (recommended):** the third door is a Day Care, using the engine's native Day Care and its Egg flow. It gives the village a reason to come back. **Sol** checks breeding against the Gen 9 standards, because AGENTS.md rule 18 applies.
+- **A (approved):** the third door is a Day Care, using the engine's native Day Care and its Egg flow. It gives the village a reason to come back. **Sol** checks breeding against the Gen 9 standards, because AGENTS.md rule 18 applies.
 - **B:** the third door is a third house, and Day Care waits for Crown Landing or another through-town.
 
 ## Highmoor Gym juniors
