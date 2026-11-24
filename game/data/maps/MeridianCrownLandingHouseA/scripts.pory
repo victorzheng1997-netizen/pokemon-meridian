@@ -1,0 +1,9 @@
+mapscripts MeridianCrownLandingHouseA_MapScripts {}
+
+script MeridianCrownLandingHouseA_Keeper {
+    if (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
+        msgbox(format("The old gauge station over the trench? My father kept it, before it was left to the sea.\pIf the lamp still burns in there, he'd say somebody's listening."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I kept the headland lamp for forty years. Now the CHART HOUSE keeps it, and I keep this chair."), MSGBOX_NPC)
+    }
+}

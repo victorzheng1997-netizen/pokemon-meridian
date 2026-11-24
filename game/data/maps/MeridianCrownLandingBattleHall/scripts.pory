@@ -1,0 +1,20 @@
+mapscripts MeridianCrownLandingBattleHall_MapScripts {}
+
+script MeridianCrownLandingBattleHall_Reception {
+    lock
+    faceplayer
+    msgbox(format("Welcome to the BATTLE HALL!\pThe real challenge, the GAUNTLET, waits on GULL'S REST ISLAND. Once the LEAGUE is behind you and the ferry runs again, show them what you've got!"))
+    release
+}
+
+script MeridianCrownLandingBattleHall_Ace {
+    msgbox(format("I'm saving myself for the GAUNTLET. Seven in a row, they say, and no healing between."), MSGBOX_NPC)
+}
+
+script MeridianCrownLandingBattleHall_Fan {
+    msgbox(format("The rooms upstairs stay locked until the season opens. I just come to watch the records board."), MSGBOX_NPC)
+}
+
+script MeridianCrownLandingBattleHall_Board {
+    msgbox(format("BATTLE HALL RECORDS\pThe board is blank. The season hasn't opened yet."), MSGBOX_SIGN)
+}

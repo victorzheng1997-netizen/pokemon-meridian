@@ -1,0 +1,5 @@
+mapscripts MeridianCrownLandingTutorHouse_MapScripts {}
+
+script MeridianCrownLandingTutorHouse_Reminder {
+    msgbox(format("My brother here makes Pokémon forget. I help them remember!\pWell... you can do it yourself these days. Open a Pokémon's SUMMARY, and it can relearn any move it's grown out of."), MSGBOX_NPC)
+}

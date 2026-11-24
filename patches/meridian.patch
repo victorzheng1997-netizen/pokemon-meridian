@@ -8934,3 +8934,128 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
          {
            "map": "MAP_MERIDIAN_COLDRUN_ICEHOUSE",
            "base_label": "gMeridianColdrunIcehouse",
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -230,6 +230,12 @@ gStdScripts_End::
+ 	.include "data/maps/MeridianCrownLanding/scripts.inc"
+ 	.include "data/maps/MeridianCrownLandingClinic/scripts.inc"
+ 	.include "data/maps/MeridianCrownLandingChartHouse/scripts.inc"
++	.include "data/maps/MeridianCrownLandingMarket/scripts.inc"
++	.include "data/maps/MeridianCrownLandingTutorHouse/scripts.inc"
++	.include "data/maps/MeridianCrownLandingFerryOffice/scripts.inc"
++	.include "data/maps/MeridianCrownLandingBattleHall/scripts.inc"
++	.include "data/maps/MeridianCrownLandingHouseA/scripts.inc"
++	.include "data/maps/MeridianCrownLandingHouseB/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10434,6 +10434,72 @@
+       "border_filepath": "data/layouts/MeridianCrownLandingChartHouse/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianCrownLandingChartHouse/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CROWN_LANDING_MARKET",
++      "name": "MeridianCrownLandingMarket_Layout",
++      "width": 18,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_Shop",
++      "border_filepath": "data/layouts/MeridianCrownLandingMarket/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCrownLandingMarket/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CROWN_LANDING_TUTOR_HOUSE",
++      "name": "MeridianCrownLandingTutorHouse_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianCrownLandingTutorHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCrownLandingTutorHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CROWN_LANDING_FERRY_OFFICE",
++      "name": "MeridianCrownLandingFerryOffice_Layout",
++      "width": 24,
++      "height": 15,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Facility",
++      "border_filepath": "data/layouts/MeridianCrownLandingFerryOffice/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCrownLandingFerryOffice/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CROWN_LANDING_BATTLE_HALL",
++      "name": "MeridianCrownLandingBattleHall_Layout",
++      "width": 25,
++      "height": 10,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_BattleFrontier",
++      "border_filepath": "data/layouts/MeridianCrownLandingBattleHall/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCrownLandingBattleHall/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CROWN_LANDING_HOUSE_A",
++      "name": "MeridianCrownLandingHouseA_Layout",
++      "width": 10,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianCrownLandingHouseA/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCrownLandingHouseA/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CROWN_LANDING_HOUSE_B",
++      "name": "MeridianCrownLandingHouseB_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianCrownLandingHouseB/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCrownLandingHouseB/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1263,6 +1263,12 @@
+     "MeridianPassTunnel",
+     "MeridianCrownLanding",
+     "MeridianCrownLandingClinic",
+-    "MeridianCrownLandingChartHouse"
++    "MeridianCrownLandingChartHouse",
++    "MeridianCrownLandingMarket",
++    "MeridianCrownLandingTutorHouse",
++    "MeridianCrownLandingFerryOffice",
++    "MeridianCrownLandingBattleHall",
++    "MeridianCrownLandingHouseA",
++    "MeridianCrownLandingHouseB"
+   ]
+ }
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2410,6 +2410,12 @@ static bool32 SetContinueGameDestination(void)
+         [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING)] = {45, 5},
+         [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_CLINIC)] = {7, 5},
+         [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_CHART_HOUSE)] = {9, 6},
++        [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_MARKET)] = {8, 6},
++        [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_TUTOR_HOUSE)] = {3, 6},
++        [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_FERRY_OFFICE)] = {11, 13},
++        [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_BATTLE_HALL)] = {12, 8},
++        [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_HOUSE_A)] = {3, 7},
++        [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_HOUSE_B)] = {3, 6},
+     };
+ 
+     if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))

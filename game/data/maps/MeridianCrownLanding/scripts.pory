@@ -40,3 +40,39 @@ text MeridianCrownLanding_FinnIntro {
 text MeridianCrownLanding_FinnLost {
     format("Ha... You really have gotten good. Okay. Let's go find out what's out there.")
 }
+
+script MeridianCrownLanding_Shopper {
+    msgbox(format("The LATE MARKET up here never closes before midnight. Sailors keep strange hours!"), MSGBOX_NPC)
+}
+
+script MeridianCrownLanding_Lamplighter {
+    msgbox(format("At night, a little Pokémon sits in the lamp by the quay and keeps the flame lit. Litwick, I think they call it."), MSGBOX_NPC)
+}
+
+script MeridianCrownLanding_HallKid {
+    msgbox(format("The BATTLE HALL is just a lobby for now. The real thing is out on GULL'S REST!"), MSGBOX_NPC)
+}
+
+script MeridianCrownLanding_Fisher {
+    if (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
+        msgbox(format("Out over HUSH TRENCH the water goes flat and quiet. No birds, no fish. Just quiet."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Not a bite all week. The fish have gone deep, and they don't come up."), MSGBOX_NPC)
+    }
+}
+
+script MeridianCrownLanding_Deckhand {
+    msgbox(format("Ferry's tied up until the strait calms down. I've repainted that boat three times out of boredom."), MSGBOX_NPC)
+}
+
+script MeridianCrownLanding_Girl {
+    msgbox(format("My grandpa says CROWN LANDING is where every journey on the coast ends. Or starts!"), MSGBOX_NPC)
+}
+
+script MeridianCrownLanding_Hiker {
+    msgbox(format("Came over the pass this morning. My knees are still back in COLDRUN."), MSGBOX_NPC)
+}
+
+script MeridianCrownLanding_Gentleman {
+    msgbox(format("Looking for IONA? Down the avenue, then the stairs to the quay. The grand building with the pillars."), MSGBOX_NPC)
+}

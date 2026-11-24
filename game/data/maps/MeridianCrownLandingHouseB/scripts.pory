@@ -1,0 +1,9 @@
+mapscripts MeridianCrownLandingHouseB_MapScripts {}
+
+script MeridianCrownLandingHouseB_Mother {
+    msgbox(format("My husband's ship is stuck at GULL'S REST until the weather turns. He writes every day, though!"), MSGBOX_NPC)
+}
+
+script MeridianCrownLandingHouseB_Kid {
+    msgbox(format("I'm gonna be the CHAMPION someday, like IONA! She's always at the chart house, drawing maps."), MSGBOX_NPC)
+}

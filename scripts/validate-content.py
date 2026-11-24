@@ -52,6 +52,9 @@ RESERVED_WARP_ELEVATION = 255
 INTENTIONAL_DISCONNECTED_AREAS = {
     ("MeridianBellmouthStore1F", (3, 2), 4): "staff space behind Mae's counter",
     ("MeridianCrownLandingChartHouse", (6, 7), 4): "inside the west display counter",
+    ("MeridianCrownLandingFerryOffice", (0, 0), 72): "the native harbor's upper wall band, out of reach",
+    ("MeridianCrownLandingHouseA", (8, 1), 2): "the corner behind the native house's furniture",
+    ("MeridianCrownLandingMarket", (7, 2), 4): "staff space behind the market counter",
     ("MeridianCrownLandingChartHouse", (12, 7), 4): "inside the east display counter",
     ("MeridianFogwatchShop", (0, 2), 4): "staff space behind the Fogwatch counter",
     ("MeridianCopperholdBikeShop", (3, 2), 3): "staff space behind the bike shop counter",

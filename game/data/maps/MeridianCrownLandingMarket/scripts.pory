@@ -1,0 +1,49 @@
+mapscripts MeridianCrownLandingMarket_MapScripts {}
+
+mart MeridianCrownLandingMarket_Stock {
+    ITEM_ULTRA_BALL
+    ITEM_GREAT_BALL
+    ITEM_HYPER_POTION
+    ITEM_MAX_POTION
+    ITEM_FULL_RESTORE
+    ITEM_REVIVE
+    ITEM_FULL_HEAL
+    ITEM_MAX_REPEL
+}
+
+mart MeridianCrownLandingMarket_Stock2 {
+    ITEM_X_ATTACK
+    ITEM_X_DEFENSE
+    ITEM_X_SP_ATK
+    ITEM_X_SP_DEF
+    ITEM_X_SPEED
+    ITEM_DUSK_STONE
+}
+
+script MeridianCrownLandingMarket_Clerk {
+    lock
+    faceplayer
+    message(format("Welcome to the LATE MARKET! Everything a trainer needs for the last stretch."))
+    waitmessage
+    pokemart(MeridianCrownLandingMarket_Stock)
+    msgbox(format("Good luck out there. The strait doesn't forgive much."))
+    release
+}
+
+script MeridianCrownLandingMarket_Clerk2 {
+    lock
+    faceplayer
+    message(format("Battle supplies on this counter. And a Dusk Stone or two, for the lamp folk."))
+    waitmessage
+    pokemart(MeridianCrownLandingMarket_Stock2)
+    msgbox(format("Come back anytime. We stay open late."))
+    release
+}
+
+script MeridianCrownLandingMarket_Shopper {
+    msgbox(format("Ships used to bring new stock every week. Since the storms, it's all hauled over the pass."), MSGBOX_NPC)
+}
+
+script MeridianCrownLandingMarket_Girl {
+    msgbox(format("Mom says the lamp by the chart house has a Pokémon living in it. A little candle one!"), MSGBOX_NPC)
+}

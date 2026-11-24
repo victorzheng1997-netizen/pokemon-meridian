@@ -1,0 +1,16 @@
+mapscripts MeridianCrownLandingFerryOffice_MapScripts {}
+
+script MeridianCrownLandingFerryOffice_Clerk {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
+        msgbox(format("IONA cleared you, did she? Then you'll be swimming, not sailing. Nothing of ours goes past the lamp in this."))
+    } else {
+        msgbox(format("Sorry, no sailings. The strait's been churning for weeks.\pGULL'S REST service starts again when the weather settles. Not a day before."))
+    }
+    release
+}
+
+script MeridianCrownLandingFerryOffice_Sailor {
+    msgbox(format("Twenty years on these boats, and I've never seen the sea this angry. Something's stirring it up."), MSGBOX_NPC)
+}
