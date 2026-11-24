@@ -150,7 +150,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianCloudstep_CairnItem",
-      "flag": "FLAG_ITEM_MERIDIAN_CLOUDSTEP_NEVER_MELT_ICE"
+      "flag": "FLAG_ITEM_MERIDIAN_CLOUDSTEP_ICY_ROCK"
     }
   ],
   "warp_events": [],

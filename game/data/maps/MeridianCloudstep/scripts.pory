@@ -121,5 +121,5 @@ script MeridianCloudstep_Cairn {
 }
 
 script MeridianCloudstep_CairnItem {
-    finditem(ITEM_NEVER_MELT_ICE)
+    finditem(ITEM_ICY_ROCK)
 }

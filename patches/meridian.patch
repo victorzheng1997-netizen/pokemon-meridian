@@ -7898,3 +7898,126 @@ diff --git a/src/overworld.c b/src/overworld.c
  
      if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height)
      {
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -694,9 +694,9 @@
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_COPPERLINE_REVIVE 0x279
+ #define FLAG_ITEM_MERIDIAN_SIGNAL_TOWER_MAGNET 0x27A
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_SIGNAL_TOWER_ULTRA_BALL 0x27B
+-#define FLAG_ITEM_MERIDIAN_CLOUDSTEP_NEVER_MELT_ICE 0x27C
++#define FLAG_ITEM_MERIDIAN_CLOUDSTEP_ICY_ROCK 0x27C
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_CLOUDSTEP_HYPER_POTION 0x27D
+-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
++#define FLAG_MERIDIAN_COLDRUN_BRICK_BREAK 0x27E
+ #define FLAG_UNUSED_0x27F  0x27F // Unused Flag
+ #define FLAG_UNUSED_0x280  0x280 // Unused Flag
+ #define FLAG_UNUSED_0x281  0x281 // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -983,12 +983,16 @@
+ #define TRAINER_MERIDIAN_CLOUDSTEP_MAEVE                 969
+ #define TRAINER_MERIDIAN_CLOUDSTEP_LEIF                  970
+ #define TRAINER_MERIDIAN_CLOUDSTEP_SONJA                 971
++#define TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE              972
++#define TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE               973
++#define TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS               974
++#define TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL               975
+ 
+ // Keep existing defeat flags at their saved indices. Additional trainer
+ // IDs use the permanent Meridian banks in constants/flags.h.
+ #define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
+ #define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
+-#define TRAINERS_COUNT_EMERALD     972
++#define TRAINERS_COUNT_EMERALD     976
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+ 
+ #if IS_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19133,3 +19133,83 @@ Ability: Intimidate
+ - Aerial Ace
+ - Take Down
+ - Quick Attack
++
++=== TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE ===
++Name: ELSIE
++Class: Lass
++Pic: Lass
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Snover
++Level: 33
++Ability: Snow Warning
++- Razor Leaf
++- Icy Wind
++
++Swinub
++Level: 33
++Ability: Oblivious
++- Ice Shard
++- Mud-Slap
++
++=== TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE ===
++Name: NEVE
++Class: Beauty
++Pic: Beauty
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Sealeo
++Level: 34
++Ability: Thick Fat
++- Aurora Beam
++- Water Pulse
++
++Vanillite
++Level: 34
++Ability: Ice Body
++- Icy Wind
++- Mist
++
++=== TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS ===
++Name: ROSS
++Class: Pokefan
++Pic: Pokefan M
++Gender: Male
++Music: Twins
++AI: Basic Trainer
++
++Swinub
++Level: 35
++Ability: Snow Cloak
++- Ice Shard
++- Powder Snow
++
++Vanillish
++Level: 35
++Ability: Ice Body
++- Icy Wind
++- Avalanche
++
++=== TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL ===
++Name: VAIL
++Class: Cooltrainer
++Pic: Cooltrainer F
++Gender: Female
++Music: Cool
++AI: Basic Trainer
++
++Sealeo
++Level: 37
++Ability: Thick Fat
++- Aurora Beam
++- Body Slam
++
++Piloswine
++Level: 38
++Ability: Thick Fat
++- Ice Fang
++- Ice Shard

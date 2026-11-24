@@ -13,7 +13,7 @@ script MeridianColdrunGym_Guide {
     if (flag(FLAG_BADGE08_GET)) {
         msgbox(format("Eight badges! PETRA usually sticks around to hear how the next match goes."), MSGBOX_NPC)
     } else {
-        msgbox(format("Match an intake to the day's pressure log and the footbridge drops. MINA has today's log at the ICEHOUSE."), MSGBOX_NPC)
+        msgbox(format("Match an intake to the day's pressure log and the footbridge drops. MINA has today's log at the ICEHOUSE.\pPETRA's ICE types crack under FIGHTING moves. Her WALREIN is part WATER, so ELECTRIC moves help there too."), MSGBOX_NPC)
     }
 }
 
@@ -90,3 +90,56 @@ text MeridianColdrunGym_PetraIntro {
 text MeridianColdrunGym_PetraLost {
     "Well handled. Come get your badge."
 }
+
+script MeridianColdrunGym_Elsie {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE, MeridianColdrunGym_ElsieIntro, MeridianColdrunGym_ElsieLost)
+    msgbox(format("The summer intake's shut all winter. I only come over here to watch the ice form."), MSGBOX_NPC)
+}
+
+text MeridianColdrunGym_ElsieIntro {
+    format("Brr! Standing by the intake keeps my team tough. Want to feel the chill?")
+}
+
+text MeridianColdrunGym_ElsieLost {
+    format("Okay, okay! I'm thawed out!")
+}
+
+script MeridianColdrunGym_Neve {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE, MeridianColdrunGym_NeveIntro, MeridianColdrunGym_NeveLost)
+    msgbox(format("PETRA reads the reservoir like a book. I'm still on the first page."), MSGBOX_NPC)
+}
+
+text MeridianColdrunGym_NeveIntro {
+    format("Ice is prettiest when it's holding still. Let's see if you can stay that calm.")
+}
+
+text MeridianColdrunGym_NeveLost {
+    format("Not a single crack in your nerve.")
+}
+
+script MeridianColdrunGym_Ross {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS, MeridianColdrunGym_RossIntro, MeridianColdrunGym_RossLost)
+    msgbox(format("My Vanillish loves this corner. The draft from the spillway keeps it nice and frosty."), MSGBOX_NPC)
+}
+
+text MeridianColdrunGym_RossIntro {
+    format("You made it across! My babies have been waiting for a visitor!")
+}
+
+text MeridianColdrunGym_RossLost {
+    format("Aww, they still look happy. That's what matters!")
+}
+
+script MeridianColdrunGym_Vail {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL, MeridianColdrunGym_VailIntro, MeridianColdrunGym_VailLost)
+    msgbox(format("PETRA's WALREIN holds a Sitrus Berry. Hit it hard, then hit it again before it eats."), MSGBOX_NPC)
+}
+
+text MeridianColdrunGym_VailIntro {
+    format("I'm PETRA's last check. Show me you can handle Thick Fat before you face hers.")
+}
+
+text MeridianColdrunGym_VailLost {
+    format("You're ready. Go on, she's watching.")
+}
+

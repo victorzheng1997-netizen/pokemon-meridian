@@ -1206,6 +1206,15 @@ def validate(warning_limit=12):
             and not interaction_reachable(cold_gym, petra, after_survey)
             and interaction_reachable(cold_gym, petra, after_intake),
             "Coldrun's winter intake must gate Petra")
+    cold_juniors = set().union(*(trainer_sight_tiles(cold_gym, f"MeridianColdrunGym_{name}", "0")
+                                 for name in ("Elsie", "Neve", "Ross", "Vail")))
+    cold_before = walk(maps, start, survey_flags, moved, ice_crossing | cold_juniors)
+    cold_after = walk(maps, start, survey_flags | {COLDRUN_PRESSURE_LOG}, moved, cold_juniors)
+    require(cold_juniors <= after_intake
+            and all(interaction_reachable(cold_gym, f"MeridianColdrunGym_{sign}", cold_before)
+                    for sign in ("Summer", "Winter", "Guide"))
+            and interaction_reachable(cold_gym, petra, cold_after),
+            "Coldrun Gym: the juniors must be reachable and avoidable on the way to both intakes and Petra")
     require(interaction_reachable(reedbud, "MeridianReedbud_Lever", after_badge), "Sluice wheel unreachable")
     require(not interaction_reachable(reedbud, "MeridianReedbud_Drum", after_badge), "Old drum reachable before the wheel")
     require(interaction_reachable(reedbud, "MeridianReedbud_Drum", after_sluice), "Old drum unreachable after the wheel")

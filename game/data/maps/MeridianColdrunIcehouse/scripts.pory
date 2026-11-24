@@ -7,14 +7,29 @@ script MeridianColdrunIcehouse_Chart {
 script MeridianColdrunIcehouse_Mina {
     lock
     faceplayer
-    if (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
-        msgbox(format("Winter intake for the GYM. And don't lose the log. Paper doesn't grow back like ice does."))
-    } else {
+    if (!flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
         msgbox(format("That blank on PELL's survey? My gauge showed a steady flow that whole hour. I wrote it down myself.\pTake a copy. PETRA can read it. Tell her the reservoir's on winter intake."))
         setflag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)
         msgbox(format("{PLAYER} took a copy of MINA's pressure log."))
+        call(MeridianColdrunIcehouse_BrickBreak)
+    } elif (!flag(FLAG_MERIDIAN_COLDRUN_BRICK_BREAK)) {
+        call(MeridianColdrunIcehouse_BrickBreak)
+    } else {
+        msgbox(format("Winter intake for the GYM. And don't lose the log. Paper doesn't grow back like ice does."))
     }
     release
+}
+
+script(local) MeridianColdrunIcehouse_BrickBreak {
+    msgbox(format("One more thing. We use this to split ice blocks. It works on PETRA's team, too."))
+    giveitem(ITEM_TM_BRICK_BREAK)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_COLDRUN_BRICK_BREAK)
+        msgbox(format("Brick Break is a FIGHTING move. It shatters REFLECT and LIGHT SCREEN on the way in."))
+    } else {
+        msgbox(format("No room in your Bag? I'll hold it here till you come back."))
+    }
+    return
 }
 
 script MeridianColdrunIcehouse_Ice {
