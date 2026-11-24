@@ -18,6 +18,11 @@
       "map": "MAP_MERIDIAN_CLOUDSTEP_PATH",
       "offset": 4,
       "direction": "left"
+    },
+    {
+      "map": "MAP_MERIDIAN_COLDRUN_PASS",
+      "offset": 0,
+      "direction": "right"
     }
   ],
   "object_events": [

@@ -1,0 +1,99 @@
+mapscripts MeridianColdrunPass_MapScripts {}
+
+script MeridianColdrunPass_Crew {
+    msgbox(format("Easy! The pass is still under clearance. Ice on every ledge from here to the tunnel.\pPETRA signs off on who goes up. Earn her GLACIER BADGE and I'll wave you through."), MSGBOX_NPC)
+}
+
+script MeridianColdrunPass_Sign {
+    msgbox("COLDRUN PASS\nEast: CROWN LANDING", MSGBOX_SIGN)
+}
+
+script MeridianColdrunPass_FallsSign {
+    msgbox(format("OUTLET FALLS\pThe upper tarn spills over here all winter. Keep to the snow, not the ice."), MSGBOX_SIGN)
+}
+
+script MeridianColdrunPass_ShelfItem {
+    finditem(ITEM_MAX_ETHER)
+}
+
+script MeridianColdrunPass_FieldItem {
+    finditem(ITEM_FULL_HEAL)
+}
+
+script MeridianColdrunPass_Sander {
+    trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_SANDER, MeridianColdrunPass_SanderIntro, MeridianColdrunPass_SanderLost)
+    msgbox(format("The tunnel's past the tarn, up the last stairs. Keep your team warm in there."), MSGBOX_NPC)
+}
+
+text MeridianColdrunPass_SanderIntro {
+    format("Top of the stairs is where the wind hits hardest. Let's see if your team can stand in it!")
+}
+
+text MeridianColdrunPass_SanderLost {
+    format("Okay, you stood in it. I'm the one getting blown over.")
+}
+
+script MeridianColdrunPass_Bjorn {
+    trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_BJORN, MeridianColdrunPass_BjornIntro, MeridianColdrunPass_BjornLost)
+    msgbox(format("I've hauled ice off this pass for twenty winters. It always comes back."), MSGBOX_NPC)
+}
+
+text MeridianColdrunPass_BjornIntro {
+    format("Hoo! A trainer on the pass already? The crews barely cleared the road!")
+}
+
+text MeridianColdrunPass_BjornLost {
+    format("Solid as the mountain. I respect that.")
+}
+
+script MeridianColdrunPass_Sigrid {
+    trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID, MeridianColdrunPass_SigridIntro, MeridianColdrunPass_SigridLost)
+    msgbox(format("Listen to the falls. That's the whole tarn talking."), MSGBOX_NPC)
+}
+
+text MeridianColdrunPass_SigridIntro {
+    format("I come to the pool to think. You're welcome to interrupt with a battle.")
+}
+
+text MeridianColdrunPass_SigridLost {
+    format("Hm. That gave me plenty to think about.")
+}
+
+script MeridianColdrunPass_Magnus {
+    trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS, MeridianColdrunPass_MagnusIntro, MeridianColdrunPass_MagnusLost)
+    msgbox(format("On a clear day you can see the headland lamp from up here. Not today, though."), MSGBOX_NPC)
+}
+
+text MeridianColdrunPass_MagnusIntro {
+    format("My birds ride the updraft off the falls. Want to see them dive?")
+}
+
+text MeridianColdrunPass_MagnusLost {
+    format("They dove. Straight into the snow.")
+}
+
+script MeridianColdrunPass_Freya {
+    trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_FREYA, MeridianColdrunPass_FreyaIntro, MeridianColdrunPass_FreyaLost)
+    msgbox(format("Training in the snow builds grip. And character. Mostly grip."), MSGBOX_NPC)
+}
+
+text MeridianColdrunPass_FreyaIntro {
+    format("Hyah! Morning drills! You're just in time to be one!")
+}
+
+text MeridianColdrunPass_FreyaLost {
+    format("Drills over. You win this round!")
+}
+
+script MeridianColdrunPass_Ingrid {
+    trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_INGRID, MeridianColdrunPass_IngridIntro, MeridianColdrunPass_IngridLost)
+    msgbox(format("Past the tunnel it's all downhill to the sea. Lucky you."), MSGBOX_NPC)
+}
+
+text MeridianColdrunPass_IngridIntro {
+    format("Last chance to turn back before the tunnel. Show me you won't!")
+}
+
+text MeridianColdrunPass_IngridLost {
+    format("Clearly you won't. Go on, then.")
+}

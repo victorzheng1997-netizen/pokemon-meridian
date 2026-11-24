@@ -1,0 +1,22 @@
+mapscripts MeridianCrownLandingChartHouse_MapScripts {}
+
+// Placeholder scene for Sol's story pass: Iona compares Mina's log with the storm records and clears the
+// player for the Drowned Gauge Station (Hush Trench, Phase 5).
+script MeridianCrownLandingChartHouse_Iona {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
+        msgbox(format("IONA: The trench is past the lamp, out on the open water. Go when you're ready. I'll keep the charts lit."))
+    } else {
+        msgbox(format("IONA: You must be the one PETRA wrote about. May I see MINA's log?"))
+        msgbox(format("IONA: A steady flow through the very hour every other record lost...\pAnd here, on my storm charts, the same hour. The weather starts piling up over HUSH TRENCH.\pSomething out there is drowning the coast's voice. The old gauge station sits right above the trench."))
+        setflag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)
+        msgbox(format("{PLAYER} received IONA's clearance for the DROWNED GAUGE STATION."))
+        msgbox(format("IONA: No boat will cross the strait in this. When you can swim it, the trench is yours to reach."))
+    }
+    release
+}
+
+script MeridianCrownLandingChartHouse_Clerk {
+    msgbox(format("IONA charts every current around the headland. She's the CHAMPION, too, but she'd rather you asked about the tides."), MSGBOX_NPC)
+}

@@ -67,7 +67,7 @@ script MeridianColdrunGym_Petra {
     } elif (!flag(FLAG_MERIDIAN_COLDRUN_ICE_BEAM)) {
         call(MeridianColdrunGym_GiveTM)
     } else {
-        msgbox(format("The crews are clearing COLDRUN PASS. Rest your team while they work."))
+        msgbox(format("COLDRUN PASS is open now. The east road takes you over to CROWN LANDING."))
     }
     release
 }

@@ -33,6 +33,7 @@ COPPER_BADGE = "FLAG_BADGE06_GET"
 SUMMIT_BADGE = "FLAG_BADGE07_GET"
 HIGHMOOR_SURVEY = "FLAG_MERIDIAN_HIGHMOOR_SURVEY"
 COLDRUN_PRESSURE_LOG = "FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG"
+GLACIER_BADGE = "FLAG_BADGE08_GET"
 # Emerald encounter behaviors with no surfable-water flag.
 LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
 # These story interiors use native ship grates but have no wild encounters.
@@ -50,6 +51,8 @@ COUNTER = 0x80
 RESERVED_WARP_ELEVATION = 255
 INTENTIONAL_DISCONNECTED_AREAS = {
     ("MeridianBellmouthStore1F", (3, 2), 4): "staff space behind Mae's counter",
+    ("MeridianCrownLandingChartHouse", (6, 7), 4): "inside the west display counter",
+    ("MeridianCrownLandingChartHouse", (12, 7), 4): "inside the east display counter",
     ("MeridianFogwatchShop", (0, 2), 4): "staff space behind the Fogwatch counter",
     ("MeridianCopperholdBikeShop", (3, 2), 3): "staff space behind the bike shop counter",
     ("MeridianBellmouthFerry", (7, 1), 31): "boarding area closed until postgame ferry service",
@@ -918,6 +921,8 @@ def validate(warning_limit=12):
     survey_flags = summit_flags | {HIGHMOOR_SURVEY}
     after_survey = walk(maps, start, survey_flags, moved, ice_crossing)
     after_intake = walk(maps, start, survey_flags | {COLDRUN_PRESSURE_LOG}, moved)
+    glacier_flags = survey_flags | {COLDRUN_PRESSURE_LOG, GLACIER_BADGE}
+    after_glacier = walk(maps, start, glacier_flags, moved)
     wrackyard = maps["MAP_MERIDIAN_WRACKYARD"]
     venn_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Venn", COPPER_BADGE)
     optional_yard_sights = set().union(*(trainer_sight_tiles(wrackyard, f"MeridianWrackyard_{name}", "0")
@@ -1034,6 +1039,7 @@ def validate(warning_limit=12):
         (after_summit, summit_flags, moved),
         (after_survey, survey_flags, moved),
         (after_intake, survey_flags | {COLDRUN_PRESSURE_LOG}, moved),
+        (after_glacier, glacier_flags, moved),
     ]
     deep_map_warnings(source_maps, maps, states, warning_limit)
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
@@ -1059,7 +1065,9 @@ def validate(warning_limit=12):
     seventh_badge_maps = {"MAP_MERIDIAN_CLOUDSTEP_PATH"} | {
         name for name in maps if name.startswith("MAP_MERIDIAN_COLDRUN")
     }
-    through_highmoor = set(maps) - seventh_badge_maps
+    # Past the pass crew: the tunnel and Crown Landing. The pass lane at x 0-3 is reachable before the badge.
+    eighth_badge_maps = {name for name in maps if name.startswith(("MAP_MERIDIAN_PASS_TUNNEL", "MAP_MERIDIAN_CROWN_LANDING"))}
+    through_highmoor = set(maps) - seventh_badge_maps - eighth_badge_maps
     through_copperhold = through_highmoor - sixth_badge_maps
     first_act = through_copperhold - third_badge_maps - fourth_badge_maps - fifth_badge_maps
     require({map_id for map_id, _, _ in after} == first_act - first_badge_maps - second_badge_maps,
@@ -1089,8 +1097,10 @@ def validate(warning_limit=12):
             and {map_id for map_id, _, _ in after_rescue} == through_highmoor - tower_upper,
             "The Copper Badge must open Copperline and the repaired bridge must open Highmoor")
     require({map_id for map_id, _, _ in after_summit} == through_highmoor
-            and {map_id for map_id, _, _ in after_survey} == set(maps),
-            "The Summit Badge and Pell's survey must gate Cloudstep Path and Coldrun")
+            and {map_id for map_id, _, _ in after_survey} == set(maps) - eighth_badge_maps
+            and {map_id for map_id, _, _ in after_intake} == set(maps) - eighth_badge_maps
+            and {map_id for map_id, _, _ in after_glacier} == set(maps),
+            "The Summit Badge and Pell's survey must gate Cloudstep Path and Coldrun, and the Glacier Badge Crown Landing")
     for bell in ("ShortBell", "LongBell"):
         require(interaction_reachable(bellmouth_gym, "MeridianBellmouthGym_" + bell, before_call),
                 f"Bellmouth's {bell} is unreachable before the practice call")
@@ -1220,6 +1230,24 @@ def validate(warning_limit=12):
     for event in ("NorthSign", "StonesSign", "SouthSign", "StonesItem", "OutlookItem", "Gate"):
         require(interaction_reachable(moor, f"MeridianMoorRoad_{event}", after_summit),
                 f"Moor Road {event} is unreachable after the Summit Badge")
+    # Slice 5: the pass crew holds the road until the Glacier Badge; SANDER holds the top of the first
+    # stairs and FINN the road below the tunnel mouth; IONA's clearance is reachable after the badge.
+    cold_pass = maps["MAP_MERIDIAN_COLDRUN_PASS"]
+    crown = maps["MAP_MERIDIAN_CROWN_LANDING"]
+    chart = maps["MAP_MERIDIAN_CROWN_LANDING_CHART_HOUSE"]
+    pass_before = {(x, y) for map_id, x, y in after_intake if map_id == cold_pass.id}
+    require(pass_before and all(x <= 3 for x, y in pass_before),
+            "Coldrun Pass must stay closed past the crew until the Glacier Badge")
+    sander = trainer_sight_tiles(cold_pass, "MeridianColdrunPass_Sander", "0")
+    before_sander = walk(maps, start, glacier_flags, moved, sander)
+    require(sander <= after_glacier and not any(m == "MAP_MERIDIAN_PASS_TUNNEL" for m, _, _ in before_sander),
+            "Coldrun Pass: SANDER's sight must cover every way up the first stairs")
+    finn_crown = trainer_sight_tiles(crown, "MeridianCrownLanding_Finn", "0")
+    before_finn = walk(maps, start, glacier_flags, moved, finn_crown)
+    require(finn_crown <= after_glacier and not any(m == chart.id for m, _, _ in before_finn),
+            "Crown Landing: FINN's sight must cover the road from the tunnel mouth")
+    require(interaction_reachable(chart, "MeridianCrownLandingChartHouse_Iona", after_glacier),
+            "Crown Landing: IONA is unreachable after the Glacier Badge")
     cold_juniors = set().union(*(trainer_sight_tiles(cold_gym, f"MeridianColdrunGym_{name}", "0")
                                  for name in ("Elsie", "Neve", "Ross", "Vail")))
     cold_before = walk(maps, start, survey_flags, moved, ice_crossing | cold_juniors)
@@ -1266,10 +1294,10 @@ def validate(warning_limit=12):
                 and interaction_reachable(cinder_gym, script, after_gate),
                 f"Cinder shutter must gate {script}")
     for checkpoint, location in checkpoints.items():
-        require(location in after_intake, f"Unreachable heal point: {checkpoint}")
+        require(location in after_glacier, f"Unreachable heal point: {checkpoint}")
     for area in source_maps:
         for x, y in area.warp_tiles:
-            require((area.id, *warp_access_position(area, x, y)) in after_intake,
+            require((area.id, *warp_access_position(area, x, y)) in after_glacier,
                     f"Unreachable warp in {area.name} at ({x}, {y})")
     gate = maps["MAP_MERIDIAN_BREAKWATER"]
     tern = next(event for event in gate.objects if event["local_id"] == "LOCALID_MERIDIAN_TERN")
@@ -1314,7 +1342,7 @@ def validate(warning_limit=12):
                 require(interaction_position_reachable(area, event, after_badge), f"Unreachable interaction: {label}")
     badge_stages = (
         (0, after), (1, after_drum), (2, after_upper_vent), (3, after_kiln),
-        (4, before_bridge), (5, before_tram), (6, after_rescue), (7, after_survey)
+        (4, before_bridge), (5, before_tram), (6, after_rescue), (7, after_survey), (8, after_glacier)
     )
     dex = validate_dex(source_maps, badge_stages)
     print(f"PASS: {len(maps)} native maps, reciprocal warps and connections, and gates through Coldrun Gym.")

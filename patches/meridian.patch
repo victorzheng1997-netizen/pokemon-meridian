@@ -8385,3 +8385,552 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
        "border_filepath": "data/layouts/MeridianMoorRoad/border.bin",
        "blockdata_filepath": "data/layouts/MeridianMoorRoad/map.bin",
        "layout_version": "emerald"
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -225,6 +225,11 @@ gStdScripts_End::
+ 	.include "data/maps/MeridianSignalTower2F/scripts.inc"
+ 	.include "data/maps/MeridianSignalTower3F/scripts.inc"
+ 	.include "data/maps/MeridianMoorRoad/scripts.inc"
++	.include "data/maps/MeridianColdrunPass/scripts.inc"
++	.include "data/maps/MeridianPassTunnel/scripts.inc"
++	.include "data/maps/MeridianCrownLanding/scripts.inc"
++	.include "data/maps/MeridianCrownLandingClinic/scripts.inc"
++	.include "data/maps/MeridianCrownLandingChartHouse/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10379,6 +10379,61 @@
+       "border_filepath": "data/layouts/MeridianMoorRoad/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianMoorRoad/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COLDRUN_PASS",
++      "name": "MeridianColdrunPass_Layout",
++      "width": 56,
++      "height": 26,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Sootopolis",
++      "border_filepath": "data/layouts/MeridianColdrunPass/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianColdrunPass/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_PASS_TUNNEL",
++      "name": "MeridianPassTunnel_Layout",
++      "width": 24,
++      "height": 16,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Cave",
++      "border_filepath": "data/layouts/MeridianPassTunnel/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianPassTunnel/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CROWN_LANDING",
++      "name": "MeridianCrownLanding_Layout",
++      "width": 60,
++      "height": 45,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Lilycove",
++      "border_filepath": "data/layouts/MeridianCrownLanding/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCrownLanding/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CROWN_LANDING_CLINIC",
++      "name": "MeridianCrownLandingClinic_Layout",
++      "width": 14,
++      "height": 11,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_PokemonCenter",
++      "border_filepath": "data/layouts/MeridianCrownLandingClinic/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCrownLandingClinic/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CROWN_LANDING_CHART_HOUSE",
++      "name": "MeridianCrownLandingChartHouse_Layout",
++      "width": 20,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_OceanicMuseum",
++      "border_filepath": "data/layouts/MeridianCrownLandingChartHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCrownLandingChartHouse/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1258,6 +1258,11 @@
+     "MeridianClayturnDayCare",
+     "MeridianSignalTower2F",
+     "MeridianSignalTower3F",
+-    "MeridianMoorRoad"
++    "MeridianMoorRoad",
++    "MeridianColdrunPass",
++    "MeridianPassTunnel",
++    "MeridianCrownLanding",
++    "MeridianCrownLandingClinic",
++    "MeridianCrownLandingChartHouse"
+   ]
+ }
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -1870,6 +1870,22 @@
+       "y": 7,
+       "width": 1,
+       "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_COLDRUN_PASS",
++      "name": "COLDRUN PASS",
++      "x": 19,
++      "y": 6,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_CROWN_LANDING",
++      "name": "CROWN LANDING",
++      "x": 20,
++      "y": 6,
++      "width": 1,
++      "height": 1
+     }
+   ]
+ }
+diff --git a/src/data/heal_locations.json b/src/data/heal_locations.json
+--- a/src/data/heal_locations.json
++++ b/src/data/heal_locations.json
+@@ -409,6 +409,12 @@
+       "map": "MAP_MERIDIAN_COLDRUN_CLINIC",
+       "x": 7,
+       "y": 5
++    },
++    {
++      "id": "HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC",
++      "map": "MAP_MERIDIAN_CROWN_LANDING_CLINIC",
++      "x": 7,
++      "y": 5
+     }
+   ]
+ }
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2405,6 +2405,11 @@ static bool32 SetContinueGameDestination(void)
+         [MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER_2F)] = {16, 2},
+         [MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER_3F)] = {3, 2},
+         [MAP_NUM(MAP_MERIDIAN_MOOR_ROAD)] = {20, 2},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_PASS)] = {2, 17},
++        [MAP_NUM(MAP_MERIDIAN_PASS_TUNNEL)] = {5, 11},
++        [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING)] = {45, 5},
++        [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_CLINIC)] = {7, 5},
++        [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_CHART_HOUSE)] = {9, 6},
+     };
+ 
+     if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -701,11 +701,11 @@
+ #define FLAG_ITEM_MERIDIAN_MOOR_ROAD_STAR_PIECE 0x280
+ #define FLAG_ITEM_MERIDIAN_MOOR_ROAD_SHARP_BEAK 0x281
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_MOOR_ROAD_REVIVE 0x282
+-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
+-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
+-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
+-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
+-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
++#define FLAG_ITEM_MERIDIAN_COLDRUN_PASS_MAX_ETHER 0x283
++#define FLAG_ITEM_MERIDIAN_COLDRUN_PASS_FULL_HEAL 0x284
++#define FLAG_HIDDEN_ITEM_MERIDIAN_COLDRUN_PASS_REVIVE 0x285
++#define FLAG_ITEM_MERIDIAN_PASS_TUNNEL_DRAGON_FANG 0x286
++#define FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE 0x287
+ #define FLAG_UNUSED_0x288  0x288 // Unused Flag
+ #define FLAG_UNUSED_0x289  0x289 // Unused Flag
+ #define FLAG_UNUSED_0x28A  0x28A // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -993,12 +993,21 @@
+ #define TRAINER_MERIDIAN_MOOR_MORAG                      979
+ #define TRAINER_MERIDIAN_MOOR_DUNCAN                     980
+ #define TRAINER_MERIDIAN_MOOR_FIONA                      981
++#define TRAINER_MERIDIAN_COLDRUN_PASS_SANDER             982
++#define TRAINER_MERIDIAN_COLDRUN_PASS_BJORN              983
++#define TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID             984
++#define TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS             985
++#define TRAINER_MERIDIAN_COLDRUN_PASS_FREYA              986
++#define TRAINER_MERIDIAN_COLDRUN_PASS_INGRID             987
++#define TRAINER_MERIDIAN_PASS_TUNNEL_CASPER              988
++#define TRAINER_MERIDIAN_PASS_TUNNEL_KIRSTY              989
++#define TRAINER_MERIDIAN_FINN_CROWN                      990
+ 
+ // Keep existing defeat flags at their saved indices. Additional trainer
+ // IDs use the permanent Meridian banks in constants/flags.h.
+ #define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
+ #define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
+-#define TRAINERS_COUNT_EMERALD     982
++#define TRAINERS_COUNT_EMERALD     991
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+ 
+ #if IS_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19365,3 +19365,267 @@ Ability: Unnerve
+ - Steel Wing
+ - Hone Claws
+ - Taunt
++
++=== TRAINER_MERIDIAN_COLDRUN_PASS_SANDER ===
++Name: SANDER
++Class: Cooltrainer
++Pic: Cooltrainer M
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Staraptor
++Level: 42
++Ability: Intimidate
++- Aerial Ace
++- Take Down
++- Quick Attack
++- Whirlwind
++
++Mudsdale
++Level: 43
++Ability: Stamina
++- High Horsepower
++- Heavy Slam
++- Rock Slide
++- Iron Defense
++
++=== TRAINER_MERIDIAN_COLDRUN_PASS_BJORN ===
++Name: BJORN
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Hiker
++AI: Basic Trainer
++
++Piloswine
++Level: 43
++Ability: Thick Fat
++- Ice Shard
++- Ancient Power
++- Rock Slide
++- Amnesia
++
++Gigalith
++Level: 43
++Ability: Sturdy
++- Rock Slide
++- Stealth Rock
++- Iron Defense
++- Sandstorm
++
++=== TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID ===
++Name: SIGRID
++Class: Expert
++Pic: Expert F
++Gender: Female
++Music: Intense
++AI: Basic Trainer
++
++Gastrodon
++Level: 43
++Ability: Storm Drain
++- Muddy Water
++- Earth Power
++- Ancient Power
++- Recover
++
++Floatzel
++Level: 44
++Ability: Swift Swim
++- Liquidation
++- Ice Fang
++- Aqua Jet
++- Crunch
++
++=== TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS ===
++Name: MAGNUS
++Class: Bird Keeper
++Pic: Bird Keeper
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Swellow
++Level: 44
++Ability: Guts
++- Air Slash
++- Aerial Ace
++- Quick Attack
++- Agility
++
++Talonflame
++Level: 44
++Ability: Flame Body
++- Acrobatics
++- Flame Charge
++- Aerial Ace
++- Flare Blitz
++
++Corviknight
++Level: 45
++Ability: Mirror Armor
++- Drill Peck
++- Steel Wing
++- Hone Claws
++- Taunt
++
++=== TRAINER_MERIDIAN_COLDRUN_PASS_FREYA ===
++Name: FREYA
++Class: Battle Girl
++Pic: Battle Girl
++Gender: Female
++Music: Intense
++AI: Basic Trainer
++
++Breloom
++Level: 45
++Ability: Effect Spore
++- Seed Bomb
++- Brick Break
++- Mach Punch
++- Leech Seed
++
++Hariyama
++Level: 45
++Ability: Thick Fat
++- Force Palm
++- Knock Off
++- Bulk Up
++- Rock Slide
++
++=== TRAINER_MERIDIAN_COLDRUN_PASS_INGRID ===
++Name: INGRID
++Class: Cooltrainer
++Pic: Cooltrainer F
++Gender: Female
++Music: Cool
++AI: Check Bad Move / Try To Faint
++
++Gliscor
++Level: 45
++Ability: Hyper Cutter
++- X-Scissor
++- Night Slash
++- U-turn
++- Acrobatics
++
++Abomasnow
++Level: 45
++Ability: Snow Warning
++- Wood Hammer
++- Ice Shard
++- Icy Wind
++- Aurora Veil
++
++Mamoswine
++Level: 46
++Ability: Oblivious
++- Ice Fang
++- Ice Shard
++- Earthquake
++- Rock Slide
++
++=== TRAINER_MERIDIAN_PASS_TUNNEL_CASPER ===
++Name: CASPER
++Class: Ruin Maniac
++Pic: Ruin Maniac
++Gender: Male
++Music: Hiker
++AI: Basic Trainer
++
++Coalossal
++Level: 44
++Ability: Flame Body
++- Rock Slide
++- Flamethrower
++- Stealth Rock
++- Rapid Spin
++
++Camerupt
++Level: 44
++Ability: Solid Rock
++- Earth Power
++- Lava Plume
++- Rock Slide
++- Yawn
++
++Excadrill
++Level: 45
++Ability: Sand Force
++- Rock Slide
++- Dig
++- Metal Claw
++- Swords Dance
++
++=== TRAINER_MERIDIAN_PASS_TUNNEL_KIRSTY ===
++Name: KIRSTY
++Class: Hex Maniac
++Pic: Hex Maniac
++Gender: Female
++Music: Suspicious
++AI: Basic Trainer
++
++Crobat
++Level: 45
++Ability: Inner Focus
++- Cross Poison
++- Air Cutter
++- Bite
++- Haze
++
++Exploud
++Level: 45
++Ability: Soundproof
++- Uproar
++- Stomp
++- Shadow Ball
++- Rock Slide
++
++Krookodile
++Level: 46
++Ability: Intimidate
++- Earthquake
++- Crunch
++- Foul Play
++- Rock Tomb
++
++=== TRAINER_MERIDIAN_FINN_CROWN ===
++Name: FINN
++Class: Camper
++Pic: Camper
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 44
++Ability: Keen Eye
++- Surf
++- Air Slash
++- Tailwind
++- Protect
++
++Magnezone
++Level: 45
++Ability: Sturdy
++- Discharge
++- Flash Cannon
++- Tri Attack
++- Thunder Wave
++
++Roserade
++Level: 45
++Ability: Natural Cure
++- Giga Drain
++- Sludge Bomb
++- Shadow Ball
++- Synthesis
++
++Lycanroc @ Sitrus Berry
++Level: 47
++Ability: Keen Eye
++- Accelerock
++- Rock Slide
++- Crunch
++- Brick Break
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -38012,6 +38012,75 @@
+             ]
+           }
+         },
++        {
++          "map": "MAP_MERIDIAN_PASS_TUNNEL",
++          "base_label": "gMeridianPassTunnel",
++          "land_mons": {
++            "encounter_rate": 8,
++            "mons": [
++              {
++                "min_level": 41,
++                "max_level": 43,
++                "species": "SPECIES_GOLBAT"
++              },
++              {
++                "min_level": 41,
++                "max_level": 43,
++                "species": "SPECIES_GRAVELER"
++              },
++              {
++                "min_level": 41,
++                "max_level": 43,
++                "species": "SPECIES_BOLDORE"
++              },
++              {
++                "min_level": 42,
++                "max_level": 44,
++                "species": "SPECIES_GOLBAT"
++              },
++              {
++                "min_level": 42,
++                "max_level": 44,
++                "species": "SPECIES_GRAVELER"
++              },
++              {
++                "min_level": 42,
++                "max_level": 44,
++                "species": "SPECIES_HARIYAMA"
++              },
++              {
++                "min_level": 43,
++                "max_level": 45,
++                "species": "SPECIES_BOLDORE"
++              },
++              {
++                "min_level": 43,
++                "max_level": 45,
++                "species": "SPECIES_HARIYAMA"
++              },
++              {
++                "min_level": 43,
++                "max_level": 45,
++                "species": "SPECIES_GOLBAT"
++              },
++              {
++                "min_level": 44,
++                "max_level": 45,
++                "species": "SPECIES_GRAVELER"
++              },
++              {
++                "min_level": 44,
++                "max_level": 45,
++                "species": "SPECIES_BOLDORE"
++              },
++              {
++                "min_level": 44,
++                "max_level": 45,
++                "species": "SPECIES_HARIYAMA"
++              }
++            ]
++          }
++        },
+         {
+           "map": "MAP_MERIDIAN_COLDRUN_ICEHOUSE",
+           "base_label": "gMeridianColdrunIcehouse",

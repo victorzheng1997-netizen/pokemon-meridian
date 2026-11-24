@@ -1,0 +1,42 @@
+mapscripts MeridianCrownLanding_MapScripts {}
+
+script MeridianCrownLanding_Sign {
+    msgbox(format("CROWN LANDING\pThe headland's door to the sea."), MSGBOX_SIGN)
+}
+
+script MeridianCrownLanding_AvenueSign {
+    msgbox(format("MARKET AVENUE\pCLINIC and MARKET on the high road. CHART HOUSE down by the quay."), MSGBOX_SIGN)
+}
+
+script MeridianCrownLanding_ChartSign {
+    msgbox(format("CROWN LANDING CHART HOUSE\pCharts, tides and sailing clearances."), MSGBOX_SIGN)
+}
+
+script MeridianCrownLanding_FerryNotice {
+    msgbox(format("FERRY OFFICE NOTICE\pNo sailings while the strait is this rough. GULL'S REST service will resume when the weather settles."), MSGBOX_SIGN)
+}
+
+script MeridianCrownLanding_Dockhand {
+    if (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
+        msgbox(format("IONA cleared you for the trench? Then you'll need to swim it. Nothing that floats is going out there."), MSGBOX_NPC)
+    } else {
+        msgbox(format("See those waves past the lamp? That's VICTORY STRAIT. Nobody's crossed it in weeks."), MSGBOX_NPC)
+    }
+}
+
+script MeridianCrownLanding_Walker {
+    msgbox(format("They say a green shape crossed the clouds over the strait. My grandmother says that's how storms end."), MSGBOX_NPC)
+}
+
+script MeridianCrownLanding_Finn {
+    trainerbattle_single(TRAINER_MERIDIAN_FINN_CROWN, MeridianCrownLanding_FinnIntro, MeridianCrownLanding_FinnLost)
+    msgbox(format("IONA's at the chart house by the quay. Show her MINA's log. I'll be right behind you."), MSGBOX_NPC)
+}
+
+text MeridianCrownLanding_FinnIntro {
+    format("There you are! I came over the pass the moment PETRA sent word.\pEvery log we've found points out to sea. Before we take it to IONA, one more battle. For old times' sake!")
+}
+
+text MeridianCrownLanding_FinnLost {
+    format("Ha... You really have gotten good. Okay. Let's go find out what's out there.")
+}

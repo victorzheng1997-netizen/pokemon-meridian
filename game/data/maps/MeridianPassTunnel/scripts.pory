@@ -1,0 +1,31 @@
+mapscripts MeridianPassTunnel_MapScripts {}
+
+script MeridianPassTunnel_Item {
+    finditem(ITEM_DRAGON_FANG)
+}
+
+script MeridianPassTunnel_Casper {
+    trainerbattle_single(TRAINER_MERIDIAN_PASS_TUNNEL_CASPER, MeridianPassTunnel_CasperIntro, MeridianPassTunnel_CasperLost)
+    msgbox(format("Old crews carved this tunnel by hand. You can still see the pick marks."), MSGBOX_NPC)
+}
+
+text MeridianPassTunnel_CasperIntro {
+    format("This little chamber's mine! I've been charting every crack in it!")
+}
+
+text MeridianPassTunnel_CasperLost {
+    format("Fine, fine. Chart it yourself.")
+}
+
+script MeridianPassTunnel_Kirsty {
+    trainerbattle_single(TRAINER_MERIDIAN_PASS_TUNNEL_KIRSTY, MeridianPassTunnel_KirstyIntro, MeridianPassTunnel_KirstyLost)
+    msgbox(format("Something big moves through these rocks at night. I only ever hear it."), MSGBOX_NPC)
+}
+
+text MeridianPassTunnel_KirstyIntro {
+    format("Fufufu... The dark in here likes company.")
+}
+
+text MeridianPassTunnel_KirstyLost {
+    format("The dark doesn't like losing, though.")
+}

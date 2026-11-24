@@ -1,0 +1,18 @@
+mapscripts MeridianCrownLandingClinic_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC)
+    }
+}
+
+script MeridianCrownLandingClinic_Nurse {
+    lock
+    faceplayer
+    msgbox(format("Welcome to CROWN LANDING. Shall I rest your Pokémon after that climb?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        playfanfare(MUS_HEAL)
+        special(HealPlayerParty)
+        waitfanfare
+        msgbox(format("All rested. Mind the sea spray on the quay."))
+    }
+    release
+}

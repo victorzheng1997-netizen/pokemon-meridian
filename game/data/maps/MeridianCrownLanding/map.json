@@ -1,0 +1,126 @@
+{
+  "id": "MAP_MERIDIAN_CROWN_LANDING",
+  "name": "MeridianCrownLanding",
+  "layout": "LAYOUT_MERIDIAN_CROWN_LANDING",
+  "music": "MUS_LILYCOVE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_CROWN_LANDING",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_CROWN_FINN",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 44,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianCrownLanding_Finn",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CROWN_DOCKHAND",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 50,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCrownLanding_Dockhand",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CROWN_WALKER",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 34,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCrownLanding_Walker",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 45,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_PASS_TUNNEL",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 53,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_CROWN_LANDING_CLINIC",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_CROWN_LANDING_CHART_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_CROWN_LANDING_CHART_HOUSE",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 47,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianCrownLanding_Sign"
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianCrownLanding_AvenueSign"
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianCrownLanding_ChartSign"
+    },
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 37,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianCrownLanding_FerryNotice"
+    }
+  ]
+}
