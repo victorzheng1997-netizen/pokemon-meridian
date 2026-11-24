@@ -7001,3 +7001,24 @@ index 2e07fb14..22046a18 100644
  #define FLAG_MERIDIAN_RELAY_HQ_BLAST_DOOR 0x276
  #define FLAG_MERIDIAN_RELAY_HQ_GREEN_PRESSED 0x277
  #define FLAG_UNUSED_0x278  0x278 // Unused Flag
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index b0f87664..b5881aca 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -17409,7 +17409,7 @@ Ability: Sturdy
+ - Spark
+ - Electro Ball
+ - Magnet Rise
+-- Tri Attack
++- Gyro Ball
+ 
+ Dedenne
+ Level: 30
+@@ -18552,7 +18552,6 @@ Magneton
+ Level: 30
+ Ability: Sturdy
+ - Spark
+-- Tri Attack
+ - Gyro Ball
+ - Thunder Wave
+ 
