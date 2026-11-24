@@ -1563,3 +1563,36 @@ Claude composed the layouts and did the wiring for Sol's audit ([Copperline](doc
 - **Highmoor Gym (V):** keeps its earlier 8.
 
 **Not exercised yet:** the Badge 7 earned pacing runs (running) and an mGBA frame of the new waterfall.
+
+## Badge 8: the three-floor Signal Tower (2026-11-24)
+
+Claude composed the floors and did the wiring for Sol's audit ([wiring](docs/badge8/TOWER_WIRING.md), [zoning](docs/badge8/ZONING.md)). Neon researched the native assemblies, drafted the crew teams, and walked ROM `a284fd34…2104` with D-pad input (`.local/qa/neon-badge8-tower-walk/`, 106 frames, 4 sheets). Six of the nine checkpoints passed outright. Two found defects, both fixed in ROM `2b9212c7…850c`, and one was a mistake in my brief.
+
+- **Gate and story:**
+  - Before the Summit Badge, HALE's trigger turns the player back to (13, 3), and 2F can't be reached.
+  - After Corwin, HALE and LARK both battle as required: HALE at (13, 2), LARK when the player reaches (10, 7) on the catwalk.
+  - The reset lights the console (`0x004` → `0x005`). Pell gives the survey. The 2F board and the 1F log both switch state. Highmoor's east gate opens into Cloudstep.
+- **Optional:**
+  - VERA, OTTO, BRANT and ASTRID can each be skipped on the main route, and each one's sight line starts its battle.
+  - The Magnet (`0x27A`) and the hidden Ultra Ball (`0x27B`) persist through Continue.
+- **Old saves:** a native Badge 7 save inside the old room at (11, 8) resumes in place. One at (11, 9), now under the east desk, resumes at (7, 9). Both keep the party, and both show the lit console and Pell's Cloudstep line.
+- **Defects fixed in `2b9212c7…850c`:**
+  - The storm-watch rota put three lines in one text box, so the third line never appeared. It's now split with `\p`.
+  - With a full Bag, the Magnet ball did nothing and showed no message. It now uses the native `finditem`. Copperline's PP Up had the same silent `giveitem` pattern from Badge 7 and gets the same fix.
+- **My mistake in the brief:** Continue keeps a saved cell that is still walkable. Only a blocked cell moves to the map's Continue cell. The wiring doc now says so.
+- **Parity:** at HALE and LARK, the starter was the top level or tied for it: Grotle 29/29 and Braixen 33/33. Neon's Turtwig party whited out to VERA, an optional fight. The Fennekin party beat all four optional trainers.
+- **Static checks:** the validator passes on all 95 maps with no new advisories. Legality finds 0 problems.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Signal Tower 1F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Signal Tower 2F | 9 | 9 | 9 | 9 | 8 | 9 | 8 | 9 |
+| Signal Tower 3F | 9 | 8 | 9 | 9 | 9 | 9 | 8 | 9 |
+
+**Why the 8s:**
+- **1F (V):** the storm desk and the paired chart tables sit close to the Space Center's own arrangement.
+- **3F (V):** the floor south of the receiver bank is open steel with only the survey table and the rota bench.
+- **R on 1F and 2F:** the Ultra Ball and the Magnet are placeholders until Sol's item pass.
+- **F on 2F and 3F:** the two fixes need Neon's recheck on `2b9212c7…850c`.
+
+**Not exercised yet:** the full-Bag retry of the Magnet and of Copperline's PP Up, and the split rota, both on the fixed ROM.

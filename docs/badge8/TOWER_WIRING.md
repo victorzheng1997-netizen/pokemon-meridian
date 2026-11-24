@@ -21,7 +21,7 @@ All three floors use **Building + Facility**, Neon's recommendation. Facility su
 - **Stairs:** the stairs on each floor sit at the opposite end from the floor's arrival point, so no stair is stacked above another.
 - **Wall row:** row 0's top-wall tiles are passable in the native maps. Here they're blocked, so the validator finds no stray components.
 - **Save safety:** 1F keeps its size, its door cells (7, 11) and (8, 11), Highmoor's warp 2, and the Continue cell (7, 9), which stays walkable floor.
-  - An old save inside today's room always resumes at (7, 9).
+  - `SetContinueGameDestination` keeps a saved cell that is still walkable, and moves a blocked one to the map's Continue cell. Neon confirmed both on `tw2`: an old save at (11, 8) resumed in place, and one at (11, 9), now under the east desk, resumed at (7, 9).
   - Pell, the reset and the survey moved to 3F with the same flags (`FLAG_MERIDIAN_HIGHMOOR_SIGNAL`, `FLAG_MERIDIAN_HIGHMOOR_SURVEY`).
   - The receiver log stays on 1F. It still switches to the watch record after the survey.
 

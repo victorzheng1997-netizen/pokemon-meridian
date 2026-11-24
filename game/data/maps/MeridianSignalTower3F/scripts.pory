@@ -41,7 +41,7 @@ script MeridianSignalTower3F_Pell {
 }
 
 script MeridianSignalTower3F_WatchLog {
-    msgbox(format("STORM WATCH ROTA\pHALE: lobby and stairs.\nLARK: shaft catwalk.\nBRANT, ASTRID: receiver deck.\pNobody sleeps until the signal's back."), MSGBOX_SIGN)
+    msgbox(format("STORM WATCH ROTA\pHALE: lobby and stairs.\nLARK: shaft catwalk.\pBRANT, ASTRID: receiver deck.\pNobody sleeps until the signal's back."), MSGBOX_SIGN)
 }
 
 script MeridianSignalTower3F_Brant {

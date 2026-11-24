@@ -177,13 +177,7 @@ text MeridianCopperline_PerrinLost {
 }
 
 script MeridianCopperline_PpUp {
-    lock
-    giveitem(ITEM_PP_UP)
-    if (var(VAR_RESULT) == TRUE) {
-        setflag(FLAG_ITEM_MERIDIAN_COPPERLINE_PP_UP)
-        removeobject(LOCALID_MERIDIAN_COPPERLINE_PP_UP)
-    }
-    release
+    finditem(ITEM_PP_UP)
 }
 
 script MeridianCopperline_LookoutSign {

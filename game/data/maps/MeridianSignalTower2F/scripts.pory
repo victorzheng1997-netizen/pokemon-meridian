@@ -27,13 +27,7 @@ text MeridianSignalTower2F_OttoLost {
 }
 
 script MeridianSignalTower2F_Magnet {
-    lock
-    giveitem(ITEM_MAGNET)
-    if (var(VAR_RESULT) == TRUE) {
-        setflag(FLAG_ITEM_MERIDIAN_SIGNAL_TOWER_MAGNET)
-        removeobject(LOCALID_MERIDIAN_SIGNAL_TOWER_MAGNET)
-    }
-    release
+    finditem(ITEM_MAGNET)
 }
 
 script MeridianSignalTower2F_Board {
