@@ -83,7 +83,7 @@ Victor wants the Gym Leaders and their juniors more in line with Emerald. Route 
 - **The gap now.** Meridian's Gym aces are 11, 16, 20, 23, 27, 32, 37 and 44. Emerald's are 15, 19, 24, 29, 31, 33, 42 and 46. So Meridian runs 1–6 levels lower, with the largest gap at Badge 4. Every Meridian Leader has three Pokémon. Emerald's Leaders have four from Wattson on, and Winona and Juan have five.
 - **Scope:**
   - Leader levels and team sizes.
-  - Junior levels and counts. Meridian's juniors start in the native Emerald Gyms' range.
+  - Junior levels and counts, matched to Emerald's Gym trainers.
   - Then route trainers, wild levels and the [level-curve model](BADGE_LEVEL_CURVE.md), so the experience available before each Gym still reaches it.
 - **Standards that still apply:**
   - Gen 9 legality.
