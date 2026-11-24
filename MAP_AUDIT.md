@@ -1512,7 +1512,7 @@ These replace the earlier rows for those three maps. Copperhold itself keeps R 8
 
 Claude composed the layouts and did the wiring for Sol's audit ([Copperline](docs/badge7/COPPERLINE_LAYOUT.md), [Windbreak and the Day Care](docs/badge7/WINDBREAK_WIRING.md), [Clayturn](docs/badge7/CLAYTURN_DAYCARE_LAYOUT.md)). Neon drafted the four rooms and walked ROM `9686827e…1e87` with D-pad input (`.local/qa/neon-badge7-walk/`, 224 frames, 6 sheets). Four of five checkpoints passed.
 
-- **Copperline (fail, now fixed):** Lis, with sight 3, walked into the one-tile pass to start her battle and stayed at (71, 17), blocking it until the map reloaded (`cl_15b_lis_blocks_pass.png`). ROM `7efcc852…43e6` cuts her sight to 1. Every traveller has to step on (72, 17) to leave the pass, so she still covers it and never moves. Neon is rechecking this.
+- **Copperline (fail, now fixed):** Lis, with sight 3, walked into the one-tile pass to start her battle and stayed at (71, 17), blocking it until the map reloaded (`cl_15b_lis_blocks_pass.png`). ROM `7efcc852…43e6` cuts her sight to 1. Every traveller has to step on (72, 17) to leave the pass, so she still covers it and never moves. Neon's recheck on that ROM passed 3/3 (`.local/qa/neon-badge7-walk/lis-recheck/`). Eastbound, Lis triggers only at (72, 17) and stays at (73, 17). The pass is clear both ways after her battle. Westbound with her unbeaten, she triggers at (72, 17) and doesn't move.
 - **Everything else on Copperline passed:**
   - the bridge, the high trail, the stairs, the lookout and its sign;
   - the PP Up (`0x278`) and the hidden Revive (`0x279`);
@@ -1540,7 +1540,7 @@ Claude composed the layouts and did the wiring for Sol's audit ([Copperline](doc
 
 | Map | T | V | W | N | R | C | F | G |
 | --- | -: | -: | -: | -: | -: | -: | -: | -: |
-| Copperline (84 × 26) | 8 | 8 | 8 | 9 | 9 | 9 | 8 | 9 |
+| Copperline (84 × 26) | 8 | 8 | 8 | 9 | 9 | 9 | 9 | 9 |
 | Windbreak Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
 | Windbreak Watch House | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 |
 | Windbreak Hearth House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
@@ -1553,7 +1553,6 @@ Claude composed the layouts and did the wiring for Sol's audit ([Copperline](doc
 - **Copperline:**
   - **T and V:** the saddle's two rock masses are square blocks with a repeated middle row, and the new ledge band is long and straight.
   - **W:** the river ran off the north edge into the woods with no bank. ROM `6b1de671…9d56` adds Route 119's native waterfall (lip `0BB`/`0B3`, body `0B9`, foam `02C`/`034`/`03C`) at (18–23, 0–4) between the gorge walls, so the river now starts from a fall. W stays at 8 until an mGBA frame shows the animation.
-  - **F:** waits on Neon's recheck of Lis on the fixed ROM.
 - **Windbreak:**
   - **T:** the stone rim's open south ends stop without an end cap. Emerald has no end piece for this rim.
   - **V:** the lawns either side of the lane are open. The lookout faces a rock face rather than a visible view.
@@ -1563,4 +1562,4 @@ Claude composed the layouts and did the wiring for Sol's audit ([Copperline](doc
 - **Clayturn (V):** keeps its earlier 8, and the new plot doesn't change that.
 - **Highmoor Gym (V):** keeps its earlier 8.
 
-**Not exercised yet:** Neon's Lis recheck on `7efcc852…43e6`, the Badge 7 earned pacing runs (queued), and an mGBA frame of the new waterfall.
+**Not exercised yet:** the Badge 7 earned pacing runs (running) and an mGBA frame of the new waterfall.
