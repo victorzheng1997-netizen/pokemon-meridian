@@ -24,14 +24,15 @@ This covers two pieces of the approved [Badge 7 zoning](ZONING.md): Copperline's
 
 **Checks on the draft:**
 - Every walkable cell is reachable from the Copperhold seam, except the river, which was already like that.
-- With Lis's sight cells (70–72, 17) treated as solid, the east exit can't be reached, so Lis covers the only pass.
+- With Lis's sight cell (72, 17) treated as solid, the east exit can't be reached, so Lis covers the only pass.
+- **Fix after Neon's walk (wire6):** with sight 3, Lis walked into the one-tile pass to start the battle and then stayed at (71, 17), blocking it. Every traveller must step on (72, 17) to leave the pass, so sight 1 still guarantees the fight, and she never moves.
 - New ground is reachable only across the bridge, so a pre-rescue save can't get there.
 
 ### Proposed events (for whoever wires; IDs from Sol's reservation)
 
 | Who / what | Cell | Facing, sight | Role |
 | --- | --- | --- | --- |
-| Lis | (73, 17) | left, 3 | **Required**: covers the saddle pass |
+| Lis | (73, 17) | left, **1** | **Required**: covers the saddle pass exit (72, 17) |
 | Rho | (61, 4) | down, 2 | Optional, at the lookout |
 | Draft A | (52, 6) | left, 4 | Optional, over the high grass bed |
 | Draft B | (56, 17) | left, 3 | Optional, over the west basin |
