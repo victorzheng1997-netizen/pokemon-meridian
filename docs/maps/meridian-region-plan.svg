@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 811" width="690" height="811" role="img" aria-labelledby="meridian-sketch-title meridian-sketch-desc">
     <title id="meridian-sketch-title">Meridian Coast regional design reference</title>
-    <desc id="meridian-sketch-desc">North is up. The main route passes Seabell Town, Lantern Town, Saltbloom Town, Tidepool Cave, Reedcross Village, Reedbud Town, Cinder Quay, Clayturn Town, Bellmouth City, Fogwatch Village, Wrackford Port, Copperhold City, Windbreak Village, Highmoor Town, and Coldrun Village. Crown Landing connects to the planned League approach and Gull’s Rest Island. Circles number the Gyms in badge order. Squares mark the eight Gym-free settlements; filled squares are playable. Thinner lines mark the optional side routes: Reedwater Loop south of Reedcross Village, and Old Quarry Road from Cinder Quay to Lantern Tunnel near Saltbloom Town.</desc>
+    <desc id="meridian-sketch-desc">North is up. The main route passes Seabell Town, Lantern Town, Saltbloom Town, Tidepool Cave, Reedcross Village, Reedbud Town, Cinder Quay, Clayturn Town, Bellmouth City, Fogwatch Village, Wrackford Port, Copperhold City, Windbreak Village, Highmoor Town, and Coldrun Village. Crown Landing connects to the planned League approach and Gull’s Rest Island. Circles number the Gyms in badge order. Squares mark the eight Gym-free settlements; filled squares are playable. Thinner lines mark the optional side routes: Reedwater Loop south of Reedcross Village, Old Quarry Road from Cinder Quay to Lantern Tunnel near Saltbloom Town, and Moor Road from Highmoor Town down to Bellmouth City.</desc>
   <style>
     .shore { fill: #3b4d3b; stroke: #7dac9f; stroke-width: 2; stroke-linejoin: round; }
     .shoreline { fill: none; stroke: #7dac9f; stroke-width: 1.5; opacity: .32; }
@@ -102,6 +102,7 @@
       <path class="line trail" d="M296 111q-45-17-68 16t-75 31"/>
       <path class="line existing side" d="M424 619q2 20 29 21t29-17"/>
       <path class="line existing side" d="M584 613C578 586 556 560 512 551S420 540 372 540 300 550 295 590 294 630 299 643"/>
+      <path class="line existing side" d="M367 251C345 268 320 300 335 330S420 372 455 398"/>
       <path class="line existing" d="M598 386q19-7 36 13"/>
       <path class="line existing" d="m474 466-10-10-7 12"/>
       <path class="line" stroke="#a9daf6" d="m104 258 5 10 10-4"/>
@@ -121,6 +122,7 @@
       <text class="on-land minor" x="565" y="588" text-anchor="middle">Sedge Flats</text>
       <text class="on-land minor side-label" x="453" y="654" text-anchor="middle">Reedwater Loop</text>
       <text class="on-land minor side-label" x="456" y="533" text-anchor="middle">Old Quarry Road</text>
+      <text class="on-land minor side-label" x="352" y="368" text-anchor="end">Moor Road</text>
 
 
 
@@ -177,7 +179,7 @@
       <text class="on-land" x="520" y="305" text-anchor="middle">Copperhold City</text>
       <g class="gym-free planned" data-town="Windbreak Village" role="img" aria-label="Windbreak Village, planned settlement without a Gym">
         <rect class="town-pin" x="433.5" y="251.2" width="13" height="13" rx="1.8"/>
-        <text class="on-land" x="414" y="280" text-anchor="middle">Windbreak Village</text>
+        <text class="on-land" x="422" y="280" text-anchor="middle">Windbreak Village</text>
       </g>
       <circle class="gym-existing" cx="376" cy="243" r="10"/><text class="badge" x="376" y="243">7</text>
       <text class="on-land" x="360" y="247" text-anchor="end">Highmoor Town</text>
