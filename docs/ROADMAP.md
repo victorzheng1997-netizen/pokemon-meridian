@@ -100,6 +100,13 @@ Victor decided to leave these items until the release polish pass. The pass brin
 - **Emerald feature parity (Victor, 2026-11-23).** Match the systems a player expects from Emerald. Start with an audit of which systems Meridian already has, then decide what to add. Do this before the map and dialogue passes, because new features bring new maps and lines.
   - **Already in:** berry trees, fishing with all three rods, the Mach Bike, move tutors, the Name Rater, PC storage, Exp. Share and the planned Windbreak Day Care.
   - **Not found in the docs yet:** double battles and tag battles, NPC trades, a roaming legendary, a Safari Zone, contests with Pokéblocks, Secret Bases, a rematch system like Match Call, the Dive and Waterfall field moves, and a Frontier-style facility (Phase 6 plans a Battle Tower). Field moves follow Victor's preference: no Cut or Rock Smash-style blockers, and Surf is fine.
+- **Gift Pokémon (Victor, 2026-11-23).** Add a few fun, strong gifts, such as the other starters or iconic Pokémon. Details to be settled later, as part of feature parity. The candidates so far:
+  - **In the current Pokédex plan:** the two starters the player didn't pick, from Larch after a milestone; Mudkip, which also closes the [single-save gap](POKEDEX_ROSTER_PLAN.md#verification-and-decisions-still-open); and Beldum from Iona after the League, like Steven's gift.
+  - **New species:** a Lileep or Anorith fossil from Old Quarry Road, revived at Bellmouth Museum; Lapras at Crown Landing when Surf opens; and Eevee.
+  - **Rules:**
+    - Gen 9 legal, with gift levels at or below the curve, so starter parity holds.
+    - One-time flags that persist through Save and Continue, and a full-party fallback.
+    - Sol owns the species, levels and flags.
 - **Dialogue pass (Victor, 2026-11-23).** One full read of every line in the game, after Phase 5 and 6 add their story text. The goal is Gen 3 warmth and a distinct voice for each important speaker, because Victor found the current drafts too stiff. The pass covers signs, names, directions that update as objectives complete, and repeat lines. Each revised line is read in mGBA, including branches and repeat conversations. Sol drafts story lines and Claude edits them.
 - **Pokédex completion (Victor, 2026-11-23).** Settle the open decisions in the [roster plan](POKEDEX_ROSTER_PLAN.md#verification-and-decisions-still-open): breeding access, alternatives to trade evolution, and whether one save can complete the regional Pokédex. Then verify that every entry can be obtained.
 - **Items and money (Victor, 2026-11-23).** Compare shop stock, TM placement, prize money and hidden-item density with Emerald, so rewards feel familiar.
