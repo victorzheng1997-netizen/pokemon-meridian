@@ -1,6 +1,6 @@
 # Badge 7 zoning: the longer Copperline, Windbreak Village and the Highmoor Gym juniors
 
-**Status:** Victor approved this batch on 2026-11-23 with **option A** (Windbreak's third door is a Day Care). Claude drafted it from the maps at `b661b6c`, Sol's earlier late-Gym proposal ([late-gyms](../pilot/late-gyms/README.md)) and the curve drafts in [`expansion-curve.json`](../pilot/expansion-curve.json). Rows marked **Sol** are proposals that Sol confirms or replaces before reserving IDs. This is the first batch of Slice 4 (Badges 7–8 in the [expansion plan](../EXPANSION_PLAN.md#order-of-work)).
+**Status:** Victor approved this batch on 2026-11-23. He first picked option A (a Day Care in Windbreak), then moved the Day Care earlier, to a new building in **Clayturn Town** between Gyms 3 and 4 (see [Day Care](#day-care-clayturn-town)). Windbreak's third door is a house. Claude drafted it from the maps at `b661b6c`, Sol's earlier late-Gym proposal ([late-gyms](../pilot/late-gyms/README.md)) and the curve drafts in [`expansion-curve.json`](../pilot/expansion-curve.json). Rows marked **Sol** are proposals that Sol confirms or replaces before reserving IDs. This is the first batch of Slice 4 (Badges 7–8 in the [expansion plan](../EXPANSION_PLAN.md#order-of-work)).
 
 ## Slice 4 in three batches
 
@@ -41,13 +41,20 @@ The [settlement design](../GYM_FREE_SETTLEMENTS.md#windbreak-village--copperhold
 | Seams | **West:** Windbreak's left edge ↔ Copperline's new east edge. **East:** Windbreak's right edge ↔ Highmoor's left edge (rows 13–15). Today's Copperline ↔ Highmoor link is replaced, so both of Highmoor's approaches get old-save checks. |
 | Main lane | One obvious public lane, west to east. Both exits are readable from the shelter. |
 | Landmark | The stone windbreak around an open-air shelter with a bench, a route board and a lookout over the crossing. |
-| Doors | **3**, which meets the 3–5 target for through-towns: two houses and one more building (see the Day Care option). Interiors come from native layouts (`LAYOUT_HOUSE1`/`HOUSE2`), as for Copperhold's. |
+| Doors | **3**, which meets the 3–5 target for through-towns: three houses. Interiors come from native layouts (`LAYOUT_HOUSE1`/`HOUSE2`), as for Copperhold's. |
 | Residents | **About 8 outdoors**, within the 6–10 target. The lines cover the bridge rescue, the storm and the trail ahead, and change after the Summit Badge. Ambient lines can be Neon drafts from an exact brief, then edited by Claude for voice. |
 | Healing | None. Highmoor Clinic is one seam away. The route board points to it. |
 
-**Day Care option (Sol and Victor).** The expansion plan says to "put Day Care at a nearby through-town". Windbreak is the first through-town after the mid-game, and Emerald's Day Care sits on a quiet route near a small town.
-- **A (approved):** the third door is a Day Care, using the engine's native Day Care and its Egg flow. It gives the village a reason to come back. **Sol** checks breeding against the Gen 9 standards, because AGENTS.md rule 18 applies.
-- **B:** the third door is a third house, and Day Care waits for Crown Landing or another through-town.
+## Day Care (Clayturn Town)
+
+Victor moved the Day Care earlier on 2026-11-23, because Gym 7 is late for one. Most main-series games put it around the second or third Gym: Emerald's Route 117 and HGSS's Route 34 both sit just before Gym 3. FRLG's Four Island is the late outlier.
+
+| Item | Plan |
+| --- | --- |
+| Where | **Clayturn Town**, between Gyms 3 and 4, in a **new building** on the town lane. The four existing cottages, their residents and their warp slots don't change. |
+| Interior | Neon's draft of `LAYOUT_ROUTE117_POKEMON_DAY_CARE`, keeping the native counter and couple cells so the engine's Day Care scripts work. |
+| Mechanics (**Sol**) | Use the engine's native Day Care and Egg flow. Sol checks it against the Gen 9 standards (AGENTS.md rule 18), including whether a deposited Pokémon should gain experience per step. Later generations removed that, and an early Day Care makes it matter more. |
+| Cost | Clayturn is a finished town scored 8+. The new building is a small layout change. Claude walks Clayturn again and re-scores it, and old saves in Clayturn get a check. |
 
 ## Highmoor Gym juniors
 
@@ -60,7 +67,7 @@ These are proposals. Sol reserves and audits the final IDs.
 
 | Kind | Need | Next free, if appended |
 | --- | --- | --- |
-| Maps in group 75 | Windbreak Village plus 3 interiors | Indices 88–91, layouts 874–877 |
+| Maps in group 75 | Windbreak Village plus 3 interiors, and the Clayturn Day Care | Indices 88–92, layouts 874–878 |
 | Trainers | Lis, Rho, 5 Copperline drafts, Finch, Shear, Kite, Eider: 11 | 949–959 (capacity runs to 1015) |
 | Flags | 2 Copperline items, plus any Windbreak gift | From `0x278` |
 
@@ -78,8 +85,12 @@ Existing flags are reused unchanged: `FLAG_MERIDIAN_COPPERLINE_RESCUE`, `FLAG_ME
   - both seams in both directions;
   - old saves on Highmoor's west edge (rows 13–15) and on Copperline's old east edge;
   - all doors and their returns;
-  - with option A, deposit, withdraw and Egg pickup, then Save and a repeat Continue;
   - the walk to Highmoor Clinic and back.
+- **Clayturn Day Care:**
+  - the new door and its return;
+  - old saves standing in Clayturn and inside each cottage;
+  - deposit, withdraw and Egg pickup, then Save and a repeat Continue;
+  - Claude's re-walk and re-score of Clayturn.
 - **Highmoor Gym:**
   - every junior's sight line;
   - both levers;
