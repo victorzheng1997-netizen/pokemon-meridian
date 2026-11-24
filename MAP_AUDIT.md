@@ -1597,3 +1597,35 @@ Claude composed the floors and did the wiring for Sol's audit ([wiring](docs/bad
 - The rota shows four full boxes, with nothing clipped.
 - With a full Items pocket, the Magnet and Copperline's PP Up both show the native "Too bad! The BAG is full..." message, and the flag and the ball stay. With one slot free, each is obtained and stays gone after Continue.
 - The 2F board and the 1F log read the same as on `tw2`.
+
+## Badge 8: the longer Cloudstep Path (2026-11-24)
+
+Claude composed the extension and wired it for Sol's audit ([wiring](docs/badge8/CLOUDSTEP_WIRING.md)). Neon walked ROM `2fa6fa06…88a9` with D-pad input (`.local/qa/neon-badge8-cloudstep-walk/`, 61 frames, 4 sheets). Every gameplay checkpoint passed. One visual defect was fixed in ROM `a1eb2225…36bf9`, and Neon rechecked it there (`.local/qa/neon-badge8-continue-recheck/`).
+
+- **Route:**
+  - The trail runs straight east from Tess along rows 14–15, through the old exit, which is now ordinary trail.
+  - It climbs the white stone stairs at (62–63, 12) and crosses the snowfield's switchback.
+  - It goes down the stairs at (78–79, 12) and out the lane to Coldrun.
+- **Seam:** Cloudstep (83, 14) → Coldrun (0, 18), and Coldrun (0, 19) → Cloudstep (83, 15). The path and the tree pairs line up on both sides, and the camera edges are clean. Coldrun's layout didn't change. Only its offset moved, from +10 to +4.
+- **Required:**
+  - Siv's battle starts from either stair.
+  - The starter was the top level or tied for it at Tess and Siv: Braixen 35/35.
+  - Neon's Turtwig party beat Tess at 29/29 but lost to Siv without healing. That run was diagnostic.
+- **Optional:**
+  - Torin, Yara, Maeve, Leif and Sonja can each be skipped on the main route. Each one's sight line starts the battle, and all five were beaten at parity.
+  - The meadow loop and the old north side trail both return to the main trail. The meadow grass gives Cloudstep's encounters.
+- **Items:**
+  - The cairn ball shows the native full-Bag message, then is collected with a free slot.
+  - The hidden Hyper Potion is collected.
+  - Both stay collected after Continue.
+- **Old saves:** saves from `tw3` at (40, 8) and (41, 9), on the old exit, and at Coldrun (0, 18) all resume in place and cross the seam both ways.
+- **Defect fixed:** the cairn at (79, 5) used `0x2DC`, which draws as flat snow on its own, so the sign seemed to sit on an empty cell. It's now the native crag spike `0x2D8`. Neon confirmed the crag shows and is solid on `cs5`.
+- **Static checks:** the validator passes on all 95 maps with no new advisories, including the new Siv-coverage and cairn checks. Legality finds 0 problems.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Cloudstep Path | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+
+**Why the 8s:**
+- **V:** the snowfield between the snow blocks is open, plain white. Its upper tier repeats the west tier, although the two are never on screen together. At the exit, Cloudstep's east sign and Coldrun's entrance sign can both show in one frame.
+- **R:** Sol chose Icy Rock for the cairn in place of my placeholder Never-Melt Ice. It isn't installed yet.
