@@ -1690,3 +1690,55 @@ Claude composed and wired the route under the extended arrangement, for Sol's au
 - **Moor Road (R):** the Star Piece, Sharp Beak and Revive are placeholders until Sol's item pass.
 - **Highmoor (V, R):** carried from its rebuild. The new south lane is a clean two-wide cut through whole tree pairs.
 - **Bellmouth (R):** carried. Its new west track continues the street past the pavement caps, and the edge trees were re-paired so none is split.
+
+## Slice 5A: Coldrun Pass, the pass tunnel and Crown Landing (2026-11-24)
+
+Claude composed and wired batch 5A under the extended arrangement, for Sol's audit ([wiring](docs/slice5/WIRING_5A.md), [zoning](docs/slice5/ZONING.md)). Neon researched the native assemblies, drafted the nine teams, and walked ROM `66fed378…d190` with D-pad input (`.local/qa/neon-s5a-walk/`, 124 frames, 6 sheets). Every checkpoint passed.
+
+Before the walk, the validator caught four of my own mistakes, all fixed before `a3`:
+- The crew stood one cell inside the snowfield, so the player could walk round him.
+- The falls and pool were walkable, which bypassed SANDER.
+- Lilycove's mixed elevations cut off the chart house and made its roof walkable.
+- The arrival nook let the player bypass FINN.
+
+Victor caught two more on the first Crown Landing draft:
+- The copied department store had no roof. It now sits against the top edge the way Lilycove uses it, and the composer asserts that no walkable cell near it lets the camera show past its top.
+- The chart house had lost its side walls. It now keeps them, framed by tree pairs.
+
+- **Gate:**
+  - Before the Glacier Badge, the crew at (2, 17) and the fence at (2, 18) hold the pass. The seam with Coldrun's new east lane is clean both ways.
+  - With the badge he's gone. SANDER battles from either stair, at starter parity: Delphox 42/42.
+  - The falls and pool can't be walked on.
+- **The tunnel:**
+  - The bend goes round the boulder wall, from the west exit to the east exit.
+  - CASPER and KIRSTY can be skipped.
+  - Wild Hariyama Lv. 42 and Golbat Lv. 41–43 appeared.
+- **Crown Landing:**
+  - **FINN:** he battles on the road from the mouth. The shortest-path attempt at 42/42 lost to his Lv. 44 Pelipper and whited out cleanly. After the optional fights the rematch won at 45/45 with no wild training. That's a balance note for Sol.
+  - **The clinic:** it heals and is the whiteout point after a tunnel loss. Save and Continue work.
+  - **IONA:** her scene sets the clearance flag, her repeat line works, and the flag survives Continue.
+  - **Other checks:** the dockhand's two lines and all four signs pass, and the store's top edge never enters the camera from rows 7–8.
+- **Optional fights and items:**
+  - All seven optional trainers can be skipped, and each one's sight line starts the battle. Each was beaten at parity.
+  - The four items work, including the full-Bag case, and stay collected after Continue.
+- **Old saves:** `mr2` saves in the Coldrun clinic and on the east bank load and walk through to Crown Landing.
+- **Text and tiles:** across 124 frames, no text is clipped and no tile is garbled.
+- **Note for 5B:** the ferry office's doorway (41, 37) is a walkable recess with no warp yet. There's no softlock. 5B adds the warp.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Coldrun Pass | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Pass tunnel | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Crown Landing | 9 | 8 | 9 | 9 | 8 | 9 | 8 | 9 |
+| Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 |
+| Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+
+**Why the 8s:**
+- **Coldrun Pass (V):** the snowfields are wide and plain between the snow blocks.
+- **Pass tunnel (V):** a single room with a boulder bend.
+- **Crown Landing (V):** open grass between the avenue blocks, and the sea is a flat band below one cliff row.
+- **Crown Landing (F):** five doors don't open until 5B, and the ferry doorway is walkable with no warp.
+- **R on all three:** the items are placeholders, and the hub's services arrive in 5B.
+- **Chart house (V):** the Oceanic Museum furniture is unchanged.
+- **Coldrun Village (T):** the snow edge at x 37 simply stops above and below the new lane, with no end piece. The rest is carried from its review.
