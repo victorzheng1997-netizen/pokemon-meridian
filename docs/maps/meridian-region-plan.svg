@@ -85,6 +85,7 @@
       <use href="#meridian-reed" x="263" y="674"/><use href="#meridian-reed" x="295" y="681"/><use href="#meridian-reed" x="314" y="671"/>
       <use href="#meridian-reed" x="468" y="659"/><use href="#meridian-reed" x="489" y="671"/><use href="#meridian-reed" x="541" y="652"/>
       <path d="M423 469v-23h8v23m6 0v-33h8v33m-27 0h32m-23-28q2-7 9-8m5-2q2-7 10-8"/>
+      <path d="M321 133h12l-2-4h-8zm2-4h8l-1.5-3.5h-5zm2-3.5h4l-2-3.5z"/>
     </g>
     <g class="sea-mark" aria-hidden="true">
       <use href="#meridian-wave" x="33" y="121"/><use href="#meridian-wave" x="208" y="328"/>
@@ -97,7 +98,7 @@
       <path class="line sea-route" d="M153 158Q78 160 52 234T40 356q-5 68 63 107M153 158q71 29 60 81t-14 52"/>
 
       <path class="line existing" d="M87 655C127 655 139 643 166 647L219 655q42 0 61-9t68 9q12 1 22-12t27-18q20-13 46-5l39 3q23 0 41-11t34-1l33 12"/>
-      <path class="line existing" d="M590 623c6-40-5-72-35-90s-75-23-87-49-7-48-7-77q26-24 55-15t82-6c-1-31-24-54-43-63s-41-23-44-48q-27-22-62-18t-73-14c-18-17-17-42-39-52s-41-50-41-80"/>
+      <path class="line existing" d="M590 623c6-40-5-72-35-90s-75-23-87-49-7-48-7-77q26-24 55-15t82-6c-1-31-24-54-43-63s-41-23-44-48q-27-22-62-18t-73-14c-18-17-17-42-39-52s-17-30-17-33l16-12-22-12q-10-14-18-23"/>
       <path class="line trail" d="M296 111q-45-17-68 16t-75 31"/>
       <path class="line existing side" d="M424 619q2 20 29 21t29-17"/>
       <path class="line existing side" d="M584 613C578 586 556 560 512 551S420 540 372 540 300 550 295 590 294 630 299 643"/>
@@ -128,7 +129,7 @@
 
       <text class="on-land minor" x="532" y="337" text-anchor="end">Wrackyard</text>
       <text class="on-land minor" x="466" y="233" text-anchor="middle">Copperline</text>
-      <text class="on-land" x="323" y="176" text-anchor="end">Cloudstep Path</text>
+      <text class="on-land" x="314" y="180" text-anchor="end">Cloudstep Path</text>
       <text class="on-land minor" x="218" y="155" text-anchor="middle">Coldrun Pass</text>
       <text class="sea-text on-water" x="119" y="237" text-anchor="end">Victory Strait</text>
       <text class="sea-text on-water minor" x="30" y="367" transform="rotate(-90 30 367)">Ferry Run</text>
