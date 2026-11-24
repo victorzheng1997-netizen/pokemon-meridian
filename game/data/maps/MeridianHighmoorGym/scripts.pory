@@ -101,3 +101,55 @@ text MeridianHighmoorGym_CorwinIntro {
 text MeridianHighmoorGym_CorwinLost {
     "Ha! You caught the current.\pCome see me for your badge."
 }
+
+script MeridianHighmoorGym_Finch {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_CORWIN_FINCH, MeridianHighmoorGym_FinchIntro, MeridianHighmoorGym_FinchLost)
+    msgbox(format("Quick Attack always goes first. CORWIN's birds know it, too."), MSGBOX_NPC)
+}
+
+text MeridianHighmoorGym_FinchIntro {
+    format("Fast in, fast out! That's how CORWIN taught us to fly!")
+}
+
+text MeridianHighmoorGym_FinchLost {
+    format("Too slow... that was me?")
+}
+
+script MeridianHighmoorGym_Shear {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_CORWIN_SHEAR, MeridianHighmoorGym_ShearIntro, MeridianHighmoorGym_ShearLost)
+    msgbox(format("Mixing types keeps a challenger guessing.\pBring more than one answer for CORWIN."), MSGBOX_NPC)
+}
+
+text MeridianHighmoorGym_ShearIntro {
+    format("Water from one wing, fire from the other! Which one will you block?")
+}
+
+text MeridianHighmoorGym_ShearLost {
+    format("You blocked both!")
+}
+
+script MeridianHighmoorGym_Kite {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_CORWIN_KITE, MeridianHighmoorGym_KiteIntro, MeridianHighmoorGym_KiteLost)
+    msgbox(format("Intimidate lowers your Attack the moment it comes out.\pSpecial moves don't care, though!"), MSGBOX_NPC)
+}
+
+text MeridianHighmoorGym_KiteIntro {
+    format("Taunt first, then glare! My team doesn't let you plan ahead.")
+}
+
+text MeridianHighmoorGym_KiteLost {
+    format("Huh. You planned anyway.")
+}
+
+script MeridianHighmoorGym_Eider {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_CORWIN_EIDER, MeridianHighmoorGym_EiderIntro, MeridianHighmoorGym_EiderLost)
+    msgbox(format("Aerial Ace never misses. Don't count on dodging CORWIN's."), MSGBOX_NPC)
+}
+
+text MeridianHighmoorGym_EiderIntro {
+    format("Up here, the wind decides who wins. Today it picked me!")
+}
+
+text MeridianHighmoorGym_EiderLost {
+    format("The wind changed its mind...")
+}

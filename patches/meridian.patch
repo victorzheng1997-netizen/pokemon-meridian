@@ -7022,3 +7022,256 @@ index b0f87664..b5881aca 100644
  - Gyro Ball
  - Thunder Wave
  
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+index 68a23f8d..5c373a3f 100644
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9756,7 +9756,7 @@
+     {
+       "id": "LAYOUT_MERIDIAN_COPPERLINE",
+       "name": "MeridianCopperline_Layout",
+-      "width": 42,
++      "width": 84,
+       "height": 26,
+       "primary_tileset": "gTileset_General",
+       "secondary_tileset": "gTileset_Fortree",
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index 22046a18..c7c97731 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -690,8 +690,8 @@
+ #define FLAG_RECEIVED_MERIDIAN_AIR_BALLOON 0x275
+ #define FLAG_MERIDIAN_RELAY_HQ_BLAST_DOOR 0x276
+ #define FLAG_MERIDIAN_RELAY_HQ_GREEN_PRESSED 0x277
+-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
+-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
++#define FLAG_ITEM_MERIDIAN_COPPERLINE_PP_UP 0x278
++#define FLAG_HIDDEN_ITEM_MERIDIAN_COPPERLINE_REVIVE 0x279
+ #define FLAG_UNUSED_0x27A  0x27A // Unused Flag
+ #define FLAG_UNUSED_0x27B  0x27B // Unused Flag
+ #define FLAG_UNUSED_0x27C  0x27C // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+index 17e29a1c..c01b0ce0 100644
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -960,12 +960,23 @@
+ #define TRAINER_MERIDIAN_JUNIOR_HALDA_COIL             946
+ #define TRAINER_MERIDIAN_JUNIOR_HALDA_MICA             947
+ #define TRAINER_MERIDIAN_JUNIOR_HALDA_OHM              948
++#define TRAINER_MERIDIAN_COPPERLINE_LIS                  949
++#define TRAINER_MERIDIAN_COPPERLINE_RHO                  950
++#define TRAINER_MERIDIAN_COPPERLINE_THANE                951
++#define TRAINER_MERIDIAN_COPPERLINE_WREN                 952
++#define TRAINER_MERIDIAN_COPPERLINE_AVERY                953
++#define TRAINER_MERIDIAN_COPPERLINE_ROWAN                954
++#define TRAINER_MERIDIAN_COPPERLINE_PERRIN               955
++#define TRAINER_MERIDIAN_JUNIOR_CORWIN_FINCH             956
++#define TRAINER_MERIDIAN_JUNIOR_CORWIN_SHEAR             957
++#define TRAINER_MERIDIAN_JUNIOR_CORWIN_KITE              958
++#define TRAINER_MERIDIAN_JUNIOR_CORWIN_EIDER             959
+ 
+ // Keep existing defeat flags at their saved indices. Additional trainer
+ // IDs use the permanent Meridian banks in constants/flags.h.
+ #define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
+ #define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
+-#define TRAINERS_COUNT_EMERALD     949
++#define TRAINERS_COUNT_EMERALD     960
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+ 
+ #if IS_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index b5881aca..e6bb3507 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18692,3 +18692,191 @@ Level: 30
+ Ability: Sturdy
+ - Electro Ball
+ - Thunder Wave
++
++=== TRAINER_MERIDIAN_COPPERLINE_LIS ===
++Name: LIS
++Class: Cooltrainer
++Pic: Cooltrainer F
++Gender: Female
++Music: Cool
++AI: Check Bad Move
++
++Electrike
++Level: 31
++Ability: Lightning Rod
++- Shock Wave
++- Bite
++- Thunder Wave
++
++Corvisquire
++Level: 32
++Ability: Keen Eye
++- Pluck
++- Taunt
++
++=== TRAINER_MERIDIAN_COPPERLINE_RHO ===
++Name: RHO
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Hiker
++AI: Basic Trainer
++
++Boldore
++Level: 32
++Ability: Sturdy
++- Rock Slide
++- Iron Defense
++
++Swellow
++Level: 32
++Ability: Guts
++- Wing Attack
++- Quick Attack
++
++=== TRAINER_MERIDIAN_COPPERLINE_THANE ===
++Name: THANE
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Hiker
++AI: Basic Trainer
++
++Boldore
++Level: 30
++
++Rookidee
++Level: 30
++
++=== TRAINER_MERIDIAN_COPPERLINE_WREN ===
++Name: WREN
++Class: Picnicker
++Pic: Picnicker
++Gender: Female
++Music: Girl
++AI: Basic Trainer
++
++Manectric
++Level: 30
++
++Corvisquire
++Level: 31
++
++=== TRAINER_MERIDIAN_COPPERLINE_AVERY ===
++Name: AVERY
++Class: Bird Keeper
++Pic: Bird Keeper
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Swellow
++Level: 31
++
++=== TRAINER_MERIDIAN_COPPERLINE_ROWAN ===
++Name: ROWAN
++Class: Camper
++Pic: Camper
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Corvisquire
++Level: 31
++
++Magnemite
++Level: 31
++
++=== TRAINER_MERIDIAN_COPPERLINE_PERRIN ===
++Name: PERRIN
++Class: Bird Keeper
++Pic: Bird Keeper
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Gligar
++Level: 32
++
++Swellow
++Level: 32
++
++=== TRAINER_MERIDIAN_JUNIOR_CORWIN_FINCH ===
++Name: FINCH
++Class: Bird Keeper
++Pic: Bird Keeper
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Rookidee
++Level: 29
++Ability: Keen Eye
++- Pluck
++- Hone Claws
++
++Swellow
++Level: 30
++Ability: Guts
++- Wing Attack
++- Quick Attack
++
++=== TRAINER_MERIDIAN_JUNIOR_CORWIN_SHEAR ===
++Name: SHEAR
++Class: Picnicker
++Pic: Picnicker
++Gender: Female
++Music: Girl
++AI: Basic Trainer
++
++Wingull
++Level: 29
++Ability: Hydration
++- Water Pulse
++- Wing Attack
++
++Fletchinder
++Level: 30
++Ability: Flame Body
++- Flame Charge
++- Quick Attack
++
++=== TRAINER_MERIDIAN_JUNIOR_CORWIN_KITE ===
++Name: KITE
++Class: Camper
++Pic: Camper
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Corvisquire
++Level: 31
++Ability: Unnerve
++- Pluck
++- Taunt
++
++Staravia
++Level: 31
++Ability: Intimidate
++- Wing Attack
++- Quick Attack
++
++=== TRAINER_MERIDIAN_JUNIOR_CORWIN_EIDER ===
++Name: EIDER
++Class: Bird Keeper
++Pic: Bird Keeper
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Pelipper
++Level: 32
++Ability: Keen Eye
++- Water Pulse
++- Wing Attack
++
++Swellow
++Level: 32
++Ability: Guts
++- Aerial Ace
++- Quick Attack

@@ -56,6 +56,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianHighmoorGym_Guide",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_HIGHMOOR_GYM_FINCH",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+      "x": 17,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianHighmoorGym_Finch",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_HIGHMOOR_GYM_SHEAR",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 2,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianHighmoorGym_Shear",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_HIGHMOOR_GYM_KITE",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 17,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianHighmoorGym_Kite",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_HIGHMOOR_GYM_EIDER",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianHighmoorGym_Eider",
+      "flag": "0"
     }
   ],
   "warp_events": [

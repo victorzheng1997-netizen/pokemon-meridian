@@ -16,7 +16,7 @@
   "connections": [
     {
       "map": "MAP_MERIDIAN_COPPERLINE",
-      "offset": 5,
+      "offset": -3,
       "direction": "left"
     },
     {

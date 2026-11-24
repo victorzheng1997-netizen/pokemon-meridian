@@ -4,7 +4,7 @@ This covers two pieces of the approved [Badge 7 zoning](ZONING.md): Copperline's
 
 ## Copperline: 42 × 26 → 84 × 26
 
-- **File:** `.local/qa/claude-badge7/cl1/map.bin`, SHA-256 `905d869ce1623f7e92cbf00d863c6fff81f6bd8dd01788a4da81ca7ceb9e672b`.
+- **File:** `.local/qa/claude-badge7/cl1/map.bin`, SHA-256 `fd4b9a855f8b4cbf706ac0693a3af2dc4dd9641d6a634e6b05c258feac35a990`.
 - **Script:** `.local/qa/claude-badge7/copperline.py`. It rebuilds the file from the committed 42 × 26 layout at `996d584`.
 - **Renders:** `cl1/grid.png` and `cl1/plain.png`.
 - **Tilesets:** General + Fortree, unchanged. The border is unchanged.
@@ -20,7 +20,7 @@ This covers two pieces of the approved [Badge 7 zoning](ZONING.md): Copperline's
 - **Rocky saddle (x 66–71):** two four-row rock masses leave a one-tile dirt pass on row 17. It's the only way east.
 - **Lookout (x 60–65, rows 4–10):** the east end of the high ground, above the ledge, with a sign at (64, 5).
 - **Windbreak sign:** at (81, 15), read from (81, 16).
-- **East seam:** (83, 16–18) leads to Windbreak Village.
+- **East seam:** (83, 16–18) leads to Windbreak Village. Trees close the rest of the east edge (82–83, 13–15 and 19–21), so only the trail crosses.
 
 **Checks on the draft:**
 - Every walkable cell is reachable from the Copperhold seam, except the river, which was already like that.
@@ -61,8 +61,25 @@ Nila at (4, 8) and the guide at (12, 15) stay where they are.
 
 With both decks open, all four juniors and their sight cells treated as solid, the door still reaches every front cell of the west lever (4, 14), the east lever (16, 8), Nila, and Corwin's front cell (10, 3). So every junior is optional and neither lever needs a fight.
 
+## Wiring (Claude, 2026-11-23, for Sol's audit)
+
+Victor had Claude wire this batch while Sol is out of budget. The IDs are in [ZONING.md](ZONING.md#id-reservations).
+- **Installed:** the layout above. `LAYOUT_MERIDIAN_COPPERLINE` is now 84 wide.
+- **Trainers 949–959:**
+  - **Copperline:** Lis and Rho use Sol's late-Gym drafts. Thane, Wren, Avery, Rowan and Perrin use the curve drafts' species and levels with the engine's default level-up moves.
+  - **Highmoor Gym juniors:** Finch, Shear, Kite and Eider, from `expansion-juniors.party`.
+  - The legality check finds 0 problems.
+- **Items:** a PP Up at the lookout (`0x278`) and a hidden Revive at (44, 21) (`0x279`). Sol may swap either.
+- **Events:** as tabled above. The old east sign and the west directions sign now name Windbreak Village.
+- **Interim seam:** until Windbreak Village exists, Copperline's `right` seam goes straight to Highmoor at offset 3, and Highmoor's `left` is at −3. That joins the new trail (rows 16–18) to Highmoor's entrance (rows 13–15). Windbreak replaces both.
+- **Curve:** `scripts/level-curve.py` and `docs/pilot/expansion-curve.json` now count the new fights, with Lis required. Projected Corwin arrival: required only 25/26, every optional fight 32/32, eight wild wins 34/34 (`.local/qa/claude-badge7/wire2/curve.log`).
+- **Build `wire2`:**
+  - ROM `54b79a208ae41c0bfd7de53b6fa042eeac9b7a6604d7af746392d4426b511053`;
+  - ELF `be82e43722c013d2232ec9734a5f2bcffc7bd122be9f5c106710c220dbbd82b8`;
+  - the validator passes all 88 maps with no seam advisories;
+  - none of the new lines scroll to a third line.
+
 ## Not yet done
 
 - Windbreak Village's layout, its offsets and its interiors (Neon is researching the tileset and drafting the rooms).
-- Engine registration, events and text.
 - The mGBA walk and the scores.

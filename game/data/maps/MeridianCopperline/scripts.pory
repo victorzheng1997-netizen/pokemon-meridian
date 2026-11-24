@@ -15,11 +15,11 @@ mapscripts MeridianCopperline_MapScripts {
 }
 
 script MeridianCopperline_Directions {
-    msgbox(format("COPPERLINE\pFollow the footbridge east to HIGHMOOR TOWN."), MSGBOX_SIGN)
+    msgbox(format("COPPERLINE\pCross the footbridge, then follow the ridge east to WINDBREAK VILLAGE."), MSGBOX_SIGN)
 }
 
 script MeridianCopperline_EastSign {
-    msgbox(format("HIGHMOOR TOWN ahead\pClinic just past the west entrance."), MSGBOX_SIGN)
+    msgbox(format("Trail east to WINDBREAK VILLAGE\pHIGHMOOR TOWN lies just beyond."), MSGBOX_SIGN)
 }
 
 script MeridianCopperline_Finn {
@@ -83,4 +83,113 @@ script MeridianCopperline_HardStone {
         removeobject(LOCALID_MERIDIAN_COPPERLINE_HARD_STONE)
     }
     release
+}
+
+script MeridianCopperline_Lis {
+    trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_LIS, MeridianCopperline_LisIntro, MeridianCopperline_LisLost)
+    msgbox(format("Corwin's birds dive fast. Electric moves knock them right out of the sky.\pThere's Manectric in the grass back there, if you need one."), MSGBOX_NPC)
+}
+
+text MeridianCopperline_LisIntro {
+    format("Hold it! Nobody squeezes through this pass without a battle.\pThat's the rule up here. I just made it!")
+}
+
+text MeridianCopperline_LisLost {
+    format("Okay, okay! The pass is yours.")
+}
+
+script MeridianCopperline_Rho {
+    trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_RHO, MeridianCopperline_RhoIntro, MeridianCopperline_RhoLost)
+    msgbox(format("From up here you can see the whole ridge.\pThe pass between those rocks is the only way east."), MSGBOX_NPC)
+}
+
+text MeridianCopperline_RhoIntro {
+    format("You climbed all the way up for the view? Me too! Let's battle first.")
+}
+
+text MeridianCopperline_RhoLost {
+    format("Whoa... I got blown away.")
+}
+
+script MeridianCopperline_Thane {
+    trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_THANE, MeridianCopperline_ThaneIntro, MeridianCopperline_ThaneLost)
+    msgbox(format("Boldore can tough out a Flying move. That's handy against a Flying Gym."), MSGBOX_NPC)
+}
+
+text MeridianCopperline_ThaneIntro {
+    format("This grass is full of Boldore after a storm. I came to train with them!")
+}
+
+text MeridianCopperline_ThaneLost {
+    format("My Boldore needs more training...")
+}
+
+script MeridianCopperline_Wren {
+    trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_WREN, MeridianCopperline_WrenIntro, MeridianCopperline_WrenLost)
+    msgbox(format("I'm going to try lunch again. Down there, out of the wind."), MSGBOX_NPC)
+}
+
+text MeridianCopperline_WrenIntro {
+    format("The wind keeps blowing my picnic blanket away!\pBattle me while I chase it?")
+}
+
+text MeridianCopperline_WrenLost {
+    format("My blanket AND my battle... gone!")
+}
+
+script MeridianCopperline_Avery {
+    trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_AVERY, MeridianCopperline_AveryIntro, MeridianCopperline_AveryLost)
+    msgbox(format("Swellow get stronger when they're hurt or burned. Don't give them a reason to."), MSGBOX_NPC)
+}
+
+text MeridianCopperline_AveryIntro {
+    format("My Swellow has been riding the updrafts all morning. It's ready for you!")
+}
+
+text MeridianCopperline_AveryLost {
+    format("Grounded...")
+}
+
+script MeridianCopperline_Rowan {
+    trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_ROWAN, MeridianCopperline_RowanIntro, MeridianCopperline_RowanLost)
+    msgbox(format("Magnemite clings to my tent poles when lightning's around.\pPretty useful, really."), MSGBOX_NPC)
+}
+
+text MeridianCopperline_RowanIntro {
+    format("Camping on a ridge in storm season? Best idea I ever had! Let's battle!")
+}
+
+text MeridianCopperline_RowanLost {
+    format("My tent... and my team. Both flattened.")
+}
+
+script MeridianCopperline_Perrin {
+    trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_PERRIN, MeridianCopperline_PerrinIntro, MeridianCopperline_PerrinLost)
+    msgbox(format("Gligar glides down off those rocks without flapping once.\pI could watch it all day."), MSGBOX_NPC)
+}
+
+text MeridianCopperline_PerrinIntro {
+    format("Hey! You found my secret spot behind the rocks. Now you have to battle me!")
+}
+
+text MeridianCopperline_PerrinLost {
+    format("Aww, keep the spot a secret, okay?")
+}
+
+script MeridianCopperline_PpUp {
+    lock
+    giveitem(ITEM_PP_UP)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_ITEM_MERIDIAN_COPPERLINE_PP_UP)
+        removeobject(LOCALID_MERIDIAN_COPPERLINE_PP_UP)
+    }
+    release
+}
+
+script MeridianCopperline_LookoutSign {
+    msgbox(format("COPPERLINE LOOKOUT\pThe ridge trail drops through the rocky pass below.\pReturn by the stairs."), MSGBOX_SIGN)
+}
+
+script MeridianCopperline_WindbreakSign {
+    msgbox(format("WINDBREAK VILLAGE ahead\pRest at the shelter. HIGHMOOR TOWN is just past it."), MSGBOX_SIGN)
 }

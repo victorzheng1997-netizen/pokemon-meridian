@@ -51,7 +51,7 @@
   {
     "leader": "Corwin",
     "sections": [
-      {"name": "Copperline", "habitat": "Copperline", "trainers": ["Bram"], "required_drafts": 1, "draft": [[["BOLDORE", 30], ["ROOKIDEE", 30]], [["MANECTRIC", 30], ["CORVISQUIRE", 31]], [["SWELLOW", 31]], [["CORVISQUIRE", 31], ["MAGNEMITE", 31]], [["GLIGAR", 32], ["SWELLOW", 32]]]},
+      {"name": "Copperline", "habitat": "Copperline", "trainers": ["Bram", "Copperline Thane", "Copperline Rho", "Copperline Wren", "Copperline Lis", "Copperline Avery", "Copperline Rowan", "Copperline Perrin"], "required": ["Copperline Lis"]},
       {"name": "Highmoor Gym juniors", "trainers": ["Nila", "Junior Corwin Finch", "Junior Corwin Shear", "Junior Corwin Kite", "Junior Corwin Eider"]}
     ]
   },

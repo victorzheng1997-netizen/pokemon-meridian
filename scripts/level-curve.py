@@ -18,7 +18,7 @@ from availability import engine_species
 
 ENGINE = Path(__file__).resolve().parents[1] / ".local/engine"
 SAMPLES = 2_000
-REQUIRED_TRAINERS = {"Wrackyard Venn", "Mack", "Relay HQ Guard", "Relay HQ Rusk", "Tess"}
+REQUIRED_TRAINERS = {"Wrackyard Venn", "Mack", "Relay HQ Guard", "Relay HQ Rusk", "Copperline Lis", "Tess"}
 
 
 @dataclass(frozen=True)
@@ -39,7 +39,12 @@ STRETCHES = (
                                   "Relay HQ Worker 1", "Relay HQ Worker 2", "Relay HQ Worker 3",
                                   "Relay HQ Guard", "Relay HQ Rusk", "Luce", "Junior Halda Coil",
                                   "Junior Halda Mica", "Junior Halda Ohm")),)),
-    Stretch("Corwin", (("Copperline", ("Bram", "Nila")),)),
+    Stretch("Corwin", (("Copperline", ("Bram", "Copperline Thane", "Copperline Rho", "Copperline Wren",
+                                    "Copperline Lis", "Copperline Avery", "Copperline Rowan",
+                                    "Copperline Perrin",
+                                    # Highmoor Gym juniors.
+                                    "Nila", "Junior Corwin Finch", "Junior Corwin Shear",
+                                    "Junior Corwin Kite", "Junior Corwin Eider")),)),
     Stretch("Petra", (("Cloudstep Path", ("Tess", "Runa")), ("Coldrun Icehouse", ("Skye",)))),
 )
 
