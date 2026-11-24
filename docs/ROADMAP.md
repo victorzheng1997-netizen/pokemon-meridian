@@ -78,7 +78,7 @@ The current ROM reaches Petra's Glacier Badge in Coldrun Village. The remaining 
 
 ## Notes for the final polish pass (Phase 7)
 
-Victor decided to leave these items until the release polish pass. The pass brings every map to 9 in every rated category, not only the maps named here (Victor, 2026-11-23). High-priority items come first.
+Victor decided to leave these items until the release polish pass. The pass brings every map to at least 9 in every rated category, not only the maps named here (Victor, 2026-11-23). High-priority items come first.
 
 - **High priority: Copperhold City (2026-11-23).** Victor marked it high priority. It's the Badge 6 hub, and it scores 8 in four categories: T, W, R and F ([review](../MAP_AUDIT.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23)). The goal is 9 in every category.
   - **W, the river seam:** Copperline's river gorge (x 14–27, row 25) runs into Copperhold's north woods with no bank. Give it a real course, for example into the relay HQ's turbine intake. See the [seam note](badge6/COPPERHOLD_LAYOUT.md). The approved [Badge 7 zoning](badge7/ZONING.md) fixes it early, while Copperline's layout is open.
