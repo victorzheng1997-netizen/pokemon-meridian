@@ -7849,3 +7849,52 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Aerial Ace
 +- Take Down
 +- Quick Attack
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2237,6 +2237,7 @@ static bool32 SetContinueGameDestination(void)
+     const struct MapLayout *layout = gMapHeader.mapLayout;
+     struct Coords16 position = gSaveBlock1Ptr->pos;
+     u16 block;
++    bool32 pendingCoords = FALSE;
+ 
+     if (!FlagGet(FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED))
+     {
+@@ -2284,11 +2285,22 @@ static bool32 SetContinueGameDestination(void)
+         MigrateLanternTunnelMouthPosition(continueWarp->mapGroup, continueWarp->mapNum, &continueWarp->x, &continueWarp->y);
+     }
+ 
++    // A pending Continue warp by coordinates gets the same cell check as a
++    // saved position. A warp by slot number resolves through the map's warps.
+     if (UseContinueGameWarp() == TRUE)
+     {
+         ClearContinueGameWarpStatus();
+-        SetWarpDestinationToContinueGameWarp();
+-        return TRUE;
++        if (continueWarp->warpId != WARP_ID_NONE
++         || continueWarp->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER))
++        {
++            SetWarpDestinationToContinueGameWarp();
++            return TRUE;
++        }
++        pendingCoords = TRUE;
++        location = continueWarp;
++        layout = Overworld_GetMapHeaderByGroupAndId(continueWarp->mapGroup, continueWarp->mapNum)->mapLayout;
++        position.x = continueWarp->x;
++        position.y = continueWarp->y;
+     }
+ 
+     if (location->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER))
+@@ -2395,7 +2407,11 @@ static bool32 SetContinueGameDestination(void)
+     };
+ 
+     if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+-        return FALSE;
++    {
++        if (pendingCoords)
++            SetWarpDestinationToContinueGameWarp();
++        return pendingCoords;
++    }
+ 
+     if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height)
+     {

@@ -4,6 +4,19 @@ mapscripts MeridianSignalTower_MapScripts {
             setvar(VAR_TEMP_1, 1)
         }
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_2, 0: MeridianSignalTower_ResumeOnTrigger
+    ]
+}
+
+// An old save from the one-room tower can resume on HALE's trigger cell (13, 2),
+// and a coord event only fires on a completed step. Run the trigger once on load.
+script MeridianSignalTower_ResumeOnTrigger {
+    setvar(VAR_TEMP_2, 1)
+    getplayerxy(VAR_TEMP_3, VAR_TEMP_4)
+    if (var(VAR_TEMP_1) == 0 && var(VAR_TEMP_3) == 13 && var(VAR_TEMP_4) == 2) {
+        goto(MeridianSignalTower_HaleTrigger)
+    }
 }
 
 script MeridianSignalTower_HaleTrigger {

@@ -1183,6 +1183,12 @@ def validate(warning_limit=12):
     before_hale = walk(maps, start, summit_flags, moved, cloudstep_closed | hale_cells)
     require(hale_cells and not any(map_id == tower_2f.id for map_id, _, _ in before_hale),
             "Signal Tower: HALE's trigger must cover every way to the stairs")
+    resume = map_script(tower).split("script MeridianSignalTower_ResumeOnTrigger {")
+    require(len(hale_cells) == 1 and "VAR_TEMP_2, 0: MeridianSignalTower_ResumeOnTrigger" in resume[0]
+            and len(resume) == 2
+            and "var(VAR_TEMP_3) == {} && var(VAR_TEMP_4) == {}".format(*next(iter(hale_cells))[1:]) in resume[1]
+            and "goto(MeridianSignalTower_HaleTrigger)" in resume[1].split("\n}")[0],
+            "Signal Tower: a save resumed on HALE's trigger cell must run the trigger on load")
     lark_sight = trainer_sight_tiles(tower_2f, "MeridianSignalTower2F_Lark", "0")
     before_lark = walk(maps, start, summit_flags, moved, cloudstep_closed | lark_sight)
     require(lark_sight <= after_summit and not any(map_id == tower_3f.id for map_id, _, _ in before_lark),
