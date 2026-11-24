@@ -1,0 +1,9 @@
+mapscripts MeridianWindbreakWatchHouse_MapScripts {}
+
+script MeridianWindbreakWatchHouse_Watcher {
+    msgbox(format("I read the barometer every hour, on the hour.\pWhen the needle drops fast, I ring the bell and everyone runs for the shelter!"), MSGBOX_NPC)
+}
+
+script MeridianWindbreakWatchHouse_Partner {
+    msgbox(format("He wrote down every gust during the storm. Forty pages!\pI told him to get some sleep. He wrote that down, too."), MSGBOX_NPC)
+}

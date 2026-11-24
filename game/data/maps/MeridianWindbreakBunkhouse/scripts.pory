@@ -1,0 +1,9 @@
+mapscripts MeridianWindbreakBunkhouse_MapScripts {}
+
+script MeridianWindbreakBunkhouse_Foreman {
+    msgbox(format("This is where the bridge crew bunks between shifts.\pAfter that storm, we'll be patching planks for a month!"), MSGBOX_NPC)
+}
+
+script MeridianWindbreakBunkhouse_Rookie {
+    msgbox(format("First week on the crew, and the bridge falls apart!\pThe foreman says it builds character. My arms say otherwise."), MSGBOX_NPC)
+}

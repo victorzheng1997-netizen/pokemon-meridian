@@ -1,0 +1,49 @@
+mapscripts MeridianWindbreak_MapScripts {}
+
+script MeridianWindbreak_Keeper {
+    msgbox(format("Every stone in that wall came up the ridge on somebody's back.\pWhen a storm rolls in, the whole village squeezes in under this roof.\pCozy, I'd say!"), MSGBOX_NPC)
+}
+
+script MeridianWindbreak_Crew {
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("The bridge is solid now, and so is your badge!\pCORWIN doesn't hand those out to just anybody."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I was on the bridge crew when the planks came loose.\pYour friend FINN held that brace like a champ!\pWe're bolting new planks down at first light."), MSGBOX_NPC)
+    }
+}
+
+script MeridianWindbreak_Kid {
+    msgbox(format("When the wind blows hard, I lean into it like this... Whoa!\pI almost flew away that time!"), MSGBOX_NPC)
+}
+
+script MeridianWindbreak_Watcher {
+    msgbox(format("From here you can see the whole crossing.\pThe river, the gorge, the bridge...\pThe day the planks fell, I watched the whole rescue from this spot."), MSGBOX_NPC)
+}
+
+script MeridianWindbreak_Neighbor {
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("HIGHMOOR's tower has been quiet ever since the storm.\pI do hope somebody gets that signal working again."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Highmoor's clinic is just down the lane, dear.\pDo rest up before you climb to CORWIN's Gym. The wind up there bites!"), MSGBOX_NPC)
+    }
+}
+
+script MeridianWindbreak_Girl {
+    msgbox(format("I keep a wind diary! Today the wind came from the west. Yesterday, too.\pI think it just likes us."), MSGBOX_NPC)
+}
+
+script MeridianWindbreak_Traveler {
+    msgbox(format("That's HIGHMOOR TOWN past the trees. Clinic, Gym, and the big Signal Tower.\pThe tower's been on the fritz since the storm, though."), MSGBOX_NPC)
+}
+
+script MeridianWindbreak_Elder {
+    msgbox(format("Back in my day, we didn't have a bridge. We had a rope and a lot of nerve.\pYou young folks have it easy! Heh heh."), MSGBOX_NPC)
+}
+
+script MeridianWindbreak_RouteBoard {
+    msgbox(format("WINDBREAK VILLAGE\pWest: COPPERLINE and the footbridge\nEast: HIGHMOOR TOWN and its clinic"), MSGBOX_SIGN)
+}
+
+script MeridianWindbreak_LookoutSign {
+    msgbox(format("WINDBREAK LOOKOUT\pThe crossing below can be seen from the rail. Please don't lean over!"), MSGBOX_SIGN)
+}

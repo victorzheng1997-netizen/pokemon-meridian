@@ -53,6 +53,8 @@ INTENTIONAL_DISCONNECTED_AREAS = {
     ("MeridianCopperholdBikeShop", (3, 2), 3): "staff space behind the bike shop counter",
     ("MeridianBellmouthFerry", (7, 1), 31): "boarding area closed until postgame ferry service",
     ("MeridianReedbudPumpHouse", (2, 4), 15): "intake water surrounded by railing",
+    ("MeridianClayturn", (35, 14), 40): "fenced Day Care paddock where deposited Pokémon roam",
+    ("MeridianClayturnDayCare", (2, 1), 5): "staff space behind the Day Care counter",
 }
 SHIP_BOARDING_STAIRS = 0x1B
 EAST_ARROW_WARP = 0x62
@@ -1041,7 +1043,7 @@ def validate(warning_limit=12):
         name for name in maps if name.startswith("MAP_MERIDIAN_COPPERHOLD")
     }
     sixth_badge_maps = {copperline.id, "MAP_MERIDIAN_SIGNAL_TOWER"} | {
-        name for name in maps if name.startswith("MAP_MERIDIAN_HIGHMOOR")
+        name for name in maps if name.startswith(("MAP_MERIDIAN_HIGHMOOR", "MAP_MERIDIAN_WINDBREAK"))
     }
     seventh_badge_maps = {"MAP_MERIDIAN_CLOUDSTEP_PATH"} | {
         name for name in maps if name.startswith("MAP_MERIDIAN_COLDRUN")

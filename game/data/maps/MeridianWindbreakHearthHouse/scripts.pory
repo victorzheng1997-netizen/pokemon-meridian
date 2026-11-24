@@ -1,0 +1,9 @@
+mapscripts MeridianWindbreakHearthHouse_MapScripts {}
+
+script MeridianWindbreakHearthHouse_Host {
+    msgbox(format("Come in out of the wind! There's soup on the stove.\pHikers stop here all the time. I never know how many bowls to set out."), MSGBOX_NPC)
+}
+
+script MeridianWindbreakHearthHouse_Guest {
+    msgbox(format("Mmm, this soup...\pI came up the ridge for the view, but I'm staying for lunch."), MSGBOX_NPC)
+}

@@ -1,4 +1,30 @@
-mapscripts MeridianClayturn_MapScripts {}
+mapscripts MeridianClayturn_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_PENDING_DAYCARE_EGG)) {
+            setobjectxyperm(LOCALID_MERIDIAN_CLAYTURN_DAYCARE_MAN, 38, 12)
+        }
+        setflag(FLAG_TEMP_1)
+        setflag(FLAG_TEMP_2)
+        getdaycaregfx(VAR_OBJ_GFX_ID_0, VAR_OBJ_GFX_ID_1, VAR_TEMP_0, VAR_TEMP_1)
+        if (var(VAR_RESULT) == 2) {
+            special(SetDaycareCompatibilityString)
+            if (var(VAR_RESULT) == PARENTS_INCOMPATIBLE) {
+                setobjectmovementtype(LOCALID_MERIDIAN_CLAYTURN_DAYCARE_MON_0, MOVEMENT_TYPE_FACE_DOWN_UP_AND_LEFT)
+                setobjectmovementtype(LOCALID_MERIDIAN_CLAYTURN_DAYCARE_MON_1, MOVEMENT_TYPE_FACE_DOWN_UP_AND_RIGHT)
+            } elif (var(VAR_RESULT) == PARENTS_MED_COMPATIBILITY) {
+                setobjectmovementtype(LOCALID_MERIDIAN_CLAYTURN_DAYCARE_MON_0, MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT)
+                setobjectmovementtype(LOCALID_MERIDIAN_CLAYTURN_DAYCARE_MON_1, MOVEMENT_TYPE_FACE_DOWN_AND_LEFT)
+            } elif (var(VAR_RESULT) == PARENTS_MAX_COMPATIBILITY) {
+                setobjectmovementtype(LOCALID_MERIDIAN_CLAYTURN_DAYCARE_MON_0, MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT)
+                setobjectmovementtype(LOCALID_MERIDIAN_CLAYTURN_DAYCARE_MON_1, MOVEMENT_TYPE_WALK_IN_PLACE_LEFT)
+            }
+            clearflag(FLAG_TEMP_2)
+            clearflag(FLAG_TEMP_1)
+        } elif (var(VAR_RESULT) == 1) {
+            clearflag(FLAG_TEMP_1)
+        }
+    }
+}
 
 script MeridianClayturn_Arrival {
     msgbox(format("CLAYTURN TOWN\nPublic road to BELLMOUTH CITY."), MSGBOX_SIGN)
@@ -21,7 +47,7 @@ script MeridianClayturn_Scale {
 }
 
 script MeridianClayturn_Fork {
-    msgbox(format("PUBLIC LOOKOUT\nGo up the steps. Return to this fork."), MSGBOX_SIGN)
+    msgbox(format("PUBLIC LOOKOUT\nUp the steps by the fence."), MSGBOX_SIGN)
 }
 
 script MeridianClayturn_Rail {
@@ -62,4 +88,8 @@ script MeridianClayturn_Nellie {
     } else {
         msgbox(format("You can tell which cart's empty by the way it climbs. See that one hurrying? They're both walking."), MSGBOX_NPC)
     }
+}
+
+script MeridianClayturn_DayCareSign {
+    msgbox(format("POKéMON DAY CARE\nLet us raise your Pokémon for you!"), MSGBOX_SIGN)
 }

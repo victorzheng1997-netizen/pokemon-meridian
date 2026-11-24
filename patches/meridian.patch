@@ -7275,3 +7275,146 @@ index b5881aca..e6bb3507 100644
 +Ability: Guts
 +- Aerial Ace
 +- Quick Attack
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+index 2084e0a1..11b5d049 100644
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -217,6 +217,11 @@ gStdScripts_End::
+ 	.include "data/maps/MeridianCopperholdHouse/scripts.inc"
+ 	.include "data/maps/MeridianCopperholdRelayHq1F/scripts.inc"
+ 	.include "data/maps/MeridianCopperholdRelayHqB1F/scripts.inc"
++	.include "data/maps/MeridianWindbreak/scripts.inc"
++	.include "data/maps/MeridianWindbreakWatchHouse/scripts.inc"
++	.include "data/maps/MeridianWindbreakHearthHouse/scripts.inc"
++	.include "data/maps/MeridianWindbreakBunkhouse/scripts.inc"
++	.include "data/maps/MeridianClayturnDayCare/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+index 5c373a3f..3c69de5f 100644
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9987,7 +9987,7 @@
+     {
+       "id": "LAYOUT_MERIDIAN_CLAYTURN",
+       "name": "MeridianClayturn_Layout",
+-      "width": 34,
++      "width": 46,
+       "height": 24,
+       "primary_tileset": "gTileset_General",
+       "secondary_tileset": "gTileset_Slateport",
+@@ -10291,6 +10291,61 @@
+       "border_filepath": "data/layouts/MeridianCopperholdRelayHqB1F/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianCopperholdRelayHqB1F/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_WINDBREAK",
++      "name": "MeridianWindbreak_Layout",
++      "width": 32,
++      "height": 24,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Slateport",
++      "border_filepath": "data/layouts/MeridianWindbreak/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianWindbreak/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_WINDBREAK_WATCH_HOUSE",
++      "name": "MeridianWindbreakWatchHouse_Layout",
++      "width": 10,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianWindbreakWatchHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianWindbreakWatchHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_WINDBREAK_HEARTH_HOUSE",
++      "name": "MeridianWindbreakHearthHouse_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianWindbreakHearthHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianWindbreakHearthHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_WINDBREAK_BUNKHOUSE",
++      "name": "MeridianWindbreakBunkhouse_Layout",
++      "width": 10,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianWindbreakBunkhouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianWindbreakBunkhouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CLAYTURN_DAY_CARE",
++      "name": "MeridianClayturnDayCare_Layout",
++      "width": 12,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_PokemonDayCare",
++      "border_filepath": "data/layouts/MeridianClayturnDayCare/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianClayturnDayCare/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+index e22ba085..66f7b90a 100644
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1250,6 +1250,11 @@
+     "MeridianCopperholdTutorHouse",
+     "MeridianCopperholdHouse",
+     "MeridianCopperholdRelayHq1F",
+-    "MeridianCopperholdRelayHqB1F"
++    "MeridianCopperholdRelayHqB1F",
++    "MeridianWindbreak",
++    "MeridianWindbreakWatchHouse",
++    "MeridianWindbreakHearthHouse",
++    "MeridianWindbreakBunkhouse",
++    "MeridianClayturnDayCare"
+   ]
+ }
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+index 25859909..521f5898 100644
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -1854,6 +1854,14 @@
+       "y": 9,
+       "width": 1,
+       "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_WINDBREAK",
++      "name": "WINDBREAK VILLAGE",
++      "x": 15,
++      "y": 6,
++      "width": 1,
++      "height": 1
+     }
+   ]
+ }
+diff --git a/src/overworld.c b/src/overworld.c
+index 89f2deab..17cb5048 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2385,6 +2385,11 @@ static bool32 SetContinueGameDestination(void)
+         [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_HOUSE)] = {4, 7},
+         [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_1F)] = {9, 12},
+         [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F)] = {6, 11},
++        [MAP_NUM(MAP_MERIDIAN_WINDBREAK)] = {16, 12},
++        [MAP_NUM(MAP_MERIDIAN_WINDBREAK_WATCH_HOUSE)] = {3, 7},
++        [MAP_NUM(MAP_MERIDIAN_WINDBREAK_HEARTH_HOUSE)] = {3, 6},
++        [MAP_NUM(MAP_MERIDIAN_WINDBREAK_BUNKHOUSE)] = {3, 7},
++        [MAP_NUM(MAP_MERIDIAN_CLAYTURN_DAY_CARE)] = {2, 7},
+     };
+ 
+     if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
