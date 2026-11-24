@@ -1507,3 +1507,60 @@ Claude did the wiring ([notes](docs/badge6/COPPERHOLD_WIRING.md)) and Neon walke
 | Copperhold Move Tutor House | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
 
 These replace the earlier rows for those three maps. Copperhold itself keeps R 8 and F 8: its placeholders are resolved, but the river seam and the earned pacing runs are still open.
+
+## Badge 7: Copperline, Windbreak Village, the Clayturn Day Care and the Highmoor Gym juniors (2026-11-23)
+
+Claude composed the layouts and did the wiring for Sol's audit ([Copperline](docs/badge7/COPPERLINE_LAYOUT.md), [Windbreak and the Day Care](docs/badge7/WINDBREAK_WIRING.md), [Clayturn](docs/badge7/CLAYTURN_DAYCARE_LAYOUT.md)). Neon drafted the four rooms and walked ROM `9686827e…1e87` with D-pad input (`.local/qa/neon-badge7-walk/`, 224 frames, 6 sheets). Four of five checkpoints passed.
+
+- **Copperline (fail, now fixed):** Lis, with sight 3, walked into the one-tile pass to start her battle and stayed at (71, 17), blocking it until the map reloaded (`cl_15b_lis_blocks_pass.png`). ROM `7efcc852…43e6` cuts her sight to 1. Every traveller has to step on (72, 17) to leave the pass, so she still covers it and never moves. Neon is rechecking this.
+- **Everything else on Copperline passed:**
+  - the bridge, the high trail, the stairs, the lookout and its sign;
+  - the PP Up (`0x278`) and the hidden Revive (`0x279`);
+  - Rho's optional battle;
+  - avoiding Thane, Wren, Avery, Rowan and Perrin;
+  - both signs and the east seam.
+- **Windbreak Village:**
+  - Both seams were crossed both ways.
+  - All 8 residents, both signs, all 3 houses and all 6 house NPCs were checked.
+  - The canopy can be walked under. Its valance hides most of a sprite standing under it, as Slateport's does.
+- **Old saves:** native saves standing on the old Copperline exit (41, 9) and on Highmoor's west edge (0, 14) Continue on walkable cells, walk on both ways, and pass a repeat Continue.
+- **Clayturn and the Day Care:**
+  - The moved fork sign and the Day Care sign read correctly.
+  - Depositing two Pokémon shows both in the paddock.
+  - After 487 steps the man moves to (38, 12) and gives the Egg.
+  - Withdrawing a Pokémon costs ₽100 and leaves one in the paddock.
+  - Save, Continue and a second Continue all work, and both Clayturn seams were crossed both ways.
+- **Highmoor Gym:** both levers and Corwin's front can be reached with no junior fought. Each junior's sight line triggers its battle.
+- **Text:** 26 dialogues were read with no third-line scrolls and no clipping.
+- **Static checks:**
+  - The validator passes on all 93 maps.
+  - Legality finds 0 problems.
+  - The assembly scan has no findings on any changed map.
+  - The stitched Copperline → Windbreak → Highmoor render reads as one road (`.local/qa/claude-badge7/wire5/stitch-windbreak.png`).
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Copperline (84 × 26) | 8 | 8 | 8 | 9 | 9 | 9 | 8 | 9 |
+| Windbreak Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Windbreak Watch House | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Windbreak Hearth House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Clayturn Town (46 × 24) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Clayturn Day Care | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Highmoor Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+
+**Why the 8s:**
+- **Copperline:**
+  - **T and V:** the saddle's two rock masses are square blocks with a repeated middle row, and the new ledge band is long and straight.
+  - **W:** the river still runs off the north edge into the woods with no bank. The zoning said this would be fixed with this pass, and it hasn't been yet.
+  - **F:** waits on Neon's recheck of Lis on the fixed ROM.
+- **Windbreak:**
+  - **T:** the stone rim's open south ends stop without an end cap. Emerald has no end piece for this rim.
+  - **V:** the lawns either side of the lane are open. The lookout faces a rock face rather than a visible view.
+  - **R:** an ambient through-town with no item, which is fine for this stop.
+- **Interiors (R):** ambient homes with no rewards, as at Copperhold House.
+- **Hearth House (V):** a small room built around one table.
+- **Clayturn (V):** keeps its earlier 8, and the new plot doesn't change that.
+- **Highmoor Gym (V):** keeps its earlier 8.
+
+**Not exercised yet:** Neon's Lis recheck on `7efcc852…43e6`, the Badge 7 earned pacing runs (queued), and the Copperline river seam.
