@@ -61,17 +61,40 @@ Victor moved the Day Care earlier on 2026-11-23, because Gym 7 is late for one. 
 - Nila stays. Add **4 optional juniors**, Finch, Shear, Kite and Eider, which makes 5. That meets the 4–5 target for Gyms 6–8. **Sol:** their teams from [`expansion-juniors.party`](../pilot/expansion-juniors.party).
 - Claude places them in lanes the player can avoid, inside the existing 20 × 19 Gym. The west and east levers must stay reachable without a forced fight, and a clear path to Corwin stays open. No walkable cell changes.
 
-## ID reservations (Sol)
+## ID reservations
 
-These are proposals. Sol reserves and audits the final IDs.
+Sol was out of budget, so on 2026-11-23 Victor had Claude reserve these as the next append-only IDs. Sol audits them after its reset. Each one was checked as unused in the prepared engine at `1618b2e`.
 
-| Kind | Need | Next free, if appended |
-| --- | --- | --- |
-| Maps in group 75 | Windbreak Village plus 3 interiors, and the Clayturn Day Care | Indices 88–92, layouts 874–878 |
-| Trainers | Lis, Rho, 5 Copperline drafts, Finch, Shear, Kite, Eider: 11 | 949–959 (capacity runs to 1015) |
-| Flags | 2 Copperline items, plus any Windbreak gift | From `0x278` |
+| Map | Group 75 index | Layout |
+| --- | ---: | ---: |
+| Windbreak Village | 88 | 874 |
+| Windbreak House A | 89 | 875 |
+| Windbreak House B | 90 | 876 |
+| Windbreak House C | 91 | 877 |
+| Clayturn Day Care | 92 | 878 |
 
-Existing flags are reused unchanged: `FLAG_MERIDIAN_COPPERLINE_RESCUE`, `FLAG_MERIDIAN_COPPERLINE_BRACE`, `FLAG_MERIDIAN_COPPERLINE_HARD_STONE` and `FLAG_BADGE07_GET`.
+| Trainer | ID | Permanent defeat flag |
+| --- | ---: | --- |
+| Copperline Lis (required) | 949 | `0x4AD` |
+| Copperline Rho | 950 | `0x4AE` |
+| Copperline draft A | 951 | `0x4AF` |
+| Copperline draft B | 952 | `0x4B0` |
+| Copperline draft C | 953 | `0x4B1` |
+| Copperline draft D | 954 | `0x4B2` |
+| Copperline draft E | 955 | `0x4B3` |
+| Highmoor Gym Finch | 956 | `0x4B4` |
+| Highmoor Gym Shear | 957 | `0x4B5` |
+| Highmoor Gym Kite | 958 | `0x4B6` |
+| Highmoor Gym Eider | 959 | `0x4B7` |
+
+`TRAINERS_COUNT_EMERALD` becomes 960. Defeat flags come from the second Meridian bank (`0x493 + id − 923`).
+
+| Flag purpose | ID |
+| --- | --- |
+| Copperline lookout item | `0x278` |
+| Copperline hidden item | `0x279` |
+
+Existing flags are reused unchanged: `FLAG_MERIDIAN_COPPERLINE_RESCUE`, `FLAG_MERIDIAN_COPPERLINE_BRACE`, `FLAG_MERIDIAN_COPPERLINE_HARD_STONE` and `FLAG_BADGE07_GET`. The Day Care uses the engine's own save data, so it needs no new flag.
 
 ## Checks
 
