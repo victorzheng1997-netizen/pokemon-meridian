@@ -1211,11 +1211,11 @@ def validate(warning_limit=12):
     # the Bellmouth end until it is unlatched from the moor side.
     moor = maps["MAP_MERIDIAN_MOOR_ROAD"]
     moor_before = {(x, y) for map_id, x, y in after_rescue if map_id == moor.id}
-    require(moor_before and all(y <= 5 or x >= 40 for x, y in moor_before)
-            and not moor.walkable(39, 72) and not moor.walkable(39, 73),
+    require(moor_before and all(y <= 5 or x >= 34 for x, y in moor_before)
+            and not moor.walkable(33, 72) and not moor.walkable(33, 73),
             "Moor Road must stay closed between its gates until the Summit Badge")
-    require("setmetatile(39, 72, 0x119, FALSE)" in map_script(moor).split("MAP_SCRIPT_ON_LOAD")[1].split("}")[0]
-            and (moor.id, 38, 72) in after_summit and (moor.id, 20, 7) in after_summit,
+    require("setmetatile(33, 72, 0x119, FALSE)" in map_script(moor).split("MAP_SCRIPT_ON_LOAD")[1].split("}")[0]
+            and (moor.id, 32, 72) in after_summit and (moor.id, 20, 7) in after_summit,
             "Moor Road must open from Highmoor with the Summit Badge and unlatch from the moor side")
     for event in ("NorthSign", "StonesSign", "SouthSign", "StonesItem", "OutlookItem", "Gate"):
         require(interaction_reachable(moor, f"MeridianMoorRoad_{event}", after_summit),

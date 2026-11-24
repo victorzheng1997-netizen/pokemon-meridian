@@ -8373,3 +8373,15 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
          {
            "map": "MAP_MERIDIAN_COLDRUN_ICEHOUSE",
            "base_label": "gMeridianColdrunIcehouse",
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10375,7 +10375,7 @@
+       "width": 44,
+       "height": 80,
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Fortree",
++      "secondary_tileset": "gTileset_Slateport",
+       "border_filepath": "data/layouts/MeridianMoorRoad/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianMoorRoad/map.bin",
+       "layout_version": "emerald"

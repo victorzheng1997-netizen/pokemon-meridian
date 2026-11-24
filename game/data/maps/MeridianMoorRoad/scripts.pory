@@ -1,8 +1,8 @@
 mapscripts MeridianMoorRoad_MapScripts {
     MAP_SCRIPT_ON_LOAD {
         if (flag(FLAG_MERIDIAN_MOOR_ROAD_LATCH)) {
-            setmetatile(39, 72, 0x119, FALSE)
-            setmetatile(39, 73, 0x129, FALSE)
+            setmetatile(33, 72, 0x119, FALSE)
+            setmetatile(33, 73, 0x129, FALSE)
         }
     }
 }
@@ -23,17 +23,17 @@ script MeridianMoorRoad_StonesSign {
     msgbox(format("THE TARN STONES\pNobody knows who stood them up. Drovers still touch one for luck on the way down."), MSGBOX_SIGN)
 }
 
-// The drovers' gate at (39, 72-73) is latched until the player lifts the latch from the moor side.
+// The drovers' gate at (33, 72-73) is latched until the player lifts the latch from the moor side.
 script MeridianMoorRoad_Gate {
     lockall
     if (!flag(FLAG_MERIDIAN_MOOR_ROAD_LATCH)) {
         getplayerxy(VAR_TEMP_0, VAR_TEMP_1)
-        if (var(VAR_TEMP_0) < 39) {
+        if (var(VAR_TEMP_0) < 33) {
             msgbox(format("The drovers' gate is latched. {PLAYER} lifted the latch."))
             setflag(FLAG_MERIDIAN_MOOR_ROAD_LATCH)
             playse(SE_DOOR)
-            setmetatile(39, 72, 0x119, FALSE)
-            setmetatile(39, 73, 0x129, FALSE)
+            setmetatile(33, 72, 0x119, FALSE)
+            setmetatile(33, 73, 0x129, FALSE)
             special(DrawWholeMapView)
             msgbox(format("The gate swung open. BELLMOUTH CITY is just beyond."))
         } else {
