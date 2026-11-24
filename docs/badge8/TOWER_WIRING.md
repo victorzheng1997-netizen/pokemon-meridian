@@ -67,3 +67,10 @@ All three floors use **Building + Facility**, Neon's recommendation. Facility su
 - **Items:** the Magnet and the Ultra Ball are placeholders.
 - **AI:** HALE and LARK use Check Bad Move.
 - **Two balance flags from Neon:** LARK's Pelipper has Keen Eye instead of Drizzle, and SONJA's Staraptor has no Close Combat (she's a Cloudstep trainer, not installed yet).
+
+### Sol's ID and wiring audit (2026-11-24, read-only, at `0a471f8`)
+
+The IDs, flags, patch hunks and validator logic all pass. Sol found two old-save gaps, and Claude fixed both in `4487ad0` (ROM `cs5`, `a1eb2225…36bf9`):
+- **An old save on HALE's trigger cell (13, 2).** That cell was floor in the one-room tower, so Continue keeps the player there. A coord event only fires on a completed step, so stepping north reached the stairs without HALE. Now 1F's `MAP_SCRIPT_ON_FRAME_TABLE` runs `MeridianSignalTower_ResumeOnTrigger` once on load (`VAR_TEMP_2`). If HALE is unbeaten and the player stands at (13, 2), it runs HALE's trigger. The validator checks that the hook exists and names the trigger's cell.
+- **A pending Continue warp by coordinates skipped the blocked-cell check.** `SetContinueGameDestination` now sends a `WARP_ID_NONE` Continue warp into a Meridian map through the same check as a saved position. A warp by slot number and a non-Meridian warp behave as before. **Sol:** please confirm this when you're back, because save behavior is yours.
+

@@ -11,7 +11,7 @@ Claude composed and wired the extension on 2026-11-24 while Sol was out of budge
   - The main trail runs straight east on rows 14–15. At x 62–63 it climbs the white stone stairs at row 12 onto the snow line.
   - **Meadow:** an optional loop at x 46–59, rows 8–13, with a tall-grass pocket at (50–57, 9–12). The old north exit at rows 8–9 becomes its side trail, so both ends return to the main trail.
   - **Snowfield:** x 61–80, rows 5–11. Its upper tier at rows 0–4 is copied from this map's own west tier. Four native snow blocks turn the crossing into a switchback: 4 × 2 at (65, 9) and (70, 10), and 2 × 2 at (71, 6) and (61, 7). The (61, 7) block shelters Yara's turnout.
-  - **The cairn:** a crag at (79, 5) on the north-east lookout.
+  - **The cairn:** the native crag spike `0x2D8` at (79, 5) on the north-east lookout. The first build used `0x2DC`, which draws as flat snow on its own (Neon, `cs3`).
   - **The exit:** stairs down at (78–79, 12) lead to the exit lane at x 78–83, rows 14–15. Trees fill x 64–77 below the snow cliff, so the meadow can't bypass the snow line.
 
 ## Seam
