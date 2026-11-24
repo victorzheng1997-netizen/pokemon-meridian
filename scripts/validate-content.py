@@ -1042,7 +1042,8 @@ def validate(warning_limit=12):
     first_badge_maps = {"MAP_MERIDIAN_TIDETOP", tunnel.id, loop.id} | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_REEDBUD", "MAP_MERIDIAN_REEDCROSS"))
     }
-    third_badge_maps = {"MAP_MERIDIAN_KILN_ROAD"} | {
+    # Moor Road's pocket outside the latched drovers' gate is reachable from Bellmouth.
+    third_badge_maps = {"MAP_MERIDIAN_KILN_ROAD", "MAP_MERIDIAN_MOOR_ROAD"} | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_BELLMOUTH", "MAP_MERIDIAN_CLAYTURN"))
     }
     fourth_badge_maps = {"MAP_MERIDIAN_FOGHORN_WALK", "MAP_MERIDIAN_DRY_DOCK"} | {
@@ -1206,6 +1207,19 @@ def validate(warning_limit=12):
             and not interaction_reachable(cold_gym, petra, after_survey)
             and interaction_reachable(cold_gym, petra, after_intake),
             "Coldrun's winter intake must gate Petra")
+    # Moor Road: the warden holds the Highmoor end until the Summit Badge, and the drovers' gate holds
+    # the Bellmouth end until it is unlatched from the moor side.
+    moor = maps["MAP_MERIDIAN_MOOR_ROAD"]
+    moor_before = {(x, y) for map_id, x, y in after_rescue if map_id == moor.id}
+    require(moor_before and all(y <= 5 or x >= 40 for x, y in moor_before)
+            and not moor.walkable(39, 72) and not moor.walkable(39, 73),
+            "Moor Road must stay closed between its gates until the Summit Badge")
+    require("setmetatile(39, 72, 0x119, FALSE)" in map_script(moor).split("MAP_SCRIPT_ON_LOAD")[1].split("}")[0]
+            and (moor.id, 38, 72) in after_summit and (moor.id, 20, 7) in after_summit,
+            "Moor Road must open from Highmoor with the Summit Badge and unlatch from the moor side")
+    for event in ("NorthSign", "StonesSign", "SouthSign", "StonesItem", "OutlookItem", "Gate"):
+        require(interaction_reachable(moor, f"MeridianMoorRoad_{event}", after_summit),
+                f"Moor Road {event} is unreachable after the Summit Badge")
     cold_juniors = set().union(*(trainer_sight_tiles(cold_gym, f"MeridianColdrunGym_{name}", "0")
                                  for name in ("Elsie", "Neve", "Ross", "Vail")))
     cold_before = walk(maps, start, survey_flags, moved, ice_crossing | cold_juniors)

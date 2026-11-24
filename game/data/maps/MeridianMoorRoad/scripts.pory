@@ -1,0 +1,130 @@
+mapscripts MeridianMoorRoad_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_MOOR_ROAD_LATCH)) {
+            setmetatile(39, 72, 0x119, FALSE)
+            setmetatile(39, 73, 0x129, FALSE)
+        }
+    }
+}
+
+script MeridianMoorRoad_Warden {
+    msgbox(format("Moor's shut while this storm sits on the ridge. One wrong step up here and you're in a bog till spring.\pCORWIN's the one who says when it's safe. Bring me his SUMMIT BADGE and I'll open up."), MSGBOX_NPC)
+}
+
+script MeridianMoorRoad_NorthSign {
+    msgbox("MOOR ROAD\nSouth: BELLMOUTH CITY", MSGBOX_SIGN)
+}
+
+script MeridianMoorRoad_SouthSign {
+    msgbox("MOOR ROAD\nNorth: HIGHMOOR TOWN", MSGBOX_SIGN)
+}
+
+script MeridianMoorRoad_StonesSign {
+    msgbox(format("THE TARN STONES\pNobody knows who stood them up. Drovers still touch one for luck on the way down."), MSGBOX_SIGN)
+}
+
+// The drovers' gate at (39, 72-73) is latched until the player lifts the latch from the moor side.
+script MeridianMoorRoad_Gate {
+    lockall
+    if (!flag(FLAG_MERIDIAN_MOOR_ROAD_LATCH)) {
+        getplayerxy(VAR_TEMP_0, VAR_TEMP_1)
+        if (var(VAR_TEMP_0) < 39) {
+            msgbox(format("The drovers' gate is latched. {PLAYER} lifted the latch."))
+            setflag(FLAG_MERIDIAN_MOOR_ROAD_LATCH)
+            playse(SE_DOOR)
+            setmetatile(39, 72, 0x119, FALSE)
+            setmetatile(39, 73, 0x129, FALSE)
+            special(DrawWholeMapView)
+            msgbox(format("The gate swung open. BELLMOUTH CITY is just beyond."))
+        } else {
+            msgbox(format("The gate's latched from the moor side.\pA tag on the rail reads: MOOR ROAD. HIGHMOOR TOWN beyond the ridge."))
+        }
+    }
+    releaseall
+}
+
+script MeridianMoorRoad_StonesItem {
+    finditem(ITEM_STAR_PIECE)
+}
+
+script MeridianMoorRoad_OutlookItem {
+    finditem(ITEM_SHARP_BEAK)
+}
+
+script MeridianMoorRoad_Garth {
+    trainerbattle_single(TRAINER_MERIDIAN_MOOR_GARTH, MeridianMoorRoad_GarthIntro, MeridianMoorRoad_GarthLost)
+    msgbox(format("Mudsdale don't mind the wind. It's me who wants to get back down before dark."), MSGBOX_NPC)
+}
+
+text MeridianMoorRoad_GarthIntro {
+    format("Easy there! These two are a bit restless with the storm about.\pLet's work some of it off, eh?")
+}
+
+text MeridianMoorRoad_GarthLost {
+    format("Ha! Steady as a dry stone wall, you are.")
+}
+
+script MeridianMoorRoad_Duncan {
+    trainerbattle_single(TRAINER_MERIDIAN_MOOR_DUNCAN, MeridianMoorRoad_DuncanIntro, MeridianMoorRoad_DuncanLost)
+    msgbox(format("Six stones, and every one leans toward the tarn. I don't think that's an accident."), MSGBOX_NPC)
+}
+
+text MeridianMoorRoad_DuncanIntro {
+    format("Shh! I'm measuring the shadows between the stones!\p...Oh, never mind. You've stepped right in one. Battle!")
+}
+
+text MeridianMoorRoad_DuncanLost {
+    format("My notes! I've lost count of my notes!")
+}
+
+script MeridianMoorRoad_Morag {
+    trainerbattle_single(TRAINER_MERIDIAN_MOOR_MORAG, MeridianMoorRoad_MoragIntro, MeridianMoorRoad_MoragLost)
+    msgbox(format("When the cloud's down, the tarn goes black as ink. I like it best like that."), MSGBOX_NPC)
+}
+
+text MeridianMoorRoad_MoragIntro {
+    format("A parasol's no good up here. The wind takes it every time!\pI'll take a battle instead.")
+}
+
+text MeridianMoorRoad_MoragLost {
+    format("Blown clean away, just like my parasol.")
+}
+
+script MeridianMoorRoad_Roan {
+    trainerbattle_single(TRAINER_MERIDIAN_MOOR_ROAN, MeridianMoorRoad_RoanIntro, MeridianMoorRoad_RoanLost)
+    msgbox(format("From the rail you can see the boats in BELLMOUTH's harbor. The Wingull follow them in."), MSGBOX_NPC)
+}
+
+text MeridianMoorRoad_RoanIntro {
+    format("This is the best lookout on the ridge. My birds think so too!")
+}
+
+text MeridianMoorRoad_RoanLost {
+    format("They'll be sulking on the rail all afternoon now.")
+}
+
+script MeridianMoorRoad_Callum {
+    trainerbattle_single(TRAINER_MERIDIAN_MOOR_CALLUM, MeridianMoorRoad_CallumIntro, MeridianMoorRoad_CallumLost)
+    msgbox(format("Take the stone stairs. The ledge is quicker, but there's no climbing back up it."), MSGBOX_NPC)
+}
+
+text MeridianMoorRoad_CallumIntro {
+    format("Halfway down already? Then you've got the legs for a battle!")
+}
+
+text MeridianMoorRoad_CallumLost {
+    format("Whoof. My legs are done before my team is.")
+}
+
+script MeridianMoorRoad_Fiona {
+    trainerbattle_single(TRAINER_MERIDIAN_MOOR_FIONA, MeridianMoorRoad_FionaIntro, MeridianMoorRoad_FionaLost)
+    msgbox(format("Down to BELLMOUTH and back up to HIGHMOOR before lunch. That's the plan, anyway."), MSGBOX_NPC)
+}
+
+text MeridianMoorRoad_FionaIntro {
+    format("Training run! Keep up if you can!")
+}
+
+text MeridianMoorRoad_FionaLost {
+    format("Okay, okay, you win! I need to catch my breath!")
+}

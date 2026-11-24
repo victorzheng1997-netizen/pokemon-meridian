@@ -8021,3 +8021,355 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +Ability: Thick Fat
 +- Ice Fang
 +- Ice Shard
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -224,6 +224,7 @@ gStdScripts_End::
+ 	.include "data/maps/MeridianClayturnDayCare/scripts.inc"
+ 	.include "data/maps/MeridianSignalTower2F/scripts.inc"
+ 	.include "data/maps/MeridianSignalTower3F/scripts.inc"
++	.include "data/maps/MeridianMoorRoad/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10368,6 +10368,17 @@
+       "border_filepath": "data/layouts/MeridianSignalTower3F/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianSignalTower3F/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_MOOR_ROAD",
++      "name": "MeridianMoorRoad_Layout",
++      "width": 44,
++      "height": 80,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Fortree",
++      "border_filepath": "data/layouts/MeridianMoorRoad/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianMoorRoad/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1257,6 +1257,7 @@
+     "MeridianWindbreakBunkhouse",
+     "MeridianClayturnDayCare",
+     "MeridianSignalTower2F",
+-    "MeridianSignalTower3F"
++    "MeridianSignalTower3F",
++    "MeridianMoorRoad"
+   ]
+ }
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -1862,6 +1862,14 @@
+       "y": 6,
+       "width": 1,
+       "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_MOOR_ROAD",
++      "name": "MOOR ROAD",
++      "x": 13,
++      "y": 7,
++      "width": 1,
++      "height": 1
+     }
+   ]
+ }
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2404,6 +2404,7 @@ static bool32 SetContinueGameDestination(void)
+         [MAP_NUM(MAP_MERIDIAN_CLAYTURN_DAY_CARE)] = {2, 7},
+         [MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER_2F)] = {16, 2},
+         [MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER_3F)] = {3, 2},
++        [MAP_NUM(MAP_MERIDIAN_MOOR_ROAD)] = {20, 2},
+     };
+ 
+     if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -697,10 +697,10 @@
+ #define FLAG_ITEM_MERIDIAN_CLOUDSTEP_ICY_ROCK 0x27C
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_CLOUDSTEP_HYPER_POTION 0x27D
+ #define FLAG_MERIDIAN_COLDRUN_BRICK_BREAK 0x27E
+-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
+-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
+-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
+-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
++#define FLAG_MERIDIAN_MOOR_ROAD_LATCH 0x27F
++#define FLAG_ITEM_MERIDIAN_MOOR_ROAD_STAR_PIECE 0x280
++#define FLAG_ITEM_MERIDIAN_MOOR_ROAD_SHARP_BEAK 0x281
++#define FLAG_HIDDEN_ITEM_MERIDIAN_MOOR_ROAD_REVIVE 0x282
+ #define FLAG_UNUSED_0x283  0x283 // Unused Flag
+ #define FLAG_UNUSED_0x284  0x284 // Unused Flag
+ #define FLAG_UNUSED_0x285  0x285 // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -987,12 +987,18 @@
+ #define TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE               973
+ #define TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS               974
+ #define TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL               975
++#define TRAINER_MERIDIAN_MOOR_GARTH                      976
++#define TRAINER_MERIDIAN_MOOR_CALLUM                     977
++#define TRAINER_MERIDIAN_MOOR_ROAN                       978
++#define TRAINER_MERIDIAN_MOOR_MORAG                      979
++#define TRAINER_MERIDIAN_MOOR_DUNCAN                     980
++#define TRAINER_MERIDIAN_MOOR_FIONA                      981
+ 
+ // Keep existing defeat flags at their saved indices. Additional trainer
+ // IDs use the permanent Meridian banks in constants/flags.h.
+ #define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
+ #define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
+-#define TRAINERS_COUNT_EMERALD     976
++#define TRAINERS_COUNT_EMERALD     982
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+ 
+ #if IS_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19213,3 +19213,155 @@ Level: 38
+ Ability: Thick Fat
+ - Ice Fang
+ - Ice Shard
++
++=== TRAINER_MERIDIAN_MOOR_GARTH ===
++Name: GARTH
++Class: Pkmn Breeder
++Pic: Pokemon Breeder M
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Lycanroc
++Level: 35
++Ability: Keen Eye
++- Accelerock
++- Rock Tomb
++- Bite
++- Howl
++
++Mudsdale
++Level: 35
++Ability: Stamina
++- High Horsepower
++- Heavy Slam
++- Double Kick
++- Iron Defense
++
++=== TRAINER_MERIDIAN_MOOR_CALLUM ===
++Name: CALLUM
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Hiker
++AI: Basic Trainer
++
++Boldore
++Level: 36
++Ability: Sturdy
++- Rock Slide
++- Headbutt
++- Iron Defense
++- Stealth Rock
++
++Gligar
++Level: 36
++Ability: Hyper Cutter
++- Acrobatics
++- Poison Tail
++- Knock Off
++- U-turn
++
++=== TRAINER_MERIDIAN_MOOR_ROAN ===
++Name: ROAN
++Class: Bird Keeper
++Pic: Bird Keeper
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Corvisquire
++Level: 36
++Ability: Keen Eye
++- Drill Peck
++- Pluck
++- Hone Claws
++- Taunt
++
++Staraptor
++Level: 36
++Ability: Intimidate
++- Aerial Ace
++- Take Down
++- Quick Attack
++- Close Combat
++
++=== TRAINER_MERIDIAN_MOOR_MORAG ===
++Name: MORAG
++Class: Parasol Lady
++Pic: Parasol Lady
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Gastrodon
++Level: 37
++Ability: Storm Drain
++- Muddy Water
++- Body Slam
++- Ancient Power
++- Recover
++
++Roselia
++Level: 37
++Ability: Natural Cure
++- Giga Drain
++- Leech Seed
++- Toxic Spikes
++- Synthesis
++
++=== TRAINER_MERIDIAN_MOOR_DUNCAN ===
++Name: DUNCAN
++Class: Ruin Maniac
++Pic: Ruin Maniac
++Gender: Male
++Music: Hiker
++AI: Basic Trainer
++
++Forretress
++Level: 37
++Ability: Sturdy
++- Heavy Slam
++- Bug Bite
++- Payback
++- Spikes
++
++Excadrill
++Level: 37
++Ability: Sand Force
++- Dig
++- Rock Slide
++- Metal Claw
++- Hone Claws
++
++=== TRAINER_MERIDIAN_MOOR_FIONA ===
++Name: FIONA
++Class: Triathlete
++Pic: Running Triathlete F
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Gligar
++Level: 37
++Ability: Hyper Cutter
++- Acrobatics
++- Slash
++- U-turn
++- Screech
++
++Scolipede
++Level: 37
++Ability: Poison Point
++- Poison Tail
++- Bug Bite
++- Venoshock
++- Iron Defense
++
++Corviknight
++Level: 38
++Ability: Unnerve
++- Drill Peck
++- Steel Wing
++- Hone Claws
++- Taunt
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -37943,6 +37943,75 @@
+             ]
+           }
+         },
++        {
++          "map": "MAP_MERIDIAN_MOOR_ROAD",
++          "base_label": "gMeridianMoorRoad",
++          "land_mons": {
++            "encounter_rate": 20,
++            "mons": [
++              {
++                "min_level": 34,
++                "max_level": 36,
++                "species": "SPECIES_STARAVIA"
++              },
++              {
++                "min_level": 34,
++                "max_level": 36,
++                "species": "SPECIES_MUDBRAY"
++              },
++              {
++                "min_level": 34,
++                "max_level": 36,
++                "species": "SPECIES_GLIGAR"
++              },
++              {
++                "min_level": 35,
++                "max_level": 37,
++                "species": "SPECIES_STARAVIA"
++              },
++              {
++                "min_level": 35,
++                "max_level": 37,
++                "species": "SPECIES_MUDBRAY"
++              },
++              {
++                "min_level": 35,
++                "max_level": 37,
++                "species": "SPECIES_BOLDORE"
++              },
++              {
++                "min_level": 35,
++                "max_level": 37,
++                "species": "SPECIES_CORVISQUIRE"
++              },
++              {
++                "min_level": 35,
++                "max_level": 37,
++                "species": "SPECIES_GLIGAR"
++              },
++              {
++                "min_level": 36,
++                "max_level": 37,
++                "species": "SPECIES_MUDSDALE"
++              },
++              {
++                "min_level": 36,
++                "max_level": 37,
++                "species": "SPECIES_STARAPTOR"
++              },
++              {
++                "min_level": 36,
++                "max_level": 37,
++                "species": "SPECIES_BOLDORE"
++              },
++              {
++                "min_level": 36,
++                "max_level": 37,
++                "species": "SPECIES_CORVISQUIRE"
++              }
++            ]
++          }
++        },
+         {
+           "map": "MAP_MERIDIAN_COLDRUN_ICEHOUSE",
+           "base_label": "gMeridianColdrunIcehouse",

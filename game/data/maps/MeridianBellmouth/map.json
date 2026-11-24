@@ -23,6 +23,11 @@
       "map": "MAP_MERIDIAN_FOGHORN_WALK",
       "offset": 8,
       "direction": "right"
+    },
+    {
+      "map": "MAP_MERIDIAN_MOOR_ROAD",
+      "offset": -51,
+      "direction": "left"
     }
   ],
   "object_events": [
