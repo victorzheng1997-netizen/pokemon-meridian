@@ -91,7 +91,7 @@ Victor wants the Gym Leaders and their juniors more in line with Emerald. Route 
   - Starter parity at the first turn of every pacing target.
   - The full starter × Exp. Share matrix, because this changes progression.
 - **Owners:** Sol owns the teams, the balance and the pacing runs. Claude reviews the dialogue and maps the change touches.
-- **Timing:** proposed as one balance pass after the last Phase 4 slice and before the Phase 7 map polish. Victor still has to confirm it. Until then, new Badge 7–8 content follows the current curve, so every badge is retuned and re-paced together, once.
+- **Timing (Victor confirmed, 2026-11-23):** one balance pass after Phase 4 is finished and before the Phase 7 map polish. Until then, new Badge 7–8 content follows the current curve, so every badge is retuned and re-paced together, once.
 
 ## Notes for the final polish pass (Phase 7)
 
