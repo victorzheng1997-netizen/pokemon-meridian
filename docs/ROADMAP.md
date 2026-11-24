@@ -80,6 +80,11 @@ The current ROM reaches Petra's Glacier Badge in Coldrun Village. The remaining 
 
 Victor decided to leave these items until the release polish pass.
 
+- **High priority: Copperhold City (2026-11-23).** Victor marked it high priority. It's the Badge 6 hub, and it scores 8 in four categories: T, W, R and F ([review](../MAP_AUDIT.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23)). The goal is 9 in every category.
+  - **W, the river seam:** Copperline's river gorge (x 14–27, row 25) runs into Copperhold's north woods with no bank. Give it a real course, for example into the relay HQ's turbine intake. See the [seam note](badge6/COPPERHOLD_LAYOUT.md).
+  - **T, the Copperline cut:** replace the hedge column at (28, 7) with trees or terrain that match its collision.
+  - **R and F, a re-score:** the placeholders behind these 8s are resolved (the HQ, the tutor and the Air Balloon gift are all wired), so re-score after the earned pacing runs. Those runs include the Turtwig and Fennekin re-check after Sol's lighter Magneton movesets in `b661b6c`.
+  - **Also:** re-read the five split text boxes in mGBA (ROM `20065921…278e` changed only text), and re-check the Copperhold Gym tile-pair hits queued [earlier](../MAP_AUDIT.md#saltbloom-gym-juniors-and-dais-2026-11-20).
 - **Renn and the Froakie line (2026-11-21).** In Sol's Badge 5 pacing runs, Frogadier lost to Renn four times in each Exp. Share mode at Lv. 23–25. It won at Lv. 26 with Manectric. Renn's Lombre takes a quarter of the damage from Water moves and answers with Mega Drain. The coverage already exists before Wrackford:
   - **Lombre:** Lotad → Ludicolo (Water Stone from Reedbud Supply) or Budew → Roselia.
   - **Pelipper and Drednaw:** Electrike → Manectric from Foghorn Walk.
