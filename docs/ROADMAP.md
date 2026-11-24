@@ -81,10 +81,38 @@ The current ROM reaches Petra's Glacier Badge in Coldrun Village. The remaining 
 Victor decided to leave these items until the release polish pass.
 
 - **High priority: Copperhold City (2026-11-23).** Victor marked it high priority. It's the Badge 6 hub, and it scores 8 in four categories: T, W, R and F ([review](../MAP_AUDIT.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23)). The goal is 9 in every category.
-  - **W, the river seam:** Copperline's river gorge (x 14–27, row 25) runs into Copperhold's north woods with no bank. Give it a real course, for example into the relay HQ's turbine intake. See the [seam note](badge6/COPPERHOLD_LAYOUT.md).
+  - **W, the river seam:** Copperline's river gorge (x 14–27, row 25) runs into Copperhold's north woods with no bank. Give it a real course, for example into the relay HQ's turbine intake. See the [seam note](badge6/COPPERHOLD_LAYOUT.md). The approved [Badge 7 zoning](badge7/ZONING.md) fixes it early, while Copperline's layout is open.
   - **T, the Copperline cut:** replace the hedge column at (28, 7) with trees or terrain that match its collision.
   - **R and F, a re-score:** the placeholders behind these 8s are resolved (the HQ, the tutor and the Air Balloon gift are all wired), so re-score after the earned pacing runs. Those runs include the Turtwig and Fennekin re-check after Sol's lighter Magneton movesets in `b661b6c`.
   - **Also:** re-read the five split text boxes in mGBA (ROM `20065921…278e` changed only text), and re-check the Copperhold Gym tile-pair hits queued [earlier](../MAP_AUDIT.md#saltbloom-gym-juniors-and-dais-2026-11-20).
+- **Map items deferred in reviews (gathered 2026-11-23).** Several [map audit](../MAP_AUDIT.md) reviews say an item "goes on the final-polish list", but until now the list existed only in those reviews. These are all the named items. Each map's remaining 8s are explained in its review section, and the goal is 9 in every category.
+  - **Missed by an earlier slice:**
+    - **Wrackford Port's north lawn** is still plain. It was [scheduled for the Badge 5–6 slice](../MAP_AUDIT.md#wrackford-port-and-dry-dock-810-pass), but that slice didn't change Wrackford's layout.
+    - **Gym tile-pair hits** in Copperhold, Cinder, Highmoor and Bellmouth Gyms were [queued](../MAP_AUDIT.md#saltbloom-gym-juniors-and-dais-2026-11-20) but never checked.
+    - **Bellmouth's old items:** the fence at (29–31, 18), the sand corners at (32–33, 17) and the forest tip at (35, 16) from the [full tile audit](../MAP_AUDIT.md#remaining). The pilot rebuild probably replaced them, so confirm before working on them.
+  - **Hedge fragments and stubs:**
+    - The assembly scan's older hedge candidates: Reedbud (31, 17), Saltbloom (28, 22), Lantern Town's stub at x 31, rows 6–7, Copperhold (28, 7), Wrackyard (4, 62) and the two on Cinder Quay.
+    - The long hedges on Route 2 and around the saltworks (Phase 4 note 2 above), and Tidetop's south hedge band (rows 22–23).
+  - **Rectangles and flat fills:**
+    - **Water:** the rectangular water on Tidetop Trail (the tidepools), Reedcross (the ponds), Reedwater Loop (the pond lobes), Old Quarry Road (the cove) and Reedbud (the sluice basin).
+    - **Long straights:** Tidetop's 34-tile road to Reedcross, Route 1's east straight, and the long straight banks and streets of Sedge Flats and Cinder Quay.
+    - **Flat fills:** Reedwater's reed beds, the forest east of the quarry cove (x 20–55, rows 19–26), Kiln Road's open grass (11–23, 12–17) and Foghorn Walk's open field.
+    - **Repeated mound shapes** on Routes 2 and 3.
+    - **Edges:** Sedge's gauge pad meets the grass abruptly, and Tidepool Cave's outer rock leaves a broad dark margin at some camera positions.
+  - **Stand-in assemblies:**
+    - **Reedwater Loop and Old Quarry Road:** Reedwater's weir is a line of sea rocks. Old Quarry Road's winch headframe is put together from props, and its grey steps cut through the brown cliff.
+    - **Salvage barge and Pump House:** the barge hold's crates are stacked lid on base. The Pump House has open grating in its west half and black edges in the camera.
+    - **Lantern Tunnel and Lantern Town:** the tunnel's outcrops are boxed. Lantern Town's lamp reuses Seabell's beacon.
+    - **Coldrun Village:** the clinic path meets the white court at (12–13, 13–17) with no transition piece.
+  - **Interiors:** the Lantern, Reedcross and Clayturn houses share the GenericBuilding furniture set, three Clayturn cottages reuse Bellmouth's layouts, and the Shipping Records side desk repeats the main desk.
+  - **Spurs and text:**
+    - Short spur advisories around Seabell's lab, the Kiln Shed's storage, and Saltbloom's grove and drying beds.
+    - FINN's existing line still scrolls to a third line.
+- **Open tests from the reviews.** These aren't map polish, but they belong to the release pass:
+  - first-time pacing from the Shoal Badge to the Kiln Badge, and the less-prepared Shoal party's loss to Etta;
+  - the possible Halda overshoot after [Neon's wire6 recheck](badge6/PACING.md), and the six Badge 6 all-optional-fight runs;
+  - Surf at the map edges once Surf is obtainable;
+  - an unguided human playthrough.
 - **Renn and the Froakie line (2026-11-21).** In Sol's Badge 5 pacing runs, Frogadier lost to Renn four times in each Exp. Share mode at Lv. 23–25. It won at Lv. 26 with Manectric. Renn's Lombre takes a quarter of the damage from Water moves and answers with Mega Drain. The coverage already exists before Wrackford:
   - **Lombre:** Lotad → Ludicolo (Water Stone from Reedbud Supply) or Budew → Roselia.
   - **Pelipper and Drednaw:** Electrike → Manectric from Foghorn Walk.
