@@ -47,3 +47,21 @@ Sol approved the green-button validator model (`8dc661a`); a read-only rerun pas
 **Still to run (Victor's approval):**
 - **Exp. Share off reruns (Sol's priority if Victor approves):** Turtwig from its earned after-Mack checkpoint through RUSK and HALDA, and Fennekin from its earned after-RUSK checkpoint into HALDA. Log turn-one parity, the lead, extra wild wins and any switching or item use. The goal is a lighter training burden that still leaves losses and retries possible.
 - **The six all-optional-fight runs:** deferred through closeout.
+
+## Recheck after the balance call (wire6)
+
+Neon reran the two hardest cases on `wire6` (`691b9980…a0f0`, source `b661b6c`) with Exp. Share off. The start saves were its own earned checkpoints, copied unedited: Turtwig after Mack (`8cc012a0…8788`) and Fennekin after RUSK (`b68fe30f…3f76`). This time the bot chose matchup leads and could switch, as Sol asked. Neither Bag had Potions, so no items were used. Parity held at turn one of every attempt. The report, logs and turn-one frames are in `.local/qa/neon-badge6-recheck/REPORT.md`.
+
+| Run | Fight | wire5 | wire6 |
+| --- | --- | --- | --- |
+| Turtwig, off | RUSK | 3 losses, won at 27/27 | Won first try at 24/24 (led Buizel, then Mudbray) |
+| Turtwig, off | HALDA | 3 losses, won at 31/31 | Won first try at 25/25 (led Grotle, then Mudbray), all six standing |
+| Turtwig, off | Extra wild wins | 50 | 3, only to restore parity after Mudbray out-levelled Grotle |
+| Fennekin, off | HALDA | 8 losses, won at 32/32 | Won first try at 25/25 (led Braixen, then Mudbray) |
+| Fennekin, off | Extra wild wins | 61 | 0 |
+
+**Reading.**
+- **How the wins happened:** Gyro Ball now does only 5–6 HP to a slow Mudbray. The starter lead breaks Magneton's Sturdy, then Mudbray's Bulldoze (4×) finishes it and cleans up the rest.
+- **Two things changed at once:** the movesets and the bot's tactics. The recheck can't separate them.
+- **Possible overshoot:** HALDA now falls on the first try at 7 levels under her ace, so a prepared player with a Ground type may find her easy.
+- **Still to decide:** Sol's goal was a lighter training burden with losses still possible. Sol signs off after the budget reset. If it looks like an overshoot, a control run is the cheapest check: wire5 with the same smarter tactics.
