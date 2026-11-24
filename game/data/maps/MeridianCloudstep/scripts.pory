@@ -37,3 +37,89 @@ text MeridianCloudstep_TessIntro {
 text MeridianCloudstep_TessLost {
     "You switch partners faster than I switch boots."
 }
+
+script MeridianCloudstep_Siv {
+    trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_SIV, MeridianCloudstep_SivIntro, MeridianCloudstep_SivLost)
+    msgbox(format("Follow the snow east, then take the stone stairs down. COLDRUN's just past the trees."), MSGBOX_NPC)
+}
+
+text MeridianCloudstep_SivIntro {
+    format("The snow line starts at those stairs. Past here, the wind picks favorites.\pShow me your team can keep its footing!")
+}
+
+text MeridianCloudstep_SivLost {
+    format("Hm! Sure-footed. The ridge will like you.")
+}
+
+script MeridianCloudstep_Yara {
+    trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_YARA, MeridianCloudstep_YaraIntro, MeridianCloudstep_YaraLost)
+    msgbox(format("Thick fur, thick fat. My two don't mind this weather one bit."), MSGBOX_NPC)
+}
+
+text MeridianCloudstep_YaraIntro {
+    format("Shh! My Piloswine's napping out of the wind.\p...Oh, now you've woken it. Well, it wants a battle!")
+}
+
+text MeridianCloudstep_YaraLost {
+    format("Back to sleep, sweetie. You earned it.")
+}
+
+script MeridianCloudstep_Torin {
+    trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_TORIN, MeridianCloudstep_TorinIntro, MeridianCloudstep_TorinLost)
+    msgbox(format("Snover hide in grass like this, right below the snow line. Listen for the rustle."), MSGBOX_NPC)
+}
+
+text MeridianCloudstep_TorinIntro {
+    format("Last green grass before the snow! I'm stretching my legs, and my team's!")
+}
+
+text MeridianCloudstep_TorinLost {
+    format("Whoa! I slid right off that one!")
+}
+
+script MeridianCloudstep_Maeve {
+    trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_MAEVE, MeridianCloudstep_MaeveIntro, MeridianCloudstep_MaeveLost)
+    msgbox(format("If the snow ever buries the trail, look for the stone stairs. We keep those clear."), MSGBOX_NPC)
+}
+
+text MeridianCloudstep_MaeveIntro {
+    format("Rangers keep this trail marked when the snow drifts.\pLet's see you find your way past me!")
+}
+
+text MeridianCloudstep_MaeveLost {
+    format("You found it, all right.")
+}
+
+script MeridianCloudstep_Leif {
+    trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_LEIF, MeridianCloudstep_LeifIntro, MeridianCloudstep_LeifLost)
+    msgbox(format("Go read the cairn. Travelers have been stacking stones on it for years."), MSGBOX_NPC)
+}
+
+text MeridianCloudstep_LeifIntro {
+    format("The cairn's just up ahead. Nobody reaches it without a battle on the way!")
+}
+
+text MeridianCloudstep_LeifLost {
+    format("Nobody but you, I guess.")
+}
+
+script MeridianCloudstep_Sonja {
+    trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_SONJA, MeridianCloudstep_SonjaIntro, MeridianCloudstep_SonjaLost)
+    msgbox(format("PETRA runs COLDRUN's GYM. Her Ice types hit hard, so bring something that hits back."), MSGBOX_NPC)
+}
+
+text MeridianCloudstep_SonjaIntro {
+    format("From up here you can see the whole COLDRUN reservoir.\pLet's battle with a view!")
+}
+
+text MeridianCloudstep_SonjaLost {
+    format("The view's still lovely. My pride, less so.")
+}
+
+script MeridianCloudstep_Cairn {
+    msgbox(format("RIDGE CAIRN\pCOLDRUN RESERVOIR below.\pEach stone was left by someone who made the climb."), MSGBOX_SIGN)
+}
+
+script MeridianCloudstep_CairnItem {
+    finditem(ITEM_NEVER_MELT_ICE)
+}

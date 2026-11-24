@@ -21,7 +21,7 @@
     },
     {
       "map": "MAP_MERIDIAN_COLDRUN",
-      "offset": -10,
+      "offset": -4,
       "direction": "right"
     }
   ],
@@ -53,6 +53,104 @@
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MeridianCloudstep_Tess",
       "flag": "FLAG_BADGE08_GET"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CLOUDSTEP_SIV",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 61,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianCloudstep_Siv",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CLOUDSTEP_YARA",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 61,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianCloudstep_Yara",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CLOUDSTEP_TORIN",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 48,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianCloudstep_Torin",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CLOUDSTEP_MAEVE",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 67,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianCloudstep_Maeve",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CLOUDSTEP_LEIF",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 76,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianCloudstep_Leif",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CLOUDSTEP_SONJA",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 80,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianCloudstep_Sonja",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_CLOUDSTEP_CAIRN_ITEM",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 80,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCloudstep_CairnItem",
+      "flag": "FLAG_ITEM_MERIDIAN_CLOUDSTEP_NEVER_MELT_ICE"
     }
   ],
   "warp_events": [],
@@ -76,11 +174,27 @@
     },
     {
       "type": "sign",
-      "x": 35,
-      "y": 16,
+      "x": 80,
+      "y": 13,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianCloudstep_East"
+    },
+    {
+      "type": "sign",
+      "x": 79,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianCloudstep_Cairn"
+    },
+    {
+      "type": "hidden_item",
+      "x": 57,
+      "y": 9,
+      "elevation": 3,
+      "item": "ITEM_HYPER_POTION",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_CLOUDSTEP_HYPER_POTION"
     }
   ]
 }

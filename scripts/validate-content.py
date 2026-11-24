@@ -999,6 +999,14 @@ def validate(warning_limit=12):
     require(not any(map_id == "MAP_MERIDIAN_COLDRUN" for map_id, _, _ in before_tess)
             and any(map_id == "MAP_MERIDIAN_COLDRUN" for map_id, _, _ in after_survey),
             "Tess's sight needs to cover every path to Coldrun before her battle")
+    siv_sight = trainer_sight_tiles(cloudstep, "MeridianCloudstep_Siv", "0")
+    before_siv = walk(maps, start, survey_flags, moved, ice_crossing | siv_sight)
+    require(siv_sight <= after_survey
+            and not any(map_id == "MAP_MERIDIAN_COLDRUN" for map_id, _, _ in before_siv),
+            "Siv's sight needs to cover every path past the snow line to Coldrun")
+    for event in ("Cairn", "CairnItem", "East"):
+        require(interaction_reachable(cloudstep, f"MeridianCloudstep_{event}", after_survey),
+                f"Cloudstep's {event} is unreachable after Pell's survey")
     states = [
         (hq_after_green, dock_flags, moved),
         (before, set(), {}),

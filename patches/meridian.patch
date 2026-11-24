@@ -7665,3 +7665,187 @@ diff --git a/src/overworld.c b/src/overworld.c
      };
  
      if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9811,7 +9811,7 @@
+     {
+       "id": "LAYOUT_MERIDIAN_CLOUDSTEP_PATH",
+       "name": "MeridianCloudstep_Layout",
+-      "width": 42,
++      "width": 84,
+       "height": 25,
+       "primary_tileset": "gTileset_General",
+       "secondary_tileset": "gTileset_Sootopolis",
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -694,8 +694,8 @@
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_COPPERLINE_REVIVE 0x279
+ #define FLAG_ITEM_MERIDIAN_SIGNAL_TOWER_MAGNET 0x27A
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_SIGNAL_TOWER_ULTRA_BALL 0x27B
+-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
+-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
++#define FLAG_ITEM_MERIDIAN_CLOUDSTEP_NEVER_MELT_ICE 0x27C
++#define FLAG_HIDDEN_ITEM_MERIDIAN_CLOUDSTEP_HYPER_POTION 0x27D
+ #define FLAG_UNUSED_0x27E  0x27E // Unused Flag
+ #define FLAG_UNUSED_0x27F  0x27F // Unused Flag
+ #define FLAG_UNUSED_0x280  0x280 // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -977,12 +977,18 @@
+ #define TRAINER_MERIDIAN_SIGNAL_TOWER_OTTO               963
+ #define TRAINER_MERIDIAN_SIGNAL_TOWER_BRANT              964
+ #define TRAINER_MERIDIAN_SIGNAL_TOWER_ASTRID             965
++#define TRAINER_MERIDIAN_CLOUDSTEP_SIV                   966
++#define TRAINER_MERIDIAN_CLOUDSTEP_YARA                  967
++#define TRAINER_MERIDIAN_CLOUDSTEP_TORIN                 968
++#define TRAINER_MERIDIAN_CLOUDSTEP_MAEVE                 969
++#define TRAINER_MERIDIAN_CLOUDSTEP_LEIF                  970
++#define TRAINER_MERIDIAN_CLOUDSTEP_SONJA                 971
+ 
+ // Keep existing defeat flags at their saved indices. Additional trainer
+ // IDs use the permanent Meridian banks in constants/flags.h.
+ #define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
+ #define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
+-#define TRAINERS_COUNT_EMERALD     966
++#define TRAINERS_COUNT_EMERALD     972
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+ 
+ #if IS_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19005,3 +19005,131 @@ Ability: Unnerve
+ - Drill Peck
+ - Hone Claws
+ - Taunt
++
++=== TRAINER_MERIDIAN_CLOUDSTEP_SIV ===
++Name: SIV
++Class: Expert
++Pic: Expert F
++Gender: Female
++Music: Cool
++AI: Check Bad Move
++
++Snover
++Level: 37
++Ability: Snow Warning
++- Ice Shard
++- Razor Leaf
++
++Corvisquire
++Level: 36
++Ability: Keen Eye
++- Drill Peck
++- Taunt
++
++=== TRAINER_MERIDIAN_CLOUDSTEP_YARA ===
++Name: YARA
++Class: Pkmn Breeder
++Pic: Pokemon Breeder F
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Piloswine
++Level: 38
++Ability: Thick Fat
++- Ice Shard
++- Ice Fang
++
++Sealeo
++Level: 37
++Ability: Thick Fat
++- Aurora Beam
++- Water Pulse
++
++=== TRAINER_MERIDIAN_CLOUDSTEP_TORIN ===
++Name: TORIN
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Hiker
++AI: Basic Trainer
++
++Snover
++Level: 34
++Ability: Snow Warning
++- Razor Leaf
++- Icy Wind
++- Ice Shard
++
++Swinub
++Level: 34
++Ability: Thick Fat
++- Ice Shard
++- Rock Tomb
++- Mud-Slap
++
++=== TRAINER_MERIDIAN_CLOUDSTEP_MAEVE ===
++Name: MAEVE
++Class: Pkmn Ranger
++Pic: Pokemon Ranger F
++Gender: Female
++Music: Cool
++AI: Basic Trainer
++
++Vanillite
++Level: 35
++Ability: Ice Body
++- Icy Wind
++- Icicle Spear
++- Acid Armor
++
++Corvisquire
++Level: 35
++Ability: Keen Eye
++- Drill Peck
++- Pluck
++- Scary Face
++
++=== TRAINER_MERIDIAN_CLOUDSTEP_LEIF ===
++Name: LEIF
++Class: Pkmn Ranger
++Pic: Pokemon Ranger M
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Gligar
++Level: 36
++Ability: Hyper Cutter
++- Aerial Ace
++- Poison Tail
++- Slash
++
++Vanillish
++Level: 36
++Ability: Ice Body
++- Avalanche
++- Icy Wind
++- Uproar
++
++=== TRAINER_MERIDIAN_CLOUDSTEP_SONJA ===
++Name: SONJA
++Class: Cooltrainer
++Pic: Cooltrainer F
++Gender: Female
++Music: Cool
++AI: Basic Trainer
++
++Snover
++Level: 37
++Ability: Snow Warning
++- Razor Leaf
++- Icy Wind
++- Ingrain
++
++Staraptor
++Level: 37
++Ability: Intimidate
++- Aerial Ace
++- Take Down
++- Quick Attack

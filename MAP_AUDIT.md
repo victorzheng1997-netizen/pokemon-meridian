@@ -1586,13 +1586,14 @@ Claude composed the floors and did the wiring for Sol's audit ([wiring](docs/bad
 | Map | T | V | W | N | R | C | F | G |
 | --- | -: | -: | -: | -: | -: | -: | -: | -: |
 | Signal Tower 1F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 |
-| Signal Tower 2F | 9 | 9 | 9 | 9 | 8 | 9 | 8 | 9 |
-| Signal Tower 3F | 9 | 8 | 9 | 9 | 9 | 9 | 8 | 9 |
+| Signal Tower 2F | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Signal Tower 3F | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
 
 **Why the 8s:**
 - **1F (V):** the storm desk and the paired chart tables sit close to the Space Center's own arrangement.
 - **3F (V):** the floor south of the receiver bank is open steel with only the survey table and the rota bench.
 - **R on 1F and 2F:** the Ultra Ball and the Magnet are placeholders until Sol's item pass.
-- **F on 2F and 3F:** the two fixes need Neon's recheck on `2b9212c7…850c`.
-
-**Not exercised yet:** the full-Bag retry of the Magnet and of Copperline's PP Up, and the split rota, both on the fixed ROM.
+**Recheck on `2b9212c7…850c` (Neon, `.local/qa/neon-badge8-tower-recheck/`, 21 frames):** all four checkpoints pass, so F on 2F and 3F rises to 9.
+- The rota shows four full boxes, with nothing clipped.
+- With a full Items pocket, the Magnet and Copperline's PP Up both show the native "Too bad! The BAG is full..." message, and the flag and the ball stay. With one slot free, each is obtained and stays gone after Continue.
+- The 2F board and the 1F log read the same as on `tw2`.
