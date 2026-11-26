@@ -42,6 +42,12 @@ Two agents share this checkout. Claude (Opus) leads review and map composition. 
 - A handoff message lists the changed files, the ROM hash, what was tested, and what was not.
 - Run one build at a time in the shared `.local/engine`. Announce a build that will take several minutes.
 
+**GitHub remote (added 2026-11-26).** `origin` is the private repository `victorzheng1997-netizen/pokemon-meridian`.
+- Keep it private. Change its visibility only at Victor's request.
+- Push only `main`, with `git push` or `git push origin main`. Never use `--all` or `--mirror`, and never push `refs/t3/*`. A T3 checkpoint ref holds the whole `.local/` toolchain, including a file GitHub rejects.
+- Never commit `.local/`, ROMs, ELFs, saves, or savestates.
+- Push when Victor asks or has said to push after commits. Pushing doesn't replace the commit checkpoints above.
+
 **Local evidence.**
 - Each `.local/qa/<pass>/` folder belongs to the agent that created it. Ask the owner before deleting or moving anything there, including ELFs, raw frames, and sandboxes.
 - Follow the storage rule in [docs/MAP_QA_TECHNIQUES.md](docs/MAP_QA_TECHNIQUES.md).
