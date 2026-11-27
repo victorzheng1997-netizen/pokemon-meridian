@@ -1,8 +1,10 @@
 # Phase 5 zoning: Surf
 
-**Status:** Victor approved this packet on 2026-11-26, including Iona as the HM giver and Lapras from the ferry clerk. S1's layouts are in `dfebd47`, and Sol has S1's gameplay queued. It covers the five Surf pieces of the [Phase 5 checklist](../ROADMAP.md#phase-5-checklist-victor-2026-11-26). Rows marked **Sol** are proposals. Sol confirms or replaces them, because they are gameplay. The Hush Trench sea route and everything beyond it are in the next packet.
+**Status:** Victor approved this packet on 2026-11-26, including Iona as the HM giver and Lapras from the ferry clerk. S1 passed review and gameplay checks on `e0bde13`. [S1 sign-off](../../MAP_AUDIT.md#surf-s1-gameplay-sign-off-2026-11-26)
 
-Evidence: a static survey of every Meridian map at the Glacier Badge stage. It uses the validator's own on-foot reach and the engine's Surf rules, which are covered below. The script and results are in `.local/qa/claude-surf/`, in `survey.py`, `survey.txt` and `survey.json`. Everything here still needs confirming in mGBA, as listed under Checks.
+This packet covers the five Surf pieces of the [Phase 5 checklist](../ROADMAP.md#phase-5-checklist-victor-2026-11-26). Rows marked **Sol** are proposals. Sol confirms or replaces them, because they are gameplay. The Hush Trench sea route and everything beyond it are in the next packet.
+
+The initial survey uses the validator's on-foot reach and the engine's Surf rules at the Glacier Badge stage. Its script and results are in `.local/qa/claude-surf/`. The Checks below also cover S2 and S3.
 
 ## What the survey found
 
