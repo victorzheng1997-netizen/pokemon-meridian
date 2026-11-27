@@ -1,6 +1,6 @@
 # Phase 5 zoning: Hush Trench
 
-**Status:** Draft for Victor's approval (Claude, 2026-11-26, at `885d68c`). Nothing is built until Victor approves this packet. Every S2 map is already scored.
+**Status:** Draft (Claude, 2026-11-26, at `885d68c`). Victor answered all five design questions on 2026-11-26 (§11). Sol's ID and feasibility check is pending. Nothing is built until Victor approves the final packet. Every S2 map is already scored.
 
 This packet covers the four Hush Trench pieces of the [Phase 5 checklist](../ROADMAP.md#phase-5-checklist-victor-2026-11-26): the trench sea route, the Drowned Gauge Station, Vane's final battle and the transmitter shutdown. Rows marked **Sol** are proposals. Sol confirms or replaces them, because they are gameplay. Victory Strait and Rayquaza's arrival are in the next packet.
 
@@ -81,7 +81,7 @@ That's two main-path stops (three IDs) and four optional fights. Claude places t
 - Hidden: the shelf beach; the buoy camp.
 - Proposal: use the open availability gaps. A **Deep Sea Tooth** and **Deep Sea Scale**, one on the route and one in the station, give the Clamperl branch its items before the postgame. A **Dragon Scale** serves Seadra. Sol picks the final items.
 
-**Rest and healing.** The buoy camp keeps one of Iona's survey assistants, who heals the party, as Emerald's Route 111 rest house does. It's an open question for Victor below. Without it, the nearest heal is Crown Landing's clinic, about 80 tiles north.
+**Rest and healing.** The buoy camp keeps one of Iona's survey assistants, who heals the party, as Emerald's Route 111 rest house does. Victor approved it (§11). Without it, the nearest heal is Crown Landing's clinic, about 80 tiles north.
 
 **Weather.** Rain over the whole trench while the transmitter runs. After the shutdown it clears to sunny. Sol scripts the swap on map transition from `0x28A`.
 
@@ -91,7 +91,7 @@ The station is an **old stone tide-gauge works**, the "older stonework beneath t
 
 | Floor | Landmark | Play |
 | --- | --- | --- |
-| **1F, the Gauge Hall** | The **drowned gauge**: a great brass float drum in a round well, still turning with the tide. Sluice cable runs past it into the floor. | Two Sluice Workers, one on the main line to the stairs. **Rusk** (proposal) sits on a crate. He's the last foreman left, sent the crews home and won't fight again. He tells the player how the old wells work. He doesn't battle. The shutter to B2F's return stair is closed. |
+| **1F, the Gauge Hall** | The **drowned gauge**: a great brass float drum in a round well, still turning with the tide. Sluice cable runs past it into the floor. | Two Sluice Workers, one on the main line to the stairs. **Rusk** sits on a crate. He's the last foreman left, sent the crews home and won't fight again. He tells the player how the old wells work. He doesn't battle. The shutter to B2F's return stair is closed. |
 | **B1F, the Tide Wells** | Three linked wells under stone arches. A **valve wheel** stands on the centre pier. | **The water-level puzzle** (no HM obstacle). The wheel switches the wells between **Flooded** and **Drained**. When flooded, the player Surfs across the wells to the far pier. When drained, the well floors become walkways and stairs. The way down to B2F needs both states in order: surf across, turn a second wheel, walk down. Three Sluice Workers: one on the main line, and two optional guarding items in the side wells. |
 | **B2F, the Transmitter Well** | A round chamber. The **mast** rises through a shaft in the centre to the stack above. The console sits on a stone dais. | **Vane's arena.** A straight stone causeway leads from the stairs to the dais, with the mast behind Vane. The player sees the whole fight setup on entry. One optional Sluice technician is at a side bench. The return stair sits behind the shutter. |
 
@@ -110,7 +110,7 @@ The station is an **old stone tide-gauge works**, the "older stonework beneath t
 | --- | --- | --- |
 | 0 | Iona clears the player and gives HM03. Her lines name the stone markers as the safe approach. | Existing `0x287` and `0x288`. The trench is reachable only by Surf, so no new gate is needed. |
 | 1 | Trench: the notice buoy, trainers, the buoy camp | Item and trainer flags only |
-| 2 | Station 1F: the Rusk scene (proposal) | `0x28B` scene seen |
+| 2 | Station 1F: the Rusk scene | `0x28B` scene seen |
 | 3 | B1F: the wells puzzle | One var for the water state (Sol picks it) |
 | 4 | B2F: **Vane.** He's warm and theatrical, and believes every storm he turns aside brings a fishing boat home. He battles. | Vane's trainer flag. `0x28C` marks the intro as seen, so a rematch after a loss gets a short line. |
 | 5 | **The shutdown.** Vane steps aside: "Go on, then. You pull it." The player cuts power. The hum stops, the coastal call comes through (a cry and a message), and Vane listens despite himself. He leaves by the return stair. | **`0x28A` set.** That one flag hides Vane and the **patrol boat**, opens the 1F shutter, clears the trench weather and changes Crown Landing's lines. |
@@ -195,10 +195,12 @@ Checked against the prepared engine on 2026-11-26: group 75 holds indices 0–10
 - After this packet, **11 overworld trainer slots** remain (1005–1015) before the 1016 maximum. Victory Road, Finn's last battle and the League still need trainers. Please check whether the League should reuse the native Elite Four and Champion IDs, and say if you'd rather free slots another way.
 - Group 75 then has **17 map slots** left (111–127) for Victory Strait, Victory Road and the League. Gull's Rest and Farwater Shoals will probably need a new map group.
 
-## 11. Open questions for Victor
+## 11. Victor's decisions (2026-11-26)
 
-1. **The buoy-camp healer.** Should one of Iona's survey assistants heal the party on the last islet before the station? I recommend yes, because the dungeon and Vane come straight after an 80-tile sea route.
-2. **Rusk's last scene.** Should Rusk appear in the Gauge Hall, having sent his crews home, and point the player to the wells without a battle? I recommend yes. It closes his arc from the kiln shed and the relay HQ.
-3. **Vane after the defeat.** Should he walk away humbled and return in the postgame "final Sluice follow-up", or be detained at Crown Landing? I recommend walking away, as Archie and Maxie do.
-4. **Currents as the trench's approach.** Do you approve sea currents and Iona's stone-marker lane as the route's challenge? They push the player back, never trap them, and use no HM.
-5. **The water-level puzzle.** Do you approve a Pastoria-style flood-and-drain puzzle in the station, which uses Surf as its only field move?
+Victor said yes to all five.
+
+1. **The buoy-camp healer: yes.** One of Iona's survey assistants heals the party on the last islet before the station.
+2. **Rusk's last scene: yes.** Rusk is in the Gauge Hall, having sent his crews home. He points the player to the wells and doesn't battle.
+3. **Vane after the defeat: he walks away.** He leaves humbled and returns in the postgame Sluice follow-up.
+4. **Currents: yes.** Sea currents and Iona's stone-marker lane are the trench's challenge. They push the player back, never trap them, and use no HM.
+5. **The water-level puzzle: yes.** The station gets a Pastoria-style flood-and-drain puzzle, with Surf as its only field move.
