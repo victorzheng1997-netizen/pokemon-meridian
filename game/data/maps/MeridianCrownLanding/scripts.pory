@@ -13,7 +13,15 @@ script MeridianCrownLanding_ChartSign {
 }
 
 script MeridianCrownLanding_FerryNotice {
-    msgbox(format("FERRY OFFICE NOTICE\pNo sailings while the strait is this rough. GULL'S REST service will resume when the weather settles."), MSGBOX_SIGN)
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("FERRY OFFICE NOTICE\pVICTORY STRAIT is open again.\pGULL'S REST ferry service remains suspended."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("FERRY OFFICE NOTICE\pVICTORY STRAIT closed by harbor patrol.\pGULL'S REST ferry service suspended."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianCrownLanding_PatrolBoat {
+    msgbox(format("Hold it right there! The strait's too rough to cross today.\pIf IONA sent you, HUSH TRENCH is off to the east."), MSGBOX_NPC)
 }
 
 script MeridianCrownLanding_Dockhand {

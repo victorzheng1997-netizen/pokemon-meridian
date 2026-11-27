@@ -78,14 +78,14 @@ AGENTS.md asks for dead ends to be framed and future connections to read as clea
 | **Surf HM and unlock** | **Iona** hands over the Surf HM at the chart house when she clears the player, because she charts the safe approach to the trench. A player who already has the clearance flag (`0x287`) from an old save gets it on the next talk. The new flag drives the field-move unlock (finding 1). The TM case fallback follows Mina's TM pattern. | **Sol:** the giver, flag, text and engine change. Claude edits the lines. |
 | **Lapras at Crown Landing** | A one-time gift after the HM, with Gen 9 legal moves and a level at or below the curve. It follows the [gift rules](../PHASE7_POLISH_NOTES.md), including the full-party fallback. The ferry clerk gives it, as the old tow companion of a ferry that can't sail yet. | **Sol:** the species entry, level, flag and giver. Claude places any new object. |
 | **Coast and river check** | Fix the walkable water (finding 3). Then go through all 18 mountable maps in mGBA:<br>- Every shore must read as a shore.<br>- Every landing point must be a clean bank.<br>- No seam across water may jump to land.<br>- Each map edge from finding 4 gets one of two treatments. Where the sea plainly continues, add a native rock or reef line a few tiles out, so the edge reads as closed. Where it already reads as open horizon, as on Emerald's sea routes, keep it and confirm the border water draws correctly.<br>The Sedge Flats and Tidetop river mouths get a closing bank or rocks. | Claude |
-| **Crown Landing sea exits** | **Built in S1:** the seawall on row 40 became a low grass bank over the shore water (x 4–57), using Slateport's harbor bank assembly, so the whole quay is a launch point. Emerald has no stair down a quay wall. The harbor's open water leads south to the **Hush Trench** sea route, which is in the next packet.<br>**Victory Strait** stays closed until the transmitter falls, using a harbor patrol boat object (Mr. Briney's boat graphic) anchored across the strait mouth. It's hidden by the shutdown flag, so there's no field-move blocker.<br>**Ferry Run** stays closed by breakwater rocks until the postgame builds it.<br>The ferry clerk and the harbor notice are updated to match. | Claude composes. **Sol** owns the patrol boat's flag and script. |
+| **Crown Landing sea exits** | **Built in S1:** the seawall on row 40 became a low grass bank over the shore water (x 4–57), using Slateport's harbor bank assembly, so the whole quay is a launch point. The open south edge east of x=29 is reserved for **Hush Trench** in the next packet.<br>**Victory Strait** stays closed until the transmitter falls. The shutdown flag hides the patrol boat at (24,43), opening the one-tile lane to (24,44). The future south connection must stay within x=20–28, offset 20 and width at most 9, so it cannot bypass the reef.<br>**Ferry Run** is reserved for the west edge, which remains an open horizon until the postgame connection. The ferry clerk and harbor notice announce that service is suspended. | Claude composes. **Sol** owns the patrol boat's flag and script. |
 | **Surf and rod tables** | Give every mountable body of water a Surf table, plus rod tables where its banks are fishable. That's 18 maps plus the fixed Moor Road tarn, following the [roster plan](../POKEDEX_ROSTER_PLAN.md) by badge. Each table must be reachable at the stage it's listed. Update the availability report. | **Sol** |
 
 ## Save safety
 - **Cells that change on existing maps:**
   - The walkable-water fixes: Moor Road (56), Fogwatch (26), Breakwater (5), and Brackish Shore, Causeway and Lantern Town (1 each). These cells become blocked on foot.
   - Crown Landing's launch stair. This opens cells and blocks none.
-  - The rock and reef lines are all on water.
+  - The rock and reef lines are all on water. At Crown Landing, old saves on the new reef at x=20–23 or 25–28 and y=43–44 resume on the quay at the same x on row 40.
 - **Old saves standing on a fixed water cell** Continue on a nearby bank on the same map. The same recovery applies to pending Continue warps by coordinates. A pre-HM save therefore cannot resume on water and skip the new unlock.
 - **Saving while surfing:** once the Surf HM is received, Continue keeps the player's coordinates on collision-free surfable water. The engine restores the surfing avatar from the destination tile. Neon tests it on the sea, a pond and a seam.
 - No map ID, warp slot, sign or NPC moves. The new flags and the gift are append-only.
@@ -94,7 +94,7 @@ AGENTS.md asks for dead ends to be framed and future connections to read as clea
 | ID | Purpose |
 | --- | --- |
 | `0x288` | `FLAG_MERIDIAN_SURF_RECEIVED`, set after Iona's HM gift succeeds |
-| `0x289` | `FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED`, reserved for S2 |
+| `0x289` | `FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED`, set after the ferry clerk gives Lapras to the party or PC |
 | `0x28A` | `FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN`, reserved for the transmitter and the patrol boat's hide flag |
 | Crown Landing outdoor object 12 | Reserved for the patrol boat. The Lapras gift uses the existing ferry clerk. |
 
@@ -109,7 +109,7 @@ Meridian uses Iona's HM gift as its field Surf authorization, in place of Emeral
 - **Bypass:** re-run the survey on the final layouts. Nothing gated should open, except Crown Landing's sea.
 - **Walkable water:** in mGBA, the fixed cells block on foot and allow surfing. An old save standing on the Moor Road tarn Continues onto the bank.
 - **Saves:** Save and Continue twice while surfing on the sea, a pond and a seam.
-- **Closures:** before the shutdown, the patrol boat holds the strait, and Ferry Run reads as closed.
+- **Closures:** before the shutdown, the patrol boat holds the strait. The west horizon has no Ferry Run crossing until the postgame connection.
 - **Gift:** Lapras with a full party, then Continue.
 - **Tables:** one encounter per new table. The availability report and the validator are updated.
 - **Standard checks:** the validator, Gen 9 legality, the assembly scan and Neon's D-pad walks. Claude scores every changed map.

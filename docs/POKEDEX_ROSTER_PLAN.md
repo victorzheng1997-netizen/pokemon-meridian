@@ -1,6 +1,6 @@
 # Meridian regional Pokédex roster plan
 
-**250 species in the plan. 123 are registered in the current ROM.** The registered table gives the live numbers. The proposed table keeps its original planning numbers for reference. [Playable availability](AVAILABILITY.md)
+**250 species in the plan. 124 are registered in the current ROM.** The registered table gives the live numbers. The proposed table keeps its original planning numbers for reference. [Playable availability](AVAILABILITY.md)
 
 ## Reading this plan
 
@@ -9,7 +9,7 @@
 - **Future (F)** depends on a later location, feature, or postgame event. A family row lists members in proposed order. Evolved forms use their supported requirements unless a later direct source is designed.
 - Review each habitat as a whole before committing more encounters. Preserve practical team options before every Gym and leave space for later discoveries. [Region plan](REGION_PLAN.md)
 
-## Registered entries 001–123
+## Registered entries 001–124
 
 Starters 001–009 are mutually exclusive on a fresh save. Mudkip's family at 050–052 begins with the rare Tidepool Cave Mudkip. Azurill has a Route 1 encounter and can hatch at the Clayturn Day Care. Ordinary Rockruff can evolve into Midday or Midnight Lycanroc. The Dusk form requires an independent Own Tempo Rockruff source.
 
@@ -33,6 +33,7 @@ Starters 001–009 are mutually exclusive on a fresh save. Mudkip's family at 05
 | 115–117 | 115 Trapinch, 116 Vibrava, 117 Flygon | Now |
 | 118–120 | 118 Duskull, 119 Dusclops, 120 Dusknoir | Now |
 | 121–123 | 121 Gible, 122 Gabite, 123 Garchomp | Now |
+| 124 | 124 Lapras | Now. One-time Lv. 35 gift from the Crown Landing ferry clerk after Iona gives HM03. |
 
 ## Proposed additions 111–250
 

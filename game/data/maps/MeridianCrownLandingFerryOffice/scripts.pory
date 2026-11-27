@@ -3,10 +3,29 @@ mapscripts MeridianCrownLandingFerryOffice_MapScripts {}
 script MeridianCrownLandingFerryOffice_Clerk {
     lock
     faceplayer
-    if (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
-        msgbox(format("IONA cleared you, did she? Then you'll be swimming, not sailing. Nothing of ours goes past the lamp in this."))
+    if (flag(FLAG_MERIDIAN_SURF_RECEIVED) && !flag(FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED)) {
+        msgbox(format("This Lapras used to tow our ferry home through the fog.\pIt hasn't left the quay since we tied up.\pIONA says you're heading out to sea. Would you take Lapras along?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            givemon(SPECIES_LAPRAS, 35)
+            if (var(VAR_RESULT) == MON_CANT_GIVE) {
+                msgbox(format("Oh, your party and BOXES are both full.\pMake some room, and Lapras and I will be right here."))
+            } else {
+                setflag(FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED)
+                if (var(VAR_RESULT) == MON_GIVEN_TO_PC) {
+                    msgbox(format("Your party's full, so Lapras went to your PC.\pGo say hello before you set out."))
+                } else {
+                    msgbox(format("Take good care of it. Lapras knows these waters better than any chart."))
+                }
+            }
+        } else {
+            msgbox(format("Take your time. Lapras is used to waiting out a tide."))
+        }
+    } elif (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("The patrol boat's gone home. VICTORY STRAIT is open!\pOur GULL'S REST ferry's still tied up, though. Soon, I hope."))
+    } elif (flag(FLAG_MERIDIAN_SURF_RECEIVED)) {
+        msgbox(format("Head east off the quay for HUSH TRENCH.\pThe patrol won't let anyone through VICTORY STRAIT yet."))
     } else {
-        msgbox(format("Sorry, no sailings. The strait's been churning for weeks.\pGULL'S REST service starts again when the weather settles. Not a day before."))
+        msgbox(format("The patrol's closed VICTORY STRAIT, and our ferry's tied up.\pIf you need to get out to sea, ask IONA at the CHART HOUSE."))
     }
     release
 }

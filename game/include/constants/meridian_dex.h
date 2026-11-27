@@ -125,6 +125,7 @@
     F(DUSKNOIR) \
     F(GIBLE) \
     F(GABITE) \
-    F(GARCHOMP)
+    F(GARCHOMP) \
+    F(LAPRAS)
 
 #endif

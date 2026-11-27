@@ -5725,7 +5725,7 @@ index b3451193..84cf0d3c 100644
  
  struct ConnectionFlags
  {
-@@ -50,6 +53,32 @@ static const struct MapConnection *GetIncomingConnection(enum Connection directi
+@@ -50,6 +53,35 @@ static const struct MapConnection *GetIncomingConnection(enum Connection directi
  static bool8 IsPosInIncomingConnectingMap(enum Connection direction, s32 x, s32 y, const struct MapConnection *connection);
  static bool8 IsCoordInIncomingConnectingMap(s32 coord, s32 srcMax, s32 destMax, s32 offset);
  
@@ -5752,13 +5752,16 @@ index b3451193..84cf0d3c 100644
 +    else if (mapY >= mapLayout->height)
 +        mapY = mapLayout->height - 1;
 +    metatile = mapLayout->map[mapX + mapY * mapLayout->width] & MAPGRID_METATILE_ID_MASK;
++    // General's four sea-rock quadrants can cap the last row of water.
++    if (metatile == 0x150 || metatile == 0x151 || metatile == 0x158 || metatile == 0x159)
++        return TRUE;
 +    return MetatileBehavior_IsSurfableWaterOrUnderwater(GetAttributeByMetatileIdAndMapLayout(metatile, METATILE_ATTRIBUTE_BEHAVIOR, FALSE));
 +}
 +
  static inline u16 GetBorderBlockAt(int x, int y)
  {
      const struct MapLayout *mapLayout = gMapHeader.mapLayout;
-@@ -72,6 +101,8 @@ static inline u16 GetBorderBlockAt(int x, int y)
+@@ -72,6 +104,8 @@ static inline u16 GetBorderBlockAt(int x, int y)
  
      int i = (x + 1) & 1;
      i += ((y + 1) & 1) * 2;
@@ -10063,13 +10066,13 @@ diff --git a/src/fieldmap.c b/src/fieldmap.c
 diff --git a/src/overworld.c b/src/overworld.c
 --- a/src/overworld.c
 +++ b/src/overworld.c
-@@ -2228,6 +2228,41 @@
+@@ -2228,6 +2228,46 @@
              *y = 6;
          }
      }
 +}
 +
-+// Before Surf was introduced, these water tiles could be stood on.
++// Recover old positions on water tiles changed by Meridian's shore work.
 +static struct Coords16 GetMeridianShoreResumePosition(s8 mapNum, struct Coords16 position, struct Coords16 fallback)
 +{
 +    static const struct {
@@ -10086,6 +10089,11 @@ diff --git a/src/overworld.c b/src/overworld.c
 +        {MAP_NUM(MAP_MERIDIAN_CAUSEWAY),   40, 13, 40, 12},
 +        {MAP_NUM(MAP_MERIDIAN_LANTERN_TOWN), 27, 19, 27, 18},
 +    };
++
++    if (mapNum == MAP_NUM(MAP_MERIDIAN_CROWN_LANDING)
++     && position.x >= 20 && position.x <= 28 && position.x != 24
++     && position.y >= 43 && position.y <= 44)
++        return (struct Coords16){position.x, 40};
 +
 +    if (mapNum == MAP_NUM(MAP_MERIDIAN_MOOR_ROAD)
 +     && position.x >= 28 && position.x <= 34 && position.y >= 30 && position.y <= 37)
@@ -10105,13 +10113,14 @@ diff --git a/src/overworld.c b/src/overworld.c
  }
 
  static bool32 SetContinueGameDestination(void)
-@@ -2436,8 +2471,14 @@
+@@ -2436,8 +2476,14 @@
          bool32 openMoorGate = location->mapNum == MAP_NUM(MAP_MERIDIAN_MOOR_ROAD)
                             && position.x == 33 && (position.y == 72 || position.y == 73)
                             && FlagGet(FLAG_MERIDIAN_MOOR_ROAD_LATCH);
 -        if (!openMoorGate && (UNPACK_COLLISION(block) != 0 || UNPACK_ELEVATION(block) == ELEVATION_SURF))
 +        if (!openMoorGate && UNPACK_COLLISION(block) != 0)
-             position = sResumePositions[location->mapNum];
+-            position = sResumePositions[location->mapNum];
++            position = GetMeridianShoreResumePosition(location->mapNum, position, sResumePositions[location->mapNum]);
 +        else if (UNPACK_ELEVATION(block) == ELEVATION_SURF)
 +        {
 +            u16 behavior = GetLayoutMetatileBehavior(layout, UNPACK_METATILE(block));

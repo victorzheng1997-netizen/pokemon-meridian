@@ -13,6 +13,8 @@ import subprocess
 
 
 LEGACY_STARTERS = ("MUDKIP",)
+CROWN_FERRY_OFFICE = "MeridianCrownLandingFerryOffice"
+CROWN_FERRY_CLERK = "MeridianCrownLandingFerryOffice_Clerk"
 FORMS = {
     "LYCANROC_MIDNIGHT": ("LYCANROC", "Midnight"),
     "LYCANROC_DUSK": ("LYCANROC", "Dusk"),
@@ -130,8 +132,9 @@ def describe_evolution(parent, method, parameter, conditions, form):
     raise ValueError(f"Availability needs a rule for {method}, {parameter}, {conditions}")
 
 
-def item_sources(game, shop_stages, item_requirements, starter_count):
-    sources = {}
+def script_sources(game, shop_stages, item_requirements, starter_count):
+    items = {}
+    pokemon = {}
     for path in sorted((game / "data/maps").glob("Meridian*/scripts.pory")):
         script = path.read_text()
         if path.parent.name in EVOLUTION_SHOPS:
@@ -142,16 +145,25 @@ def item_sources(game, shop_stages, item_requirements, starter_count):
             if mart is None or npc is None or not re.search(rf"(?m)^    pokemart\({stock}\)$", npc[1]):
                 raise ValueError(f"Could not verify the stock and clerk for {shop}")
             for item in set(re.findall(r"(?m)^    (ITEM_\w+)$", mart[1])) & item_requirements:
-                if item not in sources or stage < sources[item][0]:
-                    sources[item] = stage, shop
+                if item not in items or stage < items[item][0]:
+                    items[item] = stage, shop
             script = script[:mart.start()] + script[mart.end():]
+
+        expected_gifts = starter_count if path.parent.name == "MeridianLab" else 0
+        if path.parent.name == CROWN_FERRY_OFFICE:
+            npc = re.search(rf"(?m)^script {CROWN_FERRY_CLERK} \{{\n([\s\S]*?)^\}}", script)
+            gift = re.search(r"\bgivemon\(SPECIES_LAPRAS,\s*(\d+)\)", npc[1]) if npc else None
+            gate = "if (flag(FLAG_MERIDIAN_SURF_RECEIVED) && !flag(FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED))"
+            if gift is None or gate not in npc[1][:gift.start()]:
+                raise ValueError("Could not verify the Crown Landing Lapras gift after HM03")
+            pokemon["LAPRAS"] = 8, f"Crown Landing Ferry Office (one-time Lv. {gift[1]} gift after Iona gives HM03)"
+            expected_gifts = 1
 
         # Require explicit source coverage for new gifts, shops, and other sources.
         tokens = set(re.findall(r"\bITEM_\w+\b", script))
         events = json.loads(path.with_name("map.json").read_text())
         tokens.update(event.get("item") for event in events["bg_events"] if event.get("type") == "hidden_item")
         gifts = re.findall(r"\b(?:givemon|giveegg)\s*\(", script)
-        starter_gifts = starter_count if path.parent.name == "MeridianLab" else 0
         wild_or_trade = re.search(r"\b(?:setwildbattle|dowildbattle|in_game_trade|trade)\s*\(", script, re.I)
         native_daycare = {"Route117_EventScript_DaycareMan", "Route117_PokemonDayCare_EventScript_DaycareWoman"}
         event_scripts = {event["script"] for event in events["object_events"] if event.get("script")}
@@ -159,9 +171,9 @@ def item_sources(game, shop_stages, item_requirements, starter_count):
         source_special = re.search(
             r"\bspecial(?:var)?\([^\n]*(?:\b(?!SetDaycareCompatibilityString\b)\w*Daycare|InGameTrade)",
             script, re.I)
-        if item_requirements & tokens or len(gifts) != starter_gifts or wild_or_trade or new_daycare_source or source_special:
+        if item_requirements & tokens or len(gifts) != expected_gifts or wild_or_trade or new_daycare_source or source_special:
             raise ValueError(f"Model the new availability source in {path.parent.name}")
-    return sources
+    return items, pokemon
 
 
 def wild_sources(engine, tables):
@@ -218,7 +230,9 @@ def render(engine, game, order, starters, tables, shop_stages):
 
     wild = wild_sources(engine, tables)
     item_requirements = {rule.item for options in incoming.values() for rule in options if rule.item}
-    items = item_sources(game, shop_stages, item_requirements, len(starters))
+    items, gifts = script_sources(game, shop_stages, item_requirements, len(starters))
+    if gifts.keys() - set(order):
+        raise ValueError("A gift Pokémon is missing from the regional order")
     for species in wild:
         block = blocks[aliases.get(species, species)]
         for item in re.findall(r"\.(?:itemCommon|itemRare)\s*=\s*(ITEM_\w+)", block):
@@ -226,6 +240,9 @@ def render(engine, game, order, starters, tables, shop_stages):
                 raise ValueError(f"Model {item} as a wild held-item source on {species}")
 
     reachable = {species: (min(badges for badges, _ in locations), None) for species, locations in wild.items()}
+    for species, (stage, _) in gifts.items():
+        if species not in reachable or stage < reachable[species][0]:
+            reachable[species] = stage, None
     reachable.update({species: (0, species) for species in starters})
     legacy = set(LEGACY_STARTERS)
     while True:
@@ -265,7 +282,7 @@ def render(engine, game, order, starters, tables, shop_stages):
         f"- {sum(stage == 8 for stage, _ in reachable.values())} regional entries first become obtainable after the Glacier Badge opens Coldrun Pass.",
         "- Wild percentages describe species selection after an encounter starts. Fishing odds are per rod. Locations list a time of day wherever a table varies.",
         "- Friendship and time requirements use the pinned engine's rules. Time-dependent evolutions require a working in-game clock.",
-        "- Trainer sightings can add seen records. Clayturn's Day Care opens after the Kiln Badge. The counts use wild, starter and evolution sources. Link trades are unavailable.",
+        "- Trainer sightings can add seen records. Clayturn's Day Care opens after the Kiln Badge. The counts use wild, starter, gift and evolution sources. Link trades are unavailable.",
         "- Wild Wooper and Zigzagoon are their original forms. The cave encounter is West Sea Shellos. Own Tempo Rockruff and Dusk Lycanroc have no fresh-save source.",
         "", "| No. | Pokémon | Earliest availability | Source or requirement |",
         "| --- | --- | --- | --- |",
@@ -275,6 +292,8 @@ def render(engine, game, order, starters, tables, shop_stages):
         details = [location for _, location in wild[species]] if species in wild else []
         if species in starters:
             details.append("Larch's lab, choose this starter at Lv. 5")
+        if species in gifts:
+            details.append(gifts[species][1])
         for rule in options:
             action = f"{names[rule.parent]} → {rule.form + ' form, ' if rule.form else ''}{rule.description}"
             if rule.item and rule.item in items:
