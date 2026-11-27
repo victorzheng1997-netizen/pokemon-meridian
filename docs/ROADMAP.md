@@ -76,6 +76,19 @@ The current ROM reaches Petra's Glacier Badge in Coldrun Village. The remaining 
 - [ ] Render every new and changed map and inspect mGBA captures of approaches, scripted terrain states, and animation. Run `scripts/validate-content.py` and resolve relevant findings before moving to the next stretch.
 - [ ] Walk from a three-badge save through Badges 4–8 to the Victory Road approach in mGBA. Save and Continue at the far end, then verify the return route and healing. Record the tested ROM and any untested branches in [MAP_AUDIT.md](../MAP_AUDIT.md).
 
+## Phase 5 checklist (Victor, 2026-11-26)
+
+Victor confirmed 27 pieces. The count stays fixed, like Phase 4's 44, so progress is comparable. Each piece follows the same gate: built, committed, walked in mGBA and scored 8 or higher.
+
+- **Carried from Phase 4 (4):** Sol's audit and calls; Neon's Day Care test; Finn and Petra balance; the Badge 8 earned pacing runs.
+- **Gym curve closer to Emerald (2):** Leaders and juniors; route trainers, wild levels and re-pacing. [Plan](#gym-curve-closer-to-emerald-victor-2026-11-23)
+- **Surf (5):** the Surf HM and its unlock; Lapras at Crown Landing; a check of every coast and river Surf opens; Crown Landing's sea exits; Surf and rod tables for all water already built.
+- **Hush Trench (4):** the trench sea route; the Drowned Gauge Station; Vane's final battle; the transmitter shutdown.
+- **Victory Strait (2):** the crossing once the wind eases; Rayquaza's arrival over the headland.
+- **Victory Road (4):** the climb; the Rayquaza encounter and its retry rules; Finn's last battle before the League (added by Victor, 2026-11-26, in the spirit of Wally at the end of Victory Road); the League gate.
+- **The League (5):** the League lobby with a clinic and shop; the Elite Four; Champion Iona; the Hall of Fame and credits; continuing after the Hall of Fame.
+- **Campaign walk (1):** one earned playthrough from an early save to the Hall of Fame, with Save and Continue at each stop. It also closes the Phase 4 acceptance walk to the Victory Road approach.
+
 ## Gym curve closer to Emerald (Victor, 2026-11-23)
 
 Victor wants the Gym Leaders and their juniors more in line with Emerald. Route trainers and wild Pokémon then get rebalanced around the new Gym curve.
