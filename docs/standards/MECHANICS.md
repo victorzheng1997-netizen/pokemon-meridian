@@ -35,4 +35,11 @@ Use Generation 9 battle mechanics by default wherever the pinned `pokeemerald-ex
 - Document every intentional deviation from official mechanics and its reason. Silent invention, simplification, and approximation are prohibited.
 - Keep official mechanics intact when addressing trainer AI and game balance. Improve trainer decisions, team composition, or encounter design within the ruleset.
 - For pacing and battle balance tests, the player's starter or its evolution must be the highest-level party member or tied for highest at the first turn of each target battle. Record the starter's level and the party maximum at that turn. Use normal gameplay to reach parity and record any additional training. Tests of an unprepared party can provide diagnostic evidence alongside the parity results.
+- **The fair player for automated pacing runs (Victor, 2026-11-27).** Every driver follows `docs/phase5/FAIR_PLAYER.md` once Sol has written it. Until then, the rules are:
+  - fight the wild battles met while walking the route, without seeking them out or pacing the grass, and log how many;
+  - choose moves by expected damage, saving coverage for the matchups that need it;
+  - heal only when the heal outlasts the next hit, and confirm the item actually left the bag;
+  - switch to a partner that resists or hits super-effectively when the lead is losing the exchange.
+
+  Runs that flee every battle or ignore damage are stress tests, not parity evidence. Gemma and Tilda both looked like balance failures that were really driver play.
 - Include these standards in future subagent briefs for mechanics-related work. Verify compliance when integrating delegated changes.
