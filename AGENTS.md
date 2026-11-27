@@ -60,7 +60,7 @@ Claude (Opus) leads review and map composition. Sol (Codex) leads gameplay syste
 
 ## Saving usage (Victor, 2026-11-26)
 
-- **Fresh context per job.** Send each new job to the agent's current thread with a fresh context. Make the brief stand alone: the ROM hash, the files, the task and the expected results. A follow-up on the same job keeps its context.
+- **Victor compacts the threads.** Send every job to the agent's current thread with its context kept. Don't start a fresh context or a new thread to save context. Victor compacts each agent and thread himself (2026-11-26). Still make each new brief stand alone, with the ROM hash, the files, the task and the expected results, because a compacted summary can drop those details.
 - **One check, one checker.** Each check has one owner. The others rely on that report and re-run it only when the evidence looks wrong.
 - **Fewer messages.** Send a report only to the owner of the area. Bundle handoffs. Don't send FYI or acknowledgement messages, because each one starts a paid run.
 - **Small evidence.** Look only at key or failing frames, and keep contact sheets small. Send long command output to a log file and read the tail.
