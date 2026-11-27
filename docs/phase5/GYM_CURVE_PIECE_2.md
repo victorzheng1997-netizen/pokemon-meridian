@@ -82,6 +82,17 @@ Three muted New Game runs used Exp. Share off. Each scored attempt started with 
 | Fennekin | Lost at 12 / 12 | Won at 12 / 12. Shellos and Makuhita covered the Rock matchups. |
 | Froakie | Lost at 12 / 12 | Lost at 13 / 13 with Lv. 9 Makuhita, then at 14 / 14 after catching Lv. 9 Shellos and beating Reeve and Inlet. Rockruff ended all three attempts. |
 
-The original Froakie driver also ran ten unadjusted retries after its first loss before it was stopped. Its Save and Continue progression and accumulated battle EXP stay outside the preparation branch. Turtwig and Fennekin passed native Continue with the Shoal Badge, Rock Tomb and their party intact, then walked out the Gym door. The full starter × Exp. Share matrix is pending the Froakie result review. [Turtwig](../../.local/qa/sol-gym-curve-piece2/gemma-turtwig.log) · [Fennekin](../../.local/qa/sol-gym-curve-piece2/gemma-fennekin.log) · [Froakie](../../.local/qa/sol-gym-curve-piece2/gemma-froakie.log) · [Makuhita retry](../../.local/qa/sol-gym-curve-piece2/gemma-froakie-adapted.log) · [Cave retry](../../.local/qa/sol-gym-curve-piece2/gemma-froakie-cave.log)
+The original Froakie driver also ran ten unadjusted retries after its first loss before it was stopped. Its Save and Continue progression and accumulated battle EXP stay outside the preparation branch. Turtwig and Fennekin passed native Continue with the Shoal Badge, Rock Tomb and their party intact, then walked out the Gym door. [Turtwig](../../.local/qa/sol-gym-curve-piece2/gemma-turtwig.log) · [Fennekin](../../.local/qa/sol-gym-curve-piece2/gemma-fennekin.log) · [Froakie](../../.local/qa/sol-gym-curve-piece2/gemma-froakie.log) · [Makuhita retry](../../.local/qa/sol-gym-curve-piece2/gemma-froakie-adapted.log) · [Cave retry](../../.local/qa/sol-gym-curve-piece2/gemma-froakie-cave.log)
 
 ROM SHA-256 `d2c25946fbc186c8fe20bd4dd2c559ec3173ef394d5ce87c951776f4142043fa`. ELF SHA-256 `ffb34733fa458b855fb3c6b2cf5e1b182ec60bd7d70ef097f4454697a28a8910`. [ROM](../../.local/qa/sol-gym-curve-piece2/pokeemerald.gba) · [ELF](../../.local/qa/sol-gym-curve-piece2/pokeemerald.elf)
+
+#### Froakie controller recheck
+
+The revised driver prefers attacks in KO range, checks whether a Potion can outheal the next hit and picks reserves with effective moves. The reruns used the same ROM and Exp. Share off. The Lv. 12 replay started at the original earned Gym save. The separate cave branch restarted from the saved Lv. 13 clinic return with Makuhita, caught a Lv. 11 Shellos, defeated Reeve and Inlet, and learned Water Pulse at Lv. 14. It then saved before Gemma. The branch gained no EXP from defeating wild Pokémon. The two Gemma attempts on that branch were consecutive, with a clinic return and no intervening battles. [Cave preparation](../../.local/qa/sol-gemma-parity/driver-stall-14.log)
+
+| Earned checkpoint | First attempt, starter / party max | Retry, starter / party max |
+| --- | --- | --- |
+| Lv. 12 Gym arrival | Lost to Rockruff at 12 / 12. | Only the opener was replayed from this checkpoint. |
+| Lv. 14 cave branch | Lost to Binacle at 14 / 14 after Makuhita beat Rockruff. | Won at 14 / 14. Froakie's Water Pulse and Quick Attack weakened Rockruff, and Makuhita finished Rockruff and Binacle with Arm Thrust. |
+
+Froakie passed native Save and Continue with the Shoal Badge, Rock Tomb, the defeated-trainer flag and the winning party, then exited the Gym. The win keeps Gemma's approved team and ROM. The six-run matrix will test earned arrivals across the full campaign. [Lv. 12 opener](../../.local/qa/sol-gemma-parity/froakie-12.log) · [Lv. 14 attempts and Continue](../../.local/qa/sol-gemma-parity/froakie-14.log)
