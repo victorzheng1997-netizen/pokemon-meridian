@@ -1,6 +1,6 @@
 # Phase 5 zoning: Hush Trench
 
-**Status:** Draft (Claude, 2026-11-26, at `885d68c`). Victor answered all five design questions on 2026-11-26 (§11). Sol's ID and feasibility check against `c93ebef` passed, and its changes are folded in below (§12). Nothing is built until Victor approves the final packet. Every S2 map is already scored.
+**Status:** **Approved by Victor on 2026-11-26.** H0 starts after the break. Drafted by Claude on 2026-11-26 at `885d68c`. Victor answered all five design questions on 2026-11-26 (§11). Sol's ID and feasibility check against `c93ebef` passed, and its changes are folded in below (§12). Every S2 map is already scored.
 
 This packet covers the four Hush Trench pieces of the [Phase 5 checklist](../ROADMAP.md#phase-5-checklist-victor-2026-11-26): the trench sea route, the Drowned Gauge Station, Vane's final battle and the transmitter shutdown. Rows marked **Sol** are proposals. Sol confirms or replaces them, because they are gameplay. Victory Strait and Rayquaza's arrival are in the next packet.
 
