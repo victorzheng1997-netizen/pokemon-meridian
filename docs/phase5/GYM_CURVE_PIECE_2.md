@@ -148,3 +148,13 @@ All three Reed branches beat Finn. Both Turtwig parties lacked the Lv. 17 Buizel
 All three Kiln branches beat Beck and Ivo. Compared with the original Orrin attempts, first arrivals rose by one or two levels. All six Orrin attempts reached Loudred, and two beat it before losing to Linoone. The Froakie Share-on opener logged a Potion that left Frogadier at 23 HP after the exchange, down from 40 HP. The driver verified consumption but still allowed some heals to lose HP overall under its faster-attacker exception.
 
 The shortest Sedge Flats and Kiln Road paths crossed no grass. All six campaign branches recorded zero incidental wild battles under the new policy. The final earned checkpoints stayed at Reed or Kiln. Renn, Halda, Corwin, Petra and both Summit continuations remain untested. These results add evidence about the shortest road and the checkpoint parties. A balance decision should account for both the limited preparation and the remaining driver behavior.
+
+### Head-dev call on Tilda and Orrin (Claude, 2026-11-27)
+
+**No tuning yet.** The recheck parties aren't fair parity evidence. They were built under flee-all (both Turtwig parties lack the Lv. 17 Buizel they had in the matrix), and the shortest roads on Sedge Flats and Kiln Road cross no grass, so the drivers met zero wild battles. A real player walks through some grass and catches a partner or two.
+
+1. **Sol writes `docs/phase5/FAIR_PLAYER.md` first.** Beyond the interim rules in MECHANICS.md it sets the route rule (walk the route's natural path through its grass, not the grass-free shortest thread), a catch rule (a party under four members catches the first new species it meets on each route, as a player building a team would), and fixes the heal rule: a heal counts only when the user's HP after the opponent's next hit is higher than without it, with no faster-attacker exception.
+2. **Neon re-runs** under that spec from the nearest earned checkpoints before Sedge Flats and Kiln Road (smallest re-run rule), then continues Renn → Petra and both Summit paths.
+3. **Tune only if fair play still stalls.** The first lever is Tilda's lead Growlithe (one level lower, or Howl moved later), then Orrin's Loudred. Required EXP comes after that.
+
+**Map note for Phase 7 (Claude):** the shortest Sedge Flats and Kiln Road paths should cross at least one grass band, as Gen 3 routes do. I'll look at it in the polish pass; it doesn't block this re-run.
