@@ -82,7 +82,8 @@ These are the latest category scores per map, collected from every category tabl
 | Highmoor Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#moor-road-with-the-highmoor-and-bellmouth-mouths-2026-11-24) |
 | Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Coldrun Pass tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
-| Crown Landing | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s2-maps-2026-11-26) |
+| Crown Landing | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-hush-trench-h1-2026-11-27) |
+| Hush Trench | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-hush-trench-h1-2026-11-27) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -243,3 +244,26 @@ Each step reports first-attempt and retry results, the turn-one starter and part
 - Fennekin's Pump House stretch, for both Share settings, to confirm the Nibs swap.
 
 Each run then continues through the untested Gyms, Renn to Petra, and the Summit legs. The saves came from runs that fled every wild battle, so these runs arrive a little low; that's the conservative direction. Log the wild battles fought on each leg.
+
+### Claude review: Hush Trench H1 (2026-11-27)
+
+**Approved. Hush Trench scores 8 or higher in every category, Crown Landing keeps its scores, and the trench sea-route piece is done.** Sol's wiring `9a93d3b`, ROM `53f78d61…b781`. My layout `9a1c9cb` is unchanged and its hashes match. Evidence: Sol's `.local/qa/sol-hush-h1-wiring/`, plus eight composition views of mine in `.local/qa/claude-hush-h1/walk/` (the mouth, the lane, mid-coast, the camp, north of the stack, the west and east channels, the south-west reef).
+
+- **What works.** From the mouth, the markers lead down a calm lane between two north currents. The stack fills the bottom of the frame from row 48 on. The east channel between the stack's cliffs and the coast is the strongest view on the route. The beach is the only landing, and the Sluice pair flanking the door make the stop read at a glance. Rain over everything, with currents on both sides, gives the route its own identity among the Meridian sea maps.
+- **Runtime (Sol):**
+  - both seam directions at x 32, 44 and 59, with x 31 closed;
+  - Surf launch is refused before HM03;
+  - all four current runs;
+  - all six trainer stops, including the native double;
+  - the locked shutter;
+  - five pickups that stay collected;
+  - the healer;
+  - rain and sun from `0x28A`;
+  - Continue from each of Crown's four rock cells, the trench fallbacks, and a save on a current.
+  - Legality is clean, and the validator passes 108 maps.
+- **Scores:** T 8, V 8, W 8, N 8, R 8, C 9, F 9, G 9. Crown Landing's single rock blends into the reef gate (Sol's `seam-32-0-crown` frame), so its scores don't change.
+- **Polish for the 9 pass (Phase 7):**
+  - The south reef along rows 78–79 is an even fence of alternating rocks. Break it up with Route 131's crag groups.
+  - The mouth (rows 0–12) is open water with two rocks. One more native formation there would help.
+  - The coast repeats a four-row stratum. Add a cove or a step in the rim.
+  - The stack is plainly Sky Pillar's island. That's accepted for native fidelity.
