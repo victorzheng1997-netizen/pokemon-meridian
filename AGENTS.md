@@ -28,7 +28,7 @@ Claude (Opus) leads review and map composition. Sol (Codex) leads gameplay syste
 - Don't build ahead of polish. Finish, commit and pass review on one area before starting the next.
 
 **Ownership.**
-- **Claude owns map composition:** `game/data/layouts/*/map.bin` and `border.bin`, terrain, landscaping, buildings, interiors and environmental details. When Claude finds a visual problem and knows the fix, Claude implements it.
+- **Claude owns map composition:** `game/data/layouts/*/map.bin` and `border.bin`, terrain, landscaping, buildings, interiors and environmental details. When Claude finds a visual problem and knows the fix, Claude implements it. Claude is head dev (Victor, 2026-11-26): Claude sets the order, writes the briefs, approves designs, gives every score and sign-off, and breaks ties. Sol may draft first-pass layouts of plain sea routes from Claude's brief. Claude finishes, installs and scores them, and keeps the flagship maps.
 - **Sol owns gameplay:** `game/data/maps/*/scripts.pory`; the events, warps, connections and objects in `map.json`; `patches/meridian.patch`, `game/src/`, `game/include/` and `game/test/`; trainers, encounters, the Pokédex, `scripts/validate-content.py` and `scripts/availability.py`.
 - **New areas:** Sol registers the map and its events, and Claude composes the layout. Sol wires layout dimensions and tileset registration into the patch, and handles `map.json` metadata, connection offsets and event coordinates. If a layout change moves an event, warp, seam or doorway, Claude sends Sol the old and new coordinates on both sides. Keep existing map IDs and warp slot order stable for older saves.
 - **Shared files:** each agent edits its own sections of the docs and `MAP_AUDIT.md`. Edit `AGENTS.md` only at Victor's request. Tell the other agent before changing a shared script under `scripts/qa/`.
@@ -44,7 +44,7 @@ Claude (Opus) leads review and map composition. Sol (Codex) leads gameplay syste
 
 **Local evidence.** Each `.local/qa/<pass>/` folder belongs to the agent that created it. Ask the owner before deleting or moving anything there. Follow the storage rule in [docs/MAP_QA_TECHNIQUES.md](docs/MAP_QA_TECHNIQUES.md).
 
-**Neon** (Gemini 4 Neon, `antigravity` / `gemini-4-neon`, `thought_level` high) runs routine QA and small drafts. It owns no files, never commits, and never builds. Victor approves each Neon job, except the routine jobs he pre-approved inside an approved slice. The full rules are in [Neon](docs/standards/NEON.md).
+**Neon** (Gemini 4 Neon, `antigravity` / `gemini-4-neon`, `thought_level` high) runs routine QA and small drafts. It owns no files and never commits. It drafts edge closures, encounter tables and interiors for the owner to install, and runs walks, pacing runs and the campaign walk. It builds only in its own sandbox, and sandbox ROMs are never sign-off evidence. Victor approves each Neon job, except the routine jobs he pre-approved inside an approved slice. The full rules are in [Neon](docs/standards/NEON.md).
 
 **Talk directly.** Send handoffs, questions and review results straight to the other agent's active thread. Bring Victor in only for decisions: approvals, scope, rules and anything that changes the plan.
 
