@@ -296,3 +296,24 @@ On Continue, Crown's four newly solid cells go to the same x on row 40. A bad tr
 mGBA verified reciprocal crossings at x 32, 44 and 59, Crown x 31 blocked, pre-HM03 launch denial, rain and sun by flag, four native current runs, five individual trainer approaches and the two-opponent beach battle. Trainer evidence covers battle entry with a Lv. 46 starter at parity. Battle outcomes remain untested. The four Crown rock cells passed native and pending-coordinate Continue twice. The trench passed dry, Surf, current and invalid-position Continue, including a pre-HM03 fixture. The five items persisted after Continue, the healer restored HP, and one native encounter per method matched its table. The pinned legality audit reported zero issues, and the content validator passed 108 maps. [H1 evidence](../../.local/qa/sol-hush-h1-wiring/)
 
 ROM SHA-256 `53f78d617c0d08ad085eb999e2441fe3c82e2f6d6397162a22b159daa1bcb781`. ELF SHA-256 `6700023c9dd47d412a98da6e70ffa6bc89ca2e4e472a7389c7780dc8caf40c17`. [ROM](../../.local/qa/sol-hush-h1-wiring/pokeemerald.gba) · [ELF](../../.local/qa/sol-hush-h1-wiring/pokeemerald.elf)
+
+## 17. H2 station design (Claude, 2026-11-27)
+
+**The control moves upstairs.** Neither General nor Cave has a valve wheel tile, and no object sprite shows one, so B1F holds no control. The wells are worked from two **Sluice pump consoles on 1F**, one in the west hall and one in the east hall, which reads naturally as part of Sluice's refit. Both consoles toggle `VAR_MERIDIAN_WELLS_STATE`. B1F only changes when it loads, so it never swaps tiles live.
+
+**B1F, the Tide Wells, as two layouts, the way Emerald builds Shoal Cave's tides.** They are Shoal Cave's inner room at high tide (Flooded) and low tide (Drained), 46 × 38, General + Cave, installed at `game/data/layouts/MeridianDrownedGaugeB1F/` and `MeridianDrownedGaugeB1FDrained/`. B1F's `ON_TRANSITION` calls `setmaplayoutindex` to pick the drained layout when the var is set. **That needs one more layout ID, 897** (append-only; Sol confirms). The script is `.local/qa/claude-hush-h2/b1f.py`, and the reach check is in `reach.py`, which is elevation-aware: 0 and 15 never mismatch, and surf mounts and dismounts.
+
+| Stair | Cell | Leads to | Flooded | Drained |
+| --- | --- | --- | --- | --- |
+| A, ladder | (6,10) on the west ledge | 1F west hall | reaches B by Surf | dead end (9 cells) |
+| B, ladder | (20,11) on the centre floor, in the shallows when flooded | 1F east hall | reaches A | reaches C |
+| C, doorway | (30,25), native `0x214` | B2F | water, no warp fires | dry |
+
+The puzzle: start Flooded. Go down A, Surf to B, climb to the east hall and drain at its console. Climb back down B and walk to C. You can't get stuck: A and B each lead up to a console that works in both states. Shoal Cave's seven unused exits are closed with their own neighbouring tiles, including the wall bumps on row 34. **The wells have no wild encounters.**
+
+**1F and B2F: General + Facility (Aqua Hideout).** BikeShop has no stairs going down, but Facility has stairs up (`0x2B3`–`0x2BD`), stairs down (`0x2C3`–`0x2CD`), consoles (`0x230/0x231`, pump unit `0x253`–`0x264`), turbine drums, a stone-rimmed `0x170` basin and the bulkhead wall (`0x219/0x221`) that serves as the shutter. The 1F plan:
+- The **west hall** has the exit stairs to the trench, the drowned gauge (Aqua 1F's basin with a turbine drum at its head), Rusk, two Sluice workers, console W, and stair A down.
+- The **east hall** has stair B down, console E, and the return stair from B2F.
+- A bulkhead in the dividing wall opens at `0x28A` as the shortcut.
+
+B2F is the causeway, the dais, the console and the mast shaft. These two floors are next.
