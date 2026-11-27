@@ -96,3 +96,18 @@ The revised driver prefers attacks in KO range, checks whether a Potion can outh
 | Lv. 14 cave branch | Lost to Binacle at 14 / 14 after Makuhita beat Rockruff. | Won at 14 / 14. Froakie's Water Pulse and Quick Attack weakened Rockruff, and Makuhita finished Rockruff and Binacle with Arm Thrust. |
 
 Froakie passed native Save and Continue with the Shoal Badge, Rock Tomb, the defeated-trainer flag and the winning party, then exited the Gym. The win keeps Gemma's approved team and ROM. The six-run matrix will test earned arrivals across the full campaign. [Lv. 12 opener](../../.local/qa/sol-gemma-parity/froakie-12.log) · [Lv. 14 attempts and Continue](../../.local/qa/sol-gemma-parity/froakie-14.log)
+
+### Earned pacing matrix results
+
+Neon ran the six starter and Exp. Share combinations on the candidate ROM above. I verified the ROM and ELF hashes, attempt rows, native save flags and last earned checkpoints. Every configuration won Gemma within two attempts at parity, including both Froakie runs on their second attempt. The Rock Throw fallback remains unused. All six eventually cleared the Pump House, Isla and the Finn rematch at parity. Fennekin with Share off reached Nibs's winning attempt at 17 / 17 after ten logged losses, two of those below parity, and seven Reedcross wild wins to restore parity.
+
+| Configuration | Tilda, starter / party max | Orrin, starter / party max | Last earned badge |
+| --- | --- | --- | --- |
+| Turtwig, Share off | 18 / 18 loss → 19 / 19 loss | Unreached | Reed |
+| Turtwig, Share on | 17 / 17 loss → 18 / 18 loss | Unreached | Reed |
+| Fennekin, Share off | 20 / 20 loss → 21 / 21 win | 23 / 23 loss → 24 / 24 loss | Kiln |
+| Fennekin, Share on | 19 / 19 loss → 20 / 20 loss | Unreached | Reed |
+| Froakie, Share off | 18 / 18 win | 22 / 22 loss → 22 / 22 loss | Kiln |
+| Froakie, Share on | 18 / 18 loss → 18 / 18 win | 21 / 21 loss → 22 / 22 loss | Kiln |
+
+The three runs that reached Orrin won only Ivo on the Kiln leg and earned no wild wins there. Froakie with Share on earned zero wild wins in the entire run, making its two losses the clearest match for the required-path review trigger. Tilda stopped three other runs. These results record the tested parties and tactics. They do not establish which Tilda change, if any, would fix the stall. Renn onward and the paired Summit branches remain untested on this candidate. No balance changes were made after the matrix. [Neon report](../../.local/qa/neon-gym-curve-pacing/REPORT.md) · [Evidence audit](../../.local/qa/sol-gym-curve-matrix-review/audit.log)
