@@ -109,3 +109,13 @@ Levels follow the late curve in [Gym curve piece 2](GYM_CURVE_PIECE_2.md). Latia
 | **V2: the arrival** | The scene, the weather swap, the beach stair sign. | **Sol:** script and first-draft text. **Claude:** dialogue edit, mGBA review of the scene. **Neon:** Save/Continue fixtures. |
 
 V1 closes the crossing piece and V2 closes the arrival piece. Each is committed, walked and scored before the next starts.
+
+## 11. V0 feasibility check (Sol)
+
+I confirmed group 75 map 111, layout 898, trainers 1005–1008 and flags `0x297`–`0x29A` against the prepared H3 engine. The trainer defeat flags are `0x4E5`–`0x4E8`. Keep Crown's existing trench connection first at +30. Append the second `down` connection at −11 and use +11 for the strait's `up` connection. Crown `(24,44)` and strait `(35,0)` align. Crown's solid x29 covers the engine's inclusive edge, which would otherwise yield strait x40. At V1, also test a pre-shutdown pending Continue at Crown `(24,44)`. A save there is already south of the boat, so recover it to `(24,42)` before it can use the seam.
+
+Use the four strait trainers, six Victory Road trainers and one Finn slot from §8. The current second trainer flag bank ends at `0x4EF`. Raising 1016 in place would spill into the Gym story flags at `0x4F0` and up. A separate expansion could allocate a third bank without remapping existing defeats, after auditing the available flags and trainer ID range and testing old saves. The current 4 / 6 / 1 split fits without that migration.
+
+The option B hook is small. Place a script-callable wrapper in `src/rayquaza_scene.c`, where the private `RAY_ANIM_DESCENDS` enum is in scope. It calls `DoRayquazaScene(RAY_ANIM_DESCENDS, TRUE, CB2_ReturnToFieldContinueScriptPlayMapMusic)`. Append a waitstate-enabled entry to the Emerald specials table. The descent uses its own backgrounds and Rayquaza sprites. With early exit enabled, the task returns to the field when that scene fades instead of advancing to the next animation. The common initializer unhides any Rayquaza object already loaded, so stage the overworld actor after the callback. This is a source check. The hook and scene still need a V2 ROM test.
+
+`WEATHER_SHADE` is the correct default for overcast without field rain. Use `WEATHER_SUNNY_CLOUDS` on transition once `0x297` is set, and apply that same weather live after the descent. Both weather IDs and the existing weather wait are available in the pinned engine. [V0 audit](../../.local/qa/sol-victory-strait-v0/audit.log)
