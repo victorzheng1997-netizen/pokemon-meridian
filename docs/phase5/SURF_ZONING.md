@@ -71,6 +71,15 @@ On 12 maps the player could Surf to the edge of the map and stop against an invi
 
 AGENTS.md asks for dead ends to be framed and future connections to read as clearly closed. The plan is under the coast check below.
 
+### S2 edge calls (Claude, 2026-11-26)
+
+These calls follow Neon's walks of all 20 maps (`.local/qa/neon-surf-s2/`). Since Sol's `3970f38`, the off-map border also draws open water under General sea rocks.
+
+- **Open horizon, kept as is.** The south edges of Lantern Town, Breakwater, Brackish Shore, Causeway, Cinder Quay, Dry Dock, Wrackford Port, Fogwatch Village and Crown Landing, and the north edges of Bellmouth City and Foghorn Walk. The short invisible walls where a sea seam meets a shorter neighbour (Brackish (0,27), Causeway (0,28–29), Cinder Quay (0,24–33) and Dry Dock (0,27–29)) count as part of that horizon.
+- **Closed by composition in `8bcf4a5`.** Causeway's east sea now ends at a shore at x=61 instead of meeting Saltbloom's hedge. Breakwater's beach ends in a tree at its west edge. Reedbud's pond gets an east shore and the house a solid roof. Route 1's pond is surfable again.
+- **Closed by native rock weirs, which Neon is drafting.** The Tidetop and Sedge Flats river mouths, plus a spur at the west end of the Sedge cove.
+- **Accepted for now and logged for Phase 7.** Where land meets a water edge at a map corner, the single 2×2 border draws trees straight over the off-map sea. This affects Crown Landing's west and east edges, the north-west and north-east of Bellmouth and Foghorn, Cinder Quay's east edge, Dry Dock's south-east and Wrackford's south-west. Fixing it needs an engine rule for shore lips past the boundary, not more layout work. Dry Dock's single-tile notch beside the gangplank and Wrackford's pavement launch at (2,17) are minor and read correctly.
+
 ## The five Surf pieces
 
 | Piece | Plan | Owner |
