@@ -216,3 +216,13 @@ Victor said yes to all five.
 - **Field moves:** Waterfall moves to `CANT_UNLOCK` in H0. Dive keeps its native gate.
 - **Wells and weather:** General + Pacifidlog is the native Route 132 pair with northward currents. Weather is set in `ON_TRANSITION`. The wells use elevation-aware swaps reapplied in `ON_LOAD`, and the console unlocks on Vane's defeat flag.
 - **Saves and encounters:** a dry fallback on the shelf islet, a pre-HM03 return to the quay and wells without encounters. The postgame habitat is gated by `FLAG_SYS_GAME_CLEAR`. The Deep Sea items and Dragon Scale wait for the Phase 7 held-item evolution decision.
+
+## 13. H0 implementation and verification (Sol)
+
+The allocation in §10 is reserved. The integration patch assigns the story and item flags `0x28B`–`0x296` and `VAR_MERIDIAN_WELLS_STATE = 0x40F7`, with zero meaning Flooded. The map and layout IDs, trainer and defeat-flag ranges, and Crown object 13 are held for registration with their content. The active trainer count remains 991 through H0.
+
+Waterfall uses `CANT_UNLOCK`. Meridian has no HM07 source, so the test used a disposable eight-badge save with HM07 added to its Bag and taught Waterfall to Lapras through the native menu. The scan counted 24 waterfall tiles on Copperline and eight on Coldrun Pass. Dive still uses the badge 7 gate, and none of the 107 Meridian layouts or borders uses a Dive behavior.
+
+In mGBA, all six Copperline approaches and all four Coldrun Pass approaches blocked the climb with the D-pad, A interaction and the party action. The same Coldrun fixture climbed from `(31,12)` to `(31,9)` on the prior ROM. Both maps passed two successive Continues on foot and while surfing, from both older in-game saves and pending coordinate warps. Copies of two earlier dry saves also passed repeat Continue. Trainer legality reported zero problems, and the validator passed 107 maps. [Field and Continue checks](../../.local/qa/sol-hush-h0/runtime.log) · [Earlier saves](../../.local/qa/sol-hush-h0/legacy-unmodified.log) · [Legality](../../.local/qa/sol-hush-h0/legality.log) · [Validator](../../.local/qa/sol-hush-h0/validator.log)
+
+H0 ROM SHA-256 `267e15d372f731f9c0c6ed9f20f59939398e5381d6a268f6bfdaf52997537685`. ELF SHA-256 `45ae99d1046f5e8ff44df781d4daaf34b05b6f6203b9eca060a12cc710db08f1`. [ROM](../../.local/qa/sol-hush-h0/pokeemerald.gba) · [ELF](../../.local/qa/sol-hush-h0/pokeemerald.elf)

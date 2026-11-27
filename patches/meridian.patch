@@ -13394,3 +13394,62 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
                  "species": "SPECIES_ARAQUANID"
                }
              ]
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -709,18 +709,18 @@
+ #define FLAG_MERIDIAN_SURF_RECEIVED 0x288
+ #define FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED 0x289
+ #define FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN 0x28A
+-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
+-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
+-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
+-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
+-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
+-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
+-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
+-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
+-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
+-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
+-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
+-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
++#define FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY 0x28B
++#define FLAG_MERIDIAN_VANE_INTRO_SEEN 0x28C
++#define FLAG_MERIDIAN_IONA_RETURN_SEEN 0x28D
++#define FLAG_ITEM_MERIDIAN_HUSH_TRENCH_SHELF 0x28E
++#define FLAG_ITEM_MERIDIAN_HUSH_TRENCH_REWARD_ISLET 0x28F
++#define FLAG_ITEM_MERIDIAN_HUSH_TRENCH_JETTY 0x290
++#define FLAG_HIDDEN_ITEM_MERIDIAN_HUSH_TRENCH_SHELF 0x291
++#define FLAG_HIDDEN_ITEM_MERIDIAN_HUSH_TRENCH_BUOY_CAMP 0x292
++#define FLAG_ITEM_MERIDIAN_DROWNED_GAUGE_1 0x293
++#define FLAG_ITEM_MERIDIAN_DROWNED_GAUGE_2 0x294
++#define FLAG_ITEM_MERIDIAN_DROWNED_GAUGE_3 0x295
++#define FLAG_HIDDEN_ITEM_MERIDIAN_DROWNED_GAUGE 0x296
+ #define FLAG_UNUSED_0x297  0x297 // Unused Flag
+ #define FLAG_UNUSED_0x298  0x298 // Unused Flag
+ #define FLAG_UNUSED_0x299  0x299 // Unused Flag
+diff --git a/include/constants/vars.h b/include/constants/vars.h
+--- a/include/constants/vars.h
++++ b/include/constants/vars.h
+@@ -266,7 +266,7 @@
+ #define VAR_ROXANNE_CALL_STEP_COUNTER                    0x40F4
+ #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
+ #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
+-#define VAR_UNUSED_0x40F7                                0x40F7 // Unused Var
++#define VAR_MERIDIAN_WELLS_STATE                        0x40F7 // 0 = flooded
+ #define VAR_UNUSED_0x40F8                                0x40F8 // Unused Var
+ #define VAR_UNUSED_0x40F9                                0x40F9 // Unused Var
+ #define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
+diff --git a/src/field_move.c b/src/field_move.c
+--- a/src/field_move.c
++++ b/src/field_move.c
+@@ -125,8 +125,7 @@
+     [FIELD_MOVE_WATERFALL] =
+     {
+         .fieldMoveFunc = SetUpFieldMove_Waterfall,
+-        .unlockType = BADGE_UNLOCK,
++        .unlockType = CANT_UNLOCK,
+         .moveID = MOVE_WATERFALL,
+         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+-        .arg = IS_FRLG ? FLAG_TO_BADGE(FLAG_BADGE07_GET) : FLAG_TO_BADGE(FLAG_BADGE08_GET),
+     },
