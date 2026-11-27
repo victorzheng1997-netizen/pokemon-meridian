@@ -226,3 +226,27 @@ Waterfall uses `CANT_UNLOCK`. Meridian has no HM07 source, so the test used a di
 In mGBA, all six Copperline approaches and all four Coldrun Pass approaches blocked the climb with the D-pad, A interaction and the party action. The same Coldrun fixture climbed from `(31,12)` to `(31,9)` on the prior ROM. Both maps passed two successive Continues on foot and while surfing, from both older in-game saves and pending coordinate warps. Copies of two earlier dry saves also passed repeat Continue. Trainer legality reported zero problems, and the validator passed 107 maps. [Field and Continue checks](../../.local/qa/sol-hush-h0/runtime.log) · [Earlier saves](../../.local/qa/sol-hush-h0/legacy-unmodified.log) · [Legality](../../.local/qa/sol-hush-h0/legality.log) · [Validator](../../.local/qa/sol-hush-h0/validator.log)
 
 H0 ROM SHA-256 `267e15d372f731f9c0c6ed9f20f59939398e5381d6a268f6bfdaf52997537685`. ELF SHA-256 `45ae99d1046f5e8ff44df781d4daaf34b05b6f6203b9eca060a12cc710db08f1`. [ROM](../../.local/qa/sol-hush-h0/pokeemerald.gba) · [ELF](../../.local/qa/sol-hush-h0/pokeemerald.elf)
+
+## 14. Claude's assembly picks (2026-11-27)
+
+The picks come from Neon's research in `.local/qa/neon-hush-assemblies/report.md`. Every metatile ID there is copied from a native Emerald layout.
+
+**Hush Trench, General + Pacifidlog (H1):**
+
+| Need | Pick | Source |
+| --- | --- | --- |
+| Open sea | `0x170` ocean water | Routes 132–134 |
+| North currents (the trench bands) | `0x283`, behavior `0x52`. It meets `0x170` and the sea rocks directly, with no rim tile. | Route 132 (27,6) |
+| Side currents toward the lane | `0x284` east (`0x50`) on the west side and `0x263` west (`0x51`) on the east side. The side current out to the reward islet and back uses the same tiles. | Route 132, Seafloor Cavern 6 |
+| Shallow edges | Calm `0x246`, `0x23E` and `0x23F` on a south lip. **Never use `0x247`–`0x267` beside a north lane**, because all nine push west. | Route 132 |
+| **Stone gauge markers** | The 2×2 sea rock `0x150/0x151/0x158/0x159`, set at a regular spacing down the lane. The tall rock `0x175`–`0x17E` alternates in. The regular spacing is what makes them read as markers. On the shelf shallows, `0x194` stones stand on `0x19E`. | Route 132 (21,1), Route 133 (44,25) |
+| **The stack and its door** | The Sky Pillar sea-stack cliff with the door at its foot (`0x09F` arch, `0x0A7` door) over a sand landing (`0x124`). Until H2, the door has no warp. | Sky Pillar outside (10,17) |
+| **The landmark tower** | The Sky Pillar stone tower (`0x2A0`–`0x2C2`) on top of the stack, with its door kept closed (`0x2CA`). | Sky Pillar outside (12,0) |
+| Jetty | Pacifidlog deck planks and boarding stair (`0x208`–`0x22C`, `0x22A`) without the building. No bobbing log tiles. | Pacifidlog (5,11) |
+| Reefs, islets and the east cliff coast | General sea rocks and the General cliff and sand set, finished by Claude | Routes 132–134 |
+
+**Change to §1 and §3: no exterior mast.** Emerald has no mast in General + Pacifidlog. The only native steel truss is Mossdeep's, and that tileset has no currents. The old stone tower is now the route's landmark. The mast exists in B2F, rising up the shaft. Sluice's presence outside shows through the jetty pair, the notice buoy and the shut door. Dialogue that mentions the mast on the stack should say the tower instead.
+
+**Station (H2, picked at composition):**
+- B1F uses General + Cave with Shoal Cave's tide pairs, the most complete native flooded and drained set. Cave has no valve-wheel metatile, and no object sprite shows a wheel, so H2 settles how the wheel is shown before composing.
+- 1F and B2F choose between New Mauville's brass drum, gates and wheel switch (BikeShop) and the Aqua Hideout's stone basin and machinery (Facility).
