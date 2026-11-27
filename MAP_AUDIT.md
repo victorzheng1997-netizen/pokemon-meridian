@@ -164,7 +164,7 @@ The Causeway–Saltbloom path and Breakwater–Brackish Surf seam worked both wa
 - **Shore elevation, region-wide.** 179 sand and grass shore tiles on 9 maps sat at elevation 1, which Emerald never uses for them, so Surf rode up onto dry sand. They're now at native elevation 3. Reedwater Loop's north pool becomes reachable, and Route 1's pond gets its native rim collision back and becomes surfable.
 - **Composition.** Crown Landing gets a reef gate around the patrol anchor. Reedbud's pond gets an east shore and a solid roof row instead of a house standing in the water. Causeway's sea ends at a shore that meets Saltbloom's forest. Seabell's beach ends in a capped tree. Tidetop and Sedge Flats get river weirs.
 - **Neon's first draft (weirs).** It closed every mouth in its sandbox, used only native rocks, kept the edge rows as water, and its evidence was complete. One fix was needed: the outer rocks sat on the bank-edge columns and cut squares into the sand banks. I moved every rock onto interior water and gave the edge tiles beside them collision. The draft still saved the layout search, so the trial counts as a pass.
-- **Checks.** The validator passes 107 maps and the assembly scan returns 74 advisories, none on the changed maps. The survey finds 4,633 water tiles and no new regions reachable on foot. Edge hits on Tidetop go from 16 to 0, and on Sedge Flats from 21 to 4 (the cove's open horizon). In mGBA, both north weirs block. ROM SHA-256 `4cda958bc31aac9fcc888a2b01f92ba8e242c192d0d0adadd0b3a96e506f3f2a`. [Weir frame](.local/qa/claude-surf-s2/weirs/frames/Tidetop-weir.png)
+- **Checks.** The validator passes 107 maps and the assembly scan returns 74 advisories, none on the changed maps. The survey finds 4,633 water tiles (the draft's count; the exact before/after survey in `2317375` gives 4,641) and no new regions reachable on foot. Edge hits on Tidetop go from 16 to 0, and on Sedge Flats from 21 to 4 (the cove's open horizon). In mGBA, both north weirs block. ROM SHA-256 `4cda958bc31aac9fcc888a2b01f92ba8e242c192d0d0adadd0b3a96e506f3f2a`. [Weir frame](.local/qa/claude-surf-s2/weirs/frames/Tidetop-weir.png)
 - **Scores.** Unchanged and at least 8 in every category on all 11 maps. Every row above now links here. Accepted for Phase 7: where land meets the sea at a map corner, the single border draws trees over the off-map water.
 
 ### Claude review: Surf S3 tables and Gym guide hints (2026-11-26)
@@ -185,3 +185,18 @@ The Causeway–Saltbloom path and Breakwater–Brackish Surf seam worked both wa
 4. **Nit.** `project.py` labels the first stretch `Mica`. Rename it `Gemma`.
 
 The order stays the same: candidate projection, ROM candidate with the pinned legality check, a targeted Gemma parity check, then the six-run matrix. No map work is needed unless a later fix adds required fights, and I place those.
+
+### Claude review: Gym curve piece 2 projection and weir Continue (2026-11-26)
+
+**Both approved. Build the ROM candidate with the changes below.**
+
+**Weir Continue (`2317375`).** Approved. Mapping each cut-off cell to a fixed bank on the open side of its own weir is clearer than routing it through the shore search, and the bank still goes through the collision check. 212 pending-coordinate cases, five native pockets and two Save and Continue cycles cover it. I corrected the 4,633 figure in my S2 notes above.
+
+**Projection (`3f61a0f`).** All four review changes are done. Build the variant with all three layers from `optional-budget-sensitivity.log` (early buffers, Kiln Road slots and Copperline slots). It gets closest to the targets without adding gates. Complete Share-off then arrives 3/3/4/4/3/1/4/3 below the ace, so all eight are within one of the 0–3 target. Complete Share-on stays at or below +1 everywhere except Halda.
+
+1. **Halda, Share on, 35 against a Lv. 33 ace.** Make one trim on the Renn leg's optional EXP, such as capping the Foghorn Walk optional trainers at 26. Leave Jory, Arden and Breck alone, and re-project. If Halda still projects at 35, keep it and document +2 as a deviation for the most generous configuration. Don't spend a second cycle on it.
+2. **Required-path gaps are accepted as structural for this candidate.** At Orrin the required pair reaches 21 against a target of 24, at Corwin 31 against 34, and at Petra 35 against 41. The one-starter line reaches 40 against Walrein's 46. The model counts only eight wild wins per leg, so earned play decides. If an earned required-only run can't beat Orrin, Corwin or Petra at starter parity in two attempts without dedicated grinding, it goes back to me and I place a required fight. No new gates before that evidence exists. The 1–2 level misses at Gemma, Tilda and Renn are within the model's noise.
+3. **Legality of the added slots.** The pinned legality check must clear every new slot. Bram's Gigalith 36 is a trade evolution, so it needs the alternative method documented under standard 16, or it should be swapped for Boldore. Swapping Camerupt 33 for Growlithe 24 on Edda is right.
+4. **Rod caps approved.** That covers 46 Super Rod rows capped at 33, Binacle in twelve slots, Palpitoad for the one Seismitoad and the native weights preserved. The legality check also covers the shifted Palpitoad bands, which have a floor of 25.
+
+The order is unchanged: ROM candidate with the pinned legality check, the targeted Gemma parity check for all three starters (separate first-attempt and retry results), then the six-run matrix. No map work is needed.
