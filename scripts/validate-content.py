@@ -441,6 +441,14 @@ def validate_drowned_gauge(maps, layouts, groups, registry):
     require(not west & east and (16, 7) not in east
             and {(15, 1), (11, 2), (12, 2)} <= west and {(23, 2), (24, 2)} <= east,
             "Drowned Gauge: the two 1F halls must stay separate and reach both pumps")
+    vane = next(obj for obj in transmitter.objects if obj["local_id"] == "LOCALID_MERIDIAN_DROWNED_GAUGE_VANE")
+    vane_triggers = {(event["x"], event["y"]) for event in transmitter.data["coord_events"]
+                     if event["script"] == "MeridianDrownedGaugeB2F_VaneApproach"}
+    panel_approaches = {(14, 4), (15, 4)}
+    require(vane["flag"] == "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN" and panel_approaches <= lower
+            and not panel_approaches & station_reach(transmitter, (2, 2),
+                                                     blocked=vane_triggers | {(vane["x"], vane["y"])}),
+            "Drowned Gauge: both approaches to the transmitter must pass Vane's scene")
     for area, start, reach, stair, x, y in (
         (hall, (3, 2), west, (16, 7), 15, 10),
         (transmitter, (2, 2), lower, (20, 9), 19, 12),

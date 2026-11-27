@@ -30,5 +30,9 @@ script(local) MeridianCrownLandingChartHouse_GiveSurf {
 }
 
 script MeridianCrownLandingChartHouse_Clerk {
-    msgbox(format("IONA charts every current around the headland. She's the CHAMPION, too, but she'd rather you asked about the tides."), MSGBOX_NPC)
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("IONA's out by the lamp. She said a chart could wait until she'd heard the birds for herself."), MSGBOX_NPC)
+    } else {
+        msgbox(format("IONA charts every current around the headland. She's the CHAMPION, too, but she'd rather you asked about the tides."), MSGBOX_NPC)
+    }
 }

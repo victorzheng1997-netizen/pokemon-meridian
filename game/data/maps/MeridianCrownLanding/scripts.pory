@@ -1,4 +1,33 @@
-mapscripts MeridianCrownLanding_MapScripts {}
+mapscripts MeridianCrownLanding_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+            setflag(FLAG_TEMP_1)
+        }
+        if (!flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) || flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+}
+
+script MeridianCrownLanding_IonaApproach {
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) && !flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
+        call(MeridianCrownLanding_IonaReturn)
+    }
+    setvar(VAR_TEMP_1, 1)
+}
+
+script MeridianCrownLanding_IonaReturn {
+    lockall
+    applymovement(LOCALID_MERIDIAN_CROWN_IONA_RETURN, moves(face_player))
+    waitmovement(0)
+    if (!flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
+        msgbox(format("IONA: There you are. I kept looking at that patch of water where the lamp runs out.\pAnd then I heard them. Wingull, all the way from the strait.\pThe patrol's brought its boat in. Head west to the gap when you're ready."))
+        setflag(FLAG_MERIDIAN_IONA_RETURN_SEEN)
+    } else {
+        msgbox(format("IONA: I'll leave the lamp on a little longer. There are other boats to come in yet."))
+    }
+    releaseall
+}
 
 script MeridianCrownLanding_Sign {
     msgbox(format("CROWN LANDING\pThe headland's door to the sea."), MSGBOX_SIGN)
@@ -14,7 +43,7 @@ script MeridianCrownLanding_ChartSign {
 
 script MeridianCrownLanding_FerryNotice {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("FERRY OFFICE NOTICE\pVICTORY STRAIT is open again.\pGULL'S REST ferry service remains suspended."), MSGBOX_SIGN)
+        msgbox(format("FERRY OFFICE NOTICE\pPatrol has reopened VICTORY STRAIT.\pGULL'S REST ferries are still on hold."), MSGBOX_SIGN)
     } else {
         msgbox(format("FERRY OFFICE NOTICE\pVICTORY STRAIT closed by harbor patrol.\pGULL'S REST ferry service suspended."), MSGBOX_SIGN)
     }
@@ -25,7 +54,9 @@ script MeridianCrownLanding_PatrolBoat {
 }
 
 script MeridianCrownLanding_Dockhand {
-    if (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("Hear that? We had to shout over the wind this morning. Now I can hear the gulls."), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
         msgbox(format("IONA cleared you for the trench? Then you'll need to swim it. Nothing that floats is going out there."), MSGBOX_NPC)
     } else {
         msgbox(format("See those waves past the lamp? That's VICTORY STRAIT. Nobody's crossed it in weeks."), MSGBOX_NPC)
@@ -62,7 +93,9 @@ script MeridianCrownLanding_HallKid {
 }
 
 script MeridianCrownLanding_Fisher {
-    if (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("First cast since the rain, and something nibbled! I nearly dropped the rod."), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
         msgbox(format("Out over HUSH TRENCH the water goes flat and quiet. No birds, no fish. Just quiet."), MSGBOX_NPC)
     } else {
         msgbox(format("Not a bite all week. The fish have gone deep, and they don't come up."), MSGBOX_NPC)
@@ -70,7 +103,11 @@ script MeridianCrownLanding_Fisher {
 }
 
 script MeridianCrownLanding_Deckhand {
-    msgbox(format("Ferry's tied up until the strait calms down. I've repainted that boat three times out of boredom."), MSGBOX_NPC)
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("Now the wind's down, I can finally see what needs mending. I could've saved the paint."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Ferry's tied up until the strait calms down. I've repainted that boat three times out of boredom."), MSGBOX_NPC)
+    }
 }
 
 script MeridianCrownLanding_Girl {

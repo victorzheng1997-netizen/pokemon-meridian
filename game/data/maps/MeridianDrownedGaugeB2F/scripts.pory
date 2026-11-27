@@ -1,4 +1,9 @@
 mapscripts MeridianDrownedGaugeB2F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+            savebgm(MUS_NONE)
+        }
+    }
     MAP_SCRIPT_ON_LOAD {
         if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
             call(MeridianDrownedGaugeB2F_OpenShutter)
@@ -13,13 +18,78 @@ script MeridianDrownedGaugeB2F_OpenShutter {
 }
 
 script MeridianDrownedGaugeB2F_ShutdownConsole {
+    lockall
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("The transmitter is silent."), MSGBOX_SIGN)
+        msgbox(format("The transmitter is silent."))
     } elif (!defeated(TRAINER_MERIDIAN_VANE)) {
-        msgbox(format("The panel is locked from the dais."), MSGBOX_SIGN)
+        msgbox(format("The panel is locked from the dais."))
     } else {
-        msgbox(format("The transmitter is still running."), MSGBOX_SIGN)
+        msgbox(format("The switch is marked TRANSMITTER.\pCut the power?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            call(MeridianDrownedGaugeB2F_CutPower)
+        }
     }
+    releaseall
+}
+
+script(local) MeridianDrownedGaugeB2F_CutPower {
+    playse(SE_PIN)
+    setflag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)
+    call(MeridianDrownedGaugeB2F_OpenShutter)
+    special(DrawWholeMapView)
+    fadeoutbgm(2)
+    playbgm(MUS_NONE, TRUE)
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    waitmoncry
+    msgbox(format("A Wingull calls from above the shaft."))
+    msgbox(format("VANE: Oh. I'd forgotten how far that sound carries.\pI'll take the stairs. I could use the walk."))
+    closemessage
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, moves(walk_down * 5))
+    applymovement(LOCALID_MERIDIAN_DROWNED_GAUGE_VANE, MeridianDrownedGaugeB2F_VaneExit)
+    waitmovement(LOCALID_MERIDIAN_DROWNED_GAUGE_VANE)
+    removeobject(LOCALID_MERIDIAN_DROWNED_GAUGE_VANE)
+    applymovement(LOCALID_CAMERA, moves(walk_up * 5))
+    waitmovement(LOCALID_CAMERA)
+    special(RemoveCameraObject)
+    return
+}
+
+movement MeridianDrownedGaugeB2F_VaneExit {
+    walk_down * 8
+    walk_right * 7
+    walk_up * 5
+}
+
+script MeridianDrownedGaugeB2F_VaneApproach {
+    if (!flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) && !defeated(TRAINER_MERIDIAN_VANE)) {
+        call(MeridianDrownedGaugeB2F_Vane)
+    }
+    setvar(VAR_TEMP_1, 1)
+}
+
+script MeridianDrownedGaugeB2F_Vane {
+    lockall
+    applymovement(LOCALID_MERIDIAN_DROWNED_GAUGE_VANE, moves(face_player))
+    waitmovement(0)
+    if (defeated(TRAINER_MERIDIAN_VANE)) {
+        msgbox(format("VANE: Go on. The switch is right there."))
+    } else {
+        if (flag(FLAG_MERIDIAN_VANE_INTRO_SEEN)) {
+            msgbox(format("VANE: You came back. All right. Let's finish this."))
+        } else {
+            msgbox(format("VANE: Come here, {PLAYER}. Hear that?\pEvery time a storm turns, some deckhand gets to eat breakfast at home.\pI used to wait on the quay for my father's boat. I remember every hour.\pYou want me to turn this off. Show me you know what you're asking."))
+            setflag(FLAG_MERIDIAN_VANE_INTRO_SEEN)
+        }
+        setrespawn(HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC)
+        trainerbattle_no_intro(TRAINER_MERIDIAN_VANE, MeridianDrownedGaugeB2F_VaneLost)
+        msgbox(format("VANE: My father watched for Wingull. He could tell how close he was by their calls.\pGo on, then. You pull it."))
+    }
+    releaseall
+}
+
+text MeridianDrownedGaugeB2F_VaneLost {
+    format("The boats... They still have to come home.")
 }
 
 script MeridianDrownedGaugeB2F_Iven {

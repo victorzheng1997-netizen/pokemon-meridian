@@ -14193,3 +14193,60 @@ diff --git a/src/overworld.c b/src/overworld.c
      }
 
      position = GetMeridianWeirResumePosition(location->mapNum, position);
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1023,7 +1023,7 @@
+ #define TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN                  1003
+ #define TRAINER_MERIDIAN_VANE                                1004
+
+-#define TRAINERS_COUNT_EMERALD     1004
++#define TRAINERS_COUNT_EMERALD     1005
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+
+ #if IS_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -20016,3 +20016,41 @@
+ - Discharge
+ - Flash Cannon
+ - Thunder Wave
++
++=== TRAINER_MERIDIAN_VANE ===
++Name: VANE
++Class: Gentleman
++Pic: Gentleman
++Gender: Male
++Music: Intense
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 46
++Ability: Drizzle
++- Surf
++- Air Slash
++- Protect
++
++Floatzel
++Level: 47
++Ability: Swift Swim
++- Liquidation
++- Ice Fang
++- Aqua Jet
++- Crunch
++
++Ludicolo
++Level: 47
++Ability: Swift Swim
++- Giga Drain
++- Surf
++- Ice Beam
++
++Kingdra
++Level: 48
++Ability: Swift Swim
++- Dragon Pulse
++- Surf
++- Ice Beam
++- Yawn
