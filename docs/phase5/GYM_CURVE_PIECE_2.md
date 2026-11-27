@@ -1,23 +1,31 @@
 # Gym curve piece 2 audit
 
-Planning baseline `d824abf`, with the [piece 1 Gym parties](../BADGE_LEVEL_CURVE.md). The proposed levels below are starting points for the first balance candidate. Install S3 first so land, Surf and rod levels can be reviewed together. Use the [mechanics standards](../standards/MECHANICS.md) and keep Gym leader teams, progression gates and trainer identities stable through this pass.
+Planning baseline `54af1c3`, with the [piece 1 Gym parties](../BADGE_LEVEL_CURVE.md) and installed S3 water tables. The proposed levels below are starting points for the first balance candidate. Use the [mechanics standards](../standards/MECHANICS.md) and keep Gym leader teams, progression gates and trainer identities stable through this pass.
 
 ## What the current game awards
 
 I ran the existing Gen 9 EXP calculation on the registered parties and default land slots, replacing the old expansion projection's hypothetical parties with the built route. The table shows the higher median level of two Medium Slow Pokémon after starting both at Lv. 5. The model rotates the participant per knockout, assumes each listed battle is won, and samples 2,000 runs with eight ordinary wild wins per stretch. It omits catches that replace a team member, losses, extra training, optional side routes, fishing and Surf. It assigns wins to a fixed roster, so it cannot certify starter parity or show that a particular starter wins. [Projection inputs](../../.local/qa/sol-gym-curve-piece2-plan/project.py) · [Full projection](../../.local/qa/sol-gym-curve-piece2-plan/projection.log)
 
-| Gym | Ace | Required, Share off | Required, Share on | All main-route trainers and juniors, off | All main-route trainers and juniors, on |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Gemma | 15 | 8 | 9 | 12 | 13 |
-| Isla | 19 | 14 | 15 | 15 | 17 |
-| Tilda | 24 | 17 | 18 | 19 | 21 |
-| Orrin | 29 | 20 | 22 | 22 | 24 |
-| Renn | 31 | 23 | 25 | 26 | 29 |
-| Halda | 33 | 27 | 29 | 31 | 34 |
-| Corwin | 42 | 30 | 33 | 35 | 38 |
-| Petra | 46 | 34 | 37 | 40 | 44 |
+Each cell shows the current projection followed by the candidate. The solo column credits the starter with every modeled knockout. Its current line is **9/16/20/23/27/31/35/39**. [Candidate projection](../../.local/qa/sol-gym-curve-piece2-plan/candidate-projection.log) · [Exact candidate inputs](../../.local/qa/sol-gym-curve-piece2-plan/candidate-levels.json)
+
+| Gym | Ace | Required, Share off | Required, Share on | Complete, Share off | Complete, Share on | Solo, required |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gemma | 15 | 8 → 9 | 9 → 9 | 12 → 12 | 13 → 13 | 9 → 10 |
+| Isla | 19 | 14 → 14 | 15 → 15 | 15 → 16 | 17 → 17 | 16 → 16 |
+| Tilda | 24 | 17 → 17 | 18 → 19 | 19 → 20 | 21 → 21 | 20 → 20 |
+| Orrin | 29 | 20 → 20 | 22 → 22 | 22 → 23 | 24 → 25 | 23 → 24 |
+| Renn | 31 | 23 → 24 | 25 → 26 | 26 → 28 | 29 → 30 | 27 → 28 |
+| Halda | 33 | 27 → 28 | 29 → 30 | 31 → 32 | 34 → 35 | 31 → 32 |
+| Corwin | 42 | 30 → 30 | 33 → 33 | 35 → 36 | 38 → 40 | 35 → 36 |
+| Petra | 46 | 34 → 34 | 37 → 38 | 40 → 42 | 44 → 46 | 39 → 40 |
 
 The narrowest EXP routes are the opening, the run to Orrin and the climb to Corwin. Halda already has four mandatory fights in Wrackyard and the relay HQ. Her full path with Share on puts the modeled pair one level above Manectric. A regional level increase would add EXP to the stretches where the current budget already works. Blocking Pip, Sol or Hollis's sight in the current layout still leaves a route to their next town, so the required projection excludes those three.
+
+The review targets are ace level to three below on the complete path with Share off, at most five below on the required path with Share off, and at most one above on the complete path with Share on. Corwin's required-path target is Lv. 34 and his complete Copperline path is the design target. The candidate gives Ivo a third Pokémon, Mudbray Lv. 21. Orrin's required path still arrives at Lv. 20, so the complete Kiln Road path is also the design target there.
+
+The first candidate meets the complete Share-off target at Gemma, Isla, Renn and Halda. Tilda and Petra are one level short, and Orrin and Corwin are three short. The Halda complete Share-on path exceeds its cap by one. The required Share-off pair reaches the target at Isla and Halda. It falls short by one at Gemma, two at Tilda and Renn, four at Orrin and Corwin, and seven at Petra. The solo projection reaches Lv. 10 at Gemma and Lv. 36 at Corwin. It reaches Lv. 40 at Petra, which still leaves a six-level gap to Walrein.
+
+I also tested more legal Pokémon in existing parties. Additional slots on Kiln Road and Copperline and modest early adjustments moved the complete Share-off path to **25 at Orrin, 38 at Corwin and 43 at Petra**. The required pair reached 21, 31 and 35, respectively. Halda still reached 35 on the complete Share-on path. The proposed level changes and this larger party trial leave a choice about how much optional EXP to add and what required-path preparation to budget for. [Party-size sensitivity](../../.local/qa/sol-gym-curve-piece2-plan/optional-budget-sensitivity.log)
 
 ## First balance candidate
 
@@ -33,7 +41,11 @@ The narrowest EXP routes are the opening, the run to Orrin and the climb to Corw
 | Petra | Tower trainers 32–35, Cloudstep trainers 34–38 and land 32–38, Icehouse land 33–39. Moor Road's optional trainers 35–38 and land 34–37. | Try the tower at 37–40, with Hale 37/38 and Lark 38/39. Bring Siv and Tess to 39–41 and raise the optional upper Cloudstep fights selectively to 39–42. Try common Cloudstep wilds at 35–40 and Icehouse at 36–41. Leave Moor Road as lower-pressure optional training and check both routes from the same earned Summit save. Keep cold-weather catch identity and the existing starter parity check. |
 | Crown Landing | Coldrun Pass trainers 42–46, Pass Tunnel trainers 44–46 and land 41–45, Finn 44–47. | Keep the post-Glacier bands initially. Recheck Sander and Finn after the Petra retune, then review the new Coldrun and Crown Landing water levels against native Glacier arrivals. Keep the existing rare Gible slot and Lv. 35 gift Lapras. |
 
-Check the rod level bands against their earliest reachable bank and obtained rod. Test whether a catch from the Bellmouth Good Rod or Wrackford Super Rod jumps too far ahead of its Gym stretch before changing those bands. S3 Surf unlocks after the Glacier Badge, so leave it outside pre-Gym EXP projections and use it when checking the first Crown Landing arrivals.
+## Rod cap candidate
+
+Cap each row at the ace of the first reachable Gym after both its bank and its rod become available. The stage is the later of those two prerequisites. Audit results cover 220 rows, including the separate night tables. Twenty rows first become available after the Gym circuit. All 46 changes are Super Rod rows first reachable after Renn and before Halda. This covers Foghorn Walk, Fogwatch Village, Dry Dock, Wrackford, Bellmouth and the affected earlier banks reachable by backtracking. [Slot-by-slot proposal](../../.local/qa/sol-gym-curve-piece2-plan/candidate-rod-slots.json)
+
+Shift each over-cap band down to Lv. 33 while keeping its width where the evolution floor allows it. Use Binacle in twelve slots capped below Barbaracle's Lv. 39 evolution floor. Replace the one pre-Halda Seismitoad slot with Palpitoad because Seismitoad evolves at Lv. 36. Palpitoad can still evolve at Lv. 36, and Barbaracle remains available after Halda. Preserve the native slot weights. Surf remains a post-Glacier method in the model and enters the Crown Landing playcheck. [Audit log](../../.local/qa/sol-gym-curve-piece2-plan/candidate-rods.log)
 
 ## Junior evolutions
 
@@ -51,3 +63,5 @@ Leave Luce's Electrike 27, Iva's Tympole 26 and Kite's Staravia 36 in the first 
 ## Acceptance
 
 Update the live curve inputs and compare required, optional and eight-wild-win routes for both Share settings. The most important early test is a Gemma win at starter parity for all three starters without dedicated grinding, with separate first-attempt and retry results. Run the [six earned starter × Exp. Share configurations](GYM_CURVE_NEON_QA.md) through the existing checkpoints, including native Continue after each Gym and paired required/optional legs after Summit. Log turn-one starter level and party maximum, catches, trainer and wild wins, supplies and whiteouts. Run the pinned legality check and regenerate availability from the final candidate. The planning audit used source data and modeled EXP only.
+
+Apply Claude's approved two-line text when a build next touches the Coldrun guide. It reads “FIGHTING moves crack ICE, but” on line one and “they can't touch FROSLASS.” on line two.
