@@ -1,6 +1,6 @@
 # Phase 5 zoning: Victory Strait
 
-**Status:** **Draft for Victor**, written by Claude on 2026-11-27 at `5074fbb`. Victor chose option B for Rayquaza's arrival and the 4 / 6 / 1 trainer split (§8). Neon's asset check came first, as the working-pace rule requires ([report](../../.local/qa/neon-victory-strait-assets/report.md)), so every set piece here is native or a named substitute. Sol checks the IDs and offsets (§9). Building starts only after Hush Trench H3 is scored.
+**Status:** **Approved by Victor on 2026-11-27.** Written by Claude at `5074fbb`. V1 step 1 (Sol's first-pass sea) may start now; installation waits until Hush Trench is closed (Vane's pacing legs). Victor chose option B for Rayquaza's arrival and the 4 / 6 / 1 trainer split (§8). Neon's asset check came first, as the working-pace rule requires ([report](../../.local/qa/neon-victory-strait-assets/report.md)), so every set piece here is native or a named substitute. Sol checks the IDs and offsets (§9). Building starts only after Hush Trench H3 is scored.
 
 This packet covers the two Victory Strait pieces of the [Phase 5 checklist](../ROADMAP.md#phase-5-checklist-victor-2026-11-26): the crossing once the wind eases, and Rayquaza's arrival over the headland. Rows marked **Sol** are proposals for Sol to confirm or replace. The Victory Road climb, the Rayquaza encounter, Finn's last battle and the League gate are in the next packet.
 
