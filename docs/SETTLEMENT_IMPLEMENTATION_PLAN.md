@@ -1,6 +1,6 @@
 # Gym-free settlement implementation plan
 
-The [settlement design](GYM_FREE_SETTLEMENTS.md) defines the eight-town target and what each town does. This plan records the proposed integration points from the [world map north star](REGION_PLAN.md#world-map-north-star). The current reference build is Meridian through Badge 8. World expansion still follows the [visual quality gate](../AGENTS.md#visual-quality-gate), including the separately tracked [Copperhold City review](ROADMAP.md#existing-map-quality-gate).
+The [settlement design](GYM_FREE_SETTLEMENTS.md) defines the eight-town target and what each town does. This plan records the proposed integration points from the [world map north star](REGION_PLAN.md#world-map-north-star). The current reference build is Meridian through Badge 8. World expansion still follows the [visual quality gate](../AGENTS.md#visual-standard), including the separately tracked [Copperhold City review](ROADMAP.md#existing-map-quality-gate).
 
 ## Main-route integration
 

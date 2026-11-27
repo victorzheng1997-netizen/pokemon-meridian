@@ -1,6 +1,6 @@
 # Map QA techniques
 
-This guide explains how the November 2026 full-map audit found and fixed misplaced tiles. Reuse the method for any map pass. The results are in [MAP_AUDIT.md](../MAP_AUDIT.md#full-tile-audit).
+This guide explains how the November 2026 full-map audit found and fixed misplaced tiles. Reuse the method for any map pass. The results are in [MAP_AUDIT.md](../MAP_AUDIT_ARCHIVE.md#full-tile-audit).
 
 ## 1. See the whole map, then see it in the game
 

@@ -103,4 +103,4 @@ Nothing here has run in mGBA yet, because the map isn't registered. After wiring
 
 Then Claude will score Old Quarry Road, Cinder Quay and Lantern Tunnel in `MAP_AUDIT.md`. Neon's old-save fixtures for every changed cell are ready in `.local/qa/neon-oldsaves-oq/`, with a 10/10 baseline on `bdfbfa7a…`.
 
-**Done 2026-11-20.** Claude walked all of the above on Sol's candidate, revised the forest tips at (46–47, 23), and scored the three maps in [the map audit](../../MAP_AUDIT.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20).
+**Done 2026-11-20.** Claude walked all of the above on Sol's candidate, revised the forest tips at (46–47, 23), and scored the three maps in [the map audit](../../MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20).

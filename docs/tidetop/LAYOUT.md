@@ -18,7 +18,7 @@ Victor approved the [zoning](../../.local/qa/claude-gate/lantern/tidetop-zoning.
 - the terrace step on row 1 at x 36–41;
 - the grass-base bottom row (`0x079`) at (36–41, 6).
 
-No event or walkable cell moved. The score is in [MAP_AUDIT.md](../../MAP_AUDIT.md#tidetop-trail-expansion-2026-11-20).
+No event or walkable cell moved. The score is in [MAP_AUDIT.md](../../MAP_AUDIT_ARCHIVE.md#tidetop-trail-expansion-2026-11-20).
 
 ## How the old map moves
 

@@ -118,35 +118,35 @@ Made Rayquaza the campaign's main Legendary and planned its arrival on the Victo
 
 ## 2026-11-18 · Pokédex and existing habitats
 
-Added Rockruff to Tidepool Cave, Pineco to Sedge Flats, Torkoal to Kiln Road, and Gligar to Foghorn Walk. Reedbud Supply and Quay Supply now stock evolution items. The availability report includes friendship, held items, and shop reachability, bringing the current count to 110 entries and 100 obtainable on one fresh save. Sixteen species have original Meridian field notes. The 250-species roster plan assigns future habitats and gates. [Playtest evidence](../MAP_AUDIT.md#pokédex-and-existing-habitats) · [Roster plan](POKEDEX_ROSTER_PLAN.md)
+Added Rockruff to Tidepool Cave, Pineco to Sedge Flats, Torkoal to Kiln Road, and Gligar to Foghorn Walk. Reedbud Supply and Quay Supply now stock evolution items. The availability report includes friendship, held items, and shop reachability, bringing the current count to 110 entries and 100 obtainable on one fresh save. Sixteen species have original Meridian field notes. The 250-species roster plan assigns future habitats and gates. [Playtest evidence](../MAP_AUDIT_ARCHIVE.md#pokédex-and-existing-habitats) · [Roster plan](POKEDEX_ROSTER_PLAN.md)
 
 ## 2026-11-18 · Cloudstep Path and the Glacier Badge
 
-Opened Highmoor's east cut after Pell's survey and linked a snowy pass to Coldrun. The reservoir town adds a clinic, a sliding-ice habitat, and Mina's handwritten pressure log. Using the winter intake in the Gym lowers the bridge to Petra. Her victory dialogue awards the eighth badge and reusable TM13 Ice Beam. Eleven entries append to the regional Pokédex. [Map and playtest evidence](../MAP_AUDIT.md#cloudstep-path-and-coldrun-badge-8)
+Opened Highmoor's east cut after Pell's survey and linked a snowy pass to Coldrun. The reservoir town adds a clinic, a sliding-ice habitat, and Mina's handwritten pressure log. Using the winter intake in the Gym lowers the bridge to Petra. Her victory dialogue awards the eighth badge and reusable TM13 Ice Beam. Eleven entries append to the regional Pokédex. [Map and playtest evidence](../MAP_AUDIT_ARCHIVE.md#cloudstep-path-and-coldrun-badge-8)
 
 ## 2026-11-18 · Copperhold terraces and the Summit Badge
 
-Rebuilt Copperhold around a lower depot and upper green-roofed station, with a connected boarding approach and an overlook. The sixth badge opens Copperline's north cut. The route's storm rescue restores the footbridge, then Highmoor adds the clinic, two-lever Flying Gym, and Signal Tower receiver. Corwin's victory leads to the Summit Badge and Aerial Ace. Pell shares the raw survey once the receiver comes back online. [Map review and playtest evidence](../MAP_AUDIT.md#copperhold-and-highmoor-badge-7)
+Rebuilt Copperhold around a lower depot and upper green-roofed station, with a connected boarding approach and an overlook. The sixth badge opens Copperline's north cut. The route's storm rescue restores the footbridge, then Highmoor adds the clinic, two-lever Flying Gym, and Signal Tower receiver. Corwin's victory leads to the Summit Badge and Aerial Ace. Pell shares the raw survey once the receiver comes back online. [Map review and playtest evidence](../MAP_AUDIT_ARCHIVE.md#copperhold-and-highmoor-badge-7)
 
 ## 2026-11-18 · Copperhold and the Copper Badge
 
-The Dock Badge opens the north road to Wrackyard. The lift turnout has Soft Sand and an optional trainer. Copperhold's three relays restore the hill tram between its lower street and the Gym terrace. Halda's test bay features an animated center beam and an optional match with Luce. Halda awards the sixth badge and reusable TM34 Shock Wave. Six Pokédex entries append to the prior roster. [Map review and playtest evidence](../MAP_AUDIT.md#copperhold-and-the-copper-badge)
+The Dock Badge opens the north road to Wrackyard. The lift turnout has Soft Sand and an optional trainer. Copperhold's three relays restore the hill tram between its lower street and the Gym terrace. Halda's test bay features an animated center beam and an optional match with Luce. Halda awards the sixth badge and reusable TM34 Shock Wave. Six Pokédex entries append to the prior roster. [Map review and playtest evidence](../MAP_AUDIT_ARCHIVE.md#copperhold-and-the-copper-badge)
 
 ## 2026-11-18 · Wrackford and the Dock Badge
 
-The Signal Badge and Pell's berth lead open Foghorn Walk. Follow the quay past Wrackford Clinic to Finn and the submerged device at Dry Dock. The berth report enables the Gym's west winch. Renn's team is Pelipper, Lombre and Drednaw. Speak to him after the win for the Dock Badge and reusable TM03 Water Pulse. Four Pokédex entries append to the existing roster. [Map review and playtest evidence](../MAP_AUDIT.md#wrackford-and-the-dock-badge)
+The Signal Badge and Pell's berth lead open Foghorn Walk. Follow the quay past Wrackford Clinic to Finn and the submerged device at Dry Dock. The berth report enables the Gym's west winch. Renn's team is Pelipper, Lombre and Drednaw. Speak to him after the win for the Dock Badge and reusable TM03 Water Pulse. Four Pokédex entries append to the existing roster. [Map review and playtest evidence](../MAP_AUDIT_ARCHIVE.md#wrackford-and-the-dock-badge)
 
 ## 2026-11-18 · Bellmouth Gym and the Signal Badge
 
-Bellmouth's Gym teaches the harbor's short-then-long signal. Mara runs an optional practice battle. Orrin Bell's three-Pokémon Normal team awards the fourth badge and reusable TM05 Roar. A full TM pocket leaves Roar available from Orrin on a return visit. Whismur now appears on Kiln Road, and its family follows the existing 79 Pokédex entries. [Map and playtest evidence](../MAP_AUDIT.md#bellmouth-gym-and-the-signal-badge)
+Bellmouth's Gym teaches the harbor's short-then-long signal. Mara runs an optional practice battle. Orrin Bell's three-Pokémon Normal team awards the fourth badge and reusable TM05 Roar. A full TM pocket leaves Roar available from Orrin on a return visit. Whismur now appears on Kiln Road, and its family follows the existing 79 Pokédex entries. [Map and playtest evidence](../MAP_AUDIT_ARCHIVE.md#bellmouth-gym-and-the-signal-badge)
 
 ## 2026-11-18 · Kiln Road opens to Bellmouth
 
-Finished the north-cut visual pass and opened the freight gate with the native Kiln Badge. Kiln Road now connects in both directions to Cinder Quay and Bellmouth. The playable northbound stretch includes a brickworks yard, Bellmouth Clinic, the harbor pier, and Pell's shipping records scene. The existing Pokédex order and battle rules carry into the new route. See the [map and playtest evidence](../MAP_AUDIT.md#kiln-road-and-bellmouth-opening) and the [remaining Badge 4 work](ROADMAP.md#phase-4-first-milestone).
+Finished the north-cut visual pass and opened the freight gate with the native Kiln Badge. Kiln Road now connects in both directions to Cinder Quay and Bellmouth. The playable northbound stretch includes a brickworks yard, Bellmouth Clinic, the harbor pier, and Pell's shipping records scene. The existing Pokédex order and battle rules carry into the new route. See the [map and playtest evidence](../MAP_AUDIT_ARCHIVE.md#kiln-road-and-bellmouth-opening) and the [remaining Badge 4 work](ROADMAP.md#phase-4-first-milestone).
 
 ## 2026-11-18 · Phase 4 handoff
 
-Started the Cinder Quay to Bellmouth milestone with a pass on three existing layouts. Route 2 has two sand shoulders. Reedbud's sluice recess has a continuous bank and a clearer nursery turn. Cinder's marked freight bay leaves a clear lane between the shed and pier. The revised layouts and the current Tidepool Cave were inspected in mGBA. The [handoff audit](../MAP_AUDIT.md#phase-4-handoff) records the ROM, comparisons, controller checks, and open findings. The [roadmap](ROADMAP.md#phase-4-first-milestone) specifies the third-badge gate, road connections, and Bellmouth acceptance checks.
+Started the Cinder Quay to Bellmouth milestone with a pass on three existing layouts. Route 2 has two sand shoulders. Reedbud's sluice recess has a continuous bank and a clearer nursery turn. Cinder's marked freight bay leaves a clear lane between the shed and pier. The revised layouts and the current Tidepool Cave were inspected in mGBA. The [handoff audit](../MAP_AUDIT_ARCHIVE.md#phase-4-handoff) records the ROM, comparisons, controller checks, and open findings. The [roadmap](ROADMAP.md#phase-4-first-milestone) specifies the third-badge gate, road connections, and Bellmouth acceptance checks.
 
 ## 2026-11-18 · Phase 3 closeout verification
 
@@ -154,7 +154,7 @@ Cleared the complete introduction dialogue window and moved starter acceptance t
 
 Shaped Sedge Flats around a shallow backwater and finished the gauge approach and dry turn to Linn. Cinder Quay now has a visible but closed north road. Continued older saves on both changed maps, preserving the party, badge and story state.
 
-Raised the levels of the catches the two late-act Gym guides recommend. Isla's Shroomish now uses Poison Heal and still uses Stun Spore. Tilda's Torkoal is Lv. 19 with no held item. These are encounter and trainer data choices under the same pinned battle rules. The closeout build passed all three Gym victories, native save checks and the return to Tidepool Cave. See the [map audit and pacing evidence](../MAP_AUDIT.md#phase-3-closeout).
+Raised the levels of the catches the two late-act Gym guides recommend. Isla's Shroomish now uses Poison Heal and still uses Stun Spore. Tilda's Torkoal is Lv. 19 with no held item. These are encounter and trainer data choices under the same pinned battle rules. The closeout build passed all three Gym victories, native save checks and the return to Tidepool Cave. See the [map audit and pacing evidence](../MAP_AUDIT_ARCHIVE.md#phase-3-closeout).
 
 ## 2026-11-18 · Cinder Quay and Phase 3 closeout
 
