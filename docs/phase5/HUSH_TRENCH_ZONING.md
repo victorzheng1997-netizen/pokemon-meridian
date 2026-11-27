@@ -250,3 +250,35 @@ The picks come from Neon's research in `.local/qa/neon-hush-assemblies/report.md
 **Station (H2, picked at composition):**
 - B1F uses General + Cave with Shoal Cave's tide pairs, the most complete native flooded and drained set. Cave has no valve-wheel metatile, and no object sprite shows a wheel, so H2 settles how the wheel is shown before composing.
 - 1F and B2F choose between New Mauville's brass drum, gates and wheel switch (BikeShop) and the Aqua Hideout's stone basin and machinery (Facility).
+
+## 15. H1 composition as installed (Claude, 2026-11-27)
+
+`game/data/layouts/MeridianHushTrench/` is 40 × 80, General + Pacifidlog. map.bin SHA-256 `955be823…3daa`, border.bin (open sea) `09e6b43c…0fbb`. The script and checks are in `.local/qa/claude-hush-h1/`. It builds on Sol's draft and keeps Sol's lane, markers, west shallows, trench currents and reward loop.
+
+**Changes from §14:**
+- **No tower and no jetty.** Emerald never draws the Sky Pillar tower's top, so a tower in open water would show a cut edge. The stack is Sky Pillar's whole island with the tower and its shadow replaced by plateau sand. Its door sits at the foot, with Route 131's beach under it. The beach is the only landing, so the Sluice pair stand there.
+- **The stack** occupies x 6–30, rows 52–75. The station door is **(18,72)**. In H1 it's blocked, and a sign event reads the lock from **(18,73)**. H2 reopens the cell and adds the warp. The beach is x 16–20, rows 73–74, and it's boarded from the rim at row 75. The plateau's inner door at (20,65) can't be reached.
+- **The east coast** follows Sky Pillar's west face, with its rim at x 33. It includes Sky Pillar's NW corner as a north tip at rows 0–5 and its SW corner as a south end at rows 75–77. Every cell at x ≥ 33 is blocked, so the furthest reachable column is x 32 and the camera never shows past the east edge.
+- **The reefs:** native 2 × 2 sea rocks along the west edge (x 0–1, sometimes x 1–2) and along the south edge (rows 78–79). A bar of four rocks runs from (30,0) to the coast tip. Two more rocks frame the mouth, at (6,5) and (26,6).
+- **The seam** is trench x 2–29, which matches Crown x 32–59. Trench (0–1, 0–1) is a rock under Crown's new rock at Crown **(29–30, 43–44)**. That's the native 2 × 2 sea rock, `0x150/151/158/159`, with collision.
+- **The islets:** Route 125's sand islet is used twice. The shelf islet is at x 23–31, rows 17–25, and the buoy camp at x 2–10, rows 41–49. The reward islet is now a shallow shoal at x 29–32, rows 43–48 (`0x19E` with a `0x194` stone).
+- **Currents:** the west trench runs x 2–15, rows 31–40, and the east trench x 24–29, rows 31–42, both pushing north. The reward loop is row 44 (x 24–27, pushing east) and row 49 (x 24–27, pushing west).
+
+**Static check** (`check.py`). There are no Dive or Waterfall behaviors. All 220 current cells end in calm water with at least two calm neighbors, across 22 exits. There are 28 seam cells. 1,899 cells can be reached from the seam, and every one of them can get back to it. None of them is on the west, south or east edge.
+
+**Proposed events for Sol** (Sol confirms them while wiring):
+
+| Event | Cell | Notes |
+| --- | --- | --- |
+| 991 shelf Swimmer | (17,22), facing south, sight (17,23–25) | Main path, as in Sol's draft |
+| 992 Fisherman | (29,18) on the shelf islet, facing south, sight (29,19–21) on sand | Optional |
+| 993 lane Swimmer | (21,39), facing south, sight (21,40–42) | Main path |
+| 994 Swimmer | (28,46), facing north, sight (28,45) and (28,44) | Optional |
+| 995 Swimmer | (29,50), facing west, sight (28–26,50) | Optional |
+| 996 / 997 Sluice pair | (17,73) facing east and (19,73) facing west | Both see (18,73), the only cell in front of the door, so the double battle can't be avoided |
+| Notice buoy | (15,7) | Read from (15,8) |
+| Shelf visible item / hidden item | (24,22) / (27,24) | On the islet's sand |
+| Reward visible item | (31,46) | On the shoal |
+| Buoy camp healer / hidden item | (4,42) / (7,48) | On the camp islet's sand |
+| Beach item (was the jetty item) | (20,74) | |
+| Dry Continue point | (25,18) on the shelf islet | On foot |
