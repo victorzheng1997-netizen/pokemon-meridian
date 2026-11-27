@@ -1,0 +1,204 @@
+# Phase 5 zoning: Hush Trench
+
+**Status:** Draft for Victor's approval (Claude, 2026-11-26, at `885d68c`). Nothing is built until Victor approves this packet. Every S2 map is already scored.
+
+This packet covers the four Hush Trench pieces of the [Phase 5 checklist](../ROADMAP.md#phase-5-checklist-victor-2026-11-26): the trench sea route, the Drowned Gauge Station, Vane's final battle and the transmitter shutdown. Rows marked **Sol** are proposals. Sol confirms or replaces them, because they are gameplay. Victory Strait and Rayquaza's arrival are in the next packet.
+
+Sources: [region plan](../REGION_PLAN.md#routes) (route 18 and the Hush Trench landmark), the [peninsula map](../maps/meridian-region-plan.svg), the [expansion plan](../EXPANSION_PLAN.md#targets), [story beat 6](../STORY.md#story-beats) and the [Surf packet](SURF_ZONING.md#the-five-surf-pieces).
+
+## 1. World fit
+
+| Place | Where it sits |
+| --- | --- |
+| **Crown Landing** | The League gateway on the peninsula's north-west lobe. Its quay is a launch bank along row 40. The sea fills rows 41–44. |
+| **Hush Trench** | Open sea **south-south-east** of Crown Landing. The peninsula's west coast, below the Highmoor and Cloudstep uplands, runs down its east side. The trench is a deep cut in the sea floor along that coast. On the surface, a line of old stone gauge markers traces it. |
+| **Drowned Gauge Station** | A rock stack at the trench's south end. An old stone tide-gauge works is built into it, and Sluice has refitted it with the last transmitter. The mast on the stack is the route's landmark. |
+| **Victory Strait** | South-**west** of Crown Landing, through the reef lane at (24,43–44). It leads to the Victory Road headland, which lies west of the trench across open water. |
+| **Victory Road** | The headland island south-west of Crown Landing. It's beyond this packet. |
+
+The trench and the strait both leave Crown Landing's south edge, but they never meet. The trench runs along the coast, and the strait crosses to the headland. A reef line on the trench's west side keeps them apart.
+
+## 2. Maps, sizes and connections
+
+| Map | Size (w × h) | Tilesets (candidates) | Connections and warps |
+| --- | --- | --- | --- |
+| **Hush Trench** (route 18) | **40 × 80**. The padded size is 55 × 94 = 5,170, within the 10,240 limit. | General + **Pacifidlog** for the native current metatiles (Routes 132–134). Claude checks the stone markers and the stack in research. | **North:** Crown Landing, at offset **−30** from the trench's side (Crown's `down` connection at offset **30**). **East:** cliff coast, closed by composition. **West and south:** a reef line with open horizon beyond, closed. One door into the station at the stack's foot. |
+| **Drowned Gauge Station 1F**, the Gauge Hall | about 24 × 18 | Candidates: Cave for the old stonework, Aqua Hideout for Sluice machinery. Research picks one per floor. | Door to the trench. Stairs down to B1F. A Sluice shutter to B2F's return stair, opened by the shutdown. |
+| **Drowned Gauge Station B1F**, the Tide Wells | about 32 × 24 | Same | Stairs up to 1F and down to B2F |
+| **Drowned Gauge Station B2F**, the Transmitter Well | about 22 × 20 | Same | Stairs up to B1F. The return stair to 1F, behind the shutter until the shutdown. |
+
+**The Crown Landing south seam.**
+
+| Span on Crown's row 44 | What it is | Notes |
+| --- | --- | --- |
+| x = 0–19 | Open horizon | Unchanged |
+| x = 20–28 | The reef and the patrol boat's lane at x = 24 | Reserved for Victory Strait: offset 20, width 9 or less. Unchanged. |
+| x = **29–30** | **New native rock**, blocked at rows 43–44 | Closes the column between the two connections. The engine's inclusive upper-bound check could otherwise match x = 29 to the strait once it exists. Neither connection is ever tested there. |
+| x = 31–59 | **The trench mouth** | Matches trench x = 1–29. The trench's top-left corner gets a matching rock group at x = 0. |
+
+The trench's columns 30–39 lie past Crown's east edge. They hold the start of the cliff coast, so the land on the east side reads as continuous with Crown's eastern headland. Crown's connection list gets the trench as its first `down` entry. Victory Strait is appended after it in the next packet.
+
+## 3. Route brief for Sol's first pass
+
+Sol drafts the plain sea route from this brief. Claude finishes the coast, the markers and the stack, installs the layout and scores it.
+
+**Shape.** The route runs north to south and reads in four bands. The east side is the cliff coast the whole way down. The west side is open water inside the reef line.
+
+| Rows | Band | What the player sees and does |
+| --- | --- | --- |
+| 0–12 | **The mouth** | Crown's sea continues. A floating Sluice notice buoy reads "HUSH TRENCH. Survey area. No entry." The first stone marker shows at the bottom of the frame and leads the eye south. |
+| 12–30 | **The shelf** | Shallow water with sandbars. **Rest spot 1:** a beach islet against the east cliff. One trainer is on the main line, and one is optional on the islet. |
+| 30–58 | **The trench** | The stone markers run down the middle in a broken line. On each side, **currents** push back north toward the shelf. Between them, a **slack-water lane** follows the markers. That lane is Iona's charted approach, and her clearance lines tell the player to follow the old stones. A side current carries the player out to a reward islet and back into the lane. One trainer is in the lane, and two are optional by the side current. |
+| 58–80 | **The squall line and the stack** | **Rest spot 2:** a small rocky islet with Iona's survey buoy camp. The stack rises at the south end, with the old stone tower and Sluice's mast on top. A short jetty leads to the station door. The Sluice pair guards the jetty. |
+
+**How the approach to the transmitter reads.**
+- From the mouth, the markers point south.
+- From the shelf islet, the mast's top shows at the bottom of the frame as the camera clears row 40.
+- From the lane, the stack is always ahead.
+- The rain gets heavier at the squall line (weather below).
+- The jetty is the only landing on the stack, so there's no wrong door.
+
+**Currents (not an HM gate).**
+- They use the native Route 132–134 current metatiles.
+- Every current pushes **north or toward the lane**, never into a pocket. A missed lane costs a few seconds and returns the player to open water they can steer from.
+- No trainer's sight line crosses a current band.
+- Surf is the only field move used.
+
+**Trainers: 7 IDs, within the 5–8 target.**
+
+| Where | Trainers | Path |
+| --- | --- | --- |
+| The shelf, main line | 1 Swimmer | Main path |
+| Shelf islet | 1 Fisherman | Optional |
+| The slack lane | 1 Swimmer or Sailor | Main path |
+| By the side current | 2 Swimmers | Optional |
+| The station jetty | **Sluice Worker pair**, a double battle with two IDs | Main path |
+
+That's two main-path stops (three IDs) and four optional fights. Claude places them and sets the sight lines. Sol builds Gen 9 legal teams at the current curve, which Gym curve piece 2 retunes.
+
+**Items:** 3 visible and 2 hidden.
+- Visible: the shelf islet; the reward islet at the end of the side current; a ledge by the jetty.
+- Hidden: the shelf beach; the buoy camp.
+- Proposal: use the open availability gaps. A **Deep Sea Tooth** and **Deep Sea Scale**, one on the route and one in the station, give the Clamperl branch its items before the postgame. A **Dragon Scale** serves Seadra. Sol picks the final items.
+
+**Rest and healing.** The buoy camp keeps one of Iona's survey assistants, who heals the party, as Emerald's Route 111 rest house does. It's an open question for Victor below. Without it, the nearest heal is Crown Landing's clinic, about 80 tiles north.
+
+**Weather.** Rain over the whole trench while the transmitter runs. After the shutdown it clears to sunny. Sol scripts the swap on map transition from `0x28A`.
+
+## 4. The Drowned Gauge Station (Claude composes, flagship)
+
+The station is an **old stone tide-gauge works**, the "older stonework beneath the modern gauge network". Sluice ran cable through it and bolted a transmitter into its deepest well. Every floor shows both layers: old masonry and brass gauges, with Sluice crates, cable runs and lamps on top.
+
+| Floor | Landmark | Play |
+| --- | --- | --- |
+| **1F, the Gauge Hall** | The **drowned gauge**: a great brass float drum in a round well, still turning with the tide. Sluice cable runs past it into the floor. | Two Sluice Workers, one on the main line to the stairs. **Rusk** (proposal) sits on a crate. He's the last foreman left, sent the crews home and won't fight again. He tells the player how the old wells work. He doesn't battle. The shutter to B2F's return stair is closed. |
+| **B1F, the Tide Wells** | Three linked wells under stone arches. A **valve wheel** stands on the centre pier. | **The water-level puzzle** (no HM obstacle). The wheel switches the wells between **Flooded** and **Drained**. When flooded, the player Surfs across the wells to the far pier. When drained, the well floors become walkways and stairs. The way down to B2F needs both states in order: surf across, turn a second wheel, walk down. Three Sluice Workers: one on the main line, and two optional guarding items in the side wells. |
+| **B2F, the Transmitter Well** | A round chamber. The **mast** rises through a shaft in the centre to the stack above. The console sits on a stone dais. | **Vane's arena.** A straight stone causeway leads from the stairs to the dais, with the mast behind Vane. The player sees the whole fight setup on entry. One optional Sluice technician is at a side bench. The return stair sits behind the shutter. |
+
+**Puzzle rules.** These come from Gen 4's Pastoria Gym water levels. They're built with the same scripted metatile swaps as the Pump House and the Relay HQ, and there's no engine change.
+- Each wheel can be reached from land in **both** water states, so no state traps the player.
+- The stairs up to 1F work in both states.
+- The water state is saved in one var and reapplied on load.
+- A wheel never swaps the tile the player stands on.
+- The wells have **no wild encounters**, so no water table is needed. The station is crews only, like Emerald's hideouts.
+
+**Shortcut.** The shutdown opens the 1F shutter. The return stair from B2F then leads straight up to the Gauge Hall and the door, so the trip back is short.
+
+## 5. Story beats and flag flow
+
+| # | Beat | Trigger and flags |
+| --- | --- | --- |
+| 0 | Iona clears the player and gives HM03. Her lines name the stone markers as the safe approach. | Existing `0x287` and `0x288`. The trench is reachable only by Surf, so no new gate is needed. |
+| 1 | Trench: the notice buoy, trainers, the buoy camp | Item and trainer flags only |
+| 2 | Station 1F: the Rusk scene (proposal) | `0x28B` scene seen |
+| 3 | B1F: the wells puzzle | One var for the water state (Sol picks it) |
+| 4 | B2F: **Vane.** He's warm and theatrical, and believes every storm he turns aside brings a fishing boat home. He battles. | Vane's trainer flag. `0x28C` marks the intro as seen, so a rematch after a loss gets a short line. |
+| 5 | **The shutdown.** Vane steps aside: "Go on, then. You pull it." The player cuts power. The hum stops, the coastal call comes through (a cry and a message), and Vane listens despite himself. He leaves by the return stair. | **`0x28A` set.** That one flag hides Vane and the **patrol boat**, opens the 1F shutter, clears the trench weather and changes Crown Landing's lines. |
+| 6 | **Return to Crown Landing.** Iona waits on the quay under the lamp she kept lit. The wind over the strait is easing. The ferry clerk and the harbour notice report that the reef lane is open. | `0x28D`: Iona's return scene, once. She stands at a new Crown outdoor object 13. |
+| 7 | **Victory Strait opens.** `0x28A` has already removed the patrol boat at (24,43), so the lane to (24,44) is open. | The strait map and its connection come in the next packet. Until then, (24,44) still meets the open horizon, as it does today in a shutdown fixture. |
+
+**How the shutdown opens Victory Strait.** The patrol boat object (slot 12) already uses `0x28A` as its hide flag. The player always returns to Crown through a map load, by the seam or by Fly, so the boat is gone on arrival. No other gate guards the strait.
+
+**Vane's team (Sol).**
+- 4 or 5 Pokémon, with a rain theme: a Drizzle lead, Swift Swim attackers and an answer to the player's Water switch-ins.
+- Ace level between Petra's ace and the first Elite Four ace, set in [Gym curve piece 2](GYM_CURVE_PIECE_2.md).
+- Gen 9 legal. No stat inflation.
+- A loss sends the player to the Crown Landing clinic, and Vane waits for the rematch.
+
+**Dialogue.** Sol drafts Vane, Rusk, Iona's return and the buoy camp lines. Claude edits them for Gen 3 warmth, with exclamations, hesitation and reactions, and a distinct voice for each speaker. The facts and flags stay intact.
+
+## 6. Save safety
+
+- **Existing cells that change:** only Crown Landing's new rock at **(29–30, 43–44)**. These are 4 water cells that become blocked. A save or pending coordinate warp on them resumes on the quay at the same x on row 40, as the S2 reef cells do. No other existing cell, warp slot, sign or NPC moves. Crown's warp list is unchanged.
+- **New maps:** all four get the standard Meridian Continue fallback. A position outside the layout or on collision resumes at a safe spawn: the trench mouth at (15, 2) on water, or each station floor's arrival stair on foot. Pending warps onto new maps use the same fallback.
+- **Saving while surfing on the trench:** Continue keeps the surfing avatar on collision-free water, as the S1 rule says. A save on a **current tile** resumes in place, and the current takes over as normal.
+- **The wells:** the var is saved, so the tiles match the state on load. If a save ever shows the player surfing over floor, or standing on water, they resume at the B1F arrival stair on foot.
+- **An interrupted shutdown:** if the power drops between Vane's defeat and the console, Vane's flag is set and `0x28A` is not. On load, Vane is hidden and the console still works. Neon tests this with a fixture.
+- **Legacy Continue:** a pre-shutdown Crown save loads with the boat. A post-shutdown save loads without it. Repeat Continue is tested on both.
+- Map IDs, layouts, trainers and flags are all append-only.
+
+## 7. Encounter themes (Sol)
+
+| Area | Theme | Roster sources |
+| --- | --- | --- |
+| **Trench Surf, story** | Storm-dark open water: seabirds riding the squall, drifting jellyfish, and the glow of lanternfish in the cut | Wingull/Pelipper, Tentacool/Tentacruel, Chinchou/Lanturn ([roster plan](../POKEDEX_ROSTER_PLAN.md)). Sol picks one rare signature slot that doesn't collide with Victory Strait's. |
+| **Trench rods** | The cut's edge: fish that hold in deep water | Sol's call, from the roster. Horsea stays at Victory Strait. |
+| **Trench after the Hall of Fame** | The **deep-water habitat return** in the region plan | Clamperl, Huntail, Gorebyss and Relicanth, per the roster. Sol chooses how: a table swap by flag, or a postgame-only method. |
+| **Station** | No wild encounters. Sluice crews only. | — |
+
+Give every table its availability-report entry by stage.
+
+## 8. Checks and acceptance
+
+- **Seam:** cross Crown ↔ trench in both directions across x = 31–59. (29,44) and (30,44) block. The reef and the patrol boat are unchanged. The camera across the seam shows matching water and the cliff start.
+- **Bypass:**
+  - The trench can't reach Victory Strait, Victory Road or any other map.
+  - The west and south reef lines hold.
+  - No `MB_DEEP_WATER` or waterfall metatiles anywhere in the four maps. Natively, Dive unlocks with the seventh badge and Waterfall with the eighth, and the player has both. If any are needed, Sol first moves Dive and Waterfall behind a never-set flag.
+  - Re-run the Surf survey on the final layouts.
+- **Currents:** every current ends in steerable open water. No softlock, and no trainer fights triggered mid-current.
+- **Puzzle:** both water states are solvable from either stair. The wheels work in both states. Save and Continue in each state, on foot and surfing.
+- **Story:** lose to Vane, white out to the Crown clinic, return and win. Win, shut down, then Continue. The interrupted-shutdown fixture. The boat is hidden, the trench weather clears and the shutter opens. Iona's scene plays once and her repeat line works. The clerk and notice lines change.
+- **Pacing:**
+  - An earned run from a post-clearance save.
+  - Starter parity logged at turn one against the Sluice jetty pair and Vane.
+  - Vane is a progression battle, so the full starter × Exp. Share matrix applies. It runs after Gym curve piece 2 sets the levels.
+- **Standard:** the validator, Gen 9 legality, the assembly scan and Neon's D-pad walks. Claude scores all four maps 8 or higher in every rated category, plus Crown Landing for the rock.
+- **Dialogue:** read every new line in mGBA, including repeat and post-shutdown lines.
+
+## 9. Building order
+
+| Batch | Pieces | Owner |
+| --- | --- | --- |
+| **H0: prep** (parallel) | ID reservations and audit. Native-assembly research for the currents, stone markers, stack and mast, and the flooded-well and valve assemblies. | **Sol:** IDs. **Neon:** research, under standing approval. **Claude:** picks the assemblies. |
+| **H1: the trench** | First-pass layout from §3. Claude finishes the coast, markers and stack, adds Crown's rock and sends Sol the coordinates. Sol registers the map and the connection, and wires trainers, items, weather and tables. Until H2, the station door shows a locked Sluice shutter, with no warp. | **Sol:** draft and wiring. **Claude:** layout, install, score. **Neon:** walk. |
+| **H2: the station** | Claude composes 1F, B1F and B2F. Sol wires the warps, the wells var and scripts, the crews, the items and the Rusk scene. | **Claude:** composition, score. **Sol:** wiring. **Neon:** walks, puzzle states and save fixtures. |
+| **H3: Vane and the shutdown** | Vane's team and scenes, the shutdown script, the weather swap, the shutter, and Iona's return. | **Sol:** teams and scripts, with first-draft dialogue. **Claude:** dialogue edit and object 13 placement. **Neon:** pacing and the matrix. |
+
+Each batch is committed, walked and scored before the next starts. H1 closes the sea-route piece, and H2 closes the station. H3 closes both Vane's battle and the shutdown.
+
+## 10. ID reservations (proposed, Sol confirms)
+
+Checked against the prepared engine on 2026-11-26: group 75 holds indices 0–106, there are 892 layouts, `TRAINERS_COUNT_EMERALD` is 991, and `0x28B` and up are `FLAG_UNUSED`.
+
+| Kind | IDs |
+| --- | --- |
+| Maps | Group 75 **107** Hush Trench, **108** station 1F, **109** B1F, **110** B2F |
+| Layouts | **893–896**, in the same order |
+| Trainers | **991–997**: the route, including the jetty pair as 996–997. **998–1003**: the station crews. **1004**: Vane. Defeat flags **`0x4D7`–`0x4E4`**, in the second bank (`0x493 + id − 923`). `TRAINERS_COUNT_EMERALD` becomes 1005. |
+| Story flags | **`0x28B`** station entry and Rusk scene · **`0x28C`** Vane's intro seen · **`0x28D`** Iona's return scene. `0x28A` is the shutdown, already defined. |
+| Item flags | **`0x28E`–`0x290`** route visible · **`0x291`–`0x292`** route hidden · **`0x293`–`0x295`** station visible · **`0x296`** station hidden |
+| Var | One free var for the wells' water state (Sol picks it) |
+| Objects | Crown Landing outdoor **object 13** for Iona's return scene |
+
+**Budget notes for Sol.**
+- After this packet, **11 overworld trainer slots** remain (1005–1015) before the 1016 maximum. Victory Road, Finn's last battle and the League still need trainers. Please check whether the League should reuse the native Elite Four and Champion IDs, and say if you'd rather free slots another way.
+- Group 75 then has **17 map slots** left (111–127) for Victory Strait, Victory Road and the League. Gull's Rest and Farwater Shoals will probably need a new map group.
+
+## 11. Open questions for Victor
+
+1. **The buoy-camp healer.** Should one of Iona's survey assistants heal the party on the last islet before the station? I recommend yes, because the dungeon and Vane come straight after an 80-tile sea route.
+2. **Rusk's last scene.** Should Rusk appear in the Gauge Hall, having sent his crews home, and point the player to the wells without a battle? I recommend yes. It closes his arc from the kiln shed and the relay HQ.
+3. **Vane after the defeat.** Should he walk away humbled and return in the postgame "final Sluice follow-up", or be detained at Crown Landing? I recommend walking away, as Archie and Maxie do.
+4. **Currents as the trench's approach.** Do you approve sea currents and Iona's stone-marker lane as the route's challenge? They push the player back, never trap them, and use no HM.
+5. **The water-level puzzle.** Do you approve a Pastoria-style flood-and-drain puzzle in the station, which uses Surf as its only field move?
