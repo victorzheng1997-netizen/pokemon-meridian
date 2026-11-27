@@ -67,6 +67,8 @@ SHIP_BOARDING_STAIRS = 0x1B
 EAST_ARROW_WARP = 0x62
 WARP_BEHAVIORS = {0x60, 0x61, EAST_ARROW_WARP, 0x65, ANIMATED_DOOR, SHIP_BOARDING_STAIRS}
 FISHABLE_BEHAVIORS = {0x10, 0x11, 0x12, 0x14, 0x15, 0x20, 0x21, 0x22, 0x23}
+# Behaviors that allow both launching from a bank and rolling a Surf encounter.
+SURF_ENCOUNTER_BEHAVIORS = {0x10, 0x11, 0x12, 0x15}
 ROD_GIFTS = {
     "old_rod": ("MeridianLanternTown", "MeridianLanternTown_Angler", 0),
     "good_rod": ("MeridianBellmouth", "MeridianBellmouth_DockWatch", 3),
@@ -284,6 +286,21 @@ def trainer_sight_tiles(area, script, badge):
     return {(area.id, px, py) for px, py in sight}
 
 
+def encounter_shores(area, behaviors):
+    for y in range(area.height):
+        for x in range(area.width):
+            if not area.walkable(x, y) or area.elevation(x, y) != 3:
+                continue
+            for dx, dy in DIRECTIONS.values():
+                tx, ty = x + dx, y + dy
+                if (area.in_bounds(tx, ty)
+                        and area.behavior(tx, ty) in behaviors
+                        and not compatible_elevations(3, area.elevation(tx, ty))
+                        and not ((area.blocks[ty * area.width + tx] >> 10) & 3)):
+                    yield area.id, x, y
+                    break
+
+
 def validate_dex(source_maps, badge_stages):
     header = (GAME / "include/constants/meridian_dex.h").read_text()
     order = re.findall(r"^\s+F\(([A-Z0-9_]+)\)", header, re.MULTILINE)
@@ -300,14 +317,17 @@ def validate_dex(source_maps, badge_stages):
     fields = {field["type"]: field for field in wild["fields"]}
     weights = fields["land_mons"]["encounter_rates"]
     fishing = fields["fishing_mons"]
+    surf_weights = fields["water_mons"]["encounter_rates"]
     require(sum(weights) == 100, "Land encounter weights must sum to 100")
+    require(surf_weights == [60, 30, 5, 4, 1], "Unexpected native Surf encounter weights")
     meridian_ids = {area.id for area in source_maps}
     tables = {}
     fishing_tables = {}
+    surf_tables = {}
     for entry in wild["encounters"]:
         if entry["map"] not in meridian_ids:
             continue
-        require(set(entry) <= {"map", "base_label", "land_mons", "fishing_mons"},
+        require(set(entry) <= {"map", "base_label", "land_mons", "water_mons", "fishing_mons"},
                 f"{entry['map']}: model the new encounter method in the availability report")
         night = entry["base_label"].endswith("_Night")
         if "land_mons" in entry:
@@ -316,6 +336,10 @@ def validate_dex(source_maps, badge_stages):
             periods[night] = entry["land_mons"]
         if "fishing_mons" in entry:
             fishing_tables.setdefault(entry["map"], {})[night] = entry["fishing_mons"]
+        if "water_mons" in entry:
+            require(not night and entry["map"] not in surf_tables,
+                    f"{entry['map']}: expected one all-day Surf table")
+            surf_tables[entry["map"]] = entry["water_mons"]
 
     sources = {area.name: area for area in source_maps}
     for rod, (name, script, stage) in ROD_GIFTS.items():
@@ -327,8 +351,8 @@ def validate_dex(source_maps, badge_stages):
     reachable_tables = []
     for area in source_maps:
         if area.id in NO_WILD_ENCOUNTERS:
-            require(area.id not in tables and area.id not in fishing_tables,
-                    f"{area.name}: the salvage barge must have no wild encounters")
+            require(area.id not in tables and area.id not in fishing_tables and area.id not in surf_tables,
+                    f"{area.name}: this interior must have no wild encounters")
             continue
         encounter_tiles = {
             (area.id, x, y)
@@ -368,21 +392,34 @@ def validate_dex(source_maps, badge_stages):
     require({"MAKUHITA", "SHELLOS", "WOOPER"} <= catchable_before_badge,
             "Missing a pre-badge Rock-type counter")
     print(f"Available before badge 1 on land: {len(catchable_before_badge)} wild species, plus the starter choice.")
+    if surf_tables:
+        chart_house = sources["MeridianCrownLandingChartHouse"]
+        iona = "MeridianCrownLandingChartHouse_Iona"
+        require(re.search(r"giveitem\(ITEM_HM_SURF\)\s+if \(var\(VAR_RESULT\) == TRUE\) \{\s+"
+                          r"setflag\(FLAG_MERIDIAN_SURF_RECEIVED\)", map_script(chart_house)),
+                "Iona must set the Surf authorization flag after giving HM03")
+        require([badges for badges, reach in badge_stages if interaction_reachable(chart_house, iona, reach)] == [8],
+                "Iona's Surf HM must first be reachable at the Glacier Badge stage")
+    for area in source_maps:
+        table = surf_tables.get(area.id)
+        if table is None:
+            continue
+        shore = set(encounter_shores(area, SURF_ENCOUNTER_BEHAVIORS))
+        require(bool(shore & badge_stages[-1][1]), f"{area.name}: no reachable Surf encounter bank")
+        slots = table["mons"]
+        require(table["encounter_rate"] == 4 and len(slots) == len(surf_weights),
+                f"{area.name}: invalid Surf table")
+        for slot in slots:
+            require(slot["species"].removeprefix("SPECIES_") in roster
+                    and 1 <= slot["min_level"] <= slot["max_level"] <= 100,
+                    f"{area.name}: invalid Surf slot {slot}")
+        reachable_tables.append((area.data["region_map_section"], 8, slots, surf_weights, "Surf"))
+    if surf_tables:
+        print(f"Surf after HM03: {len(surf_tables)} reachable encounter tables.")
     for area in source_maps:
         if area.id not in fishing_tables:
             continue
-        shore = set()
-        for y in range(area.height):
-            for x in range(area.width):
-                if not area.walkable(x, y) or area.elevation(x, y) != 3:
-                    continue
-                for dx, dy in DIRECTIONS.values():
-                    tx, ty = x + dx, y + dy
-                    if (area.in_bounds(tx, ty)
-                            and area.behavior(tx, ty) in FISHABLE_BEHAVIORS
-                            and not compatible_elevations(3, area.elevation(tx, ty))
-                            and not ((area.blocks[ty * area.width + tx] >> 10) & 3)):
-                        shore.add((area.id, x, y))
+        shore = set(encounter_shores(area, FISHABLE_BEHAVIORS))
         shore_stage = next((badges for badges, tiles in badge_stages if shore & tiles), None)
         require(shore_stage is not None, f"{area.name}: no reachable fishing bank")
         period_tables = fishing_tables[area.id]
