@@ -1,0 +1,111 @@
+# Phase 5 zoning: Victory Strait
+
+**Status:** **Draft for Victor**, written by Claude on 2026-11-27 at `5074fbb`. Neon's asset check came first, as the working-pace rule requires ([report](../../.local/qa/neon-victory-strait-assets/report.md)), so every set piece here is native or a named substitute. Sol checks the IDs and offsets (§9). Building starts only after Hush Trench H3 is scored.
+
+This packet covers the two Victory Strait pieces of the [Phase 5 checklist](../ROADMAP.md#phase-5-checklist-victor-2026-11-26): the crossing once the wind eases, and Rayquaza's arrival over the headland. Rows marked **Sol** are proposals for Sol to confirm or replace. The Victory Road climb, the Rayquaza encounter, Finn's last battle and the League gate are in the next packet.
+
+Sources: [region plan](../REGION_PLAN.md#routes) (route 14), the [peninsula map](../maps/meridian-region-plan.svg), the [expansion plan](../EXPANSION_PLAN.md#targets), [story beat 7](../STORY.md#story-beats), the [Surf packet](SURF_ZONING.md) (Crown's reef lane) and the [Hush Trench packet](HUSH_TRENCH_ZONING.md) §2 (the south seam).
+
+## 1. World fit
+
+| Place | Where it sits |
+| --- | --- |
+| **Crown Landing** | Its south reef runs along rows 43–44 from x 20 to 30. The patrol boat at (24,43) holds the one-tile lane to (24,44) until the shutdown (`0x28A`) hides it. |
+| **Victory Strait** | Open sea **south-west** of Crown, from the reef lane down to the headland. Hush Trench lies to the east, beyond the trench's own west reef. The two never meet. |
+| **The headland** | The north face of the Victory Road island: brown sea cliffs with one beach landing and the stair where the climb starts. Rayquaza comes down above it. |
+
+## 2. Map, size and connections
+
+| Map | Size | Tilesets | Connections |
+| --- | --- | --- | --- |
+| **Victory Strait** (route 14) | **40 × 80**. Padded 55 × 94 = 5,170, within 10,240. | **General + Pacifidlog**, the same as Hush Trench. It has the currents, and General carries the cliffs, the tidepool islets and the deep-water pockets. | **North:** Crown Landing's second `down` connection at offset **−11** (strait x = Crown x + 11). **South:** the Victory Road climb, set in the next packet; until then the stair at the landing is a sign, "The path up the headland. Not yet." **East and west:** reef and cliff, closed by composition. |
+
+**The seam.** Only Crown (24,44) is open, and it meets strait **(35,0)**. The connection covers Crown x −11 to 29 inclusive, so the strait's row 0 is solid everywhere except x 35. Crown's x 29–30 rocks already stand between this connection and the trench's. Crown's row 44 is open water at x 0–19 (checked), so strait x 0–30 on row 0 sits under open sea: those cells keep the water picture with collision set and turn into a reef line by row 2. Strait x 31–34 and 36–39 continue Crown's reef blocks (Crown x 20–23 and 25–28) as native 2×2 sea rocks, so the lane reads as one gap in one reef across the seam. No Crown cell changes.
+
+## 3. Route brief for Sol's first pass
+
+Sol drafts the plain sea, as with the trench. Claude finishes the reef, the islets, the currents and the headland, installs the layout and scores it.
+
+| Rows | Band | What the player sees and does |
+| --- | --- | --- |
+| 0–10 | **The lane** | The reef lane opens out from (35,0). Rocks run south-west on both sides, so the route's direction reads at once. One swimmer is on the main line. |
+| 10–32 | **The shoals** | A **tidepool atoll** east of the line (Route 128's ring, General): sand, shallows and an inner pool, with a Surf landing on its north side. It's rest spot 1, with a fisherman trainer (optional) and an item. A **deep-water pocket** (Route 131's rectangular `0x14F`/`0x156`) sits west by a pinnacle rock (`0x175`–`0x17E`): the cue for the rare Super Rod slot. |
+| 32–56 | **The race** | A band of **southward currents** down the west half carries the player toward the headland. The **calm lane** down the east half is the main path, and the only way back north. Every current ends in steerable open water. Two swimmers, one on the calm lane (required) and one by the current's foot (optional). The first cliff tops show at the bottom of the frame from row 45. |
+| 56–80 | **The headland** | The brown sea cliffs (Ever Grande City's coast, General) fill the south and west, with their top edges drawn. A **sand beach landing** is the only shore. On the beach, a sailor (optional) and the climb stair, which waits for the next packet. The Rayquaza scene fires on the approach (§4). One hidden item is in the cliff foot. |
+
+**How it reads.** From the lane, the reef points south-west. From the atoll, the race and the first cliff tops show. From the calm lane, the headland is always ahead, and the beach is the only landing, so there's no wrong shore.
+
+**Substitutes, from the asset check.**
+- **No buoy or lighthouse** exists. The lane and the race's edge are marked with native whitecap rocks (`0x150`) and pinnacle rocks.
+- **No surface seagrass** exists above water. Horsea lives in the Surf and rod tables, and the deep-water pocket and atoll pool cue the habitat.
+- **No wreck.** Abandoned Ship's hull is Slateport-only and needs a shoal, which would cost the currents. Dropped.
+- **Islet trainers can't spot a surfing player** (elevation 3 against 1). Every islet trainer is optional and faces the landing, and every required trainer is a swimmer.
+
+## 4. Story beats and flags
+
+| # | Beat | Trigger and flags |
+| --- | --- | --- |
+| 0 | The shutdown hides the patrol boat. Iona's return scene says the wind over the strait is easing. | `0x28A` and `0x28D`, from Hush Trench H3. |
+| 1 | **The crossing.** Overcast and still (`WEATHER_SHADE`) on the way down. | Map weather. |
+| 2 | **Rayquaza's arrival.** As the player crosses row ~58 heading for the beach, a coord trigger plays: the camera shakes, Rayquaza's cry sounds, the clouds part (`setweather WEATHER_SUNNY_CLOUDS`, `doweather`), and Rayquaza passes over the headland and lands out of sight on the climb. The player says nothing. A short text: "Something came down on the headland…" | **New story flag** set once (§9). After it, the map loads with `WEATHER_SUNNY_CLOUDS`. |
+| 3 | The beach stair leads up toward Rayquaza's ledge. | Next packet. |
+
+**Rayquaza's presentation, two options (Victor picks, §8).**
+- **A. Overworld flyover, no engine change.** `OBJ_EVENT_GFX_RAYQUAZA` (64 × 64) slides across and down over the cliffs, with `ShakeCamera` and the cry, as Sootopolis and Sky Pillar do. Pure script.
+- **B. Emerald's descent scene.** `DoRayquazaScene` with `RAY_ANIM_DESCENDS`: the light beam through the clouds. It has no Groudon, Kyogre or Sootopolis dependency, but needs a short special Sol exposes in C, then the overworld landing as in A.
+
+**Dialogue.** Sol drafts the trainer and beach lines. Claude edits them for Gen 3 warmth. The arrival text stays short; the picture does the work.
+
+## 5. Save safety
+
+- **No existing cell changes.** Crown's reef, lane and boat stay as they are. The only Crown change is one appended `down` connection.
+- **The new map** gets the standard Meridian Continue fallback: a position on collision or outside the layout resumes on foot on the **atoll** landing. A save while surfing resumes in place on collision-free water. A save on a **current tile** resumes in place and the current takes over.
+- **A save with the scene half-played** (flag unset) replays the scene on the next approach. A save after it loads clear weather.
+- **Legacy Continue:** a pre-shutdown Crown save still meets the boat. Repeat Continue on the strait, surfing and on foot.
+- All IDs are append-only.
+
+## 6. Encounters (Sol)
+
+| Table | Theme | Roster ([plan](../POKEDEX_ROSTER_PLAN.md)) |
+| --- | --- | --- |
+| **Surf, day** | Open strait | Tentacool, Wingull/Pelipper, Horsea, Chinchou |
+| **Surf, night** | The tidepools glow | Staryu replaces a Wingull slot |
+| **Old / Good / Super Rod** | Deep-water fish | Magikarp and Tentacool; Horsea and Chinchou; Gyarados and Seadra, with **Dratini as the rare signature slot** |
+| **Land** | None. The atoll is sand and shallows with no grass. | — |
+
+Levels follow the late curve in [Gym curve piece 2](GYM_CURVE_PIECE_2.md). Latias and Latios stay postgame on Ferry Run. Every table gets its availability-report entry.
+
+## 7. Checks and acceptance
+
+- **Seam:** cross Crown (24,44) ↔ strait (35,0) both ways. Every other strait row-0 cell and Crown's x 20–30 reef block. The camera shows one reef across the seam.
+- **Bypass:** before `0x28A` the boat holds the lane. The strait reaches no other map: not the trench, Ferry Run's horizon or Victory Road (until the next packet). No Dive or Waterfall behaviors. Re-run the Surf survey.
+- **Currents:** every current ends in steerable water, no trainer fires mid-current, and the calm lane always returns north.
+- **Story:** the scene plays once, survives Save and Continue on both sides of it, and the weather matches the flag.
+- **Pacing:** the required swimmers at parity on the fair-player route ([FAIR_PLAYER.md](FAIR_PLAYER.md) once written).
+- **Standard:** validator, Gen 9 legality, assembly scan, Neon's walks. Claude scores the strait 8 or higher in every rated category, and re-checks Crown Landing's south edge.
+
+## 8. Questions for Victor
+
+1. **Rayquaza's arrival: A (overworld flyover, no engine change) or B (Emerald's beam-through-the-clouds scene, a small C special from Sol)?** I'd pick **B**. It's the moment the whole campaign has pointed at, and the cost is small and contained.
+2. **Trainer budget.** After Hush Trench, 11 trainer slots remain (1005–1015) before the 1016 maximum, for the strait, Victory Road and Finn. I propose **4** for the strait (2 required swimmers), 6 for Victory Road and 1 for Finn. That's under the 5–8 route target. If Sol can raise the cap safely, the strait gets 5–6.
+
+## 9. ID reservations (proposed, Sol confirms)
+
+| Kind | IDs |
+| --- | --- |
+| Map | Group 75 **111** Victory Strait |
+| Layout | **898** (897 went to the drained Tide Wells) |
+| Trainers | **1005–1008**, defeat flags in the second bank (`0x493 + id − 923`) |
+| Story flag | **`0x297`** Rayquaza's arrival seen |
+| Item flags | **`0x298`–`0x299`** visible · **`0x29A`** hidden |
+| Weather | Map default `WEATHER_SHADE`; `ON_TRANSITION` sets `WEATHER_SUNNY_CLOUDS` when `0x297` is set |
+
+## 10. Building order
+
+| Batch | Pieces | Owner |
+| --- | --- | --- |
+| **V0: prep** | ID and offset check; the trainer-cap answer; the Rayquaza special if Victor picks B. | **Sol** |
+| **V1: the strait** | Sol's first-pass sea from §3. Claude finishes the reef, atoll, pocket, race and headland, installs and scores. Sol registers the map and connection and wires trainers, items, tables and weather. | **Sol:** draft and wiring. **Claude:** layout and score. **Neon:** walk. |
+| **V2: the arrival** | The scene, the weather swap, the beach stair sign. | **Sol:** script and first-draft text. **Claude:** dialogue edit, mGBA review of the scene. **Neon:** Save/Continue fixtures. |
+
+V1 closes the crossing piece and V2 closes the arrival piece. Each is committed, walked and scored before the next starts.
