@@ -13804,3 +13804,24 @@ diff --git a/src/overworld.c b/src/overworld.c
      }
 
      position = GetMeridianWeirResumePosition(location->mapNum, position);
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18250,12 +18250,12 @@
+ - Bite
+ - Tackle
+
+-Shellos
++Whismur
+ Level: 14
+-Ability: Storm Drain
+-- Water Gun
+-- Mud-Slap
+-- Harden
++Ability: Soundproof
++- Pound
++- Echoed Voice
++- Howl
+
+ === TRAINER_MERIDIAN_TUNNEL_ORLO ===
+ Name: ORLO

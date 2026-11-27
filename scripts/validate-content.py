@@ -1004,6 +1004,11 @@ def validate(warning_limit=12):
     before_ivo = walk(maps, start, kiln_flags, moved, foghorn_gate | ivo_sight)
     require(not any(map_id == "MAP_MERIDIAN_CLAYTURN" for map_id, _, _ in before_ivo),
             "Ivo must guard every route to Clayturn")
+    beck_sight = trainer_sight_tiles(kiln_road, "MeridianKilnRoad_Beck", "0")
+    before_beck = walk(maps, start, kiln_flags, moved, foghorn_gate | beck_sight)
+    require(beck_sight <= after_kiln and not any(map_id == "MAP_MERIDIAN_CLAYTURN" for map_id, _, _ in before_beck)
+            and any(map_id == "MAP_MERIDIAN_CLAYTURN" for map_id, _, _ in after_kiln),
+            "Beck must guard every route to Clayturn, with a reachable road after the fight")
     hold = maps["MAP_MERIDIAN_SALVAGE_BARGE_HOLD"]
     deck = maps["MAP_MERIDIAN_SALVAGE_BARGE_DECK"]
     barge_gate = {(hold.id, x, y) for x in (4, 5) for y in (9, 10)}
