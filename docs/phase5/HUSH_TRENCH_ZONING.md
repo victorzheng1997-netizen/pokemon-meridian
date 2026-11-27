@@ -316,4 +316,8 @@ The puzzle: start Flooded. Go down A, Surf to B, climb to the east hall and drai
 - The **east hall** has stair B down, console E, and the return stair from B2F.
 - A bulkhead in the dividing wall opens at `0x28A` as the shortcut.
 
-B2F is the causeway, the dais, the console and the mast shaft. These two floors are next.
+B2F is the causeway, the dais, the console and the mast shaft.
+
+**Closing a bypass:** the return stair from B2F can't sit in the east hall. If it did, someone who reaches the east hall by flooded Surf could take it straight down to B2F and skip the drained doorway C. So the return stair sits in a **shutter alcove off the west hall**, behind a bulkhead (`0x219/0x221`) that opens at `0x28A`. On B2F, the return stair also sits behind a bulkhead. The east hall connects only to ladder B, and the west and east halls never connect.
+
+**Drafting:** Neon drafts 1F and B2F from this brief into `.local/qa/neon-hush-station/` (interior drafts under standing approval). Claude finishes, installs and scores them.
