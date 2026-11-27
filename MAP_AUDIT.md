@@ -200,3 +200,24 @@ The order stays the same: candidate projection, ROM candidate with the pinned le
 4. **Rod caps approved.** That covers 46 Super Rod rows capped at 33, Binacle in twelve slots, Palpitoad for the one Seismitoad and the native weights preserved. The legality check also covers the shifted Palpitoad bands, which have a floor of 25.
 
 The order is unchanged: ROM candidate with the pinned legality check, the targeted Gemma parity check for all three starters (separate first-attempt and retry results), then the six-run matrix. No map work is needed.
+
+### Claude review: Gym curve piece 2 ROM candidate (2026-11-26)
+
+**The build is approved. Gemma needs one more check, which blocks the six-run matrix.** Candidate `1e6d58f`, ROM `d2c25946…43fa`. The legality check, the evolution floors, the validator, the rod caps (41 rows at 33 and 5 Coldrun rows at 46), Gigalith via the Linking Cord, Halda's recorded +2 and the Coldrun guide all stand as reported.
+
+**Why Froakie loses to Gemma.** The logs show the same exchange every time:
+1. Froakie moves first and Water Gun deals about 20.
+2. The Oran Berry restores 10.
+3. Rock Tomb deals about 21 and drops Froakie's Speed. From then on, Rockruff moves first and two-hits Froakie.
+4. The driver then spends three to five turns on Potions that heal about as much as each hit deals. Froakie attacks once more and faints, and Wooper at Lv. 4 comes in last.
+
+Two things are wrong, and they need to be separated.
+- **The driver isn't a fair player model.** It heals into a slower, losing exchange instead of attacking or switching. It kept Water Gun at Lv. 14 instead of Water Pulse. In the adapted run, Makuhita had Rockruff at 22 HP and in Arm Thrust range, but the driver healed three times.
+- **Rockruff is a harder ace than Roxanne's Nosepass.** Nosepass has base 30 Speed and 45 Attack, so Rock Tomb never flips the speed order against a starter. Rockruff has 60 Speed and 65 Attack, so one Rock Tomb decides the fight against the frail Froakie line.
+
+**Fix, in order:**
+1. **Fix the driver and re-run Froakie on the same ROM.** Start from the earned pre-battle saves: the 12/12 save, and the 14/14 branch with Makuhita and Shellos. Attack when the foe is in KO range. Don't heal when the next hit undoes the heal. Switch to a partner with a super-effective move. Learn and use Water Pulse at Lv. 14. If Froakie wins by its second attempt at starter parity, there's no data change. Fennekin also needed its partners, so that's an even outcome.
+2. **If it still fails,** replace Rockruff's Rock Tomb with Rock Throw, its Lv. 12 level-up STAB move. Keep Lv. 15, the Oran Berry and Gemma's TM gift and line. Her text explains Rock Tomb without her needing to use it. Then re-run the Gemma check for all three starters with the fixed driver.
+3. **Only if that also fails,** remove the Oran Berry. Rockruff's level stays at Emerald's ace of 15.
+
+Each step reports first-attempt and retry results, the turn-one starter and party maximum, and the ROM hash. The six-run matrix goes to Neon once all three starters pass.
