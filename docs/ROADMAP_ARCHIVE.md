@@ -1,0 +1,60 @@
+# Roadmap archive
+
+Finished roadmap sections, moved verbatim from [ROADMAP.md](ROADMAP.md) on 2026-11-26 to keep the live roadmap short. Phase 4 closed at 44/44 in `23648c2`. Open items below were carried into the [Phase 5 checklist](ROADMAP.md#phase-5-checklist-victor-2026-11-26) or the [Phase 7 polish notes](PHASE7_POLISH_NOTES.md).
+
+## Phase 1 closeout notes
+
+The closed-out build clears the whole intro text box and presents each starter's description before a confirmation that defaults to No. Guided mGBA runs tested both appearances, both ways to decline, all three starters, Finn, Shell Cove, both gauges, Nora's turn-in, and Continue at Saltbloom Clinic.
+
+1. **Measure first-time pacing.** A player following the in-game cues should record survey time, missed gauges, catches, trainer choices, healing stops, and the first badge time if they continue. The earlier human run ended after Finn. The guided [opening checks](TEST_PLAN.md#opening-acceptance) cover progression and save behavior.
+2. **Finish presentation.** Replace the inherited title backdrop and temporary portraits with original native-resolution art. The long hedges on Route 2 and around the saltworks remain on the visual polish list.
+
+## Phase 2 status
+
+- **Core systems verified at Phase 2 closeout.** mGBA displayed Froakie at No. 007 and an older save's caught Mudkip at No. 050. Buying and selling, repeat use of TM17, summary-screen move relearning, Continue, and the Shoal Badge ledger gate passed. The 110-entry order retains those numbers.
+- **Availability published.** The report lists the source or restriction for every entry through the Glacier Badge. One fresh save can obtain 100 entries, including the chosen starter line and its evolutions. [Regional availability](AVAILABILITY.md)
+- **Full roster designed.** The plan assigns all 250 species to playable sources or proposed habitats and milestones. Add entries as those sources become playable. [Regional roster plan](POKEDEX_ROSTER_PLAN.md)
+
+## Phase 3 milestones
+
+1. **First-badge handoff.** Keep the Saltbloom Town survey and Tidepool Cave return working for older saves. Reserve trainer IDs 864–922 for first-act battles. [Trainer allocation](TECHNICAL_ARCHITECTURE.md#opening-state)
+2. **Tidetop Trail and Reedbud Town.** The cave ladder leads to a two-way trail, a clinic and shop, and Bess's old drum at the Sluice Works. Starly and Fletchling are available before Isla. The Reed Badge and receipt set up Cinder Quay.
+3. **Reedbud Town to Cinder Quay.** The Reed Badge opens Sedge Flats. Finn clears the bridge after a rematch, Rusk's scene opens the gym, and two kiln valves lead to Tilda and the Kiln Badge. A guided win with a trained Buizel, separate loss runs, Continue, and the walk back to Tidepool Cave passed. [Development log](DEV_LOG.md#2026-11-18--cinder-quay-and-phase-3-closeout)
+
+The first act is ready to play through the Kiln Badge. The visual audit records the remaining maps below the target and the unguided playtest gap.
+
+## Phase 4 checklist
+
+The current ROM reaches Petra's Glacier Badge in Coldrun Village. The remaining Phase 4 milestone is the Victory Road approach through Crown Landing. [Region plan](REGION_PLAN.md) · [Story and Gym order](STORY.md#league-and-badges)
+
+### Existing-map quality gate
+
+- [x] Record the verified first-act comparison build. Fix and retest the Route 2 banks, Reedbud Town sluice and nursery, and Cinder Quay freight yard.
+- [x] Verify Tidepool Cave's animated pool and both map links. Document the historical border defect and the current rock boundary.
+- [x] Clear the north-cut visual gate. Refine the cave entrance, Route 2 and Saltbloom Town foliage, and the Reedbud Town and Cinder Quay junctions. Inspect the full layouts and matched mGBA captures. [Map evidence](../MAP_AUDIT_ARCHIVE.md#kiln-road-and-bellmouth-opening)
+- [x] **Copperhold City visual review (Opus or Claude).** Done 2026-11-19: the hillside is now one continuous terrace with the tram running down into the depot. [Review](../MAP_AUDIT_ARCHIVE.md#badge-68-review-and-copperhold-terrace) Review the current playable map against the flagged draft. Focus on whether the hillside reads as one landscape, whether the track and station approaches make both trip directions obvious, and whether the upper walk and relay yard have clear destinations. Follow the map QA guide and inspect both boarding approaches in mGBA. [Flagged draft](../.local/qa/badge7/review/user-flagged-copperhold.png) · [Latest comparison](../.local/qa/badge7/copperhold-before-after.png) · [Map QA guide](MAP_QA_TECHNIQUES.md)
+
+### Phase 4 first milestone
+
+- [x] **Cinder Quay north cut.** Open it with the existing Kiln Badge flag. The closed gate and an older badge save with Overheat pending passed.
+- [x] **Kiln Road connection.** Build the brickworks yard and wild habitat, link both ends in both directions, and verify the return to Cinder Clinic.
+- [x] **Bellmouth City harbor and records.** Open the clinic, harbor walk, and shipping office. Play through Pell's altered-record scene, Continue, and the return to Cinder. The east gate checks the Signal Badge and Pell's berth lead. [Bellmouth City layout](REGION_PLAN.md#kiln-road-and-bellmouth-city)
+- [x] **Badge 4.** Open Orrin Bell's Normal Gym, its two-bell signal, the optional warm-up battle, and the Signal Badge with reusable TM05 Roar. [Gym verification](../MAP_AUDIT_ARCHIVE.md#bellmouth-gym-and-the-signal-badge)
+- [x] **Kiln Road scenery.** Kiln Road uses the Lavaridge tileset for a raised brickworks yard with a bank kiln, ash-grass beds and ash-dusted trees. Emerald has no chimney tile, so the kiln dome marks the first bend. [Map evidence](../MAP_AUDIT_ARCHIVE.md#kiln-road-brickworks)
+
+### Badges 5–8 and the League approach
+
+- [x] **Wrackford Port and Badge 5.** Foghorn Walk, Wrackford Clinic, Dry Dock's berth-three report, and Renn Marlow's Water Gym are playable. Renn awards the Dock Badge and reusable TM03 Water Pulse. [Map and playtest evidence](../MAP_AUDIT_ARCHIVE.md#wrackford-and-the-dock-badge)
+- [x] **Copperhold City and Badge 6.** The Dock Badge opens Wrackyard. Reset three Copperhold City relays and take the hill tram to Halda Finch's Electric Gym. Halda awards the Copper Badge and reusable TM34 Shock Wave. [Map and playtest evidence](../MAP_AUDIT_ARCHIVE.md#copperhold-and-the-copper-badge)
+- [x] **Highmoor Town and Badge 7.** Copperline opens with the Copper Badge. Help Finn repair the storm-damaged footbridge, face Corwin Gale for the Summit Badge and TM40 Aerial Ace, then reset the Signal Tower and collect Pell’s survey. [Map and playtest evidence](../MAP_AUDIT_ARCHIVE.md#copperhold-and-highmoor-badge-7)
+- [x] **Coldrun Village and Badge 8.** Cloudstep Path leads to Coldrun Village's clinic, reservoir, and Icehouse. Mina's pressure log opens the winter intake at Petra Rime's Ice Gym. Petra awards the Glacier Badge and reusable TM13 Ice Beam. [Map and playtest evidence](../MAP_AUDIT_ARCHIVE.md#cloudstep-path-and-coldrun-badge-8)
+- [x] **Bring the world to 8/10 before Crown Landing (blocking).** Closed 2026-11-20 after the last unscored map, Shipping Records, reached 8 in every category. [Gate review](../MAP_AUDIT_ARCHIVE.md#shipping-records-and-the-810-gate-2026-11-20) Under the [review gate](../AGENTS.md#working-agreement-between-claude-and-sol), raise every map below 8 to at least 8 and get a re-review. Cloudstep Path, Highmoor Town, Highmoor Gym, the Signal Tower, Copperline, Wrackyard, Coldrun Village, Coldrun Icehouse, Coldrun Gym, Copperhold City and Copperhold Gym passed at 8 or above on 2026-11-19. On 2026-11-19 Tidepool Cave rose to 8. Wrackford Port, Dry Dock, Wrackford Gym, Reedbud Field House, Brine House, Crew House, and the Bellmouth, Wrackford, Copperhold, Highmoor and Coldrun clinics were reviewed at 8 or above. No map is below 8. Every map in the rebuilt pilot stretch scored 8 or higher in each rated category. [Pilot scores](../MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) Claude leads the composition fixes. Sol updates scripts and the validator when a layout change touches a [gameplay cell to preserve](../MAP_AUDIT_ARCHIVE.md#gameplay-cells-to-preserve-in-the-810-pass). [Scores](../MAP_AUDIT_ARCHIVE.md#badge-68-review-and-copperhold-terrace)
+- [ ] **Crown Landing and Victory Road approach.** Starts after the polish item above passes review. Connect Coldrun Pass, check the eighth-badge gate, and verify the return to healing. Crown Landing is the stop for trench clearance and Surf access. The Hush Trench shutdown opens Victory Strait and the approach to Rayquaza's headland scene in Phase 5. [Campaign plan](STORY.md#rayquaza-encounter)
+
+**Side routes.** The five former shortcut concepts are approved as optional side routes and scheduled in the [expansion plan](EXPANSION_PLAN.md#order-of-work). The [north star map](REGION_PLAN.md#world-map-north-star) gains each one in the slice that builds it. [Side routes](REGION_PLAN.md#side-routes)
+
+### Gym-free settlements
+
+- [x] Document the eight Gym-free settlements, Emerald references, and designs for the four new towns between Gyms. [Settlement designs](GYM_FREE_SETTLEMENTS.md)
+- [x] Pilot Clayturn Town as the first town on an existing main stretch. Verify through travel, old saves, and both native map seams before using the pattern elsewhere.
+- [ ] Add Reedcross Village, Fogwatch Village, Lantern Town, and Windbreak Village as individual slices. Build Crown Landing and Gull's Rest Island with their existing League and postgame milestones. [Implementation and QA plan](SETTLEMENT_IMPLEMENTATION_PLAN.md)
