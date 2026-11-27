@@ -1,6 +1,6 @@
 # Phase 5 zoning: Hush Trench
 
-**Status:** Draft (Claude, 2026-11-26, at `885d68c`). Victor answered all five design questions on 2026-11-26 (§11). Sol's ID and feasibility check is pending. Nothing is built until Victor approves the final packet. Every S2 map is already scored.
+**Status:** Draft (Claude, 2026-11-26, at `885d68c`). Victor answered all five design questions on 2026-11-26 (§11). Sol's ID and feasibility check against `c93ebef` passed, and its changes are folded in below (§12). Nothing is built until Victor approves the final packet. Every S2 map is already scored.
 
 This packet covers the four Hush Trench pieces of the [Phase 5 checklist](../ROADMAP.md#phase-5-checklist-victor-2026-11-26): the trench sea route, the Drowned Gauge Station, Vane's final battle and the transmitter shutdown. Rows marked **Sol** are proposals. Sol confirms or replaces them, because they are gameplay. Victory Strait and Rayquaza's arrival are in the next packet.
 
@@ -34,7 +34,7 @@ The trench and the strait both leave Crown Landing's south edge, but they never 
 | x = 0–19 | Open horizon | Unchanged |
 | x = 20–28 | The reef and the patrol boat's lane at x = 24 | Reserved for Victory Strait: offset 20, width 9 or less. Unchanged. |
 | x = **29–30** | **New native rock**, blocked at rows 43–44 | Closes the column between the two connections. The engine's inclusive upper-bound check could otherwise match x = 29 to the strait once it exists. Neither connection is ever tested there. |
-| x = 31–59 | **The trench mouth** | Matches trench x = 1–29. The trench's top-left corner gets a matching rock group at x = 0. |
+| x = 31–59 | **The trench mouth** | Matches trench x = 1–29. The trench's top-left corner gets a matching rock group at x = 0, so (0,0) is blocked. Trench **(30,0) is solid** as well: the reverse check's inclusive bound could otherwise map trench x = 30 to Crown x = 60, past Crown's width. |
 
 The trench's columns 30–39 lie past Crown's east edge. They hold the start of the cliff coast, so the land on the east side reads as continuous with Crown's eastern headland. Crown's connection list gets the trench as its first `down` entry. Victory Strait is appended after it in the next packet.
 
@@ -74,16 +74,16 @@ Sol drafts the plain sea route from this brief. Claude finishes the coast, the m
 | By the side current | 2 Swimmers | Optional |
 | The station jetty | **Sluice Worker pair**, a double battle with two IDs | Main path |
 
-That's two main-path stops (three IDs) and four optional fights. Claude places them and sets the sight lines. Sol builds Gen 9 legal teams at the current curve, which Gym curve piece 2 retunes.
+That's three main-path stops (four IDs) and three optional fights. Claude places them and sets the sight lines. Sol builds Gen 9 legal teams at the current curve, which Gym curve piece 2 retunes.
 
 **Items:** 3 visible and 2 hidden.
 - Visible: the shelf islet; the reward islet at the end of the side current; a ledge by the jetty.
 - Hidden: the shelf beach; the buoy camp.
-- Proposal: use the open availability gaps. A **Deep Sea Tooth** and **Deep Sea Scale**, one on the route and one in the station, give the Clamperl branch its items before the postgame. A **Dragon Scale** serves Seadra. Sol picks the final items.
+- Sol picks the final items. Leave out the Deep Sea Tooth, Deep Sea Scale and Dragon Scale for now. The pinned engine disables held-item evolution from the bag, and how a single save evolves Clamperl and Seadra is one of the open Phase 7 Pokédex decisions for Victor. Place them once that's settled.
 
 **Rest and healing.** The buoy camp keeps one of Iona's survey assistants, who heals the party, as Emerald's Route 111 rest house does. Victor approved it (§11). Without it, the nearest heal is Crown Landing's clinic, about 80 tiles north.
 
-**Weather.** Rain over the whole trench while the transmitter runs. After the shutdown it clears to sunny. Sol scripts the swap on map transition from `0x28A`.
+**Weather.** Rain over the whole trench while the transmitter runs. After the shutdown it clears to sunny. Sol scripts the swap in `ON_TRANSITION`, with `0x28A` selecting the weather, so it holds across the seam and ordinary loads.
 
 ## 4. The Drowned Gauge Station (Claude composes, flagship)
 
@@ -98,7 +98,9 @@ The station is an **old stone tide-gauge works**, the "older stonework beneath t
 **Puzzle rules.** These come from Gen 4's Pastoria Gym water levels. They're built with the same scripted metatile swaps as the Pump House and the Relay HQ, and there's no engine change.
 - Each wheel can be reached from land in **both** water states, so no state traps the player.
 - The stairs up to 1F work in both states.
-- The water state is saved in one var and reapplied on load.
+- The water state is saved in `VAR_MERIDIAN_WELLS_STATE` (`0x40F7`). Zero, the default, is Flooded. `ON_LOAD` reapplies the saved state.
+- Plain `setmetatile` keeps the old elevation, so the swap uses the pinned `setmetatileinrange` helper or a full-entry special. That switches water at elevation 1 to floor at elevation 3 and back.
+- The wheels and the arrival stairs stand on permanent land.
 - A wheel never swaps the tile the player stands on.
 - The wells have **no wild encounters**, so no water table is needed. The station is crews only, like Emerald's hideouts.
 
@@ -113,7 +115,7 @@ The station is an **old stone tide-gauge works**, the "older stonework beneath t
 | 2 | Station 1F: the Rusk scene | `0x28B` scene seen |
 | 3 | B1F: the wells puzzle | One var for the water state (Sol picks it) |
 | 4 | B2F: **Vane.** He's warm and theatrical, and believes every storm he turns aside brings a fishing boat home. He battles. | Vane's trainer flag. `0x28C` marks the intro as seen, so a rematch after a loss gets a short line. |
-| 5 | **The shutdown.** Vane steps aside: "Go on, then. You pull it." The player cuts power. The hum stops, the coastal call comes through (a cry and a message), and Vane listens despite himself. He leaves by the return stair. | **`0x28A` set.** That one flag hides Vane and the **patrol boat**, opens the 1F shutter, clears the trench weather and changes Crown Landing's lines. |
+| 5 | **The shutdown.** The console works once Vane's defeat flag is set, independent of `0x28A`. Vane steps aside: "Go on, then. You pull it." The player cuts power. The hum stops, the coastal call comes through (a cry and a message), and Vane listens despite himself. He leaves by the return stair. | **`0x28A` set** at the power cut, never earlier. That one flag hides Vane and the **patrol boat**, opens the 1F shutter, clears the trench weather and changes Crown Landing's lines. |
 | 6 | **Return to Crown Landing.** Iona waits on the quay under the lamp she kept lit. The wind over the strait is easing. The ferry clerk and the harbour notice report that the reef lane is open. | `0x28D`: Iona's return scene, once. She stands at a new Crown outdoor object 13. |
 | 7 | **Victory Strait opens.** `0x28A` has already removed the patrol boat at (24,43), so the lane to (24,44) is open. | The strait map and its connection come in the next packet. Until then, (24,44) still meets the open horizon, as it does today in a shutdown fixture. |
 
@@ -130,10 +132,10 @@ The station is an **old stone tide-gauge works**, the "older stonework beneath t
 ## 6. Save safety
 
 - **Existing cells that change:** only Crown Landing's new rock at **(29–30, 43–44)**. These are 4 water cells that become blocked. A save or pending coordinate warp on them resumes on the quay at the same x on row 40, as the S2 reef cells do. No other existing cell, warp slot, sign or NPC moves. Crown's warp list is unchanged.
-- **New maps:** all four get the standard Meridian Continue fallback. A position outside the layout or on collision resumes at a safe spawn: the trench mouth at (15, 2) on water, or each station floor's arrival stair on foot. Pending warps onto new maps use the same fallback.
+- **New maps:** all four get the standard Meridian Continue fallback. A position outside the layout or on collision resumes at a safe spawn on foot: the **shelf islet** on the trench, or each station floor's arrival stair. A water-only fallback could start Surf from the tile behavior alone. Any trench Continue without HM03 resumes on Crown's quay. Pending warps onto new maps use the same fallback. The Continue handling covers only group 75's new maps.
 - **Saving while surfing on the trench:** Continue keeps the surfing avatar on collision-free water, as the S1 rule says. A save on a **current tile** resumes in place, and the current takes over as normal.
-- **The wells:** the var is saved, so the tiles match the state on load. If a save ever shows the player surfing over floor, or standing on water, they resume at the B1F arrival stair on foot.
-- **An interrupted shutdown:** if the power drops between Vane's defeat and the console, Vane's flag is set and `0x28A` is not. On load, Vane is hidden and the console still works. Neon tests this with a fixture.
+- **The wells:** the var is saved, so the tiles match the state on load. Continue validation reads the base layout before `ON_LOAD`, so it checks the **effective** tile for the saved state. If a save ever shows the player surfing over floor, or standing on water, they resume at the B1F arrival stair on foot.
+- **An interrupted shutdown:** if the power drops between Vane's defeat and the console, Vane's flag is set and `0x28A` is not. On load, Vane is hidden and the console is reachable and works. Neon tests this with a fixture.
 - **Legacy Continue:** a pre-shutdown Crown save loads with the boat. A post-shutdown save loads without it. Repeat Continue is tested on both.
 - Map IDs, layouts, trainers and flags are all append-only.
 
@@ -141,9 +143,9 @@ The station is an **old stone tide-gauge works**, the "older stonework beneath t
 
 | Area | Theme | Roster sources |
 | --- | --- | --- |
-| **Trench Surf, story** | Storm-dark open water: seabirds riding the squall, drifting jellyfish, and the glow of lanternfish in the cut | Wingull/Pelipper, Tentacool/Tentacruel, Chinchou/Lanturn ([roster plan](../POKEDEX_ROSTER_PLAN.md)). Sol picks one rare signature slot that doesn't collide with Victory Strait's. |
+| **Trench Surf, story** | Storm-dark open water: seabirds riding the squall and the glow of lanternfish in the cut | Wingull/Pelipper and Chinchou/Lanturn ([roster plan](../POKEDEX_ROSTER_PLAN.md)). Horsea and the signature rare slot are kept for Victory Strait. |
 | **Trench rods** | The cut's edge: fish that hold in deep water | Sol's call, from the roster. Horsea stays at Victory Strait. |
-| **Trench after the Hall of Fame** | The **deep-water habitat return** in the region plan | Clamperl, Huntail, Gorebyss and Relicanth, per the roster. Sol chooses how: a table swap by flag, or a postgame-only method. |
+| **Trench after the Hall of Fame** | The **deep-water habitat return** in the region plan | Clamperl and Relicanth in a Hush-side habitat gated by `FLAG_SYS_GAME_CLEAR`, with native tables and its own availability stage. Huntail and Gorebyss come only by evolution, pending the Phase 7 decision on held-item evolution. |
 | **Station** | No wild encounters. Sluice crews only. | — |
 
 Give every table its availability-report entry by stage.
@@ -154,7 +156,8 @@ Give every table its availability-report entry by stage.
 - **Bypass:**
   - The trench can't reach Victory Strait, Victory Road or any other map.
   - The west and south reef lines hold.
-  - No `MB_DEEP_WATER` or waterfall metatiles anywhere in the four maps. Natively, Dive unlocks with the seventh badge and Waterfall with the eighth, and the player has both. If any are needed, Sol first moves Dive and Waterfall behind a never-set flag.
+  - No Dive behaviors (`0x11`, `0x12`, `0x14`) or Waterfall (`0x13`) in the four maps. None of the 107 existing layouts has a Dive behavior, so Dive keeps its native gate while there's no Dive connection.
+  - **Waterfall becomes `CANT_UNLOCK` in H0, before the trench is built.** Copperline's 24 and Coldrun Pass's 8 waterfall tiles are scenery, and Coldrun's sit beside Surf water. A tile ban in the new maps alone would leave that climb open to any Waterfall user.
   - Re-run the Surf survey on the final layouts.
 - **Currents:** every current ends in steerable open water. No softlock, and no trainer fights triggered mid-current.
 - **Puzzle:** both water states are solvable from either stair. The wheels work in both states. Save and Continue in each state, on foot and surfing.
@@ -170,7 +173,7 @@ Give every table its availability-report entry by stage.
 
 | Batch | Pieces | Owner |
 | --- | --- | --- |
-| **H0: prep** (parallel) | ID reservations and audit. Native-assembly research for the currents, stone markers, stack and mast, and the flooded-well and valve assemblies. | **Sol:** IDs. **Neon:** research, under standing approval. **Claude:** picks the assemblies. |
+| **H0: prep** (parallel) | ID reservations and audit. Waterfall set to `CANT_UNLOCK` (Sol). Native-assembly research for the currents, stone markers, stack and mast, and the flooded-well and valve assemblies. | **Sol:** IDs. **Neon:** research, under standing approval. **Claude:** picks the assemblies. |
 | **H1: the trench** | First-pass layout from §3. Claude finishes the coast, markers and stack, adds Crown's rock and sends Sol the coordinates. Sol registers the map and the connection, and wires trainers, items, weather and tables. Until H2, the station door shows a locked Sluice shutter, with no warp. | **Sol:** draft and wiring. **Claude:** layout, install, score. **Neon:** walk. |
 | **H2: the station** | Claude composes 1F, B1F and B2F. Sol wires the warps, the wells var and scripts, the crews, the items and the Rusk scene. | **Claude:** composition, score. **Sol:** wiring. **Neon:** walks, puzzle states and save fixtures. |
 | **H3: Vane and the shutdown** | Vane's team and scenes, the shutdown script, the weather swap, the shutter, and Iona's return. | **Sol:** teams and scripts, with first-draft dialogue. **Claude:** dialogue edit and object 13 placement. **Neon:** pacing and the matrix. |
@@ -188,12 +191,12 @@ Checked against the prepared engine on 2026-11-26: group 75 holds indices 0–10
 | Trainers | **991–997**: the route, including the jetty pair as 996–997. **998–1003**: the station crews. **1004**: Vane. Defeat flags **`0x4D7`–`0x4E4`**, in the second bank (`0x493 + id − 923`). `TRAINERS_COUNT_EMERALD` becomes 1005. |
 | Story flags | **`0x28B`** station entry and Rusk scene · **`0x28C`** Vane's intro seen · **`0x28D`** Iona's return scene. `0x28A` is the shutdown, already defined. |
 | Item flags | **`0x28E`–`0x290`** route visible · **`0x291`–`0x292`** route hidden · **`0x293`–`0x295`** station visible · **`0x296`** station hidden |
-| Var | One free var for the wells' water state (Sol picks it) |
+| Var | **`VAR_MERIDIAN_WELLS_STATE` = `0x40F7`**, zero = Flooded |
 | Objects | Crown Landing outdoor **object 13** for Iona's return scene |
 
 **Budget notes for Sol.**
-- After this packet, **11 overworld trainer slots** remain (1005–1015) before the 1016 maximum. Victory Road, Finn's last battle and the League still need trainers. Please check whether the League should reuse the native Elite Four and Champion IDs, and say if you'd rather free slots another way.
-- Group 75 then has **17 map slots** left (111–127) for Victory Strait, Victory Road and the League. Gull's Rest and Farwater Shoals will probably need a new map group.
+- After this packet, **11 overworld trainer slots** remain (1005–1015) before the 1016 maximum, for Victory Road and Finn's last battle. The League reuses the five native slots (Sidney–Drake 261–264 and Wallace 335) with Meridian teams and explicit League retry and reset behavior.
+- Group 75 then has **17 map slots** left (111–127) for Victory Strait, Victory Road and the League. Ferry Run, Gull's Rest and Farwater Shoals get a postgame map group, planned once their interiors are counted.
 
 ## 11. Victor's decisions (2026-11-26)
 
@@ -204,3 +207,12 @@ Victor said yes to all five.
 3. **Vane after the defeat: he walks away.** He leaves humbled and returns in the postgame Sluice follow-up.
 4. **Currents: yes.** Sea currents and Iona's stone-marker lane are the trench's challenge. They push the player back, never trap them, and use no HM.
 5. **The water-level puzzle: yes.** The station gets a Pastoria-style flood-and-drain puzzle, with Surf as its only field move.
+
+## 12. Sol's feasibility check (2026-11-26, against `c93ebef`)
+
+- **IDs:** all free as listed in §10. The hidden-item flags fit the engine's 8-bit offset from `0x1F4`. The §3 trainer count was corrected.
+- **Budget:** the League reuses the native Elite Four and Champion slots. The postgame towns get their own map group.
+- **Seam:** confirmed, with trench (30,0) made solid.
+- **Field moves:** Waterfall moves to `CANT_UNLOCK` in H0. Dive keeps its native gate.
+- **Wells and weather:** General + Pacifidlog is the native Route 132 pair with northward currents. Weather is set in `ON_TRANSITION`. The wells use elevation-aware swaps reapplied in `ON_LOAD`, and the console unlocks on Vane's defeat flag.
+- **Saves and encounters:** a dry fallback on the shelf islet, a pre-HM03 return to the quay and wells without encounters. The postgame habitat is gated by `FLAG_SYS_GAME_CLEAR`. The Deep Sea items and Dragon Scale wait for the Phase 7 held-item evolution decision.
