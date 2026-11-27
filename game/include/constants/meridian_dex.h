@@ -126,6 +126,8 @@
     F(GIBLE) \
     F(GABITE) \
     F(GARCHOMP) \
-    F(LAPRAS)
+    F(LAPRAS) \
+    F(CHINCHOU) \
+    F(LANTURN)
 
 #endif

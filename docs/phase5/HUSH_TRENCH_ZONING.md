@@ -282,3 +282,17 @@ The picks come from Neon's research in `.local/qa/neon-hush-assemblies/report.md
 | Buoy camp healer / hidden item | (4,42) / (7,48) | On the camp islet's sand |
 | Beach item (was the jetty item) | (20,74) | |
 | Dry Continue point | (25,18) on the shelf islet | On foot |
+
+## 16. H1 gameplay wiring (Sol)
+
+Hush Trench is map 107 in group 75, layout 893. Crown's first south connection is at offset +30 and the trench's north connection is at −30. The open seam is Crown x 32–59 and trench x 2–29. The beach shutter at `(18,72)` is a sign interaction from `(18,73)` with no warp. Iona's Surf gift and repeat lines point players to the stones.
+
+The trainers keep the §15 cells and use IDs 991–997, defeat flags `0x4D7`–`0x4DD`, and Lv. 42–45 parties. Kerr and Marris use Emerald's overlapping-trainer approach for two opponents. The three visible items are a Dive Ball, Big Pearl and Hyper Potion. A Pearl and a Revive are hidden on the shelf and camp. The camp healer preserves the last clinic. Rain is the map default, and the transition script applies sun when `0x28A` is set.
+
+The Surf table uses Pelipper (60%), Chinchou (30%), Wingull (5%) and Lanturn (5%). Old and Good Rod catches emphasize Chinchou with Shellos and Binacle. Super Rod catches are Lanturn, Gastrodon and Barbaracle. Chinchou and Lanturn append as regional entries 125 and 126. All four methods appear at the post-HM03 stage. Horsea and the postgame habitat remain reserved as described in §7. [Availability report](../../.local/qa/sol-hush-h1-wiring/availability.md)
+
+On Continue, Crown's four newly solid cells go to the same x on row 40. A bad trench coordinate goes to `(25,18)` on foot, and a trench save without HM03 authorization goes to Crown `(32,40)`. Valid trench water and current saves preserve the Surf avatar. The current resumes when the player moves.
+
+mGBA verified reciprocal crossings at x 32, 44 and 59, Crown x 31 blocked, pre-HM03 launch denial, rain and sun by flag, four native current runs, five individual trainer approaches and the two-opponent beach battle. Trainer evidence covers battle entry with a Lv. 46 starter at parity. Battle outcomes remain untested. The four Crown rock cells passed native and pending-coordinate Continue twice. The trench passed dry, Surf, current and invalid-position Continue, including a pre-HM03 fixture. The five items persisted after Continue, the healer restored HP, and one native encounter per method matched its table. The pinned legality audit reported zero issues, and the content validator passed 108 maps. [H1 evidence](../../.local/qa/sol-hush-h1-wiring/)
+
+ROM SHA-256 `53f78d617c0d08ad085eb999e2441fe3c82e2f6d6397162a22b159daa1bcb781`. ELF SHA-256 `6700023c9dd47d412a98da6e70ffa6bc89ca2e4e472a7389c7780dc8caf40c17`. [ROM](../../.local/qa/sol-hush-h1-wiring/pokeemerald.gba) · [ELF](../../.local/qa/sol-hush-h1-wiring/pokeemerald.elf)

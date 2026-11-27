@@ -69,6 +69,7 @@ WARP_BEHAVIORS = {0x60, 0x61, EAST_ARROW_WARP, 0x65, ANIMATED_DOOR, SHIP_BOARDIN
 FISHABLE_BEHAVIORS = {0x10, 0x11, 0x12, 0x14, 0x15, 0x20, 0x21, 0x22, 0x23}
 # Behaviors that allow both launching from a bank and rolling a Surf encounter.
 SURF_ENCOUNTER_BEHAVIORS = {0x10, 0x11, 0x12, 0x15}
+SURF_CURRENTS = {0x50: (1, 0), 0x51: (-1, 0), 0x52: (0, -1), 0x53: (0, 1)}
 ROD_GIFTS = {
     "old_rod": ("MeridianLanternTown", "MeridianLanternTown_Angler", 0),
     "good_rod": ("MeridianBellmouth", "MeridianBellmouth_DockWatch", 3),
@@ -299,6 +300,72 @@ def encounter_shores(area, behaviors):
                         and not ((area.blocks[ty * area.width + tx] >> 10) & 3)):
                     yield area.id, x, y
                     break
+
+
+def validate_hush_trench(crown, trench, glacier_reach):
+    def surfable(area, x, y):
+        if not area.in_bounds(x, y) or area.elevation(x, y) not in (0, 1):
+            return False
+        return ((area.blocks[y * area.width + x] >> 10) & 3) == 0 and (
+            area.behavior(x, y) in SURF_ENCOUNTER_BEHAVIORS or area.behavior(x, y) in SURF_CURRENTS
+        )
+
+    def flood(seeds, neighbors):
+        reached = set(seeds)
+        pending = deque(seeds)
+        while pending:
+            for tile in neighbors(pending.popleft()):
+                if tile not in reached:
+                    reached.add(tile)
+                    pending.append(tile)
+        return reached
+
+    def crown_neighbors(tile):
+        x, y = tile
+        return ((x + dx, y + dy) for dx, dy in DIRECTIONS.values() if surfable(crown, x + dx, y + dy))
+
+    crown_sea = {water for map_id, x, y in glacier_reach if map_id == crown.id and crown.elevation(x, y) == 3
+                 for water in crown_neighbors((x, y)) if crown.behavior(*water) in SURF_ENCOUNTER_BEHAVIORS}
+    crown_water = flood(crown_sea, crown_neighbors)
+    require(crown.connections and crown.connections[0] == {"map": trench.id, "direction": "down", "offset": 30}
+            and trench.connections == [{"map": crown.id, "direction": "up", "offset": -30}],
+            "Hush Trench: Crown must be the only connection and the trench Crown's first connection")
+    seam = {(x, 0) for x in range(trench.width)
+            if surfable(trench, x, 0) and (x + 30, crown.height - 1) in crown_water}
+    require(seam == {(x, 0) for x in range(2, 30)}, "Hush Trench: wrong Crown Surf seam")
+
+    blocked = {(obj["x"], obj["y"]) for obj in trench.objects}
+
+    def neighbors(tile):
+        x, y = tile
+        push = SURF_CURRENTS.get(trench.behavior(x, y))
+        source_z = trench.elevation(x, y)
+        for dx, dy in (push,) if push else DIRECTIONS.values():
+            u, v = x + dx, y + dy
+            if (u, v) in blocked or not trench.in_bounds(u, v):
+                continue
+            target_z = trench.elevation(u, v)
+            if surfable(trench, u, v):
+                if source_z in (0, 1, 3):
+                    yield u, v
+            elif trench.walkable(u, v) and (target_z == 3 or compatible_elevations(source_z, target_z)):
+                yield u, v
+
+    reached = flood(seam, neighbors)
+    exits = {(x, y) for x, y in reached if x in (0, trench.width - 1) or y in (0, trench.height - 1)}
+    require(exits == seam and not trench.warps, "Hush Trench: an edge or warp escapes the H1 route")
+    reverse = {tile: [] for tile in reached}
+    for tile in reached:
+        for dest in neighbors(tile):
+            reverse[dest].append(tile)
+    require(flood(seam, reverse.__getitem__) == reached, "Hush Trench: a reachable cell has no path back to Crown")
+    require((18, 73) in reached and not trench.walkable(18, 72), "Hush Trench: wrong shutter access")
+    reachable = {(trench.id, x, y) for x, y in reached}
+    for event in trench.objects + trench.data["bg_events"]:
+        require(interaction_position_reachable(trench, event, reachable),
+                f"Hush Trench: unreachable event {event.get('script', event.get('item'))}")
+    print(f"Hush Trench after HM03: {len(reached)} reachable cells and {len(seam)} reciprocal Crown seam cells.")
+    return reachable
 
 
 def validate_dex(source_maps, badge_stages):
@@ -1052,6 +1119,8 @@ def validate(warning_limit=12):
     for event in ("Cairn", "CairnItem", "East"):
         require(interaction_reachable(cloudstep, f"MeridianCloudstep_{event}", after_survey),
                 f"Cloudstep's {event} is unreachable after Pell's survey")
+    hush_trench = maps["MAP_MERIDIAN_HUSH_TRENCH"]
+    surf_ready = after_glacier | validate_hush_trench(maps["MAP_MERIDIAN_CROWN_LANDING"], hush_trench, after_glacier)
     states = [
         (hq_after_green, dock_flags, moved),
         (before, set(), {}),
@@ -1080,6 +1149,7 @@ def validate(warning_limit=12):
         (after_survey, survey_flags, moved),
         (after_intake, survey_flags | {COLDRUN_PRESSURE_LOG}, moved),
         (after_glacier, glacier_flags, moved),
+        (surf_ready, glacier_flags, moved),
     ]
     deep_map_warnings(source_maps, maps, states, warning_limit)
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
@@ -1106,7 +1176,9 @@ def validate(warning_limit=12):
         name for name in maps if name.startswith("MAP_MERIDIAN_COLDRUN")
     }
     # Past the pass crew: the tunnel and Crown Landing. The pass lane at x 0-3 is reachable before the badge.
-    eighth_badge_maps = {name for name in maps if name.startswith(("MAP_MERIDIAN_PASS_TUNNEL", "MAP_MERIDIAN_CROWN_LANDING"))}
+    eighth_badge_maps = {hush_trench.id} | {
+        name for name in maps if name.startswith(("MAP_MERIDIAN_PASS_TUNNEL", "MAP_MERIDIAN_CROWN_LANDING"))
+    }
     through_highmoor = set(maps) - seventh_badge_maps - eighth_badge_maps
     through_copperhold = through_highmoor - sixth_badge_maps
     first_act = through_copperhold - third_badge_maps - fourth_badge_maps - fifth_badge_maps
@@ -1139,7 +1211,7 @@ def validate(warning_limit=12):
     require({map_id for map_id, _, _ in after_summit} == through_highmoor
             and {map_id for map_id, _, _ in after_survey} == set(maps) - eighth_badge_maps
             and {map_id for map_id, _, _ in after_intake} == set(maps) - eighth_badge_maps
-            and {map_id for map_id, _, _ in after_glacier} == set(maps),
+            and {map_id for map_id, _, _ in after_glacier} == set(maps) - {hush_trench.id},
             "The Summit Badge and Pell's survey must gate Cloudstep Path and Coldrun, and the Glacier Badge Crown Landing")
     for bell in ("ShortBell", "LongBell"):
         require(interaction_reachable(bellmouth_gym, "MeridianBellmouthGym_" + bell, before_call),
@@ -1389,7 +1461,7 @@ def validate(warning_limit=12):
                 require(interaction_position_reachable(area, event, after_badge), f"Unreachable interaction: {label}")
     badge_stages = (
         (0, after), (1, after_drum), (2, after_upper_vent), (3, after_kiln),
-        (4, before_bridge), (5, before_tram), (6, after_rescue), (7, after_survey), (8, after_glacier)
+        (4, before_bridge), (5, before_tram), (6, after_rescue), (7, after_survey), (8, surf_ready)
     )
     dex = validate_dex(source_maps, badge_stages)
     print(f"PASS: {len(maps)} native maps, reciprocal warps and connections, and gates through Coldrun Gym.")

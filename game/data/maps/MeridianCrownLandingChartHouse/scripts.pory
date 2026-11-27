@@ -12,7 +12,7 @@ script MeridianCrownLandingChartHouse_Iona {
     if (!flag(FLAG_MERIDIAN_SURF_RECEIVED)) {
         call(MeridianCrownLandingChartHouse_GiveSurf)
     } else {
-        msgbox(format("IONA: HUSH TRENCH is out past the lamp.\pSee how its beam lays a line across the water?\pFollow it out. It'll guide you home, too."))
+        msgbox(format("IONA: HUSH TRENCH is out past the lamp.\pSee how its beam lays a line across the water?\pFollow it out to the stones in a line.\pKeep close to the stones. They mark quiet water."))
     }
     release
 }
@@ -22,7 +22,7 @@ script(local) MeridianCrownLandingChartHouse_GiveSurf {
     giveitem(ITEM_HM_SURF)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_SURF_RECEIVED)
-        msgbox(format("IONA: Teach Surf to a Pokémon that can carry you.\pFrom the quay, head out past the lamp.\pI'll keep it lit for you."))
+        msgbox(format("IONA: Teach Surf to a Pokémon that can carry you.\pFrom the quay, head out past the lamp.\pLook for the stones in a line. Stay close to them.\pI'll keep the lamp lit for you."))
     } else {
         msgbox(format("IONA: No room in your TM pocket? I'll hold the HM here for you."))
     }

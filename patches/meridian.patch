@@ -8940,7 +8940,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 diff --git a/data/event_scripts.s b/data/event_scripts.s
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -230,6 +230,12 @@ gStdScripts_End::
+@@ -230,6 +230,13 @@ gStdScripts_End::
  	.include "data/maps/MeridianCrownLanding/scripts.inc"
  	.include "data/maps/MeridianCrownLandingClinic/scripts.inc"
  	.include "data/maps/MeridianCrownLandingChartHouse/scripts.inc"
@@ -8950,6 +8950,7 @@ diff --git a/data/event_scripts.s b/data/event_scripts.s
 +	.include "data/maps/MeridianCrownLandingBattleHall/scripts.inc"
 +	.include "data/maps/MeridianCrownLandingHouseA/scripts.inc"
 +	.include "data/maps/MeridianCrownLandingHouseB/scripts.inc"
++	.include "data/maps/MeridianHushTrench/scripts.inc"
  
  
  	.include "data/maps/PetalburgCity/scripts.inc"
@@ -13453,3 +13454,353 @@ diff --git a/src/field_move.c b/src/field_move.c
          .partyMsgID = PARTY_MSG_CANT_USE_HERE,
 -        .arg = IS_FRLG ? FLAG_TO_BADGE(FLAG_BADGE07_GET) : FLAG_TO_BADGE(FLAG_BADGE08_GET),
      },
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1269,6 +1269,7 @@
+     "MeridianCrownLandingFerryOffice",
+     "MeridianCrownLandingBattleHall",
+     "MeridianCrownLandingHouseA",
+-    "MeridianCrownLandingHouseB"
++    "MeridianCrownLandingHouseB",
++    "MeridianHushTrench"
+   ]
+ }
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10500,6 +10500,16 @@
+       "border_filepath": "data/layouts/MeridianCrownLandingHouseB/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianCrownLandingHouseB/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_HUSH_TRENCH",
++      "name": "MeridianHushTrench_Layout",
++      "width": 40,
++      "height": 80,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Pacifidlog",
++      "border_filepath": "data/layouts/MeridianHushTrench/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianHushTrench/map.bin"
+     }
+   ]
+ }
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -1886,6 +1886,14 @@
+       "y": 6,
+       "width": 1,
+       "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_HUSH_TRENCH",
++      "name": "HUSH TRENCH",
++      "x": 20,
++      "y": 7,
++      "width": 1,
++      "height": 1
+     }
+   ]
+ }
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1007,7 +1007,15 @@
+ // IDs use the permanent Meridian banks in constants/flags.h.
+ #define LEGACY_TRAINER_FLAGS_COUNT_EMERALD 864
+ #define MERIDIAN_TRAINER_BANK_2_FIRST_ID 923
+-#define TRAINERS_COUNT_EMERALD     991
++#define TRAINER_MERIDIAN_HUSH_EBB                        991
++#define TRAINER_MERIDIAN_HUSH_DANE                       992
++#define TRAINER_MERIDIAN_HUSH_MIRA                       993
++#define TRAINER_MERIDIAN_HUSH_BREA                       994
++#define TRAINER_MERIDIAN_HUSH_NOAM                       995
++#define TRAINER_MERIDIAN_HUSH_KERR                       996
++#define TRAINER_MERIDIAN_HUSH_MARRIS                     997
++
++#define TRAINERS_COUNT_EMERALD     998
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+
+ #if IS_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19758,3 +19758,143 @@
+ - Rock Slide
+ - Crunch
+ - Brick Break
++
++=== TRAINER_MERIDIAN_HUSH_EBB ===
++Name: EBB
++Class: Swimmer M
++Pic: Swimmer M
++Gender: Male
++Music: Swimmer
++AI: Basic Trainer
++
++Pelipper
++Level: 42
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Protect
++
++Sealeo
++Level: 43
++Ability: Thick Fat
++- Aurora Beam
++- Water Pulse
++- Body Slam
++
++=== TRAINER_MERIDIAN_HUSH_DANE ===
++Name: DANE
++Class: Fisherman
++Pic: Fisherman
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Lanturn
++Level: 43
++Ability: Volt Absorb
++- Water Pulse
++- Discharge
++- Confuse Ray
++
++Gastrodon
++Level: 43
++Ability: Storm Drain
++- Muddy Water
++- Earth Power
++- Recover
++
++=== TRAINER_MERIDIAN_HUSH_MIRA ===
++Name: MIRA
++Class: Swimmer F
++Pic: Swimmer F
++Gender: Female
++Music: Swimmer
++AI: Basic Trainer
++
++Floatzel
++Level: 43
++Ability: Swift Swim
++- Aqua Jet
++- Bite
++- Ice Fang
++
++Pelipper
++Level: 44
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Protect
++
++=== TRAINER_MERIDIAN_HUSH_BREA ===
++Name: BREA
++Class: Swimmer F
++Pic: Swimmer F
++Gender: Female
++Music: Swimmer
++AI: Basic Trainer
++
++Drednaw
++Level: 44
++Ability: Strong Jaw
++- Rock Tomb
++- Jaw Lock
++- Razor Shell
++
++=== TRAINER_MERIDIAN_HUSH_NOAM ===
++Name: NOAM
++Class: Swimmer M
++Pic: Swimmer M
++Gender: Male
++Music: Swimmer
++AI: Basic Trainer
++
++Barbaracle
++Level: 44
++Ability: Tough Claws
++- Ancient Power
++- Razor Shell
++- Slash
++
++=== TRAINER_MERIDIAN_HUSH_KERR ===
++Name: KERR
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Floatzel
++Level: 44
++Ability: Swift Swim
++- Waterfall
++- Ice Fang
++- Aqua Jet
++
++Barbaracle
++Level: 45
++Ability: Tough Claws
++- Razor Shell
++- Ancient Power
++- Slash
++
++=== TRAINER_MERIDIAN_HUSH_MARRIS ===
++Name: MARRIS
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Lanturn
++Level: 44
++Ability: Volt Absorb
++- Water Pulse
++- Discharge
++- Thunder Wave
++
++Gastrodon
++Level: 45
++Ability: Storm Drain
++- Muddy Water
++- Earth Power
++- Recover
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -39685,6 +39685,95 @@
+               }
+             ]
+           }
++        },
++        {
++          "map": "MAP_MERIDIAN_HUSH_TRENCH",
++          "base_label": "gMeridianHushTrench",
++          "water_mons": {
++            "encounter_rate": 4,
++            "mons": [
++              {
++                "min_level": 41,
++                "max_level": 44,
++                "species": "SPECIES_PELIPPER"
++              },
++              {
++                "min_level": 40,
++                "max_level": 43,
++                "species": "SPECIES_CHINCHOU"
++              },
++              {
++                "min_level": 39,
++                "max_level": 42,
++                "species": "SPECIES_WINGULL"
++              },
++              {
++                "min_level": 42,
++                "max_level": 44,
++                "species": "SPECIES_LANTURN"
++              },
++              {
++                "min_level": 45,
++                "max_level": 46,
++                "species": "SPECIES_LANTURN"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 34,
++                "max_level": 37,
++                "species": "SPECIES_CHINCHOU"
++              },
++              {
++                "min_level": 33,
++                "max_level": 36,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 39,
++                "max_level": 42,
++                "species": "SPECIES_CHINCHOU"
++              },
++              {
++                "min_level": 37,
++                "max_level": 40,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 36,
++                "max_level": 39,
++                "species": "SPECIES_SHELLOS"
++              },
++              {
++                "min_level": 43,
++                "max_level": 46,
++                "species": "SPECIES_LANTURN"
++              },
++              {
++                "min_level": 43,
++                "max_level": 46,
++                "species": "SPECIES_GASTRODON"
++              },
++              {
++                "min_level": 44,
++                "max_level": 47,
++                "species": "SPECIES_BARBARACLE"
++              },
++              {
++                "min_level": 45,
++                "max_level": 47,
++                "species": "SPECIES_LANTURN"
++              },
++              {
++                "min_level": 45,
++                "max_level": 47,
++                "species": "SPECIES_BARBARACLE"
++              }
++            ]
++          }
+         }
+       ]
+     },
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2296,7 +2296,7 @@
+     };
+
+     if (mapNum == MAP_NUM(MAP_MERIDIAN_CROWN_LANDING)
+-     && position.x >= 20 && position.x <= 28 && position.x != 24
++     && position.x >= 20 && position.x <= 30 && position.x != 24
+      && position.y >= 43 && position.y <= 44)
+         return (struct Coords16){position.x, 40};
+
+@@ -2515,6 +2515,7 @@
+         [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_BATTLE_HALL)] = {12, 8},
+         [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_HOUSE_A)] = {3, 7},
+         [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_HOUSE_B)] = {3, 6},
++        [MAP_NUM(MAP_MERIDIAN_HUSH_TRENCH)] = {25, 18},
+     };
+
+     if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+@@ -2522,6 +2523,13 @@
+         if (pendingCoords)
+             SetWarpDestinationToContinueGameWarp();
+         return pendingCoords;
++    }
++
++    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_HUSH_TRENCH) && !FlagGet(FLAG_MERIDIAN_SURF_RECEIVED))
++    {
++        SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING), MAP_NUM(MAP_MERIDIAN_CROWN_LANDING),
++                           WARP_ID_NONE, 32, 40);
++        return TRUE;
+     }
+
+     position = GetMeridianWeirResumePosition(location->mapNum, position);
