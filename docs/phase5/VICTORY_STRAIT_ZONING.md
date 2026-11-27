@@ -1,6 +1,6 @@
 # Phase 5 zoning: Victory Strait
 
-**Status:** **Draft for Victor**, written by Claude on 2026-11-27 at `5074fbb`. Neon's asset check came first, as the working-pace rule requires ([report](../../.local/qa/neon-victory-strait-assets/report.md)), so every set piece here is native or a named substitute. Sol checks the IDs and offsets (§9). Building starts only after Hush Trench H3 is scored.
+**Status:** **Draft for Victor**, written by Claude on 2026-11-27 at `5074fbb`. Victor chose option B for Rayquaza's arrival (§8); the trainer budget is still open. Neon's asset check came first, as the working-pace rule requires ([report](../../.local/qa/neon-victory-strait-assets/report.md)), so every set piece here is native or a named substitute. Sol checks the IDs and offsets (§9). Building starts only after Hush Trench H3 is scored.
 
 This packet covers the two Victory Strait pieces of the [Phase 5 checklist](../ROADMAP.md#phase-5-checklist-victor-2026-11-26): the crossing once the wind eases, and Rayquaza's arrival over the headland. Rows marked **Sol** are proposals for Sol to confirm or replace. The Victory Road climb, the Rayquaza encounter, Finn's last battle and the League gate are in the next packet.
 
@@ -86,7 +86,7 @@ Levels follow the late curve in [Gym curve piece 2](GYM_CURVE_PIECE_2.md). Latia
 
 ## 8. Questions for Victor
 
-1. **Rayquaza's arrival: A (overworld flyover, no engine change) or B (Emerald's beam-through-the-clouds scene, a small C special from Sol)?** I'd pick **B**. It's the moment the whole campaign has pointed at, and the cost is small and contained.
+1. **Rayquaza's arrival: A (overworld flyover, no engine change) or B (Emerald's beam-through-the-clouds scene, a small C special from Sol)?** **Decided: B** (Victor, 2026-11-27). Sol exposes `DoRayquazaScene` with `RAY_ANIM_DESCENDS` as a special in V0, then the overworld landing follows as in A.
 2. **Trainer budget.** After Hush Trench, 11 trainer slots remain (1005–1015) before the 1016 maximum, for the strait, Victory Road and Finn. I propose **4** for the strait (2 required swimmers), 6 for Victory Road and 1 for Finn. That's under the 5–8 route target. If Sol can raise the cap safely, the strait gets 5–6.
 
 ## 9. ID reservations (proposed, Sol confirms)

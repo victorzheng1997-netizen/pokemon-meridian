@@ -84,6 +84,9 @@ These are the latest category scores per map, collected from every category tabl
 | Coldrun Pass tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Crown Landing | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-hush-trench-h1-2026-11-27) |
 | Hush Trench | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-hush-trench-h1-2026-11-27) |
+| Drowned Gauge Station 1F | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
+| Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
+| Drowned Gauge Station B2F | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -270,3 +273,18 @@ Each run then continues through the untested Gyms, Renn to Petra, and the Summit
   - The coast repeats a four-row stratum. Add a cove or a step in the rim.
   - The stack is plainly Sky Pillar's island. That's accepted for native fidelity.
 - **Polish installed (`aef9a8d7…8153`, Neon's draft from `.local/qa/neon-hush-polish/`).** The south reef is now Route 131/132 crag groups instead of an even fence. A 3×3 Route 131 boulder at (10–12, 9–11) gives the mouth a landmark. A Sky Pillar four-row cove at rows 67–70 breaks up the coast. All 115 cells are verbatim from native maps, and no event cell changed. My re-check: still no Dive or Waterfall behaviors; all 220 current cells exit into calm water; 28 seam cells; 1,874 reachable cells, all of which can return; max reachable x is 32; no reachable cell on an edge. The H2 build confirms it in mGBA. Scores stand until then.
+
+### Claude review: Drowned Gauge Station H2 (2026-11-27)
+
+**Approved. All three floors score 8 or higher in every category, and the station piece is done.** Sol's wiring `1250f41`, ROM `dc78bfef…91eb`, ELF `b3fa09d5…1b83`. Layouts as installed in `97d20df` (B1F, both states) and `a7ef376` (1F, B2F). Evidence: Sol's `.local/qa/sol-hush-h2-wiring/`, plus 16 mGBA frames of mine from fixtures on that ROM in `.local/qa/claude-hush-h2/walk/` (`sheet-1f.png`, `sheet-b1f.png`, `sheet-b2f.png`; script `walk.py`).
+
+- **What works.** 1F opens on the drowned gauge: the drum and its railed basin fill the first frame beside the exit stairs, and the only way round them is the south corridor past Rusk and the required worker, so the hall reads without a sign. The west/east split is clean, and the shutter alcove reads as a closed room until `0x28A`, then as a doorway, on both floors. B1F is Shoal Cave's tide pair, and the flooded and drained states read at a glance; ladder A, ladder B and doorway C each sit where the puzzle needs them. B2F's twin turbines and the conduit over the shutdown console make the dais the obvious goal from the walkway.
+- **Runtime (Sol):** the trench door both ways and its guard gate; Rusk's scene and repeat; both consoles from both halls; ladders A and B and doorway C in both states; the flooded return from B2F; both shutters blocked before `0x28A` and working with it; the B2F console locked while Vane is undefeated; six crew fights at parity; four persistent items; 23 pending and repeat Continue cases and two mismatched well saves. Validator 111 maps, Gen 9 audit clean.
+- **Scores:** 1F T 8, V 8, W 9, N 8, R 8, C 9, F 9, G 9. B1F T 9, V 8, W 8, N 8, R 8, C 9, F 9, G 9. B2F T 8, V 8, W 8, N 8, R 8, C 9, F 9, G 9.
+- **For H3 (Sol):** B2F can be crossed without entering Vane's westward sight, by row 7 or round the west well via (3,8). The console's defeat check already makes him required. If his intro is a coord trigger, it needs to cover both approaches.
+- **Polish for the 9 pass (Phase 7):**
+  - 1F's west hall between the console and the alcove (x 11–17, rows 2–5) is open floor. One more native Aqua machine set would fill it.
+  - The closed shutter looks exactly like wall. Fine for now, since the shutdown text announces it, but a native panel beside each shutter would hint at it.
+  - B1F is recognisably Shoal Cave's inner room. Accepted for native fidelity, as the trench's stack was.
+  - B2F's walkway between the wells is plain floor. A narrower walkway with railings on both sides would read more like a causeway.
+
