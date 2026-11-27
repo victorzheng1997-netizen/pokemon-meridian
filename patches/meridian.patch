@@ -8940,7 +8940,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 diff --git a/data/event_scripts.s b/data/event_scripts.s
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -230,6 +230,13 @@ gStdScripts_End::
+@@ -230,6 +230,16 @@ gStdScripts_End::
  	.include "data/maps/MeridianCrownLanding/scripts.inc"
  	.include "data/maps/MeridianCrownLandingClinic/scripts.inc"
  	.include "data/maps/MeridianCrownLandingChartHouse/scripts.inc"
@@ -8951,6 +8951,9 @@ diff --git a/data/event_scripts.s b/data/event_scripts.s
 +	.include "data/maps/MeridianCrownLandingHouseA/scripts.inc"
 +	.include "data/maps/MeridianCrownLandingHouseB/scripts.inc"
 +	.include "data/maps/MeridianHushTrench/scripts.inc"
++	.include "data/maps/MeridianDrownedGauge1F/scripts.inc"
++	.include "data/maps/MeridianDrownedGaugeB1F/scripts.inc"
++	.include "data/maps/MeridianDrownedGaugeB2F/scripts.inc"
  
  
  	.include "data/maps/PetalburgCity/scripts.inc"
@@ -13825,3 +13828,368 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 
  === TRAINER_MERIDIAN_TUNNEL_ORLO ===
  Name: ORLO
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1270,6 +1270,9 @@
+     "MeridianCrownLandingBattleHall",
+     "MeridianCrownLandingHouseA",
+     "MeridianCrownLandingHouseB",
+-    "MeridianHushTrench"
++    "MeridianHushTrench",
++    "MeridianDrownedGauge1F",
++    "MeridianDrownedGaugeB1F",
++    "MeridianDrownedGaugeB2F"
+   ]
+ }
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10510,6 +10510,46 @@
+       "secondary_tileset": "gTileset_Pacifidlog",
+       "border_filepath": "data/layouts/MeridianHushTrench/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianHushTrench/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_DROWNED_GAUGE_1F",
++      "name": "MeridianDrownedGauge1F_Layout",
++      "width": 26,
++      "height": 16,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Facility",
++      "border_filepath": "data/layouts/MeridianDrownedGauge1F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianDrownedGauge1F/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F",
++      "name": "MeridianDrownedGaugeB1F_Layout",
++      "width": 46,
++      "height": 38,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Cave",
++      "border_filepath": "data/layouts/MeridianDrownedGaugeB1F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianDrownedGaugeB1F/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_DROWNED_GAUGE_B2F",
++      "name": "MeridianDrownedGaugeB2F_Layout",
++      "width": 24,
++      "height": 18,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Facility",
++      "border_filepath": "data/layouts/MeridianDrownedGaugeB2F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianDrownedGaugeB2F/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F_DRAINED",
++      "name": "MeridianDrownedGaugeB1FDrained_Layout",
++      "width": 46,
++      "height": 38,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Cave",
++      "border_filepath": "data/layouts/MeridianDrownedGaugeB1FDrained/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianDrownedGaugeB1FDrained/map.bin"
+     }
+   ]
+ }
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -1894,6 +1894,14 @@
+       "y": 7,
+       "width": 1,
+       "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_DROWNED_GAUGE",
++      "name": "DROWNED GAUGE",
++      "x": 20,
++      "y": 7,
++      "width": 1,
++      "height": 1
+     }
+   ]
+ }
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1015,7 +1015,15 @@
+ #define TRAINER_MERIDIAN_HUSH_KERR                       996
+ #define TRAINER_MERIDIAN_HUSH_MARRIS                     997
+
+-#define TRAINERS_COUNT_EMERALD     998
++#define TRAINER_MERIDIAN_DROWNED_GAUGE_LENN                  998
++#define TRAINER_MERIDIAN_DROWNED_GAUGE_NERA                  999
++#define TRAINER_MERIDIAN_DROWNED_GAUGE_TARN                  1000
++#define TRAINER_MERIDIAN_DROWNED_GAUGE_PELLA                 1001
++#define TRAINER_MERIDIAN_DROWNED_GAUGE_CARYS                 1002
++#define TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN                  1003
++#define TRAINER_MERIDIAN_VANE                                1004
++
++#define TRAINERS_COUNT_EMERALD     1004
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+
+ #if IS_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19898,3 +19898,121 @@
+ - Muddy Water
+ - Earth Power
+ - Recover
++
++=== TRAINER_MERIDIAN_DROWNED_GAUGE_LENN ===
++Name: LENN
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Drednaw
++Level: 45
++Ability: Strong Jaw
++- Razor Shell
++- Rock Tomb
++- Jaw Lock
++
++Lanturn
++Level: 46
++Ability: Volt Absorb
++- Discharge
++- Water Pulse
++- Thunder Wave
++
++=== TRAINER_MERIDIAN_DROWNED_GAUGE_NERA ===
++Name: NERA
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Floatzel
++Level: 45
++Ability: Swift Swim
++- Waterfall
++- Ice Fang
++- Aqua Jet
++
++=== TRAINER_MERIDIAN_DROWNED_GAUGE_TARN ===
++Name: TARN
++Class: Sluice Worker
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Barbaracle
++Level: 46
++Ability: Tough Claws
++- Razor Shell
++- Ancient Power
++- Slash
++
++Gastrodon
++Level: 46
++Ability: Storm Drain
++- Muddy Water
++- Earth Power
++- Recover
++
++=== TRAINER_MERIDIAN_DROWNED_GAUGE_PELLA ===
++Name: PELLA
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Pelipper
++Level: 45
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Protect
++
++Sealeo
++Level: 45
++Ability: Thick Fat
++- Aurora Beam
++- Water Pulse
++- Body Slam
++
++=== TRAINER_MERIDIAN_DROWNED_GAUGE_CARYS ===
++Name: CARYS
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Starmie
++Level: 46
++Ability: Natural Cure
++- Surf
++- Psychic
++- Recover
++
++=== TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN ===
++Name: IVEN
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Lanturn
++Level: 46
++Ability: Volt Absorb
++- Discharge
++- Water Pulse
++- Confuse Ray
++
++Magneton
++Level: 46
++Ability: Sturdy
++- Discharge
++- Flash Cannon
++- Thunder Wave
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2328,8 +2328,59 @@
+
+     return fallback;
+ }
+
++static bool32 IsDrownedGaugeFloor(s8 mapNum)
++{
++    return mapNum >= MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_1F)
++        && mapNum <= MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_B2F);
++}
++
++static bool32 CanResumeAtDrownedGaugePosition(s8 mapNum, struct Coords16 pos, const struct MapLayout *savedLayout)
++{
++    const struct MapLayout *layout = savedLayout;
++    bool32 shutterOpen = FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN);
++    bool32 shutterTile = FALSE;
++    bool32 inAlcove = FALSE;
++
++    switch (mapNum)
++    {
++    case MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_1F):
++        shutterTile = pos.x >= 15 && pos.x <= 16 && pos.y >= 10 && pos.y <= 11;
++        inAlcove = pos.x >= 14 && pos.x <= 17 && pos.y >= 7 && pos.y <= 9;
++        break;
++    case MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_B1F):
++        layout = GetMapLayout(VarGet(VAR_MERIDIAN_WELLS_STATE) != 0
++                              ? LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F_DRAINED : LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F);
++        break;
++    case MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_B2F):
++        shutterTile = pos.x >= 19 && pos.x <= 20 && pos.y >= 12 && pos.y <= 13;
++        inAlcove = pos.x >= 18 && pos.x <= 22 && pos.y >= 9 && pos.y <= 11;
++        break;
++    }
++
++    if (shutterTile || (!shutterOpen && inAlcove))
++        return shutterOpen;
++    if (pos.x < 0 || pos.x >= layout->width || pos.y < 0 || pos.y >= layout->height)
++        return FALSE;
++
++    u16 block = layout->map[pos.y * layout->width + pos.x];
++    if (UNPACK_COLLISION(block) != 0)
++        return FALSE;
++    bool32 surf = MetatileBehavior_IsSurfableWaterOrUnderwater(GetLayoutMetatileBehavior(layout, UNPACK_METATILE(block)));
++    if (surf && !FlagGet(FLAG_MERIDIAN_SURF_RECEIVED))
++        return FALSE;
++    if (savedLayout != layout && savedLayout->width == layout->width && savedLayout->height == layout->height)
++    {
++        u16 savedBlock = savedLayout->map[pos.y * savedLayout->width + pos.x];
++        bool32 savedSurf = MetatileBehavior_IsSurfableWaterOrUnderwater(
++            GetLayoutMetatileBehavior(savedLayout, UNPACK_METATILE(savedBlock)));
++        if (surf != savedSurf)
++            return FALSE;
++    }
++    return TRUE;
++}
++
+ static bool32 SetContinueGameDestination(void)
+ {
+     const struct WarpData *location = &gSaveBlock1Ptr->location;
+     struct WarpData *continueWarp = &gSaveBlock1Ptr->continueGameWarp;
+@@ -2388,19 +2439,35 @@
+     // saved position. A warp by slot number resolves through the map's warps.
+     if (UseContinueGameWarp() == TRUE)
+     {
+         ClearContinueGameWarpStatus();
+-        if (continueWarp->warpId != WARP_ID_NONE
+-         || continueWarp->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER))
++        if (continueWarp->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER)
++         || (continueWarp->warpId != WARP_ID_NONE && !IsDrownedGaugeFloor(continueWarp->mapNum)))
+         {
+             SetWarpDestinationToContinueGameWarp();
+             return TRUE;
+         }
+         pendingCoords = TRUE;
+         location = continueWarp;
+-        layout = Overworld_GetMapHeaderByGroupAndId(continueWarp->mapGroup, continueWarp->mapNum)->mapLayout;
+-        position.x = continueWarp->x;
+-        position.y = continueWarp->y;
++        const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(continueWarp->mapGroup, continueWarp->mapNum);
++        layout = header->mapLayout;
++        if (location->mapNum == MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_B1F)
++         && VarGet(VAR_MERIDIAN_WELLS_STATE) != 0)
++            layout = GetMapLayout(LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F_DRAINED);
++        if (continueWarp->warpId == WARP_ID_NONE)
++        {
++            position.x = continueWarp->x;
++            position.y = continueWarp->y;
++        }
++        else if (continueWarp->warpId >= 0 && continueWarp->warpId < header->events->warpCount)
++        {
++            position.x = header->events->warps[continueWarp->warpId].x;
++            position.y = header->events->warps[continueWarp->warpId].y;
++        }
++        else
++        {
++            position = (struct Coords16){-1, -1};
++        }
+     }
+
+     if (location->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER))
+         return FALSE;
+@@ -2515,8 +2582,11 @@
+         [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_BATTLE_HALL)] = {12, 8},
+         [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_HOUSE_A)] = {3, 7},
+         [MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_HOUSE_B)] = {3, 6},
+         [MAP_NUM(MAP_MERIDIAN_HUSH_TRENCH)] = {25, 18},
++        [MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_1F)] = {3, 2},
++        [MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_B1F)] = {6, 9},
++        [MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_B2F)] = {2, 2},
+     };
+
+     if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+     {
+@@ -2528,8 +2598,21 @@
+     if (location->mapNum == MAP_NUM(MAP_MERIDIAN_HUSH_TRENCH) && !FlagGet(FLAG_MERIDIAN_SURF_RECEIVED))
+     {
+         SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING), MAP_NUM(MAP_MERIDIAN_CROWN_LANDING),
+                            WARP_ID_NONE, 32, 40);
++        return TRUE;
++    }
++
++    if (IsDrownedGaugeFloor(location->mapNum))
++    {
++        if (!CanResumeAtDrownedGaugePosition(location->mapNum, position, layout))
++            position = sResumePositions[location->mapNum];
++        else if (pendingCoords && location->warpId != WARP_ID_NONE)
++        {
++            SetWarpDestinationToContinueGameWarp();
++            return TRUE;
++        }
++        SetWarpDestination(location->mapGroup, location->mapNum, WARP_ID_NONE, position.x, position.y);
+         return TRUE;
+     }
+
+     position = GetMeridianWeirResumePosition(location->mapNum, position);

@@ -368,3 +368,17 @@ Neon drafted both floors from §17 (`.local/qa/neon-hush-station/report.md`, ful
 - The shutter is the only way the alcove connects. Before `0x28A`, the 1F alcove and the B2F return stair are unreachable from everything else (Neon's reach check: 123 → 136 cells on 1F, 187 → 202 on B2F when opened).
 
 I score 1F, B1F (both states) and B2F in mGBA on Sol's wired build.
+
+## 19. H2 station wiring (Sol)
+
+Station 1F, B1F and B2F append as maps 108–110 in group 75. Their base layouts are 894–896. The B1F transition picks drained layout 897 whenever `0x40F7` is nonzero. The four console panels on 1F share one pump script. Rusk's approach scene plays once on the west hall's south passage and sets `0x28B`. Talking to Rusk also opens the scene and then gives his repeat line.
+
+The trench's first warp is its existing shutter at `(18,72)`. Both jetty trainer defeats are required, and beating the last guard opens it on the same visit. The five reciprocal door and stair pairs use the cells in §§17–18. The 1F and B2F return alcoves open on map load when `0x28A` is set. The B2F panel checks Vane's defeat flag before any response that allows access. H3 adds his battle, the shutdown and the live shutter opening.
+
+Lenn and Nera use 998–999 at the installed 1F cells. Tarn (1000) is required on the drained approach at `(31,17)`, facing west. Pella (1001) is optional at `(24,10)` and Carys (1002) at `(36,18)`. Both face west. Iven (1003) is optional at the B2F bench. The three visible items are a Max Potion in the east hall, a Max Revive at B1F `(36,17)` and an Elixir at the bench. A Pearl is hidden on B1F `(23,10)`. All floors are encounter-free.
+
+On Continue, a blocked or invalid position uses `(3,2)`, `(6,9)` or `(2,2)` on the corresponding floor. Pending coordinate and warp-slot saves use the effective room and shutter state. Valid well positions retain the corresponding foot or Surf state. A saved water/land mismatch between B1F layouts resumes on the west ladder landing.
+
+mGBA verified the trench door in both directions from a native H1 save, the gate with zero or one guard defeated, and immediate opening after beating either remaining guard. On the station floors, Rusk's approach and repeat lines, both pump directions on both consoles, ladders A and B, the flooded Surf crossing, both directions through the drained doorway, and the flooded return from B2F passed. The return stairs were blocked on both floors before `0x28A` and worked both ways with the flag set in a fixture. The transmitter stayed locked with Vane undefeated. All six crew fights entered at starter parity and were won in separate controller runs. All four items persisted through Continue. Twenty-three pending coordinate or slot cases and two mismatched well-state native saves passed the repeat Continue checks. The content validator passed 111 maps and the Gen 9 trainer audit found zero issues. Claude's map scores and the H3 story sequence are pending. [H2 evidence](../../.local/qa/sol-hush-h2-wiring/) · [mGBA contact sheet](../../.local/qa/sol-hush-h2-wiring/walk-contact.png)
+
+ROM SHA-256 `dc78bfef8e0fa2725d6cdce29a236939b22f153cafd73eada3cb256d53d991eb`. ELF SHA-256 `b3fa09d54dec9f071d62934c736914cd97f541b6efaa8707e9de52642dfc1b83`. [ROM](../../.local/qa/sol-hush-h2-wiring/pokeemerald.gba) · [ELF](../../.local/qa/sol-hush-h2-wiring/pokeemerald.elf)

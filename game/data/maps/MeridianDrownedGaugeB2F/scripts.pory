@@ -1,0 +1,40 @@
+mapscripts MeridianDrownedGaugeB2F_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+            call(MeridianDrownedGaugeB2F_OpenShutter)
+        }
+    }
+}
+
+script MeridianDrownedGaugeB2F_OpenShutter {
+    setmetatileinrange(19, 12, 19, 13, 0x3229)
+    setmetatileinrange(20, 12, 20, 13, 0x3228)
+    return
+}
+
+script MeridianDrownedGaugeB2F_ShutdownConsole {
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("The transmitter is silent."), MSGBOX_SIGN)
+    } elif (!defeated(TRAINER_MERIDIAN_VANE)) {
+        msgbox(format("The panel is locked from the dais."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("The transmitter is still running."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianDrownedGaugeB2F_Iven {
+    trainerbattle_single(TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN, MeridianDrownedGaugeB2F_IvenIntro, MeridianDrownedGaugeB2F_IvenLost)
+    msgbox(format("VANE has the controls on the dais. I just keep this bench running."), MSGBOX_NPC)
+}
+
+text MeridianDrownedGaugeB2F_IvenIntro {
+    format("I can't hear myself think over that coil. Hold on. A battle might wake me up!")
+}
+
+text MeridianDrownedGaugeB2F_IvenLost {
+    format("Yep. Wide awake now.")
+}
+
+script MeridianDrownedGaugeB2F_BenchItem {
+    finditem(ITEM_ELIXIR)
+}

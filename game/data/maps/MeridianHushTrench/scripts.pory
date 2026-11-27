@@ -4,6 +4,11 @@ mapscripts MeridianHushTrench_MapScripts {
             setweather(WEATHER_SUNNY)
         }
     }
+    MAP_SCRIPT_ON_RESUME {
+        if (defeated(TRAINER_MERIDIAN_HUSH_KERR) && defeated(TRAINER_MERIDIAN_HUSH_MARRIS)) {
+            setmetatile(18, 72, 0x0A7, FALSE)
+        }
+    }
 }
 
 script MeridianHushTrench_Notice {
@@ -11,7 +16,11 @@ script MeridianHushTrench_Notice {
 }
 
 script MeridianHushTrench_Shutter {
-    msgbox(format("The shutter is locked.\pA steady hum comes through the rock."), MSGBOX_SIGN)
+    if (defeated(TRAINER_MERIDIAN_HUSH_KERR) && defeated(TRAINER_MERIDIAN_HUSH_MARRIS)) {
+        msgbox(format("DROWNED GAUGE STATION"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("The shutter is locked.\pA steady hum comes through the rock."), MSGBOX_SIGN)
+    }
 }
 
 script MeridianHushTrench_Healer {

@@ -1,0 +1,109 @@
+{
+  "id": "MAP_MERIDIAN_DROWNED_GAUGE_B1F",
+  "name": "MeridianDrownedGaugeB1F",
+  "layout": "LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F",
+  "music": "MUS_AQUA_MAGMA_HIDEOUT",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_DROWNED_GAUGE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_DROWNED_GAUGE_TARN",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 31,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianDrownedGaugeB1F_Tarn",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_DROWNED_GAUGE_PELLA",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
+      "x": 24,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianDrownedGaugeB1F_Pella",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_DROWNED_GAUGE_CARYS",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
+      "x": 36,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianDrownedGaugeB1F_Carys",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_DROWNED_GAUGE_WELLITEM",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 36,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianDrownedGaugeB1F_WellItem",
+      "flag": "FLAG_ITEM_MERIDIAN_DROWNED_GAUGE_2"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_MERIDIAN_DROWNED_GAUGE_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 20,
+      "y": 11,
+      "elevation": 3,
+      "dest_map": "MAP_MERIDIAN_DROWNED_GAUGE_1F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 30,
+      "y": 25,
+      "elevation": 3,
+      "dest_map": "MAP_MERIDIAN_DROWNED_GAUGE_B2F",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 23,
+      "y": 10,
+      "elevation": 3,
+      "item": "ITEM_PEARL",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_DROWNED_GAUGE"
+    }
+  ]
+}

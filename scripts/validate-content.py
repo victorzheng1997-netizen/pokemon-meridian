@@ -34,9 +34,15 @@ SUMMIT_BADGE = "FLAG_BADGE07_GET"
 HIGHMOOR_SURVEY = "FLAG_MERIDIAN_HIGHMOOR_SURVEY"
 COLDRUN_PRESSURE_LOG = "FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG"
 GLACIER_BADGE = "FLAG_BADGE08_GET"
+DROWNED_GAUGE_1F = "MAP_MERIDIAN_DROWNED_GAUGE_1F"
+DROWNED_GAUGE_B1F = "MAP_MERIDIAN_DROWNED_GAUGE_B1F"
+DROWNED_GAUGE_B2F = "MAP_MERIDIAN_DROWNED_GAUGE_B2F"
+DROWNED_GAUGE_FLOORS = {DROWNED_GAUGE_1F, DROWNED_GAUGE_B1F, DROWNED_GAUGE_B2F}
+TRENCH_STATION_DOOR = ("MAP_MERIDIAN_HUSH_TRENCH", 18, 72)
+TIDE_WELLS_DOOR = (DROWNED_GAUGE_B1F, 30, 25)
 # Emerald encounter behaviors with no surfable-water flag.
 LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
-# These story interiors use native ship grates but have no wild encounters.
+# These interiors have no wild encounters, including on native encounter tiles.
 NO_WILD_ENCOUNTERS = {
     "MAP_MERIDIAN_SALVAGE_BARGE_DECK",
     "MAP_MERIDIAN_SALVAGE_BARGE_HOLD",
@@ -44,6 +50,7 @@ NO_WILD_ENCOUNTERS = {
     "MAP_MERIDIAN_COPPERHOLD_BIKE_SHOP",
     # The relay HQ switch floor uses the same BikeShop/New Mauville floors.
     "MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F",
+    *DROWNED_GAUGE_FLOORS,
 }
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 ANIMATED_DOOR = 0x69
@@ -110,12 +117,12 @@ def tileset_data(tileset):
 
 
 class Map:
-    def __init__(self, path, layouts):
+    def __init__(self, path, layouts, layout_id=None):
         self.data = read_json(path)
         self.name = self.data["name"]
         self.id = self.data["id"]
         require(self.name == path.parent.name, f"Wrong folder for {self.name}")
-        layout = layouts[self.data["layout"]]
+        layout = layouts[layout_id or self.data["layout"]]
         self.width, self.height = layout["width"], layout["height"]
         self.warps = self.data["warp_events"]
         self.connections = self.data["connections"] or []
@@ -200,8 +207,8 @@ def blocked_door(area, x, y):
 
 
 def warp_access_position(area, x, y):
-    # Solid animated doors and the quarry's paired cave doors return one tile south.
-    if blocked_door(area, x, y) or (area.id, x, y) in (QUARRY_PORTAL, QUARRY_LATCH):
+    # These doors return one tile south of the registered warp.
+    if blocked_door(area, x, y) or (area.id, x, y) in (QUARRY_PORTAL, QUARRY_LATCH, TRENCH_STATION_DOOR):
         return x, y + 1
     return x, y
 
@@ -353,7 +360,9 @@ def validate_hush_trench(crown, trench, glacier_reach):
 
     reached = flood(seam, neighbors)
     exits = {(x, y) for x, y in reached if x in (0, trench.width - 1) or y in (0, trench.height - 1)}
-    require(exits == seam and not trench.warps, "Hush Trench: an edge or warp escapes the H1 route")
+    require(exits == seam and [(event["x"], event["y"], event["dest_map"], event["dest_warp_id"])
+                              for event in trench.warps] == [(18, 72, DROWNED_GAUGE_1F, "0")],
+            "Hush Trench: unexpected edge or station warp")
     reverse = {tile: [] for tile in reached}
     for tile in reached:
         for dest in neighbors(tile):
@@ -365,6 +374,102 @@ def validate_hush_trench(crown, trench, glacier_reach):
         require(interaction_position_reachable(trench, event, reachable),
                 f"Hush Trench: unreachable event {event.get('script', event.get('item'))}")
     print(f"Hush Trench after HM03: {len(reached)} reachable cells and {len(seam)} reciprocal Crown seam cells.")
+    return reachable
+
+
+def station_reach(area, start, *, surf=False, blocked=(), opened=()):
+    """Flood one station floor in a fixed wells and shutter state."""
+    blocked, opened = set(blocked), set(opened)
+    queue = deque([(start, area.elevation(*start))])
+    seen = set(queue)
+    while queue:
+        (x, y), elevation = queue.popleft()
+        for dx, dy in DIRECTIONS.values():
+            target = x + dx, y + dy
+            if not area.in_bounds(*target) or target in blocked:
+                continue
+            tx, ty = target
+            if target in opened:
+                next_elevation = 3
+            elif (area.blocks[ty * area.width + tx] >> 10) & 3:
+                continue
+            else:
+                next_elevation = area.elevation(*target)
+            if not compatible_elevations(elevation, next_elevation):
+                if not surf or {elevation, next_elevation} != {1, 3}:
+                    continue
+                if next_elevation == 1 and area.behavior(*target) not in SURF_ENCOUNTER_BEHAVIORS:
+                    continue
+            node = target, elevation if next_elevation in (0, 15) else next_elevation
+            if node not in seen:
+                seen.add(node)
+                queue.append(node)
+    return {tile for tile, _ in seen}
+
+
+def validate_drowned_gauge(maps, layouts, groups, registry):
+    hall, flooded, transmitter = (maps[key] for key in (DROWNED_GAUGE_1F, DROWNED_GAUGE_B1F, DROWNED_GAUGE_B2F))
+    drained_id = "LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F_DRAINED"
+    drained = Map(GAME / "data/maps" / flooded.name / "map.json", layouts, drained_id)
+    require(groups[108:111] == [hall.name, flooded.name, transmitter.name]
+            and [entry["id"] for entry in registry[893:897]]
+            == [hall.data["layout"], flooded.data["layout"], transmitter.data["layout"], drained_id],
+            "Drowned Gauge: station map or layout IDs moved")
+    ladder_a, ladder_b, door = (6, 10), (20, 11), (30, 25)
+    for area, expected in (
+        (hall, [((3, 1), TRENCH_STATION_DOOR[0], "0"), ((15, 1), flooded.id, "0"),
+                ((20, 1), flooded.id, "1"), ((16, 7), transmitter.id, "1")]),
+        (flooded, [(ladder_a, hall.id, "1"), (ladder_b, hall.id, "2"), (door, transmitter.id, "0")]),
+        (transmitter, [((2, 1), flooded.id, "2"), ((20, 9), hall.id, "3")]),
+    ):
+        require([(tile, event["dest_map"], event["dest_warp_id"]) for tile, event in area.warp_tiles.items()] == expected,
+                f"{area.name}: station warp slots changed")
+    require(all(area.walkable(*tile) and area.behavior(*tile) == 0x61
+                for area in (flooded, drained) for tile in (ladder_a, ladder_b))
+            and flooded.behavior(*door) in SURF_ENCOUNTER_BEHAVIORS
+            and drained.walkable(*door) and drained.behavior(*door) in WARP_BEHAVIORS,
+            "Drowned Gauge: ladders must work in both states, and the lower door only when drained")
+    flood_west, flood_east = (station_reach(flooded, tile, surf=True) for tile in (ladder_a, ladder_b))
+    dry_west, dry_east = (station_reach(drained, tile) for tile in (ladder_a, ladder_b))
+    require(ladder_b in flood_west and ladder_a in flood_east and ladder_b not in station_reach(flooded, ladder_a)
+            and door in flood_east and ladder_b not in dry_west and door not in dry_west and door in dry_east,
+            "Drowned Gauge: the wells must require Surf west to east, then a drained approach to the lower door")
+
+    west = station_reach(hall, (3, 2))
+    east = station_reach(hall, (20, 2))
+    lower = station_reach(transmitter, (2, 2))
+    require(not west & east and (16, 7) not in east
+            and {(15, 1), (11, 2), (12, 2)} <= west and {(23, 2), (24, 2)} <= east,
+            "Drowned Gauge: the two 1F halls must stay separate and reach both pumps")
+    for area, start, reach, stair, x, y in (
+        (hall, (3, 2), west, (16, 7), 15, 10),
+        (transmitter, (2, 2), lower, (20, 9), 19, 12),
+    ):
+        shutter = {(x + dx, y + dy) for dx in (0, 1) for dy in (0, 1)}
+        require(stair not in reach and stair in station_reach(area, start, opened=shutter),
+                f"{area.name}: reaching the return stair must require the shutdown")
+
+    for area, start, goal, name, mandatory in (
+        (hall, (3, 2), (15, 1), "Lenn", True),
+        (hall, (3, 2), (15, 1), "Nera", False),
+        (drained, ladder_b, door, "Tarn", True),
+        (drained, ladder_b, door, "Pella", False),
+        (drained, ladder_b, door, "Carys", False),
+        (transmitter, (2, 2), (14, 4), "Iven", False),
+    ):
+        script = area.name + "_" + name
+        obj = next(obj for obj in area.objects if obj["script"] == script)
+        blocked = {(x, y) for _, x, y in trainer_sight_tiles(area, script, "0")} | {(obj["x"], obj["y"])}
+        require((goal not in station_reach(area, start, blocked=blocked)) == mandatory,
+                f"{area.name}: required and optional crew routes must match the floor plan for {name}")
+
+    reachable = {(area.id, x, y) for area, coords in ((hall, west | east), (flooded, flood_west | dry_east),
+                                                    (transmitter, lower)) for x, y in coords}
+    for area in (hall, drained, transmitter):
+        for event in area.objects + area.data["bg_events"]:
+            require(interaction_position_reachable(area, event, reachable),
+                    f"{area.name}: station event is unreachable: {event.get('script', event.get('item'))}")
+    print("Drowned Gauge: reciprocal floor warps, two wells states, crew paths and both shutter gates.")
     return reachable
 
 
@@ -779,9 +884,10 @@ def validate(warning_limit=12):
     for area in source_maps:
         for warp in area.warp_tiles.values():
             x, y = warp["x"], warp["y"]
-            require(area.walkable(*warp_access_position(area, x, y)),
+            conditional = (area.id, x, y) == TIDE_WELLS_DOOR
+            require(conditional or area.walkable(*warp_access_position(area, x, y)),
                     f"{area.name}: impassable warp tile: {warp}")
-            require(area.behavior(x, y) in WARP_BEHAVIORS or (area.id, x, y) == QUARRY_LATCH,
+            require(conditional or area.behavior(x, y) in WARP_BEHAVIORS or (area.id, x, y) == QUARRY_LATCH,
                     f"{area.name}: no warp behavior at ({warp['x']}, {warp['y']})")
             target_id, x, y = destination(maps, warp)
             target = maps[target_id]
@@ -1126,6 +1232,7 @@ def validate(warning_limit=12):
                 f"Cloudstep's {event} is unreachable after Pell's survey")
     hush_trench = maps["MAP_MERIDIAN_HUSH_TRENCH"]
     surf_ready = after_glacier | validate_hush_trench(maps["MAP_MERIDIAN_CROWN_LANDING"], hush_trench, after_glacier)
+    surf_ready |= validate_drowned_gauge(maps, layouts, groups["gMapGroup_Meridian"], registry["layouts"])
     states = [
         (hq_after_green, dock_flags, moved),
         (before, set(), {}),
@@ -1181,7 +1288,7 @@ def validate(warning_limit=12):
         name for name in maps if name.startswith("MAP_MERIDIAN_COLDRUN")
     }
     # Past the pass crew: the tunnel and Crown Landing. The pass lane at x 0-3 is reachable before the badge.
-    eighth_badge_maps = {hush_trench.id} | {
+    eighth_badge_maps = {hush_trench.id} | DROWNED_GAUGE_FLOORS | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_PASS_TUNNEL", "MAP_MERIDIAN_CROWN_LANDING"))
     }
     through_highmoor = set(maps) - seventh_badge_maps - eighth_badge_maps
@@ -1216,7 +1323,7 @@ def validate(warning_limit=12):
     require({map_id for map_id, _, _ in after_summit} == through_highmoor
             and {map_id for map_id, _, _ in after_survey} == set(maps) - eighth_badge_maps
             and {map_id for map_id, _, _ in after_intake} == set(maps) - eighth_badge_maps
-            and {map_id for map_id, _, _ in after_glacier} == set(maps) - {hush_trench.id},
+            and {map_id for map_id, _, _ in after_glacier} == set(maps) - {hush_trench.id} - DROWNED_GAUGE_FLOORS,
             "The Summit Badge and Pell's survey must gate Cloudstep Path and Coldrun, and the Glacier Badge Crown Landing")
     for bell in ("ShortBell", "LongBell"):
         require(interaction_reachable(bellmouth_gym, "MeridianBellmouthGym_" + bell, before_call),
@@ -1420,8 +1527,12 @@ def validate(warning_limit=12):
     for checkpoint, location in checkpoints.items():
         require(location in after_glacier, f"Unreachable heal point: {checkpoint}")
     for area in source_maps:
+        # The station's conditional warps are checked in both well and shutter states above.
+        if area.id in DROWNED_GAUGE_FLOORS:
+            continue
+        reachable = surf_ready if area is hush_trench else after_glacier
         for x, y in area.warp_tiles:
-            require((area.id, *warp_access_position(area, x, y)) in after_glacier,
+            require((area.id, *warp_access_position(area, x, y)) in reachable,
                     f"Unreachable warp in {area.name} at ({x}, {y})")
     gate = maps["MAP_MERIDIAN_BREAKWATER"]
     tern = next(event for event in gate.objects if event["local_id"] == "LOCALID_MERIDIAN_TERN")

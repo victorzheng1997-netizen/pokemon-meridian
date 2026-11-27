@@ -1,0 +1,81 @@
+mapscripts MeridianDrownedGauge1F_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+            call(MeridianDrownedGauge1F_OpenShutter)
+        }
+    }
+}
+
+script MeridianDrownedGauge1F_OpenShutter {
+    setmetatileinrange(15, 10, 15, 11, 0x3229)
+    setmetatileinrange(16, 10, 16, 11, 0x3228)
+    return
+}
+
+script MeridianDrownedGauge1F_RuskTrigger {
+    if (!flag(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)) {
+        call(MeridianDrownedGauge1F_Rusk)
+    }
+    setvar(VAR_TEMP_1, 1)
+}
+
+script MeridianDrownedGauge1F_Rusk {
+    lockall
+    if (!flag(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)) {
+        msgbox(format("RUSK: {PLAYER}! I sent the crew home. Well, most of them. A few won't leave until the pumps stop.\pI'm through fighting. Listen. The high water will carry you to the far stairs.\pOnce you're across, drain the wells from the other pump. There's a door down there you'll never see with the water up."))
+        setflag(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)
+    } else {
+        msgbox(format("RUSK: Water up to cross. Water down to find the door. That's all there is to it."))
+    }
+    releaseall
+}
+
+script MeridianDrownedGauge1F_Pump {
+    lockall
+    if (var(VAR_MERIDIAN_WELLS_STATE) == 0) {
+        msgbox(format("The wells are FLOODED.\pDrain them?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            playse(SE_PIN)
+            setvar(VAR_MERIDIAN_WELLS_STATE, 1)
+            msgbox(format("The pump shudders.\pThe wells are now DRAINED."))
+        }
+    } else {
+        msgbox(format("The wells are DRAINED.\pFlood them?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            playse(SE_PIN)
+            setvar(VAR_MERIDIAN_WELLS_STATE, 0)
+            msgbox(format("Water rushes through the pipes.\pThe wells are now FLOODED."))
+        }
+    }
+    releaseall
+}
+
+script MeridianDrownedGauge1F_Lenn {
+    trainerbattle_single(TRAINER_MERIDIAN_DROWNED_GAUGE_LENN, MeridianDrownedGauge1F_LennIntro, MeridianDrownedGauge1F_LennLost)
+    msgbox(format("RUSK said to leave the pumps running. That's all I've done."), MSGBOX_NPC)
+}
+
+text MeridianDrownedGauge1F_LennIntro {
+    format("One more round before I clock out. My Pokémon are still raring to go!")
+}
+
+text MeridianDrownedGauge1F_LennLost {
+    format("That's my shift, then.")
+}
+
+script MeridianDrownedGauge1F_Nera {
+    trainerbattle_single(TRAINER_MERIDIAN_DROWNED_GAUGE_NERA, MeridianDrownedGauge1F_NeraIntro, MeridianDrownedGauge1F_NeraLost)
+    msgbox(format("The pumps don't sound half as loud after a good battle."), MSGBOX_NPC)
+}
+
+text MeridianDrownedGauge1F_NeraIntro {
+    format("I can tell which pump's on with my eyes closed. Can you tell where I'm about to strike?")
+}
+
+text MeridianDrownedGauge1F_NeraLost {
+    format("You heard me coming!")
+}
+
+script MeridianDrownedGauge1F_EastItem {
+    finditem(ITEM_MAX_POTION)
+}

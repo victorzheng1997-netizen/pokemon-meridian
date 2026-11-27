@@ -1,0 +1,50 @@
+mapscripts MeridianDrownedGaugeB1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_MERIDIAN_WELLS_STATE) != 0) {
+            setmaplayoutindex(LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F_DRAINED)
+        }
+    }
+}
+
+script MeridianDrownedGaugeB1F_Tarn {
+    trainerbattle_single(TRAINER_MERIDIAN_DROWNED_GAUGE_TARN, MeridianDrownedGaugeB1F_TarnIntro, MeridianDrownedGaugeB1F_TarnLost)
+    msgbox(format("There's a door in the far well. Keep going down and you'll see it."), MSGBOX_NPC)
+}
+
+text MeridianDrownedGaugeB1F_TarnIntro {
+    format("I drew the short straw. That means I keep watch down here, wet boots and all!")
+}
+
+text MeridianDrownedGaugeB1F_TarnLost {
+    format("So much for my dry socks.")
+}
+
+script MeridianDrownedGaugeB1F_Pella {
+    trainerbattle_single(TRAINER_MERIDIAN_DROWNED_GAUGE_PELLA, MeridianDrownedGaugeB1F_PellaIntro, MeridianDrownedGaugeB1F_PellaLost)
+    msgbox(format("Let me know if you spot anything shiny."), MSGBOX_NPC)
+}
+
+text MeridianDrownedGaugeB1F_PellaIntro {
+    format("Something keeps glinting on this ledge. Here, battle me while I wait for it to turn up again.")
+}
+
+text MeridianDrownedGaugeB1F_PellaLost {
+    format("Guess it was your Pokémon!")
+}
+
+script MeridianDrownedGaugeB1F_Carys {
+    trainerbattle_single(TRAINER_MERIDIAN_DROWNED_GAUGE_CARYS, MeridianDrownedGaugeB1F_CarysIntro, MeridianDrownedGaugeB1F_CarysLost)
+    msgbox(format("The water's loud enough to drown out the transmitter down here."), MSGBOX_NPC)
+}
+
+text MeridianDrownedGaugeB1F_CarysIntro {
+    format("Did you come all this way for the pump? I came down here for a little peace and quiet.")
+}
+
+text MeridianDrownedGaugeB1F_CarysLost {
+    format("Well, it was quiet.")
+}
+
+script MeridianDrownedGaugeB1F_WellItem {
+    finditem(ITEM_MAX_REVIVE)
+}
