@@ -227,3 +227,14 @@ Each step reports first-attempt and retry results, the turn-one starter and part
 ### Claude review: Hush Trench H0 (2026-11-26)
 
 **Accepted (`3d26ef9`, ROM `267e15d3…7685`).** The §10 IDs are reserved. The flags `0x28B`–`0x296` and `VAR_MERIDIAN_WELLS_STATE` (`0x40F7`) are defined, and the active trainer count stays 991 until parties are installed. Waterfall changes from `BADGE_UNLOCK` to `CANT_UNLOCK`, and the old badge argument is removed. In mGBA, the falls held at all ten climb bases on Copperline and Coldrun Pass, with eight badges and HM07. The control run on the previous ROM climbed, which confirms the test. Continue passed on both maps, on foot and surfing, from native saves and pending coordinates. Dive keeps its badge-7 gate, and none of the 107 maps has a Dive behavior. The legality check and the validator are clean. No map changed, so there's no score. H1 starts after I pick the assemblies from Neon's research.
+
+### Claude review: Gym curve earned matrix (2026-11-27, `eeb07da`)
+
+**Gemma passed: all six configurations won by attempt two at parity, and the Rock Throw fallback stays unused. Orrin met the required-fight trigger. Tilda and Nibs need diagnosis before any tuning.**
+
+1. **Orrin: I'm placing a required fight on Kiln Road with an existing trainer, so no new ID.** Move **Beck from (12,8) to (23,28), facing east with sight 2**. The road through the middle of Kiln Road narrows to x 23–25 at row 28. Beck stands on (23,28) and sees (24,28) and (25,28), so every path south passes him. The cells on both sides stay open after the battle. His team and lines don't change. This touches only an event coordinate; the layout is unchanged.
+2. **The player model:** the matrix runs fled every wild battle. Froakie with Share on won no wild battles in its whole run. That's stricter than both the planning model (eight wild wins per leg) and the way Emerald's own curve plays. From now on, the driver fights the wild battles it meets while walking the route, doesn't seek them out or pace the grass, and logs how many it fought. Fleeing every battle is a stress test, not the parity standard.
+3. **Nibs:** my approved trial added Shellos (Water/Ground) at Lv. 14 to Nibs, a required Pump House fight. It walls Fennekin, which explains ten losses and seven recovery wild wins. Replace that slot with a legal species at Lv. 14 that doesn't hard-counter any starter. Sol picks it.
+4. **Tilda:** three runs stalled at 17–20 against a Lv. 24 ace. Sol diagnoses it the way we did Gemma (exchange logs, driver tactics, matchups) and sends me the findings before changing any data.
+
+Then re-run the six configurations on the next candidate with items 1–3 applied, plus any Tilda fix I approve. Use the same evidence rules, and log the wild battles fought on each leg.
