@@ -9059,3 +9059,88 @@ diff --git a/src/overworld.c b/src/overworld.c
      };
  
      if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+diff --git a/src/daycare.c b/src/daycare.c
+--- a/src/daycare.c
++++ b/src/daycare.c
+@@ -740,15 +740,24 @@
+         inheritAbility = GetBoxMonData(&daycare->mons[abilitySlot].mon, MON_DATA_ABILITY_NUM);
+     }
+
+-    if (inheritAbility < 0)
++    if (inheritAbility < 0 || inheritAbility >= NUM_ABILITY_SLOTS)
+         return;
+
+-    u32 hiddenAbilityPercentChance = (GetConfig(ABILITY_INHERITANCE) == GEN_5) ? 80 : 60;
+-    if (inheritAbility == 2 && !RandomPercentage(RNG_DAYCARE_ABILITY_INHERITANCE, hiddenAbilityPercentChance))
+-        return;
+-    if (inheritAbility < 2 && !RandomPercentage(RNG_DAYCARE_ABILITY_INHERITANCE, 80))
+-        return;
+-    SetMonData(egg, MON_DATA_ABILITY_NUM, &inheritAbility);
++    if (inheritAbility == NUM_NORMAL_ABILITY_SLOTS)
++    {
++        u32 chance = (GetConfig(ABILITY_INHERITANCE) == GEN_5) ? 80 : 60;
++        if (!RandomPercentage(RNG_DAYCARE_ABILITY_INHERITANCE, chance))
++            return;
++    }
++    else if (!RandomPercentage(RNG_DAYCARE_ABILITY_INHERITANCE, 80))
++    {
++        // A failed regular inheritance roll selects the other regular slot.
++        inheritAbility ^= 1;
++    }
++
++    enum Species eggSpecies = GetMonData(egg, MON_DATA_SPECIES);
++    if (GetSpeciesAbility(eggSpecies, inheritAbility) != ABILITY_NONE)
++        SetMonData(egg, MON_DATA_ABILITY_NUM, &inheritAbility);
+ }
+
+ #define ADD_OR_REPLACE_MOVE(move) if (GiveMoveToMon(egg, move) == MON_HAS_MAX_MOVES) {DeleteFirstMoveAndGiveMoveToMon(egg, move);}
+@@ -920,7 +929,7 @@
+     enum Species species[DAYCARE_MON_COUNT];
+     enum Species eggSpecies;
+     bool32 hasMotherEverstone, hasFatherEverstone, motherIsForeign, fatherIsForeign;
+-    bool32 motherEggSpecies, fatherEggSpecies;
++    enum Species motherEggSpecies, fatherEggSpecies;
+     enum Region currentRegion = GetCurrentRegion();
+
+     for (i = 0; i < DAYCARE_MON_COUNT; i++)
+@@ -947,21 +956,20 @@
+
+     if (hasMotherEverstone)
+         eggSpecies = motherEggSpecies;
+-    else if (fatherIsForeign && hasFatherEverstone)
++    else if (fatherIsForeign && hasFatherEverstone
++          && GET_BASE_SPECIES_ID(fatherEggSpecies) == GET_BASE_SPECIES_ID(motherEggSpecies))
+         eggSpecies = fatherEggSpecies;
+     else if (motherIsForeign)
+         eggSpecies = GetRegionalFormByRegion(motherEggSpecies, currentRegion);
+     else
+         eggSpecies = motherEggSpecies;
+
+-    if (eggSpecies == SPECIES_NIDORAN_F && daycare->offspringPersonality & EGG_GENDER_MALE)
+-        eggSpecies = SPECIES_NIDORAN_M;
+-    else if (eggSpecies == SPECIES_ILLUMISE && daycare->offspringPersonality & EGG_GENDER_MALE)
+-        eggSpecies = SPECIES_VOLBEAT;
+-    else if (P_NIDORAN_M_DITTO_BREED >= GEN_5 && eggSpecies == SPECIES_NIDORAN_M && !(daycare->offspringPersonality & EGG_GENDER_MALE))
+-        eggSpecies = SPECIES_NIDORAN_F;
+-    else if (P_NIDORAN_M_DITTO_BREED >= GEN_5 && eggSpecies == SPECIES_VOLBEAT && !(daycare->offspringPersonality & EGG_GENDER_MALE))
+-        eggSpecies = SPECIES_ILLUMISE;
++    // Expansion creates the offspring at pickup. The old save field
++    // offspringPersonality no longer holds a gender roll.
++    if (eggSpecies == SPECIES_NIDORAN_F || (P_NIDORAN_M_DITTO_BREED >= GEN_5 && eggSpecies == SPECIES_NIDORAN_M))
++        eggSpecies = RandomPercentage(RNG_DAYCARE_SPLIT_SPECIES, 50) ? SPECIES_NIDORAN_M : SPECIES_NIDORAN_F;
++    else if (eggSpecies == SPECIES_ILLUMISE || (P_NIDORAN_M_DITTO_BREED >= GEN_5 && eggSpecies == SPECIES_VOLBEAT))
++        eggSpecies = RandomPercentage(RNG_DAYCARE_SPLIT_SPECIES, 50) ? SPECIES_VOLBEAT : SPECIES_ILLUMISE;
+     else if (eggSpecies == SPECIES_MANAPHY)
+         eggSpecies = SPECIES_PHIONE;
+     else if (GET_BASE_SPECIES_ID(eggSpecies) == SPECIES_ROTOM)
+diff --git a/include/random.h b/include/random.h
+--- a/include/random.h
++++ b/include/random.h
+@@ -258,6 +258,7 @@
+     RNG_DAYCARE_ABILITY_INHERITANCE,
+     RNG_DEXNAV_RANDOM_EGG_MOVE,
+     RNG_RANDOM_BALL,
++    RNG_DAYCARE_SPLIT_SPECIES,
+ };
+
+ #define RandomWeighted(tag, ...) \
