@@ -85,6 +85,11 @@ static const u8 *GetMeridianPokedexDescription(enum Species species)
             "Pineco cling to low branches\n"
             "in SEDGE FLATS. From the path,\n"
             "they look just like cones.");
+    case SPECIES_GIBLE:
+        return COMPOUND_STRING(
+            "Gible hides deep inside the\n"
+            "PASS TUNNEL. The rock there\n"
+            "is warmer than the open trail.");
     default:
         return NULL;
     }

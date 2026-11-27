@@ -122,6 +122,9 @@
     F(FLYGON) \
     F(DUSKULL) \
     F(DUSCLOPS) \
-    F(DUSKNOIR)
+    F(DUSKNOIR) \
+    F(GIBLE) \
+    F(GABITE) \
+    F(GARCHOMP)
 
 #endif

@@ -355,7 +355,8 @@ def validate_dex(source_maps, badge_stages):
                 require(1 <= slot["min_level"] <= slot["max_level"] <= 100, f"{area.name}: invalid encounter level")
                 rates[species] += weight
             period = ("night" if night else "day") if len(periods) > 1 else ""
-            reachable_tables.append((area.data["region_map_section"], first_badge_count, slots, weights, period))
+            method = "Pass Tunnel" if area.id == "MAP_MERIDIAN_PASS_TUNNEL" else period
+            reachable_tables.append((area.data["region_map_section"], first_badge_count, slots, weights, method))
             levels = f"Lv. {min(slot['min_level'] for slot in slots)}–{max(slot['max_level'] for slot in slots)}"
             summary = ", ".join(f"{species} {rate}%" for species, rate in rates.most_common())
             print(f"{area.name} ({period + ', ' if period else ''}{levels}): {summary}")
@@ -406,8 +407,24 @@ def validate_dex(source_maps, badge_stages):
     return order, starters, reachable_tables
 
 
-def interaction_position_reachable(area, event, reachable):
-    return any((area.id, event["x"] + dx, event["y"] + dy) in reachable for dx, dy in DIRECTIONS.values())
+def interaction_position_reachable(area, event, reachable, position=None):
+    x, y = position if position is not None else (event["x"], event["y"])
+    is_object = "local_id" in event
+    facing = event.get("player_facing_dir", "BG_EVENT_PLAYER_FACING_ANY")
+    elevation = int(event.get("elevation", 0))
+    directions = {(0, -1): "NORTH", (0, 1): "SOUTH", (1, 0): "EAST", (-1, 0): "WEST"}
+    for (dx, dy), name in directions.items():
+        if not is_object and facing not in ("BG_EVENT_PLAYER_FACING_ANY", "BG_EVENT_PLAYER_FACING_" + name):
+            continue
+        # dx,dy is the direction the player faces towards the event.
+        for distance in ((1, 2) if is_object else (1,)):
+            px, py = x - dx * distance, y - dy * distance
+            if (area.id, px, py) not in reachable or not compatible_elevations(area.elevation(px, py), elevation):
+                continue
+            if distance == 2 and (not area.in_bounds(x - dx, y - dy) or area.behavior(x - dx, y - dy) != COUNTER):
+                continue
+            return True
+    return False
 
 
 def interaction_reachable(area, script, reachable):
@@ -452,23 +469,6 @@ def deep_map_warnings(source_maps, maps, states, limit):
     def tile(area, x, y):
         return area.blocks[y * area.width + x] & 0x3FF
 
-    def interaction(area, event, x, y, seen, is_object):
-        facing = event.get("player_facing_dir", "BG_EVENT_PLAYER_FACING_ANY")
-        names = {(0, -1): "NORTH", (0, 1): "SOUTH", (1, 0): "EAST", (-1, 0): "WEST"}
-        for (dx, dy), name in names.items():
-            if not is_object and facing not in ("BG_EVENT_PLAYER_FACING_ANY", "BG_EVENT_PLAYER_FACING_" + name):
-                continue
-            # dx,dy is the direction the player faces towards the event.
-            for distance in ((1, 2) if is_object else (1,)):
-                px, py = x - dx * distance, y - dy * distance
-                if (area.id, px, py) not in seen or not compatible_elevations(z(area, px, py), int(event.get("elevation", 0))):
-                    continue
-                if distance == 2 and (not area.in_bounds(x - dx, y - dy)
-                                      or area.behavior(x - dx, y - dy) != COUNTER):
-                    continue
-                return True
-        return False
-
     scripts = {area.id: map_script(area) for area in source_maps}
     mutable_tiles = {
         map_id: {(int(x), int(y)) for x, y in re.findall(r"setmetatile\(\s*(\d+)\s*,\s*(\d+)\s*,", script)}
@@ -496,7 +496,7 @@ def deep_map_warnings(source_maps, maps, states, limit):
                 if is_object and event["flag"] in hidden:
                     continue
                 location = moved.get((area.id, event["local_id"]), (event["x"], event["y"])) if is_object else (event["x"], event["y"])
-                if interaction(area, event, *location, seen, is_object):
+                if interaction_position_reachable(area, event, seen, location):
                     accessible = True
                     break
             if not accessible:
@@ -1251,6 +1251,13 @@ def validate(warning_limit=12):
             "Crown Landing: FINN's sight must cover the road from the tunnel mouth")
     require(interaction_reachable(chart, "MeridianCrownLandingChartHouse_Iona", after_glacier),
             "Crown Landing: IONA is unreachable after the Glacier Badge")
+    market = maps["MAP_MERIDIAN_CROWN_LANDING_MARKET"]
+    for clerk in ("MeridianCrownLandingMarket_Clerk", "MeridianCrownLandingMarket_Clerk2"):
+        require(interaction_reachable(market, clerk, after_glacier), f"Crown Landing: {clerk} is unreachable")
+    daycare = maps["MAP_MERIDIAN_CLAYTURN_DAY_CARE"]
+    require(interaction_reachable(daycare, "Route117_PokemonDayCare_EventScript_DaycareWoman", after_kiln)
+            and interaction_reachable(maps["MAP_MERIDIAN_CLAYTURN"], "Route117_EventScript_DaycareMan", after_kiln),
+            "Clayturn: both Day Care attendants must be reachable after the Kiln Badge")
     cold_juniors = set().union(*(trainer_sight_tiles(cold_gym, f"MeridianColdrunGym_{name}", "0")
                                  for name in ("Elsie", "Neve", "Ross", "Vail")))
     cold_before = walk(maps, start, survey_flags, moved, ice_crossing | cold_juniors)

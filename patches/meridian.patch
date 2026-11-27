@@ -9144,3 +9144,55 @@ diff --git a/include/random.h b/include/random.h
  };
 
  #define RandomWeighted(tag, ...) \
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -38074,9 +38074,9 @@
+                 "species": "SPECIES_BOLDORE"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 45,
+-                "species": "SPECIES_HARIYAMA"
++                "min_level": 41,
++                "max_level": 43,
++                "species": "SPECIES_GIBLE"
+               }
+             ]
+           }
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -17582,7 +17582,7 @@
+ - Ice Shard
+
+ Walrein @ Sitrus Berry
+-Level: 44
++Level: 42
+ Ability: Thick Fat
+ - Ice Beam
+ - Surf
+@@ -19601,7 +19601,7 @@
+ Pelipper
+ Level: 44
+ Ability: Keen Eye
+-- Surf
++- Water Pulse
+ - Air Slash
+ - Tailwind
+ - Protect
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2432,6 +2432,10 @@
+     else
+     {
+         block = layout->map[position.y * layout->width + position.x];
+-        if (UNPACK_COLLISION(block) != 0 || UNPACK_ELEVATION(block) == ELEVATION_SURF)
++        // ON_LOAD restores the opened Moor Road gate after Continue.
++        bool32 openMoorGate = location->mapNum == MAP_NUM(MAP_MERIDIAN_MOOR_ROAD)
++                           && position.x == 33 && (position.y == 72 || position.y == 73)
++                           && FlagGet(FLAG_MERIDIAN_MOOR_ROAD_LATCH);
++        if (!openMoorGate && (UNPACK_COLLISION(block) != 0 || UNPACK_ELEVATION(block) == ELEVATION_SURF))
+             position = sResumePositions[location->mapNum];
+     }

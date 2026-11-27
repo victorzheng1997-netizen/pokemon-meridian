@@ -1,6 +1,6 @@
 # Meridian regional Pokédex roster plan
 
-**250 species in the plan. 110 are registered in the current ROM.** Entries 001–106 retain their existing numbers. Gligar, Gliscor, Pineco, and Forretress are 107–110. Numbers 111–250 show a proposed order and can change as sources are implemented. [Playable availability](AVAILABILITY.md)
+**250 species in the plan. 123 are registered in the current ROM.** The registered table gives the live numbers. The proposed table keeps its original planning numbers for reference. [Playable availability](AVAILABILITY.md)
 
 ## Reading this plan
 
@@ -9,9 +9,9 @@
 - **Future (F)** depends on a later location, feature, or postgame event. A family row lists members in proposed order. Evolved forms use their supported requirements unless a later direct source is designed.
 - Review each habitat as a whole before committing more encounters. Preserve practical team options before every Gym and leave space for later discoveries. [Region plan](REGION_PLAN.md)
 
-## Registered entries 001–110
+## Registered entries 001–123
 
-Starters 001–009 are mutually exclusive on a fresh save. Mudkip's family at 050–052 comes from older saves. Azurill currently depends on future breeding access. Ordinary Rockruff can evolve into Midday or Midnight Lycanroc. The Dusk form requires an independent Own Tempo Rockruff source.
+Starters 001–009 are mutually exclusive on a fresh save. Mudkip's family at 050–052 begins with the rare Tidepool Cave Mudkip. Azurill has a Route 1 encounter and can hatch at the Clayturn Day Care. Ordinary Rockruff can evolve into Midday or Midnight Lycanroc. The Dusk form requires an independent Own Tempo Rockruff source.
 
 | Numbers | Species in current order | Status |
 | --- | --- | --- |
@@ -29,6 +29,10 @@ Starters 001–009 are mutually exclusive on a fresh save. Mudkip's family at 05
 
 | 107–108 | 107 Gligar, 108 Gliscor | Now |
 | 109–110 | 109 Pineco, 110 Forretress | Now |
+| 111–114 | 111 Ralts, 112 Kirlia, 113 Gardevoir, 114 Gallade | Now |
+| 115–117 | 115 Trapinch, 116 Vibrava, 117 Flygon | Now |
+| 118–120 | 118 Duskull, 119 Dusclops, 120 Dusknoir | Now |
+| 121–123 | 121 Gible, 122 Gabite, 123 Garchomp | Now |
 
 ## Proposed additions 111–250
 
@@ -78,7 +82,7 @@ Each source below is a design proposal. Verify the field action, encounter table
 | 206–208 | 206 Gastly, 207 Haunter, 208 Gengar | O | Tidepool Cave. After Shoal Badge, night. Echoing cave Ghost. Gengar requires trade or a verified supported alternative |
 | 209–211 | 209 Machop, 210 Machoke, 211 Machamp | O | Kiln Road. Kiln Badge. Freight workers. Machamp requires trade or a verified supported alternative |
 | 212–214 | 212 Bagon, 213 Shelgon, 214 Salamence | F | Victory Road. Glacier Badge and future League approach. Rare cliff-nesting Dragon |
-| 215–217 | 215 Gible, 216 Gabite, 217 Garchomp | F | Coldrun Pass. Glacier Badge and future pass. Rare cave Dragon |
+| 215–217 | Gible, Gabite, Garchomp | Now | Registered as 121–123. Gible arrives after the Glacier Badge at 1% in Pass Tunnel, Lv. 41–43. Gible evolves into Gabite at Lv. 24, and Gabite into Garchomp at Lv. 48. |
 | 218–220 | 218 Litwick, 219 Lampent, 220 Chandelure | F | Crown Landing. Glacier Badge and future landing, night. Lightkeeper Ghost. Dusk Stone |
 | 221–223 | 221 Axew, 222 Fraxure, 223 Haxorus | F | Victory Road. Glacier Badge and future League approach. Rare Dragon |
 | 224–226 | 224 Larvitar, 225 Pupitar, 226 Tyranitar | F | Victory Road. Glacier Badge and future League approach. Rare Rock/Dark, long-term evolution |
