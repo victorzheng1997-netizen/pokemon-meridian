@@ -112,7 +112,7 @@ script MeridianWrackfordGym_Orla {
 }
 
 text MeridianWrackfordGym_OrlaIntro {
-    format("My Marill can do a turn without making a ripple. Wingull makes up for it.\pWant to see both?")
+    format("My Marill can turn without making a ripple.\pThink you can make a splash?")
 }
 
 text MeridianWrackfordGym_OrlaLost {

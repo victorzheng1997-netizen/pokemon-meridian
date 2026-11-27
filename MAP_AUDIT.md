@@ -100,3 +100,15 @@ Some smaller interiors were scored as one overall number before category ratings
 ## Phase 5 reviews
 
 New reviews go here, newest last.
+
+### Crown Landing dialogue recheck (2026-11-26)
+
+mGBA verified the edits on `e4084fb`, ROM SHA-256 `1783860a7c3c781481c3af584fb179b2273628bb45502880b6c18a52fc0d7645`. All five Finn intro paragraphs, the in-battle defeat line and both repeat paragraphs fit in two lines or fewer. All 14 paragraphs in Iona's first scene and all three repeat paragraphs fit. Iona granted clearance `0x287` once, and the repeat scene appeared on both subsequent Continues. Finn's defeat flag persisted after Continue. [Finn frames](.local/qa/sol-phase5-gym-curve/dialogue/finn-dialogue.png) · [Iona frames](.local/qa/sol-phase5-gym-curve/dialogue/iona-dialogue.png)
+
+### Gym curve, Leaders and juniors (2026-11-26)
+
+Candidate for Claude's gameplay and dialogue review. The [level-curve table](docs/BADGE_LEVEL_CURVE.md#phase-5-gym-teams) lists the new parties and Emerald reference trainers. The ROM builds the Gym changes on `22a977d`, which includes the committed Surf S1 layouts. ROM SHA-256 `b6ca11fac8adab6505597bcaab302b226239661b48d1fb8495dccd6896f4feda`. The validator passed all 107 maps and the trainer legality checker found zero problems. [ROM and evidence folder](.local/qa/sol-phase5-gym-curve/)
+
+mGBA loaded the intended parties and recorded wins against all eight Leaders and 29 juniors on disposable copies of a late earned save. Delphox was Lv. 46 and matched the party maximum at turn one. All eight badges, intended TMs and defeat flags survived Save and Continue, and the eight Gym doors worked in both directions. These replays exercise battle wiring and rewards. The six earned pacing runs are queued for the route and wild-level pass. [Gym door log](.local/qa/sol-phase5-gym-curve/doors.log) · [Edited junior dialogue](.local/qa/sol-phase5-gym-curve/junior-dialogue.png) · [Neon brief](docs/phase5/GYM_CURVE_NEON_QA.md)
+
+Finn and Iona also passed the dialogue checks on this ROM. Finn's replay produced one whiteout before the winning attempt at starter parity. [Finn frames](.local/qa/sol-phase5-gym-curve/dialogue-final/finn-dialogue.png) · [Iona frames](.local/qa/sol-phase5-gym-curve/dialogue-final/iona-dialogue.png)

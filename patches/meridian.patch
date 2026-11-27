@@ -9196,3 +9196,710 @@ diff --git a/src/overworld.c b/src/overworld.c
 +        if (!openMoorGate && (UNPACK_COLLISION(block) != 0 || UNPACK_ELEVATION(block) == ELEVATION_SURF))
              position = sResumePositions[location->mapNum];
      }
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -16998,14 +16998,9 @@
+ AI: Basic Trainer
+
+ Geodude
+-Level: 9
++Level: 10
+ - Rock Polish
+ - Defense Curl
+-- Tackle
+-
+-Makuhita
+-Level: 9
+-- Arm Thrust
+ - Tackle
+
+ === TRAINER_MERIDIAN_MICA ===
+@@ -17017,20 +17012,20 @@
+ AI: Basic Trainer
+
+ Roggenrola
+-Level: 10
++Level: 12
+ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+ - Tackle
+ - Harden
+
+ Binacle
+-Level: 11
++Level: 12
+ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+ - Water Gun
+ - Scratch
+ - Withdraw
+
+ Rockruff @ Oran Berry
+-Level: 11
++Level: 15
+ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+ - Rock Tomb
+ - Tackle
+@@ -17112,7 +17107,7 @@
+ Music: Female
+
+ Budew
+-Level: 12
++Level: 13
+ - Absorb
+ - Stun Spore
+ - Growth
+@@ -17126,21 +17121,21 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Shroomish
+-Level: 14
++Level: 16
+ Ability: Poison Heal
+ - Stun Spore
+ - Absorb
+ - Tackle
+
+ Lombre
+-Level: 15
++Level: 16
+ - Water Gun
+ - Mega Drain
+ - Fake Out
+ - Astonish
+
+ Roselia @ Oran Berry
+-Level: 16
++Level: 19
+ - Magical Leaf
+ - Poison Sting
+ - Mega Drain
+@@ -17189,16 +17184,10 @@
+ Music: Hiker
+
+ Rolycoly
+-Level: 16
++Level: 23
+ - Smack Down
+ - Rapid Spin
+ - Smokescreen
+-
+-Numel
+-Level: 17
+-- Incinerate
+-- Bulldoze
+-- Tackle
+
+ === TRAINER_MERIDIAN_TILDA ===
+ Name: TILDA
+@@ -17209,20 +17198,27 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Growlithe
+-Level: 18
++Level: 20
+ - Flame Wheel
+ - Bite
+ - Ember
+ - Howl
+
+ Numel
+-Level: 19
++Level: 20
+ - Incinerate
+ - Bulldoze
+ - Focus Energy
+
++Carkol
++Level: 22
++Ability: Steam Engine
++- Flame Charge
++- Smack Down
++- Rapid Spin
++
+ Torkoal
+-Level: 20
++Level: 24
+ - Flame Wheel
+ - Clear Smog
+ - Ember
+@@ -17236,12 +17232,18 @@
+ Music: Female
+
+ Whismur
+-Level: 21
++Level: 17
+ - Echoed Voice
+ - Astonish
+ - Howl
+ - Pound
+
++Whismur
++Level: 17
++Ability: Soundproof
++- Echoed Voice
++- Astonish
++
+ === TRAINER_MERIDIAN_ORRIN ===
+ Name: ORRIN
+ Class: Leader
+@@ -17251,22 +17253,29 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Staravia
+-Level: 21
++Level: 24
+ Ability: Intimidate
+ - Wing Attack
+ - Quick Attack
+ - Endeavor
+
+ Linoone
+-Level: 22
++Level: 24
+ Ability: Pickup
+ - Headbutt
+ - Covet
+ - Fury Swipes
+ - Tail Whip
+
++Noctowl
++Level: 26
++Ability: Insomnia
++- Peck
++- Echoed Voice
++- Reflect
++
+ Loudred
+-Level: 23
++Level: 29
+ Ability: Soundproof
+ - Pound
+ - Bite
+@@ -17301,19 +17310,12 @@
+ Music: Female
+
+ Shellos
+-Level: 23
++Level: 26
+ Ability: Sticky Hold
+ - Water Pulse
+ - Mud-Slap
+ - Harden
+
+-Buizel
+-Level: 23
+-Ability: Swift Swim
+-- Water Gun
+-- Bite
+-- Quick Attack
+-
+ === TRAINER_MERIDIAN_RENN ===
+ Name: RENN
+ Class: Leader
+@@ -17323,7 +17325,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+-Level: 25
++Level: 27
+ Ability: Keen Eye
+ - Water Pulse
+ - Wing Attack
+@@ -17331,15 +17333,22 @@
+ - Quick Attack
+
+ Lombre
+-Level: 25
++Level: 27
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mega Drain
+ - Fake Out
+ - Astonish
+
++Palpitoad
++Level: 29
++Ability: Hydration
++- Bubble Beam
++- Mud Shot
++- Supersonic
++
+ Drednaw
+-Level: 27
++Level: 31
+ Ability: Strong Jaw
+ - Razor Shell
+ - Rock Tomb
+@@ -17395,6 +17404,12 @@
+ - Bite
+ - Quick Attack
+
++Flaaffy
++Level: 27
++Ability: Static
++- Thunder Shock
++- Cotton Spore
++
+ === TRAINER_MERIDIAN_HALDA ===
+ Name: HALDA
+ Class: Leader
+@@ -17402,6 +17417,20 @@
+ Gender: Female
+ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
++
++Flaaffy
++Level: 29
++Ability: Static
++- Thunder Shock
++- Cotton Spore
++- Charge
++
++Chinchou
++Level: 29
++Ability: Volt Absorb
++- Bubble Beam
++- Spark
++- Supersonic
+
+ Magneton
+ Level: 30
+@@ -17412,7 +17441,7 @@
+ - Gyro Ball
+
+ Dedenne
+-Level: 30
++Level: 31
+ Ability: Cheek Pouch
+ - Nuzzle
+ - Parabolic Charge
+@@ -17420,7 +17449,7 @@
+ - Tackle
+
+ Manectric
+-Level: 32
++Level: 33
+ Ability: Lightning Rod
+ - Shock Wave
+ - Thunder Fang
+@@ -17455,15 +17484,8 @@
+ Gender: Female
+ Music: Female
+
+-Swellow
+-Level: 33
+-Ability: Guts
+-- Aerial Ace
+-- Quick Attack
+-- Double Team
+-
+ Corvisquire
+-Level: 34
++Level: 36
+ Ability: Keen Eye
+ - Drill Peck
+ - Pluck
+@@ -17478,7 +17500,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+-Level: 34
++Level: 41
+ Ability: Keen Eye
+ - Wing Attack
+ - Water Pulse
+@@ -17486,15 +17508,23 @@
+ - Tailwind
+
+ Corvisquire
+-Level: 35
++Level: 41
+ Ability: Keen Eye
+ - Drill Peck
+ - Pluck
+ - Taunt
+ - Scary Face
+
++Swellow
++Level: 42
++Ability: Guts
++- Aerial Ace
++- Quick Attack
++- Focus Energy
++- Agility
++
+ Staraptor
+-Level: 37
++Level: 42
+ Ability: Intimidate
+ - Aerial Ace
+ - Close Combat
+@@ -17537,14 +17567,14 @@
+ Music: Female
+
+ Snover
+-Level: 38
++Level: 35
+ Ability: Snow Warning
+ - Ice Shard
+ - Razor Leaf
+ - Icy Wind
+
+ Sealeo
+-Level: 38
++Level: 37
+ Ability: Ice Body
+ - Aurora Beam
+ - Water Pulse
+@@ -17566,7 +17596,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Abomasnow
+-Level: 40
++Level: 41
+ Ability: Snow Warning
+ - Ice Shard
+ - Giga Drain
+@@ -17581,8 +17611,22 @@
+ - Rock Slide
+ - Ice Shard
+
++Vanillish
++Level: 43
++Ability: Ice Body
++- Ice Beam
++- Mirror Coat
++- Acid Armor
++
++Froslass
++Level: 43
++Ability: Snow Cloak
++- Icy Wind
++- Hex
++- Confuse Ray
++
+ Walrein @ Sitrus Berry
+-Level: 42
++Level: 46
+ Ability: Thick Fat
+ - Ice Beam
+ - Surf
+@@ -17639,13 +17683,13 @@
+ Music: Female
+
+ Taillow
+-Level: 19
++Level: 17
+ Ability: Guts
+ - Quick Attack
+ - Wing Attack
+
+ Zigzagoon
+-Level: 19
++Level: 17
+ Ability: Pickup
+ - Headbutt
+ - Sand Attack
+@@ -17658,14 +17702,14 @@
+ Music: Male
+
+ Rookidee
+-Level: 19
++Level: 17
+ Ability: Keen Eye
+ - Peck
+ - Hone Claws
+
+-Linoone
+-Level: 20
+-Ability: Gluttony
++Zigzagoon
++Level: 17
++Ability: Pickup
+ - Headbutt
+ - Sand Attack
+
+@@ -18004,13 +18048,13 @@
+ AI: Basic Trainer
+
+ Binacle
+-Level: 9
++Level: 8
+ Ability: Tough Claws
+ - Scratch
+ - Water Gun
+
+ Geodude
+-Level: 9
++Level: 8
+ Ability: Rock Head
+ - Tackle
+ - Defense Curl
+@@ -18024,16 +18068,10 @@
+ AI: Basic Trainer
+
+ Lotad
+-Level: 12
++Level: 13
+ Ability: Swift Swim
+ - Absorb
+ - Growl
+-
+-Budew
+-Level: 13
+-Ability: Natural Cure
+-- Absorb
+-- Growth
+
+ === TRAINER_MERIDIAN_GYM_MALLOW ===
+ Name: MALLOW
+@@ -18049,12 +18087,6 @@
+ - Absorb
+ - Stun Spore
+
+-Grotle
+-Level: 14
+-Ability: Overgrow
+-- Razor Leaf
+-- Withdraw
+-
+ === TRAINER_MERIDIAN_GYM_PYRA ===
+ Name: PYRA
+ Class: Expert
+@@ -18064,7 +18096,7 @@
+ AI: Basic Trainer
+
+ Numel
+-Level: 16
++Level: 23
+ Ability: Simple
+ - Incinerate
+ - Bulldoze
+@@ -18078,13 +18110,13 @@
+ AI: Basic Trainer
+
+ Growlithe
+-Level: 16
++Level: 22
+ Ability: Intimidate
+ - Ember
+ - Bite
+
+ Torkoal
+-Level: 17
++Level: 22
+ Ability: White Smoke
+ - Ember
+ - Clear Smog
+@@ -18423,7 +18455,7 @@
+ AI: Basic Trainer
+
+ Tympole
+-Level: 23
++Level: 26
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mud Shot
+@@ -18437,15 +18469,8 @@
+ Music: Female
+ AI: Basic Trainer
+
+-Wingull
+-Level: 23
+-Ability: Keen Eye
+-- Wing Attack
+-- Water Pulse
+-- Quick Attack
+-
+ Marill
+-Level: 24
++Level: 26
+ Ability: Thick Fat
+ - Aqua Tail
+ - Slam
+@@ -18642,13 +18667,13 @@
+ AI: Basic Trainer
+
+ Magnemite
+-Level: 26
++Level: 29
+ Ability: Sturdy
+ - Supersonic
+ - Thunder Shock
+
+ Electrike
+-Level: 26
++Level: 29
+ Ability: Lightning Rod
+ - Shock Wave
+ - Thunder Fang
+@@ -18662,13 +18687,13 @@
+ AI: Basic Trainer
+
+ Dedenne
+-Level: 27
++Level: 29
+ Ability: Cheek Pouch
+ - Nuzzle
+ - Parabolic Charge
+
+ Electrike
+-Level: 27
++Level: 29
+ Ability: Static
+ - Shock Wave
+ - Quick Attack
+@@ -18680,12 +18705,6 @@
+ Gender: Male
+ Music: Cool
+ AI: Basic Trainer
+-
+-Manectric
+-Level: 27
+-Ability: Lightning Rod
+-- Shock Wave
+-- Bite
+
+ Magneton
+ Level: 30
+@@ -18809,14 +18828,8 @@
+ Music: Cool
+ AI: Basic Trainer
+
+-Rookidee
+-Level: 29
+-Ability: Keen Eye
+-- Pluck
+-- Hone Claws
+-
+ Swellow
+-Level: 30
++Level: 36
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
+@@ -18829,14 +18842,8 @@
+ Music: Girl
+ AI: Basic Trainer
+
+-Wingull
+-Level: 29
+-Ability: Hydration
+-- Water Pulse
+-- Wing Attack
+-
+ Fletchinder
+-Level: 30
++Level: 36
+ Ability: Flame Body
+ - Flame Charge
+ - Quick Attack
+@@ -18849,14 +18856,8 @@
+ Music: Male
+ AI: Basic Trainer
+
+-Corvisquire
+-Level: 31
+-Ability: Unnerve
+-- Pluck
+-- Taunt
+-
+ Staravia
+-Level: 31
++Level: 36
+ Ability: Intimidate
+ - Wing Attack
+ - Quick Attack
+@@ -18870,16 +18871,10 @@
+ AI: Basic Trainer
+
+ Pelipper
+-Level: 32
++Level: 36
+ Ability: Keen Eye
+ - Water Pulse
+ - Wing Attack
+-
+-Swellow
+-Level: 32
+-Ability: Guts
+-- Aerial Ace
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_HALE ===
+ Name: HALE
+@@ -19142,17 +19137,17 @@
+ Music: Female
+ AI: Basic Trainer
+
++Swinub
++Level: 39
++Ability: Oblivious
++- Ice Shard
++- Mud-Slap
++
+ Snover
+-Level: 33
++Level: 39
+ Ability: Snow Warning
+ - Razor Leaf
+ - Icy Wind
+-
+-Swinub
+-Level: 33
+-Ability: Oblivious
+-- Ice Shard
+-- Mud-Slap
+
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE ===
+ Name: NEVE
+@@ -19163,13 +19158,13 @@
+ AI: Basic Trainer
+
+ Sealeo
+-Level: 34
++Level: 39
+ Ability: Thick Fat
+ - Aurora Beam
+ - Water Pulse
+
+ Vanillite
+-Level: 34
++Level: 39
+ Ability: Ice Body
+ - Icy Wind
+ - Mist
+@@ -19183,13 +19178,13 @@
+ AI: Basic Trainer
+
+ Swinub
+-Level: 35
++Level: 39
+ Ability: Snow Cloak
+ - Ice Shard
+ - Powder Snow
+
+ Vanillish
+-Level: 35
++Level: 39
+ Ability: Ice Body
+ - Icy Wind
+ - Avalanche
+@@ -19203,16 +19198,10 @@
+ AI: Basic Trainer
+
+ Sealeo
+-Level: 37
++Level: 40
+ Ability: Thick Fat
+ - Aurora Beam
+ - Body Slam
+-
+-Piloswine
+-Level: 38
+-Ability: Thick Fat
+-- Ice Fang
+-- Ice Shard
+
+ === TRAINER_MERIDIAN_MOOR_GARTH ===
+ Name: GARTH

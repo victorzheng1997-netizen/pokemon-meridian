@@ -121,11 +121,11 @@ script MeridianHighmoorGym_Shear {
 }
 
 text MeridianHighmoorGym_ShearIntro {
-    format("Water from one wing, fire from the other! Which one will you block?")
+    format("Feel that draft? Fletchinder will warm it right up!")
 }
 
 text MeridianHighmoorGym_ShearLost {
-    format("You blocked both!")
+    format("All that heat and we still got blown off course!")
 }
 
 script MeridianHighmoorGym_Kite {
@@ -134,7 +134,7 @@ script MeridianHighmoorGym_Kite {
 }
 
 text MeridianHighmoorGym_KiteIntro {
-    format("Taunt first, then glare! My team doesn't let you plan ahead.")
+    format("One glare from Staravia can spoil a good plan. Let's see yours!")
 }
 
 text MeridianHighmoorGym_KiteLost {
