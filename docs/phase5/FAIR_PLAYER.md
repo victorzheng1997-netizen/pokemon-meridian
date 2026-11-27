@@ -11,10 +11,12 @@ Use this protocol for automated campaign pacing and battle-balance runs. Start f
 
 - Choose attacks by expected damage using the known matchup, power, accuracy, STAB, type effectiveness and relevant battle effects. Keep viable coverage in reserve for opponents who need it. Use stronger alternatives where they preserve that coverage.
 - Switch when the lead is losing the exchange and a partner can take the hit better or hit super-effectively. Account for the incoming hit on the switch.
-- Heal only when the Pokémon's expected HP after the opponent's next hit is higher with the item than it would be without it. Include the HP cap and incoming damage in the comparison. Apply the same rule at every Speed matchup. Count the item only after confirming the bag quantity decreased. Log the actual HP after the exchange.
+- A heal is eligible when the Pokémon's expected HP after the opponent's next hit is strictly higher with the item than without it. Compare the two post-hit values using the HP cap and incoming damage. This applies at every Speed matchup and can allow a heal even if the expected result is below the Pokémon's pre-turn HP. Use the same comparison on successive turns. Let the earned bag supply determine how many items are available. Count a heal after confirming the bag quantity decreased. Log both expected values, the bag change and the actual HP after the exchange.
 
 ## Run log and evidence
 
 Record the ROM and ELF hashes, source revision, earned checkpoint, starter and Exp. Share setting. For each leg, log the route and grass crossings, wild encounters fought and their outcomes, catch attempts and results, trainer wins, supplies consumed and whiteouts. For each target attempt, record each party member's level at turn one, the starter's level and the party maximum, whether starter parity held, the battle result, and any preparation since the previous attempt. Include the decisive move, switch and heal exchanges on a stall or loss.
 
 Fair-player parity evidence requires the starter or its evolution to be tied for highest level or higher at turn one and a run that followed this protocol. Record first attempts and retries separately. Flee-all runs, grass-free shortcuts, drivers that ignore damage or item outcomes, and runs below parity are diagnostic stress tests. Report their results separately from fair-player parity evidence.
+
+List any extra driver rule that constrains play as a deviation in the report. A pre-turn HP threshold, a minimum healing margin above the post-hit comparison, a ban on consecutive heals or a per-route heal cap each makes the affected run diagnostic.
