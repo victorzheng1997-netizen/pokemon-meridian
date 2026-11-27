@@ -124,4 +124,27 @@ The Fennekin Share-on replay on the original matrix ROM lost at 19 / 19 and won 
 
 The matrix logged two losses for each Turtwig configuration. Both brought Lv. 17 Buizel. Share off had Lv. 3 Wingull and Lv. 9 Shellos in reserve, while Share on had Lv. 15–16 Wingull and added Lv. 13 Chewtle on retry. Local route replays stopped before Tilda, so I positioned copies of the earned Reed saves in Cinder Quay to isolate the matchups. Those copies arrived at 16 / 16 and 17 / 17, before the original parties added Buizel. Both got past Growlithe and lost to Carkol. Share off let Carkol gain Speed with Rapid Spin and Flame Charge after using up Shellos on Growlithe. Share on chose Quick Attack for 2 HP after Wingull's Water Gun had done 12 HP, then Staravia stayed in to use a resisted Wing Attack on Carkol. These controls show how the earlier parties lose their Water coverage. The original matrix did not record individual exchanges. [Share-off control](../../.local/qa/sol-gym-curve-route-recheck/isolated-turtwig-off.log) · [Share-on control](../../.local/qa/sol-gym-curve-route-recheck/isolated-turtwig-on.log)
 
-Tilda's team stays in the candidate. For the scored rerun, fight incidental wild encounters on the route and log each leg. Heal promptly after Finn, compare damage and turn order before using priority moves, and keep healthy Water or Ground coverage for Carkol and Numel. Use special damage against Torkoal where practical, account for White Smoke, and count a healing item as used only when the game consumes it. Recheck Nibs from `01-shoal` for Fennekin in both Share settings. Resume Tilda from `02-reed` for Turtwig on/off and Fennekin on, and Orrin from `03-kiln` for Fennekin off and Froakie on/off. Continue earned runs through the paired Summit paths. The checkpoint campaign outcomes are pending.
+Tilda's team stayed in the candidate. The recheck used earned saves at `01-shoal` for Nibs, `02-reed` for Tilda and `03-kiln` for Orrin.
+
+### Earned checkpoint recheck results (`1bad8b1`)
+
+Both ROM and ELF hashes matched. All 21 copied source saves matched their originals byte for byte. The eight branch logs contain 31 target attempts, all at starter parity with the expected Exp. Share setting. Every counted target battle item matched a decrease in the bag. [Neon report and exchanges](../../.local/qa/neon-gym-curve-recheck/REPORT.md)
+
+| Target | Configuration | Attempt 1 | Attempt 2 |
+| --- | --- | --- | --- |
+| Nibs | Fennekin, Share off | 14 / 14 loss | 15 / 15 win |
+| Nibs | Fennekin, Share on | 15 / 15 win | — |
+| Tilda | Turtwig, Share off | 18 / 18 loss | 18 / 18 loss |
+| Tilda | Turtwig, Share on | 18 / 18 loss | 18 / 18 loss |
+| Tilda | Fennekin, Share on | 19 / 19 loss | 21 / 21 loss |
+| Orrin | Fennekin, Share off | 24 / 24 loss | 25 / 25 loss |
+| Orrin | Froakie, Share off | 23 / 23 loss | 24 / 24 loss |
+| Orrin | Froakie, Share on | 23 / 23 loss | 23 / 23 loss |
+
+Both Fennekin runs cleared Pump House Noll and Etta on their first attempt, confirmed Whismur in Nibs's party, and passed native Continue after Pump House. They fought and won three and two incidental wild encounters respectively.
+
+All three Reed branches beat Finn. Both Turtwig parties lacked the Lv. 17 Buizel they had brought to the original matrix and lost all four attempts to Tilda's lead Growlithe. Staravia's Wing Attack repeatedly did about 10 HP while Growlithe built up Attack. Fennekin with Share on reached Torkoal on the retry, with the party's Water coverage already down. The recheck uses a stricter route than the earlier Mudbray diagnostic, which won at the same starter level. These losses establish the result for the tested parties and tactics.
+
+All three Kiln branches beat Beck and Ivo. Compared with the original Orrin attempts, first arrivals rose by one or two levels. All six Orrin attempts reached Loudred, and two beat it before losing to Linoone. The Froakie Share-on opener logged a Potion that left Frogadier at 23 HP after the exchange, down from 40 HP. The driver verified consumption but still allowed some heals to lose HP overall under its faster-attacker exception.
+
+The shortest Sedge Flats and Kiln Road paths crossed no grass. All six campaign branches recorded zero incidental wild battles under the new policy. The final earned checkpoints stayed at Reed or Kiln. Renn, Halda, Corwin, Petra and both Summit continuations remain untested. These results add evidence about the shortest road and the checkpoint parties. A balance decision should account for both the limited preparation and the remaining driver behavior.
