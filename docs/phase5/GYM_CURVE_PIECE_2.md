@@ -43,9 +43,9 @@ I also tested more legal Pokémon in existing parties. Additional slots on Kiln 
 
 ## Rod cap candidate
 
-Cap each row at the ace of the first reachable Gym after both its bank and its rod become available. The stage is the later of those two prerequisites. Audit results cover 220 rows, including the separate night tables. Twenty rows first become available after the Gym circuit. All 46 changes are Super Rod rows first reachable after Renn and before Halda. This covers Foghorn Walk, Fogwatch Village, Dry Dock, Wrackford, Bellmouth and the affected earlier banks reachable by backtracking. [Slot-by-slot proposal](../../.local/qa/sol-gym-curve-piece2-plan/candidate-rod-slots.json)
+Cap each row at the ace of the first reachable Gym after both its bank and its rod become available. The stage is the later of those two prerequisites. Audit results cover 220 rows, including the separate night tables. Twenty rows first become available after the Gym circuit. The 46 changes all affect the Super Rod. Forty-one use Halda's Lv. 33 cap, including Foghorn Walk, Fogwatch, Dry Dock, Wrackford, Bellmouth and earlier banks reachable by backtracking. Five in Coldrun Village use Petra's Lv. 46 cap because the village opens after the Summit Badge. [Slot-by-slot proposal](../../.local/qa/sol-gym-curve-piece2-plan/candidate-rod-slots.json)
 
-Shift each over-cap band down to Lv. 33 while keeping its width where the evolution floor allows it. Use Binacle in twelve slots capped below Barbaracle's Lv. 39 evolution floor. Replace the one pre-Halda Seismitoad slot with Palpitoad because Seismitoad evolves at Lv. 36. Palpitoad can still evolve at Lv. 36, and Barbaracle remains available after Halda. Preserve the native slot weights. Surf remains a post-Glacier method in the model and enters the Crown Landing playcheck. [Audit log](../../.local/qa/sol-gym-curve-piece2-plan/candidate-rods.log)
+Shift each over-cap band down to its cap while keeping its width where the evolution floor allows it. Use Binacle in twelve slots capped below Barbaracle's Lv. 39 evolution floor. Replace the one pre-Halda Seismitoad slot with Palpitoad because Seismitoad evolves at Lv. 36. Palpitoad can still evolve at Lv. 36, and Barbaracle remains available after Halda. Preserve the native slot weights. Surf remains a post-Glacier method in the model and enters the Crown Landing playcheck. [Audit log](../../.local/qa/sol-gym-curve-piece2-plan/candidate-rods.log)
 
 ## Junior evolutions
 
@@ -65,3 +65,23 @@ Leave Luce's Electrike 27, Iva's Tympole 26 and Kite's Staravia 36 in the first 
 Update the live curve inputs and compare required, optional and eight-wild-win routes for both Share settings. The most important early test is a Gemma win at starter parity for all three starters without dedicated grinding, with separate first-attempt and retry results. Run the [six earned starter × Exp. Share configurations](GYM_CURVE_NEON_QA.md) through the existing checkpoints, including native Continue after each Gym and paired required/optional legs after Summit. Log turn-one starter level and party maximum, catches, trainer and wild wins, supplies and whiteouts. Run the pinned legality check and regenerate availability from the final candidate. The planning audit used source data and modeled EXP only.
 
 Apply Claude's approved two-line text when a build next touches the Coldrun guide. It reads “FIGHTING moves crack ICE, but” on line one and “they can't touch FROSLASS.” on line two.
+
+## ROM candidate after review
+
+The candidate implements Claude's approved three-part EXP variant, the six junior evolutions, the rod caps and the Coldrun guide edit. It adjusts 70 parties, adds 20 Pokémon to existing teams and edits 65 land encounter slots. The one optional EXP trim brings Foghorn Kell's pair down to Lv. 26. The complete Exp. Share-on model still projects Lv. 35 before Halda, two above her ace. Claude approved recording that deviation after one trim. The required Exp. Share-off medians before Orrin, Corwin and Petra are 21, 31 and 35. [Final projection](../../.local/qa/sol-gym-curve-piece2/projection.log) · [Exact levels](../../.local/qa/sol-gym-curve-piece2/candidate-levels.json)
+
+Bram's Lv. 36 Gigalith uses Boldore's supported Linking Cord evolution as its single-save method. Quay Supply stocks Linking Cords. The pinned Generation 9 trainer audit reported zero problems. The changed wild rows passed the evolution-floor check, including Palpitoad at Lv. 33 above its Lv. 25 floor. The validator passed 107 maps and generated the updated availability report. The revised Coldrun page and its repeat interaction passed in mGBA. [Trainer legality](../../.local/qa/sol-gym-curve-piece2/legality.log) · [Coldrun dialogue](../../.local/qa/sol-gym-curve-piece2/coldrun-guide.log)
+
+### Gemma parity check
+
+Three muted New Game runs used Exp. Share off. Each scored attempt started with the starter tied for the highest party level. These routes used trainer fights, catches, clinic stops and shop purchases, with zero dedicated wild training wins. The Froakie preparation branch used an earned save before its first Gym attempt.
+
+| Starter | First attempt, starter / party max | Retry, starter / party max |
+| --- | --- | --- |
+| Turtwig | Lost at 12 / 12 | Won at 12 / 12 after a clinic return and potion restock. |
+| Fennekin | Lost at 12 / 12 | Won at 12 / 12. Shellos and Makuhita covered the Rock matchups. |
+| Froakie | Lost at 12 / 12 | Lost at 13 / 13 with Lv. 9 Makuhita, then at 14 / 14 after catching Lv. 9 Shellos and beating Reeve and Inlet. Rockruff ended all three attempts. |
+
+The original Froakie driver also ran ten unadjusted retries after its first loss before it was stopped. Its Save and Continue progression and accumulated battle EXP stay outside the preparation branch. Turtwig and Fennekin passed native Continue with the Shoal Badge, Rock Tomb and their party intact, then walked out the Gym door. The full starter × Exp. Share matrix is pending the Froakie result review. [Turtwig](../../.local/qa/sol-gym-curve-piece2/gemma-turtwig.log) · [Fennekin](../../.local/qa/sol-gym-curve-piece2/gemma-fennekin.log) · [Froakie](../../.local/qa/sol-gym-curve-piece2/gemma-froakie.log) · [Makuhita retry](../../.local/qa/sol-gym-curve-piece2/gemma-froakie-adapted.log) · [Cave retry](../../.local/qa/sol-gym-curve-piece2/gemma-froakie-cave.log)
+
+ROM SHA-256 `d2c25946fbc186c8fe20bd4dd2c559ec3173ef394d5ce87c951776f4142043fa`. ELF SHA-256 `ffb34733fa458b855fb3c6b2cf5e1b182ec60bd7d70ef097f4454697a28a8910`. [ROM](../../.local/qa/sol-gym-curve-piece2/pokeemerald.gba) · [ELF](../../.local/qa/sol-gym-curve-piece2/pokeemerald.elf)

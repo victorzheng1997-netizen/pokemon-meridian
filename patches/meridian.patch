@@ -11321,3 +11321,2076 @@ diff --git a/src/overworld.c b/src/overworld.c
              position = GetMeridianShoreResumePosition(location->mapNum, position, sResumePositions[location->mapNum]);
          else if (UNPACK_ELEVATION(block) == ELEVATION_SURF)
          {
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -16899,7 +16899,7 @@
+ Music: Male
+
+ Surskit
+-Level: 4
++Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Water Gun
+
+@@ -16911,12 +16911,12 @@
+ Music: Female
+
+ Dewpider
+-Level: 4
++Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Bug Bite
+
+ Wingull
+-Level: 5
++Level: 6
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Growl
+ - Quick Attack
+@@ -16929,7 +16929,7 @@
+ Music: Male
+
+ Shroomish
+-Level: 6
++Level: 7
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Tackle
+ - Absorb
+@@ -16942,13 +16942,13 @@
+ Music: Female
+
+ Tympole
+-Level: 7
++Level: 8
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Echoed Voice
+ - Growl
+
+ Marill
+-Level: 7
++Level: 9
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Tackle
+ - Defense Curl
+@@ -16962,12 +16962,12 @@
+ AI: Check Bad Move
+
+ Geodude
+-Level: 8
++Level: 9
+ - Tackle
+ - Defense Curl
+
+ Roggenrola
+-Level: 8
++Level: 9
+ - Tackle
+ - Sand Attack
+
+@@ -16980,12 +16980,12 @@
+ AI: Check Bad Move
+
+ Zubat
+-Level: 8
++Level: 9
+ - Absorb
+ - Astonish
+
+ Shellos
+-Level: 9
++Level: 10
+ - Water Gun
+ - Mud Slap
+
+@@ -17039,7 +17039,7 @@
+ Music: Male
+
+ Starly
+-Level: 11
++Level: 12
+ - Wing Attack
+ - Quick Attack
+ - Growl
+@@ -17052,7 +17052,7 @@
+ Music: Male
+
+ Venipede
+-Level: 12
++Level: 13
+ - Poison Tail
+ - Rollout
+ - Defense Curl
+@@ -17065,7 +17065,7 @@
+ Music: Female
+
+ Shinx
+-Level: 11
++Level: 13
+ Ability: Rivalry
+ - Thunder Shock
+ - Tackle
+@@ -17079,7 +17079,7 @@
+ Music: Hiker
+
+ Makuhita
+-Level: 12
++Level: 14
+ Ability: Thick Fat
+ - Fake Out
+ - Arm Thrust
+@@ -17093,7 +17093,7 @@
+ Music: Male
+
+ Wooper
+-Level: 12
++Level: 14
+ Ability: Damp
+ - Water Gun
+ - Mud Shot
+@@ -17150,19 +17150,26 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Wingull
+-Level: 15
++Level: 17
+ - Water Gun
+ - Wing Attack
+ - Quick Attack
+ - Supersonic
+
+ Rockruff @ Oran Berry
+-Level: 16
++Level: 18
+ - Rock Throw
+ - Howl
+ - Tackle
+ - Leer
+
++Staravia
++Level: 18
++Ability: Intimidate
++- Wing Attack
++- Quick Attack
++- Double Team
++
+ === TRAINER_MERIDIAN_LINN ===
+ Name: LINN
+ Class: Camper
+@@ -17171,10 +17178,17 @@
+ Music: Male
+
+ Buizel
+-Level: 16
++Level: 18
+ - Water Gun
+ - Quick Attack
+ - Tackle
++
++Marill
++Level: 18
++Ability: Thick Fat
++- Water Gun
++- Rollout
++- Defense Curl
+
+ === TRAINER_MERIDIAN_KIT ===
+ Name: KIT
+@@ -17183,7 +17197,7 @@
+ Gender: Male
+ Music: Hiker
+
+-Rolycoly
++Carkol
+ Level: 23
+ - Smack Down
+ - Rapid Spin
+@@ -17289,14 +17303,14 @@
+ Music: Male
+
+ Chewtle
+-Level: 22
++Level: 24
+ Ability: Strong Jaw
+ - Water Gun
+ - Bite
+ - Headbutt
+
+ Wingull
+-Level: 22
++Level: 24
+ Ability: Keen Eye
+ - Water Pulse
+ - Wing Attack
+@@ -17464,18 +17478,25 @@
+ Music: Male
+
+ Boldore
+-Level: 32
++Level: 36
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+ - Iron Defense
+
+ Krokorok
+-Level: 32
++Level: 36
+ Ability: Intimidate
+ - Dig
+ - Bite
+ - Sand Tomb
++
++Gigalith
++Level: 36
++Ability: Sturdy
++- Rock Slide
++- Headbutt
++- Rock Blast
+
+ === TRAINER_MERIDIAN_NILA ===
+ Name: NILA
+@@ -17539,21 +17560,21 @@
+ Music: Female
+
+ Boldore
+-Level: 35
++Level: 39
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+ - Iron Defense
+
+ Vanillish
+-Level: 36
++Level: 40
+ Ability: Ice Body
+ - Icy Wind
+ - Ice Beam
+ - Uproar
+
+ Corvisquire
+-Level: 37
++Level: 40
+ Ability: Keen Eye
+ - Pluck
+ - Taunt
+@@ -17662,14 +17683,14 @@
+ Music: Female
+
+ Swellow
+-Level: 34
++Level: 40
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
+ - Focus Energy
+
+ Piloswine
+-Level: 36
++Level: 41
+ Ability: Thick Fat
+ - Ice Fang
+ - Ice Shard
+@@ -17721,7 +17742,7 @@
+ Music: Male
+
+ Chewtle
+-Level: 21
++Level: 24
+ Ability: Strong Jaw
+ - Water Gun
+ - Bite
+@@ -17734,13 +17755,13 @@
+ Music: Male
+
+ Magnemite
+-Level: 21
++Level: 25
+ Ability: Sturdy
+ - Thunder Shock
+ - Supersonic
+
+ Whismur
+-Level: 20
++Level: 24
+ Ability: Soundproof
+ - Echoed Voice
+ - Astonish
+@@ -17753,13 +17774,13 @@
+ Music: Male
+
+ Shellos
+-Level: 21
++Level: 24
+ Ability: Sticky Hold
+ - Water Pulse
+ - Mud-Slap
+
+ Dewpider
+-Level: 21
++Level: 25
+ Ability: Water Bubble
+ - Bubble Beam
+ - Bug Bite
+@@ -17772,7 +17793,7 @@
+ Music: Male
+
+ Binacle
+-Level: 22
++Level: 25
+ Ability: Tough Claws
+ - Fury Cutter
+ - Water Gun
+@@ -17785,13 +17806,13 @@
+ Music: Male
+
+ Carkol
+-Level: 22
++Level: 26
+ Ability: Steam Engine
+ - Flame Charge
+ - Smack Down
+
+ Electrike
+-Level: 22
++Level: 26
+ Ability: Lightning Rod
+ - Shock Wave
+ - Quick Attack
+@@ -17804,16 +17825,30 @@
+ Music: Male
+
+ Rolycoly
+-Level: 17
++Level: 21
+ Ability: Heatproof
+ - Smack Down
+ - Rapid Spin
+
+ Numel
+-Level: 17
++Level: 21
+ Ability: Simple
+ - Ember
+ - Bulldoze
++
++Mudbray
++Level: 21
++Ability: Stamina
++- Bulldoze
++- Double Kick
++- Stomp
++
++Carkol
++Level: 22
++Ability: Steam Engine
++- Smack Down
++- Flame Charge
++- Rapid Spin
+
+ === TRAINER_MERIDIAN_KILN_BECK ===
+ Name: BECK
+@@ -17823,10 +17858,24 @@
+ Music: Male
+
+ Growlithe
+-Level: 18
++Level: 22
+ Ability: Intimidate
+ - Ember
+ - Bite
++
++Mudbray
++Level: 22
++Ability: Stamina
++- Bulldoze
++- Double Kick
++- Stomp
++
++Carkol
++Level: 23
++Ability: Steam Engine
++- Smack Down
++- Flame Charge
++- Rapid Spin
+
+ === TRAINER_MERIDIAN_KILN_NELL ===
+ Name: NELL
+@@ -17836,16 +17885,23 @@
+ Music: Female
+
+ Whismur
+-Level: 17
++Level: 21
+ Ability: Soundproof
+ - Echoed Voice
+ - Astonish
+
+ Roggenrola
+-Level: 18
++Level: 22
+ Ability: Sturdy
+ - Smack Down
+ - Mud-Slap
++
++Loudred
++Level: 22
++Ability: Soundproof
++- Echoed Voice
++- Bite
++- Astonish
+
+ === TRAINER_MERIDIAN_KILN_SAL ===
+ Name: SAL
+@@ -17855,16 +17911,23 @@
+ Music: Male
+
+ Sandile
+-Level: 18
++Level: 22
+ Ability: Moxie
+ - Sand Tomb
+ - Bite
+
+ Mudbray
+-Level: 18
++Level: 23
+ Ability: Stamina
+ - Mud-Slap
+ - Bulldoze
++
++Carkol
++Level: 23
++Ability: Steam Engine
++- Smack Down
++- Flame Charge
++- Rapid Spin
+
+ === TRAINER_MERIDIAN_KILN_EDDA ===
+ Name: EDDA
+@@ -17874,10 +17937,24 @@
+ Music: Female
+
+ Torkoal
+-Level: 19
++Level: 24
+ Ability: White Smoke
+ - Ember
+ - Clear Smog
++
++Numel
++Level: 23
++Ability: Simple
++- Ember
++- Bulldoze
++- Focus Energy
++
++Growlithe
++Level: 24
++Ability: Intimidate
++- Flame Wheel
++- Bite
++- Helping Hand
+
+ === TRAINER_MERIDIAN_FOGHORN_ALBA ===
+ Name: ALBA
+@@ -17887,13 +17964,13 @@
+ Music: Female
+
+ Wingull
+-Level: 22
++Level: 24
+ Ability: Keen Eye
+ - Water Pulse
+ - Wing Attack
+
+ Buizel
+-Level: 22
++Level: 25
+ Ability: Swift Swim
+ - Water Gun
+ - Quick Attack
+@@ -17906,7 +17983,7 @@
+ Music: Male
+
+ Lombre
+-Level: 22
++Level: 25
+ Ability: Rain Dish
+ - Mega Drain
+ - Astonish
+@@ -17919,13 +17996,13 @@
+ Music: Female
+
+ Shroomish
+-Level: 23
++Level: 26
+ Ability: Effect Spore
+ - Mega Drain
+ - Stun Spore
+
+ Taillow
+-Level: 23
++Level: 26
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
+@@ -17938,13 +18015,13 @@
+ Music: Male
+
+ Gligar
+-Level: 23
++Level: 26
+ Ability: Hyper Cutter
+ - Quick Attack
+ - Acrobatics
+
+ Drednaw
+-Level: 23
++Level: 26
+ Ability: Strong Jaw
+ - Razor Shell
+ - Bite
+@@ -17958,7 +18035,7 @@
+ AI: Basic Trainer
+
+ Surskit
+-Level: 5
++Level: 6
+ Ability: Swift Swim
+ - Water Gun
+
+@@ -17971,7 +18048,7 @@
+ AI: Basic Trainer
+
+ Shellos
+-Level: 5
++Level: 6
+ Ability: Sticky Hold
+ - Mud-Slap
+ - Water Gun
+@@ -17986,7 +18063,7 @@
+ AI: Basic Trainer
+
+ Lotad
+-Level: 6
++Level: 7
+ Ability: Swift Swim
+ - Absorb
+ - Astonish
+@@ -18000,7 +18077,7 @@
+ AI: Basic Trainer
+
+ Wooper
+-Level: 6
++Level: 8
+ Ability: Damp
+ - Water Gun
+ - Tail Whip
+@@ -18014,7 +18091,7 @@
+ AI: Basic Trainer
+
+ Binacle
+-Level: 7
++Level: 8
+ Ability: Tough Claws
+ - Scratch
+ - Withdraw
+@@ -18130,7 +18207,7 @@
+ AI: Basic Trainer
+
+ Machop
+-Level: 12
++Level: 13
+ Ability: Guts
+ - Low Kick
+ - Leer
+@@ -18145,7 +18222,7 @@
+ AI: Basic Trainer
+
+ Tympole
+-Level: 13
++Level: 14
+ Ability: Hydration
+ - Echoed Voice
+ - Acid
+@@ -18160,18 +18237,25 @@
+ AI: Basic Trainer
+
+ Rolycoly
+-Level: 13
++Level: 14
+ Ability: Heatproof
+ - Smack Down
+ - Rapid Spin
+ - Tackle
+
+ Chewtle
+-Level: 12
++Level: 13
+ Ability: Strong Jaw
+ - Water Gun
+ - Bite
+ - Tackle
++
++Shellos
++Level: 14
++Ability: Storm Drain
++- Water Gun
++- Mud-Slap
++- Harden
+
+ === TRAINER_MERIDIAN_TUNNEL_ORLO ===
+ Name: ORLO
+@@ -18349,7 +18433,7 @@
+ AI: Basic Trainer
+
+ Trapinch
+-Level: 20
++Level: 22
+ Ability: Hyper Cutter
+ - Bite
+ - Bulldoze
+@@ -18364,14 +18448,14 @@
+ AI: Basic Trainer
+
+ Carkol
+-Level: 20
++Level: 22
+ Ability: Flame Body
+ - Flame Charge
+ - Smack Down
+ - Rapid Spin
+
+ Sandile
+-Level: 21
++Level: 23
+ Ability: Intimidate
+ - Bite
+ - Dig
+@@ -18386,7 +18470,7 @@
+ AI: Basic Trainer
+
+ Loudred
+-Level: 22
++Level: 26
+ Ability: Soundproof
+ - Echoed Voice
+ - Bite
+@@ -18394,7 +18478,7 @@
+ - Pound
+
+ Binacle
+-Level: 23
++Level: 27
+ Ability: Tough Claws
+ - Water Gun
+ - Ancient Power
+@@ -18410,7 +18494,7 @@
+ AI: Basic Trainer
+
+ Magnemite
+-Level: 21
++Level: 24
+ Ability: Sturdy
+ - Spark
+ - Gyro Ball
+@@ -18425,7 +18509,7 @@
+ AI: Basic Trainer
+
+ Makuhita
+-Level: 22
++Level: 25
+ Ability: Thick Fat
+ - Force Palm
+ - Knock Off
+@@ -18440,7 +18524,7 @@
+ AI: Basic Trainer
+
+ Carkol
+-Level: 24
++Level: 27
+ Ability: Flame Body
+ - Flame Charge
+ - Smack Down
+@@ -18672,7 +18756,7 @@
+ - Supersonic
+ - Thunder Shock
+
+-Electrike
++Manectric
+ Level: 29
+ Ability: Lightning Rod
+ - Shock Wave
+@@ -18692,7 +18776,7 @@
+ - Nuzzle
+ - Parabolic Charge
+
+-Electrike
++Manectric
+ Level: 29
+ Ability: Static
+ - Shock Wave
+@@ -18721,17 +18805,24 @@
+ AI: Check Bad Move
+
+ Electrike
+-Level: 31
++Level: 34
+ Ability: Lightning Rod
+ - Shock Wave
+ - Bite
+ - Thunder Wave
+
+ Corvisquire
+-Level: 32
++Level: 35
+ Ability: Keen Eye
+ - Pluck
+ - Taunt
++
++Swellow
++Level: 35
++Ability: Guts
++- Wing Attack
++- Quick Attack
++- Focus Energy
+
+ === TRAINER_MERIDIAN_COPPERLINE_RHO ===
+ Name: RHO
+@@ -18742,16 +18833,23 @@
+ AI: Basic Trainer
+
+ Boldore
+-Level: 32
++Level: 36
+ Ability: Sturdy
+ - Rock Slide
+ - Iron Defense
+
+ Swellow
+-Level: 32
++Level: 37
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
++
++Boldore
++Level: 36
++Ability: Sturdy
++- Rock Slide
++- Smack Down
++- Headbutt
+
+ === TRAINER_MERIDIAN_COPPERLINE_THANE ===
+ Name: THANE
+@@ -18762,10 +18860,17 @@
+ AI: Basic Trainer
+
+ Boldore
+-Level: 30
++Level: 33
+
+ Rookidee
+-Level: 30
++Level: 33
++
++Swellow
++Level: 34
++Ability: Guts
++- Wing Attack
++- Quick Attack
++- Focus Energy
+
+ === TRAINER_MERIDIAN_COPPERLINE_WREN ===
+ Name: WREN
+@@ -18776,10 +18881,17 @@
+ AI: Basic Trainer
+
+ Manectric
+-Level: 30
++Level: 34
+
+ Corvisquire
+-Level: 31
++Level: 35
++
++Staraptor
++Level: 35
++Ability: Intimidate
++- Aerial Ace
++- Quick Attack
++- Close Combat
+
+ === TRAINER_MERIDIAN_COPPERLINE_AVERY ===
+ Name: AVERY
+@@ -18790,7 +18902,21 @@
+ AI: Basic Trainer
+
+ Swellow
+-Level: 31
++Level: 35
++
++Boldore
++Level: 35
++Ability: Sturdy
++- Rock Slide
++- Smack Down
++- Headbutt
++
++Manectric
++Level: 36
++Ability: Static
++- Shock Wave
++- Bite
++- Quick Attack
+
+ === TRAINER_MERIDIAN_COPPERLINE_ROWAN ===
+ Name: ROWAN
+@@ -18801,10 +18927,17 @@
+ AI: Basic Trainer
+
+ Corvisquire
+-Level: 31
++Level: 35
+
+ Magnemite
+-Level: 31
++Level: 35
++
++Magneton
++Level: 35
++Ability: Sturdy
++- Spark
++- Thunder Wave
++- Magnet Rise
+
+ === TRAINER_MERIDIAN_COPPERLINE_PERRIN ===
+ Name: PERRIN
+@@ -18815,10 +18948,17 @@
+ AI: Basic Trainer
+
+ Gligar
+-Level: 32
++Level: 36
+
+ Swellow
+-Level: 32
++Level: 37
++
++Swellow
++Level: 37
++Ability: Guts
++- Wing Attack
++- Quick Attack
++- Focus Energy
+
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_FINCH ===
+ Name: FINCH
+@@ -18885,14 +19025,14 @@
+ AI: Check Bad Move
+
+ Corvisquire
+-Level: 32
++Level: 37
+ Ability: Keen Eye
+ - Pluck
+ - Taunt
+ - Scary Face
+
+ Electrike
+-Level: 32
++Level: 38
+ Ability: Lightning Rod
+ - Shock Wave
+ - Bite
+@@ -18907,7 +19047,7 @@
+ AI: Basic Trainer
+
+ Magneton
+-Level: 33
++Level: 37
+ Ability: Sturdy
+ - Spark
+ - Tri Attack
+@@ -18922,14 +19062,14 @@
+ AI: Check Bad Move
+
+ Pelipper
+-Level: 33
++Level: 38
+ Ability: Keen Eye
+ - Water Pulse
+ - Wing Attack
+ - Protect
+
+ Dedenne
+-Level: 33
++Level: 39
+ Ability: Cheek Pouch
+ - Parabolic Charge
+ - Nuzzle
+@@ -18944,14 +19084,14 @@
+ AI: Basic Trainer
+
+ Manectric
+-Level: 34
++Level: 39
+ Ability: Static
+ - Thunder Fang
+ - Bite
+ - Fire Fang
+
+ Binacle
+-Level: 34
++Level: 39
+ Ability: Tough Claws
+ - Rock Tomb
+ - Slash
+@@ -18966,14 +19106,14 @@
+ AI: Basic Trainer
+
+ Carkol
+-Level: 34
++Level: 40
+ Ability: Flame Body
+ - Incinerate
+ - Ancient Power
+ - Flame Charge
+
+ Swellow
+-Level: 34
++Level: 40
+ Ability: Guts
+ - Aerial Ace
+ - Quick Attack
+@@ -18988,14 +19128,14 @@
+ AI: Basic Trainer
+
+ Magneton
+-Level: 35
++Level: 40
+ Ability: Sturdy
+ - Flash Cannon
+ - Spark
+ - Light Screen
+
+ Corvisquire
+-Level: 35
++Level: 40
+ Ability: Unnerve
+ - Drill Peck
+ - Hone Claws
+@@ -19010,13 +19150,13 @@
+ AI: Check Bad Move
+
+ Snover
+-Level: 37
++Level: 39
+ Ability: Snow Warning
+ - Ice Shard
+ - Razor Leaf
+
+ Corvisquire
+-Level: 36
++Level: 39
+ Ability: Keen Eye
+ - Drill Peck
+ - Taunt
+@@ -19030,13 +19170,13 @@
+ AI: Basic Trainer
+
+ Piloswine
+-Level: 38
++Level: 42
+ Ability: Thick Fat
+ - Ice Shard
+ - Ice Fang
+
+ Sealeo
+-Level: 37
++Level: 40
+ Ability: Thick Fat
+ - Aurora Beam
+ - Water Pulse
+@@ -19050,14 +19190,14 @@
+ AI: Basic Trainer
+
+ Snover
+-Level: 34
++Level: 38
+ Ability: Snow Warning
+ - Razor Leaf
+ - Icy Wind
+ - Ice Shard
+
+ Swinub
+-Level: 34
++Level: 38
+ Ability: Thick Fat
+ - Ice Shard
+ - Rock Tomb
+@@ -19072,14 +19212,14 @@
+ AI: Basic Trainer
+
+ Vanillite
+-Level: 35
++Level: 39
+ Ability: Ice Body
+ - Icy Wind
+ - Icicle Spear
+ - Acid Armor
+
+ Corvisquire
+-Level: 35
++Level: 39
+ Ability: Keen Eye
+ - Drill Peck
+ - Pluck
+@@ -19094,14 +19234,14 @@
+ AI: Basic Trainer
+
+ Gligar
+-Level: 36
++Level: 40
+ Ability: Hyper Cutter
+ - Aerial Ace
+ - Poison Tail
+ - Slash
+
+ Vanillish
+-Level: 36
++Level: 40
+ Ability: Ice Body
+ - Avalanche
+ - Icy Wind
+@@ -19116,14 +19256,14 @@
+ AI: Basic Trainer
+
+ Snover
+-Level: 37
++Level: 41
+ Ability: Snow Warning
+ - Razor Leaf
+ - Icy Wind
+ - Ingrain
+
+ Staraptor
+-Level: 37
++Level: 42
+ Ability: Intimidate
+ - Aerial Ace
+ - Take Down
+@@ -19137,7 +19277,7 @@
+ Music: Female
+ AI: Basic Trainer
+
+-Swinub
++Piloswine
+ Level: 39
+ Ability: Oblivious
+ - Ice Shard
+@@ -19163,7 +19303,7 @@
+ - Aurora Beam
+ - Water Pulse
+
+-Vanillite
++Vanillish
+ Level: 39
+ Ability: Ice Body
+ - Icy Wind
+@@ -19177,7 +19317,7 @@
+ Music: Twins
+ AI: Basic Trainer
+
+-Swinub
++Piloswine
+ Level: 39
+ Ability: Snow Cloak
+ - Ice Shard
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -36585,13 +36585,13 @@
+             "encounter_rate": 20,
+             "mons": [
+               {
+-                "min_level": 2,
+-                "max_level": 3,
++                "min_level": 3,
++                "max_level": 5,
+                 "species": "SPECIES_WINGULL"
+               },
+               {
+-                "min_level": 2,
+-                "max_level": 3,
++                "min_level": 4,
++                "max_level": 6,
+                 "species": "SPECIES_ZIGZAGOON"
+               },
+               {
+@@ -36601,22 +36601,22 @@
+               },
+               {
+                 "min_level": 3,
+-                "max_level": 4,
++                "max_level": 5,
+                 "species": "SPECIES_WINGULL"
+               },
+               {
++                "min_level": 4,
++                "max_level": 6,
++                "species": "SPECIES_ZIGZAGOON"
++              },
++              {
+                 "min_level": 3,
+-                "max_level": 4,
+-                "species": "SPECIES_ZIGZAGOON"
+-              },
+-              {
+-                "min_level": 2,
+-                "max_level": 3,
++                "max_level": 5,
+                 "species": "SPECIES_SURSKIT"
+               },
+               {
+                 "min_level": 3,
+-                "max_level": 4,
++                "max_level": 5,
+                 "species": "SPECIES_SURSKIT"
+               },
+               {
+@@ -36739,13 +36739,13 @@
+             "encounter_rate": 18,
+             "mons": [
+               {
+-                "min_level": 4,
+-                "max_level": 5,
++                "min_level": 6,
++                "max_level": 8,
+                 "species": "SPECIES_TYMPOLE"
+               },
+               {
+-                "min_level": 4,
+-                "max_level": 5,
++                "min_level": 6,
++                "max_level": 8,
+                 "species": "SPECIES_MARILL"
+               },
+               {
+@@ -36754,8 +36754,8 @@
+                 "species": "SPECIES_SHROOMISH"
+               },
+               {
+-                "min_level": 4,
+-                "max_level": 6,
++                "min_level": 5,
++                "max_level": 7,
+                 "species": "SPECIES_TAILLOW"
+               },
+               {
+@@ -36764,18 +36764,18 @@
+                 "species": "SPECIES_WOOPER"
+               },
+               {
+-                "min_level": 4,
+-                "max_level": 6,
++                "min_level": 5,
++                "max_level": 7,
+                 "species": "SPECIES_WINGULL"
+               },
+               {
+-                "min_level": 5,
+-                "max_level": 6,
++                "min_level": 6,
++                "max_level": 8,
+                 "species": "SPECIES_TYMPOLE"
+               },
+               {
+-                "min_level": 5,
+-                "max_level": 6,
++                "min_level": 6,
++                "max_level": 8,
+                 "species": "SPECIES_MARILL"
+               },
+               {
+@@ -36785,7 +36785,7 @@
+               },
+               {
+                 "min_level": 5,
+-                "max_level": 6,
++                "max_level": 7,
+                 "species": "SPECIES_TAILLOW"
+               },
+               {
+@@ -36849,9 +36849,9 @@
+                 "species": "SPECIES_BINACLE"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 39,
+-                "species": "SPECIES_BARBARACLE"
++                "min_level": 33,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
+               }
+             ]
+           },
+@@ -36893,18 +36893,18 @@
+             "encounter_rate": 15,
+             "mons": [
+               {
+-                "min_level": 7,
+-                "max_level": 8,
++                "min_level": 8,
++                "max_level": 10,
+                 "species": "SPECIES_MAKUHITA"
+               },
+               {
+-                "min_level": 7,
+-                "max_level": 8,
++                "min_level": 9,
++                "max_level": 11,
+                 "species": "SPECIES_SHELLOS"
+               },
+               {
+-                "min_level": 7,
+-                "max_level": 8,
++                "min_level": 9,
++                "max_level": 11,
+                 "species": "SPECIES_GEODUDE"
+               },
+               {
+@@ -36913,8 +36913,8 @@
+                 "species": "SPECIES_ROGGENROLA"
+               },
+               {
+-                "min_level": 7,
+-                "max_level": 8,
++                "min_level": 9,
++                "max_level": 11,
+                 "species": "SPECIES_ZUBAT"
+               },
+               {
+@@ -36923,13 +36923,13 @@
+                 "species": "SPECIES_BINACLE"
+               },
+               {
+-                "min_level": 8,
+-                "max_level": 9,
++                "min_level": 9,
++                "max_level": 11,
+                 "species": "SPECIES_SHELLOS"
+               },
+               {
+-                "min_level": 8,
+-                "max_level": 9,
++                "min_level": 9,
++                "max_level": 11,
+                 "species": "SPECIES_GEODUDE"
+               },
+               {
+@@ -36938,8 +36938,8 @@
+                 "species": "SPECIES_ROCKRUFF"
+               },
+               {
+-                "min_level": 8,
+-                "max_level": 9,
++                "min_level": 9,
++                "max_level": 11,
+                 "species": "SPECIES_ZUBAT"
+               },
+               {
+@@ -37031,28 +37031,28 @@
+             "encounter_rate": 18,
+             "mons": [
+               {
+-                "min_level": 13,
+-                "max_level": 14,
++                "min_level": 11,
++                "max_level": 13,
+                 "species": "SPECIES_STARLY"
+               },
+               {
+-                "min_level": 13,
+-                "max_level": 14,
++                "min_level": 11,
++                "max_level": 13,
+                 "species": "SPECIES_STARLY"
+               },
+               {
+-                "min_level": 13,
+-                "max_level": 14,
++                "min_level": 11,
++                "max_level": 13,
+                 "species": "SPECIES_STARLY"
+               },
+               {
+-                "min_level": 13,
+-                "max_level": 14,
++                "min_level": 11,
++                "max_level": 13,
+                 "species": "SPECIES_FLETCHLING"
+               },
+               {
+-                "min_level": 13,
+-                "max_level": 14,
++                "min_level": 11,
++                "max_level": 13,
+                 "species": "SPECIES_FLETCHLING"
+               },
+               {
+@@ -37494,12 +37494,12 @@
+             "mons": [
+               {
+                 "min_level": 16,
+-                "max_level": 17,
++                "max_level": 18,
+                 "species": "SPECIES_BUIZEL"
+               },
+               {
+                 "min_level": 16,
+-                "max_level": 17,
++                "max_level": 18,
+                 "species": "SPECIES_TYMPOLE"
+               },
+               {
+@@ -37533,8 +37533,8 @@
+                 "species": "SPECIES_VENIPEDE"
+               },
+               {
+-                "min_level": 13,
+-                "max_level": 15,
++                "min_level": 16,
++                "max_level": 18,
+                 "species": "SPECIES_BUIZEL"
+               },
+               {
+@@ -37716,13 +37716,13 @@
+             "encounter_rate": 18,
+             "mons": [
+               {
+-                "min_level": 17,
+-                "max_level": 19,
++                "min_level": 20,
++                "max_level": 23,
+                 "species": "SPECIES_NUMEL"
+               },
+               {
+-                "min_level": 17,
+-                "max_level": 19,
++                "min_level": 20,
++                "max_level": 23,
+                 "species": "SPECIES_NUMEL"
+               },
+               {
+@@ -37731,8 +37731,8 @@
+                 "species": "SPECIES_ROLYCOLY"
+               },
+               {
+-                "min_level": 17,
+-                "max_level": 19,
++                "min_level": 20,
++                "max_level": 23,
+                 "species": "SPECIES_WHISMUR"
+               },
+               {
+@@ -37741,8 +37741,8 @@
+                 "species": "SPECIES_SANDILE"
+               },
+               {
+-                "min_level": 17,
+-                "max_level": 19,
++                "min_level": 20,
++                "max_level": 23,
+                 "species": "SPECIES_MUDBRAY"
+               },
+               {
+@@ -37766,8 +37766,8 @@
+                 "species": "SPECIES_GROWLITHE"
+               },
+               {
+-                "min_level": 17,
+-                "max_level": 19,
++                "min_level": 20,
++                "max_level": 23,
+                 "species": "SPECIES_MUDBRAY"
+               },
+               {
+@@ -37785,13 +37785,13 @@
+             "encounter_rate": 18,
+             "mons": [
+               {
+-                "min_level": 21,
+-                "max_level": 23,
++                "min_level": 23,
++                "max_level": 26,
+                 "species": "SPECIES_ELECTRIKE"
+               },
+               {
+-                "min_level": 21,
+-                "max_level": 23,
++                "min_level": 23,
++                "max_level": 26,
+                 "species": "SPECIES_WINGULL"
+               },
+               {
+@@ -37805,13 +37805,13 @@
+                 "species": "SPECIES_LOMBRE"
+               },
+               {
+-                "min_level": 22,
+-                "max_level": 24,
++                "min_level": 23,
++                "max_level": 26,
+                 "species": "SPECIES_ELECTRIKE"
+               },
+               {
+-                "min_level": 21,
+-                "max_level": 23,
++                "min_level": 23,
++                "max_level": 25,
+                 "species": "SPECIES_SHROOMISH"
+               },
+               {
+@@ -37830,13 +37830,13 @@
+                 "species": "SPECIES_LOMBRE"
+               },
+               {
+-                "min_level": 22,
+-                "max_level": 24,
++                "min_level": 23,
++                "max_level": 25,
+                 "species": "SPECIES_SHROOMISH"
+               },
+               {
+                 "min_level": 23,
+-                "max_level": 24,
++                "max_level": 26,
+                 "species": "SPECIES_ELECTRIKE"
+               },
+               {
+@@ -37905,29 +37905,29 @@
+                 "species": "SPECIES_CHEWTLE"
+               },
+               {
+-                "min_level": 35,
+-                "max_level": 38,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_FLOATZEL"
+               },
+               {
+-                "min_level": 35,
+-                "max_level": 38,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_PELIPPER"
+               },
+               {
+-                "min_level": 36,
+-                "max_level": 39,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_GASTRODON"
+               },
+               {
+-                "min_level": 36,
+-                "max_level": 39,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_DREDNAW"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 39,
+-                "species": "SPECIES_BARBARACLE"
++                "min_level": 33,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
+               }
+             ]
+           }
+@@ -38077,53 +38077,53 @@
+             "encounter_rate": 18,
+             "mons": [
+               {
++                "min_level": 33,
++                "max_level": 36,
++                "species": "SPECIES_MANECTRIC"
++              },
++              {
+                 "min_level": 32,
+-                "max_level": 33,
++                "max_level": 36,
++                "species": "SPECIES_BOLDORE"
++              },
++              {
++                "min_level": 32,
++                "max_level": 36,
++                "species": "SPECIES_CORVISQUIRE"
++              },
++              {
++                "min_level": 32,
++                "max_level": 36,
++                "species": "SPECIES_SWELLOW"
++              },
++              {
++                "min_level": 32,
++                "max_level": 36,
++                "species": "SPECIES_BOLDORE"
++              },
++              {
++                "min_level": 33,
++                "max_level": 36,
+                 "species": "SPECIES_MANECTRIC"
+               },
+               {
+-                "min_level": 30,
+-                "max_level": 32,
+-                "species": "SPECIES_BOLDORE"
+-              },
+-              {
+-                "min_level": 31,
+-                "max_level": 33,
++                "min_level": 32,
++                "max_level": 36,
+                 "species": "SPECIES_CORVISQUIRE"
+               },
+               {
+-                "min_level": 30,
+-                "max_level": 32,
++                "min_level": 32,
++                "max_level": 36,
+                 "species": "SPECIES_SWELLOW"
+               },
+               {
++                "min_level": 28,
++                "max_level": 30,
++                "species": "SPECIES_ROOKIDEE"
++              },
++              {
+                 "min_level": 32,
+-                "max_level": 33,
+-                "species": "SPECIES_BOLDORE"
+-              },
+-              {
+-                "min_level": 32,
+-                "max_level": 34,
+-                "species": "SPECIES_MANECTRIC"
+-              },
+-              {
+-                "min_level": 32,
+-                "max_level": 33,
+-                "species": "SPECIES_CORVISQUIRE"
+-              },
+-              {
+-                "min_level": 31,
+-                "max_level": 33,
+-                "species": "SPECIES_SWELLOW"
+-              },
+-              {
+-                "min_level": 28,
+-                "max_level": 30,
+-                "species": "SPECIES_ROOKIDEE"
+-              },
+-              {
+-                "min_level": 32,
+-                "max_level": 34,
++                "max_level": 36,
+                 "species": "SPECIES_CORVISQUIRE"
+               },
+               {
+@@ -38146,33 +38146,33 @@
+             "encounter_rate": 18,
+             "mons": [
+               {
+-                "min_level": 33,
+-                "max_level": 35,
++                "min_level": 35,
++                "max_level": 40,
+                 "species": "SPECIES_SNOVER"
+               },
+               {
+-                "min_level": 32,
+-                "max_level": 34,
++                "min_level": 35,
++                "max_level": 40,
+                 "species": "SPECIES_SWINUB"
+               },
+               {
+-                "min_level": 32,
+-                "max_level": 34,
++                "min_level": 35,
++                "max_level": 40,
+                 "species": "SPECIES_VANILLITE"
+               },
+               {
+-                "min_level": 34,
+-                "max_level": 36,
++                "min_level": 35,
++                "max_level": 40,
+                 "species": "SPECIES_SNOVER"
+               },
+               {
+-                "min_level": 33,
+-                "max_level": 35,
++                "min_level": 35,
++                "max_level": 40,
+                 "species": "SPECIES_SWINUB"
+               },
+               {
+-                "min_level": 34,
+-                "max_level": 36,
++                "min_level": 35,
++                "max_level": 40,
+                 "species": "SPECIES_CORVISQUIRE"
+               },
+               {
+@@ -38181,8 +38181,8 @@
+                 "species": "SPECIES_VANILLISH"
+               },
+               {
+-                "min_level": 34,
+-                "max_level": 36,
++                "min_level": 35,
++                "max_level": 40,
+                 "species": "SPECIES_SNOVER"
+               },
+               {
+@@ -38438,43 +38438,43 @@
+             "encounter_rate": 13,
+             "mons": [
+               {
+-                "min_level": 33,
+-                "max_level": 35,
++                "min_level": 36,
++                "max_level": 41,
+                 "species": "SPECIES_SPHEAL"
+               },
+               {
+-                "min_level": 33,
+-                "max_level": 35,
++                "min_level": 36,
++                "max_level": 41,
+                 "species": "SPECIES_SWINUB"
+               },
+               {
+-                "min_level": 33,
+-                "max_level": 35,
++                "min_level": 36,
++                "max_level": 40,
+                 "species": "SPECIES_VANILLITE"
+               },
+               {
+-                "min_level": 34,
+-                "max_level": 36,
++                "min_level": 36,
++                "max_level": 41,
+                 "species": "SPECIES_SPHEAL"
+               },
+               {
+-                "min_level": 35,
+-                "max_level": 37,
++                "min_level": 37,
++                "max_level": 41,
+                 "species": "SPECIES_VANILLISH"
+               },
+               {
+-                "min_level": 35,
+-                "max_level": 38,
++                "min_level": 36,
++                "max_level": 41,
+                 "species": "SPECIES_SEALEO"
+               },
+               {
+-                "min_level": 34,
+-                "max_level": 36,
++                "min_level": 36,
++                "max_level": 41,
+                 "species": "SPECIES_SWINUB"
+               },
+               {
+                 "min_level": 36,
+-                "max_level": 39,
++                "max_level": 41,
+                 "species": "SPECIES_SEALEO"
+               },
+               {
+@@ -38483,13 +38483,13 @@
+                 "species": "SPECIES_PILOSWINE"
+               },
+               {
++                "min_level": 37,
++                "max_level": 41,
++                "species": "SPECIES_VANILLISH"
++              },
++              {
+                 "min_level": 36,
+-                "max_level": 38,
+-                "species": "SPECIES_VANILLISH"
+-              },
+-              {
+-                "min_level": 37,
+-                "max_level": 39,
++                "max_level": 41,
+                 "species": "SPECIES_SEALEO"
+               },
+               {
+@@ -38552,9 +38552,9 @@
+                 "species": "SPECIES_BINACLE"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 39,
+-                "species": "SPECIES_BARBARACLE"
++                "min_level": 33,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
+               }
+             ]
+           },
+@@ -38641,9 +38641,9 @@
+                 "species": "SPECIES_BINACLE"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 39,
+-                "species": "SPECIES_BARBARACLE"
++                "min_level": 33,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
+               }
+             ]
+           },
+@@ -38730,9 +38730,9 @@
+                 "species": "SPECIES_BINACLE"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 39,
+-                "species": "SPECIES_BARBARACLE"
++                "min_level": 33,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
+               }
+             ]
+           }
+@@ -38779,9 +38779,9 @@
+                 "species": "SPECIES_FLOATZEL"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 39,
+-                "species": "SPECIES_BARBARACLE"
++                "min_level": 33,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
+               },
+               {
+                 "min_level": 25,
+@@ -38878,9 +38878,9 @@
+                 "species": "SPECIES_PALPITOAD"
+               },
+               {
+-                "min_level": 36,
+-                "max_level": 36,
+-                "species": "SPECIES_SEISMITOAD"
++                "min_level": 33,
++                "max_level": 33,
++                "species": "SPECIES_PALPITOAD"
+               }
+             ]
+           },
+@@ -38947,28 +38947,28 @@
+                 "species": "SPECIES_SHELLOS"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 39,
+-                "species": "SPECIES_BARBARACLE"
+-              },
+-              {
+-                "min_level": 31,
+-                "max_level": 34,
++                "min_level": 33,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_FLOATZEL"
+               },
+               {
+-                "min_level": 31,
+-                "max_level": 34,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_GASTRODON"
+               },
+               {
+-                "min_level": 31,
+-                "max_level": 34,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_DEWPIDER"
+               },
+               {
+-                "min_level": 31,
+-                "max_level": 34,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_ARAQUANID"
+               }
+             ]
+@@ -39036,28 +39036,28 @@
+                 "species": "SPECIES_CHEWTLE"
+               },
+               {
+-                "min_level": 35,
+-                "max_level": 38,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_FLOATZEL"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 39,
+-                "species": "SPECIES_BARBARACLE"
+-              },
+-              {
+-                "min_level": 35,
+-                "max_level": 38,
++                "min_level": 33,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_DREDNAW"
+               },
+               {
+-                "min_level": 35,
+-                "max_level": 38,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_GASTRODON"
+               },
+               {
+-                "min_level": 35,
+-                "max_level": 38,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_ARAQUANID"
+               }
+             ]
+@@ -39125,28 +39125,28 @@
+                 "species": "SPECIES_CHEWTLE"
+               },
+               {
+-                "min_level": 35,
+-                "max_level": 38,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_ARAQUANID"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 39,
+-                "species": "SPECIES_BARBARACLE"
+-              },
+-              {
+-                "min_level": 35,
+-                "max_level": 38,
++                "min_level": 33,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_DREDNAW"
+               },
+               {
+-                "min_level": 35,
+-                "max_level": 38,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_GASTRODON"
+               },
+               {
+-                "min_level": 35,
+-                "max_level": 38,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_ARAQUANID"
+               }
+             ]
+@@ -39184,28 +39184,28 @@
+                 "species": "SPECIES_BUIZEL"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 41,
+-                "species": "SPECIES_BARBARACLE"
+-              },
+-              {
+-                "min_level": 38,
+-                "max_level": 41,
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_FLOATZEL"
+               },
+               {
+-                "min_level": 38,
+-                "max_level": 41,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_DREDNAW"
+               },
+               {
+-                "min_level": 38,
+-                "max_level": 41,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_GASTRODON"
+               },
+               {
+-                "min_level": 38,
+-                "max_level": 41,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_ARAQUANID"
+               }
+             ]
+@@ -39273,28 +39273,28 @@
+                 "species": "SPECIES_SPHEAL"
+               },
+               {
+-                "min_level": 45,
+-                "max_level": 48,
++                "min_level": 43,
++                "max_level": 46,
+                 "species": "SPECIES_SEALEO"
+               },
+               {
+-                "min_level": 45,
+-                "max_level": 48,
++                "min_level": 43,
++                "max_level": 46,
+                 "species": "SPECIES_AZUMARILL"
+               },
+               {
+-                "min_level": 45,
+-                "max_level": 48,
++                "min_level": 43,
++                "max_level": 46,
+                 "species": "SPECIES_DREDNAW"
+               },
+               {
+-                "min_level": 45,
+-                "max_level": 48,
++                "min_level": 43,
++                "max_level": 46,
+                 "species": "SPECIES_QUAGSIRE"
+               },
+               {
+-                "min_level": 45,
+-                "max_level": 48,
++                "min_level": 43,
++                "max_level": 46,
+                 "species": "SPECIES_SPHEAL"
+               }
+             ]
+@@ -39392,28 +39392,28 @@
+                 "species": "SPECIES_BUIZEL"
+               },
+               {
+-                "min_level": 36,
+-                "max_level": 39,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_GASTRODON"
+               },
+               {
+-                "min_level": 36,
+-                "max_level": 39,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_DREDNAW"
+               },
+               {
+-                "min_level": 37,
+-                "max_level": 40,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_FLOATZEL"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 40,
+-                "species": "SPECIES_BARBARACLE"
+-              },
+-              {
+-                "min_level": 37,
+-                "max_level": 40,
++                "min_level": 32,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_PELIPPER"
+               }
+             ]
+@@ -39481,28 +39481,28 @@
+                 "species": "SPECIES_SHELLOS"
+               },
+               {
+-                "min_level": 39,
+-                "max_level": 40,
+-                "species": "SPECIES_BARBARACLE"
+-              },
+-              {
+-                "min_level": 36,
+-                "max_level": 39,
++                "min_level": 32,
++                "max_level": 33,
++                "species": "SPECIES_BINACLE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_PELIPPER"
+               },
+               {
+-                "min_level": 36,
+-                "max_level": 39,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_GASTRODON"
+               },
+               {
+-                "min_level": 37,
+-                "max_level": 40,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_FLOATZEL"
+               },
+               {
+-                "min_level": 37,
+-                "max_level": 40,
++                "min_level": 30,
++                "max_level": 33,
+                 "species": "SPECIES_ARAQUANID"
+               }
+             ]
