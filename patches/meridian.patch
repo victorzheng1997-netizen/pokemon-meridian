@@ -9903,3 +9903,221 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 
  === TRAINER_MERIDIAN_MOOR_GARTH ===
  Name: GARTH
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -706,9 +706,9 @@
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_COLDRUN_PASS_REVIVE 0x285
+ #define FLAG_ITEM_MERIDIAN_PASS_TUNNEL_DRAGON_FANG 0x286
+ #define FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE 0x287
+-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
+-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
+-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
++#define FLAG_MERIDIAN_SURF_RECEIVED 0x288
++#define FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED 0x289
++#define FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN 0x28A
+ #define FLAG_UNUSED_0x28B  0x28B // Unused Flag
+ #define FLAG_UNUSED_0x28C  0x28C // Unused Flag
+ #define FLAG_UNUSED_0x28D  0x28D // Unused Flag
+diff --git a/include/field_move.h b/include/field_move.h
+--- a/include/field_move.h
++++ b/include/field_move.h
+@@ -15,6 +15,7 @@
+     CANT_UNLOCK,
+     ALWAYS_UNLOCKED,
+     BADGE_UNLOCK,
++    MERIDIAN_SURF_UNLOCK,
+     FIELD_MOVE_UNLOCK_COUNT
+ };
+
+diff --git a/src/field_move.c b/src/field_move.c
+--- a/src/field_move.c
++++ b/src/field_move.c
+@@ -24,6 +24,14 @@
+     return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
+ }
+
++static bool32 HasMeridianSurfHM(enum FieldMove fieldMove)
++{
++    return FlagGet(FLAG_MERIDIAN_SURF_RECEIVED);
++}
++
++static const u8 sText_NeedSurfHM[] = _("You need the Surf HM before\n"
++                                      "you can Surf here.{PAUSE_UNTIL_PRESS}");
++
+ const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =
+ {
+     [CANT_UNLOCK] =
+@@ -40,6 +48,11 @@
+     {
+         .isUnlockedFunc = HasBadgeForFieldMove,
+         .lockedMessage = gText_CantUseUntilNewBadge,
++    },
++    [MERIDIAN_SURF_UNLOCK] =
++    {
++        .isUnlockedFunc = HasMeridianSurfHM,
++        .lockedMessage = sText_NeedSurfHM,
+     },
+ };
+
+@@ -86,10 +99,9 @@
+     [FIELD_MOVE_SURF] =
+     {
+         .fieldMoveFunc = SetUpFieldMove_Surf,
+-        .unlockType = BADGE_UNLOCK,
++        .unlockType = MERIDIAN_SURF_UNLOCK,
+         .moveID = MOVE_SURF,
+         .partyMsgID = PARTY_MSG_CANT_SURF_HERE,
+-        .arg = FLAG_TO_BADGE(FLAG_BADGE05_GET),
+     },
+
+     [FIELD_MOVE_FLY] =
+diff --git a/include/fieldmap.h b/include/fieldmap.h
+--- a/include/fieldmap.h
++++ b/include/fieldmap.h
+@@ -34,6 +34,7 @@
+ u32 GetNumPalsInPrimary(struct MapLayout const *mapLayout);
+ u32 MapGridGetMetatileIdAt(s32 x, s32 y);
+ u32 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
++u32 GetLayoutMetatileBehavior(const struct MapLayout *layout, u16 metatile);
+ void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatile);
+ void MapGridSetMetatileEntryAt(s32 x, s32 y, u16 metatile);
+ void GetCameraCoords(u16 *x, u16 *y);
+diff --git a/src/fieldmap.c b/src/fieldmap.c
+--- a/src/fieldmap.c
++++ b/src/fieldmap.c
+@@ -508,52 +508,42 @@
+     return (attributes & sMetatileAttrMasksEmerald[attributeType]) >> sMetatileAttrShiftsEmerald[attributeType];
+ }
+
+-static u32 GetAttributeByMetatileIdAndMapLayoutFrlg(u16 metatile, u8 attributeType)
++static u32 GetLayoutMetatileAttribute(const struct MapLayout *layout, u16 metatile, u8 attributeType, bool32 isFrlg)
+ {
+     u32 attribute;
+-    if (metatile < GetNumMetatilesInPrimary(gMapHeader.mapLayout))
+-    {
+-        const u32 *attributes = (const u32*)gMapHeader.mapLayout->primaryTileset->metatileAttributes;
+-        attribute = attributes[metatile];
++    const struct Tileset *tileset;
++    u32 primaryCount = GetNumMetatilesInPrimary(layout);
++
++    if (metatile < primaryCount)
++    {
++        tileset = layout->primaryTileset;
+     }
+     else if (metatile < NUM_METATILES_TOTAL)
+     {
+-        const u32 *attributes = (const u32*) gMapHeader.mapLayout->secondaryTileset->metatileAttributes;
+-        metatile -= GetNumMetatilesInPrimary(gMapHeader.mapLayout);
+-        attribute = attributes[metatile];
++        tileset = layout->secondaryTileset;
++        metatile -= primaryCount;
+     }
+     else
+     {
+         return MB_INVALID;
+     }
+
+-    return ExtractMetatileAttribute(attribute, attributeType, TRUE);
++    if (isFrlg)
++        attribute = ((const u32 *)tileset->metatileAttributes)[metatile];
++    else
++        attribute = ((const u16 *)tileset->metatileAttributes)[metatile];
++
++    return ExtractMetatileAttribute(attribute, attributeType, isFrlg);
+ }
+
+ u32 GetAttributeByMetatileIdAndMapLayout(u16 metatile, u8 attributeType, bool32 isFrlg)
+ {
+-    u32 attribute;
+-
+-    if (isFrlg)
+-        return GetAttributeByMetatileIdAndMapLayoutFrlg(metatile, attributeType);
+-
+-    if (metatile < GetNumMetatilesInPrimary(gMapHeader.mapLayout))
+-    {
+-        const u16 *attributes = (const u16*)gMapHeader.mapLayout->primaryTileset->metatileAttributes;
+-        attribute = attributes[metatile];
+-    }
+-    else if (metatile < NUM_METATILES_TOTAL)
+-    {
+-        const u16 *attributes = (const u16*)gMapHeader.mapLayout->secondaryTileset->metatileAttributes;
+-        metatile -= GetNumMetatilesInPrimary(gMapHeader.mapLayout);
+-        attribute = attributes[metatile];
+-    }
+-    else
+-    {
+-        return MB_INVALID;
+-    }
+-
+-    return ExtractMetatileAttribute(attribute, attributeType, FALSE);
++    return GetLayoutMetatileAttribute(gMapHeader.mapLayout, metatile, attributeType, isFrlg);
++}
++
++u32 GetLayoutMetatileBehavior(const struct MapLayout *layout, u16 metatile)
++{
++    return GetLayoutMetatileAttribute(layout, metatile, METATILE_ATTRIBUTE_BEHAVIOR, layout->isFrlg);
+ }
+
+ void SaveMapView(void)
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2228,6 +2228,41 @@
+             *y = 6;
+         }
+     }
++}
++
++// Before Surf was introduced, these water tiles could be stood on.
++static struct Coords16 GetMeridianShoreResumePosition(s8 mapNum, struct Coords16 position, struct Coords16 fallback)
++{
++    static const struct {
++        u8 mapNum;
++        u8 x, y;
++        u8 bankX, bankY;
++    } sShoreCells[] = {
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER), 12, 18, 12, 17},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER), 24, 18, 25, 18},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),  3, 19,  3, 18},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),  7, 19,  7, 18},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER), 28, 19, 28, 18},
++        {MAP_NUM(MAP_MERIDIAN_BRACKISH),   24, 20, 24, 19},
++        {MAP_NUM(MAP_MERIDIAN_CAUSEWAY),   40, 13, 40, 12},
++        {MAP_NUM(MAP_MERIDIAN_LANTERN_TOWN), 27, 19, 27, 18},
++    };
++
++    if (mapNum == MAP_NUM(MAP_MERIDIAN_MOOR_ROAD)
++     && position.x >= 28 && position.x <= 34 && position.y >= 30 && position.y <= 37)
++        return (struct Coords16){position.x, position.y <= 33 ? 29 : 38};
++
++    if (mapNum == MAP_NUM(MAP_MERIDIAN_FOGWATCH)
++     && position.x >= 6 && position.x <= 31 && position.y == 22)
++        return (struct Coords16){position.x == 18 ? 17 : position.x, 21};
++
++    for (u32 i = 0; i < ARRAY_COUNT(sShoreCells); i++)
++    {
++        if (mapNum == sShoreCells[i].mapNum && position.x == sShoreCells[i].x && position.y == sShoreCells[i].y)
++            return (struct Coords16){sShoreCells[i].bankX, sShoreCells[i].bankY};
++    }
++
++    return fallback;
+ }
+
+ static bool32 SetContinueGameDestination(void)
+@@ -2436,8 +2471,14 @@
+         bool32 openMoorGate = location->mapNum == MAP_NUM(MAP_MERIDIAN_MOOR_ROAD)
+                            && position.x == 33 && (position.y == 72 || position.y == 73)
+                            && FlagGet(FLAG_MERIDIAN_MOOR_ROAD_LATCH);
+-        if (!openMoorGate && (UNPACK_COLLISION(block) != 0 || UNPACK_ELEVATION(block) == ELEVATION_SURF))
++        if (!openMoorGate && UNPACK_COLLISION(block) != 0)
+             position = sResumePositions[location->mapNum];
++        else if (UNPACK_ELEVATION(block) == ELEVATION_SURF)
++        {
++            u16 behavior = GetLayoutMetatileBehavior(layout, UNPACK_METATILE(block));
++            if (!FlagGet(FLAG_MERIDIAN_SURF_RECEIVED) || !MetatileBehavior_IsSurfableWaterOrUnderwater(behavior))
++                position = GetMeridianShoreResumePosition(location->mapNum, position, sResumePositions[location->mapNum]);
++        }
+     }
+
+     SetWarpDestination(location->mapGroup, location->mapNum, WARP_ID_NONE, position.x, position.y);
