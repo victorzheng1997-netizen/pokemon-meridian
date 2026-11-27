@@ -321,3 +321,50 @@ B2F is the causeway, the dais, the console and the mast shaft.
 **Closing a bypass:** the return stair from B2F can't sit in the east hall. If it did, someone who reaches the east hall by flooded Surf could take it straight down to B2F and skip the drained doorway C. So the return stair sits in a **shutter alcove off the west hall**, behind a bulkhead (`0x219/0x221`) that opens at `0x28A`. On B2F, the return stair also sits behind a bulkhead. The east hall connects only to ladder B, and the west and east halls never connect.
 
 **Drafting:** Neon drafts 1F and B2F from this brief into `.local/qa/neon-hush-station/` (interior drafts under standing approval). Claude finishes, installs and scores them.
+
+## 18. H2 1F and B2F as installed (Claude, 2026-11-27)
+
+Neon drafted both floors from §17 (`.local/qa/neon-hush-station/report.md`, full provenance there). I reviewed them in 2× collision renders and installed them unchanged: every walkable cell is elevation 3, water sits inside railings with no walkable cell beside it, and the halls and alcoves split the way §17 needs. Both use **General + Facility** with a solid `0x0201` border.
+
+| Layout | Size | `map.bin` SHA-256 |
+| --- | --- | --- |
+| `MeridianDrownedGauge1F` (894) | 26 × 16 | `bbe46c7e…942654f` |
+| `MeridianDrownedGaugeB2F` (896) | 24 × 18 | `1db0d69a…546f3a` |
+
+**1F, the Gauge Hall.** All three stairs face south on arrival.
+
+| Feature | Cell | Notes |
+| --- | --- | --- |
+| Exit stairs up to the trench door | warp (3,1), arrive (3,2) | the drum and basin show on the first frame |
+| Stair A down to B1F ladder A (6,10) | warp (15,1), arrive (15,2) | west hall |
+| Console W | panel (11–12,1), read from (11–12,2) facing north | toggles `VAR_MERIDIAN_WELLS_STATE` |
+| Rusk, the `0x28B` scene | (3,11) facing east | beside the crates |
+| Sluice worker 1, required | (7,11) facing south, sight 2 | blocks the only corridor (rows 11–13) round the basin |
+| Sluice worker 2, optional | (17,4) facing west, sight 2 | |
+| Return stair down to B2F | warp (16,7), arrive (16,8) | inside the shutter alcove (14–17, 8–9) |
+| Shutter (bulkhead) | (15–16, 10–11) | closed `0x219`/`0x221`, collision; open at `0x28A` — see below |
+| Stair B down to B1F ladder B (20,11) | warp (20,1), arrive (20,2) | east hall, which never meets the west hall |
+| Console E | panel (23–24,1), read from (23–24,2) | toggles the same var |
+| East hall item | (23,11) | |
+
+**B2F, the Transmitter Well.**
+
+| Feature | Cell | Notes |
+| --- | --- | --- |
+| Arrival stairs up to B1F doorway C (30,25) | warp (2,1), arrive (2,2) | |
+| Walkway between the two railed wells | rows 6–7, x 4–8 | leads east to the dais |
+| Vane (trainer 1004) | (13,6) facing west | hidden once `0x28A` is set |
+| Shutdown console | panel (14–15,3), read from (14–15,4) facing north | under the mast conduit between the twin turbines |
+| Optional technician | (8,13) facing south, sight 2 | side bench; item at (6,13) |
+| Return stair up to 1F alcove | warp (20,9), arrive (20,10) | behind the B2F bulkhead |
+| Bulkhead | (19–20, 12–13) | same words as 1F |
+
+**Shutter words** (both floors, raw values with collision and elevation): closed top `0x0619`, bottom `0x0621`; open left column `0x3229`, right column `0x3228`. On 1F the left column is x 15, on B2F x 19. Swap them with `setmetatile` in `ON_LOAD` when `0x28A` is set, and live with `special DrawWholeMapView` right after the shutdown.
+
+**Wiring notes for Sol.**
+- Vane must be unavoidable. A player can walk row 7 under his westward sight and reach the console, so the console checks his defeat flag first ("The panel is locked from the dais.") and he also gets a coord trigger on the walkway at x 9, rows 6–7, or whatever Sol prefers.
+- Both consoles on 1F work in both states, so nobody gets stuck. Each says which way the wells are set before asking.
+- No wild encounters on any floor.
+- The shutter is the only way the alcove connects. Before `0x28A`, the 1F alcove and the B2F return stair are unreachable from everything else (Neon's reach check: 123 → 136 cells on 1F, 187 → 202 on B2F when opened).
+
+I score 1F, B1F (both states) and B2F in mGBA on Sol's wired build.
