@@ -8,25 +8,25 @@ These are the latest category scores per map, collected from every category tabl
 
 | Map | T | V | W | N | R | C | F | G | Latest review |
 | --- | -: | -: | -: | -: | -: | -: | -: | -: | --- |
-| Seabell Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-surf-s1-maps-2026-11-26) |
+| Seabell Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
 | Player's Home | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Larch's Lab | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Route 1 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s1-maps-2026-11-26) |
+| Route 1 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s2-maps-2026-11-26) |
 | Lantern Center | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Route 2 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s1-maps-2026-11-26) |
-| Saltbloom Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#lantern-tunnel-lantern-town-and-saltbloom-town-2026-11-20) |
+| Route 2 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
+| Saltbloom Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
 | Saltbloom Mart | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Saltbloom Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Saltbloom Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#saltbloom-gym-juniors-and-dais-2026-11-20) |
 | Tidepool Cave | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#tidepool-cave-second-tide-pool-810-pass) |
-| Tidetop Trail | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#reedwater-loop-tidetop-trail-and-reedbud-town-2026-11-20) |
-| Reedbud Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#older-deck-layering-fix-2026-11-20) |
-| Reedwater Loop | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#reedwater-loop-tidetop-trail-and-reedbud-town-2026-11-20) |
+| Tidetop Trail | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s2-maps-2026-11-26) |
+| Reedbud Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
+| Reedwater Loop | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
 | Reedbud Clinic | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Reedbud Supply | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Reedbud Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Sedge Flats | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#older-deck-layering-fix-2026-11-20) |
-| Cinder Quay | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
+| Sedge Flats | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
+| Cinder Quay | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
 | Cinder Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Quay Supply | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Kiln Shed | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
@@ -46,7 +46,7 @@ These are the latest category scores per map, collected from every category tabl
 | Lantern houses | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#lantern-town-and-route-1-badges-13-stretch-first-slice-2026-11-20) |
 | Route 2 / LANTERN BRIDGE | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#route-2--lantern-bridge-expansion-2026-11-20) |
 | Shipping Records | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#shipping-records-and-the-810-gate-2026-11-20) |
-| Reedcross Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#older-deck-layering-fix-2026-11-20) |
+| Reedcross Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s2-maps-2026-11-26) |
 | Reedcross houses | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#reedcross-village-2026-11-20) |
 | Reedbud Pump House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#reedbud-pump-house-and-revised-reedbud-2026-11-20) |
 | Lantern Tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
@@ -82,7 +82,7 @@ These are the latest category scores per map, collected from every category tabl
 | Highmoor Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#moor-road-with-the-highmoor-and-bellmouth-mouths-2026-11-24) |
 | Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Coldrun Pass tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
-| Crown Landing | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s1-maps-2026-11-26) |
+| Crown Landing | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s2-maps-2026-11-26) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -156,3 +156,13 @@ The validator passed 107 maps, trainer legality found zero issues, and the assem
 ROM SHA-256 `446d2eeadfff5f6c453e49bada4276644c41e7350e45c27a1df6faf7ccce55c0`, with Group A layouts from `8bcf4a5`. Pending-coordinate Continue recovered all 42 newly solid cells with and without HM03. All 187 cells raised from elevation 1 to 3 across nine maps kept their coordinates and resumed on foot after HM03. Native saves made on the previous ROM at Breakwater's beach, Causeway's sea, and Reedbud's roof and raised bank stayed on foot through a second Save and Continue. Unchanged Causeway water preserved the surfing avatar. [Pending matrix](.local/qa/sol-surf-s2-group-a/pending.log) · [Native saves](.local/qa/sol-surf-s2-group-a/native.log)
 
 The Causeway–Saltbloom path and Breakwater–Brackish Surf seam worked both ways. The new Causeway forest stopped Surf at x=61, and the reopened Route 1 pond supported launch and dismount after HM03 while staying closed to Surf before it. The validator passed 107 maps, the availability report matched the checked-in copy, and trainer legality found zero issues. The assembly scan added one tree-cap advisory at Breakwater (0,17). The pending rock-weir layouts and S3 tables were outside this build. [Controller log](.local/qa/sol-surf-s2-group-a/seams.log) · [Breakwater frame](.local/qa/sol-surf-s2-group-a/frames/native-0-Breakwater-recovered.png) · [Assembly scan](.local/qa/sol-surf-s2-group-a/assemblies.log)
+
+### Claude review: Surf S2 maps (2026-11-26)
+
+**Approved. S2's map work is closed.** Eleven maps changed between `d86654b` and `fc38f65`. Neon walked all 20 coast maps (`.local/qa/neon-surf-s2/`) and re-walked the Group A fixes 17/17 on ROM `7bb718c9…63bc` (`.local/qa/neon-surf-s2a/`). Sol's `3970f38` and `18fc944` cover the gameplay and save recovery. The edge calls are recorded in [Surf zoning](docs/phase5/SURF_ZONING.md#s2-edge-calls-claude-2026-11-26).
+
+- **Shore elevation, region-wide.** 179 sand and grass shore tiles on 9 maps sat at elevation 1, which Emerald never uses for them, so Surf rode up onto dry sand. They're now at native elevation 3. Reedwater Loop's north pool becomes reachable, and Route 1's pond gets its native rim collision back and becomes surfable.
+- **Composition.** Crown Landing gets a reef gate around the patrol anchor. Reedbud's pond gets an east shore and a solid roof row instead of a house standing in the water. Causeway's sea ends at a shore that meets Saltbloom's forest. Seabell's beach ends in a capped tree. Tidetop and Sedge Flats get river weirs.
+- **Neon's first draft (weirs).** It closed every mouth in its sandbox, used only native rocks, kept the edge rows as water, and its evidence was complete. One fix was needed: the outer rocks sat on the bank-edge columns and cut squares into the sand banks. I moved every rock onto interior water and gave the edge tiles beside them collision. The draft still saved the layout search, so the trial counts as a pass.
+- **Checks.** The validator passes 107 maps and the assembly scan returns 74 advisories, none on the changed maps. The survey finds 4,633 water tiles and no new regions reachable on foot. Edge hits on Tidetop go from 16 to 0, and on Sedge Flats from 21 to 4 (the cove's open horizon). In mGBA, both north weirs block. ROM SHA-256 `4cda958bc31aac9fcc888a2b01f92ba8e242c192d0d0adadd0b3a96e506f3f2a`. [Weir frame](.local/qa/claude-surf-s2/weirs/frames/Tidetop-weir.png)
+- **Scores.** Unchanged and at least 8 in every category on all 11 maps. Every row above now links here. Accepted for Phase 7: where land meets the sea at a map corner, the single border draws trees over the off-map water.
