@@ -288,3 +288,12 @@ Each run then continues through the untested Gyms, Renn to Petra, and the Summit
   - B1F is recognisably Shoal Cave's inner room. Accepted for native fidelity, as the trench's stack was.
   - B2F's walkway between the wells is plain floor. A narrower walkway with railings on both sides would read more like a causeway.
 
+### Claude review: Hush Trench H3, Vane and the shutdown (2026-11-27)
+
+**The shutdown is approved, and Crown Landing and B2F keep their scores.** Vane's battle piece closes when the six earned Vane pacing legs (queued with Neon) pass. Sol's wiring `c5fd936`, ROM `f2d79dd1…a042`. I edited the dialogue in `scripts.pory` (Vane's intro, rematch, post-win and exit lines, the Wingull cue, Iona's first and repeat lines, and four Crown residents), rebuilt in the shared engine (ROM `dda08cc3…acfd`, ELF `f139fb94…1f6f`) and re-ran Sol's scene checks on it with every page captured: `.local/qa/claude-hush-h3/` (`read.py`, `sheet.png`, logs).
+
+- **Passed on my build:** both Vane approaches, the Drizzle turn-one parity (46 vs 46) and the whiteout to the Crown clinic with the shorter rematch line; the decline branch, the confirmed cut with the live B2F shutter, the Wingull cue, Vane's walk through the shutter to (20,9), the shutdown repeat line, trench sun and repeat Continue; Iona's first scene once and her repeat line, before and after Continue; the patrol lane both ways; the ferry clerk with and without the Lapras gift. Every edited page fits the box, with clean page breaks.
+- **Not re-run on my build:** the controller win. The text changes shift the battle RNG, so Sol's seeded win took a different path. Sol's win on `f2d79dd1` stands as the runtime evidence; the edited post-win line was checked in the compiled script only.
+- **Staging.** Iona at (53,39) under the lit lamp, with the sailor beside her, makes the return read as a homecoming. Vane leaving by the stair the shutdown just opened is the right last image for the station.
+- **Scores:** no layout changed. Crown Landing's object 13 sits on open quay and blocks no path, and B2F's events don't change its composition, so both keep their scores.
+

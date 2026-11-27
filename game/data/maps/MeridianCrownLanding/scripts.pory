@@ -21,10 +21,10 @@ script MeridianCrownLanding_IonaReturn {
     applymovement(LOCALID_MERIDIAN_CROWN_IONA_RETURN, moves(face_player))
     waitmovement(0)
     if (!flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
-        msgbox(format("IONA: There you are. I kept looking at that patch of water where the lamp runs out.\pAnd then I heard them. Wingull, all the way from the strait.\pThe patrol's brought its boat in. Head west to the gap when you're ready."))
+        msgbox(format("IONA: {PLAYER}! There you are!\pI kept watching that dark patch of water where the lamplight gives out…\pThen I heard them. Wingull! All the way from the strait!\pThe patrol's brought its boat in. Head west to the gap in the reef whenever you're ready."))
         setflag(FLAG_MERIDIAN_IONA_RETURN_SEEN)
     } else {
-        msgbox(format("IONA: I'll leave the lamp on a little longer. There are other boats to come in yet."))
+        msgbox(format("IONA: I think I'll leave the lamp lit a while longer. There are still boats to bring in."))
     }
     releaseall
 }
@@ -55,7 +55,7 @@ script MeridianCrownLanding_PatrolBoat {
 
 script MeridianCrownLanding_Dockhand {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("Hear that? We had to shout over the wind this morning. Now I can hear the gulls."), MSGBOX_NPC)
+        msgbox(format("Hear that? This morning we had to shout over the wind. Now it's all gulls!"), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
         msgbox(format("IONA cleared you for the trench? Then you'll need to swim it. Nothing that floats is going out there."), MSGBOX_NPC)
     } else {
@@ -94,7 +94,7 @@ script MeridianCrownLanding_HallKid {
 
 script MeridianCrownLanding_Fisher {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("First cast since the rain, and something nibbled! I nearly dropped the rod."), MSGBOX_NPC)
+        msgbox(format("First cast since the rain, and something bit! I nearly dropped my rod!"), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
         msgbox(format("Out over HUSH TRENCH the water goes flat and quiet. No birds, no fish. Just quiet."), MSGBOX_NPC)
     } else {
@@ -104,7 +104,7 @@ script MeridianCrownLanding_Fisher {
 
 script MeridianCrownLanding_Deckhand {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("Now the wind's down, I can finally see what needs mending. I could've saved the paint."), MSGBOX_NPC)
+        msgbox(format("With the wind down, I can finally see what needs mending. Should've saved the paint!"), MSGBOX_NPC)
     } else {
         msgbox(format("Ferry's tied up until the strait calms down. I've repainted that boat three times out of boredom."), MSGBOX_NPC)
     }

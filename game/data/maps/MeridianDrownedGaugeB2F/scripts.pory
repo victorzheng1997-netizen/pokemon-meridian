@@ -41,8 +41,8 @@ script(local) MeridianDrownedGaugeB2F_CutPower {
     playbgm(MUS_NONE, TRUE)
     playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
     waitmoncry
-    msgbox(format("A Wingull calls from above the shaft."))
-    msgbox(format("VANE: Oh. I'd forgotten how far that sound carries.\pI'll take the stairs. I could use the walk."))
+    msgbox(format("Somewhere above the shaft, a Wingull calls out!"))
+    msgbox(format("VANE: …Oh. I'd forgotten how far that sound carries.\pWell. I think I'll take the stairs. I could use the walk."))
     closemessage
     special(SpawnCameraObject)
     applymovement(LOCALID_CAMERA, moves(walk_down * 5))
@@ -73,23 +73,23 @@ script MeridianDrownedGaugeB2F_Vane {
     applymovement(LOCALID_MERIDIAN_DROWNED_GAUGE_VANE, moves(face_player))
     waitmovement(0)
     if (defeated(TRAINER_MERIDIAN_VANE)) {
-        msgbox(format("VANE: Go on. The switch is right there."))
+        msgbox(format("VANE: Go on. The switch is right there. I won't stop you."))
     } else {
         if (flag(FLAG_MERIDIAN_VANE_INTRO_SEEN)) {
-            msgbox(format("VANE: You came back. All right. Let's finish this."))
+            msgbox(format("VANE: Back again? Good. Let's settle this properly, then!"))
         } else {
-            msgbox(format("VANE: Come here, {PLAYER}. Hear that?\pEvery time a storm turns, some deckhand gets to eat breakfast at home.\pI used to wait on the quay for my father's boat. I remember every hour.\pYou want me to turn this off. Show me you know what you're asking."))
+            msgbox(format("VANE: Ah, {PLAYER}! Come in, come in. Listen…\pHear that hum? Every storm it turns aside means one more deckhand home for breakfast.\pWhen I was small, I'd wait on the quay for my father's boat. Hours and hours, I waited…\pAnd you want me to switch it off? Then show me you know what you're asking!"))
             setflag(FLAG_MERIDIAN_VANE_INTRO_SEEN)
         }
         setrespawn(HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC)
         trainerbattle_no_intro(TRAINER_MERIDIAN_VANE, MeridianDrownedGaugeB2F_VaneLost)
-        msgbox(format("VANE: My father watched for Wingull. He could tell how close he was by their calls.\pGo on, then. You pull it."))
+        msgbox(format("VANE: Ha… My father used to listen for Wingull. Their calls told him how close he was to shore.\p…Go on, then. You pull it."))
     }
     releaseall
 }
 
 text MeridianDrownedGaugeB2F_VaneLost {
-    format("The boats... They still have to come home.")
+    format("The boats… they still have to come home…")
 }
 
 script MeridianDrownedGaugeB2F_Iven {
