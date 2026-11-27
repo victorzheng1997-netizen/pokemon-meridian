@@ -16,7 +16,7 @@ The comparison figures come from pokeemerald's map data in `.local/engine/data/m
 | Wild methods | Land tables only, 5–8 species each. Sedge Flats and Kiln Road share five species. | Land, Surf, and three rods |
 | Total trainers | 33, including eight leaders and the rival | Over 300 |
 
-The 124 wild wins in the [continuous Badge 4–8 run](BADGE_LEVEL_CURVE.md#continuous-badge-48-playthrough) come mostly from the thin trainer budget. The story's antagonist, Marlow Vane, appears in only two lines, and Sluice has no trainers.
+The 124 wild wins in the [continuous Badge 4–8 run](BADGE_LEVEL_CURVE_ARCHIVE.md#continuous-badge-48-playthrough) come mostly from the thin trainer budget. The story's antagonist, Marlow Vane, appears in only two lines, and Sluice has no trainers.
 
 ## Decisions
 
