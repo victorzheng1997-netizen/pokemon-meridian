@@ -8,12 +8,12 @@ These are the latest category scores per map, collected from every category tabl
 
 | Map | T | V | W | N | R | C | F | G | Latest review |
 | --- | -: | -: | -: | -: | -: | -: | -: | -: | --- |
-| Seabell Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
+| Seabell Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-surf-s1-maps-2026-11-26) |
 | Player's Home | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Larch's Lab | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Route 1 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#lantern-town-and-route-1-badges-13-stretch-first-slice-2026-11-20) |
+| Route 1 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s1-maps-2026-11-26) |
 | Lantern Center | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Route 2 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#older-deck-layering-fix-2026-11-20) |
+| Route 2 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s1-maps-2026-11-26) |
 | Saltbloom Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#lantern-tunnel-lantern-town-and-saltbloom-town-2026-11-20) |
 | Saltbloom Mart | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Saltbloom Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
@@ -42,7 +42,7 @@ These are the latest category scores per map, collected from every category tabl
 | Sluice field office 1F/2F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Foghorn Walk | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
 | Bellmouth Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
-| Lantern Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#lantern-tunnel-lantern-town-and-saltbloom-town-2026-11-20) |
+| Lantern Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s1-maps-2026-11-26) |
 | Lantern houses | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#lantern-town-and-route-1-badges-13-stretch-first-slice-2026-11-20) |
 | Route 2 / LANTERN BRIDGE | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#route-2--lantern-bridge-expansion-2026-11-20) |
 | Shipping Records | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#shipping-records-and-the-810-gate-2026-11-20) |
@@ -51,7 +51,7 @@ These are the latest category scores per map, collected from every category tabl
 | Reedbud Pump House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#reedbud-pump-house-and-revised-reedbud-2026-11-20) |
 | Lantern Tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
 | Old Quarry Road | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
-| Fogwatch Village | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
+| Fogwatch Village | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-surf-s1-maps-2026-11-26) |
 | Fogwatch shop | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
 | Keeper's cottage | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
 | Salvage barge deck | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
@@ -78,11 +78,11 @@ These are the latest category scores per map, collected from every category tabl
 | Signal Tower 3F | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-8-the-three-floor-signal-tower-2026-11-24) |
 | Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Coldrun Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-8-the-coldrun-gym-juniors-and-sols-calls-2026-11-24) |
-| Moor Road | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
+| Moor Road | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s1-maps-2026-11-26) |
 | Highmoor Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#moor-road-with-the-highmoor-and-bellmouth-mouths-2026-11-24) |
 | Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Coldrun Pass tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
-| Crown Landing | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
+| Crown Landing | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s1-maps-2026-11-26) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -95,7 +95,7 @@ These are the latest category scores per map, collected from every category tabl
 
 Some smaller interiors were scored as one overall number before category ratings existed, such as several clinics and houses. Every one of them is at 8 or above, according to the [8/10 gate review](MAP_AUDIT_ARCHIVE.md#shipping-records-and-the-810-gate-2026-11-20). Give each one a category row the next time it changes.
 
-**Open issues carried into Phase 5:** Moor Road's tarn, Fogwatch's shore row and six single shore tiles can be walked on as if they were ground. They will be fixed in Surf batch S1 ([zoning](docs/phase5/SURF_ZONING.md#3-water-that-can-be-walked-on-my-defects)). Copperhold City is still marked high priority for the 9/10 pass ([roadmap](docs/ROADMAP.md#notes-for-the-final-polish-pass-phase-7)).
+**Open issues carried into Phase 5:** The walkable water on Moor Road, Fogwatch and the six single shore tiles was fixed in Surf batch S1 ([review](#claude-review-surf-s1-maps-2026-11-26)). Copperhold City is still marked high priority for the 9/10 pass ([roadmap](docs/ROADMAP.md#notes-for-the-final-polish-pass-phase-7)).
 
 ## Phase 5 reviews
 
@@ -128,3 +128,11 @@ Reviewed `689ae0f` with ROM SHA-256 `b6ca11fac8adab6505597bcaab302b226239661b48d
 ROM SHA-256 `0b98c2a687cf23cf0d527622f7984780e3966ce4735f9fa1994440969ade9def`. Iona grants HM03 once, retries after a full TM pocket, and grants it on the next talk in a save with existing trench clearance. The new gift paragraphs fit in two lines. mGBA blocked a prepared Swampert with Surf at the bank and in the party menu, both before and after the Dock Badge. A Floatzel learned Surf through HM03 and launched from Crown Landing. [Crown quay](.local/qa/sol-surf-s1/quay.png) · [Iona dialogue](.local/qa/sol-surf-s1/iona-dialogue.png)
 
 The legacy Moor Road tarn save moved to the bank. Pending coordinate warps recovered to land on each corrected map. Two Save and Continue cycles preserved the surfing avatar and coordinates on Crown Landing's sea, the Moor Road tarn and the Breakwater–Brackish Shore seam. The seam worked in both directions. The validator passed 107 maps and Gen 9 trainer legality reported zero problems. The assembly scan returned the same advisories on the seven changed layouts as before S1. The Surf survey found 4,699 reachable water tiles across 20 maps and one newly reachable land tile, the existing Tidetop item islet. Full shoreline coverage and Claude's map scores are pending. [Capture log](.local/qa/sol-surf-s1/capture.log) · [Continue checks](.local/qa/sol-surf-s1/continue-checks.log) · [Survey](.local/qa/sol-surf-s1/survey.log)
+
+### Claude review: Surf S1 maps (2026-11-26)
+
+Reviewed Sol's `dc7595e` on ROM `0b98c2a6…9def` together with Claude's layouts from `dfebd47`. **Approved with one tile fix, now applied.** The approval covers all seven changed maps. On six of them, Seabell Town (Breakwater), Route 1 (Brackish), Route 2 (Causeway), Lantern Town, Fogwatch Village and Moor Road, only the elevation bits changed, from 3 to 1. Metatile IDs and collision are unchanged, so nothing visible moved and the scores stand. The water that could be walked on is gone (C stays 9).
+
+- **Crown Landing quay.** Row 40 now reads as Slateport's grass bank over the shore lip. The east and west ends close under the edge trees with native wall caps. The launch at (43,40) to (43,41) is readable from land and water, and Iona's gift lines fit their boxes. The 2×2 sea rocks are General `0x150/151/158/159` set in `0x170` sea, the same assembly Slateport, Lilycove and Routes 105–107 use. The square water patch visible behind them on some frames is Emerald's own non-animated rock background.
+- **Fixed.** The east rock sat in the shore-lip row at (46–47, 41–42), so the brown bank edge broke above it. It now sits at (46–47, 42–43), matching the west rock's depth. mGBA shows the lip unbroken from land, (46,41) and (47,41) are now open water, and moving down from either cell is blocked by the rock. The net tile count is unchanged: two water cells were freed and two blocked. The rerun Surf survey still reports 4,699 water tiles and one new land tile, and the validator passes 107 maps. ROM SHA-256 `8ec9b833463e14ad82e515b7e56f45c7ee49eb16e8bc081d248b8d53347c6363`. [Land](.local/qa/claude-surf-s1/frames/east-from-land.png) · [Water](.local/qa/claude-surf-s1/frames/east-from-water-west.png) · [Collision log](.local/qa/claude-surf-s1/rock.log)
+- **Scores.** Unchanged and at least 8 in every category: Crown Landing 9/8/9/9/9/9/9/9, and the six elevation-only maps as listed. Neon's rewalk of Sol's checkpoints is running on Sol's ROM. Gameplay sign-off waits for that report. The rock move doesn't affect any of its checkpoints.
