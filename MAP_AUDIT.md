@@ -237,4 +237,9 @@ Each step reports first-attempt and retry results, the turn-one starter and part
 3. **Nibs:** my approved trial added Shellos (Water/Ground) at Lv. 14 to Nibs, a required Pump House fight. It walls Fennekin, which explains ten losses and seven recovery wild wins. Replace that slot with a legal species at Lv. 14 that doesn't hard-counter any starter. Sol picks it.
 4. **Tilda:** three runs stalled at 17–20 against a Lv. 24 ace. Sol diagnoses it the way we did Gemma (exchange logs, driver tactics, matchups) and sends me the findings before changing any data.
 
-Then re-run the six configurations on the next candidate with items 1–3 applied, plus any Tilda fix I approve. Use the same evidence rules, and log the wild battles fought on each leg.
+**Re-run scope (Vic, keep it lean): no re-run from New Game.** On the next candidate, resume from Neon's earned native saves:
+- the three Tilda stalls, from their save before Tilda;
+- the three Orrin runs, from their save before Kiln Road;
+- Fennekin's Pump House stretch, for both Share settings, to confirm the Nibs swap.
+
+Each run then continues through the untested Gyms, Renn to Petra, and the Summit legs. The saves came from runs that fled every wild battle, so these runs arrive a little low; that's the conservative direction. Log the wild battles fought on each leg.
