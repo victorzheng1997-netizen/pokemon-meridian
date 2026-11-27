@@ -17,7 +17,7 @@ script MeridianWrackfordGym_Guide {
     } elif (!flag(FLAG_MERIDIAN_DOCK_LOGS)) {
         msgbox(format("RENN's waiting for a report from berth three. Walk east along the quay and look for FINN."), MSGBOX_NPC)
     } else {
-        msgbox(format("Raise the gangway with the west winch.\pAn Electrike from FOGHORN WALK can handle Pelipper. Save a Grass move for Drednaw."), MSGBOX_NPC)
+        msgbox(format("Raise the gangway with the west winch.\pAn ELECTRIKE from FOGHORN WALK\ncan handle PELIPPER.\pPALPITOAD shrugs off ELECTRIC.\nGRASS hits it four times as hard.\pSave a GRASS move for DREDNAW, too."), MSGBOX_NPC)
     }
 }
 

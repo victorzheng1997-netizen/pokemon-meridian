@@ -13,7 +13,7 @@ script MeridianColdrunGym_Guide {
     if (flag(FLAG_BADGE08_GET)) {
         msgbox(format("Eight badges! PETRA usually sticks around to hear how the next match goes."), MSGBOX_NPC)
     } else {
-        msgbox(format("Match an intake to the day's pressure log and the footbridge drops. MINA has today's log at the ICEHOUSE.\pPETRA's ICE types crack under FIGHTING moves. Her WALREIN is part WATER, so ELECTRIC moves help there too."), MSGBOX_NPC)
+        msgbox(format("MINA has the log at the ICEHOUSE.\nMatch it to lower the footbridge.\pFIGHTING moves crack ICE, but\nFROSLASS is immune.\pELECTRIC moves can jolt WALREIN."), MSGBOX_NPC)
     }
 }
 
