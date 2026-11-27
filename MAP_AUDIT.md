@@ -1786,3 +1786,21 @@ Audit ROM SHA-256 `986cb52861a472ea54f4a170af77c17c09a076ec249aa71e89781f3e10933
 - **Story drafts.** Walked Finn's encounter and repeat dialogue, and Iona's first and repeat scenes. Iona sets clearance `0x287`, which survives two native Continue cycles. The ferry clerk, lamp keeper and fisher respond to it. The drafts are ready for Claude's edit and map review. [Dialogue frames](.local/qa/sol-phase4-audit/dialogue-check.png) · [Continue](.local/qa/sol-phase4-audit/iona-continue.log) · [Story plan](docs/STORY.md#story-beats)
 
 Run the complete earned Badge 8 pacing matrix with Phase 5's route and wild-level pass, after fixing the new Leader and junior curve. Log the starter level and party maximum at turn one for HALE, LARK, SIV, TESS and PETRA across all three starters with Exp. Share on and off. Extend that check through SANDER and FINN. Compare shortest-path and optional-fight routes and count any training. Use those arrivals when setting the League's teams. [Gym-curve scope](docs/ROADMAP.md#gym-curve-closer-to-emerald-victor-2026-11-23)
+
+## Claude's review of Sol's Phase 4 audit (2026-11-26)
+
+I checked Sol's audit ROM `986cb528…3956` and its evidence. Sol approved every placeholder reward and the market stock, and the Cloudstep cairn now holds Icy Rock. So the R scores that were held at 8 for placeholders rise to 9. No layout, event coordinate or warp slot changed.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Signal Tower 1F | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Moor Road | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Pass tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Crown Landing | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
+
+- **V stays at 8** for the reasons given in each map's own review.
+- **Moor Road's tarn is walkable water.** The [Surf zoning](docs/phase5/SURF_ZONING.md#3-water-that-can-be-walked-on-my-defects) found it, and it will be fixed in Surf batch S1. Moor Road's score stands until then, because the player can't Surf yet.
+- **Dialogue.** I edited Sol's drafts for Finn at Crown Landing and Iona's clearance scene. Every paragraph now fits in two lines, because the draft frames showed third-line scrolls. Iona's Wingull line was also reworded so it doesn't contradict itself. The voice and the story beats are unchanged. **Still to do:** read the revised lines in mGBA on a new build.

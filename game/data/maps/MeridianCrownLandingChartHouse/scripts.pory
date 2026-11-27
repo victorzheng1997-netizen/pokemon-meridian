@@ -4,13 +4,13 @@ script MeridianCrownLandingChartHouse_Iona {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
-        msgbox(format("IONA: HUSH TRENCH is out past the lamp. See how it throws a line across the water?\pFollow that out. It can guide you home, too."))
+        msgbox(format("IONA: HUSH TRENCH is out past the lamp.\pSee how its beam lays a line across the water?\pFollow it out. It'll guide you home, too."))
     } else {
-        msgbox(format("IONA: {PLAYER}? PETRA wrote to say you were coming. Come closer. Let's see MINA's log in the lamplight."))
-        msgbox(format("IONA: Here's the hour every other gauge lost. MINA's water kept running steady.\pAnd on my chart... There. That's when the storm first gathered over HUSH TRENCH.\pI can still hear the Wingull that used to follow my boat out there. Now you can't hear a thing.\pThe old station still stands over the trench. If something's silencing the gauges, I'd look there first."))
+        msgbox(format("IONA: {PLAYER}? PETRA wrote to say you were coming.\pCome closer. Let's see MINA's log in the lamplight."))
+        msgbox(format("IONA: Here's the hour every other gauge lost...\pBut MINA's water kept running steady.\pAnd on my chart... there.\pThat's the hour the storm first gathered over HUSH TRENCH.\pWingull used to follow my boat out there, calling all the way.\pNow there's not a sound.\pThe old station still stands over the trench.\pIf something's silencing the gauges, I'd look there first."))
         setflag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)
         msgbox(format("{PLAYER} received IONA's clearance for the DROWNED GAUGE STATION."))
-        msgbox(format("IONA: The boats are tied up in this swell. When your Pokémon can carry you over the water, head out past the lamp.\pI'll keep it lit for you."))
+        msgbox(format("IONA: The boats are tied up in this swell.\pWhen your Pokémon can carry you across, head out past the lamp.\pI'll keep it lit for you."))
     }
     release
 }
