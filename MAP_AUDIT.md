@@ -221,3 +221,5 @@ Two things are wrong, and they need to be separated.
 3. **Only if that also fails,** remove the Oran Berry. Rockruff's level stays at Emerald's ace of 15.
 
 Each step reports first-attempt and retry results, the turn-one starter and party maximum, and the ROM hash. The six-run matrix goes to Neon once all three starters pass.
+
+**Re-check (`aa4ba8f`, same ROM): accepted, with no data change.** With the fixed driver, Froakie's earned branch lost its first attempt and won its second at 14/14. It got there through catches and the cave trainers, with no wild training. Froakie chipped Rockruff with Water Pulse and Quick Attack, and Makuhita finished Rockruff and Binacle. That meets step 1. Froakie has the thinnest margin of the three starters: Rock Tomb still flips the speed order, and Makuhita carries the fight. So the Rock Throw swap in step 2 stays the agreed fix if either Froakie run in Neon's six-run matrix loses Gemma twice. The matrix goes ahead on `d2c25946…43fa`.
