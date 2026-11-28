@@ -296,4 +296,9 @@ Each run then continues through the untested Gyms, Renn to Petra, and the Summit
 - **Not re-run on my build:** the controller win. The text changes shift the battle RNG, so Sol's seeded win took a different path. Sol's win on `f2d79dd1` stands as the runtime evidence; the edited post-win line was checked in the compiled script only.
 - **Staging.** Iona at (53,39) under the lit lamp, with the sailor beside her, makes the return read as a homecoming. Vane leaving by the stair the shutdown just opened is the right last image for the station.
 - **Scores:** no layout changed. Crown Landing's object 13 sits on open quay and blocks no path, and B2F's events don't change its composition, so both keep their scores.
+- **Vane's piece closed (2026-11-27, Victor's call).** Victor approved closing on one clean hand-played win, with the other five starters folded into the Phase 5 campaign walk. Sol hand-played the earned Fennekin Share-on Crown lineage on `dda08cc3`, which inherits two Cloudstep training rounds and added no grinding. Of three starts at Delphox 49/49: the first lost, the second was cut off when the emulator session ended, and the third won on T15.
+  - **Margin:** three fainted. Delphox and Mudsdale were at full HP. Four Full Restores and a Revive were unused.
+  - **After the win:** the cut, both shutters, Vane's exit, the clear weather, the patrol lane, Iona's first and repeat lines, and 2/2 Save and Continue at Crown all passed.
+  - **Sol's read:** a clear about two levels lower is plausible.
+  - [Report](.local/qa/sol-hand-vane/REPORT.md). **Hush Trench is complete: Phase 5 is 12 of 27.**
 
