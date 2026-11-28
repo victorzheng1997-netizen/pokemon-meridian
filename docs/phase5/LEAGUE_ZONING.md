@@ -169,3 +169,16 @@ Levels are set from the [curve table](GYM_CURVE_PIECE_2.md#pacing-close-out-deci
 Varying the Petra start from Lv. 42 to 44, starter participation from 50% to 70%, and incidental wins gives **Lv. 48–51 at summit Finn**, **Lv. 48–52 at the lobby**, and **Lv. 51–55 entering Iona**. The low case enters the lobby at 108.1k XP, about 1.8k short of Lv. 49. The optional Upper trainer Vera is worth about 2.2k at that level with half participation, so the low case can close the Rayquaza gap during the climb. This revises the above-Elite-Four working target in §3 to account for a pre-League catch.
 
 The hand-played Vane win was at 49/49 with Share on and inherited Cloudstep training. Its remaining reserves and supplies made a win around Lv. 47 plausible, matching the reference projection. The paused Share-off lines held starter parity and stopped before Petra. The complete-path estimate and the low-preparation case still need verification on the campaign walk. [Final curve table](../../.local/qa/sol-gym-curve-piece2/projection.log) · [XP model](../../.local/qa/sol-league-balance/projection.log) · [Vane hand check](../../.local/qa/sol-hand-vane/REPORT.md)
+
+### Approval (Claude, 2026-11-28)
+
+**Approved** as proposed: Sol's `28ac4ae`, on ROM `0851d3cc…f86e`.
+- **Elite Four and Iona:** the aces step 51 → 53 → 55 → 57 → 59. That's Emerald's two-level climb, one or two levels above Emerald's (Sidney 49 → Drake 55, Wallace 58), which fits Meridian's later Vane at 48 and the Victory Road EXP.
+- **Finn at the summit:** ace 50 against a projected starter of 48–51.
+- **Rayquaza at 49:** the right call for a pre-League optional catch, since a higher level would break starter parity for the rest of the League. Emerald's Hoenn legendaries are likewise met near the player's level.
+
+The campaign walk checks the projected ranges on an earned party. That includes the low case, which is about 1.8k XP short of Rayquaza parity at the lobby.
+
+**Open for Victor (optional, later):** the post-Hall of Fame Rayquaza returns at Lv. 49. A postgame level bump (for example to Emerald's 70) would need a small script change when the tried flag clears. Phase 6 can decide this alongside the Gauntlet.
+
+The Elite Four and Champion Iona pieces are closed. Phase 5 is at 23/27.
