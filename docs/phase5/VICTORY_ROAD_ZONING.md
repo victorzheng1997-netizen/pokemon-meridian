@@ -117,3 +117,35 @@ Sol also checks, ahead of the League packet:
   - `src/data/credits.h` hardcodes Emerald's staff text and the Brendan/May scene.
 - **Badge check.** Vanilla's lobby guards check only Badge 6. Meridian's gate checks all eight.
 - **After the Hall of Fame.** Meridian's game-clear script clears Rayquaza's **tried** flag (§4) and sets the Continue warp to a Meridian heal location.
+
+## 11. R0 source check (Sol)
+
+### Reservations
+
+The effective engine has 111 Meridian maps (group 75, indices 0–110), layouts through 897, and trainers through 1004. Append the strait at map 111 and layout 898 first. The four road maps then take 112–115 and layouts 899–902 in the §9 order. The four strait trainers use 1005–1008. The six road trainers use 1009–1014 and defeat bits `0x4E9`–`0x4EE`. Finn uses 1015 and `0x4EF`. This brings `TRAINERS_COUNT_EMERALD` to the existing 1016 limit.
+
+The nine flag slots `0x29B`–`0x2A3` are free for the §9 story and item assignments. Reserve `VAR_MERIDIAN_VR_FINN_STATE` at `0x40F8` (0 waiting, 1 complete). Keep the approach lane in a temporary script var. Advance the saved state and set `0x29E` after a win so whiteout leaves the trigger ready for a rematch. Gate the approach scripts on the completion state and reconstruct Finn's post-battle position on reload.
+
+### Rayquaza battle and retry
+
+- Set tried `0x29B` before `BattleSetup_StartLegendaryBattle`. Its scripted-wild return callback sends defeat to `CB2_WhiteOut`, which abandons the encounter script and warps to the last heal location. The whiteout script resets the League round and the field reload clears temp flags and `FLAG_SYS_CTRL_OBJ_DELETE`. Neither clears `0x29B`. The bit remains set in the running save and survives the next ordinary Save and Continue. Resetting to a save from before the fight restores that earlier state.
+- Use `0x29D` as the fixed Rayquaza object's template flag. Follow Sky Pillar Top's resume pattern with `FLAG_SYS_CTRL_OBJ_DELETE`: when `GetBattleOutcome` reports `B_OUTCOME_CAUGHT`, set caught `0x29C` and remove the fixed local ID. The removal command sets the object's template flag when the object is active. A fixed ID also works when a coord trigger left `VAR_LAST_TALKED` unset. Clear the control flag when the encounter script resumes. A catch sent to the PC has the same caught outcome.
+- On the live return from a KO or flee, hide and remove the object. On map transition, derive visibility from arrival `0x297`, tried and caught. On successful Hall of Fame entry, Meridian's own game-clear script clears tried only if caught is clear, before the Hall of Fame save. The permanent caught bit takes precedence on every reload.
+
+### League slots and C work
+
+| Reused trainer slot | ID | Native defeat bit |
+| --- | ---: | --- |
+| Sidney | 261 | `0x605` |
+| Phoebe | 262 | `0x606` |
+| Glacia | 263 | `0x607` |
+| Drake | 264 | `0x608` |
+| Wallace, for Champion Iona | 335 | `0x64F` |
+
+These are in the legacy trainer flag range (`0x500 + trainer ID`). The five IDs have no Meridian consumers and cost no additional trainer slots. Update the party rows in place. The native Elite Four rooms also use separate door flags `0x4FB`–`0x4FE` and `VAR_ELITE_4_STATE` (`0x409C`). Their `trainerbattle_no_intro` skips the generic defeat check, and the vanilla round reset clears only those four door flags and the state var. Define the Meridian round reset for loss and successful clear. If the room scripts consult the generic trainer bits, clear all five with `cleartrainerflag` at round reset, including Wallace's reuse. Keep permanent Champion completion separate from the round.
+
+1. **Respawn.** The Hall of Fame script's `setrespawn` controls the last-heal warp, and `GameClear()` in `src/post_battle_event_funcs.c` separately overwrites the one-shot Continue warp with Littleroot. Point both Meridian paths at `HEAL_LOCATION_MERIDIAN_HOME` (Home `(5,4)`, or the heal location chosen in the League packet). Preserve native Hall of Fame saving and the existing group-75 Continue handling. Use Meridian's game-clear script for the Champion bits, round reset and Rayquaza retry.
+2. **Starter in credits.** `MeridianLab` gives the selected species and currently leaves `VAR_STARTER_MON` at its default zero. `credits.c` reads that zero through the Hoenn `sStarterMon` table and selects Treecko. Record a Meridian choice on successful Lab receipt in one saved field that distinguishes all three choices from an unset legacy save. Resolve it in the Meridian credits path and leave the shared Hoenn starter table intact for its other callers. For old saves, use the starter line only if the owned Pokédex gives one unambiguous match. Otherwise use a clearly named fallback such as the first Hall of Fame party member. Reserve the saved field in the League packet.
+3. **Credits text and scene.** The title and staff pages are in `src/data/credits.h`. The Brendan/May bike scene setup and the end-card asset load are in `src/credits.c`; a text edit only changes the pages. Scope the Meridian title and contributor credits with attribution, the scene or asset choice, and the end card as a League presentation pass. Reuse the credits task sequence and verify first clear, repeat-clear skip and the return to Continue.
+
+This is an ID and source-path check. The §7 battle, visual and Save/Continue cases remain for the implementation passes.
