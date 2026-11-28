@@ -43,7 +43,7 @@ script MeridianVictoryStrait_RayquazaArrival {
     waitmovement(0)
     removeobject(LOCALID_MERIDIAN_STRAIT_RAYQUAZA)
 
-    msgbox(format("Something came down on the\nheadland…"), MSGBOX_DEFAULT)
+    msgbox(format("Something huge came down\non the headland…"), MSGBOX_DEFAULT)
     setflag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)
     releaseall
 }

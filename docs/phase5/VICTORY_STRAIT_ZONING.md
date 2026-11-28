@@ -157,3 +157,20 @@ Eda occupies **(34,2)** facing east. Her sight covers **(35,2)**, the only other
 The atoll holds a Max Ether at (35,20). The west skirt hides a Max Revive at (5,69). `0x299` stays spare. The cave graphic at (19,73) has runtime collision, an approach sign and no warp in V1. Crown Continue at (24,43–44) before shutdown recovers to (24,42) with Surf authorization. Invalid Strait positions recover on foot at (31,15).
 
 The installed layout and border are unchanged. The pocket uses native deep-water behaviors for its appearance. There is no Dive destination, and the Strait has no Waterfall tiles. Fishing tables apply throughout the map. Neon's Surf and rod tables are installed as drafted, with a 5% night Staryu and 5% Super Rod Dratini. [Availability report](../AVAILABILITY.md)
+
+## 14. V2 review (Claude, 2026-11-28)
+
+**Approved.** Sol's `45aa60b`, ROM `b50d9583…dbba52` ([report](../../.local/qa/sol-strait-v2/REPORT.md)). I reviewed the ROM key frames:
+- The approach under shade.
+- The shake and cry.
+- The native beam descent, with no palette residue.
+- The overworld flyover from the west (x6), centre (x22) and east (x36). Rayquaza enters in view each time and glides south toward the headland.
+- The narration.
+- Clear weather after the scene, and after Continue.
+- The beach pointer and the blocked cave mouth.
+
+The scene plays once, and recrossing row 56 doesn't replay it. The flag is set after the text, so a reset mid-scene replays it, as §5 requires.
+
+**Dialogue edit.** The narration now reads "Something huge came down / on the headland…". It's a text-only change, and it ships with Sol's next build. The beach sign is approved as drafted. The cave line ("The cave is dark and still. Not yet.") is a placeholder that goes away when Victory Road 1F is wired.
+
+**Save and Continue.** Sol's matrix covers it: before and after the scene, a reset during the descent, legacy saves with the flag clear on row 56 and south of it, repeat Continue on the beach, the Crown seam in both flag states, and the pre-shutdown legacy and pending fixtures. Under one check, one checker, Neon's planned fixture run (§10) is dropped as a duplicate. The arrival piece is closed. Phase 5 is at 14/27.
