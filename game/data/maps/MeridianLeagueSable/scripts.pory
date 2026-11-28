@@ -1,0 +1,37 @@
+mapscripts MeridianLeagueSable_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_DEFEATED_ELITE_4_DRAKE)) {
+            call(PokemonLeague_EliteFour_EventScript_ResetAdvanceToNextRoom)
+        } elif (var(VAR_ELITE_4_STATE) >= 3) {
+            call(PokemonLeague_EliteFour_EventScript_CloseDoor)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_ELITE_4_STATE, 2: MeridianLeagueSable_Enter
+    ]
+}
+
+script MeridianLeagueSable_Enter {
+    lockall
+    call(PokemonLeague_EliteFour_EventScript_WalkInCloseDoor)
+    setvar(VAR_ELITE_4_STATE, 3)
+    releaseall
+}
+
+script MeridianLeagueSable_Sable {
+    lock
+    faceplayer
+    if (!flag(FLAG_DEFEATED_ELITE_4_DRAKE)) {
+        playbgm(MUS_ENCOUNTER_ELITE_FOUR, FALSE)
+        msgbox(format("SABLE KORE: When the wind drops, my dragons spread their wings and wait. We have waited long enough today."))
+        trainerbattle_no_intro(TRAINER_DRAKE, MeridianLeagueSable_Defeat)
+        setflag(FLAG_DEFEATED_ELITE_4_DRAKE)
+        call(PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles)
+    }
+    msgbox(format("LISS is through there. She always says a dragon should know when to land."))
+    release
+}
+
+text MeridianLeagueSable_Defeat {
+    format("Well flown. Every one of you.")
+}

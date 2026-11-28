@@ -1,0 +1,37 @@
+mapscripts MeridianLeagueAnvil_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_DEFEATED_ELITE_4_SIDNEY)) {
+            call(PokemonLeague_EliteFour_EventScript_ResetAdvanceToNextRoom)
+        } elif (var(VAR_ELITE_4_STATE) >= 2) {
+            call(PokemonLeague_EliteFour_EventScript_CloseDoor)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_ELITE_4_STATE, 1: MeridianLeagueAnvil_Enter
+    ]
+}
+
+script MeridianLeagueAnvil_Enter {
+    lockall
+    call(PokemonLeague_EliteFour_EventScript_WalkInCloseDoor)
+    setvar(VAR_ELITE_4_STATE, 2)
+    releaseall
+}
+
+script MeridianLeagueAnvil_Anvil {
+    lock
+    faceplayer
+    if (!flag(FLAG_DEFEATED_ELITE_4_SIDNEY)) {
+        playbgm(MUS_ENCOUNTER_ELITE_FOUR, FALSE)
+        msgbox(format("ANVIL OSSA: Ever mend a gate in the rain? Steel has a sound when it settles right. Let's hear what your team sounds like."))
+        trainerbattle_no_intro(TRAINER_SIDNEY, MeridianLeagueAnvil_Defeat)
+        setflag(FLAG_DEFEATED_ELITE_4_SIDNEY)
+        call(PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles)
+    }
+    msgbox(format("You kept your footing. Take that with you to SABLE."))
+    release
+}
+
+text MeridianLeagueAnvil_Defeat {
+    format("A clean strike. I heard it.")
+}

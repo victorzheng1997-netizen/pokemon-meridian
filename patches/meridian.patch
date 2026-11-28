@@ -14253,7 +14253,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 diff --git a/data/event_scripts.s b/data/event_scripts.s
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -242,3 +242,8 @@
+@@ -242,3 +242,20 @@
 -	.include "data/maps/MeridianDrownedGaugeB2F/scripts.inc"
 +	.include "data/maps/MeridianDrownedGaugeB2F/scripts.inc"
 +	.include "data/maps/MeridianVictoryStrait/scripts.inc"
@@ -14261,6 +14261,18 @@ diff --git a/data/event_scripts.s b/data/event_scripts.s
 +	.include "data/maps/MeridianHeadlandLedge/scripts.inc"
 +	.include "data/maps/MeridianVictoryRoadUpper/scripts.inc"
 +	.include "data/maps/MeridianLeagueGate/scripts.inc"
++	.include "data/maps/MeridianLeagueLobby/scripts.inc"
++	.include "data/maps/MeridianLeagueEntryHall/scripts.inc"
++	.include "data/maps/MeridianLeagueMira/scripts.inc"
++	.include "data/maps/MeridianLeagueMiraAnvilHall/scripts.inc"
++	.include "data/maps/MeridianLeagueAnvil/scripts.inc"
++	.include "data/maps/MeridianLeagueAnvilSableHall/scripts.inc"
++	.include "data/maps/MeridianLeagueSable/scripts.inc"
++	.include "data/maps/MeridianLeagueSableLissHall/scripts.inc"
++	.include "data/maps/MeridianLeagueLiss/scripts.inc"
++	.include "data/maps/MeridianLeagueLongHall/scripts.inc"
++	.include "data/maps/MeridianLeagueChampion/scripts.inc"
++	.include "data/maps/MeridianLeagueHallOfFame/scripts.inc"
 
 
 diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
@@ -15370,3 +15382,1005 @@ diff --git a/src/overworld.c b/src/overworld.c
          else if (UNPACK_ELEVATION(block) == ELEVATION_SURF)
          {
              u16 behavior = GetLayoutMetatileBehavior(layout, UNPACK_METATILE(block));
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1278,6 +1278,18 @@
+     "MeridianVictoryRoad1F",
+     "MeridianHeadlandLedge",
+     "MeridianVictoryRoadUpper",
+-    "MeridianLeagueGate"
++    "MeridianLeagueGate",
++    "MeridianLeagueLobby",
++    "MeridianLeagueEntryHall",
++    "MeridianLeagueMira",
++    "MeridianLeagueMiraAnvilHall",
++    "MeridianLeagueAnvil",
++    "MeridianLeagueAnvilSableHall",
++    "MeridianLeagueSable",
++    "MeridianLeagueSableLissHall",
++    "MeridianLeagueLiss",
++    "MeridianLeagueLongHall",
++    "MeridianLeagueChampion",
++    "MeridianLeagueHallOfFame"
+   ]
+ }
+diff --git a/include/constants/vars.h b/include/constants/vars.h
+--- a/include/constants/vars.h
++++ b/include/constants/vars.h
+@@ -268,7 +268,7 @@
+ #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
+ #define VAR_MERIDIAN_WELLS_STATE                        0x40F7 // 0 = flooded
+ #define VAR_MERIDIAN_VR_FINN_STATE                       0x40F8 // 0 = awaiting battle, 1 = won
+-#define VAR_UNUSED_0x40F9                                0x40F9 // Unused Var
++#define VAR_MERIDIAN_STARTER_CHOICE                       0x40F9
+ #define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
+ #define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
+ #define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
+@@ -338,4 +338,9 @@
+ #define TESTING_VAR_UNUSED_7                (TESTING_VARS_START + 0x7)
+ #endif // TESTING
+
++// VAR_MERIDIAN_STARTER_CHOICE values (zero is an unset legacy save).
++#define MERIDIAN_STARTER_TURTWIG  1
++#define MERIDIAN_STARTER_FENNEKIN 2
++#define MERIDIAN_STARTER_FROAKIE  3
++
+ #endif // GUARD_CONSTANTS_VARS_H
+diff --git a/src/post_battle_event_funcs.c b/src/post_battle_event_funcs.c
+--- a/src/post_battle_event_funcs.c
++++ b/src/post_battle_event_funcs.c
+@@ -9,6 +9,7 @@
+ #include "script_pokemon_util.h"
+ #include "tv.h"
+ #include "constants/heal_locations.h"
++#include "constants/maps.h"
+
+ int GameClear(void)
+ {
+@@ -36,7 +37,10 @@
+
+     SetContinueGameWarpStatus();
+
+-    if (gSaveBlock2Ptr->playerGender == MALE)
++    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_LEAGUE_HALL_OF_FAME)
++     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_HALL_OF_FAME))
++        SetContinueGameWarpToHealLocation(HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC);
++    else if (gSaveBlock2Ptr->playerGender == MALE)
+         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
+     else
+         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F);
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -391,9 +391,22 @@
+ };
+
+ // code
++static bool32 IsMeridianLeagueMap(s8 mapGroup, s8 mapNum)
++{
++    return mapGroup == MAP_GROUP(MAP_MERIDIAN_LEAGUE_LOBBY)
++        && mapNum >= MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY)
++        && mapNum <= MAP_NUM(MAP_MERIDIAN_LEAGUE_HALL_OF_FAME);
++}
++
++extern const u8 MeridianLeague_Whiteout[];
++extern const u8 MeridianLeague_ResetRound[];
++
+ void DoWhiteOut(void)
+ {
+-    RunScriptImmediately(EventScript_WhiteOut);
++    if (IsMeridianLeagueMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
++        RunScriptImmediately(MeridianLeague_Whiteout);
++    else
++        RunScriptImmediately(EventScript_WhiteOut);
+     HealPlayerParty();
+     Overworld_ResetStateAfterWhiteOut();
+     SetWarpDestinationToLastHealLocation();
+@@ -2405,6 +2418,32 @@
+     return (struct Coords16){position.x, 7};
+ }
+
++static bool32 MeridianHasAllBadges(void)
++{
++    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
++        if (!FlagGet(badge))
++            return FALSE;
++    return TRUE;
++}
++
++static bool32 CanResumeMeridianLeagueRoom(s8 mapNum)
++{
++    static const u16 sWinFlags[] = {
++        FLAG_DEFEATED_ELITE_4_PHOEBE, FLAG_DEFEATED_ELITE_4_SIDNEY,
++        FLAG_DEFEATED_ELITE_4_DRAKE, FLAG_DEFEATED_ELITE_4_GLACIA,
++    };
++    u8 room = mapNum - MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY);
++    u8 winsNeeded = min((room - 1) / 2, ARRAY_COUNT(sWinFlags));
++
++    if (!FlagGet(FLAG_ENTERED_ELITE_FOUR) || VarGet(VAR_ELITE_4_STATE) < winsNeeded)
++        return FALSE;
++    for (u8 i = 0; i < winsNeeded; i++)
++        if (!FlagGet(sWinFlags[i]))
++            return FALSE;
++    return mapNum != MAP_NUM(MAP_MERIDIAN_LEAGUE_HALL_OF_FAME)
++        || (VarGet(VAR_ELITE_4_STATE) == 5 && HasTrainerBeenFought(TRAINER_WALLACE));
++}
++
+ static bool32 SetContinueGameDestination(void)
+ {
+     const struct WarpData *location = &gSaveBlock1Ptr->location;
+@@ -2467,7 +2506,8 @@
+         ClearContinueGameWarpStatus();
+         if (continueWarp->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER)
+          || (continueWarp->warpId != WARP_ID_NONE && !IsDrownedGaugeFloor(continueWarp->mapNum)
+-             && !IsMeridianVictoryRoadMap(continueWarp->mapNum)))
++             && !IsMeridianVictoryRoadMap(continueWarp->mapNum)
++             && !IsMeridianLeagueMap(continueWarp->mapGroup, continueWarp->mapNum)))
+         {
+             SetWarpDestinationToContinueGameWarp();
+             return TRUE;
+@@ -2617,6 +2657,18 @@
+         [MAP_NUM(MAP_MERIDIAN_HEADLAND_LEDGE)] = {11, 31},
+         [MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_UPPER)] = {8, 27},
+         [MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE)] = {8, 32},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY)] = {3, 4},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_ENTRY_HALL)] = {5, 12},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_MIRA)] = {6, 7},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_MIRA_ANVIL_HALL)] = {5, 12},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_ANVIL)] = {6, 7},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_ANVIL_SABLE_HALL)] = {5, 12},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_SABLE)] = {6, 7},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_SABLE_LISS_HALL)] = {5, 12},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_LISS)] = {6, 7},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_LONG_HALL)] = {5, 33},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_CHAMPION)] = {6, 7},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_HALL_OF_FAME)] = {7, 16},
+     };
+
+     if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+@@ -2635,7 +2687,7 @@
+             ? (struct Coords16){24, 42} : (struct Coords16){32, 40};
+     }
+
+-    if (IsMeridianVictoryRoadMap(location->mapNum)
++    if ((IsMeridianVictoryRoadMap(location->mapNum) || IsMeridianLeagueMap(location->mapGroup, location->mapNum))
+      && (!FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) || !FlagGet(FLAG_MERIDIAN_SURF_RECEIVED)))
+     {
+         struct Coords16 crown = FlagGet(FLAG_MERIDIAN_SURF_RECEIVED)
+@@ -2665,15 +2717,57 @@
+         return TRUE;
+     }
+
++    if (IsMeridianLeagueMap(location->mapGroup, location->mapNum))
++    {
++        if (!FlagGet(FLAG_MERIDIAN_VR_FINN_DONE) || !MeridianHasAllBadges())
++        {
++            SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_LEAGUE_GATE), MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE),
++                               WARP_ID_NONE, 8, 32);
++            return TRUE;
++        }
++
++        u8 room = location->mapNum - MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY);
++        if (room != 0 && !CanResumeMeridianLeagueRoom(location->mapNum))
++        {
++            // An invalid forward Continue destination cannot skip the earlier seats.
++            RunScriptImmediately(MeridianLeague_ResetRound);
++            SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_LEAGUE_LOBBY), MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY),
++                               WARP_ID_NONE, 3, 4);
++            return TRUE;
++        }
++
++        if (room == 11)
++        {
++            position = sResumePositions[location->mapNum];
++        }
++        else if (room != 0 && !(room & 1))
++        {
++            u8 seat = room / 2;
++            s16 entryY = seat == 5 ? 12 : 13;
++            if (VarGet(VAR_ELITE_4_STATE) == seat - 1)
++                position = (struct Coords16){6, entryY};
++            else if (position.y >= entryY - (seat != 5))
++                position = sResumePositions[location->mapNum];
++        }
++        else if (room == 0 && !FlagGet(FLAG_ENTERED_ELITE_FOUR) && position.y < 3)
++        {
++            position = sResumePositions[location->mapNum];
++        }
++    }
++
+     // A pending warp or an old save beyond the summit choke must still meet Finn.
+-    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE)
+-     && position.x >= 11 && !FlagGet(FLAG_MERIDIAN_VR_FINN_DONE))
+-        position = sResumePositions[location->mapNum];
++    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE))
++    {
++        if ((position.x >= 11 || position.y < 32) && !FlagGet(FLAG_MERIDIAN_VR_FINN_DONE))
++            position = sResumePositions[location->mapNum];
++        else if (position.y <= 25 && !MeridianHasAllBadges())
++            position = (struct Coords16){15, 26};
++    }
+
+     position = GetMeridianWeirResumePosition(location->mapNum, position);
+
+     if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
+-     || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE) && position.x == 15 && position.y == 5))
++     || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY) && position.x == 1 && position.y == 7))
+     {
+         position = sResumePositions[location->mapNum];
+     }
+@@ -2684,7 +2778,10 @@
+         bool32 openMoorGate = location->mapNum == MAP_NUM(MAP_MERIDIAN_MOOR_ROAD)
+                            && position.x == 33 && (position.y == 72 || position.y == 73)
+                            && FlagGet(FLAG_MERIDIAN_MOOR_ROAD_LATCH);
+-        if (!openMoorGate && UNPACK_COLLISION(block) != 0)
++        bool32 leagueGateDoor = location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE)
++                              && position.x == 15 && position.y == 5 && MeridianHasAllBadges()
++                              && FlagGet(FLAG_MERIDIAN_VR_FINN_DONE);
++        if (!openMoorGate && !leagueGateDoor && UNPACK_COLLISION(block) != 0)
+             position = GetMeridianShoreResumePosition(location->mapNum, position, sResumePositions[location->mapNum]);
+         else if (location->mapNum == MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_1F)
+               && UNPACK_ELEVATION(block) == ELEVATION_MULTI_LEVEL)
+diff --git a/src/credits.c b/src/credits.c
+--- a/src/credits.c
++++ b/src/credits.c
+@@ -15,6 +15,8 @@
+ #include "constants/rgb.h"
+ #include "trainer_pokemon_sprites.h"
+ #include "starter_choose.h"
++#include "pokemon.h"
++#include "constants/maps.h"
+ #include "decompress.h"
+ #include "intro_credits_graphics.h"
+ #include "sound.h"
+@@ -715,6 +717,24 @@
+ #define tCurrentPage data[2]
+ #define tDelay       data[3]
+
++static bool32 IsMeridianCredits(void)
++{
++    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_LEAGUE_HALL_OF_FAME)
++        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_HALL_OF_FAME);
++}
++
++static const struct CreditsEntry *const *GetCreditsPage(u16 page)
++{
++    if (IsMeridianCredits())
++    {
++        if (page < ARRAY_COUNT(sMeridianCreditsPages))
++            return sMeridianCreditsPages[page];
++        page -= ARRAY_COUNT(sMeridianCreditsPages) - 1;
++    }
++
++    return page < PAGE_COUNT ? sCreditsEntryPointerTable[page] : NULL;
++}
++
+ static void Task_UpdatePage(u8 taskId)
+ {
+     int i;
+@@ -745,14 +765,11 @@
+     case 2:
+         if (gTasks[gTasks[taskId].tMainTaskId].func == Task_CreditsMain)
+         {
+-            if (gTasks[taskId].tCurrentPage < PAGE_COUNT)
++            const struct CreditsEntry *const *entries = GetCreditsPage(gTasks[taskId].tCurrentPage);
++            if (entries != NULL)
+             {
+-                // Print text for this Credits page
+                 for (i = 0; i < ENTRIES_PER_PAGE; i++)
+-                    PrintCreditsText(
+-                        sCreditsEntryPointerTable[gTasks[taskId].tCurrentPage][i]->text,
+-                         5 + i * 16,
+-                         sCreditsEntryPointerTable[gTasks[taskId].tCurrentPage][i]->isTitle);
++                    PrintCreditsText(entries[i]->text, 5 + i * 16, entries[i]->isTitle);
+                 CopyWindowToVram(0, COPYWIN_GFX);
+
+                 gTasks[taskId].tCurrentPage++;
+@@ -787,7 +804,8 @@
+             return;
+         }
+
+-        if (CheckChangeScene((u8)gTasks[taskId].tCurrentPage, (u8)gTasks[taskId].tMainTaskId))
++        if (CheckChangeScene(gTasks[taskId].tCurrentPage - (IsMeridianCredits() ? ARRAY_COUNT(sMeridianCreditsPages) - 1 : 0),
++                             gTasks[taskId].tMainTaskId))
+         {
+             gTasks[taskId].tState++;
+             return;
+@@ -1540,9 +1558,47 @@
+     sprite->y = gSprites[sprite->sMonSpriteId].y;
+ }
+
++static u16 GetMeridianCreditsStarter(void)
++{
++    static const u16 sStarterLines[][3] = {
++        [MERIDIAN_STARTER_TURTWIG - 1]  = {SPECIES_TURTWIG, SPECIES_GROTLE, SPECIES_TORTERRA},
++        [MERIDIAN_STARTER_FENNEKIN - 1] = {SPECIES_FENNEKIN, SPECIES_BRAIXEN, SPECIES_DELPHOX},
++        [MERIDIAN_STARTER_FROAKIE - 1]  = {SPECIES_FROAKIE, SPECIES_FROGADIER, SPECIES_GRENINJA},
++    };
++    u16 choice = VarGet(VAR_MERIDIAN_STARTER_CHOICE);
++    if (choice > 0 && choice <= ARRAY_COUNT(sStarterLines))
++        return sStarterLines[choice - 1][0];
++
++    u16 uniqueStarter = SPECIES_NONE;
++    for (u8 i = 0; i < ARRAY_COUNT(sStarterLines); i++)
++    {
++        for (u8 j = 0; j < ARRAY_COUNT(sStarterLines[i]); j++)
++        {
++            if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(sStarterLines[i][j]), FLAG_GET_CAUGHT))
++                continue;
++            if (uniqueStarter != SPECIES_NONE)
++                goto partyFallback;
++            uniqueStarter = sStarterLines[i][0];
++            break;
++        }
++    }
++    if (uniqueStarter != SPECIES_NONE)
++        return uniqueStarter;
++
++partyFallback:
++    for (u8 i = 0; i < PARTY_SIZE; i++)
++    {
++        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
++        if (GetMonData(mon, MON_DATA_SANITY_HAS_SPECIES) && !GetMonData(mon, MON_DATA_SANITY_IS_EGG))
++            return GetMonData(mon, MON_DATA_SPECIES);
++    }
++    return SPECIES_TURTWIG;
++}
++
+ static void DeterminePokemonToShow(void)
+ {
+-    enum NationalDexOrder starter = SpeciesToNationalPokedexNum(GetStarterPokemon(VarGet(VAR_STARTER_MON)));
++    u16 starterSpecies = IsMeridianCredits() ? GetMeridianCreditsStarter() : GetStarterPokemon(VarGet(VAR_STARTER_MON));
++    enum NationalDexOrder starter = SpeciesToNationalPokedexNum(starterSpecies);
+     u16 page;
+     u16 dexNum;
+     u16 j;
+@@ -1571,7 +1627,7 @@
+
+     // Loop through our list of caught Pokémon and select randomly from it to fill the images to show
+     j = 0;
+-    do
++    while (sCreditsData->numCaughtMon != 0 && j < NUM_MON_SLIDES)
+     {
+         // Select a random mon, insert into array
+         page = Random() % sCreditsData->numCaughtMon;
+@@ -1588,7 +1644,11 @@
+             sCreditsData->caughtMonIds[sCreditsData->numCaughtMon] = 0;
+         }
+     }
+-    while (sCreditsData->numCaughtMon != 0 && j < NUM_MON_SLIDES);
++    if (j == 0)
++    {
++        sCreditsData->monToShow[0] = starter;
++        sCreditsData->numMonToShow = 1;
++    }
+
+     // If we don't have enough Pokémon in the dex to fill everything, copy the selected mon into the end of the array, so it loops
+     if (sCreditsData->numMonToShow < NUM_MON_SLIDES)
+@@ -1607,7 +1667,7 @@
+     else
+     {
+         // Check to see if our starter has already appeared in this list, break if it has
+-        for (dexNum = 0; sCreditsData->monToShow[dexNum] != starter && dexNum < NUM_MON_SLIDES; dexNum++);
++        for (dexNum = 0; dexNum < NUM_MON_SLIDES && sCreditsData->monToShow[dexNum] != starter; dexNum++);
+
+         // If it has, swap it with the last Pokémon, to ensure our starter is the last image
+         if (dexNum < sCreditsData->numMonToShow - 1)
+diff --git a/src/data/credits.h b/src/data/credits.h
+--- a/src/data/credits.h
++++ b/src/data/credits.h
+@@ -785,3 +785,21 @@
+     },
+ };
+ #undef _
++static const u8 sMeridianCreditsTitle[] = _("POKéMON MERIDIAN");
++static const u8 sMeridianCreditsAuthor[] = _("Victor Zheng");
++static const u8 sMeridianCreditsBasedOn[] = _("Built on");
++static const u8 sMeridianCreditsOriginal[] = _("POKéMON EMERALD by GAME FREAK");
++static const u8 sMeridianCreditsExpansion[] = _("pokeemerald-expansion");
++static const u8 sMeridianCreditsCommunity[] = _("ROM Hacking Hideout contributors");
++
++static const struct CreditsEntry sMeridianTitleEntry     = {0, TRUE,  sMeridianCreditsTitle};
++static const struct CreditsEntry sMeridianAuthorEntry    = {0, FALSE, sMeridianCreditsAuthor};
++static const struct CreditsEntry sMeridianBasedOnEntry   = {0, TRUE,  sMeridianCreditsBasedOn};
++static const struct CreditsEntry sMeridianOriginalEntry  = {0, FALSE, sMeridianCreditsOriginal};
++static const struct CreditsEntry sMeridianExpansionEntry = {0, FALSE, sMeridianCreditsExpansion};
++static const struct CreditsEntry sMeridianCommunityEntry = {0, FALSE, sMeridianCreditsCommunity};
++
++static const struct CreditsEntry *const sMeridianCreditsPages[][ENTRIES_PER_PAGE] = {
++    {&sCreditsEntry_EmptyString, &sMeridianTitleEntry, &sMeridianAuthorEntry, &sCreditsEntry_EmptyString, &sCreditsEntry_EmptyString},
++    {&sMeridianBasedOnEntry, &sMeridianOriginalEntry, &sCreditsEntry_EmptyString, &sMeridianExpansionEntry, &sMeridianCommunityEntry},
++};
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -4587,208 +4587,183 @@
+ - Roar
+
+ === TRAINER_SIDNEY ===
+-Name: SIDNEY
++Name: ANVIL OSSA
+ Class: Elite Four
+ Pic: Elite Four Sidney
+ Gender: Male
+ Music: Elite Four
+-Items: Full Restore / Full Restore
+-Double Battle: No
+-AI: Basic Trainer / Force Setup First Turn
+-Mugshot: Purple
+-
+-Mightyena
+-Level: 46
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Roar
+-- Double Edge
+-- Sand Attack
+-- Crunch
+-
+-Shiftry
+-Level: 48
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Torment
+-- Double Team
+-- Swagger
++Items: Full Restore
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Skarmory
++Level: 53
++Ability: Sturdy
++- Steel Wing
++- Air Cutter
++- Spikes
++
++Magneton
++Level: 54
++Ability: Sturdy
++- Discharge
++- Flash Cannon
++- Thunder Wave
++
++Aggron
++Level: 54
++Ability: Rock Head
++- Iron Head
++- Rock Slide
++- Earthquake
++
++Bronzong
++Level: 55
++Ability: Levitate
++- Gyro Ball
+ - Extrasensory
+-
+-Cacturne
+-Level: 46
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Leech Seed
+-- Feint Attack
+-- Needle Arm
+-- Cotton Spore
+-
+-Crawdaunt
+-Level: 48
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Surf
+-- Swords Dance
+-- Strength
+-- Facade
+-
+-Absol @ Sitrus Berry
+-Level: 49
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Aerial Ace
++- Iron Defense
++
++Excadrill
++Level: 55
++Ability: Mold Breaker
++- Earthquake
++- Metal Claw
+ - Rock Slide
+ - Swords Dance
+-- Slash
+
+ === TRAINER_PHOEBE ===
+-Name: PHOEBE
++Name: MIRA VEX
+ Class: Elite Four
+ Pic: Elite Four Phoebe
+ Gender: Female
+ Music: Elite Four
+-Items: Full Restore / Full Restore
+-Double Battle: No
+-AI: Basic Trainer
+-Mugshot: Green
++Items: Full Restore
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Sableye
++Level: 53
++Ability: Keen Eye
++- Fake Out
++- Foul Play
++- Shadow Claw
++- Recover
++
++Banette
++Level: 53
++Ability: Insomnia
++- Shadow Ball
++- Sucker Punch
++- Will-O-Wisp
+
+ Dusclops
+-Level: 48
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
++Level: 54
++Ability: Pressure
++- Night Shade
++- Will-O-Wisp
++- Pain Split
++
++Mismagius
++Level: 54
++Ability: Levitate
++- Shadow Ball
++- Power Gem
++- Mystical Fire
++
++Dusknoir
++Level: 55
++Ability: Pressure
+ - Shadow Punch
+-- Confuse Ray
+-- Curse
+-- Protect
+-
+-Banette
+-Level: 49
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Shadow Ball
+-- Grudge
+-- Will O Wisp
+-- Feint Attack
+-
+-Sableye
+-Level: 50
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Shadow Ball
+-- Double Team
++- Ice Punch
++- Pain Split
+ - Night Shade
+-- Feint Attack
+-
+-Banette
+-Level: 49
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Shadow Ball
+-- Psychic
+-- Thunderbolt
+-- Facade
+-
+-Dusclops @ Sitrus Berry
+-Level: 51
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Shadow Ball
+-- Ice Beam
+-- Rock Slide
+-- Earthquake
+
+ === TRAINER_GLACIA ===
+-Name: GLACIA
++Name: LISS OREN
+ Class: Elite Four
+ Pic: Elite Four Glacia
+ Gender: Female
+ Music: Elite Four
+-Items: Full Restore / Full Restore
+-Double Battle: No
+-AI: Basic Trainer
+-Mugshot: Pink
+-
+-Sealeo
+-Level: 50
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Encore
+-- Body Slam
+-- Hail
+-- Ice Ball
+-
+-Glalie
+-Level: 50
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
++Items: Full Restore
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Mawile
++Level: 54
++Ability: Intimidate
++- Play Rough
++- Iron Head
++- Crunch
++
++Azumarill
++Level: 55
++Ability: Huge Power
++- Play Rough
++- Aqua Tail
++- Aqua Jet
++
++Clefable
++Level: 55
++Ability: Magic Guard
++- Moonblast
++- Moonlight
++- Stored Power
++
++Gardevoir
++Level: 56
++Ability: Trace
++- Moonblast
++- Psychic
++- Calm Mind
++
++Sylveon
++Level: 57
++Ability: Cute Charm
++- Moonblast
+ - Light Screen
+-- Crunch
+-- Icy Wind
+-- Ice Beam
+-
+-Sealeo
+-Level: 52
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Attract
+-- Double Edge
+-- Hail
+-- Blizzard
+-
+-Glalie
+-Level: 52
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Shadow Ball
+-- Explosion
+-- Hail
+-- Ice Beam
+-
+-Walrein @ Sitrus Berry
+-Level: 53
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Surf
+-- Body Slam
+-- Ice Beam
+-- Sheer Cold
++- Hyper Voice
+
+ === TRAINER_DRAKE ===
+-Name: DRAKE
++Name: SABLE KORE
+ Class: Elite Four
+ Pic: Elite Four Drake
+ Gender: Male
+ Music: Elite Four
+-Items: Full Restore / Full Restore
+-Double Battle: No
+-AI: Basic Trainer
+-Mugshot: Blue
+-
+-Shelgon
+-Level: 52
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Rock Tomb
+-- Dragon Claw
+-- Protect
+-- Double Edge
++Items: Full Restore
++AI: Check Bad Move / Try To Faint / Check Viability
+
+ Altaria
+ Level: 54
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Double Edge
+-- Dragon Breath
++Ability: Natural Cure
++- Dragon Pulse
++- Moonblast
++- Cotton Guard
++
++Flygon
++Level: 55
++Ability: Levitate
++- Dragon Claw
++- Earthquake
++- Crunch
++
++Haxorus
++Level: 55
++Ability: Mold Breaker
++- Dragon Claw
++- Crunch
++- Swords Dance
++
++Dragonite
++Level: 55
++Ability: Inner Focus
+ - Dragon Dance
+-- Aerial Ace
+-
+-Kingdra
+-Level: 53
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Smokescreen
+-- Dragon Dance
+-- Surf
+-- Body Slam
+-
+-Flygon
+-Level: 53
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
++- Hurricane
++- Aqua Tail
++
++Salamence
++Level: 56
++Ability: Intimidate
++- Dragon Claw
++- Crunch
+ - Flamethrower
+-- Crunch
+-- Dragon Breath
+-- Earthquake
+-
+-Salamence @ Sitrus Berry
+-Level: 55
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Flamethrower
+-- Dragon Claw
+-- Rock Slide
+-- Crunch
+
+ === TRAINER_ROXANNE_1 ===
+ Name: ROXANNE
+@@ -6243,63 +6218,57 @@
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+ === TRAINER_WALLACE ===
+-Name: WALLACE
++Name: IONA MERES
+ Class: Champion
+-Pic: Champion Wallace
+-Gender: Male
+-Music: Male
+-Items: Full Restore / Full Restore / Full Restore / Full Restore
+-Double Battle: No
+-AI: Basic Trainer
+-Mugshot: Yellow
+-
+-Wailord
+-Level: 57
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rain Dance
+-- Water Spout
+-- Double Edge
+-- Blizzard
+-
+-Tentacruel
++Pic: Cooltrainer F
++Gender: Female
++Music: Female
++Items: Full Restore
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
+ Level: 55
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Toxic
+-- Hydro Pump
+-- Sludge Bomb
+-- Ice Beam
+-
+-Ludicolo
++Ability: Drizzle
++- Air Slash
++- Water Pulse
++- Tailwind
++- Protect
++
++Lanturn
++Level: 55
++Ability: Volt Absorb
++- Discharge
++- Surf
++- Confuse Ray
++
++Drednaw
+ Level: 56
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Giga Drain
+-- Surf
+-- Leech Seed
+-- Double Team
+-
+-Whiscash
++Ability: Swift Swim
++- Liquidation
++- Rock Slide
++- Crunch
++
++Kingdra
+ Level: 56
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Earthquake
+-- Surf
+-- Amnesia
+-- Hyper Beam
+-
+-Gyarados
+-Level: 56
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Dragon Dance
+-- Earthquake
+-- Hyper Beam
+-- Surf
+-
+-Milotic @ Sitrus Berry
+-Level: 58
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Recover
++Ability: Sniper
++- Dragon Pulse
+ - Surf
+ - Ice Beam
+-- Toxic
++
++Lapras
++Level: 57
++Ability: Water Absorb
++- Freeze-Dry
++- Surf
++- Perish Song
++
++Metagross
++Level: 59
++Ability: Clear Body
++- Meteor Mash
++- Zen Headbutt
++- Bullet Punch
++- Hammer Arm
+
+ === TRAINER_ANDREW ===
+ Name: ANDREW
+diff --git a/src/data/heal_locations.json b/src/data/heal_locations.json
+--- a/src/data/heal_locations.json
++++ b/src/data/heal_locations.json
+@@ -415,6 +415,12 @@
+       "map": "MAP_MERIDIAN_CROWN_LANDING_CLINIC",
+       "x": 7,
+       "y": 5
++    },
++    {
++      "id": "HEAL_LOCATION_MERIDIAN_LEAGUE_LOBBY",
++      "map": "MAP_MERIDIAN_LEAGUE_LOBBY",
++      "x": 3,
++      "y": 4
+     }
+   ]
+ }
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -4599,7 +4599,7 @@
+ Level: 53
+ Ability: Sturdy
+ - Steel Wing
+-- Air Cutter
++- Drill Peck
+ - Spikes
+
+ Magneton
+@@ -4660,7 +4660,7 @@
+ Ability: Pressure
+ - Night Shade
+ - Will-O-Wisp
+-- Pain Split
++- Shadow Sneak
+
+ Mismagius
+ Level: 54
+@@ -4674,7 +4674,7 @@
+ Ability: Pressure
+ - Shadow Punch
+ - Ice Punch
+-- Pain Split
++- Shadow Sneak
+ - Night Shade
+
+ === TRAINER_GLACIA ===
+@@ -4698,7 +4698,7 @@
+ Ability: Huge Power
+ - Play Rough
+ - Aqua Tail
+-- Aqua Jet
++- Superpower
+
+ Clefable
+ Level: 55
+@@ -4719,7 +4719,7 @@
+ Ability: Cute Charm
+ - Moonblast
+ - Light Screen
+-- Hyper Voice
++- Draining Kiss
+
+ === TRAINER_DRAKE ===
+ Name: SABLE KORE
+@@ -4754,7 +4754,7 @@
+ Dragonite
+ Level: 55
+ Ability: Inner Focus
+-- Dragon Dance
++- Dragon Rush
+ - Hurricane
+ - Aqua Tail
+
+@@ -6260,7 +6260,7 @@
+ Ability: Water Absorb
+ - Freeze-Dry
+ - Surf
+-- Perish Song
++- Body Slam
+
+ Metagross
+ Level: 59
+diff --git a/src/hall_of_fame.c b/src/hall_of_fame.c
+--- a/src/hall_of_fame.c
++++ b/src/hall_of_fame.c
+@@ -19,6 +19,7 @@
+ #include "credits.h"
+ #include "bg.h"
+ #include "constants/game_stat.h"
++#include "constants/maps.h"
+ #include "util.h"
+ #include "string_util.h"
+ #include "m4a.h"
+@@ -775,7 +776,12 @@
+
+ static void StartCredits(void)
+ {
+-    SetMainCallback2(CB2_StartCreditsSequence);
++    if (gHasHallOfFameRecords
++     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_LEAGUE_HALL_OF_FAME)
++     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_HALL_OF_FAME))
++        SoftReset(RESET_ALL);
++    else
++        SetMainCallback2(CB2_StartCreditsSequence);
+ }
+
+ #undef tDontSaveData
+diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -1084,7 +1084,7 @@
+         warpEvent = &gMapHeader.events->warps[warpEventId];
+     }
+
+-    if (warpEvent->mapNum == MAP_NUM(MAP_DYNAMIC))
++    if (warpEvent->mapGroup == MAP_GROUP(MAP_DYNAMIC) && warpEvent->mapNum == MAP_NUM(MAP_DYNAMIC))
+     {
+         SetWarpDestinationToDynamicWarp(warpEvent->warpId);
+     }
+@@ -1095,7 +1095,8 @@
+         SetWarpDestinationToMapWarp(warpEvent->mapGroup, warpEvent->mapNum, warpEvent->warpId);
+         UpdateEscapeWarp(position->x, position->y);
+         mapHeader = Overworld_GetMapHeaderByGroupAndId(warpEvent->mapGroup, warpEvent->mapNum);
+-        if (mapHeader->events->warps[warpEvent->warpId].mapNum == MAP_NUM(MAP_DYNAMIC))
++        const struct WarpEvent *destination = &mapHeader->events->warps[warpEvent->warpId];
++        if (destination->mapGroup == MAP_GROUP(MAP_DYNAMIC) && destination->mapNum == MAP_NUM(MAP_DYNAMIC))
+             SetDynamicWarp(mapHeader->events->warps[warpEventId].warpId, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, warpEventId);
+     }
+ }

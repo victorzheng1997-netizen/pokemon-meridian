@@ -1,0 +1,37 @@
+mapscripts MeridianLeagueMira_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_DEFEATED_ELITE_4_PHOEBE)) {
+            call(PokemonLeague_EliteFour_EventScript_ResetAdvanceToNextRoom)
+        } elif (var(VAR_ELITE_4_STATE) >= 1) {
+            call(PokemonLeague_EliteFour_EventScript_CloseDoor)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_ELITE_4_STATE, 0: MeridianLeagueMira_Enter
+    ]
+}
+
+script MeridianLeagueMira_Enter {
+    lockall
+    call(PokemonLeague_EliteFour_EventScript_WalkInCloseDoor)
+    setvar(VAR_ELITE_4_STATE, 1)
+    releaseall
+}
+
+script MeridianLeagueMira_Mira {
+    lock
+    faceplayer
+    if (!flag(FLAG_DEFEATED_ELITE_4_PHOEBE)) {
+        playbgm(MUS_ENCOUNTER_ELITE_FOUR, FALSE)
+        msgbox(format("MIRA VEX: I used to watch the harbor at night. Every light coming home meant someone could sleep. Stay a while. My Ghost types are good company."))
+        trainerbattle_no_intro(TRAINER_PHOEBE, MeridianLeagueMira_Defeat)
+        setflag(FLAG_DEFEATED_ELITE_4_PHOEBE)
+        call(PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles)
+    }
+    msgbox(format("The door's open now. ANVIL will be listening for your steps."))
+    release
+}
+
+text MeridianLeagueMira_Defeat {
+    format("I think my ghosts like you.")
+}

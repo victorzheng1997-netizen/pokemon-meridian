@@ -8,9 +8,6 @@ mapscripts MeridianLeagueGate_MapScripts {
             setvar(VAR_MERIDIAN_VR_FINN_STATE, 0)
         }
     }
-    MAP_SCRIPT_ON_LOAD {
-        setmetatile(15, 5, 0x21D, TRUE)
-    }
 }
 
 script MeridianLeagueGate_FinnApproach {
@@ -90,8 +87,4 @@ script MeridianLeagueGate_BadgeCheck {
 
 script MeridianLeagueGate_Guard {
     msgbox(format("The arch is where we check your badges."), MSGBOX_NPC)
-}
-
-script MeridianLeagueGate_ClosedDoor {
-    msgbox(format("The LEAGUE doors are closed."), MSGBOX_SIGN)
 }

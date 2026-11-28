@@ -1,0 +1,37 @@
+mapscripts MeridianLeagueLiss_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_DEFEATED_ELITE_4_GLACIA)) {
+            call(PokemonLeague_EliteFour_EventScript_ResetAdvanceToNextRoom)
+        } elif (var(VAR_ELITE_4_STATE) >= 4) {
+            call(PokemonLeague_EliteFour_EventScript_CloseDoor)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_ELITE_4_STATE, 3: MeridianLeagueLiss_Enter
+    ]
+}
+
+script MeridianLeagueLiss_Enter {
+    lockall
+    call(PokemonLeague_EliteFour_EventScript_WalkInCloseDoor)
+    setvar(VAR_ELITE_4_STATE, 4)
+    releaseall
+}
+
+script MeridianLeagueLiss_Liss {
+    lock
+    faceplayer
+    if (!flag(FLAG_DEFEATED_ELITE_4_GLACIA)) {
+        playbgm(MUS_ENCOUNTER_ELITE_FOUR, FALSE)
+        msgbox(format("LISS OREN: See the crystals? In the morning every one catches the same light a little differently. So do my Fairy types. You'll see."))
+        trainerbattle_no_intro(TRAINER_GLACIA, MeridianLeagueLiss_Defeat)
+        setflag(FLAG_DEFEATED_ELITE_4_GLACIA)
+        call(PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles)
+    }
+    msgbox(format("IONA is up the long hall. Take your time on the walk."))
+    release
+}
+
+text MeridianLeagueLiss_Defeat {
+    format("What a lovely way to lose.")
+}

@@ -39,6 +39,7 @@ script MeridianLab_Turtwig {
     multichoicedefault(20, 8, MULTI_YESNO, 1, FALSE)
     if (var(VAR_RESULT) == 0) {
         givemon(SPECIES_TURTWIG, 5)
+        setvar(VAR_0x8008, MERIDIAN_STARTER_TURTWIG)
         call(MeridianLab_FinishChoice)
     }
     release
@@ -52,6 +53,7 @@ script MeridianLab_Fennekin {
     multichoicedefault(20, 8, MULTI_YESNO, 1, FALSE)
     if (var(VAR_RESULT) == 0) {
         givemon(SPECIES_FENNEKIN, 5)
+        setvar(VAR_0x8008, MERIDIAN_STARTER_FENNEKIN)
         call(MeridianLab_FinishChoice)
     }
     release
@@ -65,6 +67,7 @@ script MeridianLab_Froakie {
     multichoicedefault(20, 8, MULTI_YESNO, 1, FALSE)
     if (var(VAR_RESULT) == 0) {
         givemon(SPECIES_FROAKIE, 5, nature=NATURE_NAIVE, abilityNum=NUM_NORMAL_ABILITY_SLOTS)
+        setvar(VAR_0x8008, MERIDIAN_STARTER_FROAKIE)
         call(MeridianLab_FinishChoice)
     }
     release
@@ -75,6 +78,7 @@ script(local) MeridianLab_FinishChoice {
         msgbox(format("LARCH: Your party is full. Make a little room for your new partner first."))
         return
     }
+    copyvar(VAR_MERIDIAN_STARTER_CHOICE, VAR_0x8008)
     setflag(FLAG_SYS_POKEMON_GET)
     setflag(FLAG_SYS_POKEDEX_GET)
     special(SetUnlockedPokedexFlags)

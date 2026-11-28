@@ -1,0 +1,55 @@
+mapscripts MeridianLeagueChampion_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (defeated(TRAINER_WALLACE)) {
+            call(MeridianLeagueChampion_OpenExit)
+        }
+        if (var(VAR_ELITE_4_STATE) >= 5) {
+            call(MeridianLeagueChampion_CloseEntry)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_ELITE_4_STATE, 4: MeridianLeagueChampion_Enter
+    ]
+}
+
+script MeridianLeagueChampion_Enter {
+    lockall
+    applymovement(LOCALID_PLAYER, moves(walk_up * 5))
+    waitmovement(0)
+    call(MeridianLeagueChampion_CloseEntry)
+    special(DrawWholeMapView)
+    setvar(VAR_ELITE_4_STATE, 5)
+    msgbox(format("IONA: I charted those waters for years. When you left my quay, I hoped you'd come back with the wind at your back."))
+    releaseall
+}
+
+script MeridianLeagueChampion_Iona {
+    lock
+    faceplayer
+    if (!defeated(TRAINER_WALLACE)) {
+        playbgm(MUS_ENCOUNTER_CHAMPION, FALSE)
+        msgbox(format("IONA: The sea is clear today. Come on, {PLAYER}. Let's see what the crossing taught us."))
+        trainerbattle_no_intro(TRAINER_WALLACE, MeridianLeagueChampion_Defeat)
+        settrainerflag(TRAINER_WALLACE)
+        call(MeridianLeagueChampion_OpenExit)
+        playse(SE_DOOR)
+        special(DrawWholeMapView)
+    }
+    msgbox(format("IONA: You brought all of them with you. Come through, CHAMPION. Let's write their names down."))
+    release
+}
+
+text MeridianLeagueChampion_Defeat {
+    format("What a crossing that was.")
+}
+
+script MeridianLeagueChampion_CloseEntry {
+    setmetatileinrange(5, 12, 7, 12, 0x360E)
+    return
+}
+
+script MeridianLeagueChampion_OpenExit {
+    setmetatile(6, 1, METATILE_EliteFour_OpenDoorChampion_Frame, FALSE)
+    setmetatile(6, 2, METATILE_EliteFour_OpenDoorChampion_Opening, FALSE)
+    return
+}

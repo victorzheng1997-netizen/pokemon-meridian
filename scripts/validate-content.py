@@ -44,6 +44,11 @@ HEADLAND_LEDGE = "MAP_MERIDIAN_HEADLAND_LEDGE"
 VICTORY_ROAD_UPPER = "MAP_MERIDIAN_VICTORY_ROAD_UPPER"
 LEAGUE_GATE = "MAP_MERIDIAN_LEAGUE_GATE"
 VICTORY_ROAD_MAPS = (VICTORY_ROAD_1F, HEADLAND_LEDGE, VICTORY_ROAD_UPPER, LEAGUE_GATE)
+LEAGUE_MAPS = tuple("MAP_MERIDIAN_LEAGUE_" + suffix for suffix in (
+    "LOBBY", "ENTRY_HALL", "MIRA", "MIRA_ANVIL_HALL", "ANVIL", "ANVIL_SABLE_HALL",
+    "SABLE", "SABLE_LISS_HALL", "LISS", "LONG_HALL", "CHAMPION", "HALL_OF_FAME",
+))
+LEAGUE_BATTLE_MAPS = LEAGUE_MAPS[2:11:2]
 TRENCH_STATION_DOOR = ("MAP_MERIDIAN_HUSH_TRENCH", 18, 72)
 TIDE_WELLS_DOOR = (DROWNED_GAUGE_B1F, 30, 25)
 # Emerald encounter behaviors with no surfable-water flag.
@@ -57,6 +62,7 @@ NO_WILD_ENCOUNTERS = {
     # The relay HQ switch floor uses the same BikeShop/New Mauville floors.
     "MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F",
     *DROWNED_GAUGE_FLOORS,
+    *LEAGUE_MAPS,
 }
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 ANIMATED_DOOR = 0x69
@@ -145,8 +151,9 @@ class Map:
         self.behaviors = primary[0], secondary[0]
         used = primary[1], secondary[1]
 
-        blocks = (GAME / layout["blockdata_filepath"]).read_bytes()
-        border = (GAME / layout["border_filepath"]).read_bytes()
+        layout_source = ENGINE if self.id in LEAGUE_MAPS else GAME
+        blocks = (layout_source / layout["blockdata_filepath"]).read_bytes()
+        border = (layout_source / layout["border_filepath"]).read_bytes()
         require(len(blocks) == self.width * self.height * 2, f"{self.name}: incorrect layout size")
         require(len(border) == 8, f"{self.name}: expected a 2 × 2 border")
         self.blocks = tuple(word for (word,) in struct.iter_unpack("<H", blocks))
@@ -215,6 +222,7 @@ def blocked_door(area, x, y):
 def warp_access_position(area, x, y):
     # These doors return one tile south of the registered warp.
     if (blocked_door(area, x, y) or (area.id, x, y) in (QUARRY_PORTAL, QUARRY_LATCH, TRENCH_STATION_DOOR)
+            or (area.id in LEAGUE_BATTLE_MAPS and (x, y) == (6, 2))
             or (area.id in (*VICTORY_ROAD_MAPS, VICTORY_STRAIT) and area.behavior(x, y) == 0x60)):
         return x, y + 1
     return x, y
@@ -506,7 +514,7 @@ def validate_victory_road(maps, groups, registry):
         (first, [(13, 34, 3, VICTORY_STRAIT, "0"), (16, 3, 4, ledge.id, "0")]),
         (ledge, [(11, 30, 3, first.id, "1"), (24, 10, 3, upper.id, "0")]),
         (upper, [(8, 27, 3, ledge.id, "1"), (31, 1, 4, gate.id, "0")]),
-        (gate, [(8, 31, 0, upper.id, "1")]),
+        (gate, [(8, 31, 0, upper.id, "1"), (15, 5, 0, LEAGUE_MAPS[0], "0")]),
     )
     for area, expected in cases:
         require([(event["x"], event["y"], event["elevation"], event["dest_map"], event["dest_warp_id"])
@@ -546,6 +554,51 @@ def validate_victory_road(maps, groups, registry):
         all_tiles.update((area.id, x, y) for x, y in reached)
     print("Victory Road: four registered maps, reciprocal warps, optional Surf and three required trainer lanes.")
     return all_tiles
+
+
+def validate_league(maps, groups):
+    league = [maps[map_id] for map_id in LEAGUE_MAPS]
+    require(groups[116:128] == [area.name for area in league], "Meridian League map IDs moved")
+    layouts = (
+        "POKEMON_LEAGUE_1F", "SHORT_HALL", "PHOEBES_ROOM", "SHORT_HALL",
+        "SIDNEYS_ROOM", "SHORT_HALL", "DRAKES_ROOM", "SHORT_HALL", "GLACIAS_ROOM",
+        "HALL4", "CHAMPIONS_ROOM", "HALL_OF_FAME",
+    )
+    require([area.data["layout"] for area in league] == ["LAYOUT_EVER_GRANDE_CITY_" + name for name in layouts],
+            "Meridian League must use the existing room and hall layouts in order")
+    lobby = league[0]
+    lobby_warps = [(9, 11, LEAGUE_GATE, "1"), (10, 11, LEAGUE_GATE, "1"),
+                   (9, 1, LEAGUE_MAPS[1], "0"), (10, 1, LEAGUE_MAPS[1], "0")]
+    require([(w["x"], w["y"], w["dest_map"], w["dest_warp_id"]) for w in lobby.warps] == lobby_warps,
+            "League Lobby: unexpected door or escalator warp")
+    gates = {(9, 3), (10, 3)}
+    require({(e["x"], e["y"]) for e in lobby.data["coord_events"]
+             if e["var"] == "FLAG_ENTERED_ELITE_FOUR" and e["var_value"] == "0"} == gates,
+            "League Lobby: the guards must cover both entry lanes")
+    require(not ({(9, 1), (10, 1)} & floor_reach(lobby, (9, 11), blocked={(9, 2), (10, 2)})),
+            "League Lobby: the guards can be bypassed")
+
+    accessible = set()
+    for index, area in enumerate(league):
+        require(not area.connections and area.data["map_type"] == "MAP_TYPE_INDOOR"
+                and not area.data["allow_escaping"], f"{area.name}: the League uses indoor doors only")
+        if index:
+            last_room = index == len(league) - 1
+            expected = [(LEAGUE_MAPS[index - 1], "2" if index == 1 else "1")]
+            if not last_room:
+                expected.append((LEAGUE_MAPS[index + 1], "0"))
+            require([(w["dest_map"], w["dest_warp_id"]) for w in area.warps] == expected
+                    and area.warps[0]["elevation"] == RESERVED_WARP_ELEVATION,
+                    f"{area.name}: unexpected routing out of the League")
+        entry = area.warps[0]
+        start = (entry["x"], entry["y"])
+        occupied = {(obj["x"], obj["y"]) for obj in area.objects}
+        reached = floor_reach(area, start, blocked=occupied)
+        require(all(warp_access_position(area, w["x"], w["y"]) in reached for w in area.warps),
+                f"{area.name}: a League room entrance or exit is inaccessible")
+        accessible.update((area.id, x, y) for x, y in reached)
+    print("League: twelve ordered native layouts, gated lobby, and a single route through all five battles.")
+    return accessible
 
 
 def validate_drowned_gauge(maps, layouts, groups, registry):
@@ -1022,7 +1075,9 @@ def validate(warning_limit=12):
     require(registered == {area.name for area in source_maps}, "Source maps and Meridian registry differ")
     maps = {area.id: area for area in source_maps}
     require(len(maps) == len(source_maps), "Duplicate map ID")
-    require(len({area.data["layout"] for area in source_maps}) == len(source_maps), "Duplicate opening layout ID")
+    layout_ids = [area.data["layout"] for area in source_maps
+                  if area.id not in LEAGUE_MAPS[1:8:2]]
+    require(len(set(layout_ids)) == len(layout_ids), "Duplicate map layout ID outside the League's shared hall")
 
     # Graphics after OBJ_EVENT_GFX_RED_NORMAL only exist in FRLG builds
     # (#if IS_FRLG in object_event_graphics.h); in Emerald they never draw.
@@ -1036,7 +1091,9 @@ def validate(warning_limit=12):
     for area in source_maps:
         for warp in area.warp_tiles.values():
             x, y = warp["x"], warp["y"]
-            conditional = (area.id, x, y) == TIDE_WELLS_DOOR
+            conditional = ((area.id, x, y) == TIDE_WELLS_DOOR
+                           or (area.id in LEAGUE_BATTLE_MAPS and (x, y) == (6, 2))
+                           or (area.id in LEAGUE_MAPS and warp["elevation"] == RESERVED_WARP_ELEVATION))
             require(conditional or area.walkable(*warp_access_position(area, x, y)),
                     f"{area.name}: impassable warp tile: {warp}")
             require(conditional or area.behavior(x, y) in WARP_BEHAVIORS or (area.id, x, y) == QUARRY_LATCH,
@@ -1388,6 +1445,7 @@ def validate(warning_limit=12):
     surf_ready |= validate_victory_strait(maps["MAP_MERIDIAN_CROWN_LANDING"], hush_trench, maps[VICTORY_STRAIT],
                                          groups["gMapGroup_Meridian"], registry["layouts"])
     surf_ready |= validate_victory_road(maps, groups["gMapGroup_Meridian"], registry["layouts"])
+    surf_ready |= validate_league(maps, groups["gMapGroup_Meridian"])
     states = [
         (hq_after_green, dock_flags, moved),
         (before, set(), {}),
@@ -1443,7 +1501,7 @@ def validate(warning_limit=12):
         name for name in maps if name.startswith("MAP_MERIDIAN_COLDRUN")
     }
     # Past the pass crew: the tunnel and Crown Landing. The pass lane at x 0-3 is reachable before the badge.
-    post_surf_maps = {hush_trench.id, VICTORY_STRAIT, *VICTORY_ROAD_MAPS} | DROWNED_GAUGE_FLOORS
+    post_surf_maps = {hush_trench.id, VICTORY_STRAIT, *VICTORY_ROAD_MAPS, *LEAGUE_MAPS} | DROWNED_GAUGE_FLOORS
     eighth_badge_maps = post_surf_maps | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_PASS_TUNNEL", "MAP_MERIDIAN_CROWN_LANDING"))
     }
@@ -1681,7 +1739,8 @@ def validate(warning_limit=12):
                 and interaction_reachable(cinder_gym, script, after_gate),
                 f"Cinder shutter must gate {script}")
     for checkpoint, location in checkpoints.items():
-        require(location in after_glacier, f"Unreachable heal point: {checkpoint}")
+        reached = surf_ready if location[0] in LEAGUE_MAPS else after_glacier
+        require(location in reached, f"Unreachable heal point: {checkpoint}")
     for area in source_maps:
         # The station's conditional warps are checked in both well and shutter states above.
         if area.id in DROWNED_GAUGE_FLOORS:

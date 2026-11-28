@@ -1,0 +1,35 @@
+mapscripts MeridianLeagueHallOfFame_MapScripts {
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 0: MeridianLeagueHallOfFame_Record
+    ]
+}
+
+script MeridianLeagueHallOfFame_Record {
+    lockall
+    setvar(VAR_TEMP_1, 1)
+    applymovement(LOCALID_MERIDIAN_HALL_IONA, moves(walk_up * 11, face_right))
+    applymovement(LOCALID_PLAYER, moves(walk_up * 11, face_left))
+    waitmovement(0)
+    msgbox(format("IONA: We'll put your names here together. The coast will remember who made this crossing."))
+    closemessage
+    applymovement(LOCALID_MERIDIAN_HALL_IONA, moves(face_up))
+    applymovement(LOCALID_PLAYER, moves(face_up))
+    waitmovement(0)
+    dofieldeffect(FLDEFF_HALL_OF_FAME_RECORD)
+    waitfieldeffect(FLDEFF_HALL_OF_FAME_RECORD)
+    call(MeridianLeagueHallOfFame_GameClear)
+    fadescreenspeed(FADE_TO_BLACK, 24)
+    special(GameClear)
+    releaseall
+}
+
+script(local) MeridianLeagueHallOfFame_GameClear {
+    special(SetChampionSaveWarp)
+    setflag(FLAG_IS_CHAMPION)
+    call(MeridianLeague_ResetRound)
+    if (!flag(FLAG_MERIDIAN_RAYQUAZA_CAUGHT)) {
+        clearflag(FLAG_MERIDIAN_RAYQUAZA_TRIED)
+    }
+    setrespawn(HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC)
+    return
+}

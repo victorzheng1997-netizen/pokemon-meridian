@@ -1,0 +1,80 @@
+mapscripts MeridianLeagueLobby_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_MERIDIAN_LEAGUE_LOBBY)
+        if (!flag(FLAG_ENTERED_ELITE_FOUR)) {
+            setobjectxyperm(LOCALID_MERIDIAN_LEAGUE_LEFT_GUARD, 9, 2)
+            setobjectxyperm(LOCALID_MERIDIAN_LEAGUE_RIGHT_GUARD, 10, 2)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        setmetatile(1, 7, 0x289, TRUE)
+    }
+}
+
+script MeridianLeagueLobby_Nurse {
+    lock
+    faceplayer
+    msgbox(format("Welcome. Shall I rest your Pokémon before the climb's last stretch?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        playfanfare(MUS_HEAL)
+        special(HealPlayerParty)
+        waitfanfare
+        msgbox(format("All rested. Take a breath before you go in."))
+    }
+    release
+}
+
+script MeridianLeagueLobby_Clerk {
+    lock
+    faceplayer
+    message(format("Stocking up? Take your time."))
+    waitmessage
+    pokemart(MeridianLeagueLobby_Stock)
+    release
+}
+
+mart MeridianLeagueLobby_Stock {
+    ITEM_ULTRA_BALL
+    ITEM_HYPER_POTION
+    ITEM_MAX_POTION
+    ITEM_FULL_RESTORE
+    ITEM_FULL_HEAL
+    ITEM_REVIVE
+    ITEM_MAX_REPEL
+}
+
+script MeridianLeagueLobby_Guard {
+    msgbox(format("The door ahead leads to MIRA. We'll be here when you come back."), MSGBOX_NPC)
+}
+
+script MeridianLeagueLobby_Visitor {
+    msgbox(format("The wind stopped while I was on the stairs. I could hear Wingull halfway up the cliff."), MSGBOX_NPC)
+}
+
+script MeridianLeagueLobby_SendOff {
+    lockall
+    msgbox(format("Eight badges and the whole coast behind you. Good luck in there."))
+    closemessage
+    applymovement(LOCALID_MERIDIAN_LEAGUE_LEFT_GUARD, moves(walk_left, face_down))
+    applymovement(LOCALID_MERIDIAN_LEAGUE_RIGHT_GUARD, moves(walk_right, face_down))
+    waitmovement(0)
+    copyobjectxytoperm(LOCALID_MERIDIAN_LEAGUE_LEFT_GUARD)
+    copyobjectxytoperm(LOCALID_MERIDIAN_LEAGUE_RIGHT_GUARD)
+    setflag(FLAG_ENTERED_ELITE_FOUR)
+    releaseall
+}
+
+script MeridianLeague_ResetRound {
+    call(EverGrandeCity_HallOfFame_EventScript_ResetEliteFour)
+    cleartrainerflag(TRAINER_PHOEBE)
+    cleartrainerflag(TRAINER_SIDNEY)
+    cleartrainerflag(TRAINER_DRAKE)
+    cleartrainerflag(TRAINER_GLACIA)
+    cleartrainerflag(TRAINER_WALLACE)
+    return
+}
+
+script MeridianLeague_Whiteout {
+    call(MeridianLeague_ResetRound)
+    setrespawn(HEAL_LOCATION_MERIDIAN_LEAGUE_LOBBY)
+}
