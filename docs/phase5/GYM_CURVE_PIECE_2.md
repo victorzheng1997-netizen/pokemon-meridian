@@ -158,3 +158,13 @@ The shortest Sedge Flats and Kiln Road paths crossed no grass. All six campaign 
 3. **Tune only if fair play still stalls.** The first lever is Tilda's lead Growlithe (one level lower, or Howl moved later), then Orrin's Loudred. Required EXP comes after that.
 
 **Map note for Phase 7 (Claude):** the shortest Sedge Flats and Kiln Road paths should cross at least one grass band, as Gen 3 routes do. I'll look at it in the polish pass; it doesn't block this re-run.
+
+### Pacing close-out decision (Victor, 2026-11-28)
+
+Neon's fair-player close-out (Renn → Halda → Corwin → Petra → Finn at Crown, one Share-off line per starter) was **paused by Victor** on cost: hand-playing every turn ran 10–15 minutes per Gym cycle per line. Before the pause, every logged battle held starter parity. Fennekin lost Renn's first attempt (Pelipper swept). Froakie cleared Beck and Ivo, lost Orrin's first attempt, and stopped mid Orrin 2. Turtwig lost Tilda's first attempt. The inputs and harness are kept in `.local/qa/neon-pacing-closeout/`.
+
+**Victor chose option 3:**
+- No more dedicated pacing runs.
+- The League balance pass (the Elite Four, Iona, Rayquaza and Finn's summit team) sets levels from this curve table (Petra 46) and Sol's hand-played checks.
+- The open items fold into the Phase 5 campaign walk, which verifies them on one earned playthrough: Finn and Petra balance, the Badge 8 pacing runs, and route/wild re-pacing.
+- Tuning happens only if the walk stalls.
