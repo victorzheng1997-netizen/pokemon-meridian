@@ -1,6 +1,6 @@
 # Phase 5 zoning: Victory Road
 
-**Status:** Draft by Claude at `d161656`, for Victor's approval (§8). Neon's asset check came first, as the working-pace rule requires ([report](../../.local/qa/neon-victory-road-assets/report.md)). Every piece here is native or a named substitute. Sol checks the IDs and the C hooks (§9). Building starts only after Victory Strait V1 is installed and scored.
+**Status:** **Approved by Victor on 2026-11-27** with the four-map climb (§8). Written by Claude at `d161656`. Neon's asset check came first, as the working-pace rule requires ([report](../../.local/qa/neon-victory-road-assets/report.md)). Every piece here is native or a named substitute. Sol checks the IDs and the C hooks (§9). Building starts only after Victory Strait V1 is installed and scored.
 
 This packet covers the four Victory Road pieces of the [Phase 5 checklist](../ROADMAP.md#phase-5-checklist-victor-2026-11-26): the climb, the Rayquaza encounter and its retry rules, Finn's last battle before the League, and the League gate. The lobby, the Elite Four, Champion Iona, the Hall of Fame and continuing after it come in the League packet. §10 lists what that packet inherits from Neon's check.
 
@@ -91,7 +91,7 @@ Sol checks the roster plan and the late curve, and writes the availability repor
 
 ## 8. Questions for Victor
 
-1. **The shape of the climb:** four maps (cave → open ledge with Rayquaza's terrace → upper cave → summit gate), as in §1? Or three, with the ledge folded into the cave as an open pocket? **I recommend four.** The open ledge is where the cleared sky and the strait view pay off the arrival scene, and a separate map keeps Rayquaza's terrace a clear side trip.
+1. **The shape of the climb:** four maps (cave → open ledge with Rayquaza's terrace → upper cave → summit gate), as in §1? Or three, with the ledge folded into the cave as an open pocket? **Decided: four** (Victor, 2026-11-27). The open ledge is where the cleared sky and the strait view pay off the arrival scene, and a separate map keeps Rayquaza's terrace a clear side trip.
 
 ## 9. ID reservations (proposed, Sol confirms)
 
