@@ -119,3 +119,31 @@ None in the League. The lobby shop is the only supply point after the gate.
 - check Fly or the quick-travel route for §8 question 1;
 - check the lobby shop against the curve;
 - confirm the round reset covers whiteout from inside every room.
+
+## 10. L0 source check (Sol)
+
+### Map and save identities
+
+Append twelve maps to Meridian group 75 after the Victory Road gate (115). Point each header at the existing native layout from §1, including the shared `SHORT_HALL`. Give the new headers Meridian scripts and events. This keeps the Ghost → Steel → Dragon → Fairy route independent of Hoenn's warps, badge gate, rival scenes and Cable Club. Close the unused lobby escalator at (1,7) through the Meridian map setup. No layout IDs, layout binaries, existing map IDs or existing warp slots change. Assign the new maps' slots once and keep them stable, including both sides of the connection to the gate.
+
+| Map IDs | Rooms in ID order |
+| --- | --- |
+| 116–119 | Lobby, entry hall, Ghost, Ghost–Steel hall |
+| 120–123 | Steel, Steel–Dragon hall, Dragon, Dragon–Fairy hall |
+| 124–127 | Fairy, long hall, Iona, Hall of Fame |
+
+Keep the trainer slots and first-bank defeat bits in §3. Reserve `HEAL_LOCATION_MERIDIAN_LEAGUE_LOBBY` as the next heal entry, **54 (`0x36`)**, with the native nurse landing at **(3,4)** on map 116. Set it on lobby entry, following the native lobby's `ON_TRANSITION`, so it is active even when the player skips the nurse. The engine saves the heal destination as a map and coordinates, so appending the table entry preserves existing destinations and the save structure.
+
+Reserve **`VAR_MERIDIAN_STARTER_CHOICE` (`0x40F9`)**, after the Finn state reservation at `0x40F8`. It fits in the existing saved variable array. Use `0` for unset, `1` for Turtwig, `2` for Fennekin and `3` for Froakie. In MeridianLab, write it on the successful `MON_GIVEN_TO_PARTY` branch that sets `FLAG_SYS_POKEMON_GET`. Meridian credits use that saved choice and the legacy Pokédex / Hall of Fame fallback in §4. Preserve `VAR_STARTER_MON` and `sStarterMon` for Hoenn.
+
+### Hall of Fame return and supplies
+
+Apply §8's **Crown Landing Clinic** fallback. The pinned `region_map.c` Fly table has no Crown destination, and Seabell has no direct scripted transfer to Crown. The Crown ferry serves Gull's Rest in the postgame plan. Set both the Hall of Fame script's `setrespawn` and the pending Continue warp in `GameClear()` to `HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC` (**53**, map 99, **(7,5)**). Scope the C branch to the Meridian Hall of Fame and retain the native Littleroot destinations for Hoenn.
+
+Keep the native lobby stock. Hyper Potions restore 120 HP at the configured item generation. Max Potions cover larger HP pools in the low to mid 50s; Full Restores cover HP and status together, and Full Heals and Revives cover status and knockouts separately. This covers the League's HP, status and revival needs. The shop has no PP recovery, so players bring any PP medicine they want for the five battles. Ultra Balls and Max Repels remain available for the journey outside the League.
+
+### Round reset and Continue
+
+- **Whiteout.** Standard trainer losses reach `CB2_WhiteOut`. `DoWhiteOut()` runs `EventScript_WhiteOut` before resolving the saved heal warp, while the losing map is still current. Dispatch there to the Meridian reset for group 75 maps **116–127 inclusive**, covering all five battle rooms and every lobby, hall and Hall of Fame map in the slice. The existing native reset clears the four door flags and `VAR_ELITE_4_STATE`. The Meridian reset also clears the five `cleartrainerflag` bits in §3. Use the same Meridian reset when recording the Hall of Fame. Keep permanent completion (`FLAG_IS_CHAMPION` and the native `FLAG_SYS_GAME_CLEAR` managed by `GameClear()`), the lobby's first-entry ceremony flag and the Rayquaza flags outside the round reset. The Hall of Fame alone handles the approved Rayquaza retry reset.
+- **In-room Continue.** An ordinary reload keeps the round. `InitMapFromSavedGame()` runs `ON_LOAD`, and a pending Continue warp loads the destination through the normal map-load path. Key the four entry sequences to the Meridian seat order in `VAR_ELITE_4_STATE`. Rebuild entry collision, north exit and spotlights from that saved stage and the seat's door flag. Give Iona a saved entry stage and an `ON_LOAD` path keyed to her current-round trainer flag, so the introduction plays once per round and the north exit stays open after her win. Require the current round's wins for Hall of Fame entry. Check pending League arrivals against the same saved progress and door state, including arrivals on a changed door cell.
+- **L1 acceptance.** Exercise a real loss at each of the four seats and at Iona, with a clean lobby round after each. Save and Continue before and after each win, including Iona. Check the halls, a pending warp through the lobby doors and the Hall of Fame entrance, and repeat Continue. Check the Hall of Fame record, Crown return and a second clear. L0 traces the engine paths on paper. These runtime checks remain for the wired build.
