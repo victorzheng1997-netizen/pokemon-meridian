@@ -87,6 +87,7 @@ These are the latest category scores per map, collected from every category tabl
 | Drowned Gauge Station 1F | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
 | Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
 | Drowned Gauge Station B2F | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
+| Victory Strait | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-strait-v1-2026-11-27) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -305,3 +306,22 @@ Each run then continues through the untested Gyms, Renn to Petra, and the Summit
 ### Victory Strait V1 gameplay checks (Sol, 2026-11-27)
 
 ROM `823d1037…4dc3`, ELF `dcdb33f6…3592`. The mGBA walk covered both Crown seams in both directions, pre-shutdown legacy and pending Continue, repeat Strait saves on land and water, all 16 southward current runs, four Surf landings, the closed cave, the directional sign, and both pickups. Validator, assembly scan and Gen 9 trainer legality passed. Eda at (34,2) is the sole required swimmer. All four fights were played through, and Eda's defeat persisted on Continue. The compiled encounter slots and native Surf and rod samples matched the tables. The Rayquaza scene and the full pacing matrix remain outside this pass. Claude's map scores are pending. [Report](.local/qa/sol-strait-v1-wiring/REPORT.md) · [mGBA frames](.local/qa/sol-strait-v1-wiring/evidence.png)
+
+### Claude review: Victory Strait V1 (2026-11-27)
+
+**Approved: Victory Strait scores 8 or higher in every category, and the crossing piece is done.** Sol's wiring `8ae5ac4` on ROM `823d1037…4dc3`; my score fix below, on ROM `07572152…22ac`. Evidence: Sol's `.local/qa/sol-strait-v1-wiring/` (seams, Continue, currents, landings, items, fights, encounters) and my views in `.local/qa/claude-strait-v1/walk/` (`sheet-1.png`, `sheet-2.png`, `sheet-fix.png`).
+
+- **What works:**
+  - The reef lane reads at once from the Crown seam. Eda covers the only passage.
+  - The atoll and the pocket give the shoals two clear, different landmarks.
+  - The race reads as a band, with a calm lane beside it.
+  - The headland island lands on one beach that faces the approach. The skirt walks round to the Victory Road mouth, and the pointer sign sends the player there.
+  - `WEATHER_SHADE` sets the mood before the arrival.
+- **Fixed in this review (layout only, no event moved).**
+  - **Problem:** the middle of the strait and the approach to the headland showed whole screens of empty sea.
+  - **Fix:** seven open-ocean rock groups (2×2 pinnacles and whitecaps) at (29,29), (35,27), (7,30), (24,47), (35,45), (20,52) and (30,52). The last two frame the beach approach.
+  - **Checks:** clear of every event and sight line. The static check passes: 2,336 cells reachable, all returning, the only edge cell is (35,0), and every current ends in open water. Validator passed (112 maps).
+  - **Hash:** layout `map.bin` `4aa054db…8448`.
+- **Phase 7 polish:** a second visible item (`0x299` spare), and a little more detail on the island's south skirt.
+- **Scores:** T 8, V 8, W 9, N 8, R 8, C 9, F 9, G 8. **Phase 5 is 13 of 27.** V2 (the arrival scene) is next.
+

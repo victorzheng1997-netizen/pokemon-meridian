@@ -122,7 +122,7 @@ The option B hook is small. Place a script-callable wrapper in `src/rayquaza_sce
 
 ## 12. V1 composition (Claude, 2026-11-27)
 
-Composed on Sol's V1 step 1 sea (`ae6b451c…`). **Installed 2026-11-27** after Hush Trench closed: `game/data/layouts/MeridianVictoryStrait/map.bin`, SHA-256 `c536340c7ebd891fd285eda8d3ad920ee2c39b65f75cb9205f67e143e136209b`. This includes the Victory Road cave mouth from the [Victory Road packet](VICTORY_ROAD_ZONING.md) §2: arch `0x064` at (19,72), mouth `0x0A7` at (19,73) at elevation 3, flanks `0x0A9`, approach (19,74). The pre-mouth draft was `2d68f11a…`. Sol's `border.bin` is unchanged. The source is `compose.py`, the static check is `check.py`, and `render-full.png` is the native render. Rows 0–10 (the lane) and the side reefs are Sol's, unchanged.
+Composed on Sol's V1 step 1 sea (`ae6b451c…`). **Installed 2026-11-27** after Hush Trench closed. The current `game/data/layouts/MeridianVictoryStrait/map.bin` is SHA-256 `4aa054dbafa0c17ac7f277832efd21893ee3f789a109b81e3e39978ab0a88448`, after the V1 score fix added seven rock groups ([review](../../MAP_AUDIT.md#claude-review-victory-strait-v1-2026-11-27)). It was first installed as `c536340c…`. This includes the Victory Road cave mouth from the [Victory Road packet](VICTORY_ROAD_ZONING.md) §2: arch `0x064` at (19,72), mouth `0x0A7` at (19,73) at elevation 3, flanks `0x0A9`, approach (19,74). The pre-mouth draft was `2d68f11a…`. Sol's `border.bin` is unchanged. The source is `compose.py`, the static check is `check.py`, and `render-full.png` is the native render. Rows 0–10 (the lane) and the side reefs are Sol's, unchanged.
 
 | Band | What is built | Native source |
 | --- | --- | --- |
