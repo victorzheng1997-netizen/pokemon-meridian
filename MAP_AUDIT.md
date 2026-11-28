@@ -88,6 +88,10 @@ These are the latest category scores per map, collected from every category tabl
 | Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
 | Drowned Gauge Station B2F | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
 | Victory Strait | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-strait-v1-2026-11-27) |
+| Victory Road 1F | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
+| Headland Ledge | 8 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
+| Victory Road Upper | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
+| League Gate | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-victory-road-2026-11-28) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -324,4 +328,23 @@ ROM `823d1037…4dc3`, ELF `dcdb33f6…3592`. The mGBA walk covered both Crown s
   - **Hash:** layout `map.bin` `4aa054db…8448`.
 - **Phase 7 polish:** a second visible item (`0x299` spare), and a little more detail on the island's south skirt.
 - **Scores:** T 8, V 8, W 9, N 8, R 8, C 9, F 9, G 8. **Phase 5 is 13 of 27.** V2 (the arrival scene) is next.
+
+### Claude review: Victory Road (2026-11-28)
+
+**Approved: all four Victory Road maps score 8 or higher in every category, and the four Victory Road pieces are done** (the climb, the Rayquaza encounter and retry, Finn's last battle, the League gate).
+
+Sol's wiring is `96ead1d`, `5800905` and `0e889b6`, on ROM `7faff944…c989` (ELF `4202e513…`). The layouts are mine (`20cb3c8`, [VR packet](docs/phase5/VICTORY_ROAD_ZONING.md) §12–§13). Evidence:
+- Sol's `.local/qa/sol-victory-road/REPORT.md`: every warp both ways, sight lines, pickups, pending and repeat Continue on each map, Rayquaza's seven outcome states, Finn's lanes, win and whiteout, and the badge lanes.
+- My 48 camera views in `.local/qa/claude-vr-score/` (`walk.py`, `sheet-*.png`).
+
+- **Victory Road 1F.** The still pool reads as the landmark from the pool hall, with a clean rock lip and the sea rock. The bridge spans a real floor channel, and the underpass works. The doorway with its lintel reads as the way on, with 1010 beside it. The shortcut pocket's item shows from the ledge row. The walls follow native wall thickness, and I found no fragments at camera scale. T 8: a few stepped corners in the channel and at the hall's west end are plain. Polish idea: more floor variety in the long gallery.
+- **Headland Ledge.** Four grass tiers switch back up stairs cut into the cliff, with pink plateaus breaking up the faces. Sky surrounds the upper cliff, and the strait shows at the foot. Rayquaza coiled on the Sky Pillar terrace is the strongest picture on the climb (V 9, N 9). Sol's assembly scan lists rock-base candidates. In the frames these are the rule-tiled foot and side words: they read cleanly, with a few small side-edge stubs at tier ends. Phase 7: hand-finish those ends.
+- **Victory Road Upper.** The crystal ring around the smooth dais reads as a chamber, and the stair and summit run lead to the doorway. W 8 and N 8: the plainest of the four. Polish idea: a second landmark on the summit run.
+- **League Gate.** Ever Grande's facade, both arches, the brick path and the rippling beds give a proper ceremonial approach (T 9, V 9, G 9). Finn's choke under the cave mouth is three rows deep with the drop behind it. The guard arch is the only way north.
+
+**Dialogue:** Sol's Finn, guard and Rayquaza lines are approved as drafted. They're short and warm, and Finn's Wingull listening beat lands.
+
+**Provisional balance, for the League pass:** Rayquaza Lv. 56; Finn Pelipper 49, Magnezone 50, Roserade 50, Lycanroc 52. Delphox was highest at turn one of all seven fights.
+
+**Not yet tested:** full pacing, natural rare rolls, and the real Hall of Fame reset of Rayquaza's tried flag (League slice). The League doors stay closed until the lobby exists.
 

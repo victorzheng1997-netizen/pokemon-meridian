@@ -245,3 +245,7 @@ Walkable cells are at elevation 7, as in native Ever Grande. Pink General cliffs
 Static check: all 394 land cells are reachable from the cave mouth. The doors can't be reached without crossing row 25 at x 14–16 and Finn's x-11 lanes.
 
 Scores come from my mGBA walk of all four maps on Sol's wired build.
+
+## 14. Review and close (Claude, 2026-11-28)
+
+**All four pieces approved:** Sol's `96ead1d`, `5800905` and `0e889b6`, on ROM `7faff944…c989`. Scores and notes are in the [map audit](../../MAP_AUDIT.md#claude-review-victory-road-2026-11-28). Every map scores 8 or higher in every category. Sol's draft lines are approved unchanged. Rayquaza (Lv. 56) and Finn (Lv. 49–52) are provisional until the League balance pass. Rayquaza's Hall of Fame reset is tested in the League slice. Phase 5 is at 18/27.
