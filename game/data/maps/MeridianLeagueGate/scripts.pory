@@ -1,7 +1,95 @@
 mapscripts MeridianLeagueGate_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_1)
+        if (flag(FLAG_MERIDIAN_VR_FINN_DONE)) {
+            setvar(VAR_MERIDIAN_VR_FINN_STATE, 1)
+            setobjectxyperm(LOCALID_MERIDIAN_LEAGUE_GATE_FINN, 14, 34)
+        } else {
+            setvar(VAR_MERIDIAN_VR_FINN_STATE, 0)
+        }
+    }
     MAP_SCRIPT_ON_LOAD {
         setmetatile(15, 5, 0x21D, TRUE)
     }
+}
+
+script MeridianLeagueGate_FinnApproach {
+    lockall
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    copyvar(VAR_TEMP_1, VAR_0x8005)
+    addobject(LOCALID_MERIDIAN_LEAGUE_GATE_WINGULL)
+    applymovement(LOCALID_PLAYER, moves(face_right))
+    applymovement(LOCALID_MERIDIAN_LEAGUE_GATE_FINN, moves(face_down))
+    applymovement(LOCALID_MERIDIAN_LEAGUE_GATE_WINGULL, moves(walk_diag_northwest * 3))
+    waitmovement(LOCALID_MERIDIAN_LEAGUE_GATE_WINGULL)
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    waitmoncry
+    applymovement(LOCALID_MERIDIAN_LEAGUE_GATE_WINGULL, moves(walk_diag_southeast * 3))
+    waitmovement(LOCALID_MERIDIAN_LEAGUE_GATE_WINGULL)
+    removeobject(LOCALID_MERIDIAN_LEAGUE_GATE_WINGULL)
+
+    applymovement(LOCALID_MERIDIAN_LEAGUE_GATE_FINN, moves(walk_left * 2))
+    waitmovement(0)
+    if (var(VAR_TEMP_1) == 32) {
+        applymovement(LOCALID_MERIDIAN_LEAGUE_GATE_FINN, moves(walk_up, face_left))
+    } elif (var(VAR_TEMP_1) == 34) {
+        applymovement(LOCALID_MERIDIAN_LEAGUE_GATE_FINN, moves(walk_down, face_left))
+    }
+    waitmovement(0)
+    msgbox(format("FINN: Hear that? I used to write down the time before I even looked up.\pNow I wait to hear it again.\pOne more battle before the LEAGUE? Lycanroc and I want to see how far we've come."))
+    trainerbattle_no_intro(TRAINER_MERIDIAN_FINN_SUMMIT, MeridianLeagueGate_FinnLost)
+    msgbox(format("FINN: I still want to win. I think I always will.\pBut I'm glad it was you on the other side. Go on. I'll listen for you."))
+    closemessage
+
+    // Move to the same place after every lane so Continue restores the scene.
+    if (var(VAR_TEMP_1) == 32) {
+        applymovement(LOCALID_MERIDIAN_LEAGUE_GATE_FINN, moves(walk_down * 2))
+    } elif (var(VAR_TEMP_1) == 33) {
+        applymovement(LOCALID_MERIDIAN_LEAGUE_GATE_FINN, moves(walk_down))
+    }
+    waitmovement(0)
+    applymovement(LOCALID_MERIDIAN_LEAGUE_GATE_FINN, moves(walk_right * 2, face_left))
+    waitmovement(0)
+    copyobjectxytoperm(LOCALID_MERIDIAN_LEAGUE_GATE_FINN)
+    setflag(FLAG_MERIDIAN_VR_FINN_DONE)
+    setvar(VAR_MERIDIAN_VR_FINN_STATE, 1)
+    releaseall
+}
+
+text MeridianLeagueGate_FinnLost {
+    format("Hear that, Lycanroc? We came a long way.")
+}
+
+script MeridianLeagueGate_Finn {
+    msgbox(format("FINN: The Wingull calls every few minutes. I'll be here a while."), MSGBOX_NPC)
+}
+
+script(local) MeridianLeagueGate_HasBadges {
+    setvar(VAR_RESULT, FALSE)
+    if (flag(FLAG_BADGE01_GET) && flag(FLAG_BADGE02_GET) && flag(FLAG_BADGE03_GET) && flag(FLAG_BADGE04_GET)
+        && flag(FLAG_BADGE05_GET) && flag(FLAG_BADGE06_GET) && flag(FLAG_BADGE07_GET) && flag(FLAG_BADGE08_GET)) {
+        setvar(VAR_RESULT, TRUE)
+    }
+    return
+}
+
+script MeridianLeagueGate_BadgeCheck {
+    lockall
+    call(MeridianLeagueGate_HasBadges)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("All eight badges. Take a good look back at the road you walked. Then go on through."))
+        setflag(FLAG_TEMP_2)
+    } else {
+        msgbox(format("Come back when you've earned all eight badges. We'll be here."))
+        closemessage
+        applymovement(LOCALID_PLAYER, moves(walk_down))
+        waitmovement(0)
+    }
+    releaseall
+}
+
+script MeridianLeagueGate_Guard {
+    msgbox(format("The arch is where we check your badges."), MSGBOX_NPC)
 }
 
 script MeridianLeagueGate_ClosedDoor {

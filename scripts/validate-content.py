@@ -530,6 +530,18 @@ def validate_victory_road(maps, groups, registry):
             sight = {(x, y) for _, x, y in trainer_sight_tiles(area, script, "0")}
             require(sight <= reached and (goal not in floor_reach(area, start, blocked=blocked | sight))
                     == (label in required), f"{area.name}: {label}'s sight doesn't match the route")
+        if area is gate:
+            for script, cells, gate_state in (
+                ("FinnApproach", {(11, y) for y in (32, 33, 34)}, "VAR_MERIDIAN_VR_FINN_STATE"),
+                ("BadgeCheck", {(x, 25) for x in (14, 15, 16)}, "FLAG_TEMP_2"),
+            ):
+                events = [event for event in gate.data["coord_events"]
+                          if event["script"] == f"MeridianLeagueGate_{script}"]
+                require(len(events) == len(cells) and {(event["x"], event["y"]) for event in events} == cells
+                        and all(event["elevation"] == 7 and event["var"] == gate_state
+                                and event["var_value"] == "0" for event in events)
+                        and cells <= reached and goal not in floor_reach(gate, start, blocked=blocked | cells),
+                        f"League Gate: {script} must cover the whole choke")
         reached |= floor_reach(area, start, blocked=blocked, surf=True)
         all_tiles.update((area.id, x, y) for x, y in reached)
     print("Victory Road: four registered maps, reciprocal warps, optional Surf and three required trainer lanes.")

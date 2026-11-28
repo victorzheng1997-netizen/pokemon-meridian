@@ -15231,3 +15231,142 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  #define FLAG_UNUSED_0x29E  0x29E // Unused Flag
  #define FLAG_ITEM_MERIDIAN_VR_SHORTCUT 0x29F
  #define FLAG_ITEM_MERIDIAN_VR_LEDGE 0x2A0
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -728,7 +728,7 @@
+ #define FLAG_MERIDIAN_RAYQUAZA_TRIED 0x29B
+ #define FLAG_MERIDIAN_RAYQUAZA_CAUGHT 0x29C
+ #define FLAG_HIDE_MERIDIAN_HEADLAND_RAYQUAZA 0x29D
+-#define FLAG_UNUSED_0x29E  0x29E // Unused Flag
++#define FLAG_MERIDIAN_VR_FINN_DONE 0x29E
+ #define FLAG_ITEM_MERIDIAN_VR_SHORTCUT 0x29F
+ #define FLAG_ITEM_MERIDIAN_VR_LEDGE 0x2A0
+ #define FLAG_ITEM_MERIDIAN_VR_UPPER 0x2A1
+diff --git a/include/constants/vars.h b/include/constants/vars.h
+--- a/include/constants/vars.h
++++ b/include/constants/vars.h
+@@ -267,7 +267,7 @@
+ #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
+ #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
+ #define VAR_MERIDIAN_WELLS_STATE                        0x40F7 // 0 = flooded
+-#define VAR_UNUSED_0x40F8                                0x40F8 // Unused Var
++#define VAR_MERIDIAN_VR_FINN_STATE                       0x40F8 // 0 = awaiting battle, 1 = won
+ #define VAR_UNUSED_0x40F9                                0x40F9 // Unused Var
+ #define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
+ #define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1035,7 +1035,9 @@
+ #define TRAINER_MERIDIAN_VR_GARRAN                         1013
+ #define TRAINER_MERIDIAN_VR_VERA                           1014
+
+-#define TRAINERS_COUNT_EMERALD     1015
++#define TRAINER_MERIDIAN_FINN_SUMMIT                     1015
++
++#define TRAINERS_COUNT_EMERALD     1016
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+
+ #if IS_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -20274,3 +20274,43 @@
+ - Shadow Punch
+ - Ice Punch
+ - Night Shade
++
++=== TRAINER_MERIDIAN_FINN_SUMMIT ===
++Name: FINN
++Class: Camper
++Pic: Camper
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 49
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Tailwind
++- Protect
++
++Magnezone
++Level: 50
++Ability: Sturdy
++- Discharge
++- Flash Cannon
++- Tri Attack
++- Thunder Wave
++
++Roserade
++Level: 50
++Ability: Natural Cure
++- Giga Drain
++- Sludge Bomb
++- Shadow Ball
++- Synthesis
++
++Lycanroc @ Sitrus Berry
++Level: 52
++Ability: Keen Eye
++- Accelerock
++- Rock Slide
++- Crunch
++- Brick Break
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2646,6 +2646,11 @@
+         return TRUE;
+     }
+
++    // A pending warp or an old save beyond the summit choke must still meet Finn.
++    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE)
++     && position.x >= 11 && !FlagGet(FLAG_MERIDIAN_VR_FINN_DONE))
++        position = sResumePositions[location->mapNum];
++
+     position = GetMeridianWeirResumePosition(location->mapNum, position);
+
+     if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2384,6 +2384,25 @@
+ {
+     return mapNum >= MAP_NUM(MAP_MERIDIAN_VICTORY_STRAIT)
+         && mapNum <= MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE);
++}
++
++static struct Coords16 GetMeridianVictoryRoadBridgeResumePosition(struct Coords16 position, bool32 pendingCoords)
++{
++    // A fresh field load cannot recover the travel elevation from an elevation-15 tile.
++    // Native saves record the player object. Coordinate-only warps use the lower channel.
++    if (!pendingCoords)
++    {
++        for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
++        {
++            const struct ObjectEvent *object = &gSaveBlock1Ptr->objectEvents[i];
++            if (object->active && object->isPlayer && object->previousElevation == 4
++             && object->currentCoords.x == position.x + MAP_OFFSET
++             && object->currentCoords.y == position.y + MAP_OFFSET)
++                return (struct Coords16){position.x < 27 ? 24 : 29, position.y};
++        }
++    }
++
++    return (struct Coords16){position.x, 7};
+ }
+
+ static bool32 SetContinueGameDestination(void)
+@@ -2667,6 +2686,9 @@
+                            && FlagGet(FLAG_MERIDIAN_MOOR_ROAD_LATCH);
+         if (!openMoorGate && UNPACK_COLLISION(block) != 0)
+             position = GetMeridianShoreResumePosition(location->mapNum, position, sResumePositions[location->mapNum]);
++        else if (location->mapNum == MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_1F)
++              && UNPACK_ELEVATION(block) == ELEVATION_MULTI_LEVEL)
++            position = GetMeridianVictoryRoadBridgeResumePosition(position, pendingCoords);
+         else if (UNPACK_ELEVATION(block) == ELEVATION_SURF)
+         {
+             u16 behavior = GetLayoutMetatileBehavior(layout, UNPACK_METATILE(block));

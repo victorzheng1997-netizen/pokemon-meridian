@@ -14,7 +14,50 @@
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_LEAGUE_GATE_FINN",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 14,
+      "y": 33,
+      "elevation": 7,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianLeagueGate_Finn",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_LEAGUE_GATE_WINGULL",
+      "graphics_id": "OBJ_EVENT_GFX_WINGULL",
+      "x": 16,
+      "y": 37,
+      "elevation": 7,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_1"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_LEAGUE_GATE_GUARD",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 18,
+      "y": 25,
+      "elevation": 7,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianLeagueGate_Guard",
+      "flag": "0"
+    }
+  ],
   "warp_events": [
     {
       "x": 8,
@@ -24,7 +67,62 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 32,
+      "elevation": 7,
+      "var": "VAR_MERIDIAN_VR_FINN_STATE",
+      "var_value": "0",
+      "script": "MeridianLeagueGate_FinnApproach"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 33,
+      "elevation": 7,
+      "var": "VAR_MERIDIAN_VR_FINN_STATE",
+      "var_value": "0",
+      "script": "MeridianLeagueGate_FinnApproach"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 34,
+      "elevation": 7,
+      "var": "VAR_MERIDIAN_VR_FINN_STATE",
+      "var_value": "0",
+      "script": "MeridianLeagueGate_FinnApproach"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 25,
+      "elevation": 7,
+      "var": "FLAG_TEMP_2",
+      "var_value": "0",
+      "script": "MeridianLeagueGate_BadgeCheck"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 25,
+      "elevation": 7,
+      "var": "FLAG_TEMP_2",
+      "var_value": "0",
+      "script": "MeridianLeagueGate_BadgeCheck"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 25,
+      "elevation": 7,
+      "var": "FLAG_TEMP_2",
+      "var_value": "0",
+      "script": "MeridianLeagueGate_BadgeCheck"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
