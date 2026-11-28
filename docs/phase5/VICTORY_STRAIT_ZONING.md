@@ -122,7 +122,7 @@ The option B hook is small. Place a script-callable wrapper in `src/rayquaza_sce
 
 ## 12. V1 composition (Claude, 2026-11-27)
 
-Composed on Sol's V1 step 1 sea (`ae6b451c…`). **Not installed:** installation waits for Hush Trench to close with Vane's pacing legs. The draft is `.local/qa/claude-strait-v1/map.bin`, SHA-256 `2d68f11a88ba186a2775aa1e66f9c1aa28cbf53d13ee38860cbbc4696e811d02`. Sol's `border.bin` is unchanged. The source is `compose.py`, the static check is `check.py`, and `render-full.png` is the native render. Rows 0–10 (the lane) and the side reefs are Sol's, unchanged.
+Composed on Sol's V1 step 1 sea (`ae6b451c…`). **Installed 2026-11-27** after Hush Trench closed: `game/data/layouts/MeridianVictoryStrait/map.bin`, SHA-256 `c536340c7ebd891fd285eda8d3ad920ee2c39b65f75cb9205f67e143e136209b`. This includes the Victory Road cave mouth from the [Victory Road packet](VICTORY_ROAD_ZONING.md) §2: arch `0x064` at (19,72), mouth `0x0A7` at (19,73) at elevation 3, flanks `0x0A9`, approach (19,74). The pre-mouth draft was `2d68f11a…`. Sol's `border.bin` is unchanged. The source is `compose.py`, the static check is `check.py`, and `render-full.png` is the native render. Rows 0–10 (the lane) and the side reefs are Sol's, unchanged.
 
 | Band | What is built | Native source |
 | --- | --- | --- |
@@ -133,7 +133,7 @@ Composed on Sol's V1 step 1 sea (`ae6b451c…`). **Not installed:** installation
 
 **Change from §3.** The headland is an island massif with a beach in front, not Ever Grande's ridge stack. Ever Grande's cliffs only face south, so from the strait the player would see their backs. The beach is still the obvious landing, because it faces the calm lane head-on. The skirt is walkable all round, so any landing leads to it, and there is no wrong shore. The climb (stair or cave) comes in the next packet. The south face (row 73–74) is the natural place for a Victory Road mouth.
 
-**Static check** (`check.py`). 2,384 cells are reachable from (35,0), and every one returns, with currents modelled as forced south moves. The only edge cell is (35,0). Every current ends in steerable open water. 353 land cells (elevation 3) are reachable.
+**Static check** (`check.py`). 2,385 cells are reachable from (35,0), and every one returns, with currents modelled as forced south moves. The only edge cell is (35,0). Every current ends in steerable open water. 354 land cells (elevation 3) are reachable, including the cave mouth.
 
 **Event cells for Sol's V1 wiring** (suggested, all checked passable):
 
@@ -145,6 +145,7 @@ Composed on Sol's V1 step 1 sea (`ae6b451c…`). **Not installed:** installation
 | Calm-lane swimmer (required) | (27,42) | Faces west, toward the race. |
 | Current-foot swimmer (optional) | (10,56) | Where the race lets out. Faces north. |
 | Beach sailor (optional, Victory Road budget or dropped) | (21,61) | Faces north. |
-| "Not yet" climb sign | bg at (25,62) | Read from the beach at (25,61), facing south. |
+| Pointer sign | bg at (25,62) | Read from the beach at (25,61), facing south. "VICTORY ROAD ↓ Follow the shore around the point." |
+| Victory Road mouth | door (19,73), approach (19,74) | No destination until Victory Road 1F exists. Until then, block it with a short "The cave is dark and still. Not yet." script so the door never fires without a warp. |
 | Hidden item, cliff foot | (5,69) | West skirt sand. |
 | Rayquaza coord trigger (V2) | row 56, x 2–37 | Every approach to the island crosses it. Sol picks the final cells. |
