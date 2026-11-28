@@ -198,3 +198,50 @@ The main path: entry → south hall → west passage → crystal chamber (a smoo
 Static check: all 472 land cells are reachable, and the doorway can't be reached without crossing the stair top.
 
 **Still to do.** Headland Ledge and League Gate (outdoor) come next. Neon is researching their native assemblies (`.local/qa/neon-vr-outdoor/`). Both caves get installed and handed to Sol with the outdoor pair, and are scored in mGBA on Sol's build.
+
+## 13. Outdoor composition and install (Claude, 2026-11-28)
+
+Built from Neon's native-assembly research ([report](../../.local/qa/neon-vr-outdoor/report.md)). The sources are `cledge.py` and `cgate.py` in `.local/qa/claude-vr-caves/`. All four layouts are installed in `game/data/layouts/` and are waiting for Sol to register them (layouts 899–902, maps 112–115).
+
+| Layout folder | Size | map.bin SHA-256 (first 16) | Border | Tilesets |
+| --- | --- | --- | --- | --- |
+| `MeridianVictoryRoad1F` | 40 × 36 | `c01ed94ddb81ca4b` | 4 × `0x0211` (native Victory Road) | General + Cave |
+| `MeridianHeadlandLedge` | 36 × 40 | `7236b5dc455e9e6c` | 4 × `0x02C1` (sky) | General + Pacifidlog |
+| `MeridianVictoryRoadUpper` | 40 × 30 | `c02500136537f204` | 4 × `0x0211` | General + Cave |
+| `MeridianLeagueGate` | 30 × 40 | `4420aecedba8106e` | 4 × `0x00A1` (General sky, pixel-identical to `0x2C1`) | General + EverGrande |
+
+### Headland Ledge
+
+A sea cliff climbed in four grass tiers (`0x3001`). Each tier's south face is native General words: `047C` crest, `04A9` body, `0491` foot, with `0470`/`0472` sides and `0478`/`047A` foot corners. Faces are capped at three rows, so pink plateau tops (`0471`) break up the walls. Stairs are cut into the faces (`30AF` with `30CF`). Open sky (`06C1`, with collision) surrounds the upper cliff and the terrace. The strait shows at the foot, behind a cliff, so it can't be reached by Surf. Everything walkable is at elevation 3.
+
+| Event | Cell | Note |
+| --- | --- | --- |
+| Cave mouth A (door `30A7`) | (11,30) | ↔ Victory Road 1F doorway (16,3). The player steps out to (11,31). |
+| Cave mouth B (door `30A7`) | (24,10) | ↔ Victory Road Upper entry mat (8,27). Approach from (24,11). |
+| 1012 (optional) | (10,19) | Faces west, sight 3, watching the spur turn-off (x 6–8). |
+| Rayquaza (`RAYQUAZA_STILL`) | (6,7) | Sky Pillar terrace floor `3234` (x 4–9, y 5–9), with a rubble ring `36AD`/`060F` open to the sky. Approach from the spur (x 6–8, y 10–17). Two clear rows to the north, per Neon's footprint check. |
+| Weather | — | `WEATHER_SUNNY_CLOUDS` once `0x297` is set (§3). |
+
+The climb: tier 0 (rows 31–34) → stairs (21–22, 28–30) → tier 1 (rows 25–27) → stairs (7–8, 22–24) → tier 2 (rows 18–21; the spur leaves at x 6–8) → stairs (29–30, 15–17) → tier 3 (rows 11–14) → mouth B. Static check: all 376 land cells are reachable from mouth A, including the terrace and mouth B.
+
+### League Gate
+
+Native Ever Grande assemblies, copied cell for cell from Neon's grids:
+- The League facade and plaza at x 10–20, y 0–7, anchored at row 0. The door is `061D` at (15,5).
+- The wide arch at x 13–19, y 10–14.
+- The narrow guard arch at x 13–17, y 20–24.
+- A three-wide brick path, x 14–16 from row 8 to row 31.
+- Rippling flower beds (`7288+`, `7290+`, phase `(x+y)%8`), cypress stacks and bushes.
+
+Walkable cells are at elevation 7, as in native Ever Grande. Pink General cliffs frame the plateau, and the sky shows past both sides.
+
+| Event | Cell | Note |
+| --- | --- | --- |
+| Cave mouth (door `00A7`) | (8,31) | ↔ Victory Road Upper doorway (31,1). The player steps out to (8,32). |
+| Finn's lanes | (11,32), (11,33), (11,34) | The arrival choke is three rows deep. Every route east crosses x 11 (checked). Finn waits at (14,33) facing west, with the drop to the sky behind. Wingull beat as in §5. |
+| Badge guard | (18,25) | Faces west. Badge-check triggers at (14–16, 25), just south of the narrow arch. The east lawn is closed at rows 21–24, so the arch is the only way north (checked). |
+| League doors | (15,5) | Approach from (15,6). → the League lobby (League packet). |
+
+Static check: all 394 land cells are reachable from the cave mouth. The doors can't be reached without crossing row 25 at x 14–16 and Finn's x-11 lanes.
+
+Scores come from my mGBA walk of all four maps on Sol's wired build.
