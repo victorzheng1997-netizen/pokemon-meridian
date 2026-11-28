@@ -1,6 +1,6 @@
 # Phase 6 zoning: Gull's Rest Island and the Gauntlet
 
-**Status:** Draft for Victor. Written by Claude on 2026-11-28, from Victor's [Gauntlet decision](../ROADMAP.md#the-gauntlet-victor-2026-11-28) and Neon's [Frontier source audit](../../.local/qa/neon-gauntlet-audit/report.md). Planning only: nothing here is built until the League is finished (working pace: don't build ahead of polish).
+**Status:** **Approved by Victor on 2026-11-28** with every §5 recommendation. Written by Claude on 2026-11-28, from Victor's [Gauntlet decision](../ROADMAP.md#the-gauntlet-victor-2026-11-28) and Neon's [Frontier source audit](../../.local/qa/neon-gauntlet-audit/report.md). Planning only: nothing here is built until the League is finished (working pace: don't build ahead of polish).
 
 ## 1. What the player gets
 
@@ -66,6 +66,13 @@ That's about 6–7 maps, plus a new Gull's Rest heal location. The facility room
 3. **Meridian species in the pools.** Add Meridian's 65 Gen 4–9 dex species to the opponent and Factory rental pools (data-only)? That gives rentals and opponents the player's own region. **Recommended: yes, as a later Wave 1 step,** after the legality pass.
 4. **Frontier Pass map screen.** Disable its Map button for now (small), or redraw it for Gull's Rest (art and C, Phase 7)? **Recommended: disable now, redraw in Phase 7.**
 5. **Extras.** In: the IV judge, the Nature Girl (with the Palace), the symbol-reward host (Scott's role, given to a Meridian character) and the BP move tutors. Your call on the flavor rooms: the BP gambler, the "featured facility" maniac and the Skitty↔Meowth trade. Out: the Sudowoodo static and the Artisan Cave Smeargle, since they're Hoenn extras and not in our dex plan.
+
+**Decided (Victor, 2026-11-28):**
+1. Meridian Brains (A), drawn from existing sprites. Claude proposes the seven names in the G1 brief. Vane's place there depends on the story.
+2. Sol's legality checker covers every pool and Brain set, cut moves included.
+3. Meridian's 65 Gen 4–9 species join the pools after the legality pass, as a later G1 step.
+4. The Pass Map button is disabled now. The redraw goes to the Phase 7 notes.
+5. The IV judge, Nature Girl, symbol host and BP tutors are in; Sudowoodo and Smeargle are out. The gambler, the maniac and the trade are optional flavor, added in G0 only if they're cheap.
 
 ## 6. Building order (waves)
 

@@ -58,3 +58,4 @@ Victor decided to leave these items until the release polish pass. The pass brin
   - **Pelipper and Drednaw:** Electrike → Manectric from Foghorn Walk.
   - **Victor's decision:** keep Renn's team (Pelipper 25, Lombre 25, Drednaw 27).
   - **Polish options:** a short hint before Wrackford, for example from a Fogwatch or Wrackford local ("Renn's Lombre shrugs off Water"). Or rerun the Froakie case at parity with a Ludicolo or Roselia party. [Pacing evidence](badge5/BARGE_WIRING.md)
+- **Frontier Pass map screen (Victor, 2026-11-28).** Redraw the Pass's Map page for Gull's Rest Island. It's disabled in Phase 6. See the [Gauntlet packet](phase6/GAUNTLET_ZONING.md) §5.
