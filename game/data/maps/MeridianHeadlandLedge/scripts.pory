@@ -3,7 +3,44 @@ mapscripts MeridianHeadlandLedge_MapScripts {
         if (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)) {
             setweather(WEATHER_SUNNY_CLOUDS)
         }
+        if (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)
+            && !flag(FLAG_MERIDIAN_RAYQUAZA_TRIED)
+            && !flag(FLAG_MERIDIAN_RAYQUAZA_CAUGHT)) {
+            clearflag(FLAG_HIDE_MERIDIAN_HEADLAND_RAYQUAZA)
+        } else {
+            setflag(FLAG_HIDE_MERIDIAN_HEADLAND_RAYQUAZA)
+        }
     }
+    MAP_SCRIPT_ON_RESUME {
+        if (flag(FLAG_SYS_CTRL_OBJ_DELETE)) {
+            specialvar(VAR_RESULT, GetBattleOutcome)
+            if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+                setflag(FLAG_MERIDIAN_RAYQUAZA_CAUGHT)
+                removeobject(LOCALID_MERIDIAN_HEADLAND_RAYQUAZA)
+            }
+        }
+    }
+}
+
+script MeridianHeadlandLedge_Rayquaza {
+    lockall
+    playmoncry(SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_RAYQUAZA, 56)
+    // The script does not resume after a whiteout.
+    setflag(FLAG_MERIDIAN_RAYQUAZA_TRIED)
+    setflag(FLAG_SYS_CTRL_OBJ_DELETE)
+    special(BattleSetup_StartLegendaryBattle)
+    clearflag(FLAG_SYS_CTRL_OBJ_DELETE)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) != B_OUTCOME_CAUGHT) {
+        fadescreenswapbuffers(FADE_TO_BLACK)
+        removeobject(LOCALID_MERIDIAN_HEADLAND_RAYQUAZA)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
+        msgbox(format("RAYQUAZA flew out over the sea…"))
+    }
+    releaseall
 }
 
 script MeridianHeadlandLedge_Nell {

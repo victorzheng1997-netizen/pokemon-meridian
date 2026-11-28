@@ -164,14 +164,22 @@ def script_sources(game, shop_stages, item_requirements, starter_count):
         events = json.loads(path.with_name("map.json").read_text())
         tokens.update(event.get("item") for event in events["bg_events"] if event.get("type") == "hidden_item")
         gifts = re.findall(r"\b(?:givemon|giveegg)\s*\(", script)
-        wild_or_trade = re.search(r"\b(?:setwildbattle|dowildbattle|in_game_trade|trade)\s*\(", script, re.I)
+        wild_or_trade = re.findall(r"\b(?:setwildbattle|dowildbattle|in_game_trade|trade)\s*\(", script, re.I)
+        expected_static_battles = 0
+        if path.parent.name == "MeridianHeadlandLedge":
+            encounter = re.search(r"(?m)^    setwildbattle\(SPECIES_RAYQUAZA, (\d+)\)$", script)
+            if encounter is None or "flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)" not in script:
+                raise ValueError("Could not verify the Rayquaza encounter after the arrival scene")
+            pokemon["RAYQUAZA"] = 8, f"Headland Ledge (Lv. {encounter[1]} static encounter after shutdown and arrival)"
+            expected_static_battles = 1
         native_daycare = {"Route117_EventScript_DaycareMan", "Route117_PokemonDayCare_EventScript_DaycareWoman"}
         event_scripts = {event["script"] for event in events["object_events"] if event.get("script")}
         new_daycare_source = any("daycare" in name.lower() for name in event_scripts - native_daycare)
         source_special = re.search(
             r"\bspecial(?:var)?\([^\n]*(?:\b(?!SetDaycareCompatibilityString\b)\w*Daycare|InGameTrade)",
             script, re.I)
-        if item_requirements & tokens or len(gifts) != expected_gifts or wild_or_trade or new_daycare_source or source_special:
+        if (item_requirements & tokens or len(gifts) != expected_gifts
+                or len(wild_or_trade) != expected_static_battles or new_daycare_source or source_special):
             raise ValueError(f"Model the new availability source in {path.parent.name}")
     return items, pokemon
 
@@ -235,9 +243,9 @@ def render(engine, game, order, starters, tables, shop_stages):
 
     wild = wild_sources(engine, tables)
     item_requirements = {rule.item for options in incoming.values() for rule in options if rule.item}
-    items, gifts = script_sources(game, shop_stages, item_requirements, len(starters))
-    if gifts.keys() - set(order):
-        raise ValueError("A gift Pokémon is missing from the regional order")
+    items, scripted = script_sources(game, shop_stages, item_requirements, len(starters))
+    if scripted.keys() - set(order):
+        raise ValueError("A scripted Pokémon is missing from the regional order")
     held_sources = defaultdict(list)
     for species, locations in wild.items():
         block = blocks[aliases.get(species, species)]
@@ -254,7 +262,7 @@ def render(engine, game, order, starters, tables, shop_stages):
             items[item] = earliest, " or ".join(sorted(label for stage, label in sources if stage == earliest))
 
     reachable = {species: (min(badges for badges, _ in locations), None) for species, locations in wild.items()}
-    for species, (stage, _) in gifts.items():
+    for species, (stage, _) in scripted.items():
         if species not in reachable or stage < reachable[species][0]:
             reachable[species] = stage, None
     reachable.update({species: (0, species) for species in starters})
@@ -307,8 +315,8 @@ def render(engine, game, order, starters, tables, shop_stages):
         details = [location for _, location in wild[species]] if species in wild else []
         if species in starters:
             details.append("Larch's lab, choose this starter at Lv. 5")
-        if species in gifts:
-            details.append(gifts[species][1])
+        if species in scripted:
+            details.append(scripted[species][1])
         for rule in options:
             action = f"{names[rule.parent]} → {rule.form + ' form, ' if rule.form else ''}{rule.description}"
             if rule.item and rule.item in items:

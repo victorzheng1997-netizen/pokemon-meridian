@@ -151,6 +151,7 @@
     F(BARBOACH) \
     F(WHISCASH) \
     F(GOLDEEN) \
-    F(SEAKING)
+    F(SEAKING) \
+    F(RAYQUAZA)
 
 #endif
