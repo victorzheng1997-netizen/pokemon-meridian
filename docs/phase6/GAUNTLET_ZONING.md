@@ -1,0 +1,92 @@
+# Phase 6 zoning: Gull's Rest Island and the Gauntlet
+
+**Status:** Draft for Victor. Written by Claude on 2026-11-28, from Victor's [Gauntlet decision](../ROADMAP.md#the-gauntlet-victor-2026-11-28) and Neon's [Frontier source audit](../../.local/qa/neon-gauntlet-audit/report.md). Planning only: nothing here is built until the League is finished (working pace: don't build ahead of polish).
+
+## 1. What the player gets
+
+After the Hall of Fame, the ferry from Crown Landing opens. It sails Route 16, Ferry Run, to **Gull's Rest Island**, a lived-in harbor town that is Meridian's postgame home. The town holds:
+- **The Gauntlet:** Emerald's seven Battle Frontier facilities (Tower, Dome, Palace, Arena, Factory, Pike and Pyramid), with Emerald's mechanics running on the Gen 9 engine.
+- **Battle Points and their uses:** the Exchange Corner (items, vitamins, decor), the move tutors, the Ranking Hall, the IV judge and the symbol-reward host.
+- **The rest of the postgame:** trainer rematches, a clinic and a shop, and the ferry home. The optional Farwater Shoals route (17) is a second way back.
+
+## 2. Key findings from Neon's audit
+
+- **No new map IDs for the facilities.** All 29 facility rooms (Group 26) are reused in place. Their internal challenge warps and C checks stay untouched. Only the **lobby exit warps** in `map.json` change, to point at Gull's Rest. The same goes for the shared rooms (Exchange Corner, Lounge7 tutors, Ranking Hall, Lounge1 IV judge, Scott's House).
+- **Saves are clean.** Meridian never touches `SaveBlock2->frontier` or any Frontier flag or var. A new game already zeroes the Frontier record (`ClearFrontierRecord`). Meridian's Continue handler hands Group 26 maps to the vanilla path, so saving inside a facility, including mid-Pyramid, behaves as in Emerald. Never toggle the `FREE_*` save flags.
+- **All seven engines are active and unstubbed** in the pinned expansion, with Gen 9 battle mechanics inside them. The Palace AI and the Arena judge are already updated. The Dome's only TODO is cosmetic bio text.
+- **Pools are data-only fixes.** `gBattleFrontierMons` has 882 sets. None are missing or banned, but:
+  - 73 sets have Gen 3 physical/special mismatches (for example a Modest Alakazam with three elemental punches);
+  - 25 sets use moves outside the expansion learnsets;
+  - 130 move slots use moves that SV cut.
+
+  The Brains' teams have the same split problems. Of Meridian's dex, only Rayquaza is Frontier-banned, which matches the official rules.
+- **Brains are one table.** `gFrontierBrainInfo` and `sFrontierBrainsMons` (`frontier_util.c`) use vanilla trainer slots 805–811, so they don't touch the 1016 cap.
+- **Hard links to handle:**
+  - The Frontier Pass map screen is hard-coded to the Hoenn Frontier (`frontier_pass.c`).
+  - `FLAG_SYS_FRONTIER_PASS` is granted in the Reception Gate.
+  - The Frontier heal location is Hoenn's.
+- **Pyramid:** its floor generator indexes `LAYOUT_BATTLE_PYRAMID_SQUARE01..16` by offset, so that layout order must never change. It carries the highest test risk: floors regenerated on Continue, the Battle Bag, and the party restored on loss or retire.
+
+## 3. The hub is two outdoor maps (a tileset constraint)
+
+Emerald draws the facility exteriors in **two secondary tilesets**:
+- `BattleFrontierOutsideWest` has the Pike, Dome and Factory, and the ferry dock.
+- `BattleFrontierOutsideEast` has the Tower, Arena, Palace, Pyramid, Ranking Hall and Exchange.
+
+One map can only use one secondary, so Gull's Rest is **two connected outdoor maps**, each an original layout built from native pieces:
+
+| Map | Tilesets | What's there |
+| --- | --- | --- |
+| **Gull's Rest Harbor** (west) | General + BattleFrontierOutsideWest | The ferry landing and the island's arrival. The town itself: houses, a clinic and shop, the rematch hall and residents. The **Pike, Dome and Factory**. The pass desk, if we skip the Reception Gate. |
+| **Gull's Rest Heights** (east, uphill) | General + BattleFrontierOutsideEast | The **Battle Tower** as the island's landmark at the top. The **Arena, Palace and Pyramid**, the **Ranking Hall** and the **Exchange Corner**. Lounges for the tutors and the IV judge, and the symbol-reward host. |
+
+The two maps share a map connection, a road up from the harbor, so every door is a short walk from the ferry. Composition follows the usual standard: a landmark (the Tower) visible from the harbor, readable routes, purposeful side paths, a score of 8+, and no Frontier tile-for-tile copy.
+
+**New Group 75 IDs (estimate):**
+- Harbor and Heights (2 outdoor).
+- Gull's Rest clinic and shop interiors (2, or 1 combined).
+- A rematch hall (1).
+- Ferry Run (1 sea route).
+- Farwater Shoals (1, optional).
+
+That's about 6–7 maps, plus a new Gull's Rest heal location. The facility rooms themselves need none.
+
+## 4. Getting there and back
+
+- **Out:** Crown Landing's ferry office (map 103) currently says there are no sailings. After the Hall of Fame its clerk sells passage, and a short sail scene lands the player at the Harbor quay. Route 16, Ferry Run, is the sea channel in between. It can be surfed both ways once it opens, so the island is never a one-way trip.
+- **Back:** the ferry home from the Harbor quay, or Surf back on Ferry Run (or Farwater Shoals).
+- **Heal and respawn:** a new `HEAL_LOCATION_MERIDIAN_GULLS_REST`, not Hoenn's Frontier heal location. A whiteout inside a facility follows the facility's own rules: the Pyramid returns to its lobby.
+
+## 5. Questions for Victor
+
+1. **Frontier Brains.**
+   - **A. Meridian characters (recommended).** Seven figures from the existing cast, using existing sprites and trainer pictures: data and text only, with no new art and no new trainer slots. Candidates: Iona, Finn, Vane (redeemed), and Gym Leaders picked to suit each facility. It keeps the Gauntlet feeling like Meridian.
+   - **B. Emerald's seven** (Anabel, Tucker, Spenser, Greta, Noland, Lucy and Brandon), unchanged. Least work, but they'd be strangers with no story in Meridian.
+2. **Pool legality.** Run Sol's trainer-legality checker over the Frontier pools. Fix every learnset failure and the 73 split mismatches, and replace SV-cut moves, so the Gen 9 legality gate holds here too. All data swaps (Sol, size M). **Recommended yes.** The gate doesn't relax for the postgame.
+3. **Meridian species in the pools.** Add Meridian's 65 Gen 4–9 dex species to the opponent and Factory rental pools (data-only)? That gives rentals and opponents the player's own region. **Recommended: yes, as a later Wave 1 step,** after the legality pass.
+4. **Frontier Pass map screen.** Disable its Map button for now (small), or redraw it for Gull's Rest (art and C, Phase 7)? **Recommended: disable now, redraw in Phase 7.**
+5. **Extras.** In: the IV judge, the Nature Girl (with the Palace), the symbol-reward host (Scott's role, given to a Meridian character) and the BP move tutors. Your call on the flavor rooms: the BP gambler, the "featured facility" maniac and the Skitty↔Meowth trade. Out: the Sudowoodo static and the Artisan Cave Smeargle, since they're Hoenn extras and not in our dex plan.
+
+## 6. Building order (waves)
+
+| Wave | Pieces | Owners |
+| --- | --- | --- |
+| **G0: the island** | Harbor and Heights composition; Ferry Run; the clinic and shop; heal location; pass grant; the Pass map decision; the shared rooms retargeted (Exchange, tutors, Ranking Hall, IV judge, symbol host); the ferry from Crown and the return. | **Claude:** both hub maps and Ferry Run, scores. **Sol:** IDs, warps, ferry scene, pass grant, heal location, retargets. **Neon:** ferry and Continue matrix, BP spend through Continue. |
+| **G1: pools + Tower, Factory, Arena** | The legality pass on the pools and the Brains (§5.2), then the three most-used facilities. Proves BP earning, `LOBBY_SAVEWARP`, the rental and swap UI, and mid-streak Save/Continue. | **Sol:** data and wiring. **Neon:** streak and Continue runs. **Claude:** door and lobby review, Brain dialogue edit. |
+| **G2: Dome, Palace** | The bracket and preview UI, and the Palace's nature AI under Gen 9 moves. | Same split. |
+| **G3: Pike, Pyramid** | The highest test risk, last. Full Pyramid matrix: Continue mid-floor, loss and retire restoring the party and Bag, a full Battle Bag, the held-item gate, and the summit Brain. | Same split; Neon runs the long matrix. |
+
+Each wave is committed, walked and passed before the next. The facility interiors are native and keep their own look, so my scores cover the two hub maps, Ferry Run and the doors, plus a lobby sanity check.
+
+## 7. Checks and acceptance
+
+- **Every lobby exit lands on its own Gull's Rest door**, both ways. The challenge-internal warps are untouched (spot check each facility).
+- **Old saves:**
+  - A legacy save before the Hall of Fame can't reach the island.
+  - A Hall of Fame save continued into the ferry gets a clean Frontier record.
+  - Saves inside each lobby and mid-challenge continue correctly, including mid-Pyramid floor regeneration.
+- **The Gen 9 legality gate** holds on every pool and Brain set (Sol's checker, logged).
+- **BP earned in each facility** can be spent at the Exchange and the tutors, and survives Continue.
+- **Symbols** award at the right streaks for the chosen Brains. The symbol host's rewards work.
+- **Losing:** whiteout and loss in each facility return to the right place. No facility loss sends the player to a Meridian clinic by mistake.
+- **No regressions:** Rayquaza is still banned. Crown's battle hall preview now points to a real place.
