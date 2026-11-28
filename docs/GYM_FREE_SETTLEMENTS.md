@@ -15,7 +15,7 @@ Count a settlement once it has an inhabited public space, a distinct local purpo
 | **Fogwatch Village** | Signal Badge and Pell’s lead to Dock Badge | Working market town between Foghorn Walk and Wrackford Port. A sheltered supply court sits just inland of the navigation signal. | New town planned |
 | **Windbreak Village** | Copper Badge and bridge rescue to Summit Badge | Ridge settlement between Copperline and Highmoor Town. A stone windbreak frames a public shelter and a lookout over the crossing. | New town planned |
 | **Crown Landing** | After the Glacier Badge | Main headland gateway between Coldrun Pass and the League approach. A chart house faces the ferry quays. | Planned |
-| **Gull’s Rest Island** | After the Hall of Fame | Island settlement with a ferry landing, working harbor, and postgame rematch and Gauntlet activity | Planned |
+| **Gull’s Rest Island** | After the Hall of Fame | Island settlement with a ferry landing, working harbor, and postgame rematches and the Gauntlet, all seven Frontier facilities ([decision](ROADMAP.md#the-gauntlet-victor-2026-11-28)) | Planned |
 
 Names for Lantern Town and the four new towns are working names. Place each town on its named main route in the peninsula reference. Use local map-edge offsets to align actual entrances. [Map design reference](REGION_PLAN.md#world-map-north-star)
 

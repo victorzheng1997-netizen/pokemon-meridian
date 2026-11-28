@@ -37,7 +37,7 @@ The full region targets sixteen settlements, with eight Gyms and eight settlemen
 | 9 | Highmoor Town | Clinic, Signal Tower receiver room, and Corwin Gale's Flying Gym | Playable through badge 7 |
 | 10 | Coldrun Village | Snowmelt reservoir, clinic, Icehouse, and Petra Rime's Ice Gym | Playable through badge 8 |
 | 11 | Crown Landing | League gateway and headland ferry | Planned |
-| 12 | Gull's Rest Island | Postgame island with rematches and a battle facility | Planned |
+| 12 | Gull's Rest Island | Postgame island with rematches and the Gauntlet (all seven Frontier facilities) | Planned |
 | 13 | Reedcross Village | Marsh boardwalk town and net-drying yard on the way to Reedbud Town | Planned |
 | 14 | Clayturn Town | Freight village and covered cart scale on the way to Bellmouth City | Planned |
 | 15 | Fogwatch Village | Sheltered market village on the way to Wrackford Port | Planned |
@@ -118,4 +118,4 @@ These former shortcut concepts are approved as optional side routes. Build each 
 - **Coldrun Icehouse:** an insulated reservoir court, with a separate cold-adapted encounter area.
 - **Hush Trench:** older stonework beneath the modern gauge network leads to the Drowned Gauge Station. Shutting down Sluice's transmitter restores the coastal call.
 - **Victory Road:** the exposed headland climb has a landing ledge for Rayquaza. The main path continues through the cave to the League.
-- **Gull's Rest Island:** a quiet base for rematches, legendary follow-ups, and the Gauntlet.
+- **Gull's Rest Island:** a quiet base for rematches, legendary follow-ups, and the Gauntlet: Emerald's seven Frontier facilities in native interiors around an original island hub ([decision](ROADMAP.md#the-gauntlet-victor-2026-11-28)).

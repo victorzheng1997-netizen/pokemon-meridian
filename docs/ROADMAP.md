@@ -8,7 +8,7 @@
 | 3. First act | Complete as a playable milestone. See the latest [map and playtest evidence](../MAP_AUDIT_ARCHIVE.md#phase-3-closeout). | Reach and defeat the first three Gym Leaders through the intended routes and dungeons. Finish the first rival rematch and uncover the antagonist's first action. Test early losses, gates, and return paths. |
 | 4. Region | Complete, 44/44 (`23648c2`). [Archived checklist](ROADMAP_ARCHIVE.md#phase-4-checklist) | Every main settlement, route, and navigable dungeon is linked. Defeat eight gyms and approach Victory Road. Validate field ability gates and routes back to healing. |
 | 5. Campaign | In progress. See the [Phase 5 checklist](#phase-5-checklist-victor-2026-11-26). | Shut down Sluice's Hush Trench transmitter, see Rayquaza descend at Victory Road, clear the League, and continue a Hall of Fame save. Verify the optional encounter and postgame retry. |
-| 6. Postgame | Planned | Enter a postgame area, find optional legendary encounters, rematch trainers, and complete a Battle Tower-style run from a campaign save. |
+| 6. Postgame | Planned | Enter a postgame area, find optional legendary encounters, rematch trainers, and and play the Gauntlet: all seven Battle Frontier facilities on Gull's Rest Island, with Emerald's mechanics and native interiors, around an original hub (Victor, 2026-11-28). See [the Gauntlet decision](#the-gauntlet-victor-2026-11-28). |
 | 7. Release | Planned | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
 
 ## Earlier phases
@@ -68,6 +68,16 @@ Victor wants the Gym Leaders and their juniors more in line with Emerald. Route 
   - The full starter × Exp. Share matrix, because this changes progression.
 - **Owners:** Sol owns the teams, the balance and the pacing runs. Claude reviews the dialogue and maps the change touches.
 - **Timing (Victor confirmed, 2026-11-23):** one balance pass after Phase 4 is finished and before the Phase 7 map polish. Until then, new Badge 7–8 content follows the current curve, so every badge is retuned and re-paced together, once.
+
+## The Gauntlet (Victor, 2026-11-28)
+
+Victor chose to bring Emerald's Battle Frontier into Meridian's postgame as **the Gauntlet** on Gull's Rest Island. It replaces the earlier single Battle Tower-style facility.
+
+- **Mechanics:** all seven facilities (Tower, Dome, Palace, Arena, Factory, Pike and Pyramid), Battle Points, the exchange corner and the Frontier tutors. Everything runs on the pinned engine's native C, scripts, pools and save block, under the game's Gen 9 rules. There are no new save fields.
+- **Maps:** each facility keeps its native lobby and battle rooms, the way the League rooms and the Crown Landing battle hall preview already reuse native rooms. Their exits are retargeted to Gull's Rest. The outdoor hub is an **original** Gull's Rest layout composed from native pieces. It holds the seven facility buildings, the exchange, the tutors, the ferry landing and the rematch base. It isn't a tile-for-tile copy of the Frontier map (AGENTS.md visual standard).
+- **Decided in the Phase 6 packet:** the Frontier Brains (Emerald's seven or Meridian leaders); the build order (possibly Tower, Factory and Pike first); and the Battle Pyramid test plan (its random floors carry the most risk).
+- **Owners:** Sol wires the facilities and retargets the scripts. Claude composes the hub and reviews it. Neon runs the facility and streak Save/Continue matrix.
+- **Timing:** Phase 6, after the League.
 
 ## Notes for the final polish pass (Phase 7)
 
