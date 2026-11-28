@@ -149,3 +149,52 @@ These are in the legacy trainer flag range (`0x500 + trainer ID`). The five IDs 
 3. **Credits text and scene.** The title and staff pages are in `src/data/credits.h`. The Brendan/May bike scene setup and the end-card asset load are in `src/credits.c`; a text edit only changes the pages. Scope the Meridian title and contributor credits with attribution, the scene or asset choice, and the end card as a League presentation pass. Reuse the credits task sequence and verify first clear, repeat-clear skip and the return to Continue.
 
 This is an ID and source-path check. The §7 battle, visual and Save/Continue cases remain for the implementation passes.
+
+## 12. Cave composition (Claude, 2026-11-28)
+
+**Neon's drafts were reviewed and not installed.** Neon drafted 1F and Upper in `.local/qa/neon-vr-drafts/`. The static checks passed, but the composition scored about 6: rectangular rooms with one-tile walls, bridges laid over rock instead of across a lower floor, and large empty floors. I kept the reserved IDs and flags and recomposed both caves in `.local/qa/claude-vr-caves/`.
+
+**Method.** Each map is drawn as a class grid (rock, low floor at elevation 3, high floor at elevation 4, stairs, water, bridge). Every edge word is then picked from native brown-cave layouts by its 20-cell neighbourhood (`cavetile.py`, learned from Victory Road 1F/B1F/B2F, Granite Cave, Shoal Cave, Sky Pillar Entrance and Altering Cave). On native Victory Road 1F, the learner rebuilds the map visually intact. Hand-placed native pieces:
+- Pool frame: Victory Road B2F (`1180/1189/1181` top, `1190/1192` sides, `127b`, rock lip `0754–0756`).
+- 2×2 sea rock `0550/0551/0558/0559`.
+- Floor ledges: Victory Road 1F (39–41,27), `364c/3651/364d`.
+- North doorways: Granite Cave Steven's Room (`060b–060d` over `0613/4214/0615`, at elevation 4).
+- Entry mats with sunlit rims: Victory Road 1F (15,40–41), `3207` over `0658–065a`.
+- Bridge: Victory Road 1F/B2F (`42bb/42c3` ends, elevation-15 `f2bc/f2c4` over the floor channel).
+
+The checker models elevation 0 (stairs), elevation 15 (bridges) and ledges.
+
+### Victory Road 1F (40 × 36, map.bin `vr1f-map.bin`)
+
+The main path: entry → entry hall → east gallery → stairs → east terrace → bridge → upper corridor → doorway. Off the main path:
+- **The still pool hall**, the landmark, with Surf optional. It's visible from the entry hall through a west passage.
+- **A shortcut.** From the upper west room, stairs lead down to a pocket holding the item, and a one-way ledge drops into the pool hall.
+- **A floor channel** that runs under the bridge to a hidden item.
+
+| Event | Cell | Note |
+| --- | --- | --- |
+| Warp 0, entry mat | (13,34) | ↔ strait (19,73). Arrow mat, press south. |
+| Warp 1, doorway | (16,3) | Elevation 4. Approach from (16,4). → Headland Ledge. |
+| 1009 (required) | (33,21) | Faces down, sight 2. Covers the single-width stair top (33,23). |
+| 1010 (required) | (18,4) | Faces west, sight 2. Covers the doorway approach (16,4). |
+| 1011 (optional) | (9,19) | Pool hall. Faces down, sight 3. |
+| Item `0x29F` | (10,12) | Shortcut pocket. Reached only from the upper west room. |
+| Hidden `0x2A2` | (26,2) | Dead end of the under-bridge channel. |
+
+Static check: all 598 land cells and 40 water cells are reachable. The doorway can't be reached without (33,23) or without standing on (16,4), and the pocket can't be reached without the terrace. The return to the entry works by the shortcut alone.
+
+### Victory Road Upper (40 × 30, map.bin `vrup-map.bin`)
+
+The main path: entry → south hall → west passage → crystal chamber (a smooth dais ringed by six crystals) → stairs → summit run → doorway. An east spur leads to the item, past an optional trainer.
+
+| Event | Cell | Note |
+| --- | --- | --- |
+| Warp 0, entry mat | (8,27) | ↔ Headland Ledge. |
+| Warp 1, doorway | (31,1) | Elevation 4. Approach from (31,2). → League Gate. |
+| 1013 (required) | (23,3) | Faces down, sight 2. Covers the single-width stair top (23,5). |
+| 1014 (optional) | (30,12) | East spur. Faces down, sight 2. Row 15 passes clear. |
+| Item `0x2A1` | (35,23) | End of the spur. |
+
+Static check: all 472 land cells are reachable, and the doorway can't be reached without crossing the stair top.
+
+**Still to do.** Headland Ledge and League Gate (outdoor) come next. Neon is researching their native assemblies (`.local/qa/neon-vr-outdoor/`). Both caves get installed and handed to Sol with the outdoor pair, and are scored in mGBA on Sol's build.
