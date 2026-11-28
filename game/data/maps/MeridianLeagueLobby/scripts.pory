@@ -44,7 +44,7 @@ mart MeridianLeagueLobby_Stock {
 }
 
 script MeridianLeagueLobby_Guard {
-    msgbox(format("The door ahead leads to MIRA. We'll be here when you come back."), MSGBOX_NPC)
+    msgbox(format("MIRA of the ELITE FOUR waits beyond this door. Once you step through, there's no turning back until it's over."), MSGBOX_NPC)
 }
 
 script MeridianLeagueLobby_Visitor {

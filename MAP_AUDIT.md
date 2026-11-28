@@ -92,6 +92,8 @@ These are the latest category scores per map, collected from every category tabl
 | Headland Ledge | 8 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
 | Victory Road Upper | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
 | League Gate | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-victory-road-2026-11-28) |
+| League Lobby (native Ever Grande League 1F) | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
+| League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -347,4 +349,26 @@ Sol's wiring is `96ead1d`, `5800905` and `0e889b6`, on ROM `7faff944…c989` (EL
 **Provisional balance, for the League pass:** Rayquaza Lv. 56; Finn Pelipper 49, Magnezone 50, Roserade 50, Lycanroc 52. Delphox was highest at turn one of all seven fights.
 
 **Not yet tested:** full pacing, natural rare rolls, and the real Hall of Fame reset of Rayquaza's tried flag (League slice). The League doors stay closed until the lobby exists.
+
+### Claude review: League L1 (2026-11-28)
+
+**Approved as structure.** Sol's `cb02464`, on ROM `2e91410d…cc6b` ([report](.local/qa/sol-league-l1/REPORT.md)). Twelve group-75 maps (116–127) on the pinned native layouts:
+- the lobby, with heal 54 and the native shop;
+- Mira, Anvil, Sable and Liss in Phoebe's, Sidney's, Drake's and Glacia's rooms;
+- the five halls, Iona's chamber and the Hall of Fame.
+
+The interiors are Emerald's own, unchanged, so I scored them from Sol's key frames (lobby arrival, send-off, shop, halls, Iona's entrance, each battle, the Hall of Fame record, the credits and the post-credits Crown clinic) rather than from a separate walk. They read cleanly with Meridian's people in them. W 8 for the chambers: they're native Hoenn rooms and carry no Meridian landmark. Phase 7 may theme them.
+
+Sol's checks passed:
+- every room in order, a whiteout and fresh attempt at each, and Save/Continue in every hall and around each chamber;
+- Hall of Fame save → Crown Landing Clinic;
+- Rayquaza back on the uncaught save and hidden on the caught one;
+- all three starter credit slides and the legacy resolver;
+- a repeat round with no repeat roll.
+
+The credits open with "POKéMON MERIDIAN" and a "Built on POKéMON EMERALD by GAME FREAK / pokeemerald-expansion / RHH contributors" page. Emerald's own staff roll follows as attribution. A custom Meridian scene is Phase 7, as approved.
+
+**Dialogue:** approved as drafted, with one edit. The lobby guard now says "MIRA of the ELITE FOUR waits beyond this door. Once you step through, there's no turning back until it's over." It was "We'll be here when you come back", which read oddly before the run. Text only; it ships in Sol's next build.
+
+**Closed pieces:** the League lobby, the Hall of Fame and credits, and continuing after the Hall of Fame. **Still open:** the Elite Four and Champion Iona. Their structure is done, but their parties are provisional (Mira 53–55 through Iona 55–59) until the League balance pass. That pass uses Neon's pacing close-out.
 
