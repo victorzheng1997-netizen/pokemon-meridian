@@ -15298,7 +15298,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +AI: Check Bad Move / Try To Faint / Check Viability
 +
 +Pelipper
-+Level: 49
++Level: 47
 +Ability: Keen Eye
 +- Water Pulse
 +- Air Slash
@@ -15306,7 +15306,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Protect
 +
 +Magnezone
-+Level: 50
++Level: 48
 +Ability: Sturdy
 +- Discharge
 +- Flash Cannon
@@ -15314,7 +15314,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Thunder Wave
 +
 +Roserade
-+Level: 50
++Level: 49
 +Ability: Natural Cure
 +- Giga Drain
 +- Sludge Bomb
@@ -15322,7 +15322,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Synthesis
 +
 +Lycanroc @ Sitrus Berry
-+Level: 52
++Level: 50
 +Ability: Keen Eye
 +- Accelerock
 +- Rock Slide
@@ -15828,28 +15828,28 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +AI: Check Bad Move / Try To Faint / Check Viability
 +
 +Skarmory
-+Level: 53
++Level: 50
 +Ability: Sturdy
 +- Steel Wing
 +- Air Cutter
 +- Spikes
 +
 +Magneton
-+Level: 54
++Level: 51
 +Ability: Sturdy
 +- Discharge
 +- Flash Cannon
 +- Thunder Wave
 +
 +Aggron
-+Level: 54
++Level: 52
 +Ability: Rock Head
 +- Iron Head
 +- Rock Slide
 +- Earthquake
 +
 +Bronzong
-+Level: 55
++Level: 52
 +Ability: Levitate
 +- Gyro Ball
  - Extrasensory
@@ -15877,7 +15877,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Iron Defense
 +
 +Excadrill
-+Level: 55
++Level: 53
 +Ability: Mold Breaker
 +- Earthquake
 +- Metal Claw
@@ -15900,7 +15900,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +AI: Check Bad Move / Try To Faint / Check Viability
 +
 +Sableye
-+Level: 53
++Level: 49
 +Ability: Keen Eye
 +- Fake Out
 +- Foul Play
@@ -15908,7 +15908,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Recover
 +
 +Banette
-+Level: 53
++Level: 49
 +Ability: Insomnia
 +- Shadow Ball
 +- Sucker Punch
@@ -15917,21 +15917,21 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  Dusclops
 -Level: 48
 -IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-+Level: 54
++Level: 50
 +Ability: Pressure
 +- Night Shade
 +- Will-O-Wisp
 +- Pain Split
 +
 +Mismagius
-+Level: 54
++Level: 50
 +Ability: Levitate
 +- Shadow Ball
 +- Power Gem
 +- Mystical Fire
 +
 +Dusknoir
-+Level: 55
++Level: 51
 +Ability: Pressure
  - Shadow Punch
 -- Confuse Ray
@@ -16083,7 +16083,8 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +AI: Check Bad Move / Try To Faint / Check Viability
 
  Altaria
- Level: 54
+-Level: 54
++Level: 52
 -IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 -- Double Edge
 -- Dragon Breath
@@ -16093,14 +16094,14 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Cotton Guard
 +
 +Flygon
-+Level: 55
++Level: 53
 +Ability: Levitate
 +- Dragon Claw
 +- Earthquake
 +- Crunch
 +
 +Haxorus
-+Level: 55
++Level: 54
 +Ability: Mold Breaker
 +- Dragon Claw
 +- Crunch
@@ -16127,7 +16128,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Aqua Tail
 +
 +Salamence
-+Level: 56
++Level: 55
 +Ability: Intimidate
 +- Dragon Claw
 +- Crunch
@@ -16275,7 +16276,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 --- a/src/data/trainers.party
 +++ b/src/data/trainers.party
 @@ -4599,7 +4599,7 @@
- Level: 53
+ Level: 50
  Ability: Sturdy
  - Steel Wing
 -- Air Cutter
@@ -16291,7 +16292,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Shadow Sneak
 
  Mismagius
- Level: 54
+ Level: 50
 @@ -4674,7 +4674,7 @@
  Ability: Pressure
  - Shadow Punch

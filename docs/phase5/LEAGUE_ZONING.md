@@ -151,3 +151,21 @@ Keep the native lobby stock. Hyper Potions restore 120 HP at the configured item
 ## 11. Balance pass (Victor's option 3, 2026-11-28)
 
 Levels are set from the [curve table](GYM_CURVE_PIECE_2.md#pacing-close-out-decision-victor-2026-11-28) and Sol's hand checks, without new pacing runs. The campaign walk verifies them. Sol proposes final parties for Mira, Anvil, Sable, Liss and Iona, plus Rayquaza's level and Finn's summit team, against these anchors: Petra's ace is 46, Vane's is 48, and the provisional values are Finn 52, Rayquaza 56, the Elite Four 53–57 and Iona 55–59. Emerald's shape is the reference: the Elite Four climbs about two levels per seat, and the Champion's ace sits a few levels above the last seat. Claude approves.
+
+### Option 3 proposal (Sol)
+
+| Battle | Team in slot order | L1 levels | Proposed levels | Reason |
+| --- | --- | --- | --- | --- |
+| Rayquaza | Rayquaza | 56 | **49** | An optional legendary one level above Vane. A catch can join at the projected starter's level. |
+| Finn, summit | Pelipper, Magnezone, Roserade, Lycanroc | 49 / 50 / 50 / 52 | **47 / 48 / 49 / 50** | The same partners gain three to four levels from the Crown match, with Lycanroc two above Vane's ace. |
+| Mira | Sableye, Banette, Dusclops, Mismagius, Dusknoir | 53 / 53 / 54 / 54 / 55 | **49 / 49 / 50 / 50 / 51** | Gives the starter a close opening matchup and keeps Ghost status pressure. |
+| Anvil | Skarmory, Magneton, Aggron, Bronzong, Excadrill | 53 / 54 / 54 / 55 / 55 | **50 / 51 / 52 / 52 / 53** | Moves the ace two levels up and gives the Steel walls room below it. |
+| Sable | Altaria, Flygon, Haxorus, Dragonite, Salamence | 54 / 55 / 55 / 55 / 56 | **52 / 53 / 54 / 55 / 55** | The ace advances two levels. Dragonite keeps its Lv. 55 evolution floor. |
+| Liss | Mawile, Azumarill, Clefable, Gardevoir, Sylveon | 54 / 55 / 55 / 56 / 57 | **54 / 55 / 55 / 56 / 57** | The existing team already has the next two-level ace step. |
+| Iona | Pelipper, Lanturn, Drednaw, Kingdra, Lapras, Metagross | 55 / 55 / 56 / 56 / 57 / 59 | **55 / 55 / 56 / 56 / 57 / 59** | Drizzle and a six-member team already raise the pressure. Metagross is two levels above Sylveon. |
+
+**Share-off estimate.** The final curve table's complete-path median entering Petra is Lv. 43. Start halfway through that level at 74.6k XP. With the starter eligible for about 60% of defeated slots, Petra, Sander and Crown Finn add 11.4k. The Hush route, Vane and three incidental Surf wins add 16.6k. Eda, the two required 1F trainers, three Strait and three 1F wild wins add 9.0k to reach the terrace at 111.7k (Lv. 49). Garran and three Upper wild wins add 5.9k to reach the summit at 117.6k (Lv. 50), and Finn adds 4.8k to reach the lobby at 122.4k (Lv. 50). The estimates use native encounter weights, the pinned Gen 9 EXP scale and Medium Slow growth for each starter. The route budgets assume wins on one pass and exclude Rayquaza EXP.
+
+Varying the Petra start from Lv. 42 to 44, starter participation from 50% to 70%, and incidental wins gives **Lv. 48–51 at summit Finn**, **Lv. 48–52 at the lobby**, and **Lv. 51–55 entering Iona**. The low case enters the lobby at 108.1k XP, about 1.8k short of Lv. 49. The optional Upper trainer Vera is worth about 2.2k at that level with half participation, so the low case can close the Rayquaza gap during the climb. This revises the above-Elite-Four working target in §3 to account for a pre-League catch.
+
+The hand-played Vane win was at 49/49 with Share on and inherited Cloudstep training. Its remaining reserves and supplies made a win around Lv. 47 plausible, matching the reference projection. The paused Share-off lines held starter parity and stopped before Petra. The complete-path estimate and the low-preparation case still need verification on the campaign walk. [Final curve table](../../.local/qa/sol-gym-curve-piece2/projection.log) · [XP model](../../.local/qa/sol-league-balance/projection.log) · [Vane hand check](../../.local/qa/sol-hand-vane/REPORT.md)
