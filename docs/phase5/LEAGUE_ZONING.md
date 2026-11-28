@@ -1,6 +1,6 @@
 # Phase 5 zoning: the League
 
-**Status:** Draft by Claude at `e8d758e`, for Victor's approval (§8). It builds on Neon's asset check ([report](../../.local/qa/neon-victory-road-assets/report.md) items 5–7) and Sol's source check (Victory Road packet [§11](VICTORY_ROAD_ZONING.md#11-r0-source-check-sol)). Building starts only after Victory Road is scored.
+**Status:** **Approved by Victor on 2026-11-27** (§8: home respawn, credits text now). Written by Claude at `e8d758e`. It builds on Neon's asset check ([report](../../.local/qa/neon-victory-road-assets/report.md) items 5–7) and Sol's source check (Victory Road packet [§11](VICTORY_ROAD_ZONING.md#11-r0-source-check-sol)). Building starts only after Victory Road is scored.
 
 This packet covers the five League pieces of the [Phase 5 checklist](../ROADMAP.md#phase-5-checklist-victor-2026-11-26):
 - the League lobby with a clinic and shop;
@@ -96,10 +96,12 @@ None in the League. The lobby shop is the only supply point after the gate.
    - **A. Home in Seabell (recommended).** It's the classic Gen 3 bookend: the journey ends where it began, and Mom says a few words.
    - **B. Crown Landing's clinic.** Practical, because the postgame ferry leaves from there.
 
-   I recommend A, provided the player can travel back quickly. Sol confirms Fly in L0. If it can't, B.
+   **Decided: A** (Victor, 2026-11-27), provided Sol's L0 confirms the player can travel back quickly. Otherwise B.
 2. **How much credits work?**
    - **A. Text now (recommended).** Meridian's title, staff and attribution pages, with Emerald's bike scene kept for now. A Meridian scene (Wingull and the migrating Pokémon returning over the strait, as STORY describes) becomes Phase 7 polish.
    - **B. Full now.** The custom scene is built with the League. That's more C and graphics work on the critical path.
+
+   **Decided: A** (Victor, 2026-11-27). The custom scene goes on the Phase 7 polish list.
 
 ## 9. ID reservations (proposed, Sol confirms in L0)
 
