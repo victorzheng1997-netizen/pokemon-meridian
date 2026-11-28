@@ -6547,14 +6547,14 @@ index 91596f27..a8358d18 100644
 
  #define BERRY_TREES_COUNT 128
 diff --git a/data/specials.inc b/data/specials.inc
-index 3492bf3b..bfa3f47b 100644
 --- a/data/specials.inc
 +++ b/data/specials.inc
-@@ -638,3 +638,4 @@ gSpecials::
+@@ -638,3 +638,5 @@
  	def_special UpdateTrainerCardPhotoIcons
  	def_special StickerManGetBragFlags
  	def_special CheckAddCoins
 +	def_special MeridianTryOpenOldQuarryLatch
++	def_special MeridianPlayRayquazaDescent, waitstate=1
 diff --git a/src/field_specials.c b/src/field_specials.c
 index 9e1b1806..0588b175 100644
 --- a/src/field_specials.c
@@ -14611,3 +14611,23 @@ diff --git a/src/overworld.c b/src/overworld.c
      {
          position = sResumePositions[location->mapNum];
      }
+diff --git a/src/rayquaza_scene.c b/src/rayquaza_scene.c
+--- a/src/rayquaza_scene.c
++++ b/src/rayquaza_scene.c
+@@ -1,6 +1,7 @@
+ #include "global.h"
+ #include "rayquaza_scene.h"
+ #include "event_object_movement.h"
++#include "overworld.h"
+ #include "sprite.h"
+ #include "task.h"
+ #include "graphics.h"
+@@ -1238,3 +1239,8 @@
++void MeridianPlayRayquazaDescent(void)
++{
++    DoRayquazaScene(RAY_ANIM_DESCENDS, TRUE, CB2_ReturnToFieldContinueScriptPlayMapMusic);
++}
++
+ static void CB2_InitRayquazaScene(void)
+ {
+     u32 i;

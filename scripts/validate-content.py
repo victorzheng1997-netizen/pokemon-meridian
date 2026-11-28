@@ -406,7 +406,9 @@ def validate_victory_strait(crown, trench, strait, groups, registry):
             "Victory Strait: the Crown patrol boat must guard the lane until shutdown")
 
     door, approach = (19, 73), (19, 74)
-    blocked = {(obj["x"], obj["y"]) for obj in strait.objects} | {door}
+    flyover = next(obj for obj in strait.objects if obj["local_id"] == "LOCALID_MERIDIAN_STRAIT_RAYQUAZA")
+    require(flyover["flag"] == "FLAG_TEMP_1", "Victory Strait: the flyover actor must be hidden during traversal")
+    blocked = {(obj["x"], obj["y"]) for obj in strait.objects if obj != flyover} | {door}
 
     def neighbors(tile):
         return ocean_neighbors(strait, blocked, tile)
@@ -415,6 +417,15 @@ def validate_victory_strait(crown, trench, strait, groups, registry):
     edges = {(x, y) for x, y in reached if x in (0, strait.width - 1) or y in (0, strait.height - 1)}
     require(edges == {seam} and not strait.warps and approach in reached,
             "Victory Strait: unexpected edge, warp, or inaccessible cave approach")
+    triggers = strait.data["coord_events"]
+    arrival_row = {(x, 56) for x in range(strait.width) if ocean_surfable(strait, x, 56)}
+    require(len(triggers) == len(arrival_row) and {(event["x"], event["y"]) for event in triggers} == arrival_row
+            and all(event["type"] == "trigger" and event["elevation"] == strait.elevation(event["x"], event["y"])
+                    and event["var"] == "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN" and event["var_value"] == "0"
+                    and event["script"] == "MeridianVictoryStrait_RayquazaArrival" for event in triggers),
+            "Victory Strait: cover every Surf cell on row 56 with the once-only arrival trigger")
+    require(approach not in flood({seam}, lambda tile: ocean_neighbors(strait, blocked | arrival_row, tile)),
+            "Victory Strait: the cave approach bypasses the arrival row")
     reverse = {tile: [] for tile in reached}
     for tile in reached:
         for dest in neighbors(tile):
@@ -434,7 +445,7 @@ def validate_victory_strait(crown, trench, strait, groups, registry):
         require((approach not in covered) == (name == "Eda"),
                 f"Victory Strait: {name}'s sight must match the required and optional routes")
     reachable = {(strait.id, x, y) for x, y in reached}
-    for event in strait.objects + strait.data["bg_events"]:
+    for event in [obj for obj in strait.objects if obj != flyover] + strait.data["bg_events"]:
         require(interaction_position_reachable(strait, event, reachable),
                 f"Victory Strait: unreachable event {event.get('script', event.get('item'))}")
     print(f"Victory Strait: {len(reached)} reachable cells, one Crown seam, and southward currents with a return.")

@@ -1,5 +1,6 @@
 mapscripts MeridianVictoryStrait_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_1)
         if (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)) {
             setweather(WEATHER_SUNNY_CLOUDS)
         }
@@ -7,6 +8,44 @@ mapscripts MeridianVictoryStrait_MapScripts {
     MAP_SCRIPT_ON_LOAD {
         setmetatile(19, 73, 0x0A7, TRUE)
     }
+}
+
+script MeridianVictoryStrait_RayquazaArrival {
+    lockall
+    setvar(VAR_0x8004, 1)
+    setvar(VAR_0x8005, 1)
+    setvar(VAR_0x8006, 8)
+    setvar(VAR_0x8007, 4)
+    playmoncry(SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER)
+    special(ShakeCamera)
+    waitstate
+    waitmoncry
+    fadescreen(FADE_TO_BLACK)
+    special(MeridianPlayRayquazaDescent)
+    setweather(WEATHER_SUNNY_CLOUDS)
+    doweather
+    special(WaitWeather)
+
+    // Bring the flyover into view from either side of the strait.
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) < 20) {
+        addvar(VAR_0x8004, 3)
+    } else {
+        subvar(VAR_0x8004, 3)
+    }
+    setobjectxyperm(LOCALID_MERIDIAN_STRAIT_RAYQUAZA, VAR_0x8004, 51)
+    addobject(LOCALID_MERIDIAN_STRAIT_RAYQUAZA)
+    applymovement(LOCALID_MERIDIAN_STRAIT_RAYQUAZA, moves(
+        disable_anim,
+        walk_fast_down * 7,
+        walk_faster_down * 7
+    ))
+    waitmovement(0)
+    removeobject(LOCALID_MERIDIAN_STRAIT_RAYQUAZA)
+
+    msgbox(format("Something came down on the\nheadland…"), MSGBOX_DEFAULT)
+    setflag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)
+    releaseall
 }
 
 script MeridianVictoryStrait_Eda {
