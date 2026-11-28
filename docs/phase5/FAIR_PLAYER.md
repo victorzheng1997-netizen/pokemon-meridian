@@ -7,6 +7,11 @@ Use this protocol for automated campaign pacing and battle-balance runs. Start f
 - Walk the natural route between objectives, through the grass a player would normally cross. On Sedge Flats and Kiln Road, include a natural grass crossing even where the shortest available path avoids grass. Take that crossing once per normal traversal. No grinding, repeated grass laps or pacing to force encounters.
 - Fight wild encounters met along the route. If the party has fewer than four members, try to catch the first new species encountered on each route using the earned bag and ordinary battle actions. A qualifying catch takes the place of defeating that encounter. Log failed catches, knockouts and unavailable Poké Balls. Keep walking the route after the encounter.
 
+## Preparation and restocking
+
+- Before each Gym Leader attempt, including every retry, visit the nearest Mart reachable with the progress already earned. Buy the strongest HP medicine it sells with earned money, topping up that item to five in the bag. Keep medicine already carried. If clear circumstances warrant buying more, record the reason and quantity. Record the Mart, money and bag before and after, including visits without a purchase.
+- Lead preparation battles with the starter or its evolution. If a teammate is likely to pass the starter, give the starter the next available one-time preparation battles or bench the teammate through the PC. Check party levels after preparation and maintain starter parity at turn one of the target battle. Record the preparation battles and any change in party.
+
 ## Battle decisions
 
 - Choose attacks by expected damage using the known matchup, power, accuracy, STAB, type effectiveness and relevant battle effects. Keep viable coverage in reserve for opponents who need it. Use stronger alternatives where they preserve that coverage.
