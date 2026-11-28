@@ -70,10 +70,10 @@ Each source below is a design proposal. Verify the field action, encounter table
 | 176–177 | 176 Snom, 177 Frosmoth | O | Cloudstep Path. Summit Badge and Pell’s survey. Alpine moth. High friendship at night |
 | 178–179 | 178 Seel, 179 Dewgong | O | Coldrun Icehouse. Summit Badge and Pell’s survey. Ice-water resident |
 | 180–182 | 180 Beldum, 181 Metang, 182 Metagross | F | Victory Road. Glacier Badge and future League approach. Rare late Steel/Psychic. Iona’s ace |
-| 183–185 | 183 Dratini, 184 Dragonair, 185 Dragonite | F | Victory Strait. Glacier Badge and future sea access. Rare marine Dragon. Fishing or Surf TBD |
-| 186–188 | 186 Horsea, 187 Seadra, 188 Kingdra | F | Victory Strait. Glacier Badge and future sea access. Seagrass resident. Trade holding Dragon Scale, access pending |
-| 189–190 | 189 Tentacool, 190 Tentacruel | F | Victory Strait. Glacier Badge and future sea access. Common open-water travelers |
-| 191–192 | 191 Staryu, 192 Starmie | F | Victory Strait. Glacier Badge and future sea access, night. Tidepool star. Water Stone |
+| 183–185 | Dratini, Dragonair, Dragonite | Now | Registered as 127–129. Dratini is a 5% Super Rod encounter after the Drowned Gauge shutdown. |
+| 186–188 | Horsea, Seadra, Kingdra | Now | Registered as 130–132. Surf or Good Rod for Horsea and Super Rod for Seadra. Wild Horsea, Seadra and Dratini can hold Dragon Scales. Kingdra still needs a supported trade route for fresh saves. |
+| 189–190 | Tentacool, Tentacruel | Now | Registered as 133–134. Tentacool is common while surfing and can also be caught with an Old Rod in Victory Strait. |
+| 191–192 | Staryu, Starmie | Now | Registered as 135–136. Staryu appears while surfing Victory Strait at night (5%). Use a Water Stone for Starmie. |
 | 193–195 | 193 Clamperl, 194 Huntail, 195 Gorebyss | F | Hush Trench. Postgame return and future deep-water access. Deep-sea branch. Trade holding Deep Sea Tooth or Scale |
 | 196 | 196 Relicanth | F | Hush Trench. Postgame return and future deep-water access. Rare ancient fish |
 | 197–198 | 197 Corsola, 198 Cursola | F | Gull’s Rest Island. Postgame ferry. Galarian Corsola only. Ghostly washed-up habitat |
@@ -87,7 +87,7 @@ Each source below is a design proposal. Verify the field action, encounter table
 | 218–220 | 218 Litwick, 219 Lampent, 220 Chandelure | F | Crown Landing. Glacier Badge and future landing, night. Lightkeeper Ghost. Dusk Stone |
 | 221–223 | 221 Axew, 222 Fraxure, 223 Haxorus | F | Victory Road. Glacier Badge and future League approach. Rare Dragon |
 | 224–226 | 224 Larvitar, 225 Pupitar, 226 Tyranitar | F | Victory Road. Glacier Badge and future League approach. Rare Rock/Dark, long-term evolution |
-| 227–228 | 227 Magikarp, 228 Gyarados | F | Victory Strait. Glacier Badge and future fishing or Surf. Familiar sea traveler |
+| 227–228 | Magikarp, Gyarados | Now | Registered as 137–138. Old Rod for Magikarp and Super Rod for Gyarados in Victory Strait. |
 | 229–230 | 229 Barboach, 230 Whiscash | O | Sedge Flats. Reed Badge and future fishing. Muddy-bottom Water/Ground |
 | 231–232 | 231 Corphish, 232 Crawdaunt | O | Dry Dock. Berth investigation and future fishing. Crustacean Water/Dark |
 | 233–234 | 233 Carvanha, 234 Sharpedo | F | Ferry Run. Postgame ferry and future fishing or Surf. Swift offshore predator |

@@ -1,0 +1,123 @@
+{
+  "id": "MAP_MERIDIAN_VICTORY_STRAIT",
+  "name": "MeridianVictoryStrait",
+  "layout": "LAYOUT_MERIDIAN_VICTORY_STRAIT",
+  "music": "MUS_ROUTE119",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_VICTORY_STRAIT",
+  "requires_flash": false,
+  "weather": "WEATHER_SHADE",
+  "map_type": "MAP_TYPE_OCEAN_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MERIDIAN_CROWN_LANDING",
+      "offset": 11,
+      "direction": "up"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_STRAIT_EDA",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F",
+      "x": 34,
+      "y": 2,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "MeridianVictoryStrait_Eda",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_STRAIT_TAVIS",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 30,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "MeridianVictoryStrait_Tavis",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_STRAIT_MERRIT",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M",
+      "x": 27,
+      "y": 42,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "MeridianVictoryStrait_Merrit",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_STRAIT_NAIA",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F",
+      "x": 10,
+      "y": 56,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "MeridianVictoryStrait_Naia",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_STRAIT_ATOLL_ITEM",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 35,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianVictoryStrait_AtollItem",
+      "flag": "FLAG_ITEM_MERIDIAN_STRAIT_ATOLL"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 62,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_SOUTH",
+      "script": "MeridianVictoryStrait_RoadSign"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 73,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianVictoryStrait_ClosedCave"
+    },
+    {
+      "type": "hidden_item",
+      "x": 5,
+      "y": 69,
+      "elevation": 3,
+      "item": "ITEM_MAX_REVIVE",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_STRAIT_CLIFF"
+    }
+  ]
+}

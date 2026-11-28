@@ -1,0 +1,74 @@
+mapscripts MeridianVictoryStrait_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)) {
+            setweather(WEATHER_SUNNY_CLOUDS)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        setmetatile(19, 73, 0x0A7, TRUE)
+    }
+}
+
+script MeridianVictoryStrait_Eda {
+    trainerbattle_single(TRAINER_MERIDIAN_STRAIT_EDA, MeridianVictoryStrait_EdaIntro, MeridianVictoryStrait_EdaLost)
+    msgbox(format("If you need to catch your breath, the little ring of sand to the east is a good place."), MSGBOX_NPC)
+}
+
+text MeridianVictoryStrait_EdaIntro {
+    format("I swam out to see if the gulls had come back. I've been so busy looking up, I nearly missed you!")
+}
+
+text MeridianVictoryStrait_EdaLost {
+    format("I ought to look where I'm going more often.")
+}
+
+script MeridianVictoryStrait_Tavis {
+    trainerbattle_single(TRAINER_MERIDIAN_STRAIT_TAVIS, MeridianVictoryStrait_TavisIntro, MeridianVictoryStrait_TavisLost)
+    msgbox(format("The pool under that tall rock to the west is deep enough to swallow a whole line. Bring a strong rod."), MSGBOX_NPC)
+}
+
+text MeridianVictoryStrait_TavisIntro {
+    format("My dad taught me to fish on this ring. I still leave a dry spot beside me where he used to sit.\pGo on, set your bag down. Let's have a battle.")
+}
+
+text MeridianVictoryStrait_TavisLost {
+    format("He would've liked watching that.")
+}
+
+script MeridianVictoryStrait_Merrit {
+    trainerbattle_single(TRAINER_MERIDIAN_STRAIT_MERRIT, MeridianVictoryStrait_MerritIntro, MeridianVictoryStrait_MerritLost)
+    msgbox(format("Keep to this calm water on the way back. I tried swimming up the race once. The sea won."), MSGBOX_NPC)
+}
+
+text MeridianVictoryStrait_MerritIntro {
+    format("See the white water on your right? That's the race. See me? I'm the chap with enough sense to stay out of it.\pBattle here? Nice and flat.")
+}
+
+text MeridianVictoryStrait_MerritLost {
+    format("Well, the sea was the easy part.")
+}
+
+script MeridianVictoryStrait_Naia {
+    trainerbattle_single(TRAINER_MERIDIAN_STRAIT_NAIA, MeridianVictoryStrait_NaiaIntro, MeridianVictoryStrait_NaiaLost)
+    msgbox(format("There's sand all round the foot of the cliffs. My Gyarados likes it when I walk beside it for a bit."), MSGBOX_NPC)
+}
+
+text MeridianVictoryStrait_NaiaIntro {
+    format("I race my Gyarados down here. It always waits at the bottom, pretending it didn't have a head start.\pFancy a battle while we float?")
+}
+
+text MeridianVictoryStrait_NaiaLost {
+    format("You'd beat us both to the bottom!")
+}
+
+script MeridianVictoryStrait_AtollItem {
+    finditem(ITEM_MAX_ETHER)
+}
+
+script MeridianVictoryStrait_RoadSign {
+    msgbox(format("VICTORY ROAD {DOWN_ARROW}\nFollow the shore around the point."), MSGBOX_SIGN)
+}
+
+script MeridianVictoryStrait_ClosedCave {
+    msgbox(format("The cave is dark and still. Not yet."), MSGBOX_SIGN)
+}

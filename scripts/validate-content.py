@@ -38,6 +38,7 @@ DROWNED_GAUGE_1F = "MAP_MERIDIAN_DROWNED_GAUGE_1F"
 DROWNED_GAUGE_B1F = "MAP_MERIDIAN_DROWNED_GAUGE_B1F"
 DROWNED_GAUGE_B2F = "MAP_MERIDIAN_DROWNED_GAUGE_B2F"
 DROWNED_GAUGE_FLOORS = {DROWNED_GAUGE_1F, DROWNED_GAUGE_B1F, DROWNED_GAUGE_B2F}
+VICTORY_STRAIT = "MAP_MERIDIAN_VICTORY_STRAIT"
 TRENCH_STATION_DOOR = ("MAP_MERIDIAN_HUSH_TRENCH", 18, 72)
 TIDE_WELLS_DOOR = (DROWNED_GAUGE_B1F, 30, 25)
 # Emerald encounter behaviors with no surfable-water flag.
@@ -272,7 +273,7 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=()):
     return seen
 
 
-def trainer_sight_tiles(area, script, badge):
+def trainer_sight_tiles(area, script, badge, *, surf=False):
     trainer = next((event for event in area.objects if event.get("script") == script), None)
     require(trainer is not None, f"{area.name}: missing required battle {script}")
     require(trainer["trainer_type"] == "TRAINER_TYPE_NORMAL" and trainer["flag"] == badge,
@@ -284,10 +285,14 @@ def trainer_sight_tiles(area, script, badge):
     dx, dy = DIRECTIONS[facing]
     x, y = trainer["x"], trainer["y"]
     length = int(trainer["trainer_sight_or_berry_tree_id"])
-    require(length > 0 and area.walkable(x, y) and trainer["elevation"] == area.elevation(x, y),
+
+    def passable(px, py):
+        return area.walkable(px, py) or (surf and ocean_surfable(area, px, py))
+
+    require(length > 0 and passable(x, y) and trainer["elevation"] == area.elevation(x, y),
             f"{area.name}: invalid placement for {script}")
     sight = {(x + dx * step, y + dy * step) for step in range(1, length + 1)}
-    require(all(area.walkable(px, py) and area.elevation(px, py) == trainer["elevation"]
+    require(all(passable(px, py) and area.elevation(px, py) == trainer["elevation"]
                 for px, py in sight)
             and not sight.intersection((obj["x"], obj["y"]) for obj in area.objects),
             f"{area.name}: an obstacle blocks {script}'s sight")
@@ -309,27 +314,46 @@ def encounter_shores(area, behaviors):
                     break
 
 
-def validate_hush_trench(crown, trench, glacier_reach):
-    def surfable(area, x, y):
-        if not area.in_bounds(x, y) or area.elevation(x, y) not in (0, 1):
-            return False
-        return ((area.blocks[y * area.width + x] >> 10) & 3) == 0 and (
-            area.behavior(x, y) in SURF_ENCOUNTER_BEHAVIORS or area.behavior(x, y) in SURF_CURRENTS
-        )
+def ocean_surfable(area, x, y):
+    if not area.in_bounds(x, y) or area.elevation(x, y) not in (0, 1):
+        return False
+    return ((area.blocks[y * area.width + x] >> 10) & 3) == 0 and (
+        area.behavior(x, y) in SURF_ENCOUNTER_BEHAVIORS or area.behavior(x, y) in SURF_CURRENTS
+    )
 
-    def flood(seeds, neighbors):
-        reached = set(seeds)
-        pending = deque(seeds)
-        while pending:
-            for tile in neighbors(pending.popleft()):
-                if tile not in reached:
-                    reached.add(tile)
-                    pending.append(tile)
-        return reached
+
+def flood(seeds, neighbors):
+    reached = set(seeds)
+    pending = deque(seeds)
+    while pending:
+        for tile in neighbors(pending.popleft()):
+            if tile not in reached:
+                reached.add(tile)
+                pending.append(tile)
+    return reached
+
+
+def ocean_neighbors(area, blocked, tile):
+    x, y = tile
+    push = SURF_CURRENTS.get(area.behavior(x, y))
+    source_z = area.elevation(x, y)
+    for dx, dy in (push,) if push else DIRECTIONS.values():
+        u, v = x + dx, y + dy
+        if (u, v) in blocked or not area.in_bounds(u, v):
+            continue
+        target_z = area.elevation(u, v)
+        if ocean_surfable(area, u, v):
+            if source_z in (0, 1, 3):
+                yield u, v
+        elif area.walkable(u, v) and (target_z == 3 or compatible_elevations(source_z, target_z)):
+            yield u, v
+
+
+def validate_hush_trench(crown, trench, glacier_reach):
 
     def crown_neighbors(tile):
         x, y = tile
-        return ((x + dx, y + dy) for dx, dy in DIRECTIONS.values() if surfable(crown, x + dx, y + dy))
+        return ((x + dx, y + dy) for dx, dy in DIRECTIONS.values() if ocean_surfable(crown, x + dx, y + dy))
 
     crown_sea = {water for map_id, x, y in glacier_reach if map_id == crown.id and crown.elevation(x, y) == 3
                  for water in crown_neighbors((x, y)) if crown.behavior(*water) in SURF_ENCOUNTER_BEHAVIORS}
@@ -338,25 +362,13 @@ def validate_hush_trench(crown, trench, glacier_reach):
             and trench.connections == [{"map": crown.id, "direction": "up", "offset": -30}],
             "Hush Trench: Crown must be the only connection and the trench Crown's first connection")
     seam = {(x, 0) for x in range(trench.width)
-            if surfable(trench, x, 0) and (x + 30, crown.height - 1) in crown_water}
+            if ocean_surfable(trench, x, 0) and (x + 30, crown.height - 1) in crown_water}
     require(seam == {(x, 0) for x in range(2, 30)}, "Hush Trench: wrong Crown Surf seam")
 
     blocked = {(obj["x"], obj["y"]) for obj in trench.objects}
 
     def neighbors(tile):
-        x, y = tile
-        push = SURF_CURRENTS.get(trench.behavior(x, y))
-        source_z = trench.elevation(x, y)
-        for dx, dy in (push,) if push else DIRECTIONS.values():
-            u, v = x + dx, y + dy
-            if (u, v) in blocked or not trench.in_bounds(u, v):
-                continue
-            target_z = trench.elevation(u, v)
-            if surfable(trench, u, v):
-                if source_z in (0, 1, 3):
-                    yield u, v
-            elif trench.walkable(u, v) and (target_z == 3 or compatible_elevations(source_z, target_z)):
-                yield u, v
+        return ocean_neighbors(trench, blocked, tile)
 
     reached = flood(seam, neighbors)
     exits = {(x, y) for x, y in reached if x in (0, trench.width - 1) or y in (0, trench.height - 1)}
@@ -374,6 +386,58 @@ def validate_hush_trench(crown, trench, glacier_reach):
         require(interaction_position_reachable(trench, event, reachable),
                 f"Hush Trench: unreachable event {event.get('script', event.get('item'))}")
     print(f"Hush Trench after HM03: {len(reached)} reachable cells and {len(seam)} reciprocal Crown seam cells.")
+    return reachable
+
+
+def validate_victory_strait(crown, trench, strait, groups, registry):
+    seam = (35, 0)
+    require(groups[111] == strait.name and registry[897]["id"] == strait.data["layout"],
+            "Victory Strait: map 111 or layout 898 moved")
+    require(crown.connections == [{"map": trench.id, "direction": "down", "offset": 30},
+                                  {"map": strait.id, "direction": "down", "offset": -11}]
+            and strait.connections == [{"map": crown.id, "direction": "up", "offset": 11}],
+            "Victory Strait: wrong reciprocal seam or Crown connection order")
+    require({(x, 0) for x in range(strait.width) if not ((strait.blocks[x] >> 10) & 3)} == {seam}
+            and ocean_surfable(strait, *seam) and ocean_surfable(crown, 24, crown.height - 1),
+            "Victory Strait: the reef needs a single surfable seam cell on both sides")
+    boat = next(obj for obj in crown.objects if obj["local_id"] == "LOCALID_MERIDIAN_CROWN_PATROL_BOAT")
+    require((boat["x"], boat["y"], boat["elevation"], boat["flag"])
+            == (24, 43, 1, "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN"),
+            "Victory Strait: the Crown patrol boat must guard the lane until shutdown")
+
+    door, approach = (19, 73), (19, 74)
+    blocked = {(obj["x"], obj["y"]) for obj in strait.objects} | {door}
+
+    def neighbors(tile):
+        return ocean_neighbors(strait, blocked, tile)
+
+    reached = flood({seam}, neighbors)
+    edges = {(x, y) for x, y in reached if x in (0, strait.width - 1) or y in (0, strait.height - 1)}
+    require(edges == {seam} and not strait.warps and approach in reached,
+            "Victory Strait: unexpected edge, warp, or inaccessible cave approach")
+    reverse = {tile: [] for tile in reached}
+    for tile in reached:
+        for dest in neighbors(tile):
+            reverse[dest].append(tile)
+    require(flood({seam}, reverse.__getitem__) == reached,
+            "Victory Strait: a reachable cell has no path back to Crown")
+
+    currents = {(x, y) for x, y in reached if strait.behavior(x, y) in SURF_CURRENTS}
+    require(currents and all(strait.behavior(x, y) == 0x53 and ocean_surfable(strait, x, y + 1)
+                             and (x, y + 1) not in blocked for x, y in currents),
+            "Victory Strait: every current must push south into current or open water")
+    for name in ("Eda", "Tavis", "Merrit", "Naia"):
+        sight = {(x, y) for _, x, y in trainer_sight_tiles(strait, f"MeridianVictoryStrait_{name}", "0", surf=True)}
+        require(sight <= reached and sight.isdisjoint(currents),
+                f"Victory Strait: {name}'s sight must be accessible and clear of current tiles")
+        covered = flood({seam}, lambda tile: ocean_neighbors(strait, blocked | sight, tile))
+        require((approach not in covered) == (name == "Eda"),
+                f"Victory Strait: {name}'s sight must match the required and optional routes")
+    reachable = {(strait.id, x, y) for x, y in reached}
+    for event in strait.objects + strait.data["bg_events"]:
+        require(interaction_position_reachable(strait, event, reachable),
+                f"Victory Strait: unreachable event {event.get('script', event.get('item'))}")
+    print(f"Victory Strait: {len(reached)} reachable cells, one Crown seam, and southward currents with a return.")
     return reachable
 
 
@@ -517,9 +581,9 @@ def validate_dex(source_maps, badge_stages):
         if "fishing_mons" in entry:
             fishing_tables.setdefault(entry["map"], {})[night] = entry["fishing_mons"]
         if "water_mons" in entry:
-            require(not night and entry["map"] not in surf_tables,
-                    f"{entry['map']}: expected one all-day Surf table")
-            surf_tables[entry["map"]] = entry["water_mons"]
+            periods = surf_tables.setdefault(entry["map"], {})
+            require(night not in periods, f"{entry['map']}: duplicate Surf encounter period")
+            periods[night] = entry["water_mons"]
 
     sources = {area.name: area for area in source_maps}
     for rod, (name, script, stage) in ROD_GIFTS.items():
@@ -581,19 +645,22 @@ def validate_dex(source_maps, badge_stages):
         require([badges for badges, reach in badge_stages if interaction_reachable(chart_house, iona, reach)] == [8],
                 "Iona's Surf HM must first be reachable at the Glacier Badge stage")
     for area in source_maps:
-        table = surf_tables.get(area.id)
-        if table is None:
+        periods = surf_tables.get(area.id)
+        if periods is None:
             continue
         shore = set(encounter_shores(area, SURF_ENCOUNTER_BEHAVIORS))
         require(bool(shore & badge_stages[-1][1]), f"{area.name}: no reachable Surf encounter bank")
-        slots = table["mons"]
-        require(table["encounter_rate"] == 4 and len(slots) == len(surf_weights),
-                f"{area.name}: invalid Surf table")
-        for slot in slots:
-            require(slot["species"].removeprefix("SPECIES_") in roster
-                    and 1 <= slot["min_level"] <= slot["max_level"] <= 100,
-                    f"{area.name}: invalid Surf slot {slot}")
-        reachable_tables.append((area.data["region_map_section"], 8, slots, surf_weights, "Surf"))
+        require(False in periods, f"{area.name}: Surf needs a daytime fallback")
+        for night, table in periods.items():
+            slots = table["mons"]
+            require(table["encounter_rate"] == 4 and len(slots) == len(surf_weights),
+                    f"{area.name}: invalid Surf table")
+            for slot in slots:
+                require(slot["species"].removeprefix("SPECIES_") in roster
+                        and 1 <= slot["min_level"] <= slot["max_level"] <= 100,
+                        f"{area.name}: invalid Surf slot {slot}")
+            label = "Surf, night" if night else "Surf, day" if True in periods else "Surf"
+            reachable_tables.append((area.data["region_map_section"], 8, slots, surf_weights, label))
     if surf_tables:
         print(f"Surf after HM03: {len(surf_tables)} reachable encounter tables.")
     for area in source_maps:
@@ -1241,6 +1308,8 @@ def validate(warning_limit=12):
     hush_trench = maps["MAP_MERIDIAN_HUSH_TRENCH"]
     surf_ready = after_glacier | validate_hush_trench(maps["MAP_MERIDIAN_CROWN_LANDING"], hush_trench, after_glacier)
     surf_ready |= validate_drowned_gauge(maps, layouts, groups["gMapGroup_Meridian"], registry["layouts"])
+    surf_ready |= validate_victory_strait(maps["MAP_MERIDIAN_CROWN_LANDING"], hush_trench, maps[VICTORY_STRAIT],
+                                         groups["gMapGroup_Meridian"], registry["layouts"])
     states = [
         (hq_after_green, dock_flags, moved),
         (before, set(), {}),
@@ -1296,7 +1365,8 @@ def validate(warning_limit=12):
         name for name in maps if name.startswith("MAP_MERIDIAN_COLDRUN")
     }
     # Past the pass crew: the tunnel and Crown Landing. The pass lane at x 0-3 is reachable before the badge.
-    eighth_badge_maps = {hush_trench.id} | DROWNED_GAUGE_FLOORS | {
+    post_surf_maps = {hush_trench.id, VICTORY_STRAIT} | DROWNED_GAUGE_FLOORS
+    eighth_badge_maps = post_surf_maps | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_PASS_TUNNEL", "MAP_MERIDIAN_CROWN_LANDING"))
     }
     through_highmoor = set(maps) - seventh_badge_maps - eighth_badge_maps
@@ -1331,7 +1401,7 @@ def validate(warning_limit=12):
     require({map_id for map_id, _, _ in after_summit} == through_highmoor
             and {map_id for map_id, _, _ in after_survey} == set(maps) - eighth_badge_maps
             and {map_id for map_id, _, _ in after_intake} == set(maps) - eighth_badge_maps
-            and {map_id for map_id, _, _ in after_glacier} == set(maps) - {hush_trench.id} - DROWNED_GAUGE_FLOORS,
+            and {map_id for map_id, _, _ in after_glacier} == set(maps) - post_surf_maps,
             "The Summit Badge and Pell's survey must gate Cloudstep Path and Coldrun, and the Glacier Badge Crown Landing")
     for bell in ("ShortBell", "LongBell"):
         require(interaction_reachable(bellmouth_gym, "MeridianBellmouthGym_" + bell, before_call),

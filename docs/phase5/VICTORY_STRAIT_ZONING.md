@@ -149,3 +149,11 @@ Composed on Sol's V1 step 1 sea (`ae6b451c…`). **Installed 2026-11-27** after 
 | Victory Road mouth | door (19,73), approach (19,74) | No destination until Victory Road 1F exists. Until then, block it with a short "The cave is dark and still. Not yet." script so the door never fires without a warp. |
 | Hidden item, cliff foot | (5,69) | West skirt sand. |
 | Rayquaza coord trigger (V2) | row 56, x 2–37 | Every approach to the island crosses it. Sol picks the final cells. |
+
+## 13. V1 wiring (Sol)
+
+Eda occupies **(34,2)** facing east. Her sight covers **(35,2)**, the only other Surf cell in that row. The player can turn west at (35,3) after the fight to clear the reef bend. Eda is the sole required trainer. Merrit stays at **(27,42)** as an optional calm-lane fight, alongside Tavis and Naia. Remove Merrit's battle from the required EXP budget. The future cave entrance has no trainer flag condition.
+
+The atoll holds a Max Ether at (35,20). The west skirt hides a Max Revive at (5,69). `0x299` stays spare. The cave graphic at (19,73) has runtime collision, an approach sign and no warp in V1. Crown Continue at (24,43–44) before shutdown recovers to (24,42) with Surf authorization. Invalid Strait positions recover on foot at (31,15).
+
+The installed layout and border are unchanged. The pocket uses native deep-water behaviors for its appearance. There is no Dive destination, and the Strait has no Waterfall tiles. Fishing tables apply throughout the map. Neon's Surf and rod tables are installed as drafted, with a 5% night Staryu and 5% Super Rod Dratini. [Availability report](../AVAILABILITY.md)

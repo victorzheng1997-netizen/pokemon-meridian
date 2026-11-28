@@ -302,3 +302,6 @@ Each run then continues through the untested Gyms, Renn to Petra, and the Summit
   - **Sol's read:** a clear about two levels lower is plausible.
   - [Report](.local/qa/sol-hand-vane/REPORT.md). **Hush Trench is complete: Phase 5 is 12 of 27.**
 
+### Victory Strait V1 gameplay checks (Sol, 2026-11-27)
+
+ROM `823d1037…4dc3`, ELF `dcdb33f6…3592`. The mGBA walk covered both Crown seams in both directions, pre-shutdown legacy and pending Continue, repeat Strait saves on land and water, all 16 southward current runs, four Surf landings, the closed cave, the directional sign, and both pickups. Validator, assembly scan and Gen 9 trainer legality passed. Eda at (34,2) is the sole required swimmer. All four fights were played through, and Eda's defeat persisted on Continue. The compiled encounter slots and native Surf and rod samples matched the tables. The Rayquaza scene and the full pacing matrix remain outside this pass. Claude's map scores are pending. [Report](.local/qa/sol-strait-v1-wiring/REPORT.md) · [mGBA frames](.local/qa/sol-strait-v1-wiring/evidence.png)

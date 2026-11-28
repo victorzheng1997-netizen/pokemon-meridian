@@ -128,6 +128,18 @@
     F(GARCHOMP) \
     F(LAPRAS) \
     F(CHINCHOU) \
-    F(LANTURN)
+    F(LANTURN) \
+    F(DRATINI) \
+    F(DRAGONAIR) \
+    F(DRAGONITE) \
+    F(HORSEA) \
+    F(SEADRA) \
+    F(KINGDRA) \
+    F(TENTACOOL) \
+    F(TENTACRUEL) \
+    F(STARYU) \
+    F(STARMIE) \
+    F(MAGIKARP) \
+    F(GYARADOS)
 
 #endif
