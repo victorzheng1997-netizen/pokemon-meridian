@@ -1,0 +1,9 @@
+mapscripts MeridianLeagueGate_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        setmetatile(15, 5, 0x21D, TRUE)
+    }
+}
+
+script MeridianLeagueGate_ClosedDoor {
+    msgbox(format("The LEAGUE doors are closed."), MSGBOX_SIGN)
+}

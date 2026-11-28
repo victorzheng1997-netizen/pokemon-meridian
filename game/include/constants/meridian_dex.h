@@ -140,6 +140,17 @@
     F(STARYU) \
     F(STARMIE) \
     F(MAGIKARP) \
-    F(GYARADOS)
+    F(GYARADOS) \
+    F(MACHOP) \
+    F(MACHOKE) \
+    F(MACHAMP) \
+    F(SABLEYE) \
+    F(BAGON) \
+    F(SHELGON) \
+    F(SALAMENCE) \
+    F(BARBOACH) \
+    F(WHISCASH) \
+    F(GOLDEEN) \
+    F(SEAKING)
 
 #endif

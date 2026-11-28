@@ -1,0 +1,45 @@
+mapscripts MeridianVictoryRoad1F_MapScripts {
+}
+
+script MeridianVictoryRoad1F_Bram {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_BRAM, MeridianVictoryRoad1F_BramIntro, MeridianVictoryRoad1F_BramLost)
+    msgbox(format("The ledge above is solid. Take the bridge west."), MSGBOX_NPC)
+}
+
+text MeridianVictoryRoad1F_BramIntro {
+    format("Every step up here sounds twice. That second set is just the cave.")
+}
+
+text MeridianVictoryRoad1F_BramLost {
+    format("You made the old walls ring.")
+}
+
+script MeridianVictoryRoad1F_Iris {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_IRIS, MeridianVictoryRoad1F_IrisIntro, MeridianVictoryRoad1F_IrisLost)
+    msgbox(format("Breathe when you get outside. It is a long way from the first Gym."), MSGBOX_NPC)
+}
+
+text MeridianVictoryRoad1F_IrisIntro {
+    format("You can smell the sea from here. One more battle before we go out?")
+}
+
+text MeridianVictoryRoad1F_IrisLost {
+    format("That woke me right up.")
+}
+
+script MeridianVictoryRoad1F_Marl {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_MARL, MeridianVictoryRoad1F_MarlIntro, MeridianVictoryRoad1F_MarlLost)
+    msgbox(format("You can cross the pool with SURF. The climb goes by the east hall."), MSGBOX_NPC)
+}
+
+text MeridianVictoryRoad1F_MarlIntro {
+    format("I can see my float in the dark. I cannot see what keeps pulling it under.")
+}
+
+text MeridianVictoryRoad1F_MarlLost {
+    format("That was a bigger tug than I expected.")
+}
+
+script MeridianVictoryRoad1F_ShortcutItem {
+    finditem(ITEM_PP_UP)
+}

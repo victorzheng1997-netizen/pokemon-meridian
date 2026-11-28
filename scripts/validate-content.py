@@ -39,6 +39,11 @@ DROWNED_GAUGE_B1F = "MAP_MERIDIAN_DROWNED_GAUGE_B1F"
 DROWNED_GAUGE_B2F = "MAP_MERIDIAN_DROWNED_GAUGE_B2F"
 DROWNED_GAUGE_FLOORS = {DROWNED_GAUGE_1F, DROWNED_GAUGE_B1F, DROWNED_GAUGE_B2F}
 VICTORY_STRAIT = "MAP_MERIDIAN_VICTORY_STRAIT"
+VICTORY_ROAD_1F = "MAP_MERIDIAN_VICTORY_ROAD_1F"
+HEADLAND_LEDGE = "MAP_MERIDIAN_HEADLAND_LEDGE"
+VICTORY_ROAD_UPPER = "MAP_MERIDIAN_VICTORY_ROAD_UPPER"
+LEAGUE_GATE = "MAP_MERIDIAN_LEAGUE_GATE"
+VICTORY_ROAD_MAPS = (VICTORY_ROAD_1F, HEADLAND_LEDGE, VICTORY_ROAD_UPPER, LEAGUE_GATE)
 TRENCH_STATION_DOOR = ("MAP_MERIDIAN_HUSH_TRENCH", 18, 72)
 TIDE_WELLS_DOOR = (DROWNED_GAUGE_B1F, 30, 25)
 # Emerald encounter behaviors with no surfable-water flag.
@@ -166,7 +171,7 @@ class Map:
         block = self.blocks[y * self.width + x]
         collision = (block >> 10) & 3
         elevation = block >> 12
-        return collision == 0 and elevation in (0, 3, 4, 15)
+        return collision == 0 and elevation in (0, 3, 4, 7, 15)
 
     def elevation(self, x, y):
         return self.blocks[y * self.width + x] >> 12
@@ -209,7 +214,8 @@ def blocked_door(area, x, y):
 
 def warp_access_position(area, x, y):
     # These doors return one tile south of the registered warp.
-    if blocked_door(area, x, y) or (area.id, x, y) in (QUARRY_PORTAL, QUARRY_LATCH, TRENCH_STATION_DOOR):
+    if (blocked_door(area, x, y) or (area.id, x, y) in (QUARRY_PORTAL, QUARRY_LATCH, TRENCH_STATION_DOOR)
+            or (area.id in (*VICTORY_ROAD_MAPS, VICTORY_STRAIT) and area.behavior(x, y) == 0x60)):
         return x, y + 1
     return x, y
 
@@ -408,14 +414,14 @@ def validate_victory_strait(crown, trench, strait, groups, registry):
     door, approach = (19, 73), (19, 74)
     flyover = next(obj for obj in strait.objects if obj["local_id"] == "LOCALID_MERIDIAN_STRAIT_RAYQUAZA")
     require(flyover["flag"] == "FLAG_TEMP_1", "Victory Strait: the flyover actor must be hidden during traversal")
-    blocked = {(obj["x"], obj["y"]) for obj in strait.objects if obj != flyover} | {door}
+    blocked = {(obj["x"], obj["y"]) for obj in strait.objects if obj != flyover}
 
     def neighbors(tile):
         return ocean_neighbors(strait, blocked, tile)
 
     reached = flood({seam}, neighbors)
     edges = {(x, y) for x, y in reached if x in (0, strait.width - 1) or y in (0, strait.height - 1)}
-    require(edges == {seam} and not strait.warps and approach in reached,
+    require(edges == {seam} and list(strait.warp_tiles) == [door] and approach in reached,
             "Victory Strait: unexpected edge, warp, or inaccessible cave approach")
     triggers = strait.data["coord_events"]
     arrival_row = {(x, 56) for x in range(strait.width) if ocean_surfable(strait, x, 56)}
@@ -452,8 +458,8 @@ def validate_victory_strait(crown, trench, strait, groups, registry):
     return reachable
 
 
-def station_reach(area, start, *, surf=False, blocked=(), opened=()):
-    """Flood one station floor in a fixed wells and shutter state."""
+def floor_reach(area, start, *, surf=False, blocked=(), opened=()):
+    """Flood one layout while preserving the travel elevation across bridges."""
     blocked, opened = set(blocked), set(opened)
     queue = deque([(start, area.elevation(*start))])
     seen = set(queue)
@@ -463,6 +469,13 @@ def station_reach(area, start, *, surf=False, blocked=(), opened=()):
             target = x + dx, y + dy
             if not area.in_bounds(*target) or target in blocked:
                 continue
+            ledge = LEDGE_JUMPS.get(area.behavior(*target))
+            if ledge:
+                if ledge != (dx, dy):
+                    continue
+                target = target[0] + dx, target[1] + dy
+                if not area.in_bounds(*target) or target in blocked:
+                    continue
             tx, ty = target
             if target in opened:
                 next_elevation = 3
@@ -475,11 +488,52 @@ def station_reach(area, start, *, surf=False, blocked=(), opened=()):
                     continue
                 if next_elevation == 1 and area.behavior(*target) not in SURF_ENCOUNTER_BEHAVIORS:
                     continue
-            node = target, elevation if next_elevation in (0, 15) else next_elevation
+            node = target, elevation if next_elevation == 15 else next_elevation
             if node not in seen:
                 seen.add(node)
                 queue.append(node)
     return {tile for tile, _ in seen}
+
+
+def validate_victory_road(maps, groups, registry):
+    first, ledge, upper, gate = (maps[map_id] for map_id in VICTORY_ROAD_MAPS)
+    route = (first, ledge, upper, gate)
+    require(groups[112:116] == [area.name for area in route]
+            and [entry["id"] for entry in registry[898:902]] == [area.data["layout"] for area in route],
+            "Victory Road: a map or layout ID moved")
+    cases = (
+        (maps[VICTORY_STRAIT], [(19, 73, 3, first.id, "0")]),
+        (first, [(13, 34, 3, VICTORY_STRAIT, "0"), (16, 3, 4, ledge.id, "0")]),
+        (ledge, [(11, 30, 3, first.id, "1"), (24, 10, 3, upper.id, "0")]),
+        (upper, [(8, 27, 3, ledge.id, "1"), (31, 1, 4, gate.id, "0")]),
+        (gate, [(8, 31, 0, upper.id, "1")]),
+    )
+    for area, expected in cases:
+        require([(event["x"], event["y"], event["elevation"], event["dest_map"], event["dest_warp_id"])
+                 for event in area.warps] == expected, f"{area.name}: Victory Road warp slots changed")
+
+    all_tiles = set()
+    for area, start, goal, required, optional in (
+        (first, (13, 34), (16, 4), ("Bram", "Iris"), ("Marl",)),
+        (ledge, (11, 31), (24, 11), (), ("Nell",)),
+        (upper, (8, 27), (31, 2), ("Garran",), ("Vera",)),
+        (gate, (8, 32), (15, 6), (), ()),
+    ):
+        require(not area.connections and not area.data["requires_flash"],
+                f"{area.name}: Victory Road uses only warps and needs no Flash")
+        blocked = {(obj["x"], obj["y"]) for obj in area.objects if obj["flag"] == "0"}
+        reached = floor_reach(area, start, blocked=blocked)
+        require(goal in reached and start in floor_reach(area, goal, blocked=blocked),
+                f"{area.name}: the main climb needs a walkable path in both directions")
+        for label in required + optional:
+            script = f"{area.name}_{label}"
+            sight = {(x, y) for _, x, y in trainer_sight_tiles(area, script, "0")}
+            require(sight <= reached and (goal not in floor_reach(area, start, blocked=blocked | sight))
+                    == (label in required), f"{area.name}: {label}'s sight doesn't match the route")
+        reached |= floor_reach(area, start, blocked=blocked, surf=True)
+        all_tiles.update((area.id, x, y) for x, y in reached)
+    print("Victory Road: four registered maps, reciprocal warps, optional Surf and three required trainer lanes.")
+    return all_tiles
 
 
 def validate_drowned_gauge(maps, layouts, groups, registry):
@@ -504,15 +558,15 @@ def validate_drowned_gauge(maps, layouts, groups, registry):
             and flooded.behavior(*door) in SURF_ENCOUNTER_BEHAVIORS
             and drained.walkable(*door) and drained.behavior(*door) in WARP_BEHAVIORS,
             "Drowned Gauge: ladders must work in both states, and the lower door only when drained")
-    flood_west, flood_east = (station_reach(flooded, tile, surf=True) for tile in (ladder_a, ladder_b))
-    dry_west, dry_east = (station_reach(drained, tile) for tile in (ladder_a, ladder_b))
-    require(ladder_b in flood_west and ladder_a in flood_east and ladder_b not in station_reach(flooded, ladder_a)
+    flood_west, flood_east = (floor_reach(flooded, tile, surf=True) for tile in (ladder_a, ladder_b))
+    dry_west, dry_east = (floor_reach(drained, tile) for tile in (ladder_a, ladder_b))
+    require(ladder_b in flood_west and ladder_a in flood_east and ladder_b not in floor_reach(flooded, ladder_a)
             and door in flood_east and ladder_b not in dry_west and door not in dry_west and door in dry_east,
             "Drowned Gauge: the wells must require Surf west to east, then a drained approach to the lower door")
 
-    west = station_reach(hall, (3, 2))
-    east = station_reach(hall, (20, 2))
-    lower = station_reach(transmitter, (2, 2))
+    west = floor_reach(hall, (3, 2))
+    east = floor_reach(hall, (20, 2))
+    lower = floor_reach(transmitter, (2, 2))
     require(not west & east and (16, 7) not in east
             and {(15, 1), (11, 2), (12, 2)} <= west and {(23, 2), (24, 2)} <= east,
             "Drowned Gauge: the two 1F halls must stay separate and reach both pumps")
@@ -521,7 +575,7 @@ def validate_drowned_gauge(maps, layouts, groups, registry):
                      if event["script"] == "MeridianDrownedGaugeB2F_VaneApproach"}
     panel_approaches = {(14, 4), (15, 4)}
     require(vane["flag"] == "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN" and panel_approaches <= lower
-            and not panel_approaches & station_reach(transmitter, (2, 2),
+            and not panel_approaches & floor_reach(transmitter, (2, 2),
                                                      blocked=vane_triggers | {(vane["x"], vane["y"])}),
             "Drowned Gauge: both approaches to the transmitter must pass Vane's scene")
     for area, start, reach, stair, x, y in (
@@ -529,7 +583,7 @@ def validate_drowned_gauge(maps, layouts, groups, registry):
         (transmitter, (2, 2), lower, (20, 9), 19, 12),
     ):
         shutter = {(x + dx, y + dy) for dx in (0, 1) for dy in (0, 1)}
-        require(stair not in reach and stair in station_reach(area, start, opened=shutter),
+        require(stair not in reach and stair in floor_reach(area, start, opened=shutter),
                 f"{area.name}: reaching the return stair must require the shutdown")
 
     for area, start, goal, name, mandatory in (
@@ -543,7 +597,7 @@ def validate_drowned_gauge(maps, layouts, groups, registry):
         script = area.name + "_" + name
         obj = next(obj for obj in area.objects if obj["script"] == script)
         blocked = {(x, y) for _, x, y in trainer_sight_tiles(area, script, "0")} | {(obj["x"], obj["y"])}
-        require((goal not in station_reach(area, start, blocked=blocked)) == mandatory,
+        require((goal not in floor_reach(area, start, blocked=blocked)) == mandatory,
                 f"{area.name}: required and optional crew routes must match the floor plan for {name}")
 
     reachable = {(area.id, x, y) for area, coords in ((hall, west | east), (flooded, flood_west | dry_east),
@@ -1321,6 +1375,7 @@ def validate(warning_limit=12):
     surf_ready |= validate_drowned_gauge(maps, layouts, groups["gMapGroup_Meridian"], registry["layouts"])
     surf_ready |= validate_victory_strait(maps["MAP_MERIDIAN_CROWN_LANDING"], hush_trench, maps[VICTORY_STRAIT],
                                          groups["gMapGroup_Meridian"], registry["layouts"])
+    surf_ready |= validate_victory_road(maps, groups["gMapGroup_Meridian"], registry["layouts"])
     states = [
         (hq_after_green, dock_flags, moved),
         (before, set(), {}),
@@ -1376,7 +1431,7 @@ def validate(warning_limit=12):
         name for name in maps if name.startswith("MAP_MERIDIAN_COLDRUN")
     }
     # Past the pass crew: the tunnel and Crown Landing. The pass lane at x 0-3 is reachable before the badge.
-    post_surf_maps = {hush_trench.id, VICTORY_STRAIT} | DROWNED_GAUGE_FLOORS
+    post_surf_maps = {hush_trench.id, VICTORY_STRAIT, *VICTORY_ROAD_MAPS} | DROWNED_GAUGE_FLOORS
     eighth_badge_maps = post_surf_maps | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_PASS_TUNNEL", "MAP_MERIDIAN_CROWN_LANDING"))
     }
@@ -1619,7 +1674,7 @@ def validate(warning_limit=12):
         # The station's conditional warps are checked in both well and shutter states above.
         if area.id in DROWNED_GAUGE_FLOORS:
             continue
-        reachable = surf_ready if area is hush_trench else after_glacier
+        reachable = surf_ready if area.id in post_surf_maps else after_glacier
         for x, y in area.warp_tiles:
             require((area.id, *warp_access_position(area, x, y)) in reachable,
                     f"Unreachable warp in {area.name} at ({x}, {y})")

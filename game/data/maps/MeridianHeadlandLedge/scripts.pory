@@ -1,0 +1,24 @@
+mapscripts MeridianHeadlandLedge_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)) {
+            setweather(WEATHER_SUNNY_CLOUDS)
+        }
+    }
+}
+
+script MeridianHeadlandLedge_Nell {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_NELL, MeridianHeadlandLedge_NellIntro, MeridianHeadlandLedge_NellLost)
+    msgbox(format("The old terrace is out that way. I leave it to whatever's up there."), MSGBOX_NPC)
+}
+
+text MeridianHeadlandLedge_NellIntro {
+    format("My birds went quiet when the clouds split. Here they come again.")
+}
+
+text MeridianHeadlandLedge_NellLost {
+    format("They found their wings. You found yours.")
+}
+
+script MeridianHeadlandLedge_LedgeItem {
+    finditem(ITEM_MAX_REVIVE)
+}

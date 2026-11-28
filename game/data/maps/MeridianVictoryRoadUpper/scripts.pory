@@ -1,0 +1,32 @@
+mapscripts MeridianVictoryRoadUpper_MapScripts {
+}
+
+script MeridianVictoryRoadUpper_Garran {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_GARRAN, MeridianVictoryRoadUpper_GarranIntro, MeridianVictoryRoadUpper_GarranLost)
+    msgbox(format("You have done the hard part. The door is just ahead."), MSGBOX_NPC)
+}
+
+text MeridianVictoryRoadUpper_GarranIntro {
+    format("I count the stairs on the way up. I always lose count here.")
+}
+
+text MeridianVictoryRoadUpper_GarranLost {
+    format("I will have to start counting again.")
+}
+
+script MeridianVictoryRoadUpper_Vera {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_VERA, MeridianVictoryRoadUpper_VeraIntro, MeridianVictoryRoadUpper_VeraLost)
+    msgbox(format("The quiet down here grows on you. I think I will stay a while."), MSGBOX_NPC)
+}
+
+text MeridianVictoryRoadUpper_VeraIntro {
+    format("I left a stone on the dais yesterday. This morning it was warm.")
+}
+
+text MeridianVictoryRoadUpper_VeraLost {
+    format("Well, now my hands are warm too.")
+}
+
+script MeridianVictoryRoadUpper_UpperItem {
+    finditem(ITEM_FULL_RESTORE)
+}

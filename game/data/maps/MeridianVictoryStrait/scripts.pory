@@ -5,9 +5,6 @@ mapscripts MeridianVictoryStrait_MapScripts {
             setweather(WEATHER_SUNNY_CLOUDS)
         }
     }
-    MAP_SCRIPT_ON_LOAD {
-        setmetatile(19, 73, 0x0A7, TRUE)
-    }
 }
 
 script MeridianVictoryStrait_RayquazaArrival {
@@ -106,8 +103,4 @@ script MeridianVictoryStrait_AtollItem {
 
 script MeridianVictoryStrait_RoadSign {
     msgbox(format("VICTORY ROAD {DOWN_ARROW}\nFollow the shore around the point."), MSGBOX_SIGN)
-}
-
-script MeridianVictoryStrait_ClosedCave {
-    msgbox(format("The cave is dark and still. Not yet."), MSGBOX_SIGN)
 }

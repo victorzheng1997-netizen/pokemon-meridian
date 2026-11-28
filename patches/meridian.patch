@@ -14253,10 +14253,14 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 diff --git a/data/event_scripts.s b/data/event_scripts.s
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -242,3 +242,4 @@
+@@ -242,3 +242,8 @@
 -	.include "data/maps/MeridianDrownedGaugeB2F/scripts.inc"
 +	.include "data/maps/MeridianDrownedGaugeB2F/scripts.inc"
 +	.include "data/maps/MeridianVictoryStrait/scripts.inc"
++	.include "data/maps/MeridianVictoryRoad1F/scripts.inc"
++	.include "data/maps/MeridianHeadlandLedge/scripts.inc"
++	.include "data/maps/MeridianVictoryRoadUpper/scripts.inc"
++	.include "data/maps/MeridianLeagueGate/scripts.inc"
 
 
 diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
@@ -14631,3 +14635,583 @@ diff --git a/src/rayquaza_scene.c b/src/rayquaza_scene.c
  static void CB2_InitRayquazaScene(void)
  {
      u32 i;
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1274,6 +1274,10 @@
+     "MeridianDrownedGauge1F",
+     "MeridianDrownedGaugeB1F",
+     "MeridianDrownedGaugeB2F",
+-    "MeridianVictoryStrait"
++    "MeridianVictoryStrait",
++    "MeridianVictoryRoad1F",
++    "MeridianHeadlandLedge",
++    "MeridianVictoryRoadUpper",
++    "MeridianLeagueGate"
+   ]
+ }
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10560,6 +10560,46 @@
+       "secondary_tileset": "gTileset_Pacifidlog",
+       "border_filepath": "data/layouts/MeridianVictoryStrait/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianVictoryStrait/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_VICTORY_ROAD_1F",
++      "name": "MeridianVictoryRoad1F_Layout",
++      "width": 40,
++      "height": 36,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Cave",
++      "border_filepath": "data/layouts/MeridianVictoryRoad1F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianVictoryRoad1F/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_HEADLAND_LEDGE",
++      "name": "MeridianHeadlandLedge_Layout",
++      "width": 36,
++      "height": 40,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Pacifidlog",
++      "border_filepath": "data/layouts/MeridianHeadlandLedge/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianHeadlandLedge/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_VICTORY_ROAD_UPPER",
++      "name": "MeridianVictoryRoadUpper_Layout",
++      "width": 40,
++      "height": 30,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Cave",
++      "border_filepath": "data/layouts/MeridianVictoryRoadUpper/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianVictoryRoadUpper/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_LEAGUE_GATE",
++      "name": "MeridianLeagueGate_Layout",
++      "width": 30,
++      "height": 40,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_EverGrande",
++      "border_filepath": "data/layouts/MeridianLeagueGate/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianLeagueGate/map.bin"
+     }
+   ]
+ }
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -1910,6 +1910,38 @@
+       "y": 7,
+       "width": 1,
+       "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_VICTORY_ROAD_1F",
++      "name": "VICTORY ROAD",
++      "x": 19,
++      "y": 8,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_HEADLAND_LEDGE",
++      "name": "HEADLAND LEDGE",
++      "x": 19,
++      "y": 8,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_VICTORY_ROAD_UPPER",
++      "name": "VICTORY ROAD UPPER",
++      "x": 19,
++      "y": 8,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_LEAGUE_GATE",
++      "name": "LEAGUE GATE",
++      "x": 19,
++      "y": 8,
++      "width": 1,
++      "height": 1
+     }
+   ]
+ }
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -729,11 +729,11 @@
+ #define FLAG_UNUSED_0x29C  0x29C // Unused Flag
+ #define FLAG_UNUSED_0x29D  0x29D // Unused Flag
+ #define FLAG_UNUSED_0x29E  0x29E // Unused Flag
+-#define FLAG_UNUSED_0x29F  0x29F // Unused Flag
+-#define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
+-#define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
+-#define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
+-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
++#define FLAG_ITEM_MERIDIAN_VR_SHORTCUT 0x29F
++#define FLAG_ITEM_MERIDIAN_VR_LEDGE 0x2A0
++#define FLAG_ITEM_MERIDIAN_VR_UPPER 0x2A1
++#define FLAG_HIDDEN_ITEM_MERIDIAN_VR_CHANNEL 0x2A2
++#define FLAG_HIDDEN_ITEM_MERIDIAN_VR_TERRACE 0x2A3
+ #define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
+ #define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
+ #define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1028,7 +1028,14 @@
+ #define TRAINER_MERIDIAN_STRAIT_MERRIT                     1007
+ #define TRAINER_MERIDIAN_STRAIT_NAIA                       1008
+
+-#define TRAINERS_COUNT_EMERALD     1009
++#define TRAINER_MERIDIAN_VR_BRAM                           1009
++#define TRAINER_MERIDIAN_VR_IRIS                           1010
++#define TRAINER_MERIDIAN_VR_MARL                           1011
++#define TRAINER_MERIDIAN_VR_NELL                           1012
++#define TRAINER_MERIDIAN_VR_GARRAN                         1013
++#define TRAINER_MERIDIAN_VR_VERA                           1014
++
++#define TRAINERS_COUNT_EMERALD     1015
+ #define MAX_TRAINERS_COUNT_EMERALD 1016
+
+ #if IS_FRLG
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -39897,6 +39897,229 @@
+               }
+             ]
+           }
++        },
++        {
++          "map": "MAP_MERIDIAN_VICTORY_ROAD_1F",
++          "base_label": "gMeridianVictoryRoad1F",
++          "land_mons": {
++            "encounter_rate": 10,
++            "mons": [
++              {
++                "min_level": 45,
++                "max_level": 47,
++                "species": "SPECIES_GOLBAT"
++              },
++              {
++                "min_level": 45,
++                "max_level": 47,
++                "species": "SPECIES_GRAVELER"
++              },
++              {
++                "min_level": 45,
++                "max_level": 47,
++                "species": "SPECIES_MACHOKE"
++              },
++              {
++                "min_level": 46,
++                "max_level": 48,
++                "species": "SPECIES_GOLBAT"
++              },
++              {
++                "min_level": 46,
++                "max_level": 48,
++                "species": "SPECIES_GRAVELER"
++              },
++              {
++                "min_level": 46,
++                "max_level": 47,
++                "species": "SPECIES_SABLEYE"
++              },
++              {
++                "min_level": 44,
++                "max_level": 46,
++                "species": "SPECIES_DUSKULL"
++              },
++              {
++                "min_level": 47,
++                "max_level": 48,
++                "species": "SPECIES_MACHOKE"
++              },
++              {
++                "min_level": 46,
++                "max_level": 47,
++                "species": "SPECIES_DUSKULL"
++              },
++              {
++                "min_level": 47,
++                "max_level": 48,
++                "species": "SPECIES_SABLEYE"
++              },
++              {
++                "min_level": 44,
++                "max_level": 46,
++                "species": "SPECIES_BAGON"
++              },
++              {
++                "min_level": 46,
++                "max_level": 47,
++                "species": "SPECIES_BAGON"
++              }
++            ]
++          },
++          "water_mons": {
++            "encounter_rate": 4,
++            "mons": [
++              {
++                "min_level": 42,
++                "max_level": 45,
++                "species": "SPECIES_ZUBAT"
++              },
++              {
++                "min_level": 42,
++                "max_level": 45,
++                "species": "SPECIES_BARBOACH"
++              },
++              {
++                "min_level": 44,
++                "max_level": 47,
++                "species": "SPECIES_WHISCASH"
++              },
++              {
++                "min_level": 45,
++                "max_level": 48,
++                "species": "SPECIES_GOLBAT"
++              },
++              {
++                "min_level": 47,
++                "max_level": 48,
++                "species": "SPECIES_WHISCASH"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 20,
++            "mons": [
++              {
++                "min_level": 40,
++                "max_level": 42,
++                "species": "SPECIES_BARBOACH"
++              },
++              {
++                "min_level": 40,
++                "max_level": 42,
++                "species": "SPECIES_GOLDEEN"
++              },
++              {
++                "min_level": 42,
++                "max_level": 45,
++                "species": "SPECIES_BARBOACH"
++              },
++              {
++                "min_level": 42,
++                "max_level": 45,
++                "species": "SPECIES_GOLDEEN"
++              },
++              {
++                "min_level": 43,
++                "max_level": 45,
++                "species": "SPECIES_WHISCASH"
++              },
++              {
++                "min_level": 45,
++                "max_level": 47,
++                "species": "SPECIES_WHISCASH"
++              },
++              {
++                "min_level": 45,
++                "max_level": 47,
++                "species": "SPECIES_GOLDEEN"
++              },
++              {
++                "min_level": 46,
++                "max_level": 48,
++                "species": "SPECIES_WHISCASH"
++              },
++              {
++                "min_level": 46,
++                "max_level": 48,
++                "species": "SPECIES_SEAKING"
++              },
++              {
++                "min_level": 47,
++                "max_level": 49,
++                "species": "SPECIES_SEAKING"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_VICTORY_ROAD_UPPER",
++          "base_label": "gMeridianVictoryRoadUpper",
++          "land_mons": {
++            "encounter_rate": 10,
++            "mons": [
++              {
++                "min_level": 47,
++                "max_level": 49,
++                "species": "SPECIES_GOLBAT"
++              },
++              {
++                "min_level": 47,
++                "max_level": 49,
++                "species": "SPECIES_GRAVELER"
++              },
++              {
++                "min_level": 47,
++                "max_level": 49,
++                "species": "SPECIES_MACHOKE"
++              },
++              {
++                "min_level": 48,
++                "max_level": 50,
++                "species": "SPECIES_GOLBAT"
++              },
++              {
++                "min_level": 48,
++                "max_level": 50,
++                "species": "SPECIES_MACHOKE"
++              },
++              {
++                "min_level": 46,
++                "max_level": 48,
++                "species": "SPECIES_DUSKULL"
++              },
++              {
++                "min_level": 47,
++                "max_level": 49,
++                "species": "SPECIES_SABLEYE"
++              },
++              {
++                "min_level": 47,
++                "max_level": 49,
++                "species": "SPECIES_DUSCLOPS"
++              },
++              {
++                "min_level": 48,
++                "max_level": 50,
++                "species": "SPECIES_DUSCLOPS"
++              },
++              {
++                "min_level": 48,
++                "max_level": 50,
++                "species": "SPECIES_SABLEYE"
++              },
++              {
++                "min_level": 46,
++                "max_level": 48,
++                "species": "SPECIES_BAGON"
++              },
++              {
++                "min_level": 48,
++                "max_level": 49,
++                "species": "SPECIES_BAGON"
++              }
++            ]
++          }
+         }
+       ]
+     },
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2380,6 +2380,12 @@
+     return TRUE;
+ }
+
++static bool32 IsMeridianVictoryRoadMap(s8 mapNum)
++{
++    return mapNum >= MAP_NUM(MAP_MERIDIAN_VICTORY_STRAIT)
++        && mapNum <= MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE);
++}
++
+ static bool32 SetContinueGameDestination(void)
+ {
+     const struct WarpData *location = &gSaveBlock1Ptr->location;
+@@ -2441,7 +2447,8 @@
+     {
+         ClearContinueGameWarpStatus();
+         if (continueWarp->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER)
+-         || (continueWarp->warpId != WARP_ID_NONE && !IsDrownedGaugeFloor(continueWarp->mapNum)))
++         || (continueWarp->warpId != WARP_ID_NONE && !IsDrownedGaugeFloor(continueWarp->mapNum)
++             && !IsMeridianVictoryRoadMap(continueWarp->mapNum)))
+         {
+             SetWarpDestinationToContinueGameWarp();
+             return TRUE;
+@@ -2587,6 +2594,10 @@
+         [MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_B1F)] = {6, 9},
+         [MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_B2F)] = {2, 2},
+         [MAP_NUM(MAP_MERIDIAN_VICTORY_STRAIT)] = {31, 15},
++        [MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_1F)] = {13, 34},
++        [MAP_NUM(MAP_MERIDIAN_HEADLAND_LEDGE)] = {11, 31},
++        [MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_UPPER)] = {8, 27},
++        [MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE)] = {8, 32},
+     };
+
+     if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
+@@ -2605,7 +2616,7 @@
+             ? (struct Coords16){24, 42} : (struct Coords16){32, 40};
+     }
+
+-    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_VICTORY_STRAIT)
++    if (IsMeridianVictoryRoadMap(location->mapNum)
+      && (!FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) || !FlagGet(FLAG_MERIDIAN_SURF_RECEIVED)))
+     {
+         struct Coords16 crown = FlagGet(FLAG_MERIDIAN_SURF_RECEIVED)
+@@ -2638,7 +2649,7 @@
+     position = GetMeridianWeirResumePosition(location->mapNum, position);
+
+     if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
+-     || (location->mapNum == MAP_NUM(MAP_MERIDIAN_VICTORY_STRAIT) && position.x == 19 && position.y == 73))
++     || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE) && position.x == 15 && position.y == 5))
+     {
+         position = sResumePositions[location->mapNum];
+     }
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -20135,3 +20135,142 @@
+ - Waterfall
+ - Ice Fang
+ - Crunch
++
++=== TRAINER_MERIDIAN_VR_BRAM ===
++Name: BRAM
++Class: Ruin Maniac
++Pic: Ruin Maniac
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Golbat
++Level: 48
++Ability: Inner Focus
++- Air Cutter
++- Bite
++- Venoshock
++
++Golem
++Level: 49
++Ability: Sturdy
++- Rock Slide
++- Earthquake
++- Stealth Rock
++
++=== TRAINER_MERIDIAN_VR_IRIS ===
++Name: IRIS
++Class: Cooltrainer
++Pic: Cooltrainer F
++Gender: Female
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Medicham
++Level: 49
++Ability: Pure Power
++- Ice Punch
++- Zen Headbutt
++- High Jump Kick
++
++Sableye
++Level: 50
++Ability: Keen Eye
++- Shadow Claw
++- Foul Play
++- Fake Out
++
++=== TRAINER_MERIDIAN_VR_MARL ===
++Name: MARL
++Class: Fisherman
++Pic: Fisherman
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Whiscash
++Level: 48
++Ability: Oblivious
++- Earthquake
++- Water Pulse
++- Amnesia
++
++Lanturn
++Level: 48
++Ability: Volt Absorb
++- Discharge
++- Surf
++- Confuse Ray
++
++=== TRAINER_MERIDIAN_VR_NELL ===
++Name: NELL
++Class: Bird Keeper
++Pic: Bird Keeper
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 48
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Tailwind
++
++Altaria
++Level: 49
++Ability: Natural Cure
++- Dragon Pulse
++- Moonblast
++- Cotton Guard
++
++=== TRAINER_MERIDIAN_VR_GARRAN ===
++Name: GARRAN
++Class: Black Belt
++Pic: Black Belt
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Machoke
++Level: 50
++Ability: No Guard
++- Dynamic Punch
++- Rock Slide
++- Knock Off
++
++Aggron
++Level: 51
++Ability: Rock Head
++- Iron Head
++- Rock Slide
++- Earthquake
++
++Dusclops
++Level: 51
++Ability: Pressure
++- Shadow Punch
++- Will-O-Wisp
++- Night Shade
++
++=== TRAINER_MERIDIAN_VR_VERA ===
++Name: VERA
++Class: Hex Maniac
++Pic: Hex Maniac
++Gender: Female
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Banette
++Level: 49
++Ability: Insomnia
++- Shadow Ball
++- Sucker Punch
++- Will-O-Wisp
++
++Dusknoir
++Level: 50
++Ability: Pressure
++- Shadow Punch
++- Ice Punch
++- Night Shade
