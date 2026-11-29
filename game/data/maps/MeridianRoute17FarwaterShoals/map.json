@@ -1,0 +1,37 @@
+{
+  "id": "MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS",
+  "name": "MeridianRoute17FarwaterShoals",
+  "layout": "LAYOUT_MERIDIAN_ROUTE17_FARWATER_SHOALS",
+  "music": "MUS_SAILING",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MERIDIAN_CROWN_LANDING",
+      "offset": -41,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
+      "offset": 4,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_MERIDIAN_SALVAGE_RIG",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

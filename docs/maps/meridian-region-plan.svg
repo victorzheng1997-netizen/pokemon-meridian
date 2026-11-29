@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 811" width="690" height="811" role="img" aria-labelledby="meridian-sketch-title meridian-sketch-desc">
     <title id="meridian-sketch-title">Meridian Coast regional design reference</title>
-    <desc id="meridian-sketch-desc">North is up. The main route passes Seabell Town, Lantern Town, Saltbloom Town, Tidepool Cave, Reedcross Village, Reedbud Town, Cinder Quay, Clayturn Town, Bellmouth City, Fogwatch Village, Wrackford Port, Copperhold City, Windbreak Village, Highmoor Town, and Coldrun Village. Crown Landing connects to the planned League approach and Gull’s Rest Island. Circles number the Gyms in badge order. Squares mark the eight Gym-free settlements; filled squares are playable. Thinner lines mark the optional side routes: Reedwater Loop south of Reedcross Village, Old Quarry Road from Cinder Quay to Lantern Tunnel near Saltbloom Town, and Moor Road from Highmoor Town down to Bellmouth City.</desc>
+    <desc id="meridian-sketch-desc">North is up. The main route passes Seabell Town, Lantern Town, Saltbloom Town, Tidepool Cave, Reedcross Village, Reedbud Town, Cinder Quay, Clayturn Town, Bellmouth City, Fogwatch Village, Wrackford Port, Copperhold City, Windbreak Village, Highmoor Town, and Coldrun Village. Crown Landing connects to the planned League approach and Gull’s Rest Island, with Farwater Shoals as the eastern sea route. Circles number the Gyms in badge order. Squares mark the eight Gym-free settlements; filled squares are playable. Thinner lines mark the optional side routes: Reedwater Loop south of Reedcross Village, Old Quarry Road from Cinder Quay to Lantern Tunnel near Saltbloom Town, and Moor Road from Highmoor Town down to Bellmouth City.</desc>
   <style>
     .shore { fill: #3b4d3b; stroke: #7dac9f; stroke-width: 2; stroke-linejoin: round; }
     .shoreline { fill: none; stroke: #7dac9f; stroke-width: 1.5; opacity: .32; }
@@ -96,6 +96,7 @@
     <g aria-label="Playable routes and planned story and ferry routes">
       <path class="line sea-route" d="M153 158q-29 31-34 63t-25 82"/>
       <path class="line sea-route" d="M153 158Q78 160 52 234T40 356q-5 68 63 107M153 158q71 29 60 81t-14 52"/>
+      <path class="line sea-route" aria-label="Farwater Shoals" d="M153 158C134 204 149 259 159 306S189 407 103 463"/>
 
       <path class="line existing" d="M87 655C127 655 139 643 166 647L219 655q42 0 61-9t68 9q12 1 22-12t27-18q20-13 46-5l39 3q23 0 41-11t34-1l33 12"/>
       <path class="line existing" d="M590 623c6-40-5-72-35-90s-75-23-87-49-7-48-7-77q26-24 55-15t82-6c-1-31-24-54-43-63s-41-23-44-48q-27-22-62-18t-73-14c-18-17-17-42-39-52s-17-30-17-33l16-12-22-12q-10-14-18-23"/>
@@ -198,6 +199,7 @@
         <rect class="town-pin" x="96.5" y="456.5" width="13" height="13" rx="1.8"/>
         <text class="on-water" x="103" y="513" text-anchor="middle">Gull’s Rest Island</text>
       </g>
+      <text class="poi sea-text on-water" x="183" y="423">Farwater Shoals</text>
       <text class="poi sea-text on-water" x="103" y="537" text-anchor="middle">Postgame island</text>
     </g>
 

@@ -1,0 +1,27 @@
+{
+  "id": "MAP_MERIDIAN_NEWMOON_ISLET",
+  "name": "MeridianNewmoonIslet",
+  "layout": "LAYOUT_MERIDIAN_NEWMOON_ISLET",
+  "music": "MUS_ABANDONED_SHIP",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_NEWMOON_ISLET",
+  "requires_flash": false,
+  "weather": "WEATHER_FOG_HORIZONTAL",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MERIDIAN_ROUTE16_FERRY_RUN",
+      "offset": 22,
+      "direction": "up"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

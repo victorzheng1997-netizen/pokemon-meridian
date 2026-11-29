@@ -23,6 +23,11 @@
       "map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
       "offset": 4,
       "direction": "right"
+    },
+    {
+      "map": "MAP_MERIDIAN_NEWMOON_ISLET",
+      "offset": -22,
+      "direction": "down"
     }
   ],
   "object_events": [
@@ -84,6 +89,79 @@
     }
   ],
   "warp_events": [],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 54,
+      "elevation": 1,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianRoute16FerryRun_Mist"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 54,
+      "elevation": 1,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianRoute16FerryRun_Mist"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 54,
+      "elevation": 1,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianRoute16FerryRun_Mist"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 54,
+      "elevation": 1,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianRoute16FerryRun_Mist"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 54,
+      "elevation": 1,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianRoute16FerryRun_Mist"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 54,
+      "elevation": 1,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianRoute16FerryRun_Mist"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 54,
+      "elevation": 1,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianRoute16FerryRun_Mist"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 54,
+      "elevation": 1,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianRoute16FerryRun_Mist"
+    }
+  ],
   "bg_events": []
 }

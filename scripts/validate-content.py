@@ -54,8 +54,14 @@ GULLS_REST_MAPS = tuple("MAP_MERIDIAN_" + suffix for suffix in (
     "ROUTE16_FERRY_RUN",
 ))
 FERRY_RUN = GULLS_REST_MAPS[-1]
+FARWATER_SHOALS = "MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS"
+NEWMOON_ISLET = "MAP_MERIDIAN_NEWMOON_ISLET"
+SALVAGE_RIG = "MAP_MERIDIAN_SALVAGE_RIG"
+RESERVED_REGI_MAPS = tuple(f"MAP_MERIDIAN_{species}_CHAMBER"
+                           for species in ("REGIROCK", "REGICE", "REGISTEEL"))
+POSTGAME_MAPS = (FARWATER_SHOALS, *RESERVED_REGI_MAPS, NEWMOON_ISLET, SALVAGE_RIG)
 HALL_OF_FAME_STAGE = 9
-NATIVE_LAYOUT_MAPS = (*LEAGUE_MAPS, *GULLS_REST_MAPS[2:4])
+NATIVE_LAYOUT_MAPS = (*LEAGUE_MAPS, *GULLS_REST_MAPS[2:4], *RESERVED_REGI_MAPS)
 GULLS_REST_NATIVE_ROOMS = (
     "BattlePikeLobby", "BattleDomeLobby", "BattleFactoryLobby", "Lounge4",
     "BattleTowerLobby", "BattleArenaLobby", "BattlePalaceLobby", "BattlePyramidLobby",
@@ -75,6 +81,7 @@ NO_WILD_ENCOUNTERS = {
     "MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F",
     *DROWNED_GAUGE_FLOORS,
     *LEAGUE_MAPS,
+    *RESERVED_REGI_MAPS,
 }
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 ANIMATED_DOOR = 0x69
@@ -379,10 +386,11 @@ def ocean_neighbors(area, blocked, tile):
 
 def validate_ferry_run(crown, harbor, ferry, before_hof):
     require((ferry.width, ferry.height) == (32, 56) and not ferry.warps,
-            "Ferry Run must keep its 32 × 56 layout and use the two sea connections")
+            "Ferry Run must keep its 32 × 56 layout without door warps")
     require(ferry.connections == [{"map": crown.id, "direction": "right", "offset": -41},
-                                  {"map": harbor.id, "direction": "right", "offset": 4}],
-            "Ferry Run: wrong Crown Landing or Harbor seam")
+                                  {"map": harbor.id, "direction": "right", "offset": 4},
+                                  {"map": NEWMOON_ISLET, "direction": "down", "offset": -22}],
+            "Ferry Run: wrong Crown Landing, Harbor or Newmoon seam")
     require(not any(map_id == ferry.id for map_id, _, _ in before_hof),
             "Ferry Run must be outside the eight-badge availability stage")
     fieldmap = (ENGINE / "src/fieldmap.c").read_text()
@@ -417,6 +425,65 @@ def validate_ferry_run(crown, harbor, ferry, before_hof):
         require(trainer_sight_tiles(ferry, event["script"], "0", surf=True) <= reach,
                 f"Ferry Run: unreachable sight line {event['script']}")
     print(f"Ferry Run after Hall of Fame: {len(reach)} reachable cells and two reciprocal Surf seams.")
+    return reach
+
+
+def validate_postgame_coast(maps, groups, registry, crown, heights, ferry):
+    farwater, newmoon, rig = (maps[key] for key in (FARWATER_SHOALS, NEWMOON_ISLET, SALVAGE_RIG))
+    require(groups[133:139] == [maps[key].name for key in POSTGAME_MAPS], "Postgame map IDs moved")
+    require([layout["id"] for layout in registry[905:908]] == [area.data["layout"] for area in (farwater, newmoon, rig)],
+            "Postgame coast layout IDs moved")
+    for map_id, layout in zip(RESERVED_REGI_MAPS, ("LAYOUT_DESERT_RUINS", "LAYOUT_ISLAND_CAVE", "LAYOUT_ANCIENT_TOMB")):
+        area = maps[map_id]
+        require(area.data["layout"] == layout and not area.connections and not area.warps,
+                f"{area.name}: sealed chamber reservation has an entrance or a changed layout")
+    for area, width, height, secondary in ((farwater, 32, 64, "BattleFrontierOutsideEast"),
+                                           (newmoon, 40, 36, "Pacifidlog"), (rig, 32, 34, "Facility")):
+        require((area.width, area.height) == (width, height) and area.primary_tileset == "gTileset_General"
+                and area.secondary_tileset == f"gTileset_{secondary}", f"{area.name}: wrong size or tilesets")
+    require(farwater.connections == [{"map": crown.id, "direction": "left", "offset": -41},
+                                     {"map": heights.id, "direction": "left", "offset": 4},
+                                     {"map": rig.id, "direction": "down", "offset": 0}]
+            and newmoon.connections == [{"map": ferry.id, "direction": "up", "offset": 22}]
+            and rig.connections == [{"map": farwater.id, "direction": "up", "offset": 0}],
+            "Postgame coast: changed connections or offsets")
+
+    def passable(area, position):
+        return area.walkable(*position) or ocean_surfable(area, *position)
+
+    def seam_positions(area, neighbor, outside_edge):
+        connection = next(link for link in area.connections if link["map"] == neighbor.id)
+        cells = set()
+        dx, dy = DIRECTIONS[connection["direction"]]
+        for x, y in outside_edge:
+            dest = crossing(area, neighbor, connection, x, y)
+            if passable(area, (x-dx, y-dy)) and passable(neighbor, dest):
+                cells.add((x-dx, y-dy))
+        return cells
+
+    require(seam_positions(farwater, crown, ((-1, y) for y in range(64))) == {(0, y) for y in range(4)}
+            and all(ocean_surfable(farwater, 0, y) and ocean_surfable(crown, 59, y+41) for y in range(4)),
+            "Farwater: expected four continuous Crown Surf lanes")
+    require(seam_positions(farwater, heights, ((-1, y) for y in range(64))) == {(0, 51)}
+            and farwater.behavior(0, 51) == 0x17 and ocean_surfable(heights, 55, 47),
+            "Farwater: expected one Heights crossing onto the shallows")
+    require(seam_positions(ferry, newmoon, ((x, 56) for x in range(32))) == {(x, 55) for x in range(10, 17)}
+            and seam_positions(farwater, rig, ((x, 64) for x in range(32))) == {(x, 63) for x in range(32)},
+            "Postgame coast: changed Newmoon channel or rig seam cells")
+    mist = [event for event in ferry.data["coord_events"] if event["script"] == "MeridianRoute16FerryRun_Mist"]
+    require(len(mist) == 8 and {(event["x"], event["y"], event["elevation"]) for event in mist}
+            == {(x, 54, 1) for x in range(9, 17)}
+            and all(ocean_surfable(ferry, x, 53) for x in range(9, 17)),
+            "Newmoon: the mist must cover the channel and turn the player back onto surfable water")
+
+    reach = set()
+    for area, seed, landmarks in ((farwater, (0, 2), {(0, 51), (11, 58), (16, 63)}),
+                                   (newmoon, (35, 0), {(16, 33), (16, 12)}),
+                                   (rig, (16, 0), {(16, 29), (16, 14)})):
+        reached = flood({seed}, lambda tile: ocean_neighbors(area, set(), tile))
+        require(landmarks <= reached, f"{area.name}: missing route between entry, landing and destination")
+        reach.update((area.id, x, y) for x, y in reached)
+    print("Postgame coast: six stable map IDs, four reciprocal seams, and reachable piers and landmarks.")
     return reach
 
 
@@ -1157,17 +1224,19 @@ def validate(warning_limit=12):
         native_rooms[room["id"]] = room
     crown = maps["MAP_MERIDIAN_CROWN_LANDING"]
     crown_link = {"map": ferry.id, "direction": "left", "offset": 41}
-    require(crown.connections[2:] == [crown_link], "Crown Landing: wrong Ferry Run connection")
+    require(crown.connections[2:] == [crown_link, {"map": FARWATER_SHOALS, "direction": "right", "offset": 41}],
+            "Crown Landing: wrong Ferry Run or Farwater connection")
     require(all(link["map"] not in GULLS_REST_MAPS
                 for area in source_maps if area not in gulls_rest for link in area.connections
-                if area != crown or link != crown_link)
+                if (area != crown or link != crown_link) and area.id not in (FARWATER_SHOALS, NEWMOON_ISLET))
             and all(warp["dest_map"] not in GULLS_REST_MAPS
                     for area in source_maps if area not in gulls_rest for warp in area.warps),
             "Unexpected mainland connection to Gull's Rest")
     require(harbor.connections == [{"map": heights.id, "direction": "right", "offset": 0},
                                    {"map": ferry.id, "direction": "left", "offset": -4}]
-            and heights.connections == [{"map": harbor.id, "direction": "left", "offset": 0}],
-            "Gull's Rest expects one reciprocal east–west connection with offset 0")
+            and heights.connections == [{"map": harbor.id, "direction": "left", "offset": 0},
+                                        {"map": FARWATER_SHOALS, "direction": "right", "offset": -4}],
+            "Gull's Rest: wrong Harbor, Heights or Farwater connections")
     seam_rows = {y for y in range(harbor.height) if harbor.walkable(harbor.width - 1, y)
                  and heights.walkable(0, y)
                  and compatible_elevations(harbor.elevation(harbor.width - 1, y), heights.elevation(0, y))}
@@ -1563,6 +1632,7 @@ def validate(warning_limit=12):
     surf_ready |= validate_victory_road(maps, groups["gMapGroup_Meridian"], registry["layouts"])
     surf_ready |= validate_league(maps, groups["gMapGroup_Meridian"])
     ferry_reach = validate_ferry_run(crown, harbor, ferry, surf_ready)
+    coast_reach = validate_postgame_coast(maps, groups["gMapGroup_Meridian"], registry["layouts"], crown, heights, ferry)
     states = [
         (hq_after_green, dock_flags, moved),
         (before, set(), {}),
@@ -1593,8 +1663,9 @@ def validate(warning_limit=12):
         (after_glacier, glacier_flags, moved),
         (surf_ready, glacier_flags, moved),
         (island_reach, set(), {}),
+        (ferry_reach | coast_reach, set(), {}),
     ]
-    deep_map_warnings(source_maps, maps, states, warning_limit)
+    deep_map_warnings([area for area in source_maps if area.id not in RESERVED_REGI_MAPS], maps, states, warning_limit)
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
     require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Finn")
     second_badge_maps = {sedge.id, quarry.id} | {name for name in maps if name.startswith("MAP_MERIDIAN_CINDER")}
@@ -1623,7 +1694,7 @@ def validate(warning_limit=12):
     eighth_badge_maps = post_surf_maps | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_PASS_TUNNEL", "MAP_MERIDIAN_CROWN_LANDING"))
     }
-    mainland_maps = set(maps) - set(GULLS_REST_MAPS)
+    mainland_maps = set(maps) - set(GULLS_REST_MAPS) - set(POSTGAME_MAPS)
     through_highmoor = mainland_maps - seventh_badge_maps - eighth_badge_maps
     through_copperhold = through_highmoor - sixth_badge_maps
     first_act = through_copperhold - third_badge_maps - fourth_badge_maps - fifth_badge_maps

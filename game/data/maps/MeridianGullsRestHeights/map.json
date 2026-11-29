@@ -18,6 +18,11 @@
       "map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
       "offset": 0,
       "direction": "left"
+    },
+    {
+      "map": "MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS",
+      "offset": -4,
+      "direction": "right"
     }
   ],
   "object_events": [],

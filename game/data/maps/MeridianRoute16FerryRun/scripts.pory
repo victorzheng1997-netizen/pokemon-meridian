@@ -1,4 +1,21 @@
-mapscripts MeridianRoute16FerryRun_MapScripts {}
+mapscripts MeridianRoute16FerryRun_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED)) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+}
+
+script MeridianRoute16FerryRun_Mist {
+    setflag(FLAG_SAFE_FOLLOWER_MOVEMENT)
+    lockall
+    msgbox(format("The mist is too thick to see the channel.\pBetter turn back for now."))
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(ride_water_current_up))
+    waitmovement(0)
+    releaseall
+    clearflag(FLAG_SAFE_FOLLOWER_MOVEMENT)
+}
 
 script MeridianRoute16FerryRun_Ader {
     trainerbattle_single(TRAINER_MERIDIAN_FERRY_ADER, MeridianRoute16FerryRun_AderIntro, MeridianRoute16FerryRun_AderLost)

@@ -41298,3 +41298,185 @@ diff --git a/data/specials.inc b/data/specials.inc
 +	def_special MeridianSurveyBeginEncounter
 +	def_special MeridianSurveyFinishEncounter
 +	def_special MeridianSurveyRearmEncounters
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10630,6 +10630,36 @@
+       "secondary_tileset": "gTileset_Pacifidlog",
+       "border_filepath": "data/layouts/MeridianRoute16FerryRun/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianRoute16FerryRun/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_ROUTE17_FARWATER_SHOALS",
++      "name": "MeridianRoute17FarwaterShoals_Layout",
++      "width": 32,
++      "height": 64,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_BattleFrontierOutsideEast",
++      "border_filepath": "data/layouts/MeridianRoute17FarwaterShoals/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianRoute17FarwaterShoals/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_NEWMOON_ISLET",
++      "name": "MeridianNewmoonIslet_Layout",
++      "width": 40,
++      "height": 36,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Pacifidlog",
++      "border_filepath": "data/layouts/MeridianNewmoonIslet/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianNewmoonIslet/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SALVAGE_RIG",
++      "name": "MeridianSalvageRig_Layout",
++      "width": 32,
++      "height": 34,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Facility",
++      "border_filepath": "data/layouts/MeridianSalvageRig/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSalvageRig/map.bin"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1295,6 +1295,12 @@
+     "MeridianGullsRestHeights",
+     "MeridianGullsRestClinic",
+     "MeridianGullsRestRematchHall",
+-    "MeridianRoute16FerryRun"
++    "MeridianRoute16FerryRun",
++    "MeridianRoute17FarwaterShoals",
++    "MeridianRegirockChamber",
++    "MeridianRegiceChamber",
++    "MeridianRegisteelChamber",
++    "MeridianNewmoonIslet",
++    "MeridianSalvageRig"
+   ]
+ }
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -1958,6 +1958,30 @@
+       "y": 9,
+       "width": 1,
+       "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS",
++      "name": "FARWATER SHOALS",
++      "x": 20,
++      "y": 9,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_NEWMOON_ISLET",
++      "name": "NEWMOON ISLET",
++      "x": 17,
++      "y": 12,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_SALVAGE_RIG",
++      "name": "SALVAGE RIG",
++      "x": 20,
++      "y": 12,
++      "width": 1,
++      "height": 1
+     }
+   ]
+ }
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -263,6 +263,12 @@
+ 	.include "data/maps/MeridianGullsRestClinic/scripts.inc"
+ 	.include "data/maps/MeridianGullsRestRematchHall/scripts.inc"
+ 	.include "data/maps/MeridianRoute16FerryRun/scripts.inc"
++	.include "data/maps/MeridianRoute17FarwaterShoals/scripts.inc"
++	.include "data/maps/MeridianRegirockChamber/scripts.inc"
++	.include "data/maps/MeridianRegiceChamber/scripts.inc"
++	.include "data/maps/MeridianRegisteelChamber/scripts.inc"
++	.include "data/maps/MeridianNewmoonIslet/scripts.inc"
++	.include "data/maps/MeridianSalvageRig/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -751,7 +751,7 @@
+ #define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
+ #define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
+ #define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
+-#define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
++#define FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED 0x2B1
+ #define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
+ #define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
+ #define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
+diff --git a/src/fieldmap.c b/src/fieldmap.c
+--- a/src/fieldmap.c
++++ b/src/fieldmap.c
+@@ -5,6 +5,7 @@
+ #include "fieldmap.h"
+ #include "fldeff.h"
+ #include "fldeff_misc.h"
++#include "meridian_postgame.h"
+ #include "frontier_util.h"
+ #include "menu.h"
+ #include "mirage_tower.h"
+@@ -232,7 +233,7 @@
+     if (connection->mapGroup == MAP_GROUP(MAP_MERIDIAN_ROUTE16_FERRY_RUN)
+      && connection->mapNum == MAP_NUM(MAP_MERIDIAN_ROUTE16_FERRY_RUN))
+         return FlagGet(FLAG_IS_CHAMPION);
+-    return TRUE;
++    return MeridianCanEnterPostgameMap(connection->mapGroup, connection->mapNum);
+ }
+ 
+ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -37,6 +37,7 @@
+ #include "link_rfu.h"
+ #include "load_save.h"
+ #include "main.h"
++#include "meridian_postgame.h"
+ #include "malloc.h"
+ #include "m4a.h"
+ #include "map_name_popup.h"
+@@ -2519,6 +2520,13 @@
+         return TRUE;
+     }
+ 
++    if (!MeridianCanEnterPostgameMap(resume->mapGroup, resume->mapNum))
++    {
++        ClearContinueGameWarpStatus();
++        SetWarpDestinationForTeleport();
++        return TRUE;
++    }
++
+     // A pending Continue warp by coordinates gets the same cell check as a
+     // saved position. A warp by slot number resolves through the map's warps.
+     if (UseContinueGameWarp() == TRUE)
+@@ -2527,6 +2535,7 @@
+         if (continueWarp->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER)
+          || (continueWarp->warpId != WARP_ID_NONE && !IsDrownedGaugeFloor(continueWarp->mapNum)
+              && !IsMeridianVictoryRoadMap(continueWarp->mapNum)
++             && !MeridianHasPostgameMapGate(continueWarp->mapGroup, continueWarp->mapNum)
+              && !IsMeridianLeagueMap(continueWarp->mapGroup, continueWarp->mapNum)))
+         {
+             SetWarpDestinationToContinueGameWarp();
+@@ -2694,6 +2703,9 @@
+         [MAP_NUM(MAP_MERIDIAN_GULLS_REST_CLINIC)] = {7, 4},
+         [MAP_NUM(MAP_MERIDIAN_GULLS_REST_REMATCH_HALL)] = {1, 6},
+         [MAP_NUM(MAP_MERIDIAN_ROUTE16_FERRY_RUN)] = {1, 1},
++        [MAP_NUM(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS)] = {1, 1},
++        [MAP_NUM(MAP_MERIDIAN_NEWMOON_ISLET)] = {35, 1},
++        [MAP_NUM(MAP_MERIDIAN_SALVAGE_RIG)] = {16, 1},
+     };
+ 
+     if (location->mapNum >= ARRAY_COUNT(sResumePositions))

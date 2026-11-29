@@ -28,6 +28,11 @@
       "map": "MAP_MERIDIAN_ROUTE16_FERRY_RUN",
       "offset": 41,
       "direction": "left"
+    },
+    {
+      "map": "MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS",
+      "offset": 41,
+      "direction": "right"
     }
   ],
   "object_events": [
