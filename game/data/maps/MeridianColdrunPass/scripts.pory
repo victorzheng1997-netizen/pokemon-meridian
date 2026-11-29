@@ -22,6 +22,7 @@ script MeridianColdrunPass_FieldItem {
 
 script MeridianColdrunPass_Sander {
     trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_SANDER, MeridianColdrunPass_SanderIntro, MeridianColdrunPass_SanderLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COLDRUN_PASS_SANDER, MeridianColdrunPass_SanderRematchIntro, MeridianColdrunPass_SanderLost)
     msgbox(format("The tunnel's past the tarn, up the last stairs. Keep your team warm in there."), MSGBOX_NPC)
 }
 
@@ -35,6 +36,7 @@ text MeridianColdrunPass_SanderLost {
 
 script MeridianColdrunPass_Bjorn {
     trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_BJORN, MeridianColdrunPass_BjornIntro, MeridianColdrunPass_BjornLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COLDRUN_PASS_BJORN, MeridianColdrunPass_BjornRematchIntro, MeridianColdrunPass_BjornLost)
     msgbox(format("I've hauled ice off this pass for twenty winters. It always comes back."), MSGBOX_NPC)
 }
 
@@ -48,6 +50,7 @@ text MeridianColdrunPass_BjornLost {
 
 script MeridianColdrunPass_Sigrid {
     trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID, MeridianColdrunPass_SigridIntro, MeridianColdrunPass_SigridLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID, MeridianColdrunPass_SigridRematchIntro, MeridianColdrunPass_SigridLost)
     msgbox(format("Listen to the falls. That's the whole tarn talking."), MSGBOX_NPC)
 }
 
@@ -61,6 +64,7 @@ text MeridianColdrunPass_SigridLost {
 
 script MeridianColdrunPass_Magnus {
     trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS, MeridianColdrunPass_MagnusIntro, MeridianColdrunPass_MagnusLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS, MeridianColdrunPass_MagnusRematchIntro, MeridianColdrunPass_MagnusLost)
     msgbox(format("On a clear day you can see the headland lamp from up here. Not today, though."), MSGBOX_NPC)
 }
 
@@ -74,6 +78,7 @@ text MeridianColdrunPass_MagnusLost {
 
 script MeridianColdrunPass_Freya {
     trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_FREYA, MeridianColdrunPass_FreyaIntro, MeridianColdrunPass_FreyaLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COLDRUN_PASS_FREYA, MeridianColdrunPass_FreyaRematchIntro, MeridianColdrunPass_FreyaLost)
     msgbox(format("Training in the snow builds grip. And character. Mostly grip."), MSGBOX_NPC)
 }
 
@@ -87,6 +92,7 @@ text MeridianColdrunPass_FreyaLost {
 
 script MeridianColdrunPass_Ingrid {
     trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_INGRID, MeridianColdrunPass_IngridIntro, MeridianColdrunPass_IngridLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COLDRUN_PASS_INGRID, MeridianColdrunPass_IngridRematchIntro, MeridianColdrunPass_IngridLost)
     msgbox(format("Past the tunnel it's all downhill to the sea. Lucky you."), MSGBOX_NPC)
 }
 
@@ -96,4 +102,28 @@ text MeridianColdrunPass_IngridIntro {
 
 text MeridianColdrunPass_IngridLost {
     format("Clearly you won't. Go on, then.")
+}
+
+text MeridianColdrunPass_SanderRematchIntro {
+    format("The pass is quiet for once. Fancy a battle before the wind gets up?")
+}
+
+text MeridianColdrunPass_BjornRematchIntro {
+    format("I packed an extra scarf. My team seems happy without one!")
+}
+
+text MeridianColdrunPass_SigridRematchIntro {
+    format("The snow's firm enough to stand on here. Let's have another round!")
+}
+
+text MeridianColdrunPass_MagnusRematchIntro {
+    format("The updraft's back. All three of my birds can feel it.")
+}
+
+text MeridianColdrunPass_FreyaRematchIntro {
+    format("We've been warming up since sunrise. How about you?")
+}
+
+text MeridianColdrunPass_IngridRematchIntro {
+    format("I can still feel my toes. Quick, let's have a battle!")
 }

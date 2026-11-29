@@ -30,6 +30,7 @@ script MeridianOldQuarryRoad_Foreman {
 
 script MeridianOldQuarryRoad_Lorne {
     trainerbattle_single(TRAINER_MERIDIAN_QUARRY_LORNE, MeridianOldQuarryRoad_LorneIntro, MeridianOldQuarryRoad_LorneLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_QUARRY_LORNE, MeridianOldQuarryRoad_LorneRematchIntro, MeridianOldQuarryRoad_LorneLost)
     msgbox(format("My Geodude can tell a loose stone from a solid one by knocking. I'm still learning to hear the difference."), MSGBOX_NPC)
 }
 
@@ -43,6 +44,7 @@ text MeridianOldQuarryRoad_LorneLost {
 
 script MeridianOldQuarryRoad_Dene {
     trainerbattle_single(TRAINER_MERIDIAN_QUARRY_DENE, MeridianOldQuarryRoad_DeneIntro, MeridianOldQuarryRoad_DeneLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_QUARRY_DENE, MeridianOldQuarryRoad_DeneRematchIntro, MeridianOldQuarryRoad_DeneLost)
     msgbox(format("If you see a cart up the road, that one's ours. Getting it back down is the easy part."), MSGBOX_NPC)
 }
 
@@ -56,6 +58,7 @@ text MeridianOldQuarryRoad_DeneLost {
 
 script MeridianOldQuarryRoad_Pia {
     trainerbattle_single(TRAINER_MERIDIAN_QUARRY_PIA, MeridianOldQuarryRoad_PiaIntro, MeridianOldQuarryRoad_PiaLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_QUARRY_PIA, MeridianOldQuarryRoad_PiaRematchIntro, MeridianOldQuarryRoad_PiaLost)
     msgbox(format("Numel was cold on the walk up. Rockruff curled up beside it, and now neither of them wants to leave."), MSGBOX_NPC)
 }
 
@@ -69,6 +72,7 @@ text MeridianOldQuarryRoad_PiaLost {
 
 script MeridianOldQuarryRoad_Soren {
     trainerbattle_single(TRAINER_MERIDIAN_QUARRY_SOREN, MeridianOldQuarryRoad_SorenIntro, MeridianOldQuarryRoad_SorenLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_QUARRY_SOREN, MeridianOldQuarryRoad_SorenRematchIntro, MeridianOldQuarryRoad_SorenLost)
     msgbox(format("They used to hear that winch down at CINDER QUAY. Imagine what a relief it was when it stopped for lunch."), MSGBOX_NPC)
 }
 
@@ -82,6 +86,7 @@ text MeridianOldQuarryRoad_SorenLost {
 
 script MeridianOldQuarryRoad_Marn {
     trainerbattle_single(TRAINER_MERIDIAN_QUARRY_MARN, MeridianOldQuarryRoad_MarnIntro, MeridianOldQuarryRoad_MarnLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_QUARRY_MARN, MeridianOldQuarryRoad_MarnRematchIntro, MeridianOldQuarryRoad_MarnLost)
     msgbox(format("The sea looks still from this far up. You can tell it's moving by watching the little white edge."), MSGBOX_NPC)
 }
 
@@ -103,4 +108,24 @@ script MeridianOldQuarryRoad_HaulSign {
 
 script MeridianOldQuarryRoad_CoveSign {
     msgbox(format("KILN COVE\pOn a clear day you can watch the boats round the stacks."), MSGBOX_SIGN)
+}
+
+text MeridianOldQuarryRoad_LorneRematchIntro {
+    format("That beep echoed clear across the quarry. We heard it twice!")
+}
+
+text MeridianOldQuarryRoad_DeneRematchIntro {
+    format("We got the cart up. I owe my team an apple after this!")
+}
+
+text MeridianOldQuarryRoad_PiaRematchIntro {
+    format("I hid my lunch in the cart this time. Ready to battle?")
+}
+
+text MeridianOldQuarryRoad_SorenRematchIntro {
+    format("I finished the winch sketch! Hold it a minute while we battle?")
+}
+
+text MeridianOldQuarryRoad_MarnRematchIntro {
+    format("I'm warm now. Might as well have another go before I cool off.")
 }

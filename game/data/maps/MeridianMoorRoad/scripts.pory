@@ -53,6 +53,7 @@ script MeridianMoorRoad_OutlookItem {
 
 script MeridianMoorRoad_Garth {
     trainerbattle_single(TRAINER_MERIDIAN_MOOR_GARTH, MeridianMoorRoad_GarthIntro, MeridianMoorRoad_GarthLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_MOOR_GARTH, MeridianMoorRoad_GarthRematchIntro, MeridianMoorRoad_GarthLost)
     msgbox(format("Mudsdale don't mind the wind. It's me who wants to get back down before dark."), MSGBOX_NPC)
 }
 
@@ -66,6 +67,7 @@ text MeridianMoorRoad_GarthLost {
 
 script MeridianMoorRoad_Duncan {
     trainerbattle_single(TRAINER_MERIDIAN_MOOR_DUNCAN, MeridianMoorRoad_DuncanIntro, MeridianMoorRoad_DuncanLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_MOOR_DUNCAN, MeridianMoorRoad_DuncanRematchIntro, MeridianMoorRoad_DuncanLost)
     msgbox(format("Six stones, and every one leans toward the tarn. I don't think that's an accident."), MSGBOX_NPC)
 }
 
@@ -79,6 +81,7 @@ text MeridianMoorRoad_DuncanLost {
 
 script MeridianMoorRoad_Morag {
     trainerbattle_single(TRAINER_MERIDIAN_MOOR_MORAG, MeridianMoorRoad_MoragIntro, MeridianMoorRoad_MoragLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_MOOR_MORAG, MeridianMoorRoad_MoragRematchIntro, MeridianMoorRoad_MoragLost)
     msgbox(format("When the cloud's down, the tarn goes black as ink. I like it best like that."), MSGBOX_NPC)
 }
 
@@ -92,6 +95,7 @@ text MeridianMoorRoad_MoragLost {
 
 script MeridianMoorRoad_Roan {
     trainerbattle_single(TRAINER_MERIDIAN_MOOR_ROAN, MeridianMoorRoad_RoanIntro, MeridianMoorRoad_RoanLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_MOOR_ROAN, MeridianMoorRoad_RoanRematchIntro, MeridianMoorRoad_RoanLost)
     msgbox(format("From the rail you can see the boats in BELLMOUTH's harbor. The Wingull follow them in."), MSGBOX_NPC)
 }
 
@@ -105,6 +109,7 @@ text MeridianMoorRoad_RoanLost {
 
 script MeridianMoorRoad_Callum {
     trainerbattle_single(TRAINER_MERIDIAN_MOOR_CALLUM, MeridianMoorRoad_CallumIntro, MeridianMoorRoad_CallumLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_MOOR_CALLUM, MeridianMoorRoad_CallumRematchIntro, MeridianMoorRoad_CallumLost)
     msgbox(format("Take the stone stairs. The ledge is quicker, but there's no climbing back up it."), MSGBOX_NPC)
 }
 
@@ -118,6 +123,7 @@ text MeridianMoorRoad_CallumLost {
 
 script MeridianMoorRoad_Fiona {
     trainerbattle_single(TRAINER_MERIDIAN_MOOR_FIONA, MeridianMoorRoad_FionaIntro, MeridianMoorRoad_FionaLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_MOOR_FIONA, MeridianMoorRoad_FionaRematchIntro, MeridianMoorRoad_FionaLost)
     msgbox(format("Down to BELLMOUTH and back up to HIGHMOOR before lunch. That's the plan, anyway."), MSGBOX_NPC)
 }
 
@@ -127,4 +133,28 @@ text MeridianMoorRoad_FionaIntro {
 
 text MeridianMoorRoad_FionaLost {
     format("Okay, okay, you win! I need to catch my breath!")
+}
+
+text MeridianMoorRoad_GarthRematchIntro {
+    format("We came up before the clouds. You've caught us still warm.")
+}
+
+text MeridianMoorRoad_CallumRematchIntro {
+    format("The stones are almost dry. There's room for a battle beside them.")
+}
+
+text MeridianMoorRoad_RoanRematchIntro {
+    format("The wind's dropped just enough. My birds are ready when you are.")
+}
+
+text MeridianMoorRoad_MoragRematchIntro {
+    format("There's a dry spot by the wall. Shall we have another battle?")
+}
+
+text MeridianMoorRoad_DuncanRematchIntro {
+    format("I brushed all the burrs off. Now my team's got nothing to do!")
+}
+
+text MeridianMoorRoad_FionaRematchIntro {
+    format("You've come a fair way. Fancy a battle before the next climb?")
 }

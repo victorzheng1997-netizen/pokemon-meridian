@@ -3,6 +3,7 @@ mapscripts MeridianVictoryRoadUpper_MapScripts {
 
 script MeridianVictoryRoadUpper_Garran {
     trainerbattle_single(TRAINER_MERIDIAN_VR_GARRAN, MeridianVictoryRoadUpper_GarranIntro, MeridianVictoryRoadUpper_GarranLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_VR_GARRAN, MeridianVictoryRoadUpper_GarranRematchIntro, MeridianVictoryRoadUpper_GarranLost)
     msgbox(format("You have done the hard part. The door is just ahead."), MSGBOX_NPC)
 }
 
@@ -16,6 +17,7 @@ text MeridianVictoryRoadUpper_GarranLost {
 
 script MeridianVictoryRoadUpper_Vera {
     trainerbattle_single(TRAINER_MERIDIAN_VR_VERA, MeridianVictoryRoadUpper_VeraIntro, MeridianVictoryRoadUpper_VeraLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_VR_VERA, MeridianVictoryRoadUpper_VeraRematchIntro, MeridianVictoryRoadUpper_VeraLost)
     msgbox(format("The quiet down here grows on you. I think I will stay a while."), MSGBOX_NPC)
 }
 
@@ -29,4 +31,12 @@ text MeridianVictoryRoadUpper_VeraLost {
 
 script MeridianVictoryRoadUpper_UpperItem {
     finditem(ITEM_FULL_RESTORE)
+}
+
+text MeridianVictoryRoadUpper_GarranRematchIntro {
+    format("You're back on your feet quick. How about another round before the climb?")
+}
+
+text MeridianVictoryRoadUpper_VeraRematchIntro {
+    format("I heard the whistle from down the passage. Come on over.")
 }

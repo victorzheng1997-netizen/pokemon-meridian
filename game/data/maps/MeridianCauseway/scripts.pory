@@ -28,6 +28,7 @@ script MeridianCauseway_EastGauge {
 
 script MeridianCauseway_Sol {
     trainerbattle_single(TRAINER_MERIDIAN_SOL, MeridianCauseway_SolIntro, MeridianCauseway_SolLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_SOL, MeridianCauseway_SolRematchIntro, MeridianCauseway_SolLost)
     msgbox(format("The west gauge? Down the sand track. Tell my Shroomish he can't have the whole shade to himself."), MSGBOX_NPC)
 }
 
@@ -41,6 +42,7 @@ text MeridianCauseway_SolLost {
 
 script MeridianCauseway_Nella {
     trainerbattle_single(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaIntro, MeridianCauseway_NellaLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaRematchIntro, MeridianCauseway_NellaLost)
     msgbox(format("Tick. Tick. Still a blank ribbon. Makes you want to give it a shake, doesn't it?\pAt least the Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
 }
 
@@ -58,6 +60,7 @@ script MeridianCauseway_MarshSign {
 
 script MeridianCauseway_MarshLass {
     trainerbattle_single(TRAINER_MERIDIAN_MARSH_LASS, MeridianCauseway_MarshLassIntro, MeridianCauseway_MarshLassLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_MARSH_LASS, MeridianCauseway_MarshLassRematchIntro, MeridianCauseway_MarshLassLost)
     msgbox(format("I thought Lotad was a leaf until it sneezed. I sneezed back. Now it follows me everywhere."), MSGBOX_NPC)
 }
 
@@ -71,6 +74,7 @@ text MeridianCauseway_MarshLassLost {
 
 script MeridianCauseway_InletFisher {
     trainerbattle_single(TRAINER_MERIDIAN_INLET_FISHER, MeridianCauseway_InletFisherIntro, MeridianCauseway_InletFisherLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_INLET_FISHER, MeridianCauseway_InletFisherRematchIntro, MeridianCauseway_InletFisherLost)
     msgbox(format("That angler in LANTERN TOWN taught me to fish here. Took me a week to learn to sit still."), MSGBOX_NPC)
 }
 
@@ -84,6 +88,7 @@ text MeridianCauseway_InletFisherLost {
 
 script MeridianCauseway_SandbarFisher {
     trainerbattle_single(TRAINER_MERIDIAN_SANDBAR_FISHER, MeridianCauseway_SandbarFisherIntro, MeridianCauseway_SandbarFisherLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_SANDBAR_FISHER, MeridianCauseway_SandbarFisherRematchIntro, MeridianCauseway_SandbarFisherLost)
     msgbox(format("See the ripples coming off the bridge pilings? I try to land my line just past them."), MSGBOX_NPC)
 }
 
@@ -93,4 +98,24 @@ text MeridianCauseway_SandbarFisherIntro {
 
 text MeridianCauseway_SandbarFisherLost {
     "Binacle! Let go of my sleeve!"
+}
+
+text MeridianCauseway_SolRematchIntro {
+    format("My team heard that beep over the river. Ready?")
+}
+
+text MeridianCauseway_NellaRematchIntro {
+    format("I found a dry spot on the bridge. Come on over!")
+}
+
+text MeridianCauseway_MarshLassRematchIntro {
+    format("The reeds are all still. Let's give them something to rustle about.")
+}
+
+text MeridianCauseway_InletFisherRematchIntro {
+    format("I'll pull my line in. We've got time for a quick battle.")
+}
+
+text MeridianCauseway_SandbarFisherRematchIntro {
+    format("Something tugged my line again. It can wait this time!")
 }

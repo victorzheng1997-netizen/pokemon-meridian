@@ -22,6 +22,7 @@ script MeridianReedwaterLoop_WeirSign {
 
 script MeridianReedwaterLoop_Moss {
     trainerbattle_single(TRAINER_MERIDIAN_REEDWATER_MOSS, MeridianReedwaterLoop_MossIntro, MeridianReedwaterLoop_MossLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_REEDWATER_MOSS, MeridianReedwaterLoop_MossRematchIntro, MeridianReedwaterLoop_MossLost)
     msgbox(format("See where the little ripples stop? Drop your line just past there."), MSGBOX_NPC)
 }
 
@@ -35,6 +36,7 @@ text MeridianReedwaterLoop_MossLost {
 
 script MeridianReedwaterLoop_Pike {
     trainerbattle_single(TRAINER_MERIDIAN_REEDWATER_PIKE, MeridianReedwaterLoop_PikeIntro, MeridianReedwaterLoop_PikeLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_REEDWATER_PIKE, MeridianReedwaterLoop_PikeRematchIntro, MeridianReedwaterLoop_PikeLost)
     msgbox(format("My brother fishes off the other platform. He won't say it, but he taught me everything I know."), MSGBOX_NPC)
 }
 
@@ -48,6 +50,7 @@ text MeridianReedwaterLoop_PikeLost {
 
 script MeridianReedwaterLoop_Sana {
     trainerbattle_single(TRAINER_MERIDIAN_REEDWATER_SANA, MeridianReedwaterLoop_SanaIntro, MeridianReedwaterLoop_SanaLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_REEDWATER_SANA, MeridianReedwaterLoop_SanaRematchIntro, MeridianReedwaterLoop_SanaLost)
     msgbox(format("I put a blanket down by the pond once. By the time I had my lunch out, three Lotad had joined me."), MSGBOX_NPC)
 }
 
@@ -61,6 +64,7 @@ text MeridianReedwaterLoop_SanaLost {
 
 script MeridianReedwaterLoop_Nico {
     trainerbattle_single(TRAINER_MERIDIAN_REEDWATER_NICO, MeridianReedwaterLoop_NicoIntro, MeridianReedwaterLoop_NicoLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_REEDWATER_NICO, MeridianReedwaterLoop_NicoRematchIntro, MeridianReedwaterLoop_NicoLost)
     msgbox(format("If you stand really still by the reeds, Surskit come out and skate. You're allowed to blink."), MSGBOX_NPC)
 }
 
@@ -78,4 +82,20 @@ script MeridianReedwaterLoop_NetBall {
 
 script MeridianReedwaterLoop_Ether {
     finditem(ITEM_ETHER)
+}
+
+text MeridianReedwaterLoop_MossRematchIntro {
+    format("We took the long way round the reeds. Fancy a battle before we head home?")
+}
+
+text MeridianReedwaterLoop_PikeRematchIntro {
+    format("I brought two floats today. My team can keep the first!")
+}
+
+text MeridianReedwaterLoop_SanaRematchIntro {
+    format("We've been keeping pace with each other all morning. Want to join us?")
+}
+
+text MeridianReedwaterLoop_NicoRematchIntro {
+    format("My sleeves are rolled up this time. All clear for another battle!")
 }

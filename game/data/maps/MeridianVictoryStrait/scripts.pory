@@ -47,6 +47,7 @@ script MeridianVictoryStrait_RayquazaArrival {
 
 script MeridianVictoryStrait_Eda {
     trainerbattle_single(TRAINER_MERIDIAN_STRAIT_EDA, MeridianVictoryStrait_EdaIntro, MeridianVictoryStrait_EdaLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_STRAIT_EDA, MeridianVictoryStrait_EdaRematchIntro, MeridianVictoryStrait_EdaLost)
     msgbox(format("If you need to catch your breath, the little ring of sand to the east is a good place."), MSGBOX_NPC)
 }
 
@@ -60,6 +61,7 @@ text MeridianVictoryStrait_EdaLost {
 
 script MeridianVictoryStrait_Tavis {
     trainerbattle_single(TRAINER_MERIDIAN_STRAIT_TAVIS, MeridianVictoryStrait_TavisIntro, MeridianVictoryStrait_TavisLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_STRAIT_TAVIS, MeridianVictoryStrait_TavisRematchIntro, MeridianVictoryStrait_TavisLost)
     msgbox(format("The pool under that tall rock to the west is deep enough to swallow a whole line. Bring a strong rod."), MSGBOX_NPC)
 }
 
@@ -73,6 +75,7 @@ text MeridianVictoryStrait_TavisLost {
 
 script MeridianVictoryStrait_Merrit {
     trainerbattle_single(TRAINER_MERIDIAN_STRAIT_MERRIT, MeridianVictoryStrait_MerritIntro, MeridianVictoryStrait_MerritLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_STRAIT_MERRIT, MeridianVictoryStrait_MerritRematchIntro, MeridianVictoryStrait_MerritLost)
     msgbox(format("Keep to this calm water on the way back. I tried swimming up the race once. The sea won."), MSGBOX_NPC)
 }
 
@@ -86,6 +89,7 @@ text MeridianVictoryStrait_MerritLost {
 
 script MeridianVictoryStrait_Naia {
     trainerbattle_single(TRAINER_MERIDIAN_STRAIT_NAIA, MeridianVictoryStrait_NaiaIntro, MeridianVictoryStrait_NaiaLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_STRAIT_NAIA, MeridianVictoryStrait_NaiaRematchIntro, MeridianVictoryStrait_NaiaLost)
     msgbox(format("There's sand all round the foot of the cliffs. My Gyarados likes it when I walk beside it for a bit."), MSGBOX_NPC)
 }
 
@@ -103,4 +107,20 @@ script MeridianVictoryStrait_AtollItem {
 
 script MeridianVictoryStrait_RoadSign {
     msgbox(format("VICTORY ROAD {DOWN_ARROW}\nFollow the shore around the point."), MSGBOX_SIGN)
+}
+
+text MeridianVictoryStrait_EdaRematchIntro {
+    format("The swell's gentler here. This'll do for another battle.")
+}
+
+text MeridianVictoryStrait_TavisRematchIntro {
+    format("My team found me a sheltered spot. Come share it for a round!")
+}
+
+text MeridianVictoryStrait_MerritRematchIntro {
+    format("I know your wake by now. Welcome back!")
+}
+
+text MeridianVictoryStrait_NaiaRematchIntro {
+    format("The waves don't bother us anymore. Shall we see what does?")
 }

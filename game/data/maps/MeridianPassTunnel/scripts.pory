@@ -6,6 +6,7 @@ script MeridianPassTunnel_Item {
 
 script MeridianPassTunnel_Casper {
     trainerbattle_single(TRAINER_MERIDIAN_PASS_TUNNEL_CASPER, MeridianPassTunnel_CasperIntro, MeridianPassTunnel_CasperLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_PASS_TUNNEL_CASPER, MeridianPassTunnel_CasperRematchIntro, MeridianPassTunnel_CasperLost)
     msgbox(format("Old crews carved this tunnel by hand. You can still see the pick marks."), MSGBOX_NPC)
 }
 
@@ -19,6 +20,7 @@ text MeridianPassTunnel_CasperLost {
 
 script MeridianPassTunnel_Kirsty {
     trainerbattle_single(TRAINER_MERIDIAN_PASS_TUNNEL_KIRSTY, MeridianPassTunnel_KirstyIntro, MeridianPassTunnel_KirstyLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_PASS_TUNNEL_KIRSTY, MeridianPassTunnel_KirstyRematchIntro, MeridianPassTunnel_KirstyLost)
     msgbox(format("Something big moves through these rocks at night. I only ever hear it."), MSGBOX_NPC)
 }
 
@@ -28,4 +30,12 @@ text MeridianPassTunnel_KirstyIntro {
 
 text MeridianPassTunnel_KirstyLost {
     format("The dark doesn't like losing, though.")
+}
+
+text MeridianPassTunnel_CasperRematchIntro {
+    format("That signal bounced right off the walls. You certainly got our attention!")
+}
+
+text MeridianPassTunnel_KirstyRematchIntro {
+    format("I could hear your steps from the far end. Up for another battle?")
 }

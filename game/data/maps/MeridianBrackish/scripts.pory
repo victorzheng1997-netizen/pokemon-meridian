@@ -2,6 +2,7 @@ mapscripts MeridianBrackish_MapScripts {}
 
 script MeridianBrackish_Pip {
     trainerbattle_single(TRAINER_MERIDIAN_PIP, MeridianBrackish_PipIntro, MeridianBrackish_PipLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_PIP, MeridianBrackish_PipRematchIntro, MeridianBrackish_PipLost)
     msgbox(format("When the grass gets damp, Surskit come out like they're late for something. I look down before I put my feet anywhere."), MSGBOX_NPC)
 }
 
@@ -15,6 +16,7 @@ text MeridianBrackish_PipLost {
 
 script MeridianBrackish_Lio {
     trainerbattle_single(TRAINER_MERIDIAN_LIO, MeridianBrackish_LioIntro, MeridianBrackish_LioLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_LIO, MeridianBrackish_LioRematchIntro, MeridianBrackish_LioLost)
     msgbox(format("Dry socks? LANTERN CENTER is east, in town. Already soaked? Might as well see SHELL COVE to the south."), MSGBOX_NPC)
 }
 
@@ -50,6 +52,7 @@ script MeridianBrackish_Lantern {
 
 script MeridianBrackish_Kitto {
     trainerbattle_single(TRAINER_MERIDIAN_KITTO, MeridianBrackish_KittoIntro, MeridianBrackish_KittoLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_KITTO, MeridianBrackish_KittoRematchIntro, MeridianBrackish_KittoLost)
     msgbox(format("I wish I could skate across a puddle like Surskit. Last time I tried, I came home in one shoe."), MSGBOX_NPC)
 }
 
@@ -63,6 +66,7 @@ text MeridianBrackish_KittoLost {
 
 script MeridianBrackish_FisherBram {
     trainerbattle_single(TRAINER_MERIDIAN_FISHER_BRAM, MeridianBrackish_FisherBramIntro, MeridianBrackish_FisherBramLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_FISHER_BRAM, MeridianBrackish_FisherBramRematchIntro, MeridianBrackish_FisherBramLost)
     msgbox(format("I like this cove. I can watch the bobber and still see the lamp come on."), MSGBOX_NPC)
 }
 
@@ -72,4 +76,20 @@ text MeridianBrackish_FisherBramIntro {
 
 text MeridianBrackish_FisherBramLost {
     "There goes my quiet morning!"
+}
+
+text MeridianBrackish_PipRematchIntro {
+    format("I found another dry patch. Come on before it shrinks!")
+}
+
+text MeridianBrackish_LioRematchIntro {
+    format("I brought spare socks today. Let's see if I need them!")
+}
+
+text MeridianBrackish_KittoRematchIntro {
+    format("My team got quicker while you were away. Let's see if you can keep up!")
+}
+
+text MeridianBrackish_FisherBramRematchIntro {
+    format("The bobber hasn't budged. My team could use a stretch.")
 }

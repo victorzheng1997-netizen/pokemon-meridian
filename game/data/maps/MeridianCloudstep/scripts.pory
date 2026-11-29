@@ -14,6 +14,7 @@ script MeridianCloudstep_East {
 
 script MeridianCloudstep_Runa {
     trainerbattle_single(TRAINER_MERIDIAN_RUNA, MeridianCloudstep_RunaIntro, MeridianCloudstep_RunaLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_RUNA, MeridianCloudstep_RunaRematchIntro, MeridianCloudstep_RunaLost)
     msgbox(format("The sheltered grass has Snover. Listen for it shaking snow off its branches."), MSGBOX_NPC)
 }
 
@@ -27,6 +28,7 @@ text MeridianCloudstep_RunaLost {
 
 script MeridianCloudstep_Tess {
     trainerbattle_single(TRAINER_MERIDIAN_TESS, MeridianCloudstep_TessIntro, MeridianCloudstep_TessLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_TESS, MeridianCloudstep_TessRematchIntro, MeridianCloudstep_TessLost)
     msgbox(format("Take the stairs at the next bend. If you need to heal, HIGHMOOR's clinic is the way we came."), MSGBOX_NPC)
 }
 
@@ -40,6 +42,7 @@ text MeridianCloudstep_TessLost {
 
 script MeridianCloudstep_Siv {
     trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_SIV, MeridianCloudstep_SivIntro, MeridianCloudstep_SivLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_CLOUDSTEP_SIV, MeridianCloudstep_SivRematchIntro, MeridianCloudstep_SivLost)
     msgbox(format("Follow the snow east, then take the stone stairs down. COLDRUN's just past the trees."), MSGBOX_NPC)
 }
 
@@ -53,6 +56,7 @@ text MeridianCloudstep_SivLost {
 
 script MeridianCloudstep_Yara {
     trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_YARA, MeridianCloudstep_YaraIntro, MeridianCloudstep_YaraLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_CLOUDSTEP_YARA, MeridianCloudstep_YaraRematchIntro, MeridianCloudstep_YaraLost)
     msgbox(format("Thick fur, thick fat. My two don't mind this weather one bit."), MSGBOX_NPC)
 }
 
@@ -66,6 +70,7 @@ text MeridianCloudstep_YaraLost {
 
 script MeridianCloudstep_Torin {
     trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_TORIN, MeridianCloudstep_TorinIntro, MeridianCloudstep_TorinLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_CLOUDSTEP_TORIN, MeridianCloudstep_TorinRematchIntro, MeridianCloudstep_TorinLost)
     msgbox(format("Snover hide in grass like this, right below the snow line. Listen for the rustle."), MSGBOX_NPC)
 }
 
@@ -79,6 +84,7 @@ text MeridianCloudstep_TorinLost {
 
 script MeridianCloudstep_Maeve {
     trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_MAEVE, MeridianCloudstep_MaeveIntro, MeridianCloudstep_MaeveLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_CLOUDSTEP_MAEVE, MeridianCloudstep_MaeveRematchIntro, MeridianCloudstep_MaeveLost)
     msgbox(format("If the snow ever buries the trail, look for the stone stairs. We keep those clear."), MSGBOX_NPC)
 }
 
@@ -92,6 +98,7 @@ text MeridianCloudstep_MaeveLost {
 
 script MeridianCloudstep_Leif {
     trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_LEIF, MeridianCloudstep_LeifIntro, MeridianCloudstep_LeifLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_CLOUDSTEP_LEIF, MeridianCloudstep_LeifRematchIntro, MeridianCloudstep_LeifLost)
     msgbox(format("Go read the cairn. Travelers have been stacking stones on it for years."), MSGBOX_NPC)
 }
 
@@ -105,6 +112,7 @@ text MeridianCloudstep_LeifLost {
 
 script MeridianCloudstep_Sonja {
     trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_SONJA, MeridianCloudstep_SonjaIntro, MeridianCloudstep_SonjaLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_CLOUDSTEP_SONJA, MeridianCloudstep_SonjaRematchIntro, MeridianCloudstep_SonjaLost)
     msgbox(format("PETRA runs COLDRUN's GYM. Her Ice types hit hard, so bring something that hits back."), MSGBOX_NPC)
 }
 
@@ -122,4 +130,36 @@ script MeridianCloudstep_Cairn {
 
 script MeridianCloudstep_CairnItem {
     finditem(ITEM_ICY_ROCK)
+}
+
+text MeridianCloudstep_RunaRematchIntro {
+    format("You can see the valley again! Take a look before we battle.")
+}
+
+text MeridianCloudstep_TessRematchIntro {
+    format("The path's clear now. It's a good time for another round.")
+}
+
+text MeridianCloudstep_SivRematchIntro {
+    format("My team likes the cold. I've learned to bring thicker gloves.")
+}
+
+text MeridianCloudstep_YaraRematchIntro {
+    format("My hands are cold. A battle should warm them up!")
+}
+
+text MeridianCloudstep_TorinRematchIntro {
+    format("We were watching the clouds pile up. Want to give us something to do?")
+}
+
+text MeridianCloudstep_MaeveRematchIntro {
+    format("My team was halfway up the hill when your signal went off. Here we are!")
+}
+
+text MeridianCloudstep_LeifRematchIntro {
+    format("The wind keeps taking my words. I'll just point at the battlefield!")
+}
+
+text MeridianCloudstep_SonjaRematchIntro {
+    format("It's bright above the clouds today. Good weather for a battle.")
 }

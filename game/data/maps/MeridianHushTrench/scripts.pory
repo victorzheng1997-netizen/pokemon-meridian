@@ -40,6 +40,7 @@ script MeridianHushTrench_Healer {
 
 script MeridianHushTrench_Ebb {
     trainerbattle_single(TRAINER_MERIDIAN_HUSH_EBB, MeridianHushTrench_EbbIntro, MeridianHushTrench_EbbLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_HUSH_EBB, MeridianHushTrench_EbbRematchIntro, MeridianHushTrench_EbbLost)
     msgbox(format("The stones mark the quiet water. Go by those when the tide turns."), MSGBOX_NPC)
 }
 
@@ -53,6 +54,7 @@ text MeridianHushTrench_EbbLost {
 
 script MeridianHushTrench_Dane {
     trainerbattle_single(TRAINER_MERIDIAN_HUSH_DANE, MeridianHushTrench_DaneIntro, MeridianHushTrench_DaneLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_HUSH_DANE, MeridianHushTrench_DaneRematchIntro, MeridianHushTrench_DaneLost)
     msgbox(format("That light was a Chinchou. I think it was watching us."), MSGBOX_NPC)
 }
 
@@ -66,6 +68,7 @@ text MeridianHushTrench_DaneLost {
 
 script MeridianHushTrench_Mira {
     trainerbattle_single(TRAINER_MERIDIAN_HUSH_MIRA, MeridianHushTrench_MiraIntro, MeridianHushTrench_MiraLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_HUSH_MIRA, MeridianHushTrench_MiraRematchIntro, MeridianHushTrench_MiraLost)
     msgbox(format("If the current pulls you north, come back through the gap between the stones."), MSGBOX_NPC)
 }
 
@@ -79,6 +82,7 @@ text MeridianHushTrench_MiraLost {
 
 script MeridianHushTrench_Brea {
     trainerbattle_single(TRAINER_MERIDIAN_HUSH_BREA, MeridianHushTrench_BreaIntro, MeridianHushTrench_BreaLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_HUSH_BREA, MeridianHushTrench_BreaRematchIntro, MeridianHushTrench_BreaLost)
     msgbox(format("You can stand up on the shoal. It's shallow enough to catch your breath."), MSGBOX_NPC)
 }
 
@@ -92,6 +96,7 @@ text MeridianHushTrench_BreaLost {
 
 script MeridianHushTrench_Noam {
     trainerbattle_single(TRAINER_MERIDIAN_HUSH_NOAM, MeridianHushTrench_NoamIntro, MeridianHushTrench_NoamLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_HUSH_NOAM, MeridianHushTrench_NoamRematchIntro, MeridianHushTrench_NoamLost)
     msgbox(format("The stream on this side runs back west. It'll take you right to the stones."), MSGBOX_NPC)
 }
 
@@ -139,4 +144,24 @@ script MeridianHushTrench_ShoalItem {
 
 script MeridianHushTrench_BeachItem {
     finditem(ITEM_HYPER_POTION)
+}
+
+text MeridianHushTrench_EbbRematchIntro {
+    format("It's a little quieter down here today. Time for a friendly round?")
+}
+
+text MeridianHushTrench_DaneRematchIntro {
+    format("My team was watching the current. I think it spotted you first.")
+}
+
+text MeridianHushTrench_MiraRematchIntro {
+    format("You came back! My team's been itching to stretch its fins.")
+}
+
+text MeridianHushTrench_BreaRematchIntro {
+    format("I saved this clear patch for practice. Want to try it with us?")
+}
+
+text MeridianHushTrench_NoamRematchIntro {
+    format("Hold on while I find my footing. There! Ready?")
 }

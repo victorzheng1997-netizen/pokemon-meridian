@@ -38,6 +38,7 @@ script MeridianKilnRoad_HaulTurnout {
 
 script MeridianKilnRoad_Ivo {
     trainerbattle_single(TRAINER_MERIDIAN_KILN_IVO, MeridianKilnRoad_IvoIntro, MeridianKilnRoad_IvoLost, MeridianKilnRoad_IvoWon)
+    trainerbattle_rematch(TRAINER_MERIDIAN_KILN_IVO, MeridianKilnRoad_IvoRematchIntro, MeridianKilnRoad_IvoLost)
     msgbox(format("Road's clear now. Stay on it north to CLAYTURN TOWN."), MSGBOX_NPC)
 }
 
@@ -57,6 +58,7 @@ script MeridianKilnRoad_IvoWon {
 
 script MeridianKilnRoad_Beck {
     trainerbattle_single(TRAINER_MERIDIAN_KILN_BECK, MeridianKilnRoad_BeckIntro, MeridianKilnRoad_BeckLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_KILN_BECK, MeridianKilnRoad_BeckRematchIntro, MeridianKilnRoad_BeckLost)
     msgbox(format("She'll be back listening as soon as her paws cool off."), MSGBOX_NPC)
 }
 
@@ -70,6 +72,7 @@ text MeridianKilnRoad_BeckLost {
 
 script MeridianKilnRoad_Nell {
     trainerbattle_single(TRAINER_MERIDIAN_KILN_NELL, MeridianKilnRoad_NellIntro, MeridianKilnRoad_NellLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_KILN_NELL, MeridianKilnRoad_NellRematchIntro, MeridianKilnRoad_NellLost)
     msgbox(format("Stand at the edge of the load while it's tipping. I learned that part first."), MSGBOX_NPC)
 }
 
@@ -83,6 +86,7 @@ text MeridianKilnRoad_NellLost {
 
 script MeridianKilnRoad_Sal {
     trainerbattle_single(TRAINER_MERIDIAN_KILN_SAL, MeridianKilnRoad_SalIntro, MeridianKilnRoad_SalLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_KILN_SAL, MeridianKilnRoad_SalRematchIntro, MeridianKilnRoad_SalLost)
     msgbox(format("I'll keep her hooked up till my hands stop shaking."), MSGBOX_NPC)
 }
 
@@ -96,6 +100,7 @@ text MeridianKilnRoad_SalLost {
 
 script MeridianKilnRoad_Edda {
     trainerbattle_single(TRAINER_MERIDIAN_KILN_EDDA, MeridianKilnRoad_EddaIntro, MeridianKilnRoad_EddaLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_KILN_EDDA, MeridianKilnRoad_EddaRematchIntro, MeridianKilnRoad_EddaLost)
     msgbox(format("If you go north, don't cut through the ash. You'll carry it all the way to town."), MSGBOX_NPC)
 }
 
@@ -105,4 +110,24 @@ text MeridianKilnRoad_EddaIntro {
 
 text MeridianKilnRoad_EddaLost {
     format("Plenty of heat left in those bricks.")
+}
+
+text MeridianKilnRoad_IvoRematchIntro {
+    format("The dust has settled. Fancy going another round before the next cart?")
+}
+
+text MeridianKilnRoad_BeckRematchIntro {
+    format("We heard your signal over the kiln. Go on, then!")
+}
+
+text MeridianKilnRoad_NellRematchIntro {
+    format("I got that load round the bend without dropping a brick. Let's see how I do here.")
+}
+
+text MeridianKilnRoad_SalRematchIntro {
+    format("I braked the cart this time. My team can put all that push into a battle!")
+}
+
+text MeridianKilnRoad_EddaRematchIntro {
+    format("The bricks can cool a little longer. How about another battle?")
 }

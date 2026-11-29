@@ -49,6 +49,7 @@ script MeridianHeadlandLedge_Rayquaza {
 
 script MeridianHeadlandLedge_Nell {
     trainerbattle_single(TRAINER_MERIDIAN_VR_NELL, MeridianHeadlandLedge_NellIntro, MeridianHeadlandLedge_NellLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_VR_NELL, MeridianHeadlandLedge_NellRematchIntro, MeridianHeadlandLedge_NellLost)
     msgbox(format("The old terrace is out that way. I leave it to whatever's up there."), MSGBOX_NPC)
 }
 
@@ -62,4 +63,8 @@ text MeridianHeadlandLedge_NellLost {
 
 script MeridianHeadlandLedge_LedgeItem {
     finditem(ITEM_MAX_REVIVE)
+}
+
+text MeridianHeadlandLedge_NellRematchIntro {
+    format("We caught our breath up here. Ready for another round?")
 }

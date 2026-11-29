@@ -10,6 +10,7 @@ script MeridianTidetop_EastSign {
 
 script MeridianTidetop_Hollis {
     trainerbattle_single(TRAINER_MERIDIAN_HOLLIS, MeridianTidetop_HollisIntro, MeridianTidetop_HollisLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_HOLLIS, MeridianTidetop_HollisRematchIntro, MeridianTidetop_HollisLost)
     msgbox(format("There! Did you catch the wingbeat? That's a Starly coming in low for bugs. By the time you point, it's gone."), MSGBOX_NPC)
 }
 
@@ -23,6 +24,7 @@ text MeridianTidetop_HollisLost {
 
 script MeridianTidetop_Ren {
     trainerbattle_single(TRAINER_MERIDIAN_REN, MeridianTidetop_RenIntro, MeridianTidetop_RenLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_REN, MeridianTidetop_RenRematchIntro, MeridianTidetop_RenLost)
     msgbox(format("You wouldn't think legs that small could keep up. Try following a Venipede home."), MSGBOX_NPC)
 }
 
@@ -46,6 +48,7 @@ text MeridianTidetop_RenLost {
 
 script MeridianTidetop_Posy {
     trainerbattle_single(TRAINER_MERIDIAN_TIDETOP_POSY, MeridianTidetop_PosyIntro, MeridianTidetop_PosyLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_TIDETOP_POSY, MeridianTidetop_PosyRematchIntro, MeridianTidetop_PosyLost)
     msgbox(format("Up on the lookout, even Shinx sits still. For about three breaths."), MSGBOX_NPC)
 }
 
@@ -59,6 +62,7 @@ text MeridianTidetop_PosyLost {
 
 script MeridianTidetop_Oates {
     trainerbattle_single(TRAINER_MERIDIAN_TIDETOP_OATES, MeridianTidetop_OatesIntro, MeridianTidetop_OatesLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_TIDETOP_OATES, MeridianTidetop_OatesRematchIntro, MeridianTidetop_OatesLost)
     msgbox(format("Take the path around the east side of the bluff. The view's worth the climb. The way down's one good hop!"), MSGBOX_NPC)
 }
 
@@ -72,6 +76,7 @@ text MeridianTidetop_OatesLost {
 
 script MeridianTidetop_Percy {
     trainerbattle_single(TRAINER_MERIDIAN_TIDETOP_PERCY, MeridianTidetop_PercyIntro, MeridianTidetop_PercyLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_TIDETOP_PERCY, MeridianTidetop_PercyRematchIntro, MeridianTidetop_PercyLost)
     msgbox(format("Got a rod? Try a cast farther up the bank. I'll mind this spot. I'm good at sitting."), MSGBOX_NPC)
 }
 
@@ -89,4 +94,24 @@ script MeridianTidetop_LookoutPotion {
 
 script MeridianTidetop_TidepoolBall {
     finditem(ITEM_GREAT_BALL)
+}
+
+text MeridianTidetop_HollisRematchIntro {
+    format("I heard you coming before my team did this time. Well, almost.")
+}
+
+text MeridianTidetop_RenRematchIntro {
+    format("I've given up counting legs. Ready to see how fast they move?")
+}
+
+text MeridianTidetop_PosyRematchIntro {
+    format("My team raced its shadow up the trail. I think you're next!")
+}
+
+text MeridianTidetop_OatesRematchIntro {
+    format("We ate before the climb this time. Ready for a round?")
+}
+
+text MeridianTidetop_PercyRematchIntro {
+    format("There you are! I was starting to doze off, too.")
 }

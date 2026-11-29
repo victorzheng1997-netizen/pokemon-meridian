@@ -18,6 +18,7 @@ script MeridianWrackyard_BreakersYard {
 
 script MeridianWrackyard_Dax {
     trainerbattle_single(TRAINER_MERIDIAN_DAX, MeridianWrackyard_DaxIntro, MeridianWrackyard_DaxLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_DAX, MeridianWrackyard_DaxRematchIntro, MeridianWrackyard_DaxLost)
     msgbox(format("Sandile digs under the scrap. Give it time and it'll turn up with half a ship."), MSGBOX_NPC)
 }
 
@@ -31,6 +32,7 @@ text MeridianWrackyard_DaxLost {
 
 script MeridianWrackyard_Mack {
     trainerbattle_single(TRAINER_MERIDIAN_MACK, MeridianWrackyard_MackIntro, MeridianWrackyard_MackLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_MACK, MeridianWrackyard_MackRematchIntro, MeridianWrackyard_MackLost)
     msgbox(format("I'm heading home. If you need to patch up, the clinic's on COPPERHOLD's lower street."), MSGBOX_NPC)
 }
 
@@ -54,6 +56,7 @@ script MeridianWrackyard_SoftSand {
 
 script MeridianWrackyard_Venn {
     trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_VENN, MeridianWrackyard_VennIntro, MeridianWrackyard_VennLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_WRACKYARD_VENN, MeridianWrackyard_VennRematchIntro, MeridianWrackyard_VennLost)
     msgbox(format("Keep climbing. The road bends east at the old lift."), MSGBOX_NPC)
 }
 
@@ -67,6 +70,7 @@ text MeridianWrackyard_VennLost {
 
 script MeridianWrackyard_Bryn {
     trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_BRYN, MeridianWrackyard_BrynIntro, MeridianWrackyard_BrynLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_WRACKYARD_BRYN, MeridianWrackyard_BrynRematchIntro, MeridianWrackyard_BrynLost)
     msgbox(format("We pull the rivets before we cut the plates. Miss one and the saw lets you know."), MSGBOX_NPC)
 }
 
@@ -80,6 +84,7 @@ text MeridianWrackyard_BrynLost {
 
 script MeridianWrackyard_Ned {
     trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_NED, MeridianWrackyard_NedIntro, MeridianWrackyard_NedLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_WRACKYARD_NED, MeridianWrackyard_NedRematchIntro, MeridianWrackyard_NedLost)
     msgbox(format("You can hop west off the ledge to get back to the haul road."), MSGBOX_NPC)
 }
 
@@ -93,6 +98,7 @@ text MeridianWrackyard_NedLost {
 
 script MeridianWrackyard_Gus {
     trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_GUS, MeridianWrackyard_GusIntro, MeridianWrackyard_GusLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_WRACKYARD_GUS, MeridianWrackyard_GusRematchIntro, MeridianWrackyard_GusLost)
     msgbox(format("I come up here to get away from the saws. You can hear the gulls from this far up."), MSGBOX_NPC)
 }
 
@@ -112,4 +118,28 @@ script MeridianWrackyard_RockyHelmet {
         removeobject(LOCALID_MERIDIAN_WRACKYARD_ROCKY_HELMET)
     }
     release
+}
+
+text MeridianWrackyard_DaxRematchIntro {
+    format("Watch that stack of scrap. There's a clear spot right here.")
+}
+
+text MeridianWrackyard_MackRematchIntro {
+    format("I got the load off the road. You've caught us on our break.")
+}
+
+text MeridianWrackyard_VennRematchIntro {
+    format("I brushed the grit off my boots. Give me a minute and it'll be back!")
+}
+
+text MeridianWrackyard_BrynRematchIntro {
+    format("The last wagon's gone. Come on, let's use the lane.")
+}
+
+text MeridianWrackyard_NedRematchIntro {
+    format("My team perks right up when that thing beeps. I guess we're battling!")
+}
+
+text MeridianWrackyard_GusRematchIntro {
+    format("I found a bolt that fits! Stick around for a battle while I remember where it goes.")
 }

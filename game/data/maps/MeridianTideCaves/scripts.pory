@@ -9,6 +9,7 @@ mapscripts MeridianTideCaves_MapScripts {
 
 script MeridianTideCaves_Reeve {
     trainerbattle_single(TRAINER_MERIDIAN_REEVE, MeridianTideCaves_ReeveIntro, MeridianTideCaves_ReeveLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_REEVE, MeridianTideCaves_ReeveRematchIntro, MeridianTideCaves_ReeveLost)
     msgbox(format("Get your boots wet and you'll feel it all the way home. Stick to the west wall. We left berries behind the pool."), MSGBOX_NPC)
 }
 
@@ -22,6 +23,7 @@ text MeridianTideCaves_ReeveLost {
 
 script MeridianTideCaves_Inlet {
     trainerbattle_single(TRAINER_MERIDIAN_INLET, MeridianTideCaves_InletIntro, MeridianTideCaves_InletLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_INLET, MeridianTideCaves_InletRematchIntro, MeridianTideCaves_InletLost)
     if (flag(FLAG_BADGE01_GET)) {
         msgbox(format("Hear that thumping? The Makuhita are at it again. I wouldn't stand under a loose stone when they get going."), MSGBOX_NPC)
     } else {
@@ -71,4 +73,12 @@ script MeridianTideCaves_FenrowLedger {
     msgbox(format("A ledger is tucked under the rock.\pREEDBUD TOWN\nNew gauge fitted. No marks since.\pA note in the margin reads: Keep the old drum. Compare it at the SLUICE WORKS.\pA ladder beside the ledger leads up to TIDETOP TRAIL."), MSGBOX_SIGN)
     setflag(FLAG_MERIDIAN_LEDGER_READ)
     release
+}
+
+text MeridianTideCaves_ReeveRematchIntro {
+    format("Tide's low again. Let's see who holds their ground this time.")
+}
+
+text MeridianTideCaves_InletRematchIntro {
+    format("My team knows every puddle in here. Let's try the dry patch!")
 }

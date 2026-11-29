@@ -64,6 +64,7 @@ script MeridianCopperline_Winch {
 
 script MeridianCopperline_Bram {
     trainerbattle_single(TRAINER_MERIDIAN_BRAM, MeridianCopperline_BramIntro, MeridianCopperline_BramLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_BRAM, MeridianCopperline_BramRematchIntro, MeridianCopperline_BramLost)
     msgbox(format("Boldore waits out the worst of the wind against the rocks. Try looking there."), MSGBOX_NPC)
 }
 
@@ -87,6 +88,7 @@ script MeridianCopperline_HardStone {
 
 script MeridianCopperline_Lis {
     trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_LIS, MeridianCopperline_LisIntro, MeridianCopperline_LisLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COPPERLINE_LIS, MeridianCopperline_LisRematchIntro, MeridianCopperline_LisLost)
     msgbox(format("Corwin's birds dive fast. Electric moves knock them right out of the sky.\pThere's Manectric in the grass back there, if you need one."), MSGBOX_NPC)
 }
 
@@ -100,6 +102,7 @@ text MeridianCopperline_LisLost {
 
 script MeridianCopperline_Rho {
     trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_RHO, MeridianCopperline_RhoIntro, MeridianCopperline_RhoLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COPPERLINE_RHO, MeridianCopperline_RhoRematchIntro, MeridianCopperline_RhoLost)
     msgbox(format("From up here you can see the whole ridge.\pThe pass between those rocks is the only way east."), MSGBOX_NPC)
 }
 
@@ -113,6 +116,7 @@ text MeridianCopperline_RhoLost {
 
 script MeridianCopperline_Thane {
     trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_THANE, MeridianCopperline_ThaneIntro, MeridianCopperline_ThaneLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COPPERLINE_THANE, MeridianCopperline_ThaneRematchIntro, MeridianCopperline_ThaneLost)
     msgbox(format("Boldore can tough out a Flying move. That's handy against a Flying Gym."), MSGBOX_NPC)
 }
 
@@ -126,6 +130,7 @@ text MeridianCopperline_ThaneLost {
 
 script MeridianCopperline_Wren {
     trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_WREN, MeridianCopperline_WrenIntro, MeridianCopperline_WrenLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COPPERLINE_WREN, MeridianCopperline_WrenRematchIntro, MeridianCopperline_WrenLost)
     msgbox(format("I'm going to try lunch again. Down there, out of the wind."), MSGBOX_NPC)
 }
 
@@ -139,6 +144,7 @@ text MeridianCopperline_WrenLost {
 
 script MeridianCopperline_Avery {
     trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_AVERY, MeridianCopperline_AveryIntro, MeridianCopperline_AveryLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COPPERLINE_AVERY, MeridianCopperline_AveryRematchIntro, MeridianCopperline_AveryLost)
     msgbox(format("Swellow get stronger when they're hurt or burned. Don't give them a reason to."), MSGBOX_NPC)
 }
 
@@ -152,6 +158,7 @@ text MeridianCopperline_AveryLost {
 
 script MeridianCopperline_Rowan {
     trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_ROWAN, MeridianCopperline_RowanIntro, MeridianCopperline_RowanLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COPPERLINE_ROWAN, MeridianCopperline_RowanRematchIntro, MeridianCopperline_RowanLost)
     msgbox(format("Magnemite clings to my tent poles when lightning's around.\pPretty useful, really."), MSGBOX_NPC)
 }
 
@@ -165,6 +172,7 @@ text MeridianCopperline_RowanLost {
 
 script MeridianCopperline_Perrin {
     trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_PERRIN, MeridianCopperline_PerrinIntro, MeridianCopperline_PerrinLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_COPPERLINE_PERRIN, MeridianCopperline_PerrinRematchIntro, MeridianCopperline_PerrinLost)
     msgbox(format("Gligar glides down off those rocks without flapping once.\pI could watch it all day."), MSGBOX_NPC)
 }
 
@@ -186,4 +194,36 @@ script MeridianCopperline_LookoutSign {
 
 script MeridianCopperline_WindbreakSign {
     msgbox(format("WINDBREAK VILLAGE ahead\pRest at the shelter. HIGHMOOR TOWN is just past it."), MSGBOX_SIGN)
+}
+
+text MeridianCopperline_BramRematchIntro {
+    format("The rails have stopped humming. Let's have a battle while it's quiet.")
+}
+
+text MeridianCopperline_LisRematchIntro {
+    format("The winch can wait. I've been looking forward to this.")
+}
+
+text MeridianCopperline_RhoRematchIntro {
+    format("You can feel the wind from here today. Mind your hat!")
+}
+
+text MeridianCopperline_ThaneRematchIntro {
+    format("We made the climb without stopping once. Fancy another test?")
+}
+
+text MeridianCopperline_WrenRematchIntro {
+    format("The breeze has swung around. My birds noticed before I did.")
+}
+
+text MeridianCopperline_AveryRematchIntro {
+    format("I've got a good view from up here. Step over and we'll battle.")
+}
+
+text MeridianCopperline_RowanRematchIntro {
+    format("We can take a break from counting rails. My team looks ready.")
+}
+
+text MeridianCopperline_PerrinRematchIntro {
+    format("The wind's in our backs this time. Let's see how far we get!")
 }

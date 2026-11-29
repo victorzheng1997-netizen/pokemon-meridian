@@ -47,6 +47,7 @@ script MeridianSedgeFlats_QuaySign {
 
 script MeridianSedgeFlats_Linn {
     trainerbattle_single(TRAINER_MERIDIAN_LINN, MeridianSedgeFlats_LinnIntro, MeridianSedgeFlats_LinnLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_LINN, MeridianSedgeFlats_LinnRematchIntro, MeridianSedgeFlats_LinnLost)
     msgbox(format("Saw a Buizel hit a hot brick with Water Gun once. You could hear the hiss from the road.\pI'd like to try that on TILDA's team."), MSGBOX_NPC)
 }
 
@@ -56,4 +57,8 @@ text MeridianSedgeFlats_LinnIntro {
 
 text MeridianSedgeFlats_LinnLost {
     "You really sent us spinning!"
+}
+
+text MeridianSedgeFlats_LinnRematchIntro {
+    format("The flats are quiet today. We've got room for another round.")
 }

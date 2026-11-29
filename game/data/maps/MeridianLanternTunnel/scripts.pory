@@ -18,6 +18,7 @@ script MeridianLanternTunnel_QuarryLatch {
 
 script MeridianLanternTunnel_Orlo {
     trainerbattle_single(TRAINER_MERIDIAN_TUNNEL_ORLO, MeridianLanternTunnel_OrloIntro, MeridianLanternTunnel_OrloLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_TUNNEL_ORLO, MeridianLanternTunnel_OrloRematchIntro, MeridianLanternTunnel_OrloLost)
     msgbox(format("There used to be two carts on this road. When they met, one of us had to pull all the way back. I got good at walking backward."), MSGBOX_NPC)
 }
 
@@ -39,4 +40,8 @@ script MeridianLanternTunnel_SuperPotion {
 
 script MeridianLanternTunnel_HardStone {
     finditem(ITEM_HARD_STONE)
+}
+
+text MeridianLanternTunnel_OrloRematchIntro {
+    format("No carts coming. We've got the tunnel to ourselves for a minute.")
 }

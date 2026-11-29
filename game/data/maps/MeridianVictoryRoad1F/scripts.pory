@@ -3,6 +3,7 @@ mapscripts MeridianVictoryRoad1F_MapScripts {
 
 script MeridianVictoryRoad1F_Bram {
     trainerbattle_single(TRAINER_MERIDIAN_VR_BRAM, MeridianVictoryRoad1F_BramIntro, MeridianVictoryRoad1F_BramLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_VR_BRAM, MeridianVictoryRoad1F_BramRematchIntro, MeridianVictoryRoad1F_BramLost)
     msgbox(format("The ledge above is solid. Take the bridge west."), MSGBOX_NPC)
 }
 
@@ -16,6 +17,7 @@ text MeridianVictoryRoad1F_BramLost {
 
 script MeridianVictoryRoad1F_Iris {
     trainerbattle_single(TRAINER_MERIDIAN_VR_IRIS, MeridianVictoryRoad1F_IrisIntro, MeridianVictoryRoad1F_IrisLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_VR_IRIS, MeridianVictoryRoad1F_IrisRematchIntro, MeridianVictoryRoad1F_IrisLost)
     msgbox(format("Breathe when you get outside. It is a long way from the first Gym."), MSGBOX_NPC)
 }
 
@@ -29,6 +31,7 @@ text MeridianVictoryRoad1F_IrisLost {
 
 script MeridianVictoryRoad1F_Marl {
     trainerbattle_single(TRAINER_MERIDIAN_VR_MARL, MeridianVictoryRoad1F_MarlIntro, MeridianVictoryRoad1F_MarlLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_VR_MARL, MeridianVictoryRoad1F_MarlRematchIntro, MeridianVictoryRoad1F_MarlLost)
     msgbox(format("You can cross the pool with SURF. The climb goes by the east hall."), MSGBOX_NPC)
 }
 
@@ -42,4 +45,16 @@ text MeridianVictoryRoad1F_MarlLost {
 
 script MeridianVictoryRoad1F_ShortcutItem {
     finditem(ITEM_PP_UP)
+}
+
+text MeridianVictoryRoad1F_BramRematchIntro {
+    format("The echo gave you away. My team was ready before I turned around.")
+}
+
+text MeridianVictoryRoad1F_IrisRematchIntro {
+    format("I found a quiet corner to practice. Care to join me?")
+}
+
+text MeridianVictoryRoad1F_MarlRematchIntro {
+    format("I took a breather by the water. I'm ready to go again.")
 }
