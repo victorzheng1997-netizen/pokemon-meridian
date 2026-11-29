@@ -98,7 +98,7 @@ These are the latest category scores per map, collected from every category tabl
 | Gull's Rest Heights | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-gulls-rest-g0-hub-2026-11-28) |
 | Route 16 Ferry Run | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-ferry-run-and-the-rematch-hall-2026-11-29) |
 | Route 17 Farwater Shoals | 8 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
-| Newmoon Islet | 8 | 9 | 8 | 8 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
+| Newmoon Islet | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-3-2026-11-29) |
 | Salvage rig | 8 | 8 | 8 | 9 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -484,4 +484,18 @@ R is a dash on all three maps because no trainers or items are placed yet. Chapt
 - **Chambers.** The three chambers are native layouts with the braille gate open on load. They're scored together: T 9, V 8, W 8, N 9, R 9 (the Regi), C 9, F 9, G 9.
 - **Rig fix.** It's verified in the game: the crate nooks hold and the strips are open.
 - **Dialogue.** I made a Gen 3 voice pass on Vane, Larch's chapter-2 reports, and Tera, Merrin and Greer (text only), which ships in the next build.
+
+## Claude review: survey chapter 3 (2026-11-29)
+
+**ROM:** Sol's `e2d25b9` (ROM `ab254897…`, `.local/qa/sol-survey-chapter-3/`). [Frames](.local/qa/sol-survey-chapter-3/review.png)
+
+**Accepted.**
+- **The Heights scene.** The moonrise night palette reads well on the Heights rail. Cresselia sits on the promenade where the rival points.
+- **Darkrai.** Darkrai stands in the Newmoon clearing at (16, 12), the islet's landmark.
+- **Newmoon R scored at 8.** Three pickups reward the side cells:
+  - the Dusk Ball in the west pocket (8, 20), the dead end §8 asked to reward;
+  - the Max Revive on the path at (12, 24);
+  - the Lum Berry in the clearing at (20, 14).
+- **Coverage.** Sol's validation covers the wait, the decline, both rivals, all Cresselia and Darkrai outcomes, Feather recovery and fateful delivery. Hardware without an RTC is untested. The staged moon doesn't need a clock.
+- **Dialogue.** I made a light Gen 3 pass on the harbor clerk, the Feather bag-full and receipt lines, and the rival's resolution, text only. It ships in the next build.
 

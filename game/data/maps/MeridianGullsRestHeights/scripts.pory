@@ -52,7 +52,7 @@ script MeridianGullsRestHeights_SurveyGuide {
         setvar(VAR_0x8004, MERIDIAN_SURVEY_DARKRAI)
         specialvar(VAR_RESULT, MeridianSurveyEncounterSeen)
         if (var(VAR_RESULT) == TRUE) {
-            msgbox(format("{RIVAL}: You found DARKRAI? Listen… The windows have gone dark. Folks are finally getting some sleep.\pI might turn in, too. In the morning, let's see how the shoals are doing."))
+            msgbox(format("{RIVAL}: You found DARKRAI? Look… The windows are going dark, one by one. Everyone's finally getting some sleep!\pI think I'll turn in, too. Tomorrow, let's go see how the shoals are doing."))
             closemessage
             fadescreenswapbuffers(FADE_TO_BLACK)
             setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 4)
@@ -86,7 +86,7 @@ script MeridianGullsRestHeights_Cresselia {
         if (!flag(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED)) {
             call(MeridianGullsRestHeights_LunarFeather)
             if (flag(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED)) {
-                msgbox(format("The feather's light points out to FERRY RUN.\p{RIVAL} is waiting nearby."))
+                msgbox(format("The feather's glow points out toward FERRY RUN…\p{RIVAL} is waiting nearby."))
             }
         }
     }
@@ -99,7 +99,7 @@ script(local) MeridianGullsRestHeights_LunarFeather {
         msgbox(format("A feather glimmers by the rail."))
         giveitem(ITEM_MERIDIAN_LUNAR_FEATHER)
         if (var(VAR_RESULT) != TRUE) {
-            msgbox(format("There's no room in the BAG. You can come back for the feather."))
+            msgbox(format("Your BAG is full… Make some room, then come back for the feather."))
             return
         }
     }
