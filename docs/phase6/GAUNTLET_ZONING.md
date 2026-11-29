@@ -220,3 +220,15 @@ Vane takes a seat only if the story allows it. Sol drafts the Brain lines and Cl
 **Not covered.** The doors and lobbies are unchanged since the G0 v2 walk. Corwin's and Finn's symbol screens, gold and repeat Brain bouts, doubles, full seven-bout streaks, the BP tutors and recorded replays weren't sampled. They go to Neon's streak matrix after its reset.
 
 Next is **G2: Dome and Palace**, with Sable and Liss.
+
+## 13. G2 review (Claude, 2026-11-29)
+
+**Accepted.** Sol's `44d8dfb`, ROM `f14cb7c4…`.
+- **Brains.** Sable (#806, Drake's art) runs dragons: silver Altaria, Flygon and Haxorus; gold Salamence, Garchomp and Altaria. Liss (#807, Glacia's art) runs Fairies: silver Mawile, Azumarill and Clefable; gold Gardevoir, Sylveon and Mawile.
+- **Legality.** Zero issues across 947 pool and 42 Brain sets. The validator passed.
+- **Dome (Sol's native checks).** Preview, bracket navigation, the two-Pokémon pick and a full four-round championship all worked. Resting after round one kept the bracket through Continue. BP was earned and spent. Sable was drafted into tournament five, and a loss returned to the lobby.
+- **Palace (Sol's native checks).** Rest and Continue worked, and the seventh bout paid 4 BP that was kept. Liss appeared at bout 21, and a loss returned to the lobby. The nature styles picked native moves for three natures. The Nature Girl in Lounge5 works.
+- **Lines.** Short and in character, with no edits. One consistency nit for the next Sol brief: Liss's symbol lines don't ask for the FRONTIER PASS the way the other Brains' do.
+- **Not covered.** Symbol screens, gold and repeat fights, doubles, low-HP style shifts and recorded battles go to Neon's matrix.
+
+Next is **G3: the Pike and the Pyramid**, with Mira and Petra.
