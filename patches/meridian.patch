@@ -9410,7 +9410,8 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 -Level: 25
 +Level: 27
  Ability: Keen Eye
- - Water Pulse
+-- Water Pulse
++- Water Gun
  - Wing Attack
 @@ -17331,15 +17333,22 @@
  - Quick Attack

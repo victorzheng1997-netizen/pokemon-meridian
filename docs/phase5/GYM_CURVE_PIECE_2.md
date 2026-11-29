@@ -168,3 +168,5 @@ Neon's fair-player close-out (Renn → Halda → Corwin → Petra → Finn at Cr
 - The League balance pass (the Elite Four, Iona, Rayquaza and Finn's summit team) sets levels from this curve table (Petra 46) and Sol's hand-played checks.
 - The open items fold into the Phase 5 campaign walk, which verifies them on one earned playthrough: Finn and Petra balance, the Badge 8 pacing runs, and route/wild re-pacing.
 - Tuning happens only if the walk stalls.
+
+Campaign-walk lever 1 (2026-11-28): Renn's Pelipper Water Pulse → Water Gun, after two fair-play losses on the Fennekin Share-off line.
