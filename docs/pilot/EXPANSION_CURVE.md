@@ -15,7 +15,7 @@ The [route and dungeon inputs](expansion-curve.json) reuse existing and pilot pa
 | --- | --- | --- | --- |
 | Gemma | Route 1: 5. Route 2: 5. | Tidepool Cave: 2 existing fights | Cole, Ash, Bramble |
 | Isla | Tidetop Trail: 5 | Reedbud Pump House: 4 | Taiga, Sorrel, Mallow |
-| Tilda | Sedge Flats: 6 | Finn rematch: 1 | Kit, Pyra, Clay |
+| Tilda | Sedge Flats: 6 | Rival story rematch: 1 | Kit, Pyra, Clay |
 | Orrin | Kiln Road: 5 | | Mara, Rue, Nico |
 | Renn | Foghorn Walk: 5 | Bellmouth field office: 5. Dry Dock salvage barge: 5. | Leda, Jett, Neri, Cove |
 | Halda | Wrackyard: 6 | Copperhold relay headquarters: 5 | Luce, Coil, Mica, Ohm |
@@ -26,7 +26,7 @@ The route counts target five early trainers and five or six thereafter. The fore
 
 ## Projected median arrival levels
 
-The pair starts at Lv. 5 after the opening battle with Finn. The model rotates one participant per knockout and carries experience from each leader into the next stretch. The wild scenario splits eight wins per badge stretch across its default land tables and runs 2,000 samples. Both modeled Pokémon use Medium Slow growth and are eligible to gain experience. The projection omits team changes, catching experience, faints, repeated losses, and bonus experience effects such as traded Pokémon or Lucky Egg. It measures level and experience, with matchup difficulty left to playtests.
+The pair starts at Lv. 5 after the opening battle with Rowan or Marin. Both variants use the same parties, so the model counts one rival battle at Sedge Flats. The model rotates one participant per knockout and carries experience from each leader into the next stretch. The wild scenario splits eight wins per badge stretch across its default land tables and runs 2,000 samples. Both modeled Pokémon use Medium Slow growth and are eligible to gain experience. The projection omits team changes, catching experience, faints, repeated losses, and bonus experience effects such as traded Pokémon or Lucky Egg. It measures level and experience, with matchup difficulty left to playtests.
 
 | Leader | Ace | Main stretch fights, no wild wins, off | Main stretch fights and eight wild wins, off | Main stretch fights and eight wild wins, on |
 | --- | ---: | --- | --- | --- |

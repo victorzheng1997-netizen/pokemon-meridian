@@ -104,3 +104,7 @@ Neon is out of usage until about 2026-12-02. Sol's own mGBA checks plus Claude's
 - **Dialogue:** the 83 new lines read warm and local. Two small edits, text only, in `c012425`.
 - **Open:** Sol's evolution-parser correction to the Gen 9 checker was local. It should land in `scripts/qa/` as its own commit.
 - **Untested:** whiteouts and retries, the unsampled fights and seams, and a fresh campaign. These are for the Phase 7 full-game pass.
+
+## Sedge Flats rival addition
+
+Victor approved adding the lookout rival to the Vs. Seeker roster on 2026-11-29. The optional rematch row comes after the 88 original trainers and applies after the separate story win. Rowan and Marin share the same invitations, progression checks and win history. The Dock, Glacier and Champion tiers end at Lv. 31, 45 and 58 respectively. The postgame Hall bout remains a separate planned fight.

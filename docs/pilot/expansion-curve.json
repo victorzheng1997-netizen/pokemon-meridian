@@ -20,7 +20,7 @@
     "leader": "Tilda",
     "sections": [
       {"name": "Sedge Flats", "habitat": "Sedge Flats", "trainers": ["Linn"], "required_drafts": 1, "draft": [[["TYMPOLE", 14], ["BUIZEL", 15]], [["MARILL", 15]], [["WOOPER", 15], ["MUDBRAY", 15]], [["PINECO", 16], ["LOMBRE", 16]], [["CHEWTLE", 16], ["VENIPEDE", 16]]]},
-      {"name": "Finn rematch", "trainers": ["Finn Rematch"], "required": ["Finn Rematch"]},
+      {"name": "Rival story rematch", "trainers": ["Marin Sedge"], "required": ["Marin Sedge"]},
       {"name": "Cinder Quay Gym juniors", "trainers": ["Kit", "Gym Pyra", "Gym Clay"]}
     ]
   },

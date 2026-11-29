@@ -4,7 +4,7 @@ The route through the current build, from Seabell Town to the Glacier Badge. Sav
 
 ## Shoal Badge
 
-Pick Turtwig, Fennekin, or Froakie in Larch's lab and meet Finn at the east gate. Froakie starts with Protean and a Naive nature, then gains Battle Bond when it evolves into Greninja at Lv. 36. Follow Route 1 past Lantern Center, check both gauges on Route 2, and bring the readings to Nora in Saltbloom Town. Heal and resupply in Saltbloom Town, then train in Tidepool Cave and challenge Gemma in the gym. The Shoal Badge opens the cave's inspection shelf.
+Pick Turtwig, Fennekin, or Froakie in Larch's lab and meet your rival at the east gate. Rowan faces a girl player and Marin faces a boy player. Froakie starts with Protean and a Naive nature, then gains Battle Bond when it evolves into Greninja at Lv. 36. Follow Route 1 past Lantern Center, check both gauges on Route 2, and bring the readings to Nora in Saltbloom Town. Heal and resupply in Saltbloom Town, then train in Tidepool Cave and challenge Gemma in the gym. The Shoal Badge opens the cave's inspection shelf.
 
 ## Reed Badge
 
@@ -12,7 +12,7 @@ Take the ladder beside the cave ledger to Tidetop Trail. The trail leads to Reed
 
 ## Kiln Badge
 
-Use the Reed Badge to leave Reedbud Town's east gate for Sedge Flats. Rematch Finn at the crossing, then follow the shipping records to Cinder Quay's kiln shed. Two valves open the practice floor at Tilda's gym.
+Use the Reed Badge to leave Reedbud Town's east gate for Sedge Flats. Battle your rival at the crossing, then follow the shipping records to Cinder Quay's kiln shed. Two valves open the practice floor at Tilda's gym.
 
 ## Signal Badge
 
@@ -20,7 +20,7 @@ The Kiln Badge opens the freight gate beside Cinder Gym. Follow Kiln Road past t
 
 ## Dock Badge
 
-With the Signal Badge and Pell's berth number, leave Bellmouth City east along Foghorn Walk. In Wrackford Port, follow the quay to Finn at Dry Dock's berth three. Check the water beside the hull, then use the west winch at Wrackford Gym to reach Renn. Speak to Renn after defeating him to collect the Dock Badge and Water Pulse.
+With the Signal Badge and Pell's berth number, leave Bellmouth City east along Foghorn Walk. In Wrackford Port, follow the quay to your rival at Dry Dock's berth three. Check the water beside the hull, then use the west winch at Wrackford Gym to reach Renn. Speak to Renn after defeating him to collect the Dock Badge and Water Pulse.
 
 ## Copper Badge
 
@@ -28,7 +28,7 @@ After claiming the Dock Badge, take Wrackford Port’s north road through Wracky
 
 ## Summit Badge
 
-With the Copper Badge, follow the trail north from the upper terrace into Copperline. Speak to Finn at the damaged footbridge, then turn the hand winch behind you. Cross to Highmoor Town, heal at the clinic, and open the Gym gates with the west lever followed by the east lever. Speak to Corwin after winning for the Summit Badge and TM40 Aerial Ace. Reset the receiver in the signal tower east of the Gym, then talk to Pell for the raw survey.
+With the Copper Badge, follow the trail north from the upper terrace into Copperline. Speak to your rival at the damaged footbridge, then turn the hand winch behind you. Cross to Highmoor Town, heal at the clinic, and open the Gym gates with the west lever followed by the east lever. Speak to Corwin after winning for the Summit Badge and TM40 Aerial Ace. Reset the receiver in the signal tower east of the Gym, then talk to Pell for the raw survey.
 
 ## Glacier Badge
 

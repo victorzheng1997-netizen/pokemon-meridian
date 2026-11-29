@@ -10,7 +10,7 @@
 | Route 1 | `MeridianBrackish` | Original route, two trainers, encounter table, and cove cache |
 | Lantern Center | `MeridianCenter` | Original Center layout with healing, storage access, and keeper dialogue |
 | Starter choices | Lab scripts | Turtwig, Fennekin, and Froakie, all Lv. 5. Froakie has Protean and a Naive nature. |
-| Finn | Trainer 855 | Rockruff Lv. 4 and a loss-tolerant gate battle |
+| Rival | Rowan #855 for a girl player, Marin #520 for a boy player | Rockruff Lv. 4 and a loss-tolerant gate battle |
 | Pip and Molly | Trainers 856–857 | Surskit Lv. 4, Dewpider Lv. 4, and Wingull Lv. 5 across two battles |
 | Route table | `gMeridianBrackish` | Wingull, Zigzagoon, Dewpider, Surskit, Wooper, and Lotad at Lv. 2–4 |
 | Save and whiteout | Expansion save and map APIs | Original home and Center respawn points |
@@ -60,7 +60,8 @@
 | Content | Source | State |
 | --- | --- | --- |
 | Sedge Flats | `MeridianSedgeFlats` | Reed Badge gate, the tide-gauge turnout, a shallow wooded backwater, and a dry approach to Linn's optional battle |
-| Finn's rematch | Trainer 868 | Wingull Lv. 15 and Rockruff Lv. 16. Finn clears the bridge after a win. |
+| Rival story rematch | Rowan #868 / Marin #523 | Wingull Lv. 17, Rockruff Lv. 18 and Staravia Lv. 18. The rival clears the bridge after a win. |
+| Rival Vs. Seeker rematches | Dock #521 / #524, Glacier #527 / #530, Champion #533 / #536 | The rival accepts invitations from the Sedge Flats lookout after the story battle. Pelipper, Staravia or Staraptor, and Lycanroc at Lv. 27–31, 41–45, or 54–58. |
 | Flats encounters | `gMeridianSedgeFlats` | Buizel, Mudbray, Sandile, Rolycoly, Numel, Growlithe, Tympole, and Pineco at Lv. 13–17. Buizel and Mudbray are Lv. 16–17. |
 | Cinder Quay | `MeridianCinderQuay` | Clinic, supply shop, pier reward with raised pier layering, kiln shed, north freight gate to Kiln Road that opens with the Kiln Badge, and northwest quarry mouth (`(15–16, 0–1)`) to Old Quarry Road ([wiring](sideroutes/OLD_QUARRY_WIRING.md), [audit](../MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20)) |
 | Crew House and yard | `MeridianCinderCrewHouse`, `MeridianCinderQuay` | Working quarters by the quay. Milo offers two Burn Heals and advice for Tilda's team. |
@@ -85,7 +86,7 @@
 | --- | --- | --- |
 | Foghorn Walk | `MeridianFoghornWalk` | Cliff road, fog signal with a Magnet, Fisherman Olin, and Lv. 21–24 Electrike, Wingull, Chewtle, Lombre, Shroomish, and Gligar |
 | Fogwatch Village | `MeridianFogwatch`, `MeridianFogwatchShop`, `MeridianFogwatchCottage` | Through-town between Foghorn Walk and Wrackford with a market, beach and keeper. The shop sells Great, Net and Dusk Balls, Super Potion, Awakening, Full Heal and Super Repel. |
-| Wrackford Port and Dry Dock | `MeridianWrackford`, `MeridianDryDock` | Quay, service pier and the gangplank to the salvage barge. Finn files the berth report after comparing the recovered device reading. The north work gate opens with the Dock Badge. |
+| Wrackford Port and Dry Dock | `MeridianWrackford`, `MeridianDryDock` | Quay, service pier and the gangplank to the salvage barge. The rival files the berth report after comparing the recovered device reading. The north work gate opens with the Dock Badge. |
 | Salvage barge | `MeridianSalvageBargeDeck`, `MeridianSalvageBargeHold` | Breck's Lv. 22–23 team guards the hush device. Three optional crew fights can be bypassed. After the report, both floors remain open for a quiet visit. |
 | Wrackford Clinic | `MeridianWrackfordClinic` | Healing, storage, and a whiteout checkpoint |
 | Wrackford Gym | `MeridianWrackfordGym` | The berth report enables the west winch. Leda, Iva and Orla offer optional battles off the main route to Renn. |
@@ -114,7 +115,7 @@ Reedbud Supply stocks Water Stones and Shiny Stones. Quay Supply stocks Fire Sto
 | --- | --- | --- |
 | Wrackyard | `MeridianWrackyard` | Two-way road between Wrackford Port and Copperhold City. Mack challenges first-time players at the eastern road with Lv. 25 Magnemite and Lv. 27 Mudbray. Dax and Soft Sand are in the optional lift turnout. |
 | Wrackyard encounters | Land table | Mudbray, Sandile, and Drilbur at Lv. 26–29. Magnemite and Dedenne at Lv. 25–28. Dax's optional team adds Lv. 27 Mudbray. |
-| Copperhold City tram | `MeridianCopperhold` | Three persistent relay repairs enable the two-way ride. Finn compares the berth and power logs. |
+| Copperhold City tram | `MeridianCopperhold` | Three persistent relay repairs enable the two-way ride. The rival compares the berth and power logs. |
 | Copperhold Clinic | `MeridianCopperholdClinic` | Healing, storage, and a whiteout checkpoint on the lower street. |
 | Copperhold Gym | `MeridianCopperholdGym` | The test switch opens the center beam. Luce runs an optional battle in the lower bay. |
 | Halda Finch and Badge 6 | Trainer 879 | Magneton and Dedenne Lv. 30, Manectric Lv. 32. Halda awards the Copper Badge and reusable TM34 Shock Wave on the follow-up conversation. |
@@ -123,9 +124,9 @@ Reedbud Supply stocks Water Stones and Shiny Stones. Quay Supply stocks Fire Sto
 
 | Content | Source | Details |
 | --- | --- | --- |
-| Copperline | `MeridianCopperline` | Copper Badge cut, rain, Finn's bridge rescue, Hard Stone, and Bram's optional battle. |
+| Copperline | `MeridianCopperline` | Copper Badge cut, rain, the rival's bridge rescue, Hard Stone, and Bram's optional battle. |
 | Copperline encounters | Land table | Lv. 28–34 Manectric, Boldore, Corvisquire, Swellow, Rookidee, and Magnemite. |
-| Highmoor Town | `MeridianHighmoor`, `MeridianHighmoorClinic` | Clinic healing, storage, and whiteout checkpoint. Finn and Wingull wait near the clinic. The east gate opens after the Summit Badge and Pell's survey. |
+| Highmoor Town | `MeridianHighmoor`, `MeridianHighmoorClinic` | Clinic healing, storage, and whiteout checkpoint. The rival and Wingull wait near the clinic. The east gate opens after the Summit Badge and Pell's survey. |
 | Flying Gym | `MeridianHighmoorGym` | West and east deck levers, Nila's optional battle, and Corwin Gale's Pelipper Lv. 34, Corvisquire Lv. 35 and Staraptor Lv. 37. |
 | Summit Badge | Trainer 882 | Speak to Corwin after the win for the badge and reusable TM40 Aerial Ace. |
 | Signal Tower | `MeridianSignalTower` | Corwin's badge permits the receiver reset. Pell shares the raw survey and recalls a green shape over Hush Trench. The watch record names Rayquaza after the handoff. |
@@ -160,3 +161,13 @@ Reedbud Supply stocks Water Stones and Shiny Stones. Quay Supply stocks Fire Sto
 | Gyms and League | Eight leaders, Victory Road, Elite Four, Champion, and credits. Rayquaza descends at the Victory Road headland after the Hush Trench shutdown. |
 | Exploration | Dungeons, short local detours, hidden items, and late-game revisits. [Side routes](REGION_PLAN.md#side-routes) |
 | Postgame | Rematches, optional legends, extra exploration, and a Battle Tower-style challenge. |
+
+## Rival identity and late-game battles
+
+| Battle | Rowan data | Marin data | Team or trigger |
+| --- | --- | --- | --- |
+| Crown Landing | 990 | 526 | Pelipper Lv. 44, Magnezone and Roserade Lv. 45, Lycanroc Lv. 47 |
+| League Gate | 1015 | 529 | Pelipper Lv. 47, Magnezone Lv. 48, Roserade Lv. 49, Lycanroc Lv. 50 |
+| Arena Brain | 808 | 532 | Native Arena symbol streaks and the existing silver and gold teams |
+
+The scene, story and rematch checks use the same defeat bits for both variants. The save migration at `0x2A9` clears the eleven reclaimed Hoenn trainer bits once on Continue. The planned postgame finale still needs its tag battle and should use the same Rowan or Marin identity.
