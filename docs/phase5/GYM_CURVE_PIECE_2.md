@@ -231,3 +231,7 @@ Median starter levels from 2,000 Share-off draws per path and variant. A adds on
 | Sable | 57 | 47 → 47 → 47 | 56 → 56 → 57 |
 | Liss | 59 | 49 → 49 → 49 | 57 → 57 → 57 |
 | Iona | 61 | 50 → 50 → 50 | 58 → 58 → 58 |
+
+### Decision on the guide level (Victor, 2026-11-28)
+
+The current curve stays, and the route levels don't change. On the complete path, normal play arrives near the ace: a few levels under it early, and above it from Crown onward. That matches Emerald, where guides expect a little grinding to reach 2–4 levels above the ace. The campaign walk tests each target at ace + 2, then ace + 4 (CAMPAIGN_WALK.md §7). Neither the guide-target budget nor the uniform +1/+2 variants are adopted: the variants raise arrivals by at most one level.
