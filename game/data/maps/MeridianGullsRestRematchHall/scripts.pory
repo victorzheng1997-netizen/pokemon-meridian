@@ -4,7 +4,7 @@ script MeridianGullsRestRematchHall_Host {
     lock
     faceplayer
     if (!flag(FLAG_IS_CHAMPION)) {
-        msgbox(format("The hall opens to Trainers who've entered the HALL OF FAME."))
+        msgbox(format("This hall is for Trainers in the HALL OF FAME. Come back once you've made it!"))
         release
         end
     }
@@ -37,7 +37,7 @@ script MeridianGullsRestRematchHall_Host {
 
 script(local) MeridianGullsRestRematchHall_Won {
     cleartrainerflag(VAR_TEMP_1)
-    msgbox(format("Fine work! The CLINIC is just west of here. I'll be here when you're ready again."))
+    msgbox(format("Well fought! If your team needs rest, the CLINIC is just west. Come back anytime!"))
     release
     end
 }
@@ -107,7 +107,7 @@ text(local) MeridianGullsRestRematchHall_OrrinName {
 }
 
 text(local) MeridianGullsRestRematchHall_OrrinIntro {
-    format("ORRIN: The bells are quiet here. Let's give the room a ring.")
+    format("ORRIN: It's too quiet in here. Let's make some noise!")
 }
 
 text(local) MeridianGullsRestRematchHall_OrrinLost {
@@ -165,7 +165,7 @@ text(local) MeridianGullsRestRematchHall_CorwinIntro {
 }
 
 text(local) MeridianGullsRestRematchHall_CorwinLost {
-    format("Smooth landing. Yours, anyway!")
+    format("A smooth landing... for you, anyway!")
 }
 
 script(local) MeridianGullsRestRematchHall_Petra {
@@ -179,11 +179,11 @@ text(local) MeridianGullsRestRematchHall_PetraName {
 }
 
 text(local) MeridianGullsRestRematchHall_PetraIntro {
-    format("PETRA: Take a slow breath. Even up here, the air is yours.")
+    format("PETRA: It's so warm down by the sea. Let me cool things off a little.")
 }
 
 text(local) MeridianGullsRestRematchHall_PetraLost {
-    format("You kept your footing. Well done.")
+    format("You kept your footing on the ice. Well done.")
 }
 
 script(local) MeridianGullsRestRematchHall_Rival {
@@ -197,11 +197,11 @@ text(local) MeridianGullsRestRematchHall_RivalName {
 }
 
 text(local) MeridianGullsRestRematchHall_RivalIntro {
-    format("{RIVAL}: Remember racing to the first gauge? Still got one more in you?")
+    format("{RIVAL}: Champion or not, I'm still chasing you! Come on, one more!")
 }
 
 text(local) MeridianGullsRestRematchHall_RivalLost {
-    format("That felt just like the first one. Just louder.")
+    format("Still one step behind... Next time, I'm catching up!")
 }
 
 text(local) MeridianGullsRestRematchHall_ExitName {
