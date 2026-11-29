@@ -209,3 +209,25 @@ The **guide-target trial** works forward from Gemma, tries existing optional par
 **League impact.** Current complete-path arrival is **Lv. 55 at Mira and Lv. 58 at Iona**. The guide-target trial reaches **59 / 59 / 59 / 60 / 61** for the **51 / 53 / 55 / 57 / 59** aces. It puts Mira's entrant **8 levels above her ace** because all extra training has to come before the League. Starting Mira at exactly 53 and crediting the starter with EXP for every Elite Four knockout projects Lv. 57 at Iona. With zero EXP from the optional Rayquaza encounter, the guide-target trial reaches Lv. 60 at Iona. With the current teams, a high-friendship multiplier from Petra also raises the complete-path median to Lv. 60 at Iona. I recommend holding the League data and the late EXP top-up for curve review before approval. The opening-through-Corwin budget also needs a placement and ID decision before it can ship. The first changes would land in Brackish, so that branch would need an earned checkpoint before Route 1. [Rayquaza sensitivity](../../.local/qa/sol-guide-exp/rayquaza-sensitivity.log)
 
 [Per-target XP, percentiles and sensitivity runs](../../.local/qa/sol-guide-exp/medians-final.log) · [Final guide-target trial](../../.local/qa/sol-guide-exp/finalize.log) · [Exact party and encounter inputs](../../.local/qa/sol-guide-exp/guide-target-trial.json) · [Route and trainer inventory](../../.local/qa/sol-guide-exp/inventory.log)
+
+### Uniform route-level variants
+
+Median starter levels from 2,000 Share-off draws per path and variant. A adds one level and B adds two to route trainer parties and wild bands from after Isla through Petra's approach. Gym teams, Finn, Vane and post-Petra data keep their current levels. [Full results and checks](../../.local/qa/sol-guide-exp/uniform-variants.log)
+
+| Target | Guide | Required before → A → B | Complete before → A → B |
+| --- | ---: | ---: | ---: |
+| Tilda | 26 | 16 → 16 → 16 | 21 → 21 → 21 |
+| Orrin | 31 | 21 → 21 → 21 | 25 → 25 → 25 |
+| Renn | 33 | 24 → 24 → 24 | 29 → 29 → 30 |
+| Halda | 35 | 27 → 27 → 27 | 33 → 33 → 33 |
+| Corwin | 44 | 29 → 30 → 30 | 38 → 39 → 39 |
+| Petra | 48 | 33 → 34 → 34 | 45 → 45 → 46 |
+| Finn, Crown | 49 | 36 → 36 → 36 | 49 → 49 → 49 |
+| Vane | 50 | 40 → 41 → 41 | 51 → 52 → 52 |
+| Rayquaza (optional) | 51 | 44 → 44 → 44 | 54 → 54 → 54 |
+| Finn, summit | 52 | 44 → 45 → 45 | 55 → 55 → 55 |
+| Mira | 53 | 45 → 45 → 46 | 55 → 55 → 56 |
+| Anvil | 55 | 46 → 46 → 46 | 56 → 56 → 56 |
+| Sable | 57 | 47 → 47 → 47 | 56 → 56 → 57 |
+| Liss | 59 | 49 → 49 → 49 | 57 → 57 → 57 |
+| Iona | 61 | 50 → 50 → 50 | 58 → 58 → 58 |
