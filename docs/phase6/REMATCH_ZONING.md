@@ -94,3 +94,13 @@ The existing Gull's Rest Rematch Hall (map 131) already has a host at **(5,3)** 
 3. The Gull's Rest Hall's nine bouts stay with Phase 6.
 
 Neon is out of usage until about 2026-12-02. Sol's own mGBA checks plus Claude's review cover the prototype.
+
+## Rollout review (Claude, 2026-11-29)
+
+**Accepted.** Sol's `9ec1247`, ROM `809afa6c…`, adds 88 trainers on 21 maps with 213 parties. Hall slots 755–763 are reserved.
+- **Sol's sampled native checks:** wins on four maps; Pip's tier steps at Badge 8 and after the HoF; Continue; the Wrackford–Wrackyard seam.
+- **Migration:** the `0x2A8` stamp passed 15 legacy cases.
+- **Static:** the validator passed, and legality shows zero issues across 423 rematch Pokémon.
+- **Dialogue:** the 83 new lines read warm and local. Two small edits, text only, in `c012425`.
+- **Open:** Sol's evolution-parser correction to the Gen 9 checker was local. It should land in `scripts/qa/` as its own commit.
+- **Untested:** whiteouts and retries, the unsampled fights and seams, and a fresh campaign. These are for the Phase 7 full-game pass.
