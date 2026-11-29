@@ -136,7 +136,7 @@ Heal location 55 is `HEAL_LOCATION_MERIDIAN_GULLS_REST`, inside the clinic at (7
 
 ## 10. Hub layout handoff (Claude, 2026-11-28)
 
-These cells replace the provisional Harbor cells in §9. Draft layouts v1 are installed:
+These cells replace the provisional Harbor cells in §9. **Draft layouts v2** are installed (the cells below are v2):
 - Harbor `map.bin` sha256 `3e30a418…`
 - Heights `map.bin` sha256 `a6e2d24d…`
 - Both borders are sea `0x0170`.
@@ -149,11 +149,11 @@ Composer: `.local/qa/claude-gullsrest/harbor.py` and `heights.py`. Every door ce
 | --- | --- | --- |
 | Warp → Dome lobby | (22, 14) | |
 | Warp → Factory lobby | (8, 28) | |
-| Warp → Pike lobby | (49, 15) | the snake's mouth |
-| Warp → clinic | (20, 29) | PC exterior |
-| Warp → rematch hall | (28, 30) | |
-| Warp → home | (37, 30) | resident home; the interior is Sol's choice |
-| Signs | Dome (18, 15) · Factory (13, 33) · Pike (52, 18) · clinic (21, 29), (22, 29) | |
+| Warp → Pike lobby | (40, 15) | the snake's mouth |
+| Warp → clinic | (19, 29) | PC exterior |
+| Warp → rematch hall | (27, 30) | |
+| Warp → home | (43, 32) | resident home; the interior is Sol's choice |
+| Signs | Dome (18, 15) · Factory (13, 33) · Pike (43, 18) · clinic (20, 29), (21, 29) | |
 | Ferry arrival | player at (26, 44) facing north; ferry at (26, 46) | the pier is x 20–32, y 37–45 |
 | Pass desk NPC | (19, 36) facing east | beside the pier head |
 | Connection | east → Heights, offset 0 | walkable crossing y 34–36; the rest of the edge is rock or fence on both sides |
@@ -166,15 +166,17 @@ Composer: `.local/qa/claude-gullsrest/harbor.py` and `heights.py`. Every door ce
 | Warp → Palace lobby | (9, 14) |
 | Warp → Pyramid lobby | (47, 13) |
 | Warp → Arena lobby | (47, 31) |
-| Warp → Exchange Service Corner | (6, 31) |
-| Warp → Ranking Hall | (16, 31) |
-| Warp → Lounge1 (IV judge) | (25, 32) |
+| Warp → Exchange Service Corner | (12, 31) |
+| Warp → Ranking Hall | (21, 31) |
+| Warp → Lounge1 (IV judge) | (30, 32) |
 | Warp → Lounge5 (Nature Girl) | (17, 43) |
 | Warp → Lounge7 (tutors) | (25, 43) |
 | Warp → Scott's house (symbol host) | (33, 43) |
-| Signs | Tower (24, 17) · Palace (7, 14) · Pyramid (51, 14) · Arena (44, 36) · Exchange (3, 32) · Ranking Hall (13, 32) |
+| Signs | Tower (24, 17) · Palace (7, 14) · Pyramid (51, 14) · Arena (44, 36) · Exchange (9, 32) · Ranking Hall (18, 32) |
 | Connection | west → Harbor, offset 0 (crossing y 34–36) |
 
-The terrace stairs are x 32–35, y 24–26.
+The terrace stairs are x 36–39, y 24–26.
 
 **Ferry Run edge (decided, Claude):** Ferry Run leaves Crown Landing's west edge, through the Surf water at y 41–44, and runs south to the Harbor's west sea (x 0, y 39–47). That matches the region SVG. Its size is set in the Ferry Run slice.
+
+**v2 (2026-11-28), after the first mGBA walk.** The seam showed garbage, because a connected map is drawn with the current map's secondary tileset. So the cells within 9 columns of the seam now use only General primary tiles, on every row visible from the other side. The Pike moved west, the Harbor home moved below the Pike, and a sea cove and a tree belt now run across the seam. On the Heights, the Exchange, the Ranking Hall and the IV judge moved east, and so did the terrace stairs. The seawalls on both maps use the primary fence and rock face near the seam. Below the cove there's no walkable crossing above row 34; the road crossing is y 34–36.
