@@ -112,10 +112,10 @@ G0 groundwork started while Neon runs the Phase 5 campaign walk. Nothing here is
 | | town x 20–55, y 26–38 | The main street: the **clinic** (PC exterior, with a mart counter inside), the **rematch hall** (large hall exterior), two homes and the **pass desk**. The road leaves by the east edge. |
 | | quay x 14–34, y 38–47 | A stone pier into the south sea, with flags and the ferry berth. The sea is surfable to the south and west, for Ferry Run. |
 | **Heights** (OutsideEast) | top centre x 22–40, y 0–16 | **The Battle Tower**, clipped by the north edge the way Emerald draws it. It's the island's landmark, framed by the road climbing from the seam. |
-| | northwest x 4–16, y 6–16 | **The Arena** hall. |
-| | centre x 18–34, y 18–34 | **The Palace** on its moat island. |
-| | east x 38–55, y 14–34 | **The Pyramid** on its sand plaza. |
-| | southwest square x 2–22, y 30–44 | The **Ranking Hall** and the **Exchange Corner**. Around them sit the small lounges: the tutors (Lounge7), the IV judge (Lounge1), the symbol host (Scott's house) and the Nature Girl (Lounge5). |
+| | northwest x 3–15, y 6–15 | **The Palace** in its temple garden, inside the tree groves. |
+| | east x 38–55, y 2–17 | **The Pyramid** on its sand plaza. |
+| | lower east x 40–54, y 26–37 | **The Arena** hall on its rock pad, below the terrace. |
+| | lower town x 2–36, y 27–44 | The **Exchange Corner** and **Ranking Hall** on the north row with the IV judge (Lounge1). On the south row are the Nature Girl (Lounge5), the tutors (Lounge7) and the symbol host (Scott's house). Stairs climb to the Tower terrace at x 32–35. |
 
 Order: the Harbor first, then the Heights. Each is handed to Sol with every door, warp, NPC and sign cell, then walked and scored. Ferry Run's size and edge are set after the hub, once Sol reports which Crown Landing edges are free.
 
