@@ -179,6 +179,6 @@ The hand-played Vane win was at 49/49 with Share on and inherited Cloudstep trai
 
 The campaign walk checks the projected ranges on an earned party. That includes the low case, which is about 1.8k XP short of Rayquaza parity at the lobby.
 
-**Open for Victor (optional, later):** the post-Hall of Fame Rayquaza returns at Lv. 49. A postgame level bump (for example to Emerald's 70) would need a small script change when the tried flag clears. Phase 6 can decide this alongside the Gauntlet.
+**Decided (Victor, 2026-11-28):** the post-Hall of Fame Rayquaza returns at **Lv. 70**, Emerald's level. Before the Hall of Fame it stays at 49. Sol makes the script change in the build the [campaign walk](CAMPAIGN_WALK.md) runs on.
 
 The Elite Four and Champion Iona pieces are closed. Phase 5 is at 23/27.
