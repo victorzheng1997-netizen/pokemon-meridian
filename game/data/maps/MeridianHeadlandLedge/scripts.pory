@@ -27,7 +27,11 @@ script MeridianHeadlandLedge_Rayquaza {
     playmoncry(SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER)
     delay(40)
     waitmoncry
-    setwildbattle(SPECIES_RAYQUAZA, 49)
+    if (flag(FLAG_IS_CHAMPION)) {
+        setwildbattle(SPECIES_RAYQUAZA, 70)
+    } else {
+        setwildbattle(SPECIES_RAYQUAZA, 49)
+    }
     // The script does not resume after a whiteout.
     setflag(FLAG_MERIDIAN_RAYQUAZA_TRIED)
     setflag(FLAG_SYS_CTRL_OBJ_DELETE)
