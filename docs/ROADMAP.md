@@ -52,6 +52,8 @@ Victor confirmed 27 pieces. The count stays fixed, like Phase 4's 44, so progres
 - **The League (5):** the League lobby with a clinic and shop; the Elite Four; Champion Iona; the Hall of Fame and credits; continuing after the Hall of Fame.
 - **Campaign walk (1):** one earned playthrough from an early save to the Hall of Fame, with Save and Continue at each stop. It also closes the Phase 4 acceptance walk to the Victory Road approach.
 
+**Phase 5 complete: 27/27 (2026-11-29).** The campaign walk passed on ROM `326d570d…` ([review](../MAP_AUDIT.md#claude-review-phase-5-campaign-walk-2026-11-29)). Next is Phase 6, the Gauntlet. G0's hub is already composed, wired and scored. A Vs. Seeker rematch packet is in draft, because Victor wants trainer rematches as in the originals.
+
 ## Gym curve closer to Emerald (Victor, 2026-11-23)
 
 Victor wants the Gym Leaders and their juniors more in line with Emerald. Route trainers and wild Pokémon then get rebalanced around the new Gym curve.

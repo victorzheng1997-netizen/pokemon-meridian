@@ -387,3 +387,37 @@ Walked on Sol's `70dde2a` ROM `09e9f587…`, using the post-HoF quay fixture `28
   - give the Heights terrace a planted median;
   - give the Harbor pier a lamp or bollards.
 
+
+### Claude review: Phase 5 campaign walk (2026-11-29)
+
+**Passed. Phase 5 is 27/27.**
+- **ROM:** Sol's `cd3fd0d` lever-3 build, `326d570d…`.
+- **Line:** Fennekin with Exp. Share off, from Sol's earned pre-Renn save (`cb7e3da6…`) to the Hall of Fame. The pre-Renn save covers Badges 1–4, which were earned under fair play on the earlier line.
+- **Method:** Neon's scripted fair-player driver, with no agent hand play, under [CAMPAIGN_WALK.md §7](docs/phase5/CAMPAIGN_WALK.md#7-automated-target-battles-victor-2026-11-28). Each target ran N=20 at starter = ace + 2, with ace + 4 as the fallback. The walk added Save, Continue and a clinic check at every leg end, a restock before every target, and the League kit.
+- **Faults:** zero map, warp or script faults across Legs 1–7. Evidence: `.local/qa/neon-campaign-walk/REPORT.md`.
+
+| Target | Result | Starter at turn one |
+| --- | --- | --- |
+| Renn | 20/20 at +2, after levers 1–3: Pelipper Water Gun, the driver's ace-answer rule, Drednaw Water Pulse | 33 |
+| Halda | 20/20 at +2 | 35 |
+| Corwin | 20/20 at +2 | 44 |
+| Petra | 12/20 at +2 | 48 |
+| Finn (Crown) | 16/20 at +2 | 49 |
+| Vane | 15/20 at +4, after the restock and team-level rule | 52 |
+| Finn (summit) | 20/20 at +2 | 54 |
+| Mira | 20/20 at +2 | 55 |
+| Anvil | 20/20 at +2 | 55 |
+| Sable | 17/20 at +4 | 59 |
+| Liss | 8/20 at +2 | 59 |
+| Iona | 13/20 at +4 | 63 |
+
+Parity held at every turn one. Rayquaza fled after one Great Ball and returned after the Hall of Fame, as designed. The Hall of Fame, the credits and repeat Continue all passed. The money ledger matches Sol's model exactly: 51,780 earned, 36,200 spent and 14,404 lost to whiteouts by the lobby (`GYM_CURVE_PIECE_2.md`, money check).
+
+**Closes:** Finn and Petra balance, the Badge 8 pacing runs, route and wild re-pacing, the campaign walk, and the Phase 4 acceptance walk to the Victory Road approach.
+
+**Untested, and carried to the Phase 7 full-game pass:**
+- Turtwig and Froakie past Badges 3–4;
+- Exp. Share on;
+- the other starters through the League;
+- optional side routes;
+- the post-HoF Rayquaza recapture at Lv. 70, which Sol checked by fixture.
