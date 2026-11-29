@@ -71,6 +71,18 @@ Victor wants the Gym Leaders and their juniors more in line with Emerald. Route 
 - **Owners:** Sol owns the teams, the balance and the pacing runs. Claude reviews the dialogue and maps the change touches.
 - **Timing (Victor confirmed, 2026-11-23):** one balance pass after Phase 4 is finished and before the Phase 7 map polish. Until then, new Badge 7–8 content follows the current curve, so every badge is retuned and re-paced together, once.
 
+## Phase 6 checklist (Victor, 2026-11-29)
+
+Victor confirmed 20 pieces. Like Phase 5's 27, the count stays fixed.
+- **Island, G0 (7):** the Harbor map, the Heights map, the ferry and sail scene, the clinic, shop and respawn, the Frontier Pass with its map button off, the lobby exits to the island, and the Ferry Run sea route.
+- **Pools and the first facilities, G1 (5):** Gen 9-legal pools, Meridian Pokémon in the pools, the Battle Tower with Iona, the Battle Factory with Corwin, and the Battle Arena with Finn.
+- **Dome and Palace, G2 (2):** Sable and Liss.
+- **Pike and Pyramid, G3 (2):** Mira and Petra.
+- **Rematches (3):** the Vs. Seeker prototype, the route rematches, and the Gull's Rest rematch hall.
+- **Checks (1):** the streak and Continue matrix.
+
+Farwater Shoals is optional and isn't counted. The progress graphic is `.local/qa/claude-gate/phase6-progress.html`.
+
 ## The Gauntlet (Victor, 2026-11-28)
 
 Victor chose to bring Emerald's Battle Frontier into Meridian's postgame as **the Gauntlet** on Gull's Rest Island. It replaces the earlier single Battle Tower-style facility.
