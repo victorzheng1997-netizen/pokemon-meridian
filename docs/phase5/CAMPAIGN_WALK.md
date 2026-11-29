@@ -69,11 +69,9 @@ Those stay with the Phase 7 full-game pass unless the walk turns up a curve prob
 
 ## 7. Automated target battles (Victor, 2026-11-28)
 
-Victor approved a cheaper way to play the target battles. It applies from Leg 2. Leg 1, Renn, finishes by hand on lever 1.
+Victor approved a cheaper way to play the target battles. It applies to every target, including Renn on lever 1. No target is hand-played any more (Victor, 2026-11-28: an agent hand-testing everything doesn't make sense).
 
 - **The game plays the player's side.** Test builds give the engine's `B_FLAG_AI_VS_AI_BATTLE` a spare flag, so the expansion's trainer AI controls the player's Pokémon. Sol wires it and checks it on an earned party. The flag is never set in normal play.
 - **Many runs instead of one.** For each target, Neon runs the battle headless in mGBA from the pre-battle save. That's 20 runs, each with a different RNG seed, and Neon logs only the summary: wins, turns, and turn-one levels and parity.
-- **Pass rule.** A target passes at **≥ 6/20 wins (30%)** with the starter highest or tied at turn one.
-  - Below that, Neon plays one attempt by hand, with Mart top-ups and the post-hit heal rule, because the battle AI never uses the bag.
-  - A hand-played win passes the target. A loss is a stall under §5.
-- **Everything else stays the same.** The route battles stay on the scripted driver. The legs, the Save and Continue at each stop, the logs, and the §5 levers and resume all work as before. Neon's role is to run the batches, look only at failing frames, and write the reports.
+- **Pass rule.** A target passes at **≥ 6/20 wins (30%)** with the starter highest or tied at turn one. Below that, it's a stall under §5. Sol proposes a lever from the batch numbers (losing turns, which opponent swept, HP left), I approve, and the batch re-runs on the new ROM. There's no hand-played fallback. The battle AI never uses the bag, so the test is slightly harder than real play, and the 30% bar allows for that.
+- **Everything else stays the same.** The route battles stay on the scripted driver. The legs, the Save and Continue at each stop, the logs, and the §5 levers and resume all work as before. Neon's role is to run the scripts, look only at failing frames, and write the reports.
