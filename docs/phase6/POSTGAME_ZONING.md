@@ -149,7 +149,7 @@ All three `map.bin` files are installed, with sea borders (`7011` ×4). **Sol re
 
 | Map (index) | Layout dir | Size | Tilesets | `map.bin` |
 | --- | --- | --- | --- | --- |
-| Farwater Shoals (133) | `MeridianRoute17FarwaterShoals` | 32 × 64 | General + BattleFrontierOutsideEast | `c616a973…` |
+| Farwater Shoals (133) | `MeridianRoute17FarwaterShoals` | 32 × 64 | General + BattleFrontierOutsideEast | `b9302249…` |
 | Newmoon Islet (137) | `MeridianNewmoonIslet` | 40 × 36 | General + Pacifidlog | `ebf80789…` |
 | Salvage rig (138) | `MeridianSalvageRig` | 32 × 34 | General + Facility | `da04c4ac…` |
 
