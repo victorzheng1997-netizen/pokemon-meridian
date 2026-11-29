@@ -73,13 +73,14 @@ Victor wants the Gym Leaders and their juniors more in line with Emerald. Route 
 
 ## Phase 6 checklist (Victor, 2026-11-29)
 
-Victor confirmed 20 pieces. Like Phase 5's 27, the count stays fixed.
+Victor confirmed 20 pieces, then added 8 for the postgame story on 2026-11-29, making **28**. Like Phase 5's 27, the count stays fixed from here.
 - **Island, G0 (7):** the Harbor map, the Heights map, the ferry and sail scene, the clinic, shop and respawn, the Frontier Pass with its map button off, the lobby exits to the island, and the Ferry Run sea route.
 - **Pools and the first facilities, G1 (5):** Gen 9-legal pools, Meridian Pokémon in the pools, the Battle Tower with Iona, the Battle Factory with Corwin, and the Battle Arena with Finn.
 - **Dome and Palace, G2 (2):** Sable and Liss.
 - **Pike and Pyramid, G3 (2):** Mira and Petra.
 - **Rematches (3):** the Vs. Seeker prototype, the route rematches, and the Gull's Rest rematch hall.
 - **Checks (1):** the streak and Continue matrix.
+- **Postgame story (8):** the Survey Log and gauge clues, the weather and beast trios, Sluice's last cell, the Regi chambers, the Gull's Rest nightmares with Cresselia and Darkrai, Farwater Shoals with the Latis and Manaphy, the rig finale with Finn's tag battle, and Iona's rematch and the survey's end ([zoning](phase6/POSTGAME_ZONING.md)).
 
 Farwater Shoals is optional and isn't counted. The progress graphic is `.local/qa/claude-gate/phase6-progress.html`.
 
