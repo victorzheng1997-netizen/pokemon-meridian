@@ -137,8 +137,8 @@ Heal location 55 is `HEAL_LOCATION_MERIDIAN_GULLS_REST`, inside the clinic at (7
 ## 10. Hub layout handoff (Claude, 2026-11-28)
 
 These cells replace the provisional Harbor cells in §9. **Draft layouts v2** are installed (the cells below are v2):
-- Harbor `map.bin` sha256 `f9b50b5b…` (v2)
-- Heights `map.bin` sha256 `58ef0e87…` (v2, with the rail continued across the seam)
+- Harbor `map.bin` sha256 `58ef0e87…` (v2)
+- Heights `map.bin` sha256 `f9b50b5b…` (v2, with the rail continued across the seam)
 - Both borders are sea `0x0170`.
 
 Composer: `.local/qa/claude-gullsrest/harbor.py` and `heights.py`. Every door cell holds the native door word of its facility. The cell south of each door is walkable. Scores come after the mGBA walk.
