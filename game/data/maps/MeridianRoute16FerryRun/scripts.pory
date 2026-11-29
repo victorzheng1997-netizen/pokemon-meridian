@@ -1,1 +1,53 @@
 mapscripts MeridianRoute16FerryRun_MapScripts {}
+
+script MeridianRoute16FerryRun_Ader {
+    trainerbattle_single(TRAINER_MERIDIAN_FERRY_ADER, MeridianRoute16FerryRun_AderIntro, MeridianRoute16FerryRun_AderLost)
+    msgbox(format("I'll get my breath back. See you down the channel."), MSGBOX_NPC)
+}
+
+text MeridianRoute16FerryRun_AderIntro {
+    format("I race the ferry from here. It always wins, but I'm gaining!")
+}
+
+text MeridianRoute16FerryRun_AderLost {
+    format("Phew! You're quicker than the ferry.")
+}
+
+script MeridianRoute16FerryRun_Luma {
+    trainerbattle_single(TRAINER_MERIDIAN_FERRY_LUMA, MeridianRoute16FerryRun_LumaIntro, MeridianRoute16FerryRun_LumaLost)
+    msgbox(format("The little lights come out when the water gets dark."), MSGBOX_NPC)
+}
+
+text MeridianRoute16FerryRun_LumaIntro {
+    format("That ripple behind me? My LANTURN keeps trying to catch up!")
+}
+
+text MeridianRoute16FerryRun_LumaLost {
+    format("Guess I led us both into that one!")
+}
+
+script MeridianRoute16FerryRun_Neris {
+    trainerbattle_single(TRAINER_MERIDIAN_FERRY_NERIS, MeridianRoute16FerryRun_NerisIntro, MeridianRoute16FerryRun_NerisLost)
+    msgbox(format("Give those rocks a wide berth on your way south."), MSGBOX_NPC)
+}
+
+text MeridianRoute16FerryRun_NerisIntro {
+    format("The current bends around this rock. Let's see how you handle a turn!")
+}
+
+text MeridianRoute16FerryRun_NerisLost {
+    format("You kept your feet better than I did!")
+}
+
+script MeridianRoute16FerryRun_Brann {
+    trainerbattle_single(TRAINER_MERIDIAN_FERRY_BRANN, MeridianRoute16FerryRun_BrannIntro, MeridianRoute16FerryRun_BrannLost)
+    msgbox(format("They'll have my tea ready back at GULL'S REST."), MSGBOX_NPC)
+}
+
+text MeridianRoute16FerryRun_BrannIntro {
+    format("I'm off duty and the sea's calm. What better time for a battle?")
+}
+
+text MeridianRoute16FerryRun_BrannLost {
+    format("Back to the quay for me!")
+}

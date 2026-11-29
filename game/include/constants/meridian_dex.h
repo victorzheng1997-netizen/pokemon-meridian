@@ -152,6 +152,10 @@
     F(WHISCASH) \
     F(GOLDEEN) \
     F(SEAKING) \
-    F(RAYQUAZA)
+    F(RAYQUAZA) \
+    F(FRILLISH) \
+    F(JELLICENT) \
+    F(CARVANHA) \
+    F(SHARPEDO)
 
 #endif

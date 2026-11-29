@@ -13,8 +13,76 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
-  "object_events": [],
+  "connections": [
+    {
+      "map": "MAP_MERIDIAN_CROWN_LANDING",
+      "offset": -41,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
+      "offset": 4,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_FERRY_ADER",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M",
+      "x": 24,
+      "y": 2,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "MeridianRoute16FerryRun_Ader",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FERRY_LUMA",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F",
+      "x": 3,
+      "y": 17,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "MeridianRoute16FerryRun_Luma",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FERRY_NERIS",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F",
+      "x": 13,
+      "y": 29,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "MeridianRoute16FerryRun_Neris",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FERRY_BRANN",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M",
+      "x": 26,
+      "y": 49,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "MeridianRoute16FerryRun_Brann",
+      "flag": "0"
+    }
+  ],
   "warp_events": [],
   "coord_events": [],
   "bg_events": []

@@ -16440,8 +16440,8 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 +    {
 +      "id": "LAYOUT_MERIDIAN_ROUTE16_FERRY_RUN",
 +      "name": "MeridianRoute16FerryRun_Layout",
-+      "width": 20,
-+      "height": 20,
++      "width": 32,
++      "height": 56,
 +      "primary_tileset": "gTileset_General",
 +      "secondary_tileset": "gTileset_Pacifidlog",
 +      "border_filepath": "data/layouts/MeridianRoute16FerryRun/border.bin",
@@ -39838,3 +39838,495 @@ index 021506a1..e7a9e315 100644
      enum DifficultyLevel difficulty = GetTrainerDifficultyLevel(sanitizedTrainerId);
  
      if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+diff --git a/data/maps/Route104/scripts.inc b/data/maps/Route104/scripts.inc
+index 47690e96..274bbef8 100644
+--- a/data/maps/Route104/scripts.inc
++++ b/data/maps/Route104/scripts.inc
+@@ -165,7 +165,6 @@ Route104_EventScript_BattleMayTreecko::
+ 	end
+ 
+ Route104_EventScript_BattleMayTorchic::
+-	trainerbattle_no_intro TRAINER_MAY_RUSTBORO_TORCHIC, Route104_Text_MayDefeat
+ 	setflag FLAG_DEFEATED_RIVAL_ROUTE_104
+ 	goto Route104_EventScript_MayDefeated
+ 	end
+diff --git a/data/maps/Route121/scripts.inc b/data/maps/Route121/scripts.inc
+index bae6cf6b..8c632774 100644
+--- a/data/maps/Route121/scripts.inc
++++ b/data/maps/Route121/scripts.inc
+@@ -124,17 +124,14 @@ Route121_EventScript_RematchJessica::
+ 	end
+ 
+ Route121_EventScript_Cale::
+-	trainerbattle_single TRAINER_CALE, Route121_Text_CaleIntro, Route121_Text_CaleDefeat
+ 	msgbox Route121_Text_CalePostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route121_EventScript_Myles::
+-	trainerbattle_single TRAINER_MYLES, Route121_Text_MylesIntro, Route121_Text_MylesDefeat
+ 	msgbox Route121_Text_MylesPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route121_EventScript_Pat::
+-	trainerbattle_single TRAINER_PAT, Route121_Text_PatIntro, Route121_Text_PatDefeat
+ 	msgbox Route121_Text_PatPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/RustboroCity/scripts.inc b/data/maps/RustboroCity/scripts.inc
+index f156bfa5..0e666cec 100644
+--- a/data/maps/RustboroCity/scripts.inc
++++ b/data/maps/RustboroCity/scripts.inc
+@@ -880,7 +880,6 @@ RustboroCity_EventScript_BattleMayTreecko::
+ 	end
+ 
+ RustboroCity_EventScript_BattleMayTorchic::
+-	trainerbattle_no_intro TRAINER_MAY_RUSTBORO_TORCHIC, RustboroCity_Text_MayDefeat
+ 	setflag FLAG_DEFEATED_RIVAL_RUSTBORO
+ 	goto RustboroCity_EventScript_MayBrineyHint
+ 	end
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index 9560ff1f..23f2d72f 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -740,7 +740,7 @@
+ #define FLAG_MERIDIAN_VS_SEEKER_CLAIMED 0x2A7
+ #define FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED 0x2A8
+ #define FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED 0x2A9
+-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
++#define FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED 0x2AA
+ #define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
+ #define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
+ #define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+index db299cb7..1aa48828 100644
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -768,12 +768,12 @@
+ #define TRAINER_RACHEL                      761
+ #define TRAINER_LEONEL                      762
+ #define TRAINER_CALLIE                      763
+-#define TRAINER_CALE                        764
+-#define TRAINER_MYLES                       765
+-#define TRAINER_PAT                         766
++#define TRAINER_MERIDIAN_FERRY_ADER                           764
++#define TRAINER_MERIDIAN_FERRY_LUMA                           765
++#define TRAINER_MERIDIAN_FERRY_NERIS                          766
+ #define TRAINER_CRISTIN_1                   767
+ #define TRAINER_MAY_RUSTBORO_TREECKO        768
+-#define TRAINER_MAY_RUSTBORO_TORCHIC        769
++#define TRAINER_MERIDIAN_FERRY_BRANN                          769
+ #define TRAINER_ROXANNE_2                   770
+ #define TRAINER_ROXANNE_3                   771
+ #define TRAINER_ROXANNE_4                   772
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 38cd47f4..1e15fc01 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -15544,88 +15544,71 @@ Makuhita
+ Level: 28
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+-=== TRAINER_CALE ===
+-Name: CALE
+-Class: Bug Maniac
+-Pic: Bug Maniac
+-Gender: Male
+-Music: Suspicious
+-Double Battle: No
+-AI: Check Bad Move
+-
+-Dustox
+-Level: 29
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+-
+-Beautifly
+-Level: 29
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+-
+-=== TRAINER_MYLES ===
+-Name: MYLES
+-Class: Pkmn Breeder
+-Pic: Pokemon Breeder M
++=== TRAINER_MERIDIAN_FERRY_ADER ===
++Name: ADER
++Class: Swimmer M
++Pic: Swimmer M
+ Gender: Male
+-Music: Male
+-Double Battle: No
+-AI: Check Bad Move
+-
+-Makuhita
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+-
+-Wingull
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+-
+-Tropius
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+-
+-Zigzagoon
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
++Music: Swimmer
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Electrike
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
++Floatzel
++Level: 56
++Ability: Swift Swim
++- Aqua Jet
++- Liquidation
++- Ice Fang
+ 
+-Numel
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
++Clawitzer
++Level: 58
++Ability: Mega Launcher
++- Water Pulse
++- Dark Pulse
++- Aura Sphere
+ 
+-=== TRAINER_PAT ===
+-Name: PAT
+-Class: Pkmn Breeder
+-Pic: Pokemon Breeder F
++=== TRAINER_MERIDIAN_FERRY_LUMA ===
++Name: LUMA
++Class: Swimmer F
++Pic: Swimmer F
+ Gender: Female
+-Music: Female
+-Double Battle: No
+-AI: Check Bad Move
+-
+-Poochyena
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
++Music: Swimmer
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Shroomish
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
++Lanturn
++Level: 57
++Ability: Volt Absorb
++- Discharge
++- Surf
++- Thunder Wave
+ 
+-Electrike
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
++Jellicent
++Level: 59
++Ability: Water Absorb
++- Brine
++- Shadow Ball
++- Recover
+ 
+-Marill
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
++=== TRAINER_MERIDIAN_FERRY_NERIS ===
++Name: NERIS
++Class: Swimmer F
++Pic: Swimmer F
++Gender: Female
++Music: Swimmer
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Sandshrew
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
++Drednaw
++Level: 58
++Ability: Strong Jaw
++- Liquidation
++- Crunch
++- Rock Slide
+ 
+-Gulpin
+-Level: 25
+-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
++Kingdra
++Level: 59
++Ability: Sniper
++- Dragon Pulse
++- Surf
++- Focus Energy
+ 
+ === TRAINER_CRISTIN_1 ===
+ Name: CRISTIN
+@@ -15662,22 +15645,34 @@ Torchic
+ Level: 15
+ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+ 
+-=== TRAINER_MAY_RUSTBORO_TORCHIC ===
+-Name: MAY
+-Class: Rival
+-Pic: May
+-Gender: Female
+-Music: Female
+-Double Battle: No
+-AI: Basic Trainer
++=== TRAINER_MERIDIAN_FERRY_BRANN ===
++Name: BRANN
++Class: Sailor
++Pic: Sailor
++Gender: Male
++Music: Swimmer
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Torkoal
+-Level: 13
+-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
++Pelipper
++Level: 57
++Ability: Keen Eye
++- Surf
++- Air Slash
++- Tailwind
+ 
+-Mudkip
+-Level: 15
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Sharpedo
++Level: 58
++Ability: Rough Skin
++- Crunch
++- Aqua Jet
++- Ice Fang
++
++Hariyama
++Level: 60
++Ability: Guts
++- Close Combat
++- Knock Off
++- Bullet Punch
+ 
+ === TRAINER_ROXANNE_2 ===
+ Name: ROXANNE
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+old mode 100755
+new mode 100644
+index 37eb768d..cbbd7136
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -39898,6 +39898,95 @@
+             ]
+           }
+         },
++        {
++          "map": "MAP_MERIDIAN_ROUTE16_FERRY_RUN",
++          "base_label": "gMeridianFerryRun",
++          "water_mons": {
++            "encounter_rate": 4,
++            "mons": [
++              {
++                "min_level": 49,
++                "max_level": 53,
++                "species": "SPECIES_PELIPPER"
++              },
++              {
++                "min_level": 49,
++                "max_level": 53,
++                "species": "SPECIES_FRILLISH"
++              },
++              {
++                "min_level": 51,
++                "max_level": 54,
++                "species": "SPECIES_TENTACRUEL"
++              },
++              {
++                "min_level": 52,
++                "max_level": 55,
++                "species": "SPECIES_JELLICENT"
++              },
++              {
++                "min_level": 53,
++                "max_level": 56,
++                "species": "SPECIES_SHARPEDO"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 43,
++                "max_level": 46,
++                "species": "SPECIES_MAGIKARP"
++              },
++              {
++                "min_level": 44,
++                "max_level": 48,
++                "species": "SPECIES_CARVANHA"
++              },
++              {
++                "min_level": 48,
++                "max_level": 52,
++                "species": "SPECIES_CARVANHA"
++              },
++              {
++                "min_level": 49,
++                "max_level": 52,
++                "species": "SPECIES_FRILLISH"
++              },
++              {
++                "min_level": 48,
++                "max_level": 52,
++                "species": "SPECIES_CHINCHOU"
++              },
++              {
++                "min_level": 53,
++                "max_level": 56,
++                "species": "SPECIES_SHARPEDO"
++              },
++              {
++                "min_level": 53,
++                "max_level": 56,
++                "species": "SPECIES_JELLICENT"
++              },
++              {
++                "min_level": 52,
++                "max_level": 55,
++                "species": "SPECIES_LANTURN"
++              },
++              {
++                "min_level": 54,
++                "max_level": 57,
++                "species": "SPECIES_GYARADOS"
++              },
++              {
++                "min_level": 54,
++                "max_level": 57,
++                "species": "SPECIES_SHARPEDO"
++              }
++            ]
++          }
++        },
+         {
+           "map": "MAP_MERIDIAN_VICTORY_ROAD_1F",
+           "base_label": "gMeridianVictoryRoad1F",
+diff --git a/src/fieldmap.c b/src/fieldmap.c
+index d22c0c9d..f066f777 100644
+--- a/src/fieldmap.c
++++ b/src/fieldmap.c
+@@ -1,6 +1,7 @@
+ #include "global.h"
+ #include "battle_pyramid.h"
+ #include "bg.h"
++#include "event_data.h"
+ #include "fieldmap.h"
+ #include "fldeff.h"
+ #include "fldeff_misc.h"
+@@ -16,6 +17,7 @@
+ #include "tv.h"
+ #include "constants/rgb.h"
+ #include "constants/layouts.h"
++#include "constants/maps.h"
+ #include "constants/metatile_behaviors.h"
+ #include "constants/metatile_behaviors_frlg.h"
+ #include "wild_encounter.h"
+@@ -225,6 +227,14 @@ static void InitBackupMapLayoutData(const u16 *map, u16 width, u16 height)
+     }
+ }
+ 
++static bool32 IsConnectionOpen(const struct MapConnection *connection)
++{
++    if (connection->mapGroup == MAP_GROUP(MAP_MERIDIAN_ROUTE16_FERRY_RUN)
++     && connection->mapNum == MAP_NUM(MAP_MERIDIAN_ROUTE16_FERRY_RUN))
++        return FlagGet(FLAG_IS_CHAMPION);
++    return TRUE;
++}
++
+ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
+ {
+     s32 count, i, offset;
+@@ -239,6 +249,9 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
+     sMapConnectionFlags = sDummyConnectionFlags;
+     for (i = 0; i < count; i++, connection++)
+     {
++        if (!IsConnectionOpen(connection))
++            continue;
++
+         cMap = GetMapHeaderFromConnection(connection);
+         offset = connection->offset;
+         switch (connection->direction)
+@@ -818,7 +831,8 @@ static const struct MapConnection *GetIncomingConnection(enum Connection directi
+     connection = connections->connections;
+     for (i = 0; i < count; i++, connection++)
+     {
+-        if (connection->direction == direction && IsPosInIncomingConnectingMap(direction, x, y, connection) == TRUE)
++        if (connection->direction == direction && IsConnectionOpen(connection)
++         && IsPosInIncomingConnectingMap(direction, x, y, connection) == TRUE)
+             return connection;
+     }
+     return NULL;
+@@ -900,6 +914,8 @@ const struct MapConnection *GetMapConnectionAtPos(s16 x, s16 y)
+     connection = gMapHeader.connections->connections;
+     for (i = 0; i < count; i++, connection++)
+     {
++        if (!IsConnectionOpen(connection))
++            continue;
+         direction = connection->direction;
+         if (direction == CONNECTION_DIVE || direction == CONNECTION_EMERGE)
+             continue;
+diff --git a/src/new_game.c b/src/new_game.c
+index 1b9115a9..f361a8e0 100644
+--- a/src/new_game.c
++++ b/src/new_game.c
+@@ -188,6 +188,7 @@ void NewGameInitData(void)
+     FlagSet(FLAG_MERIDIAN_VS_SEEKER_MIGRATED);
+     FlagSet(FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED);
+     FlagSet(FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED);
++    FlagSet(FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED);
+     ClearTVShowData();
+     ResetGabbyAndTy();
+     ClearSecretBases();
+diff --git a/src/overworld.c b/src/overworld.c
+index 2640be54..7aaffc6e 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2857,6 +2857,24 @@ static void MigrateMeridianRivalTrainerFlags(void)
+     FlagSet(FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED);
+ }
+ 
++static void MigrateMeridianFerryTrainerFlags(void)
++{
++    static const u16 reclaimed[] =
++    {
++        TRAINER_MERIDIAN_FERRY_ADER,
++        TRAINER_MERIDIAN_FERRY_LUMA,
++        TRAINER_MERIDIAN_FERRY_NERIS,
++        TRAINER_MERIDIAN_FERRY_BRANN,
++    };
++
++    if (FlagGet(FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED))
++        return;
++
++    for (u32 i = 0; i < ARRAY_COUNT(reclaimed); i++)
++        ClearTrainerFlag(reclaimed[i]);
++    FlagSet(FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED);
++}
++
+ void CB2_ContinueSavedGame(void)
+ {
+     u8 trainerHillMapId;
+@@ -2869,6 +2887,7 @@ void CB2_ContinueSavedGame(void)
+ 
+     InitMeridianVsSeekerOnContinue();
+     MigrateMeridianRivalTrainerFlags();
++    MigrateMeridianFerryTrainerFlags();
+     LoadSaveblockMapHeader();
+     ClearDiveAndHoleWarps();
+     trainerHillMapId = GetCurrentTrainerHillMapId();

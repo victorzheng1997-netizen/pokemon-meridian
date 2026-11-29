@@ -53,6 +53,8 @@ GULLS_REST_MAPS = tuple("MAP_MERIDIAN_" + suffix for suffix in (
     "GULLS_REST_HARBOR", "GULLS_REST_HEIGHTS", "GULLS_REST_CLINIC", "GULLS_REST_REMATCH_HALL",
     "ROUTE16_FERRY_RUN",
 ))
+FERRY_RUN = GULLS_REST_MAPS[-1]
+HALL_OF_FAME_STAGE = 9
 NATIVE_LAYOUT_MAPS = (*LEAGUE_MAPS, *GULLS_REST_MAPS[2:4])
 GULLS_REST_NATIVE_ROOMS = (
     "BattlePikeLobby", "BattleDomeLobby", "BattleFactoryLobby", "Lounge4",
@@ -375,6 +377,49 @@ def ocean_neighbors(area, blocked, tile):
             yield u, v
 
 
+def validate_ferry_run(crown, harbor, ferry, before_hof):
+    require((ferry.width, ferry.height) == (32, 56) and not ferry.warps,
+            "Ferry Run must keep its 32 × 56 layout and use the two sea connections")
+    require(ferry.connections == [{"map": crown.id, "direction": "right", "offset": -41},
+                                  {"map": harbor.id, "direction": "right", "offset": 4}],
+            "Ferry Run: wrong Crown Landing or Harbor seam")
+    require(not any(map_id == ferry.id for map_id, _, _ in before_hof),
+            "Ferry Run must be outside the eight-badge availability stage")
+    fieldmap = (ENGINE / "src/fieldmap.c").read_text()
+    require(re.search(r"static bool32 IsConnectionOpen\([^)]*\)\s*\{\s*"
+                      r"if \(connection->mapGroup == MAP_GROUP\(MAP_MERIDIAN_ROUTE16_FERRY_RUN\)"
+                      r"\s*&& connection->mapNum == MAP_NUM\(MAP_MERIDIAN_ROUTE16_FERRY_RUN\)\)"
+                      r"\s*return FlagGet\(FLAG_IS_CHAMPION\);", fieldmap),
+            "Ferry Run: incoming connections must be gated by the Hall of Fame")
+    east = ferry.width - 1
+    seams = []
+    for neighbor, offset, expected in ((crown, -41, range(4)), (harbor, 4, range(42, 52))):
+        rows = {y for y in range(ferry.height)
+                if ocean_surfable(ferry, east, y) and ocean_surfable(neighbor, 0, y - offset)}
+        require(rows == set(expected), f"Ferry Run: wrong Surf seam to {neighbor.name}")
+        require(not any(ferry.walkable(east, y) and neighbor.walkable(0, y - offset)
+                        for y in range(ferry.height)),
+                f"Ferry Run: unexpected foot seam to {neighbor.name}")
+        seams.append({(east, y) for y in rows})
+    crown_seeds = {(x + dx, y + dy) for _, x, y in
+                   set(encounter_shores(crown, SURF_ENCOUNTER_BEHAVIORS)) & before_hof
+                   for dx, dy in DIRECTIONS.values() if ocean_surfable(crown, x + dx, y + dy)}
+    crown_water = flood(crown_seeds, lambda p: ocean_neighbors(crown, set(), p))
+    require({(0, y + 41) for _, y in seams[0]} <= crown_water,
+            "Ferry Run: Crown's Surf shore must reach every seam row")
+    blocked = {(obj["x"], obj["y"]) for obj in ferry.objects}
+    reached = flood(seams[0], lambda p: ocean_neighbors(ferry, blocked, p))
+    require(seams[1] <= reached and seams[0] <= flood(seams[1], lambda p: ocean_neighbors(ferry, blocked, p)),
+            "Ferry Run: Surf must connect Crown and the Harbor both ways")
+    require(4 <= len(ferry.objects) <= 6, "Ferry Run needs four to six optional trainers")
+    reach = {(ferry.id, x, y) for x, y in reached}
+    for event in ferry.objects:
+        require(trainer_sight_tiles(ferry, event["script"], "0", surf=True) <= reach,
+                f"Ferry Run: unreachable sight line {event['script']}")
+    print(f"Ferry Run after Hall of Fame: {len(reach)} reachable cells and two reciprocal Surf seams.")
+    return reach
+
+
 def validate_hush_trench(crown, trench, glacier_reach):
 
     def crown_neighbors(tile):
@@ -419,8 +464,8 @@ def validate_victory_strait(crown, trench, strait, groups, registry):
     seam = (35, 0)
     require(groups[111] == strait.name and registry[897]["id"] == strait.data["layout"],
             "Victory Strait: map 111 or layout 898 moved")
-    require(crown.connections == [{"map": trench.id, "direction": "down", "offset": 30},
-                                  {"map": strait.id, "direction": "down", "offset": -11}]
+    require(crown.connections[:2] == [{"map": trench.id, "direction": "down", "offset": 30},
+                                      {"map": strait.id, "direction": "down", "offset": -11}]
             and strait.connections == [{"map": crown.id, "direction": "up", "offset": 11}],
             "Victory Strait: wrong reciprocal seam or Crown connection order")
     require({(x, 0) for x in range(strait.width) if not ((strait.blocks[x] >> 10) & 3)} == {seam}
@@ -790,8 +835,15 @@ def validate_dex(source_maps, badge_stages):
         periods = surf_tables.get(area.id)
         if periods is None:
             continue
-        shore = set(encounter_shores(area, SURF_ENCOUNTER_BEHAVIORS))
-        require(bool(shore & badge_stages[-1][1]), f"{area.name}: no reachable Surf encounter bank")
+        if area.id == FERRY_RUN:
+            stage = HALL_OF_FAME_STAGE
+            spots = {(area.id, x, y) for x in range(area.width) for y in range(area.height)
+                     if ocean_surfable(area, x, y)}
+        else:
+            stage = 8
+            spots = set(encounter_shores(area, SURF_ENCOUNTER_BEHAVIORS))
+        require(any(count == stage and spots & reach for count, reach in badge_stages),
+                f"{area.name}: no reachable Surf encounter approach")
         require(False in periods, f"{area.name}: Surf needs a daytime fallback")
         for night, table in periods.items():
             slots = table["mons"]
@@ -802,14 +854,18 @@ def validate_dex(source_maps, badge_stages):
                         and 1 <= slot["min_level"] <= slot["max_level"] <= 100,
                         f"{area.name}: invalid Surf slot {slot}")
             label = "Surf, night" if night else "Surf, day" if True in periods else "Surf"
-            reachable_tables.append((area.data["region_map_section"], 8, slots, surf_weights, label))
+            reachable_tables.append((area.data["region_map_section"], stage, slots, surf_weights, label))
     if surf_tables:
         print(f"Surf after HM03: {len(surf_tables)} reachable encounter tables.")
     for area in source_maps:
         if area.id not in fishing_tables:
             continue
-        shore = set(encounter_shores(area, FISHABLE_BEHAVIORS))
-        shore_stage = next((badges for badges, tiles in badge_stages if shore & tiles), None)
+        spots = set(encounter_shores(area, FISHABLE_BEHAVIORS))
+        if area.id == FERRY_RUN:
+            spots = {(area.id, x, y) for x in range(area.width) for y in range(area.height)
+                     if ocean_surfable(area, x, y) and area.behavior(x, y) in FISHABLE_BEHAVIORS
+                     and any(ocean_surfable(area, x + dx, y + dy) for dx, dy in DIRECTIONS.values())}
+        shore_stage = next((badges for badges, tiles in badge_stages if spots & tiles), None)
         require(shore_stage is not None, f"{area.name}: no reachable fishing bank")
         period_tables = fishing_tables[area.id]
         require(False in period_tables, f"{area.name}: fishing needs a daytime fallback")
@@ -1099,13 +1155,17 @@ def validate(warning_limit=12):
     for name in GULLS_REST_NATIVE_ROOMS:
         room = read_json(ENGINE / f"data/maps/BattleFrontier_{name}/map.json")
         native_rooms[room["id"]] = room
-    require(not ferry.connections and not ferry.warps, "Ferry Run placeholder must stay unconnected")
+    crown = maps["MAP_MERIDIAN_CROWN_LANDING"]
+    crown_link = {"map": ferry.id, "direction": "left", "offset": 41}
+    require(crown.connections[2:] == [crown_link], "Crown Landing: wrong Ferry Run connection")
     require(all(link["map"] not in GULLS_REST_MAPS
-                for area in source_maps if area not in gulls_rest for link in area.connections)
+                for area in source_maps if area not in gulls_rest for link in area.connections
+                if area != crown or link != crown_link)
             and all(warp["dest_map"] not in GULLS_REST_MAPS
                     for area in source_maps if area not in gulls_rest for warp in area.warps),
-            "Gull's Rest must only be accessible by the Champion ferry")
-    require(harbor.connections == [{"map": heights.id, "direction": "right", "offset": 0}]
+            "Unexpected mainland connection to Gull's Rest")
+    require(harbor.connections == [{"map": heights.id, "direction": "right", "offset": 0},
+                                   {"map": ferry.id, "direction": "left", "offset": -4}]
             and heights.connections == [{"map": harbor.id, "direction": "left", "offset": 0}],
             "Gull's Rest expects one reciprocal east–west connection with offset 0")
     seam_rows = {y for y in range(harbor.height) if harbor.walkable(harbor.width - 1, y)
@@ -1502,6 +1562,7 @@ def validate(warning_limit=12):
                                          groups["gMapGroup_Meridian"], registry["layouts"])
     surf_ready |= validate_victory_road(maps, groups["gMapGroup_Meridian"], registry["layouts"])
     surf_ready |= validate_league(maps, groups["gMapGroup_Meridian"])
+    ferry_reach = validate_ferry_run(crown, harbor, ferry, surf_ready)
     states = [
         (hq_after_green, dock_flags, moved),
         (before, set(), {}),
@@ -1852,7 +1913,8 @@ def validate(warning_limit=12):
                 require(interaction_position_reachable(area, event, after_badge), f"Unreachable interaction: {label}")
     badge_stages = (
         (0, after), (1, after_drum), (2, after_upper_vent), (3, after_kiln),
-        (4, before_bridge), (5, before_tram), (6, after_rescue), (7, after_survey), (8, surf_ready)
+        (4, before_bridge), (5, before_tram), (6, after_rescue), (7, after_survey), (8, surf_ready),
+        (HALL_OF_FAME_STAGE, ferry_reach),
     )
     dex = validate_dex(source_maps, badge_stages)
     print(f"PASS: {len(maps)} native maps, reciprocal warps and connections, and gates through Coldrun Gym.")

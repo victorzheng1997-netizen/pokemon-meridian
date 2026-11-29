@@ -18,6 +18,11 @@
       "map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
       "offset": 0,
       "direction": "right"
+    },
+    {
+      "map": "MAP_MERIDIAN_ROUTE16_FERRY_RUN",
+      "offset": -4,
+      "direction": "left"
     }
   ],
   "object_events": [

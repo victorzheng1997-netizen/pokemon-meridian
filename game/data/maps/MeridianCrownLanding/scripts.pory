@@ -43,9 +43,9 @@ script MeridianCrownLanding_ChartSign {
 
 script MeridianCrownLanding_FerryNotice {
     if (flag(FLAG_IS_CHAMPION)) {
-        msgbox(format("FERRY OFFICE NOTICE\pSailings to GULL'S REST have resumed. Tickets at the counter."), MSGBOX_SIGN)
+        msgbox(format("FERRY OFFICE NOTICE\pSailings to GULL'S REST have resumed. Tickets at the counter.\pStrong swimmers can take FERRY RUN west of the quay."), MSGBOX_SIGN)
     } elif (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("FERRY OFFICE NOTICE\pPatrol has reopened VICTORY STRAIT.\pGULL'S REST ferries are still on hold."), MSGBOX_SIGN)
+        msgbox(format("FERRY OFFICE NOTICE\pPatrol has reopened VICTORY STRAIT.\pFERRY RUN is still closed to boats and swimmers."), MSGBOX_SIGN)
     } else {
         msgbox(format("FERRY OFFICE NOTICE\pVICTORY STRAIT closed by harbor patrol.\pGULL'S REST ferry service suspended."), MSGBOX_SIGN)
     }

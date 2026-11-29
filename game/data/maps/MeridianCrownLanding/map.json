@@ -23,6 +23,11 @@
       "map": "MAP_MERIDIAN_VICTORY_STRAIT",
       "offset": -11,
       "direction": "down"
+    },
+    {
+      "map": "MAP_MERIDIAN_ROUTE16_FERRY_RUN",
+      "offset": 41,
+      "direction": "left"
     }
   ],
   "object_events": [
