@@ -9436,7 +9436,8 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 -Level: 27
 +Level: 31
  Ability: Strong Jaw
- - Razor Shell
+-- Razor Shell
++- Water Pulse
  - Rock Tomb
 @@ -17395,6 +17404,12 @@
  - Bite

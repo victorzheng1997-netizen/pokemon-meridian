@@ -170,3 +170,5 @@ Neon's fair-player close-out (Renn → Halda → Corwin → Petra → Finn at Cr
 - Tuning happens only if the walk stalls.
 
 Campaign-walk lever 1 (2026-11-28): Renn's Pelipper Water Pulse → Water Gun, after two fair-play losses on the Fennekin Share-off line.
+
+Campaign-walk lever 3 (2026-11-28): Renn's Drednaw Razor Shell → Water Pulse after the ace-answer prep produced 0/20 wins at earned levels and 1/20 after the +3 grind.
