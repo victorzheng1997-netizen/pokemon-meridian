@@ -133,3 +133,46 @@ Order: the Harbor first, then the Heights. Each is handed to Sol with every door
 Heal location 55 is `HEAL_LOCATION_MERIDIAN_GULLS_REST`, inside the clinic at (7,4). The Harbor and Heights connect at offset 0. Current Harbor placeholders are quay arrival (10,36), return clerk (10,35), Pass desk (14,35), clinic door slot 0 at (23,28), and rematch hall slot 1 at (29,28). The fixture ferry sells an outbound ticket for ¥500 and offers a free return. Native lobby and shared-room exit slots are paired in the [door draft](../../.local/qa/sol-gauntlet-g0/lobby-exits.md) pending Claude's door cells.
 
 **Ferry Run seam.** Crown's west, east and north edges have no registered connection. Both side edges have Surf water on rows 41–44. North has no walkable or surfable edge approach. South is committed to Victory Strait and Hush Trench, with x 29 the only column between their projected spans. The [regional sketch](../maps/meridian-region-plan.svg) sends Ferry Run west out of Crown, then south to Gull's Rest. Crown's southwest water is the natural seam, with the post-league gate to be designed alongside the composed shore.
+
+## 9. Hub layout handoff (Claude, 2026-11-28)
+
+Draft layouts v1 are installed:
+- Harbor `map.bin` sha256 `3e30a418…`
+- Heights `map.bin` sha256 `a6e2d24d…`
+- Both borders are sea `0x0170`.
+
+Composer: `.local/qa/claude-gullsrest/harbor.py` and `heights.py`. Every door cell holds the native door word of its facility. The cell south of each door is walkable. Scores come after the mGBA walk.
+
+**Harbor** (`MERIDIAN_GULLS_REST_HARBOR`):
+
+| Event | Cell | Note |
+| --- | --- | --- |
+| Warp → Dome lobby | (22, 14) | |
+| Warp → Factory lobby | (8, 28) | |
+| Warp → Pike lobby | (49, 15) | the snake's mouth |
+| Warp → clinic | (20, 29) | PC exterior |
+| Warp → rematch hall | (28, 30) | |
+| Warp → home | (37, 30) | resident home; the interior is Sol's choice |
+| Signs | Dome (18, 15) · Factory (13, 33) · Pike (52, 18) · clinic (21, 29), (22, 29) | |
+| Ferry arrival | player at (26, 44) facing north; ferry at (26, 46) | the pier is x 20–32, y 37–45 |
+| Pass desk NPC | (19, 36) facing east | beside the pier head |
+| Connection | east → Heights, offset 0 | walkable crossing y 34–36; the rest of the edge is rock or fence on both sides |
+
+**Heights** (`MERIDIAN_GULLS_REST_HEIGHTS`):
+
+| Event | Cell |
+| --- | --- |
+| Warp → Battle Tower lobby | (27, 14) |
+| Warp → Palace lobby | (9, 14) |
+| Warp → Pyramid lobby | (47, 13) |
+| Warp → Arena lobby | (47, 31) |
+| Warp → Exchange Service Corner | (6, 31) |
+| Warp → Ranking Hall | (16, 31) |
+| Warp → Lounge1 (IV judge) | (25, 32) |
+| Warp → Lounge5 (Nature Girl) | (17, 43) |
+| Warp → Lounge7 (tutors) | (25, 43) |
+| Warp → Scott's house (symbol host) | (33, 43) |
+| Signs | Tower (24, 17) · Palace (7, 14) · Pyramid (51, 14) · Arena (44, 36) · Exchange (3, 32) · Ranking Hall (13, 32) |
+| Connection | west → Harbor, offset 0 (crossing y 34–36) |
+
+The terrace stairs are x 32–35, y 24–26.
