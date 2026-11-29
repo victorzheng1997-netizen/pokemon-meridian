@@ -54,3 +54,11 @@ Rayquaza is the single pre-League Legendary in the [regional roster plan](POKEDE
 | Champion | Iona Meres | Mixed team led by Pelipper, with Metagross as the ace |
 
 Name style in all player-facing text: write Pokémon, moves, items, Bag, Pokémon and Pokédex exactly as the engine prints them ("Shellos", "Water Gun", "Burn Heals"). Write people, places, badges, organizations and GYM in caps ("FINN", "BELLMOUTH CITY", "SIGNAL BADGE", "SLUICE"), matching trainer names, signs and map pop-ups. Speaker labels use caps ("LARCH:"). Keep script exchanges short. Put optional history into gauge tags, logbooks, NPC replies, and revisits. Place hints before irreversible-looking decisions and test battle loss, flee, storage, and rematch states separately.
+
+## Rival: Rowan and Marin (Victor, 2026-11-29)
+
+The rival takes the protagonist art the player didn't choose, as in Emerald, but keeps an original Meridian name:
+- **ROWAN**, with Brendan's art, when the player is a girl;
+- **MARIN**, with May's art, when the player is a boy.
+
+They replace FINN everywhere: every story battle, the Arena Brain, the finale tag battle, the rematches, and the docs. The arc, the Rockruff partner, the surveys and the lines all stay the same, with pronouns following the variant. Emerald's character names aren't used; the cast stays original.
