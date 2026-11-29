@@ -180,3 +180,19 @@ The terrace stairs are x 36–39, y 24–26.
 **Ferry Run edge (decided, Claude):** Ferry Run leaves Crown Landing's west edge, through the Surf water at y 41–44, and runs south to the Harbor's west sea (x 0, y 39–47). That matches the region SVG. Its size is set in the Ferry Run slice.
 
 **v2 (2026-11-28), after the first mGBA walk.** The seam showed garbage, because a connected map is drawn with the current map's secondary tileset. So the cells within 9 columns of the seam now use only General primary tiles, on every row visible from the other side. The Pike moved west, the Harbor home moved below the Pike, and a sea cove and a tree belt now run across the seam. On the Heights, the Exchange, the Ranking Hall and the IV judge moved east, and so did the terrace stairs. The seawalls on both maps use the primary fence and rock face near the seam. Below the cove there's no walkable crossing above row 34; the road crossing is y 34–36.
+
+## 11. Frontier Brains (Victor approved, 2026-11-29)
+
+All seven are existing Meridian characters with existing art:
+
+| Facility | Brain | Wave |
+| --- | --- | --- |
+| Battle Tower | **Iona**, the Champion, on the island's landmark | G1 |
+| Battle Factory | **Corwin**, a tinkerer for the rental machine | G1 |
+| Battle Arena | **Finn**, the rival's fighting spirit | G1 |
+| Battle Dome | Sable | G2 |
+| Battle Palace | Liss | G2 |
+| Battle Pike | Mira | G3 |
+| Battle Pyramid | Petra | G3 |
+
+Vane takes a seat only if the story allows it. Sol drafts the Brain lines and Claude edits them.
