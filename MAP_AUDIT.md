@@ -96,6 +96,7 @@ These are the latest category scores per map, collected from every category tabl
 | League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
 | Gull's Rest Harbor | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-gulls-rest-g0-hub-2026-11-28) |
 | Gull's Rest Heights | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-gulls-rest-g0-hub-2026-11-28) |
+| Route 16 Ferry Run | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-ferry-run-and-the-rematch-hall-2026-11-29) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -421,3 +422,26 @@ Parity held at every turn one. Rayquaza fled after one Great Ball and returned a
 - the other starters through the League;
 - optional side routes;
 - the post-HoF Rayquaza recapture at Lv. 70, which Sol checked by fixture.
+
+## Claude review: Ferry Run and the Rematch Hall (2026-11-29)
+
+**ROM:** Sol's ferry-hall build (`.local/qa/sol-phase6-ferry-hall/`, ROM `54c1867a…`), with my quay fix `ebfa1ab` already in it. There were 14 views, 12 on Ferry Run and one inside each neighbour at its seam. [Sheet](.local/qa/claude-ferryrun-score/sheet.png) · [Walk](.local/qa/claude-ferryrun-score/walk.py)
+
+**Ferry Run: T 8, V 8, W 9, N 9, R 8, C 9, F 9, G 8.**
+- **Route.** It reads as one clear sea lane. You come out of Crown Landing's west channel, run south along the wooded headland, then turn east into the Harbor's south sea.
+- **Look.** Five grassy islets, wave rocks and the swimmers break up the open water. The headland's tree wall is the route's landmark, and it also screens off the unreachable band.
+- **Seams.** Both seams show their neighbour correctly from either side. From Ferry Run, the Harbor's west cliff shows its paving and rail row correctly. All tiles are primary, so the shared tileset causes no garbage.
+- **Fix in this review.** The west edge was a one-tile rock wall standing in open sea, rows 0–51. I turned it into water, so the map edge now blocks the way it does on native sea routes. Only cells in columns 0–2 changed. No events, warps or seams moved. The new layout is `ab57a2ad…`.
+- **Polish target for 9.** The middle stretch (rows 16–40) is wide open water with only two islets. One more reef or rock cluster near x 10, y 33 would help T and V.
+- **Quay bypass.** Closed in `ebfa1ab`. Sol re-traced from the ferry and all six door arrivals, and every one stops on foot at the quay edge.
+
+**Rematch Hall teams (slots 755–763 and 768): approved.**
+- Each Leader keeps their type and gets five Pokémon at Lv. 60–69. Rowan and Marin are at Lv. 64–70, built on their story team plus Staraptor.
+- Items and abilities fit each team, for example Drought with a Heat Rock and Drizzle with a Damp Rock.
+- Two Leaders share a species: Ludicolo (Isla and Renn) and Coalossal (Gemma and Tilda). That's acceptable, because each runs a different ability and role.
+
+**Hall dialogue:** edited in `e4b8b16`.
+- The host's two lines and the rival's lines are rewritten.
+- Orrin's and Petra's openers are changed. Petra's line spoke as if she were up on a mountain, but the hall sits beside the sea.
+- Corwin's line got a small edit.
+
