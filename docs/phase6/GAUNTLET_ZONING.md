@@ -242,3 +242,21 @@ Next is **G3: the Pike and the Pyramid**, with Mira and Petra.
 - **Pyramid fix.** Sol found and fixed a real freeze: the synchronous resume warp is now deferred to the frame table. Interrupted Continue reaches the lobby.
 - **Legality.** 947 pool, 42 Brain and 320 Pyramid wild sets pass. 76 wild slots were repaired, including Weezing. The validator passed.
 - **Not covered.** Gold and repeat bouts, the symbol screens, full Pike clears, and the wider Pyramid seed and Battle Bag matrix. All of these go to Neon's matrix.
+
+## 15. Ferry Run layout handoff (Claude, 2026-11-30)
+
+`MeridianRoute16FerryRun` is now **32 × 56** (General + Pacifidlog). Its `map.bin` is installed (sha `acdec654…`) and the border is sea. **The layout registration must change from 20×20 to 32×56 before the next build.** The composer is `.local/qa/claude-ferryrun/ferry.py`, with the plan in `plan.txt`. It uses only General primary tiles, because Crown Landing (Lilycove) and the Harbor (FrontierWest) both draw it.
+
+**Connections** (both on Ferry Run's east edge):
+- **Crown Landing:** FR east ↔ Crown west at offset **−41** from FR, so Crown rows 41–44 (its west sea) meet FR rows 0–3. From Crown's side it's west at **+41**.
+- **Gull's Rest Harbor:** FR east ↔ Harbor west at offset **+4** from FR, so Harbor rows 0–47 meet FR rows 4–51. From the Harbor's side it's west at **−4**. The surfable crossing into the Harbor is FR rows 42–51 (Harbor rows 38–47, the south sea under the seawall).
+
+**Route shape:** from Crown, the channel runs west along the top, then south past a wooded headland (x 17–31, rows 4–41, unreachable). It turns east below the headland to the Harbor's south sea, around five small islets.
+
+**Gate (Sol):** Ferry Run must stay unreachable before the Hall of Fame. Gate it by Surf at Crown's west sea, for example a moored ferry or a patrol boat on FR rows 0–3 near x 28–31 that leaves when `FLAG_IS_CHAMPION` is set. Run the pre-unlock bypass check.
+
+**Content (Sol):** 4–6 swimmer and sailor trainers in the channel, with lines of sight crossing the lane, and a Surf/rod table for postgame levels.
+
+**Seam fixes riding along (Claude):**
+- Crown Landing's sand strip at x 4–8, rows 38–39 became grass, because the Lilycove tiles showed from FR (Crown `map.bin` `51cc2a9c…`).
+- The Harbor seawall's flags now start at x 9 (Harbor `map.bin` `b7254321…`).
