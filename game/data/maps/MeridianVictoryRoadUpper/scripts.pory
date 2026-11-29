@@ -34,7 +34,7 @@ script MeridianVictoryRoadUpper_UpperItem {
 }
 
 text MeridianVictoryRoadUpper_GarranRematchIntro {
-    format("You're back on your feet quick. How about another round before the climb?")
+    format("You don't hang about, do you? How about another round before the climb?")
 }
 
 text MeridianVictoryRoadUpper_VeraRematchIntro {

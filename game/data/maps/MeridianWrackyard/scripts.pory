@@ -129,7 +129,7 @@ text MeridianWrackyard_MackRematchIntro {
 }
 
 text MeridianWrackyard_VennRematchIntro {
-    format("I brushed the grit off my boots. Give me a minute and it'll be back!")
+    format("I brushed the grit off my boots. Let's see how long they stay clean!")
 }
 
 text MeridianWrackyard_BrynRematchIntro {
