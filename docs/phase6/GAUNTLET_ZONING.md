@@ -97,3 +97,24 @@ Each wave is committed, walked and passed before the next. The facility interior
 - **Symbols** award at the right streaks for the chosen Brains. The symbol host's rewards work.
 - **Losing:** whiteout and loss in each facility return to the right place. No facility loss sends the player to a Meridian clinic by mistake.
 - **No regressions:** Rayquaza is still banned. Crown's battle hall preview now points to a real place.
+
+## 8. Hub composition plan (Claude, 2026-11-28)
+
+G0 groundwork started while Neon runs the Phase 5 campaign walk. Nothing here is reachable before the Hall of Fame.
+
+**Both maps:** 56 × 48, joined at the Harbor's east edge and the Heights' west edge, with offset 0. The town road crosses the seam at about y 28–33, so the facilities sit a short walk apart. The PC and Mart buildings are General-primary pieces, so a clinic can stand on either map. The facility buildings, flags, arches, planters and white fences come from each map's own Frontier secondary. Ground and cliffs use General's brown cliff set: `007C` crest, `00A9` body, `00CE` foot, the `0074`/`0075`/`007D` diagonal corners and `0073` side mass. The tiler is a rule tiler in the style of `cledge.py`, with explicit high and low marks.
+
+| Map | Area (approx. cells) | What's there |
+| --- | --- | --- |
+| **Harbor** (OutsideWest) | north plateau x 4–30, y 2–18 | **The Dome** on a fenced plaza, with stairs down on the south side. It's the first big building you see from the quay. |
+| | northeast x 34–52, y 4–26 | **The Pike** in its moat garden, entered from the south. |
+| | west terrace x 3–20, y 20–33 | **The Factory** with a planter forecourt. |
+| | town x 20–55, y 26–38 | The main street: the **clinic** (PC exterior, with a mart counter inside), the **rematch hall** (large hall exterior), two homes and the **pass desk**. The road leaves by the east edge. |
+| | quay x 14–34, y 38–47 | A stone pier into the south sea, with flags and the ferry berth. The sea is surfable to the south and west, for Ferry Run. |
+| **Heights** (OutsideEast) | top centre x 22–40, y 0–16 | **The Battle Tower**, clipped by the north edge the way Emerald draws it. It's the island's landmark, framed by the road climbing from the seam. |
+| | northwest x 4–16, y 6–16 | **The Arena** hall. |
+| | centre x 18–34, y 18–34 | **The Palace** on its moat island. |
+| | east x 38–55, y 14–34 | **The Pyramid** on its sand plaza. |
+| | southwest square x 2–22, y 30–44 | The **Ranking Hall** and the **Exchange Corner**. Around them sit the small lounges: the tutors (Lounge7), the IV judge (Lounge1), the symbol host (Scott's house) and the Nature Girl (Lounge5). |
+
+Order: the Harbor first, then the Heights. Each is handed to Sol with every door, warp, NPC and sign cell, then walked and scored. Ferry Run's size and edge are set after the hub, once Sol reports which Crown Landing edges are free.
