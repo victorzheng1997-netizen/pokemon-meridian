@@ -73,8 +73,10 @@ Victor approved a cheaper way to play the target battles. It applies to every ta
 
 - **A script plays the player's side.** Neon's scripted fair-player driver plays every target battle with no agent reasoning per turn. It picks moves by expected damage, switches, and replaces a fainted Pokémon with its best matchup. It also follows the post-hit heal rule with the earned bag. The engine's `B_FLAG_AI_VS_AI_BATTLE` was tried first and dropped, because in that mode the engine skips EXP and asserts on a forced switch (Sol, `.local/qa/sol-ai-vs-ai/HOWTO.md`). Its flag reservation `0x2A4` is harmless and stays unset.
 - **Many runs instead of one.** For each target, Neon runs the battle headless in mGBA from the pre-battle save. That's 20 runs, each seeded by a different recorded frame delay, and Neon logs only the summary: wins, turns, and turn-one levels and parity.
-- **Pass rule (Victor, 2026-11-28: a stuck player can grind).**
-  1. Run the batch at the earned levels. **≥ 6/20 wins** with the starter highest or tied at turn one means a pass.
-  2. Below that, run a **grind check at the guide level**. Fan guides for Emerald suggest arriving **2–4 levels above the Leader's ace** (for example Norman, whose ace is Lv. 31, at 33–35+), so Rare Candies raise the whole party by the same amount until the starter is at the **ace's level + 2**. **≥ 6/20** passes, and the report marks it "needs a grind to guide level" (Victor, 2026-11-28).
-  3. A target is only a stall under §5 if it fails even at the guide level. Sol then proposes a lever from the batch numbers (which opponent swept, turns, HP left), I approve it, and both batches re-run on the new ROM. There's no hand-played fallback.
+- **Pass rule (Victor, 2026-11-28).** Each target is tested at set levels, not earned ones. Rare Candies raise the whole party by the same amount.
+  1. Run one batch with the starter at the **ace's level + 2**, which is the Emerald guide level. **≥ 6/20** wins passes.
+  2. If it fails, run one batch at the **ace's level + 4**. **≥ 6/20** passes.
+  3. If both fail, it's a stall under §5: Sol makes a balance change, I approve it, and both batches re-run.
+
+  The walk continues from a winning run. Sol's guide-level EXP budget pass makes sure normal play actually reaches ace + 2 by each target.
 - **Everything else stays the same.** The route battles stay on the scripted driver. The legs, the Save and Continue at each stop, the logs, and the §5 levers and resume all work as before. Neon's role is to run the scripts, look only at failing frames, and write the reports.
