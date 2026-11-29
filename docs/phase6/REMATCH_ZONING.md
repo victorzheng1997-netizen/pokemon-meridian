@@ -85,3 +85,12 @@ The existing Gull's Rest Rematch Hall (map 131) already has a host at **(5,3)** 
 | Hall after G0 sign-off | One existing interior and host, nine parties, about 45–54 Pokémon slots if using five to six per opponent. Review separately from G1's Tower, Factory and Arena. |
 
 **Acceptance.** Close Phase 5 first. Prototype the riskier Seeker behavior on one route before expanding it. Exercise Badge 4 failure, Badge 5 gift and full-pocket retry, Bag and registered use, 99/100 steps, refusals, unfought and off-map trainers, two responders, high IDs, talk with no invitation, loss and retry, expiry, battle completion, and repeat wins at every tier. Walk touched routes and both sides of affected seams with native tile/elevation behavior. Run the Gen 9 team checker and trainer/row/flag reference audit. Verify ordinary and pending Continue, expired invites and repeated Save/Continue with the seeded legacy fixture, an earned pre-Renn checkpoint, a late campaign save and a G0 champion save. Confirm every original gate and item/party record survives. Earn story targets with zero rematches under the existing parity protocol. Claude reviews each changed map before the next slice. Planning evidence here covers source and saved data, with ROM and mGBA acceptance deferred to implementation.
+
+## Approval (Victor, 2026-11-29)
+
+**Approved as proposed.** Build order:
+1. **Foghorn prototype**, before G1: the Vs. Seeker from Wrackford's salvager after Renn; the three engine fixes (an explicit Badge 5 check, a Match Call bypass, and full trainer IDs in the invitation field); and the Foghorn trainers' rematch tiers.
+2. Then the full rollout of 88 trainers and 213 parties.
+3. The Gull's Rest Hall's nine bouts stay with Phase 6.
+
+Neon is out of usage until about 2026-12-02. Sol's own mGBA checks plus Claude's review cover the prototype.
