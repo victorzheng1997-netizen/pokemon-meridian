@@ -142,3 +142,61 @@ The checked Pokémon art is complete. Chapter scripting still needs the fateful 
 - **Save data.** The flags, vars and the rule for re-arming an encounter are approved. Setting the attempt bit before battle, so it survives a whiteout, is the right call.
 - **Full moon.** The full moon is a staged story event, not a lunar phase, with a wait option for a player whose clock is missing or wrong. Approved.
 - **Next.** I compose Newmoon Islet (137), the salvage rig (138) and Farwater Shoals (133), then hand Sol the dimensions and approach cells. Sol builds no chapter before that.
+
+## 8. Layout handoff: Farwater Shoals, Newmoon Islet and the salvage rig (Claude, 2026-11-29)
+
+All three `map.bin` files are installed, with sea borders (`7011` ×4). **Sol registers the three layouts** (dimensions and tilesets below) and wires the connections. Composers: `.local/qa/claude-farwater/` (`farwater.py`, `newmoon.py`, `rig.py`, `crownfix.py`, seam previews `seam.py`). I walk and score all three on Sol's build.
+
+| Map (index) | Layout dir | Size | Tilesets | `map.bin` |
+| --- | --- | --- | --- | --- |
+| Farwater Shoals (133) | `MeridianRoute17FarwaterShoals` | 32 × 64 | General + BattleFrontierOutsideEast | `c616a973…` |
+| Newmoon Islet (137) | `MeridianNewmoonIslet` | 40 × 36 | General + Pacifidlog | `ebf80789…` |
+| Salvage rig (138) | `MeridianSalvageRig` | 32 × 34 | General + Facility | `da04c4ac…` |
+
+### Connections
+
+- **Farwater** is the east mirror of Ferry Run. It runs south along the island's east coast.
+  - FW **left ↔ Crown Landing** at **−41**: Crown's east-edge sea, rows 41–44, meets FW rows 0–3. From Crown's side it's **right, +41**.
+  - FW **left ↔ Gull's Rest Heights** at **+4**: Heights rows 0–47 meet FW rows 4–51. From Heights' side it's **right, −4**.
+  - The island crossing is **Heights row 47** (the sea lane under the seawall, reached from the Harbor quay steps), which meets **FW row 51**.
+  - FW **down ↔ rig** at **0**, and **rig up ↔ FW** at **0**.
+- **Newmoon** sits under Ferry Run's south mouth.
+  - **FR down ↔ Newmoon** at **−22**, and **Newmoon up ↔ FR** at **+22**.
+  - FR's channel (x 10–16, row 55) meets Newmoon x 32–38, row 0. Both maps use Pacifidlog, so no seam band is needed.
+- **Secondary tilesets at the seams:**
+  - Farwater uses Heights' secondary, so the Heights seam draws correctly.
+  - Farwater is all primary tiles, so Crown draws it correctly.
+  - The rig's rows 0–8 are primary-only sea, so Farwater draws them correctly.
+
+### Crown Landing seam fix (Crown `map.bin` `51cc2a9c…` → `8c7810b6…`)
+
+Farwater draws Crown with its own secondary, so Crown's east band (x 51–59, rows 34–44) must be primary-only.
+- The promenade path now ends at x 50. Rows 38–39, x 51–57, are grass at elevation 3.
+- The two-tile Lilycove statue at (54, 37–38) is gone.
+- Walkability: (54, 38) is newly walkable, and nothing else changed. No event, warp or trigger moved.
+- **Sol:** re-run Iona's return scene (triggers at x 52–54, rows 39–40) once in passing.
+
+### Farwater Shoals: cells
+
+- **Landmarks:** the rock shore under the island's east cliff, with beach coves at x 1–3, rows 22–24 and x 1–2, rows 38–41. Sandbars at (10–15, 10–15), (22–28, 20–25), (9–13, 28–32) and (21–28, 42–46). Rock islets at NE (24–28, 8–12) and E (27–30, 31–37, with a beach spit at 24–26, 33–36). The open lane is x 5–20.
+- **Restored shoals:** Manaphy's sandbar at (8–21, 52–59), with a low rock at (14–16, 54–55). Suggested egg-giver spot: (11, 55), facing right.
+- **Item spots (suggested):** (12, 12), (1, 23), (1, 39), (25, 44).
+- **Trainers:** 4–6 swimmers in the lane with crossing sight lines. Keep them off the sandbars, and keep the coves free.
+- **Gate (chapter 4):** close both approaches until the restoration state. From Crown, block FW rows 0–3 near x 0–2, or Crown's sea at x 56–59, rows 41–44. Crown's south-east sea is reachable before the Hall of Fame through Hush Trench, so this gate must hold from the main story onward. From the island, block the crossing at FW (0–2, 51–52) or at Heights (50–55, 47). Run the pre-unlock bypass check on both.
+
+### Newmoon Islet: cells
+
+- **Route:** come out of the mist channel (x 32–38, rows 0–6) into open sea. Surf round the islet to the **south landing pier** (x 14–19, rows 30–33). Its walkable cells are x 15–18, and the player steps up from row 34. Take the **steps** at (16–17, 28–29) up through the cliff. A winding path through dense woods leads up to the **clearing** (x 12–21, rows 10–15).
+- **Darkrai:** in the clearing, at about (16, 12), facing down. Flowers mark the clearing's rim.
+- **Item:** the west pocket at (7–9, 20–21) is a good spot for one item.
+- **Gate (Lunar Feather, flag 0x2B1):** a mist turn-back on Ferry Run's channel, row 54, x 9–16, before the seam. Suggest fog weather on Newmoon.
+- **Return:** surf back north. Whiteout and Continue must not strand the player on the islet. Use the chapter's escape path.
+
+### Salvage rig: cells
+
+- **Boarding:** surf in from Farwater, past the north rim and round either side to the **landing pier** (x 13–18, rows 26–29). Its walkable cells are x 14–17, and the player steps up from row 30. The **hull stairs** at (15–16, 23–25) lead to the deck.
+- **Lower deck:** rows 19–21, with side walkways at x 7–8 and x 23–24, rows 10–21. The **platform stairs** at (15–16, 17–18) lead up to the **upper platform** (x 10–21, rows 10–15).
+- **Platform props:** Rusk's transmitter console at (15–16, 10), the derrick at (11–12, 10–13), the stacks at (19–20, 10–14) and crates.
+- **Rusk and the crew chief:** suggested at about (15, 12) and (17, 12), facing down. The tag-battle scene plays on rows 13–15.
+- **Crew trainers (suggested):** (7, 15) on the west walkway, (24, 14) on the east walkway and (10, 20) on the lower deck.
+- **Sealed cabin door** at (11–13, 17–18) is blocked. Overcast weather fits.
