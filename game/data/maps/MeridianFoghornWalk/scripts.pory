@@ -14,6 +14,7 @@ script MeridianFoghornWalk_East {
 
 script MeridianFoghornWalk_Olin {
     trainerbattle_single(TRAINER_MERIDIAN_OLIN, MeridianFoghornWalk_OlinIntro, MeridianFoghornWalk_OlinLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_OLIN, MeridianFoghornWalk_OlinRematchIntro, MeridianFoghornWalk_OlinLost)
     msgbox(format("The little Electrike here can use Shock Wave. I keep my tackle box shut when they come sniffing."), MSGBOX_NPC)
 }
 
@@ -49,6 +50,7 @@ script MeridianFoghornWalk_EastOverlook {
 
 script MeridianFoghornWalk_Alba {
     trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_ALBA, MeridianFoghornWalk_AlbaIntro, MeridianFoghornWalk_AlbaLost, MeridianFoghornWalk_AlbaWon)
+    trainerbattle_rematch(TRAINER_MERIDIAN_FOGHORN_ALBA, MeridianFoghornWalk_AlbaRematchIntro, MeridianFoghornWalk_AlbaLost)
     msgbox(format("Keep to the crest. The far shelter's where the road stays level."), MSGBOX_NPC)
 }
 
@@ -68,6 +70,7 @@ script MeridianFoghornWalk_AlbaWon {
 
 script MeridianFoghornWalk_Eno {
     trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_ENO, MeridianFoghornWalk_EnoIntro, MeridianFoghornWalk_EnoLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_FOGHORN_ENO, MeridianFoghornWalk_EnoRematchIntro, MeridianFoghornWalk_EnoLost)
     msgbox(format("The steps take you back to FOGHORN WALK. Don't try climbing the wet rocks."), MSGBOX_NPC)
 }
 
@@ -81,6 +84,7 @@ text MeridianFoghornWalk_EnoLost {
 
 script MeridianFoghornWalk_Bess {
     trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_BESS, MeridianFoghornWalk_BessIntro, MeridianFoghornWalk_BessLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_FOGHORN_BESS, MeridianFoghornWalk_BessRematchIntro, MeridianFoghornWalk_BessLost)
     msgbox(format("The road back up is by the steps. Leave the low rocks to the birds."), MSGBOX_NPC)
 }
 
@@ -94,6 +98,7 @@ text MeridianFoghornWalk_BessLost {
 
 script MeridianFoghornWalk_Kell {
     trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_KELL, MeridianFoghornWalk_KellIntro, MeridianFoghornWalk_KellLost)
+    trainerbattle_rematch(TRAINER_MERIDIAN_FOGHORN_KELL, MeridianFoghornWalk_KellRematchIntro, MeridianFoghornWalk_KellLost)
     msgbox(format("FOGWATCH is just east. If you've used up your Potions, there's a counter by the road."), MSGBOX_NPC)
 }
 
@@ -103,4 +108,24 @@ text MeridianFoghornWalk_KellIntro {
 
 text MeridianFoghornWalk_KellLost {
     format("Whew. Back under the roof for me.")
+}
+
+text MeridianFoghornWalk_OlinRematchIntro {
+    format("I brought my rod this time. It can wait a minute.")
+}
+
+text MeridianFoghornWalk_AlbaRematchIntro {
+    format("I saw your signal through the fog. Mind your footing.")
+}
+
+text MeridianFoghornWalk_EnoRematchIntro {
+    format("The tide's still coming in. We've got time for another battle.")
+}
+
+text MeridianFoghornWalk_BessRematchIntro {
+    format("We heard you from the steps. Ready for another go?")
+}
+
+text MeridianFoghornWalk_KellRematchIntro {
+    format("Drednaw heard that beep and stood right up. Come on, then!")
 }

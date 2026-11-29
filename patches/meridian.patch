@@ -17160,3 +17160,1794 @@ diff --git a/data/maps/BattleFrontier_ScottsHouse/map.json b/data/maps/BattleFro
      }
    ],
    "coord_events": [],
+diff --git a/data/maps/Route106/map.json b/data/maps/Route106/map.json
+index aa2f0994..f592cdd3 100644
+--- a/data/maps/Route106/map.json
++++ b/data/maps/Route106/map.json
+@@ -47,8 +47,8 @@
+       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+       "movement_range_x": 0,
+       "movement_range_y": 0,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "3",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route106_EventScript_Kyla",
+       "flag": "0"
+     },
+diff --git a/data/maps/Route106/scripts.inc b/data/maps/Route106/scripts.inc
+index 0202f57f..aae32d00 100644
+--- a/data/maps/Route106/scripts.inc
++++ b/data/maps/Route106/scripts.inc
+@@ -11,7 +11,6 @@ Route106_EventScript_Douglas::
+ 	end
+ 
+ Route106_EventScript_Kyla::
+-	trainerbattle_single TRAINER_KYLA, Route106_Text_KylaIntro, Route106_Text_KylaDefeated
+ 	msgbox Route106_Text_KylaPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route107/map.json b/data/maps/Route107/map.json
+index 6b5e4996..e3bf2cd2 100644
+--- a/data/maps/Route107/map.json
++++ b/data/maps/Route107/map.json
+@@ -60,8 +60,8 @@
+       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_UP",
+       "movement_range_x": 0,
+       "movement_range_y": 0,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "5",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route107_EventScript_Denise",
+       "flag": "0"
+     },
+@@ -73,8 +73,8 @@
+       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
+       "movement_range_x": 1,
+       "movement_range_y": 1,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "5",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route107_EventScript_Beth",
+       "flag": "0"
+     },
+diff --git a/data/maps/Route107/scripts.inc b/data/maps/Route107/scripts.inc
+index b61e3e70..74f87135 100644
+--- a/data/maps/Route107/scripts.inc
++++ b/data/maps/Route107/scripts.inc
+@@ -28,12 +28,10 @@ Route107_EventScript_TonyRematch::
+ 	end
+ 
+ Route107_EventScript_Denise::
+-	trainerbattle_single TRAINER_DENISE, Route107_Text_DeniseIntro, Route107_Text_DeniseDefeated
+ 	msgbox Route107_Text_DenisePostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route107_EventScript_Beth::
+-	trainerbattle_single TRAINER_BETH, Route107_Text_BethIntro, Route107_Text_BethDefeated
+ 	msgbox Route107_Text_BethPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route108/map.json b/data/maps/Route108/map.json
+index dd52183e..320f6492 100644
+--- a/data/maps/Route108/map.json
++++ b/data/maps/Route108/map.json
+@@ -47,8 +47,8 @@
+       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_UP",
+       "movement_range_x": 1,
+       "movement_range_y": 1,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "3",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route108_EventScript_Tara",
+       "flag": "0"
+     },
+@@ -73,8 +73,8 @@
+       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_UP_AND_RIGHT",
+       "movement_range_x": 6,
+       "movement_range_y": 0,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "3",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route108_EventScript_Missy",
+       "flag": "0"
+     },
+diff --git a/data/maps/Route108/scripts.inc b/data/maps/Route108/scripts.inc
+index cc2a3e9c..71a59927 100644
+--- a/data/maps/Route108/scripts.inc
++++ b/data/maps/Route108/scripts.inc
+@@ -12,12 +12,10 @@ Route108_EventScript_Matthew::
+ 	end
+ 
+ Route108_EventScript_Tara::
+-	trainerbattle_single TRAINER_TARA, Route108_Text_TaraIntro, Route108_Text_TaraDefeated
+ 	msgbox Route108_Text_TaraPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route108_EventScript_Missy::
+-	trainerbattle_single TRAINER_MISSY, Route108_Text_MissyIntro, Route108_Text_MissyDefeated
+ 	msgbox Route108_Text_MissyPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route109/map.json b/data/maps/Route109/map.json
+index a60aaf7d..d086f1fe 100644
+--- a/data/maps/Route109/map.json
++++ b/data/maps/Route109/map.json
+@@ -75,8 +75,8 @@
+       "movement_type": "MOVEMENT_TYPE_FACE_UP_AND_LEFT",
+       "movement_range_x": 0,
+       "movement_range_y": 0,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "5",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route109_EventScript_Alice",
+       "flag": "0"
+     },
+diff --git a/data/maps/Route109/scripts.inc b/data/maps/Route109/scripts.inc
+index 88b802a8..eb3f4918 100644
+--- a/data/maps/Route109/scripts.inc
++++ b/data/maps/Route109/scripts.inc
+@@ -380,7 +380,6 @@ Route109_EventScript_David::
+ 	end
+ 
+ Route109_EventScript_Alice::
+-	trainerbattle_single TRAINER_ALICE, Route109_Text_AliceIntro, Route109_Text_AliceDefeated
+ 	msgbox Route109_Text_AlicePostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route124/map.json b/data/maps/Route124/map.json
+index 997ed60a..0985a229 100644
+--- a/data/maps/Route124/map.json
++++ b/data/maps/Route124/map.json
+@@ -88,8 +88,8 @@
+       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT",
+       "movement_range_x": 6,
+       "movement_range_y": 8,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "5",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route124_EventScript_Grace",
+       "flag": "0"
+     },
+diff --git a/data/maps/Route124/scripts.inc b/data/maps/Route124/scripts.inc
+index 108b915d..4d6adf64 100644
+--- a/data/maps/Route124/scripts.inc
++++ b/data/maps/Route124/scripts.inc
+@@ -42,7 +42,6 @@ Route124_EventScript_RematchJenny::
+ 	end
+ 
+ Route124_EventScript_Grace::
+-	trainerbattle_single TRAINER_GRACE, Route124_Text_GraceIntro, Route124_Text_GraceDefeat
+ 	msgbox Route124_Text_GracePostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route125/map.json b/data/maps/Route125/map.json
+index 04b00676..938a93a4 100644
+--- a/data/maps/Route125/map.json
++++ b/data/maps/Route125/map.json
+@@ -65,8 +65,8 @@
+       "movement_type": "MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT",
+       "movement_range_x": 6,
+       "movement_range_y": 0,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "3",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route125_EventScript_Tanya",
+       "flag": "0"
+     },
+@@ -78,8 +78,8 @@
+       "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP",
+       "movement_range_x": 9,
+       "movement_range_y": 9,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "3",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route125_EventScript_Sharon",
+       "flag": "0"
+     },
+diff --git a/data/maps/Route125/scripts.inc b/data/maps/Route125/scripts.inc
+index cafdf8fb..63c85fa9 100644
+--- a/data/maps/Route125/scripts.inc
++++ b/data/maps/Route125/scripts.inc
+@@ -31,12 +31,10 @@ Route125_EventScript_Stan::
+ 	end
+ 
+ Route125_EventScript_Tanya::
+-	trainerbattle_single TRAINER_TANYA, Route125_Text_TanyaIntro, Route125_Text_TanyaDefeat
+ 	msgbox Route125_Text_TanyaPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route125_EventScript_Sharon::
+-	trainerbattle_single TRAINER_SHARON, Route125_Text_SharonIntro, Route125_Text_SharonDefeat
+ 	msgbox Route125_Text_SharonPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route126/map.json b/data/maps/Route126/map.json
+index fed27df8..f274d825 100644
+--- a/data/maps/Route126/map.json
++++ b/data/maps/Route126/map.json
+@@ -65,8 +65,8 @@
+       "movement_type": "MOVEMENT_TYPE_ROTATE_CLOCKWISE",
+       "movement_range_x": 0,
+       "movement_range_y": 0,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "3",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route126_EventScript_Nikki",
+       "flag": "0"
+     },
+@@ -78,8 +78,8 @@
+       "movement_type": "MOVEMENT_TYPE_FACE_UP",
+       "movement_range_x": 0,
+       "movement_range_y": 0,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "3",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route126_EventScript_Brenda",
+       "flag": "0"
+     },
+diff --git a/data/maps/Route126/scripts.inc b/data/maps/Route126/scripts.inc
+index 752cd2d4..2d7c148a 100644
+--- a/data/maps/Route126/scripts.inc
++++ b/data/maps/Route126/scripts.inc
+@@ -17,12 +17,10 @@ Route126_EventScript_Dean::
+ 	end
+ 
+ Route126_EventScript_Nikki::
+-	trainerbattle_single TRAINER_NIKKI, Route126_Text_NikkiIntro, Route126_Text_NikkiDefeat
+ 	msgbox Route126_Text_NikkiPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route126_EventScript_Brenda::
+-	trainerbattle_single TRAINER_BRENDA, Route126_Text_BrendaIntro, Route126_Text_BrendaDefeat
+ 	msgbox Route126_Text_BrendaPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route130/map.json b/data/maps/Route130/map.json
+index 90fcca3d..23464d6f 100644
+--- a/data/maps/Route130/map.json
++++ b/data/maps/Route130/map.json
+@@ -47,8 +47,8 @@
+       "movement_type": "MOVEMENT_TYPE_WALK_DOWN_AND_UP",
+       "movement_range_x": 1,
+       "movement_range_y": 4,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "5",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route130_EventScript_Katie",
+       "flag": "0"
+     },
+diff --git a/data/maps/Route130/scripts.inc b/data/maps/Route130/scripts.inc
+index b5b9227e..d66d9108 100644
+--- a/data/maps/Route130/scripts.inc
++++ b/data/maps/Route130/scripts.inc
+@@ -39,7 +39,6 @@ Route130_EventScript_Rodney::
+ 	end
+ 
+ Route130_EventScript_Katie::
+-	trainerbattle_single TRAINER_KATIE, Route130_Text_KatieIntro, Route130_Text_KatieDefeat
+ 	msgbox Route130_Text_KatiePostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route131/map.json b/data/maps/Route131/map.json
+index c1e12709..dd9fd4b9 100644
+--- a/data/maps/Route131/map.json
++++ b/data/maps/Route131/map.json
+@@ -60,8 +60,8 @@
+       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_UP_AND_RIGHT",
+       "movement_range_x": 6,
+       "movement_range_y": 0,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "4",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route131_EventScript_Susie",
+       "flag": "0"
+     },
+@@ -73,8 +73,8 @@
+       "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_DOWN_RIGHT_UP",
+       "movement_range_x": 3,
+       "movement_range_y": 5,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "3",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route131_EventScript_Kara",
+       "flag": "0"
+     },
+diff --git a/data/maps/Route131/scripts.inc b/data/maps/Route131/scripts.inc
+index 17060c18..a20d8d13 100644
+--- a/data/maps/Route131/scripts.inc
++++ b/data/maps/Route131/scripts.inc
+@@ -26,12 +26,10 @@ Route131_EventScript_Herman::
+ 	end
+ 
+ Route131_EventScript_Susie::
+-	trainerbattle_single TRAINER_SUSIE, Route131_Text_SusieIntro, Route131_Text_SusieDefeat
+ 	msgbox Route131_Text_SusiePostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route131_EventScript_Kara::
+-	trainerbattle_single TRAINER_KARA, Route131_Text_KaraIntro, Route131_Text_KaraDefeat
+ 	msgbox Route131_Text_KaraPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route132/map.json b/data/maps/Route132/map.json
+index 260780dc..16481fa9 100644
+--- a/data/maps/Route132/map.json
++++ b/data/maps/Route132/map.json
+@@ -47,8 +47,8 @@
+       "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_UP_LEFT_DOWN_RIGHT",
+       "movement_range_x": 3,
+       "movement_range_y": 3,
+-      "trainer_type": "TRAINER_TYPE_NORMAL",
+-      "trainer_sight_or_berry_tree_id": "2",
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
+       "script": "Route132_EventScript_Dana",
+       "flag": "0"
+     },
+diff --git a/data/maps/Route132/scripts.inc b/data/maps/Route132/scripts.inc
+index 40d47a63..709256cb 100644
+--- a/data/maps/Route132/scripts.inc
++++ b/data/maps/Route132/scripts.inc
+@@ -7,7 +7,6 @@ Route132_EventScript_Gilbert::
+ 	end
+ 
+ Route132_EventScript_Dana::
+-	trainerbattle_single TRAINER_DANA, Route132_Text_DanaIntro, Route132_Text_DanaDefeat
+ 	msgbox Route132_Text_DanaPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/include/config/item.h b/include/config/item.h
+index 457cc86c..e81381fe 100644
+--- a/include/config/item.h
++++ b/include/config/item.h
+@@ -37,7 +37,7 @@
+ #define I_REPEL_LURE_MENU           TRUE    // If set to TRUE, the player is able to choose which Repel/Lure to use once the previous one runs out. Cursor position is saved by VAR_LAST_REPEL_LURE_USED if not 0.
+ 
+ // Vs. Seeker
+-#define I_VS_SEEKER_CHARGING        0                     // If this flag is assigned, the Vs. Seeker functionality will be enabled. When the player has the Vs. Seeker, Match Call rematch functions will stop working. Documentation for the Vs. Seeker can be found in docs/tutorials/vs_seeker.md.
++#define I_VS_SEEKER_CHARGING        FLAG_MERIDIAN_VS_SEEKER_ACTIVE // Save flag for active invitations.
+ #define I_SHOW_NO_ID_TRAINER        DISABLED_ON_RELEASE   // If TRUE, object events with a trainer type but no visible trainer id will be shown with a question mark. You may want to add vsseeker_rematchid TRAINER_ID as the top of the script to let the VS seeker know what reaction it's supposed to show.
+ 
+ // ORAS Dowsing Machine
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index 35d656df..90f40d89 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -735,9 +735,9 @@
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_VR_CHANNEL 0x2A2
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_VR_TERRACE 0x2A3
+ #define FLAG_MERIDIAN_QA_AI_VS_AI 0x2A4
+-#define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
+-#define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
+-#define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
++#define FLAG_MERIDIAN_VS_SEEKER_ACTIVE 0x2A5
++#define FLAG_MERIDIAN_VS_SEEKER_MIGRATED 0x2A6
++#define FLAG_MERIDIAN_VS_SEEKER_CLAIMED 0x2A7
+ #define FLAG_UNUSED_0x2A8  0x2A8 // Unused Flag
+ #define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
+ #define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+index 22886ba2..92b06b22 100644
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -447,22 +447,22 @@
+ #define TRAINER_MADELINE_5                  440
+ #define TRAINER_BEVERLY                     441
+ #define TRAINER_IMANI                       442
+-#define TRAINER_KYLA                        443
+-#define TRAINER_DENISE                      444
+-#define TRAINER_BETH                        445
+-#define TRAINER_TARA                        446
+-#define TRAINER_MISSY                       447
+-#define TRAINER_ALICE                       448
++#define TRAINER_MERIDIAN_OLIN_DOCK                        443
++#define TRAINER_MERIDIAN_OLIN_GLACIER                     444
++#define TRAINER_MERIDIAN_OLIN_CHAMPION                    445
++#define TRAINER_MERIDIAN_FOGHORN_ALBA_DOCK                446
++#define TRAINER_MERIDIAN_FOGHORN_ALBA_GLACIER             447
++#define TRAINER_MERIDIAN_FOGHORN_ALBA_CHAMPION            448
+ #define TRAINER_JENNY_1                     449
+-#define TRAINER_GRACE                       450
+-#define TRAINER_TANYA                       451
+-#define TRAINER_SHARON                      452
+-#define TRAINER_NIKKI                       453
+-#define TRAINER_BRENDA                      454
+-#define TRAINER_KATIE                       455
+-#define TRAINER_SUSIE                       456
+-#define TRAINER_KARA                        457
+-#define TRAINER_DANA                        458
++#define TRAINER_MERIDIAN_FOGHORN_ENO_DOCK                 450
++#define TRAINER_MERIDIAN_FOGHORN_ENO_GLACIER              451
++#define TRAINER_MERIDIAN_FOGHORN_ENO_CHAMPION             452
++#define TRAINER_MERIDIAN_FOGHORN_BESS_DOCK                453
++#define TRAINER_MERIDIAN_FOGHORN_BESS_GLACIER             454
++#define TRAINER_MERIDIAN_FOGHORN_BESS_CHAMPION            455
++#define TRAINER_MERIDIAN_FOGHORN_KELL_DOCK                456
++#define TRAINER_MERIDIAN_FOGHORN_KELL_GLACIER             457
++#define TRAINER_MERIDIAN_FOGHORN_KELL_CHAMPION            458
+ #define TRAINER_SIENNA                      459
+ #define TRAINER_DEBRA                       460
+ #define TRAINER_LINDA                       461
+diff --git a/include/vs_seeker.h b/include/vs_seeker.h
+index 749aaeab..2293ef1b 100644
+--- a/include/vs_seeker.h
++++ b/include/vs_seeker.h
+@@ -6,7 +6,9 @@
+ void Task_InitVsSeekerAndCheckForTrainersOnScreen(u8 taskId);
+ bool8 UpdateVsSeekerStepCounter(void);
+ void MapResetTrainerRematches(u16 mapGroup, u16 mapNum);
+-void ClearRematchMovementByTrainerId(void);
++void InitMeridianVsSeekerOnContinue(void);
++void ClearMeridianVsSeekerInvitation(u16 trainerId);
++bool32 IsMeridianVsSeekerInvitationReady(u16 trainerId);
+ u16 GetRematchTrainerIdVSSeeker(u16 trainerId);
+ bool32 IsVsSeekerEnabled(void);
+ void NativeVsSeekerRematchId(struct ScriptContext *ctx);
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+index 5ae4619a..d48de121 100644
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -2009,14 +2009,8 @@ static void ClearTrainerWantRematchState(const struct RematchTrainer *table, u16
+ void ClearCurrentTrainerWantRematchVsSeeker(void)
+ {
+ #if FREE_MATCH_CALL == FALSE
+-    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0))
+-    {
+-        for (u32 i = 0; i < REMATCH_TABLE_ENTRIES; i++)
+-        {
+-            if (gSaveBlock1Ptr->trainerRematches[i] == TRAINER_BATTLE_PARAM.opponentA)
+-                gSaveBlock1Ptr->trainerRematches[i] = 0;
+-        }
+-    }
++    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && I_VS_SEEKER_CHARGING)
++        ClearMeridianVsSeekerInvitation(TRAINER_BATTLE_PARAM.opponentA);
+ #endif //FREE_MATCH_CALL
+ }
+ 
+@@ -2035,7 +2029,7 @@ static u32 GetTrainerMatchCallFlag(u32 trainerId)
+ 
+ static void RegisterTrainerInMatchCall(void)
+ {
+-    if (FlagGet(FLAG_HAS_MATCH_CALL))
++    if (!I_VS_SEEKER_CHARGING && FlagGet(FLAG_HAS_MATCH_CALL))
+     {
+         u32 matchCallFlagId = GetTrainerMatchCallFlag(TRAINER_BATTLE_PARAM.opponentA);
+         if (matchCallFlagId != 0xFFFF)
+@@ -2087,7 +2081,7 @@ void IncrementRematchStepCounter(void)
+     if (!HasEnoughBadgesForRematch())
+         return;
+ 
+-    if (IsVsSeekerEnabled())
++    if (I_VS_SEEKER_CHARGING)
+         return;
+ 
+     if (gSaveBlock1Ptr->trainerRematchStepCounter >= STEP_COUNTER_MAX)
+@@ -2108,7 +2102,7 @@ static bool32 IsRematchStepCounterMaxed(void)
+ 
+ void TryUpdateRandomTrainerRematches(u16 mapGroup, u16 mapNum)
+ {
+-    if (IsRematchStepCounterMaxed() && UpdateRandomTrainerRematches(gRematchTable, mapGroup, mapNum) == TRUE)
++    if (!I_VS_SEEKER_CHARGING && IsRematchStepCounterMaxed() && UpdateRandomTrainerRematches(gRematchTable, mapGroup, mapNum) == TRUE)
+         gSaveBlock1Ptr->trainerRematchStepCounter = 0;
+ }
+ #endif //FREE_MATCH_CALL
+@@ -2116,7 +2110,7 @@ void TryUpdateRandomTrainerRematches(u16 mapGroup, u16 mapNum)
+ #if FREE_MATCH_CALL == FALSE
+ static u16 GetRematchTrainerId(u16 trainerId)
+ {
+-    if (FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0))
++    if (I_VS_SEEKER_CHARGING)
+         return GetRematchTrainerIdVSSeeker(trainerId);
+     else
+         return GetRematchTrainerIdFromTable(gRematchTable, trainerId);
+@@ -2135,6 +2129,9 @@ bool8 ShouldTryRematchBattle(void)
+ 
+ bool8 ShouldTryRematchBattleForTrainerId(u16 trainerId)
+ {
++    if (I_VS_SEEKER_CHARGING)
++        return IsMeridianVsSeekerInvitationReady(trainerId);
++
+     if (IsFirstTrainerIdReadyForRematch(gRematchTable, trainerId))
+         return TRUE;
+ 
+@@ -2143,15 +2140,16 @@ bool8 ShouldTryRematchBattleForTrainerId(u16 trainerId)
+ 
+ bool8 IsTrainerReadyForRematch(void)
+ {
++    if (I_VS_SEEKER_CHARGING)
++        return IsMeridianVsSeekerInvitationReady(TRAINER_BATTLE_PARAM.opponentA);
++
+     return IsTrainerReadyForRematch_(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
+ }
+ 
+ static void HandleRematchVarsOnBattleEnd(void)
+ {
+-    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && (I_VS_SEEKER_CHARGING != 0))
+-        ClearRematchMovementByTrainerId();
+-
+-    ClearTrainerWantRematchState(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
++    if (!I_VS_SEEKER_CHARGING)
++        ClearTrainerWantRematchState(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
+     SetBattledTrainersFlags();
+ }
+ 
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index c4602101..b6570558 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -8104,99 +8104,137 @@ Marill
+ Level: 26
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+-=== TRAINER_KYLA ===
+-Name: KYLA
+-Class: Swimmer F
+-Pic: Swimmer F
+-Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++=== TRAINER_MERIDIAN_OLIN_DOCK ===
++Name: OLIN
++Class: Fisherman
++Pic: Fisherman
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Wailmer
+-Level: 26
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Drednaw
++Level: 29
++Ability: Strong Jaw
++- Razor Shell
++- Bite
++- Rock Tomb
+ 
+-=== TRAINER_DENISE ===
+-Name: DENISE
+-Class: Swimmer F
+-Pic: Swimmer F
+-Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++Pelipper
++Level: 31
++Ability: Drizzle
++- Water Pulse
++- Wing Attack
++- Quick Attack
+ 
+-Wingull
+-Level: 25
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++=== TRAINER_MERIDIAN_OLIN_GLACIER ===
++Name: OLIN
++Class: Fisherman
++Pic: Fisherman
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Goldeen
+-Level: 25
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Drednaw
++Level: 43
++Ability: Strong Jaw
++- Razor Shell
++- Bite
++- Rock Tomb
+ 
+-=== TRAINER_BETH ===
+-Name: BETH
+-Class: Swimmer F
+-Pic: Swimmer F
+-Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++Pelipper
++Level: 45
++Ability: Drizzle
++- Surf
++- Air Slash
++- Protect
+ 
+-Goldeen
+-Level: 26
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++=== TRAINER_MERIDIAN_OLIN_CHAMPION ===
++Name: OLIN
++Class: Fisherman
++Pic: Fisherman
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-=== TRAINER_TARA ===
+-Name: TARA
++Drednaw
++Level: 56
++Ability: Strong Jaw
++- Razor Shell
++- Bite
++- Rock Tomb
++
++Pelipper
++Level: 58
++Ability: Drizzle
++- Surf
++- Air Slash
++- Protect
++
++=== TRAINER_MERIDIAN_FOGHORN_ALBA_DOCK ===
++Name: ALBA
+ Class: Swimmer F
+ Pic: Swimmer F
+ Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Horsea
+-Level: 25
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Pelipper
++Level: 29
++Ability: Drizzle
++- Water Pulse
++- Wing Attack
++- Protect
+ 
+-Marill
+-Level: 25
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Floatzel
++Level: 31
++Ability: Swift Swim
++- Aqua Jet
++- Swift
++- Bite
+ 
+-=== TRAINER_MISSY ===
+-Name: MISSY
++=== TRAINER_MERIDIAN_FOGHORN_ALBA_GLACIER ===
++Name: ALBA
+ Class: Swimmer F
+ Pic: Swimmer F
+ Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Goldeen
+-Level: 26
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Pelipper
++Level: 43
++Ability: Drizzle
++- Surf
++- Air Slash
++- Protect
+ 
+-=== TRAINER_ALICE ===
+-Name: ALICE
++Floatzel
++Level: 45
++Ability: Swift Swim
++- Liquidation
++- Ice Fang
++- Aqua Jet
++
++=== TRAINER_MERIDIAN_FOGHORN_ALBA_CHAMPION ===
++Name: ALBA
+ Class: Swimmer F
+ Pic: Swimmer F
+ Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
+-
+-Goldeen
+-Level: 24
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Wingull
+-Level: 24
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Pelipper
++Level: 56
++Ability: Drizzle
++- Surf
++- Air Slash
++- Protect
+ 
+-Goldeen
+-Level: 24
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Floatzel
++Level: 58
++Ability: Swift Swim
++- Liquidation
++- Ice Fang
++- Aqua Jet
+ 
+ === TRAINER_JENNY_1 ===
+ Name: JENNY
+@@ -8211,130 +8249,188 @@ Wailmer
+ Level: 34
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+-=== TRAINER_GRACE ===
+-Name: GRACE
+-Class: Swimmer F
+-Pic: Swimmer F
+-Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++=== TRAINER_MERIDIAN_FOGHORN_ENO_DOCK ===
++Name: ENO
++Class: Fisherman
++Pic: Fisherman
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Marill
+-Level: 34
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Lombre
++Level: 31
++Ability: Rain Dish
++- Mega Drain
++- Fake Out
++- Water Pulse
+ 
+-=== TRAINER_TANYA ===
+-Name: TANYA
+-Class: Swimmer F
+-Pic: Swimmer F
+-Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++=== TRAINER_MERIDIAN_FOGHORN_ENO_GLACIER ===
++Name: ENO
++Class: Fisherman
++Pic: Fisherman
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Luvdisc
+-Level: 34
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Ludicolo
++Level: 45
++Ability: Rain Dish
++- Giga Drain
++- Surf
++- Ice Beam
++- Fake Out
+ 
+-=== TRAINER_SHARON ===
+-Name: SHARON
+-Class: Swimmer F
+-Pic: Swimmer F
+-Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++=== TRAINER_MERIDIAN_FOGHORN_ENO_CHAMPION ===
++Name: ENO
++Class: Fisherman
++Pic: Fisherman
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Seaking
+-Level: 34
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Ludicolo
++Level: 58
++Ability: Rain Dish
++- Giga Drain
++- Surf
++- Ice Beam
++- Fake Out
+ 
+-=== TRAINER_NIKKI ===
+-Name: NIKKI
+-Class: Swimmer F
+-Pic: Swimmer F
++=== TRAINER_MERIDIAN_FOGHORN_BESS_DOCK ===
++Name: BESS
++Class: Picnicker
++Pic: Picnicker
+ Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Marill
+-Level: 33
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Breloom
++Level: 29
++Ability: Effect Spore
++- Mach Punch
++- Mega Drain
++- Stun Spore
+ 
+-Spheal
+-Level: 33
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Swellow
++Level: 31
++Ability: Guts
++- Wing Attack
++- Quick Attack
++- Protect
+ 
+-=== TRAINER_BRENDA ===
+-Name: BRENDA
+-Class: Swimmer F
+-Pic: Swimmer F
++=== TRAINER_MERIDIAN_FOGHORN_BESS_GLACIER ===
++Name: BESS
++Class: Picnicker
++Pic: Picnicker
+ Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Goldeen
+-Level: 34
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Breloom
++Level: 43
++Ability: Effect Spore
++- Mach Punch
++- Mega Drain
++- Rock Tomb
++- Stun Spore
+ 
+-=== TRAINER_KATIE ===
+-Name: KATIE
+-Class: Swimmer F
+-Pic: Swimmer F
++Swellow
++Level: 45
++Ability: Guts
++- Aerial Ace
++- Facade
++- Quick Attack
++- Protect
++
++=== TRAINER_MERIDIAN_FOGHORN_BESS_CHAMPION ===
++Name: BESS
++Class: Picnicker
++Pic: Picnicker
+ Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Goldeen
+-Level: 33
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Breloom
++Level: 56
++Ability: Effect Spore
++- Mach Punch
++- Mega Drain
++- Rock Tomb
++- Stun Spore
+ 
+-Spheal
+-Level: 33
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Swellow
++Level: 58
++Ability: Guts
++- Aerial Ace
++- Facade
++- Quick Attack
++- Protect
+ 
+-=== TRAINER_SUSIE ===
+-Name: SUSIE
+-Class: Swimmer F
+-Pic: Swimmer F
+-Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++=== TRAINER_MERIDIAN_FOGHORN_KELL_DOCK ===
++Name: KELL
++Class: Sailor
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Luvdisc
+-Level: 34
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Gligar
++Level: 29
++Ability: Hyper Cutter
++- Acrobatics
++- Quick Attack
++- Sand Attack
+ 
+-=== TRAINER_KARA ===
+-Name: KARA
+-Class: Swimmer F
+-Pic: Swimmer F
+-Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++Drednaw
++Level: 31
++Ability: Strong Jaw
++- Razor Shell
++- Bite
++- Rock Tomb
+ 
+-Seaking
+-Level: 34
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++=== TRAINER_MERIDIAN_FOGHORN_KELL_GLACIER ===
++Name: KELL
++Class: Sailor
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-=== TRAINER_DANA ===
+-Name: DANA
+-Class: Swimmer F
+-Pic: Swimmer F
+-Gender: Female
+-Music: Swimmer
+-Double Battle: No
+-AI: Check Bad Move
++Gliscor
++Level: 43
++Ability: Hyper Cutter
++- Acrobatics
++- Earthquake
++- U-turn
+ 
+-Azumarill
+-Level: 34
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Drednaw
++Level: 45
++Ability: Strong Jaw
++- Razor Shell
++- Crunch
++- Rock Slide
++
++=== TRAINER_MERIDIAN_FOGHORN_KELL_CHAMPION ===
++Name: KELL
++Class: Sailor
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Gliscor
++Level: 56
++Ability: Hyper Cutter
++- Acrobatics
++- Earthquake
++- U-turn
++
++Drednaw
++Level: 58
++Ability: Strong Jaw
++- Liquidation
++- Crunch
++- Rock Slide
+ 
+ === TRAINER_SIENNA ===
+ Name: SIENNA
+diff --git a/src/item_use.c b/src/item_use.c
+index d6ab7971..a4afbf32 100644
+--- a/src/item_use.c
++++ b/src/item_use.c
+@@ -1500,7 +1500,7 @@ static bool32 IsValidLocationForVsSeeker(void)
+ 
+ void FieldUseFunc_VsSeeker(u8 taskId)
+ {
+-    if (IsValidLocationForVsSeeker())
++    if (IsVsSeekerEnabled() && IsValidLocationForVsSeeker())
+     {
+         sItemUseOnFieldCB = Task_InitVsSeekerAndCheckForTrainersOnScreen;
+         SetUpItemUseOnFieldCallback(taskId);
+diff --git a/src/match_call.c b/src/match_call.c
+index 6728f9b7..bedfa712 100644
+--- a/src/match_call.c
++++ b/src/match_call.c
+@@ -1157,6 +1157,9 @@ static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
+ */
+ bool32 TryStartMatchCall(void)
+ {
++    if (I_VS_SEEKER_CHARGING)
++        return FALSE;
++
+     if (FlagGet(FLAG_HAS_MATCH_CALL)
+         && UpdateMatchCallStepCounter()
+         && UpdateMatchCallMinutesCounter()
+diff --git a/src/new_game.c b/src/new_game.c
+index f55491b6..2aa0ac75 100644
+--- a/src/new_game.c
++++ b/src/new_game.c
+@@ -185,6 +185,7 @@ void NewGameInitData(void)
+     PlayTimeCounter_Reset();
+     ClearPokedexFlags();
+     InitEventData();
++    FlagSet(FLAG_MERIDIAN_VS_SEEKER_MIGRATED);
+     ClearTVShowData();
+     ResetGabbyAndTy();
+     ClearSecretBases();
+diff --git a/src/overworld.c b/src/overworld.c
+index 983038a2..6ef7d60f 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2834,6 +2834,7 @@ void CB2_ContinueSavedGame(void)
+     if (gSaveFileStatus == SAVE_STATUS_ERROR)
+         ResetWinStreaks();
+ 
++    InitMeridianVsSeekerOnContinue();
+     LoadSaveblockMapHeader();
+     ClearDiveAndHoleWarps();
+     trainerHillMapId = GetCurrentTrainerHillMapId();
+diff --git a/src/trainer_see.c b/src/trainer_see.c
+index 86fef992..dbfbb297 100644
+--- a/src/trainer_see.c
++++ b/src/trainer_see.c
+@@ -559,18 +559,7 @@ static u8 CheckTrainer(u8 objectEventId)
+     else if (trainerBattlePtr)
+     {
+         if (GetTrainerFlagFromScriptPointer(trainerBattlePtr))
+-        {
+-            //If there is a rematch, we want to trigger the approach sequence
+-            if (I_VS_SEEKER_CHARGING && GetRematchFromScriptPointer(trainerBattlePtr))
+-            {
+-                trainerBattlePtr = NULL;
+-                numTrainers = 0xFF;
+-            }
+-            else
+-            {
+-                 return 0;
+-            }
+-        }
++            return 0;
+     }
+     else
+     {
+diff --git a/src/vs_seeker.c b/src/vs_seeker.c
+index ec4a6d08..1cef3185 100644
+--- a/src/vs_seeker.c
++++ b/src/vs_seeker.c
+@@ -22,7 +22,6 @@
+ #include "tv.h"
+ #include "malloc.h"
+ #include "field_screen_effect.h"
+-#include "gym_leader_rematch.h"
+ #include "sound.h"
+ #include "constants/event_object_movement.h"
+ #include "constants/event_objects.h"
+@@ -30,7 +29,6 @@
+ #include "constants/maps.h"
+ #include "constants/songs.h"
+ #include "constants/script_commands.h"
+-#include "constants/trainer_types.h"
+ #include "constants/field_effects.h"
+ 
+ // Documentation for the Vs. Seeker can be found in docs/tutorials/vs_seeker.md.
+@@ -42,13 +40,6 @@ enum
+    VSSEEKER_CAN_USE,
+ };
+ 
+-typedef enum
+-{
+-    VSSEEKER_SINGLE_RESP_RAND,
+-    VSSEEKER_SINGLE_RESP_NO,
+-    VSSEEKER_SINGLE_RESP_YES
+-} VsSeekerSingleRespCode;
+-
+ typedef enum
+ {
+     VSSEEKER_RESPONSE_NO_RESPONSE,
+@@ -58,40 +49,31 @@ typedef enum
+ 
+ struct VsSeekerTrainerInfo
+ {
+-    const u8 *script;
+     u16 trainerIdx;
+     u8 localId;
+     u8 objectEventId;
+     s16 xCoord;
+     s16 yCoord;
+-    u8 graphicsId;
+ };
+ 
+ struct VsSeekerStruct
+ {
+     struct VsSeekerTrainerInfo trainerInfo[OBJECT_EVENTS_COUNT];
+-    u8 trainerIdxArray[OBJECT_EVENTS_COUNT];
+-    u8 runningBehaviourEtcArray[OBJECT_EVENTS_COUNT];
+-    u8 numRematchableTrainers;
++    u8 trainerCount;
+ };
+ 
+-#define END_TRAINER_INFO 0xFF
+ // static declarations
+ static EWRAM_DATA struct VsSeekerStruct *sVsSeeker = NULL;
+ 
+ static void VsSeekerResetInBagStepCounter(void);
+ static void VsSeekerResetChargingStepCounter(void);
+ static void Task_ResetObjectsRematchWantedState(u8 taskId);
+-static void ResetMovementOfRematchableTrainers(void);
+ static void Task_VsSeekerFrameCountdown(u8 taskId);
+ static void Task_VsSeeker_PlaySoundAndGetResponseCode(u8 taskId);
+ static void GatherNearbyTrainerInfo(void);
+ static void Task_VsSeeker_ShowResponseToPlayer(u8 taskId);
+ static bool8 CanUseVsSeeker(void);
+ static u8 GetVsSeekerResponseInArea(void);
+-#if FREE_MATCH_CALL == FALSE
+-static u8 GetResponseMovementTypeFromTrainerGraphicsId(u8 graphicsId);
+-#endif //FREE_MATCH_CALL
+ static u16 GetTrainerFlagFromScript(const u8 * script);
+ static void ClearAllTrainerRematchStates(void);
+ #if FREE_MATCH_CALL == FALSE
+@@ -99,9 +81,7 @@ static bool8 IsTrainerVisibleOnScreen(struct VsSeekerTrainerInfo * trainerInfo);
+ static bool32 HasFightableTrainers(void);
+ static void StartTrainerObjectMovementScript(struct VsSeekerTrainerInfo * trainerInfo, const u8 * script);
+ #endif //FREE_MATCH_CALL
+-static void StartAllRespondantIdleMovements(void);
+ static bool8 ObjectEventIdIsSane(u8 objectEventId);
+-static u8 GetRandomFaceDirectionMovementType();
+ 
+ static const u8 sMovementScript_Wait48[] = {
+     MOVEMENT_ACTION_DELAY_16,
+@@ -115,29 +95,21 @@ static const u8 sMovementScript_TrainerUnfought[] = {
+     MOVEMENT_ACTION_STEP_END
+ };
+ 
+-static const u8 sMovementScript_TrainerUnknown[] = {
+-    MOVEMENT_ACTION_EMOTE_QUESTION_MARK,
+-    MOVEMENT_ACTION_STEP_END
+-};
+-
+ static const u8 sMovementScript_TrainerNoRematch[] = {
+     MOVEMENT_ACTION_EMOTE_X,
+     MOVEMENT_ACTION_STEP_END
+ };
+ 
+ static const u8 sMovementScript_TrainerRematch[] = {
+-    MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_DOWN,
+     MOVEMENT_ACTION_EMOTE_DOUBLE_EXCL_MARK,
+     MOVEMENT_ACTION_STEP_END
+ };
+ 
+-static const u8 sFaceDirectionMovementTypeByFacingDirection[] = {
+-    MOVEMENT_TYPE_FACE_DOWN,
+-    MOVEMENT_TYPE_FACE_DOWN,
+-    MOVEMENT_TYPE_FACE_UP,
+-    MOVEMENT_TYPE_FACE_LEFT,
+-    MOVEMENT_TYPE_FACE_RIGHT
+-};
++// The existing expiry script calls this after the player and objects stop.
++void VsSeekerResetObjectMovementAfterChargeComplete(void)
++{
++    ClearAllTrainerRematchStates();
++}
+ 
+ void VsSeekerFreezeObjectsAfterChargeComplete(void)
+ {
+@@ -183,49 +155,48 @@ static void Task_ResetObjectsRematchWantedState(u8 taskId)
+ #undef tIsPlayerFrozen
+ #undef tAreObjectsFrozen
+ 
+-u16 VsSeekerConvertLocalIdToTableId(u16 localId)
++// Rows append in release order. Invitations occupy the existing byte array;
++// the party IDs stay full-width in ROM and are resolved again when spoken to.
++#define FOGHORN_REMATCH(base) { \
++    .trainerIds = { base, base ## _DOCK, base ## _GLACIER, base ## _CHAMPION }, \
++    .mapGroup = MAP_GROUP(MAP_MERIDIAN_FOGHORN_WALK), \
++    .mapNum = MAP_NUM(MAP_MERIDIAN_FOGHORN_WALK), \
++}
++static const struct RematchTrainer sMeridianRematches[] =
+ {
+-    u32 localIdIndex = 0;
+-    u32 trainerId = 0;
++    FOGHORN_REMATCH(TRAINER_MERIDIAN_OLIN),
++    FOGHORN_REMATCH(TRAINER_MERIDIAN_FOGHORN_ALBA),
++    FOGHORN_REMATCH(TRAINER_MERIDIAN_FOGHORN_ENO),
++    FOGHORN_REMATCH(TRAINER_MERIDIAN_FOGHORN_BESS),
++    FOGHORN_REMATCH(TRAINER_MERIDIAN_FOGHORN_KELL),
++};
++#undef FOGHORN_REMATCH
++STATIC_ASSERT(ARRAY_COUNT(sMeridianRematches) <= MAX_REMATCH_ENTRIES, MeridianRematchesFitSave);
+ 
+-    for (localIdIndex = 0; localIdIndex < OBJECT_EVENTS_COUNT ; localIdIndex++)
++static s32 FindMeridianVsSeekerRow(u16 trainerId)
++{
++    for (u32 row = 0; row < ARRAY_COUNT(sMeridianRematches); row++)
+     {
+-        if (sVsSeeker->trainerInfo[localIdIndex].localId == localId)
+-        {
+-            trainerId = sVsSeeker->trainerInfo[localIdIndex].trainerIdx;
+-            return TrainerIdToRematchTableId(gRematchTable,trainerId);
+-        }
++        if (sMeridianRematches[row].trainerIds[0] == trainerId)
++            return row;
+     }
+     return -1;
+ }
+ 
+-void VsSeekerResetObjectMovementAfterChargeComplete(void)
++void InitMeridianVsSeekerOnContinue(void)
+ {
+-    struct ObjectEventTemplate * templates = gSaveBlock1Ptr->objectEventTemplates;
+-    u32 i;
+-    u32 movementType;
+-    u8 objEventId;
+-    struct ObjectEvent * objectEvent;
+-
+-    for (i = 0; i < gMapHeader.events->objectEventCount; i++)
++    if (!FlagGet(FLAG_MERIDIAN_VS_SEEKER_MIGRATED))
+     {
+-        if (templates[i].trainerType != TRAINER_TYPE_NORMAL
+-        && templates[i].trainerType != TRAINER_TYPE_BURIED)
+-            continue;
+-
+-        if (templates[i].movementType != MOVEMENT_TYPE_ROTATE_CLOCKWISE)
+-            continue;
+-
+-        movementType = GetRandomFaceDirectionMovementType();
+-        TryGetObjectEventIdByLocalIdAndMap(templates[i].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objEventId);
+-        objectEvent = &gObjectEvents[objEventId];
+-
+-        if (!ObjectEventIdIsSane(objEventId))
+-            continue;
+-
+-        SetTrainerMovementType(objectEvent, movementType);
+-        templates[i].movementType = movementType;
++        // Future releases must migrate their own IDs separately, keeping these wins.
++        for (u32 row = 0; row < ARRAY_COUNT(sMeridianRematches); row++)
++        {
++            for (u32 tier = 1; tier <= 3; tier++)
++                ClearTrainerFlag(sMeridianRematches[row].trainerIds[tier]);
++        }
++        VsSeekerResetInBagStepCounter();
++        FlagSet(FLAG_MERIDIAN_VS_SEEKER_MIGRATED);
+     }
++    MapResetTrainerRematches(0, 0);
+ }
+ 
+ bool8 UpdateVsSeekerStepCounter(void)
+@@ -233,16 +204,11 @@ bool8 UpdateVsSeekerStepCounter(void)
+ #if FREE_MATCH_CALL == FALSE
+     u8 x = 0;
+ 
+-    if (!I_VS_SEEKER_CHARGING) return FALSE;
++    if (!IsVsSeekerEnabled())
++        return FALSE;
+ 
+-    // This condition helps in case your save file is switching between vs seeker and matchcall
+-    if (gSaveBlock1Ptr->trainerRematchStepCounter > VSSEEKER_RECHARGE_STEPS && gSaveBlock1Ptr->trainerRematchStepCounter <= 0xFF)
+-        gSaveBlock1Ptr->trainerRematchStepCounter = 0;
+-    if (CheckBagHasItem(ITEM_VS_SEEKER, 1))
+-    {
+-        if ((gSaveBlock1Ptr->trainerRematchStepCounter & 0xFF) < VSSEEKER_RECHARGE_STEPS)
+-            gSaveBlock1Ptr->trainerRematchStepCounter++;
+-    }
++    if ((gSaveBlock1Ptr->trainerRematchStepCounter & 0xFF) < VSSEEKER_RECHARGE_STEPS)
++        gSaveBlock1Ptr->trainerRematchStepCounter++;
+ 
+     if (FlagGet(I_VS_SEEKER_CHARGING))
+     {
+@@ -255,7 +221,6 @@ bool8 UpdateVsSeekerStepCounter(void)
+         {
+             FlagClear(I_VS_SEEKER_CHARGING);
+             VsSeekerResetChargingStepCounter();
+-            ClearAllTrainerRematchStates();
+             return TRUE;
+         }
+     }
+@@ -271,29 +236,6 @@ void MapResetTrainerRematches(u16 mapGroup, u16 mapNum)
+     FlagClear(I_VS_SEEKER_CHARGING);
+     VsSeekerResetChargingStepCounter();
+     ClearAllTrainerRematchStates();
+-    ResetMovementOfRematchableTrainers();
+-}
+-
+-static void ResetMovementOfRematchableTrainers(void)
+-{
+-    u32 i;
+-    u8 movementType = 0;
+-
+-    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+-    {
+-        struct ObjectEvent * objectEvent = &gObjectEvents[i];
+-        if (objectEvent->movementType != MOVEMENT_TYPE_ROTATE_CLOCKWISE)
+-            continue;
+-
+-        movementType = GetRandomFaceDirectionMovementType();
+-
+-        if (!objectEvent->active || gSprites[objectEvent->spriteId].data[0] != i)
+-            continue;
+-
+-        gSprites[objectEvent->spriteId].x2 = 0;
+-        gSprites[objectEvent->spriteId].y2 = 0;
+-        SetTrainerMovementType(objectEvent, movementType);
+-    }
+ }
+ 
+ static void VsSeekerResetInBagStepCounter(void)
+@@ -388,9 +330,6 @@ static void Task_VsSeeker_ShowResponseToPlayer(u8 taskId)
+     }
+     else
+     {
+-        if (gTasks[taskId].tResponseCode == VSSEEKER_RESPONSE_FOUND_REMATCHES)
+-            StartAllRespondantIdleMovements();
+-
+         ClearDialogWindowAndFrame(0, TRUE);
+         ScriptUnfreezeObjectEvents();
+         UnlockPlayerFieldControls();
+@@ -407,28 +346,28 @@ static void Task_VsSeeker_ShowResponseToPlayer(u8 taskId)
+ static void GatherNearbyTrainerInfo(void)
+ {
+     struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
+-    u8 objectEventId = 0;
+-    u8 vsSeekerObjectIdx = 0;
+-    s32 objectEventIdx;
+-
+-    for (objectEventIdx = 0; objectEventIdx < gMapHeader.events->objectEventCount; objectEventIdx++)
++    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
+     {
+-        u16 trainerIdx = GetTrainerFlagFromScript(templates[objectEventIdx].script);
+-        if (trainerIdx == TRAINER_NONE && (!I_SHOW_NO_ID_TRAINER || templates[objectEventIdx].trainerType == TRAINER_TYPE_NONE))
++        u16 trainerId = GetTrainerFlagFromScript(templates[i].script);
++        if (FindMeridianVsSeekerRow(trainerId) < 0)
++            continue;
++
++        u8 objectEventId;
++        if (TryGetObjectEventIdByLocalIdAndMap(templates[i].localId, gSaveBlock1Ptr->location.mapNum,
++                                             gSaveBlock1Ptr->location.mapGroup, &objectEventId)
++            || !ObjectEventIdIsSane(objectEventId))
+             continue;
+-        if (trainerIdx == TRAINER_NONE && templates[objectEventIdx].trainerType != TRAINER_TYPE_NONE)
+-            DebugPrintf("Object event with local id %d is not TRAINER_TYPE_NONE but doesn't have a visible trainerID", templates[objectEventIdx].localId);
+-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].script = templates[objectEventIdx].script;
+-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].trainerIdx = trainerIdx;
+-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].localId = templates[objectEventIdx].localId;
+-        TryGetObjectEventIdByLocalIdAndMap(templates[objectEventIdx].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId);
+-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].objectEventId = objectEventId;
+-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].xCoord = gObjectEvents[objectEventId].currentCoords.x - MAP_OFFSET;
+-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].yCoord = gObjectEvents[objectEventId].currentCoords.y - MAP_OFFSET;
+-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].graphicsId = templates[objectEventIdx].graphicsId;
+-        vsSeekerObjectIdx++;
++
++        if (sVsSeeker->trainerCount >= ARRAY_COUNT(sVsSeeker->trainerInfo))
++            break;
++
++        struct VsSeekerTrainerInfo *info = &sVsSeeker->trainerInfo[sVsSeeker->trainerCount++];
++        info->trainerIdx = trainerId;
++        info->localId = templates[i].localId;
++        info->objectEventId = objectEventId;
++        info->xCoord = gObjectEvents[objectEventId].currentCoords.x - MAP_OFFSET;
++        info->yCoord = gObjectEvents[objectEventId].currentCoords.y - MAP_OFFSET;
+     }
+-    sVsSeeker->trainerInfo[vsSeekerObjectIdx].localId = END_TRAINER_INFO;
+ }
+ 
+ static u8 CanUseVsSeeker(void)
+@@ -452,22 +391,15 @@ static u8 CanUseVsSeeker(void)
+ static u8 GetVsSeekerResponseInArea(void)
+ {
+ #if FREE_MATCH_CALL == FALSE
+-    u32 trainerIdx, rematchTrainerIdx;
+-    s32 vsSeekerIdx = 0;
++    u32 trainerIdx;
+     bool32 trainerHasNotYetBeenFought = FALSE;
+     bool32 trainerWantsRematch = FALSE;
+-    for (vsSeekerIdx = 0; sVsSeeker->trainerInfo[vsSeekerIdx].localId != END_TRAINER_INFO; vsSeekerIdx++)
++    for (u32 vsSeekerIdx = 0; vsSeekerIdx < sVsSeeker->trainerCount; vsSeekerIdx++)
+     {
+         if (!IsTrainerVisibleOnScreen(&sVsSeeker->trainerInfo[vsSeekerIdx]))
+             continue;
+ 
+         trainerIdx = sVsSeeker->trainerInfo[vsSeekerIdx].trainerIdx;
+-        if (trainerIdx == TRAINER_NONE)
+-        {
+-            StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerUnknown);
+-            continue;
+-        }
+-
+         if (!HasTrainerBeenFought(trainerIdx))
+         {
+             StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerUnfought);
+@@ -475,19 +407,15 @@ static u8 GetVsSeekerResponseInArea(void)
+             continue;
+         }
+ 
+-        rematchTrainerIdx = GetRematchTrainerIdVSSeeker(trainerIdx);
+-        if (rematchTrainerIdx == 0)
++        if (GetRematchTrainerIdVSSeeker(trainerIdx) == TRAINER_NONE || !RandomPercentage(RNG_NONE, 31))
+         {
+             StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerNoRematch);
+             continue;
+         }
+ 
+-        gSaveBlock1Ptr->trainerRematches[VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[vsSeekerIdx].localId)] = rematchTrainerIdx;
+-        ShiftStillObjectEventCoords(&gObjectEvents[sVsSeeker->trainerInfo[vsSeekerIdx].objectEventId]);
++        s32 row = FindMeridianVsSeekerRow(trainerIdx);
++        gSaveBlock1Ptr->trainerRematches[row] = TRUE;
+         StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerRematch);
+-        sVsSeeker->trainerIdxArray[sVsSeeker->numRematchableTrainers] = vsSeekerIdx;
+-        sVsSeeker->runningBehaviourEtcArray[sVsSeeker->numRematchableTrainers] = GetResponseMovementTypeFromTrainerGraphicsId(sVsSeeker->trainerInfo[vsSeekerIdx].graphicsId);
+-        sVsSeeker->numRematchableTrainers++;
+         trainerWantsRematch = TRUE;
+     }
+ 
+@@ -506,232 +434,66 @@ static u8 GetVsSeekerResponseInArea(void)
+     return VSSEEKER_RESPONSE_NO_RESPONSE;
+ }
+ 
+-static bool32 ShouldChangeMovementForTrainerType(u32 trainerType)
+-{
+-    if (trainerType == TRAINER_TYPE_NORMAL)
+-        return TRUE;
+-    return (trainerType == TRAINER_TYPE_BURIED);
+-}
+-
+-void ClearRematchMovementByTrainerId(void)
++u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
+ {
+-    s32 i;
+-    u8 objEventId = 0;
+-    struct ObjectEventTemplate *objectEventTemplates = gSaveBlock1Ptr->objectEventTemplates;
+-    struct ObjectEvent *objectEvent;
+-
+-    int vsSeekerDataIdx = TrainerIdToRematchTableId(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
+-
+-    if (!I_VS_SEEKER_CHARGING) return;
++    s32 row = FindMeridianVsSeekerRow(trainerId);
++    if (row < 0 || !IsVsSeekerEnabled() || !HasTrainerBeenFought(trainerId))
++        return TRAINER_NONE;
+ 
+-    if (vsSeekerDataIdx == -1)
+-        return;
++    const struct RematchTrainer *entry = &sMeridianRematches[row];
++    if (entry->mapGroup != gSaveBlock1Ptr->location.mapGroup || entry->mapNum != gSaveBlock1Ptr->location.mapNum)
++        return TRAINER_NONE;
+ 
+-    for (i = 0; i < gMapHeader.events->objectEventCount; i++)
+-    {
+-        if (!ShouldChangeMovementForTrainerType(objectEventTemplates[i].trainerType)
+-        || vsSeekerDataIdx != TrainerIdToRematchTableId(gRematchTable, GetTrainerFlagFromScript(objectEventTemplates[i].script)))
+-            continue;
+-
+-        TryGetObjectEventIdByLocalIdAndMap(objectEventTemplates[i].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objEventId);
+-        objectEvent = &gObjectEvents[objEventId];
+-        TryOverrideTemplateCoordsForObjectEvent(objectEvent, sFaceDirectionMovementTypeByFacingDirection[objectEvent->facingDirection]);
+-
+-        if (gSelectedObjectEvent == objEventId)
+-            objectEvent->movementType = sFaceDirectionMovementTypeByFacingDirection[objectEvent->facingDirection];
+-        else
+-            objectEvent->movementType = MOVEMENT_TYPE_FACE_DOWN;
+-    }
++    if (FlagGet(FLAG_IS_CHAMPION))
++        return entry->trainerIds[3];
++    if (FlagGet(FLAG_BADGE08_GET))
++        return entry->trainerIds[2];
++    return entry->trainerIds[1];
+ }
+ 
+-static u32 GetGameProgressFlags()
++bool32 IsMeridianVsSeekerInvitationReady(u16 trainerId)
+ {
+-    const u32 gameProgressFlags[] = {
+-        FLAG_VISITED_LAVARIDGE_TOWN,
+-        FLAG_VISITED_FORTREE_CITY,
+-        FLAG_SYS_GAME_CLEAR,
+-        FLAG_DEFEATED_METEOR_FALLS_STEVEN
+-    };
+-    u32 i = 0, numGameProgressFlags = 0;
+-    u32 maxGameProgressFlags = ARRAY_COUNT(gameProgressFlags);
+-
+-    for (i = 0; i < maxGameProgressFlags; i++)
+-    {
+-        if (FlagGet(gameProgressFlags[i]))
+-            numGameProgressFlags++;
+-    }
+-
+-    return numGameProgressFlags;
++    s32 row = FindMeridianVsSeekerRow(trainerId);
++    return row >= 0 && FlagGet(I_VS_SEEKER_CHARGING)
++        && gSaveBlock1Ptr->trainerRematches[row] != 0
++        && GetRematchTrainerIdVSSeeker(trainerId) != TRAINER_NONE;
+ }
+ 
+-u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
++void ClearMeridianVsSeekerInvitation(u16 trainerId)
+ {
+-    u32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId);
+-    u32 rematchTrainerIdx = GetGameProgressFlags();
+-
+-    if (!I_VS_SEEKER_CHARGING)
+-        return 0;
+-    if (tableId == -1)
+-        return 0;
+-    if (tableId >= REMATCH_ELITE_FOUR_ENTRIES)
+-        return 0;
+-    if (tableId >= REMATCH_SPECIAL_TRAINER_START)
+-        return GetCurrentGymLeaderRematchLevel();
+-
+-    while (!HasTrainerBeenFought(gRematchTable[tableId].trainerIds[rematchTrainerIdx-1]))
++    for (u32 row = 0; row < ARRAY_COUNT(sMeridianRematches); row++)
+     {
+-        if (rematchTrainerIdx== 0)
+-            break;
+-
+-        rematchTrainerIdx--;
++        if (!gSaveBlock1Ptr->trainerRematches[row])
++            continue;
++        for (u32 tier = 1; tier <= 3; tier++)
++        {
++            if (sMeridianRematches[row].trainerIds[tier] == trainerId)
++                gSaveBlock1Ptr->trainerRematches[row] = 0;
++        }
+     }
+-
+-    return gRematchTable[tableId].trainerIds[rematchTrainerIdx];
+ }
+ 
+ bool32 IsVsSeekerEnabled(void)
+ {
+-    if (I_VS_SEEKER_CHARGING == 0)
+-        return FALSE;
+-
+-    return (CheckBagHasItem(ITEM_VS_SEEKER, 1));
++    return I_VS_SEEKER_CHARGING && FlagGet(FLAG_BADGE05_GET)
++        && CheckBagHasItem(ITEM_VS_SEEKER, 1);
+ }
+ 
+ static bool8 ObjectEventIdIsSane(u8 objectEventId)
+ {
+-    struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
+-
+-    if (objectEvent->active && gMapHeader.events->objectEventCount >= objectEvent->localId && gSprites[objectEvent->spriteId].data[0] == objectEventId)
+-        return TRUE;
+-    return FALSE;
+-}
+-
+-static u8 GetRandomFaceDirectionMovementType()
+-{
+-    u16 randomFacingDirection = Random() % 4;
+-
+-    switch (randomFacingDirection)
+-    {
+-    case 0:
+-        return MOVEMENT_TYPE_FACE_UP;
+-    case 1:
+-        return MOVEMENT_TYPE_FACE_DOWN;
+-    case 2:
+-        return MOVEMENT_TYPE_FACE_LEFT;
+-    case 3:
+-        return MOVEMENT_TYPE_FACE_RIGHT;
+-    default:
+-        return MOVEMENT_TYPE_FACE_DOWN;
+-    }
+-}
+-
+-#if FREE_MATCH_CALL == FALSE
+-static bool32 IsRegularLandTrainer(u8 graphicsId)
+-{
+-    u32 i;
+-    u16 regularTrainersOnLand[] =
+-    {
+-        OBJ_EVENT_GFX_AQUA_MEMBER_F,
+-        OBJ_EVENT_GFX_AQUA_MEMBER_M,
+-        OBJ_EVENT_GFX_BEAUTY,
+-        OBJ_EVENT_GFX_BLACK_BELT,
+-        OBJ_EVENT_GFX_BOY_1,
+-        OBJ_EVENT_GFX_BOY_2,
+-        OBJ_EVENT_GFX_BOY_3,
+-        OBJ_EVENT_GFX_BUG_CATCHER,
+-        OBJ_EVENT_GFX_CAMPER,
+-        OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F,
+-        OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M,
+-        OBJ_EVENT_GFX_EXPERT_F,
+-        OBJ_EVENT_GFX_EXPERT_M,
+-        OBJ_EVENT_GFX_FAT_MAN,
+-        OBJ_EVENT_GFX_FISHERMAN,
+-        OBJ_EVENT_GFX_GENTLEMAN,
+-        OBJ_EVENT_GFX_GIRL_1,
+-        OBJ_EVENT_GFX_GIRL_2,
+-        OBJ_EVENT_GFX_GIRL_3,
+-        OBJ_EVENT_GFX_HEX_MANIAC,
+-        OBJ_EVENT_GFX_HIKER,
+-        OBJ_EVENT_GFX_LASS,
+-        OBJ_EVENT_GFX_LITTLE_BOY,
+-        OBJ_EVENT_GFX_LITTLE_GIRL,
+-        OBJ_EVENT_GFX_MAGMA_MEMBER_F,
+-        OBJ_EVENT_GFX_MAGMA_MEMBER_M,
+-        OBJ_EVENT_GFX_MAN_3,
+-        OBJ_EVENT_GFX_MAN_4,
+-        OBJ_EVENT_GFX_MAN_5,
+-        OBJ_EVENT_GFX_MANIAC,
+-        OBJ_EVENT_GFX_NINJA_BOY,
+-        OBJ_EVENT_GFX_PICNICKER,
+-        OBJ_EVENT_GFX_POKEFAN_F,
+-        OBJ_EVENT_GFX_POKEFAN_M,
+-        OBJ_EVENT_GFX_PSYCHIC_M,
+-        OBJ_EVENT_GFX_RICH_BOY,
+-        OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F,
+-        OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M,
+-        OBJ_EVENT_GFX_SAILOR,
+-        OBJ_EVENT_GFX_SCHOOL_KID_M,
+-        OBJ_EVENT_GFX_TUBER_F,
+-        OBJ_EVENT_GFX_TUBER_M,
+-        OBJ_EVENT_GFX_TWIN,
+-        OBJ_EVENT_GFX_WOMAN_1,
+-        OBJ_EVENT_GFX_WOMAN_2,
+-        OBJ_EVENT_GFX_WOMAN_4,
+-        OBJ_EVENT_GFX_WOMAN_5,
+-        OBJ_EVENT_GFX_YOUNGSTER,
+-        OBJ_EVENT_GFX_TUBER_F_FRLG,
+-        OBJ_EVENT_GFX_SAILOR_FRLG,
+-        OBJ_EVENT_GFX_HIKER_FRLG,
+-        OBJ_EVENT_GFX_PICNICKER_FRLG,
+-        OBJ_EVENT_GFX_CAMPER_FRLG,
+-        OBJ_EVENT_GFX_BEAUTY_FRLG,
+-        OBJ_EVENT_GFX_WOMAN_2_FRLG,
+-        OBJ_EVENT_GFX_FAT_MAN_FRLG,
+-        OBJ_EVENT_GFX_BUG_CATCHER_FRLG,
+-        OBJ_EVENT_GFX_WOMAN_1_FRLG,
+-        OBJ_EVENT_GFX_YOUNGSTER_FRLG,
+-        OBJ_EVENT_GFX_LASS_FRLG,
+-        OBJ_EVENT_GFX_LITTLE_GIRL_FRLG,
+-        OBJ_EVENT_GFX_LITTLE_BOY_FRLG,
+-    };
+-
+-    for (i = 0; i < ARRAY_COUNT(regularTrainersOnLand); i++)
+-    {
+-        if (graphicsId == regularTrainersOnLand[i])
+-            return TRUE;
+-    }
+-    return FALSE;
+-}
+-
+-static bool32 IsRegularWaterTrainer(u8 graphicsId)
+-{
+-    u32 i;
+-    u16 regularTrainersInWater[] =
+-    {
+-        OBJ_EVENT_GFX_SWIMMER_F,
+-        OBJ_EVENT_GFX_SWIMMER_M,
+-        OBJ_EVENT_GFX_TUBER_M_SWIMMING
+-    };
++    if (objectEventId >= OBJECT_EVENTS_COUNT)
++        return FALSE;
+ 
+-    for (i = 0; i < ARRAY_COUNT(regularTrainersInWater); i++)
+-    {
+-        if (graphicsId == regularTrainersInWater[i])
+-            return TRUE;
+-    }
+-    return FALSE;
++    const struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
++    return objectEvent->active && objectEvent->spriteId < MAX_SPRITES
++        && gSprites[objectEvent->spriteId].data[0] == objectEventId;
+ }
+ 
+-static u8 GetResponseMovementTypeFromTrainerGraphicsId(u8 graphicsId)
+-{
+-    if (IsRegularLandTrainer(graphicsId) || IsRegularWaterTrainer(graphicsId))
+-        return MOVEMENT_TYPE_ROTATE_CLOCKWISE;
+-
+-    return MOVEMENT_TYPE_FACE_DOWN;
+-}
+-#endif //FREE_MATCH_CALL
+-
+ static u16 GetTrainerFlagFromScript(const u8 *script)
+ {
++    if (script == NULL)
++        return TRAINER_NONE;
++
+     // The trainer flag is located 3 bytes (command + flags + localIdA) from the script pointer, assuming the trainerbattle command is first in the script.
+     // Because scripts are unaligned, and because the ARM processor requires shorts to be 16-bit aligned, this function needs to perform explicit bitwise operations to get the correct flag.
+     u16 trainerFlag = TRAINER_NONE;
+@@ -755,9 +517,6 @@ static void ClearAllTrainerRematchStates(void)
+ #if FREE_MATCH_CALL == FALSE
+     u32 i;
+ 
+-    if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
+-        return;
+-
+     for (i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches); i++)
+         gSaveBlock1Ptr->trainerRematches[i] = 0;
+ #endif //FREE_MATCH_CALL
+@@ -786,11 +545,11 @@ static bool32 HasFightableTrainers(void)
+ {
+     u32 i;
+ 
+-    for (i = 0; sVsSeeker->trainerInfo[i].localId != END_TRAINER_INFO; i++)
++    for (i = 0; i < sVsSeeker->trainerCount; i++)
+     {
+         if (IsTrainerVisibleOnScreen(&sVsSeeker->trainerInfo[i]))
+         {
+-            if (!HasTrainerBeenFought(sVsSeeker->trainerInfo[i].trainerIdx) || GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[i].trainerIdx))
++            if (GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[i].trainerIdx) != TRAINER_NONE)
+                 return TRUE;
+         }
+     }
+@@ -812,26 +571,3 @@ void NativeVsSeekerRematchId(struct ScriptContext *ctx)
+     if (ctx->breakOnTrainerBattle && HasTrainerBeenFought(trainerId) && !ShouldTryRematchBattleForTrainerId(trainerId))
+         StopScript(ctx);
+ }
+-
+-
+-static void StartAllRespondantIdleMovements(void)
+-{
+-#if FREE_MATCH_CALL == FALSE
+-    s32 i;
+-    s32 j;
+-
+-    for (i = 0; i < sVsSeeker->numRematchableTrainers; i++)
+-    {
+-        j = sVsSeeker->trainerIdxArray[i];
+-        struct ObjectEvent *objectEvent = &gObjectEvents[sVsSeeker->trainerInfo[j].objectEventId];
+-
+-        if (ShouldChangeMovementForTrainerType(objectEvent->trainerType))
+-        {
+-            if (ObjectEventIdIsSane(sVsSeeker->trainerInfo[j].objectEventId))
+-                SetTrainerMovementType(objectEvent, sVsSeeker->runningBehaviourEtcArray[i]);
+-            TryOverrideTemplateCoordsForObjectEvent(objectEvent, sVsSeeker->runningBehaviourEtcArray[i]);
+-        }
+-        gSaveBlock1Ptr->trainerRematches[VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[j].localId)] = GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[j].trainerIdx);
+-    }
+-#endif //FREE_MATCH_CALL
+-}

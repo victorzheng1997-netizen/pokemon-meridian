@@ -40,8 +40,29 @@ script MeridianWrackford_Salvager {
         release
         end
     }
+    if (flag(FLAG_BADGE05_GET) && !flag(FLAG_MERIDIAN_VS_SEEKER_CLAIMED)) {
+        lock
+        faceplayer
+        checkitem(ITEM_VS_SEEKER, 1)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("I found this in the gear locker. It's a VS. SEEKER. Here, give it a try."))
+            giveitem(ITEM_VS_SEEKER)
+            if (var(VAR_RESULT) == FALSE) {
+                msgbox(format("Your Bag's full. I'll keep it dry until you come back."))
+                release
+                end
+            }
+        }
+        setflag(FLAG_MERIDIAN_VS_SEEKER_CLAIMED)
+        call(MeridianWrackford_SeekerAdvice)
+        release
+        end
+    }
     if (flag(FLAG_BADGE05_GET)) {
-        msgbox(format("Hull's settled. The road north is clear. Mind the crane tracks!"), MSGBOX_NPC)
+        lock
+        faceplayer
+        call(MeridianWrackford_SeekerAdvice)
+        release
     } elif (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
         msgbox(format("I saw RENN's Drednaw take a mouthful of fire once. Didn't even blink!\pIf I were you, I'd catch an Electrike in the grass on FOGHORN WALK. Train it up a little first.\pOne good jolt, and that big shell will feel it!"), MSGBOX_NPC)
     } else {
@@ -51,4 +72,8 @@ script MeridianWrackford_Salvager {
 
 script MeridianWrackford_WarehouseDoor {
     msgbox(format("Locked. A SLUICE notice reads:\pNight crew: draw keys at berth three."), MSGBOX_SIGN)
+}
+
+script(local) MeridianWrackford_SeekerAdvice {
+    msgbox(format("Walk 100 steps to charge it. Try it outside near someone you've beaten on FOGHORN WALK.\pIf they signal back, talk to them before you leave."))
 }
