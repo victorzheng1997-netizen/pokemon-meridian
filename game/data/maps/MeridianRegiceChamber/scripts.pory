@@ -1,1 +1,29 @@
-mapscripts MeridianRegiceChamber_MapScripts {}
+mapscripts MeridianRegiceChamber_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_REGICE)
+        specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+        if (var(VAR_RESULT) == TRUE) {
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        } else {
+            setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        call(MeridianSurvey_OpenRegiInnerDoor)
+    }
+}
+
+script MeridianRegiceChamber_Regice {
+    lock
+    setvar(VAR_0x8004, MERIDIAN_SURVEY_REGICE)
+    specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+    if (var(VAR_RESULT) == TRUE) {
+        playmoncry(SPECIES_REGICE, CRY_MODE_ENCOUNTER)
+        waitmoncry
+        setwildbattle(SPECIES_REGICE, 60)
+        special(MeridianSurveyBeginEncounter)
+        special(StartRegiBattle)
+        call(MeridianSurvey_FinishStationaryBattle)
+    }
+    release
+}

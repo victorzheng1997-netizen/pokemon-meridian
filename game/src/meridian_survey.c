@@ -1,10 +1,12 @@
 #include "global.h"
 #include "battle.h"
 #include "event_data.h"
+#include "meridian_postgame.h"
 #include "string_util.h"
 #include "constants/battle.h"
 #include "constants/characters.h"
 #include "constants/flags.h"
+#include "constants/maps.h"
 #include "constants/meridian_survey.h"
 #include "constants/vars.h"
 
@@ -55,16 +57,32 @@ void MeridianSurveyFormatLog(void)
     }
 }
 
+static bool32 IsEncounterUnlocked(u16 encounter)
+{
+    const u8 group = MAP_GROUP(MAP_MERIDIAN_REGIROCK_CHAMBER);
+    switch (encounter)
+    {
+    case MERIDIAN_SURVEY_REGIROCK:
+        return MeridianCanEnterPostgameMap(group, MAP_NUM(MAP_MERIDIAN_REGIROCK_CHAMBER));
+    case MERIDIAN_SURVEY_REGICE:
+        return MeridianCanEnterPostgameMap(group, MAP_NUM(MAP_MERIDIAN_REGICE_CHAMBER));
+    case MERIDIAN_SURVEY_REGISTEEL:
+        return MeridianCanEnterPostgameMap(group, MAP_NUM(MAP_MERIDIAN_REGISTEEL_CHAMBER));
+    default:
+        return encounter < ARRAY_COUNT(sEncounterGauges)
+            && (VarGet(VAR_MERIDIAN_POSTGAME_GAUGES) & sEncounterGauges[encounter])
+            && (encounter != MERIDIAN_SURVEY_ENTEI || FlagGet(FLAG_MERIDIAN_MOLTRES_RESOLVED));
+    }
+}
+
 bool32 MeridianSurveyEncounterReady(void)
 {
     u16 encounter = gSpecialVar_0x8004;
 
     return FlagGet(FLAG_IS_CHAMPION)
         && VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 1
-        && encounter < ARRAY_COUNT(sEncounterGauges)
-        && (VarGet(VAR_MERIDIAN_POSTGAME_GAUGES) & sEncounterGauges[encounter])
         && !((VarGet(VAR_MERIDIAN_POSTGAME_TRIED) | VarGet(VAR_MERIDIAN_POSTGAME_CAUGHT)) & encounter)
-        && (encounter != MERIDIAN_SURVEY_ENTEI || FlagGet(FLAG_MERIDIAN_MOLTRES_RESOLVED));
+        && IsEncounterUnlocked(encounter);
 }
 
 void MeridianSurveyBeginEncounter(void)

@@ -19,5 +19,8 @@
 #define MERIDIAN_SURVEY_RAIKOU            0x08
 #define MERIDIAN_SURVEY_ENTEI             0x10
 #define MERIDIAN_SURVEY_SUICUNE           0x20
+#define MERIDIAN_SURVEY_REGIROCK          0x40
+#define MERIDIAN_SURVEY_REGICE            0x80
+#define MERIDIAN_SURVEY_REGISTEEL          0x100
 
 #endif

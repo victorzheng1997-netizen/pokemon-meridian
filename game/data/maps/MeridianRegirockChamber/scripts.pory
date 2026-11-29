@@ -1,1 +1,39 @@
-mapscripts MeridianRegirockChamber_MapScripts {}
+mapscripts MeridianRegirockChamber_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_REGIROCK)
+        specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+        if (var(VAR_RESULT) == TRUE) {
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        } else {
+            setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        call(MeridianSurvey_OpenRegiInnerDoor)
+    }
+}
+
+script MeridianRegirockChamber_Regirock {
+    lock
+    setvar(VAR_0x8004, MERIDIAN_SURVEY_REGIROCK)
+    specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+    if (var(VAR_RESULT) == TRUE) {
+        playmoncry(SPECIES_REGIROCK, CRY_MODE_ENCOUNTER)
+        waitmoncry
+        setwildbattle(SPECIES_REGIROCK, 60)
+        special(MeridianSurveyBeginEncounter)
+        special(StartRegiBattle)
+        call(MeridianSurvey_FinishStationaryBattle)
+    }
+    release
+}
+
+script MeridianSurvey_OpenRegiInnerDoor {
+    setmetatile(7, 19, METATILE_Cave_SealedChamberEntrance_TopLeft, TRUE)
+    setmetatile(8, 19, METATILE_Cave_SealedChamberEntrance_TopMid, TRUE)
+    setmetatile(9, 19, METATILE_Cave_SealedChamberEntrance_TopRight, TRUE)
+    setmetatile(7, 20, METATILE_Cave_SealedChamberEntrance_BottomLeft, TRUE)
+    setmetatile(8, 20, METATILE_Cave_SealedChamberEntrance_BottomMid, FALSE)
+    setmetatile(9, 20, METATILE_Cave_SealedChamberEntrance_BottomRight, TRUE)
+    return
+}

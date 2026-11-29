@@ -3,5 +3,7 @@
 
 bool32 MeridianHasPostgameMapGate(u8 mapGroup, u8 mapNum);
 bool32 MeridianCanEnterPostgameMap(u8 mapGroup, u8 mapNum);
+bool32 MeridianIsRegiChamber(u8 mapGroup, u8 mapNum);
+struct Coords16 MeridianRegiContinuePosition(u8 mapNum, struct Coords16 position);
 
 #endif

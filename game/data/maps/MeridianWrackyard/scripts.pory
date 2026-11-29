@@ -1,4 +1,19 @@
-mapscripts MeridianWrackyard_MapScripts {}
+mapscripts MeridianWrackyard_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 2
+            && flag(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)
+            && !flag(FLAG_MERIDIAN_WRACKYARD_REMNANT_CLEARED)) {
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        } else {
+            setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_WRACKYARD_REMNANT_CLEARED)) {
+            call(MeridianWrackyard_OpenRegiDoor)
+        }
+    }
+}
 
 script MeridianWrackyard_Directions {
     msgbox(format("WRACKYARD\pEast to COPPERHOLD CITY. The old hull is on display by the crane."), MSGBOX_SIGN)
@@ -142,4 +157,28 @@ text MeridianWrackyard_NedRematchIntro {
 
 text MeridianWrackyard_GusRematchIntro {
     format("I found a bolt that fits! Stick around for a battle while I remember where it goes.")
+}
+
+script(local) MeridianWrackyard_OpenRegiDoor {
+    setmetatile(22, 6, 0x47B, TRUE)
+    setmetatile(23, 6, 0x464, TRUE)
+    setmetatile(24, 6, 0x47D, TRUE)
+    setmetatile(23, 7, 0x0A7, FALSE)
+    return
+}
+
+script MeridianWrackyard_Greer {
+    lock
+    faceplayer
+    msgbox(format("GREER: We found a seam in the rock. One good pull and the whole face moved. RUSK wants first look inside."))
+    trainerbattle_no_intro(TRAINER_MERIDIAN_REMNANT_GREER, MeridianWrackyard_GreerLost)
+    call(MeridianWrackyard_OpenRegiDoor)
+    special(DrawWholeMapView)
+    msgbox(format("GREER: All right, I'm calling off the winch. The opening's wide enough to get through now. Mind the loose stone."))
+    removeobject(LOCALID_MERIDIAN_REMNANT_GREER)
+    release
+}
+
+text MeridianWrackyard_GreerLost {
+    format("So much for first look.")
 }

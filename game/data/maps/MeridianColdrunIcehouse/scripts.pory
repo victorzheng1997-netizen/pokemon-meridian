@@ -1,4 +1,19 @@
-mapscripts MeridianColdrunIcehouse_MapScripts {}
+mapscripts MeridianColdrunIcehouse_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 2
+            && flag(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)
+            && !flag(FLAG_MERIDIAN_ICEHOUSE_REMNANT_CLEARED)) {
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        } else {
+            setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_ICEHOUSE_REMNANT_CLEARED)) {
+            call(MeridianColdrunIcehouse_OpenRegiDoor)
+        }
+    }
+}
 
 script MeridianColdrunIcehouse_Chart {
     msgbox(format("ICEHOUSE SAFETY\pOn clear ice you'll slide until you hit rock or rough ground. Follow a clear line back to the door."), MSGBOX_SIGN)
@@ -42,4 +57,25 @@ script MeridianColdrunIcehouse_Ice {
         msgbox(format("There's no room in the Bag."))
     }
     release
+}
+
+script(local) MeridianColdrunIcehouse_OpenRegiDoor {
+    setmetatile(11, 3, 0x38B, FALSE)
+    return
+}
+
+script MeridianColdrunIcehouse_Merrin {
+    lock
+    faceplayer
+    msgbox(format("MERRIN: Keep your boots off that ladder. RUSK said to bring back whatever's making the ice sing."))
+    trainerbattle_no_intro(TRAINER_MERIDIAN_REMNANT_MERRIN, MeridianColdrunIcehouse_MerrinLost)
+    call(MeridianColdrunIcehouse_OpenRegiDoor)
+    special(DrawWholeMapView)
+    msgbox(format("MERRIN: I'll tell RUSK the probe broke. Go ahead. The ladder drops right into that old chamber."))
+    removeobject(LOCALID_MERIDIAN_REMNANT_MERRIN)
+    release
+}
+
+text MeridianColdrunIcehouse_MerrinLost {
+    format("I can't feel my toes anymore.")
 }

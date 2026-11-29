@@ -41480,3 +41480,273 @@ diff --git a/src/overworld.c b/src/overworld.c
      };
  
      if (location->mapNum >= ARRAY_COUNT(sResumePositions))
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -747,10 +747,10 @@
+ #define FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED 0x2AA
+ #define FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED 0x2AB
+ #define FLAG_MERIDIAN_SURVEY_LOG_RECEIVED 0x2AC
+-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
+-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
+-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
+-#define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
++#define FLAG_MERIDIAN_VANE_BRIEFING_SEEN                    0x2AD
++#define FLAG_MERIDIAN_DROWNED_GAUGE_REMNANT_CLEARED         0x2AE
++#define FLAG_MERIDIAN_ICEHOUSE_REMNANT_CLEARED              0x2AF
++#define FLAG_MERIDIAN_WRACKYARD_REMNANT_CLEARED             0x2B0
+ #define FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED 0x2B1
+ #define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
+ #define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1037,8 +1037,12 @@
+ 
+ #define TRAINER_MERIDIAN_FINN_SUMMIT                     1015
+ 
+-#define TRAINERS_COUNT_EMERALD     1016
+-#define MAX_TRAINERS_COUNT_EMERALD 1016
++#define TRAINER_MERIDIAN_REMNANT_TERA                    1016
++#define TRAINER_MERIDIAN_REMNANT_MERRIN                  1017
++#define TRAINER_MERIDIAN_REMNANT_GREER                   1018
++
++#define TRAINERS_COUNT_EMERALD     1019
++#define MAX_TRAINERS_COUNT_EMERALD 1019
+ 
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1062,10 +1062,21 @@
+     STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_END - MERIDIAN_TRAINER_FLAGS_START + 1
+                   == MERIDIAN_TRAINER_BANK_2_FIRST_ID - LEGACY_TRAINER_FLAGS_COUNT_EMERALD, MeridianTrainerBankOneSize);
+     STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_2_END - MERIDIAN_TRAINER_FLAGS_2_START + 1
+-                  == MAX_TRAINERS_COUNT_EMERALD - MERIDIAN_TRAINER_BANK_2_FIRST_ID, MeridianTrainerBankTwoSize);
++                  == TRAINER_MERIDIAN_REMNANT_TERA - MERIDIAN_TRAINER_BANK_2_FIRST_ID, MeridianTrainerBankTwoSize);
++    // Winning these story battles clears the associated site immediately.
++    switch (trainerId)
++    {
++    case TRAINER_MERIDIAN_REMNANT_TERA:
++        return FLAG_MERIDIAN_DROWNED_GAUGE_REMNANT_CLEARED;
++    case TRAINER_MERIDIAN_REMNANT_MERRIN:
++        return FLAG_MERIDIAN_ICEHOUSE_REMNANT_CLEARED;
++    case TRAINER_MERIDIAN_REMNANT_GREER:
++        return FLAG_MERIDIAN_WRACKYARD_REMNANT_CLEARED;
++    }
++
+     STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_2_END < TRAINER_FLAGS_START, MeridianTrainerBankTwoBeforeLegacy);
+     STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_END < DAILY_FLAGS_START, MeridianTrainerBankOneBeforeDaily);
+-    if (trainerId >= MERIDIAN_TRAINER_BANK_2_FIRST_ID && trainerId < MAX_TRAINERS_COUNT_EMERALD)
++    if (trainerId >= MERIDIAN_TRAINER_BANK_2_FIRST_ID && trainerId < TRAINER_MERIDIAN_REMNANT_TERA)
+         return MERIDIAN_TRAINER_FLAGS_2_START + trainerId - MERIDIAN_TRAINER_BANK_2_FIRST_ID;
+     if (trainerId >= LEGACY_TRAINER_FLAGS_COUNT_EMERALD && trainerId < MERIDIAN_TRAINER_BANK_2_FIRST_ID)
+         return MERIDIAN_TRAINER_FLAGS_START + trainerId - LEGACY_TRAINER_FLAGS_COUNT_EMERALD;
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -22160,3 +22160,123 @@
+ - Rock Slide
+ - Crunch
+ - Brick Break
++
++=== TRAINER_MERIDIAN_REMNANT_TERA ===
++Name: TERA
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Intense
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 60
++Ability: Drizzle
++- Surf
++- Air Slash
++- Tailwind
++- Protect
++
++Lanturn
++Level: 61
++Ability: Volt Absorb
++- Discharge
++- Surf
++- Thunder Wave
++- Ice Beam
++
++Toxicroak
++Level: 62
++Ability: Dry Skin
++- Poison Jab
++- Drain Punch
++- Sucker Punch
++- Swords Dance
++
++Barraskewda @ Mystic Water
++Level: 63
++Ability: Swift Swim
++- Liquidation
++- Double-Edge
++- Aqua Jet
++- Crunch
++
++=== TRAINER_MERIDIAN_REMNANT_MERRIN ===
++Name: MERRIN
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Intense
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Abomasnow
++Level: 60
++Ability: Snow Warning
++- Blizzard
++- Giga Drain
++- Ice Shard
++- Protect
++
++Froslass
++Level: 61
++Ability: Cursed Body
++- Ice Beam
++- Shadow Ball
++- Will-O-Wisp
++- Icy Wind
++
++Glaceon
++Level: 62
++Ability: Ice Body
++- Freeze-Dry
++- Shadow Ball
++- Icy Wind
++- Protect
++
++Mamoswine @ Never-Melt Ice
++Level: 64
++Ability: Thick Fat
++- Earthquake
++- Icicle Crash
++- Ice Shard
++- Rock Slide
++
++=== TRAINER_MERIDIAN_REMNANT_GREER ===
++Name: GREER
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Intense
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Skarmory
++Level: 61
++Ability: Sturdy
++- Steel Wing
++- Brave Bird
++- Iron Defense
++- Spikes
++
++Perrserker
++Level: 62
++Ability: Tough Claws
++- Iron Head
++- Fake Out
++- Slash
++- Screech
++
++Magnezone
++Level: 63
++Ability: Sturdy
++- Discharge
++- Flash Cannon
++- Tri Attack
++- Light Screen
++
++Copperajah @ Sitrus Berry
++Level: 65
++Ability: Sheer Force
++- Iron Head
++- High Horsepower
++- Rock Slide
++- Play Rough
+diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -24,6 +24,7 @@
+ #include "item_menu.h"
+ #include "link.h"
+ #include "match_call.h"
++#include "meridian_postgame.h"
+ #include "metatile_behavior.h"
+ #include "overworld.h"
+ #include "pokemon.h"
+@@ -1138,7 +1139,8 @@
+     {
+         if ((u16)warpEvent->x == x && (u16)warpEvent->y == y)
+         {
+-            if (warpEvent->elevation == elevation || warpEvent->elevation == ELEVATION_TRANSITION)
++            if ((warpEvent->elevation == elevation || warpEvent->elevation == ELEVATION_TRANSITION)
++             && MeridianCanEnterPostgameMap(warpEvent->mapGroup, warpEvent->mapNum))
+                 return i;
+         }
+     }
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2453,6 +2453,28 @@
+         || (VarGet(VAR_ELITE_4_STATE) == 5 && HasTrainerBeenFought(TRAINER_WALLACE));
+ }
+ 
++// A pending return to a chapter door should start in front of the entrance.
++static bool32 ResolveMeridianRegiEntranceContinue(const struct WarpData *warp)
++{
++    if (warp->mapGroup != MAP_GROUP(MAP_MERIDIAN_REGIROCK_CHAMBER) || warp->warpId < 0)
++        return FALSE;
++    if (warp->mapNum != MAP_NUM(MAP_MERIDIAN_TIDE_CAVES)
++     && warp->mapNum != MAP_NUM(MAP_MERIDIAN_COLDRUN_ICEHOUSE)
++     && warp->mapNum != MAP_NUM(MAP_MERIDIAN_WRACKYARD))
++        return FALSE;
++
++    const struct MapEvents *events = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum)->events;
++    if (warp->warpId >= events->warpCount)
++        return FALSE;
++
++    const struct WarpEvent *entrance = &events->warps[warp->warpId];
++    if (!MeridianIsRegiChamber(entrance->mapGroup, entrance->mapNum))
++        return FALSE;
++
++    SetWarpDestination(warp->mapGroup, warp->mapNum, WARP_ID_NONE, entrance->x, entrance->y + 1);
++    return TRUE;
++}
++
+ static bool32 SetContinueGameDestination(void)
+ {
+     const struct WarpData *location = &gSaveBlock1Ptr->location;
+@@ -2532,6 +2554,8 @@
+     if (UseContinueGameWarp() == TRUE)
+     {
+         ClearContinueGameWarpStatus();
++        if (ResolveMeridianRegiEntranceContinue(continueWarp))
++            return TRUE;
+         if (continueWarp->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER)
+          || (continueWarp->warpId != WARP_ID_NONE && !IsDrownedGaugeFloor(continueWarp->mapNum)
+              && !IsMeridianVictoryRoadMap(continueWarp->mapNum)
+@@ -2704,6 +2728,9 @@
+         [MAP_NUM(MAP_MERIDIAN_GULLS_REST_REMATCH_HALL)] = {1, 6},
+         [MAP_NUM(MAP_MERIDIAN_ROUTE16_FERRY_RUN)] = {1, 1},
+         [MAP_NUM(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS)] = {1, 1},
++        [MAP_NUM(MAP_MERIDIAN_REGIROCK_CHAMBER)] = {8, 28},
++        [MAP_NUM(MAP_MERIDIAN_REGICE_CHAMBER)] = {8, 28},
++        [MAP_NUM(MAP_MERIDIAN_REGISTEEL_CHAMBER)] = {8, 28},
+         [MAP_NUM(MAP_MERIDIAN_NEWMOON_ISLET)] = {35, 1},
+         [MAP_NUM(MAP_MERIDIAN_SALVAGE_RIG)] = {16, 1},
+     };
+@@ -2802,6 +2829,7 @@
+     }
+ 
+     position = GetMeridianWeirResumePosition(location->mapNum, position);
++    position = MeridianRegiContinuePosition(location->mapNum, position);
+ 
+     if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
+      || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY) && position.x == 1 && position.y == 7))

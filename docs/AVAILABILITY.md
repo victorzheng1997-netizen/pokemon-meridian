@@ -190,6 +190,9 @@ Larch opens the Survey after the Hall of Fame. These stationary encounters are L
 | Raikou | Foghorn Walk | fog signal gauge |
 | Moltres | Kiln Road | kiln gauge |
 | Entei | Kiln Road | after the Moltres sighting |
+| Regice | Coldrun Icehouse | Icehouse crew clear |
+| Regirock | Tidepool Cave | Drowned Gauge Station crew clear |
+| Registeel | Wrackyard | Wrackyard crew clear |
 | Suicune | Sedge Flats | old tide gauge |
 
 ## Reserved Pokédex entries

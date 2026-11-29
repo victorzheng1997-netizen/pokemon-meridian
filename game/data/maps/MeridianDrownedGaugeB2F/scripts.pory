@@ -1,5 +1,13 @@
 mapscripts MeridianDrownedGaugeB2F_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 2
+            && flag(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)
+            && flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)
+            && !flag(FLAG_MERIDIAN_DROWNED_GAUGE_REMNANT_CLEARED)) {
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        } else {
+            setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        }
         if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
             savebgm(MUS_NONE)
         }
@@ -107,4 +115,18 @@ text MeridianDrownedGaugeB2F_IvenLost {
 
 script MeridianDrownedGaugeB2F_BenchItem {
     finditem(ITEM_ELIXIR)
+}
+
+script MeridianDrownedGaugeB2F_Tera {
+    lock
+    faceplayer
+    msgbox(format("TERA: RUSK sent me for the spare relay. This old transmitter hasn't so much as blinked. Stay there while I finish packing."))
+    trainerbattle_no_intro(TRAINER_MERIDIAN_REMNANT_TERA, MeridianDrownedGaugeB2F_TeraLost)
+    msgbox(format("TERA: Fine. You can have the relay. We traced its pulse to a stone door in TIDEPOOL CAVE. Try the wall by the pool."))
+    removeobject(LOCALID_MERIDIAN_REMNANT_TERA)
+    release
+}
+
+text MeridianDrownedGaugeB2F_TeraLost {
+    format("The relay's all yours.")
 }

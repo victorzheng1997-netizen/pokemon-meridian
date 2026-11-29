@@ -22,6 +22,9 @@ SURVEY_SOURCES = {
     "MeridianKilnRoad": ("Kiln Road", (("Moltres", "kiln gauge"), ("Entei", "after the Moltres sighting"))),
     "MeridianFoghornWalk": ("Foghorn Walk", (("Raikou", "fog signal gauge"),)),
     "MeridianSedgeFlats": ("Sedge Flats", (("Suicune", "old tide gauge"),)),
+    "MeridianRegirockChamber": ("Tidepool Cave", (("Regirock", "Drowned Gauge Station crew clear"),)),
+    "MeridianRegiceChamber": ("Coldrun Icehouse", (("Regice", "Icehouse crew clear"),)),
+    "MeridianRegisteelChamber": ("Wrackyard", (("Registeel", "Wrackyard crew clear"),)),
 }
 FORMS = {
     "LYCANROC_MIDNIGHT": ("LYCANROC", "Midnight"),
@@ -184,7 +187,9 @@ def script_sources(game, shop_stages, item_requirements, starter_count):
                 encounter = re.search(rf"(?m)^script {label} \{{\n([\s\S]*?)^\}}", script)
                 battle = f"setwildbattle(SPECIES_{name.upper()}, 60)"
                 if (encounter is None or battle not in encounter[1]
-                        or "call(MeridianSurvey_StationaryBattle)" not in encounter[1]
+                        or not ("call(MeridianSurvey_StationaryBattle)" in encounter[1]
+                                or ("special(StartRegiBattle)" in encounter[1]
+                                    and "call(MeridianSurvey_FinishStationaryBattle)" in encounter[1]))
                         or not any(obj["script"] == label for obj in events["object_events"])):
                     raise ValueError(f"Could not verify the Survey encounter for {name}")
                 survey.append((name, site, clue))

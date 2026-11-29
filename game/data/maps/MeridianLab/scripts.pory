@@ -1,4 +1,12 @@
-mapscripts MeridianLab_MapScripts {}
+mapscripts MeridianLab_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 2) {
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        } else {
+            setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        }
+    }
+}
 
 script MeridianLab_Sedge {
     lock
@@ -116,10 +124,15 @@ script(local) MeridianLab_Survey {
             msgbox(format("LARCH: All eight readings! You've got a sharp eye, you know.\pNow, let me lay them side by side… Hm! I've seen this pulse before. There's someone we ought to ask about it."))
             setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 2)
             special(MeridianSurveyRearmEncounters)
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+            addobject(LOCALID_MERIDIAN_LAB_VANE)
             msgbox(format("LARCH: Oh, and if anything got away from you on your rounds, try its spot again. Those readings are still moving!"))
+            msgbox(format("LARCH: VANE is by the back bench. Come and hear what he has to say."))
         } else {
             msgbox(format("LARCH: Still a few blank stations, I see. Your SURVEY LOG will show you which ones."))
         }
+    } elif (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 2) {
+        call(MeridianLab_RemnantReport)
     } else {
         msgbox(format("LARCH: I'll keep watching that pulse. Your SURVEY LOG has a copy of every reading."))
     }
@@ -136,6 +149,11 @@ script MeridianSurvey_ReadLog {
 script MeridianSurvey_StationaryBattle {
     special(MeridianSurveyBeginEncounter)
     special(BattleSetup_StartLegendaryBattle)
+    call(MeridianSurvey_FinishStationaryBattle)
+    return
+}
+
+script MeridianSurvey_FinishStationaryBattle {
     special(MeridianSurveyFinishEncounter)
     specialvar(VAR_RESULT, GetBattleOutcome)
     if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
@@ -145,6 +163,36 @@ script MeridianSurvey_StationaryBattle {
         removeobject(VAR_LAST_TALKED)
         fadescreenswapbuffers(FADE_FROM_BLACK)
         msgbox(format("The Pokémon slipped out of sight…"))
+    }
+    return
+}
+
+script MeridianLab_Vane {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)) {
+        msgbox(format("VANE: The station below HUSH TRENCH, the ICEHOUSE at COLDRUN, and the old works in the WRACKYARD. RUSK sent crews to all three."))
+    } else {
+        msgbox(format("VANE: I used to tell the crew the sea owed us a living. I'm afraid some of them took me at my word.\pRUSK sent crews to the DROWNED GAUGE STATION, the COLDRUN ICEHOUSE, and the old works in the WRACKYARD.\pThey've been following that pulse to three sealed rooms. I showed them how. That's why I came to tell you."))
+        setflag(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)
+    }
+    release
+}
+
+script(local) MeridianLab_RemnantReport {
+    if (!flag(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)) {
+        msgbox(format("LARCH: VANE's by the back bench. I think it's time we heard him out."))
+    } elif (!flag(FLAG_MERIDIAN_DROWNED_GAUGE_REMNANT_CLEARED)) {
+        msgbox(format("LARCH: There's still a crew at the DROWNED GAUGE STATION. You'll find it below HUSH TRENCH."))
+    } elif (!flag(FLAG_MERIDIAN_ICEHOUSE_REMNANT_CLEARED)) {
+        msgbox(format("LARCH: The crew at the COLDRUN ICEHOUSE is still out there. Best check in on MINA."))
+    } elif (!flag(FLAG_MERIDIAN_WRACKYARD_REMNANT_CLEARED)) {
+        msgbox(format("LARCH: That leaves the WRACKYARD crew. Look by the old works in the north yard."))
+    } else {
+        msgbox(format("LARCH: Three quiet stations again. VANE and I can take it from here.\pThere's a note from {RIVAL}. No one's sleeping well on GULL'S REST. Could you see how they're doing?"))
+        setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 3)
+        special(MeridianSurveyRearmEncounters)
+        removeobject(LOCALID_MERIDIAN_LAB_VANE)
     }
     return
 }

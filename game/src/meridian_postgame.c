@@ -23,12 +23,48 @@ bool32 MeridianCanEnterPostgameMap(u8 mapGroup, u8 mapNum)
     {
     case MAP_NUM(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS):
         return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 4;
+    case MAP_NUM(MAP_MERIDIAN_REGIROCK_CHAMBER):
+        return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 2 && FlagGet(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)
+            && FlagGet(FLAG_MERIDIAN_DROWNED_GAUGE_REMNANT_CLEARED);
+    case MAP_NUM(MAP_MERIDIAN_REGICE_CHAMBER):
+        return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 2 && FlagGet(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)
+            && FlagGet(FLAG_MERIDIAN_ICEHOUSE_REMNANT_CLEARED);
+    case MAP_NUM(MAP_MERIDIAN_REGISTEEL_CHAMBER):
+        return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 2 && FlagGet(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)
+            && FlagGet(FLAG_MERIDIAN_WRACKYARD_REMNANT_CLEARED);
     case MAP_NUM(MAP_MERIDIAN_NEWMOON_ISLET):
         return FlagGet(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED);
     case MAP_NUM(MAP_MERIDIAN_SALVAGE_RIG):
         return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 5;
     default:
-        // The three chamber headers reserve their map IDs for the next story slice.
         return FALSE;
     }
+}
+
+bool32 MeridianIsRegiChamber(u8 mapGroup, u8 mapNum)
+{
+    return mapGroup == MAP_GROUP(MAP_MERIDIAN_REGIROCK_CHAMBER)
+        && mapNum >= MAP_NUM(MAP_MERIDIAN_REGIROCK_CHAMBER)
+        && mapNum <= MAP_NUM(MAP_MERIDIAN_REGISTEEL_CHAMBER);
+}
+
+struct Coords16 MeridianRegiContinuePosition(u8 mapNum, struct Coords16 position)
+{
+    // Continue on the approach, including older saves on the new ice rock or boulder.
+    if (mapNum == MAP_NUM(MAP_MERIDIAN_TIDE_CAVES) && position.x == 15 && position.y == 6)
+        position.y = 7;
+    if (mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN_ICEHOUSE) && position.x == 11 && position.y == 3)
+        position.y = 4;
+    if (mapNum == MAP_NUM(MAP_MERIDIAN_WRACKYARD)
+     && ((position.x == 23 && position.y == 7) || (position.x == 25 && position.y >= 5 && position.y <= 7)))
+        position.y = 8;
+
+    if (MeridianIsRegiChamber(MAP_GROUP(MAP_MERIDIAN_REGIROCK_CHAMBER), mapNum) && position.x == 8)
+    {
+        if (position.y == 29 || position.y == 11)
+            position.y--;
+        else if (position.y == 20)
+            position.y++;
+    }
+    return position;
 }

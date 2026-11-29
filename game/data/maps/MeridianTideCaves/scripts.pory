@@ -1,4 +1,9 @@
 mapscripts MeridianTideCaves_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_DROWNED_GAUGE_REMNANT_CLEARED)) {
+            call(MeridianTideCaves_OpenRegiDoor)
+        }
+    }
     MAP_SCRIPT_ON_TRANSITION {
         if (flag(FLAG_BADGE01_GET)) {
             setobjectxyperm(LOCALID_MERIDIAN_CAVE_WARDEN, 25, 6)
@@ -81,4 +86,14 @@ text MeridianTideCaves_ReeveRematchIntro {
 
 text MeridianTideCaves_InletRematchIntro {
     format("My team knows every puddle in here. Let's try the dry patch!")
+}
+
+script(local) MeridianTideCaves_OpenRegiDoor {
+    setmetatile(14, 5, 0x22A, TRUE)
+    setmetatile(15, 5, 0x22B, TRUE)
+    setmetatile(16, 5, 0x22C, TRUE)
+    setmetatile(14, 6, 0x232, TRUE)
+    setmetatile(15, 6, 0x233, FALSE)
+    setmetatile(16, 6, 0x234, TRUE)
+    return
 }

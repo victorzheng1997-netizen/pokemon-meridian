@@ -110,7 +110,7 @@ Each source below is a design proposal. Verify the field action, encounter table
 | 236 | Rayquaza | Now | Registered as 150. Victory Road headland after the transmitter shutdown and arrival. |
 | 237–239 | 237 Articuno, 238 Zapdos, 239 Moltres | Playable | Coldrun Pass / Copperline / Kiln Road. Chapter 1 gauge clues. Stationary Lv. 60 encounters. |
 | 240–242 | 240 Raikou, 241 Entei, 242 Suicune | Playable | Foghorn Walk / Kiln Road / Sedge Flats. Stationary Lv. 60 encounters. Entei follows the Moltres sighting. |
-| 243–245 | 243 Regirock, 244 Regice, 245 Registeel | F | Sealed chambers off Tidepool Cave / Coldrun Icehouse / Wrackyard, respectively. Chapter 2, Lv. 60. |
+| 243–245 | 243 Regirock, 244 Regice, 245 Registeel | Playable | Stationary Lv. 60 in Tidepool Cave, Coldrun Icehouse and Wrackyard. Each chamber opens after its chapter 2 crew lead. |
 | 246–247 | 246 Latias, 247 Latios | F | Victory Strait / Ferry Run, respectively. Stationary Lv. 65 encounters in chapter 4. |
 | 248 | 248 Cresselia | F | Gull’s Rest Island. Chapter 3 full-moon survey, Lv. 65. |
 | 249 | 249 Darkrai | F | Newmoon Islet off Ferry Run. Lv. 65 Mythical encounter after Cresselia in postgame chapter 3. |

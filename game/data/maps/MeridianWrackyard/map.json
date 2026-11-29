@@ -137,9 +137,31 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianWrackyard_RockyHelmet",
       "flag": "FLAG_ITEM_MERIDIAN_WRACKYARD_ROCKY_HELMET"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_REMNANT_GREER",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
+      "x": 22,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianWrackyard_Greer",
+      "flag": "FLAG_MERIDIAN_SURVEY_HIDE_A"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 23,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_REGISTEEL_CHAMBER",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {

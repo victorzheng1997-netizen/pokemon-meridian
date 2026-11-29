@@ -57,11 +57,16 @@ FERRY_RUN = GULLS_REST_MAPS[-1]
 FARWATER_SHOALS = "MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS"
 NEWMOON_ISLET = "MAP_MERIDIAN_NEWMOON_ISLET"
 SALVAGE_RIG = "MAP_MERIDIAN_SALVAGE_RIG"
-RESERVED_REGI_MAPS = tuple(f"MAP_MERIDIAN_{species}_CHAMBER"
+REGI_CHAMBER_MAPS = tuple(f"MAP_MERIDIAN_{species}_CHAMBER"
                            for species in ("REGIROCK", "REGICE", "REGISTEEL"))
-POSTGAME_MAPS = (FARWATER_SHOALS, *RESERVED_REGI_MAPS, NEWMOON_ISLET, SALVAGE_RIG)
+REGI_PARENT_DOORS = {
+    ("MAP_MERIDIAN_TIDE_CAVES", 15, 6): (REGI_CHAMBER_MAPS[0], 2, "LAYOUT_DESERT_RUINS"),
+    ("MAP_MERIDIAN_COLDRUN_ICEHOUSE", 11, 3): (REGI_CHAMBER_MAPS[1], 1, "LAYOUT_ISLAND_CAVE"),
+    ("MAP_MERIDIAN_WRACKYARD", 23, 7): (REGI_CHAMBER_MAPS[2], 0, "LAYOUT_ANCIENT_TOMB"),
+}
+POSTGAME_MAPS = (FARWATER_SHOALS, *REGI_CHAMBER_MAPS, NEWMOON_ISLET, SALVAGE_RIG)
 HALL_OF_FAME_STAGE = 9
-NATIVE_LAYOUT_MAPS = (*LEAGUE_MAPS, *GULLS_REST_MAPS[2:4], *RESERVED_REGI_MAPS)
+NATIVE_LAYOUT_MAPS = (*LEAGUE_MAPS, *GULLS_REST_MAPS[2:4], *REGI_CHAMBER_MAPS)
 GULLS_REST_NATIVE_ROOMS = (
     "BattlePikeLobby", "BattleDomeLobby", "BattleFactoryLobby", "Lounge4",
     "BattleTowerLobby", "BattleArenaLobby", "BattlePalaceLobby", "BattlePyramidLobby",
@@ -81,7 +86,7 @@ NO_WILD_ENCOUNTERS = {
     "MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F",
     *DROWNED_GAUGE_FLOORS,
     *LEAGUE_MAPS,
-    *RESERVED_REGI_MAPS,
+    *REGI_CHAMBER_MAPS,
 }
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 ANIMATED_DOOR = 0x69
@@ -241,6 +246,7 @@ def blocked_door(area, x, y):
 def warp_access_position(area, x, y):
     # These doors return one tile south of the registered warp.
     if (blocked_door(area, x, y) or (area.id, x, y) in (QUARRY_PORTAL, QUARRY_LATCH, TRENCH_STATION_DOOR)
+            or (area.id, x, y) in REGI_PARENT_DOORS
             or (area.id in LEAGUE_BATTLE_MAPS and (x, y) == (6, 2))
             or (area.id in (*VICTORY_ROAD_MAPS, VICTORY_STRAIT) and area.behavior(x, y) == 0x60)):
         return x, y + 1
@@ -433,10 +439,6 @@ def validate_postgame_coast(maps, groups, registry, crown, heights, ferry):
     require(groups[133:139] == [maps[key].name for key in POSTGAME_MAPS], "Postgame map IDs moved")
     require([layout["id"] for layout in registry[905:908]] == [area.data["layout"] for area in (farwater, newmoon, rig)],
             "Postgame coast layout IDs moved")
-    for map_id, layout in zip(RESERVED_REGI_MAPS, ("LAYOUT_DESERT_RUINS", "LAYOUT_ISLAND_CAVE", "LAYOUT_ANCIENT_TOMB")):
-        area = maps[map_id]
-        require(area.data["layout"] == layout and not area.connections and not area.warps,
-                f"{area.name}: sealed chamber reservation has an entrance or a changed layout")
     for area, width, height, secondary in ((farwater, 32, 64, "BattleFrontierOutsideEast"),
                                            (newmoon, 40, 36, "Pacifidlog"), (rig, 32, 34, "Facility")):
         require((area.width, area.height) == (width, height) and area.primary_tileset == "gTileset_General"
@@ -484,6 +486,30 @@ def validate_postgame_coast(maps, groups, registry, crown, heights, ferry):
         require(landmarks <= reached, f"{area.name}: missing route between entry, landing and destination")
         reach.update((area.id, x, y) for x, y in reached)
     print("Postgame coast: six stable map IDs, four reciprocal seams, and reachable piers and landmarks.")
+    return reach
+
+
+def validate_regi_chambers(maps, parent_reach):
+    reach = set()
+    for (parent_id, x, y), (chamber_id, slot, layout) in REGI_PARENT_DOORS.items():
+        parent, chamber = maps[parent_id], maps[chamber_id]
+        require(slot == len(parent.warps) - 1, f"{parent.name}: Regi door must follow the existing warp slots")
+        entrance = parent.warps[slot]
+        require((entrance["x"], entrance["y"]) == (x, y)
+                and entrance["dest_map"] == chamber.id and entrance["dest_warp_id"] == "0"
+                and not parent.walkable(x, y) and (parent.id, x, y + 1) in parent_reach,
+                f"{parent.name}: expected a sealed door with an accessible approach")
+        expected = [((8, 29), parent.id, str(slot)), ((8, 20), chamber.id, "2"), ((8, 11), chamber.id, "1")]
+        require(chamber.data["layout"] == layout and (chamber.width, chamber.height) == (17, 33)
+                and not chamber.connections
+                and [(cell, w["dest_map"], w["dest_warp_id"]) for cell, w in chamber.warp_tiles.items()] == expected
+                and chamber.behavior(8, 20) == 0x60,
+                f"{chamber.name}: wrong native layout, return warp or inner passage")
+        lower, upper = (floor_reach(chamber, start) for start in ((8, 28), (8, 10)))
+        require({(8, 20), (8, 29)} <= lower and {(8, 8), (8, 11)} <= upper and not lower & upper,
+                f"{chamber.name}: one of the chamber halls has no safe return")
+        reach.update((chamber.id, a, b) for a, b in lower | upper)
+    print("Regi chambers: three sealed parent doors, native inner passages and reciprocal exits.")
     return reach
 
 
@@ -1262,7 +1288,8 @@ def validate(warning_limit=12):
             x, y = warp["x"], warp["y"]
             conditional = ((area.id, x, y) == TIDE_WELLS_DOOR
                            or (area.id in LEAGUE_BATTLE_MAPS and (x, y) == (6, 2))
-                           or (area.id in LEAGUE_MAPS and warp["elevation"] == RESERVED_WARP_ELEVATION))
+                           or (area.id in LEAGUE_MAPS and warp["elevation"] == RESERVED_WARP_ELEVATION)
+                           or (area.id, x, y) in REGI_PARENT_DOORS)
             require(conditional or area.walkable(*warp_access_position(area, x, y)),
                     f"{area.name}: impassable warp tile: {warp}")
             require(conditional or area.behavior(x, y) in WARP_BEHAVIORS or (area.id, x, y) == QUARRY_LATCH,
@@ -1633,6 +1660,7 @@ def validate(warning_limit=12):
     surf_ready |= validate_league(maps, groups["gMapGroup_Meridian"])
     ferry_reach = validate_ferry_run(crown, harbor, ferry, surf_ready)
     coast_reach = validate_postgame_coast(maps, groups["gMapGroup_Meridian"], registry["layouts"], crown, heights, ferry)
+    regi_reach = validate_regi_chambers(maps, surf_ready)
     states = [
         (hq_after_green, dock_flags, moved),
         (before, set(), {}),
@@ -1663,9 +1691,9 @@ def validate(warning_limit=12):
         (after_glacier, glacier_flags, moved),
         (surf_ready, glacier_flags, moved),
         (island_reach, set(), {}),
-        (ferry_reach | coast_reach, set(), {}),
+        (ferry_reach | coast_reach | regi_reach, set(), {}),
     ]
-    deep_map_warnings([area for area in source_maps if area.id not in RESERVED_REGI_MAPS], maps, states, warning_limit)
+    deep_map_warnings(source_maps, maps, states, warning_limit)
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
     require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Finn")
     second_badge_maps = {sedge.id, quarry.id} | {name for name in maps if name.startswith("MAP_MERIDIAN_CINDER")}
@@ -1934,7 +1962,7 @@ def validate(warning_limit=12):
         require(location in reached, f"Unreachable heal point: {checkpoint}")
     for area in source_maps:
         # The station's conditional warps are checked in both well and shutter states above.
-        if area.id in DROWNED_GAUGE_FLOORS:
+        if area.id in DROWNED_GAUGE_FLOORS or area.id in REGI_CHAMBER_MAPS:
             continue
         reachable = island_reach if area.id in GULLS_REST_MAPS else (
             surf_ready if area.id in post_surf_maps else after_glacier)

@@ -86,6 +86,13 @@
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_TIDETOP",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_REGIROCK_CHAMBER",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
