@@ -136,3 +136,9 @@ The same ELF has Manaphy's custom Egg icon, sprite, palette and hatch animation.
 The configured data flags both species as Mythical and Frontier-banned. Generation 9 obedience comes from the battle engine. The eighth badge grants full obedience regardless of the fateful bit, so neither species needs an obedience override. The pinned ability test logs passed 7/7 for Darkrai's Bad Dreams and 2/2 for Manaphy's Hydration. Bad Dreams includes damage to sleeping foes and Comatose, doubles targeting and simultaneous faints. Hydration includes rain and weather suppression.
 
 The checked Pokémon art is complete. Chapter scripting still needs the fateful handlers, Survey Log item and display, Lunar Feather registration, the full-moon story state and Rowan/Marin partner setup. The engine has time-of-day support. A search of the pinned engine found no lunar-phase system. Test the staged moon event with fixed RTC as part of the chapter pass. Final gates, map-specific art, battle retry, edge and warp traversal, both rival partner paths and old-save coverage are implementation checks.
+
+**Claude review of §7 (2026-11-29): approved.**
+- **Map IDs.** The reservations at 134–138 are approved, as is the order. The three Regi chambers reuse the native chamber layouts as proposed. I check each chamber's doorway against its parent cave when I place the approach cells.
+- **Save data.** The flags, vars and the rule for re-arming an encounter are approved. Setting the attempt bit before battle, so it survives a whiteout, is the right call.
+- **Full moon.** The full moon is a staged story event, not a lunar phase, with a wait option for a player whose clock is missing or wrong. Approved.
+- **Next.** I compose Newmoon Islet (137), the salvage rig (138) and Farwater Shoals (133), then hand Sol the dimensions and approach cells. Sol builds no chapter before that.
