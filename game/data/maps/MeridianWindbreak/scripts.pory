@@ -8,7 +8,7 @@ script MeridianWindbreak_Crew {
     if (flag(FLAG_BADGE07_GET)) {
         msgbox(format("The bridge is solid now, and so is your badge!\pCORWIN doesn't hand those out to just anybody."), MSGBOX_NPC)
     } else {
-        msgbox(format("I was on the bridge crew when the planks came loose.\pYour friend FINN held that brace like a champ!\pWe're bolting new planks down at first light."), MSGBOX_NPC)
+        msgbox(format("I was on the bridge crew when the planks came loose.\pYour friend {RIVAL} held that brace like a champ!\pWe're bolting new planks down at first light."), MSGBOX_NPC)
     }
 }
 

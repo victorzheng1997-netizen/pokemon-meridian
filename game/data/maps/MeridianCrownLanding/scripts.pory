@@ -75,7 +75,7 @@ script MeridianCrownLanding_Finn {
 }
 
 text MeridianCrownLanding_FinnIntro {
-    format("FINN: There you are! PETRA said you'd be right behind me.\pI keep thinking about that Wingull we got off the bridge.\pIt flew straight back into the wind!\pNow every log points out to sea. My knees shake just looking at it.\pBattle me? That always helps. Lycanroc's already on its feet!")
+    format("{RIVAL}: There you are! PETRA said you'd be right behind me.\pI keep thinking about that Wingull we got off the bridge.\pIt flew straight back into the wind!\pNow every log points out to sea. My knees shake just looking at it.\pBattle me? That always helps. Lycanroc's already on its feet!")
 }
 
 text MeridianCrownLanding_FinnLost {

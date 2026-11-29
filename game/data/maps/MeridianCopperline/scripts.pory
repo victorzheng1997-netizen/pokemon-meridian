@@ -52,7 +52,7 @@ script MeridianCopperline_Winch {
         msgbox(format("The cable draws tight. The bridge steadies."))
         applymovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL, moves(jump_in_place_left))
         waitmovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL)
-        msgbox(format("FINN: Easy, little one. We've got you.\pI'll take it to the clinic. See you in HIGHMOOR TOWN!"))
+        msgbox(format("{RIVAL}: Easy, little one. We've got you.\pI'll take it to the clinic. See you in HIGHMOOR TOWN!"))
         setflag(FLAG_MERIDIAN_COPPERLINE_RESCUE)
         removeobject(LOCALID_MERIDIAN_COPPERLINE_WINGULL)
         removeobject(LOCALID_MERIDIAN_COPPERLINE_FINN)

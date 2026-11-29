@@ -25,19 +25,19 @@ script MeridianBreakwater_TernTrigger {
 
 script(local) MeridianBreakwater_TernMeet {
     if (!flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("FINN: Wait. Where's your partner? Rockruff, quit looking so pleased.\pGo see PROF. LARCH. His lab's across the square. I'll be right here."))
+        msgbox(format("{RIVAL}: Wait. Where's your partner? Rockruff, quit looking so pleased.\pGo see PROF. LARCH. His lab's across the square. I'll be right here."))
         closemessage
         applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_left))
         waitmovement(0)
         releaseall
         end
     }
-    msgbox(format("FINN: Oh, look at you two! Rockruff, remember what we practiced?\pI've got a gauge round at noon. Plenty of time to find out who's quicker."))
+    msgbox(format("{RIVAL}: Oh, look at you two! Rockruff, remember what we practiced?\pI've got a gauge round at noon. Plenty of time to find out who's quicker."))
     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
     special(HealPlayerParty)
     setflag(FLAG_MERIDIAN_RIVAL_RESOLVED)
     setvar(VAR_TEMP_1, 1)
-    msgbox(format("FINN: Everyone in one piece? Good. I'd hate to win our next one by default.\pI'm due at the gauges by noon. See the red roof up ROUTE 1? That's LANTERN CENTER. Race you!"))
+    msgbox(format("{RIVAL}: Everyone in one piece? Good. I'd hate to win our next one by default.\pI'm due at the gauges by noon. See the red roof up ROUTE 1? That's LANTERN CENTER. Race you!"))
     closemessage
     removeobject(LOCALID_MERIDIAN_TERN)
     releaseall

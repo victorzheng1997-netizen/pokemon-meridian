@@ -33,9 +33,9 @@ script MeridianLeagueGate_FinnApproach {
         applymovement(LOCALID_MERIDIAN_LEAGUE_GATE_FINN, moves(walk_down, face_left))
     }
     waitmovement(0)
-    msgbox(format("FINN: Hear that? I used to write down the time before I even looked up.\pNow I wait to hear it again.\pOne more battle before the LEAGUE? Lycanroc and I want to see how far we've come."))
+    msgbox(format("{RIVAL}: Hear that? I used to write down the time before I even looked up.\pNow I wait to hear it again.\pOne more battle before the LEAGUE? Lycanroc and I want to see how far we've come."))
     trainerbattle_no_intro(TRAINER_MERIDIAN_FINN_SUMMIT, MeridianLeagueGate_FinnLost)
-    msgbox(format("FINN: I still want to win. I think I always will.\pBut I'm glad it was you on the other side. Go on. I'll listen for you."))
+    msgbox(format("{RIVAL}: I still want to win. I think I always will.\pBut I'm glad it was you on the other side. Go on. I'll listen for you."))
     closemessage
 
     // Move to the same place after every lane so Continue restores the scene.
@@ -58,7 +58,7 @@ text MeridianLeagueGate_FinnLost {
 }
 
 script MeridianLeagueGate_Finn {
-    msgbox(format("FINN: The Wingull calls every few minutes. I'll be here a while."), MSGBOX_NPC)
+    msgbox(format("{RIVAL}: The Wingull calls every few minutes. I'll be here a while."), MSGBOX_NPC)
 }
 
 script(local) MeridianLeagueGate_HasBadges {

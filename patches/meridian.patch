@@ -38511,3 +38511,1079 @@ index 6ed678d5..474f32c2 100644
  	map_script_2 VAR_TEMP_PLAYING_PYRAMID_MUSIC, 0, BattleFrontier_BattlePyramidTop_EventScript_PlayPyramidMusic
  	map_script_2 VAR_TEMP_F, 1, BattleFrontier_BattlePyramidTop_EventScript_ShowMapName
  	.2byte 0
+diff --git a/data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.inc b/data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.inc
+index 003c0e7e..cd1af7a5 100644
+--- a/data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.inc
++++ b/data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.inc
+@@ -552,13 +552,13 @@ BattleFrontier_BattleArenaBattleRoom_Text_NowFaceTycoon:
+ 	.string "leader, the ARENA TYCOON!$"
+ 
+ BattleFrontier_BattleArenaBattleRoom_Text_PreparedForTycoon:
+-	.string "You're facing FINN in this bout.\nAre you ready?$"
++	.string "You're facing {RIVAL} in this bout.\nAre you ready?$"
+ 
+ BattleFrontier_BattleArenaBattleRoom_Text_MakeWayForGreta:
+-	.string "REFEREE: Make way for FINN!$"
++	.string "REFEREE: Make way for {RIVAL}!$"
+ 
+ BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureChallenger:
+-	.string "FINN: There you are!\nI've been waiting for this.$"
++	.string "{RIVAL}: There you are!\nI've been waiting for this.$"
+ 
+ BattleFrontier_BattleArenaBattleRoom_Text_IsThatRight:
+ 	.string "Three turns. They go by fast!$"
+@@ -570,7 +570,7 @@ BattleFrontier_BattleArenaBattleRoom_Text_IgniteMyPassionForBattle:
+ 	.string "Come on, let's give the judge a show!$"
+ 
+ BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureToughAfterAll:
+-	.string "FINN: You got me!\nHand me your FRONTIER PASS.$"
++	.string "{RIVAL}: You got me!\nHand me your FRONTIER PASS.$"
+ 
+ BattleFrontier_BattleArenaBattleRoom_Text_ReceivedGutsSymbol:
+ 	.string "The Guts Symbol was embossed on\n"
+@@ -580,7 +580,7 @@ BattleFrontier_BattleArenaBattleRoom_Text_GoingToBeFunNextTime:
+ 	.string "We'll have to do that again!$"
+ 
+ BattleFrontier_BattleArenaBattleRoom_Text_GretaLookingForwardToSeeingAgain:
+-	.string "FINN: Back again? Good.\nI've been itching for another bout.$"
++	.string "{RIVAL}: Back again? Good.\nI've been itching for another bout.$"
+ 
+ BattleFrontier_BattleArenaBattleRoom_Text_SoAreYouReady:
+ 	.string "… … …\n"
+@@ -594,7 +594,7 @@ BattleFrontier_BattleArenaBattleRoom_Text_LetsGetThisStarted:
+ 	.string "Let's get this started!$"
+ 
+ BattleFrontier_BattleArenaBattleRoom_Text_GretaBlownAway:
+-	.string "FINN: Ha! You earned that one.\nLet me see your FRONTIER PASS.$"
++	.string "{RIVAL}: Ha! You earned that one.\nLet me see your FRONTIER PASS.$"
+ 
+ BattleFrontier_BattleArenaBattleRoom_Text_GutsSymbolTookGoldenShine:
+ 	.string "The Guts Symbol took on\n"
+diff --git a/data/maps/Route103/scripts.inc b/data/maps/Route103/scripts.inc
+index bd98ab78..fada28da 100644
+--- a/data/maps/Route103/scripts.inc
++++ b/data/maps/Route103/scripts.inc
+@@ -59,7 +59,6 @@ Route103_EventScript_RivalBrendan::
+ 	end
+ 
+ Route103_EventScript_StartMayBattleTreecko::
+-	trainerbattle_no_intro TRAINER_MAY_ROUTE_103_TREECKO, Route103_Text_MayDefeated
+ 	goto Route103_EventScript_AfterMayBattle
+ 	end
+ 
+@@ -69,22 +68,18 @@ Route103_EventScript_StartMayBattleTorchic::
+ 	end
+ 
+ Route103_EventScript_StartMayBattleMudkip::
+-	trainerbattle_no_intro TRAINER_MAY_ROUTE_103_MUDKIP, Route103_Text_MayDefeated
+ 	goto Route103_EventScript_AfterMayBattle
+ 	end
+ 
+ Route103_EventScript_StartBrendanBattleTreecko::
+-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_TREECKO, Route103_Text_BrendanDefeated
+ 	goto Route103_EventScript_AfterBrendanBattle
+ 	end
+ 
+ Route103_EventScript_StartBrendanBattleTorchic::
+-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_TORCHIC, Route103_Text_BrendanDefeated
+ 	goto Route103_EventScript_AfterBrendanBattle
+ 	end
+ 
+ Route103_EventScript_StartBrendanBattleMudkip::
+-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_MUDKIP, Route103_Text_BrendanDefeated
+ 	goto Route103_EventScript_AfterBrendanBattle
+ 	end
+ 
+diff --git a/data/maps/Route110/scripts.inc b/data/maps/Route110/scripts.inc
+index 20f3d1d0..78571f70 100644
+--- a/data/maps/Route110/scripts.inc
++++ b/data/maps/Route110/scripts.inc
+@@ -396,17 +396,14 @@ Route110_EventScript_MayBattle::
+ 	end
+ 
+ Route110_EventScript_MayBattleTreecko::
+-	trainerbattle_no_intro TRAINER_MAY_ROUTE_110_TREECKO, Route110_Text_MayDefeated
+ 	goto Route110_EventScript_MayDefeated
+ 	end
+ 
+ Route110_EventScript_MayBattleTorchic::
+-	trainerbattle_no_intro TRAINER_MAY_ROUTE_110_TORCHIC, Route110_Text_MayDefeated
+ 	goto Route110_EventScript_MayDefeated
+ 	end
+ 
+ Route110_EventScript_MayBattleMudkip::
+-	trainerbattle_no_intro TRAINER_MAY_ROUTE_110_MUDKIP, Route110_Text_MayDefeated
+ 	goto Route110_EventScript_MayDefeated
+ 	end
+ 
+@@ -426,17 +423,14 @@ Route110_EventScript_BrendanBattle::
+ 	end
+ 
+ Route110_EventScript_BrendanBattleTreecko::
+-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_110_TREECKO, Route110_Text_BrendanDefeated
+ 	goto Route110_EventScript_BrendanDefeated
+ 	end
+ 
+ Route110_EventScript_BrendanBattleTorchic::
+-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_110_TORCHIC, Route110_Text_BrendanDefeated
+ 	goto Route110_EventScript_BrendanDefeated
+ 	end
+ 
+ Route110_EventScript_BrendanBattleMudkip::
+-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_110_MUDKIP, Route110_Text_BrendanDefeated
+ 	goto Route110_EventScript_BrendanDefeated
+ 	end
+ 
+diff --git a/include/constants/event_objects.h b/include/constants/event_objects.h
+index af305e85..fae07461 100644
+--- a/include/constants/event_objects.h
++++ b/include/constants/event_objects.h
+@@ -428,6 +428,8 @@ enum
+ // These are dynamic object gfx ids.
+ // They correspond with the values of the VAR_OBJ_GFX_ID_X vars.
+ // More info about them in include/constants/vars.h
++// Resolve the Meridian rival from player gender when spawning the object.
++#define OBJ_EVENT_GFX_MERIDIAN_RIVAL NUM_OBJ_EVENT_GFX
+ #define OBJ_EVENT_GFX_VARS   (NUM_OBJ_EVENT_GFX + 1)
+ #define OBJ_EVENT_GFX_VAR_0  (OBJ_EVENT_GFX_VARS + 0x0)
+ #define OBJ_EVENT_GFX_VAR_1  (OBJ_EVENT_GFX_VARS + 0x1)
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index cd200822..9560ff1f 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -739,7 +739,7 @@
+ #define FLAG_MERIDIAN_VS_SEEKER_MIGRATED 0x2A6
+ #define FLAG_MERIDIAN_VS_SEEKER_CLAIMED 0x2A7
+ #define FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED 0x2A8
+-#define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
++#define FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED 0x2A9
+ #define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
+ #define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
+ #define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+index c8bfd703..db299cb7 100644
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -524,23 +524,23 @@
+ #define TRAINER_EDWIN_4                     517
+ #define TRAINER_EDWIN_5                     518
+ #define TRAINER_WALLY_VR_1                  519
+-#define TRAINER_BRENDAN_ROUTE_103_MUDKIP    520
+-#define TRAINER_BRENDAN_ROUTE_110_MUDKIP    521
++#define TRAINER_MERIDIAN_MARIN_OPENING                      520
++#define TRAINER_MERIDIAN_ROWAN_DOCK                         521
+ #define TRAINER_BRENDAN_ROUTE_119_MUDKIP    522
+-#define TRAINER_BRENDAN_ROUTE_103_TREECKO   523
+-#define TRAINER_BRENDAN_ROUTE_110_TREECKO   524
++#define TRAINER_MERIDIAN_MARIN_SEDGE                        523
++#define TRAINER_MERIDIAN_MARIN_DOCK                         524
+ #define TRAINER_BRENDAN_ROUTE_119_TREECKO   525
+-#define TRAINER_BRENDAN_ROUTE_103_TORCHIC   526
+-#define TRAINER_BRENDAN_ROUTE_110_TORCHIC   527
++#define TRAINER_MERIDIAN_MARIN_CROWN                        526
++#define TRAINER_MERIDIAN_ROWAN_GLACIER                      527
+ #define TRAINER_BRENDAN_ROUTE_119_TORCHIC   528
+-#define TRAINER_MAY_ROUTE_103_MUDKIP        529
+-#define TRAINER_MAY_ROUTE_110_MUDKIP        530
++#define TRAINER_MERIDIAN_MARIN_SUMMIT                       529
++#define TRAINER_MERIDIAN_MARIN_GLACIER                      530
+ #define TRAINER_MAY_ROUTE_119_MUDKIP        531
+-#define TRAINER_MAY_ROUTE_103_TREECKO       532
+-#define TRAINER_MAY_ROUTE_110_TREECKO       533
++#define TRAINER_MERIDIAN_MARIN_ARENA                        532
++#define TRAINER_MERIDIAN_ROWAN_CHAMPION                     533
+ #define TRAINER_MAY_ROUTE_119_TREECKO       534
+ #define TRAINER_MAY_ROUTE_103_TORCHIC       535
+-#define TRAINER_MAY_ROUTE_110_TORCHIC       536
++#define TRAINER_MERIDIAN_MARIN_CHAMPION                     536
+ #define TRAINER_MAY_ROUTE_119_TORCHIC       537
+ #define TRAINER_ISAAC_1                     538
+ #define TRAINER_MERIDIAN_COPPERLINE_ROWAN_GLACIER          539
+diff --git a/include/data.h b/include/data.h
+index 8671eb30..46ac5909 100644
+--- a/include/data.h
++++ b/include/data.h
+@@ -278,6 +278,8 @@ static inline u16 GetPartnerIdFromTrainerId(u16 trainerId)
+     return (trainerId - TRAINER_PARTNER(PARTNER_NONE));
+ }
+ 
++u16 GetMeridianRivalTrainerDataId(u16 trainerId);
++
+ static inline const struct Trainer *GetTrainerStructFromId(u16 trainerId)
+ {
+     if (gIsDebugBattle) return GetDebugAiTrainer();
+@@ -290,6 +292,7 @@ static inline const struct Trainer *GetTrainerStructFromId(u16 trainerId)
+     }
+     else
+     {
++        trainerId = GetMeridianRivalTrainerDataId(trainerId);
+         difficulty = GetTrainerDifficultyLevel(trainerId);
+         return &gTrainers[difficulty][SanitizeTrainerId(trainerId)];
+     }
+diff --git a/src/data.c b/src/data.c
+index c25712a0..820eea07 100644
+--- a/src/data.c
++++ b/src/data.c
+@@ -11,6 +11,36 @@
+ #include "constants/songs.h"
+ #include "constants/trainers.h"
+ #include "constants/battle_ai.h"
++#include "constants/opponents.h"
++
++// Presentation and teams vary by gender. Scripts, story flags and rematch state use the original trainer IDs.
++u16 GetMeridianRivalTrainerDataId(u16 trainerId)
++{
++    if (gSaveBlock2Ptr == NULL || gSaveBlock2Ptr->playerGender != MALE)
++        return trainerId;
++
++    switch (trainerId)
++    {
++    case TRAINER_MERIDIAN_TERN:
++        return TRAINER_MERIDIAN_MARIN_OPENING;
++    case TRAINER_MERIDIAN_FINN_REMATCH:
++        return TRAINER_MERIDIAN_MARIN_SEDGE;
++    case TRAINER_MERIDIAN_FINN_CROWN:
++        return TRAINER_MERIDIAN_MARIN_CROWN;
++    case TRAINER_MERIDIAN_FINN_SUMMIT:
++        return TRAINER_MERIDIAN_MARIN_SUMMIT;
++    case TRAINER_GRETA:
++        return TRAINER_MERIDIAN_MARIN_ARENA;
++    case TRAINER_MERIDIAN_ROWAN_DOCK:
++        return TRAINER_MERIDIAN_MARIN_DOCK;
++    case TRAINER_MERIDIAN_ROWAN_GLACIER:
++        return TRAINER_MERIDIAN_MARIN_GLACIER;
++    case TRAINER_MERIDIAN_ROWAN_CHAMPION:
++        return TRAINER_MERIDIAN_MARIN_CHAMPION;
++    default:
++        return trainerId;
++    }
++}
+ 
+ const u16 gMinigameDigits_Pal[] = INCGFX_U16("graphics/link/minigame_digits.png", ".gbapal");
+ const u32 gMinigameDigits_Gfx[] = INCGFX_U32("graphics/link/minigame_digits.png", ".4bpp.smol");
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index c771ea19..9f0856ff 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -10270,39 +10270,49 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+ - Psychic
+ - Future Sight
+ 
+-=== TRAINER_BRENDAN_ROUTE_103_MUDKIP ===
+-Name: BRENDAN
+-Class: Rival
+-Pic: Brendan
+-Gender: Male
+-Music: Male
+-Double Battle: No
+-AI: Basic Trainer
++=== TRAINER_MERIDIAN_MARIN_OPENING ===
++Name: MARIN
++Class: Camper
++Pic: May
++Gender: Female
++Music: Female
+ 
+-Treecko
+-Level: 5
++Rockruff
++Level: 4
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++- Tackle
++- Leer
+ 
+-=== TRAINER_BRENDAN_ROUTE_110_MUDKIP ===
+-Name: BRENDAN
+-Class: Rival
++=== TRAINER_MERIDIAN_ROWAN_DOCK ===
++Name: ROWAN
++Class: Camper
+ Pic: Brendan
+ Gender: Male
+ Music: Male
+-Double Battle: No
+-AI: Basic Trainer
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Slugma
+-Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Pelipper
++Level: 27
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Protect
++- Roost
+ 
+-Wingull
+-Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Staravia
++Level: 29
++Ability: Intimidate
++- Wing Attack
++- Quick Attack
++- Roost
+ 
+-Grovyle
+-Level: 20
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
++Lycanroc @ Sitrus Berry
++Level: 31
++Ability: Keen Eye
++- Rock Slide
++- Accelerock
++- Bite
++- Howl
+ 
+ === TRAINER_BRENDAN_ROUTE_119_MUDKIP ===
+ Name: BRENDAN
+@@ -10325,39 +10335,65 @@ Grovyle
+ Level: 31
+ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ 
+-=== TRAINER_BRENDAN_ROUTE_103_TREECKO ===
+-Name: BRENDAN
+-Class: Rival
+-Pic: Brendan
+-Gender: Male
+-Music: Male
+-Double Battle: No
+-AI: Check Bad Move / Try To Faint / Force Setup First Turn
+-
+-Torchic
+-Level: 5
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+-
+-=== TRAINER_BRENDAN_ROUTE_110_TREECKO ===
+-Name: BRENDAN
+-Class: Rival
+-Pic: Brendan
+-Gender: Male
+-Music: Male
+-Double Battle: No
+-AI: Basic Trainer
++=== TRAINER_MERIDIAN_MARIN_SEDGE ===
++Name: MARIN
++Class: Camper
++Pic: May
++Gender: Female
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Wingull
++Level: 17
++- Water Gun
++- Wing Attack
++- Quick Attack
++- Supersonic
++
++Rockruff @ Oran Berry
+ Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++- Rock Throw
++- Howl
++- Tackle
++- Leer
+ 
+-Lombre
++Staravia
+ Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Ability: Intimidate
++- Wing Attack
++- Quick Attack
++- Double Team
+ 
+-Combusken
+-Level: 20
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
++=== TRAINER_MERIDIAN_MARIN_DOCK ===
++Name: MARIN
++Class: Camper
++Pic: May
++Gender: Female
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 27
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Protect
++- Roost
++
++Staravia
++Level: 29
++Ability: Intimidate
++- Wing Attack
++- Quick Attack
++- Roost
++
++Lycanroc @ Sitrus Berry
++Level: 31
++Ability: Keen Eye
++- Rock Slide
++- Accelerock
++- Bite
++- Howl
+ 
+ === TRAINER_BRENDAN_ROUTE_119_TREECKO ===
+ Name: BRENDAN
+@@ -10380,39 +10416,77 @@ Combusken
+ Level: 31
+ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ 
+-=== TRAINER_BRENDAN_ROUTE_103_TORCHIC ===
+-Name: BRENDAN
+-Class: Rival
+-Pic: Brendan
+-Gender: Male
+-Music: Male
+-Double Battle: No
+-AI: Basic Trainer
++=== TRAINER_MERIDIAN_MARIN_CROWN ===
++Name: MARIN
++Class: Camper
++Pic: May
++Gender: Female
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Mudkip
+-Level: 5
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Pelipper
++Level: 44
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Tailwind
++- Protect
+ 
+-=== TRAINER_BRENDAN_ROUTE_110_TORCHIC ===
+-Name: BRENDAN
+-Class: Rival
++Magnezone
++Level: 45
++Ability: Sturdy
++- Discharge
++- Flash Cannon
++- Tri Attack
++- Thunder Wave
++
++Roserade
++Level: 45
++Ability: Natural Cure
++- Giga Drain
++- Sludge Bomb
++- Shadow Ball
++- Synthesis
++
++Lycanroc @ Sitrus Berry
++Level: 47
++Ability: Keen Eye
++- Accelerock
++- Rock Slide
++- Crunch
++- Brick Break
++
++=== TRAINER_MERIDIAN_ROWAN_GLACIER ===
++Name: ROWAN
++Class: Camper
+ Pic: Brendan
+ Gender: Male
+ Music: Male
+-Double Battle: No
+-AI: Basic Trainer
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Lombre
+-Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Pelipper
++Level: 41
++Ability: Keen Eye
++- Surf
++- Air Slash
++- Tailwind
++- Protect
+ 
+-Slugma
+-Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Staraptor
++Level: 43
++Ability: Intimidate
++- Brave Bird
++- Close Combat
++- Quick Attack
++- Double Edge
+ 
+-Marshtomp
+-Level: 20
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
++Lycanroc @ Sitrus Berry
++Level: 45
++Ability: Keen Eye
++- Rock Slide
++- Accelerock
++- Crunch
++- Brick Break
+ 
+ === TRAINER_BRENDAN_ROUTE_119_TORCHIC ===
+ Name: BRENDAN
+@@ -10435,39 +10509,76 @@ Marshtomp
+ Level: 31
+ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ 
+-=== TRAINER_MAY_ROUTE_103_MUDKIP ===
+-Name: MAY
+-Class: Rival
++=== TRAINER_MERIDIAN_MARIN_SUMMIT ===
++Name: MARIN
++Class: Camper
+ Pic: May
+ Gender: Female
+ Music: Female
+-Double Battle: No
+-AI: Basic Trainer
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Treecko
+-Level: 5
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Pelipper
++Level: 47
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Tailwind
++- Protect
+ 
+-=== TRAINER_MAY_ROUTE_110_MUDKIP ===
+-Name: MAY
+-Class: Rival
++Magnezone
++Level: 48
++Ability: Sturdy
++- Discharge
++- Flash Cannon
++- Tri Attack
++- Thunder Wave
++
++Roserade
++Level: 49
++Ability: Natural Cure
++- Giga Drain
++- Sludge Bomb
++- Shadow Ball
++- Synthesis
++
++Lycanroc @ Sitrus Berry
++Level: 50
++Ability: Keen Eye
++- Accelerock
++- Rock Slide
++- Crunch
++- Brick Break
++=== TRAINER_MERIDIAN_MARIN_GLACIER ===
++Name: MARIN
++Class: Camper
+ Pic: May
+ Gender: Female
+ Music: Female
+-Double Battle: No
+-AI: Basic Trainer
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Wingull
+-Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Pelipper
++Level: 41
++Ability: Keen Eye
++- Surf
++- Air Slash
++- Tailwind
++- Protect
+ 
+-Slugma
+-Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Staraptor
++Level: 43
++Ability: Intimidate
++- Brave Bird
++- Close Combat
++- Quick Attack
++- Double Edge
+ 
+-Grovyle
+-Level: 20
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
++Lycanroc @ Sitrus Berry
++Level: 45
++Ability: Keen Eye
++- Rock Slide
++- Accelerock
++- Crunch
++- Brick Break
+ 
+ === TRAINER_MAY_ROUTE_119_MUDKIP ===
+ Name: MAY
+@@ -10490,39 +10601,50 @@ Grovyle
+ Level: 31
+ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ 
+-=== TRAINER_MAY_ROUTE_103_TREECKO ===
+-Name: MAY
+-Class: Rival
++=== TRAINER_MERIDIAN_MARIN_ARENA ===
++Name: MARIN
++Class: Arena Tycoon
+ Pic: May
+ Gender: Female
+ Music: Female
+ Double Battle: No
+ AI: Basic Trainer
+ 
+-Torchic
++Beldum
+ Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+-=== TRAINER_MAY_ROUTE_110_TREECKO ===
+-Name: MAY
+-Class: Rival
+-Pic: May
+-Gender: Female
+-Music: Female
+-Double Battle: No
+-AI: Basic Trainer
++=== TRAINER_MERIDIAN_ROWAN_CHAMPION ===
++Name: ROWAN
++Class: Camper
++Pic: Brendan
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Wingull
+-Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Pelipper
++Level: 54
++Ability: Keen Eye
++- Surf
++- Hurricane
++- Tailwind
++- Roost
+ 
+-Lombre
+-Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Staraptor
++Level: 56
++Ability: Intimidate
++- Brave Bird
++- Close Combat
++- Double Edge
++- Quick Attack
+ 
+-Combusken
+-Level: 20
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
++Lycanroc @ Sitrus Berry
++Level: 58
++Ability: Keen Eye
++- Stone Edge
++- Accelerock
++- Crunch
++- Brick Break
+ 
+ === TRAINER_MAY_ROUTE_119_TREECKO ===
+ Name: MAY
+@@ -10558,26 +10680,37 @@ Mudkip
+ Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+-=== TRAINER_MAY_ROUTE_110_TORCHIC ===
+-Name: MAY
+-Class: Rival
++=== TRAINER_MERIDIAN_MARIN_CHAMPION ===
++Name: MARIN
++Class: Camper
+ Pic: May
+ Gender: Female
+ Music: Female
+-Double Battle: No
+-AI: Basic Trainer
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Lombre
+-Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Pelipper
++Level: 54
++Ability: Keen Eye
++- Surf
++- Hurricane
++- Tailwind
++- Roost
+ 
+-Slugma
+-Level: 18
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Staraptor
++Level: 56
++Ability: Intimidate
++- Brave Bird
++- Close Combat
++- Double Edge
++- Quick Attack
+ 
+-Marshtomp
+-Level: 20
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
++Lycanroc @ Sitrus Berry
++Level: 58
++Ability: Keen Eye
++- Stone Edge
++- Accelerock
++- Crunch
++- Brick Break
+ 
+ === TRAINER_MAY_ROUTE_119_TORCHIC ===
+ Name: MAY
+@@ -17343,9 +17476,9 @@ Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+ === TRAINER_GRETA ===
+-Name: FINN
++Name: ROWAN
+ Class: Arena Tycoon
+-Pic: Camper
++Pic: Brendan
+ Gender: Male
+ Music: Male
+ Double Battle: No
+@@ -18267,9 +18400,9 @@ Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+ === TRAINER_MERIDIAN_TERN ===
+-Name: FINN
++Name: ROWAN
+ Class: Camper
+-Pic: Camper
++Pic: Brendan
+ Gender: Male
+ Music: Male
+ 
+@@ -18530,9 +18663,9 @@ Level: 19
+ - Growth
+ 
+ === TRAINER_MERIDIAN_FINN_REMATCH ===
+-Name: FINN
++Name: ROWAN
+ Class: Camper
+-Pic: Camper
++Pic: Brendan
+ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+@@ -21108,9 +21241,9 @@ Ability: Intimidate
+ - Rock Tomb
+ 
+ === TRAINER_MERIDIAN_FINN_CROWN ===
+-Name: FINN
++Name: ROWAN
+ Class: Camper
+-Pic: Camper
++Pic: Brendan
+ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+@@ -21664,9 +21797,9 @@ Ability: Pressure
+ - Night Shade
+ 
+ === TRAINER_MERIDIAN_FINN_SUMMIT ===
+-Name: FINN
++Name: ROWAN
+ Class: Camper
+-Pic: Camper
++Pic: Brendan
+ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+diff --git a/src/event_object_movement.c b/src/event_object_movement.c
+index 04c72346..e1e91c94 100644
+--- a/src/event_object_movement.c
++++ b/src/event_object_movement.c
+@@ -3196,11 +3196,20 @@ static void SetBerryTreeGraphics(struct ObjectEvent *objectEvent, struct Sprite
+     }
+ }
+ 
+-const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
++static u16 ResolveObjectEventGraphicsId(u16 graphicsId)
+ {
+     if (graphicsId >= OBJ_EVENT_GFX_VARS && graphicsId <= OBJ_EVENT_GFX_VAR_F)
+         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
+ 
++    if (graphicsId == OBJ_EVENT_GFX_MERIDIAN_RIVAL)
++        return gSaveBlock2Ptr->playerGender == MALE ? OBJ_EVENT_GFX_RIVAL_MAY_NORMAL : OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL;
++    return graphicsId;
++}
++
++const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
++{
++    graphicsId = ResolveObjectEventGraphicsId(graphicsId);
++
+     if (graphicsId == OBJ_EVENT_GFX_BARD)
+         return gMauvilleOldManGraphicsInfoPointers[GetCurrentMauvilleOldMan()];
+ 
+@@ -3215,8 +3224,7 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
+ 
+ static void SetObjectEventDynamicGraphicsId(struct ObjectEvent *objectEvent)
+ {
+-    if (objectEvent->graphicsId >= OBJ_EVENT_GFX_VARS && objectEvent->graphicsId <= OBJ_EVENT_GFX_VAR_F)
+-        objectEvent->graphicsId = VarGetObjectEventGraphicsId(objectEvent->graphicsId - OBJ_EVENT_GFX_VARS);
++    objectEvent->graphicsId = ResolveObjectEventGraphicsId(objectEvent->graphicsId);
+ }
+ 
+ void SetObjectInvisibility(u8 localId, u8 mapNum, u8 mapGroup, bool8 invisible)
+diff --git a/src/frontier_util.c b/src/frontier_util.c
+index 27b13573..0636266f 100644
+--- a/src/frontier_util.c
++++ b/src/frontier_util.c
+@@ -152,7 +152,7 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
+     [FRONTIER_FACILITY_ARENA] =
+     {
+         .trainerId = TRAINER_GRETA,
+-        .objEventGfx = OBJ_EVENT_GFX_CAMPER,
++        .objEventGfx = OBJ_EVENT_GFX_MERIDIAN_RIVAL,
+         .isFemale = FALSE,
+         .lostTexts = {
+             COMPOUND_STRING("Ha! You got me fair and square."),
+@@ -2555,6 +2555,8 @@ void CopyFrontierBrainTrainerName(u8 *dst)
+ bool8 IsFrontierBrainFemale(void)
+ {
+     s32 facility = VarGet(VAR_FRONTIER_FACILITY);
++    if (facility == FRONTIER_FACILITY_ARENA)
++        return gSaveBlock2Ptr->playerGender == MALE;
+     return gFrontierBrainInfo[facility].isFemale;
+ }
+ 
+diff --git a/src/new_game.c b/src/new_game.c
+index 6a59b2d3..1b9115a9 100644
+--- a/src/new_game.c
++++ b/src/new_game.c
+@@ -187,6 +187,7 @@ void NewGameInitData(void)
+     InitEventData();
+     FlagSet(FLAG_MERIDIAN_VS_SEEKER_MIGRATED);
+     FlagSet(FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED);
++    FlagSet(FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED);
+     ClearTVShowData();
+     ResetGabbyAndTy();
+     ClearSecretBases();
+diff --git a/src/overworld.c b/src/overworld.c
+index 6ef7d60f..2640be54 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -79,6 +79,7 @@
+ #include "constants/event_object_movement.h"
+ #include "constants/event_objects.h"
+ #include "constants/layouts.h"
++#include "constants/opponents.h"
+ #include "constants/map_event_ids.h"
+ #include "constants/region_map_sections.h"
+ #include "constants/rgb.h"
+@@ -584,7 +585,14 @@ void LoadSaveblockObjEventScripts(void)
+     s32 i;
+ 
+     for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
++    {
+         savObjTemplates[i].script = mapHeaderObjTemplates[i].script;
++        // A pre-update save still has the old rival graphics in its object template.
++        if (i < gMapHeader.events->objectEventCount
++         && savObjTemplates[i].localId == mapHeaderObjTemplates[i].localId
++         && mapHeaderObjTemplates[i].graphicsId == OBJ_EVENT_GFX_MERIDIAN_RIVAL)
++            savObjTemplates[i].graphicsId = OBJ_EVENT_GFX_MERIDIAN_RIVAL;
++    }
+ }
+ 
+ static struct ObjectEventTemplate *GetObjectEventTemplate(u8 localId)
+@@ -2824,6 +2832,31 @@ static bool32 SetContinueGameDestination(void)
+     return TRUE;
+ }
+ 
++static void MigrateMeridianRivalTrainerFlags(void)
++{
++    static const u16 reclaimed[] =
++    {
++        TRAINER_MERIDIAN_MARIN_OPENING,
++        TRAINER_MERIDIAN_MARIN_SEDGE,
++        TRAINER_MERIDIAN_MARIN_CROWN,
++        TRAINER_MERIDIAN_MARIN_SUMMIT,
++        TRAINER_MERIDIAN_MARIN_ARENA,
++        TRAINER_MERIDIAN_ROWAN_DOCK,
++        TRAINER_MERIDIAN_MARIN_DOCK,
++        TRAINER_MERIDIAN_ROWAN_GLACIER,
++        TRAINER_MERIDIAN_MARIN_GLACIER,
++        TRAINER_MERIDIAN_ROWAN_CHAMPION,
++        TRAINER_MERIDIAN_MARIN_CHAMPION,
++    };
++
++    if (FlagGet(FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED))
++        return;
++
++    for (u32 i = 0; i < ARRAY_COUNT(reclaimed); i++)
++        ClearTrainerFlag(reclaimed[i]);
++    FlagSet(FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED);
++}
++
+ void CB2_ContinueSavedGame(void)
+ {
+     u8 trainerHillMapId;
+@@ -2835,6 +2868,7 @@ void CB2_ContinueSavedGame(void)
+         ResetWinStreaks();
+ 
+     InitMeridianVsSeekerOnContinue();
++    MigrateMeridianRivalTrainerFlags();
+     LoadSaveblockMapHeader();
+     ClearDiveAndHoleWarps();
+     trainerHillMapId = GetCurrentTrainerHillMapId();
+diff --git a/src/string_util.c b/src/string_util.c
+index dd05b930..787ddd22 100644
+--- a/src/string_util.c
++++ b/src/string_util.c
+@@ -1,4 +1,6 @@
+ #include "global.h"
++#include "data.h"
++#include "constants/opponents.h"
+ #include "string_util.h"
+ #include "text.h"
+ #include "strings.h"
+@@ -470,12 +472,10 @@ static const u8 *ExpandPlaceholder_RivalName(void)
+ #if IS_FRLG
+     if (gSaveBlock1Ptr->rivalName[0] != EOS)
+         return gSaveBlock1Ptr->rivalName;
++    return gSaveBlock2Ptr->playerGender == MALE ? gText_ExpandedPlaceholder_Green : gText_ExpandedPlaceholder_Red;
++#else
++    return gTrainers[DIFFICULTY_NORMAL][GetMeridianRivalTrainerDataId(TRAINER_MERIDIAN_TERN)].trainerName;
+ #endif
+-
+-    if (gSaveBlock2Ptr->playerGender == MALE)
+-        return (IS_FRLG ? gText_ExpandedPlaceholder_Green : gText_ExpandedPlaceholder_May);
+-    else
+-        return (IS_FRLG ? gText_ExpandedPlaceholder_Red : gText_ExpandedPlaceholder_Brendan);
+ }
+ 
+ static const u8 *ExpandPlaceholder_Version(void)
+diff --git a/src/vs_seeker.c b/src/vs_seeker.c
+index 827990eb..99f76441 100644
+--- a/src/vs_seeker.c
++++ b/src/vs_seeker.c
+@@ -338,6 +338,8 @@ static const struct RematchTrainer sMeridianRematches[] =
+       MAP_GROUP(MAP_MERIDIAN_VICTORY_ROAD_UPPER), MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_UPPER) },
+     { { TRAINER_MERIDIAN_VR_VERA, TRAINER_NONE, TRAINER_MERIDIAN_VR_VERA_GLACIER, TRAINER_MERIDIAN_VR_VERA_CHAMPION },
+       MAP_GROUP(MAP_MERIDIAN_VICTORY_ROAD_UPPER), MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_UPPER) },
++    { { TRAINER_MERIDIAN_FINN_REMATCH, TRAINER_MERIDIAN_ROWAN_DOCK, TRAINER_MERIDIAN_ROWAN_GLACIER, TRAINER_MERIDIAN_ROWAN_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_SEDGE_FLATS), MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS) },
+ };
+ #undef FOGHORN_REMATCH
+ STATIC_ASSERT(ARRAY_COUNT(sMeridianRematches) <= MAX_REMATCH_ENTRIES, MeridianRematchesFitSave);
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 9f0856ff..29e1c1a7 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -10548,6 +10548,7 @@ Ability: Keen Eye
+ - Rock Slide
+ - Crunch
+ - Brick Break
++
+ === TRAINER_MERIDIAN_MARIN_GLACIER ===
+ Name: MARIN
+ Class: Camper
+diff --git a/src/frontier_util.c b/src/frontier_util.c
+index 0636266f..6e98721b 100644
+--- a/src/frontier_util.c
++++ b/src/frontier_util.c
+@@ -152,7 +152,7 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
+     [FRONTIER_FACILITY_ARENA] =
+     {
+         .trainerId = TRAINER_GRETA,
+-        .objEventGfx = OBJ_EVENT_GFX_MERIDIAN_RIVAL,
++        .objEventGfx = OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,
+         .isFemale = FALSE,
+         .lostTexts = {
+             COMPOUND_STRING("Ha! You got me fair and square."),
+@@ -2560,10 +2560,17 @@ bool8 IsFrontierBrainFemale(void)
+     return gFrontierBrainInfo[facility].isFemale;
+ }
+ 
++static u16 GetFrontierBrainObjEventGfx(u8 facility)
++{
++    if (facility == FRONTIER_FACILITY_ARENA && gSaveBlock2Ptr->playerGender == MALE)
++        return OBJ_EVENT_GFX_RIVAL_MAY_NORMAL;
++    return gFrontierBrainInfo[facility].objEventGfx;
++}
++
+ void SetFrontierBrainObjEventGfx_2(void)
+ {
+     s32 facility = VarGet(VAR_FRONTIER_FACILITY);
+-    VarSet(VAR_OBJ_GFX_ID_0, gFrontierBrainInfo[facility].objEventGfx);
++    VarSet(VAR_OBJ_GFX_ID_0, GetFrontierBrainObjEventGfx(facility));
+ }
+ 
+ #define FRONTIER_BRAIN_OTID 61226
+@@ -2628,7 +2635,7 @@ enum Species GetFrontierBrainMonSpecies(u8 monId)
+ void SetFrontierBrainObjEventGfx(u8 facility)
+ {
+     TRAINER_BATTLE_PARAM.opponentA = TRAINER_FRONTIER_BRAIN;
+-    VarSet(VAR_OBJ_GFX_ID_0, gFrontierBrainInfo[facility].objEventGfx);
++    VarSet(VAR_OBJ_GFX_ID_0, GetFrontierBrainObjEventGfx(facility));
+ }
+ 
+ u16 GetFrontierBrainMonMove(u8 monId, u8 moveSlotId)
+diff --git a/data/maps/BattleFrontier_Lounge2/scripts.inc b/data/maps/BattleFrontier_Lounge2/scripts.inc
+index e1d2057a..75708014 100644
+--- a/data/maps/BattleFrontier_Lounge2/scripts.inc
++++ b/data/maps/BattleFrontier_Lounge2/scripts.inc
+@@ -227,27 +227,20 @@ BattleFrontier_Lounge2_Text_ArenaTycoonIsThere::
+ 	.string "Bet you didn't know this!\p"
+ 	.string "One of those top TRAINERS that SCOTT\n"
+ 	.string "calls the FRONTIER BRAINS is there.\p"
+-	.string "It's this cute TRAINER called\n"
+-	.string "the ARENA TYCOON that runs the place.$"
++	.string "{RIVAL} is the ARENA TYCOON.\n"
++	.string "You'll be in for quite a match!$"
+ 
+ BattleFrontier_Lounge2_Text_ArenaTycoonSilverMons::
+ 	.string "Have you battled the ARENA TYCOON\n"
+ 	.string "before?\p"
+-	.string "When she's assessing the foe's ability,\n"
+-	.string "she supposedly uses these POKéMON:\p"
+-	.string "A BUG & FIGHTING SINGLE HORN POKéMON,\n"
+-	.string "a DARK-type MOONLIGHT POKéMON,\l"
+-	.string "and a BUG & GHOST SHED POKéMON.$"
++	.string "For the silver symbol, {RIVAL} uses\n"
++	.string "LYCANROC, PELIPPER, and ROSERADE.$"
+ 
+ BattleFrontier_Lounge2_Text_ArenaTycoonGoldMons::
+ 	.string "Have you battled the ARENA TYCOON\n"
+-	.string "when she's serious?\p"
+-	.string "When she battles for keeps,\n"
+-	.string "she supposedly uses these POKéMON:\p"
+-	.string "A DARK-type MOONLIGHT POKéMON,\n"
+-	.string "a GHOST & POISON SHADOW POKéMON\l"
+-	.string "and a GRASS- & FIGHTING-type\l"
+-	.string "MUSHROOM POKéMON.$"
++	.string "for gold?\p"
++	.string "{RIVAL} brings MAGNEZONE,\n"
++	.string "ROSERADE, and LYCANROC.$"
+ 
+ BattleFrontier_Lounge2_Text_PalaceMavenIsThere::
+ 	.string "Bet you didn't know this!\p"

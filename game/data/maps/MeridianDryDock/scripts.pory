@@ -14,7 +14,7 @@ script MeridianDryDock_Finn {
     if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
         msgbox(format("I'll copy the times while they're still legible. RENN's GYM is up from the quay."))
     } elif (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ)) {
-        msgbox(format("FINN: That's the time off the canister? Here, hold this corner down.\pSame blank. Same hour. I wrote they'd moved on. I was so sure.\pI'll leave a copy for RENN before anyone comes for that canister."))
+        msgbox(format("{RIVAL}: That's the time off the canister? Here, hold this corner down.\pSame blank. Same hour. I wrote they'd moved on. I was so sure.\pI'll leave a copy for RENN before anyone comes for that canister."))
         setflag(FLAG_MERIDIAN_DOCK_LOGS)
         msgbox(format("RENN's GYM is up from the quay. The west winch should be clear once I send word."))
     } else {
@@ -25,7 +25,7 @@ script MeridianDryDock_Finn {
 
 script MeridianDryDock_Device {
     if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
-        msgbox(format("The cable leads into the barge. FINN has the matching times from both logs."), MSGBOX_SIGN)
+        msgbox(format("The cable leads into the barge. {RIVAL} has the matching times from both logs."), MSGBOX_SIGN)
     } else {
         msgbox(format("A new cable runs under the quay and disappears into the barge.\pThe gangplank is just past the end of the pier."), MSGBOX_SIGN)
     }

@@ -9,15 +9,16 @@ mapscripts MeridianSedgeFlats_MapScripts {
 
 script MeridianSedgeFlats_Finn {
     trainerbattle_single(TRAINER_MERIDIAN_FINN_REMATCH, MeridianSedgeFlats_FinnIntro, MeridianSedgeFlats_FinnLost, MeridianSedgeFlats_FinnWon)
+    trainerbattle_rematch(TRAINER_MERIDIAN_FINN_REMATCH, MeridianSedgeFlats_RivalRematchIntro, MeridianSedgeFlats_FinnLost)
     if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
-        msgbox(format("FINN: They took a working drum from here, too? I put my name on this station. I was proud of it.\pI'm going back through my old sheets. I need to see what I missed."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: They took a working drum from here, too? I put my name on this station. I was proud of it.\pI'm going back through my old sheets. I need to see what I missed."), MSGBOX_NPC)
     } else {
-        msgbox(format("FINN: Take the receipt to the KILN SHED. Shh. It's about to move. I want to see if I've got the timing right."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: Take the receipt to the KILN SHED. Shh. It's about to move. I want to see if I've got the timing right."), MSGBOX_NPC)
     }
 }
 
 script MeridianSedgeFlats_FinnWon {
-    msgbox(format("FINN: All right, you win. You get first look at the KILN SHED records. It's up the road.\pI'm staying till this needle moves. I want to see it for myself."))
+    msgbox(format("{RIVAL}: All right, you win. You get first look at the KILN SHED records. It's up the road.\pI'm staying till this needle moves. I want to see it for myself."))
     applymovement(LOCALID_MERIDIAN_FINN_REMATCH, moves(walk_up, face_down))
     waitmovement(0)
     setobjectxyperm(LOCALID_MERIDIAN_FINN_REMATCH, 21, 11)
@@ -26,7 +27,11 @@ script MeridianSedgeFlats_FinnWon {
 }
 
 text MeridianSedgeFlats_FinnIntro {
-    format("FINN: {PLAYER}! You beat ISLA? Rockruff, did you hear that? We've been out before breakfast every day.\pSomeone's swapping gauges on purpose? I've cleaned enough pens to know how easily they stick.\pAnyway, let's see if all those early mornings were worth it!")
+    format("{RIVAL}: {PLAYER}! You beat ISLA? Rockruff, did you hear that? We've been out before breakfast every day.\pSomeone's swapping gauges on purpose? I've cleaned enough pens to know how easily they stick.\pAnyway, let's see if all those early mornings were worth it!")
+}
+
+text MeridianSedgeFlats_RivalRematchIntro {
+    format("{RIVAL}: I was hoping you would ask. Ready for another round?")
 }
 
 text MeridianSedgeFlats_FinnLost {

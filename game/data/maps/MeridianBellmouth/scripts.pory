@@ -370,7 +370,12 @@ script MeridianBellmouth_PellOutside {
         msgbox(format("PELL: WRACKFORD PORT. Berth three. I can still smell the ink on that copy."))
     } else {
         msgbox(format("PELL: Oh, thank goodness. I was about to go in after you. I'd got as far as holding the door. Twice.\pDid you say the line went dead? Then we haven't got till morning."))
-        msgbox(format("PELL: Take FOGHORN WALK east. Stay on the crest. It takes you to WRACKFORD PORT.\pFINN went to the dry dock. They said they were only going to look. You know what they're like. Please catch up with them."))
+        checkplayergender
+        if (var(VAR_RESULT) == FEMALE) {
+            msgbox(format("PELL: Take FOGHORN WALK east. Stay on the crest. It takes you to WRACKFORD PORT.\p{RIVAL} went to the dry dock. He said he was only going to look. You know what he's like. Please catch up with him."))
+        } else {
+            msgbox(format("PELL: Take FOGHORN WALK east. Stay on the crest. It takes you to WRACKFORD PORT.\p{RIVAL} went to the dry dock. She said she was only going to look. You know what she's like. Please catch up with her."))
+        }
         setflag(FLAG_MERIDIAN_SLUICE_PELL_BRIEFED)
     }
     release

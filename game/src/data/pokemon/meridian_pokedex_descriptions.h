@@ -6,10 +6,15 @@ static const u8 *GetMeridianPokedexDescription(enum Species species)
     switch (species)
     {
     case SPECIES_ROCKRUFF:
+        if (gSaveBlock2Ptr->playerGender == MALE)
+            return COMPOUND_STRING(
+                "At the cave mouth, Rockruff\n"
+                "tests loose stones with a paw.\n"
+                "MARIN lets it pick the way.");
         return COMPOUND_STRING(
             "At the cave mouth, Rockruff\n"
             "tests loose stones with a paw.\n"
-            "FINN lets it pick the way.");
+            "ROWAN lets it pick the way.");
     case SPECIES_WINGULL:
         return COMPOUND_STRING(
             "SEABELL dockhands watch Wingull\n"

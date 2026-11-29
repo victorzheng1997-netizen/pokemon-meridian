@@ -24,7 +24,7 @@ script MeridianLab_Sedge {
     } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
         msgbox(format("LARCH: The keeper at LANTERN CENTER hears every cry on that road. Ask them what they heard last night. Follow ROUTE 1 east."))
     } elif (flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("LARCH: FINN's waiting by the east gate. Say hello on your way out!"))
+        msgbox(format("LARCH: {RIVAL}'s waiting by the east gate. Say hello on your way out!"))
     } else {
         msgbox(format("LARCH: {PLAYER}! I came in expecting to hear the Wingull fussing over the roof. Nothing. Then I checked the tide gauges. Blank.\pAsk the keeper at LANTERN CENTER what they heard last night.\pYou'd better take a partner. See that one leaning out? They've been doing that since you walked in."))
     }
@@ -87,7 +87,7 @@ script(local) MeridianLab_FinishChoice {
     removeobject(LOCALID_MERIDIAN_FROAKIE)
     giveitem(ITEM_POKE_BALL, 10)
     giveitem(ITEM_POTION, 3)
-    msgbox(format("LARCH: Your Pokédex is ready. See what you find out there!\pFINN's waiting by the east gate."))
+    msgbox(format("LARCH: Your Pokédex is ready. See what you find out there!\p{RIVAL}'s waiting by the east gate."))
     return
 }
 

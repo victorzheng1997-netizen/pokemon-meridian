@@ -58,12 +58,12 @@ script MeridianCopperholdGym_Halda {
         playfanfare(MUS_OBTAIN_BADGE)
         msgbox(format("HALDA handed you the COPPER BADGE!"))
         waitfanfare
-        msgbox(format("You kept your footing! The crew's cleared the north cut.\pFINN went up to check the footbridge."))
+        msgbox(format("You kept your footing! The crew's cleared the north cut.\p{RIVAL} went up to check the footbridge."))
         call(MeridianCopperholdGym_GiveTM)
     } elif (!flag(FLAG_MERIDIAN_SHOCK_WAVE_RECEIVED)) {
         call(MeridianCopperholdGym_GiveTM)
     } else {
-        msgbox(format("COPPERLINE starts at the north cut. Keep an eye out for FINN."))
+        msgbox(format("COPPERLINE starts at the north cut. Keep an eye out for {RIVAL}."))
     }
     release
 }
