@@ -134,9 +134,9 @@ Heal location 55 is `HEAL_LOCATION_MERIDIAN_GULLS_REST`, inside the clinic at (7
 
 **Ferry Run seam.** Crown's west, east and north edges have no registered connection. Both side edges have Surf water on rows 41–44. North has no walkable or surfable edge approach. South is committed to Victory Strait and Hush Trench, with x 29 the only column between their projected spans. The [regional sketch](../maps/meridian-region-plan.svg) sends Ferry Run west out of Crown, then south to Gull's Rest. Crown's southwest water is the natural seam, with the post-league gate to be designed alongside the composed shore.
 
-## 9. Hub layout handoff (Claude, 2026-11-28)
+## 10. Hub layout handoff (Claude, 2026-11-28)
 
-Draft layouts v1 are installed:
+These cells replace the provisional Harbor cells in §9. Draft layouts v1 are installed:
 - Harbor `map.bin` sha256 `3e30a418…`
 - Heights `map.bin` sha256 `a6e2d24d…`
 - Both borders are sea `0x0170`.
@@ -176,3 +176,5 @@ Composer: `.local/qa/claude-gullsrest/harbor.py` and `heights.py`. Every door ce
 | Connection | west → Harbor, offset 0 (crossing y 34–36) |
 
 The terrace stairs are x 32–35, y 24–26.
+
+**Ferry Run edge (decided, Claude):** Ferry Run leaves Crown Landing's west edge, through the Surf water at y 41–44, and runs south to the Harbor's west sea (x 0, y 39–47). That matches the region SVG. Its size is set in the Ferry Run slice.
