@@ -120,13 +120,13 @@ script MeridianDrownedGaugeB2F_BenchItem {
 script MeridianDrownedGaugeB2F_Tera {
     lock
     faceplayer
-    msgbox(format("TERA: RUSK sent me for the spare relay. This old transmitter hasn't so much as blinked. Stay there while I finish packing."))
+    msgbox(format("TERA: Oh, great. Company. RUSK sent me for the spare relay, and this old transmitter won't even blink. Just let me finish packing!"))
     trainerbattle_no_intro(TRAINER_MERIDIAN_REMNANT_TERA, MeridianDrownedGaugeB2F_TeraLost)
-    msgbox(format("TERA: Fine. You can have the relay. We traced its pulse to a stone door in TIDEPOOL CAVE. Try the wall by the pool."))
+    msgbox(format("TERA: Fine, fine. Take the relay. We traced its pulse to a stone door in TIDEPOOL CAVE. It's in the wall past the pool."))
     removeobject(LOCALID_MERIDIAN_REMNANT_TERA)
     release
 }
 
 text MeridianDrownedGaugeB2F_TeraLost {
-    format("The relay's all yours.")
+    format("Fine… The relay's yours.")
 }

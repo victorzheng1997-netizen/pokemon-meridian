@@ -100,6 +100,7 @@ These are the latest category scores per map, collected from every category tabl
 | Route 17 Farwater Shoals | 8 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
 | Newmoon Islet | 8 | 9 | 8 | 8 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
 | Salvage rig | 8 | 8 | 8 | 9 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
+| Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -469,4 +470,18 @@ R is a dash on all three maps because no trainers or items are placed yet. Chapt
 **Crown Landing east band:** it holds its current scores. The trimmed path and the grass band show cleanly from both Crown and Farwater.
 
 **Survey chapter 1 (`894a217`):** accepted. The six encounter objects sit on readable cells beside their gauges ([sites](.local/qa/sol-survey-chapter-1/site-review.png)), and Sol's validation covers all 24 outcomes, rearming and legacy Continue. I made a Gen 3 voice pass on Larch, the eight gauges and the rival's chapter 1 lines (`e7daf8f`, text only). It ships in the next build.
+
+## Claude review: survey chapter 2 and the Regi chambers (2026-11-29)
+
+**ROM:** Sol's `21b3b34` (ROM `b77622dd…`, `.local/qa/sol-survey-chapter-2/`), which includes `e7daf8f`, rig `2653b47b` and the §9 parents. [Sol's frames](.local/qa/sol-survey-chapter-2/review.png) · [My frames](.local/qa/claude-ch2/sheet.png)
+
+**Accepted.**
+- **Doors.** All three §9 doors match the composition in both states.
+  - Tide Caves shows the braille wall, then an open arch.
+  - The Icehouse shows an ice rock, then an ice ladder.
+  - The Wrackyard boulder shows a cave mouth that reads like Emerald's native Regi tombs.
+  - The parents keep their scores.
+- **Chambers.** The three chambers are native layouts with the braille gate open on load. They're scored together: T 9, V 8, W 8, N 9, R 9 (the Regi), C 9, F 9, G 9.
+- **Rig fix.** It's verified in the game: the crate nooks hold and the strips are open.
+- **Dialogue.** I made a Gen 3 voice pass on Vane, Larch's chapter-2 reports, and Tera, Merrin and Greer (text only), which ships in the next build.
 

@@ -67,15 +67,15 @@ script(local) MeridianColdrunIcehouse_OpenRegiDoor {
 script MeridianColdrunIcehouse_Merrin {
     lock
     faceplayer
-    msgbox(format("MERRIN: Keep your boots off that ladder. RUSK said to bring back whatever's making the ice sing."))
+    msgbox(format("MERRIN: Hey! Keep your boots off that ladder! RUSK wants whatever's making the ice sing."))
     trainerbattle_no_intro(TRAINER_MERIDIAN_REMNANT_MERRIN, MeridianColdrunIcehouse_MerrinLost)
     call(MeridianColdrunIcehouse_OpenRegiDoor)
     special(DrawWholeMapView)
-    msgbox(format("MERRIN: I'll tell RUSK the probe broke. Go ahead. The ladder drops right into that old chamber."))
+    msgbox(format("MERRIN: Brr… I'll tell RUSK the probe broke. Go on. That ladder drops right into the old chamber."))
     removeobject(LOCALID_MERIDIAN_REMNANT_MERRIN)
     release
 }
 
 text MeridianColdrunIcehouse_MerrinLost {
-    format("I can't feel my toes anymore.")
+    format("I can't even feel my toes…")
 }

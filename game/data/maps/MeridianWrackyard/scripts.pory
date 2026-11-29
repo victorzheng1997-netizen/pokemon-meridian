@@ -170,15 +170,15 @@ script(local) MeridianWrackyard_OpenRegiDoor {
 script MeridianWrackyard_Greer {
     lock
     faceplayer
-    msgbox(format("GREER: We found a seam in the rock. One good pull and the whole face moved. RUSK wants first look inside."))
+    msgbox(format("GREER: We found a seam in this rock. One good pull, and the whole face shifted! RUSK wants first look inside, so back off."))
     trainerbattle_no_intro(TRAINER_MERIDIAN_REMNANT_GREER, MeridianWrackyard_GreerLost)
     call(MeridianWrackyard_OpenRegiDoor)
     special(DrawWholeMapView)
-    msgbox(format("GREER: All right, I'm calling off the winch. The opening's wide enough to get through now. Mind the loose stone."))
+    msgbox(format("GREER: All right, all right. I'm calling off the winch. The opening's wide enough to get through. Mind the loose stones."))
     removeobject(LOCALID_MERIDIAN_REMNANT_GREER)
     release
 }
 
 text MeridianWrackyard_GreerLost {
-    format("So much for first look.")
+    format("So much for first look…")
 }
