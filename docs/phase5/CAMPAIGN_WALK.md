@@ -75,8 +75,9 @@ Victor approved a cheaper way to play the target battles. It applies to every ta
 - **Many runs instead of one.** For each target, Neon runs the battle headless in mGBA from the pre-battle save. That's 20 runs, each seeded by a different recorded frame delay, and Neon logs only the summary: wins, turns, and turn-one levels and parity.
 - **Pass rule (Victor, 2026-11-28).** Each target is tested at set levels, not earned ones. Rare Candies raise the whole party by the same amount.
   1. Run one batch with the starter at the **ace's level + 2**, which is the Emerald guide level. **≥ 6/20** wins passes.
-  2. If it fails, run one batch at the **ace's level + 4**. **≥ 6/20** passes.
+  2. If it fails, run one batch at the **ace's level + 4**, and also raise every teammate to at least the **ace's level**, as a player who grinds the whole team would. **≥ 6/20** passes. (Added 2026-11-29 after Vane: under Share off the starter arrives above ace + 2 while its teammates trail 7–17 levels behind, so leveling the starter alone tested nothing.)
   3. If both fail, it's a stall under §5: Sol makes a balance change, I approve it, and both batches re-run.
 
   The walk continues from a winning run. Sol's guide-level EXP budget pass makes sure normal play actually reaches ace + 2 by each target.
+- **Restock before every target (2026-11-29).** Before every target batch, not only Gym Leaders, the party heals at the nearest clinic and tops up at the nearest Mart reachable with earned progress. That covers the strongest HP medicine to five and Revives to two, with earned money. A player rests and restocks before a boss.
 - **Everything else stays the same.** The route battles stay on the scripted driver. The legs, the Save and Continue at each stop, the logs, and the §5 levers and resume all work as before. Neon's role is to run the scripts, look only at failing frames, and write the reports.
