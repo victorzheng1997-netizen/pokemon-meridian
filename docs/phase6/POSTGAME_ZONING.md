@@ -77,3 +77,11 @@ These add **8 pieces**, so Phase 6 goes from 20 to **28**:
 2. **Vane's role:** the humbled informant who helps (recommended), or no return at all?
 3. **The finale tag battle with Finn** (recommended), or a solo final battle?
 4. **Levels:** 60 for the trios and Regis, 65 for the rest (recommended). Or scale them by chapter?
+
+**Decided (Victor, 2026-11-29):** yes to all four §6 recommendations.
+1. Heatran out, Darkrai in.
+2. Vane returns as the humbled informant.
+3. The finale is a tag battle with Finn.
+4. Levels are 60 for the trios and Regis, 65 for the rest.
+
+The 8 added pieces take Phase 6 to **28**. Next: Neon's asset check after its reset, or Claude's own check if Victor prefers. Then Sol reserves the IDs and Claude composes the new maps.
