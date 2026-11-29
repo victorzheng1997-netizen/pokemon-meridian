@@ -97,6 +97,9 @@ These are the latest category scores per map, collected from every category tabl
 | Gull's Rest Harbor | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-gulls-rest-g0-hub-2026-11-28) |
 | Gull's Rest Heights | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-gulls-rest-g0-hub-2026-11-28) |
 | Route 16 Ferry Run | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-ferry-run-and-the-rematch-hall-2026-11-29) |
+| Route 17 Farwater Shoals | 8 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
+| Newmoon Islet | 8 | 9 | 8 | 8 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
+| Salvage rig | 8 | 8 | 8 | 9 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -444,4 +447,26 @@ Parity held at every turn one. Rayquaza fled after one Great Ball and returned a
 - The host's two lines and the rival's lines are rewritten.
 - Orrin's and Petra's openers are changed. Petra's line spoke as if she were up on a mountain, but the hall sits beside the sea.
 - Corwin's line got a small edit.
+
+## Claude review: postgame coast and survey chapter 1 (2026-11-29)
+
+**ROMs:** Sol's coast build `9800210` (ROM `9a15cf70…`, `.local/qa/sol-postgame-coast/`) for the maps, and Sol's chapter 1 build `894a217` (ROM `40d32742…`, `.local/qa/sol-survey-chapter-1/`) for the survey. There were 40 views across Farwater, Newmoon, the rig and Crown's east band. [Farwater sheet](.local/qa/claude-coast-score/sheet-fw.png) · [Newmoon sheet](.local/qa/claude-coast-score/sheet-nm.png) · [Rig sheet](.local/qa/claude-coast-score/sheet-rig.png) · [Rig seams](.local/qa/claude-coast-score/sheet-rig-sea.png) · [Walk](.local/qa/claude-coast-score/walk.py)
+
+R is a dash on all three maps because no trainers or items are placed yet. Chapters 3–5 add them, and I score R when they land. The other categories are final.
+
+**Farwater Shoals: T 8, V 8, W 9, N 9, R —, C 9, F 9, G 8.**
+- **Seams.** Crown's east band and Gull's Rest Heights both draw cleanly from Farwater on the shared Frontier East secondary, with no garbage tiles. The rig seam at the south edge shows open sea from both sides.
+- **Composition.** The west coast reads as the far side of the Heights cliff. The east rock stacks and the Manaphy sandbar give the route two landmarks. Four sandbars are plain sand. Sol's chapter 4 swimmers and items should sit on them, so they aren't blocking.
+
+**Newmoon Islet: T 8, V 9, W 8, N 8, R —, C 9, F 9, G 8.**
+- The horizontal fog suits Darkrai's island and doesn't hide the path. The pier, cliff steps, winding forest path and flowered clearing read in order from the landing. The west pocket at (7–9, 20–21) is a dead end, so it needs the item §8 suggests.
+- The Ferry Run seam is open water on both sides.
+
+**Salvage rig: T 8, V 8, W 8, N 9, R —, C 9, F 9, G 8.**
+- The deck vocabulary of rails, hull, derrick lattice, stacks and console reads as a working rig under shade. The pier, hull stairs and platform stairs line up.
+- **Fixed after the walk:** Sol's three sealed deck pockets. Crates moved from (7–8, 11), (10, 14) and (21, 15) into (7–8, 10), (10, 10) and (21, 10), which closes the pockets into crate nooks. A flood fill from the pier now reaches every walkable cell. The new layout is `2653b47b`, which replaces `da04c4ac`. No events, seams or stairs moved, and the fix rides Sol's next build.
+
+**Crown Landing east band:** it holds its current scores. The trimmed path and the grass band show cleanly from both Crown and Farwater.
+
+**Survey chapter 1 (`894a217`):** accepted. The six encounter objects sit on readable cells beside their gauges ([sites](.local/qa/sol-survey-chapter-1/site-review.png)), and Sol's validation covers all 24 outcomes, rearming and legacy Continue. I made a Gen 3 voice pass on Larch, the eight gauges and the rival's chapter 1 lines (`e7daf8f`, text only). It ships in the next build.
 
