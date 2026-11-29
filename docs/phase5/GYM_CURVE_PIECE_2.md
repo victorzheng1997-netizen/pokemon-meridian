@@ -172,3 +172,40 @@ Neon's fair-player close-out (Renn → Halda → Corwin → Petra → Finn at Cr
 Campaign-walk lever 1 (2026-11-28): Renn's Pelipper Water Pulse → Water Gun, after two fair-play losses on the Fennekin Share-off line.
 
 Campaign-walk lever 3 (2026-11-28): Renn's Drednaw Razor Shell → Water Pulse after the ace-answer prep produced 0/20 wins at earned levels and 1/20 after the +3 grind.
+
+## Guide-level EXP budget
+
+**Model proposal for approval.** Target **ace + 2** at battle entry. The complete path is the comparison for that target. It includes all 167 modeled one-time battles through Iona, including optional Gym juniors, the early Tide Caves excursion, all four accessible side routes, the full story-dungeon and late-route trainer rosters, and the optional Lv. 49 Rayquaza encounter. The required reference follows the main story gates. Each line counts one natural crossing of the encounter terrain on its route, including grass cuts and the two required Surf passages. The budget uses earned battle EXP through Iona.
+
+**EXP and parity.** This extends the [Gym EXP model](../../.local/qa/sol-guide-exp/project.py) and the [League reference](../../.local/qa/sol-league-balance/projection.py). The baseline uses Fennekin's Medium Slow line with Exp. Share off to match the harder campaign setting. After the first viable catches, the starter gets credit for about 60% of foes, as in the earlier League reference. It takes more if no lower-level partner can participate. A reserve above the starter is benched at the target. In Meridian's Gen 9 config the starter gets the full scaled award for a foe it participated against if eligible when EXP is awarded, with Share on or off. Share on also gives the starter the scaled half award for eligible foes it never faced. A successful capture triggers the same battle award once.
+
+The 2,000 draws use the pinned species EXP yields, integer level scaling, native encounter rates and slot weights. Terrain steps come from representative paths on the installed layouts, with the native four-step encounter grace and the 60% check on a changed terrain behavior. The catch model uses the first eligible new species per route while below four party members, and one level-up STAB type-answer catch per Gym if a qualifying encounter comes up on that pass. It assumes successful qualifying catches with the earned bag and team wins on one attempt. The baseline assumes ordinary EXP without friendship, trade or item multipliers. This estimates arrival, with actual win rate, supplies and alternate starters left for play checks. The earlier Fennekin evidence came in at Lv. 12 at Gemma and Lv. 28 after Renn prep, within a level of the complete-path medians. [Opening arrival](../../.local/qa/sol-gym-curve-piece2/gemma-fennekin.log) · [Renn prep](../../.local/qa/neon-campaign-walk/REPORT.md)
+
+| Target | Ace | Guide | Required before → after | Complete before → existing slots | Complete after guide-target trial | Proposed source of EXP |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Gemma | 15 | 17 | 6 → 6 | 13 → 16 | 17 | Brackish, Causeway and Tide Caves optional parties. Model adds 2 optional route fights |
+| Isla | 19 | 21 | 13 → 13 | 16 → 19 | 21 | Lantern Tunnel and Tidetop optional parties. Model adds 4 optional route fights |
+| Finn, Sedge Flats | 18 | 20 | 15 → 15 | 18 → 21 | 22 | Reedwater optional parties |
+| Tilda | 24 | 26 | 16 → 16 | 21 → 23 | 26 | Reedwater and Linn on Sedge Flats. Model adds 4 optional route fights |
+| Orrin | 29 | 31 | 21 → 21 | 25 → 27 | 31 | Optional Kiln Road parties. Model adds 5 optional route fights |
+| Renn | 31 | 33 | 24 → 24 | 29 → 33 | 33 | Carry the earlier gains |
+| Halda | 33 | 35 | 27 → 27 | 33 → 35 | 36 | Carry the earlier gains |
+| Corwin | 42 | 44 | 29 → 29 | 38 → 42 | 44 | Copperline optional parties and Signal Tower Vera. Model adds 5 optional route fights |
+| Petra | 46 | 48 | 33 → 33 | 45 → 48 | 48 | Carry the earlier gains |
+| Finn, Crown | 47 | 49 | 36 → 36 | 49 → 51 | 51 | Carry the earlier gains |
+| Vane | 48 | 50 | 40 → 40 | 51 → 53 | 54 | Carry the earlier gains |
+| Rayquaza (optional) | 49 | 51 | 44 → 44 | 54 → 55 | 57 | Victory Strait and 1F optional parties in the Iona trial |
+| Finn, summit | 50 | 52 | 44 → 44 | 55 → 56 | 58 | Headland and Upper optional parties in the Iona trial. Model adds 3 optional route fights |
+| Mira | 51 | 53 | 45 → 45 | 55 → 57 | 59 | The lobby has no pre-seat EXP source |
+| Anvil | 53 | 55 | 46 → 46 | 56 → 57 | 59 | Mira win |
+| Sable | 55 | 57 | 47 → 47 | 56 → 58 | 59 | Anvil win |
+| Liss | 57 | 59 | 49 → 49 | 57 → 58 | 60 | Sable win |
+| Iona | 59 | 61 | 50 → 50 | 58 → 59 | 61 | Liss win |
+
+The **existing-slots column** is a bounded experiment. It adds at most two Pokémon to an existing optional route trainer, up to four per party, and tests raising existing members by up to two levels within the approach band. It keeps mandatory trainer and Gym teams fixed. It already needs **48 changed parties, 85 added Pokémon and 63 existing Pokémon raised** and still misses Gemma, Isla, Tilda, Orrin and Corwin as well as Liss and Iona. In the five early gaps the broad wild test adds just tens to low hundreds of starter EXP at native rates. The current comparison with Share on still leaves Gemma at 13, Tilda at 22, Orrin at 26 and Corwin at 41. A starter taking 80% of foes with Share off puts those four at 13, 22, 26 and 41.
+
+The **guide-target trial** works forward from Gemma, tries existing optional parties first, then wild levels, and budgets fresh optional fights where the selected existing-party limits still leave a gap. Under those limits it meets every complete-path median, with some runs still arriving a level short. It changes **39 existing parties**, adding **68 Pokémon** and raising **63**. Four land slots rise by two levels apiece. Lantern Tunnel Geodude and Roggenrola move from 8–10 to 10–12, and Tide Caves Shellos and Tidetop Budew move from 9–11 to 11–13. The trial also needs **23** new optional battles. Their parties are legal species and evolution-floor templates for costing new slots. Final matchup, moveset and placement review would follow approval. The installed trainer count and cap both sit at **1,016**. This would require an explicit trainer-ID and save-flag allocation decision.
+
+**League impact.** Current complete-path arrival is **Lv. 55 at Mira and Lv. 58 at Iona**. The guide-target trial reaches **59 / 59 / 59 / 60 / 61** for the **51 / 53 / 55 / 57 / 59** aces. It puts Mira's entrant **8 levels above her ace** because all extra training has to come before the League. Starting Mira at exactly 53 and crediting the starter with EXP for every Elite Four knockout projects Lv. 57 at Iona. With zero EXP from the optional Rayquaza encounter, the guide-target trial reaches Lv. 60 at Iona. With the current teams, a high-friendship multiplier from Petra also raises the complete-path median to Lv. 60 at Iona. I recommend holding the League data and the late EXP top-up for curve review before approval. The opening-through-Corwin budget also needs a placement and ID decision before it can ship. The first changes would land in Brackish, so that branch would need an earned checkpoint before Route 1. [Rayquaza sensitivity](../../.local/qa/sol-guide-exp/rayquaza-sensitivity.log)
+
+[Per-target XP, percentiles and sensitivity runs](../../.local/qa/sol-guide-exp/medians-final.log) · [Final guide-target trial](../../.local/qa/sol-guide-exp/finalize.log) · [Exact party and encounter inputs](../../.local/qa/sol-guide-exp/guide-target-trial.json) · [Route and trainer inventory](../../.local/qa/sol-guide-exp/inventory.log)
