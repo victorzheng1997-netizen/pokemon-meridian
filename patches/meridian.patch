@@ -36746,3 +36746,537 @@ index 64167cd9..7219ba06 100644
  
      return monId;
  }
+diff --git a/data/maps/BattleFrontier_BattleDomeBattleRoom/scripts.inc b/data/maps/BattleFrontier_BattleDomeBattleRoom/scripts.inc
+index bcd2a482..826471f2 100644
+--- a/data/maps/BattleFrontier_BattleDomeBattleRoom/scripts.inc
++++ b/data/maps/BattleFrontier_BattleDomeBattleRoom/scripts.inc
+@@ -1058,49 +1058,36 @@ BattleFrontier_BattleDomeBattleRoom_Text_MakeWayForDomeAceTucker:
+ 	.string "Yes! The one and only!\n"
+ 	.string "The BATTLE DOME COMMISSIONER!\l"
+ 	.string "Our very own DOME ACE!\l"
+-	.string "Make way for TUCKER!$"
++	.string "Make way for SABLE!$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_SpectatorTuckerChant:
+-	.string "Spectators: TUCKER! TUCKER!\n"
+-	.string "TUCKER! TUCKER! TUCKER!$"
++	.string "Spectators: SABLE! SABLE!\n"
++	.string "SABLE! SABLE! SABLE!$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_TuckerSilverIntro:
+-	.string "TUCKER: Ahahah!\p"
+-	.string "Do you hear it? This crowd!\n"
+-	.string "They're all itching to see our match!\p"
+-	.string "Ahahah!\p"
+-	.string "I bet you're twitching all over from\n"
+-	.string "the tension of getting to battle me!\p"
+-	.string "But don't you worry about a thing!\p"
+-	.string "I'm the no. 1 star of the BATTLE DOME!\n"
+-	.string "I, TUCKER the DOME ACE, will bathe you\l"
+-	.string "in my brilliant glow!$"
++	.string "SABLE: You picked your pair.\nI picked mine. Let's see them fly.$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_LetsSeeYourStrategy:
+-	.string "Your strategy!\n"
+-	.string "Let's see it!$"
++	.string "Watch for an opening.$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_IncredibleVictorIsPlayer:
+ 	.string "Unbelievable! It's incredible!\n"
+ 	.string "The victor is {PLAYER}!$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_WinnerIsTucker:
+-	.string "The winner is TUCKER!\n"
++	.string "The winner is SABLE!\n"
+ 	.string "The DOME ACE has prevailed!\p"
+-	.string "Congratulations, TUCKER!$"
++	.string "Congratulations, SABLE!$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_SeeYourFrontierPass:
+-	.string "TUCKER: Rules are rules!\n"
+-	.string "Let me see your FRONTIER PASS.$"
++	.string "SABLE: Well flown, both of you.\nMay I see your FRONTIER PASS?$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_ReceivedTacticsSymbol:
+ 	.string "The Tactics Symbol was embossed on\n"
+ 	.string "the FRONTIER PASS!$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_WontUnderestimateYouNextTime:
+-	.string "… … … … … …\p"
+-	.string "I sorely underestimated you. I won't\n"
+-	.string "make the same mistake next time…$"
++	.string "I'll be here when the wind turns.$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_CanWinStreakBeStretched:
+ 	.string "Can the win streak be stretched?\n"
+@@ -1113,42 +1100,23 @@ BattleFrontier_BattleDomeBattleRoom_Text_LegendHasReturnedDomeAceTucker:
+ 	.string "Finally, the legend has returned!\p"
+ 	.string "Yes, the name of that legend!\n"
+ 	.string "Our very own DOME ACE!\l"
+-	.string "It's none other than TUCKER!$"
++	.string "It's none other than SABLE!$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_TuckerGoldIntro:
+-	.string "TUCKER: Ah…\n"
+-	.string "The pummeling roar of the crowd…\l"
+-	.string "Their furnace-like heat of excitement…\l"
+-	.string "This is a wonderful place…\p"
+-	.string "To the crowd, I am the DOME ACE…\n"
+-	.string "I represent their hopes and dreams…\l"
+-	.string "I must never fade from their sight…\p"
+-	.string "I must burn!\n"
+-	.string "Brighter and more brilliant!\l"
+-	.string "I must light all that gather here!$"
++	.string "SABLE: Back in the final, I see.\nGood. I brought a different pair.$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_UnleashAllPowerIPossess:
+-	.string "I will unleash all the power that\n"
+-	.string "I possess! Right here and now!$"
++	.string "Ready? Let's take to the air.$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_NeverLostWhenPowerUnleashed:
+-	.string "TUCKER: You're genuinely fantastic!\p"
+-	.string "Never before! I haven't ever lost in the\n"
+-	.string "times I've had to unleash my power.\p"
+-	.string "Yes, quite fantastic!\n"
+-	.string "Your FRONTIER PASS, please?$"
++	.string "SABLE: You saw every turn coming.\nYour FRONTIER PASS, please.$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_TacticsSymbolTookGoldenShine:
+ 	.string "The Tactics Symbol took on\n"
+ 	.string "a golden shine!$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_LookForwardToNextEncounter:
+-	.string "You're strong, but above all,\n"
+-	.string "you have a unique charm!\p"
+-	.string "In you, I see a definite potential for\n"
+-	.string "a superstar like me.\p"
+-	.string "I will very much look forward to\n"
+-	.string "our next encounter!$"
++	.string "I'd fly that course with you again.$"
+ 
+ @ Unused
+ BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsLv50Champ2:
+@@ -1164,7 +1132,7 @@ BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsLvOpenChamp2:
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_PlayerVersusTucker:
+ 	.string "The final match!\p"
+-	.string "{PLAYER} versus the DOME ACE, TUCKER!\p"
++	.string "{PLAYER} versus the DOME ACE, SABLE!\p"
+ 	.string "Let the battle begin!$"
+ 
+ BattleFrontier_BattleDomeBattleRoom_Text_RefereesDecidedWinnerTucker:
+@@ -1173,6 +1141,6 @@ BattleFrontier_BattleDomeBattleRoom_Text_RefereesDecidedWinnerTucker:
+ 	.string "The winner is…\n"
+ 	.string "Oh, my goodness!\l"
+ 	.string "The winner is our very own DOME ACE!\l"
+-	.string "It's TUCKER!\p"
++	.string "It's SABLE!\p"
+ 	.string "Congratulations! And thank you!\n"
+-	.string "Let's hear it for the DOME ACE, TUCKER!$"
++	.string "Let's hear it for the DOME ACE, SABLE!$"
+diff --git a/data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc b/data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc
+index 3b8249b1..10c41f9e 100644
+--- a/data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc
++++ b/data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.inc
+@@ -368,7 +368,7 @@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver:
+ 	.string "Congratulations for advancing\n"
+ 	.string "to the final match.\p"
+ 	.string "For the final match, you will challenge\n"
+-	.string "the DOME ACE TUCKER.\p"
++	.string "the DOME ACE SABLE.\p"
+ 	.string "Are you ready?$"
+ 
+ @ Identical to ReadyForTuckerSilver
+@@ -376,15 +376,15 @@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerGold:
+ 	.string "Congratulations for advancing\n"
+ 	.string "to the final match.\p"
+ 	.string "For the final match, you will challenge\n"
+-	.string "the DOME ACE TUCKER.\p"
++	.string "the DOME ACE SABLE.\p"
+ 	.string "Are you ready?$"
+ 
+ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort:
+-	.string "Your final battle against TUCKER is\n"
++	.string "Your final battle against SABLE is\n"
+ 	.string "next. Are you ready?$"
+ 
+ @ Identical again
+ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerGoldShort:
+-	.string "Your final battle against TUCKER is\n"
++	.string "Your final battle against SABLE is\n"
+ 	.string "next. Are you ready?$"
+ 
+diff --git a/data/maps/BattleFrontier_BattlePalaceBattleRoom/scripts.inc b/data/maps/BattleFrontier_BattlePalaceBattleRoom/scripts.inc
+index 4c4b01c5..6b14146c 100644
+--- a/data/maps/BattleFrontier_BattlePalaceBattleRoom/scripts.inc
++++ b/data/maps/BattleFrontier_BattlePalaceBattleRoom/scripts.inc
+@@ -484,91 +484,48 @@ BattleFrontier_BattlePalaceBattleRoom_Text_RecordLastMatch:
+ 	.string "match on your FRONTIER PASS?$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_ChallengingPalaceMaven:
+-	.string "And now…\p"
+-	.string "By winning consistently, you have\n"
+-	.string "earned the privilege of challenging\l"
+-	.string "our master, the PALACE MAVEN…$"
++	.string "You've earned a bout with LISS,\nthe PALACE MAVEN.$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_ReadyForPalaceMaven:
+-	.string "I shall send for the PALACE MAVEN.\n"
+-	.string "Are you ready?$"
++	.string "Shall I send for LISS?$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_AnnounceArrivalOfSpenser:
+-	.string "Let great fanfare announce the arrival\n"
+-	.string "of the PALACE MAVEN, SPENSER!$"
++	.string "Please welcome LISS!$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserFirstIntro:
+-	.string "SPENSER: My physical being is with\n"
+-	.string "POKéMON always!\p"
+-	.string "My heart beats as one with\n"
+-	.string "POKéMON always!\p"
+-	.string "Young one of a TRAINER!\n"
+-	.string "Do you believe in your POKéMON?\p"
+-	.string "Can you believe them through\n"
+-	.string "and through?\p"
+-	.string "If your bonds of trust are frail,\n"
+-	.string "you will never beat my brethren!$"
++	.string "LISS: Watch your partners.\nEach sees the same turn differently.$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_ProveYourBondWithMons:
+-	.string "The bond you share with your POKéMON!\n"
+-	.string "Prove it to me here!$"
++	.string "Let's see what they make of it.$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattle:
+-	.string "SPENSER: Gwahahah!\p"
+-	.string "Hah, you never fell for my bluster!\n"
+-	.string "Sorry for trying that stunt!\p"
+-	.string "Here!\n"
+-	.string "Bring me the thing!$"
++	.string "LISS: They found their own way.\nWhat a lovely way to lose.$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_LetsSeeFrontierPass:
+-	.string "My, my, if only you could maintain that\n"
+-	.string "facade of distinguished authority…\p"
+-	.string "Here!\n"
+-	.string "Let's see your FRONTIER PASS!$"
++	.string "May I see your FRONTIER PASS?$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_ReceivedSpiritsSymbol:
+ 	.string "The Spirits Symbol was embossed on\n"
+ 	.string "the FRONTIER PASS!$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserAwaitNextTime:
+-	.string "SPENSER: Your POKéMON's eyes are \n"
+-	.string "truly clear and unclouded.\p"
+-	.string "I will eagerly await the next\n"
+-	.string "opportunity to see you.$"
++	.string "LISS: Tell them they did well.\nI hope they come back.$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserThisTimeWontHoldBack:
+-	.string "SPENSER: Gwahahah!\n"
+-	.string "You've battled your way up again?\p"
+-	.string "You must have developed a truly\n"
+-	.string "formidable bond with your POKéMON.\p"
+-	.string "So be it!\p"
+-	.string "This time, I won't bluster or hold back.\n"
+-	.string "This time, there's no fooling around.\p"
+-	.string "Ready now?\n"
+-	.string "Prepare to lose!$"
++	.string "LISS: You've grown used to their pace.\nLet's see where it takes you today.$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_Kaaah:
+-	.string "… … …Kaaah!$"
++	.string "All right. Whenever they're ready.$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserYourTeamIsAdmirable:
+-	.string "SPENSER: Well, that was some display!\n"
+-	.string "Even fully unleashed, my brethren\l"
+-	.string "could not overpower you.\p"
+-	.string "Your team spirit is truly admirable!\p"
+-	.string "Here!\n"
+-	.string "Bring me that thing, will you?$"
++	.string "LISS: That was beautifully done.\nThey knew just when to act.$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_HurryWithFrontierPass:
+-	.string "My, my, if only you could maintain\n"
+-	.string "a certain level of decorum…\p"
+-	.string "Gaaah, here!\n"
+-	.string "Hurry with that FRONTIER PASS, you!$"
++	.string "May I see your FRONTIER PASS?$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_SpiritsSymbolTookGoldenShine:
+ 	.string "The Spirits Symbol took on\n"
+ 	.string "a golden shine!$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserComeSeeMeAgain:
+-	.string "SPENSER: Gwahahah!\p"
+-	.string "Come see me time and again!\n"
+-	.string "My brethren and I will be waiting!$"
++	.string "LISS: Come by again.\nThere's always more to learn.$"
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index ac3c4513..9de53461 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -17317,9 +17317,9 @@ Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+ === TRAINER_TUCKER ===
+-Name: TUCKER
++Name: SABLE
+ Class: Dome Ace
+-Pic: Dome Ace Tucker
++Pic: Elite Four Drake
+ Gender: Male
+ Music: Male
+ Double Battle: No
+@@ -17330,11 +17330,11 @@ Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+ === TRAINER_SPENSER ===
+-Name: SPENSER
++Name: LISS
+ Class: Palace Maven
+-Pic: Palace Maven Spenser
+-Gender: Male
+-Music: Male
++Pic: Elite Four Glacia
++Gender: Female
++Music: Female
+ Double Battle: No
+ AI: Basic Trainer
+ 
+diff --git a/src/frontier_util.c b/src/frontier_util.c
+index 7219ba06..ca4ea5be 100644
+--- a/src/frontier_util.c
++++ b/src/frontier_util.c
+@@ -116,21 +116,15 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
+     [FRONTIER_FACILITY_DOME] =
+     {
+         .trainerId = TRAINER_TUCKER,
+-        .objEventGfx = OBJ_EVENT_GFX_TUCKER,
++        .objEventGfx = OBJ_EVENT_GFX_DRAKE,
+         .isFemale = FALSE,
+         .lostTexts = {
+-            COMPOUND_STRING(
+-                "Grr…\n"
+-                "What the…"),        //Silver
+-            COMPOUND_STRING(
+-                "Ahahaha!\n"
+-                "You're inspiring!") //Gold
++            COMPOUND_STRING("Well flown. You saw the opening."),
++            COMPOUND_STRING("You had an answer for every turn.")
+         },
+         .wonTexts = {
+-            COMPOUND_STRING(
+-                "Ahahaha! Aren't you embarrassed?\n"
+-                "Everyone's watching!"),                              //Silver
+-            COMPOUND_STRING("My DOME ACE title isn't just for show!") //Gold
++            COMPOUND_STRING("Take a breath. There is another round."),
++            COMPOUND_STRING("The wind will turn again. Come back.")
+         },
+         .battledBit = {1 << 2, 1 << 3},
+         .streakAppearances = {4, 9, 5, 0},
+@@ -140,23 +134,15 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
+     [FRONTIER_FACILITY_PALACE] =
+     {
+         .trainerId = TRAINER_SPENSER,
+-        .objEventGfx = OBJ_EVENT_GFX_SPENSER,
+-        .isFemale = FALSE,
++        .objEventGfx = OBJ_EVENT_GFX_GLACIA,
++        .isFemale = TRUE,
+         .lostTexts = {
+-            COMPOUND_STRING(
+-                "Ah…\n"
+-                "Now this is something else…"), //Silver
+-            COMPOUND_STRING(
+-                "Gwah!\n"
+-                "Hahahaha!")                    //Gold
++            COMPOUND_STRING("What a lovely way to lose."),
++            COMPOUND_STRING("Your partners read that beautifully.")
+         },
+         .wonTexts = {
+-            COMPOUND_STRING(
+-                "Your POKéMON are wimpy because\n"
+-                "you're wimpy as a TRAINER!"),           //Silver
+-            COMPOUND_STRING(
+-                "Gwahahaha!\n"
+-                "My brethren, we have nothing to fear!") //Gold
++            COMPOUND_STRING("Give them a moment. They will find it."),
++            COMPOUND_STRING("Each team finds its own rhythm.")
+         },
+         .battledBit = {1 << 4, 1 << 5},
+         .streakAppearances = {21, 42, 21, 1},
+@@ -309,55 +295,55 @@ static const struct FrontierBrainMon sFrontierBrainsMons[][2][FRONTIER_PARTY_SIZ
+         // Silver Symbol.
+         {
+             {
+-                .species = SPECIES_SWAMPERT,
+-                .heldItem = ITEM_FOCUS_BAND,
++                .species = SPECIES_ALTARIA,
++                .heldItem = ITEM_YACHE_BERRY,
+                 .fixedIV = 20,
+-                .nature = NATURE_BRAVE,
+-                .evs = {152, 152, 106, 0, 100, 0},
+-                .moves = {MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_COUNTER},
++                .nature = NATURE_MODEST,
++                .evs = {252, 0, 0, 152, 100, 0},
++                .moves = {MOVE_DRAGON_PULSE, MOVE_MOONBLAST, MOVE_ROOST, MOVE_COTTON_GUARD},
+             },
+             {
+-                .species = SPECIES_SALAMENCE,
++                .species = SPECIES_FLYGON,
+                 .heldItem = ITEM_LUM_BERRY,
+                 .fixedIV = 20,
+-                .nature = NATURE_ADAMANT,
+-                .evs = {152, 152, 106, 100, 0, 0},
+-                .moves = {MOVE_EARTHQUAKE, MOVE_BRICK_BREAK, MOVE_DRAGON_CLAW, MOVE_AERIAL_ACE},
++                .nature = NATURE_JOLLY,
++                .evs = {6, 252, 0, 0, 0, 252},
++                .moves = {MOVE_EARTHQUAKE, MOVE_DRAGON_CLAW, MOVE_ROCK_SLIDE, MOVE_CRUNCH},
+             },
+             {
+-                .species = SPECIES_CHARIZARD,
+-                .heldItem = ITEM_WHITE_HERB,
++                .species = SPECIES_HAXORUS,
++                .heldItem = ITEM_SITRUS_BERRY,
+                 .fixedIV = 20,
+-                .nature = NATURE_QUIET,
+-                .evs = {100, 152, 106, 152, 0, 0},
+-                .moves = {MOVE_OVERHEAT, MOVE_ROCK_SLIDE, MOVE_AIR_CUTTER, MOVE_EARTHQUAKE},
++                .nature = NATURE_ADAMANT,
++                .evs = {6, 252, 0, 0, 0, 252},
++                .moves = {MOVE_DRAGON_CLAW, MOVE_CRUNCH, MOVE_ROCK_TOMB, MOVE_SWORDS_DANCE},
+             },
+         },
+         // Gold Symbol.
+         {
+             {
+-                .species = SPECIES_SWAMPERT,
+-                .heldItem = ITEM_LEFTOVERS,
++                .species = SPECIES_SALAMENCE,
++                .heldItem = ITEM_SHELL_BELL,
+                 .fixedIV = MAX_PER_STAT_IVS,
+-                .nature = NATURE_BRAVE,
+-                .evs = {252, 252, 6, 0, 0, 0},
+-                .moves = {MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_MIRROR_COAT},
++                .nature = NATURE_JOLLY,
++                .evs = {6, 252, 0, 0, 0, 252},
++                .moves = {MOVE_DRAGON_CLAW, MOVE_EARTHQUAKE, MOVE_CRUNCH, MOVE_DRAGON_DANCE},
+             },
+             {
+-                .species = SPECIES_METAGROSS,
+-                .heldItem = ITEM_QUICK_CLAW,
++                .species = SPECIES_GARCHOMP,
++                .heldItem = ITEM_LUM_BERRY,
+                 .fixedIV = MAX_PER_STAT_IVS,
+-                .nature = NATURE_BRAVE,
+-                .evs = {252, 252, 6, 0, 0, 0},
+-                .moves = {MOVE_PSYCHIC, MOVE_METEOR_MASH, MOVE_EARTHQUAKE, MOVE_PROTECT},
++                .nature = NATURE_ADAMANT,
++                .evs = {6, 252, 0, 0, 0, 252},
++                .moves = {MOVE_EARTHQUAKE, MOVE_DRAGON_CLAW, MOVE_ROCK_SLIDE, MOVE_SWORDS_DANCE},
+             },
+             {
+-                .species = SPECIES_LATIAS,
+-                .heldItem = ITEM_CHESTO_BERRY,
++                .species = SPECIES_ALTARIA,
++                .heldItem = ITEM_LEFTOVERS,
+                 .fixedIV = MAX_PER_STAT_IVS,
+-                .nature = NATURE_MODEST,
+-                .evs = {252, 0, 252, 6, 0, 0},
+-                .moves = {MOVE_THUNDERBOLT, MOVE_PSYCHIC, MOVE_CALM_MIND, MOVE_REST},
++                .nature = NATURE_CALM,
++                .evs = {252, 0, 0, 100, 152, 0},
++                .moves = {MOVE_DRAGON_PULSE, MOVE_FLAMETHROWER, MOVE_MOONBLAST, MOVE_ROOST},
+             },
+         },
+     },
+@@ -366,55 +352,55 @@ static const struct FrontierBrainMon sFrontierBrainsMons[][2][FRONTIER_PARTY_SIZ
+         // Silver Symbol.
+         {
+             {
+-                .species = SPECIES_CROBAT,
+-                .heldItem = ITEM_BRIGHT_POWDER,
++                .species = SPECIES_MAWILE,
++                .heldItem = ITEM_SITRUS_BERRY,
+                 .fixedIV = 16,
+-                .nature = NATURE_ADAMANT,
+-                .evs = {152, 0, 0, 152, 100, 106},
+-                .moves = {MOVE_CONFUSE_RAY, MOVE_DOUBLE_TEAM, MOVE_TOXIC, MOVE_FLY},
++                .nature = NATURE_NAUGHTY,
++                .evs = {252, 252, 0, 0, 4, 0},
++                .moves = {MOVE_PLAY_ROUGH, MOVE_IRON_HEAD, MOVE_PROTECT, MOVE_TAUNT},
+             },
+             {
+-                .species = SPECIES_SLAKING,
+-                .heldItem = ITEM_SCOPE_LENS,
++                .species = SPECIES_AZUMARILL,
++                .heldItem = ITEM_LUM_BERRY,
+                 .fixedIV = 16,
+-                .nature = NATURE_HARDY,
+-                .evs = {152, 152, 0, 106, 100, 0},
+-                .moves = {MOVE_EARTHQUAKE, MOVE_SWAGGER, MOVE_SHADOW_BALL, MOVE_BRICK_BREAK},
++                .nature = NATURE_ADAMANT,
++                .evs = {252, 252, 0, 0, 4, 0},
++                .moves = {MOVE_PLAY_ROUGH, MOVE_AQUA_TAIL, MOVE_SUPERPOWER, MOVE_PROTECT},
+             },
+             {
+-                .species = SPECIES_LAPRAS,
+-                .heldItem = ITEM_QUICK_CLAW,
++                .species = SPECIES_CLEFABLE,
++                .heldItem = ITEM_LEFTOVERS,
+                 .fixedIV = 16,
+-                .nature = NATURE_QUIET,
+-                .evs = {0, 0, 252, 0, 106, 152},
+-                .moves = {MOVE_ICE_BEAM, MOVE_HORN_DRILL, MOVE_CONFUSE_RAY, MOVE_PROTECT},
++                .nature = NATURE_BOLD,
++                .evs = {252, 0, 152, 100, 0, 0},
++                .moves = {MOVE_MOONBLAST, MOVE_FLAMETHROWER, MOVE_MOONLIGHT, MOVE_THUNDER_WAVE},
+             },
+         },
+         // Gold Symbol.
+         {
+             {
+-                .species = SPECIES_ARCANINE,
+-                .heldItem = ITEM_WHITE_HERB,
++                .species = SPECIES_GARDEVOIR,
++                .heldItem = ITEM_LUM_BERRY,
+                 .fixedIV = MAX_PER_STAT_IVS,
+-                .nature = NATURE_HASTY,
+-                .evs = {6, 252, 252, 0, 0, 0},
+-                .moves = {MOVE_OVERHEAT, MOVE_EXTREME_SPEED, MOVE_ROAR, MOVE_PROTECT},
++                .nature = NATURE_MODEST,
++                .evs = {6, 0, 0, 252, 0, 252},
++                .moves = {MOVE_MOONBLAST, MOVE_PSYCHIC, MOVE_CALM_MIND, MOVE_THUNDER_WAVE},
+             },
+             {
+-                .species = SPECIES_SLAKING,
+-                .heldItem = ITEM_SCOPE_LENS,
++                .species = SPECIES_SYLVEON,
++                .heldItem = ITEM_LEFTOVERS,
+                 .fixedIV = MAX_PER_STAT_IVS,
+-                .nature = NATURE_HARDY,
+-                .evs = {6, 252, 0, 252, 0, 0},
+-                .moves = {MOVE_HYPER_BEAM, MOVE_EARTHQUAKE, MOVE_SHADOW_BALL, MOVE_YAWN},
++                .nature = NATURE_CALM,
++                .evs = {252, 0, 0, 152, 100, 0},
++                .moves = {MOVE_MOONBLAST, MOVE_DRAINING_KISS, MOVE_LIGHT_SCREEN, MOVE_YAWN},
+             },
+             {
+-                .species = SPECIES_SUICUNE,
+-                .heldItem = ITEM_KINGS_ROCK,
++                .species = SPECIES_MAWILE,
++                .heldItem = ITEM_LIFE_ORB,
+                 .fixedIV = MAX_PER_STAT_IVS,
+-                .nature = NATURE_HASTY,
+-                .evs = {252, 0, 252, 6, 0, 0},
+-                .moves = {MOVE_BLIZZARD, MOVE_SURF, MOVE_BITE, MOVE_CALM_MIND},
++                .nature = NATURE_ADAMANT,
++                .evs = {252, 252, 4, 0, 0, 0},
++                .moves = {MOVE_PLAY_ROUGH, MOVE_IRON_HEAD, MOVE_CRUNCH, MOVE_PROTECT},
+             },
+         },
+     },
