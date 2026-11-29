@@ -28,7 +28,7 @@ script MeridianKilnRoad_Kiln {
     if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 1) {
         setvar(VAR_0x8004, MERIDIAN_SURVEY_GAUGE_KILN)
         special(MeridianSurveyRecordGauge)
-        msgbox(format("The dial rises even with the kiln cold. Something fiery swept over the brick yard."), MSGBOX_SIGN)
+        msgbox(format("The dial keeps climbing, though the kilns are cold. Something fiery swept over the brickyard!"), MSGBOX_SIGN)
         call(MeridianKilnRoad_MoltresVisibility)
         if (!flag(FLAG_MERIDIAN_SURVEY_HIDE_A)) {
             addobject(LOCALID_MERIDIAN_SURVEY_MOLTRES)

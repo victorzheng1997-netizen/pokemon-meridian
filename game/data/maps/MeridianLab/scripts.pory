@@ -99,29 +99,29 @@ script MeridianLab_Log {
 
 script(local) MeridianLab_Survey {
     if (!flag(FLAG_MERIDIAN_SURVEY_LOG_RECEIVED)) {
-        msgbox(format("LARCH: Welcome home, CHAMPION! The gauges have finally started to settle. But some of the readings… Well, I'd rather you saw them yourself.\pTake this SURVEY LOG. It lists all eight stations. {RIVAL} is out at SEDGE FLATS already."))
+        msgbox(format("LARCH: Ah, welcome home, CHAMPION! The gauges are finally calming down. But a few of the readings… Hm. I'd rather you saw them for yourself.\pHere, take this SURVEY LOG! It lists all eight gauge stations. {RIVAL} already went ahead to SEDGE FLATS."))
         checkitem(ITEM_MERIDIAN_SURVEY_LOG, 1)
         if (var(VAR_RESULT) == FALSE) {
             giveitem(ITEM_MERIDIAN_SURVEY_LOG)
             if (var(VAR_RESULT) != TRUE) {
-                msgbox(format("LARCH: Come back once you have room for the log. I'll keep it here."))
+                msgbox(format("LARCH: Oh, your BAG is full! Make a little room, and I'll hold on to the log until then."))
                 return
             }
         }
         setflag(FLAG_MERIDIAN_SURVEY_LOG_RECEIVED)
         setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 1)
-        msgbox(format("LARCH: Look in the log if you lose your place. Bring it back when all eight readings are in."))
+        msgbox(format("LARCH: If you lose your place, just check the log. Come back once all eight readings are in!"))
     } elif (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 1) {
         if (var(VAR_MERIDIAN_POSTGAME_GAUGES) == MERIDIAN_SURVEY_ALL_GAUGES) {
-            msgbox(format("LARCH: All eight! You've got quite an eye for this.\pLet me lay these side by side. That pulse looks awfully familiar. I think there's someone we ought to ask."))
+            msgbox(format("LARCH: All eight readings! You've got a sharp eye, you know.\pNow, let me lay them side by side… Hm! I've seen this pulse before. There's someone we ought to ask about it."))
             setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 2)
             special(MeridianSurveyRearmEncounters)
-            msgbox(format("LARCH: If anything slipped away on your rounds, try its spot again. The readings are still moving."))
+            msgbox(format("LARCH: Oh, and if anything got away from you on your rounds, try its spot again. Those readings are still moving!"))
         } else {
-            msgbox(format("LARCH: A few stations are still blank. The SURVEY LOG will show you which ones."))
+            msgbox(format("LARCH: Still a few blank stations, I see. Your SURVEY LOG will show you which ones."))
         }
     } else {
-        msgbox(format("LARCH: I'll keep an eye on that pulse. Your SURVEY LOG has a copy of every reading."))
+        msgbox(format("LARCH: I'll keep watching that pulse. Your SURVEY LOG has a copy of every reading."))
     }
     return
 }
