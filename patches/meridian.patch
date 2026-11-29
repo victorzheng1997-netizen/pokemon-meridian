@@ -37280,3 +37280,1234 @@ index 7219ba06..ca4ea5be 100644
              },
          },
      },
+diff --git a/data/maps/BattleFrontier_BattlePalaceBattleRoom/scripts.inc b/data/maps/BattleFrontier_BattlePalaceBattleRoom/scripts.inc
+index 6b14146c..e1059b35 100644
+--- a/data/maps/BattleFrontier_BattlePalaceBattleRoom/scripts.inc
++++ b/data/maps/BattleFrontier_BattlePalaceBattleRoom/scripts.inc
+@@ -223,7 +223,6 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedSpenserSilver::
+ 	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattle, MSGBOX_DEFAULT
+ 	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Movement_FaceUp
+ 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, BattleFrontier_BattlePalaceBattleRoom_Movement_FaceDown
+-	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_LetsSeeFrontierPass, MSGBOX_DEFAULT
+ 	playfanfare MUS_OBTAIN_SYMBOL
+ 	message BattleFrontier_BattlePalaceBattleRoom_Text_ReceivedSpiritsSymbol
+ 	waitmessage
+@@ -255,7 +254,6 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_DefeatedSpenserGold::
+ 	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_SpenserYourTeamIsAdmirable, MSGBOX_DEFAULT
+ 	applymovement LOCALID_PALACE_BATTLE_PLAYER, BattleFrontier_BattlePalaceBattleRoom_Movement_FaceUp
+ 	applymovement LOCALID_PALACE_BATTLE_ATTENDANT, BattleFrontier_BattlePalaceBattleRoom_Movement_FaceDown
+-	msgbox BattleFrontier_BattlePalaceBattleRoom_Text_HurryWithFrontierPass, MSGBOX_DEFAULT
+ 	playfanfare MUS_OBTAIN_SYMBOL
+ 	message BattleFrontier_BattlePalaceBattleRoom_Text_SpiritsSymbolTookGoldenShine
+ 	waitmessage
+@@ -499,10 +497,7 @@ BattleFrontier_BattlePalaceBattleRoom_Text_ProveYourBondWithMons:
+ 	.string "Let's see what they make of it.$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattle:
+-	.string "LISS: They found their own way.\nWhat a lovely way to lose.$"
+-
+-BattleFrontier_BattlePalaceBattleRoom_Text_LetsSeeFrontierPass:
+-	.string "May I see your FRONTIER PASS?$"
++	.string "LISS: They found their own way.\pWhat a lovely way to lose.\nMay I see your FRONTIER PASS?$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_ReceivedSpiritsSymbol:
+ 	.string "The Spirits Symbol was embossed on\n"
+@@ -518,10 +513,7 @@ BattleFrontier_BattlePalaceBattleRoom_Text_Kaaah:
+ 	.string "All right. Whenever they're ready.$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserYourTeamIsAdmirable:
+-	.string "LISS: That was beautifully done.\nThey knew just when to act.$"
+-
+-BattleFrontier_BattlePalaceBattleRoom_Text_HurryWithFrontierPass:
+-	.string "May I see your FRONTIER PASS?$"
++	.string "LISS: That was beautifully done.\pThey knew just when to act.\nMay I see your FRONTIER PASS?$"
+ 
+ BattleFrontier_BattlePalaceBattleRoom_Text_SpiritsSymbolTookGoldenShine:
+ 	.string "The Spirits Symbol took on\n"
+diff --git a/data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.inc b/data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.inc
+index fca49498..759397d0 100644
+--- a/data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.inc
++++ b/data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.inc
+@@ -752,55 +752,36 @@ BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge2:
+ 	.string "Battle Choice challenge…$"
+ 
+ BattleFrontier_BattlePikeRoomNormal_Text_ImThePikeQueen:
+-	.string "I am LUCY…\n"
+-	.string "I am the law here…\l"
+-	.string "For I am the PIKE QUEEN…\p"
+-	.string "You already know it, but to advance,\n"
+-	.string "you must defeat me…\p"
+-	.string "…I'm not one for idle chatter.\n"
+-	.string "Hurry. Come on…$"
++	.string "MIRA: Welcome to my room.\nMy ghosts have been listening.$"
+ 
+ BattleFrontier_BattlePikeRoomNormal_Text_HopeYouDidntUseUpLuck:
+-	.string "Your luck…\n"
+-	.string "I hope you didn't use it all up here…$"
++	.string "Come in. They like company.$"
+ 
+ BattleFrontier_BattlePikeRoomNormal_Text_LucyShowMeFrontierPass:
+-	.string "LUCY: … … … … … …\n"
+-	.string "Show me your FRONTIER PASS…$"
++	.string "MIRA: My ghosts like you.\nMay I see your FRONTIER PASS?$"
+ 
+ BattleFrontier_BattlePikeRoomNormal_Text_ReceivedLuckSymbol:
+ 	.string "The Luck Symbol was embossed on\n"
+ 	.string "the FRONTIER PASS!$"
+ 
+ BattleFrontier_BattlePikeRoomNormal_Text_AllThereIsDisappear:
+-	.string "…That's all there is…\n"
+-	.string "Disappear already…$"
++	.string "The next door is yours.$"
+ 
+ BattleFrontier_BattlePikeRoomNormal_Text_LucyYouAgain:
+-	.string "LUCY: …You again…\p"
+-	.string "… … … … … …\p"
+-	.string "…I've trampled flowers and braved\n"
+-	.string "storms to get to where I am…\p"
+-	.string "I don't feel any compulsion to keep\n"
+-	.string "losing to the same opponent…\p"
+-	.string "… … … … … …\n"
+-	.string "Fine… I'll do it…$"
++	.string "MIRA: I knew those footsteps.\nCome in. We saved you a place.$"
+ 
+ BattleFrontier_BattlePikeRoomNormal_Text_NowComeOn:
+-	.string "Now!\n"
+-	.string "Come on!$"
++	.string "Shall we see how the lamps hold up?$"
+ 
+ BattleFrontier_BattlePikeRoomNormal_Text_LucyFrontierPass:
+-	.string "LUCY: … … … … … …\p"
+-	.string "…FRONTIER PASS…$"
++	.string "MIRA: You never lost your way.\nMay I see your FRONTIER PASS?$"
+ 
+ BattleFrontier_BattlePikeRoomNormal_Text_LuckSymbolTookGoldenShine:
+ 	.string "The Luck Symbol took on\n"
+ 	.string "a golden shine!$"
+ 
+ BattleFrontier_BattlePikeRoomNormal_Text_IWontForget:
+-	.string "…You, I won't forget…\n"
+-	.string "…Ever…$"
++	.string "I'll leave the lamps lit for you.$"
+ 
+ BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomNoHeal:
+ 	.string "I welcome you…\p"
+diff --git a/data/maps/BattleFrontier_BattlePyramidLobby/scripts.inc b/data/maps/BattleFrontier_BattlePyramidLobby/scripts.inc
+index 21ea91ca..e0a31bc0 100644
+--- a/data/maps/BattleFrontier_BattlePyramidLobby/scripts.inc
++++ b/data/maps/BattleFrontier_BattlePyramidLobby/scripts.inc
+@@ -855,7 +855,7 @@ BattleFrontier_BattlePyramidLobby_Text_LostLotOfItems:
+ BattleFrontier_BattlePyramidLobby_Text_YouveDefeatedPyramidKing:
+ 	.string "Welcome back!\n"
+ 	.string "You've done the unthinkable!\p"
+-	.string "You've defeated the PYRAMID KING\n"
++	.string "You've defeated the PYRAMID QUEEN\n"
+ 	.string "and conquered the BATTLE PYRAMID!$"
+ 
+ BattleFrontier_BattlePyramidLobby_Text_GiveYouTheseBattlePoints:
+diff --git a/data/maps/BattleFrontier_BattlePyramidTop/scripts.inc b/data/maps/BattleFrontier_BattlePyramidTop/scripts.inc
+index db2add71..6ed678d5 100644
+--- a/data/maps/BattleFrontier_BattlePyramidTop/scripts.inc
++++ b/data/maps/BattleFrontier_BattlePyramidTop/scripts.inc
+@@ -242,86 +242,42 @@ BattleFrontier_BattlePyramidTop_Text_ChiefBeatYouHere:
+ 	.string "take one more step of courage!$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_ExplorationsAreGrandestAdventure:
+-	.string "Young adventurer…\p"
+-	.string "Wouldn't you agree that explorations\n"
+-	.string "are the grandest of adventures?\p"
+-	.string "Your own wits!\p"
+-	.string "Your own strength!\p"
+-	.string "Your own POKéMON!\p"
+-	.string "And, above all, only your own courage\n"
+-	.string "to lead you through unknown worlds…$"
++	.string "PETRA: Good. You made it up here.$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_ImPyramidKingBrandon:
+-	.string "Aah, yes, indeed this life is grand!\n"
+-	.string "Grand, it is! Eh?\p"
+-	.string "I'm BRANDON!\p"
+-	.string "I'm the PYRAMID KING, which means\n"
+-	.string "I'm in charge here.\p"
+-	.string "Most people call me the chief!\p"
+-	.string "You coming here means you have\n"
+-	.string "that much confidence in yourself,\l"
+-	.string "am I right?\p"
+-	.string "Hahahah!\n"
+-	.string "This should be exciting!$"
++	.string "PETRA: You kept a steady pace.\nLet's see how you handle the summit.$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_BringCourageToOurBattle:
+-	.string "Now, then!\n"
+-	.string "Bring your courage to our battle!$"
++	.string "All right. Let's begin.$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_BrandonFrontierPassPlease:
+-	.string "BRANDON: Hahahah! Grand it was!\n"
+-	.string "Grand, yes, indeed!\p"
+-	.string "Well done! You've earned recognition!\n"
+-	.string "Your FRONTIER PASS, please!$"
++	.string "PETRA: You kept your balance.\nMay I see your FRONTIER PASS?$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_ReceivedBraveSymbol:
+ 	.string "The Brave Symbol was embossed on\n"
+ 	.string "the FRONTIER PASS!$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_LookForwardToNextMeeting:
+-	.string "Young explorer!\n"
+-	.string "I look forward to our next meeting!$"
++	.string "Take a moment to enjoy the view.$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_BrandonYouveReturned:
+-	.string "BRANDON: …You've finally returned,\n"
+-	.string "young explorer…\p"
+-	.string "Your love of adventure seems to come\n"
+-	.string "deep from within your heart…\p"
+-	.string "Yes… You are exactly as I was in\n"
+-	.string "my own youth…\p"
+-	.string "… … …Ah…\p"
+-	.string "The passionate!\p"
+-	.string "The dangerous!\p"
+-	.string "The desperate!\p"
+-	.string "Those days of death-defying,\n"
+-	.string "life-affirming adventures are back…$"
++	.string "PETRA: Back at the summit. Good.\nLet's see what the climb taught you.$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_MyCourageIsOffMeter:
+-	.string "Now, then!\p"
+-	.string "I sense my own courage is off\n"
+-	.string "the meter!$"
++	.string "Ready? Watch your footing.$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_EverythingYouHave:
+-	.string "Everything you have!\n"
+-	.string "I'm braced for it all!$"
++	.string "All right. Show me what you've got.$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_BrandonRemarkableHaveThis:
+-	.string "BRANDON: Hahahah!\n"
+-	.string "Remarkable!\l"
+-	.string "Yes, it's grand, indeed!\p"
+-	.string "Young explorer!\p"
+-	.string "You've bested me through and through!\n"
+-	.string "Here! I want you to have this!$"
++	.string "PETRA: You stood firm up here.\nMay I see your FRONTIER PASS?$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_BraveSymbolTookGoldenShine:
+ 	.string "The Brave Symbol took on\n"
+ 	.string "a golden shine!$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_FarewellForNow:
+-	.string "Ah, yes! It just goes to show that\n"
+-	.string "I have much to learn still!\p"
+-	.string "May our paths cross again!\n"
+-	.string "Farewell for now, young explorer!$"
++	.string "Come up again when the air is clear.$"
+ 
+ BattleFrontier_BattlePyramidTop_Text_StepForwardWhenReady:
+ 	.string "Now, when you are ready, take courage\n"
+diff --git a/data/maps/BattleFrontier_Lounge2/scripts.inc b/data/maps/BattleFrontier_Lounge2/scripts.inc
+index 12eda4a5..e1d2057a 100644
+--- a/data/maps/BattleFrontier_Lounge2/scripts.inc
++++ b/data/maps/BattleFrontier_Lounge2/scripts.inc
+@@ -215,30 +215,13 @@ BattleFrontier_Lounge2_Text_FactoryHeadGoldMons::
+ 	.string "conditions as you.$"
+ 
+ BattleFrontier_Lounge2_Text_PikeQueenIsThere::
+-	.string "Bet you didn't know this!\p"
+-	.string "One of those top TRAINERS that SCOTT\n"
+-	.string "calls the FRONTIER BRAINS is there.\p"
+-	.string "It's this scary TRAINER called\n"
+-	.string "the PIKE QUEEN that runs the place.$"
++	.string "MIRA VEX runs the BATTLE PIKE.\nHer ghosts know every door.$"
+ 
+ BattleFrontier_Lounge2_Text_PikeQueenSilverMons::
+-	.string "Have you battled the PIKE QUEEN\n"
+-	.string "before?\p"
+-	.string "When she's in a good mood, they say\n"
+-	.string "she uses these three POKéMON:\p"
+-	.string "A POISON-type FANG SNAKE POKéMON,\n"
+-	.string "a BUG & ROCK MOLD POKéMON,\l"
+-	.string "and a WATER-type TENDER POKéMON.$"
++	.string "MIRA brings FROSLASS, MIMIKYU,\nand CHANDELURE to her first bout.$"
+ 
+ BattleFrontier_Lounge2_Text_PikeQueenGoldMons::
+-	.string "Have you battled the PIKE QUEEN\n"
+-	.string "when she's serious?\p"
+-	.string "When she's seriously annoyed, they say\n"
+-	.string "she uses these three POKéMON:\p"
+-	.string "A POISON-type FANG SNAKE POKéMON,\n"
+-	.string "a STEEL & GROUND IRON SNAKE POKéMON,\l"
+-	.string "and a WATER- & FLYING-type ATROCIOUS\l"
+-	.string "POKéMON.$"
++	.string "For gold, MIRA brings GENGAR,\nMISMAGIUS, and DUSKNOIR.$"
+ 
+ BattleFrontier_Lounge2_Text_ArenaTycoonIsThere::
+ 	.string "Bet you didn't know this!\p"
+@@ -292,30 +275,13 @@ BattleFrontier_Lounge2_Text_PalaceMavenGoldMons::
+ 	.string "and a WATER-type AURORA POKéMON.$"
+ 
+ BattleFrontier_Lounge2_Text_PyramidKingIsThere::
+-	.string "Bet you didn't know this!\p"
+-	.string "One of those top TRAINERS that SCOTT\n"
+-	.string "calls the FRONTIER BRAINS is there.\p"
+-	.string "It's this fiery-hot TRAINER called\n"
+-	.string "the PYRAMID KING that runs the place.$"
++	.string "PETRA's waiting at the summit.\nShe runs the BATTLE PYRAMID.$"
+ 
+ BattleFrontier_Lounge2_Text_PyramidKingSilverMons::
+-	.string "Have you battled the PYRAMID KING\n"
+-	.string "before?\p"
+-	.string "When he's checking the foe's power,\n"
+-	.string "he apparently uses these POKéMON:\p"
+-	.string "A ROCK-type ROCK PEAK POKéMON,\n"
+-	.string "an ICE-type ICEBERG POKéMON,\l"
+-	.string "and a STEEL-type IRON POKéMON.$"
++	.string "PETRA starts with ABOMASNOW,\nFROSLASS, and WALREIN.$"
+ 
+ BattleFrontier_Lounge2_Text_PyramidKingGoldMons::
+-	.string "Have you battled the PYRAMID KING\n"
+-	.string "when he's serious?\p"
+-	.string "When he's pumped with hot power,\n"
+-	.string "he apparently uses these POKéMON:\p"
+-	.string "An ICE & FLYING FREEZE POKéMON, an\n"
+-	.string "ELECTRIC & FLYING ELECTRIC POKéMON,\l"
+-	.string "and a FIRE- & FLYING-type FLAME\l"
+-	.string "POKéMON.$"
++	.string "For gold, PETRA brings ALOLAN\nNINETALES, MAMOSWINE, and FROSMOTH.$"
+ 
+ BattleFrontier_Lounge2_Text_DoubleBattleAdvice1::
+ 	.string "Sure, there are several places where\n"
+diff --git a/src/battle_main.c b/src/battle_main.c
+index 7efb34fa..75e97e21 100644
+--- a/src/battle_main.c
++++ b/src/battle_main.c
+@@ -361,7 +361,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
+     [TRAINER_CLASS_ARENA_TYCOON] = { _("ARENA TYCOON") },
+     [TRAINER_CLASS_FACTORY_HEAD] = { _("FACTORY HEAD") },
+     [TRAINER_CLASS_PIKE_QUEEN] = { _("PIKE QUEEN") },
+-    [TRAINER_CLASS_PYRAMID_KING] = { _("PYRAMID KING") },
++    [TRAINER_CLASS_PYRAMID_KING] = { _("PYRAMID QUEEN") },
+     [TRAINER_CLASS_RS_PROTAG] = { _("{PKMN} TRAINER") },
+ 
+     [TRAINER_CLASS_YOUNGSTER_FRLG] =       { _("YOUNGSTER"), 4 },
+diff --git a/src/data/battle_frontier/battle_pyramid_level_50_wild_mons.h b/src/data/battle_frontier/battle_pyramid_level_50_wild_mons.h
+index 391c84fe..b41449b7 100644
+--- a/src/data/battle_frontier/battle_pyramid_level_50_wild_mons.h
++++ b/src/data/battle_frontier/battle_pyramid_level_50_wild_mons.h
+@@ -16,7 +16,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round1[] =
+         .species = SPECIES_PIKACHU,
+         .lvl = 37,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_THUNDER_WAVE, MOVE_THUNDERBOLT, MOVE_SLAM, MOVE_NONE}
++        .moves = {MOVE_THUNDER_WAVE, MOVE_THUNDERBOLT, MOVE_BODY_SLAM, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_ELECTABUZZ,
+@@ -62,7 +62,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round2[] =
+         .species = SPECIES_ROSELIA,
+         .lvl = 36,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_TOXIC, MOVE_GIGA_DRAIN, MOVE_MAGICAL_LEAF, MOVE_PETAL_DANCE}
++        .moves = {MOVE_TOXIC, MOVE_GIGA_DRAIN, MOVE_MAGICAL_LEAF, MOVE_LEAF_STORM}
+     },
+     {
+         .species = SPECIES_BUTTERFREE,
+@@ -74,7 +74,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round2[] =
+         .species = SPECIES_SEVIPER,
+         .lvl = 38,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_POISON_FANG, MOVE_SWAGGER, MOVE_CRUNCH, MOVE_POISON_TAIL}
++        .moves = {MOVE_POISON_FANG, MOVE_SWAGGER, MOVE_NIGHT_SLASH, MOVE_POISON_TAIL}
+     },
+     {
+         .species = SPECIES_SKARMORY,
+@@ -92,7 +92,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round2[] =
+         .species = SPECIES_CROBAT,
+         .lvl = 41,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_TOXIC, MOVE_CONFUSE_RAY, MOVE_MEAN_LOOK, MOVE_BITE}
++        .moves = {MOVE_TOXIC, MOVE_SUPERSONIC, MOVE_MEAN_LOOK, MOVE_BITE}
+     },
+     {
+         .species = SPECIES_GENGAR,
+@@ -108,7 +108,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round3[] =
+         .species = SPECIES_GROWLITHE,
+         .lvl = 37,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_FLAME_WHEEL, MOVE_TAKE_DOWN, MOVE_NONE, MOVE_NONE}
++        .moves = {MOVE_FLAME_WHEEL, MOVE_DOUBLE_EDGE, MOVE_NONE, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_VULPIX,
+@@ -138,7 +138,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round3[] =
+         .species = SPECIES_WEEZING,
+         .lvl = 41,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_WILL_O_WISP, MOVE_FLAMETHROWER, MOVE_PROTECT, MOVE_NONE}
++        .moves = {MOVE_FIRE_BLAST, MOVE_FLAMETHROWER, MOVE_PROTECT, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_DUSCLOPS,
+@@ -160,31 +160,31 @@ static const struct PyramidWildMon sLevel50WildMons_Round4[] =
+         .species = SPECIES_DUNSPARCE,
+         .lvl = 42,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_SPITE, MOVE_TOXIC, MOVE_PROTECT, MOVE_NONE}
++        .moves = {MOVE_CURSE, MOVE_TOXIC, MOVE_PROTECT, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_BANETTE,
+         .lvl = 41,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_GRUDGE, MOVE_WILL_O_WISP, MOVE_NIGHT_SHADE, MOVE_NONE}
++        .moves = {MOVE_DESTINY_BOND, MOVE_WILL_O_WISP, MOVE_NIGHT_SHADE, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_MISDREAVUS,
+         .lvl = 42,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_GRUDGE, MOVE_SPITE, MOVE_SHADOW_BALL, MOVE_NONE}
++        .moves = {MOVE_DESTINY_BOND, MOVE_SPITE, MOVE_SHADOW_BALL, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_NINETALES,
+         .lvl = 42,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_GRUDGE, MOVE_WILL_O_WISP, MOVE_OVERHEAT, MOVE_NONE}
++        .moves = {MOVE_SPITE, MOVE_WILL_O_WISP, MOVE_OVERHEAT, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_ABSOL,
+         .lvl = 44,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_BITE, MOVE_AERIAL_ACE, MOVE_SHADOW_BALL, MOVE_PROTECT}
++        .moves = {MOVE_KNOCK_OFF, MOVE_AERIAL_ACE, MOVE_SHADOW_BALL, MOVE_PROTECT}
+     },
+     {
+         .species = SPECIES_DUSCLOPS,
+@@ -196,13 +196,13 @@ static const struct PyramidWildMon sLevel50WildMons_Round4[] =
+         .species = SPECIES_SHEDINJA,
+         .lvl = 45,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_GRUDGE, MOVE_TOXIC, MOVE_SPITE, MOVE_NONE}
++        .moves = {MOVE_CONFUSE_RAY, MOVE_TOXIC, MOVE_SAND_ATTACK, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_GENGAR,
+         .lvl = 45,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_GRUDGE, MOVE_SPITE, MOVE_NIGHT_SHADE, MOVE_NONE}
++        .moves = {MOVE_DISABLE, MOVE_SPITE, MOVE_NIGHT_SHADE, MOVE_NONE}
+     }
+ };
+ 
+@@ -282,7 +282,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round6[] =
+         .species = SPECIES_DIGLETT,
+         .lvl = 42,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_MAGNITUDE, MOVE_TOXIC}
++        .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_BULLDOZE, MOVE_TOXIC}
+     },
+     {
+         .species = SPECIES_TRAPINCH,
+@@ -316,7 +316,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round7[] =
+         .species = SPECIES_GLALIE,
+         .lvl = 41,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_ICE_BEAM, MOVE_CRUNCH, MOVE_PROTECT, MOVE_NONE}
++        .moves = {MOVE_ICE_BEAM, MOVE_BITE, MOVE_PROTECT, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_SNEASEL,
+@@ -340,7 +340,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round7[] =
+         .species = SPECIES_JYNX,
+         .lvl = 44,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_BLIZZARD, MOVE_LOVELY_KISS, MOVE_PSYCHIC, MOVE_NONE}
++        .moves = {MOVE_BLIZZARD, MOVE_SING, MOVE_PSYCHIC, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_CLOYSTER,
+@@ -380,7 +380,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round8[] =
+         .species = SPECIES_GENGAR,
+         .lvl = 42,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_DESTINY_BOND, MOVE_LICK, MOVE_SHADOW_BALL, MOVE_NONE}
++        .moves = {MOVE_CURSE, MOVE_LICK, MOVE_SHADOW_BALL, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_GOLEM,
+@@ -398,7 +398,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round8[] =
+         .species = SPECIES_SOLROCK,
+         .lvl = 44,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_EXPLOSION, MOVE_FIRE_SPIN, MOVE_PSYWAVE, MOVE_NONE}
++        .moves = {MOVE_EXPLOSION, MOVE_FLAMETHROWER, MOVE_CONFUSION, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_FORRETRESS,
+@@ -432,7 +432,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round9[] =
+         .species = SPECIES_EXEGGUTOR,
+         .lvl = 42,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_EGG_BOMB, MOVE_PSYCHIC, MOVE_HYPNOSIS, MOVE_NONE}
++        .moves = {MOVE_BODY_SLAM, MOVE_PSYCHIC, MOVE_HYPNOSIS, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_SLOWKING,
+@@ -490,7 +490,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round10[] =
+         .species = SPECIES_LUNATONE,
+         .lvl = 42,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_HYPNOSIS, MOVE_PSYWAVE, MOVE_EXPLOSION, MOVE_NONE}
++        .moves = {MOVE_HYPNOSIS, MOVE_CONFUSION, MOVE_EXPLOSION, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_SHUCKLE,
+@@ -524,7 +524,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round11[] =
+         .species = SPECIES_POLIWRATH,
+         .lvl = 41,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_SUBMISSION, MOVE_FOCUS_PUNCH, MOVE_SURF, MOVE_NONE}
++        .moves = {MOVE_SEISMIC_TOSS, MOVE_FOCUS_PUNCH, MOVE_SURF, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_HARIYAMA,
+@@ -594,7 +594,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round12[] =
+         .species = SPECIES_LAPRAS,
+         .lvl = 42,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_HAIL, MOVE_ICE_BEAM, MOVE_NONE, MOVE_NONE}
++        .moves = {MOVE_RAIN_DANCE, MOVE_ICE_BEAM, MOVE_NONE, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_CACTURNE,
+@@ -612,7 +612,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round12[] =
+         .species = SPECIES_WALREIN,
+         .lvl = 45,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_HAIL, MOVE_ICE_BEAM, MOVE_NONE, MOVE_NONE}
++        .moves = {MOVE_RAIN_DANCE, MOVE_ICE_BEAM, MOVE_NONE, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_GYARADOS,
+@@ -640,13 +640,13 @@ static const struct PyramidWildMon sLevel50WildMons_Round13[] =
+         .species = SPECIES_VENOMOTH,
+         .lvl = 46,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_SILVER_WIND, MOVE_POISON_POWDER, MOVE_SLEEP_POWDER, MOVE_PSYCHIC}
++        .moves = {MOVE_BUG_BUZZ, MOVE_POISON_POWDER, MOVE_SLEEP_POWDER, MOVE_PSYCHIC}
+     },
+     {
+         .species = SPECIES_SCIZOR,
+         .lvl = 46,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_QUICK_ATTACK, MOVE_METAL_CLAW, MOVE_FURY_CUTTER, MOVE_PURSUIT}
++        .moves = {MOVE_QUICK_ATTACK, MOVE_METAL_CLAW, MOVE_FURY_CUTTER, MOVE_THIEF}
+     },
+     {
+         .species = SPECIES_HERACROSS,
+@@ -670,7 +670,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round13[] =
+         .species = SPECIES_SHEDINJA,
+         .lvl = 50,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_SHADOW_BALL, MOVE_TOXIC, MOVE_SPITE, MOVE_GRUDGE}
++        .moves = {MOVE_SHADOW_BALL, MOVE_TOXIC, MOVE_CONFUSE_RAY, MOVE_HARDEN}
+     }
+ };
+ 
+@@ -686,13 +686,13 @@ static const struct PyramidWildMon sLevel50WildMons_Round14[] =
+         .species = SPECIES_SNEASEL,
+         .lvl = 42,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_ICE_BEAM, MOVE_TAUNT, MOVE_FEINT_ATTACK, MOVE_QUICK_ATTACK}
++        .moves = {MOVE_ICE_BEAM, MOVE_TAUNT, MOVE_BITE, MOVE_QUICK_ATTACK}
+     },
+     {
+         .species = SPECIES_CRAWDAUNT,
+         .lvl = 46,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_CRABHAMMER, MOVE_ICE_BEAM, MOVE_SURF, MOVE_NONE}
++        .moves = {MOVE_RAZOR_SHELL, MOVE_ICE_BEAM, MOVE_SURF, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_SHIFTRY,
+@@ -704,19 +704,19 @@ static const struct PyramidWildMon sLevel50WildMons_Round14[] =
+         .species = SPECIES_CACTURNE,
+         .lvl = 48,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_TOXIC, MOVE_GIGA_DRAIN, MOVE_NEEDLE_ARM, MOVE_NONE}
++        .moves = {MOVE_TOXIC, MOVE_GIGA_DRAIN, MOVE_SEED_BOMB, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_ABSOL,
+         .lvl = 48,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_BITE, MOVE_PROTECT, MOVE_SLASH, MOVE_NONE}
++        .moves = {MOVE_KNOCK_OFF, MOVE_PROTECT, MOVE_SLASH, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_HOUNDOOM,
+         .lvl = 50,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_OVERHEAT, MOVE_CRUNCH, MOVE_SHADOW_BALL, MOVE_PROTECT}
++        .moves = {MOVE_OVERHEAT, MOVE_FOUL_PLAY, MOVE_SHADOW_BALL, MOVE_PROTECT}
+     },
+     {
+         .species = SPECIES_UMBREON,
+@@ -732,7 +732,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round15[] =
+         .species = SPECIES_OCTILLERY,
+         .lvl = 42,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_OCTAZOOKA, MOVE_ICE_BEAM, MOVE_FIRE_BLAST, MOVE_NONE}
++        .moves = {MOVE_WATER_PULSE, MOVE_ICE_BEAM, MOVE_FIRE_BLAST, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_DEWGONG,
+@@ -802,7 +802,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round16[] =
+         .species = SPECIES_MISDREAVUS,
+         .lvl = 46,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_PERISH_SONG, MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_NONE}
++        .moves = {MOVE_PAIN_SPLIT, MOVE_SPITE, MOVE_MEAN_LOOK, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_SABLEYE,
+@@ -820,7 +820,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round16[] =
+         .species = SPECIES_SHEDINJA,
+         .lvl = 50,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_SHADOW_BALL, MOVE_SPITE, MOVE_GRUDGE, MOVE_PROTECT}
++        .moves = {MOVE_SHADOW_BALL, MOVE_CONFUSE_RAY, MOVE_HARDEN, MOVE_PROTECT}
+     },
+     {
+         .species = SPECIES_GENGAR,
+@@ -918,7 +918,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round18[] =
+         .species = SPECIES_GYARADOS,
+         .lvl = 48,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_EARTHQUAKE, MOVE_SURF, MOVE_THRASH, MOVE_BITE}
++        .moves = {MOVE_EARTHQUAKE, MOVE_SURF, MOVE_DOUBLE_EDGE, MOVE_BITE}
+     },
+     {
+         .species = SPECIES_KINGDRA,
+@@ -952,7 +952,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round19[] =
+         .species = SPECIES_RAICHU,
+         .lvl = 46,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_THUNDER, MOVE_THUNDER_WAVE, MOVE_SLAM, MOVE_NONE}
++        .moves = {MOVE_THUNDER, MOVE_THUNDER_WAVE, MOVE_BODY_SLAM, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_VAPOREON,
+@@ -992,7 +992,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round20[] =
+         .species = SPECIES_KANGASKHAN,
+         .lvl = 42,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_HYPER_BEAM, MOVE_FLAMETHROWER, MOVE_SURF, MOVE_DIZZY_PUNCH}
++        .moves = {MOVE_HYPER_BEAM, MOVE_FLAMETHROWER, MOVE_SURF, MOVE_HEADBUTT}
+     },
+     {
+         .species = SPECIES_SWELLOW,
+@@ -1022,7 +1022,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round20[] =
+         .species = SPECIES_FEAROW,
+         .lvl = 48,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_HYPER_BEAM, MOVE_FLY, MOVE_MIRROR_MOVE, MOVE_PROTECT}
++        .moves = {MOVE_HYPER_BEAM, MOVE_FLY, MOVE_ROOST, MOVE_PROTECT}
+     },
+     {
+         .species = SPECIES_SNORLAX,
+diff --git a/src/data/battle_frontier/battle_pyramid_open_level_wild_mons.h b/src/data/battle_frontier/battle_pyramid_open_level_wild_mons.h
+index c82b777c..795bf746 100644
+--- a/src/data/battle_frontier/battle_pyramid_open_level_wild_mons.h
++++ b/src/data/battle_frontier/battle_pyramid_open_level_wild_mons.h
+@@ -16,7 +16,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round1[] =
+         .species = SPECIES_PIKACHU,
+         .lvl = 13,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_THUNDER_WAVE, MOVE_THUNDERBOLT, MOVE_SLAM, MOVE_NONE}
++        .moves = {MOVE_THUNDER_WAVE, MOVE_THUNDERBOLT, MOVE_BODY_SLAM, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_ELECTABUZZ,
+@@ -62,7 +62,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round2[] =
+         .species = SPECIES_ROSELIA,
+         .lvl = 14,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_TOXIC, MOVE_GIGA_DRAIN, MOVE_MAGICAL_LEAF, MOVE_PETAL_DANCE}
++        .moves = {MOVE_TOXIC, MOVE_GIGA_DRAIN, MOVE_MAGICAL_LEAF, MOVE_LEAF_STORM}
+     },
+     {
+         .species = SPECIES_BUTTERFREE,
+@@ -138,7 +138,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round3[] =
+         .species = SPECIES_WEEZING,
+         .lvl = 6,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_WILL_O_WISP, MOVE_FLAMETHROWER, MOVE_PROTECT, MOVE_NONE}
++        .moves = {MOVE_FIRE_BLAST, MOVE_FLAMETHROWER, MOVE_PROTECT, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_DUSCLOPS,
+@@ -160,31 +160,31 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round4[] =
+         .species = SPECIES_DUNSPARCE,
+         .lvl = 10,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_SPITE, MOVE_TOXIC, MOVE_PROTECT, MOVE_NONE}
++        .moves = {MOVE_CURSE, MOVE_TOXIC, MOVE_PROTECT, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_BANETTE,
+         .lvl = 8,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_GRUDGE, MOVE_WILL_O_WISP, MOVE_NIGHT_SHADE, MOVE_NONE}
++        .moves = {MOVE_DESTINY_BOND, MOVE_WILL_O_WISP, MOVE_NIGHT_SHADE, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_MISDREAVUS,
+         .lvl = 8,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_GRUDGE, MOVE_SPITE, MOVE_SHADOW_BALL, MOVE_NONE}
++        .moves = {MOVE_DESTINY_BOND, MOVE_SPITE, MOVE_SHADOW_BALL, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_NINETALES,
+         .lvl = 6,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_GRUDGE, MOVE_WILL_O_WISP, MOVE_OVERHEAT, MOVE_NONE}
++        .moves = {MOVE_SPITE, MOVE_WILL_O_WISP, MOVE_OVERHEAT, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_ABSOL,
+         .lvl = 10,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_BITE, MOVE_AERIAL_ACE, MOVE_SHADOW_BALL, MOVE_PROTECT}
++        .moves = {MOVE_KNOCK_OFF, MOVE_AERIAL_ACE, MOVE_SHADOW_BALL, MOVE_PROTECT}
+     },
+     {
+         .species = SPECIES_DUSCLOPS,
+@@ -196,13 +196,13 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round4[] =
+         .species = SPECIES_SHEDINJA,
+         .lvl = 5,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_GRUDGE, MOVE_TOXIC, MOVE_SPITE, MOVE_NONE}
++        .moves = {MOVE_CONFUSE_RAY, MOVE_TOXIC, MOVE_SAND_ATTACK, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_GENGAR,
+         .lvl = 5,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_GRUDGE, MOVE_SPITE, MOVE_NIGHT_SHADE, MOVE_NONE}
++        .moves = {MOVE_DESTINY_BOND, MOVE_SPITE, MOVE_NIGHT_SHADE, MOVE_NONE}
+     }
+ };
+ 
+@@ -282,7 +282,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round6[] =
+         .species = SPECIES_DIGLETT,
+         .lvl = 8,
+         .abilityNum = 1,
+-        .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_MAGNITUDE, MOVE_TOXIC}
++        .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_BULLDOZE, MOVE_TOXIC}
+     },
+     {
+         .species = SPECIES_TRAPINCH,
+@@ -316,7 +316,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round7[] =
+         .species = SPECIES_GLALIE,
+         .lvl = 10,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_ICE_BEAM, MOVE_CRUNCH, MOVE_PROTECT, MOVE_NONE}
++        .moves = {MOVE_ICE_BEAM, MOVE_BITE, MOVE_PROTECT, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_SNEASEL,
+@@ -340,7 +340,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round7[] =
+         .species = SPECIES_JYNX,
+         .lvl = 6,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_BLIZZARD, MOVE_LOVELY_KISS, MOVE_PSYCHIC, MOVE_NONE}
++        .moves = {MOVE_BLIZZARD, MOVE_SING, MOVE_PSYCHIC, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_CLOYSTER,
+@@ -398,7 +398,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round8[] =
+         .species = SPECIES_SOLROCK,
+         .lvl = 5,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_EXPLOSION, MOVE_FIRE_SPIN, MOVE_PSYWAVE, MOVE_NONE}
++        .moves = {MOVE_EXPLOSION, MOVE_FLAMETHROWER, MOVE_CONFUSION, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_FORRETRESS,
+@@ -432,7 +432,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round9[] =
+         .species = SPECIES_EXEGGUTOR,
+         .lvl = 8,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_EGG_BOMB, MOVE_PSYCHIC, MOVE_HYPNOSIS, MOVE_NONE}
++        .moves = {MOVE_BODY_SLAM, MOVE_PSYCHIC, MOVE_HYPNOSIS, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_SLOWKING,
+@@ -490,7 +490,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round10[] =
+         .species = SPECIES_LUNATONE,
+         .lvl = 8,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_HYPNOSIS, MOVE_PSYWAVE, MOVE_EXPLOSION, MOVE_NONE}
++        .moves = {MOVE_HYPNOSIS, MOVE_CONFUSION, MOVE_EXPLOSION, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_SHUCKLE,
+@@ -524,7 +524,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round11[] =
+         .species = SPECIES_POLIWRATH,
+         .lvl = 10,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_SUBMISSION, MOVE_FOCUS_PUNCH, MOVE_SURF, MOVE_NONE}
++        .moves = {MOVE_SEISMIC_TOSS, MOVE_FOCUS_PUNCH, MOVE_SURF, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_HARIYAMA,
+@@ -594,7 +594,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round12[] =
+         .species = SPECIES_LAPRAS,
+         .lvl = 8,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_HAIL, MOVE_ICE_BEAM, MOVE_NONE, MOVE_NONE}
++        .moves = {MOVE_RAIN_DANCE, MOVE_ICE_BEAM, MOVE_NONE, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_CACTURNE,
+@@ -612,7 +612,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round12[] =
+         .species = SPECIES_WALREIN,
+         .lvl = 5,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_HAIL, MOVE_ICE_BEAM, MOVE_NONE, MOVE_NONE}
++        .moves = {MOVE_RAIN_DANCE, MOVE_ICE_BEAM, MOVE_NONE, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_GYARADOS,
+@@ -640,13 +640,13 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round13[] =
+         .species = SPECIES_VENOMOTH,
+         .lvl = 8,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_SILVER_WIND, MOVE_POISON_POWDER, MOVE_SLEEP_POWDER, MOVE_PSYCHIC}
++        .moves = {MOVE_BUG_BUZZ, MOVE_POISON_POWDER, MOVE_SLEEP_POWDER, MOVE_PSYCHIC}
+     },
+     {
+         .species = SPECIES_SCIZOR,
+         .lvl = 6,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_QUICK_ATTACK, MOVE_METAL_CLAW, MOVE_FURY_CUTTER, MOVE_PURSUIT}
++        .moves = {MOVE_QUICK_ATTACK, MOVE_METAL_CLAW, MOVE_FURY_CUTTER, MOVE_THIEF}
+     },
+     {
+         .species = SPECIES_HERACROSS,
+@@ -670,7 +670,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round13[] =
+         .species = SPECIES_SHEDINJA,
+         .lvl = 5,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_SHADOW_BALL, MOVE_TOXIC, MOVE_SPITE, MOVE_GRUDGE}
++        .moves = {MOVE_SHADOW_BALL, MOVE_TOXIC, MOVE_CONFUSE_RAY, MOVE_HARDEN}
+     }
+ };
+ 
+@@ -686,7 +686,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round14[] =
+         .species = SPECIES_SNEASEL,
+         .lvl = 10,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_ICE_BEAM, MOVE_TAUNT, MOVE_FEINT_ATTACK, MOVE_QUICK_ATTACK}
++        .moves = {MOVE_ICE_BEAM, MOVE_TAUNT, MOVE_BITE, MOVE_QUICK_ATTACK}
+     },
+     {
+         .species = SPECIES_CRAWDAUNT,
+@@ -704,13 +704,13 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round14[] =
+         .species = SPECIES_CACTURNE,
+         .lvl = 6,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_TOXIC, MOVE_GIGA_DRAIN, MOVE_NEEDLE_ARM, MOVE_NONE}
++        .moves = {MOVE_TOXIC, MOVE_GIGA_DRAIN, MOVE_SEED_BOMB, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_ABSOL,
+         .lvl = 6,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_BITE, MOVE_PROTECT, MOVE_SLASH, MOVE_NONE}
++        .moves = {MOVE_KNOCK_OFF, MOVE_PROTECT, MOVE_SLASH, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_HOUNDOOM,
+@@ -732,7 +732,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round15[] =
+         .species = SPECIES_OCTILLERY,
+         .lvl = 10,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_OCTAZOOKA, MOVE_ICE_BEAM, MOVE_FIRE_BLAST, MOVE_NONE}
++        .moves = {MOVE_WATER_PULSE, MOVE_ICE_BEAM, MOVE_FIRE_BLAST, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_DEWGONG,
+@@ -820,7 +820,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round16[] =
+         .species = SPECIES_SHEDINJA,
+         .lvl = 5,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_SHADOW_BALL, MOVE_SPITE, MOVE_GRUDGE, MOVE_PROTECT}
++        .moves = {MOVE_SHADOW_BALL, MOVE_CONFUSE_RAY, MOVE_HARDEN, MOVE_PROTECT}
+     },
+     {
+         .species = SPECIES_GENGAR,
+@@ -952,7 +952,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round19[] =
+         .species = SPECIES_RAICHU,
+         .lvl = 8,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_THUNDER, MOVE_THUNDER_WAVE, MOVE_SLAM, MOVE_NONE}
++        .moves = {MOVE_THUNDER, MOVE_THUNDER_WAVE, MOVE_BODY_SLAM, MOVE_NONE}
+     },
+     {
+         .species = SPECIES_VAPOREON,
+@@ -992,7 +992,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round20[] =
+         .species = SPECIES_KANGASKHAN,
+         .lvl = 10,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_HYPER_BEAM, MOVE_FLAMETHROWER, MOVE_SURF, MOVE_DIZZY_PUNCH}
++        .moves = {MOVE_HYPER_BEAM, MOVE_FLAMETHROWER, MOVE_SURF, MOVE_HEADBUTT}
+     },
+     {
+         .species = SPECIES_SWELLOW,
+@@ -1022,7 +1022,7 @@ static const struct PyramidWildMon sOpenLevelWildMons_Round20[] =
+         .species = SPECIES_FEAROW,
+         .lvl = 6,
+         .abilityNum = ABILITY_RANDOM,
+-        .moves = {MOVE_HYPER_BEAM, MOVE_FLY, MOVE_MIRROR_MOVE, MOVE_PROTECT}
++        .moves = {MOVE_HYPER_BEAM, MOVE_FLY, MOVE_ROOST, MOVE_PROTECT}
+     },
+     {
+         .species = SPECIES_SNORLAX,
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 9de53461..c771ea19 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -17369,11 +17369,11 @@ Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+ === TRAINER_LUCY ===
+-Name: LUCY
++Name: MIRA
+ Class: Pike Queen
+-Pic: Pike Queen Lucy
++Pic: Elite Four Phoebe
+ Gender: Female
+-Music: Male
++Music: Female
+ Double Battle: No
+ AI: Basic Trainer
+ 
+@@ -17382,11 +17382,11 @@ Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+ === TRAINER_BRANDON ===
+-Name: BRANDON
++Name: PETRA
+ Class: Pyramid King
+-Pic: Pyramid King Brandon
+-Gender: Male
+-Music: Male
++Pic: Elite Four Glacia
++Gender: Female
++Music: Female
+ Double Battle: No
+ AI: Basic Trainer
+ 
+diff --git a/src/frontier_util.c b/src/frontier_util.c
+index ca4ea5be..27b13573 100644
+--- a/src/frontier_util.c
++++ b/src/frontier_util.c
+@@ -188,15 +188,15 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
+     [FRONTIER_FACILITY_PIKE] =
+     {
+         .trainerId = TRAINER_LUCY,
+-        .objEventGfx = OBJ_EVENT_GFX_LUCY,
++        .objEventGfx = OBJ_EVENT_GFX_PHOEBE,
+         .isFemale = TRUE,
+         .lostTexts = {
+-            COMPOUND_STRING("Urk…"), //Silver
+-            COMPOUND_STRING("Darn!") //Gold
++            COMPOUND_STRING("My ghosts like you."),
++            COMPOUND_STRING("Even my ghosts are impressed.")
+         },
+         .wonTexts = {
+-            COMPOUND_STRING("Humph…"), //Silver
+-            COMPOUND_STRING("Hah!")    //Gold
++            COMPOUND_STRING("Take a moment. The lamps will wait."),
++            COMPOUND_STRING("Come back when the lamps are lit.")
+         },
+         .battledBit = {1 << 10, 1 << 11},
+         .streakAppearances = {28, 140, 56, 1},
+@@ -206,23 +206,15 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
+     [FRONTIER_FACILITY_PYRAMID] =
+     {
+         .trainerId = TRAINER_BRANDON,
+-        .objEventGfx = OBJ_EVENT_GFX_BRANDON,
+-        .isFemale = FALSE,
++        .objEventGfx = OBJ_EVENT_GFX_GLACIA,
++        .isFemale = TRUE,
+         .lostTexts = {
+-            COMPOUND_STRING(
+-                "That's it! You've done great!\n"
+-                "You've worked hard for this!"), //Silver
+-            COMPOUND_STRING(
+-                "That's it! You've done it!\n"
+-                "You kept working for this!")    //Gold
++            COMPOUND_STRING("You kept steady all the way up."),
++            COMPOUND_STRING("You read the battle like a good log.")
+         },
+         .wonTexts = {
+-            COMPOUND_STRING(
+-                "Hey! What's wrong with you!\n"
+-                "Let's see some effort! Get up!"),       //Silver
+-            COMPOUND_STRING(
+-                "Hey! Don't you give up now!\n"
+-                "Get up! Don't lose faith in yourself!") //Gold
++            COMPOUND_STRING("Catch your breath. Try again."),
++            COMPOUND_STRING("Give your team a rest first.")
+         },
+         .battledBit = {1 << 12, 1 << 13},
+         .streakAppearances = {21, 70, 35, 0},
+@@ -523,55 +515,55 @@ static const struct FrontierBrainMon sFrontierBrainsMons[][2][FRONTIER_PARTY_SIZ
+         // Silver Symbol.
+         {
+             {
+-                .species = SPECIES_SEVIPER,
+-                .heldItem = ITEM_QUICK_CLAW,
++                .species = SPECIES_FROSLASS,
++                .heldItem = ITEM_FOCUS_SASH,
+                 .fixedIV = 16,
+-                .nature = NATURE_BRAVE,
+-                .evs = {252, 0, 252, 0, 6, 0},
+-                .moves = {MOVE_SWAGGER, MOVE_CRUNCH, MOVE_POISON_FANG, MOVE_GIGA_DRAIN},
++                .nature = NATURE_TIMID,
++                .evs = {4, 0, 0, 252, 0, 252},
++                .moves = {MOVE_ICE_BEAM, MOVE_SHADOW_BALL, MOVE_THUNDER_WAVE, MOVE_TAUNT},
+             },
+             {
+-                .species = SPECIES_SHUCKLE,
+-                .heldItem = ITEM_CHESTO_BERRY,
++                .species = SPECIES_MIMIKYU,
++                .heldItem = ITEM_LUM_BERRY,
+                 .fixedIV = 16,
+-                .nature = NATURE_BOLD,
+-                .evs = {252, 0, 0, 0, 106, 252},
+-                .moves = {MOVE_TOXIC, MOVE_SANDSTORM, MOVE_PROTECT, MOVE_REST},
++                .nature = NATURE_JOLLY,
++                .evs = {4, 252, 0, 0, 0, 252},
++                .moves = {MOVE_WOOD_HAMMER, MOVE_SHADOW_CLAW, MOVE_SHADOW_SNEAK, MOVE_SWORDS_DANCE},
+             },
+             {
+-                .species = SPECIES_MILOTIC,
+-                .heldItem = ITEM_LEFTOVERS,
++                .species = SPECIES_CHANDELURE,
++                .heldItem = ITEM_SITRUS_BERRY,
+                 .fixedIV = 16,
+                 .nature = NATURE_MODEST,
+-                .evs = {152, 0, 100, 0, 152, 106},
+-                .moves = {MOVE_ICE_BEAM, MOVE_MIRROR_COAT, MOVE_SURF, MOVE_RECOVER},
++                .evs = {252, 0, 0, 252, 4, 0},
++                .moves = {MOVE_FLAMETHROWER, MOVE_SHADOW_BALL, MOVE_PSYCHIC, MOVE_WILL_O_WISP},
+             },
+         },
+         // Gold Symbol.
+         {
+             {
+-                .species = SPECIES_SEVIPER,
+-                .heldItem = ITEM_FOCUS_BAND,
++                .species = SPECIES_GENGAR,
++                .heldItem = ITEM_LIFE_ORB,
+                 .fixedIV = MAX_PER_STAT_IVS,
+-                .nature = NATURE_BOLD,
+-                .evs = {252, 0, 0, 0, 252, 6},
+-                .moves = {MOVE_SWAGGER, MOVE_CRUNCH, MOVE_SLUDGE_BOMB, MOVE_GIGA_DRAIN},
++                .nature = NATURE_TIMID,
++                .evs = {4, 0, 0, 252, 0, 252},
++                .moves = {MOVE_SHADOW_BALL, MOVE_SLUDGE_BOMB, MOVE_THUNDERBOLT, MOVE_DESTINY_BOND},
+             },
+             {
+-                .species = SPECIES_STEELIX,
+-                .heldItem = ITEM_BRIGHT_POWDER,
++                .species = SPECIES_MISMAGIUS,
++                .heldItem = ITEM_LEFTOVERS,
+                 .fixedIV = MAX_PER_STAT_IVS,
+-                .nature = NATURE_BRAVE,
+-                .evs = {252, 0, 0, 0, 6, 252},
+-                .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_EXPLOSION, MOVE_SCREECH},
++                .nature = NATURE_TIMID,
++                .evs = {252, 0, 0, 4, 0, 252},
++                .moves = {MOVE_SHADOW_BALL, MOVE_MYSTICAL_FIRE, MOVE_CALM_MIND, MOVE_PAIN_SPLIT},
+             },
+             {
+-                .species = SPECIES_GYARADOS,
+-                .heldItem = ITEM_CHESTO_BERRY,
++                .species = SPECIES_DUSKNOIR,
++                .heldItem = ITEM_SITRUS_BERRY,
+                 .fixedIV = MAX_PER_STAT_IVS,
+                 .nature = NATURE_ADAMANT,
+-                .evs = {252, 6, 0, 0, 0, 252},
+-                .moves = {MOVE_DRAGON_DANCE, MOVE_BODY_SLAM, MOVE_ROAR, MOVE_REST},
++                .evs = {252, 252, 4, 0, 0, 0},
++                .moves = {MOVE_SHADOW_PUNCH, MOVE_SHADOW_SNEAK, MOVE_ICE_PUNCH, MOVE_WILL_O_WISP},
+             },
+         },
+     },
+@@ -580,55 +572,55 @@ static const struct FrontierBrainMon sFrontierBrainsMons[][2][FRONTIER_PARTY_SIZ
+         // Silver Symbol.
+         {
+             {
+-                .species = SPECIES_REGIROCK,
+-                .heldItem = ITEM_QUICK_CLAW,
++                .species = SPECIES_ABOMASNOW,
++                .heldItem = ITEM_ICY_ROCK,
+                 .fixedIV = 16,
+-                .nature = NATURE_ADAMANT,
+-                .evs = {152, 152, 0, 0, 106, 100},
+-                .moves = {MOVE_EXPLOSION, MOVE_HAMMER_ARM, MOVE_EARTHQUAKE, MOVE_ANCIENT_POWER},
++                .nature = NATURE_MODEST,
++                .evs = {252, 0, 4, 252, 0, 0},
++                .moves = {MOVE_BLIZZARD, MOVE_GIGA_DRAIN, MOVE_LEECH_SEED, MOVE_PROTECT},
+             },
+             {
+-                .species = SPECIES_REGISTEEL,
+-                .heldItem = ITEM_LEFTOVERS,
++                .species = SPECIES_FROSLASS,
++                .heldItem = ITEM_FOCUS_SASH,
+                 .fixedIV = 16,
+-                .nature = NATURE_ADAMANT,
+-                .evs = {152, 152, 0, 0, 6, 200},
+-                .moves = {MOVE_EARTHQUAKE, MOVE_METAL_CLAW, MOVE_TOXIC, MOVE_IRON_DEFENSE},
++                .nature = NATURE_TIMID,
++                .evs = {4, 0, 0, 252, 0, 252},
++                .moves = {MOVE_ICE_BEAM, MOVE_THUNDER_WAVE, MOVE_HEX, MOVE_DESTINY_BOND},
+             },
+             {
+-                .species = SPECIES_REGICE,
+-                .heldItem = ITEM_CHESTO_BERRY,
++                .species = SPECIES_WALREIN,
++                .heldItem = ITEM_SITRUS_BERRY,
+                 .fixedIV = 16,
+-                .nature = NATURE_MODEST,
+-                .evs = {106, 0, 152, 0, 100, 152},
+-                .moves = {MOVE_ICE_BEAM, MOVE_AMNESIA, MOVE_THUNDER, MOVE_REST},
++                .nature = NATURE_BOLD,
++                .evs = {252, 0, 252, 4, 0, 0},
++                .moves = {MOVE_ICE_BEAM, MOVE_SURF, MOVE_YAWN, MOVE_PROTECT},
+             },
+         },
+         // Gold Symbol.
+         {
+             {
+-                .species = SPECIES_ARTICUNO,
+-                .heldItem = ITEM_SCOPE_LENS,
++                .species = SPECIES_NINETALES_ALOLA,
++                .heldItem = ITEM_LIGHT_CLAY,
+                 .fixedIV = MAX_PER_STAT_IVS,
+-                .nature = NATURE_MILD,
+-                .evs = {6, 0, 252, 252, 0, 0},
+-                .moves = {MOVE_BLIZZARD, MOVE_WATER_PULSE, MOVE_AERIAL_ACE, MOVE_REFLECT},
++                .nature = NATURE_TIMID,
++                .evs = {252, 0, 0, 4, 0, 252},
++                .moves = {MOVE_FREEZE_DRY, MOVE_MOONBLAST, MOVE_REFLECT, MOVE_ENCORE},
+             },
+             {
+-                .species = SPECIES_ZAPDOS,
+-                .heldItem = ITEM_LUM_BERRY,
++                .species = SPECIES_MAMOSWINE,
++                .heldItem = ITEM_LIFE_ORB,
+                 .fixedIV = MAX_PER_STAT_IVS,
+-                .nature = NATURE_MILD,
+-                .evs = {6, 0, 252, 252, 0, 0},
+-                .moves = {MOVE_THUNDER, MOVE_PROTECT, MOVE_DRILL_PECK, MOVE_LIGHT_SCREEN},
++                .nature = NATURE_ADAMANT,
++                .evs = {4, 252, 0, 0, 0, 252},
++                .moves = {MOVE_ICICLE_CRASH, MOVE_ICE_SHARD, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE},
+             },
+             {
+-                .species = SPECIES_MOLTRES,
+-                .heldItem = ITEM_BRIGHT_POWDER,
++                .species = SPECIES_FROSMOTH,
++                .heldItem = ITEM_LEFTOVERS,
+                 .fixedIV = MAX_PER_STAT_IVS,
+-                .nature = NATURE_MILD,
+-                .evs = {6, 0, 252, 252, 0, 0},
+-                .moves = {MOVE_FIRE_BLAST, MOVE_HYPER_BEAM, MOVE_AERIAL_ACE, MOVE_SAFEGUARD},
++                .nature = NATURE_MODEST,
++                .evs = {252, 0, 4, 252, 0, 0},
++                .moves = {MOVE_ICE_BEAM, MOVE_BUG_BUZZ, MOVE_GIGA_DRAIN, MOVE_CALM_MIND},
+             },
+         },
+     },
+diff --git a/data/maps/BattleFrontier_BattlePyramidFloor/scripts.inc b/data/maps/BattleFrontier_BattlePyramidFloor/scripts.inc
+index f8b7f786..6440b465 100644
+--- a/data/maps/BattleFrontier_BattlePyramidFloor/scripts.inc
++++ b/data/maps/BattleFrontier_BattlePyramidFloor/scripts.inc
+@@ -5,6 +5,8 @@ BattleFrontier_BattlePyramidFloor_MapScripts::
+ 	.byte 0
+ 
+ BattleFrontier_BattlePyramidFloor_OnFrame:
++	map_script_2 VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING, BattleFrontier_BattlePyramid_EventScript_WarpToLobby
++	map_script_2 VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
+ 	map_script_2 VAR_TEMP_D, 1, BattleFrontier_BattlePyramidFloor_EventScript_UpdateLight
+ 	map_script_2 VAR_TEMP_PLAYING_PYRAMID_MUSIC, 0, BattleFrontier_BattlePyramidFloor_EventScript_PlayPyramidMusic
+ 	map_script_2 VAR_TEMP_F, 1, BattleFrontier_BattlePyramidFloor_EventScript_ShowMapName
+@@ -41,21 +43,28 @@ BattleFrontier_BattlePyramidFloor_OnResume:
+ 	frontier_getstatus
+ 	switch VAR_TEMP_CHALLENGE_STATUS
+ 	case 0, BattleFrontier_BattlePyramidFloor_EventScript_ReadyChallenge
+-	case CHALLENGE_STATUS_SAVING, BattleFrontier_BattlePyramid_EventScript_WarpToLobby
++	case CHALLENGE_STATUS_SAVING, BattleFrontier_BattlePyramid_EventScript_DeferLobbyWarp
+ 	case CHALLENGE_STATUS_PAUSED, BattleFrontier_BattlePyramidFloor_EventScript_ReadyChallenge
+ 	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
+ 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, BattleFrontier_BattlePyramidFloor_EventScript_ResetParty
+ 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, BattleFrontier_BattlePyramidFloor_EventScript_ResetParty
+ 	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattlePyramidFloor_EventScript_ResetParty
+-	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
+-	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
+-	goto_if_eq VAR_RESULT, B_OUTCOME_FORFEITED, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
++	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, BattleFrontier_BattlePyramid_EventScript_DeferLobbyLoss
++	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, BattleFrontier_BattlePyramid_EventScript_DeferLobbyLoss
++	goto_if_eq VAR_RESULT, B_OUTCOME_FORFEITED, BattleFrontier_BattlePyramid_EventScript_DeferLobbyLoss
+ 	frontier_isbattletype BATTLE_TYPE_TRAINER  @ VAR_RESULT seems to be ignored here
+ 	setvar VAR_TEMP_D, 1
+ BattleFrontier_BattlePyramidFloor_EventScript_ResetParty::
+ 	pyramid_resetparty
+ 	end
+ 
++@ A resume script runs while the map is still being loaded.
++@ Let the frame table start the warp after overworld tasks can run.
++BattleFrontier_BattlePyramid_EventScript_DeferLobbyLoss::
++	setvar VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST
++BattleFrontier_BattlePyramid_EventScript_DeferLobbyWarp::
++	end
++
+ BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost::
+ 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST
+ 	pyramid_set PYRAMID_DATA_TRAINER_FLAGS, 255
+diff --git a/data/maps/BattleFrontier_BattlePyramidTop/scripts.inc b/data/maps/BattleFrontier_BattlePyramidTop/scripts.inc
+index 6ed678d5..474f32c2 100644
+--- a/data/maps/BattleFrontier_BattlePyramidTop/scripts.inc
++++ b/data/maps/BattleFrontier_BattlePyramidTop/scripts.inc
+@@ -31,15 +31,17 @@ BattleFrontier_BattlePyramidTop_EventScript_CheckChallengeStatus::
+ 	frontier_getstatus
+ 	switch VAR_TEMP_CHALLENGE_STATUS
+ 	case 0, BattleFrontier_BattlePyramidTop_EventScript_ReadyChallenge
+-	case CHALLENGE_STATUS_SAVING, BattleFrontier_BattlePyramid_EventScript_WarpToLobby
++	case CHALLENGE_STATUS_SAVING, BattleFrontier_BattlePyramid_EventScript_DeferLobbyWarp
+ 	case CHALLENGE_STATUS_PAUSED, BattleFrontier_BattlePyramidTop_EventScript_ReadyChallenge
+ 	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
+-	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
+-	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
+-	goto_if_eq VAR_RESULT, B_OUTCOME_FORFEITED, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
++	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, BattleFrontier_BattlePyramid_EventScript_DeferLobbyLoss
++	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, BattleFrontier_BattlePyramid_EventScript_DeferLobbyLoss
++	goto_if_eq VAR_RESULT, B_OUTCOME_FORFEITED, BattleFrontier_BattlePyramid_EventScript_DeferLobbyLoss
+ 	end
+ 
+ BattleFrontier_BattlePyramidTop_OnFrame:
++	map_script_2 VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING, BattleFrontier_BattlePyramid_EventScript_WarpToLobby
++	map_script_2 VAR_TEMP_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
+ 	map_script_2 VAR_TEMP_PLAYING_PYRAMID_MUSIC, 0, BattleFrontier_BattlePyramidTop_EventScript_PlayPyramidMusic
+ 	map_script_2 VAR_TEMP_F, 1, BattleFrontier_BattlePyramidTop_EventScript_ShowMapName
+ 	.2byte 0
