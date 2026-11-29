@@ -16770,6 +16770,27 @@ diff --git a/src/overworld.c b/src/overworld.c
      {
          if (pendingCoords)
              SetWarpDestinationToContinueGameWarp();
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2798,7 +2798,16 @@
+         bool32 leagueGateDoor = location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE)
+                               && position.x == 15 && position.y == 5 && MeridianHasAllBadges()
+                               && FlagGet(FLAG_MERIDIAN_VR_FINN_DONE);
+-        if (!openMoorGate && !leagueGateDoor && UNPACK_COLLISION(block) != 0)
++        // The Gull's Rest seam rebuild enclosed former walkable positions.
++        bool32 gullsRestHarborCove = location->mapNum == MAP_NUM(MAP_MERIDIAN_GULLS_REST_HARBOR)
++                                 && position.x >= 42 && position.y <= 26
++                                 && MetatileBehavior_IsSurfableWaterOrUnderwater(
++                                     GetLayoutMetatileBehavior(layout, UNPACK_METATILE(block)));
++        bool32 gullsRestHeightsLedge = location->mapNum == MAP_NUM(MAP_MERIDIAN_GULLS_REST_HEIGHTS)
++                                    && (position.x == 9 || position.x == 10) && position.y == 28;
++        if (gullsRestHarborCove || gullsRestHeightsLedge)
++            position = sResumePositions[location->mapNum];
++        else if (!openMoorGate && !leagueGateDoor && UNPACK_COLLISION(block) != 0)
+             position = GetMeridianShoreResumePosition(location->mapNum, position, sResumePositions[location->mapNum]);
+         else if (location->mapNum == MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_1F)
+               && UNPACK_ELEVATION(block) == ELEVATION_MULTI_LEVEL)
 diff --git a/src/frontier_pass.c b/src/frontier_pass.c
 --- a/src/frontier_pass.c
 +++ b/src/frontier_pass.c
