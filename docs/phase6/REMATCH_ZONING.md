@@ -75,7 +75,9 @@ A full sweep can substantially overlevel a player. The Glacier sweep alone can f
 
 ## Gull's Rest and delivery
 
-The existing Gull's Rest Rematch Hall (map 131) already has a host at **(5,3)** and an exit to harbor warp slot **1**. After the Hall of Fame, let the host offer one-on-one challenge bouts via an opponent menu. Use new parties for Gemma, Isla, Tilda, Orrin, Renn, Halda, Corwin, Petra and Finn, in that order in slots **755–763**. Start the design around Lv. 60–64 for Leaders and Lv. 64 for Finn. Give the player an ordinary clinic trip between bouts via the existing exit. Use independent repeatable battle scripts behind the champion gate, with no badge, TM, story, or credits callbacks and no entry in the route rematch table. Keep these rewards out of the route model. Review teams and dialogue as a separate Hall slice. [Hall object and warp](../../game/data/maps/MeridianGullsRestRematchHall/map.json) · [G0 layout](GAUNTLET_ZONING.md#g0-reservations-sol)
+The Gull's Rest Rematch Hall (map 131) uses the existing host at **(5,3)** and the exit to Harbor warp slot **1**. After the Hall of Fame, the host offers five-Pokémon singles bouts against Gemma, Isla, Tilda, Orrin, Renn, Halda, Corwin, Petra and the rival, in that order in slots **755–763**. The rival uses shared bout ID **763** with Rowan's trainer data or Marin's alternate data in slot **768**. Gym Leader teams span Lv. 60–69 and the rival team spans Lv. 64–70. Stamp **0x2AB** clears the ten reclaimed bits once on a legacy Continue.
+
+Each bout gives normal battle EXP and prize money. Opponents are available again immediately, and the player can heal at the clinic west of the hall. The host clears the bout's own defeat bit before battle and after a win. Gym and story callbacks, badges, TMs, credits and Vs. Seeker are outside the hall rules. Iona joins in postgame chapter 5. [Hall object and warp](../../game/data/maps/MeridianGullsRestRematchHall/map.json) · [Hall scripts](../../game/data/maps/MeridianGullsRestRematchHall/scripts.pory)
 
 | Slice | Size and review |
 | --- | --- |

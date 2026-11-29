@@ -40330,3 +40330,825 @@ index 2640be54..7aaffc6e 100644
      LoadSaveblockMapHeader();
      ClearDiveAndHoleWarps();
      trainerHillMapId = GetCurrentTrainerHillMapId();
+diff --git a/data/maps/Route104/scripts.inc b/data/maps/Route104/scripts.inc
+index 274bbef8..94bc4aa1 100644
+--- a/data/maps/Route104/scripts.inc
++++ b/data/maps/Route104/scripts.inc
+@@ -159,7 +159,6 @@ Route104_EventScript_RestoreMusic::
+ 	return
+ 
+ Route104_EventScript_BattleMayTreecko::
+-	trainerbattle_no_intro TRAINER_MAY_RUSTBORO_TREECKO, Route104_Text_MayDefeat
+ 	setflag FLAG_DEFEATED_RIVAL_ROUTE_104
+ 	goto Route104_EventScript_MayDefeated
+ 	end
+diff --git a/data/maps/Route117/scripts.inc b/data/maps/Route117/scripts.inc
+index 03c82a71..cc514f1a 100644
+--- a/data/maps/Route117/scripts.inc
++++ b/data/maps/Route117/scripts.inc
+@@ -200,17 +200,14 @@ Route117_EventScript_RematchMeg::
+ 	end
+ 
+ Route117_EventScript_Melina::
+-	trainerbattle_single TRAINER_MELINA, Route117_Text_MelinaIntro, Route117_Text_MelinaDefeat
+ 	msgbox Route117_Text_MelinaPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route117_EventScript_Brandi::
+-	trainerbattle_single TRAINER_BRANDI, Route117_Text_BrandiIntro, Route117_Text_BrandiDefeat
+ 	msgbox Route117_Text_BrandiPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route117_EventScript_Aisha::
+-	trainerbattle_single TRAINER_AISHA, Route117_Text_AishaIntro, Route117_Text_AishaDefeat
+ 	msgbox Route117_Text_AishaPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route119/scripts.inc b/data/maps/Route119/scripts.inc
+index 351c2127..1b8f1719 100644
+--- a/data/maps/Route119/scripts.inc
++++ b/data/maps/Route119/scripts.inc
+@@ -408,17 +408,14 @@ Route119_EventScript_Chris::
+ 	end
+ 
+ Route119_EventScript_Fabian::
+-	trainerbattle_single TRAINER_FABIAN, Route119_Text_FabianIntro, Route119_Text_FabianDefeat
+ 	msgbox Route119_Text_FabianPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route119_EventScript_Dayton::
+-	trainerbattle_single TRAINER_DAYTON, Route119_Text_DaytonIntro, Route119_Text_DaytonDefeat
+ 	msgbox Route119_Text_DaytonPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route119_EventScript_Rachel::
+-	trainerbattle_single TRAINER_RACHEL, Route119_Text_RachelIntro, Route119_Text_RachelDefeat
+ 	msgbox Route119_Text_RachelPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route120/scripts.inc b/data/maps/Route120/scripts.inc
+index c45ddd6e..d8efd977 100644
+--- a/data/maps/Route120/scripts.inc
++++ b/data/maps/Route120/scripts.inc
+@@ -341,12 +341,10 @@ Route120_EventScript_Riley::
+ 	end
+ 
+ Route120_EventScript_Leonel::
+-	trainerbattle_single TRAINER_LEONEL, Route120_Text_LeonelIntro, Route120_Text_LeonelDefeat
+ 	msgbox Route120_Text_LeonelPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+ Route120_EventScript_Callie::
+-	trainerbattle_single TRAINER_CALLIE, Route120_Text_CallieIntro, Route120_Text_CallieDefeat
+ 	msgbox Route120_Text_CalliePostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/Route132/scripts.inc b/data/maps/Route132/scripts.inc
+index 87d79c7b..a93121b4 100644
+--- a/data/maps/Route132/scripts.inc
++++ b/data/maps/Route132/scripts.inc
+@@ -30,7 +30,6 @@ Route132_EventScript_Jonathan::
+ 	end
+ 
+ Route132_EventScript_Makayla::
+-	trainerbattle_single TRAINER_MAKAYLA, Route132_Text_MakaylaIntro, Route132_Text_MakaylaDefeat
+ 	msgbox Route132_Text_MakaylaPostBattle, MSGBOX_AUTOCLOSE
+ 	end
+ 
+diff --git a/data/maps/RustboroCity/scripts.inc b/data/maps/RustboroCity/scripts.inc
+index 0e666cec..281ce713 100644
+--- a/data/maps/RustboroCity/scripts.inc
++++ b/data/maps/RustboroCity/scripts.inc
+@@ -874,7 +874,6 @@ RustboroCity_EventScript_RestoreBgm::
+ 	return
+ 
+ RustboroCity_EventScript_BattleMayTreecko::
+-	trainerbattle_no_intro TRAINER_MAY_RUSTBORO_TREECKO, RustboroCity_Text_MayDefeat
+ 	setflag FLAG_DEFEATED_RIVAL_RUSTBORO
+ 	goto RustboroCity_EventScript_MayBrineyHint
+ 	end
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index 23f2d72f..218a6c25 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -741,7 +741,7 @@
+ #define FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED 0x2A8
+ #define FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED 0x2A9
+ #define FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED 0x2AA
+-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
++#define FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED 0x2AB
+ #define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
+ #define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
+ #define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+index 1aa48828..4b7786bd 100644
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -759,20 +759,20 @@
+ #define TRAINER_MERIDIAN_VR_GARRAN_CHAMPION                752
+ #define TRAINER_MERIDIAN_VR_VERA_GLACIER                   753
+ #define TRAINER_MERIDIAN_VR_VERA_CHAMPION                  754
+-#define TRAINER_MELINA                      755
+-#define TRAINER_BRANDI                      756
+-#define TRAINER_AISHA                       757
+-#define TRAINER_MAKAYLA                     758
+-#define TRAINER_FABIAN                      759
+-#define TRAINER_DAYTON                      760
+-#define TRAINER_RACHEL                      761
+-#define TRAINER_LEONEL                      762
+-#define TRAINER_CALLIE                      763
++#define TRAINER_MERIDIAN_HALL_GEMMA                           755
++#define TRAINER_MERIDIAN_HALL_ISLA                            756
++#define TRAINER_MERIDIAN_HALL_TILDA                           757
++#define TRAINER_MERIDIAN_HALL_ORRIN                           758
++#define TRAINER_MERIDIAN_HALL_RENN                            759
++#define TRAINER_MERIDIAN_HALL_HALDA                           760
++#define TRAINER_MERIDIAN_HALL_CORWIN                          761
++#define TRAINER_MERIDIAN_HALL_PETRA                           762
++#define TRAINER_MERIDIAN_HALL_RIVAL                           763
+ #define TRAINER_MERIDIAN_FERRY_ADER                           764
+ #define TRAINER_MERIDIAN_FERRY_LUMA                           765
+ #define TRAINER_MERIDIAN_FERRY_NERIS                          766
+ #define TRAINER_CRISTIN_1                   767
+-#define TRAINER_MAY_RUSTBORO_TREECKO        768
++#define TRAINER_MERIDIAN_HALL_MARIN                           768
+ #define TRAINER_MERIDIAN_FERRY_BRANN                          769
+ #define TRAINER_ROXANNE_2                   770
+ #define TRAINER_ROXANNE_3                   771
+diff --git a/src/data.c b/src/data.c
+index 820eea07..ddd31b10 100644
+--- a/src/data.c
++++ b/src/data.c
+@@ -37,6 +37,8 @@ u16 GetMeridianRivalTrainerDataId(u16 trainerId)
+         return TRAINER_MERIDIAN_MARIN_GLACIER;
+     case TRAINER_MERIDIAN_ROWAN_CHAMPION:
+         return TRAINER_MERIDIAN_MARIN_CHAMPION;
++    case TRAINER_MERIDIAN_HALL_RIVAL:
++        return TRAINER_MERIDIAN_HALL_MARIN;
+     default:
+         return trainerId;
+     }
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 3239fcd1..32dc055d 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -15410,139 +15410,437 @@ Ability: Pressure
+ - Body Slam
+ - Will-O-Wisp
+ 
+-=== TRAINER_MELINA ===
+-Name: MELINA
+-Class: Triathlete
+-Pic: Running Triathlete F
++=== TRAINER_MERIDIAN_HALL_GEMMA ===
++Name: GEMMA
++Class: Leader
++Pic: Leader Roxanne
+ Gender: Female
+ Music: Female
+-Double Battle: No
+-AI: Check Bad Move
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Doduo
+-Level: 17
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Gigalith @ Smooth Rock
++Level: 60
++Ability: Sand Stream
++- Stealth Rock
++- Rock Blast
++- Earthquake
++- Heavy Slam
+ 
+-=== TRAINER_BRANDI ===
+-Name: BRANDI
+-Class: Psychic
+-Pic: Psychic F
+-Gender: Female
+-Music: Intense
+-Double Battle: No
+-AI: Check Bad Move
++Barbaracle
++Level: 61
++Ability: Tough Claws
++- Razor Shell
++- Rock Slide
++- Shell Smash
++- Cross Chop
+ 
+-Ralts
+-Level: 17
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Coalossal
++Level: 61
++Ability: Flame Body
++- Heat Crash
++- Rock Blast
++- Rapid Spin
++- Stealth Rock
+ 
+-=== TRAINER_AISHA ===
+-Name: AISHA
+-Class: Battle Girl
+-Pic: Battle Girl
++Glimmora
++Level: 62
++Ability: Toxic Debris
++- Power Gem
++- Sludge Bomb
++- Mortal Spin
++- Spiky Shield
++
++Lycanroc @ Sitrus Berry
++Level: 64
++Ability: Keen Eye
++- Stone Edge
++- Accelerock
++- Crunch
++- Brick Break
++
++=== TRAINER_MERIDIAN_HALL_ISLA ===
++Name: ISLA
++Class: Leader
++Pic: Leader Erika FRLG
+ Gender: Female
+-Music: Intense
+-Double Battle: No
+-AI: Check Bad Move
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Meditite
+-Level: 17
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Breloom @ Focus Sash
++Level: 60
++Ability: Technician
++- Bullet Seed
++- Mach Punch
++- Spore
++- Rock Tomb
+ 
+-=== TRAINER_MAKAYLA ===
+-Name: MAKAYLA
+-Class: Expert
+-Pic: Expert F
++Ludicolo
++Level: 61
++Ability: Swift Swim
++- Hydro Pump
++- Giga Drain
++- Ice Beam
++- Rain Dance
++
++Appletun
++Level: 62
++Ability: Thick Fat
++- Apple Acid
++- Recover
++- Dragon Pulse
++- Leech Seed
++
++Lilligant
++Level: 63
++Ability: Own Tempo
++- Quiver Dance
++- Petal Dance
++- Sleep Powder
++- Synthesis
++
++Roserade @ Black Sludge
++Level: 65
++Ability: Natural Cure
++- Giga Drain
++- Sludge Bomb
++- Toxic Spikes
++- Synthesis
++
++=== TRAINER_MERIDIAN_HALL_TILDA ===
++Name: TILDA
++Class: Leader
++Pic: Leader Flannery
+ Gender: Female
+-Music: Intense
+-Items: Hyper Potion
+-Double Battle: No
+-AI: Basic Trainer
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Roselia
+-Level: 33
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Torkoal @ Heat Rock
++Level: 61
++Ability: Drought
++- Lava Plume
++- Yawn
++- Rapid Spin
++- Clear Smog
+ 
+-Medicham
+-Level: 33
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Arcanine
++Level: 62
++Ability: Intimidate
++- Flare Blitz
++- Extreme Speed
++- Crunch
++- Morning Sun
+ 
+-=== TRAINER_FABIAN ===
+-Name: FABIAN
+-Class: Guitarist
+-Pic: Guitarist
++Camerupt
++Level: 62
++Ability: Solid Rock
++- Earth Power
++- Lava Plume
++- Rock Slide
++- Yawn
++
++Coalossal
++Level: 63
++Ability: Steam Engine
++- Rock Blast
++- Heat Crash
++- Rapid Spin
++- Earthquake
++
++Chandelure @ Sitrus Berry
++Level: 65
++Ability: Flash Fire
++- Flamethrower
++- Shadow Ball
++- Psychic
++- Will-O-Wisp
++
++=== TRAINER_MERIDIAN_HALL_ORRIN ===
++Name: ORRIN
++Class: Leader
++Pic: Leader Norman
+ Gender: Male
+-Music: Intense
+-Double Battle: No
+-AI: Check Bad Move
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Manectric
+-Level: 26
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Staraptor
++Level: 62
++Ability: Intimidate
++- Brave Bird
++- Close Combat
++- Quick Attack
++- Double-Edge
+ 
+-=== TRAINER_DAYTON ===
+-Name: DAYTON
+-Class: Kindler
+-Pic: Kindler
++Linoone @ Sitrus Berry
++Level: 62
++Ability: Gluttony
++- Belly Drum
++- Double-Edge
++- Dig
++- Thunder Wave
++
++Noctowl
++Level: 63
++Ability: Tinted Lens
++- Air Slash
++- Extrasensory
++- Reflect
++- Roost
++
++Farigiraf
++Level: 64
++Ability: Armor Tail
++- Twin Beam
++- Hyper Beam
++- Thunder Wave
++- Nasty Plot
++
++Exploud @ Throat Spray
++Level: 66
++Ability: Scrappy
++- Hyper Voice
++- Crunch
++- Fire Blast
++- Surf
++
++=== TRAINER_MERIDIAN_HALL_RENN ===
++Name: RENN
++Class: Leader
++Pic: Leader Juan
+ Gender: Male
+-Music: Hiker
+-Double Battle: No
+-AI: Check Bad Move
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Slugma
+-Level: 25
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Pelipper @ Damp Rock
++Level: 62
++Ability: Drizzle
++- Surf
++- Hurricane
++- Tailwind
++- Roost
+ 
+-Numel
+-Level: 25
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Ludicolo
++Level: 63
++Ability: Swift Swim
++- Hydro Pump
++- Energy Ball
++- Ice Beam
++- Fake Out
+ 
+-=== TRAINER_RACHEL ===
+-Name: RACHEL
+-Class: Parasol Lady
+-Pic: Parasol Lady
++Seismitoad
++Level: 64
++Ability: Swift Swim
++- Earth Power
++- Muddy Water
++- Sludge Bomb
++- Drain Punch
++
++Gastrodon
++Level: 65
++Ability: Storm Drain
++- Muddy Water
++- Earth Power
++- Recover
++- Clear Smog
++
++Drednaw @ Sitrus Berry
++Level: 67
++Ability: Swift Swim
++- Liquidation
++- Rock Slide
++- Crunch
++- Swords Dance
++
++=== TRAINER_MERIDIAN_HALL_HALDA ===
++Name: HALDA
++Class: Leader
++Pic: Salon Maiden Anabel
+ Gender: Female
+ Music: Female
+-Double Battle: No
+-AI: Check Bad Move
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Goldeen
+-Level: 26
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Ampharos
++Level: 63
++Ability: Static
++- Cotton Guard
++- Thunderbolt
++- Power Gem
++- Thunder Wave
+ 
+-=== TRAINER_LEONEL ===
+-Name: LEONEL
+-Class: Cooltrainer
+-Pic: Cooltrainer M
+-Gender: Male
+-Music: Cool
+-Items: Hyper Potion
+-Double Battle: No
+-AI: Basic Trainer
++Lanturn
++Level: 64
++Ability: Volt Absorb
++- Surf
++- Discharge
++- Ice Beam
++- Confuse Ray
++
++Dedenne @ Sitrus Berry
++Level: 65
++Ability: Cheek Pouch
++- Parabolic Charge
++- Nuzzle
++- Super Fang
++- Protect
+ 
+ Manectric
+-Level: 30
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+-- Thunder
++Level: 65
++Ability: Lightning Rod
++- Flamethrower
++- Thunder Wave
++- Bite
++- Thunderbolt
++
++Magnezone @ Air Balloon
++Level: 67
++Ability: Sturdy
++- Flash Cannon
++- Thunderbolt
++- Light Screen
++- Tri Attack
++
++=== TRAINER_MERIDIAN_HALL_CORWIN ===
++Name: CORWIN
++Class: Leader
++Pic: Leader Brawly
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 63
++Ability: Keen Eye
++- Surf
++- Hurricane
++- Roost
++- Tailwind
++
++Corviknight @ Rocky Helmet
++Level: 64
++Ability: Pressure
++- Drill Peck
++- Power Trip
++- Iron Defense
++- Roost
++
++Swellow @ Flame Orb
++Level: 65
++Ability: Guts
++- Facade
++- Brave Bird
+ - Quick Attack
+-- Thunder Wave
++- Steel Wing
+ 
+-=== TRAINER_CALLIE ===
+-Name: CALLIE
+-Class: Battle Girl
+-Pic: Battle Girl
++Talonflame
++Level: 66
++Ability: Flame Body
++- Flare Blitz
++- Acrobatics
++- Swords Dance
++- Roost
++
++Staraptor @ Sitrus Berry
++Level: 68
++Ability: Intimidate
++- Brave Bird
++- Close Combat
++- Quick Attack
++- Double-Edge
++
++=== TRAINER_MERIDIAN_HALL_PETRA ===
++Name: PETRA
++Class: Leader
++Pic: Elite Four Glacia
+ Gender: Female
+-Music: Intense
+-Double Battle: No
+-AI: Check Bad Move
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Meditite
+-Level: 28
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Abomasnow @ Light Clay
++Level: 64
++Ability: Snow Warning
++- Blizzard
++- Wood Hammer
++- Ice Shard
++- Aurora Veil
+ 
+-Makuhita
+-Level: 28
+-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
++Mamoswine
++Level: 65
++Ability: Thick Fat
++- Earthquake
++- Icicle Crash
++- Rock Slide
++- Ice Shard
++
++Vanilluxe
++Level: 66
++Ability: Ice Body
++- Ice Beam
++- Acid Armor
++- Freeze-Dry
++- Mirror Coat
++
++Froslass
++Level: 67
++Ability: Cursed Body
++- Shadow Ball
++- Ice Beam
++- Spikes
++- Destiny Bond
++
++Walrein @ Leftovers
++Level: 69
++Ability: Thick Fat
++- Surf
++- Ice Beam
++- Earthquake
++- Yawn
++
++=== TRAINER_MERIDIAN_HALL_RIVAL ===
++Name: ROWAN
++Class: Rival
++Pic: Brendan
++Gender: Male
++Music: Rival Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 64
++Ability: Keen Eye
++- Surf
++- Hurricane
++- Tailwind
++- Roost
++
++Staraptor
++Level: 65
++Ability: Intimidate
++- Brave Bird
++- Close Combat
++- Quick Attack
++- Double-Edge
++
++Magnezone
++Level: 67
++Ability: Sturdy
++- Discharge
++- Flash Cannon
++- Light Screen
++- Thunder Wave
++
++Roserade
++Level: 68
++Ability: Natural Cure
++- Giga Drain
++- Sludge Bomb
++- Shadow Ball
++- Sleep Powder
++
++Lycanroc @ Sitrus Berry
++Level: 70
++Ability: Keen Eye
++- Stone Edge
++- Accelerock
++- Crunch
++- Brick Break
+ 
+ === TRAINER_MERIDIAN_FERRY_ADER ===
+ Name: ADER
+@@ -15628,22 +15926,53 @@ Vigoroth
+ Level: 29
+ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+ 
+-=== TRAINER_MAY_RUSTBORO_TREECKO ===
+-Name: MAY
++=== TRAINER_MERIDIAN_HALL_MARIN ===
++Name: MARIN
+ Class: Rival
+ Pic: May
+ Gender: Female
+-Music: Female
+-Double Battle: No
+-AI: Basic Trainer
++Music: Rival Female
++AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Lotad
+-Level: 13
+-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
++Pelipper
++Level: 64
++Ability: Keen Eye
++- Surf
++- Hurricane
++- Tailwind
++- Roost
+ 
+-Torchic
+-Level: 15
+-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++Staraptor
++Level: 65
++Ability: Intimidate
++- Brave Bird
++- Close Combat
++- Quick Attack
++- Double-Edge
++
++Magnezone
++Level: 67
++Ability: Sturdy
++- Discharge
++- Flash Cannon
++- Light Screen
++- Thunder Wave
++
++Roserade
++Level: 68
++Ability: Natural Cure
++- Giga Drain
++- Sludge Bomb
++- Shadow Ball
++- Sleep Powder
++
++Lycanroc @ Sitrus Berry
++Level: 70
++Ability: Keen Eye
++- Stone Edge
++- Accelerock
++- Crunch
++- Brick Break
+ 
+ === TRAINER_MERIDIAN_FERRY_BRANN ===
+ Name: BRANN
+diff --git a/src/new_game.c b/src/new_game.c
+index f361a8e0..5b739cd7 100644
+--- a/src/new_game.c
++++ b/src/new_game.c
+@@ -189,6 +189,7 @@ void NewGameInitData(void)
+     FlagSet(FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED);
+     FlagSet(FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED);
+     FlagSet(FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED);
++    FlagSet(FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED);
+     ClearTVShowData();
+     ResetGabbyAndTy();
+     ClearSecretBases();
+diff --git a/src/overworld.c b/src/overworld.c
+index 7aaffc6e..26dc2717 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2875,6 +2875,30 @@ static void MigrateMeridianFerryTrainerFlags(void)
+     FlagSet(FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED);
+ }
+ 
++static void MigrateMeridianHallTrainerFlags(void)
++{
++    static const u16 reclaimed[] =
++    {
++        TRAINER_MERIDIAN_HALL_GEMMA,
++        TRAINER_MERIDIAN_HALL_ISLA,
++        TRAINER_MERIDIAN_HALL_TILDA,
++        TRAINER_MERIDIAN_HALL_ORRIN,
++        TRAINER_MERIDIAN_HALL_RENN,
++        TRAINER_MERIDIAN_HALL_HALDA,
++        TRAINER_MERIDIAN_HALL_CORWIN,
++        TRAINER_MERIDIAN_HALL_PETRA,
++        TRAINER_MERIDIAN_HALL_RIVAL,
++        TRAINER_MERIDIAN_HALL_MARIN,
++    };
++
++    if (FlagGet(FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED))
++        return;
++
++    for (u32 i = 0; i < ARRAY_COUNT(reclaimed); i++)
++        ClearTrainerFlag(reclaimed[i]);
++    FlagSet(FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED);
++}
++
+ void CB2_ContinueSavedGame(void)
+ {
+     u8 trainerHillMapId;
+@@ -2888,6 +2912,7 @@ void CB2_ContinueSavedGame(void)
+     InitMeridianVsSeekerOnContinue();
+     MigrateMeridianRivalTrainerFlags();
+     MigrateMeridianFerryTrainerFlags();
++    MigrateMeridianHallTrainerFlags();
+     LoadSaveblockMapHeader();
+     ClearDiveAndHoleWarps();
+     trainerHillMapId = GetCurrentTrainerHillMapId();

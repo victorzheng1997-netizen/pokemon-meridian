@@ -1,5 +1,209 @@
 mapscripts MeridianGullsRestRematchHall_MapScripts {}
 
 script MeridianGullsRestRematchHall_Host {
-    msgbox(format("The rematch room's quiet today. Stay a while if you need a rest."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (!flag(FLAG_IS_CHAMPION)) {
+        msgbox(format("The hall opens to Trainers who've entered the HALL OF FAME."))
+        release
+        end
+    }
+    msgbox(format("Welcome, CHAMPION. Who would you like to battle?"))
+    closemessage
+    dynmultichoice(19, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, MeridianGullsRestRematchHall_GemmaName, MeridianGullsRestRematchHall_IslaName, MeridianGullsRestRematchHall_TildaName, MeridianGullsRestRematchHall_OrrinName, MeridianGullsRestRematchHall_RennName, MeridianGullsRestRematchHall_HaldaName, MeridianGullsRestRematchHall_CorwinName, MeridianGullsRestRematchHall_PetraName, MeridianGullsRestRematchHall_RivalName, MeridianGullsRestRematchHall_ExitName)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            goto(MeridianGullsRestRematchHall_Gemma)
+        case 1:
+            goto(MeridianGullsRestRematchHall_Isla)
+        case 2:
+            goto(MeridianGullsRestRematchHall_Tilda)
+        case 3:
+            goto(MeridianGullsRestRematchHall_Orrin)
+        case 4:
+            goto(MeridianGullsRestRematchHall_Renn)
+        case 5:
+            goto(MeridianGullsRestRematchHall_Halda)
+        case 6:
+            goto(MeridianGullsRestRematchHall_Corwin)
+        case 7:
+            goto(MeridianGullsRestRematchHall_Petra)
+        case 8:
+            goto(MeridianGullsRestRematchHall_Rival)
+    }
+    release
+    end
+}
+
+script(local) MeridianGullsRestRematchHall_Won {
+    cleartrainerflag(VAR_TEMP_1)
+    msgbox(format("Fine work! The CLINIC is just west of here. I'll be here when you're ready again."))
+    release
+    end
+}
+
+script(local) MeridianGullsRestRematchHall_Gemma {
+    setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_GEMMA)
+    cleartrainerflag(TRAINER_MERIDIAN_HALL_GEMMA)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_GEMMA, MeridianGullsRestRematchHall_GemmaIntro, MeridianGullsRestRematchHall_GemmaLost, MeridianGullsRestRematchHall_Won)
+}
+
+text(local) MeridianGullsRestRematchHall_GemmaName {
+    "GEMMA"
+}
+
+text(local) MeridianGullsRestRematchHall_GemmaIntro {
+    format("GEMMA: Let's see how much that first badge has taught us both.")
+}
+
+text(local) MeridianGullsRestRematchHall_GemmaLost {
+    format("You've come a long way since that first rock!")
+}
+
+script(local) MeridianGullsRestRematchHall_Isla {
+    setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_ISLA)
+    cleartrainerflag(TRAINER_MERIDIAN_HALL_ISLA)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_ISLA, MeridianGullsRestRematchHall_IslaIntro, MeridianGullsRestRematchHall_IslaLost, MeridianGullsRestRematchHall_Won)
+}
+
+text(local) MeridianGullsRestRematchHall_IslaName {
+    "ISLA"
+}
+
+text(local) MeridianGullsRestRematchHall_IslaIntro {
+    format("ISLA: I saved you a spot in the sun. Come see what's grown.")
+}
+
+text(local) MeridianGullsRestRematchHall_IslaLost {
+    format("You always did find the light.")
+}
+
+script(local) MeridianGullsRestRematchHall_Tilda {
+    setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_TILDA)
+    cleartrainerflag(TRAINER_MERIDIAN_HALL_TILDA)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_TILDA, MeridianGullsRestRematchHall_TildaIntro, MeridianGullsRestRematchHall_TildaLost, MeridianGullsRestRematchHall_Won)
+}
+
+text(local) MeridianGullsRestRematchHall_TildaName {
+    "TILDA"
+}
+
+text(local) MeridianGullsRestRematchHall_TildaIntro {
+    format("TILDA: The kiln can wait. I've got a fire of my own to mind.")
+}
+
+text(local) MeridianGullsRestRematchHall_TildaLost {
+    format("That's enough heat for one day!")
+}
+
+script(local) MeridianGullsRestRematchHall_Orrin {
+    setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_ORRIN)
+    cleartrainerflag(TRAINER_MERIDIAN_HALL_ORRIN)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_ORRIN, MeridianGullsRestRematchHall_OrrinIntro, MeridianGullsRestRematchHall_OrrinLost, MeridianGullsRestRematchHall_Won)
+}
+
+text(local) MeridianGullsRestRematchHall_OrrinName {
+    "ORRIN"
+}
+
+text(local) MeridianGullsRestRematchHall_OrrinIntro {
+    format("ORRIN: The bells are quiet here. Let's give the room a ring.")
+}
+
+text(local) MeridianGullsRestRematchHall_OrrinLost {
+    format("That last note was yours.")
+}
+
+script(local) MeridianGullsRestRematchHall_Renn {
+    setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_RENN)
+    cleartrainerflag(TRAINER_MERIDIAN_HALL_RENN)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_RENN, MeridianGullsRestRematchHall_RennIntro, MeridianGullsRestRematchHall_RennLost, MeridianGullsRestRematchHall_Won)
+}
+
+text(local) MeridianGullsRestRematchHall_RennName {
+    "RENN"
+}
+
+text(local) MeridianGullsRestRematchHall_RennIntro {
+    format("RENN: The tide's turned since you last saw my team. Ready?")
+}
+
+text(local) MeridianGullsRestRematchHall_RennLost {
+    format("You still read the water better than I do.")
+}
+
+script(local) MeridianGullsRestRematchHall_Halda {
+    setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_HALDA)
+    cleartrainerflag(TRAINER_MERIDIAN_HALL_HALDA)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_HALDA, MeridianGullsRestRematchHall_HaldaIntro, MeridianGullsRestRematchHall_HaldaLost, MeridianGullsRestRematchHall_Won)
+}
+
+text(local) MeridianGullsRestRematchHall_HaldaName {
+    "HALDA"
+}
+
+text(local) MeridianGullsRestRematchHall_HaldaIntro {
+    format("HALDA: I checked every connection twice. Let's throw the switch.")
+}
+
+text(local) MeridianGullsRestRematchHall_HaldaLost {
+    format("That was a good spark. I felt it from here.")
+}
+
+script(local) MeridianGullsRestRematchHall_Corwin {
+    setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_CORWIN)
+    cleartrainerflag(TRAINER_MERIDIAN_HALL_CORWIN)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_CORWIN, MeridianGullsRestRematchHall_CorwinIntro, MeridianGullsRestRematchHall_CorwinLost, MeridianGullsRestRematchHall_Won)
+}
+
+text(local) MeridianGullsRestRematchHall_CorwinName {
+    "CORWIN"
+}
+
+text(local) MeridianGullsRestRematchHall_CorwinIntro {
+    format("CORWIN: I've tuned the team for a quick takeoff. Watch close!")
+}
+
+text(local) MeridianGullsRestRematchHall_CorwinLost {
+    format("Smooth landing. Yours, anyway!")
+}
+
+script(local) MeridianGullsRestRematchHall_Petra {
+    setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_PETRA)
+    cleartrainerflag(TRAINER_MERIDIAN_HALL_PETRA)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_PETRA, MeridianGullsRestRematchHall_PetraIntro, MeridianGullsRestRematchHall_PetraLost, MeridianGullsRestRematchHall_Won)
+}
+
+text(local) MeridianGullsRestRematchHall_PetraName {
+    "PETRA"
+}
+
+text(local) MeridianGullsRestRematchHall_PetraIntro {
+    format("PETRA: Take a slow breath. Even up here, the air is yours.")
+}
+
+text(local) MeridianGullsRestRematchHall_PetraLost {
+    format("You kept your footing. Well done.")
+}
+
+script(local) MeridianGullsRestRematchHall_Rival {
+    setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_RIVAL)
+    cleartrainerflag(TRAINER_MERIDIAN_HALL_RIVAL)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_RIVAL, MeridianGullsRestRematchHall_RivalIntro, MeridianGullsRestRematchHall_RivalLost, MeridianGullsRestRematchHall_Won)
+}
+
+text(local) MeridianGullsRestRematchHall_RivalName {
+    "{RIVAL}"
+}
+
+text(local) MeridianGullsRestRematchHall_RivalIntro {
+    format("{RIVAL}: Remember racing to the first gauge? Still got one more in you?")
+}
+
+text(local) MeridianGullsRestRematchHall_RivalLost {
+    format("That felt just like the first one. Just louder.")
+}
+
+text(local) MeridianGullsRestRematchHall_ExitName {
+    "CANCEL"
 }
