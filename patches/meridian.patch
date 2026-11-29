@@ -14253,7 +14253,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 diff --git a/data/event_scripts.s b/data/event_scripts.s
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -242,3 +242,20 @@
+@@ -242,3 +242,25 @@
 -	.include "data/maps/MeridianDrownedGaugeB2F/scripts.inc"
 +	.include "data/maps/MeridianDrownedGaugeB2F/scripts.inc"
 +	.include "data/maps/MeridianVictoryStrait/scripts.inc"
@@ -14273,6 +14273,11 @@ diff --git a/data/event_scripts.s b/data/event_scripts.s
 +	.include "data/maps/MeridianLeagueLongHall/scripts.inc"
 +	.include "data/maps/MeridianLeagueChampion/scripts.inc"
 +	.include "data/maps/MeridianLeagueHallOfFame/scripts.inc"
++	.include "data/maps/MeridianGullsRestHarbor/scripts.inc"
++	.include "data/maps/MeridianGullsRestHeights/scripts.inc"
++	.include "data/maps/MeridianGullsRestClinic/scripts.inc"
++	.include "data/maps/MeridianGullsRestRematchHall/scripts.inc"
++	.include "data/maps/MeridianRoute16FerryRun/scripts.inc"
 
 
 diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
@@ -16385,3 +16390,402 @@ diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
              SetDynamicWarp(mapHeader->events->warps[warpEventId].warpId, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, warpEventId);
      }
  }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1290,6 +1290,11 @@
+     "MeridianLeagueLiss",
+     "MeridianLeagueLongHall",
+     "MeridianLeagueChampion",
+-    "MeridianLeagueHallOfFame"
++    "MeridianLeagueHallOfFame",
++    "MeridianGullsRestHarbor",
++    "MeridianGullsRestHeights",
++    "MeridianGullsRestClinic",
++    "MeridianGullsRestRematchHall",
++    "MeridianRoute16FerryRun"
+   ]
+ }
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10600,6 +10600,36 @@
+       "secondary_tileset": "gTileset_EverGrande",
+       "border_filepath": "data/layouts/MeridianLeagueGate/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianLeagueGate/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_GULLS_REST_HARBOR",
++      "name": "MeridianGullsRestHarbor_Layout",
++      "width": 56,
++      "height": 48,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_BattleFrontierOutsideWest",
++      "border_filepath": "data/layouts/MeridianGullsRestHarbor/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianGullsRestHarbor/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_GULLS_REST_HEIGHTS",
++      "name": "MeridianGullsRestHeights_Layout",
++      "width": 56,
++      "height": 48,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_BattleFrontierOutsideEast",
++      "border_filepath": "data/layouts/MeridianGullsRestHeights/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianGullsRestHeights/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_ROUTE16_FERRY_RUN",
++      "name": "MeridianRoute16FerryRun_Layout",
++      "width": 20,
++      "height": 20,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Pacifidlog",
++      "border_filepath": "data/layouts/MeridianRoute16FerryRun/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianRoute16FerryRun/map.bin"
+     }
+   ]
+ }
+diff --git a/src/data/heal_locations.json b/src/data/heal_locations.json
+--- a/src/data/heal_locations.json
++++ b/src/data/heal_locations.json
+@@ -421,6 +421,12 @@
+       "map": "MAP_MERIDIAN_LEAGUE_LOBBY",
+       "x": 3,
+       "y": 4
++    },
++    {
++      "id": "HEAL_LOCATION_MERIDIAN_GULLS_REST",
++      "map": "MAP_MERIDIAN_GULLS_REST_CLINIC",
++      "x": 7,
++      "y": 4
+     }
+   ]
+ }
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -1942,6 +1942,22 @@
+       "y": 8,
+       "width": 1,
+       "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_GULLS_REST",
++      "name": "GULL'S REST",
++      "x": 18,
++      "y": 11,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_MERIDIAN_FERRY_RUN",
++      "name": "FERRY RUN",
++      "x": 18,
++      "y": 9,
++      "width": 1,
++      "height": 1
+     }
+   ]
+ }
+diff --git a/include/global.h b/include/global.h
+--- a/include/global.h
++++ b/include/global.h
+@@ -667,7 +667,7 @@
+ struct WarpData
+ {
+     s8 mapGroup;
+-    s8 mapNum;
++    u8 mapNum;
+     s8 warpId;
+     //u8 padding;
+     s16 x, y;
+diff --git a/include/heal_location.h b/include/heal_location.h
+--- a/include/heal_location.h
++++ b/include/heal_location.h
+@@ -4,7 +4,7 @@
+ struct HealLocation
+ {
+     s8 mapGroup;
+-    s8 mapNum;
++    u8 mapNum;
+     u16 x;
+     u16 y;
+ };
+diff --git a/include/overworld.h b/include/overworld.h
+--- a/include/overworld.h
++++ b/include/overworld.h
+@@ -100,20 +100,20 @@
+ struct MapHeader const *const Overworld_GetMapHeaderByGroupAndId(u16 mapGroup, u16 mapNum);
+ struct MapHeader const *const GetDestinationWarpMapHeader(void);
+ void WarpIntoMap(void);
+-void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
+-void SetWarpDestinationToMapWarp(s8 mapGroup, s8 mapNum, s8 warpId);
+-void SetDynamicWarp(s32 unused, s8 mapGroup, s8 mapNum, s8 warpId);
+-void SetDynamicWarpWithCoords(s32 unused, s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
++void SetWarpDestination(s8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y);
++void SetWarpDestinationToMapWarp(s8 mapGroup, u8 mapNum, s8 warpId);
++void SetDynamicWarp(s32 unused, s8 mapGroup, u8 mapNum, s8 warpId);
++void SetDynamicWarpWithCoords(s32 unused, s8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y);
+ void SetWarpDestinationToDynamicWarp(u8 unusedWarpId);
+ void SetWarpDestinationToHealLocation(u8 healLocationId);
+ void SetWarpDestinationToLastHealLocation(void);
+ void SetWarpDestinationForTeleport(void);
+ void SetLastHealLocationWarp(u8 healLocationId);
+ void UpdateEscapeWarp(s16 x, s16 y);
+-void SetEscapeWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
++void SetEscapeWarp(s8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y);
+ void SetWarpDestinationToEscapeWarp(void);
+-void SetFixedDiveWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
+-void SetFixedHoleWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
++void SetFixedDiveWarp(s8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y);
++void SetFixedHoleWarp(s8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y);
+ void SetWarpDestinationToFixedHoleWarp(s16 x, s16 y);
+ void SetContinueGameWarpToHealLocation(u8 healLocationId);
+ void SetContinueGameWarpToDynamicWarp(int unused);
+@@ -143,7 +143,7 @@
+ bool8 BGMusicStopped(void);
+ void Overworld_FadeOutMapMusic(void);
+ void UpdateAmbientCry(s16 *state, u16 *delayCounter);
+-enum MapType GetMapTypeByGroupAndId(s8 mapGroup, s8 mapNum);
++enum MapType GetMapTypeByGroupAndId(s8 mapGroup, u8 mapNum);
+ enum MapType GetMapTypeByWarpData(struct WarpData *warp);
+ enum MapType GetCurrentMapType(void);
+ enum MapType GetLastUsedWarpMapType(void);
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -391,7 +391,7 @@
+ };
+
+ // code
+-static bool32 IsMeridianLeagueMap(s8 mapGroup, s8 mapNum)
++static bool32 IsMeridianLeagueMap(s8 mapGroup, u8 mapNum)
+ {
+     return mapGroup == MAP_GROUP(MAP_MERIDIAN_LEAGUE_LOBBY)
+         && mapNum >= MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY)
+@@ -644,7 +644,7 @@
+     sFixedHoleWarp = sDummyWarpData;
+ }
+
+-static void SetWarpData(struct WarpData *warp, s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
++static void SetWarpData(struct WarpData *warp, s8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y)
+ {
+     warp->mapGroup = mapGroup;
+     warp->mapNum = mapNum;
+@@ -657,7 +657,7 @@
+ {
+     if (warp->mapGroup != (s8)MAP_GROUP(MAP_UNDEFINED))
+         return FALSE;
+-    else if (warp->mapNum != (s8)MAP_NUM(MAP_UNDEFINED))
++    else if (warp->mapNum != MAP_NUM(MAP_UNDEFINED))
+         return FALSE;
+     else if (warp->warpId != WARP_ID_NONE)
+         return FALSE;
+@@ -723,22 +723,22 @@
+     SetPlayerCoordsFromWarp();
+ }
+
+-void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
++void SetWarpDestination(s8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y)
+ {
+     SetWarpData(&sWarpDestination, mapGroup, mapNum, warpId, x, y);
+ }
+
+-void SetWarpDestinationToMapWarp(s8 mapGroup, s8 mapNum, s8 warpId)
++void SetWarpDestinationToMapWarp(s8 mapGroup, u8 mapNum, s8 warpId)
+ {
+     SetWarpDestination(mapGroup, mapNum, warpId, -1, -1);
+ }
+
+-void SetDynamicWarp(s32 unused, s8 mapGroup, s8 mapNum, s8 warpId)
++void SetDynamicWarp(s32 unused, s8 mapGroup, u8 mapNum, s8 warpId)
+ {
+     SetWarpData(&gSaveBlock1Ptr->dynamicWarp, mapGroup, mapNum, warpId, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
+ }
+
+-void SetDynamicWarpWithCoords(s32 unused, s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
++void SetDynamicWarpWithCoords(s32 unused, s8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y)
+ {
+     SetWarpData(&gSaveBlock1Ptr->dynamicWarp, mapGroup, mapNum, warpId, x, y);
+ }
+@@ -790,7 +790,7 @@
+         SetEscapeWarp(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, WARP_ID_NONE, x - MAP_OFFSET, y - MAP_OFFSET + 1);
+ }
+
+-void SetEscapeWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
++void SetEscapeWarp(s8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y)
+ {
+     SetWarpData(&gSaveBlock1Ptr->escapeWarp, mapGroup, mapNum, warpId, x, y);
+ }
+@@ -800,7 +800,7 @@
+     sWarpDestination = gSaveBlock1Ptr->escapeWarp;
+ }
+
+-void SetFixedDiveWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
++void SetFixedDiveWarp(s8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y)
+ {
+     SetWarpData(&sFixedDiveWarp, mapGroup, mapNum, warpId, x, y);
+ }
+@@ -810,7 +810,7 @@
+     sWarpDestination = sFixedDiveWarp;
+ }
+
+-void SetFixedHoleWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
++void SetFixedHoleWarp(s8 mapGroup, u8 mapNum, s8 warpId, s8 x, s8 y)
+ {
+     SetWarpData(&sFixedHoleWarp, mapGroup, mapNum, warpId, x, y);
+ }
+@@ -1539,7 +1539,7 @@
+     }
+ }
+
+-enum MapType GetMapTypeByGroupAndId(s8 mapGroup, s8 mapNum)
++enum MapType GetMapTypeByGroupAndId(s8 mapGroup, u8 mapNum)
+ {
+     return Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->mapType;
+ }
+@@ -2160,7 +2160,7 @@
+ }
+
+ // The existing Causeway terrain and events moved together by 18 columns.
+-static bool32 IsOldCausewayPosition(s8 group, s8 map, s16 x)
++static bool32 IsOldCausewayPosition(s8 group, u8 map, s16 x)
+ {
+     return group == MAP_GROUP(MAP_MERIDIAN_CAUSEWAY)
+         && map == MAP_NUM(MAP_MERIDIAN_CAUSEWAY)
+@@ -2194,7 +2194,7 @@
+ }
+
+ // The east strip moved intact. The cave warp and the west strip kept their coordinates.
+-static bool32 IsOldTidetopEastPosition(s8 group, s8 map, s16 x)
++static bool32 IsOldTidetopEastPosition(s8 group, u8 map, s16 x)
+ {
+     return group == MAP_GROUP(MAP_MERIDIAN_TIDETOP)
+         && map == MAP_NUM(MAP_MERIDIAN_TIDETOP)
+@@ -2208,7 +2208,7 @@
+ }
+
+ // The Pump House occupies the former sand spit in Reedbud's east pool.
+-static void MigrateReedbudSpitPosition(s8 group, s8 map, s16 *x, s16 *y)
++static void MigrateReedbudSpitPosition(s8 group, u8 map, s16 *x, s16 *y)
+ {
+     if (group == MAP_GROUP(MAP_MERIDIAN_REEDBUD)
+      && map == MAP_NUM(MAP_MERIDIAN_REEDBUD)
+@@ -2219,7 +2219,7 @@
+     }
+ }
+
+-static void MigrateLanternTunnelMouthPosition(s8 group, s8 map, s16 *x, s16 *y)
++static void MigrateLanternTunnelMouthPosition(s8 group, u8 map, s16 *x, s16 *y)
+ {
+     if (group != MAP_GROUP(MAP_MERIDIAN_LANTERN_TOWN))
+         return;
+@@ -2244,7 +2244,7 @@
+ }
+
+ // Continue from former waterways on the nearest bank of their open channel.
+-static struct Coords16 GetMeridianWeirResumePosition(s8 mapNum, struct Coords16 position)
++static struct Coords16 GetMeridianWeirResumePosition(u8 mapNum, struct Coords16 position)
+ {
+     static const struct {
+         u8 mapNum;
+@@ -2291,7 +2291,7 @@
+ }
+
+ // Recover old positions on water tiles changed by Meridian's shore work.
+-static struct Coords16 GetMeridianShoreResumePosition(s8 mapNum, struct Coords16 position, struct Coords16 fallback)
++static struct Coords16 GetMeridianShoreResumePosition(u8 mapNum, struct Coords16 position, struct Coords16 fallback)
+ {
+     static const struct {
+         u8 mapNum;
+@@ -2342,13 +2342,13 @@
+     return fallback;
+ }
+
+-static bool32 IsDrownedGaugeFloor(s8 mapNum)
++static bool32 IsDrownedGaugeFloor(u8 mapNum)
+ {
+     return mapNum >= MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_1F)
+         && mapNum <= MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_B2F);
+ }
+
+-static bool32 CanResumeAtDrownedGaugePosition(s8 mapNum, struct Coords16 pos, const struct MapLayout *savedLayout)
++static bool32 CanResumeAtDrownedGaugePosition(u8 mapNum, struct Coords16 pos, const struct MapLayout *savedLayout)
+ {
+     const struct MapLayout *layout = savedLayout;
+     bool32 shutterOpen = FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN);
+@@ -2393,7 +2393,7 @@
+     return TRUE;
+ }
+
+-static bool32 IsMeridianVictoryRoadMap(s8 mapNum)
++static bool32 IsMeridianVictoryRoadMap(u8 mapNum)
+ {
+     return mapNum >= MAP_NUM(MAP_MERIDIAN_VICTORY_STRAIT)
+         && mapNum <= MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE);
+@@ -2426,7 +2426,7 @@
+     return TRUE;
+ }
+
+-static bool32 CanResumeMeridianLeagueRoom(s8 mapNum)
++static bool32 CanResumeMeridianLeagueRoom(u8 mapNum)
+ {
+     static const u16 sWinFlags[] = {
+         FLAG_DEFEATED_ELITE_4_PHOEBE, FLAG_DEFEATED_ELITE_4_SIDNEY,
+@@ -2497,6 +2497,18 @@
+     {
+         MigrateReedbudSpitPosition(continueWarp->mapGroup, continueWarp->mapNum, &continueWarp->x, &continueWarp->y);
+         MigrateLanternTunnelMouthPosition(continueWarp->mapGroup, continueWarp->mapNum, &continueWarp->x, &continueWarp->y);
++    }
++
++    const struct WarpData *resume = UseContinueGameWarp() ? continueWarp : location;
++    if (resume->mapGroup == MAP_GROUP(MAP_MERIDIAN_GULLS_REST_HARBOR)
++     && resume->mapNum >= MAP_NUM(MAP_MERIDIAN_GULLS_REST_HARBOR)
++     && resume->mapNum <= MAP_NUM(MAP_MERIDIAN_ROUTE16_FERRY_RUN)
++     && !FlagGet(FLAG_IS_CHAMPION))
++    {
++        ClearContinueGameWarpStatus();
++        SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING_FERRY_OFFICE),
++                           MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_FERRY_OFFICE), WARP_ID_NONE, 8, 11);
++        return TRUE;
+     }
+
+     // A pending Continue warp by coordinates gets the same cell check as a
+@@ -2669,9 +2681,14 @@
+         [MAP_NUM(MAP_MERIDIAN_LEAGUE_LONG_HALL)] = {5, 33},
+         [MAP_NUM(MAP_MERIDIAN_LEAGUE_CHAMPION)] = {6, 7},
+         [MAP_NUM(MAP_MERIDIAN_LEAGUE_HALL_OF_FAME)] = {7, 16},
++        [MAP_NUM(MAP_MERIDIAN_GULLS_REST_HARBOR)] = {10, 36},
++        [MAP_NUM(MAP_MERIDIAN_GULLS_REST_HEIGHTS)] = {1, 24},
++        [MAP_NUM(MAP_MERIDIAN_GULLS_REST_CLINIC)] = {7, 4},
++        [MAP_NUM(MAP_MERIDIAN_GULLS_REST_REMATCH_HALL)] = {1, 6},
++        [MAP_NUM(MAP_MERIDIAN_ROUTE16_FERRY_RUN)] = {1, 1},
+     };
+
+-    if (location->mapNum < 0 || location->mapNum >= ARRAY_COUNT(sResumePositions))
++    if (location->mapNum >= ARRAY_COUNT(sResumePositions))
+     {
+         if (pendingCoords)
+             SetWarpDestinationToContinueGameWarp();
+diff --git a/src/frontier_pass.c b/src/frontier_pass.c
+--- a/src/frontier_pass.c
++++ b/src/frontier_pass.c
+@@ -868,6 +868,9 @@
+             if (i >= CURSOR_AREA_SYMBOL - 1 && sPassData->facilitySymbols[i - CURSOR_AREA_SYMBOL + 1] == 0)
+                 break;
+
++            if (i + 1 == CURSOR_AREA_MAP)
++                return CURSOR_AREA_NOTHING;
++
+             return i + 1;
+         }
+     }
+@@ -958,7 +961,6 @@
+         DestroyTask(taskId);
+         SetMainCallback2(CB2_ShowFrontierPassFeature);
+         break;
+-    case CURSOR_AREA_MAP:
+     case CURSOR_AREA_CARD:
+         sPassData->areaToShow = cursorArea;
+         gTasks[taskId].func = Task_PassAreaZoom;

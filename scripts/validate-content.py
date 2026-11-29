@@ -49,6 +49,11 @@ LEAGUE_MAPS = tuple("MAP_MERIDIAN_LEAGUE_" + suffix for suffix in (
     "SABLE", "SABLE_LISS_HALL", "LISS", "LONG_HALL", "CHAMPION", "HALL_OF_FAME",
 ))
 LEAGUE_BATTLE_MAPS = LEAGUE_MAPS[2:11:2]
+GULLS_REST_MAPS = tuple("MAP_MERIDIAN_" + suffix for suffix in (
+    "GULLS_REST_HARBOR", "GULLS_REST_HEIGHTS", "GULLS_REST_CLINIC", "GULLS_REST_REMATCH_HALL",
+    "ROUTE16_FERRY_RUN",
+))
+NATIVE_LAYOUT_MAPS = (*LEAGUE_MAPS, *GULLS_REST_MAPS[2:4])
 TRENCH_STATION_DOOR = ("MAP_MERIDIAN_HUSH_TRENCH", 18, 72)
 TIDE_WELLS_DOOR = (DROWNED_GAUGE_B1F, 30, 25)
 # Emerald encounter behaviors with no surfable-water flag.
@@ -151,7 +156,7 @@ class Map:
         self.behaviors = primary[0], secondary[0]
         used = primary[1], secondary[1]
 
-        layout_source = ENGINE if self.id in LEAGUE_MAPS else GAME
+        layout_source = ENGINE if self.id in NATIVE_LAYOUT_MAPS else GAME
         blocks = (layout_source / layout["blockdata_filepath"]).read_bytes()
         border = (layout_source / layout["border_filepath"]).read_bytes()
         require(len(blocks) == self.width * self.height * 2, f"{self.name}: incorrect layout size")
@@ -1079,6 +1084,20 @@ def validate(warning_limit=12):
                   if area.id not in LEAGUE_MAPS[1:8:2]]
     require(len(set(layout_ids)) == len(layout_ids), "Duplicate map layout ID outside the League's shared hall")
 
+    gulls_rest = [maps[map_id] for map_id in GULLS_REST_MAPS]
+    require(groups["gMapGroup_Meridian"][128:133] == [area.name for area in gulls_rest],
+            "Gull's Rest map IDs moved")
+    harbor, heights, clinic, rematch, ferry = gulls_rest
+    require(not ferry.connections and not ferry.warps, "Ferry Run placeholder must stay unconnected")
+    require(all(link["map"] not in GULLS_REST_MAPS
+                for area in source_maps if area not in gulls_rest for link in area.connections)
+            and all(warp["dest_map"] not in GULLS_REST_MAPS
+                    for area in source_maps if area not in gulls_rest for warp in area.warps),
+            "Gull's Rest must only be accessible by the Champion ferry")
+    island_reach = walk(maps, (harbor.id, 10, 36), set())
+    require(all(any(node[0] == area.id for node in island_reach) for area in (heights, clinic, rematch)),
+            "Ferry landing must connect to the Heights, clinic and rematch hall")
+
     # Graphics after OBJ_EVENT_GFX_RED_NORMAL only exist in FRLG builds
     # (#if IS_FRLG in object_event_graphics.h); in Emerald they never draw.
     gfx_names = re.findall(r"^\s*(OBJ_EVENT_GFX_\w+),", (ENGINE / "include/constants/event_objects.h").read_text(), re.M)
@@ -1475,6 +1494,7 @@ def validate(warning_limit=12):
         (after_intake, survey_flags | {COLDRUN_PRESSURE_LOG}, moved),
         (after_glacier, glacier_flags, moved),
         (surf_ready, glacier_flags, moved),
+        (island_reach, set(), {}),
     ]
     deep_map_warnings(source_maps, maps, states, warning_limit)
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
@@ -1505,7 +1525,8 @@ def validate(warning_limit=12):
     eighth_badge_maps = post_surf_maps | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_PASS_TUNNEL", "MAP_MERIDIAN_CROWN_LANDING"))
     }
-    through_highmoor = set(maps) - seventh_badge_maps - eighth_badge_maps
+    mainland_maps = set(maps) - set(GULLS_REST_MAPS)
+    through_highmoor = mainland_maps - seventh_badge_maps - eighth_badge_maps
     through_copperhold = through_highmoor - sixth_badge_maps
     first_act = through_copperhold - third_badge_maps - fourth_badge_maps - fifth_badge_maps
     require({map_id for map_id, _, _ in after} == first_act - first_badge_maps - second_badge_maps,
@@ -1535,9 +1556,9 @@ def validate(warning_limit=12):
             and {map_id for map_id, _, _ in after_rescue} == through_highmoor - tower_upper,
             "The Copper Badge must open Copperline and the repaired bridge must open Highmoor")
     require({map_id for map_id, _, _ in after_summit} == through_highmoor
-            and {map_id for map_id, _, _ in after_survey} == set(maps) - eighth_badge_maps
-            and {map_id for map_id, _, _ in after_intake} == set(maps) - eighth_badge_maps
-            and {map_id for map_id, _, _ in after_glacier} == set(maps) - post_surf_maps,
+            and {map_id for map_id, _, _ in after_survey} == mainland_maps - eighth_badge_maps
+            and {map_id for map_id, _, _ in after_intake} == mainland_maps - eighth_badge_maps
+            and {map_id for map_id, _, _ in after_glacier} == mainland_maps - post_surf_maps,
             "The Summit Badge and Pell's survey must gate Cloudstep Path and Coldrun, and the Glacier Badge Crown Landing")
     for bell in ("ShortBell", "LongBell"):
         require(interaction_reachable(bellmouth_gym, "MeridianBellmouthGym_" + bell, before_call),
@@ -1739,13 +1760,15 @@ def validate(warning_limit=12):
                 and interaction_reachable(cinder_gym, script, after_gate),
                 f"Cinder shutter must gate {script}")
     for checkpoint, location in checkpoints.items():
-        reached = surf_ready if location[0] in LEAGUE_MAPS else after_glacier
+        reached = island_reach if location[0] in GULLS_REST_MAPS else (
+            surf_ready if location[0] in LEAGUE_MAPS else after_glacier)
         require(location in reached, f"Unreachable heal point: {checkpoint}")
     for area in source_maps:
         # The station's conditional warps are checked in both well and shutter states above.
         if area.id in DROWNED_GAUGE_FLOORS:
             continue
-        reachable = surf_ready if area.id in post_surf_maps else after_glacier
+        reachable = island_reach if area.id in GULLS_REST_MAPS else (
+            surf_ready if area.id in post_surf_maps else after_glacier)
         for x, y in area.warp_tiles:
             require((area.id, *warp_access_position(area, x, y)) in reachable,
                     f"Unreachable warp in {area.name} at ({x}, {y})")

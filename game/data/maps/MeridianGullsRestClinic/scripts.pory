@@ -1,0 +1,41 @@
+mapscripts MeridianGullsRestClinic_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_MERIDIAN_GULLS_REST)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        setmetatile(1, 6, 0x289, TRUE)
+        setmetatile(10, 4, 0x205, TRUE)
+    }
+}
+
+script MeridianGullsRestClinic_Nurse {
+    lock
+    faceplayer
+    msgbox(format("Welcome to GULL'S REST. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        playfanfare(MUS_HEAL)
+        special(HealPlayerParty)
+        waitfanfare
+        msgbox(format("All rested. Take care on the hill!"))
+    }
+    release
+}
+
+script MeridianGullsRestClinic_Mart {
+    lock
+    faceplayer
+    message(format("Stocking up for the island? Take your time."))
+    waitmessage
+    pokemart(MeridianGullsRestClinic_Stock)
+    release
+}
+
+mart MeridianGullsRestClinic_Stock {
+    ITEM_ULTRA_BALL
+    ITEM_HYPER_POTION
+    ITEM_MAX_POTION
+    ITEM_FULL_RESTORE
+    ITEM_FULL_HEAL
+    ITEM_REVIVE
+    ITEM_MAX_REPEL
+}

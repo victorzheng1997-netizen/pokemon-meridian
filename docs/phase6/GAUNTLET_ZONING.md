@@ -118,3 +118,18 @@ G0 groundwork started while Neon runs the Phase 5 campaign walk. Nothing here is
 | | southwest square x 2–22, y 30–44 | The **Ranking Hall** and the **Exchange Corner**. Around them sit the small lounges: the tutors (Lounge7), the IV judge (Lounge1), the symbol host (Scott's house) and the Nature Girl (Lounge5). |
 
 Order: the Harbor first, then the Heights. Each is handed to Sol with every door, warp, NPC and sign cell, then walked and scored. Ferry Run's size and edge are set after the hub, once Sol reports which Crown Landing edges are free.
+
+## 9. G0 reservations (Sol)
+
+| Group 75 slot | Map | Layout |
+| ---: | --- | --- |
+| 128 | `MERIDIAN_GULLS_REST_HARBOR` | 903, 56×48, General + BattleFrontierOutsideWest |
+| 129 | `MERIDIAN_GULLS_REST_HEIGHTS` | 904, 56×48, General + BattleFrontierOutsideEast |
+| 130 | `MERIDIAN_GULLS_REST_CLINIC` | Existing Emerald Pokémon Center 1F |
+| 131 | `MERIDIAN_GULLS_REST_REMATCH_HALL` | Existing Battle Frontier Lounge 1 layout, the 13×8 room used by Lounge 2 |
+| 132 | `MERIDIAN_ROUTE16_FERRY_RUN` | 905, unconnected 20×20 placeholder |
+| 133 | `MERIDIAN_ROUTE17_FARWATER_SHOALS` | Reserved next slot. No map header or layout yet. |
+
+Heal location 55 is `HEAL_LOCATION_MERIDIAN_GULLS_REST`, inside the clinic at (7,4). The Harbor and Heights connect at offset 0. Current Harbor placeholders are quay arrival (10,36), return clerk (10,35), Pass desk (14,35), clinic door slot 0 at (23,28), and rematch hall slot 1 at (29,28). The fixture ferry sells an outbound ticket for ¥500 and offers a free return. Native lobby and shared-room exit slots are paired in the [door draft](../../.local/qa/sol-gauntlet-g0/lobby-exits.md) pending Claude's door cells.
+
+**Ferry Run seam.** Crown's west, east and north edges have no registered connection. Both side edges have Surf water on rows 41–44. North has no walkable or surfable edge approach. South is committed to Victory Strait and Hush Trench, with x 29 the only column between their projected spans. The [regional sketch](../maps/meridian-region-plan.svg) sends Ferry Run west out of Crown, then south to Gull's Rest. Crown's southwest water is the natural seam, with the post-league gate to be designed alongside the composed shore.

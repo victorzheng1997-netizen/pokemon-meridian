@@ -1,0 +1,5 @@
+mapscripts MeridianGullsRestRematchHall_MapScripts {}
+
+script MeridianGullsRestRematchHall_Host {
+    msgbox(format("The rematch room's quiet today. Stay a while if you need a rest."), MSGBOX_NPC)
+}

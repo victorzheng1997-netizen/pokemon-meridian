@@ -1,0 +1,37 @@
+mapscripts MeridianGullsRestHarbor_MapScripts {}
+
+script MeridianGullsRestHarbor_Ferry {
+    lock
+    faceplayer
+    msgbox(format("Back to CROWN LANDING? Hop aboard whenever you're ready."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        msgbox(format("Let's catch the tide. We'll tie up by the FERRY OFFICE."))
+        closemessage
+        call(MeridianGullsRest_Sail)
+        warpsilent(MAP_MERIDIAN_CROWN_LANDING_FERRY_OFFICE, 8, 11)
+        waitstate
+        end
+    }
+    release
+}
+
+script MeridianGullsRestHarbor_Pass {
+    lock
+    faceplayer
+    if (!flag(FLAG_SYS_FRONTIER_PASS) && flag(FLAG_IS_CHAMPION)) {
+        msgbox(format("Welcome to GULL'S REST! Here's your FRONTIER PASS.\pIt keeps your symbols and BATTLE POINTS in one place."))
+        playfanfare(MUS_OBTAIN_ITEM)
+        setflag(FLAG_SYS_FRONTIER_PASS)
+        setvar(VAR_HAS_ENTERED_BATTLE_FRONTIER, 1)
+        waitfanfare
+    } else {
+        msgbox(format("The GAUNTLET is up the hill. Take your time. There's a lot to see here."))
+    }
+    release
+}
+
+script MeridianGullsRest_Sail {
+    playse(SE_SHIP)
+    delay(48)
+    return
+}

@@ -3,7 +3,7 @@ mapscripts MeridianCrownLandingFerryOffice_MapScripts {}
 script MeridianCrownLandingFerryOffice_Clerk {
     lock
     faceplayer
-    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+    if (!flag(FLAG_IS_CHAMPION) && flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("The patrol boat's in! VICTORY STRAIT is open again.\pOur GULL'S REST ferry still needs work. I'll post the moment we can sail."))
     }
     if (flag(FLAG_MERIDIAN_SURF_RECEIVED) && !flag(FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED)) {
@@ -23,14 +23,38 @@ script MeridianCrownLandingFerryOffice_Clerk {
         } else {
             msgbox(format("Take your time. Lapras is used to waiting out a tide."))
         }
-    } elif (!flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+    } elif (!flag(FLAG_IS_CHAMPION) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         if (flag(FLAG_MERIDIAN_SURF_RECEIVED)) {
             msgbox(format("Head east off the quay for HUSH TRENCH.\pThe patrol won't let anyone through VICTORY STRAIT yet."))
         } else {
             msgbox(format("The patrol's closed VICTORY STRAIT, and our ferry's tied up.\pIf you need to get out to sea, ask IONA at the CHART HOUSE."))
         }
     }
+    if (flag(FLAG_IS_CHAMPION)) {
+        call(MeridianCrownLandingFerryOffice_Ticket)
+    }
     release
+}
+
+script(local) MeridianCrownLandingFerryOffice_Ticket {
+    showmoneybox(0, 0)
+    msgbox(format("The ferry to GULL'S REST is sailing again. Fare's ¥500. Coming aboard?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        checkmoney(500)
+        if (var(VAR_RESULT) == TRUE) {
+            removemoney(500)
+            hidemoneybox
+            msgbox(format("Mind the step. There's a good view of the island from the rail."))
+            closemessage
+            call(MeridianGullsRest_Sail)
+            warpsilent(MAP_MERIDIAN_GULLS_REST_HARBOR, 10, 36)
+            waitstate
+            end
+        }
+        msgbox(format("It's ¥500 for the crossing. I'll be here when you're ready."))
+    }
+    hidemoneybox
+    return
 }
 
 script MeridianCrownLandingFerryOffice_Sailor {
