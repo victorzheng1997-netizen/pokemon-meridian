@@ -32,6 +32,7 @@ script(local) MeridianBreakwater_TernMeet {
         releaseall
         end
     }
+    call(Meridian_PlayRivalEncounterMusic)
     msgbox(format("{RIVAL}: Oh, look at you two! Rockruff, remember what we practiced?\pI've got a gauge round at noon. Plenty of time to find out who's quicker."))
     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
     special(HealPlayerParty)
@@ -42,6 +43,15 @@ script(local) MeridianBreakwater_TernMeet {
     removeobject(LOCALID_MERIDIAN_TERN)
     releaseall
     end
+}
+
+script Meridian_PlayRivalEncounterMusic {
+    checkplayergender
+    if (var(VAR_RESULT) == FEMALE) {
+        playbgm(MUS_ENCOUNTER_BRENDAN, FALSE)
+    } else {
+        playbgm(MUS_ENCOUNTER_MAY, FALSE)
+    }
 }
 
 text MeridianBreakwater_TernLost {

@@ -33,6 +33,7 @@ script MeridianLeagueGate_FinnApproach {
         applymovement(LOCALID_MERIDIAN_LEAGUE_GATE_FINN, moves(walk_down, face_left))
     }
     waitmovement(0)
+    call(Meridian_PlayRivalEncounterMusic)
     msgbox(format("{RIVAL}: Hear that? I used to write down the time before I even looked up.\pNow I wait to hear it again.\pOne more battle before the LEAGUE? Lycanroc and I want to see how far we've come."))
     trainerbattle_no_intro(TRAINER_MERIDIAN_FINN_SUMMIT, MeridianLeagueGate_FinnLost)
     msgbox(format("{RIVAL}: I still want to win. I think I always will.\pBut I'm glad it was you on the other side. Go on. I'll listen for you."))

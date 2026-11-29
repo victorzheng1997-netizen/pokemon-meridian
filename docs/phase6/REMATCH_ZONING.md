@@ -42,7 +42,7 @@ Read each arrow as **existing base ID → proposed rematch IDs**, ordered by the
 | 1 | Old Quarry Road | Lorne 926 → 398/399/400; Dene 927 → 403/405/408; Pia 928 → 413/414/415; Soren 929 → 416/420/435; Marn 930 → 436/441/442 |
 | 1 | Foghorn Walk | Olin 874 → 443/444/445; Alba 900 → 446/447/448; Eno 901 → 450/451/452; Bess 902 → 453/454/455; Kell 903 → 456/457/458 |
 | 2 | Wrackyard Road | Dax 877 → 459/460; Mack 886 → 461/462; Venn 937 → 463/464; Bryn 938 → 471/472; Ned 939 → 483/484; Gus 940 → 485/486 |
-| 2 | Copperline | Bram 880 → 490/491; Lis 949 → 503/504; Rho 950 → 505/506; Thane 951 → 507/508; Wren 952 → 509/510; Avery 953 → 511/513; Rowan 954 → 539/553; Perrin 955 → 560/568 |
+| 2 | Copperline | Bram 880 → 490/491; Lis 949 → 503/504; Rho 950 → 505/506; Thane 951 → 507/508; Wren 952 → 509/510; Avery 953 → 511/513; Merryn 954 → 539/553; Perrin 955 → 560/568 |
 | 2 | Moor Road | Garth 976 → 576/577; Callum 977 → 578/580; Roan 978 → 581/594; Morag 979 → 595/598; Duncan 980 → 603/605; Fiona 981 → 615/617 |
 | 2 | Cloudstep Path | Runa 883 → 618/619; Tess 887 → 620/626; Siv 966 → 628/629; Yara 967 → 631/633; Torin 968 → 634/651; Maeve 969 → 652/653; Leif 970 → 667/668; Sonja 971 → 669/670 |
 | 3 | Coldrun Pass | Sander 982 → 671/673; Bjorn 983 → 674/675; Sigrid 984 → 676/677; Magnus 985 → 678/679; Freya 986 → 680/686; Ingrid 987 → 692/693 |

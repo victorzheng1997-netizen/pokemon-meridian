@@ -39587,3 +39587,254 @@ index e1d2057a..75708014 100644
  
  BattleFrontier_Lounge2_Text_PalaceMavenIsThere::
  	.string "Bet you didn't know this!\p"
+diff --git a/include/constants/trainers.h b/include/constants/trainers.h
+index e0ec0b02..4a7cd3fe 100644
+--- a/include/constants/trainers.h
++++ b/include/constants/trainers.h
+@@ -546,6 +546,9 @@ enum TrainerApproachMusic
+     TRAINER_ENCOUNTER_MUSIC_SERIOUS,    // Used in FRLG for most trainers
+     TRAINER_ENCOUNTER_MUSIC_DANGEROUS,  // Used in FRLG for Burglars, Channelers, Poké Maniacs, Super Nerds and Rockets
+ 
++    TRAINER_ENCOUNTER_MUSIC_RIVAL_MALE,
++    TRAINER_ENCOUNTER_MUSIC_RIVAL_FEMALE,
++
+     TRAINER_ENCOUNTER_MUSIC_COUNT
+ };
+ 
+diff --git a/src/data/trainer_approach_music.h b/src/data/trainer_approach_music.h
+index 1f461abb..b114ab08 100644
+--- a/src/data/trainer_approach_music.h
++++ b/src/data/trainer_approach_music.h
+@@ -16,4 +16,6 @@ const u16 gTrainerApproachMusicStyles[TRAINER_ENCOUNTER_MUSIC_COUNT] = {
+     [TRAINER_ENCOUNTER_MUSIC_CUTE]        = MUS_RG_ENCOUNTER_GIRL,
+     [TRAINER_ENCOUNTER_MUSIC_SERIOUS]     = MUS_RG_ENCOUNTER_BOY,
+     [TRAINER_ENCOUNTER_MUSIC_DANGEROUS]   = MUS_RG_ENCOUNTER_ROCKET,
++    [TRAINER_ENCOUNTER_MUSIC_RIVAL_MALE]   = MUS_ENCOUNTER_BRENDAN,
++    [TRAINER_ENCOUNTER_MUSIC_RIVAL_FEMALE] = MUS_ENCOUNTER_MAY,
+ };
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 29e1c1a7..38cd47f4 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -10272,10 +10272,10 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+ 
+ === TRAINER_MERIDIAN_MARIN_OPENING ===
+ Name: MARIN
+-Class: Camper
++Class: Rival
+ Pic: May
+ Gender: Female
+-Music: Female
++Music: Rival Female
+ 
+ Rockruff
+ Level: 4
+@@ -10285,10 +10285,10 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+ === TRAINER_MERIDIAN_ROWAN_DOCK ===
+ Name: ROWAN
+-Class: Camper
++Class: Rival
+ Pic: Brendan
+ Gender: Male
+-Music: Male
++Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -10337,10 +10337,10 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ 
+ === TRAINER_MERIDIAN_MARIN_SEDGE ===
+ Name: MARIN
+-Class: Camper
++Class: Rival
+ Pic: May
+ Gender: Female
+-Music: Female
++Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Wingull
+@@ -10366,10 +10366,10 @@ Ability: Intimidate
+ 
+ === TRAINER_MERIDIAN_MARIN_DOCK ===
+ Name: MARIN
+-Class: Camper
++Class: Rival
+ Pic: May
+ Gender: Female
+-Music: Female
++Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -10418,10 +10418,10 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ 
+ === TRAINER_MERIDIAN_MARIN_CROWN ===
+ Name: MARIN
+-Class: Camper
++Class: Rival
+ Pic: May
+ Gender: Female
+-Music: Female
++Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -10458,10 +10458,10 @@ Ability: Keen Eye
+ 
+ === TRAINER_MERIDIAN_ROWAN_GLACIER ===
+ Name: ROWAN
+-Class: Camper
++Class: Rival
+ Pic: Brendan
+ Gender: Male
+-Music: Male
++Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -10511,10 +10511,10 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ 
+ === TRAINER_MERIDIAN_MARIN_SUMMIT ===
+ Name: MARIN
+-Class: Camper
++Class: Rival
+ Pic: May
+ Gender: Female
+-Music: Female
++Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -10551,10 +10551,10 @@ Ability: Keen Eye
+ 
+ === TRAINER_MERIDIAN_MARIN_GLACIER ===
+ Name: MARIN
+-Class: Camper
++Class: Rival
+ Pic: May
+ Gender: Female
+-Music: Female
++Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -10617,10 +10617,10 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+ === TRAINER_MERIDIAN_ROWAN_CHAMPION ===
+ Name: ROWAN
+-Class: Camper
++Class: Rival
+ Pic: Brendan
+ Gender: Male
+-Music: Male
++Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -10683,10 +10683,10 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+ === TRAINER_MERIDIAN_MARIN_CHAMPION ===
+ Name: MARIN
+-Class: Camper
++Class: Rival
+ Pic: May
+ Gender: Female
+-Music: Female
++Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -10768,7 +10768,7 @@ Level: 11
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_ROWAN_GLACIER ===
+-Name: ROWAN
++Name: MERRYN
+ Class: Camper
+ Pic: Camper
+ Gender: Male
+@@ -11167,7 +11167,7 @@ Level: 27
+ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_ROWAN_CHAMPION ===
+-Name: ROWAN
++Name: MERRYN
+ Class: Camper
+ Pic: Camper
+ Gender: Male
+@@ -18402,10 +18402,10 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ 
+ === TRAINER_MERIDIAN_TERN ===
+ Name: ROWAN
+-Class: Camper
++Class: Rival
+ Pic: Brendan
+ Gender: Male
+-Music: Male
++Music: Rival Male
+ 
+ Rockruff
+ Level: 4
+@@ -18665,10 +18665,10 @@ Level: 19
+ 
+ === TRAINER_MERIDIAN_FINN_REMATCH ===
+ Name: ROWAN
+-Class: Camper
++Class: Rival
+ Pic: Brendan
+ Gender: Male
+-Music: Male
++Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Wingull
+@@ -20441,7 +20441,7 @@ Ability: Static
+ - Quick Attack
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_ROWAN ===
+-Name: ROWAN
++Name: MERRYN
+ Class: Camper
+ Pic: Camper
+ Gender: Male
+@@ -21243,10 +21243,10 @@ Ability: Intimidate
+ 
+ === TRAINER_MERIDIAN_FINN_CROWN ===
+ Name: ROWAN
+-Class: Camper
++Class: Rival
+ Pic: Brendan
+ Gender: Male
+-Music: Male
++Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -21799,10 +21799,10 @@ Ability: Pressure
+ 
+ === TRAINER_MERIDIAN_FINN_SUMMIT ===
+ Name: ROWAN
+-Class: Camper
++Class: Rival
+ Pic: Brendan
+ Gender: Male
+-Music: Male
++Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+diff --git a/src/pokemon.c b/src/pokemon.c
+index 021506a1..e7a9e315 100644
+--- a/src/pokemon.c
++++ b/src/pokemon.c
+@@ -4816,7 +4816,7 @@ s32 GetBattlerMultiplayerId(u16 id)
+ 
+ u8 GetTrainerEncounterMusicId(u16 trainerOpponentId)
+ {
+-    u32 sanitizedTrainerId = SanitizeTrainerId(trainerOpponentId);
++    u32 sanitizedTrainerId = SanitizeTrainerId(GetMeridianRivalTrainerDataId(trainerOpponentId));
+     enum DifficultyLevel difficulty = GetTrainerDifficultyLevel(sanitizedTrainerId);
+ 
+     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
