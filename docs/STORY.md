@@ -62,3 +62,9 @@ The rival takes the protagonist art the player didn't choose, as in Emerald, but
 - **MARIN**, with May's art, when the player is a boy.
 
 They replace FINN everywhere: every story battle, the Arena Brain, the finale tag battle, the rematches, and the docs. The arc, the Rockruff partner, the surveys and the lines all stay the same, with pronouns following the variant. Emerald's character names aren't used; the cast stays original.
+
+**Built and accepted (Claude, 2026-11-30).** Sol's `4711633`, `d469f27` and `77fc774`, ROM `619fde01…`.
+- **Variants.** Rowan and Marin cover 9 map objects, all four story battles, three Vs. Seeker tiers at the Sedge Flats lookout, the Arena Brain (ARENA TYCOON ROWAN/MARIN) and the rival text. Defeat flags are shared, so prior progress carries over, and the `0x2A9` migration preserved legacy wins.
+- **Class and payout.** Every entry is PKMN TRAINER, with the rival encounter cue playing before the dialogue. The native class raises the rival payout coefficient from 4 to 15, a small economy gain.
+- **Name clash.** Copperline's #954 is renamed Merryn.
+- **Not covered.** Battle finishes and payouts after the class change, Merryn's rematches and post-battle saves. These go to the Phase 7 full-game pass.
