@@ -94,6 +94,8 @@ These are the latest category scores per map, collected from every category tabl
 | League Gate | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-victory-road-2026-11-28) |
 | League Lobby (native Ever Grande League 1F) | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
 | League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
+| Gull's Rest Harbor | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-gulls-rest-g0-hub-2026-11-28) |
+| Gull's Rest Heights | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-gulls-rest-g0-hub-2026-11-28) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -371,4 +373,17 @@ The credits open with "POKéMON MERIDIAN" and a "Built on POKéMON EMERALD by GA
 **Dialogue:** approved as drafted, with one edit. The lobby guard now says "MIRA of the ELITE FOUR waits beyond this door. Once you step through, there's no turning back until it's over." It was "We'll be here when you come back", which read oddly before the run. Text only; it ships in Sol's next build.
 
 **Closed pieces:** the League lobby, the Hall of Fame and credits, and continuing after the Hall of Fame. **Still open:** the Elite Four and Champion Iona. Their structure is done, but their parties are provisional (Mira 53–55 through Iona 55–59) until the League balance pass. That pass uses Neon's pacing close-out.
+
+### Claude review: Gull's Rest G0 hub (2026-11-28)
+
+Walked on Sol's `70dde2a` ROM `09e9f587…`, using the post-HoF quay fixture `283001ad…`. I took 16 Harbor views and 15 Heights views, including both sides of the seam (`.local/qa/claude-gullsrest-score/sheet2-*.png`). Sol's report covers the 16 door round trips, the 11 signs, the ferry in both directions, the pre-HoF gate, and v1 Continue.
+
+- **v1 → v2.** The first walk, on `6b38f022`, showed garbage across the seam, because a connected map is drawn with the current map's secondary tileset. In v2, every cell within 9 columns of the seam, on any row visible from the other side, uses General primary tiles only. That means a sea cove, a tree belt across the seam, and the road with its rail and rock seawall. The matched frames show it clean in both directions. The rail across the seam now matches too (Heights `map.bin` `58ef0e87…`, rides the next build).
+- **Gull's Rest Harbor.** The quay lands under the flags with planters, and the Dome stands on its plateau straight ahead (W 9). The Factory, the clinic, the rematch hall and the Pike garden each face the square or the street, and every door is the native assembly. T 8 and V 8: the square is wide and plain, and the west grove is a uniform canopy.
+- **Gull's Rest Heights.** The road comes in under the tree belt to the Exchange and Ranking Hall row, and the stairs climb to the Tower terrace. The Tower is the island's landmark (W 9), with the Palace garden and the Pyramid plaza on either side. The Arena sits on its rock pad and the lounges on the seawall. G 9: every facility is Emerald's own piece. T 8, V 8 and N 8: the terrace promenade is a broad empty band, and the lower-east lawn is generic.
+- **Phase 7 polish ideas, for 9s:**
+  - break up both squares with trees, benches or a statue;
+  - vary the groves with lawn edges and flowers;
+  - give the Heights terrace a planted median;
+  - give the Harbor pier a lamp or bollards.
 
