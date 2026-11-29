@@ -45,7 +45,7 @@ script MeridianWrackford_Salvager {
         faceplayer
         checkitem(ITEM_VS_SEEKER, 1)
         if (var(VAR_RESULT) == FALSE) {
-            msgbox(format("I found this in the gear locker. It's a VS. SEEKER. Here, give it a try."))
+            msgbox(format("This turned up in the old gear locker. It's a VS. SEEKER!\pTrainers you've already battled might want another go. Here, take it."))
             giveitem(ITEM_VS_SEEKER)
             if (var(VAR_RESULT) == FALSE) {
                 msgbox(format("Your Bag's full. I'll keep it dry until you come back."))
@@ -75,5 +75,5 @@ script MeridianWrackford_WarehouseDoor {
 }
 
 script(local) MeridianWrackford_SeekerAdvice {
-    msgbox(format("Walk 100 steps to charge it. Try it outside near someone you've beaten on FOGHORN WALK.\pIf they signal back, talk to them before you leave."))
+    msgbox(format("Use it outside, near TRAINERS you've beaten before. If any of them want a rematch, they'll signal back!\pIt needs a little walking to recharge between uses, though."))
 }
