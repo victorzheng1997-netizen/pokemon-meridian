@@ -200,3 +200,15 @@ Farwater draws Crown with its own secondary, so Crown's east band (x 51–59, ro
 - **Rusk and the crew chief:** suggested at about (15, 12) and (17, 12), facing down. The tag-battle scene plays on rows 13–15.
 - **Crew trainers (suggested):** (7, 15) on the west walkway, (24, 14) on the east walkway and (10, 20) on the lower deck.
 - **Sealed cabin door** at (11–13, 17–18) is blocked. Overcast weather fits.
+
+## 9. Regi chamber doorways (Claude, 2026-11-29)
+
+The sealed state is installed in each parent layout. When a lead opens, Sol's map script swaps in the open metatiles with `setmetatile`, both on transition and right after the clearing scene. In the open state, the door cell is the only passable cell. Each parent gets one warp appended at the end of its list, which leads to the chamber's native entrance warp 0 at (8, 29). The chamber's warp 0 returns to that parent warp. Skip the native braille wall: open each chamber's inner door (7–9, 19–20) to its `SealedChamberEntrance` tiles on load.
+
+| Parent (layout SHA-256) | Door cells | Sealed | Open | Warp cell | Approach |
+| --- | --- | --- | --- | --- | --- |
+| Tide Caves → Regirock (`ab9b52f5…`) | (14–16, 5–6) | `0x229` ×3 over `0x235` ×3, native braille wall | `0x22A 0x22B 0x22C` over `0x232 0x233 0x234`, all impassable except `0x233` | (15, 6), `MB_NON_ANIMATED_DOOR` | (15, 7), step up |
+| Coldrun Icehouse → Regice (`2248fe61…`) | (11, 3) | `0x37D` ice rock, impassable | `0x38B` ice ladder, passable | (11, 3), `MB_LADDER` | (11, 4), step up |
+| Wrackyard → Registeel (`a7a6431d…`) | boulder (21–25, 5–7), widened from four columns to five | solid boulder: row 7 is `0x478 0x479 0x479 0x479 0x47A` | (22–24, 6) becomes `0x47B 0x464 0x47D`, and (23, 7) becomes `0x0A7`, the native Regi tomb cave mouth. Only (23, 7) is passable | (23, 7), `MB_NON_ANIMATED_DOOR` | (23, 8), step up |
+
+No existing event sits on these cells. The Wrackyard boulder's new fifth column, (25, 5–7), was open lawn. The lawn stays reachable from row 8. Renders are in `.local/qa/claude-regi/doors.png` and `ice-door.png`.
