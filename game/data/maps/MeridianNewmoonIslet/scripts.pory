@@ -1,1 +1,43 @@
-mapscripts MeridianNewmoonIslet_MapScripts {}
+mapscripts MeridianNewmoonIslet_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_DARKRAI)
+        specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+        if (var(VAR_RESULT) == TRUE) {
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        } else {
+            setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        }
+    }
+}
+
+script MeridianNewmoonIslet_Darkrai {
+    lock
+    setvar(VAR_0x8004, MERIDIAN_SURVEY_DARKRAI)
+    specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+    if (var(VAR_RESULT) == TRUE) {
+        playmoncry(SPECIES_DARKRAI, CRY_MODE_ENCOUNTER)
+        waitmoncry
+        if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {
+            setrespawn(HEAL_LOCATION_MERIDIAN_GULLS_REST)
+        }
+        setwildbattle(SPECIES_DARKRAI, 65)
+        special(MeridianSurveyMarkWildFateful)
+        call(MeridianSurvey_StationaryBattle)
+        if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {
+            msgbox(format("The woods have gone quiet. The only sound is the sea.\p{RIVAL} is waiting on GULL'S REST."))
+        }
+    }
+    release
+}
+
+script MeridianNewmoonIslet_DuskBall {
+    finditem(ITEM_DUSK_BALL)
+}
+
+script MeridianNewmoonIslet_MaxRevive {
+    finditem(ITEM_MAX_REVIVE)
+}
+
+script MeridianNewmoonIslet_LumBerry {
+    finditem(ITEM_LUM_BERRY)
+}

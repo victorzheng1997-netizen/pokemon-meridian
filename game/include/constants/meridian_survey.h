@@ -22,5 +22,7 @@
 #define MERIDIAN_SURVEY_REGIROCK          0x40
 #define MERIDIAN_SURVEY_REGICE            0x80
 #define MERIDIAN_SURVEY_REGISTEEL          0x100
+#define MERIDIAN_SURVEY_CRESSELIA          0x200
+#define MERIDIAN_SURVEY_DARKRAI            0x400
 
 #endif

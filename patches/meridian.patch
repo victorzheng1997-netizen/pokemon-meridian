@@ -41750,3 +41750,81 @@ diff --git a/src/overworld.c b/src/overworld.c
  
      if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
       || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY) && position.x == 1 && position.y == 7))
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -757,10 +757,10 @@
+ #define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
+ #define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
+ #define FLAG_MERIDIAN_MOLTRES_RESOLVED 0x2B6
+-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
+-#define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
+-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
+-#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
++#define FLAG_MERIDIAN_FULL_MOON_SURVEY_STARTED 0x2B7
++#define FLAG_MERIDIAN_NEWMOON_DUSK_BALL 0x2B8
++#define FLAG_MERIDIAN_NEWMOON_MAX_REVIVE 0x2B9
++#define FLAG_MERIDIAN_NEWMOON_LUM_BERRY 0x2BA
+ #define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
+ 
+ // Event Flags
+diff --git a/include/constants/items.h b/include/constants/items.h
+--- a/include/constants/items.h
++++ b/include/constants/items.h
+@@ -1052,6 +1052,7 @@
+     ITEM_TATSUGIRINITE = 872,
+     ITEM_GLIMMORANITE = 873,
+     ITEM_MERIDIAN_SURVEY_LOG = 874,
++    ITEM_MERIDIAN_LUNAR_FEATHER = 875,
+ 
+     ITEMS_COUNT,
+     ITEM_FIELD_ARROW = ITEMS_COUNT,
+diff --git a/src/data/items.h b/src/data/items.h
+--- a/src/data/items.h
++++ b/src/data/items.h
+@@ -14208,6 +14208,22 @@
+         .iconPalette = gItemIconPalette_FameChecker,
+     },
+ 
++    [ITEM_MERIDIAN_LUNAR_FEATHER] =
++    {
++        .name = ITEM_NAME("Lunar Feather"),
++        .price = 0,
++        .description = COMPOUND_STRING(
++            "A feather from\n"
++            "Cresselia. Its\n"
++            "light parts mist."),
++        .importance = 1,
++        .pocket = POCKET_KEY_ITEMS,
++        .type = ITEM_USE_BAG_MENU,
++        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
++        .iconPic = gItemIcon_PrettyFeather,
++        .iconPalette = gItemIconPalette_PrettyFeather,
++    },
++
+     [ITEM_COIN_CASE] =
+     {
+         .name = ITEM_NAME("Coin Case"),
+diff --git a/data/specials.inc b/data/specials.inc
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -646,3 +646,7 @@
+ 	def_special MeridianSurveyBeginEncounter
+ 	def_special MeridianSurveyFinishEncounter
+ 	def_special MeridianSurveyRearmEncounters
++	def_special MeridianSurveyStageMoonlight
++	def_special MeridianSurveyEndMoonlight
++	def_special MeridianSurveyEncounterSeen
++	def_special MeridianSurveyMarkWildFateful
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -906,6 +906,8 @@
+     LoadObjEventTemplatesFromHeader();
+     TrySetMapSaveWarpStatus();
+     ClearTempFieldEventData();
++    if (sHoursOverride)
++        SetTimeOfDay(0);
+     ResetDexNavSearch();
+     ResetCyclingRoadChallengeData();
+     RestartWildEncounterImmunitySteps();

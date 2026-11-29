@@ -35,6 +35,15 @@ script MeridianGullsRestHarbor_Pass {
         setflag(FLAG_SYS_FRONTIER_PASS)
         setvar(VAR_HAS_ENTERED_BATTLE_FRONTIER, 1)
         waitfanfare
+        if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) < 3) {
+            release
+            end
+        }
+    }
+    if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {
+        msgbox(format("A black wave, right up to the windows… That's the dream we all had.\p{RIVAL} went to look from the rail below the BATTLE ARENA."))
+    } elif (var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 4) {
+        msgbox(format("I slept right through the morning ferry! It's been a while since I slept that well."))
     } else {
         msgbox(format("The GAUNTLET is up the hill. Take your time. There's a lot to see here."))
     }

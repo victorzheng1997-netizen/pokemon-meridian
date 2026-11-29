@@ -17,14 +17,16 @@ HALL_OF_FAME_STAGE = 9
 CROWN_FERRY_OFFICE = "MeridianCrownLandingFerryOffice"
 CROWN_FERRY_CLERK = "MeridianCrownLandingFerryOffice_Clerk"
 SURVEY_SOURCES = {
-    "MeridianColdrunPass": ("Coldrun Pass", (("Articuno", "outlet falls gauge"),)),
-    "MeridianCopperline": ("Copperline", (("Zapdos", "lookout gauge"),)),
-    "MeridianKilnRoad": ("Kiln Road", (("Moltres", "kiln gauge"), ("Entei", "after the Moltres sighting"))),
-    "MeridianFoghornWalk": ("Foghorn Walk", (("Raikou", "fog signal gauge"),)),
-    "MeridianSedgeFlats": ("Sedge Flats", (("Suicune", "old tide gauge"),)),
-    "MeridianRegirockChamber": ("Tidepool Cave", (("Regirock", "Drowned Gauge Station crew clear"),)),
-    "MeridianRegiceChamber": ("Coldrun Icehouse", (("Regice", "Icehouse crew clear"),)),
-    "MeridianRegisteelChamber": ("Wrackyard", (("Registeel", "Wrackyard crew clear"),)),
+    "MeridianColdrunPass": ("Coldrun Pass", (("Articuno", 60, "outlet falls gauge"),)),
+    "MeridianCopperline": ("Copperline", (("Zapdos", 60, "lookout gauge"),)),
+    "MeridianKilnRoad": ("Kiln Road", (("Moltres", 60, "kiln gauge"), ("Entei", 60, "after the Moltres sighting"))),
+    "MeridianFoghornWalk": ("Foghorn Walk", (("Raikou", 60, "fog signal gauge"),)),
+    "MeridianSedgeFlats": ("Sedge Flats", (("Suicune", 60, "old tide gauge"),)),
+    "MeridianRegirockChamber": ("Tidepool Cave", (("Regirock", 60, "Drowned Gauge Station crew clear"),)),
+    "MeridianRegiceChamber": ("Coldrun Icehouse", (("Regice", 60, "Icehouse crew clear"),)),
+    "MeridianRegisteelChamber": ("Wrackyard", (("Registeel", 60, "Wrackyard crew clear"),)),
+    "MeridianGullsRestHeights": ("Gull's Rest Heights", (("Cresselia", 65, "full-moon survey"),)),
+    "MeridianNewmoonIslet": ("Newmoon Islet", (("Darkrai", 65, "Lunar Feather after the Cresselia sighting"),)),
 }
 FORMS = {
     "LYCANROC_MIDNIGHT": ("LYCANROC", "Midnight"),
@@ -43,7 +45,6 @@ EVOLUTION = re.compile(
     re.S,
 )
 SPECIES_NAME = re.compile(r'\.speciesName\s*=\s*_\("([^"\n]+)"\)')
-DEX_RESERVATIONS = {"DARKRAI": "Newmoon Islet, Lv. 65, chapter 3 after the Cresselia survey. Encounter pending."}
 
 
 @dataclass(frozen=True)
@@ -182,17 +183,17 @@ def script_sources(game, shop_stages, item_requirements, starter_count):
         expected_static_battles = 0
         if path.parent.name in SURVEY_SOURCES:
             site, species = SURVEY_SOURCES[path.parent.name]
-            for name, clue in species:
+            for name, level, clue in species:
                 label = f"{path.parent.name}_{name}"
                 encounter = re.search(rf"(?m)^script {label} \{{\n([\s\S]*?)^\}}", script)
-                battle = f"setwildbattle(SPECIES_{name.upper()}, 60)"
+                battle = f"setwildbattle(SPECIES_{name.upper()}, {level})"
                 if (encounter is None or battle not in encounter[1]
                         or not ("call(MeridianSurvey_StationaryBattle)" in encounter[1]
                                 or ("special(StartRegiBattle)" in encounter[1]
                                     and "call(MeridianSurvey_FinishStationaryBattle)" in encounter[1]))
                         or not any(obj["script"] == label for obj in events["object_events"])):
                     raise ValueError(f"Could not verify the Survey encounter for {name}")
-                survey.append((name, site, clue))
+                survey.append((name, level, site, clue))
             expected_static_battles = len(species)
         if path.parent.name == "MeridianHeadlandLedge":
             encounters = re.search(
@@ -382,9 +383,9 @@ def render(engine, game, order, starters, tables, shop_stages):
     dex = (game / "include/constants/meridian_dex.h").read_text()
     if survey:
         lines.extend(("", "## Postgame Survey encounters", "",
-                      "Larch opens the Survey after the Hall of Fame. These stationary encounters are Lv. 60.", "",
-                      "| Pokémon | Site | Unlock |", "| --- | --- | --- |"))
-        lines.extend(f"| {name} | {site} | {clue} |" for name, site, clue in survey)
+                      "Larch opens the Survey after the Hall of Fame.", "",
+                      "| Pokémon | Level | Site | Unlock |", "| --- | --- | --- | --- |"))
+        lines.extend(f"| {name} | {level} | {site} | {clue} |" for name, level, site, clue in survey)
 
     reservations = sorted((int(number), species) for species, number in
                           re.findall(r"(?m)^#define MERIDIAN_DEX_RESERVED_(\w+) (\d+)$", dex))
@@ -395,8 +396,9 @@ def render(engine, game, order, starters, tables, shop_stages):
                 or min(numbers) <= len(order) or reserved_species & set(order)):
             raise ValueError("Regional Pokédex reservations must have unique numbers and species outside the live order")
         lines.extend(("", "## Reserved Pokédex entries", "",
-                      "| Planned no. | Pokémon | Planned source |", "| --- | --- | --- |"))
+                      "| Planned no. | Pokémon | Source |", "| --- | --- | --- |"))
+        survey_sources = {name: f"{site}, Lv. {level}, {clue}" for name, level, site, clue in survey}
         for number, species in reservations:
             name = SPECIES_NAME.search(blocks[species])[1]
-            lines.append(f"| {number} | {name} | {DEX_RESERVATIONS[species]} |")
+            lines.append(f"| {number} | {name} | {survey_sources[name]} |")
     return "\n".join(lines)

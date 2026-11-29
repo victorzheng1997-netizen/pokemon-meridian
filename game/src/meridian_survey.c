@@ -2,6 +2,8 @@
 #include "battle.h"
 #include "event_data.h"
 #include "meridian_postgame.h"
+#include "overworld.h"
+#include "pokemon.h"
 #include "string_util.h"
 #include "constants/battle.h"
 #include "constants/characters.h"
@@ -68,6 +70,11 @@ static bool32 IsEncounterUnlocked(u16 encounter)
         return MeridianCanEnterPostgameMap(group, MAP_NUM(MAP_MERIDIAN_REGICE_CHAMBER));
     case MERIDIAN_SURVEY_REGISTEEL:
         return MeridianCanEnterPostgameMap(group, MAP_NUM(MAP_MERIDIAN_REGISTEEL_CHAMBER));
+    case MERIDIAN_SURVEY_CRESSELIA:
+        return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 3 && FlagGet(FLAG_MERIDIAN_FULL_MOON_SURVEY_STARTED);
+    case MERIDIAN_SURVEY_DARKRAI:
+        return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 3
+            && MeridianCanEnterPostgameMap(group, MAP_NUM(MAP_MERIDIAN_NEWMOON_ISLET));
     default:
         return encounter < ARRAY_COUNT(sEncounterGauges)
             && (VarGet(VAR_MERIDIAN_POSTGAME_GAUGES) & sEncounterGauges[encounter])
@@ -108,4 +115,25 @@ void MeridianSurveyRearmEncounters(void)
     VarSet(VAR_MERIDIAN_POSTGAME_TRIED, VarGet(VAR_MERIDIAN_POSTGAME_TRIED) & VarGet(VAR_MERIDIAN_POSTGAME_CAUGHT));
     if (!FlagGet(FLAG_MERIDIAN_RAYQUAZA_CAUGHT))
         FlagClear(FLAG_MERIDIAN_RAYQUAZA_TRIED);
+}
+
+void MeridianSurveyStageMoonlight(void)
+{
+    SetTimeOfDay(23);
+}
+
+void MeridianSurveyEndMoonlight(void)
+{
+    SetTimeOfDay(0);
+}
+
+bool32 MeridianSurveyEncounterSeen(void)
+{
+    return ((VarGet(VAR_MERIDIAN_POSTGAME_TRIED) | VarGet(VAR_MERIDIAN_POSTGAME_CAUGHT)) & gSpecialVar_0x8004) != 0;
+}
+
+void MeridianSurveyMarkWildFateful(void)
+{
+    const bool8 fateful = TRUE;
+    SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_MODERN_FATEFUL_ENCOUNTER, &fateful);
 }

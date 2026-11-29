@@ -8,7 +8,13 @@ script MeridianGullsRestRematchHall_Host {
         release
         end
     }
-    msgbox(format("Welcome, CHAMPION. Who would you like to battle?"))
+    if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {
+        msgbox(format("We all saw the same black wave in our sleep. Now nobody wants to close their eyes!\pAh, CHAMPION. Who would you like to battle?"))
+    } elif (var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 4) {
+        msgbox(format("Everyone looks a little brighter today. Who would you like to battle, CHAMPION?"))
+    } else {
+        msgbox(format("Welcome, CHAMPION. Who would you like to battle?"))
+    }
     closemessage
     dynmultichoice(19, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, MeridianGullsRestRematchHall_GemmaName, MeridianGullsRestRematchHall_IslaName, MeridianGullsRestRematchHall_TildaName, MeridianGullsRestRematchHall_OrrinName, MeridianGullsRestRematchHall_RennName, MeridianGullsRestRematchHall_HaldaName, MeridianGullsRestRematchHall_CorwinName, MeridianGullsRestRematchHall_PetraName, MeridianGullsRestRematchHall_RivalName, MeridianGullsRestRematchHall_ExitName)
     switch (var(VAR_RESULT)) {

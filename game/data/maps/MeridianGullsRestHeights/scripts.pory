@@ -1,4 +1,116 @@
-mapscripts MeridianGullsRestHeights_MapScripts {}
+mapscripts MeridianGullsRestHeights_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+            if (flag(FLAG_MERIDIAN_FULL_MOON_SURVEY_STARTED)) {
+                special(MeridianSurveyStageMoonlight)
+            }
+        }
+        call(MeridianGullsRestHeights_CresseliaVisibility)
+    }
+}
+
+script(local) MeridianGullsRestHeights_CresseliaVisibility {
+    setvar(VAR_0x8004, MERIDIAN_SURVEY_CRESSELIA)
+    specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+    if (var(VAR_RESULT) == TRUE) {
+        clearflag(FLAG_MERIDIAN_SURVEY_HIDE_B)
+    } else {
+        setflag(FLAG_MERIDIAN_SURVEY_HIDE_B)
+    }
+    return
+}
+
+script MeridianGullsRestHeights_SurveyGuide {
+    lock
+    faceplayer
+    if (!flag(FLAG_MERIDIAN_FULL_MOON_SURVEY_STARTED)) {
+        msgbox(format("{RIVAL}: I had that dream too. A black wave rolls in, and then I'm wide awake!\pLARCH says a Pokémon with bright wings comes here when the moon is full. Want to wait for moonrise with me?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            fadescreenswapbuffers(FADE_TO_BLACK)
+            setflag(FLAG_MERIDIAN_FULL_MOON_SURVEY_STARTED)
+            special(MeridianSurveyStageMoonlight)
+            call(MeridianGullsRestHeights_CresseliaVisibility)
+            addobject(LOCALID_MERIDIAN_HEIGHTS_CRESSELIA)
+            fadescreenswapbuffers(FADE_FROM_BLACK)
+            msgbox(format("{RIVAL}: Look! The moon's up.\pHey… Something's shining by the rail!"))
+        }
+    } elif (!flag(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED)) {
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_CRESSELIA)
+        specialvar(VAR_RESULT, MeridianSurveyEncounterSeen)
+        if (var(VAR_RESULT) == TRUE) {
+            call(MeridianGullsRestHeights_LunarFeather)
+            if (flag(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED)) {
+                call(MeridianGullsRestHeights_NewmoonLead)
+            }
+        } else {
+            msgbox(format("{RIVAL}: See that light down by the rail? Go on. I'll wait here."))
+        }
+    } else {
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_DARKRAI)
+        specialvar(VAR_RESULT, MeridianSurveyEncounterSeen)
+        if (var(VAR_RESULT) == TRUE) {
+            msgbox(format("{RIVAL}: You found DARKRAI? Listen… The windows have gone dark. Folks are finally getting some sleep.\pI might turn in, too. In the morning, let's see how the shoals are doing."))
+            closemessage
+            fadescreenswapbuffers(FADE_TO_BLACK)
+            setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 4)
+            special(MeridianSurveyRearmEncounters)
+            special(MeridianSurveyEndMoonlight)
+            removeobject(LOCALID_MERIDIAN_HEIGHTS_SURVEY_GUIDE)
+            call(MeridianGullsRestHeights_CresseliaVisibility)
+            if (!flag(FLAG_MERIDIAN_SURVEY_HIDE_B)) {
+                addobject(LOCALID_MERIDIAN_HEIGHTS_CRESSELIA)
+            }
+            fadescreenswapbuffers(FADE_FROM_BLACK)
+        } else {
+            call(MeridianGullsRestHeights_NewmoonLead)
+        }
+    }
+    release
+}
+
+script MeridianGullsRestHeights_Cresselia {
+    lock
+    setvar(VAR_0x8004, MERIDIAN_SURVEY_CRESSELIA)
+    specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+    if (var(VAR_RESULT) == TRUE) {
+        playmoncry(SPECIES_CRESSELIA, CRY_MODE_ENCOUNTER)
+        waitmoncry
+        if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {
+            setrespawn(HEAL_LOCATION_MERIDIAN_GULLS_REST)
+        }
+        setwildbattle(SPECIES_CRESSELIA, 65)
+        call(MeridianSurvey_StationaryBattle)
+        if (!flag(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED)) {
+            call(MeridianGullsRestHeights_LunarFeather)
+            if (flag(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED)) {
+                msgbox(format("The feather's light points out to FERRY RUN.\p{RIVAL} is waiting nearby."))
+            }
+        }
+    }
+    release
+}
+
+script(local) MeridianGullsRestHeights_LunarFeather {
+    checkitem(ITEM_MERIDIAN_LUNAR_FEATHER, 1)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("A feather glimmers by the rail."))
+        giveitem(ITEM_MERIDIAN_LUNAR_FEATHER)
+        if (var(VAR_RESULT) != TRUE) {
+            msgbox(format("There's no room in the BAG. You can come back for the feather."))
+            return
+        }
+    }
+    setflag(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED)
+    return
+}
+
+script(local) MeridianGullsRestHeights_NewmoonLead {
+    msgbox(format("{RIVAL}: They say a LUNAR FEATHER parts the mist on FERRY RUN.\pTry the channel south of the ferry lane. I'll wait here for you."))
+    return
+}
 
 script MeridianGullsRestHeights_TowerSign {
     msgbox(format("BATTLE TOWER\pSee how many battles you can win in a row."), MSGBOX_SIGN)
