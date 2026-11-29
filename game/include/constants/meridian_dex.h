@@ -158,4 +158,7 @@
     F(CARVANHA) \
     F(SHARPEDO)
 
+// Planning numbers stay outside the live dex until their entries are registered.
+#define MERIDIAN_DEX_RESERVED_DARKRAI 249
+
 #endif

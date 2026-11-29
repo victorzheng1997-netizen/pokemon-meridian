@@ -1,6 +1,6 @@
 # Meridian regional Pokédex roster plan
 
-**250 species in the plan. 124 are registered in the current ROM.** The registered table gives the live numbers. The proposed table keeps its original planning numbers for reference. [Playable availability](AVAILABILITY.md)
+**250 species in the plan. 154 are registered in the current ROM.** The proposed table keeps its original planning numbers. [Playable availability](AVAILABILITY.md)
 
 ## Reading this plan
 
@@ -9,7 +9,7 @@
 - **Future (F)** depends on a later location, feature, or postgame event. A family row lists members in proposed order. Evolved forms use their supported requirements unless a later direct source is designed.
 - Review each habitat as a whole before committing more encounters. Preserve practical team options before every Gym and leave space for later discoveries. [Region plan](REGION_PLAN.md)
 
-## Registered entries 001–124
+## Registered entries 001–154
 
 Starters 001–009 are mutually exclusive on a fresh save. Mudkip's family at 050–052 begins with the rare Tidepool Cave Mudkip. Azurill has a Route 1 encounter and can hatch at the Clayturn Day Care. Ordinary Rockruff can evolve into Midday or Midnight Lycanroc. The Dusk form requires an independent Own Tempo Rockruff source.
 
@@ -34,6 +34,20 @@ Starters 001–009 are mutually exclusive on a fresh save. Mudkip's family at 05
 | 118–120 | 118 Duskull, 119 Dusclops, 120 Dusknoir | Now |
 | 121–123 | 121 Gible, 122 Gabite, 123 Garchomp | Now |
 | 124 | 124 Lapras | Now. One-time Lv. 35 gift from the Crown Landing ferry clerk after Iona gives HM03. |
+| 125–126 | 125 Chinchou, 126 Lanturn | Now |
+| 127–129 | 127 Dratini, 128 Dragonair, 129 Dragonite | Now |
+| 130–132 | 130 Horsea, 131 Seadra, 132 Kingdra | Now |
+| 133–134 | 133 Tentacool, 134 Tentacruel | Now |
+| 135–136 | 135 Staryu, 136 Starmie | Now |
+| 137–138 | 137 Magikarp, 138 Gyarados | Now |
+| 139–141 | 139 Machop, 140 Machoke, 141 Machamp | Now |
+| 142 | 142 Sableye | Now |
+| 143–145 | 143 Bagon, 144 Shelgon, 145 Salamence | Now |
+| 146–147 | 146 Barboach, 147 Whiscash | Now |
+| 148–149 | 148 Goldeen, 149 Seaking | Now |
+| 150 | 150 Rayquaza | Now. Headland Ledge, Lv. 49 after the transmitter shutdown and arrival, with a Lv. 70 retry after the Hall of Fame. |
+| 151–152 | 151 Frillish, 152 Jellicent | Now |
+| 153–154 | 153 Carvanha, 154 Sharpedo | Now |
 
 ## Proposed additions 111–250
 
@@ -58,10 +72,10 @@ Each source below is a design proposal. Verify the field action, encounter table
 | 151–153 | 151 Duskull, 152 Dusclops, 153 Dusknoir | O | Wrackyard. Dock Badge, night. Shipyard Ghost. Trade holding Reaper Cloth, access pending |
 | 154–155 | 154 Koffing, 155 Weezing | O | Wrackyard. Dock Badge. Industrial Poison resident |
 | 156–158 | 156 Aron, 157 Lairon, 158 Aggron | O | Wrackyard. Dock Badge. Salvage-fed Steel/Rock tank |
-| 159 | 159 Sableye | O | Tidepool Cave after the Shoal Badge. A rare rocky-shelf encounter to consider alongside Rockruff and the existing cave species. |
+| 159 | Sableye | Now | Registered as 142. Found in Victory Road after the Glacier Badge. |
 | 160 | 160 Ditto | F | Gull’s Rest Island after the Hall of Fame. A rare encounter that supports the proposed breeding and Phione routes. |
 | 161–162 | 161 Shuppet, 162 Banette | O | Dry Dock. Berth investigation, night. Discarded gear Ghost |
-| 163–164 | 163 Chinchou, 164 Lanturn | O | Dry Dock or later Victory Strait, once fishing or Surf is available. A marine Electric/Water option. |
+| 163–164 | Chinchou, Lanturn | Now | Registered as 125–126. Hush Trench Surf and fishing after the Glacier Badge. |
 | 165–166 | 165 Bronzor, 166 Bronzong | O | Copperline. Copper Badge. Old relay bell Steel/Psychic |
 | 167–168 | 167 Meditite, 168 Medicham | O | Copperline. Copper Badge. Ridge training Fighting/Psychic |
 | 169–170 | 169 Misdreavus, 170 Mismagius | O | Cloudstep Path. Summit Badge and Pell’s survey, night. Windbreak Ghost. Dusk Stone |
@@ -78,35 +92,35 @@ Each source below is a design proposal. Verify the field action, encounter table
 | 196 | 196 Relicanth | F | Hush Trench. Postgame return and future deep-water access. Rare ancient fish |
 | 197–198 | 197 Corsola, 198 Cursola | F | Gull’s Rest Island. Postgame ferry. Galarian Corsola only. Ghostly washed-up habitat |
 | 199–200 | 199 Skrelp, 200 Dragalge | F | Gull’s Rest Island. Postgame ferry. Kelp mimic and Poison/Dragon |
-| 201–202 | 201 Frillish, 202 Jellicent | F | Ferry Run. Postgame ferry and future water access. Drifting jellyfish |
+| 201–202 | Frillish, Jellicent | Now | Registered as 151–152. Ferry Run Surf and fishing after the Hall of Fame. |
 | 203–205 | 203 Abra, 204 Kadabra, 205 Alakazam | O | Route 2. Opening, rare. Elusive Psychic. Alakazam requires trade or a verified supported alternative |
 | 206–208 | 206 Gastly, 207 Haunter, 208 Gengar | O | Tidepool Cave. After Shoal Badge, night. Echoing cave Ghost. Gengar requires trade or a verified supported alternative |
-| 209–211 | 209 Machop, 210 Machoke, 211 Machamp | O | Kiln Road. Kiln Badge. Freight workers. Machamp requires trade or a verified supported alternative |
+| 209–211 | Machop, Machoke, Machamp | Now | Registered as 139–141. Catch Machoke in Victory Road and evolve it with a Linking Cord. Machop has no current fresh-save source. |
 | 212–214 | 212 Bagon, 213 Shelgon, 214 Salamence | F | Victory Road. Glacier Badge and future League approach. Rare cliff-nesting Dragon |
 | 215–217 | Gible, Gabite, Garchomp | Now | Registered as 121–123. Gible arrives after the Glacier Badge at 1% in Pass Tunnel, Lv. 41–43. Gible evolves into Gabite at Lv. 24, and Gabite into Garchomp at Lv. 48. |
 | 218–220 | 218 Litwick, 219 Lampent, 220 Chandelure | F | Crown Landing. Glacier Badge and future landing, night. Lightkeeper Ghost. Dusk Stone |
 | 221–223 | 221 Axew, 222 Fraxure, 223 Haxorus | F | Victory Road. Glacier Badge and future League approach. Rare Dragon |
 | 224–226 | 224 Larvitar, 225 Pupitar, 226 Tyranitar | F | Victory Road. Glacier Badge and future League approach. Rare Rock/Dark, long-term evolution |
 | 227–228 | Magikarp, Gyarados | Now | Registered as 137–138. Old Rod for Magikarp and Super Rod for Gyarados in Victory Strait. |
-| 229–230 | 229 Barboach, 230 Whiscash | O | Sedge Flats. Reed Badge and future fishing. Muddy-bottom Water/Ground |
+| 229–230 | Barboach, Whiscash | Now | Registered as 146–147. Victory Road Surf and fishing after the Glacier Badge. |
 | 231–232 | 231 Corphish, 232 Crawdaunt | O | Dry Dock. Berth investigation and future fishing. Crustacean Water/Dark |
-| 233–234 | 233 Carvanha, 234 Sharpedo | F | Ferry Run. Postgame ferry and future fishing or Surf. Swift offshore predator |
+| 233–234 | Carvanha, Sharpedo | Now | Registered as 153–154. Ferry Run fishing and Surf after the Hall of Fame. |
 | 235 | 235 Phione | F | Gull’s Rest Island. Postgame after Manaphy egg. Breeding with Ditto, subject to facility support. Separate Mythical, never evolves into Manaphy |
-| 236 | 236 Rayquaza | F | Victory Road headland. Glacier Badge, Iona’s clearance, and transmitter shutdown at Hush Trench. Main story encounter with a postgame retry if uncaught |
-| 237–239 | 237 Articuno, 238 Zapdos, 239 Moltres | F | Coldrun Pass / Copperline / Kiln Road. Postgame, respectively. Three gauge surveys. Roaming-weather trio as separate one-time encounters |
+| 236 | Rayquaza | Now | Registered as 150. Victory Road headland after the transmitter shutdown and arrival. |
+| 237–239 | 237 Articuno, 238 Zapdos, 239 Moltres | F | Coldrun Pass / Copperline / Kiln Road. Chapter 1 gauge clues. Stationary Lv. 60 encounters. |
 | 240–242 | 240 Raikou, 241 Entei, 242 Suicune | F | Foghorn Walk / Kiln Road / Sedge Flats. Postgame, respectively. Gauge surveys. Separate stationary encounters, not assumed roaming |
-| 243–245 | 243 Regirock, 244 Regice, 245 Registeel | F | Tidepool Cave / Coldrun Icehouse / Wrackyard. Postgame, respectively. Gauge-survey clues. Three sealed local chambers or existing spaces, feasibility TBD |
-| 246–247 | 246 Latias, 247 Latios | F | Victory Strait / Ferry Run. Postgame, after ferry access. One encounter each, both obtainable on one save |
-| 248 | 248 Cresselia | F | Gull’s Rest Island. Postgame, after a night survey. Lunar return visit. Clock support required |
-| 249 | 249 Heatran | F | Kiln Road. Postgame after kiln safety follow-up. Volcanic heat, contained encounter |
-| 250 | 250 Manaphy | F | Gull’s Rest Island. Postgame rare egg after restored shoals exploration. Mythical reward. Hatch under official egg rules |
+| 243–245 | 243 Regirock, 244 Regice, 245 Registeel | F | Sealed chambers off Tidepool Cave / Coldrun Icehouse / Wrackyard, respectively. Chapter 2, Lv. 60. |
+| 246–247 | 246 Latias, 247 Latios | F | Victory Strait / Ferry Run, respectively. Stationary Lv. 65 encounters in chapter 4. |
+| 248 | 248 Cresselia | F | Gull’s Rest Island. Chapter 3 full-moon survey, Lv. 65. |
+| 249 | 249 Darkrai | F | Newmoon Islet off Ferry Run. Lv. 65 Mythical encounter after Cresselia in postgame chapter 3. |
+| 250 | 250 Manaphy | F | Farwater Shoals. Chapter 4 Mythical egg reward, hatching at Lv. 1. |
 
 
 ## Legendary and Mythical policy
 
-The roster reserves **14 Legendary species** across slots 236–249. Rayquaza is the pre-League encounter, arriving at Victory Road after the player disables Sluice's transmitter in Hush Trench. The [encounter plan](STORY.md#rayquaza-encounter) defines when it appears and how the player can return. The other 13 are independent postgame encounters at the sites above. Survey clues can pace discoveries across revisits, and all should remain obtainable on one save. Later design will set encounter levels, rematch behavior, story framing, and the placement of each encounter.
+The roster reserves **13 Legendary species** across slots 236–248. Rayquaza is the pre-League encounter, arriving at Victory Road after the player disables Sluice's transmitter in Hush Trench. The [encounter plan](STORY.md#rayquaza-encounter) defines when it appears and how the player can return. The other 12 are independent postgame encounters paced by survey clues and obtainable on one save. [Postgame encounters](phase6/POSTGAME_ZONING.md#3-legendary-placement)
 
-The 15 major rewards comprise 14 Legendaries and the Mythical Manaphy. Manaphy's egg is the story's rare postgame exploration reward. Phione has its own entry as a proposed breeding outcome from Manaphy and Ditto. It requires a playable breeding facility, and it has no evolution. Verify the engine's egg and hatch behavior before opening these sources.
+The 15 major rewards comprise 13 Legendaries and two Mythicals, Darkrai and Manaphy. Manaphy's egg is the rare exploration reward on Farwater Shoals. Phione has its own entry as a proposed breeding outcome from Manaphy and Ditto. It requires a playable breeding facility, and it has no evolution.
 
 ## Completion and mechanics contract
 

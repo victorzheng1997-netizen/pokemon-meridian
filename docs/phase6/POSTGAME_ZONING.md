@@ -85,3 +85,54 @@ These add **8 pieces**, so Phase 6 goes from 20 to **28**:
 4. Levels are 60 for the trios and Regis, 65 for the rest.
 
 The 8 added pieces take Phase 6 to **28**. Next: Neon's asset check after its reset, or Claude's own check if Victor prefers. Then Sol reserves the IDs and Claude composes the new maps.
+
+## 7. Sol wiring plan and reservations
+
+Victor approved the five chapters on 2026-11-29. Rowan or Marin fills the rival's role throughout, including the finale. The approved list has **13 Legendaries and two Mythicals**, including the existing Rayquaza encounter and the Manaphy egg. The level bands in §3 apply. Darkrai takes planning slot 249. The [live Pokédex](../AVAILABILITY.md) still has 154 entries.
+
+### Map reservations
+
+Group 75 currently ends at Ferry Run (132). Farwater Shoals keeps its existing reservation at 133. The engine assigns indices from a contiguous list, so register the reserved slots in index order and keep Farwater's access closed until chapter 4. Keep existing identifiers and warp slot order, and add new warps at the end of each existing map's list.
+
+| Group 75 index | Header | Layout or access |
+| ---: | --- | --- |
+| 134 | `MAP_MERIDIAN_REGIROCK_CHAMBER` | Propose native `LAYOUT_DESERT_RUINS` (131), off Tidepool Cave. |
+| 135 | `MAP_MERIDIAN_REGICE_CHAMBER` | Propose native `LAYOUT_ISLAND_CAVE` (280), off Coldrun Icehouse. |
+| 136 | `MAP_MERIDIAN_REGISTEEL_CHAMBER` | Propose native `LAYOUT_ANCIENT_TOMB` (281), off Wrackyard. |
+| 137 | `MAP_MERIDIAN_NEWMOON_ISLET` | New outdoor layout. Approach off Ferry Run after obtaining the Lunar Feather. |
+| 138 | `MAP_MERIDIAN_SALVAGE_RIG` | New layout off Farwater Shoals. |
+
+All three native layouts are 17×33 and use General + Cave. Give each chamber Meridian-only events and a reciprocal exit to its parent. Verify the native collision and fixed doorway against Claude's approach cells before wiring. Dimensions and new layout IDs for the islet and rig follow composition.
+
+### Save and item reservations
+
+| IDs | Purpose |
+| --- | --- |
+| Item 874 | `ITEM_MERIDIAN_SURVEY_LOG`, append to the item enum. |
+| Item 875 | `ITEM_MERIDIAN_LUNAR_FEATHER`, append after the log. |
+| Vars `0x40FA`–`0x40FD` | `VAR_MERIDIAN_POSTGAME_CHAPTER` (0 unopened, 1–5 active chapter, 6 survey complete), `VAR_MERIDIAN_POSTGAME_GAUGES` (eight readings), `VAR_MERIDIAN_POSTGAME_TRIED` and `VAR_MERIDIAN_POSTGAME_CAUGHT` (one bit per new stationary battle). |
+| Flags `0x2AC`–`0x2B0` | Survey Log received, Vane briefing seen, Drowned Gauge Station cleared, Coldrun Icehouse cleared, Wrackyard cleared, in that order. |
+| Flags `0x2B1`–`0x2B7` | Lunar Feather received, Manaphy egg received, rig reached and scene started, tag battle won, Iona rematch unlocked, Moltres sighting resolved, full-moon survey started, in that order. |
+| Existing `0x29B`–`0x29D` | Rayquaza's attempt, capture and visibility flags. Preserve their current meanings and IDs. |
+
+Assign bits 0–12 in both encounter vars to Articuno, Zapdos, Moltres, Raikou, Entei, Suicune, Regirock, Regice, Registeel, Cresselia, Darkrai, Latias and Latios, in that order. Set the attempt bit before starting a battle so it survives a whiteout. Set the capture bit only for `B_OUTCOME_CAUGHT`. On each new chapter beat, clear uncaught attempt bits and rearm uncaught Rayquaza using its existing flags. Derive object visibility from the chapter, the local unlock and the attempt/capture state. Preserve captures and story clues. Provide a repeatable survey report after the finale to rearm late attempts. Encounters are optional for story advancement. Manaphy's gift uses its receipt flag and remains claimable whenever delivery fails.
+
+The allocations use existing unused save fields. Chapter 0 and a clear receipt flag allow an older champion save to start the survey at Larch's lab. Keep story flags, badge flags, map IDs and existing warp slots stable. Before sign-off, check old saves at both ends of each changed seam, on changed event or gate cells, and on ordinary and pending Continue paths. Exercise capture, KO, flee, whiteout, subsequent retry and repeat Continue from earned checkpoints.
+
+### Chapter wiring
+
+1. **The survey.** Gate Larch's briefing on the Hall of Fame. Confirm delivery before advancing to chapter 1. The Survey Log displays the eight readings as the player records them. Reuse existing gauge interactions with postgame branches and keep their main-story behavior. Enable each Lv. 60 stationary encounter from its clue. Entei follows the Moltres sighting, which can resolve without a capture.
+2. **Sluice's last cell.** Advance after the gauge report. Vane's briefing gives the routes to the remnant. Add postgame branches at the Drowned Gauge Station, Icehouse and Wrackyard, and open the three Regi chambers through their associated leads. Stage the new scenes without reusing campaign defeat flags or reopening the original transmitter.
+3. **Nightmares on Gull's Rest.** Use the local story state for the full-moon survey. Propose letting the player wait at the survey scene so a fixed or absent RTC cannot strand the chapter. Resolve the Cresselia sighting and award the Lunar Feather even if Cresselia escaped. Gate entry to Newmoon Islet from Ferry Run, with a clear return. Resolve the nightmares through the scene after Darkrai, including a return path after whiteout.
+4. **The restoration.** Gate both Farwater approaches on the restoration state. Add stationary Lv. 65 Latias on Victory Strait and Latios on Ferry Run. Offer Manaphy's gift on the shoals. Confirm a successful, fateful delivery before setting the receipt flag, and handle a full party without quietly sending an unmarked Egg to the PC.
+5. **Finale.** Gate the rig on chapter 5. Use Mossdeep's `multi_2_vs_2` flow for Rusk and the crew chief, select the Rowan or Marin partner before picking Pokémon, and restore the player's full party on cancel, win and loss. Save the win before the Tower debrief. Iona's Hall option unlocks after that debrief, alongside the nine existing bouts. Keep the rig retryable after loss and the survey available afterward.
+
+### Engine and asset check
+
+The Ferry Run and Hall QA ELF from `ebfa1ab` links overworld images, palettes and frame tables for Rayquaza, Articuno, Zapdos, Moltres, Raikou, Entei, Suicune, Regirock, Regice, Registeel, Latias, Latios, Cresselia and Darkrai. Manaphy's overworld art is also linked. Use the pinned species object path, `OBJ_EVENT_GFX_SPECIES`, for Cresselia and Darkrai, and keep Rayquaza's existing object. Individual sprite placement, palette budget and animation on the chapter maps still need mGBA review.
+
+The same ELF has Manaphy's custom Egg icon, sprite, palette and hatch animation. A disposable mGBA script on the preserved build exercised `giveegg` through `ScriptGiveEgg`, the full-party PC result and the Lv. 1 hatch scene. The Egg had to be explicitly marked fateful and kept the bit after hatching. The same fixture caught Lv. 65 Darkrai and verified explicit marking on the captured Pokémon. For the actual chapter, mark Darkrai's staged enemy Pokémon before battle so either party or PC delivery retains the bit. Give Manaphy with a free party slot and mark that slot before committing the gift.
+
+The configured data flags both species as Mythical and Frontier-banned. Generation 9 obedience comes from the battle engine. The eighth badge grants full obedience regardless of the fateful bit, so neither species needs an obedience override. The pinned ability test logs passed 7/7 for Darkrai's Bad Dreams and 2/2 for Manaphy's Hydration. Bad Dreams includes damage to sleeping foes and Comatose, doubles targeting and simultaneous faints. Hydration includes rain and weather suppression.
+
+The checked Pokémon art is complete. Chapter scripting still needs the fateful handlers, Survey Log item and display, Lunar Feather registration, the full-moon story state and Rowan/Marin partner setup. The engine has time-of-day support. A search of the pinned engine found no lunar-phase system. Test the staged moon event with fixed RTC as part of the chapter pass. Final gates, map-specific art, battle retry, edge and warp traversal, both rival partner paths and old-save coverage are implementation checks.

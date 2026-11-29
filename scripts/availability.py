@@ -32,6 +32,8 @@ EVOLUTION = re.compile(
     r"(?:,\s*CONDITIONS\((.*?)\))?\s*\}",
     re.S,
 )
+SPECIES_NAME = re.compile(r'\.speciesName\s*=\s*_\("([^"\n]+)"\)')
+DEX_RESERVATIONS = {"DARKRAI": "Newmoon Islet, Lv. 65, chapter 3 after the Cresselia survey. Encounter pending."}
 
 
 @dataclass(frozen=True)
@@ -229,8 +231,7 @@ def render(engine, game, order, starters, tables, shop_stages):
     incoming = defaultdict(list)
     for source, species in {**species_ids, **{form: form for form in OTHER_EVOLUTION_PARENTS}}.items():
         block = blocks[source]
-        names[species] = OTHER_EVOLUTION_PARENTS.get(species) or re.search(
-            r'\.speciesName\s*=\s*_\("([^"\n]+)"\)', block)[1]
+        names[species] = OTHER_EVOLUTION_PARENTS.get(species) or SPECIES_NAME.search(block)[1]
         for method, parameter, target, conditions in evolution_steps(block):
             if method == "EVO_NONE":
                 continue
@@ -353,4 +354,18 @@ def render(engine, game, order, starters, tables, shop_stages):
         elif species == "TORKOAL":
             details.append("Trainer sighting from Tilda")
         lines.append(f"| {number:03d} | {names[species]} | {availability} | {' / '.join(details) or 'No current source'} |")
+    dex = (game / "include/constants/meridian_dex.h").read_text()
+    reservations = sorted((int(number), species) for species, number in
+                          re.findall(r"(?m)^#define MERIDIAN_DEX_RESERVED_(\w+) (\d+)$", dex))
+    if reservations:
+        numbers = {number for number, _ in reservations}
+        reserved_species = {species for _, species in reservations}
+        if (len(numbers) != len(reservations) or len(reserved_species) != len(reservations)
+                or min(numbers) <= len(order) or reserved_species & set(order)):
+            raise ValueError("Regional Pokédex reservations must have unique numbers and species outside the live order")
+        lines.extend(("", "## Reserved Pokédex entries", "",
+                      "| Planned no. | Pokémon | Planned source |", "| --- | --- | --- |"))
+        for number, species in reservations:
+            name = SPECIES_NAME.search(blocks[species])[1]
+            lines.append(f"| {number} | {name} | {DEX_RESERVATIONS[species]} |")
     return "\n".join(lines)
