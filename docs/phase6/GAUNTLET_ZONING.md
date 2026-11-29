@@ -232,3 +232,13 @@ Next is **G2: Dome and Palace**, with Sable and Liss.
 - **Not covered.** Symbol screens, gold and repeat fights, doubles, low-HP style shifts and recorded battles go to Neon's matrix.
 
 Next is **G3: the Pike and the Pyramid**, with Mira and Petra.
+
+## 14. G3 review (Claude, 2026-11-29)
+
+**Accepted.** Sol's `13051b4`, ROM `b4ab6acd…`. All seven facilities are now playable.
+- **Brains.** Mira (#810, Phoebe's art) is Ghost: silver Froslass, Mimikyu and Chandelure; gold Gengar, Mismagius and Dusknoir. Petra (#811, Glacia's art) is Ice: silver Abomasnow, Froslass and Walrein; gold Alolan Ninetales, Mamoswine and Frosmoth. Their lines are in character and need no edits. Liss now asks for the PASS.
+- **Pike (Sol's native checks).** Hints and doors, the wild, single-trainer, double-trainer, status and heal rooms, Mira at room 28, Continue at room 3, retreat and loss restoration, and BP.
+- **Pyramid (Sol's native checks).** Generated exits, exact mid-floor regeneration, the held-item gate, the full-Bag refusal, retire with the party and Bag restored, Petra at floor 21, and BP. Both loss paths restore the party and Bag. The floor and square IDs are intact (361–377).
+- **Pyramid fix.** Sol found and fixed a real freeze: the synchronous resume warp is now deferred to the frame table. Interrupted Continue reaches the lobby.
+- **Legality.** 947 pool, 42 Brain and 320 Pyramid wild sets pass. 76 wild slots were repaired, including Weezing. The validator passed.
+- **Not covered.** Gold and repeat bouts, the symbol screens, full Pike clears, and the wider Pyramid seed and Battle Bag matrix. All of these go to Neon's matrix.
