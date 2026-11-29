@@ -71,8 +71,8 @@ Those stay with the Phase 7 full-game pass unless the walk turns up a curve prob
 
 Victor approved a cheaper way to play the target battles. It applies to every target, including Renn on lever 1. No target is hand-played any more (Victor, 2026-11-28: an agent hand-testing everything doesn't make sense).
 
-- **The game plays the player's side.** Test builds give the engine's `B_FLAG_AI_VS_AI_BATTLE` a spare flag, so the expansion's trainer AI controls the player's Pokémon. Sol wires it and checks it on an earned party. The flag is never set in normal play.
-- **Many runs instead of one.** For each target, Neon runs the battle headless in mGBA from the pre-battle save. That's 20 runs, each with a different RNG seed, and Neon logs only the summary: wins, turns, and turn-one levels and parity.
+- **A script plays the player's side.** Neon's scripted fair-player driver plays every target battle with no agent reasoning per turn. It picks moves by expected damage, switches, and replaces a fainted Pokémon with its best matchup. It also follows the post-hit heal rule with the earned bag. The engine's `B_FLAG_AI_VS_AI_BATTLE` was tried first and dropped, because in that mode the engine skips EXP and asserts on a forced switch (Sol, `.local/qa/sol-ai-vs-ai/HOWTO.md`). Its flag reservation `0x2A4` is harmless and stays unset.
+- **Many runs instead of one.** For each target, Neon runs the battle headless in mGBA from the pre-battle save. That's 20 runs, each seeded by a different recorded frame delay, and Neon logs only the summary: wins, turns, and turn-one levels and parity.
 - **Pass rule (Victor, 2026-11-28: a stuck player can grind).**
   1. Run the batch at the earned levels. **≥ 6/20 wins** with the starter highest or tied at turn one means a pass.
   2. Below that, run a **grind check**: the same batch after the party gains **3 levels**, through Rare Candies the harness adds to the bag. Those are real level-ups with legitimate stats, and the starter stays highest or tied. **≥ 6/20** passes the target, and the report marks it "needs a short grind". That's normal for Gen 3.

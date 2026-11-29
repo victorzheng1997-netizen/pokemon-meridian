@@ -1,1 +1,25 @@
 mapscripts MeridianGullsRestHeights_MapScripts {}
+
+script MeridianGullsRestHeights_TowerSign {
+    msgbox(format("BATTLE TOWER\pSee how many battles you can win in a row."), MSGBOX_SIGN)
+}
+
+script MeridianGullsRestHeights_PalaceSign {
+    msgbox(format("BATTLE PALACE\pYour Pokémon choose their own moves."), MSGBOX_SIGN)
+}
+
+script MeridianGullsRestHeights_PyramidSign {
+    msgbox(format("BATTLE PYRAMID\pFind your way to the top."), MSGBOX_SIGN)
+}
+
+script MeridianGullsRestHeights_ArenaSign {
+    msgbox(format("BATTLE ARENA\pThe judges decide after three turns if both Pokémon are still standing."), MSGBOX_SIGN)
+}
+
+script MeridianGullsRestHeights_ExchangeSign {
+    msgbox(format("EXCHANGE CORNER\pSpend your BATTLE POINTS here."), MSGBOX_SIGN)
+}
+
+script MeridianGullsRestHeights_RankingSign {
+    msgbox(format("RANKING HALL\pBrowse challenge records from all seven facilities."), MSGBOX_SIGN)
+}

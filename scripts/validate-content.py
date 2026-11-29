@@ -54,6 +54,11 @@ GULLS_REST_MAPS = tuple("MAP_MERIDIAN_" + suffix for suffix in (
     "ROUTE16_FERRY_RUN",
 ))
 NATIVE_LAYOUT_MAPS = (*LEAGUE_MAPS, *GULLS_REST_MAPS[2:4])
+GULLS_REST_NATIVE_ROOMS = (
+    "BattlePikeLobby", "BattleDomeLobby", "BattleFactoryLobby", "Lounge4",
+    "BattleTowerLobby", "BattleArenaLobby", "BattlePalaceLobby", "BattlePyramidLobby",
+    "RankingHall", "ExchangeServiceCorner", "Lounge7", "Lounge1", "Lounge5", "ScottsHouse",
+)
 TRENCH_STATION_DOOR = ("MAP_MERIDIAN_HUSH_TRENCH", 18, 72)
 TIDE_WELLS_DOOR = (DROWNED_GAUGE_B1F, 30, 25)
 # Emerald encounter behaviors with no surfable-water flag.
@@ -238,7 +243,7 @@ def warp_landing(maps, warp):
     return (map_id, *warp_access_position(maps[map_id], x, y))
 
 
-def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=()):
+def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=(), *, external_maps=()):
     moved_objects = moved_objects or {}
     blocked = {
         (area.id, *moved_objects.get((area.id, event["local_id"]), (event["x"], event["y"])))
@@ -260,7 +265,7 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=()):
         map_id, x, y = queue.popleft()
         area = maps[map_id]
         neighbors = set()
-        if (x, y) in area.warp_tiles:
+        if (x, y) in area.warp_tiles and area.warp_tiles[x, y]["dest_map"] not in external_maps:
             neighbors.add(warp_landing(maps, area.warp_tiles[x, y]))
 
         for dx, dy in DIRECTIONS.values():
@@ -272,7 +277,9 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=()):
                 opens_quarry_latch = ((area.id, nx, ny) == QUARRY_LATCH
                                       and QUARRY_LATCH_FLAG in hidden_flags)
                 if dy == -1 and (blocked_door(area, nx, ny) or opens_quarry_latch):
-                    neighbors.add(warp_landing(maps, area.warp_tiles[nx, ny]))
+                    warp = area.warp_tiles[nx, ny]
+                    if warp["dest_map"] not in external_maps:
+                        neighbors.add(warp_landing(maps, warp))
                 elif compatible_elevations(area.elevation(x, y), area.elevation(nx, ny)):
                     neighbors.add((map_id, nx, ny))
                 continue
@@ -1088,15 +1095,29 @@ def validate(warning_limit=12):
     require(groups["gMapGroup_Meridian"][128:133] == [area.name for area in gulls_rest],
             "Gull's Rest map IDs moved")
     harbor, heights, clinic, rematch, ferry = gulls_rest
+    native_rooms = {}
+    for name in GULLS_REST_NATIVE_ROOMS:
+        room = read_json(ENGINE / f"data/maps/BattleFrontier_{name}/map.json")
+        native_rooms[room["id"]] = room
     require(not ferry.connections and not ferry.warps, "Ferry Run placeholder must stay unconnected")
     require(all(link["map"] not in GULLS_REST_MAPS
                 for area in source_maps if area not in gulls_rest for link in area.connections)
             and all(warp["dest_map"] not in GULLS_REST_MAPS
                     for area in source_maps if area not in gulls_rest for warp in area.warps),
             "Gull's Rest must only be accessible by the Champion ferry")
-    island_reach = walk(maps, (harbor.id, 10, 36), set())
+    require(harbor.connections == [{"map": heights.id, "direction": "right", "offset": 0}]
+            and heights.connections == [{"map": harbor.id, "direction": "left", "offset": 0}],
+            "Gull's Rest expects one reciprocal east–west connection with offset 0")
+    seam_rows = {y for y in range(harbor.height) if harbor.walkable(harbor.width - 1, y)
+                 and heights.walkable(0, y)
+                 and compatible_elevations(harbor.elevation(harbor.width - 1, y), heights.elevation(0, y))}
+    require(seam_rows == {34, 35, 36}, "Gull's Rest pedestrian seam must cross rows 34–36")
+    island_reach = walk(maps, (harbor.id, 26, 44), set(), external_maps=native_rooms)
     require(all(any(node[0] == area.id for node in island_reach) for area in (heights, clinic, rematch)),
             "Ferry landing must connect to the Heights, clinic and rematch hall")
+    require({warp["dest_map"] for area in (harbor, heights) for warp in area.warps
+             if warp["dest_map"] in native_rooms} == native_rooms.keys(),
+            "Each native Gauntlet lobby, service and home needs a Gull's Rest entrance")
 
     # Graphics after OBJ_EVENT_GFX_RED_NORMAL only exist in FRLG builds
     # (#if IS_FRLG in object_event_graphics.h); in Emerald they never draw.
@@ -1117,9 +1138,25 @@ def validate(warning_limit=12):
                     f"{area.name}: impassable warp tile: {warp}")
             require(conditional or area.behavior(x, y) in WARP_BEHAVIORS or (area.id, x, y) == QUARRY_LATCH,
                     f"{area.name}: no warp behavior at ({warp['x']}, {warp['y']})")
-            target_id, x, y = destination(maps, warp)
-            target = maps[target_id]
-            require(target.warp_tiles[x, y]["dest_map"] == area.id, f"{area.name}: no return warp from {target.name}")
+            if warp["dest_map"] in native_rooms:
+                room = native_rooms[warp["dest_map"]]
+                door = str(area.warps.index(warp))
+                entry = int(warp["dest_warp_id"])
+                exits = room["warp_events"]
+                require(area in (harbor, heights) and 0 <= entry < len(exits)
+                        and exits[entry]["dest_map"] == area.id and exits[entry]["dest_warp_id"] == door,
+                        f"{room['name']}: no reciprocal door back to {area.name}")
+                require(all(exit["dest_map"] not in ("MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+                                                    "MAP_BATTLE_FRONTIER_OUTSIDE_EAST")
+                            and (exit["dest_map"] not in GULLS_REST_MAPS
+                                 or (exit["dest_map"], exit["dest_warp_id"]) == (area.id, door))
+                            for exit in exits),
+                        f"{room['name']}: outdoor exits must all return to their own Gull's Rest door")
+            else:
+                target_id, x, y = destination(maps, warp)
+                target = maps[target_id]
+                require(target.warp_tiles[x, y]["dest_map"] == area.id,
+                        f"{area.name}: no return warp from {target.name}")
         for connection in area.connections:
             target = maps[connection["map"]]
             opposite = OPPOSITE[connection["direction"]]

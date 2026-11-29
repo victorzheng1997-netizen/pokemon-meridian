@@ -16758,8 +16758,8 @@ diff --git a/src/overworld.c b/src/overworld.c
          [MAP_NUM(MAP_MERIDIAN_LEAGUE_LONG_HALL)] = {5, 33},
          [MAP_NUM(MAP_MERIDIAN_LEAGUE_CHAMPION)] = {6, 7},
          [MAP_NUM(MAP_MERIDIAN_LEAGUE_HALL_OF_FAME)] = {7, 16},
-+        [MAP_NUM(MAP_MERIDIAN_GULLS_REST_HARBOR)] = {10, 36},
-+        [MAP_NUM(MAP_MERIDIAN_GULLS_REST_HEIGHTS)] = {1, 24},
++        [MAP_NUM(MAP_MERIDIAN_GULLS_REST_HARBOR)] = {26, 44},
++        [MAP_NUM(MAP_MERIDIAN_GULLS_REST_HEIGHTS)] = {1, 35},
 +        [MAP_NUM(MAP_MERIDIAN_GULLS_REST_CLINIC)] = {7, 4},
 +        [MAP_NUM(MAP_MERIDIAN_GULLS_REST_REMATCH_HALL)] = {1, 6},
 +        [MAP_NUM(MAP_MERIDIAN_ROUTE16_FERRY_RUN)] = {1, 1},
@@ -16803,3 +16803,338 @@ diff --git a/include/config/battle.h b/include/config/battle.h
  #define B_FLAG_DYNAMAX_BATTLE       0     // If this flag is set, the ability to Dynamax in battle is enabled for all Trainers.
  #define B_FLAG_TERA_ORB_CHARGED     0     // If this flag is set, the Tera Orb is charged. It is automatically set upon healing and cleared upon Terastallizing once configured.
  #define B_FLAG_TERA_ORB_NO_COST     0     // If this flag is set, the Tera Orb does not use up its charge upon Terastallization. In SV, this occurs after an event with Terapagos.
+diff --git a/data/maps/BattleFrontier_BattlePikeLobby/map.json b/data/maps/BattleFrontier_BattlePikeLobby/map.json
+--- a/data/maps/BattleFrontier_BattlePikeLobby/map.json
++++ b/data/maps/BattleFrontier_BattlePikeLobby/map.json
+@@ -74,22 +74,22 @@
+       "x": 5,
+       "y": 12,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+-      "dest_warp_id": "0"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
++      "dest_warp_id": "2"
+     },
+     {
+       "x": 4,
+       "y": 12,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+-      "dest_warp_id": "0"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
++      "dest_warp_id": "2"
+     },
+     {
+       "x": 6,
+       "y": 12,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+-      "dest_warp_id": "0"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
++      "dest_warp_id": "2"
+     }
+   ],
+   "coord_events": [],
+diff --git a/data/maps/BattleFrontier_BattleDomeLobby/map.json b/data/maps/BattleFrontier_BattleDomeLobby/map.json
+--- a/data/maps/BattleFrontier_BattleDomeLobby/map.json
++++ b/data/maps/BattleFrontier_BattleDomeLobby/map.json
+@@ -101,15 +101,15 @@
+       "x": 11,
+       "y": 16,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+-      "dest_warp_id": "1"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
++      "dest_warp_id": "3"
+     },
+     {
+       "x": 12,
+       "y": 16,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+-      "dest_warp_id": "1"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
++      "dest_warp_id": "3"
+     }
+   ],
+   "coord_events": [],
+diff --git a/data/maps/BattleFrontier_BattleFactoryLobby/map.json b/data/maps/BattleFrontier_BattleFactoryLobby/map.json
+--- a/data/maps/BattleFrontier_BattleFactoryLobby/map.json
++++ b/data/maps/BattleFrontier_BattleFactoryLobby/map.json
+@@ -101,15 +101,15 @@
+       "x": 9,
+       "y": 11,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+-      "dest_warp_id": "2"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
++      "dest_warp_id": "4"
+     },
+     {
+       "x": 10,
+       "y": 11,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+-      "dest_warp_id": "2"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
++      "dest_warp_id": "4"
+     }
+   ],
+   "coord_events": [],
+diff --git a/data/maps/BattleFrontier_Lounge4/map.json b/data/maps/BattleFrontier_Lounge4/map.json
+--- a/data/maps/BattleFrontier_Lounge4/map.json
++++ b/data/maps/BattleFrontier_Lounge4/map.json
+@@ -2,9 +2,9 @@
+   "id": "MAP_BATTLE_FRONTIER_LOUNGE4",
+   "name": "BattleFrontier_Lounge4",
+   "layout": "LAYOUT_BATTLE_FRONTIER_LOUNGE2",
+-  "music": "MUS_B_TOWER_RS",
++  "music": "MUS_LILYCOVE",
+   "region": "REGION_HOENN",
+-  "region_map_section": "MAPSEC_BATTLE_FRONTIER",
++  "region_map_section": "MAPSEC_MERIDIAN_GULLS_REST",
+   "requires_flash": false,
+   "weather": "WEATHER_NONE",
+   "map_type": "MAP_TYPE_INDOOR",
+@@ -20,38 +20,12 @@
+       "x": 4,
+       "y": 4,
+       "elevation": 0,
+-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
++      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+       "movement_range_x": 1,
+       "movement_range_y": 1,
+       "trainer_type": "TRAINER_TYPE_NONE",
+       "trainer_sight_or_berry_tree_id": "0",
+-      "script": "BattleFrontier_Lounge4_EventScript_Woman",
++      "script": "MeridianGullsRestHarbor_HomeResident",
+-      "flag": "0"
+-    },
+-    {
+-      "graphics_id": "OBJ_EVENT_GFX_COOK",
+-      "x": 6,
+-      "y": 6,
+-      "elevation": 0,
+-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+-      "movement_range_x": 1,
+-      "movement_range_y": 1,
+-      "trainer_type": "TRAINER_TYPE_NONE",
+-      "trainer_sight_or_berry_tree_id": "0",
+-      "script": "BattleFrontier_Lounge4_EventScript_Cook",
+-      "flag": "0"
+-    },
+-    {
+-      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+-      "x": 0,
+-      "y": 5,
+-      "elevation": 0,
+-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+-      "movement_range_x": 2,
+-      "movement_range_y": 1,
+-      "trainer_type": "TRAINER_TYPE_NONE",
+-      "trainer_sight_or_berry_tree_id": "0",
+-      "script": "BattleFrontier_Lounge4_EventScript_Man",
+       "flag": "0"
+     }
+   ],
+@@ -60,8 +34,8 @@
+       "x": 4,
+       "y": 9,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+-      "dest_warp_id": "6"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
++      "dest_warp_id": "5"
+     }
+   ],
+   "coord_events": [],
+diff --git a/data/maps/BattleFrontier_BattleTowerLobby/map.json b/data/maps/BattleFrontier_BattleTowerLobby/map.json
+--- a/data/maps/BattleFrontier_BattleTowerLobby/map.json
++++ b/data/maps/BattleFrontier_BattleTowerLobby/map.json
+@@ -144,14 +144,14 @@
+       "x": 12,
+       "y": 9,
+       "elevation": 3,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
+       "dest_warp_id": "0"
+     },
+     {
+       "x": 13,
+       "y": 9,
+       "elevation": 3,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
+       "dest_warp_id": "0"
+     },
+     {
+diff --git a/data/maps/BattleFrontier_BattleArenaLobby/map.json b/data/maps/BattleFrontier_BattleArenaLobby/map.json
+--- a/data/maps/BattleFrontier_BattleArenaLobby/map.json
++++ b/data/maps/BattleFrontier_BattleArenaLobby/map.json
+@@ -87,7 +87,7 @@
+       "x": 7,
+       "y": 12,
+       "elevation": 3,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
+       "dest_warp_id": "1"
+     }
+   ],
+diff --git a/data/maps/BattleFrontier_BattlePalaceLobby/map.json b/data/maps/BattleFrontier_BattlePalaceLobby/map.json
+--- a/data/maps/BattleFrontier_BattlePalaceLobby/map.json
++++ b/data/maps/BattleFrontier_BattlePalaceLobby/map.json
+@@ -101,14 +101,14 @@
+       "x": 12,
+       "y": 11,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
+       "dest_warp_id": "2"
+     },
+     {
+       "x": 13,
+       "y": 11,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
+       "dest_warp_id": "2"
+     },
+     {
+diff --git a/data/maps/BattleFrontier_BattlePyramidLobby/map.json b/data/maps/BattleFrontier_BattlePyramidLobby/map.json
+--- a/data/maps/BattleFrontier_BattlePyramidLobby/map.json
++++ b/data/maps/BattleFrontier_BattlePyramidLobby/map.json
+@@ -75,7 +75,7 @@
+       "x": 7,
+       "y": 17,
+       "elevation": 4,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
+       "dest_warp_id": "3"
+     }
+   ],
+diff --git a/data/maps/BattleFrontier_RankingHall/map.json b/data/maps/BattleFrontier_RankingHall/map.json
+--- a/data/maps/BattleFrontier_RankingHall/map.json
++++ b/data/maps/BattleFrontier_RankingHall/map.json
+@@ -60,14 +60,14 @@
+       "x": 26,
+       "y": 14,
+       "elevation": 3,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
+       "dest_warp_id": "4"
+     },
+     {
+       "x": 27,
+       "y": 14,
+       "elevation": 3,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
+       "dest_warp_id": "4"
+     }
+   ],
+diff --git a/data/maps/BattleFrontier_ExchangeServiceCorner/map.json b/data/maps/BattleFrontier_ExchangeServiceCorner/map.json
+--- a/data/maps/BattleFrontier_ExchangeServiceCorner/map.json
++++ b/data/maps/BattleFrontier_ExchangeServiceCorner/map.json
+@@ -138,22 +138,22 @@
+       "x": 7,
+       "y": 10,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
+-      "dest_warp_id": "6"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
++      "dest_warp_id": "5"
+     },
+     {
+       "x": 6,
+       "y": 10,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
+-      "dest_warp_id": "6"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
++      "dest_warp_id": "5"
+     },
+     {
+       "x": 8,
+       "y": 10,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
+-      "dest_warp_id": "6"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
++      "dest_warp_id": "5"
+     }
+   ],
+   "coord_events": [],
+diff --git a/data/maps/BattleFrontier_Lounge7/map.json b/data/maps/BattleFrontier_Lounge7/map.json
+--- a/data/maps/BattleFrontier_Lounge7/map.json
++++ b/data/maps/BattleFrontier_Lounge7/map.json
+@@ -73,8 +73,8 @@
+       "x": 4,
+       "y": 9,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+-      "dest_warp_id": "7"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
++      "dest_warp_id": "6"
+     }
+   ],
+   "coord_events": [],
+diff --git a/data/maps/BattleFrontier_Lounge1/map.json b/data/maps/BattleFrontier_Lounge1/map.json
+--- a/data/maps/BattleFrontier_Lounge1/map.json
++++ b/data/maps/BattleFrontier_Lounge1/map.json
+@@ -60,8 +60,8 @@
+       "x": 4,
+       "y": 9,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
+-      "dest_warp_id": "5"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
++      "dest_warp_id": "7"
+     }
+   ],
+   "coord_events": [],
+diff --git a/data/maps/BattleFrontier_Lounge5/map.json b/data/maps/BattleFrontier_Lounge5/map.json
+--- a/data/maps/BattleFrontier_Lounge5/map.json
++++ b/data/maps/BattleFrontier_Lounge5/map.json
+@@ -73,15 +73,15 @@
+       "x": 1,
+       "y": 7,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
+-      "dest_warp_id": "7"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
++      "dest_warp_id": "8"
+     },
+     {
+       "x": 2,
+       "y": 7,
+       "elevation": 0,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
+-      "dest_warp_id": "7"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
++      "dest_warp_id": "8"
+     }
+   ],
+   "coord_events": [],
+diff --git a/data/maps/BattleFrontier_ScottsHouse/map.json b/data/maps/BattleFrontier_ScottsHouse/map.json
+--- a/data/maps/BattleFrontier_ScottsHouse/map.json
++++ b/data/maps/BattleFrontier_ScottsHouse/map.json
+@@ -35,15 +35,15 @@
+       "x": 2,
+       "y": 7,
+       "elevation": 3,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+-      "dest_warp_id": "5"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
++      "dest_warp_id": "9"
+     },
+     {
+       "x": 3,
+       "y": 7,
+       "elevation": 3,
+-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_WEST",
+-      "dest_warp_id": "5"
++      "dest_map": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
++      "dest_warp_id": "9"
+     }
+   ],
+   "coord_events": [],

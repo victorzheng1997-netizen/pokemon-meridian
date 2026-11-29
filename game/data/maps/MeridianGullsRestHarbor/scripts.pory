@@ -1,8 +1,19 @@
-mapscripts MeridianGullsRestHarbor_MapScripts {}
+mapscripts MeridianGullsRestHarbor_MapScripts {
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_1, 0: MeridianGullsRestHarbor_FaceQuay
+    ]
+}
+
+script MeridianGullsRestHarbor_FaceQuay {
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) == 26 && var(VAR_0x8005) == 44) {
+        turnobject(LOCALID_PLAYER, DIR_NORTH)
+    }
+    return
+}
 
 script MeridianGullsRestHarbor_Ferry {
     lock
-    faceplayer
     msgbox(format("Back to CROWN LANDING? Hop aboard whenever you're ready."), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         msgbox(format("Let's catch the tide. We'll tie up by the FERRY OFFICE."))
@@ -34,4 +45,28 @@ script MeridianGullsRest_Sail {
     playse(SE_SHIP)
     delay(48)
     return
+}
+
+script MeridianGullsRestHarbor_DomeSign {
+    msgbox(format("BATTLE DOME\pEnter a tournament and pick two partners for each match."), MSGBOX_SIGN)
+}
+
+script MeridianGullsRestHarbor_FactorySign {
+    msgbox(format("BATTLE FACTORY\pBattle with rental Pokémon."), MSGBOX_SIGN)
+}
+
+script MeridianGullsRestHarbor_PikeSign {
+    msgbox(format("BATTLE PIKE\pChoose a path and see what waits inside."), MSGBOX_SIGN)
+}
+
+script MeridianGullsRestHarbor_ClinicSign {
+    msgbox(format("GULL'S REST CLINIC\pRest your Pokémon inside."), MSGBOX_SIGN)
+}
+
+script MeridianGullsRestHarbor_MartSign {
+    msgbox(format("GULL'S REST MART\pThe shop counter is inside the CLINIC."), MSGBOX_SIGN)
+}
+
+script MeridianGullsRestHarbor_HomeResident {
+    msgbox(format("When the ferry ties up, you can hear the whole town wake up."), MSGBOX_NPC)
 }

@@ -47,7 +47,7 @@ script(local) MeridianCrownLandingFerryOffice_Ticket {
             msgbox(format("Mind the step. There's a good view of the island from the rail."))
             closemessage
             call(MeridianGullsRest_Sail)
-            warpsilent(MAP_MERIDIAN_GULLS_REST_HARBOR, 10, 36)
+            warpsilent(MAP_MERIDIAN_GULLS_REST_HARBOR, 26, 44)
             waitstate
             end
         }
