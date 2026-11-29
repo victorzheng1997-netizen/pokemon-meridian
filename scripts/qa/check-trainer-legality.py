@@ -25,7 +25,7 @@ egg={m.group(1):set(re.findall(r'MOVE_\w+',m.group(2))) for m in re.finditer(r's
 # evolutions: parent -> (child, method, param)
 parent={}
 for sp,b in blocks.items():
-    m=re.search(r'\.evolutions\s*=\s*EVOLUTION\((.*?)\)\s*,\s*\n',b,re.S)
+    m=re.search(r'\.evolutions\s*=\s*EVOLUTION\((.*?)\)\s*,(?:\s*\n|$)',b,re.S)
     if not m: continue
     for e in re.finditer(r'\{(EVO_\w+),\s*([^,]+),\s*(SPECIES_\w+)',m.group(1)):
         parent.setdefault(e.group(3),[]).append((sp,e.group(1),e.group(2).strip()))
