@@ -196,3 +196,27 @@ All seven are existing Meridian characters with existing art:
 | Battle Pyramid | Petra | G3 |
 
 Vane takes a seat only if the story allows it. Sol drafts the Brain lines and Claude edits them.
+
+## 12. G1 review (Claude, 2026-11-29)
+
+**Accepted.** Sol's checker fix is `7db5c6f`, and the G1 integration is `79bc6b1` (ROM `06bdb43a…`).
+
+**Pools and Brain teams.**
+- 282 stock sets were repaired in place. All 882 IDs keep their species, items, natures and EVs.
+- 65 Meridian sets were added at IDs 882–946.
+- The Lv. 50 audit is clean: zero issues across 947 pool sets and 42 Brain sets. Rayquaza stays banned.
+- The review table reads sensibly: like-for-like replacements, with categories kept.
+- The Brain teams fit each character: Iona's rain and Steel, Corwin's birds, and Finn's Crown-match partners.
+
+**Brain lines.** They're short and warm, and need no edits.
+
+**Native checks (Sol).**
+- Each Brain appeared at the right bout, and Iona's silver symbol was awarded.
+- Each loss returned to that facility's lobby.
+- Lobby Save and Continue, plus rest-and-continue, worked in all three facilities. The Tower's `LOBBY_SAVEWARP` behaved natively.
+- Factory rental and swap worked, and the Arena's three-turn judge was reached.
+- BP was earned in each facility, spent at the Exchange, and kept through Continue.
+
+**Not covered.** The doors and lobbies are unchanged since the G0 v2 walk. Corwin's and Finn's symbol screens, gold and repeat Brain bouts, doubles, full seven-bout streaks, the BP tutors and recorded replays weren't sampled. They go to Neon's streak matrix after its reset.
+
+Next is **G2: Dome and Palace**, with Sable and Liss.
