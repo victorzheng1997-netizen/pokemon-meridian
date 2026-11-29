@@ -1,0 +1,93 @@
+#include "global.h"
+#include "battle.h"
+#include "event_data.h"
+#include "string_util.h"
+#include "constants/battle.h"
+#include "constants/characters.h"
+#include "constants/flags.h"
+#include "constants/meridian_survey.h"
+#include "constants/vars.h"
+
+static const u16 sEncounterGauges[] =
+{
+    [MERIDIAN_SURVEY_ARTICUNO] = MERIDIAN_SURVEY_GAUGE_COLDRUN,
+    [MERIDIAN_SURVEY_ZAPDOS]   = MERIDIAN_SURVEY_GAUGE_COPPERLINE,
+    [MERIDIAN_SURVEY_MOLTRES]  = MERIDIAN_SURVEY_GAUGE_KILN,
+    [MERIDIAN_SURVEY_RAIKOU]   = MERIDIAN_SURVEY_GAUGE_FOGHORN,
+    [MERIDIAN_SURVEY_ENTEI]    = MERIDIAN_SURVEY_GAUGE_KILN,
+    [MERIDIAN_SURVEY_SUICUNE]  = MERIDIAN_SURVEY_GAUGE_SEDGE,
+};
+
+static const struct
+{
+    u16 gauge;
+    const u8 *site;
+    const u8 *reading;
+} sGaugeReadings[] =
+{
+    {MERIDIAN_SURVEY_GAUGE_SEABELL,    COMPOUND_STRING("Seabell: "),    COMPOUND_STRING("Steady tide")},
+    {MERIDIAN_SURVEY_GAUGE_WEST,       COMPOUND_STRING("West bridge: "), COMPOUND_STRING("Slow swell")},
+    {MERIDIAN_SURVEY_GAUGE_EAST,       COMPOUND_STRING("East bridge: "), COMPOUND_STRING("Turning tide")},
+    {MERIDIAN_SURVEY_GAUGE_SEDGE,      COMPOUND_STRING("Sedge Flats: "), COMPOUND_STRING("Clear water")},
+    {MERIDIAN_SURVEY_GAUGE_KILN,       COMPOUND_STRING("Kiln Road: "),   COMPOUND_STRING("Heat shimmer")},
+    {MERIDIAN_SURVEY_GAUGE_FOGHORN,    COMPOUND_STRING("Foghorn Walk: "), COMPOUND_STRING("Lightning")},
+    {MERIDIAN_SURVEY_GAUGE_COPPERLINE, COMPOUND_STRING("Copperline: "), COMPOUND_STRING("Static storm")},
+    {MERIDIAN_SURVEY_GAUGE_COLDRUN,    COMPOUND_STRING("Coldrun Pass: "), COMPOUND_STRING("Sudden frost")},
+};
+
+void MeridianSurveyRecordGauge(void)
+{
+    VarSet(VAR_MERIDIAN_POSTGAME_GAUGES, VarGet(VAR_MERIDIAN_POSTGAME_GAUGES) | gSpecialVar_0x8004);
+}
+
+void MeridianSurveyFormatLog(void)
+{
+    static const u8 sUnread[] = _("Unread");
+    u16 readings = VarGet(VAR_MERIDIAN_POSTGAME_GAUGES);
+    u8 *line = gStringVar1;
+
+    for (u32 i = 0; i < ARRAY_COUNT(sGaugeReadings); i++)
+    {
+        if (i != 0)
+            *line++ = i % 2 == 0 ? CHAR_PROMPT_CLEAR : CHAR_NEWLINE;
+        line = StringCopy(line, sGaugeReadings[i].site);
+        line = StringCopy(line, (readings & sGaugeReadings[i].gauge) ? sGaugeReadings[i].reading : sUnread);
+    }
+}
+
+bool32 MeridianSurveyEncounterReady(void)
+{
+    u16 encounter = gSpecialVar_0x8004;
+
+    return FlagGet(FLAG_IS_CHAMPION)
+        && VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 1
+        && encounter < ARRAY_COUNT(sEncounterGauges)
+        && (VarGet(VAR_MERIDIAN_POSTGAME_GAUGES) & sEncounterGauges[encounter])
+        && !((VarGet(VAR_MERIDIAN_POSTGAME_TRIED) | VarGet(VAR_MERIDIAN_POSTGAME_CAUGHT)) & encounter)
+        && (encounter != MERIDIAN_SURVEY_ENTEI || FlagGet(FLAG_MERIDIAN_MOLTRES_RESOLVED));
+}
+
+void MeridianSurveyBeginEncounter(void)
+{
+    u16 encounter = gSpecialVar_0x8004;
+
+    VarSet(VAR_TEMP_C, encounter);
+    VarSet(VAR_MERIDIAN_POSTGAME_TRIED, VarGet(VAR_MERIDIAN_POSTGAME_TRIED) | encounter);
+
+    // A whiteout leaves the map without running the battle's return script.
+    if (encounter == MERIDIAN_SURVEY_MOLTRES)
+        FlagSet(FLAG_MERIDIAN_MOLTRES_RESOLVED);
+}
+
+void MeridianSurveyFinishEncounter(void)
+{
+    if (gBattleOutcome == B_OUTCOME_CAUGHT)
+        VarSet(VAR_MERIDIAN_POSTGAME_CAUGHT, VarGet(VAR_MERIDIAN_POSTGAME_CAUGHT) | VarGet(VAR_TEMP_C));
+}
+
+void MeridianSurveyRearmEncounters(void)
+{
+    VarSet(VAR_MERIDIAN_POSTGAME_TRIED, VarGet(VAR_MERIDIAN_POSTGAME_TRIED) & VarGet(VAR_MERIDIAN_POSTGAME_CAUGHT));
+    if (!FlagGet(FLAG_MERIDIAN_RAYQUAZA_CAUGHT))
+        FlagClear(FLAG_MERIDIAN_RAYQUAZA_TRIED);
+}

@@ -41152,3 +41152,149 @@ index 7aaffc6e..26dc2717 100644
      LoadSaveblockMapHeader();
      ClearDiveAndHoleWarps();
      trainerHillMapId = GetCurrentTrainerHillMapId();
+diff --git a/include/constants/vars.h b/include/constants/vars.h
+--- a/include/constants/vars.h
++++ b/include/constants/vars.h
+@@ -269,10 +269,10 @@
+ #define VAR_MERIDIAN_WELLS_STATE                        0x40F7 // 0 = flooded
+ #define VAR_MERIDIAN_VR_FINN_STATE                       0x40F8 // 0 = awaiting battle, 1 = won
+ #define VAR_MERIDIAN_STARTER_CHOICE                       0x40F9
+-#define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
+-#define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
+-#define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
+-#define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
++#define VAR_MERIDIAN_POSTGAME_CHAPTER                     0x40FA
++#define VAR_MERIDIAN_POSTGAME_GAUGES                      0x40FB
++#define VAR_MERIDIAN_POSTGAME_TRIED                       0x40FC
++#define VAR_MERIDIAN_POSTGAME_CAUGHT                      0x40FD
+ #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
+ #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
+ 
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -43,6 +43,10 @@
+ #define FLAG_TEMP_1E     (TEMP_FLAGS_START + 0x1E)
+ #define FLAG_TEMP_1F     (TEMP_FLAGS_START + 0x1F)
+ #define TEMP_FLAGS_END   FLAG_TEMP_1F
++
++// Map-local visibility for up to two Meridian survey encounters on one map.
++#define FLAG_MERIDIAN_SURVEY_HIDE_A FLAG_TEMP_A
++#define FLAG_MERIDIAN_SURVEY_HIDE_B FLAG_TEMP_B
+ #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
+ 
+ #if IS_FRLG
+@@ -742,7 +746,7 @@
+ #define FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED 0x2A9
+ #define FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED 0x2AA
+ #define FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED 0x2AB
+-#define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
++#define FLAG_MERIDIAN_SURVEY_LOG_RECEIVED 0x2AC
+ #define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
+ #define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
+ #define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
+@@ -752,7 +756,7 @@
+ #define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
+ #define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
+ #define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
+-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
++#define FLAG_MERIDIAN_MOLTRES_RESOLVED 0x2B6
+ #define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
+ #define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
+ #define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
+diff --git a/include/constants/items.h b/include/constants/items.h
+--- a/include/constants/items.h
++++ b/include/constants/items.h
+@@ -1051,6 +1051,7 @@
+     ITEM_BAXCALIBRITE = 871,
+     ITEM_TATSUGIRINITE = 872,
+     ITEM_GLIMMORANITE = 873,
++    ITEM_MERIDIAN_SURVEY_LOG = 874,
+ 
+     ITEMS_COUNT,
+     ITEM_FIELD_ARROW = ITEMS_COUNT,
+diff --git a/include/item_use.h b/include/item_use.h
+--- a/include/item_use.h
++++ b/include/item_use.h
+@@ -7,6 +7,7 @@
+ void ItemUseOutOfBattle_Itemfinder(u8 taskId);
+ void ItemUseOutOfBattle_PokeblockCase(u8 taskId);
+ void ItemUseOutOfBattle_CoinCase(u8 taskId);
++void ItemUseOutOfBattle_MeridianSurveyLog(u8 taskId);
+ void ItemUseOutOfBattle_PokemonBoxLink(u8 taskId);
+ void ItemUseOutOfBattle_PowderJar(u8 taskId);
+ void ItemUseOutOfBattle_WailmerPail(u8 taskId);
+diff --git a/src/data/items.h b/src/data/items.h
+--- a/src/data/items.h
++++ b/src/data/items.h
+@@ -14192,6 +14192,22 @@
+         .iconPalette = gItemIconPalette_PokemonBoxLink,
+     },
+ 
++    [ITEM_MERIDIAN_SURVEY_LOG] =
++    {
++        .name = ITEM_NAME("Survey Log"),
++        .price = 0,
++        .description = COMPOUND_STRING(
++            "Larch's log for\n"
++            "the eight coastal\n"
++            "gauge readings."),
++        .importance = 1,
++        .pocket = POCKET_KEY_ITEMS,
++        .type = ITEM_USE_FIELD,
++        .fieldUseFunc = ItemUseOutOfBattle_MeridianSurveyLog,
++        .iconPic = gItemIcon_FameChecker,
++        .iconPalette = gItemIconPalette_FameChecker,
++    },
++
+     [ITEM_COIN_CASE] =
+     {
+         .name = ITEM_NAME("Coin Case"),
+diff --git a/src/item_use.c b/src/item_use.c
+--- a/src/item_use.c
++++ b/src/item_use.c
+@@ -746,6 +746,20 @@
+     DestroyTask(taskId);
+ }
+ 
++extern const u8 MeridianSurvey_ReadLog[];
++
++static void Task_ReadMeridianSurveyLog(u8 taskId)
++{
++    ScriptContext_SetupScript(MeridianSurvey_ReadLog);
++    DestroyTask(taskId);
++}
++
++void ItemUseOutOfBattle_MeridianSurveyLog(u8 taskId)
++{
++    sItemUseOnFieldCB = Task_ReadMeridianSurveyLog;
++    SetUpItemUseOnFieldCallback(taskId);
++}
++
+ void ItemUseOutOfBattle_CoinCase(u8 taskId)
+ {
+     ConvertIntToDecimalStringN(gStringVar1, GetCoins(), STR_CONV_MODE_LEFT_ALIGN, 4);
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -43,6 +43,7 @@
+ #include "constants/layouts.h"
+ #include "constants/lilycove_lady.h"
+ #include "constants/map_scripts.h"
++#include "constants/meridian_survey.h"
+ #include "constants/maps.h"
+ #include "constants/mass_outbreak.h"
+ #include "constants/mauville_old_man.h"
+diff --git a/data/specials.inc b/data/specials.inc
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -640,3 +640,9 @@
+ 	def_special CheckAddCoins
+ 	def_special MeridianTryOpenOldQuarryLatch
+ 	def_special MeridianPlayRayquazaDescent, waitstate=1
++	def_special MeridianSurveyRecordGauge
++	def_special MeridianSurveyFormatLog
++	def_special MeridianSurveyEncounterReady
++	def_special MeridianSurveyBeginEncounter
++	def_special MeridianSurveyFinishEncounter
++	def_special MeridianSurveyRearmEncounters

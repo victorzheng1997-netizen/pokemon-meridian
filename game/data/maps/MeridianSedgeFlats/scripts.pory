@@ -1,5 +1,6 @@
 mapscripts MeridianSedgeFlats_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        call(MeridianSedgeFlats_SuicuneVisibility)
         if (flag(FLAG_MERIDIAN_FINN_CROSSING_CLEAR)) {
             setobjectxyperm(LOCALID_MERIDIAN_FINN_REMATCH, 21, 11)
             setobjectmovementtype(LOCALID_MERIDIAN_FINN_REMATCH, MOVEMENT_TYPE_FACE_DOWN)
@@ -8,6 +9,14 @@ mapscripts MeridianSedgeFlats_MapScripts {
 }
 
 script MeridianSedgeFlats_Finn {
+    if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 1) {
+        if (var(VAR_MERIDIAN_POSTGAME_GAUGES) == MERIDIAN_SURVEY_ALL_GAUGES) {
+            msgbox(format("{RIVAL}: You've got all eight? Take them to LARCH. I'll stay a little longer. I like the flats when they're this quiet."), MSGBOX_NPC)
+        } else {
+            msgbox(format("{RIVAL}: Fancy meeting you on my old round! The water's so clear I can count the stones.\pTry the old gauge up the track. I'll keep watch here."), MSGBOX_NPC)
+        }
+        end
+    }
     trainerbattle_single(TRAINER_MERIDIAN_FINN_REMATCH, MeridianSedgeFlats_FinnIntro, MeridianSedgeFlats_FinnLost, MeridianSedgeFlats_FinnWon)
     trainerbattle_rematch(TRAINER_MERIDIAN_FINN_REMATCH, MeridianSedgeFlats_RivalRematchIntro, MeridianSedgeFlats_FinnLost)
     if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
@@ -43,6 +52,16 @@ script MeridianSedgeFlats_GaugeSign {
 }
 
 script MeridianSedgeFlats_Gauge {
+    if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 1) {
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_GAUGE_SEDGE)
+        special(MeridianSurveyRecordGauge)
+        msgbox(format("The water has cleared right down to the stones. Something blue moved by the gauge."), MSGBOX_SIGN)
+        call(MeridianSedgeFlats_SuicuneVisibility)
+        if (!flag(FLAG_MERIDIAN_SURVEY_HIDE_A)) {
+            addobject(LOCALID_MERIDIAN_SURVEY_SUICUNE)
+        }
+        end
+    }
     msgbox(format("The paper ends mid-line. Someone has unbolted the recording head, but the dial still follows the tide."), MSGBOX_SIGN)
 }
 
@@ -66,4 +85,28 @@ text MeridianSedgeFlats_LinnLost {
 
 text MeridianSedgeFlats_LinnRematchIntro {
     format("The flats are quiet today. We've got room for another round.")
+}
+
+script(local) MeridianSedgeFlats_SuicuneVisibility {
+    setvar(VAR_0x8004, MERIDIAN_SURVEY_SUICUNE)
+    specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+    if (var(VAR_RESULT) == TRUE) {
+        clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+    } else {
+        setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+    }
+    return
+}
+
+script MeridianSedgeFlats_Suicune {
+    lock
+    setvar(VAR_0x8004, MERIDIAN_SURVEY_SUICUNE)
+    specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+    if (var(VAR_RESULT) == TRUE) {
+        playmoncry(SPECIES_SUICUNE, CRY_MODE_ENCOUNTER)
+        waitmoncry
+        setwildbattle(SPECIES_SUICUNE, 60)
+        call(MeridianSurvey_StationaryBattle)
+    }
+    release
 }

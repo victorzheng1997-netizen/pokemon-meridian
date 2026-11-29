@@ -3,7 +3,9 @@ mapscripts MeridianLab_MapScripts {}
 script MeridianLab_Sedge {
     lock
     faceplayer
-    if (flag(FLAG_BADGE03_GET)) {
+    if (flag(FLAG_IS_CHAMPION)) {
+        call(MeridianLab_Survey)
+    } elif (flag(FLAG_BADGE03_GET)) {
         msgbox(format("LARCH: I keep thinking about the names on those forms. You don't sign off on a working drum by mistake.\pKeep following SLUICE RECLAMATION's paperwork, {PLAYER}. I'll watch the gauges here."))
     } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
         msgbox(format("LARCH: Both of them still worked? I could have forgiven one bad reading.\pTake that to TILDA at the CINDER QUAY GYM. She knows what good equipment sounds like."))
@@ -93,4 +95,56 @@ script(local) MeridianLab_FinishChoice {
 
 script MeridianLab_Log {
     msgbox(format("Gauge 03. Yesterday, 05:40.\nLast mark before the ribbon fell quiet."), MSGBOX_SIGN)
+}
+
+script(local) MeridianLab_Survey {
+    if (!flag(FLAG_MERIDIAN_SURVEY_LOG_RECEIVED)) {
+        msgbox(format("LARCH: Welcome home, CHAMPION! The gauges have finally started to settle. But some of the readings… Well, I'd rather you saw them yourself.\pTake this SURVEY LOG. It lists all eight stations. {RIVAL} is out at SEDGE FLATS already."))
+        checkitem(ITEM_MERIDIAN_SURVEY_LOG, 1)
+        if (var(VAR_RESULT) == FALSE) {
+            giveitem(ITEM_MERIDIAN_SURVEY_LOG)
+            if (var(VAR_RESULT) != TRUE) {
+                msgbox(format("LARCH: Come back once you have room for the log. I'll keep it here."))
+                return
+            }
+        }
+        setflag(FLAG_MERIDIAN_SURVEY_LOG_RECEIVED)
+        setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 1)
+        msgbox(format("LARCH: Look in the log if you lose your place. Bring it back when all eight readings are in."))
+    } elif (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 1) {
+        if (var(VAR_MERIDIAN_POSTGAME_GAUGES) == MERIDIAN_SURVEY_ALL_GAUGES) {
+            msgbox(format("LARCH: All eight! You've got quite an eye for this.\pLet me lay these side by side. That pulse looks awfully familiar. I think there's someone we ought to ask."))
+            setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 2)
+            special(MeridianSurveyRearmEncounters)
+            msgbox(format("LARCH: If anything slipped away on your rounds, try its spot again. The readings are still moving."))
+        } else {
+            msgbox(format("LARCH: A few stations are still blank. The SURVEY LOG will show you which ones."))
+        }
+    } else {
+        msgbox(format("LARCH: I'll keep an eye on that pulse. Your SURVEY LOG has a copy of every reading."))
+    }
+    return
+}
+
+script MeridianSurvey_ReadLog {
+    lockall
+    special(MeridianSurveyFormatLog)
+    msgbox("{STR_VAR_1}")
+    releaseall
+}
+
+script MeridianSurvey_StationaryBattle {
+    special(MeridianSurveyBeginEncounter)
+    special(BattleSetup_StartLegendaryBattle)
+    special(MeridianSurveyFinishEncounter)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        removeobject(VAR_LAST_TALKED)
+    } else {
+        fadescreenswapbuffers(FADE_TO_BLACK)
+        removeobject(VAR_LAST_TALKED)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
+        msgbox(format("The Pokémon slipped out of sight…"))
+    }
+    return
 }

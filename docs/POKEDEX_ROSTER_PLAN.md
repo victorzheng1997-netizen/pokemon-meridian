@@ -5,6 +5,7 @@
 ## Reading this plan
 
 - **Now** is a registered entry. The generated report gives the earliest source, evolution requirements, and fresh-save restrictions.
+- **Playable** has an encounter in the current ROM and a reserved regional Pokédex number.
 - **Opportunity (O)** is a proposed addition to an existing area. The source and gate guide later encounter design. An existing area may still need an encounter method such as fishing.
 - **Future (F)** depends on a later location, feature, or postgame event. A family row lists members in proposed order. Evolved forms use their supported requirements unless a later direct source is designed.
 - Review each habitat as a whole before committing more encounters. Preserve practical team options before every Gym and leave space for later discoveries. [Region plan](REGION_PLAN.md)
@@ -107,8 +108,8 @@ Each source below is a design proposal. Verify the field action, encounter table
 | 233–234 | Carvanha, Sharpedo | Now | Registered as 153–154. Ferry Run fishing and Surf after the Hall of Fame. |
 | 235 | 235 Phione | F | Gull’s Rest Island. Postgame after Manaphy egg. Breeding with Ditto, subject to facility support. Separate Mythical, never evolves into Manaphy |
 | 236 | Rayquaza | Now | Registered as 150. Victory Road headland after the transmitter shutdown and arrival. |
-| 237–239 | 237 Articuno, 238 Zapdos, 239 Moltres | F | Coldrun Pass / Copperline / Kiln Road. Chapter 1 gauge clues. Stationary Lv. 60 encounters. |
-| 240–242 | 240 Raikou, 241 Entei, 242 Suicune | F | Foghorn Walk / Kiln Road / Sedge Flats. Postgame, respectively. Gauge surveys. Separate stationary encounters, not assumed roaming |
+| 237–239 | 237 Articuno, 238 Zapdos, 239 Moltres | Playable | Coldrun Pass / Copperline / Kiln Road. Chapter 1 gauge clues. Stationary Lv. 60 encounters. |
+| 240–242 | 240 Raikou, 241 Entei, 242 Suicune | Playable | Foghorn Walk / Kiln Road / Sedge Flats. Stationary Lv. 60 encounters. Entei follows the Moltres sighting. |
 | 243–245 | 243 Regirock, 244 Regice, 245 Registeel | F | Sealed chambers off Tidepool Cave / Coldrun Icehouse / Wrackyard, respectively. Chapter 2, Lv. 60. |
 | 246–247 | 246 Latias, 247 Latios | F | Victory Strait / Ferry Run, respectively. Stationary Lv. 65 encounters in chapter 4. |
 | 248 | 248 Cresselia | F | Gull’s Rest Island. Chapter 3 full-moon survey, Lv. 65. |

@@ -1,4 +1,8 @@
-mapscripts MeridianColdrunPass_MapScripts {}
+mapscripts MeridianColdrunPass_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(MeridianColdrunPass_ArticunoVisibility)
+    }
+}
 
 script MeridianColdrunPass_Crew {
     msgbox(format("Easy! The pass is still under clearance. Ice on every ledge from here to the tunnel.\pPETRA signs off on who goes up. Earn her GLACIER BADGE and I'll wave you through."), MSGBOX_NPC)
@@ -9,6 +13,16 @@ script MeridianColdrunPass_Sign {
 }
 
 script MeridianColdrunPass_FallsSign {
+    if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 1) {
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_GAUGE_COLDRUN)
+        special(MeridianSurveyRecordGauge)
+        msgbox(format("Frost crept up the dial in seconds. A pale wing dipped behind the rocks."), MSGBOX_SIGN)
+        call(MeridianColdrunPass_ArticunoVisibility)
+        if (!flag(FLAG_MERIDIAN_SURVEY_HIDE_A)) {
+            addobject(LOCALID_MERIDIAN_SURVEY_ARTICUNO)
+        }
+        end
+    }
     msgbox(format("OUTLET FALLS\pThe upper tarn spills over here all winter. Keep to the snow, not the ice."), MSGBOX_SIGN)
 }
 
@@ -126,4 +140,28 @@ text MeridianColdrunPass_FreyaRematchIntro {
 
 text MeridianColdrunPass_IngridRematchIntro {
     format("I can still feel my toes. Quick, let's have a battle!")
+}
+
+script(local) MeridianColdrunPass_ArticunoVisibility {
+    setvar(VAR_0x8004, MERIDIAN_SURVEY_ARTICUNO)
+    specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+    if (var(VAR_RESULT) == TRUE) {
+        clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+    } else {
+        setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+    }
+    return
+}
+
+script MeridianColdrunPass_Articuno {
+    lock
+    setvar(VAR_0x8004, MERIDIAN_SURVEY_ARTICUNO)
+    specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+    if (var(VAR_RESULT) == TRUE) {
+        playmoncry(SPECIES_ARTICUNO, CRY_MODE_ENCOUNTER)
+        waitmoncry
+        setwildbattle(SPECIES_ARTICUNO, 60)
+        call(MeridianSurvey_StationaryBattle)
+    }
+    release
 }

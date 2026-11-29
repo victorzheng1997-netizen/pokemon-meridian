@@ -16,6 +16,13 @@ LEGACY_STARTERS = ("MUDKIP",)
 HALL_OF_FAME_STAGE = 9
 CROWN_FERRY_OFFICE = "MeridianCrownLandingFerryOffice"
 CROWN_FERRY_CLERK = "MeridianCrownLandingFerryOffice_Clerk"
+SURVEY_SOURCES = {
+    "MeridianColdrunPass": ("Coldrun Pass", (("Articuno", "outlet falls gauge"),)),
+    "MeridianCopperline": ("Copperline", (("Zapdos", "lookout gauge"),)),
+    "MeridianKilnRoad": ("Kiln Road", (("Moltres", "kiln gauge"), ("Entei", "after the Moltres sighting"))),
+    "MeridianFoghornWalk": ("Foghorn Walk", (("Raikou", "fog signal gauge"),)),
+    "MeridianSedgeFlats": ("Sedge Flats", (("Suicune", "old tide gauge"),)),
+}
 FORMS = {
     "LYCANROC_MIDNIGHT": ("LYCANROC", "Midnight"),
     "LYCANROC_DUSK": ("LYCANROC", "Dusk"),
@@ -138,6 +145,7 @@ def describe_evolution(parent, method, parameter, conditions, form):
 def script_sources(game, shop_stages, item_requirements, starter_count):
     items = {}
     pokemon = {}
+    survey = []
     for path in sorted((game / "data/maps").glob("Meridian*/scripts.pory")):
         script = path.read_text()
         if path.parent.name in EVOLUTION_SHOPS:
@@ -169,6 +177,18 @@ def script_sources(game, shop_stages, item_requirements, starter_count):
         gifts = re.findall(r"\b(?:givemon|giveegg)\s*\(", script)
         wild_or_trade = re.findall(r"\b(?:setwildbattle|dowildbattle|in_game_trade|trade)\s*\(", script, re.I)
         expected_static_battles = 0
+        if path.parent.name in SURVEY_SOURCES:
+            site, species = SURVEY_SOURCES[path.parent.name]
+            for name, clue in species:
+                label = f"{path.parent.name}_{name}"
+                encounter = re.search(rf"(?m)^script {label} \{{\n([\s\S]*?)^\}}", script)
+                battle = f"setwildbattle(SPECIES_{name.upper()}, 60)"
+                if (encounter is None or battle not in encounter[1]
+                        or "call(MeridianSurvey_StationaryBattle)" not in encounter[1]
+                        or not any(obj["script"] == label for obj in events["object_events"])):
+                    raise ValueError(f"Could not verify the Survey encounter for {name}")
+                survey.append((name, site, clue))
+            expected_static_battles = len(species)
         if path.parent.name == "MeridianHeadlandLedge":
             encounters = re.search(
                 r"if \(flag\(FLAG_IS_CHAMPION\)\) \{\s*setwildbattle\(SPECIES_RAYQUAZA, (\d+)\)"
@@ -190,7 +210,7 @@ def script_sources(game, shop_stages, item_requirements, starter_count):
         if (item_requirements & tokens or len(gifts) != expected_gifts
                 or len(wild_or_trade) != expected_static_battles or new_daycare_source or source_special):
             raise ValueError(f"Model the new availability source in {path.parent.name}")
-    return items, pokemon
+    return items, pokemon, survey
 
 
 def wild_sources(engine, tables):
@@ -251,7 +271,7 @@ def render(engine, game, order, starters, tables, shop_stages):
 
     wild = wild_sources(engine, tables)
     item_requirements = {rule.item for options in incoming.values() for rule in options if rule.item}
-    items, scripted = script_sources(game, shop_stages, item_requirements, len(starters))
+    items, scripted, survey = script_sources(game, shop_stages, item_requirements, len(starters))
     if scripted.keys() - set(order):
         raise ValueError("A scripted Pokémon is missing from the regional order")
     held_sources = defaultdict(list)
@@ -355,6 +375,12 @@ def render(engine, game, order, starters, tables, shop_stages):
             details.append("Trainer sighting from Tilda")
         lines.append(f"| {number:03d} | {names[species]} | {availability} | {' / '.join(details) or 'No current source'} |")
     dex = (game / "include/constants/meridian_dex.h").read_text()
+    if survey:
+        lines.extend(("", "## Postgame Survey encounters", "",
+                      "Larch opens the Survey after the Hall of Fame. These stationary encounters are Lv. 60.", "",
+                      "| Pokémon | Site | Unlock |", "| --- | --- | --- |"))
+        lines.extend(f"| {name} | {site} | {clue} |" for name, site, clue in survey)
+
     reservations = sorted((int(number), species) for species, number in
                           re.findall(r"(?m)^#define MERIDIAN_DEX_RESERVED_(\w+) (\d+)$", dex))
     if reservations:

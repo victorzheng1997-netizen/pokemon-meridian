@@ -17,11 +17,23 @@ script MeridianCauseway_EastSign {
 }
 
 script MeridianCauseway_WestGauge {
+    if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 1) {
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_GAUGE_WEST)
+        special(MeridianSurveyRecordGauge)
+        msgbox(format("The needle rises with a slow swell from the west."), MSGBOX_SIGN)
+        end
+    }
     msgbox(format("WEST GAUGE\nSeven crossings before dawn.\pThe stylus stopped at 05:40."), MSGBOX_SIGN)
     setflag(FLAG_MERIDIAN_WEST_GAUGE_READ)
 }
 
 script MeridianCauseway_EastGauge {
+    if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 1) {
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_GAUGE_EAST)
+        special(MeridianSurveyRecordGauge)
+        msgbox(format("The east needle flicks back and forth as the tide turns."), MSGBOX_SIGN)
+        end
+    }
     msgbox(format("EAST GAUGE\nThe drum is still turning.\pThe ribbon is blank."), MSGBOX_SIGN)
     setflag(FLAG_MERIDIAN_EAST_GAUGE_READ)
 }
