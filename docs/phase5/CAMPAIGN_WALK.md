@@ -66,3 +66,14 @@ When leg 7 passes, I write the result into `MAP_AUDIT.md`: the ROM, the line, ev
 - The other starters through the League.
 
 Those stay with the Phase 7 full-game pass unless the walk turns up a curve problem.
+
+## 7. Automated target battles (Victor, 2026-11-28)
+
+Victor approved a cheaper way to play the target battles. It applies from Leg 2. Leg 1, Renn, finishes by hand on lever 1.
+
+- **The game plays the player's side.** Test builds give the engine's `B_FLAG_AI_VS_AI_BATTLE` a spare flag, so the expansion's trainer AI controls the player's Pokémon. Sol wires it and checks it on an earned party. The flag is never set in normal play.
+- **Many runs instead of one.** For each target, Neon runs the battle headless in mGBA from the pre-battle save. That's 20 runs, each with a different RNG seed, and Neon logs only the summary: wins, turns, and turn-one levels and parity.
+- **Pass rule.** A target passes at **≥ 6/20 wins (30%)** with the starter highest or tied at turn one.
+  - Below that, Neon plays one attempt by hand, with Mart top-ups and the post-hit heal rule, because the battle AI never uses the bag.
+  - A hand-played win passes the target. A loss is a stall under §5.
+- **Everything else stays the same.** The route battles stay on the scripted driver. The legs, the Save and Continue at each stop, the logs, and the §5 levers and resume all work as before. Neon's role is to run the batches, look only at failing frames, and write the reports.
