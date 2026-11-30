@@ -106,17 +106,17 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - the two starters the player didn't pick, from Larch after Badge 4;
      - one of Treecko, Torchic or Mudkip, offered early (about Badge 2);
      - a Riolu Egg;
-     - a Larvitar Egg, which replaces the Lapras gift at the Crown Landing ferry office;
+     - a Larvitar Egg, as an eighth gift from a new giver, such as a quarry worker on Old Quarry Road or Kiln Road;
      - Beldum from Iona after the League;
      - a Lileep or Anorith fossil, revived at the Bellmouth Museum;
-     - Eevee.
-   - **Lapras still needs a new source,** because it is regional #124 and the gift was its only one. Claude suggests a rare Surf encounter in the Safari Zone, pending Victor.
+     - Eevee;
+     - Lapras, which stays at the Crown Landing ferry office. It remains the only source for regional #124.
    - **Eevee and stones:**
      - Vaporeon, Jolteon and Flareon work: their stones are sold at Cinder and Reedbud.
      - Espeon, Umbreon and Sylveon work through friendship, time of day and a Fairy move.
      - Leafeon and Glaceon cannot evolve yet. No Leaf Stone or Ice Stone exists in Meridian, and the engine's map-based method points at Emerald maps.
      - Shiftry and Vileplume (regional #121 and #131) also need the Leaf Stone. Place both stones under piece 7 or piece 4.
-4. **The symbol host.** Choose the Meridian character who replaces Emerald's Scott in the Gull's Rest symbol-reward house. Claude then writes the lines ([finding](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29)).
+4. ~~**The symbol host.**~~ **Decided 2026-11-29:** the rival hosts, Rowan or Marin, whichever is opposite to the player, using the existing art. They replace Emerald's Scott in the Gull's Rest symbol-reward house. Claude writes the lines ([finding](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29)).
 5. **The human playthrough.** Choose whether the unguided run (piece 21) is played by Victor or by the friend the game is for.
 6. **Pokédex questions** from the [roster plan](POKEDEX_ROSTER_PLAN.md#verification-and-decisions-still-open): how breeding works, what replaces trade evolutions, and whether one save can complete the regional Pokédex.
 7. **Agents.** Decide when Sol gets a new thread (029ab249 died with a 400), and approve each Neon job once Neon is back around 2026-12-03.
