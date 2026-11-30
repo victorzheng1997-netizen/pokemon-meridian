@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "daycare.h"
 #include "event_data.h"
 #include "meridian_postgame.h"
 #include "overworld.h"
@@ -10,6 +11,8 @@
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/meridian_survey.h"
+#include "constants/pokemon.h"
+#include "constants/species.h"
 #include "constants/vars.h"
 
 static const u16 sEncounterGauges[] =
@@ -75,6 +78,9 @@ static bool32 IsEncounterUnlocked(u16 encounter)
     case MERIDIAN_SURVEY_DARKRAI:
         return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 3
             && MeridianCanEnterPostgameMap(group, MAP_NUM(MAP_MERIDIAN_NEWMOON_ISLET));
+    case MERIDIAN_SURVEY_LATIAS:
+    case MERIDIAN_SURVEY_LATIOS:
+        return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 4;
     default:
         return encounter < ARRAY_COUNT(sEncounterGauges)
             && (VarGet(VAR_MERIDIAN_POSTGAME_GAUGES) & sEncounterGauges[encounter])
@@ -136,4 +142,21 @@ void MeridianSurveyMarkWildFateful(void)
 {
     const bool8 fateful = TRUE;
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_MODERN_FATEFUL_ENCOUNTER, &fateful);
+}
+
+bool32 MeridianSurveyGiveManaphyEgg(void)
+{
+    struct Pokemon egg;
+    const bool8 fateful = TRUE;
+
+    if (FlagGet(FLAG_MERIDIAN_MANAPHY_EGG_RECEIVED) || CalculatePlayerPartyCount() >= PARTY_SIZE)
+        return FALSE;
+
+    CreateEgg(&egg, SPECIES_MANAPHY, TRUE);
+    SetMonData(&egg, MON_DATA_MODERN_FATEFUL_ENCOUNTER, &fateful);
+    if (GiveCapturedMonToPlayer(&egg) != MON_GIVEN_TO_PARTY)
+        return FALSE;
+
+    FlagSet(FLAG_MERIDIAN_MANAPHY_EGG_RECEIVED);
+    return TRUE;
 }

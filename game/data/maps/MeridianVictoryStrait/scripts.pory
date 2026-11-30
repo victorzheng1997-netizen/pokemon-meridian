@@ -1,10 +1,30 @@
 mapscripts MeridianVictoryStrait_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_TEMP_1)
+        setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_LATIAS)
+        specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+        if (var(VAR_RESULT) == TRUE) {
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        }
         if (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)) {
             setweather(WEATHER_SUNNY_CLOUDS)
         }
     }
+}
+
+script MeridianVictoryStrait_Latias {
+    lock
+    setvar(VAR_0x8004, MERIDIAN_SURVEY_LATIAS)
+    specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+    if (var(VAR_RESULT) == TRUE) {
+        playmoncry(SPECIES_LATIAS, CRY_MODE_ENCOUNTER)
+        waitmoncry
+        setrespawn(HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC)
+        setwildbattle(SPECIES_LATIAS, 65)
+        call(MeridianSurvey_StationaryBattle)
+    }
+    release
 }
 
 script MeridianVictoryStrait_RayquazaArrival {

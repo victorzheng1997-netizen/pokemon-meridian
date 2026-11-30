@@ -1,9 +1,29 @@
 mapscripts MeridianRoute16FerryRun_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_LATIOS)
+        specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+        if (var(VAR_RESULT) == TRUE) {
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        }
         if (flag(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED)) {
             setvar(VAR_TEMP_1, 1)
         }
     }
+}
+
+script MeridianRoute16FerryRun_Latios {
+    lock
+    setvar(VAR_0x8004, MERIDIAN_SURVEY_LATIOS)
+    specialvar(VAR_RESULT, MeridianSurveyEncounterReady)
+    if (var(VAR_RESULT) == TRUE) {
+        playmoncry(SPECIES_LATIOS, CRY_MODE_ENCOUNTER)
+        waitmoncry
+        setrespawn(HEAL_LOCATION_MERIDIAN_GULLS_REST)
+        setwildbattle(SPECIES_LATIOS, 65)
+        call(MeridianSurvey_StationaryBattle)
+    }
+    release
 }
 
 script MeridianRoute16FerryRun_Mist {

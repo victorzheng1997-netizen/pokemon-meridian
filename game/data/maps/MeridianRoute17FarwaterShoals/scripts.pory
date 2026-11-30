@@ -1,1 +1,100 @@
 mapscripts MeridianRoute17FarwaterShoals_MapScripts {}
+
+script MeridianFarwater_TurnBack {
+    setflag(FLAG_SAFE_FOLLOWER_MOVEMENT)
+    lockall
+    msgbox(format("The tide's running too hard to cross. Better turn back."))
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(ride_water_current_left))
+    waitmovement(0)
+    releaseall
+    clearflag(FLAG_SAFE_FOLLOWER_MOVEMENT)
+}
+
+script MeridianRoute17FarwaterShoals_EggKeeper {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_MANAPHY_EGG_RECEIVED)) {
+        msgbox(format("Mind that EGG for me, will you? A bit of walking will do it good."))
+    } else {
+        specialvar(VAR_RESULT, MeridianSurveyGiveManaphyEgg)
+        if (var(VAR_RESULT) == TRUE) {
+            msgbox(format("This EGG washed up with the tide. It's still warm.pI think it would do well with you."))
+            closemessage
+            playfanfare(MUS_OBTAIN_ITEM)
+            msgbox(format("{PLAYER} received an EGG!"))
+            waitfanfare
+        } else {
+            msgbox(format("I found a warm EGG in the shallows. Could you come back with room for it? I'll keep it safe."))
+        }
+    }
+    release
+}
+
+script MeridianRoute17FarwaterShoals_MaxEther {
+    finditem(ITEM_MAX_ETHER)
+}
+
+script MeridianRoute17FarwaterShoals_PearlString {
+    finditem(ITEM_PEARL_STRING)
+}
+
+script MeridianRoute17FarwaterShoals_PpUp {
+    finditem(ITEM_PP_UP)
+}
+
+script MeridianRoute17FarwaterShoals_RareCandy {
+    finditem(ITEM_RARE_CANDY)
+}
+
+script MeridianRoute17FarwaterShoals_Ivo {
+    trainerbattle_single(TRAINER_MERIDIAN_FARWATER_IVO, MeridianRoute17FarwaterShoals_IvoIntro, MeridianRoute17FarwaterShoals_IvoLost)
+    msgbox(format("The sandbar has a dry patch if you want to stop."), MSGBOX_NPC)
+}
+
+text MeridianRoute17FarwaterShoals_IvoIntro {
+    format("First good swim I've had out here in ages. Fancy a battle while we catch our breath?")
+}
+
+text MeridianRoute17FarwaterShoals_IvoLost {
+    format("Well, I'm out of breath again!")
+}
+
+script MeridianRoute17FarwaterShoals_Sela {
+    trainerbattle_single(TRAINER_MERIDIAN_FARWATER_SELA, MeridianRoute17FarwaterShoals_SelaIntro, MeridianRoute17FarwaterShoals_SelaLost)
+    msgbox(format("I like the little coves. The wind can't get at you in there."), MSGBOX_NPC)
+}
+
+text MeridianRoute17FarwaterShoals_SelaIntro {
+    format("I've been putting pebbles down to see how far the tide comes in. You want to battle while I wait?")
+}
+
+text MeridianRoute17FarwaterShoals_SelaLost {
+    format("There goes my last pebble!")
+}
+
+script MeridianRoute17FarwaterShoals_Rill {
+    trainerbattle_single(TRAINER_MERIDIAN_FARWATER_RILL, MeridianRoute17FarwaterShoals_RillIntro, MeridianRoute17FarwaterShoals_RillLost)
+    msgbox(format("When the water's this clear, I can see my own feet kicking."), MSGBOX_NPC)
+}
+
+text MeridianRoute17FarwaterShoals_RillIntro {
+    format("My CLAWITZER was scared of this channel. Now I have to race to keep up!")
+}
+
+text MeridianRoute17FarwaterShoals_RillLost {
+    format("You've got us both beaten for speed.")
+}
+
+script MeridianRoute17FarwaterShoals_Nelle {
+    trainerbattle_single(TRAINER_MERIDIAN_FARWATER_NELLE, MeridianRoute17FarwaterShoals_NelleIntro, MeridianRoute17FarwaterShoals_NelleLost)
+    msgbox(format("Someone's down on the south sandbar. They waved when I swam past."), MSGBOX_NPC)
+}
+
+text MeridianRoute17FarwaterShoals_NelleIntro {
+    format("Even in the rain, you can see right down to the sand. Want to see how my team swims in it?")
+}
+
+text MeridianRoute17FarwaterShoals_NelleLost {
+    format("I hope I didn't splash you too much.")
+}

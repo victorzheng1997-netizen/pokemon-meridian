@@ -41828,3 +41828,183 @@ diff --git a/src/overworld.c b/src/overworld.c
      ResetDexNavSearch();
      ResetCyclingRoadChallengeData();
      RestartWildEncounterImmunitySteps();
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -752,7 +752,7 @@
+ #define FLAG_MERIDIAN_ICEHOUSE_REMNANT_CLEARED              0x2AF
+ #define FLAG_MERIDIAN_WRACKYARD_REMNANT_CLEARED             0x2B0
+ #define FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED 0x2B1
+-#define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
++#define FLAG_MERIDIAN_MANAPHY_EGG_RECEIVED 0x2B2
+ #define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
+ #define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
+ #define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
+@@ -767,6 +767,15 @@
+ #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC
+ #define FLAG_HIDE_APPRENTICE                                        0x2BD
+ #define FLAG_HIDE_POKEMON_CENTER_2F_MYSTERY_GIFT_MAN                0x2BE
++
++#define FLAG_MERIDIAN_FARWATER_IVO 0x2BF
++#define FLAG_MERIDIAN_FARWATER_SELA 0x2C0
++#define FLAG_MERIDIAN_FARWATER_RILL 0x2C1
++#define FLAG_MERIDIAN_FARWATER_NELLE 0x2C2
++#define FLAG_MERIDIAN_FARWATER_MAX_ETHER 0x2C3
++#define FLAG_MERIDIAN_FARWATER_PEARL_STRING 0x2C4
++#define FLAG_MERIDIAN_FARWATER_PP_UP 0x2C5
++#define FLAG_MERIDIAN_FARWATER_RARE_CANDY 0x2C6
+ #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_1               0x2C7
+ #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_2               0x2C8
+ #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_3               0x2C9
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1041,8 +1041,13 @@
+ #define TRAINER_MERIDIAN_REMNANT_MERRIN                  1017
+ #define TRAINER_MERIDIAN_REMNANT_GREER                   1018
+ 
+-#define TRAINERS_COUNT_EMERALD     1019
+-#define MAX_TRAINERS_COUNT_EMERALD 1019
++#define TRAINER_MERIDIAN_FARWATER_IVO                    1019
++#define TRAINER_MERIDIAN_FARWATER_SELA                   1020
++#define TRAINER_MERIDIAN_FARWATER_RILL                   1021
++#define TRAINER_MERIDIAN_FARWATER_NELLE                  1022
++
++#define TRAINERS_COUNT_EMERALD     1023
++#define MAX_TRAINERS_COUNT_EMERALD 1023
+ 
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1072,6 +1072,14 @@
+         return FLAG_MERIDIAN_ICEHOUSE_REMNANT_CLEARED;
+     case TRAINER_MERIDIAN_REMNANT_GREER:
+         return FLAG_MERIDIAN_WRACKYARD_REMNANT_CLEARED;
++    case TRAINER_MERIDIAN_FARWATER_IVO:
++        return FLAG_MERIDIAN_FARWATER_IVO;
++    case TRAINER_MERIDIAN_FARWATER_SELA:
++        return FLAG_MERIDIAN_FARWATER_SELA;
++    case TRAINER_MERIDIAN_FARWATER_RILL:
++        return FLAG_MERIDIAN_FARWATER_RILL;
++    case TRAINER_MERIDIAN_FARWATER_NELLE:
++        return FLAG_MERIDIAN_FARWATER_NELLE;
+     }
+ 
+     STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_2_END < TRAINER_FLAGS_START, MeridianTrainerBankTwoBeforeLegacy);
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -22280,3 +22280,91 @@
+ - High Horsepower
+ - Rock Slide
+ - Play Rough
++
++=== TRAINER_MERIDIAN_FARWATER_IVO ===
++Name: IVO
++Class: Swimmer M
++Pic: Swimmer M
++Gender: Male
++Music: Swimmer
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Floatzel
++Level: 60
++Ability: Swift Swim
++- Liquidation
++- Ice Fang
++- Aqua Jet
++
++Barraskewda
++Level: 61
++Ability: Swift Swim
++- Liquidation
++- Crunch
++- Double-Edge
++
++=== TRAINER_MERIDIAN_FARWATER_SELA ===
++Name: SELA
++Class: Swimmer F
++Pic: Swimmer F
++Gender: Female
++Music: Swimmer
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Mantine
++Level: 61
++Ability: Water Absorb
++- Surf
++- Air Slash
++- Roost
++
++Quagsire
++Level: 62
++Ability: Unaware
++- Earthquake
++- Aqua Tail
++- Recover
++
++=== TRAINER_MERIDIAN_FARWATER_RILL ===
++Name: RILL
++Class: Swimmer M
++Pic: Swimmer M
++Gender: Male
++Music: Swimmer
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Lanturn
++Level: 61
++Ability: Volt Absorb
++- Discharge
++- Surf
++- Confuse Ray
++
++Clawitzer
++Level: 63
++Ability: Mega Launcher
++- Water Pulse
++- Dark Pulse
++- Aura Sphere
++
++=== TRAINER_MERIDIAN_FARWATER_NELLE ===
++Name: NELLE
++Class: Swimmer F
++Pic: Swimmer F
++Gender: Female
++Music: Swimmer
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 62
++Ability: Drizzle
++- Surf
++- Hurricane
++- Tailwind
++
++Ludicolo
++Level: 64
++Ability: Swift Swim
++- Giga Drain
++- Surf
++- Ice Beam
+diff --git a/data/specials.inc b/data/specials.inc
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -650,3 +650,5 @@
+ 	def_special MeridianSurveyEndMoonlight
+ 	def_special MeridianSurveyEncounterSeen
+ 	def_special MeridianSurveyMarkWildFateful
++	def_special MeridianPostgameSetFarwaterGate
++	def_special MeridianSurveyGiveManaphyEgg
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2832,6 +2832,7 @@
+ 
+     position = GetMeridianWeirResumePosition(location->mapNum, position);
+     position = MeridianRegiContinuePosition(location->mapNum, position);
++    position = MeridianFarwaterContinuePosition(location->mapNum, position);
+ 
+     if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
+      || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY) && position.x == 1 && position.y == 7))

@@ -127,7 +127,17 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 55,
+      "y": 47,
+      "elevation": 1,
+      "var": "VAR_TEMP_4",
+      "var_value": "0",
+      "script": "MeridianFarwater_TurnBack"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

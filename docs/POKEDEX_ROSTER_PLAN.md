@@ -111,10 +111,10 @@ Each source below is a design proposal. Verify the field action, encounter table
 | 237–239 | 237 Articuno, 238 Zapdos, 239 Moltres | Playable | Coldrun Pass / Copperline / Kiln Road. Chapter 1 gauge clues. Stationary Lv. 60 encounters. |
 | 240–242 | 240 Raikou, 241 Entei, 242 Suicune | Playable | Foghorn Walk / Kiln Road / Sedge Flats. Stationary Lv. 60 encounters. Entei follows the Moltres sighting. |
 | 243–245 | 243 Regirock, 244 Regice, 245 Registeel | Playable | Stationary Lv. 60 in Tidepool Cave, Coldrun Icehouse and Wrackyard. Each chamber opens after its chapter 2 crew lead. |
-| 246–247 | 246 Latias, 247 Latios | F | Victory Strait / Ferry Run, respectively. Stationary Lv. 65 encounters in chapter 4. |
+| 246–247 | 246 Latias, 247 Latios | Playable | Victory Strait / Ferry Run, respectively. Stationary Lv. 65 encounters from chapter 4. The Survey Log records both sightings. |
 | 248 | 248 Cresselia | Playable | Gull’s Rest Heights. Stationary Lv. 65 encounter from the chapter 3 full-moon survey. |
 | 249 | 249 Darkrai | Playable | Newmoon Islet off Ferry Run. Stationary Lv. 65 fateful Mythical encounter, unlocked by the Lunar Feather. |
-| 250 | 250 Manaphy | F | Farwater Shoals. Chapter 4 Mythical egg reward, hatching at Lv. 1. |
+| 250 | 250 Manaphy | Playable | Farwater Shoals south sandbar. One-time fateful Egg gift with a free party slot, hatching at Lv. 1. |
 
 
 ## Legendary and Mythical policy

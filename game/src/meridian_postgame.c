@@ -48,6 +48,26 @@ bool32 MeridianIsRegiChamber(u8 mapGroup, u8 mapNum)
         && mapNum <= MAP_NUM(MAP_MERIDIAN_REGISTEEL_CHAMBER);
 }
 
+void MeridianPostgameSetFarwaterGate(void)
+{
+    VarSet(VAR_TEMP_4, MeridianCanEnterPostgameMap(MAP_GROUP(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS),
+                                                 MAP_NUM(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS)));
+}
+
+struct Coords16 MeridianFarwaterContinuePosition(u8 mapNum, struct Coords16 position)
+{
+    if (MeridianCanEnterPostgameMap(MAP_GROUP(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS),
+                                   MAP_NUM(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS)))
+        return position;
+
+    // Put a save already on the trigger one Surf step back so stepping east still plays it.
+    if ((mapNum == MAP_NUM(MAP_MERIDIAN_CROWN_LANDING) && position.x == 59 && position.y >= 41 && position.y <= 44)
+     || (mapNum == MAP_NUM(MAP_MERIDIAN_GULLS_REST_HEIGHTS) && position.x == 55 && position.y == 47))
+        position.x--;
+
+    return position;
+}
+
 struct Coords16 MeridianRegiContinuePosition(u8 mapNum, struct Coords16 position)
 {
     // Continue on the approach, including older saves on the new ice rock or boulder.

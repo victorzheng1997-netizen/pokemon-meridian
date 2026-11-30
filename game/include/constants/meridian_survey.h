@@ -24,5 +24,7 @@
 #define MERIDIAN_SURVEY_REGISTEEL          0x100
 #define MERIDIAN_SURVEY_CRESSELIA          0x200
 #define MERIDIAN_SURVEY_DARKRAI            0x400
+#define MERIDIAN_SURVEY_LATIAS             0x800
+#define MERIDIAN_SURVEY_LATIOS            0x1000
 
 #endif

@@ -143,6 +143,9 @@ script MeridianSurvey_ReadLog {
     lockall
     special(MeridianSurveyFormatLog)
     msgbox("{STR_VAR_1}")
+    if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 4) {
+        msgbox(format("LARCH'S NOTES\pLATIAS was seen west of the ring of sand on VICTORY STRAIT.\pLATIOS skimmed past the rocky sandbar halfway down FERRY RUN."))
+    }
     releaseall
 }
 

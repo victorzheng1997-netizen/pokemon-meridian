@@ -1,5 +1,6 @@
 mapscripts MeridianGullsRestHeights_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        special(MeridianPostgameSetFarwaterGate)
         setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
         if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {
             clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
@@ -56,6 +57,7 @@ script MeridianGullsRestHeights_SurveyGuide {
             closemessage
             fadescreenswapbuffers(FADE_TO_BLACK)
             setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 4)
+            special(MeridianPostgameSetFarwaterGate)
             special(MeridianSurveyRearmEncounters)
             special(MeridianSurveyEndMoonlight)
             removeobject(LOCALID_MERIDIAN_HEIGHTS_SURVEY_GUIDE)

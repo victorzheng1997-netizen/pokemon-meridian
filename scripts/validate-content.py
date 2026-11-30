@@ -428,6 +428,8 @@ def validate_ferry_run(crown, harbor, ferry, before_hof):
     require(4 <= len(ferry.objects) <= 6, "Ferry Run needs four to six optional trainers")
     reach = {(ferry.id, x, y) for x, y in reached}
     for event in ferry.objects:
+        if event["trainer_type"] != "TRAINER_TYPE_NORMAL":
+            continue
         require(trainer_sight_tiles(ferry, event["script"], "0", surf=True) <= reach,
                 f"Ferry Run: unreachable sight line {event['script']}")
     print(f"Ferry Run after Hall of Fame: {len(reach)} reachable cells and two reciprocal Surf seams.")
@@ -469,6 +471,13 @@ def validate_postgame_coast(maps, groups, registry, crown, heights, ferry):
     require(seam_positions(farwater, heights, ((-1, y) for y in range(64))) == {(0, 51)}
             and farwater.behavior(0, 51) == 0x17 and ocean_surfable(heights, 55, 47),
             "Farwater: expected one Heights crossing onto the shallows")
+    for area, boundary in ((crown, {(59, y) for y in range(41, 45)}), (heights, {(55, 47)})):
+        gates = [event for event in area.data["coord_events"] if event["script"] == "MeridianFarwater_TurnBack"]
+        require({(event["x"], event["y"]) for event in gates} == boundary
+                and all(event["elevation"] == 1 and event["var"] == "VAR_TEMP_4" and event["var_value"] == "0"
+                        for event in gates)
+                and all(ocean_surfable(area, x-1, y) for x, y in boundary),
+                f"{area.name}: the Farwater gate must cover every Surf lane and leave space to turn back")
     require(seam_positions(ferry, newmoon, ((x, 56) for x in range(32))) == {(x, 55) for x in range(10, 17)}
             and seam_positions(farwater, rig, ((x, 64) for x in range(32))) == {(x, 63) for x in range(32)},
             "Postgame coast: changed Newmoon channel or rig seam cells")
@@ -485,6 +494,16 @@ def validate_postgame_coast(maps, groups, registry, crown, heights, ferry):
         reached = flood({seed}, lambda tile: ocean_neighbors(area, set(), tile))
         require(landmarks <= reached, f"{area.name}: missing route between entry, landing and destination")
         reach.update((area.id, x, y) for x, y in reached)
+    trainers = [event for event in farwater.objects if event["trainer_type"] == "TRAINER_TYPE_NORMAL"]
+    require(4 <= len(trainers) <= 6, "Farwater: expected four to six swimmers in the open lane")
+    for event in farwater.objects:
+        if event in trainers:
+            require(5 <= event["x"] <= 20 and ocean_surfable(farwater, event["x"], event["y"])
+                    and trainer_sight_tiles(farwater, event["script"], "0", surf=True) <= reach,
+                    f"Farwater: unreachable swimmer or sight line {event['script']}")
+        else:
+            require(interaction_position_reachable(farwater, event, reach),
+                    f"Farwater: unreachable interaction {event['script']}")
     print("Postgame coast: six stable map IDs, four reciprocal seams, and reachable piers and landmarks.")
     return reach
 

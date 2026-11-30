@@ -27,6 +27,8 @@ SURVEY_SOURCES = {
     "MeridianRegisteelChamber": ("Wrackyard", (("Registeel", 60, "Wrackyard crew clear"),)),
     "MeridianGullsRestHeights": ("Gull's Rest Heights", (("Cresselia", 65, "full-moon survey"),)),
     "MeridianNewmoonIslet": ("Newmoon Islet", (("Darkrai", 65, "Lunar Feather after the Cresselia sighting"),)),
+    "MeridianVictoryStrait": ("Victory Strait", (("Latias", 65, "restoration, west of the sand ring"),)),
+    "MeridianRoute16FerryRun": ("Ferry Run", (("Latios", 65, "restoration, beside the middle sandbar"),)),
 }
 FORMS = {
     "LYCANROC_MIDNIGHT": ("LYCANROC", "Midnight"),
@@ -177,6 +179,14 @@ def script_sources(game, shop_stages, item_requirements, starter_count):
         # Require explicit source coverage for new gifts, shops, and other sources.
         tokens = set(re.findall(r"\bITEM_\w+\b", script))
         events = json.loads(path.with_name("map.json").read_text())
+        if path.parent.name == "MeridianRoute17FarwaterShoals":
+            keeper = "MeridianRoute17FarwaterShoals_EggKeeper"
+            gift = re.search(rf"(?m)^script {keeper} \{{\n([\s\S]*?)^\}}", script)
+            if (gift is None or "specialvar(VAR_RESULT, MeridianSurveyGiveManaphyEgg)" not in gift[1]
+                    or not any(obj["script"] == keeper for obj in events["object_events"])):
+                raise ValueError("Could not verify the Farwater Manaphy Egg gift")
+            survey.append(("Manaphy", "1 on hatch", "Farwater Shoals south sandbar",
+                           "restoration, one-time Egg gift with room in the party"))
         tokens.update(event.get("item") for event in events["bg_events"] if event.get("type") == "hidden_item")
         gifts = re.findall(r"\b(?:givemon|giveegg)\s*\(", script)
         wild_or_trade = re.findall(r"\b(?:setwildbattle|dowildbattle|in_game_trade|trade)\s*\(", script, re.I)
@@ -382,7 +392,7 @@ def render(engine, game, order, starters, tables, shop_stages):
         lines.append(f"| {number:03d} | {names[species]} | {availability} | {' / '.join(details) or 'No current source'} |")
     dex = (game / "include/constants/meridian_dex.h").read_text()
     if survey:
-        lines.extend(("", "## Postgame Survey encounters", "",
+        lines.extend(("", "## Postgame Survey encounters and gifts", "",
                       "Larch opens the Survey after the Hall of Fame.", "",
                       "| Pokémon | Level | Site | Unlock |", "| --- | --- | --- | --- |"))
         lines.extend(f"| {name} | {level} | {site} | {clue} |" for name, level, site, clue in survey)
