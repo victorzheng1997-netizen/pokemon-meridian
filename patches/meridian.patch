@@ -42404,3 +42404,16 @@ diff --git a/data/specials.inc b/data/specials.inc
  	def_special MeridianSurveyGiveManaphyEgg
 +	def_special MeridianPostgameResumeRigLead
 +	def_special MeridianSurveyCanChooseTagParty
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -1979,2 +1979,4 @@
+ #endif
++    if (!IS_FRLG)
++        InitTimeBasedEvents();
+ }
+@@ -2958,2 +2960,4 @@
+     MigrateMeridianHallTrainerFlags();
++    if (!IS_FRLG && !FlagGet(FLAG_SYS_CLOCK_SET))
++        InitTimeBasedEvents();
+     LoadSaveblockMapHeader();
