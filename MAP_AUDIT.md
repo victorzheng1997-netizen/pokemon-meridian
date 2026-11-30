@@ -99,7 +99,7 @@ These are the latest category scores per map, collected from every category tabl
 | Route 16 Ferry Run | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-ferry-run-and-the-rematch-hall-2026-11-29) |
 | Route 17 Farwater Shoals | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-4-2026-11-29) |
 | Newmoon Islet | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-3-2026-11-29) |
-| Salvage rig | 8 | 8 | 8 | 9 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
+| Salvage rig | 8 | 8 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-5-and-the-finale-2026-11-29) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
 | Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
@@ -510,4 +510,15 @@ R is a dash on all three maps because no trainers or items are placed yet. Chapt
 **Gate.** The turn-back fires at Crown (59,41–44) and Heights (55,47), including before the League on the Crown side. It uses a plain tide line, with no field-move obstacle.
 
 **Voice pass and a fix.** The Egg keeper's gift line had lost its `\p` (it would have shown "warm.pI"), so I restored it. I also rewrote the gift and full-party lines so the full party is named as the reason. Nelle's intro mentioned rain on a sunny map, so I changed it to "Rain or shine". Larch's notes now credit the swimmers who saw the pair. These are text-only changes, built in the next shared build.
+
+## Claude review: survey chapter 5 and the finale (2026-11-29)
+
+**Accepted; Claude finished it.** Sol built chapter 5 almost to the end, then his thread died with a provider 400 and his usage was nearly spent, so Vic had me take over. Sol's work was uncommitted, and his last check had caught one illegal partner move (Gardevoir's Helping Hand). I made three changes:
+- **Partner team.** It's now three of the rival's own Pokémon: Pelipper 63, Staraptor 64 and Lycanroc 65 with a Sitrus Berry. Every move is Gen 9 legal, and spread moves that would hit the player's side are left out. This replaces Sol's Mudsdale and Gardevoir, which didn't match Rowan and Marin's established team.
+- **Text.** Fixed the casing of "CHIEF:".
+- **Build.** I rebuilt in the shared engine: ROM `bc6c1d33…`. The validator passed on all 139 maps, and all of Sol's chapter 5 checks pass on this ROM: the rig lead with a full party, the gate both ways, legacy and pending Continue, cancel, loss and retry, the three crew trainers, both pickups, the debrief, and Larch's report. Sol's scripted tag-win driver stalled in the party menu after a faint, so the Rowan and Marin wins ran with the foes held at 1 HP (`tag_win_seeded` in `check.py`). Both won, kept the party order and passed repeat Continue. That run covers the post-win script, not battle balance. Logs are `claude-*.log` in `~/Documents/Codex/Meridian/chapter-5-finale/`.
+
+**Salvage rig R 9.** Three crew trainers (Tam, Loa and Kell) guard the west walkway, the east walkway and the lower deck. The Max Elixir and the Ability Capsule sit beside the crates at (7,11) and (21,11), so both walkways pay off. The platform ends with the tag battle against Rusk and the chief at the transmitter console. The weather is shade.
+
+**Story.** The rig opens on the first visit to Farwater's south sandbar, not on the Egg, so a full party can't stall the story. Rusk's motive is lost wages and one last signal to lure something rare to sell, and he leaves to tell his crew the truth. Iona's debrief on the Heights unlocks her Rematch Hall bout, Lv. 66–70 with Metagross as her ace, which ties the rival's Hall ace. Larch's report at the Lab then rearms any late, uncaught encounters.
 

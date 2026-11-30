@@ -504,6 +504,13 @@ def validate_postgame_coast(maps, groups, registry, crown, heights, ferry):
         else:
             require(interaction_position_reachable(farwater, event, reach),
                     f"Farwater: unreachable interaction {event['script']}")
+    for event in rig.objects:
+        if event["trainer_type"] == "TRAINER_TYPE_NORMAL":
+            require(trainer_sight_tiles(rig, event["script"], "0") <= reach,
+                    f"Salvage rig: unreachable crew sight line {event['script']}")
+        elif event["script"] != "0":
+            require(interaction_position_reachable(rig, event, reach),
+                    f"Salvage rig: unreachable interaction {event['script']}")
     print("Postgame coast: six stable map IDs, four reciprocal seams, and reachable piers and landmarks.")
     return reach
 

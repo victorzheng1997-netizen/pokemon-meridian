@@ -1,4 +1,22 @@
-mapscripts MeridianRoute17FarwaterShoals_MapScripts {}
+mapscripts MeridianRoute17FarwaterShoals_MapScripts {
+    MAP_SCRIPT_ON_RESUME {
+        specialvar(VAR_TEMP_1, MeridianPostgameResumeRigLead)
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: MeridianFarwater_RigLead
+    ]
+}
+
+script MeridianFarwater_RigLead {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 4) {
+        msgbox(format("Lights are blinking on the old rig to the south. A low hum carries over the water."))
+        setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 5)
+        special(MeridianSurveyRearmEncounters)
+    }
+    releaseall
+}
 
 script MeridianFarwater_TurnBack {
     setflag(FLAG_SAFE_FOLLOWER_MOVEMENT)

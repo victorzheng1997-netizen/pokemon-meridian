@@ -42008,3 +42008,399 @@ diff --git a/src/overworld.c b/src/overworld.c
  
      if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
       || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY) && position.x == 1 && position.y == 7))
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -727,7 +727,7 @@
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_DROWNED_GAUGE 0x296
+ #define FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN 0x297
+ #define FLAG_ITEM_MERIDIAN_STRAIT_ATOLL 0x298
+-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
++#define FLAG_MERIDIAN_RIG_MAX_ELIXIR 0x299
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_STRAIT_CLIFF 0x29A
+ #define FLAG_MERIDIAN_RAYQUAZA_TRIED 0x29B
+ #define FLAG_MERIDIAN_RAYQUAZA_CAUGHT 0x29C
+@@ -753,15 +753,15 @@
+ #define FLAG_MERIDIAN_WRACKYARD_REMNANT_CLEARED             0x2B0
+ #define FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED 0x2B1
+ #define FLAG_MERIDIAN_MANAPHY_EGG_RECEIVED 0x2B2
+-#define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
+-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
+-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
++#define FLAG_MERIDIAN_RIG_REACHED 0x2B3
++#define FLAG_MERIDIAN_RIG_TAG_WON 0x2B4
++#define FLAG_MERIDIAN_IONA_REMATCH_UNLOCKED 0x2B5
+ #define FLAG_MERIDIAN_MOLTRES_RESOLVED 0x2B6
+ #define FLAG_MERIDIAN_FULL_MOON_SURVEY_STARTED 0x2B7
+ #define FLAG_MERIDIAN_NEWMOON_DUSK_BALL 0x2B8
+ #define FLAG_MERIDIAN_NEWMOON_MAX_REVIVE 0x2B9
+ #define FLAG_MERIDIAN_NEWMOON_LUM_BERRY 0x2BA
+-#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
++#define FLAG_MERIDIAN_HALL_IONA_DEFEATED 0x2BB
+ 
+ // Event Flags
+ #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC
+@@ -795,7 +795,7 @@
+ #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
+ #define FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM                         0x2D8
+ 
+-#define FLAG_UNUSED_0x2D9                                           0x2D9 // Unused Flag
++#define FLAG_MERIDIAN_RIG_ABILITY_CAPSULE 0x2D9
+ 
+ #define FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER                     0x2DA
+ #define FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT                          0x2DB
+@@ -1296,9 +1296,9 @@
+ #define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
+ #define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag
+ #define FLAG_UNUSED_0x4C9                                           0x4C9 // Unused Flag
+-#define FLAG_UNUSED_0x4CA                                           0x4CA // Unused Flag
+-#define FLAG_UNUSED_0x4CB                                           0x4CB // Unused Flag
+-#define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
++#define FLAG_MERIDIAN_RIG_WEST 0x4CA
++#define FLAG_MERIDIAN_RIG_EAST 0x4CB
++#define FLAG_MERIDIAN_RIG_DECK 0x4CC
+ #define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
+ #define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
+ #define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1046,8 +1046,15 @@
+ #define TRAINER_MERIDIAN_FARWATER_RILL                   1021
+ #define TRAINER_MERIDIAN_FARWATER_NELLE                  1022
+ 
+-#define TRAINERS_COUNT_EMERALD     1023
+-#define MAX_TRAINERS_COUNT_EMERALD 1023
++#define TRAINER_MERIDIAN_RIG_WEST                       1023
++#define TRAINER_MERIDIAN_RIG_EAST                       1024
++#define TRAINER_MERIDIAN_RIG_DECK                       1025
++#define TRAINER_MERIDIAN_RIG_RUSK                       1026
++#define TRAINER_MERIDIAN_RIG_CHIEF                      1027
++#define TRAINER_MERIDIAN_HALL_IONA                      1028
++
++#define TRAINERS_COUNT_EMERALD     1029
++#define MAX_TRAINERS_COUNT_EMERALD 1029
+ 
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1080,6 +1080,18 @@
+         return FLAG_MERIDIAN_FARWATER_RILL;
+     case TRAINER_MERIDIAN_FARWATER_NELLE:
+         return FLAG_MERIDIAN_FARWATER_NELLE;
++    case TRAINER_MERIDIAN_RIG_WEST:
++        return FLAG_MERIDIAN_RIG_WEST;
++    case TRAINER_MERIDIAN_RIG_EAST:
++        return FLAG_MERIDIAN_RIG_EAST;
++    case TRAINER_MERIDIAN_RIG_DECK:
++        return FLAG_MERIDIAN_RIG_DECK;
++    case TRAINER_MERIDIAN_RIG_RUSK:
++        return FLAG_MERIDIAN_RIG_TAG_WON;
++    case TRAINER_MERIDIAN_RIG_CHIEF:
++        return FLAG_MERIDIAN_RIG_TAG_WON;
++    case TRAINER_MERIDIAN_HALL_IONA:
++        return FLAG_MERIDIAN_HALL_IONA_DEFEATED;
+     }
+ 
+     STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_2_END < TRAINER_FLAGS_START, MeridianTrainerBankTwoBeforeLegacy);
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -22368,3 +22368,190 @@
+ - Giga Drain
+ - Surf
+ - Ice Beam
++
++=== TRAINER_MERIDIAN_RIG_WEST ===
++Name: TAM
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Intense
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Floatzel
++Level: 62
++Ability: Swift Swim
++- Liquidation
++- Ice Fang
++- Aqua Jet
++
++Copperajah
++Level: 63
++Ability: Sheer Force
++- Heavy Slam
++- High Horsepower
++- Play Rough
++
++=== TRAINER_MERIDIAN_RIG_EAST ===
++Name: LOA
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Intense
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Lanturn
++Level: 62
++Ability: Volt Absorb
++- Discharge
++- Surf
++- Confuse Ray
++
++Clawitzer
++Level: 63
++Ability: Mega Launcher
++- Water Pulse
++- Dark Pulse
++- Aura Sphere
++
++=== TRAINER_MERIDIAN_RIG_DECK ===
++Name: KELL
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Intense
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Carracosta
++Level: 63
++Ability: Solid Rock
++- Aqua Jet
++- Rock Slide
++- Liquidation
++
++Drapion
++Level: 64
++Ability: Battle Armor
++- Cross Poison
++- Night Slash
++- Toxic Spikes
++
++=== TRAINER_MERIDIAN_RIG_RUSK ===
++Name: RUSK
++Class: Sluice Worker
++Pic: Hiker
++Gender: Male
++Music: Intense
++Multi Party: Half
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Camerupt
++Level: 64
++Ability: Solid Rock
++- Earth Power
++- Incinerate
++- Rock Slide
++- Protect
++
++Magnezone
++Level: 65
++Ability: Sturdy
++- Thunderbolt
++- Flash Cannon
++- Thunder Wave
++- Protect
++
++Krookodile
++Level: 66
++Ability: Intimidate
++- Crunch
++- Earthquake
++- Rock Slide
++- Protect
++
++=== TRAINER_MERIDIAN_RIG_CHIEF ===
++Name: CHIEF
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Intense
++Multi Party: Half
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Bronzong
++Level: 63
++Ability: Levitate
++- Gyro Ball
++- Extrasensory
++- Light Screen
++- Reflect
++
++Crawdaunt
++Level: 64
++Ability: Adaptability
++- Crabhammer
++- Aqua Jet
++- Knock Off
++- Protect
++
++Drapion
++Level: 65
++Ability: Battle Armor
++- Cross Poison
++- Night Slash
++- Toxic Spikes
++- Protect
++
++=== TRAINER_MERIDIAN_HALL_IONA ===
++Name: IONA
++Class: Champion
++Pic: Cooltrainer F
++Gender: Female
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper @ Damp Rock
++Level: 66
++Ability: Drizzle
++- Surf
++- Hurricane
++- Tailwind
++- Roost
++
++Lanturn
++Level: 66
++Ability: Volt Absorb
++- Surf
++- Discharge
++- Thunder Wave
++- Ice Beam
++
++Drednaw
++Level: 67
++Ability: Swift Swim
++- Liquidation
++- Rock Slide
++- Crunch
++
++Kingdra
++Level: 68
++Ability: Swift Swim
++- Surf
++- Dragon Pulse
++- Ice Beam
++- Protect
++
++Lapras @ Leftovers
++Level: 68
++Ability: Water Absorb
++- Freeze-Dry
++- Surf
++- Body Slam
++- Ice Shard
++
++Metagross @ Sitrus Berry
++Level: 70
++Ability: Clear Body
++- Meteor Mash
++- Zen Headbutt
++- Bullet Punch
++- Hammer Arm
+diff --git a/include/constants/battle_partner.h b/include/constants/battle_partner.h
+--- a/include/constants/battle_partner.h
++++ b/include/constants/battle_partner.h
+@@ -4,6 +4,8 @@
+ 
+ #define PARTNER_NONE 0
+ #define PARTNER_STEVEN 1
+-#define PARTNER_COUNT 2
++#define PARTNER_MERIDIAN_MARIN 2
++#define PARTNER_MERIDIAN_ROWAN 3
++#define PARTNER_COUNT 4
+ 
+ #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H
+diff --git a/src/data/battle_partners.party b/src/data/battle_partners.party
+--- a/src/data/battle_partners.party
++++ b/src/data/battle_partners.party
+@@ -42,3 +42,67 @@
+ - Protect
+ - Solar Beam
+ - Dragon Claw
++
++=== PARTNER_MERIDIAN_MARIN ===
++Name: MARIN
++Class: Rival
++Pic: May
++Gender: Female
++Music: Rival Female
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 63
++Ability: Keen Eye
++- Water Pulse
++- Hurricane
++- Tailwind
++- Protect
++
++Staraptor
++Level: 64
++Ability: Intimidate
++- Brave Bird
++- Close Combat
++- Quick Attack
++- Protect
++
++Lycanroc @ Sitrus Berry
++Level: 65
++Ability: Keen Eye
++- Stone Edge
++- Accelerock
++- Crunch
++- Protect
++
++=== PARTNER_MERIDIAN_ROWAN ===
++Name: ROWAN
++Class: Rival
++Pic: Brendan
++Gender: Male
++Music: Rival Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 63
++Ability: Keen Eye
++- Water Pulse
++- Hurricane
++- Tailwind
++- Protect
++
++Staraptor
++Level: 64
++Ability: Intimidate
++- Brave Bird
++- Close Combat
++- Quick Attack
++- Protect
++
++Lycanroc @ Sitrus Berry
++Level: 65
++Ability: Keen Eye
++- Stone Edge
++- Accelerock
++- Crunch
++- Protect
+diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -690,6 +690,8 @@
+         return TRUE;
+     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)
+         return TRUE;
++    if (MeridianTryStartRigLead(position->x - MAP_OFFSET, position->y - MAP_OFFSET))
++        return TRUE;
+     if (TryStartMiscWalkingScripts(metatileBehavior) == TRUE)
+         return TRUE;
+     if (TryStartStepCountScript(metatileBehavior) == TRUE)
+diff --git a/data/specials.inc b/data/specials.inc
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -652,3 +652,5 @@
+ 	def_special MeridianSurveyMarkWildFateful
+ 	def_special MeridianPostgameSetFarwaterGate
+ 	def_special MeridianSurveyGiveManaphyEgg
++	def_special MeridianPostgameResumeRigLead
++	def_special MeridianSurveyCanChooseTagParty

@@ -1,6 +1,10 @@
 mapscripts MeridianGullsRestHeights_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         special(MeridianPostgameSetFarwaterGate)
+        setflag(FLAG_TEMP_C)
+        if (flag(FLAG_MERIDIAN_RIG_TAG_WON)) {
+            clearflag(FLAG_TEMP_C)
+        }
         setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
         if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {
             clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
@@ -10,6 +14,22 @@ mapscripts MeridianGullsRestHeights_MapScripts {
         }
         call(MeridianGullsRestHeights_CresseliaVisibility)
     }
+}
+
+script MeridianGullsRestHeights_IonaDebrief {
+    lock
+    faceplayer
+    if (!flag(FLAG_MERIDIAN_IONA_REMATCH_UNLOCKED)) {
+        msgbox(format("IONA: I saw the rig go dark from up here. Then, for a while, I just listened to the sea. I'd almost forgotten what that sounded like."))
+        msgbox(format("You and {RIVAL} brought that quiet back. Thank you, {PLAYER}."))
+        setflag(FLAG_MERIDIAN_IONA_REMATCH_UNLOCKED)
+        setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 6)
+        special(MeridianSurveyRearmEncounters)
+        msgbox(format("I'll be at the REMATCH HALL when you feel like a battle. And if you want to keep looking, LARCH will always have time for your reports."))
+    } else {
+        msgbox(format("IONA: The sea sounds like itself again. I'll see you at the REMATCH HALL, all right?"))
+    }
+    release
 }
 
 script(local) MeridianGullsRestHeights_CresseliaVisibility {

@@ -115,6 +115,8 @@ All three native layouts are 17×33 and use General + Cave. Give each chamber Me
 | Flags `0x2B1`–`0x2B7` | Lunar Feather received, Manaphy egg received, rig reached and scene started, tag battle won, Iona rematch unlocked, Moltres sighting resolved, full-moon survey started, in that order. |
 | Flags `0x2BF`–`0x2C6` | Farwater swimmers Ivo, Sela, Rill and Nelle defeated, then Max Ether, Pearl String, PP Up and Rare Candy collected, in that order. |
 | Trainer IDs `1019`–`1022` | Farwater swimmers Ivo, Sela, Rill and Nelle, in that order. |
+| Trainer IDs `1023`–`1028` | Rig crew Tam, Loa and Kell, Rusk and the chief, and Iona’s Hall rematch, in that order. |
+| Flags `0x4CA`–`0x4CC`, `0x299`, `0x2BB`, `0x2D9` | Rig crew defeated, then the Max Elixir pickup, Iona’s temporary Hall defeat state, and the Ability Capsule pickup. |
 | Existing `0x29B`–`0x29D` | Rayquaza's attempt, capture and visibility flags. Preserve their current meanings and IDs. |
 
 Assign bits 0–12 in both encounter vars to Articuno, Zapdos, Moltres, Raikou, Entei, Suicune, Regirock, Regice, Registeel, Cresselia, Darkrai, Latias and Latios, in that order. Set the attempt bit before starting a battle so it survives a whiteout. Set the capture bit only for `B_OUTCOME_CAUGHT`. On each new chapter beat, clear uncaught attempt bits and rearm uncaught Rayquaza using its existing flags. Derive object visibility from the chapter, the local unlock and the attempt/capture state. Preserve captures and story clues. Provide a repeatable survey report after the finale to rearm late attempts. Encounters are optional for story advancement. Manaphy's gift uses its receipt flag and remains claimable whenever delivery fails.

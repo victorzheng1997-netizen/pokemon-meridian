@@ -160,3 +160,18 @@ bool32 MeridianSurveyGiveManaphyEgg(void)
     FlagSet(FLAG_MERIDIAN_MANAPHY_EGG_RECEIVED);
     return TRUE;
 }
+
+bool32 MeridianSurveyCanChooseTagParty(void)
+{
+    u32 able = 0;
+    const u32 partySize = CalculatePlayerPartyCount();
+
+    for (u32 i = 0; i < partySize; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        if (!GetMonData(mon, MON_DATA_IS_EGG) && GetMonData(mon, MON_DATA_HP) != 0)
+            able++;
+    }
+
+    return able >= 3;
+}

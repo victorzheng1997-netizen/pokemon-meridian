@@ -16,7 +16,11 @@ script MeridianGullsRestRematchHall_Host {
         msgbox(format("Welcome, CHAMPION. Who would you like to battle?"))
     }
     closemessage
-    dynmultichoice(19, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, MeridianGullsRestRematchHall_GemmaName, MeridianGullsRestRematchHall_IslaName, MeridianGullsRestRematchHall_TildaName, MeridianGullsRestRematchHall_OrrinName, MeridianGullsRestRematchHall_RennName, MeridianGullsRestRematchHall_HaldaName, MeridianGullsRestRematchHall_CorwinName, MeridianGullsRestRematchHall_PetraName, MeridianGullsRestRematchHall_RivalName, MeridianGullsRestRematchHall_ExitName)
+    if (flag(FLAG_MERIDIAN_IONA_REMATCH_UNLOCKED)) {
+        dynmultichoice(19, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, MeridianGullsRestRematchHall_GemmaName, MeridianGullsRestRematchHall_IslaName, MeridianGullsRestRematchHall_TildaName, MeridianGullsRestRematchHall_OrrinName, MeridianGullsRestRematchHall_RennName, MeridianGullsRestRematchHall_HaldaName, MeridianGullsRestRematchHall_CorwinName, MeridianGullsRestRematchHall_PetraName, MeridianGullsRestRematchHall_RivalName, MeridianGullsRestRematchHall_IonaName, MeridianGullsRestRematchHall_ExitName)
+    } else {
+        dynmultichoice(19, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, MeridianGullsRestRematchHall_GemmaName, MeridianGullsRestRematchHall_IslaName, MeridianGullsRestRematchHall_TildaName, MeridianGullsRestRematchHall_OrrinName, MeridianGullsRestRematchHall_RennName, MeridianGullsRestRematchHall_HaldaName, MeridianGullsRestRematchHall_CorwinName, MeridianGullsRestRematchHall_PetraName, MeridianGullsRestRematchHall_RivalName, MeridianGullsRestRematchHall_ExitName)
+    }
     switch (var(VAR_RESULT)) {
         case 0:
             goto(MeridianGullsRestRematchHall_Gemma)
@@ -36,6 +40,10 @@ script MeridianGullsRestRematchHall_Host {
             goto(MeridianGullsRestRematchHall_Petra)
         case 8:
             goto(MeridianGullsRestRematchHall_Rival)
+        case 9:
+            if (flag(FLAG_MERIDIAN_IONA_REMATCH_UNLOCKED)) {
+                goto(MeridianGullsRestRematchHall_Iona)
+            }
     }
     release
     end
@@ -208,6 +216,24 @@ text(local) MeridianGullsRestRematchHall_RivalIntro {
 
 text(local) MeridianGullsRestRematchHall_RivalLost {
     format("Still one step behind... Next time, I'm catching up!")
+}
+
+script(local) MeridianGullsRestRematchHall_Iona {
+    setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_IONA)
+    cleartrainerflag(TRAINER_MERIDIAN_HALL_IONA)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_IONA, MeridianGullsRestRematchHall_IonaIntro, MeridianGullsRestRematchHall_IonaLost, MeridianGullsRestRematchHall_Won)
+}
+
+text(local) MeridianGullsRestRematchHall_IonaName {
+    "IONA"
+}
+
+text(local) MeridianGullsRestRematchHall_IonaIntro {
+    format("IONA: I used to keep one ear on the gauges, even in a battle. Today you've got my whole attention.")
+}
+
+text(local) MeridianGullsRestRematchHall_IonaLost {
+    format("Well. I think I heard the room hold its breath that time, too.")
 }
 
 text(local) MeridianGullsRestRematchHall_ExitName {

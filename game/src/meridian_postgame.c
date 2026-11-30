@@ -1,9 +1,40 @@
 #include "global.h"
 #include "event_data.h"
+#include "field_player_avatar.h"
+#include "fieldmap.h"
 #include "meridian_postgame.h"
+#include "script.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/vars.h"
+
+extern const u8 MeridianFarwater_RigLead[];
+
+static bool32 IsFirstSandbarVisit(s16 x, s16 y)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS)
+        && x >= 8 && x <= 21 && y >= 52 && y <= 59
+        && VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) == 4
+        && FlagGet(FLAG_IS_CHAMPION);
+}
+
+bool32 MeridianPostgameResumeRigLead(void)
+{
+    s16 x, y;
+
+    PlayerGetDestCoords(&x, &y);
+    return IsFirstSandbarVisit(x - MAP_OFFSET, y - MAP_OFFSET);
+}
+
+bool32 MeridianTryStartRigLead(s16 x, s16 y)
+{
+    if (!IsFirstSandbarVisit(x, y))
+        return FALSE;
+
+    ScriptContext_SetupScript(MeridianFarwater_RigLead);
+    return TRUE;
+}
 
 bool32 MeridianHasPostgameMapGate(u8 mapGroup, u8 mapNum)
 {

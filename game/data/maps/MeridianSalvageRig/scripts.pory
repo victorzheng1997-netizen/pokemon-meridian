@@ -1,1 +1,143 @@
-mapscripts MeridianSalvageRig_MapScripts {}
+mapscripts MeridianSalvageRig_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+    }
+}
+
+script MeridianSalvageRig_Rusk {
+    lockall
+    if (!flag(FLAG_MERIDIAN_RIG_REACHED)) {
+        setflag(FLAG_MERIDIAN_RIG_REACHED)
+        msgbox(format("RUSK: When the gauges went quiet, so did our pay. I promised my crew I'd get them work again."))
+        msgbox(format("One last signal. If we can call a rare Pokémon here, we'll have something to sell. That's all I need."))
+    } else {
+        msgbox(format("RUSK: The rig's still running. You're welcome to try again."))
+    }
+    closemessage
+    clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+    addobject(LOCALID_MERIDIAN_RIG_RIVAL)
+    applymovement(LOCALID_MERIDIAN_RIG_RIVAL, moves(walk_up))
+    waitmovement(0)
+    msgbox(format("{RIVAL}: Sorry I'm late! I heard the hum from the sandbar. Want me to take the other side?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) != YES) {
+        msgbox(format("{RIVAL}: Take your time. I'm right here when you need me."))
+    } else {
+        call(MeridianSalvageRig_ChooseTagTeam)
+    }
+    call(MeridianSalvageRig_HideRival)
+    releaseall
+}
+
+script(local) MeridianSalvageRig_HideRival {
+    removeobject(LOCALID_MERIDIAN_RIG_RIVAL)
+    setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+    return
+}
+
+script(local) MeridianSalvageRig_ChooseTagTeam {
+    specialvar(VAR_RESULT, MeridianSurveyCanChooseTagParty)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("{RIVAL}: Bring three Pokémon that can battle. We'll each take a team of three."))
+        return
+    }
+    checkplayergender
+    if (var(VAR_RESULT) == MALE) {
+        setmultitrainerbattle(TRAINER_MERIDIAN_RIG_RUSK, MeridianSalvageRig_RuskLost, TRAINER_MERIDIAN_RIG_CHIEF, MeridianSalvageRig_ChiefLost, PARTNER_MERIDIAN_MARIN)
+    } else {
+        setmultitrainerbattle(TRAINER_MERIDIAN_RIG_RUSK, MeridianSalvageRig_RuskLost, TRAINER_MERIDIAN_RIG_CHIEF, MeridianSalvageRig_ChiefLost, PARTNER_MERIDIAN_ROWAN)
+    }
+    special(SavePlayerParty)
+    copyvar(VAR_TEMP_5, VAR_FRONTIER_FACILITY)
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    special(ChooseHalfPartyForBattle)
+    if (var(VAR_RESULT) == FALSE) {
+        special(LoadPlayerParty)
+        copyvar(VAR_FRONTIER_FACILITY, VAR_TEMP_5)
+        msgbox(format("{RIVAL}: Need another minute? We'll go in together when you're ready."))
+        return
+    }
+    setrespawn(HEAL_LOCATION_MERIDIAN_GULLS_REST)
+    // Mossdeep's multi flow, with the partner picked before the menu and the half teams explicit.
+    special(ReducePlayerPartyToSelectedMons)
+    setvar(VAR_0x8004, FRONTIER_UTIL_FUNC_SET_DATA)
+    setvar(VAR_0x8005, FRONTIER_DATA_SELECTED_MON_ORDER)
+    special(CallFrontierUtilFunc)
+    multi_do_fixed(MULTI_BATTLE_2_VS_2 | MULTI_BATTLE_CHOOSE_MONS)
+    copyvar(VAR_FRONTIER_FACILITY, VAR_TEMP_5)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) != B_OUTCOME_WON) {
+        fadescreen(FADE_TO_BLACK)
+        special(SetCB2WhiteOut)
+        end
+    }
+    setflag(FLAG_MERIDIAN_RIG_TAG_WON)
+    msgbox(format("RUSK: All right. I'll shut it down. Come on, Chief. I owe the crew the truth about this job."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_MERIDIAN_RIG_RUSK)
+    removeobject(LOCALID_MERIDIAN_RIG_CHIEF)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("{RIVAL}: That's the last of that hum. Nice work, partner."))
+    msgbox(format("IONA's watching from the BATTLE TOWER. Come on, let's give her the good news!"))
+    return
+}
+
+script MeridianSalvageRig_Chief {
+    msgbox(format("CHIEF: RUSK called us in himself. If you've got words for us, he's the one who needs to hear them."), MSGBOX_NPC)
+}
+
+text MeridianSalvageRig_RuskLost {
+    format("I said I'd bring back work. Look what I brought back instead.")
+}
+
+text MeridianSalvageRig_ChiefLost {
+    format("Boss? I think that's it for us.")
+}
+
+script MeridianSalvageRig_WestCrew {
+    trainerbattle_single(TRAINER_MERIDIAN_RIG_WEST, MeridianSalvageRig_WestIntro, MeridianSalvageRig_WestLost)
+    msgbox(format("I should've asked what we were hauling before I signed on."), MSGBOX_NPC)
+}
+
+text MeridianSalvageRig_WestIntro {
+    format("Don't lean on the rail. It was loose before we got here!")
+}
+
+text MeridianSalvageRig_WestLost {
+    format("I'll give you room to pass.")
+}
+
+script MeridianSalvageRig_EastCrew {
+    trainerbattle_single(TRAINER_MERIDIAN_RIG_EAST, MeridianSalvageRig_EastIntro, MeridianSalvageRig_EastLost)
+    msgbox(format("I used to come out here just to watch the birds.") , MSGBOX_NPC)
+}
+
+text MeridianSalvageRig_EastIntro {
+    format("The boss said to keep watch. I didn't think anyone would swim all the way out!")
+}
+
+text MeridianSalvageRig_EastLost {
+    format("You must've had a good reason to come.")
+}
+
+script MeridianSalvageRig_DeckCrew {
+    trainerbattle_single(TRAINER_MERIDIAN_RIG_DECK, MeridianSalvageRig_DeckIntro, MeridianSalvageRig_DeckLost)
+    msgbox(format("I came out here to earn my keep. I can do that back on shore, too."), MSGBOX_NPC)
+}
+
+text MeridianSalvageRig_DeckIntro {
+    format("Even the bolts are humming. I'll feel better once this job's done.")
+}
+
+text MeridianSalvageRig_DeckLost {
+    format("Maybe we should've called it a day sooner.")
+}
+
+script MeridianSalvageRig_MaxElixir {
+    finditem(ITEM_MAX_ELIXIR)
+}
+
+script MeridianSalvageRig_AbilityCapsule {
+    finditem(ITEM_ABILITY_CAPSULE)
+}
