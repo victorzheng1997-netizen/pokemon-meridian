@@ -219,6 +219,34 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
 
 **Owners:** Claude leads, writes the briefs, takes the story review, the map polish (pieces 14–20), the dialogue read and the art audit, and gives every sign-off. Sol takes features, gifts, the Pokédex, balance, items and the patch round trip. Neon (back around 2026-12-02, with each job approved by Victor) takes pacing runs, campaign walks, the softlock sweep and save matrices. The progress graphic is `.local/qa/claude-gate/phase7-progress.html`.
 
+## Playtime estimate (Claude, 2026-11-30)
+
+No one has timed a real playthrough yet. The campaign walks were scripted. This estimate comes from the game's size compared with Emerald: about 190 trainers against Emerald's 300+, 139 maps, and a Champion in the low-to-mid 50s.
+
+| Part | Estimate |
+|---|---|
+| Main game to the Hall of Fame | about 15–22 hours on a first run that fights most trainers. Emerald usually takes about 25–35. |
+| Postgame story (the five chapters) | about 5–8 hours |
+| The Gauntlet's 7 facilities and the rematch hall | open-ended. One clear of each is roughly 5–10 hours. |
+| Pokédex completion | a few hours more |
+| **Total** | about 20–30 hours for both stories, and 40+ for everything |
+
+Phase 7's additions (doubles, the Safari Zone, trades, gifts and daily events) add an hour or two. **Victor's playthrough (piece 27) replaces this with a measured number** from the Trainer Card clock, logged at each badge. If the main game comes in well under 15 hours, the routes are still too thin.
+
+## Expansion idea (Victor, 2026-11-30)
+
+Victor asked about an expansion: a brand-new map with new trainers, new Pokémon and a new story. **Status: idea only.** Nothing is scheduled. It would be its own phase, after Phase 7 and the friend's release.
+
+**It fits in this ROM.** The built ROM uses about 26 MB of the GBA's 32 MB, which leaves about 6 MB. Maps, scripts and trainers are small. New tilesets and music take most of the space, so the budget is checked when the region is planned. Free save flags and vars get counted in the same planning step.
+
+**Claude's recommended shape** (Victor to decide):
+- **Where:** a new region or island chain reached by ferry after the Hall of Fame, the way FireRed reaches the Sevii Islands. It gets its own Town Map page.
+- **Size:** about half of Meridian, with 6–8 settlements and their routes, a dungeon or two, and its own trainers at the postgame level band and above.
+- **Pokémon:** species outside the current 154-entry regional Pokédex, appended without renumbering. Gen 9 legality and the mechanics standards still apply.
+- **Story:** a new arc with its own cast, which can follow on from the postgame or stand alone.
+- **Saves:** a 1.0 save continues straight into the expansion. The existing save rule (stable IDs, legacy Continue) already covers this.
+- **Process:** the same way as Phases 4–6: a region plan and north-star map first, Victor's approval, then built stretch by stretch to the 8/10 gate.
+
 ## Notes for the final polish pass (Phase 7)
 
 Moved to [Phase 7 polish notes](PHASE7_POLISH_NOTES.md). Add new deferred items there.
