@@ -19,13 +19,13 @@ script MeridianRoute17FarwaterShoals_EggKeeper {
     } else {
         specialvar(VAR_RESULT, MeridianSurveyGiveManaphyEgg)
         if (var(VAR_RESULT) == TRUE) {
-            msgbox(format("This EGG washed up with the tide. It's still warm.pI think it would do well with you."))
+            msgbox(format("This EGG washed up when the shoals came back. It's still warm!\pI think it's been waiting for someone like you."))
             closemessage
             playfanfare(MUS_OBTAIN_ITEM)
             msgbox(format("{PLAYER} received an EGG!"))
             waitfanfare
         } else {
-            msgbox(format("I found a warm EGG in the shallows. Could you come back with room for it? I'll keep it safe."))
+            msgbox(format("I found a warm EGG in the shallows, but your party's full.\pCome back when you have room. I'll keep it safe till then."))
         }
     }
     release
@@ -92,7 +92,7 @@ script MeridianRoute17FarwaterShoals_Nelle {
 }
 
 text MeridianRoute17FarwaterShoals_NelleIntro {
-    format("Even in the rain, you can see right down to the sand. Want to see how my team swims in it?")
+    format("Rain or shine, you can see right down to the sand now. Want to see how my team swims?")
 }
 
 text MeridianRoute17FarwaterShoals_NelleLost {

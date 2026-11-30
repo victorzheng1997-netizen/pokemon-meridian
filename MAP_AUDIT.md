@@ -97,7 +97,7 @@ These are the latest category scores per map, collected from every category tabl
 | Gull's Rest Harbor | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-gulls-rest-g0-hub-2026-11-28) |
 | Gull's Rest Heights | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-gulls-rest-g0-hub-2026-11-28) |
 | Route 16 Ferry Run | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-ferry-run-and-the-rematch-hall-2026-11-29) |
-| Route 17 Farwater Shoals | 8 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
+| Route 17 Farwater Shoals | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-4-2026-11-29) |
 | Newmoon Islet | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-3-2026-11-29) |
 | Salvage rig | 8 | 8 | 8 | 9 | — | 9 | 9 | 8 | [review](#claude-review-postgame-coast-and-survey-chapter-1-2026-11-29) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
@@ -498,4 +498,16 @@ R is a dash on all three maps because no trainers or items are placed yet. Chapt
   - the Lum Berry in the clearing at (20, 14).
 - **Coverage.** Sol's validation covers the wait, the decline, both rivals, all Cresselia and Darkrai outcomes, Feather recovery and fateful delivery. Hardware without an RTC is untested. The staged moon doesn't need a clock.
 - **Dialogue.** I made a light Gen 3 pass on the harbor clerk, the Feather bag-full and receipt lines, and the rival's resolution, text only. It ships in the next build.
+
+## Claude review: survey chapter 4 (2026-11-29)
+
+**Accepted.** Sol's `e93d97f`, ROM `223f3d18…24b1` (built outside `.local/`), with evidence in `~/Documents/Codex/Meridian/chapter-4-restoration/` (`review.png`, `VALIDATION.md`, 19 walk saves). I relied on Sol's mGBA checks and frames, per one check, one checker.
+
+**Farwater Shoals R 9.** Every landmark pocket now pays off. The Pearl String sits in the west cove, the PP Up in the west pocket and the Rare Candy on the east sandbar, and the Max Ether is on the north sandbar. Four swimmers (Lv. 60–64) cross the x 5–20 lane with six-tile sight and stay off the sandbars and coves. The south sandbar holds Manaphy's egg keeper at (11,55), beside the low rock, as the reward at the end of the lane. Nelle's repeat line points the player south to it.
+
+**Latias and Latios.** Latias at Victory Strait (22,17) floats in open water beside the tall rock and the white shallows, and Latios at Ferry Run (7,22) sits off the rocky sandbar. Both are visible from the lane, and Larch's Survey Log names each spot. The other ratings on both routes are unchanged.
+
+**Gate.** The turn-back fires at Crown (59,41–44) and Heights (55,47), including before the League on the Crown side. It uses a plain tide line, with no field-move obstacle.
+
+**Voice pass and a fix.** The Egg keeper's gift line had lost its `\p` (it would have shown "warm.pI"), so I restored it. I also rewrote the gift and full-party lines so the full party is named as the reason. Nelle's intro mentioned rain on a sunny map, so I changed it to "Rain or shine". Larch's notes now credit the swimmers who saw the pair. These are text-only changes, built in the next shared build.
 
