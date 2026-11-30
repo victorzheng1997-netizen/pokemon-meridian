@@ -101,7 +101,21 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
 **Decisions waiting on Victor** (gathered 2026-11-29). Phase 7 work starts once these are settled:
 1. **The checklist.** Confirm the 25 pieces, or add, cut or merge any of them, so the count can lock.
 2. ~~**Emerald features.**~~ **Decided 2026-11-29:** add NPC trades (8), route double battles (12 pairs), a Safari Zone, a Pokédex diploma and 2–3 daily events. Skip the roaming legendary, Dive, Waterfall, contests, Secret Bases and the Trick House. The audit is in piece 1. Rematches were already covered in Phase 6.
-3. **Gift Pokémon.** Choose which ones from the [ideas list](PHASE7_POLISH_NOTES.md), such as the two unpicked starters, Mudkip, Beldum, a fossil or Eevee. The Lapras gift is already in, at the Crown Landing ferry office.
+3. ~~**Gift Pokémon.**~~ **Decided 2026-11-29:**
+   - **Gifts:**
+     - the two starters the player didn't pick, from Larch after Badge 4;
+     - one of Treecko, Torchic or Mudkip, offered early (about Badge 2);
+     - a Riolu Egg;
+     - a Larvitar Egg, which replaces the Lapras gift at the Crown Landing ferry office;
+     - Beldum from Iona after the League;
+     - a Lileep or Anorith fossil, revived at the Bellmouth Museum;
+     - Eevee.
+   - **Lapras still needs a new source,** because it is regional #124 and the gift was its only one. Claude suggests a rare Surf encounter in the Safari Zone, pending Victor.
+   - **Eevee and stones:**
+     - Vaporeon, Jolteon and Flareon work: their stones are sold at Cinder and Reedbud.
+     - Espeon, Umbreon and Sylveon work through friendship, time of day and a Fairy move.
+     - Leafeon and Glaceon cannot evolve yet. No Leaf Stone or Ice Stone exists in Meridian, and the engine's map-based method points at Emerald maps.
+     - Shiftry and Vileplume (regional #121 and #131) also need the Leaf Stone. Place both stones under piece 7 or piece 4.
 4. **The symbol host.** Choose the Meridian character who replaces Emerald's Scott in the Gull's Rest symbol-reward house. Claude then writes the lines ([finding](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29)).
 5. **The human playthrough.** Choose whether the unguided run (piece 21) is played by Victor or by the friend the game is for.
 6. **Pokédex questions** from the [roster plan](POKEDEX_ROSTER_PLAN.md#verification-and-decisions-still-open): how breeding works, what replaces trade evolutions, and whether one save can complete the regional Pokédex.
