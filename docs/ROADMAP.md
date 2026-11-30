@@ -117,7 +117,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - Leafeon and Glaceon cannot evolve yet. No Leaf Stone or Ice Stone exists in Meridian, and the engine's map-based method points at Emerald maps.
      - Shiftry and Vileplume (regional #121 and #131) also need the Leaf Stone. Place both stones under piece 7 or piece 4.
 4. ~~**The symbol host.**~~ **Decided 2026-11-29:** the rival hosts, Rowan or Marin, whichever is opposite to the player, using the existing art. They replace Emerald's Scott in the Gull's Rest symbol-reward house. Claude writes the lines ([finding](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29)).
-5. **The human playthrough.** Choose whether the unguided run (piece 21) is played by Victor or by the friend the game is for.
+5. ~~**The human playthrough.**~~ **Decided 2026-11-29:** Victor plays the unguided run (piece 21) once the game is fully built. A last fix pass for bugs and missed features follows, before the release package. The friend's first run is the finished game.
 6. **Pokédex questions** from the [roster plan](POKEDEX_ROSTER_PLAN.md#verification-and-decisions-still-open): how breeding works, what replaces trade evolutions, and whether one save can complete the regional Pokédex.
 7. **Agents.** Decide when Sol gets a new thread (029ab249 died with a 400), and approve each Neon job once Neon is back around 2026-12-03.
 
@@ -160,7 +160,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
   19. **Ending and credits:** the Hall of Fame, the credits and the return afterward.
 - **Release checks (6):**
   20. **Scripted campaign walks**, one per starter, from the start through the postgame.
-  21. **Unguided human playthrough** (Victor, or the friend the game is for).
+  21. **Unguided human playthrough** by Victor, on the fully built game, followed by a last fix pass for bugs and missed features.
   22. **Save compatibility:** old saves at each phase boundary, including pending warps and repeat Continue.
   23. **Softlock sweep:** every gate, scene, whiteout return and one-way drop.
   24. **Patch round trip** on the exact named base.
