@@ -96,10 +96,10 @@ Victor chose to bring Emerald's Battle Frontier into Meridian's postgame as **th
 
 ## Phase 7 checklist (proposed by Claude, 2026-11-29; awaiting Victor)
 
-Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into **34 pieces** in five groups. Victor locked 28 on 2026-11-29 and added Fly and the Town Map the same night. On 2026-11-30 he added the story review, the quality-of-life options, DexNav, following Pokémon, and the code and file cleanup. Phase 6 finished on 2026-11-29 with the streak and Continue matrix.
+Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into **35 pieces** in five groups. Victor locked 28 on 2026-11-29 and added Fly and the Town Map the same night. On 2026-11-30 he added the story review, the quality-of-life options, DexNav, following Pokémon, and the code and file cleanup. Phase 6 finished on 2026-11-29 with the streak and Continue matrix.
 
 **Decisions waiting on Victor** (gathered 2026-11-29). Phase 7 work starts once these are settled:
-1. ~~**The checklist.**~~ **Locked at 34 (Victor, 2026-11-29/30):** build piece 2 split into four (trades, doubles, Safari Zone, diploma with daily events), Fly with the Meridian Town Map was added as piece 6, and on 2026-11-30 Victor added the story review (piece 9), the quality-of-life options, DexNav and following Pokémon (pieces 10–12), and the code and file cleanup (piece 28). Piece 30 is Victor's run plus the last fix pass.
+1. ~~**The checklist.**~~ **Locked at 35 (Victor, 2026-11-29/30):** build piece 2 split into four (trades, doubles, Safari Zone, diploma with daily events), Fly with the Meridian Town Map was added as piece 6, and on 2026-11-30 Victor added the story review (piece 9), the quality-of-life options, DexNav and following Pokémon (pieces 10–12), the code and file cleanup (piece 28), and the player's guide (piece 34). Piece 30 is Victor's run plus the last fix pass.
 2. ~~**Emerald features.**~~ **Decided 2026-11-29:** add NPC trades (8), route double battles (12 pairs), a Safari Zone, a Pokédex diploma and 2–3 daily events. Skip the roaming legendary, Dive, Waterfall, contests, Secret Bases and the Trick House. The audit is in piece 1. Rematches were already covered in Phase 6.
 3. ~~**Gift Pokémon.**~~ **Decided 2026-11-29:**
    - **Gifts:**
@@ -221,7 +221,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - sound effects and cries stay the engine's own.
      - Claude proposes a track for each area, and Victor approves or swaps them before they lock.
   27. **Ending and credits:** the Hall of Fame, the credits and the return afterward.
-- **Cleanup and release checks (7):**
+- **Cleanup, release checks and the guide (8):**
   28. **Code and file cleanup** (Victor, 2026-11-30). This runs once the content is final, after piece 27 and before the release checks, so the checks test the cleaned game.
      - **Code:** dead code in the engine patch, unused flags and vars, temporary test hooks. IDs, flags and anything old saves rely on stay as they are.
      - **Scripts and data:** unused map scripts, leftover placeholder text and objects, and `scripts/qa/`.
@@ -231,7 +231,19 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
   31. **Save compatibility:** old saves at each phase boundary, including pending warps and repeat Continue.
   32. **Softlock sweep:** every gate, scene, whiteout return and one-way drop.
   33. **Patch round trip** on the exact named base.
-  34. **Release package:** a private zip with the game, mGBA and a START HERE guide for one M1 Pro Mac. **Build it in release mode** (`RELEASE=1`). Dev builds turn on the engine's debug menus (R + Start in the field, Select in battle), which can set any flag and break a save. Confirm in mGBA that both menus are gone. After release, back up `.local/` (about 14 GB) to Google Drive and trim the Mac copy.
+  34. **The Meridian player's guide** (Victor, 2026-11-30). A full, high-quality guide in the spirit of Bulbapedia, with interactive pages, charts and graphs. It's written on the frozen ROM, after the release checks, so every number matches the game.
+     - **Data straight from the game.** A script reads the game's own data (species, learnsets, encounter tables, trainers and their parties, items, shops, TMs and maps) and generates the pages. No number is typed by hand, and the script is rerun if the ROM changes.
+     - **Pages:**
+       - a Pokédex entry for each Pokémon, with base stats as a chart, types, abilities, its evolution line, learnsets and where to find it, by method and time of day;
+       - every route and town, with a rendered map, encounter tables, trainers, items and a link to the next stop;
+       - Gym Leaders, the Elite Four, Iona, the rival, the Gauntlet's Brains and rematches, with full parties;
+       - items, TMs, shops, gifts, trades and daily events;
+       - a type chart, the level curve and the Pokédex completion checklist.
+     - **The walkthrough:** the main story from Seabell to the Hall of Fame, then the postgame chapters. Claude writes it from the story review and Victor's playthrough.
+     - **Interactive:** search, filters (type, route, method, badge), sortable tables, clickable maps, and a spoiler toggle that hides story beats, Legendaries and the postgame until the reader opts in.
+     - **Format:** a static site of plain HTML that opens offline in a browser, so it goes in the release zip. Victor can also have a private claude.ai copy.
+     - **Who:** Claude leads the design, the walkthrough and the final edit. Sol writes the data extractor, since Sol owns the trainer and encounter data. Neon spot-checks pages against the game in mGBA. Victor reviews it before it ships.
+  35. **Release package:** a private zip with the game, mGBA, the player's guide and a START HERE guide for one M1 Pro Mac. **Build it in release mode** (`RELEASE=1`). Dev builds turn on the engine's debug menus (R + Start in the field, Select in battle), which can set any flag and break a save. Confirm in mGBA that both menus are gone. After release, back up `.local/` (about 14 GB) to Google Drive and trim the Mac copy.
 
 **Owners:** Claude leads, writes the briefs, takes the story review, the map polish (pieces 17–23), the dialogue read and the art audit, and gives every sign-off. Sol takes features, gifts, the Pokédex, balance, items and the patch round trip. Neon (back around 2026-12-02, with each job approved by Victor) takes pacing runs, campaign walks, the softlock sweep and save matrices. The progress graphic is `.local/qa/claude-gate/phase7-progress.html`.
 
