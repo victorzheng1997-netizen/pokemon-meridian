@@ -9,7 +9,7 @@
 | 4. Region | Complete, 44/44 (`23648c2`). [Archived checklist](ROADMAP_ARCHIVE.md#phase-4-checklist) | Every main settlement, route, and navigable dungeon is linked. Defeat eight gyms and approach Victory Road. Validate field ability gates and routes back to healing. |
 | 5. Campaign | Complete, 27/27 (`529ed40`). See the [Phase 5 checklist](#phase-5-checklist-victor-2026-11-26). | Shut down Sluice's Hush Trench transmitter, see Rayquaza descend at Victory Road, clear the League, and continue a Hall of Fame save. Verify the optional encounter and postgame retry. |
 | 6. Postgame | Complete, 28/28. See the [Phase 6 checklist](#phase-6-checklist-victor-2026-11-29) and the [streak matrix](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29). | Enter a postgame area, find optional legendary encounters, rematch trainers, and play the Gauntlet: all seven Battle Frontier facilities on Gull's Rest Island, with Emerald's mechanics and native interiors, around an original hub (Victor, 2026-11-28). See [the Gauntlet decision](#the-gauntlet-victor-2026-11-28). |
-| 7. Release | Locked, 30 pieces, 1 done. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
+| 7. Release | Locked, 35 pieces, 2 done (1 and 9), with slices 5a and 6a done. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
 
 ## Earlier phases
 
@@ -155,7 +155,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
        - Emerald's Day Care scripts at Clayturn (breeding untested), tutors at Copperhold and Crown Landing, the Move Deleter and Summary-screen relearning;
        - berry trees, all three rods, the Mach Bike, the Name Rater and Exp. Share;
        - the rig tag battle and the Gauntlet doubles;
-       - seven legendaries (the Regi trio, Rayquaza, Latias, Cresselia and Darkrai) and the Lapras gift.
+       - 13 Legendary encounters plus Darkrai (the six survey-log birds and beasts, the Regi trio, Latias, Latios, Rayquaza and Cresselia), plus the Manaphy Egg and the Lapras gift.
      - **Emerald's counts for comparison:** 4 NPC trades (FireRed and LeafGreen have 9); 7 route twin or couple pairs plus Tate and Liza, and a double battle whenever two trainers spot the player at once.
      - **Victor's picks:**
        - 8 NPC trades, spread across the journey, with some giving a route to trade evolutions (see decision 6);
@@ -181,6 +181,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - **Claude lists the problems:** plot holes, beats that are told rather than shown, characters who drop out, and places where the docs and the ROM disagree. For example, [STORY.md](STORY.md) still names Finn in the beats and has no postgame section.
      - **Victor reads it and decides** what stays, what changes and what's missing.
      - **Changes are sorted:** line changes go to the dialogue read (piece 24); new or changed scenes and events are built before the map polish. STORY.md is rewritten to match.
+     - **Done 2026-11-30.** See the [story review](phase7/STORY_REVIEW.md). Victor approved all 11 fixes, and Sol's consult was folded in. STORY.md has been rewritten to the new canon. Every fix uses the lines-only form, so nothing needs staging before the map polish. The fixes and Sol's three postgame lines go to piece 24.
   10. **Quality-of-life options** (Victor, 2026-11-30). These are mostly engine settings.
      - **Fast text by default** for new games. Old saves keep the speed already chosen in Options.
      - **Item descriptions on first pickup** (`OW_SHOW_ITEM_DESCRIPTIONS`, first time only).
