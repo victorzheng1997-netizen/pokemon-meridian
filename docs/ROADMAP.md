@@ -98,6 +98,15 @@ Victor chose to bring Emerald's Battle Frontier into Meridian's postgame as **th
 
 Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into **25 pieces** in five groups. Victor confirms or edits the count, and after that it stays fixed. Phase 6 finished on 2026-11-29 with the streak and Continue matrix.
 
+**Decisions waiting on Victor** (gathered 2026-11-29). Phase 7 work starts once these are settled:
+1. **The checklist.** Confirm the 25 pieces, or add, cut or merge any of them, so the count can lock.
+2. **Emerald features.** Choose which to add from NPC trades, a roaming legendary, a Safari Zone, contests, Secret Bases, a Match Call-style rematch, and Dive and Waterfall. Claude writes the have-versus-lack audit first, as piece 1.
+3. **Gift Pokémon.** Choose which ones from the [ideas list](PHASE7_POLISH_NOTES.md), such as the two unpicked starters, Mudkip, Beldum, a fossil, Lapras or Eevee.
+4. **The symbol host.** Choose the Meridian character who replaces Emerald's Scott in the Gull's Rest symbol-reward house. Claude then writes the lines ([finding](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29)).
+5. **The human playthrough.** Choose whether the unguided run (piece 21) is played by Victor or by the friend the game is for.
+6. **Pokédex questions** from the [roster plan](POKEDEX_ROSTER_PLAN.md#verification-and-decisions-still-open): how breeding works, what replaces trade evolutions, and whether one save can complete the regional Pokédex.
+7. **Agents.** Decide when Sol gets a new thread (029ab249 died with a 400), and approve each Neon job once Neon is back around 2026-12-03.
+
 **Order:** settle Victor's content decisions first, because new features bring new maps and lines. Then build the features and run the balance pass. The map polish comes after that, so it covers the final content. The dialogue, art and audio passes follow, and the release checks run last on the frozen ROM.
 
 - **Content decisions and new content (4):**
