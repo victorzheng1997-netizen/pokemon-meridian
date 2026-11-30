@@ -1,6 +1,6 @@
 # Fly and the Meridian Town Map: design (Phase 7 slice 6a)
 
-This is the design for Phase 7 piece 6. Claude wrote it on 2026-11-30, taking over the draft Sol started in thread f809def5 before that thread died. It's a design only: nothing is wired yet. Slice 6b wires it, and 6c signs it off in mGBA on the same ROM as the new map art.
+This is the design for Phase 7 piece 6. Claude wrote it on 2026-11-30, taking over the draft Sol started in thread f809def5 before that thread died. Slice 6b wired it on 2026-11-30 (see [§9](#9-slice-6b-as-built-2026-11-30)). Slice 6c draws the peninsula art, refines the grid and signs off in mGBA on that ROM.
 
 **Victor's decisions** ([ROADMAP](../ROADMAP.md#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor), decisions 8 and 9):
 - Fly is given after Badge 5 (Renn, Wrackford Port), and its use in the field unlocks at Badge 5.
@@ -126,3 +126,37 @@ The islands (Newmoon Islet, the Salvage Rig) go in the sea cells south of Gull's
 - **Getting Fly:** the rival handoff from a fresh save and from old saves, plus the full-pocket retry.
 - **The MAP entry:** it opens and closes from every normal field state, and it is absent in the Pyramid, Safari and link menus.
 - **The Pokédex:** AREA glows for land, fishing, day/night and the Safari Zone on the new art.
+
+## 9. Slice 6b as built (2026-11-30)
+
+ROM `98a44b4d927b791f…`. All tests in `.local/qa/claude-p7-fly/` (`run_all.sh`, log `final-run.log`), 28 passed and none failed.
+
+**Changes from the design:**
+- **Flags.** HM02 received is `FLAG_MERIDIAN_FLY_RECEIVED` (`0x881`). The migration guard is `FLAG_MERIDIAN_FLY_MIGRATED` (`0x882`). The League destination got its own flag, `FLAG_VISITED_MERIDIAN_LEAGUE` (`0x883`), rather than `FLAG_ENTERED_ELITE_FOUR`. All three were unused system flags. The Emerald `FLAG_UNUSED_*` labels at `0x1AA`–`0x1E0` are stale: Meridian already uses those IDs.
+- **League gate.** The League becomes a destination only after the rival's final battle (`FLAG_MERIDIAN_VR_FINN_DONE`). Its landing is past that battle's trigger, so otherwise a player could fly away from the gate and fly back over the battle.
+- **Gull's Rest proof** also accepts the Heights one-time flags and postgame chapter 4 or later, which is only set on the Heights.
+- **Gym-free towns.** Their proof is passage, never badge count: the only road to the next Gym runs through the town. Lantern is proved by any Route 2 gauge or Badge 1, Clayturn by Badge 4 or PELL's record, Fogwatch by Badge 5 or the dock logs, and Windbreak by Badge 7 or the Highmoor signal. Reedcross accepts only its Net Ball flag, because Reedwater Loop bypasses it.
+- **Where the code lives.**
+  - The destination table, the load hook and the migration are in `region_map.c`.
+  - The hook runs from `LoadMapFromWarp` and `LoadMapFromCameraTransition`, and the migration runs after `LoadSaveblockMapHeader` on Continue.
+  - On the Hoenn-type region map, only the Meridian table is drawn as fly icons.
+- **The rival** waits at Wrackford (24,12) after Badge 5 until HM02 is taken. Triggers at (21,11), (23,11) and (22,12) catch the player leaving the Gym. Talking to the rival retries if the Bag is full.
+- **The MAP entry** is in the normal and debug Start menus, between BAG/POKéNAV and PLAYER.
+- **The grid** is a first pass at the §7 cells, one cell per section. 6c widens routes to match the art.
+
+**Tested in mGBA:**
+- **Migration** on 10 saves, from pre-Renn through the postgame. Each unlocks only towns it can prove. The save just before the rival's final battle has no League; the Hall of Fame save has no Gull's Rest.
+- **Repeat Continue.** An in-game save, then two more Continues, keep identical towns and position, and a marker flag proves the save persisted.
+- **The visited hook.** Walking across the Wrackford→Fogwatch seam sets Fogwatch.
+- **The rival handoff** from the Gym exit trigger, with HM02 in the Bag.
+- **The MAP entry** opens the region map, and B returns to the field.
+- **Picking a town:** an unvisited town (Copperhold) can't be picked, and Fly is refused without Badge 5.
+- **All 17 landings,** flown from Salvage Rig through the real party menu. Each lands on its tile in `CB2_Overworld`. Reedcross lands on the boardwalk, so the player leaves left or right.
+
+**Not tested:**
+- the full-Bag retry for HM02;
+- whiteout after flying (heal locations are untouched);
+- Fly while surfing;
+- a fresh New Game through Badge 5.
+
+**Test inputs:** the lead Pokémon was given Fly by writing its moves, because no campaign party has a Fly user. One flag was cleared or set as a marker.

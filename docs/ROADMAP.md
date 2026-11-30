@@ -174,6 +174,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
        - each town gets a visited flag and a clinic landing point;
        - each map section is placed on the new map.
      - **Tests:** fly to every town; no flying to an unvisited town or past a story gate; old saves and Continue.
+     - **Status 2026-11-30:** 6a design and 6b wiring are done ([as built](phase7/FLY_AND_TOWN_MAP.md#9-slice-6b-as-built-2026-11-30)). Next is 6c: the peninsula art, the grid widened to match it, the Pokédex AREA page, and mGBA sign-off.
   7. **Gift Pokémon** (Sol): the eight gifts in decision 3. Each is Gen 9 legal, at or below the curve, uses a one-time flag and has a full-party fallback.
   8. **Pokédex completion:** the Day Care breeding test and the easy evolution-item sources from decision 6, then an in-ROM check that every regional Pokédex entry can be obtained on one save.
   9. **Story review with Victor** (Victor, 2026-11-30). Victor asked for a story review earlier but never got to weigh in. This is his input session. It runs early, before pieces 2–8 add their story lines (gifts, trades, the Fly handoff, the symbol host), so new lines follow the agreed story.

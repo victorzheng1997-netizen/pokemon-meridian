@@ -1,4 +1,13 @@
 mapscripts MeridianWrackford_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // After RENN's badge, the rival waits outside the GYM with HM02 until the player takes it.
+        if (flag(FLAG_BADGE05_GET) && !flag(FLAG_MERIDIAN_FLY_RECEIVED)) {
+            clearflag(FLAG_TEMP_11)
+        } else {
+            setflag(FLAG_TEMP_11)
+            setvar(VAR_TEMP_2, 1)
+        }
+    }
     MAP_SCRIPT_ON_LOAD {
         if (!flag(FLAG_BADGE05_GET)) {
             setmetatile(34, 8, 0x148, TRUE)
@@ -76,4 +85,42 @@ script MeridianWrackford_WarehouseDoor {
 
 script(local) MeridianWrackford_SeekerAdvice {
     msgbox(format("Use it outside, near TRAINERS you've beaten before. If any of them want a rematch, they'll signal back!\pIt needs a little walking to recharge between uses, though."))
+}
+
+script MeridianWrackford_FlyRivalTrigger {
+    lockall
+    playse(SE_PIN)
+    applymovement(LOCALID_MERIDIAN_WRACKFORD_FLY_RIVAL, moves(emote_exclamation_mark))
+    waitmovement(0)
+    applymovement(LOCALID_MERIDIAN_WRACKFORD_FLY_RIVAL, moves(face_player))
+    waitmovement(0)
+    goto(MeridianWrackford_FlyRivalGive)
+}
+
+script MeridianWrackford_FlyRival {
+    lockall
+    faceplayer
+    goto(MeridianWrackford_FlyRivalGive)
+}
+
+script(local) MeridianWrackford_FlyRivalGive {
+    if (flag(FLAG_MERIDIAN_FLY_RECEIVED)) {
+        msgbox(format("{RIVAL}: Go on, try it! Rockruff wants to see something fly that isn't a Wingull."))
+        releaseall
+        end
+    }
+    if (var(VAR_TEMP_2) == 0) {
+        msgbox(format("{RIVAL}: {PLAYER}! You beat RENN? Rockruff saw you come out and nearly pulled my arm off!\pI've been running up and down this coast with my sheets. A pilot at the dock gave me this so I'd stop wearing out my shoes.\pYou've got farther to go than me. Here!"))
+    } else {
+        msgbox(format("{RIVAL}: Made some room? Here, take it this time!"))
+    }
+    setvar(VAR_TEMP_2, 1)
+    giveitem(ITEM_HM_FLY)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_FLY_RECEIVED)
+        msgbox(format("{RIVAL}: Teach Fly to a Pokémon that can carry you. It'll take you back to any town you've been to.\pIf you forget where you've been, check MAP in the menu. See you up north!"))
+    } else {
+        msgbox(format("{RIVAL}: Your Bag's stuffed! Make some room and come find me. I'll be right here."))
+    }
+    releaseall
 }
