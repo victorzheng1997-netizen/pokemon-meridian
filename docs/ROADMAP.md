@@ -9,7 +9,7 @@
 | 4. Region | Complete, 44/44 (`23648c2`). [Archived checklist](ROADMAP_ARCHIVE.md#phase-4-checklist) | Every main settlement, route, and navigable dungeon is linked. Defeat eight gyms and approach Victory Road. Validate field ability gates and routes back to healing. |
 | 5. Campaign | Complete, 27/27 (`529ed40`). See the [Phase 5 checklist](#phase-5-checklist-victor-2026-11-26). | Shut down Sluice's Hush Trench transmitter, see Rayquaza descend at Victory Road, clear the League, and continue a Hall of Fame save. Verify the optional encounter and postgame retry. |
 | 6. Postgame | Complete, 28/28. See the [Phase 6 checklist](#phase-6-checklist-victor-2026-11-29) and the [streak matrix](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29). | Enter a postgame area, find optional legendary encounters, rematch trainers, and play the Gauntlet: all seven Battle Frontier facilities on Gull's Rest Island, with Emerald's mechanics and native interiors, around an original hub (Victor, 2026-11-28). See [the Gauntlet decision](#the-gauntlet-victor-2026-11-28). |
-| 7. Release | Locked, 29 pieces, 1 done. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
+| 7. Release | Locked, 30 pieces, 1 done. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
 
 ## Earlier phases
 
@@ -96,10 +96,10 @@ Victor chose to bring Emerald's Battle Frontier into Meridian's postgame as **th
 
 ## Phase 7 checklist (proposed by Claude, 2026-11-29; awaiting Victor)
 
-Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into **29 pieces** in five groups. Victor locked 28 on 2026-11-29 and added Fly and the Town Map the same night. Phase 6 finished on 2026-11-29 with the streak and Continue matrix.
+Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into **30 pieces** in five groups. Victor locked 28 on 2026-11-29 and added Fly and the Town Map the same night. Phase 6 finished on 2026-11-29 with the streak and Continue matrix.
 
 **Decisions waiting on Victor** (gathered 2026-11-29). Phase 7 work starts once these are settled:
-1. ~~**The checklist.**~~ **Locked at 29 (Victor, 2026-11-29):** build piece 2 split into four (trades, doubles, Safari Zone, diploma with daily events), and Fly with the Meridian Town Map was added as piece 6. Piece 24 is Victor's run plus the last fix pass.
+1. ~~**The checklist.**~~ **Locked at 30 (Victor, 2026-11-29/30):** build piece 2 split into four (trades, doubles, Safari Zone, diploma with daily events), and Fly with the Meridian Town Map was added as piece 6, and the code and file cleanup was added as piece 24 (2026-11-30). Piece 24 is Victor's run plus the last fix pass.
 2. ~~**Emerald features.**~~ **Decided 2026-11-29:** add NPC trades (8), route double battles (12 pairs), a Safari Zone, a Pokédex diploma and 2–3 daily events. Skip the roaming legendary, Dive, Waterfall, contests, Secret Bases and the Trick House. The audit is in piece 1. Rematches were already covered in Phase 6.
 3. ~~**Gift Pokémon.**~~ **Decided 2026-11-29:**
    - **Gifts:**
@@ -117,7 +117,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - Leafeon and Glaceon cannot evolve yet. No Leaf Stone or Ice Stone exists in Meridian, and the engine's map-based method points at Emerald maps.
      - Shiftry and Vileplume (regional #121 and #131) also need the Leaf Stone. Place both stones under piece 11 or piece 8.
 4. ~~**The symbol host.**~~ **Decided 2026-11-29:** the rival hosts, Rowan or Marin, whichever is opposite to the player, using the existing art. They replace Emerald's Scott in the Gull's Rest symbol-reward house. Claude writes the lines ([finding](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29)).
-5. ~~**The human playthrough.**~~ **Decided 2026-11-29:** Victor plays the unguided run (piece 25) once the game is fully built. A last fix pass for bugs and missed features follows, before the release package. The friend's first run is the finished game.
+5. ~~**The human playthrough.**~~ **Decided 2026-11-29:** Victor plays the unguided run (piece 26) once the game is fully built. A last fix pass for bugs and missed features follows, before the release package. The friend's first run is the finished game.
 6. ~~**Pokédex questions.**~~ **Decided 2026-11-29:**
    - **(a) Breeding:** keep the Clayturn Day Care, which runs on Emerald's scripts. Test it in mGBA with a normal pair, with Ditto, and with Manaphy to Phione.
    - **(b) Trade evolutions:** use the engine's item-use methods, with the Linking Cord and held-item trade items used directly. Every evolution item must be obtainable in an easy way: sold in a shop, given as a reward, or placed as a visible overworld item, never hidden only. Missing now: Leaf, Dawn and Sun Stones, King's Rock, Reaper Cloth, Deep Sea Tooth and Scale, and Razor Claw. The Dragon Scale also gets an easy source beyond wild held items.
@@ -137,7 +137,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - Machop has no direct source (piece 8);
      - Running Shoes, the Repel prompt and the Hall of Fame PC already work.
    - **Victor's calls:**
-     - Add a reusable Escape Rope, and allow escaping in every cave where it is safe (pieces 11 and 27).
+     - Add a reusable Escape Rope, and allow escaping in every cave where it is safe (pieces 11 and 28).
      - Add the Itemfinder, with hidden items kept as in Emerald. Evolution items are never hidden-only.
      - Add the Wailmer Pail.
      - Skip the full PokéNav.
@@ -200,13 +200,17 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - sound effects and cries stay the engine's own.
      - Claude proposes a track for each area, and Victor approves or swaps them before they lock.
   23. **Ending and credits:** the Hall of Fame, the credits and the return afterward.
-- **Release checks (6):**
-  24. **Scripted campaign walks**, one per starter, from the start through the postgame.
-  25. **Unguided human playthrough** by Victor, on the fully built game, followed by a last fix pass for bugs and missed features.
-  26. **Save compatibility:** old saves at each phase boundary, including pending warps and repeat Continue.
-  27. **Softlock sweep:** every gate, scene, whiteout return and one-way drop.
-  28. **Patch round trip** on the exact named base.
-  29. **Release package:** a private zip with the game, mGBA and a START HERE guide for one M1 Pro Mac.
+- **Cleanup and release checks (7):**
+  24. **Code and file cleanup** (Victor, 2026-11-30). This runs once the content is final, after piece 23 and before the release checks, so the checks test the cleaned game.
+     - **Code:** dead code in the engine patch, unused flags and vars, temporary test hooks. IDs, flags and anything old saves rely on stay as they are.
+     - **Scripts and data:** unused map scripts, leftover placeholder text and objects, and `scripts/qa/`.
+     - **Docs:** fold the phase docs and archives into a final set that matches the game.
+  25. **Scripted campaign walks**, one per starter, from the start through the postgame.
+  26. **Unguided human playthrough** by Victor, on the fully built game, followed by a last fix pass for bugs and missed features.
+  27. **Save compatibility:** old saves at each phase boundary, including pending warps and repeat Continue.
+  28. **Softlock sweep:** every gate, scene, whiteout return and one-way drop.
+  29. **Patch round trip** on the exact named base.
+  30. **Release package:** a private zip with the game, mGBA and a START HERE guide for one M1 Pro Mac. After release, back up `.local/` (about 14 GB) to Google Drive and trim the Mac copy.
 
 **Owners:** Claude leads, writes the briefs, takes maps 9–15, the dialogue read and the art audit, and gives every sign-off. Sol takes features, gifts, the Pokédex, balance, items and the patch round trip. Neon (back around 2026-12-02, with each job approved by Victor) takes pacing runs, campaign walks, the softlock sweep and save matrices. The progress graphic is `.local/qa/claude-gate/phase7-progress.html`.
 
