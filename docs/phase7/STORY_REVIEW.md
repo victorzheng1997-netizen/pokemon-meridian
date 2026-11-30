@@ -96,5 +96,5 @@ Sol was in [thread 9ed513fc](t3-thread://v2/3d622337-4cdb-4d54-8d4f-b6752dd5432b
 ## Build plan
 
 - **Now:** STORY.md is rewritten to this canon, so pieces 2–8 write against it.
-- **Before the map polish:** nothing has to be staged, because Claude chose the line forms for 3, 5, 6 and 11. Victor can still ask for a physical Cal reunion, a live VANE scene or a credits page.
+- **Before the map polish:** stage one scene, the **Cal reunion** (Victor, 2026-11-30). Cal and his kid appear on the WRACKFORD quay after the barge scene. The scene uses one object, plus a child sprite if one fits, and is shown by existing progress flags, with no new save flag. A live VANE scene and a credits page were declined, so problems 5 and 11 stay as lines.
 - **Piece 24, the dialogue read:** all 11 fixes and Sol's three postgame lines, with the repeat-line rule above. One fixes checklist is kept in piece 24.

@@ -55,7 +55,7 @@ Rewritten 2026-11-30 from the built ROM and the approved [story review](phase7/S
    - A call comes in: the water went still at berth three. VANE orders the crew up on deck and leaves.
    - RUSK admits he signed for pay, and worries about Cal, who is on that shift.
 4. **Finding the source (Badges 5–8).** VANE has confessed. Now the player proves it and finds where the pulse comes from.
-   - **WRACKFORD.** A canister in a barge prints the same time over and over. The rival matches it to the blank hour on the old sheets: "I wrote they'd moved on. I was so sure." Cal got the crew on deck and reached the shutoff, so everyone is safe. *(piece 24)*
+   - **WRACKFORD.** A canister in a barge prints the same time over and over. The rival matches it to the blank hour on the old sheets: "I wrote they'd moved on. I was so sure." Cal got the crew on deck and reached the shutoff. After the barge scene he's on the quay with his kid, safe. *(staged before the map polish)*
    - **COPPERHOLD.** RUSK fights to keep the substation shut, then shows the power log. It skips the same hour. He mentions that VANE went to check on Cal. *(piece 24)*
    - **COPPERLINE.** The player and the rival rescue a Wingull from a failing footbridge.
    - **HIGHMOOR.** PELL walked out of the shipping office and went back to surveying. *(piece 24)* His raw survey shows the blank over HUSH TRENCH, and a green shape crossed the sky just then. The watch record names Rayquaza. PELL mentions IONA, the Champion who charts the currents. *(piece 24)*
