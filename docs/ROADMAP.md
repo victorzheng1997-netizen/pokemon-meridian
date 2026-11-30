@@ -168,6 +168,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - check encounter and battle music by trainer type, including any villain crew, the Frontier Brains, and special Legendaries and Mythicals;
      - tracks change cleanly at seams, doors and scenes;
      - sound effects and cries stay the engine's own.
+     - Claude proposes a track for each area, and Victor approves or swaps them before they lock.
   22. **Ending and credits:** the Hall of Fame, the credits and the return afterward.
 - **Release checks (6):**
   23. **Scripted campaign walks**, one per starter, from the start through the postgame.
