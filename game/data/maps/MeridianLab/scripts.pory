@@ -11,6 +11,11 @@ mapscripts MeridianLab_MapScripts {
 script MeridianLab_Sedge {
     lock
     faceplayer
+    if (flag(FLAG_BADGE04_GET) && (!flag(FLAG_MERIDIAN_GIFT_STARTER_A) || !flag(FLAG_MERIDIAN_GIFT_STARTER_B))) {
+        call(MeridianLab_GiveStarters)
+        release
+        end
+    }
     if (flag(FLAG_IS_CHAMPION)) {
         call(MeridianLab_Survey)
     } elif (flag(FLAG_BADGE03_GET)) {
@@ -201,5 +206,93 @@ script(local) MeridianLab_RemnantReport {
         special(MeridianSurveyRearmEncounters)
         removeobject(LOCALID_MERIDIAN_LAB_VANE)
     }
+    return
+}
+
+// Phase 7 piece 7: after Badge 4, LARCH gives the two starters the player didn't pick.
+script(local) MeridianLab_GiveStarters {
+    special(MeridianResolveStarterChoice)
+    if (!flag(FLAG_MERIDIAN_GIFT_STARTER_A) && !flag(FLAG_MERIDIAN_GIFT_STARTER_B)) {
+        msgbox(format("LARCH: {PLAYER}! Four BADGES! Word travels fast along the coast.\pThe two who stayed behind have been restless ever since you left. They watch the door every morning.\pI think they'd like to see the coast, too. Will you take them both?"))
+    } else {
+        msgbox(format("LARCH: There you are! The other one's been waiting by the door."))
+    }
+    if (!flag(FLAG_MERIDIAN_GIFT_STARTER_A)) {
+        if (var(VAR_MERIDIAN_STARTER_CHOICE) == MERIDIAN_STARTER_TURTWIG) {
+            setvar(VAR_0x8006, SPECIES_FENNEKIN)
+        } else {
+            setvar(VAR_0x8006, SPECIES_TURTWIG)
+        }
+        givemon(VAR_0x8006, 15)
+        if (var(VAR_RESULT) == MON_CANT_GIVE) {
+            call(MeridianLab_StartersNoRoom)
+            return
+        }
+        setflag(FLAG_MERIDIAN_GIFT_STARTER_A)
+        call(MeridianGift_Received)
+    }
+    if (!flag(FLAG_MERIDIAN_GIFT_STARTER_B)) {
+        if (var(VAR_MERIDIAN_STARTER_CHOICE) == MERIDIAN_STARTER_FROAKIE) {
+            setvar(VAR_0x8006, SPECIES_FENNEKIN)
+        } else {
+            setvar(VAR_0x8006, SPECIES_FROAKIE)
+        }
+        givemon(VAR_0x8006, 15)
+        if (var(VAR_RESULT) == MON_CANT_GIVE) {
+            call(MeridianLab_StartersNoRoom)
+            return
+        }
+        setflag(FLAG_MERIDIAN_GIFT_STARTER_B)
+        call(MeridianGift_Received)
+    }
+    msgbox(format("LARCH: Look at that. They already know they're on the same team as you.\pGo on, then. The coast is waiting."))
+    return
+}
+
+script(local) MeridianLab_StartersNoRoom {
+    msgbox(format("LARCH: Your party and BOXES are both full! Make a little room, and I'll keep them here till you're back."))
+    return
+}
+
+// Shared gift receipt (Phase 7 piece 7), as in Emerald: fanfare, nickname, then the PC note.
+// Call right after givemon with the species in VAR_0x8006 and VAR_RESULT not MON_CANT_GIVE.
+script MeridianGift_Received {
+    copyvar(VAR_0x8007, VAR_RESULT)
+    copyvar(VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8006)
+    bufferspeciesname(STR_VAR_2, VAR_0x8006)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received {STR_VAR_2}!"))
+    waitmessage
+    waitfanfare
+    bufferspeciesname(STR_VAR_1, VAR_0x8006)
+    msgbox(gText_NicknameThisPokemon, MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        if (var(VAR_0x8007) == MON_GIVEN_TO_PARTY) {
+            call(Common_EventScript_GetGiftMonPartySlot)
+            call(Common_EventScript_NameReceivedPartyMon)
+        } else {
+            call(Common_EventScript_NameReceivedBoxMon)
+        }
+    }
+    if (var(VAR_0x8007) == MON_GIVEN_TO_PC) {
+        call(Common_EventScript_TransferredToPC)
+    }
+    return
+}
+
+// Eggs need a party slot, as in Emerald. Returns VAR_RESULT TRUE when the Egg was given.
+// Species in VAR_0x8006.
+script MeridianGift_GiveEgg {
+    getpartysize
+    if (var(VAR_RESULT) == PARTY_SIZE) {
+        setvar(VAR_RESULT, FALSE)
+        return
+    }
+    giveegg(VAR_0x8006)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received the Egg!"))
+    waitmessage
+    waitfanfare
+    setvar(VAR_RESULT, TRUE)
     return
 }

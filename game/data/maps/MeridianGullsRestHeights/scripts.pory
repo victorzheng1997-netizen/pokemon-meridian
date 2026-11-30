@@ -29,7 +29,29 @@ script MeridianGullsRestHeights_IonaDebrief {
     } else {
         msgbox(format("IONA: The sea sounds like itself again. I'll see you at the REMATCH HALL, all right?"))
     }
+    if (!flag(FLAG_MERIDIAN_GIFT_BELDUM)) {
+        call(MeridianGullsRestHeights_Beldum)
+    }
     release
+}
+
+// Phase 7 piece 7: IONA's Beldum, after the League.
+script(local) MeridianGullsRestHeights_Beldum {
+    msgbox(format("IONA: One more thing. This Beldum drifts toward my compass whenever the needle moves.\pIt's been drifting toward you since you landed. I think it's made up its mind.\pWill you take it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("IONA: All right. It'll stay up here with me until you change your mind."))
+        return
+    }
+    setvar(VAR_0x8006, SPECIES_BELDUM)
+    givemon(SPECIES_BELDUM, 40)
+    if (var(VAR_RESULT) == MON_CANT_GIVE) {
+        msgbox(format("IONA: Your party and BOXES are both full. Come back when you've made room."))
+        return
+    }
+    setflag(FLAG_MERIDIAN_GIFT_BELDUM)
+    call(MeridianGift_Received)
+    msgbox(format("IONA: Steel types hold a course better than any of my charts. Take good care of each other."))
+    return
 }
 
 script(local) MeridianGullsRestHeights_CresseliaVisibility {

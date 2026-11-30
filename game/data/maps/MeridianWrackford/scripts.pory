@@ -125,6 +125,9 @@ script(local) MeridianWrackford_FlyRivalGive {
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_FLY_RECEIVED)
         msgbox(format("{RIVAL}: Teach Fly to a Pokémon that can carry you. It'll take you back to any town you've been to.\pIf you forget where you've been, check MAP in the menu. See you up north!"))
+        if (!flag(FLAG_MERIDIAN_GIFT_STARTER_A) || !flag(FLAG_MERIDIAN_GIFT_STARTER_B)) {
+            msgbox(format("{RIVAL}: Oh! LARCH asked after you, too. Fly home and say hello sometime!"))
+        }
     } else {
         msgbox(format("{RIVAL}: Your Bag's stuffed! Make some room and come find me. I'll be right here."))
     }

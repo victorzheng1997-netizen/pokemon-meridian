@@ -43783,3 +43783,82 @@ diff --git a/src/pokedex_area_screen.c b/src/pokedex_area_screen.c
          }
      }
  
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -149,6 +149,8 @@
+ #define FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT  0x6F
+ #define FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE  0x70
+ #define FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE 0x71 // Unused Flag. Used in R/S to indicate whether player defeated or caught Groudon/Kyogre in Cave of Origin.
++// Meridian (Phase 7 piece 7): never set by Emerald; only the unreachable Cave of Origin maps read it.
++#define FLAG_MERIDIAN_GIFT_BELDUM            FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE // Beldum from IONA on Gull's Rest Heights
+ #define FLAG_SCOTT_CALL_BATTLE_FRONTIER      0x72 // Used in order to activate a phone call from Scott, inviting the player to the SS Tidal.
+ #define FLAG_RECEIVED_METEORITE              0x73
+ #define FLAG_ADVENTURE_STARTED               0x74 // RECEIVED Pokédex.
+@@ -1369,7 +1371,7 @@
+ #define FLAG_SYS_POKEMON_GET                         (SYSTEM_FLAGS + 0x0) // FLAG_0x860
+ #define FLAG_SYS_POKEDEX_GET                         (SYSTEM_FLAGS + 0x1)
+ #define FLAG_SYS_POKENAV_GET                         (SYSTEM_FLAGS + 0x2)
+-#define FLAG_UNUSED_0x863                            (SYSTEM_FLAGS + 0x3) // Unused Flag
++#define FLAG_MERIDIAN_GIFT_HOENN_STARTER            (SYSTEM_FLAGS + 0x3) // Treecko, Torchic or Mudkip from the Reedcross float maker
+ #define FLAG_SYS_GAME_CLEAR                          (SYSTEM_FLAGS + 0x4)
+ #define FLAG_SYS_CHAT_USED                           (SYSTEM_FLAGS + 0x5)
+ #define FLAG_UNLOCKED_TRENDY_SAYINGS                 (SYSTEM_FLAGS + 0x6)
+@@ -1427,10 +1429,10 @@
+ #define FLAG_MERIDIAN_FLY_RECEIVED                  (SYSTEM_FLAGS + 0x21) // HM02 from the rival at Wrackford
+ #define FLAG_MERIDIAN_FLY_MIGRATED                  (SYSTEM_FLAGS + 0x22) // One-time Fly destination migration on Continue
+ #define FLAG_VISITED_MERIDIAN_LEAGUE                (SYSTEM_FLAGS + 0x23) // Fly destination: Pokémon League gate
+-#define FLAG_UNUSED_0x884                           (SYSTEM_FLAGS + 0x24) // Unused Flag
+-#define FLAG_UNUSED_0x885                           (SYSTEM_FLAGS + 0x25) // Unused Flag
+-#define FLAG_UNUSED_0x886                           (SYSTEM_FLAGS + 0x26) // Unused Flag
+-#define FLAG_UNUSED_0x887                           (SYSTEM_FLAGS + 0x27) // Unused Flag
++#define FLAG_MERIDIAN_GIFT_STARTER_A                (SYSTEM_FLAGS + 0x24) // First unpicked starter from LARCH after Badge 4
++#define FLAG_MERIDIAN_GIFT_STARTER_B                (SYSTEM_FLAGS + 0x25) // Second unpicked starter from LARCH after Badge 4
++#define FLAG_MERIDIAN_GIFT_EEVEE                    (SYSTEM_FLAGS + 0x26) // Eevee from PETA at the Clayturn drivers' rest
++#define FLAG_MERIDIAN_GIFT_FOSSIL                   (SYSTEM_FLAGS + 0x27) // Lileep or Anorith revived at the Bellmouth Museum
+ 
+ #define FLAG_SYS_USE_FLASH                          (SYSTEM_FLAGS + 0x28)
+ #define FLAG_SYS_USE_STRENGTH                       (SYSTEM_FLAGS + 0x29)
+@@ -1440,8 +1442,8 @@
+ #define FLAG_SYS_SAFARI_MODE                        (SYSTEM_FLAGS + 0x2C)
+ #define FLAG_SYS_CRUISE_MODE                        (SYSTEM_FLAGS + 0x2D)
+ 
+-#define FLAG_UNUSED_0x88E                           (SYSTEM_FLAGS + 0x2E) // Unused Flag
+-#define FLAG_UNUSED_0x88F                           (SYSTEM_FLAGS + 0x2F) // Unused Flag
++#define FLAG_MERIDIAN_GIFT_LARVITAR_EGG             (SYSTEM_FLAGS + 0x2E) // Larvitar Egg from the Old Quarry Road foreman
++#define FLAG_MERIDIAN_GIFT_RIOLU_EGG                (SYSTEM_FLAGS + 0x2F) // Riolu Egg from the Windbreak Hearth House host
+ 
+ #define FLAG_SYS_TV_HOME                            (SYSTEM_FLAGS + 0x30)
+ #define FLAG_SYS_TV_WATCH                           (SYSTEM_FLAGS + 0x31)
+diff --git a/src/credits.c b/src/credits.c
+--- a/src/credits.c
++++ b/src/credits.c
+@@ -1685,3 +1685,20 @@
+ }
+ 
+ #endif // !IS_FRLG
++
++// Meridian (Phase 7 piece 7): saves made before VAR_MERIDIAN_STARTER_CHOICE existed
++// get it settled from the Pokédex or party, so LARCH can hand over the other two starters.
++void MeridianResolveStarterChoice(void)
++{
++    u16 species;
++
++    if (VarGet(VAR_MERIDIAN_STARTER_CHOICE) != 0)
++        return;
++    species = GetMeridianCreditsStarter();
++    if (species == SPECIES_TURTWIG)
++        VarSet(VAR_MERIDIAN_STARTER_CHOICE, MERIDIAN_STARTER_TURTWIG);
++    else if (species == SPECIES_FENNEKIN)
++        VarSet(VAR_MERIDIAN_STARTER_CHOICE, MERIDIAN_STARTER_FENNEKIN);
++    else if (species == SPECIES_FROAKIE)
++        VarSet(VAR_MERIDIAN_STARTER_CHOICE, MERIDIAN_STARTER_FROAKIE);
++}
+diff --git a/data/specials.inc b/data/specials.inc
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -654,3 +654,4 @@
+ 	def_special MeridianSurveyGiveManaphyEgg
+ 	def_special MeridianPostgameResumeRigLead
+ 	def_special MeridianSurveyCanChooseTagParty
++	def_special MeridianResolveStarterChoice

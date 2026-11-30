@@ -1,5 +1,52 @@
 mapscripts MeridianReedcrossMenderHouse_MapScripts {}
 
 script MeridianReedcrossMenderHouse_Resident {
-    msgbox(format("I make the floats. If one rolls under the table, leave it there. My Skitty thinks she's got a secret stash."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_GIFT_HOENN_STARTER)) {
+        msgbox(format("I make the floats. If one rolls under the table, leave it there. My Skitty thinks she's got a secret stash."))
+        release
+        end
+    }
+    // Phase 7 piece 7: one of three Pokémon from a far-off region, about Badge 2.
+    msgbox(format("I make the floats. And I mind Pokémon for sailors who'd rather not take them out on a long run.\pThese three came in on a ship from a far-off region. The sailor said to find each of them a good partner.\pMy Skitty's had about enough of sharing her cushion. Would you take one?"))
+    dynmultichoice(0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, MeridianReedcrossMenderHouse_TreeckoName, MeridianReedcrossMenderHouse_TorchicName, MeridianReedcrossMenderHouse_MudkipName, MeridianReedcrossMenderHouse_NotNowName)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            setvar(VAR_0x8006, SPECIES_TREECKO)
+        case 1:
+            setvar(VAR_0x8006, SPECIES_TORCHIC)
+        case 2:
+            setvar(VAR_0x8006, SPECIES_MUDKIP)
+        default:
+            msgbox(format("No rush. They're not going anywhere. Well, Torchic tries."))
+            release
+            end
+    }
+    givemon(VAR_0x8006, 10)
+    if (var(VAR_RESULT) == MON_CANT_GIVE) {
+        msgbox(format("Your party and BOXES are both full! Make some room and come back."))
+        release
+        end
+    }
+    setflag(FLAG_MERIDIAN_GIFT_HOENN_STARTER)
+    call(MeridianGift_Received)
+    msgbox(format("Good. The other two will find their partners soon. A sailor's always coming through REEDCROSS."))
+    release
+}
+
+text MeridianReedcrossMenderHouse_TreeckoName {
+    "Treecko"
+}
+
+text MeridianReedcrossMenderHouse_TorchicName {
+    "Torchic"
+}
+
+text MeridianReedcrossMenderHouse_MudkipName {
+    "Mudkip"
+}
+
+text MeridianReedcrossMenderHouse_NotNowName {
+    "Not now"
 }

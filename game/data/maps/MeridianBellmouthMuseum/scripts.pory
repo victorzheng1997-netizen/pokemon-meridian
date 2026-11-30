@@ -37,6 +37,12 @@ script BellmouthMuseum_ExpShare {
 script MeridianBellmouthMuseum_Umi {
     lock
     faceplayer
+    // Phase 7 piece 7: after Badge 4, revive one CLAY RIDGES fossil.
+    if (flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_GIFT_FOSSIL)) {
+        call(MeridianBellmouthMuseum_Fossil)
+        release
+        end
+    }
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("Read the little note next to the bell. Everyone reads the dates and walks right past the pillow."))
     } else {
@@ -72,4 +78,40 @@ script BellmouthMuseum_StormBell {
 
 script BellmouthMuseum_Homecoming {
     msgbox(format("Nine boats went out that spring morning. The last one came in after dark.\pThe keeper wrote SAFE beside each name. Next to the last one: Kettle's still hot."), MSGBOX_SIGN)
+}
+
+script(local) MeridianBellmouthMuseum_Fossil {
+    msgbox(format("Oh, you have ORRIN's BADGE! Then I can show you the back room.\pThe kiln crews dig fossils out of the CLAY RIDGES every spring. Our restorer can bring one back to life.\pThe board only lets us revive one. Which shall it be?"))
+    dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, MeridianBellmouthMuseum_RootName, MeridianBellmouthMuseum_ClawName, MeridianBellmouthMuseum_NotNowName)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            setvar(VAR_0x8006, SPECIES_LILEEP)
+        case 1:
+            setvar(VAR_0x8006, SPECIES_ANORITH)
+        default:
+            msgbox(format("Take your time. They've waited a few million years already."))
+            return
+    }
+    msgbox(format("Wonderful! Give the restorer a moment...\p...\p...There!"))
+    givemon(VAR_0x8006, 20)
+    if (var(VAR_RESULT) == MON_CANT_GIVE) {
+        msgbox(format("Oh no, your party and BOXES are both full! It'll be safe here until you've made room."))
+        return
+    }
+    setflag(FLAG_MERIDIAN_GIFT_FOSSIL)
+    call(MeridianGift_Received)
+    msgbox(format("Imagine. The last time it saw the sky, the coast was somewhere else entirely."))
+    return
+}
+
+text MeridianBellmouthMuseum_RootName {
+    "Root Fossil"
+}
+
+text MeridianBellmouthMuseum_ClawName {
+    "Claw Fossil"
+}
+
+text MeridianBellmouthMuseum_NotNowName {
+    "Not now"
 }

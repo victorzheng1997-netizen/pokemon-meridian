@@ -21,6 +21,8 @@ script MeridianOldQuarryRoad_Foreman {
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_ITEM_MERIDIAN_QUARRY_FOREMAN_REPEL)
         }
+    } elif (!flag(FLAG_MERIDIAN_GIFT_LARVITAR_EGG)) {
+        call(MeridianOldQuarryRoad_LarvitarEgg)
     } else {
         msgbox(format("The old haul tunnel comes out near LANTERN TOWN. The latch only lifts from this end the first time."), MSGBOX_DEFAULT)
     }
@@ -128,4 +130,22 @@ text MeridianOldQuarryRoad_SorenRematchIntro {
 
 text MeridianOldQuarryRoad_MarnRematchIntro {
     format("I'm warm now. Might as well have another go before I cool off.")
+}
+
+// Phase 7 piece 7: the foreman's Larvitar Egg, once the haul road is open.
+script(local) MeridianOldQuarryRoad_LarvitarEgg {
+    msgbox(format("Before the crew knocked off, we found this in the rubble under the old winch. It's still warm.\pIt's a Pokémon Egg, sure as stone. I can't sit on it out here all day.\pWould you take it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("I'll keep it by the lamp, then."))
+        return
+    }
+    setvar(VAR_0x8006, SPECIES_LARVITAR)
+    call(MeridianGift_GiveEgg)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("You've got no room to carry it. Make space in your party and come back."))
+        return
+    }
+    setflag(FLAG_MERIDIAN_GIFT_LARVITAR_EGG)
+    msgbox(format("Keep it with you while you walk. Whatever's in there, it was raised on rock."))
+    return
 }

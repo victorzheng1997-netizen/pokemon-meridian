@@ -1,6 +1,29 @@
 mapscripts MeridianClayturnDriversRest_MapScripts {}
 
 script MeridianClayturnDriversRest_Peta {
+    // Phase 7 piece 7: Eevee rides in on the carts.
+    if (!flag(FLAG_MERIDIAN_GIFT_EEVEE)) {
+        lock
+        faceplayer
+        msgbox(format("See that Eevee by the stove? It hopped off a freight cart one morning and never hopped back on.\pIt eats better than the drivers do. But it keeps watching the door like it's waiting for a ride.\pYou travel. Would you take it along?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == NO) {
+            msgbox(format("Suit yourself. It'll be right here, guarding the stew."))
+            release
+            end
+        }
+        setvar(VAR_0x8006, SPECIES_EEVEE)
+        givemon(SPECIES_EEVEE, 15)
+        if (var(VAR_RESULT) == MON_CANT_GIVE) {
+            msgbox(format("Your party and BOXES are both full! Make some room, and I'll keep it fed till then."))
+            release
+            end
+        }
+        setflag(FLAG_MERIDIAN_GIFT_EEVEE)
+        call(MeridianGift_Received)
+        msgbox(format("Eevee can turn into all sorts of things, they say. The shops at CINDER QUAY and REEDBUD sell the stones."))
+        release
+        end
+    }
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("The stew's still hot. I didn't know when the east crew would get back, so I made enough for two shifts."), MSGBOX_NPC)
     } else {
