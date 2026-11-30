@@ -260,3 +260,30 @@ Next is **G3: the Pike and the Pyramid**, with Mira and Petra.
 **Seam fixes riding along (Claude):**
 - Crown Landing's sand strip at x 4–8, rows 38–39 became grass, because the Lilycove tiles showed from FR (Crown `map.bin` `51cc2a9c…`).
 - The Harbor seawall's flags now start at x 9 (Harbor `map.bin` `b7254321…`).
+
+## 15. Streak and Continue matrix (Claude, 2026-11-29)
+
+**Passed, and Phase 6's last piece is done.** Neon was out, so Claude ran the matrix on the final ROM, `bc6c1d33…` (`04389fd`), using copies of Sol's G1–G3 controllers plus `pyramid_matrix.py` and `rest_matrix.py`. Everything is in `.local/qa/claude-streak/` (`PLAN.md`, `logs/`), and Sol's folders are untouched.
+- **Regression baseline.** All 31 of Sol's G1–G3 checks pass on the final ROM. The 12 first-run failures were all in the harness (RNG battle losses, the rival's rename from Finn, a missing save link, a stale HP offset, the flee cursor, and a Rookidee draw specific to Sol's ROM). None was a game bug.
+- **Brains, silver and gold, all seven facilities.** Each one appeared at the right streak (gold only once silver was held). Beating them set the matching `FLAG_SYS_*` symbol, and the symbols survived Save and Continue.
+
+  | Facility | Brain | Silver team | Gold team |
+  | --- | --- | --- | --- |
+  | Tower | Iona | Pelipper, Lanturn, Drednaw | Kingdra, Lapras, Metagross |
+  | Dome | Sable | Flygon, Haxorus | Garchomp, Altaria |
+  | Palace | Liss | Mawile, Azumarill, Clefable | Gardevoir, Sylveon, Mawile |
+  | Arena | the rival | Lycanroc, Pelipper, Roserade | Magnezone, Roserade, Lycanroc |
+  | Factory | Corwin | Swellow, Corvisquire, Pelipper | Staraptor, Corviknight, Talonflame |
+  | Pike | Mira | Froslass, Mimikyu, Chandelure | Gengar, Mismagius, Dusknoir |
+  | Pyramid | Petra | Abomasnow, Froslass, Walrein | Alolan Ninetales, Mamoswine, Frosmoth |
+
+  These wins are flow checks, not balance checks. The foes were held at 1 HP, and where a Brain outsped the test party (Corwin, gold Petra), the player's Pokémon was also kept at full HP and given maximum Speed. The gold Brains' difficulty goes to the Phase 7 balance pass.
+- **Pyramid.** Continue mid-floor on floors 1, 3 and 7 restores the identical layout, exit, objects, position and Battle Bag. Four streak values produced 8 distinct generated floors, and every exit was walked. The held-item gate, the full-Bag refusal, retire, wild-loss restoration and interrupted Continue all pass.
+- **Pike.** A full seven-door round (single, NPC, partial heal, status, hard battle, full heal, single) ends with the BP award and the party restored in the lobby. Continue at room 3 and retire pass.
+- **Tower doubles.** The doubles counter starts a double battle (flags `0x10d`), and a mid-streak rest then Continue leads into another double battle.
+- **Recorded battles.** After a Tower win, "Record your battle" writes the record ("…'s battle was recorded on the FRONTIER PASS"), and Continue resumes the streak.
+- **BP tutors.** The left tutor taught Body Slam for 48 BP (100 → 52), and the spend survives Continue.
+- **Symbol host.** All seven silver symbols earn the Lansat Berry and all seven gold the Starf Berry, and both reward flags survive Continue.
+- **Clean record.** Neon's legacy Hall of Fame save and the post-ferry harbor save both have no streaks, no BP and no symbols.
+- **Not re-tested.** The Palace's low-HP style change is unmodified engine code. Watching a recorded battle from the Pass wasn't tested, and neither were the Tower's 50- and 100-streak shields.
+- **Content finding (not a matrix failure).** The symbol host still speaks as **SCOTT**, word for word from Emerald ("my dream come true…"). §4 gave that role to a Meridian character, and Emerald names aren't allowed. It needs a Meridian name and new lines. Logged in the Phase 7 notes for Victor to choose the character.

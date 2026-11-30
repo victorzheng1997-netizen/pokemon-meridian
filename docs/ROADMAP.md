@@ -8,7 +8,7 @@
 | 3. First act | Complete as a playable milestone. See the latest [map and playtest evidence](../MAP_AUDIT_ARCHIVE.md#phase-3-closeout). | Reach and defeat the first three Gym Leaders through the intended routes and dungeons. Finish the first rival rematch and uncover the antagonist's first action. Test early losses, gates, and return paths. |
 | 4. Region | Complete, 44/44 (`23648c2`). [Archived checklist](ROADMAP_ARCHIVE.md#phase-4-checklist) | Every main settlement, route, and navigable dungeon is linked. Defeat eight gyms and approach Victory Road. Validate field ability gates and routes back to healing. |
 | 5. Campaign | Complete, 27/27 (`529ed40`). See the [Phase 5 checklist](#phase-5-checklist-victor-2026-11-26). | Shut down Sluice's Hush Trench transmitter, see Rayquaza descend at Victory Road, clear the League, and continue a Hall of Fame save. Verify the optional encounter and postgame retry. |
-| 6. Postgame | In progress. See the [Phase 6 checklist](#phase-6-checklist-victor-2026-11-29). | Enter a postgame area, find optional legendary encounters, rematch trainers, and play the Gauntlet: all seven Battle Frontier facilities on Gull's Rest Island, with Emerald's mechanics and native interiors, around an original hub (Victor, 2026-11-28). See [the Gauntlet decision](#the-gauntlet-victor-2026-11-28). |
+| 6. Postgame | Complete, 28/28. See the [Phase 6 checklist](#phase-6-checklist-victor-2026-11-29) and the [streak matrix](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29). | Enter a postgame area, find optional legendary encounters, rematch trainers, and play the Gauntlet: all seven Battle Frontier facilities on Gull's Rest Island, with Emerald's mechanics and native interiors, around an original hub (Victor, 2026-11-28). See [the Gauntlet decision](#the-gauntlet-victor-2026-11-28). |
 | 7. Release | Proposed, 25 pieces. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
 
 ## Earlier phases
@@ -96,7 +96,7 @@ Victor chose to bring Emerald's Battle Frontier into Meridian's postgame as **th
 
 ## Phase 7 checklist (proposed by Claude, 2026-11-29; awaiting Victor)
 
-Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into **25 pieces** in five groups. Victor confirms or edits the count, and after that it stays fixed. Phase 6's last piece, the streak and Continue matrix, finishes first.
+Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into **25 pieces** in five groups. Victor confirms or edits the count, and after that it stays fixed. Phase 6 finished on 2026-11-29 with the streak and Continue matrix.
 
 **Order:** settle Victor's content decisions first, because new features bring new maps and lines. Then build the features and run the balance pass. The map polish comes after that, so it covers the final content. The dialogue, art and audio passes follow, and the release checks run last on the frozen ROM.
 

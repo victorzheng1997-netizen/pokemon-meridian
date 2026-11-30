@@ -59,3 +59,5 @@ Victor decided to leave these items until the release polish pass. The pass brin
   - **Victor's decision:** keep Renn's team (Pelipper 25, Lombre 25, Drednaw 27).
   - **Polish options:** a short hint before Wrackford, for example from a Fogwatch or Wrackford local ("Renn's Lombre shrugs off Water"). Or rerun the Froakie case at parity with a Ludicolo or Roselia party. [Pacing evidence](badge5/BARGE_WIRING.md)
 - **Frontier Pass map screen (Victor, 2026-11-28).** Redraw the Pass's Map page for Gull's Rest Island. It's disabled in Phase 6. See the [Gauntlet packet](phase6/GAUNTLET_ZONING.md) §5.
+- **High priority: the symbol host is still Emerald's Scott (Claude, 2026-11-29).** The Gull's Rest symbol-reward house plays Scott's original script, with his name and his backstory lines. [Gauntlet §4](phase6/GAUNTLET_ZONING.md) gave that role to a Meridian character. Victor picks who it is, Claude writes the lines, and the owner of `patches/meridian.patch` installs them. The rewards themselves work ([matrix](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29)).
+
