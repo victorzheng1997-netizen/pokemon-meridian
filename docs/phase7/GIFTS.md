@@ -1,6 +1,6 @@
 # Gift Pokémon (Phase 7 piece 7, as built 2026-11-30)
 
-Victor picked the eight gifts in [ROADMAP decision 3](../ROADMAP.md#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). Lapras was already in the game at the Crown Landing ferry office. Claude built the other seven on 2026-11-30, taking over Sol's piece. ROM `0b6d2c6c59d063e6`.
+Victor picked the eight gifts in [ROADMAP decision 3](../ROADMAP.md#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). Lapras was already in the game at the Crown Landing ferry office. Claude built the other seven on 2026-11-30, taking over Sol's piece. ROM `05ba0a82450e24c5` (Beldum at level 5; the other gifts were tested on `0b6d2c6c`).
 
 ## The gifts
 
@@ -12,10 +12,10 @@ Victor picked the eight gifts in [ROADMAP decision 3](../ROADMAP.md#phase-7-chec
 | Lileep or Anorith (Root or Claw Fossil) | UMI, BELLMOUTH MUSEUM | After Badge 4 | 20 | `FLAG_MERIDIAN_GIFT_FOSSIL` (`0x887`) |
 | The two unpicked starters | LARCH, SEABELL TOWN lab | After Badge 4 | 15 each | `FLAG_MERIDIAN_GIFT_STARTER_A`/`_B` (`0x884`, `0x885`) |
 | Riolu Egg | The host, Hearth House, WINDBREAK VILLAGE | On reaching Windbreak (Badges 6–7) | Egg | `FLAG_MERIDIAN_GIFT_RIOLU_EGG` (`0x88F`) |
-| Beldum | IONA, GULL'S REST HEIGHTS | After the League, at her debrief | 40 | `FLAG_MERIDIAN_GIFT_BELDUM` (alias of `0x71`) |
+| Beldum | IONA, GULL'S REST HEIGHTS | After the League, at her debrief | 5 | `FLAG_MERIDIAN_GIFT_BELDUM` (alias of `0x71`) |
 | Lapras | Ferry office, CROWN LANDING | Unchanged | 35 | `FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED` |
 
-**Curve.** Every gift before the League sits below the next Gym's juniors and well below the starter, so the [starter parity rule](../standards/MECHANICS.md) holds. The base-form starters at 15 are one level short of Fennekin's and Froakie's evolution. Beldum at 40 evolves on its first level-up, which suits a postgame gift. Moves and abilities are the engine's defaults for the species and level, so every gift is Gen 9 legal. The gift Froakie gets its normal ability: the Battle Bond exception covers only the player's own starter.
+**Curve.** Every gift before the League sits below the next Gym's juniors and well below the starter, so the [starter parity rule](../standards/MECHANICS.md) holds. The base-form starters at 15 are one level short of Fennekin's and Froakie's evolution. Beldum is level 5, as Steven's is in Emerald (Victor, 2026-11-30). Moves and abilities are the engine's defaults for the species and level, so every gift is Gen 9 legal. The gift Froakie gets its normal ability: the Battle Bond exception covers only the player's own starter.
 
 **Hints.** After handing over HM02, the rival at WRACKFORD mentions that LARCH asked after the player, until both starters are collected. Eevee's giver points to the stone shops at CINDER QUAY and REEDBUD.
 

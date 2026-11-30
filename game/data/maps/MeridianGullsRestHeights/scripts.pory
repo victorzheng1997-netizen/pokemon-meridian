@@ -43,7 +43,7 @@ script(local) MeridianGullsRestHeights_Beldum {
         return
     }
     setvar(VAR_0x8006, SPECIES_BELDUM)
-    givemon(SPECIES_BELDUM, 40)
+    givemon(SPECIES_BELDUM, 5)
     if (var(VAR_RESULT) == MON_CANT_GIVE) {
         msgbox(format("IONA: Your party and BOXES are both full. Come back when you've made room."))
         return
