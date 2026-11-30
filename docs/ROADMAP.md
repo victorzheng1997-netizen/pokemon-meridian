@@ -215,7 +215,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
   28. **Save compatibility:** old saves at each phase boundary, including pending warps and repeat Continue.
   29. **Softlock sweep:** every gate, scene, whiteout return and one-way drop.
   30. **Patch round trip** on the exact named base.
-  31. **Release package:** a private zip with the game, mGBA and a START HERE guide for one M1 Pro Mac. After release, back up `.local/` (about 14 GB) to Google Drive and trim the Mac copy.
+  31. **Release package:** a private zip with the game, mGBA and a START HERE guide for one M1 Pro Mac. **Build it in release mode** (`RELEASE=1`). Dev builds turn on the engine's debug menus (R + Start in the field, Select in battle), which can set any flag and break a save. Confirm in mGBA that both menus are gone. After release, back up `.local/` (about 14 GB) to Google Drive and trim the Mac copy.
 
 **Owners:** Claude leads, writes the briefs, takes the story review, the map polish (pieces 14–20), the dialogue read and the art audit, and gives every sign-off. Sol takes features, gifts, the Pokédex, balance, items and the patch round trip. Neon (back around 2026-12-02, with each job approved by Victor) takes pacing runs, campaign walks, the softlock sweep and save matrices. The progress graphic is `.local/qa/claude-gate/phase7-progress.html`.
 
@@ -237,7 +237,12 @@ Phase 7's additions (doubles, the Safari Zone, trades, gifts and daily events) a
 
 Victor asked about an expansion: a brand-new map with new trainers, new Pokémon and a new story. **Status: idea only.** Nothing is scheduled. It would be its own phase, after Phase 7 and the friend's release.
 
-**It fits in this ROM.** The built ROM uses about 26 MB of the GBA's 32 MB, which leaves about 6 MB. Maps, scripts and trainers are small. New tilesets and music take most of the space, so the budget is checked when the region is planned. Free save flags and vars get counted in the same planning step.
+**It fits in this ROM.** The built ROM uses about 26 MB of the GBA's 32 MB, which leaves about 6 MB. Most of what's used is the engine's full national Pokédex, not Meridian content:
+- **Cries: about 9 MB**, for every species in the engine (about 1,500 forms);
+- **Pokémon art: about 6 MB**, again for every species;
+- music instruments about 1 MB, graphics and tilesets about 1.5 MB, maps about 1 MB (including Emerald's unused Hoenn maps), fonts about 0.4 MB, and the engine code.
+
+Meridian uses only a few hundred of those species, counting the regional Pokédex, the gifts, the Legendaries, the Gauntlet pools and the trainers. The engine can switch off unused families (`include/config/species_enabled.h`) without changing species IDs, which would free roughly 10 MB. That isn't needed now, because ROM size doesn't affect play on an emulator. It's the lever if the expansion runs short. Every species any trainer, wild table, gift, trade or Gauntlet pool uses has to stay on. Maps, scripts and trainers are small. New tilesets and music take most of the space, so the budget is checked when the region is planned. Free save flags and vars get counted in the same planning step.
 
 **Claude's recommended shape** (Victor to decide):
 - **Where:** a new region or island chain reached by ferry after the Hall of Fame, the way FireRed reaches the Sevii Islands. It gets its own Town Map page.
