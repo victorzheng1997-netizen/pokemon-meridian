@@ -99,7 +99,7 @@ Victor chose to bring Emerald's Battle Frontier into Meridian's postgame as **th
 Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into **25 pieces** in five groups. Victor confirms or edits the count, and after that it stays fixed. Phase 6 finished on 2026-11-29 with the streak and Continue matrix.
 
 **Decisions waiting on Victor** (gathered 2026-11-29). Phase 7 work starts once these are settled:
-1. **The checklist.** Confirm the 25 pieces, or add, cut or merge any of them, so the count can lock.
+1. **The checklist.** Confirm the 25 pieces now that decisions 2–7 are settled. Piece 1 is done, piece 2 holds the five chosen features, and piece 21 is Victor's run plus the last fix pass.
 2. ~~**Emerald features.**~~ **Decided 2026-11-29:** add NPC trades (8), route double battles (12 pairs), a Safari Zone, a Pokédex diploma and 2–3 daily events. Skip the roaming legendary, Dive, Waterfall, contests, Secret Bases and the Trick House. The audit is in piece 1. Rematches were already covered in Phase 6.
 3. ~~**Gift Pokémon.**~~ **Decided 2026-11-29:**
    - **Gifts:**
@@ -122,7 +122,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
    - **(a) Breeding:** keep the Clayturn Day Care, which runs on Emerald's scripts. Test it in mGBA with a normal pair, with Ditto, and with Manaphy to Phione.
    - **(b) Trade evolutions:** use the engine's item-use methods, with the Linking Cord and held-item trade items used directly. Every evolution item must be obtainable in an easy way: sold in a shop, given as a reward, or placed as a visible overworld item, never hidden only. Missing now: Leaf, Dawn and Sun Stones, King's Rock, Reaper Cloth, Deep Sea Tooth and Scale, and Razor Claw. The Dragon Scale also gets an easy source beyond wild held items.
    - **(c) One-save completion:** every regional Pokémon must be obtainable on one save. The unpicked-starter gift covers the starters. The diploma rewards completion, and piece 4 verifies every entry in the ROM.
-7. **Agents.** Decide when Sol gets a new thread (029ab249 died with a 400), and approve each Neon job once Neon is back around 2026-12-03.
+7. ~~**Agents.**~~ **Decided 2026-11-29, for now** (Victor regroups as limits and resets change): Sol gets a new thread at the start of the next work session, with one standalone handoff covering the Phase 7 build. Neon's routine Phase 7 jobs are pre-approved once Neon is back around 2026-12-03: walks, pacing runs, the Day Care breeding test, and the item and Pokédex reachability checks. New or unusual Neon jobs still go to Victor.
 
 **Order:** settle Victor's content decisions first, because new features bring new maps and lines. Then build the features and run the balance pass. The map polish comes after that, so it covers the final content. The dialogue, art and audio passes follow, and the release checks run last on the frozen ROM.
 
