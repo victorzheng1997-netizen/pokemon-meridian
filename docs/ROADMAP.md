@@ -123,6 +123,13 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
    - **(b) Trade evolutions:** use the engine's item-use methods, with the Linking Cord and held-item trade items used directly. Every evolution item must be obtainable in an easy way: sold in a shop, given as a reward, or placed as a visible overworld item, never hidden only. Missing now: Leaf, Dawn and Sun Stones, King's Rock, Reaper Cloth, Deep Sea Tooth and Scale, and Razor Claw. The Dragon Scale also gets an easy source beyond wild held items.
    - **(c) One-save completion:** every regional Pokémon must be obtainable on one save. The unpicked-starter gift covers the starters. The diploma rewards completion, and piece 8 verifies every entry in the ROM.
 7. ~~**Agents.**~~ **Decided 2026-11-29, for now** (Victor regroups as limits and resets change): Sol gets a new thread at the start of the next work session, with one standalone handoff covering the Phase 7 build. Neon's routine Phase 7 jobs are pre-approved once Neon is back around 2026-12-03: walks, pacing runs, the Day Care breeding test, and the item and Pokédex reachability checks. New or unusual Neon jobs still go to Victor.
+8. **Claude's gap check (Victor, 2026-11-30):**
+   - **Badge icons:** keep Emerald's art on the Trainer Card. Victor is fine with it.
+   - **Pokédex AREA page:** check the habitat markers on the new Town Map (piece 6).
+   - **Weather:** add weather where it fits during the map polish (pieces 13–19). 101 of 139 maps have none.
+   - **Acro Bike:** add it only together with Acro rail spots, during the map polish. Otherwise skip it.
+   - **Title screen and intro speech:** check both in mGBA during the art audit (piece 21).
+   - Sol's gap check is pending in thread f809def5.
 
 **Order:** settle Victor's content decisions first, because new features bring new maps and lines. Then build the features and run the balance pass. The map polish comes after that, so it covers the final content. The dialogue, art and audio passes follow, and the release checks run last on the frozen ROM.
 
