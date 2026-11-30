@@ -9,7 +9,7 @@
 | 4. Region | Complete, 44/44 (`23648c2`). [Archived checklist](ROADMAP_ARCHIVE.md#phase-4-checklist) | Every main settlement, route, and navigable dungeon is linked. Defeat eight gyms and approach Victory Road. Validate field ability gates and routes back to healing. |
 | 5. Campaign | Complete, 27/27 (`529ed40`). See the [Phase 5 checklist](#phase-5-checklist-victor-2026-11-26). | Shut down Sluice's Hush Trench transmitter, see Rayquaza descend at Victory Road, clear the League, and continue a Hall of Fame save. Verify the optional encounter and postgame retry. |
 | 6. Postgame | In progress. See the [Phase 6 checklist](#phase-6-checklist-victor-2026-11-29). | Enter a postgame area, find optional legendary encounters, rematch trainers, and play the Gauntlet: all seven Battle Frontier facilities on Gull's Rest Island, with Emerald's mechanics and native interiors, around an original hub (Victor, 2026-11-28). See [the Gauntlet decision](#the-gauntlet-victor-2026-11-28). |
-| 7. Release | Planned | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
+| 7. Release | Proposed, 25 pieces. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
 
 ## Earlier phases
 
@@ -93,6 +93,45 @@ Victor chose to bring Emerald's Battle Frontier into Meridian's postgame as **th
 - **Decided in the Phase 6 packet:** the Frontier Brains (Emerald's seven or Meridian leaders); the build order (possibly Tower, Factory and Pike first); and the Battle Pyramid test plan (its random floors carry the most risk).
 - **Owners:** Sol wires the facilities and retargets the scripts. Claude composes the hub and reviews it. Neon runs the facility and streak Save/Continue matrix.
 - **Timing:** Phase 6, after the League.
+
+## Phase 7 checklist (proposed by Claude, 2026-11-29; awaiting Victor)
+
+Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into **25 pieces** in five groups. Victor confirms or edits the count, and after that it stays fixed. Phase 6's last piece, the streak and Continue matrix, finishes first.
+
+**Order:** settle Victor's content decisions first, because new features bring new maps and lines. Then build the features and run the balance pass. The map polish comes after that, so it covers the final content. The dialogue, art and audio passes follow, and the release checks run last on the frozen ROM.
+
+- **Content decisions and new content (4):**
+  1. **Emerald feature-parity audit.** Claude lists what Meridian already has and what it lacks: NPC trades, a roaming legendary, a Safari Zone, contests, Secret Bases, a Match Call-style rematch, Dive and Waterfall. Victor picks.
+  2. **Build the chosen features** (Sol, with maps by Claude). This splits into sub-pieces once Victor picks.
+  3. **Gift Pokémon.** Victor chooses from the [ideas](PHASE7_POLISH_NOTES.md). Each gift is Gen 9 legal, at or below the curve, uses a one-time flag and has a full-party fallback.
+  4. **Pokédex completion.** Settle the open decisions in the [roster plan](POKEDEX_ROSTER_PLAN.md#verification-and-decisions-still-open) (breeding, trade evolutions, one-save completion), then verify that every entry can be obtained.
+- **Balance (4):**
+  5. **League balance pass.** Final Elite Four and Champion Iona parties (currently provisional), and Rayquaza's level.
+  6. **Trainer AI and difficulty.** Leaders and rivals play well, with no stat inflation.
+  7. **Items, shops and money** compared with Emerald: shop stock, TM placement, prize money and hidden-item density.
+  8. **Full pacing matrix.** Every starter in both Exp. Share modes from the start to the Hall of Fame, with starter parity at every target battle. It includes the Renn and Froakie hint and the postgame level bands.
+- **World polish to 9 (7):** 96 of the 116 rated maps still have at least one category at 8.
+  9. **High priority:** Copperhold City, Wrackford Port's north lawn and the Gym tile-pair hits.
+  10. **Act 1 maps**, Seabell through Badge 3.
+  11. **Act 2 maps**, Badges 4–6.
+  12. **Act 3 maps**, Badges 7–8, Victory Road and the League.
+  13. **Gull's Rest and the postgame maps.**
+  14. **Interiors and stand-in assemblies:** the shared furniture sets, the barge, the Pump House, the weir, the headframe and the lamps.
+  15. **Frontier Pass map screen**, redrawn for Gull's Rest.
+- **Words, art and sound (4):**
+  16. **Full dialogue read**, aiming for Gen 3 warmth and a distinct voice per speaker, and checked in mGBA.
+  17. **Art audit:** the native-resolution art pass and the original artwork left open from Phase 1.
+  18. **Music and seams:** every area has fitting music, and tracks change cleanly at seams, doors and scenes.
+  19. **Ending and credits:** the Hall of Fame, the credits and the return afterward.
+- **Release checks (6):**
+  20. **Scripted campaign walks**, one per starter, from the start through the postgame.
+  21. **Unguided human playthrough** (Victor, or the friend the game is for).
+  22. **Save compatibility:** old saves at each phase boundary, including pending warps and repeat Continue.
+  23. **Softlock sweep:** every gate, scene, whiteout return and one-way drop.
+  24. **Patch round trip** on the exact named base.
+  25. **Release package:** a private zip with the game, mGBA and a START HERE guide for one M1 Pro Mac.
+
+**Owners:** Claude leads, writes the briefs, takes maps 9–15, the dialogue read and the art audit, and gives every sign-off. Sol takes features, gifts, the Pokédex, balance, items and the patch round trip. Neon (back around 2026-12-02, with each job approved by Victor) takes pacing runs, campaign walks, the softlock sweep and save matrices. The progress graphic is `.local/qa/claude-gate/phase7-progress.html`.
 
 ## Notes for the final polish pass (Phase 7)
 
