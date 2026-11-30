@@ -7,6 +7,12 @@ mapscripts MeridianWrackford_MapScripts {
             setflag(FLAG_TEMP_11)
             setvar(VAR_TEMP_2, 1)
         }
+        // Cal and his kid stand on the west pier once the barge scene is done (dock logs matched).
+        if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
+            clearflag(FLAG_TEMP_12)
+        } else {
+            setflag(FLAG_TEMP_12)
+        }
     }
     MAP_SCRIPT_ON_LOAD {
         if (!flag(FLAG_BADGE05_GET)) {
@@ -123,4 +129,15 @@ script(local) MeridianWrackford_FlyRivalGive {
         msgbox(format("{RIVAL}: Your Bag's stuffed! Make some room and come find me. I'll be right here."))
     }
     releaseall
+}
+
+script MeridianWrackford_Cal {
+    lock
+    faceplayer
+    msgbox(format("CAL: You're the Trainer who went down into that barge? Thanks for that.\pWhen the water went still, I got the crew up on deck and found the shutoff by feel. Nobody got hurt.\pMy kid waited at the ferry all night. I owe him a big breakfast."))
+    release
+}
+
+script MeridianWrackford_CalKid {
+    msgbox(format("I waited at the ferry ALL night! Dad said he'd be back by breakfast.\pHe was late. But he came back!"), MSGBOX_NPC)
 }
