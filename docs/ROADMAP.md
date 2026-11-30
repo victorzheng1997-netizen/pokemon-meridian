@@ -118,7 +118,10 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - Shiftry and Vileplume (regional #121 and #131) also need the Leaf Stone. Place both stones under piece 7 or piece 4.
 4. ~~**The symbol host.**~~ **Decided 2026-11-29:** the rival hosts, Rowan or Marin, whichever is opposite to the player, using the existing art. They replace Emerald's Scott in the Gull's Rest symbol-reward house. Claude writes the lines ([finding](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29)).
 5. ~~**The human playthrough.**~~ **Decided 2026-11-29:** Victor plays the unguided run (piece 21) once the game is fully built. A last fix pass for bugs and missed features follows, before the release package. The friend's first run is the finished game.
-6. **Pokédex questions** from the [roster plan](POKEDEX_ROSTER_PLAN.md#verification-and-decisions-still-open): how breeding works, what replaces trade evolutions, and whether one save can complete the regional Pokédex.
+6. ~~**Pokédex questions.**~~ **Decided 2026-11-29:**
+   - **(a) Breeding:** keep the Clayturn Day Care, which runs on Emerald's scripts. Test it in mGBA with a normal pair, with Ditto, and with Manaphy to Phione.
+   - **(b) Trade evolutions:** use the engine's item-use methods, with the Linking Cord and held-item trade items used directly. Every evolution item must be obtainable in an easy way: sold in a shop, given as a reward, or placed as a visible overworld item, never hidden only. Missing now: Leaf, Dawn and Sun Stones, King's Rock, Reaper Cloth, Deep Sea Tooth and Scale, and Razor Claw. The Dragon Scale also gets an easy source beyond wild held items.
+   - **(c) One-save completion:** every regional Pokémon must be obtainable on one save. The unpicked-starter gift covers the starters. The diploma rewards completion, and piece 4 verifies every entry in the ROM.
 7. **Agents.** Decide when Sol gets a new thread (029ab249 died with a 400), and approve each Neon job once Neon is back around 2026-12-03.
 
 **Order:** settle Victor's content decisions first, because new features bring new maps and lines. Then build the features and run the balance pass. The map polish comes after that, so it covers the final content. The dialogue, art and audio passes follow, and the release checks run last on the frozen ROM.
