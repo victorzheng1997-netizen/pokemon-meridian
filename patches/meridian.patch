@@ -43267,3 +43267,519 @@ diff --git a/src/start_menu.c b/src/start_menu.c
  static bool8 StartMenuPokemonCallback(void)
  {
      if (!gPaletteFade.active)
+diff --git a/src/region_map.c b/src/region_map.c
+--- a/src/region_map.c
++++ b/src/region_map.c
+@@ -120,9 +120,9 @@
+ static const u16 sRegionMapCursorPal[] = INCGFX_U16("graphics/pokenav/region_map/cursor.pal", ".gbapal");
+ static const u32 sRegionMapCursorSmallGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_small.png", ".4bpp.smol");
+ static const u32 sRegionMapCursorLargeGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_large.png", ".4bpp.smol");
+-static const u16 sRegionMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map.pal", ".gbapal");
+-static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 233 -Wnum_tiles");
+-static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.bin", ".smolTM");
++static const u16 sRegionMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/meridian_map.pal", ".gbapal");
++static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/meridian_map.png", ".8bpp.smol", "-num_tiles 225 -Wnum_tiles");
++static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/meridian_map.bin", ".smolTM");
+ static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/brendan_icon.png", ".gbapal");
+ static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCGFX_U8("graphics/pokenav/region_map/brendan_icon.png", ".4bpp");
+ static const u16 sRegionMapPlayerIcon_MayPal[] = INCGFX_U16("graphics/pokenav/region_map/may_icon.png", ".gbapal");
+@@ -411,9 +411,9 @@
+ static const u16 sFlyTargetIcons_Pal[] = INCGFX_U16("graphics/pokenav/region_map/fly_target_icons.png", ".gbapal");
+ static const u32 sFlyTargetIcons_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/fly_target_icons.png", ".4bpp.smol");
+ 
+-static const u16 ALIGNED(4) sPokedexAreaMap_Pal[] = INCGFX_U16("graphics/pokedex/region_map.pal", ".gbapal");
+-static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/region_map.png", ".8bpp.smol", "-num_tiles 232 -Wnum_tiles");
+-static const u32 sPokedexAreaMap_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map.bin", ".smolTM");
++static const u16 ALIGNED(4) sPokedexAreaMap_Pal[] = INCGFX_U16("graphics/pokedex/meridian_region_map.pal", ".gbapal");
++static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/meridian_region_map.png", ".8bpp.smol", "-num_tiles 225 -Wnum_tiles");
++static const u32 sPokedexAreaMap_Tilemap[] = INCGFX_U32("graphics/pokedex/meridian_region_map.bin", ".smolTM");
+ 
+ static const u16 ALIGNED(4) sPokedexAreaMapKanto_Pal[] = INCGFX_U16("graphics/pokedex/region_map_kanto.pal", ".gbapal");
+ static const u32 sPokedexAreaMapKanto_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_kanto.png", ".8bpp.smol");
+diff --git a/src/data/region_map/region_map_layout.h b/src/data/region_map/region_map_layout.h
+--- a/src/data/region_map/region_map_layout.h
++++ b/src/data/region_map/region_map_layout.h
+@@ -1,17 +1,17 @@
+ static const mapsec_u8_t sRegionMap_MapSectionLayout[MAP_HEIGHT][MAP_WIDTH] = {
+     {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_CROWN_LANDING, MAPSEC_MERIDIAN_COLDRUN_PASS, MAPSEC_MERIDIAN_COLDRUN_PASS, MAPSEC_MERIDIAN_COLDRUN, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_CLOUDSTEP_PATH, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_VICTORY_STRAIT, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_HIGHMOOR, MAPSEC_MERIDIAN_WINDBREAK, MAPSEC_MERIDIAN_COPPERLINE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_HUSH_TRENCH, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_COPPERLINE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_WRACKYARD, MAPSEC_MERIDIAN_COPPERHOLD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_MERIDIAN_LEAGUE_GATE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_MOOR_ROAD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FOGWATCH, MAPSEC_MERIDIAN_WRACKFORD, MAPSEC_MERIDIAN_DRY_DOCK, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_BELLMOUTH, MAPSEC_MERIDIAN_FOGHORN_WALK, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_CLAYTURN, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_GULLS_REST, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_KILN_ROAD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_NEWMOON_ISLET, MAPSEC_NONE, MAPSEC_MERIDIAN_SALVAGE_RIG, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_OLD_QUARRY_ROAD, MAPSEC_MERIDIAN_TIDETOP, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_TIDE_CAVES, MAPSEC_MERIDIAN_REEDCROSS, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_SEDGE_FLATS, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_BRACKISH, MAPSEC_NONE, MAPSEC_MERIDIAN_CAUSEWAY, MAPSEC_MERIDIAN_LANTERN_TUNNEL, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_REEDWATER_LOOP, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_CINDER_QUAY, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_BREAKWATER, MAPSEC_MERIDIAN_BRACKISH, MAPSEC_NONE, MAPSEC_MERIDIAN_LANTERN_TOWN, MAPSEC_MERIDIAN_CAUSEWAY, MAPSEC_NONE, MAPSEC_MERIDIAN_SALTWICK, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_REEDBUD, MAPSEC_MERIDIAN_SEDGE_FLATS, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_COLDRUN_PASS, MAPSEC_MERIDIAN_COLDRUN_PASS, MAPSEC_MERIDIAN_COLDRUN, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_MERIDIAN_CROWN_LANDING, MAPSEC_MERIDIAN_COLDRUN_PASS, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_CLOUDSTEP_PATH, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_NONE, MAPSEC_MERIDIAN_VICTORY_STRAIT, MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS, MAPSEC_MERIDIAN_HUSH_TRENCH, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_CLOUDSTEP_PATH, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_NONE, MAPSEC_MERIDIAN_VICTORY_STRAIT, MAPSEC_NONE, MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS, MAPSEC_NONE, MAPSEC_MERIDIAN_HUSH_TRENCH, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_HIGHMOOR, MAPSEC_MERIDIAN_WINDBREAK, MAPSEC_MERIDIAN_COPPERLINE, MAPSEC_MERIDIAN_COPPERLINE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_NONE, MAPSEC_MERIDIAN_LEAGUE_GATE, MAPSEC_NONE, MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS, MAPSEC_NONE, MAPSEC_MERIDIAN_DROWNED_GAUGE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_MOOR_ROAD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_COPPERHOLD, MAPSEC_MERIDIAN_WRACKYARD, MAPSEC_MERIDIAN_WRACKYARD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_MOOR_ROAD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_WRACKYARD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_MOOR_ROAD, MAPSEC_MERIDIAN_MOOR_ROAD, MAPSEC_MERIDIAN_MOOR_ROAD, MAPSEC_MERIDIAN_BELLMOUTH, MAPSEC_MERIDIAN_FOGHORN_WALK, MAPSEC_MERIDIAN_FOGHORN_WALK, MAPSEC_MERIDIAN_FOGWATCH, MAPSEC_MERIDIAN_WRACKFORD, MAPSEC_MERIDIAN_DRY_DOCK, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_CLAYTURN, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_MERIDIAN_GULLS_REST, MAPSEC_MERIDIAN_GULLS_REST, MAPSEC_MERIDIAN_GULLS_REST, MAPSEC_NONE, MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_KILN_ROAD, MAPSEC_MERIDIAN_KILN_ROAD, MAPSEC_MERIDIAN_KILN_ROAD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_NEWMOON_ISLET, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_SALVAGE_RIG, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_OLD_QUARRY_ROAD, MAPSEC_MERIDIAN_OLD_QUARRY_ROAD, MAPSEC_MERIDIAN_OLD_QUARRY_ROAD, MAPSEC_MERIDIAN_OLD_QUARRY_ROAD, MAPSEC_MERIDIAN_OLD_QUARRY_ROAD, MAPSEC_MERIDIAN_OLD_QUARRY_ROAD, MAPSEC_MERIDIAN_OLD_QUARRY_ROAD, MAPSEC_NONE, MAPSEC_MERIDIAN_KILN_ROAD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_OLD_QUARRY_ROAD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_OLD_QUARRY_ROAD, MAPSEC_MERIDIAN_KILN_ROAD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_LANTERN_TUNNEL, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_TIDE_CAVES, MAPSEC_MERIDIAN_TIDETOP, MAPSEC_MERIDIAN_REEDCROSS, MAPSEC_MERIDIAN_REEDBUD, MAPSEC_MERIDIAN_SEDGE_FLATS, MAPSEC_MERIDIAN_SEDGE_FLATS, MAPSEC_MERIDIAN_CINDER_QUAY, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_BREAKWATER, MAPSEC_MERIDIAN_BRACKISH, MAPSEC_MERIDIAN_BRACKISH, MAPSEC_MERIDIAN_BRACKISH, MAPSEC_MERIDIAN_LANTERN_TOWN, MAPSEC_MERIDIAN_CAUSEWAY, MAPSEC_MERIDIAN_CAUSEWAY, MAPSEC_MERIDIAN_CAUSEWAY, MAPSEC_MERIDIAN_SALTWICK, MAPSEC_NONE, MAPSEC_MERIDIAN_REEDWATER_LOOP, MAPSEC_MERIDIAN_REEDWATER_LOOP, MAPSEC_MERIDIAN_REEDWATER_LOOP, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+     {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+ };
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -1634,7 +1634,7 @@
+     {
+       "id": "MAPSEC_MERIDIAN_BREAKWATER",
+       "name": "SEABELL TOWN",
+-      "x": 8,
++      "x": 6,
+       "y": 13,
+       "width": 1,
+       "height": 1
+@@ -1642,17 +1642,17 @@
+     {
+       "id": "MAPSEC_MERIDIAN_BRACKISH",
+       "name": "ROUTE 1",
+-      "x": 10,
+-      "y": 12,
+-      "width": 1,
++      "x": 7,
++      "y": 13,
++      "width": 3,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_CAUSEWAY",
+       "name": "ROUTE 2",
+-      "x": 12,
+-      "y": 12,
+-      "width": 1,
++      "x": 11,
++      "y": 13,
++      "width": 3,
+       "height": 1
+     },
+     {
+@@ -1667,7 +1667,7 @@
+       "id": "MAPSEC_MERIDIAN_TIDE_CAVES",
+       "name": "TIDEPOOL CAVE",
+       "x": 15,
+-      "y": 11,
++      "y": 12,
+       "width": 1,
+       "height": 1
+     },
+@@ -1675,15 +1675,15 @@
+       "id": "MAPSEC_MERIDIAN_TIDETOP",
+       "name": "TIDETOP TRAIL",
+       "x": 16,
+-      "y": 10,
++      "y": 12,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_REEDBUD",
+       "name": "REEDBUD TOWN",
+-      "x": 17,
+-      "y": 13,
++      "x": 18,
++      "y": 12,
+       "width": 1,
+       "height": 1
+     },
+@@ -1691,14 +1691,14 @@
+       "id": "MAPSEC_MERIDIAN_SEDGE_FLATS",
+       "name": "SEDGE FLATS",
+       "x": 19,
+-      "y": 11,
+-      "width": 1,
++      "y": 12,
++      "width": 2,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_CINDER_QUAY",
+       "name": "CINDER QUAY",
+-      "x": 19,
++      "x": 21,
+       "y": 12,
+       "width": 1,
+       "height": 1
+@@ -1706,7 +1706,7 @@
+     {
+       "id": "MAPSEC_MERIDIAN_KILN_ROAD",
+       "name": "KILN ROAD",
+-      "x": 18,
++      "x": 20,
+       "y": 9,
+       "width": 1,
+       "height": 1
+@@ -1714,7 +1714,7 @@
+     {
+       "id": "MAPSEC_MERIDIAN_BELLMOUTH",
+       "name": "BELLMOUTH CITY",
+-      "x": 16,
++      "x": 17,
+       "y": 7,
+       "width": 1,
+       "height": 1
+@@ -1722,31 +1722,31 @@
+     {
+       "id": "MAPSEC_MERIDIAN_FOGHORN_WALK",
+       "name": "FOGHORN WALK",
+-      "x": 17,
++      "x": 18,
+       "y": 7,
+-      "width": 1,
++      "width": 2,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_WRACKFORD",
+       "name": "WRACKFORD PORT",
+-      "x": 19,
+-      "y": 6,
++      "x": 21,
++      "y": 7,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_DRY_DOCK",
+       "name": "DRY DOCK",
+-      "x": 20,
+-      "y": 6,
++      "x": 22,
++      "y": 7,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_WRACKYARD",
+       "name": "WRACKYARD",
+-      "x": 17,
++      "x": 20,
+       "y": 5,
+       "width": 1,
+       "height": 1
+@@ -1763,7 +1763,7 @@
+       "id": "MAPSEC_MERIDIAN_COPPERLINE",
+       "name": "COPPERLINE",
+       "x": 16,
+-      "y": 3,
++      "y": 4,
+       "width": 1,
+       "height": 1
+     },
+@@ -1771,7 +1771,7 @@
+       "id": "MAPSEC_MERIDIAN_HIGHMOOR",
+       "name": "HIGHMOOR TOWN",
+       "x": 14,
+-      "y": 3,
++      "y": 4,
+       "width": 1,
+       "height": 1
+     },
+@@ -1786,7 +1786,7 @@
+     {
+       "id": "MAPSEC_MERIDIAN_COLDRUN",
+       "name": "COLDRUN VILLAGE",
+-      "x": 13,
++      "x": 12,
+       "y": 1,
+       "width": 1,
+       "height": 1
+@@ -1794,7 +1794,7 @@
+     {
+       "id": "MAPSEC_MERIDIAN_COLDRUN_ICEHOUSE",
+       "name": "COLDRUN ICEHOUSE",
+-      "x": 13,
++      "x": 12,
+       "y": 1,
+       "width": 1,
+       "height": 1
+@@ -1810,7 +1810,7 @@
+     {
+       "id": "MAPSEC_MERIDIAN_LANTERN_TOWN",
+       "name": "LANTERN TOWN",
+-      "x": 11,
++      "x": 10,
+       "y": 13,
+       "width": 1,
+       "height": 1
+@@ -1818,15 +1818,15 @@
+     {
+       "id": "MAPSEC_MERIDIAN_REEDCROSS",
+       "name": "REEDCROSS VILLAGE",
+-      "x": 16,
+-      "y": 11,
++      "x": 17,
++      "y": 12,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_LANTERN_TUNNEL",
+       "name": "LANTERN TUNNEL",
+-      "x": 13,
++      "x": 12,
+       "y": 12,
+       "width": 1,
+       "height": 1
+@@ -1834,15 +1834,15 @@
+     {
+       "id": "MAPSEC_MERIDIAN_REEDWATER_LOOP",
+       "name": "REEDWATER LOOP",
+-      "x": 16,
+-      "y": 12,
++      "x": 17,
++      "y": 13,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_OLD_QUARRY_ROAD",
+       "name": "OLD QUARRY ROAD",
+-      "x": 15,
++      "x": 16,
+       "y": 10,
+       "width": 1,
+       "height": 1
+@@ -1850,8 +1850,8 @@
+     {
+       "id": "MAPSEC_MERIDIAN_FOGWATCH",
+       "name": "FOGWATCH VILLAGE",
+-      "x": 18,
+-      "y": 6,
++      "x": 20,
++      "y": 7,
+       "width": 1,
+       "height": 1
+     },
+@@ -1859,7 +1859,7 @@
+       "id": "MAPSEC_MERIDIAN_WINDBREAK",
+       "name": "WINDBREAK VILLAGE",
+       "x": 15,
+-      "y": 3,
++      "y": 4,
+       "width": 1,
+       "height": 1
+     },
+@@ -1867,14 +1867,14 @@
+       "id": "MAPSEC_MERIDIAN_MOOR_ROAD",
+       "name": "MOOR ROAD",
+       "x": 14,
+-      "y": 6,
++      "y": 7,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_COLDRUN_PASS",
+       "name": "COLDRUN PASS",
+-      "x": 11,
++      "x": 10,
+       "y": 1,
+       "width": 1,
+       "height": 1
+@@ -1882,15 +1882,15 @@
+     {
+       "id": "MAPSEC_MERIDIAN_CROWN_LANDING",
+       "name": "CROWN LANDING",
+-      "x": 10,
+-      "y": 1,
++      "x": 8,
++      "y": 2,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_HUSH_TRENCH",
+       "name": "HUSH TRENCH",
+-      "x": 11,
++      "x": 10,
+       "y": 4,
+       "width": 1,
+       "height": 1
+@@ -1898,55 +1898,55 @@
+     {
+       "id": "MAPSEC_MERIDIAN_DROWNED_GAUGE",
+       "name": "DROWNED GAUGE",
+-      "x": 11,
+-      "y": 4,
++      "x": 10,
++      "y": 5,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_VICTORY_STRAIT",
+       "name": "VICTORY STRAIT",
+-      "x": 9,
+-      "y": 3,
++      "x": 6,
++      "y": 4,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_VICTORY_ROAD_1F",
+       "name": "VICTORY ROAD",
+-      "x": 8,
+-      "y": 6,
++      "x": 6,
++      "y": 5,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_HEADLAND_LEDGE",
+       "name": "HEADLAND LEDGE",
+-      "x": 8,
+-      "y": 6,
++      "x": 6,
++      "y": 5,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_VICTORY_ROAD_UPPER",
+       "name": "VICTORY ROAD UPPER",
+-      "x": 8,
+-      "y": 6,
++      "x": 6,
++      "y": 5,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_LEAGUE_GATE",
+       "name": "LEAGUE GATE",
+-      "x": 8,
+-      "y": 6,
++      "x": 6,
++      "y": 5,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_GULLS_REST",
+       "name": "GULL'S REST",
+-      "x": 9,
++      "x": 6,
+       "y": 9,
+       "width": 1,
+       "height": 1
+@@ -1954,23 +1954,23 @@
+     {
+       "id": "MAPSEC_MERIDIAN_FERRY_RUN",
+       "name": "FERRY RUN",
+-      "x": 7,
+-      "y": 6,
++      "x": 4,
++      "y": 5,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS",
+       "name": "FARWATER SHOALS",
+-      "x": 10,
+-      "y": 7,
++      "x": 8,
++      "y": 6,
+       "width": 1,
+       "height": 1
+     },
+     {
+       "id": "MAPSEC_MERIDIAN_NEWMOON_ISLET",
+       "name": "NEWMOON ISLET",
+-      "x": 9,
++      "x": 4,
+       "y": 10,
+       "width": 1,
+       "height": 1
+@@ -1978,7 +1978,7 @@
+     {
+       "id": "MAPSEC_MERIDIAN_SALVAGE_RIG",
+       "name": "SALVAGE RIG",
+-      "x": 11,
++      "x": 9,
+       "y": 10,
+       "width": 1,
+       "height": 1
+diff --git a/src/strings.c b/src/strings.c
+--- a/src/strings.c
++++ b/src/strings.c
+@@ -906,7 +906,7 @@
+ const u8 gText_PokedexDiploma[] = _("PLAYER: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_RED}{PLAYER}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}\n\nThis document certifies\nthat you have successfully\ncompleted your\n{STR_VAR_1} POKéDEX.\n\n{CLEAR_TO 66}{COLOR RED}{SHADOW LIGHT_RED}GAME FREAK");
+ const u8 gJPText_GameFreak[] = _("{COLOR RED}{SHADOW LIGHT_RED}ゲ-ムフリ-ク"); // Unused
+ const u8 gText_DiplomaEmpty[] = _("{COLOR RED}{SHADOW LIGHT_RED}"); // Unused
+-const u8 gText_Hoenn[] = _("HOENN");
++const u8 gText_Hoenn[] = _("MERIDIAN");
+ const u8 gText_Kanto[] = _("KANTO");
+ const u8 gText_XWillBeSentToY[] = _("{STR_VAR_2} will be\nsent to {STR_VAR_1}.");
+ const u8 gText_ByeByeVar1[] = _("Bye-bye, {STR_VAR_2}!");
+diff --git a/src/pokedex_area_screen.c b/src/pokedex_area_screen.c
+--- a/src/pokedex_area_screen.c
++++ b/src/pokedex_area_screen.c
+@@ -335,26 +335,38 @@
+     // Add regular species to the area map
+     for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+     {
+-        u32 headerSectionId = Overworld_GetMapHeaderByGroupAndId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum)->regionMapSectionId;
++        const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
++        u32 headerSectionId = mapHeader->regionMapSectionId;
++        struct WildEncounterTypes types = gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay];
+ 
+         if (GetRegionMapType(headerSectionId) != currentRegionMapType)
+             continue;
+-
+-        if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay], headerSectionId, species))
++        // Meridian: only Meridian sections have cells on the Town Map. Emerald's leftover tables
++        // would only fill the highlight slots, so they're skipped.
++        if (headerSectionId < MAPSEC_MERIDIAN_BREAKWATER || headerSectionId >= MAPSEC_NONE)
++            continue;
++        // Meridian: mirror the in-game time-of-day fallback (GetTimeOfDayForEncounters), so a
++        // table that only fills the fallback slot shows at every time of day.
++        if (!OW_TIME_OF_DAY_DISABLE_FALLBACK)
+         {
+-            switch (gWildMonHeaders[i].mapGroup)
+-            {
+-            case MAP_GROUP_TOWNS_AND_ROUTES:
+-            case MAP_GROUP_TOWNS_AND_ROUTES_FRLG:
++            const struct WildEncounterTypes *fallback = &gWildMonHeaders[i].encounterTypes[OW_TIME_OF_DAY_FALLBACK];
++            if (types.landMonsInfo == NULL)
++                types.landMonsInfo = fallback->landMonsInfo;
++            if (types.waterMonsInfo == NULL)
++                types.waterMonsInfo = fallback->waterMonsInfo;
++            if (types.rockSmashMonsInfo == NULL)
++                types.rockSmashMonsInfo = fallback->rockSmashMonsInfo;
++            if (types.fishingMonsInfo == NULL)
++                types.fishingMonsInfo = fallback->fishingMonsInfo;
++        }
++
++        if (MapHasSpecies(&types, headerSectionId, species))
++        {
++            // Meridian maps share one map group, so the map type decides glow or marker.
++            if (IsMapTypeOutdoors(mapHeader->mapType))
+                 SetAreaHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
+-                break;
+-            case MAP_GROUP_DUNGEONS:
+-            case MAP_GROUP_DUNGEONS_FRLG:
+-            case MAP_GROUP_SPECIAL_AREA:
+-            case MAP_GROUP_SPECIAL_AREA_FRLG:
++            else
+                 SetSpecialMapHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
+-                break;
+-            }
+         }
+     }
+ 

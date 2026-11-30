@@ -1,6 +1,6 @@
 # Fly and the Meridian Town Map: design (Phase 7 slice 6a)
 
-This is the design for Phase 7 piece 6. Claude wrote it on 2026-11-30, taking over the draft Sol started in thread f809def5 before that thread died. Slice 6b wired it on 2026-11-30 (see [§9](#9-slice-6b-as-built-2026-11-30)). Slice 6c draws the peninsula art, refines the grid and signs off in mGBA on that ROM.
+This is the design for Phase 7 piece 6. Claude wrote it on 2026-11-30, taking over the draft Sol started in thread f809def5 before that thread died. Slice 6b wired it on 2026-11-30 (see [§9](#9-slice-6b-as-built-2026-11-30)). Slice 6c drew the peninsula art, replaced the grid and signed off in mGBA the same day (see [§10](#10-slice-6c-as-built-2026-11-30)).
 
 **Victor's decisions** ([ROADMAP](../ROADMAP.md#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor), decisions 8 and 9):
 - Fly is given after Badge 5 (Renn, Wrackford Port), and its use in the field unlocks at Badge 5.
@@ -88,6 +88,8 @@ There's a one-time migration on Continue, guarded by a new permanent flag (`FLAG
 
 ## 7. Grid for the peninsula art
 
+*Superseded by the 6c grid in [§10](#10-slice-6c-as-built-2026-11-30). This first pass is kept for the record.*
+
 These cells are projected from the [north-star map](../maps/meridian-region-plan.svg), so the coastline and order are kept. Claude draws the art against these cells and keeps the section IDs unchanged. Only `x`/`y`/`width`/`height` change in `region_map_sections.json`. Routes stretch across several cells to link their towns.
 
 | Row | Cells (x → section) |
@@ -160,3 +162,30 @@ ROM `98a44b4d927b791f…`. All tests in `.local/qa/claude-p7-fly/` (`run_all.sh`
 - a fresh New Game through Badge 5.
 
 **Test inputs:** the lead Pokémon was given Fly by writing its moves, because no campaign party has a Fly user. One flag was cleared or set as a marker.
+
+## 10. Slice 6c as built (2026-11-30)
+
+ROM `3648a19cce9dcd42…`. Tests in `.local/qa/claude-p7-townmap/` (`townmap_check.py`, log `final-run.log`; `area_probe.py` for the Pokédex).
+
+**The art.** [`scripts/townmap.py`](../../scripts/townmap.py) draws the Town Map straight from the [north-star SVG](../maps/meridian-region-plan.svg): the coastline, the three inland waters, the six biome bands (snow, conifers, storm moor, clay ridges, the green south and the wetlands), the islands and the routes. It writes 225 unique 8×8 tiles (the affine BG limit is 256, with no flips), so a redraw is one command: `.local/venv/bin/python scripts/townmap.py write`, then rebuild the patch for the layout and rects.
+- **Style.** The art is original, not a Hoenn repaint. Land roads are thin tan lines that can run diagonally, and sea routes are dotted. Gym towns are red circles, Gym-free settlements are blue squares (as on the north star), the League is a gold diamond, and caves, the Dry Dock, Newmoon Islet and the Salvage Rig are small grey marks.
+- **Files.** The new art is `game/graphics/pokenav/region_map/meridian_map.{png,bin,pal}` plus the Pokédex copy `game/graphics/pokedex/meridian_region_map.{png,bin,pal}`. They use new names, so a fresh engine checkout never collides with Emerald's files. `region_map.c` points the Hoenn slot at them. The header box now reads MERIDIAN (`gText_Hoenn`).
+
+**The grid.** It's a projection of the north star onto the 28×15 cursor grid (`KX 33, KY 45`), with every town on its projected cell or one cell off. Routes take the cells their road passes through. The full list is in `scripts/townmap.py` (`TOWNS`, `POIS`, `ROUTES`), and it generates both `region_map_layout.h` and the Meridian rects in `region_map_sections.json`.
+- **Rects.** Route 1, Route 2, Foghorn Walk and Sedge Flats keep a full rect, because their in-game left/right matches the map, so the player icon slides along them. Every bent route gets a 1×1 rect on a middle cell, so the icon never lands on another section's cell. The Icehouse and the three Victory Road maps borrow their parent's cell.
+- **Gull's Rest** takes three island cells, with its marker and Fly icon on the middle one.
+
+**The Pokédex AREA page** had a bug from before Phase 7: Meridian's maps (group 75) were never searched, so no Meridian habitat ever showed. `pokedex_area_screen.c` now:
+- looks only at Meridian sections, because Emerald's leftover tables only used up the 64 highlight slots;
+- picks a glow or a cave marker from the map type, because all Meridian maps share one group;
+- uses the in-game time-of-day fallback, because Meridian tables fill only the fallback slot. Without it, Day, Evening and Night showed AREA UNKNOWN.
+
+**Tested in mGBA:**
+- **Hover sweep.** MAP from the Start menu opens on the player (Salvage Rig). The cursor then visits all 420 cells, and each one names the designed section.
+- **All 17 Fly destinations,** picked on their new cells through the real party menu. Each lands on its 6b tile.
+- **AREA page.** Zigzagoon glows on Route 1 at all four times of day. Pelipper glows on its 14 maps: the coast towns, the Bellmouth–Dry Dock chain, Crown Landing, Hush Trench, Victory Strait and Ferry Run.
+- **Screens:** `tm-view.png`, `tm-hover-*.png`, `tm-flymap-bellmouth.png` and `tm-dex-area-*.png`.
+
+**Not tested:** cave markers on the AREA page (no cave species checked), the zoomed Pokénav view (Meridian has no Pokénav map), and the AREA page from inside a cave.
+
+**Found for the map polish (pieces 17–23):** several in-game connections run the other way from the north star. Copperline → Windbreak → Highmoor → Cloudstep → Coldrun all connect eastward in `map.json`, but the north star (and now the Town Map) runs that chain west and north. Walking east into Highmoor moves the player west on the map. It's a seam-direction question for Claude and Sol, not a Town Map bug.

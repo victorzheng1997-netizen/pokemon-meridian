@@ -9,7 +9,7 @@
 | 4. Region | Complete, 44/44 (`23648c2`). [Archived checklist](ROADMAP_ARCHIVE.md#phase-4-checklist) | Every main settlement, route, and navigable dungeon is linked. Defeat eight gyms and approach Victory Road. Validate field ability gates and routes back to healing. |
 | 5. Campaign | Complete, 27/27 (`529ed40`). See the [Phase 5 checklist](#phase-5-checklist-victor-2026-11-26). | Shut down Sluice's Hush Trench transmitter, see Rayquaza descend at Victory Road, clear the League, and continue a Hall of Fame save. Verify the optional encounter and postgame retry. |
 | 6. Postgame | Complete, 28/28. See the [Phase 6 checklist](#phase-6-checklist-victor-2026-11-29) and the [streak matrix](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29). | Enter a postgame area, find optional legendary encounters, rematch trainers, and play the Gauntlet: all seven Battle Frontier facilities on Gull's Rest Island, with Emerald's mechanics and native interiors, around an original hub (Victor, 2026-11-28). See [the Gauntlet decision](#the-gauntlet-victor-2026-11-28). |
-| 7. Release | Locked, 35 pieces, 2 done (1 and 9), with slices 5a and 6a done. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
+| 7. Release | Locked, 35 pieces, 3 done (1, 6 and 9), with slice 5a done. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
 
 ## Earlier phases
 
@@ -125,7 +125,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
 7. ~~**Agents.**~~ **Decided 2026-11-29, for now** (Victor regroups as limits and resets change): Sol gets a new thread at the start of the next work session, with one standalone handoff covering the Phase 7 build. Neon's routine Phase 7 jobs are pre-approved once Neon is back around 2026-12-03: walks, pacing runs, the Day Care breeding test, and the item and Pokédex reachability checks. New or unusual Neon jobs still go to Victor. **Update 2026-11-30:** Sol's new thread f809def5 also died with the provider 400, which happens at OpenAI's edge and is not caused by the commands. Victor had Claude take over Sol's Phase 7 pieces. Slices 5a (7ed5ace) and 6a (5e2ab16) are done.
 8. **Claude's gap check (Victor, 2026-11-30):**
    - **Badge icons:** keep Emerald's art on the Trainer Card. Victor is fine with it.
-   - **Pokédex AREA page:** check the habitat markers on the new Town Map (piece 6).
+   - ~~**Pokédex AREA page:**~~ done in 6c. The habitat glows work on the new Town Map, after fixing a bug that hid every Meridian habitat ([as built](phase7/FLY_AND_TOWN_MAP.md#10-slice-6c-as-built-2026-11-30)).
    - **Weather:** add weather where it fits during the map polish (pieces 17–23). 101 of 139 maps have none.
    - **Acro Bike:** add it only together with Acro rail spots, during the map polish. Otherwise skip it.
    - **Title screen and intro speech:** check both in mGBA during the art audit (piece 25).
@@ -174,7 +174,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
        - each town gets a visited flag and a clinic landing point;
        - each map section is placed on the new map.
      - **Tests:** fly to every town; no flying to an unvisited town or past a story gate; old saves and Continue.
-     - **Status 2026-11-30:** 6a design and 6b wiring are done ([as built](phase7/FLY_AND_TOWN_MAP.md#9-slice-6b-as-built-2026-11-30)). Next is 6c: the peninsula art, the grid widened to match it, the Pokédex AREA page, and mGBA sign-off.
+     - **Status 2026-11-30: done.** 6a design, 6b wiring ([as built](phase7/FLY_AND_TOWN_MAP.md#9-slice-6b-as-built-2026-11-30)) and 6c peninsula art, grid and Pokédex AREA fix ([as built](phase7/FLY_AND_TOWN_MAP.md#10-slice-6c-as-built-2026-11-30)).
   7. **Gift Pokémon** (Sol): the eight gifts in decision 3. Each is Gen 9 legal, at or below the curve, uses a one-time flag and has a full-party fallback.
   8. **Pokédex completion:** the Day Care breeding test and the easy evolution-item sources from decision 6, then an in-ROM check that every regional Pokédex entry can be obtained on one save.
   9. **Story review with Victor** (Victor, 2026-11-30). Victor asked for a story review earlier but never got to weigh in. This is his input session. It runs early, before pieces 2–8 add their story lines (gifts, trades, the Fly handoff, the symbol host), so new lines follow the agreed story.
