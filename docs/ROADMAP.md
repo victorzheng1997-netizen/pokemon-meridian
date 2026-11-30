@@ -9,7 +9,7 @@
 | 4. Region | Complete, 44/44 (`23648c2`). [Archived checklist](ROADMAP_ARCHIVE.md#phase-4-checklist) | Every main settlement, route, and navigable dungeon is linked. Defeat eight gyms and approach Victory Road. Validate field ability gates and routes back to healing. |
 | 5. Campaign | Complete, 27/27 (`529ed40`). See the [Phase 5 checklist](#phase-5-checklist-victor-2026-11-26). | Shut down Sluice's Hush Trench transmitter, see Rayquaza descend at Victory Road, clear the League, and continue a Hall of Fame save. Verify the optional encounter and postgame retry. |
 | 6. Postgame | Complete, 28/28. See the [Phase 6 checklist](#phase-6-checklist-victor-2026-11-29) and the [streak matrix](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29). | Enter a postgame area, find optional legendary encounters, rematch trainers, and play the Gauntlet: all seven Battle Frontier facilities on Gull's Rest Island, with Emerald's mechanics and native interiors, around an original hub (Victor, 2026-11-28). See [the Gauntlet decision](#the-gauntlet-victor-2026-11-28). |
-| 7. Release | Locked, 28 pieces, 1 done. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
+| 7. Release | Locked, 29 pieces, 1 done. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
 
 ## Earlier phases
 
@@ -96,10 +96,10 @@ Victor chose to bring Emerald's Battle Frontier into Meridian's postgame as **th
 
 ## Phase 7 checklist (proposed by Claude, 2026-11-29; awaiting Victor)
 
-Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into **28 pieces** in five groups. Victor locked the count on 2026-11-29. Phase 6 finished on 2026-11-29 with the streak and Continue matrix.
+Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into **29 pieces** in five groups. Victor locked 28 on 2026-11-29 and added Fly and the Town Map the same night. Phase 6 finished on 2026-11-29 with the streak and Continue matrix.
 
 **Decisions waiting on Victor** (gathered 2026-11-29). Phase 7 work starts once these are settled:
-1. ~~**The checklist.**~~ **Locked at 28 (Victor, 2026-11-29):** build piece 2 split into four (trades, doubles, Safari Zone, diploma with daily events). Piece 24 is Victor's run plus the last fix pass.
+1. ~~**The checklist.**~~ **Locked at 29 (Victor, 2026-11-29):** build piece 2 split into four (trades, doubles, Safari Zone, diploma with daily events), and Fly with the Meridian Town Map was added as piece 6. Piece 24 is Victor's run plus the last fix pass.
 2. ~~**Emerald features.**~~ **Decided 2026-11-29:** add NPC trades (8), route double battles (12 pairs), a Safari Zone, a Pokédex diploma and 2–3 daily events. Skip the roaming legendary, Dive, Waterfall, contests, Secret Bases and the Trick House. The audit is in piece 1. Rematches were already covered in Phase 6.
 3. ~~**Gift Pokémon.**~~ **Decided 2026-11-29:**
    - **Gifts:**
@@ -115,18 +115,18 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - Vaporeon, Jolteon and Flareon work: their stones are sold at Cinder and Reedbud.
      - Espeon, Umbreon and Sylveon work through friendship, time of day and a Fairy move.
      - Leafeon and Glaceon cannot evolve yet. No Leaf Stone or Ice Stone exists in Meridian, and the engine's map-based method points at Emerald maps.
-     - Shiftry and Vileplume (regional #121 and #131) also need the Leaf Stone. Place both stones under piece 10 or piece 7.
+     - Shiftry and Vileplume (regional #121 and #131) also need the Leaf Stone. Place both stones under piece 11 or piece 8.
 4. ~~**The symbol host.**~~ **Decided 2026-11-29:** the rival hosts, Rowan or Marin, whichever is opposite to the player, using the existing art. They replace Emerald's Scott in the Gull's Rest symbol-reward house. Claude writes the lines ([finding](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29)).
-5. ~~**The human playthrough.**~~ **Decided 2026-11-29:** Victor plays the unguided run (piece 24) once the game is fully built. A last fix pass for bugs and missed features follows, before the release package. The friend's first run is the finished game.
+5. ~~**The human playthrough.**~~ **Decided 2026-11-29:** Victor plays the unguided run (piece 25) once the game is fully built. A last fix pass for bugs and missed features follows, before the release package. The friend's first run is the finished game.
 6. ~~**Pokédex questions.**~~ **Decided 2026-11-29:**
    - **(a) Breeding:** keep the Clayturn Day Care, which runs on Emerald's scripts. Test it in mGBA with a normal pair, with Ditto, and with Manaphy to Phione.
    - **(b) Trade evolutions:** use the engine's item-use methods, with the Linking Cord and held-item trade items used directly. Every evolution item must be obtainable in an easy way: sold in a shop, given as a reward, or placed as a visible overworld item, never hidden only. Missing now: Leaf, Dawn and Sun Stones, King's Rock, Reaper Cloth, Deep Sea Tooth and Scale, and Razor Claw. The Dragon Scale also gets an easy source beyond wild held items.
-   - **(c) One-save completion:** every regional Pokémon must be obtainable on one save. The unpicked-starter gift covers the starters. The diploma rewards completion, and piece 7 verifies every entry in the ROM.
+   - **(c) One-save completion:** every regional Pokémon must be obtainable on one save. The unpicked-starter gift covers the starters. The diploma rewards completion, and piece 8 verifies every entry in the ROM.
 7. ~~**Agents.**~~ **Decided 2026-11-29, for now** (Victor regroups as limits and resets change): Sol gets a new thread at the start of the next work session, with one standalone handoff covering the Phase 7 build. Neon's routine Phase 7 jobs are pre-approved once Neon is back around 2026-12-03: walks, pacing runs, the Day Care breeding test, and the item and Pokédex reachability checks. New or unusual Neon jobs still go to Victor.
 
 **Order:** settle Victor's content decisions first, because new features bring new maps and lines. Then build the features and run the balance pass. The map polish comes after that, so it covers the final content. The dialogue, art and audio passes follow, and the release checks run last on the frozen ROM.
 
-- **Content decisions and new content (7):**
+- **Content decisions and new content (8):**
   1. **Emerald feature-parity audit.** Done 2026-11-29.
      - **Already in:**
        - rematches (the Vs. Seeker and the Gull's Rest Rematch Hall) and the Gauntlet's 7 facilities;
@@ -144,39 +144,47 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
   3. **Route double battles** (Sol, objects placed with Claude): 12 paired trainers across the 25 route maps, plus a few two-trainer sight lines.
   4. **Safari Zone** (Claude composes and scores the maps to 9; Sol does the rules, encounters and wiring).
   5. **Pokédex diploma and daily events** (Sol): the diploma for a full regional Pokédex, and 2–3 daily events on the in-game clock.
-  6. **Gift Pokémon** (Sol): the eight gifts in decision 3. Each is Gen 9 legal, at or below the curve, uses a one-time flag and has a full-party fallback.
-  7. **Pokédex completion:** the Day Care breeding test and the easy evolution-item sources from decision 6, then an in-ROM check that every regional Pokédex entry can be obtained on one save.
+  6. **Fly and the Meridian Town Map** (Victor, 2026-11-29):
+     - **Claude redraws the Town Map** (the region map screen) as the Meridian peninsula from the [north-star map](maps/meridian-region-plan.svg). It is still Emerald's Hoenn art with Meridian names pinned on.
+     - **Sol wires Fly:**
+       - Fly is given after Badge 5 (Renn, Wrackford Port); Claude suggests the rival hands it over;
+       - the field-use unlock moves to Badge 5;
+       - each town gets a visited flag and a clinic landing point;
+       - each map section is placed on the new map.
+     - **Tests:** fly to every town; no flying to an unvisited town or past a story gate; old saves and Continue.
+  7. **Gift Pokémon** (Sol): the eight gifts in decision 3. Each is Gen 9 legal, at or below the curve, uses a one-time flag and has a full-party fallback.
+  8. **Pokédex completion:** the Day Care breeding test and the easy evolution-item sources from decision 6, then an in-ROM check that every regional Pokédex entry can be obtained on one save.
 - **Balance (4):**
-  8. **League balance pass.** Final Elite Four and Champion Iona parties (currently provisional), and Rayquaza's level.
-  9. **Trainer AI and difficulty.** Leaders and rivals play well, with no stat inflation.
-  10. **Items, shops and money** compared with Emerald: shop stock, TM placement, prize money and hidden-item density. Every evolution item comes from a shop, a reward or a visible overworld item (decision 6).
-  11. **Full pacing matrix.** Every starter in both Exp. Share modes from the start to the Hall of Fame, with starter parity at every target battle. It includes the Renn and Froakie hint and the postgame level bands.
+  9. **League balance pass.** Final Elite Four and Champion Iona parties (currently provisional), and Rayquaza's level.
+  10. **Trainer AI and difficulty.** Leaders and rivals play well, with no stat inflation.
+  11. **Items, shops and money** compared with Emerald: shop stock, TM placement, prize money and hidden-item density. Every evolution item comes from a shop, a reward or a visible overworld item (decision 6).
+  12. **Full pacing matrix.** Every starter in both Exp. Share modes from the start to the Hall of Fame, with starter parity at every target battle. It includes the Renn and Froakie hint and the postgame level bands.
 - **World polish to 9 (7):** 96 of the 116 rated maps still have at least one category at 8.
-  12. **High priority:** Copperhold City, Wrackford Port's north lawn and the Gym tile-pair hits.
-  13. **Act 1 maps**, Seabell through Badge 3.
-  14. **Act 2 maps**, Badges 4–6.
-  15. **Act 3 maps**, Badges 7–8, Victory Road and the League.
-  16. **Gull's Rest and the postgame maps.**
-  17. **Interiors and stand-in assemblies:** the shared furniture sets, the barge, the Pump House, the weir, the headframe and the lamps.
-  18. **Frontier Pass map screen**, redrawn for Gull's Rest.
+  13. **High priority:** Copperhold City, Wrackford Port's north lawn and the Gym tile-pair hits.
+  14. **Act 1 maps**, Seabell through Badge 3.
+  15. **Act 2 maps**, Badges 4–6.
+  16. **Act 3 maps**, Badges 7–8, Victory Road and the League.
+  17. **Gull's Rest and the postgame maps.**
+  18. **Interiors and stand-in assemblies:** the shared furniture sets, the barge, the Pump House, the weir, the headframe and the lamps.
+  19. **Frontier Pass map screen**, redrawn for Gull's Rest.
 - **Words, art and sound (4):**
-  19. **Full dialogue read**, aiming for Gen 3 warmth and a distinct voice per speaker, and checked in mGBA.
-  20. **Art audit:** the native-resolution art pass and the original artwork left open from Phase 1.
-  21. **Music, sound and seams, as in Emerald:**
+  20. **Full dialogue read**, aiming for Gen 3 warmth and a distinct voice per speaker, and checked in mGBA.
+  21. **Art audit:** the native-resolution art pass and the original artwork left open from Phase 1.
+  22. **Music, sound and seams, as in Emerald:**
      - every area uses the kind of track Emerald uses for that kind of place;
      - spread out the overused tracks (Slateport 14 maps, Victory Road 12, the Aqua and Magma hideout 6) with Emerald tracks not yet in use;
      - check encounter and battle music by trainer type, including any villain crew, the Frontier Brains, and special Legendaries and Mythicals;
      - tracks change cleanly at seams, doors and scenes;
      - sound effects and cries stay the engine's own.
      - Claude proposes a track for each area, and Victor approves or swaps them before they lock.
-  22. **Ending and credits:** the Hall of Fame, the credits and the return afterward.
+  23. **Ending and credits:** the Hall of Fame, the credits and the return afterward.
 - **Release checks (6):**
-  23. **Scripted campaign walks**, one per starter, from the start through the postgame.
-  24. **Unguided human playthrough** by Victor, on the fully built game, followed by a last fix pass for bugs and missed features.
-  25. **Save compatibility:** old saves at each phase boundary, including pending warps and repeat Continue.
-  26. **Softlock sweep:** every gate, scene, whiteout return and one-way drop.
-  27. **Patch round trip** on the exact named base.
-  28. **Release package:** a private zip with the game, mGBA and a START HERE guide for one M1 Pro Mac.
+  24. **Scripted campaign walks**, one per starter, from the start through the postgame.
+  25. **Unguided human playthrough** by Victor, on the fully built game, followed by a last fix pass for bugs and missed features.
+  26. **Save compatibility:** old saves at each phase boundary, including pending warps and repeat Continue.
+  27. **Softlock sweep:** every gate, scene, whiteout return and one-way drop.
+  28. **Patch round trip** on the exact named base.
+  29. **Release package:** a private zip with the game, mGBA and a START HERE guide for one M1 Pro Mac.
 
 **Owners:** Claude leads, writes the briefs, takes maps 9–15, the dialogue read and the art audit, and gives every sign-off. Sol takes features, gifts, the Pokédex, balance, items and the patch round trip. Neon (back around 2026-12-02, with each job approved by Victor) takes pacing runs, campaign walks, the softlock sweep and save matrices. The progress graphic is `.local/qa/claude-gate/phase7-progress.html`.
 
