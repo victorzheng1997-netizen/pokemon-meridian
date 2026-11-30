@@ -129,7 +129,22 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
    - **Weather:** add weather where it fits during the map polish (pieces 13–19). 101 of 139 maps have none.
    - **Acro Bike:** add it only together with Acro rail spots, during the map polish. Otherwise skip it.
    - **Title screen and intro speech:** check both in mGBA during the art audit (piece 21).
-   - Sol's gap check is pending in thread f809def5.
+   - Sol's gap check came back in thread f809def5.
+9. **Sol's gap check (Victor, 2026-11-30):**
+   - **Fixes, no decision needed:**
+     - the clock is never initialized, so berries and daily resets can't work (fix first, in piece 5);
+     - the regional Pokédex list (154 entries) is missing most gift lines, so append them in piece 8 without renumbering;
+     - Machop has no direct source (piece 8);
+     - Running Shoes, the Repel prompt and the Hall of Fame PC already work.
+   - **Victor's calls:**
+     - Add a reusable Escape Rope, and allow escaping in every cave where it is safe (pieces 11 and 27).
+     - Add the Itemfinder, with hidden items kept as in Emerald. Evolution items are never hidden-only.
+     - Add the Wailmer Pail.
+     - Skip the full PokéNav.
+     - Fly lands at a landmark in towns without a clinic.
+     - Every gift line joins the regional Pokédex. The diploma needs everything except the Mythicals.
+     - **The Town Map opens straight from the Start menu** (a MAP entry), not as a key item, to save clicks. It uses the same Badge 5 and destination checks if it can launch Fly.
+     - Claude renames "SOMEONE'S PC" in the dialogue pass.
 
 **Order:** settle Victor's content decisions first, because new features bring new maps and lines. Then build the features and run the balance pass. The map polish comes after that, so it covers the final content. The dialogue, art and audio passes follow, and the release checks run last on the frozen ROM.
 
