@@ -46757,3 +46757,646 @@ diff --git a/src/mass_outbreak.c b/src/mass_outbreak.c
      if (gSaveBlock1Ptr->outbreakDaysLeft == 0)
          return FALSE;
  
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1359,7 +1359,7 @@
+ #define FLAG_MERIDIAN_GIFT_ANORITH                                0x4E5
+ #define FLAG_MERIDIAN_GIFT_DITTO                                  0x4E6
+ #define FLAG_MERIDIAN_DIPLOMA_RECEIVED                             0x4E7
+-#define FLAG_UNUSED_0x4E8                                           0x4E8 // Unused Flag
++#define FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED                     0x4E8
+ #define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
+ #define FLAG_UNUSED_0x4EA                                           0x4EA // Unused Flag
+ #define FLAG_UNUSED_0x4EB                                           0x4EB // Unused Flag
+diff --git a/include/config/overworld.h b/include/config/overworld.h
+--- a/include/config/overworld.h
++++ b/include/config/overworld.h
+@@ -8,7 +8,7 @@
+ // Other settings
+ #define OW_POISON_DAMAGE                GEN_LATEST // In Gen4, Pokémon no longer faint from Poison in the overworld. In Gen5+, they no longer take damage at all.
+ #define OW_DOUBLE_APPROACH_WITH_ONE_MON FALSE      // If enabled, you can be spotted by two trainers at the same time even if you only have one eligible Pokémon in your party.
+-#define OW_HIDE_REPEAT_MAP_POPUP        FALSE      // If enabled, map popups will not appear if entering a map with the same Map Section Id as the last.
++#define OW_HIDE_REPEAT_MAP_POPUP        TRUE       // If enabled, map popups will not appear if entering a map with the same Map Section Id as the last.
+ #define OW_WHITEOUT_CUTSCENE            GEN_3 // In Gen4+, whiting out shows an additional message and post whiteout event script cutscene with a healing NPC. (While this change was also in FRLG, for the sake of simplicity, setting this to GEN_3 will result in RSE behavior.)
+ #define OW_DEFOG_FIELD_MOVE             FALSE      // If enabled, Defog can be used as a Field Move as seen in DPPt.
+ #define OW_ROCK_CLIMB_FIELD_MOVE        FALSE      // If enabled, Rock Climb can be used as a Field Move as seen in DPPt.
+@@ -16,9 +16,9 @@
+ 
+ // Item Obtain Description Box
+ #define OW_ITEM_DESCRIPTIONS_OFF        0   // never show descriptions
+-#define OW_ITEM_DESCRIPTIONS_FIRST_TIME 1   // show first time (** SAVE-BREAKING - see struct SaveBlock3 **)
++#define OW_ITEM_DESCRIPTIONS_FIRST_TIME 1   // Show once per item with a SaveBlock3 history bit.
+ #define OW_ITEM_DESCRIPTIONS_ALWAYS     2   // always show description
+-#define OW_SHOW_ITEM_DESCRIPTIONS       OW_ITEM_DESCRIPTIONS_OFF    // If enabled, item descriptions/images will be shown when finding items.
++#define OW_SHOW_ITEM_DESCRIPTIONS       OW_ITEM_DESCRIPTIONS_FIRST_TIME // Show descriptions on the first pickup of each item.
+ 
+ // These generational defines only make a distinction for Berries and the OW_PC_MOVE_ORDER
+ #define GEN_6_XY GEN_6
+diff --git a/include/global.h b/include/global.h
+--- a/include/global.h
++++ b/include/global.h
+@@ -262,15 +262,16 @@
+ #if FNPC_ENABLE_NPC_FOLLOWERS
+     struct NPCFollower NPCfollower;
+ #endif
+-#if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
+-    u8 itemFlags[ITEM_FLAGS_COUNT];
+-#endif
+ #if USE_DEXNAV_SEARCH_LEVELS == TRUE
+     u8 dexNavSearchLevels[NUM_SPECIES];
+ #endif
+     u8 dexNavChain;
+ #if APRICORN_TREE_COUNT > 0
+     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
++#endif
++#if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
++    // Append to preserve the existing offsets in legacy saves.
++    u8 itemFlags[ITEM_FLAGS_COUNT];
+ #endif
+ }; /* max size 1624 bytes */
+ 
+diff --git a/src/new_game.c b/src/new_game.c
+--- a/src/new_game.c
++++ b/src/new_game.c
+@@ -101,7 +101,7 @@
+ // L=A isnt set here for some reason.
+ static void SetDefaultOptions(void)
+ {
+-    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_MID;
++    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
+     gSaveBlock2Ptr->optionsWindowFrameType = 0;
+     gSaveBlock2Ptr->optionsSound = OPTIONS_SOUND_MONO;
+     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
+@@ -262,7 +262,8 @@
+ static void ResetItemFlags(void)
+ {
+ #if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
+-    memset(&gSaveBlock3Ptr->itemFlags, 0, sizeof(gSaveBlock3Ptr->itemFlags));
++    memset(gSaveBlock3Ptr->itemFlags, 0, sizeof(gSaveBlock3Ptr->itemFlags));
++    FlagSet(FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED);
+ #endif
+ }
+ 
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -228,6 +228,7 @@
+ EWRAM_DATA static struct WarpData sFixedDiveWarp = {0};
+ EWRAM_DATA static struct WarpData sFixedHoleWarp = {0};
+ EWRAM_DATA static mapsec_u16_t sLastMapSectionId = 0;
++EWRAM_DATA static u16 sLastSeamSource = MAP_UNDEFINED;
+ EWRAM_DATA static struct InitialPlayerAvatarState sInitialPlayerAvatarState = {0};
+ EWRAM_DATA static enum Species sAmbientCrySpecies = SPECIES_NONE;
+ EWRAM_DATA static bool8 sIsAmbientCryWaterMon = FALSE;
+@@ -896,6 +897,8 @@
+ 
+ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
+ {
++    bool32 returningAcrossSeam = sLastSeamSource == (mapGroup << 8 | mapNum);
++    sLastSeamSource = gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum;
+     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
+ 
+     // Dont transition map music between BF Outside West/East
+@@ -941,7 +944,7 @@
+ 
+     if (OW_HIDE_REPEAT_MAP_POPUP)
+     {
+-        if (gMapHeader.regionMapSectionId != sLastMapSectionId)
++        if (!returningAcrossSeam && gMapHeader.regionMapSectionId != sLastMapSectionId)
+             ShowMapNamePopup();
+     }
+     else
+@@ -958,6 +961,7 @@
+     bool8 isOutdoors;
+     bool8 isIndoors;
+ 
++    sLastSeamSource = MAP_UNDEFINED;
+     LoadCurrentMapData();
+     MeridianFly_MarkVisited(gMapHeader.regionMapSectionId);
+     if (!(sObjectEventLoadFlag & SKIP_OBJECT_EVENT_LOAD))
+@@ -2980,6 +2984,15 @@
+     if (gSaveFileStatus == SAVE_STATUS_ERROR)
+         ResetWinStreaks();
+ 
++#if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
++    if (!FlagGet(FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED))
++    {
++        // Old saves cannot tell us about items that were used, sold or traded.
++        memset(gSaveBlock3Ptr->itemFlags, 0xFF, sizeof(gSaveBlock3Ptr->itemFlags));
++        FlagSet(FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED);
++    }
++#endif
++    sLastSeamSource = MAP_UNDEFINED;
+     InitMeridianVsSeekerOnContinue();
+     MigrateMeridianRivalTrainerFlags();
+     MigrateMeridianFerryTrainerFlags();
+@@ -4549,7 +4562,10 @@
+ bool8 GetSetItemObtained(enum Item item, enum ItemObtainFlags caseId)
+ {
+ #if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
+-    u8 index = item / 8;
++    if (item >= ITEMS_COUNT)
++        return FALSE;
++
++    u32 index = item / 8;
+     u8 bit = item % 8;
+     u8 mask = 1 << bit;
+     switch (caseId)
+diff --git a/include/config/fishing.h b/include/config/fishing.h
+--- a/include/config/fishing.h
++++ b/include/config/fishing.h
+@@ -2,7 +2,7 @@
+ #define GUARD_CONFIG_FISHING_H
+ 
+ #define I_FISHING_BITE_ODDS         GEN_LATEST // In Gen 1 and Gen 2, the Old Rod has a 100% chance for a bite, Good Rod has a 66% chance for a bite, and Super Rod has a 50% chance for a bite. In Gen 3, all rods have a base 50% chance for a bite. In Gen 4 onwards, the Old Rod has a base 25% chance for a bite, Good Rod has a 50% chance for a bite, and Super Rod has a 75% chance for a bite.
+-#define I_FISHING_MINIGAME          GEN_3      // Each generation uses a variation of reeling in Pokémon once they have been hooked. NOTE: Only the Gen 1/2 and Gen 3 minigames are implemented right now!
++#define I_FISHING_MINIGAME          GEN_LATEST // Gen 1/2 waits for A, Gen 3 times A, Gen 4 and later hook automatically in Meridian.
+ #define I_FISHING_ENVIRONMENT       GEN_LATEST // In Gen 3, the battle environment when fighting a hooked Pokémon is based on the tile the player is standing on. In Gen 4 onwards, the environment is based on tile that is being fished in, resulting in it usually being a water environment.
+ #define I_FISHING_STICKY_BOOST      GEN_LATEST // In Gen 3, a Pokemon with Suction Cups or Sticky Hold in the first slot of the party causes the chance for a bite to increase by about 35%. In Gen 4 onwards, it doubles the base bite chance.
+ #define I_FISHING_FOLLOWER_BOOST    FALSE      // In HGSS, fishing bite odds are increased depending on the friendship of the current following Pokémon.
+diff --git a/src/fishing.c b/src/fishing.c
+--- a/src/fishing.c
++++ b/src/fishing.c
+@@ -301,8 +301,10 @@
+         task->tStep = FISHING_A_PRESS_NO_MINIGAME;
+         break;
+     case GEN_3:
++        task->tStep = FISHING_WAIT_FOR_A;
++        break;
+     default:
+-        task->tStep = FISHING_WAIT_FOR_A;
++        task->tStep = FISHING_MON_ON_HOOK;
+         break;
+     }
+     return TRUE;
+diff --git a/include/constants/field_specials.h b/include/constants/field_specials.h
+--- a/include/constants/field_specials.h
++++ b/include/constants/field_specials.h
+@@ -54,10 +54,11 @@
+     SCROLL_MULTI_BATTLE_TENT_RULES,
+     SCROLL_MULTI_BADGES,
+     SCROLL_MULTI_SILPHCO_FLOORS,
++    SCROLL_MULTI_MERIDIAN_TRAINING_PRIZES,
+ };
+ 
+ #define MAX_SCROLL_MULTI_ON_SCREEN 6
+-#define MAX_SCROLL_MULTI_LENGTH 16
++#define MAX_SCROLL_MULTI_LENGTH 26
+ 
+ // Dept Store Floor Numbers
+ enum DeptStoreFloorNumber
+diff --git a/src/field_specials.c b/src/field_specials.c
+--- a/src/field_specials.c
++++ b/src/field_specials.c
+@@ -2356,6 +2356,53 @@
+ #define tTaskId              data[15]
+ // data[9] and [10] unused
+ 
++#define MERIDIAN_TRAINING_PRIZES(F) \
++    F(ITEM_ABILITY_CAPSULE, "Ability Capsule", 50) \
++    F(ITEM_ABILITY_PATCH, "Ability Patch", 200) \
++    F(ITEM_BOTTLE_CAP, "Bottle Cap", 25) \
++    F(ITEM_GOLD_BOTTLE_CAP, "Gold Bottle Cap", 150) \
++    F(ITEM_LONELY_MINT, "Lonely Mint", 50) \
++    F(ITEM_ADAMANT_MINT, "Adamant Mint", 50) \
++    F(ITEM_NAUGHTY_MINT, "Naughty Mint", 50) \
++    F(ITEM_BRAVE_MINT, "Brave Mint", 50) \
++    F(ITEM_BOLD_MINT, "Bold Mint", 50) \
++    F(ITEM_IMPISH_MINT, "Impish Mint", 50) \
++    F(ITEM_LAX_MINT, "Lax Mint", 50) \
++    F(ITEM_RELAXED_MINT, "Relaxed Mint", 50) \
++    F(ITEM_MODEST_MINT, "Modest Mint", 50) \
++    F(ITEM_MILD_MINT, "Mild Mint", 50) \
++    F(ITEM_RASH_MINT, "Rash Mint", 50) \
++    F(ITEM_QUIET_MINT, "Quiet Mint", 50) \
++    F(ITEM_CALM_MINT, "Calm Mint", 50) \
++    F(ITEM_GENTLE_MINT, "Gentle Mint", 50) \
++    F(ITEM_CAREFUL_MINT, "Careful Mint", 50) \
++    F(ITEM_SASSY_MINT, "Sassy Mint", 50) \
++    F(ITEM_TIMID_MINT, "Timid Mint", 50) \
++    F(ITEM_HASTY_MINT, "Hasty Mint", 50) \
++    F(ITEM_JOLLY_MINT, "Jolly Mint", 50) \
++    F(ITEM_NAIVE_MINT, "Naive Mint", 50) \
++    F(ITEM_SERIOUS_MINT, "Serious Mint", 50)
++
++#define MERIDIAN_PRIZE_DATA(item, name, price) { item, price },
++static const struct
++{
++    u16 item;
++    u16 price;
++} sMeridianTrainingPrizes[] =
++{
++    MERIDIAN_TRAINING_PRIZES(MERIDIAN_PRIZE_DATA)
++};
++#undef MERIDIAN_PRIZE_DATA
++
++bool32 MeridianGetTrainingPrize(void)
++{
++    if (gSpecialVar_Result >= ARRAY_COUNT(sMeridianTrainingPrizes))
++        return FALSE;
++    gSpecialVar_0x8008 = sMeridianTrainingPrizes[gSpecialVar_Result].price;
++    gSpecialVar_0x8009 = sMeridianTrainingPrizes[gSpecialVar_Result].item;
++    return TRUE;
++}
++
+ void ShowScrollableMultichoice(void)
+ {
+     u8 taskId = CreateTask(Task_ShowScrollableMultichoice, 8);
+@@ -2493,6 +2540,14 @@
+         task->tWidth = 12;
+         task->tHeight = 8;
+         task->tKeepOpenAfterSelect = FALSE;
++        task->tTaskId = taskId;
++        break;
++    case SCROLL_MULTI_MERIDIAN_TRAINING_PRIZES:
++        task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
++        task->tNumItems = ARRAY_COUNT(sMeridianTrainingPrizes) + 1;
++        task->tLeft = 10;
++        task->tTop = 1;
++        task->tHeight = 12;
+         task->tTaskId = taskId;
+         break;
+     case SCROLL_MULTI_SILPHCO_FLOORS:
+@@ -2514,6 +2569,7 @@
+     }
+ }
+ 
++#define MERIDIAN_PRIZE_LABEL(item, name, price) COMPOUND_STRING(name "{CLEAR_TO 107}" #price " BP"),
+ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] =
+ {
+     [SCROLL_MULTI_NONE] =
+@@ -2680,6 +2736,11 @@
+         gText_Earthbadge,
+         gText_Exit,
+     },
++    [SCROLL_MULTI_MERIDIAN_TRAINING_PRIZES] =
++    {
++        MERIDIAN_TRAINING_PRIZES(MERIDIAN_PRIZE_LABEL)
++        gText_Exit
++    },
+     [SCROLL_MULTI_SILPHCO_FLOORS] =
+     {
+         gText_11F,
+@@ -2696,6 +2757,9 @@
+         gText_Exit,
+     }
+ };
++
++#undef MERIDIAN_PRIZE_LABEL
++#undef MERIDIAN_TRAINING_PRIZES
+ 
+ static void Task_ShowScrollableMultichoice(u8 taskId)
+ {
+diff --git a/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc b/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc
+--- a/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc
++++ b/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc
+@@ -200,9 +200,47 @@
+ 	lock
+ 	faceplayer
+ 	setvar VAR_TEMP_2, EXCHANGE_CORNER_VITAMIN_CLERK
++	msgbox MeridianExchange_Text_TrainingGear, MSGBOX_YESNO
++	goto_if_eq VAR_RESULT, YES, MeridianExchange_TrainingPrizes
+ 	call BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome
+ 	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin
+ 	end
++
++MeridianExchange_TrainingPrizes:
++	setvar VAR_0x8004, SCROLL_MULTI_MERIDIAN_TRAINING_PRIZES
++	special ShowScrollableMultichoice
++	specialvar VAR_RESULT, MeridianGetTrainingPrize
++	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
++	bufferitemname STR_VAR_1, VAR_0x8009
++	buffernumberstring STR_VAR_2, VAR_0x8008
++	msgbox MeridianExchange_Text_ConfirmPrize, MSGBOX_YESNO
++	goto_if_eq VAR_RESULT, NO, MeridianExchange_TrainingPrizes
++	specialvar VAR_RESULT, GetFrontierBattlePoints
++	goto_if_lt VAR_RESULT, VAR_0x8008, MeridianExchange_NotEnoughPoints
++	additem VAR_0x8009
++	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_ExchangeServiceCorner_EventScript_BagFull
++	copyvar VAR_0x8004, VAR_0x8008
++	special TakeFrontierBattlePoints
++	special UpdateBattlePointsWindow
++	playse SE_SHOP
++	msgbox MeridianExchange_Text_HereYouGo
++	goto MeridianExchange_TrainingPrizes
++
++MeridianExchange_NotEnoughPoints:
++	msgbox BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints
++	goto MeridianExchange_TrainingPrizes
++
++MeridianExchange_Text_TrainingGear:
++	.string "Vitamins on one shelf, training gear on the other.\p"
++	.string "Looking for the training gear today?$"
++
++MeridianExchange_Text_ConfirmPrize:
++	.string "The {STR_VAR_1} costs {STR_VAR_2} BP.\n"
++	.string "Shall I wrap it up?$"
++
++MeridianExchange_Text_HereYouGo:
++	.string "Here you go! Give it to a partner\n"
++	.string "who's ready to put it to work.$"
+ 
+ BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin::
+ 	setvar VAR_0x8004, SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR
+diff --git a/include/constants/script_menu.h b/include/constants/script_menu.h
+--- a/include/constants/script_menu.h
++++ b/include/constants/script_menu.h
+@@ -169,6 +169,9 @@
+     MULTI_HOF_VICTORIES_QUIT,
+     MULTI_EGGS_VICTORIES_QUIT,
+     MULTI_HOF_EGGS_VICTORIES_QUIT,
++    MULTI_MERIDIAN_JUDGE,
++    MULTI_MERIDIAN_HYPER_CAP,
++    MULTI_MERIDIAN_HYPER_STAT,
+ };
+ 
+ #define MULTI_NONE 255
+diff --git a/src/data/script_menu.h b/src/data/script_menu.h
+--- a/src/data/script_menu.h
++++ b/src/data/script_menu.h
+@@ -1131,6 +1131,32 @@
+ {
+     const struct MenuAction *list;
+     u8 count;
++};
++
++static const struct MenuAction sMeridianJudgeOptions[] =
++{
++    { COMPOUND_STRING("Judge a Pokémon") },
++    { COMPOUND_STRING("Hyper Train") },
++    { gText_Exit },
++};
++
++static const struct MenuAction sMeridianHyperCapOptions[] =
++{
++    { COMPOUND_STRING("Bottle Cap") },
++    { COMPOUND_STRING("Gold Bottle Cap") },
++    { gText_Exit },
++};
++
++// The order matches the STAT_* enum.
++static const struct MenuAction sMeridianHyperStatOptions[] =
++{
++    { COMPOUND_STRING("HP") },
++    { COMPOUND_STRING("Attack") },
++    { COMPOUND_STRING("Defense") },
++    { COMPOUND_STRING("Speed") },
++    { COMPOUND_STRING("Sp. Atk") },
++    { COMPOUND_STRING("Sp. Def") },
++    { gText_Exit },
+ };
+ 
+ static const struct MultichoiceListStruct sMultichoiceLists[] =
+@@ -1294,6 +1320,9 @@
+     [MULTI_HOF_VICTORIES_QUIT]                         = MULTICHOICE(sMultichoiceList_HOF_Victories_Quit),
+     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
+     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
++    [MULTI_MERIDIAN_JUDGE] = MULTICHOICE(sMeridianJudgeOptions),
++    [MULTI_MERIDIAN_HYPER_CAP] = MULTICHOICE(sMeridianHyperCapOptions),
++    [MULTI_MERIDIAN_HYPER_STAT] = MULTICHOICE(sMeridianHyperStatOptions),
+ };
+ 
+ const u8 *const gStdStrings[] =
+diff --git a/data/specials.inc b/data/specials.inc
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -657,3 +657,6 @@
+ 	def_special MeridianResolveStarterChoice
+ 	def_special MeridianDailyBerry
+ 	def_special MeridianDailyOutbreakReport
++	def_special MeridianGetTrainingPrize
++	def_special MeridianHyperTrainingStatus
++	def_special MeridianHyperTrainForCap
+diff --git a/src/script_pokemon_util.c b/src/script_pokemon_util.c
+--- a/src/script_pokemon_util.c
++++ b/src/script_pokemon_util.c
+@@ -250,6 +250,65 @@
+     CalculatePlayerPartyCount();
+ }
+ 
++static bool32 CanHyperTrainMonStat(struct Pokemon *mon, u32 stat)
++{
++    return !GetMonData(mon, MON_DATA_HYPER_TRAINED_HP + stat)
++        && GetMonData(mon, MON_DATA_HP_IV + stat) < MAX_PER_STAT_IVS;
++}
++
++static void SetMonHyperTrained(struct Pokemon *mon, u32 stat)
++{
++    u32 value = TRUE;
++    SetMonData(mon, MON_DATA_HYPER_TRAINED_HP + stat, &value);
++}
++
++static struct Pokemon *GetMeridianHyperTrainingMon(void)
++{
++    u32 slot = gSpecialVar_0x8004;
++    if (slot >= CalculatePlayerPartyCount())
++        return NULL;
++    return &gParties[B_TRAINER_PLAYER][slot];
++}
++
++u16 MeridianHyperTrainingStatus(void)
++{
++    struct Pokemon *mon = GetMeridianHyperTrainingMon();
++    if (mon == NULL || GetMonData(mon, MON_DATA_IS_EGG) || GetMonData(mon, MON_DATA_LEVEL) < 50)
++        return 0;
++
++    for (u32 stat = 0; stat < NUM_STATS; stat++)
++        if (CanHyperTrainMonStat(mon, stat))
++            return 1;
++
++    return 2;
++}
++
++bool32 MeridianHyperTrainForCap(void)
++{
++    if (MeridianHyperTrainingStatus() != 1)
++        return FALSE;
++
++    struct Pokemon *mon = GetMeridianHyperTrainingMon();
++    u32 stat = gSpecialVar_0x8005;
++    if (gSpecialVar_0x8008 == ITEM_GOLD_BOTTLE_CAP)
++    {
++        if (!RemoveBagItem(ITEM_GOLD_BOTTLE_CAP, 1))
++            return FALSE;
++        for (stat = 0; stat < NUM_STATS; stat++)
++            if (CanHyperTrainMonStat(mon, stat))
++                SetMonHyperTrained(mon, stat);
++    }
++    else
++    {
++        if (stat >= NUM_STATS || !CanHyperTrainMonStat(mon, stat) || !RemoveBagItem(ITEM_BOTTLE_CAP, 1))
++            return FALSE;
++        SetMonHyperTrained(mon, stat);
++    }
++
++    CalculateMonStats(mon);
++    return TRUE;
++}
++
+ void CanHyperTrain(struct ScriptContext *ctx)
+ {
+     u32 stat = ScriptReadByte(ctx);
+@@ -270,15 +329,7 @@
+         return;
+     }
+ 
+-    if (!GetMonData(&gParties[B_TRAINER_PLAYER][partyIndex], MON_DATA_HYPER_TRAINED_HP + stat)
+-     && GetMonData(&gParties[B_TRAINER_PLAYER][partyIndex], MON_DATA_HP_IV + stat) < MAX_PER_STAT_IVS)
+-    {
+-        gSpecialVar_Result = TRUE;
+-    }
+-    else
+-    {
+-        gSpecialVar_Result = FALSE;
+-    }
++    gSpecialVar_Result = CanHyperTrainMonStat(&gParties[B_TRAINER_PLAYER][partyIndex], stat);
+ }
+ 
+ void HyperTrain(struct ScriptContext *ctx)
+@@ -299,8 +350,7 @@
+         return;
+     }
+ 
+-    bool32 data = TRUE;
+-    SetMonData(&gParties[B_TRAINER_PLAYER][partyIndex], MON_DATA_HYPER_TRAINED_HP + stat, &data);
++    SetMonHyperTrained(&gParties[B_TRAINER_PLAYER][partyIndex], stat);
+     CalculateMonStats(&gParties[B_TRAINER_PLAYER][partyIndex]);
+ }
+ 
+diff --git a/data/maps/BattleFrontier_Lounge1/scripts.inc b/data/maps/BattleFrontier_Lounge1/scripts.inc
+--- a/data/maps/BattleFrontier_Lounge1/scripts.inc
++++ b/data/maps/BattleFrontier_Lounge1/scripts.inc
+@@ -5,11 +5,102 @@
+ BattleFrontier_Lounge1_EventScript_Breeder::
+ 	lock
+ 	faceplayer
++	message MeridianJudge_Text_Welcome
++	waitmessage
++	multichoice 15, 4, MULTI_MERIDIAN_JUDGE, FALSE
++	goto_if_eq VAR_RESULT, 1, MeridianJudge_ChooseCap
++	goto_if_ne VAR_RESULT, 0, BattleFrontier_Lounge1_EventScript_EndBreederComments
+ 	call_if_unset FLAG_MET_BATTLE_FRONTIER_BREEDER, BattleFrontier_Lounge1_EventScript_BreederIntro
+ 	call_if_set FLAG_MET_BATTLE_FRONTIER_BREEDER, BattleFrontier_Lounge1_EventScript_AlreadyMetBreeder
+ 	setflag FLAG_MET_BATTLE_FRONTIER_BREEDER
+ 	goto BattleFrontier_Lounge1_EventScript_ChooseMonToShowBreeder
+ 	end
++
++MeridianJudge_ChooseCap:
++	message MeridianJudge_Text_Caps
++	waitmessage
++	multichoice 15, 4, MULTI_MERIDIAN_HYPER_CAP, FALSE
++	goto_if_eq VAR_RESULT, 0, MeridianJudge_SilverCap
++	goto_if_ne VAR_RESULT, 1, BattleFrontier_Lounge1_EventScript_EndBreederComments
++	setvar VAR_0x8008, ITEM_GOLD_BOTTLE_CAP
++	goto MeridianJudge_ChooseTrainingMon
++
++MeridianJudge_SilverCap:
++	setvar VAR_0x8008, ITEM_BOTTLE_CAP
++	goto MeridianJudge_ChooseTrainingMon
++
++MeridianJudge_ChooseTrainingMon:
++	checkitem VAR_0x8008
++	goto_if_eq VAR_RESULT, FALSE, MeridianJudge_NeedCap
++	msgbox MeridianJudge_Text_ChooseMon
++	special ChoosePartyMon
++	goto_if_ge VAR_0x8004, PARTY_SIZE, BattleFrontier_Lounge1_EventScript_EndBreederComments
++	specialvar VAR_RESULT, MeridianHyperTrainingStatus
++	goto_if_eq VAR_RESULT, 0, MeridianJudge_NotReady
++	goto_if_eq VAR_RESULT, 2, MeridianJudge_AlreadyTrained
++	goto_if_eq VAR_0x8008, ITEM_GOLD_BOTTLE_CAP, MeridianJudge_ConfirmTraining
++	message MeridianJudge_Text_PickStat
++	waitmessage
++	multichoice 21, 1, MULTI_MERIDIAN_HYPER_STAT, FALSE
++	goto_if_ge VAR_RESULT, NUM_STATS, BattleFrontier_Lounge1_EventScript_EndBreederComments
++	copyvar VAR_0x8005, VAR_RESULT
++	goto MeridianJudge_ConfirmTraining
++
++MeridianJudge_ConfirmTraining:
++	bufferitemname STR_VAR_1, VAR_0x8008
++	msgbox MeridianJudge_Text_ConfirmTraining, MSGBOX_YESNO
++	goto_if_eq VAR_RESULT, NO, BattleFrontier_Lounge1_EventScript_EndBreederComments
++	specialvar VAR_RESULT, MeridianHyperTrainForCap
++	goto_if_eq VAR_RESULT, FALSE, MeridianJudge_AlreadyTrained
++	playfanfare MUS_OBTAIN_ITEM
++	waitfanfare
++	msgbox MeridianJudge_Text_Done
++	goto BattleFrontier_Lounge1_EventScript_EndBreederComments
++
++MeridianJudge_NeedCap:
++	msgbox MeridianJudge_Text_NeedCap
++	goto BattleFrontier_Lounge1_EventScript_EndBreederComments
++
++MeridianJudge_NotReady:
++	msgbox MeridianJudge_Text_NotReady
++	goto BattleFrontier_Lounge1_EventScript_EndBreederComments
++
++MeridianJudge_AlreadyTrained:
++	msgbox MeridianJudge_Text_AlreadyTrained
++	goto BattleFrontier_Lounge1_EventScript_EndBreederComments
++
++MeridianJudge_Text_Welcome:
++	.string "Come in! Here for a little advice, or\n"
++	.string "shall we do some training?$"
++
++MeridianJudge_Text_Caps:
++	.string "One stat with silver. Every stat that\n"
++	.string "needs it with gold.$"
++
++MeridianJudge_Text_ChooseMon:
++	.string "Which partner shall we train?$"
++
++MeridianJudge_Text_PickStat:
++	.string "Which stat shall we work on?$"
++
++MeridianJudge_Text_ConfirmTraining:
++	.string "Shall we use your {STR_VAR_1}?$"
++
++MeridianJudge_Text_Done:
++	.string "That's the way! All that hard work\n"
++	.string "shows in your partner's stats.$"
++
++MeridianJudge_Text_NeedCap:
++	.string "Bring me a cap from the EXCHANGE\n"
++	.string "CORNER and we'll get started.$"
++
++MeridianJudge_Text_NotReady:
++	.string "Bring me a hatched Pokémon at\n"
++	.string "level 50 or higher. Then we can train.$"
++
++MeridianJudge_Text_AlreadyTrained:
++	.string "No training needed there.\n"
++	.string "Keep your cap for another day.$"
+ 
+ BattleFrontier_Lounge1_EventScript_ChooseMonToShowBreeder::
+ 	chooseboxmon
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -228,7 +228,7 @@
+ EWRAM_DATA static struct WarpData sFixedDiveWarp = {0};
+ EWRAM_DATA static struct WarpData sFixedHoleWarp = {0};
+ EWRAM_DATA static mapsec_u16_t sLastMapSectionId = 0;
+-EWRAM_DATA static u16 sLastSeamSource = MAP_UNDEFINED;
++EWRAM_DATA static u16 sLastSeamSource = 0;
+ EWRAM_DATA static struct InitialPlayerAvatarState sInitialPlayerAvatarState = {0};
+ EWRAM_DATA static enum Species sAmbientCrySpecies = SPECIES_NONE;
+ EWRAM_DATA static bool8 sIsAmbientCryWaterMon = FALSE;
+diff --git a/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc b/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc
+--- a/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc
++++ b/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc
+@@ -201,10 +201,13 @@
+ 	faceplayer
+ 	setvar VAR_TEMP_2, EXCHANGE_CORNER_VITAMIN_CLERK
+ 	msgbox MeridianExchange_Text_TrainingGear, MSGBOX_YESNO
+-	goto_if_eq VAR_RESULT, YES, MeridianExchange_TrainingPrizes
++	goto_if_eq VAR_RESULT, YES, MeridianExchange_OpenTrainingPrizes
+ 	call BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome
+ 	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin
+ 	end
++
++MeridianExchange_OpenTrainingPrizes:
++	special ShowBattlePointsWindow
+ 
+ MeridianExchange_TrainingPrizes:
+ 	setvar VAR_0x8004, SCROLL_MULTI_MERIDIAN_TRAINING_PRIZES

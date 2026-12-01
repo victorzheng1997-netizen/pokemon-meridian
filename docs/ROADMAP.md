@@ -197,6 +197,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - **No repeat location banner** when crossing back over the same seam (`OW_HIDE_REPEAT_MAP_POPUP`).
      - **Competitive items in the Gauntlet prize shop:** Mints, Ability Capsule, Ability Patch, and Bottle and Gold Bottle Caps, plus a stat-judge NPC like Emerald's Battle Frontier has. These are official items, so the Gen 9 standards hold.
      - **Tests:** each option in mGBA on a new game and on a legacy Continue, and each shop item used in the field.
+     - **Built 2026-11-30, awaiting Claude's review.** Fast text, first-pickup descriptions, automatic fishing hooks and seam banner suppression are in the ROM. The Exchange Corner carries training items, and the existing IV judge offers Hyper Training. See [quality-of-life options](phase7/QOL_OPTIONS.md).
   11. **DexNav** (Victor, 2026-11-30): the engine's DexNav (`DEXNAV_ENABLED`), for searching a route for a chosen Pokémon to help with one-save Pokédex completion.
      - **Design first:** how it opens (Start menu or a registered key item), when it's received, and where it's off (the Safari Zone, the Gauntlet, scripted scenes).
      - Its hidden abilities, egg moves and chains use the engine's own rules. Every result stays Gen 9 legal.
