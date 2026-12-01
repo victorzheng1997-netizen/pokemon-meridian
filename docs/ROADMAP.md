@@ -125,7 +125,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - **Victor, 2026-11-30:** After the Hall of Fame, the Reedcross float maker gives the two unpicked Hoenn starters, including Mudkip if it was unpicked. Bellmouth Museum revives the other fossil. The first choices stay available at their original points in the story.
      - **Victor, 2026-11-30:** After the Hall of Fame, the keeper outside the Clayturn Day Care gives one Ditto for breeding. Peta's Eevee remains a one-time gift. Ditto is outside the regional Pokédex.
      - **Victor, 2026-12-01, hidden abilities:**
-       - **Starters:** Turtwig and Fennekin always come with their hidden ability, Shell Armor and Magician, on new games. Froakie keeps Battle Bond.
+       - **Starters:** Turtwig and Fennekin always come with their hidden ability, Shell Armor and Magician, on new games. This matches Froakie, which already comes with its hidden ability Protean and gets Battle Bond only on evolving into Greninja. It also covers Larch's later gifts of the unpicked starters; an unpicked Froakie gets Protean but no Battle Bond.
        - **Postgame Gen 3 gifts:** the player chooses the normal or hidden ability.
        - **Mudkip line:** its hidden ability becomes Swift Swim, Mega Swampert's official ability, instead of Damp. This is the second approved Gen 9 data exception after Battle Bond, scoped to the Mudkip line.
        - **Who builds it:** Sol, as the first change in piece 13, so the League batches use the final abilities.
