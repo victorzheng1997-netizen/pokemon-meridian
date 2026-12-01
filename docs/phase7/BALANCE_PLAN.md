@@ -56,7 +56,22 @@ Give Renn a dedicated regression from the pre-Gym checkpoint for each starter. U
 
 ### Petra's approved replacement AI
 
-Petra alone gains `AI_FLAG_SMART_MON_CHOICES`. The matched Fennekin Exp. Share-off probes at ace+2 gave 18/20 wins with the original flags, 15/20 with Smart Mon Choices, and 18/20 with both experimental flags. The shared release candidate `39215e765c09f51854b633bfb8cb03771020bb42c481a8915d4ff29cad1b0f38` returned 16/20 with Smart Mon Choices and turn-one parity at 48 / 48. Smart Switching is outside the approved change.
+Petra alone gains `AI_FLAG_SMART_MON_CHOICES`. The matched Fennekin Exp. Share-off probes at ace+2 gave 18/20 wins with the original flags, 15/20 with Smart Mon Choices, and 18/20 with both experimental flags. The shared release candidate `39215e765c09f51854b633bfb8cb03771020bb42c481a8915d4ff29cad1b0f38` returned 16/20 with Smart Mon Choices and turn-one parity at 48 / 48. The compiled trainer flag comparison found one difference across all difficulty records, bit 17 on normal-difficulty Petra.
+
+### Orrin's reserve damage forecast
+
+Orrin's main Gym party matches the Phase 5 and Phase 6 completion revisions. The Phase 5 Fennekin line beat all four Pokémon at 24 / 24 with Overheat, Rock Tomb and four Super Potions. That guided win preceded the seeded campaign walk, which began at Renn. Piece 13 sets hidden abilities on newly received starters. These copied checkpoints retain their saved ability slots. Frogadier stays below its Battle Bond evolution at both tested bands.
+
+In the original Froakie ace+2 run 2, the driver healed Mudbray as Noctowl set Reflect, then switched three times without damaging it. The active native forecast tracked Echoed Voice rising from 19–24 to 58–69 damage as the reserve forecast continued to estimate incoming hits at base power. It also valued physical attacks from reserves at their unscreened damage. Correcting both estimates in the local scripted player let Frogadier stay in for Water Pulse and stopped the repeated switches. Recommend retaining the Gym party and adopting the reserve forecast correction for the piece 16 driver.
+
+| Exp. Share off | Turn-one starter / party max | Original driver | Corrected reserve forecast |
+| --- | --- | ---: | ---: |
+| Fennekin ace+2 | 31 / 31 | 17/20 | 20/20 |
+| Turtwig ace+2 | 31 / 31 | 4/20 | 20/20 |
+| Froakie ace+2 | 31 / 31 | 0/20 | 10/20 |
+| Froakie ace+4, teammates at least Lv. 29 | 33 / 33 | 2/20 | 20/20 |
+
+Each pair used the same 20 pre-battle RNG states, inherited parties and bags, on ROM `9aafc4c2e6c26b4577214d19a88bf257bc21c2589555058451c7e37800efd0a5`. The ace+4 control that raised each party member by the same amount without the Lv. 29 floor won 1/20 on the original driver. These are guide-band diagnostic comparisons. Piece 16 owns the fresh earned parties, restocking and both Exp. Share settings. Local traces and the forecast probe are in `.local/qa/sol-p7-trainer-ai/orrin-followup/`.
 
 ## 15. Items, shops and money
 
