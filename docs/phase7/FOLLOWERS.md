@@ -73,4 +73,11 @@ Not covered by `applymovement`. Check each one specifically:
   - The Gauntlet guard probe: the follower is out in the Tower Lobby, Lounge 1 and the Exchange Corner, and stays in its ball in the Tower Corridor, Pyramid Floor, Factory Pre-Battle Room and Pike Three-Path Room.
   - A door exit from the Day Care to Clayturn keeps the follower.
 - **Merged on main 2026-12-01 over DexNav (19e986d), ROM `c0ea6d23`.** All the checks above re-ran green. Sol's DexNav `giver`, `blocks`, `detector` and `chain` checks also passed with followers on (`.local/qa/claude-p7-dexnav-regress/`).
-- **Not yet run:** the rest of the scene audit list (story scenes, scripted warps, the ferry, Surf, the bike, Fly, ledges, Rayquaza, party changes and the busy maps). The engine handles these natively. They go to the softlock sweep (piece 32) and Neon's routine walks with followers both on and off.
+- **Neon's scene walk (2026-12-01, ROM `c0ea6d23`): 34/34 PASS** (`.local/qa/neon-p7-followers/REPORT.md`).
+  - **Scenes and warps:** every story scene, scripted warp, current, the ferry both ways, and the Rayquaza descent.
+  - **Specials:** Rayquaza as a 64×64 follower (outdoors, and correctly absent indoors), a Regi battle start, the moonlight survey, and Safari entry and exit.
+  - **Movement:** Surf, the Mach Bike, a ledge, Fly, Escape Rope and whiteout.
+  - **Party changes:** a fainted lead, Day Care, a PC swap and a trade all update the follower straight away.
+  - **Busy maps:** clean.
+  - **Starred cases with followers OFF:** all pass.
+  - **One finding not caused by followers:** the Gull's Rest Harbor ferry object can't be talked to from the dock (an elevation mismatch). It's sent to Sol.
