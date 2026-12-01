@@ -6,10 +6,14 @@ from collections import Counter, deque
 from contextlib import redirect_stdout
 from functools import cache
 import json
+import os
 from pathlib import Path
 import re
+import shutil
 import struct
+import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "game"
@@ -1322,7 +1326,98 @@ def deep_map_warnings(source_maps, maps, states, limit):
     if not findings:
         print("  No candidates found in sampled states.")
 
+# The doubles rematch bank intentionally reclaims these dormant Emerald pickups.
+DOUBLE_REMATCH_EMERALD_ITEM_ALIASES = """
+FLAG_ITEM_ROUTE_102_POTION
+FLAG_ITEM_ROUTE_116_X_SPECIAL
+FLAG_ITEM_ROUTE_104_PP_UP
+FLAG_ITEM_ROUTE_105_IRON
+FLAG_ITEM_ROUTE_106_PROTEIN
+FLAG_ITEM_ROUTE_109_PP_UP
+FLAG_ITEM_ROUTE_110_RARE_CANDY
+FLAG_ITEM_ROUTE_110_DIRE_HIT
+FLAG_ITEM_ROUTE_111_TM_SANDSTORM
+FLAG_ITEM_ROUTE_111_STARDUST
+FLAG_ITEM_ROUTE_111_HP_UP
+FLAG_ITEM_ROUTE_112_NUGGET
+FLAG_ITEM_ROUTE_113_MAX_ETHER
+FLAG_ITEM_ROUTE_113_SUPER_REPEL
+FLAG_ITEM_ROUTE_114_RARE_CANDY
+FLAG_ITEM_ROUTE_114_PROTEIN
+FLAG_ITEM_ROUTE_115_SUPER_POTION
+FLAG_ITEM_ROUTE_115_TM_FOCUS_PUNCH
+FLAG_ITEM_ROUTE_115_IRON
+FLAG_ITEM_ROUTE_116_ETHER
+FLAG_ITEM_ROUTE_116_REPEL
+FLAG_ITEM_ROUTE_116_HP_UP
+FLAG_ITEM_ROUTE_117_GREAT_BALL
+FLAG_ITEM_ROUTE_117_REVIVE
+FLAG_ITEM_ROUTE_119_SUPER_REPEL
+FLAG_ITEM_ROUTE_119_ZINC
+FLAG_ITEM_ROUTE_119_ELIXIR_1
+FLAG_ITEM_ROUTE_119_LEAF_STONE
+FLAG_ITEM_ROUTE_119_RARE_CANDY
+FLAG_ITEM_ROUTE_119_HYPER_POTION_1
+FLAG_ITEM_ROUTE_120_NUGGET
+""".split()
+
+
+def validate_trainer_flag_banks(engine, game):
+    toolchain = os.environ.get("TOOLCHAIN") or os.environ.get("DEVKITARM")
+    local_compilers = sorted((engine.parent / "tools").glob("arm-gnu-toolchain-*/bin/arm-none-eabi-gcc"))
+    compiler = (Path(toolchain) / "bin" / "arm-none-eabi-gcc" if toolchain
+                else local_compilers[0] if local_compilers else shutil.which("arm-none-eabi-gcc"))
+    require(compiler is not None, "ARM GCC is required for the trainer flag audit")
+    objcopy = Path(compiler).with_name("arm-none-eabi-objcopy")
+    cc = [compiler, "-DEMERALD", "-I", "include", "-x", "c"]
+    bank_symbols = (
+        ("TRAINER_FLAGS_START", "TRAINER_FLAGS_END"),
+        ("MERIDIAN_TRAINER_FLAGS_START", "MERIDIAN_TRAINER_FLAGS_END"),
+        ("MERIDIAN_TRAINER_FLAGS_2_START", "MERIDIAN_TRAINER_FLAGS_2_END"),
+        ("MERIDIAN_DOUBLE_REMATCH_FLAGS_START", "MERIDIAN_DOUBLE_REMATCH_FLAGS_END"),
+    )
+    header = '#include "constants/flags.h"\n'
+    try:
+        definitions = subprocess.run([*cc, "-E", "-dM", "-"], cwd=engine, input=header, text=True,
+                                     capture_output=True, check=True).stdout
+        flags = sorted(name for name in re.findall(r"^#define (FLAG_\w+)\s", definitions, re.M)
+                       if not name.startswith("FLAG_UNUSED_"))
+        symbols = flags + [bound for bank in bank_symbols for bound in bank]
+        declaration = header + "const unsigned short values[] = {" + ",".join(symbols) + "};\n"
+        # Let the pinned compiler expand both aliases and arithmetic.
+        with TemporaryDirectory() as scratch:
+            obj = Path(scratch) / "flags.o"
+            raw = Path(scratch) / "flags.bin"
+            subprocess.run([*cc, "-c", "-", "-o", obj], cwd=engine, input=declaration, text=True,
+                           capture_output=True, check=True)
+            subprocess.run([objcopy, "-O", "binary", "-j", ".rodata", obj, raw],
+                           capture_output=True, text=True, check=True)
+            values = dict(zip(symbols, struct.unpack(f"<{len(symbols)}H", raw.read_bytes())))
+    except subprocess.CalledProcessError as error:
+        raise ValueError(f"Could not resolve trainer flag constants: {error.stderr.strip()}") from error
+
+    banks = [(values[first], values[last]) for first, last in bank_symbols]
+    rematch_start, rematch_end = banks[-1]
+    allowed = dict(zip(DOUBLE_REMATCH_EMERALD_ITEM_ALIASES, range(rematch_start, rematch_end + 1)))
+    require(len(allowed) == len(DOUBLE_REMATCH_EMERALD_ITEM_ALIASES) == rematch_end - rematch_start + 1,
+            "Doubles rematch flag range changed. Audit its exact Emerald aliases.")
+    require(all(values.get(name) == flag for name, flag in allowed.items()),
+            "Doubles rematch Emerald alias changed")
+    collisions = [f"{name} ({values[name]:#05x})" for name in flags
+                  if name not in allowed and any(start <= values[name] <= end for start, end in banks)]
+    require(not collisions, "Named flags overlap trainer defeat banks: " + ", ".join(collisions))
+    dormant = re.compile(r"\b(?:" + "|".join(allowed) + r")\b")
+    paths = list((game / "data/maps").glob("Meridian*/*.pory"))
+    paths += list((game / "data/maps").glob("Meridian*/map.json"))
+    paths += list((game / "src").glob("*.c"))
+    for path in paths:
+        hit = dormant.search(path.read_text())
+        require(not hit, f"{path}: dormant Emerald flag {hit[0] if hit else ''} is a trainer defeat bit")
+    print("Trainer defeat banks: four checked, 31 dormant Emerald aliases verified.")
+
+
 def validate(warning_limit=12):
+    validate_trainer_flag_banks(ENGINE, GAME)
     groups = read_json(ENGINE / "data/maps/map_groups.json")
     require("gMapGroup_Meridian" in groups["group_order"], "Meridian map group is unregistered")
     registered = set(groups["gMapGroup_Meridian"])

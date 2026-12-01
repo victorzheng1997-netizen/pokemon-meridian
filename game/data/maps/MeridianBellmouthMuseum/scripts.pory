@@ -128,14 +128,6 @@ script(local) MeridianBellmouthMuseum_ReviveFossil {
 }
 
 script(local) MeridianBellmouthMuseum_RemainingFossil {
-    if (!flag(FLAG_MERIDIAN_GIFT_LILEEP) && !flag(FLAG_MERIDIAN_GIFT_ANORITH)) {
-        getcaughtmon(SPECIES_LILEEP)
-        if (var(VAR_RESULT) == TRUE) {
-            setflag(FLAG_MERIDIAN_GIFT_LILEEP)
-        } else {
-            setflag(FLAG_MERIDIAN_GIFT_ANORITH)
-        }
-    }
     if (!flag(FLAG_MERIDIAN_GIFT_LILEEP)) {
         setvar(VAR_0x8006, SPECIES_LILEEP)
     } elif (!flag(FLAG_MERIDIAN_GIFT_ANORITH)) {

@@ -48736,3 +48736,420 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  
  #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
  
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -383,19 +383,20 @@
+ #define FLAG_RECEIVED_AURORA_TICKET          0x13A
+ #define FLAG_RECEIVED_MYSTIC_TICKET          0x13B
+ #define FLAG_RECEIVED_OLD_SEA_MAP            0x13C
+-#define FLAG_WONDER_CARD_UNUSED_1            0x13D // These Wonder Card flags are referenced but never set
+-#define FLAG_WONDER_CARD_UNUSED_2            0x13E
+-#define FLAG_WONDER_CARD_UNUSED_3            0x13F
+-#define FLAG_WONDER_CARD_UNUSED_4            0x140
+-#define FLAG_WONDER_CARD_UNUSED_5            0x141
+-#define FLAG_WONDER_CARD_UNUSED_6            0x142
+-#define FLAG_WONDER_CARD_UNUSED_7            0x143
+-#define FLAG_WONDER_CARD_UNUSED_8            0x144
+-#define FLAG_WONDER_CARD_UNUSED_9            0x145
+-#define FLAG_WONDER_CARD_UNUSED_10           0x146
+-#define FLAG_WONDER_CARD_UNUSED_11           0x147
+-#define FLAG_WONDER_CARD_UNUSED_12           0x148
+-#define FLAG_WONDER_CARD_UNUSED_13           0x149
++// Former unused Wonder Card receipt slots, reserved for permanent Meridian state.
++#define FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE                      0x13D
++#define FLAG_MERIDIAN_GIFT_TREECKO                                0x13E
++#define FLAG_MERIDIAN_GIFT_TORCHIC                                0x13F
++#define FLAG_MERIDIAN_GIFT_MUDKIP                                 0x140
++#define FLAG_MERIDIAN_GIFT_LILEEP                                 0x141
++#define FLAG_MERIDIAN_GIFT_ANORITH                                0x142
++#define FLAG_MERIDIAN_GIFT_DITTO                                  0x143
++#define FLAG_MERIDIAN_DIPLOMA_RECEIVED                            0x144
++#define FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED                    0x145
++#define FLAG_MERIDIAN_RIG_WEST                                    0x146
++#define FLAG_MERIDIAN_RIG_EAST                                    0x147
++#define FLAG_MERIDIAN_RIG_DECK                                    0x148
++#define FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED                    0x149
+ #define FLAG_WONDER_CARD_UNUSED_14           0x14A
+ #define FLAG_WONDER_CARD_UNUSED_15           0x14B
+ #define FLAG_WONDER_CARD_UNUSED_16           0x14C
+@@ -1275,99 +1276,7 @@
+ #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
+ #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
+ 
+-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
+-#define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
+-#define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
+-#define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
+-#define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
+-#define FLAG_UNUSED_0x498                                           0x498 // Unused Flag
+-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
+-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
+-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
+-#define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
+-#define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
+-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
+-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
+-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
+-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
+-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
+-#define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
+-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
+-#define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
+-#define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
+-#define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
+-#define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
+-#define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
+-#define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
+-#define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
+-#define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
+-#define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
+-#define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
+-#define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
+-#define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
+-#define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
+-#define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag
+-#define FLAG_UNUSED_0x4B3                                           0x4B3 // Unused Flag
+-#define FLAG_UNUSED_0x4B4                                           0x4B4 // Unused Flag
+-#define FLAG_UNUSED_0x4B5                                           0x4B5 // Unused Flag
+-#define FLAG_UNUSED_0x4B6                                           0x4B6 // Unused Flag
+-#define FLAG_UNUSED_0x4B7                                           0x4B7 // Unused Flag
+-#define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag
+-#define FLAG_UNUSED_0x4B9                                           0x4B9 // Unused Flag
+-#define FLAG_UNUSED_0x4BA                                           0x4BA // Unused Flag
+-#define FLAG_UNUSED_0x4BB                                           0x4BB // Unused Flag
+-#define FLAG_UNUSED_0x4BC                                           0x4BC // Unused Flag
+-#define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag
+-#define FLAG_UNUSED_0x4BE                                           0x4BE // Unused Flag
+-#define FLAG_UNUSED_0x4BF                                           0x4BF // Unused Flag
+-#define FLAG_UNUSED_0x4C0                                           0x4C0 // Unused Flag
+-#define FLAG_UNUSED_0x4C1                                           0x4C1 // Unused Flag
+-#define FLAG_UNUSED_0x4C2                                           0x4C2 // Unused Flag
+-#define FLAG_UNUSED_0x4C3                                           0x4C3 // Unused Flag
+-#define FLAG_UNUSED_0x4C4                                           0x4C4 // Unused Flag
+-#define FLAG_UNUSED_0x4C5                                           0x4C5 // Unused Flag
+-#define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
+-#define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
+-#define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag
+-#define FLAG_UNUSED_0x4C9                                           0x4C9 // Unused Flag
+-#define FLAG_MERIDIAN_RIG_WEST 0x4CA
+-#define FLAG_MERIDIAN_RIG_EAST 0x4CB
+-#define FLAG_MERIDIAN_RIG_DECK 0x4CC
+-#define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
+-#define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
+-#define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag
+-#define FLAG_UNUSED_0x4D0                                           0x4D0 // Unused Flag
+-#define FLAG_UNUSED_0x4D1                                           0x4D1 // Unused Flag
+-#define FLAG_UNUSED_0x4D2                                           0x4D2 // Unused Flag
+-#define FLAG_UNUSED_0x4D3                                           0x4D3 // Unused Flag
+-#define FLAG_UNUSED_0x4D4                                           0x4D4 // Unused Flag
+-#define FLAG_UNUSED_0x4D5                                           0x4D5 // Unused Flag
+-#define FLAG_UNUSED_0x4D6                                           0x4D6 // Unused Flag
+-#define FLAG_UNUSED_0x4D7                                           0x4D7 // Unused Flag
+-#define FLAG_UNUSED_0x4D8                                           0x4D8 // Unused Flag
+-#define FLAG_UNUSED_0x4D9                                           0x4D9 // Unused Flag
+-#define FLAG_UNUSED_0x4DA                                           0x4DA // Unused Flag
+-#define FLAG_UNUSED_0x4DB                                           0x4DB // Unused Flag
+-#define FLAG_UNUSED_0x4DC                                           0x4DC // Unused Flag
+-#define FLAG_UNUSED_0x4DD                                           0x4DD // Unused Flag
+-#define FLAG_UNUSED_0x4DE                                           0x4DE // Unused Flag
+-#define FLAG_UNUSED_0x4DF                                           0x4DF // Unused Flag
+-#define FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE                      0x4E0
+-#define FLAG_MERIDIAN_GIFT_TREECKO                                0x4E1
+-#define FLAG_MERIDIAN_GIFT_TORCHIC                                0x4E2
+-#define FLAG_MERIDIAN_GIFT_MUDKIP                                 0x4E3
+-#define FLAG_MERIDIAN_GIFT_LILEEP                                 0x4E4
+-#define FLAG_MERIDIAN_GIFT_ANORITH                                0x4E5
+-#define FLAG_MERIDIAN_GIFT_DITTO                                  0x4E6
+-#define FLAG_MERIDIAN_DIPLOMA_RECEIVED                             0x4E7
+-#define FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED                     0x4E8
+-#define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
+-#define FLAG_UNUSED_0x4EA                                           0x4EA // Unused Flag
+-#define FLAG_UNUSED_0x4EB                                           0x4EB // Unused Flag
+-#define FLAG_UNUSED_0x4EC                                           0x4EC // Unused Flag
+-#define FLAG_UNUSED_0x4ED                                           0x4ED // Unused Flag
+-#define FLAG_UNUSED_0x4EE                                           0x4EE // Unused Flag
+-#define FLAG_UNUSED_0x4EF                                           0x4EF // Unused Flag
++// 0x493–0x4EF are reserved for Meridian trainer defeat flags.
+ 
+ #define FLAG_DEFEATED_RUSTBORO_GYM                                  0x4F0
+ #define FLAG_DEFEATED_DEWFORD_GYM                                   0x4F1
+@@ -1644,8 +1553,8 @@
+ #define MERIDIAN_TRAINER_FLAGS_END                   FLAG_UNUSED_0x91F
+ 
+ // Reserved for trainer IDs 923 through 1015, outside the daily-reset range.
+-#define MERIDIAN_TRAINER_FLAGS_2_START               FLAG_UNUSED_0x493
+-#define MERIDIAN_TRAINER_FLAGS_2_END                 FLAG_UNUSED_0x4EF
++#define MERIDIAN_TRAINER_FLAGS_2_START               0x493
++#define MERIDIAN_TRAINER_FLAGS_2_END                 0x4EF
+ 
+ // Daily Flags
+ // These flags are cleared once per day
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -52,6 +52,8 @@
+ #include "oras_dowse.h"
+ #include "palette.h"
+ #include "play_time.h"
++#include "pokedex.h"
++#include "pokemon_storage_system.h"
+ #include "random.h"
+ #include "roamer.h"
+ #include "rotating_gate.h"
+@@ -2974,6 +2976,108 @@
+     FlagSet(FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED);
+ }
+ 
++static bool32 SavedMonMatchesMeridianGift(struct BoxPokemon *mon, enum Species species, u16 metSection)
++{
++    return GetBoxMonData(mon, MON_DATA_SPECIES_OR_EGG) == species
++        && (metSection == MAPSEC_NONE || GetBoxMonData(mon, MON_DATA_MET_LOCATION) == metSection);
++}
++
++static bool32 HasMeridianGiftInPartyOrPC(enum Species species, u16 metSection)
++{
++    for (u32 i = 0; i < PARTY_SIZE; i++)
++    {
++        if (SavedMonMatchesMeridianGift(&gPlayerParty[i].box, species, metSection))
++            return TRUE;
++    }
++    for (u32 box = 0; box < TOTAL_BOXES_COUNT; box++)
++    {
++        for (u32 slot = 0; slot < IN_BOX_COUNT; slot++)
++        {
++            if (SavedMonMatchesMeridianGift(GetBoxedMonPtr(box, slot), species, metSection))
++                return TRUE;
++        }
++    }
++    return FALSE;
++}
++
++static bool32 HasOwnedMeridianGiftSpecies(enum Species species)
++{
++    return GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT)
++        || HasMeridianGiftInPartyOrPC(species, MAPSEC_NONE);
++}
++
++static void MigrateMeridianCollidingFlags(void)
++{
++    if (FlagGet(FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED))
++        return;
++
++    // Only the gift or its evolution supplied these families in supported Meridian saves.
++    static const struct
++    {
++        u16 flag;
++        enum Species family[3];
++    } gifts[] = {
++        {FLAG_MERIDIAN_GIFT_TREECKO, {SPECIES_TREECKO, SPECIES_GROVYLE, SPECIES_SCEPTILE}},
++        {FLAG_MERIDIAN_GIFT_TORCHIC, {SPECIES_TORCHIC, SPECIES_COMBUSKEN, SPECIES_BLAZIKEN}},
++        {FLAG_MERIDIAN_GIFT_MUDKIP, {SPECIES_MUDKIP, SPECIES_MARSHTOMP, SPECIES_SWAMPERT}},
++        {FLAG_MERIDIAN_GIFT_LILEEP, {SPECIES_LILEEP, SPECIES_CRADILY}},
++        {FLAG_MERIDIAN_GIFT_ANORITH, {SPECIES_ANORITH, SPECIES_ARMALDO}},
++    };
++    for (u32 i = 0; i < ARRAY_COUNT(gifts); i++)
++    {
++        for (u32 j = 0; j < ARRAY_COUNT(gifts[i].family); j++)
++        {
++            enum Species species = gifts[i].family[j];
++            if (species != SPECIES_NONE && HasOwnedMeridianGiftSpecies(species))
++            {
++                FlagSet(gifts[i].flag);
++                break;
++            }
++        }
++    }
++    if (CheckBagHasItem(ITEM_ICE_STONE, 1) || HasOwnedMeridianGiftSpecies(SPECIES_GLACEON))
++        FlagSet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE);
++    if (HasMeridianGiftInPartyOrPC(SPECIES_DITTO, MAPSEC_MERIDIAN_CLAYTURN))
++        FlagSet(FLAG_MERIDIAN_GIFT_DITTO);
++
++    // The diploma has no independent receipt. Preserve the actual item history,
++    // including an empty history, and let an eligible player view the diploma again.
++    FlagSet(FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED);
++
++    const struct WarpData *location = &gSaveBlock1Ptr->location;
++    bool32 inMeridian = location->mapGroup == MAP_GROUP(MAP_MERIDIAN_BREAKWATER);
++    bool32 shutdown = FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN);
++    if (!shutdown && !FlagGet(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)
++     && !(inMeridian && IsDrownedGaugeFloor(location->mapNum)))
++    {
++        for (u32 id = TRAINER_MERIDIAN_DROWNED_GAUGE_TARN; id <= TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN; id++)
++            ClearTrainerFlag(id);
++    }
++    if (!shutdown)
++        ClearTrainerFlag(TRAINER_MERIDIAN_VANE);
++
++    bool32 reachedStrait = shutdown
++        && (FlagGet(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN) || FlagGet(FLAG_VISITED_MERIDIAN_LEAGUE)
++         || FlagGet(FLAG_IS_CHAMPION)
++         || (inMeridian && IsMeridianVictoryRoadMap(location->mapNum)));
++    if (!reachedStrait)
++    {
++        for (u32 id = TRAINER_MERIDIAN_STRAIT_EDA; id <= TRAINER_MERIDIAN_STRAIT_NAIA; id++)
++            ClearTrainerFlag(id);
++    }
++
++    // Chapter 5 can account for these old bits too. In that case the optional
++    // Moor and Rig singles are available again while the tag-battle flag stays set.
++    if (!FlagGet(FLAG_BADGE06_GET) || VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 5)
++    {
++        ClearTrainerFlag(TRAINER_MERIDIAN_MOOR_ROAN);
++        ClearTrainerFlag(TRAINER_MERIDIAN_MOOR_MORAG);
++        ClearTrainerFlag(TRAINER_MERIDIAN_MOOR_DUNCAN);
++    }
++
++    FlagSet(FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED);
++}
++
+ void CB2_ContinueSavedGame(void)
+ {
+     u8 trainerHillMapId;
+@@ -2983,6 +3087,8 @@
+     ResetSafariZoneFlag_();
+     if (gSaveFileStatus == SAVE_STATUS_ERROR)
+         ResetWinStreaks();
++
++    MigrateMeridianCollidingFlags();
+ 
+ #if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
+     if (!FlagGet(FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED))
+diff --git a/src/new_game.c b/src/new_game.c
+--- a/src/new_game.c
++++ b/src/new_game.c
+@@ -247,6 +247,7 @@
+     ResetContestLinkResults();
+     SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
+     ResetItemFlags();
++    FlagSet(FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED);
+     ResetDexNav();
+     ClearFollowerNPCData();
+ }
+diff --git a/src/mystery_gift.c b/src/mystery_gift.c
+--- a/src/mystery_gift.c
++++ b/src/mystery_gift.c
+@@ -301,19 +301,20 @@
+     FLAG_RECEIVED_AURORA_TICKET,
+     FLAG_RECEIVED_MYSTIC_TICKET,
+     FLAG_RECEIVED_OLD_SEA_MAP,
+-    FLAG_WONDER_CARD_UNUSED_1,
+-    FLAG_WONDER_CARD_UNUSED_2,
+-    FLAG_WONDER_CARD_UNUSED_3,
+-    FLAG_WONDER_CARD_UNUSED_4,
+-    FLAG_WONDER_CARD_UNUSED_5,
+-    FLAG_WONDER_CARD_UNUSED_6,
+-    FLAG_WONDER_CARD_UNUSED_7,
+-    FLAG_WONDER_CARD_UNUSED_8,
+-    FLAG_WONDER_CARD_UNUSED_9,
+-    FLAG_WONDER_CARD_UNUSED_10,
+-    FLAG_WONDER_CARD_UNUSED_11,
+-    FLAG_WONDER_CARD_UNUSED_12,
+-    FLAG_WONDER_CARD_UNUSED_13,
++    // Receipt indices repurposed for Meridian flags.
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
+     FLAG_WONDER_CARD_UNUSED_14,
+     FLAG_WONDER_CARD_UNUSED_15,
+     FLAG_WONDER_CARD_UNUSED_16,
+@@ -326,11 +327,8 @@
+     if (!IsWonderCardFlagIDInValidRange(value))
+         return FALSE;
+ 
+-    // If flag is set, player has received gift from this card
+-    if (FlagGet(sReceivedGiftFlags[value - WONDER_CARD_FLAG_OFFSET]) == TRUE)
+-        return FALSE;
+-
+-    return TRUE;
++    u16 receiptFlag = sReceivedGiftFlags[value - WONDER_CARD_FLAG_OFFSET];
++    return receiptFlag != 0 && !FlagGet(receiptFlag);
+ }
+ 
+ static int GetNumStampsInMetadata(const struct WonderCardMetadata *data, int size)
+diff --git a/src/event_data.c b/src/event_data.c
+--- a/src/event_data.c
++++ b/src/event_data.c
+@@ -105,7 +105,7 @@
+ 
+ bool32 IsMysteryGiftEnabled(void)
+ {
+-    return FlagGet(FLAG_SYS_MYSTERY_GIFT_ENABLE);
++    return IS_FRLG && FlagGet(FLAG_SYS_MYSTERY_GIFT_ENABLE);
+ }
+ 
+ void ClearMysteryGiftFlags(void)
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -3000,10 +3000,11 @@
+     return FALSE;
+ }
+ 
+-static bool32 HasOwnedMeridianGiftSpecies(enum Species species)
+-{
+-    return GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT)
+-        || HasMeridianGiftInPartyOrPC(species, MAPSEC_NONE);
++static bool32 HasOwnedMeridianGiftSpecies(enum Species species, u16 metSection)
++{
++    return (metSection == MAPSEC_NONE
++         && GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
++        || HasMeridianGiftInPartyOrPC(species, metSection);
+ }
+ 
+ static void MigrateMeridianCollidingFlags(void)
+@@ -3011,33 +3012,35 @@
+     if (FlagGet(FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED))
+         return;
+ 
+-    // Only the gift or its evolution supplied these families in supported Meridian saves.
++    // Older Meridian builds offered Mudkip at the Lab. Only Reedcross
++    // origin establishes that its float maker's gift was received.
+     static const struct
+     {
+         u16 flag;
++        u16 metSection;
+         enum Species family[3];
+     } gifts[] = {
+-        {FLAG_MERIDIAN_GIFT_TREECKO, {SPECIES_TREECKO, SPECIES_GROVYLE, SPECIES_SCEPTILE}},
+-        {FLAG_MERIDIAN_GIFT_TORCHIC, {SPECIES_TORCHIC, SPECIES_COMBUSKEN, SPECIES_BLAZIKEN}},
+-        {FLAG_MERIDIAN_GIFT_MUDKIP, {SPECIES_MUDKIP, SPECIES_MARSHTOMP, SPECIES_SWAMPERT}},
+-        {FLAG_MERIDIAN_GIFT_LILEEP, {SPECIES_LILEEP, SPECIES_CRADILY}},
+-        {FLAG_MERIDIAN_GIFT_ANORITH, {SPECIES_ANORITH, SPECIES_ARMALDO}},
++        {FLAG_MERIDIAN_GIFT_TREECKO, MAPSEC_NONE, {SPECIES_TREECKO, SPECIES_GROVYLE, SPECIES_SCEPTILE}},
++        {FLAG_MERIDIAN_GIFT_TORCHIC, MAPSEC_NONE, {SPECIES_TORCHIC, SPECIES_COMBUSKEN, SPECIES_BLAZIKEN}},
++        {FLAG_MERIDIAN_GIFT_MUDKIP, MAPSEC_MERIDIAN_REEDCROSS, {SPECIES_MUDKIP, SPECIES_MARSHTOMP, SPECIES_SWAMPERT}},
++        {FLAG_MERIDIAN_GIFT_LILEEP, MAPSEC_NONE, {SPECIES_LILEEP, SPECIES_CRADILY}},
++        {FLAG_MERIDIAN_GIFT_ANORITH, MAPSEC_NONE, {SPECIES_ANORITH, SPECIES_ARMALDO}},
+     };
+     for (u32 i = 0; i < ARRAY_COUNT(gifts); i++)
+     {
+         for (u32 j = 0; j < ARRAY_COUNT(gifts[i].family); j++)
+         {
+             enum Species species = gifts[i].family[j];
+-            if (species != SPECIES_NONE && HasOwnedMeridianGiftSpecies(species))
++            if (species != SPECIES_NONE && HasOwnedMeridianGiftSpecies(species, gifts[i].metSection))
+             {
+                 FlagSet(gifts[i].flag);
+                 break;
+             }
+         }
+     }
+-    if (CheckBagHasItem(ITEM_ICE_STONE, 1) || HasOwnedMeridianGiftSpecies(SPECIES_GLACEON))
++    if (CheckBagHasItem(ITEM_ICE_STONE, 1) || HasOwnedMeridianGiftSpecies(SPECIES_GLACEON, MAPSEC_NONE))
+         FlagSet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE);
+-    if (HasMeridianGiftInPartyOrPC(SPECIES_DITTO, MAPSEC_MERIDIAN_CLAYTURN))
++    if (HasOwnedMeridianGiftSpecies(SPECIES_DITTO, MAPSEC_MERIDIAN_CLAYTURN))
+         FlagSet(FLAG_MERIDIAN_GIFT_DITTO);
+ 
+     // The diploma has no independent receipt. Preserve the actual item history,

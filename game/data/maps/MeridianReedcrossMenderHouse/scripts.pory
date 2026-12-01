@@ -87,20 +87,6 @@ script(local) MeridianReedcrossMenderHouse_ChooseAbility {
 }
 
 script(local) MeridianReedcrossMenderHouse_RemainingStarter {
-    if (!flag(FLAG_MERIDIAN_GIFT_TREECKO) && !flag(FLAG_MERIDIAN_GIFT_TORCHIC) && !flag(FLAG_MERIDIAN_GIFT_MUDKIP)) {
-        // Before the species flags existed, only the gift could register Treecko or Torchic.
-        getcaughtmon(SPECIES_TREECKO)
-        if (var(VAR_RESULT) == TRUE) {
-            setflag(FLAG_MERIDIAN_GIFT_TREECKO)
-        } else {
-            getcaughtmon(SPECIES_TORCHIC)
-            if (var(VAR_RESULT) == TRUE) {
-                setflag(FLAG_MERIDIAN_GIFT_TORCHIC)
-            } else {
-                setflag(FLAG_MERIDIAN_GIFT_MUDKIP)
-            }
-        }
-    }
     if (!flag(FLAG_MERIDIAN_GIFT_TREECKO)) {
         setvar(VAR_0x8006, SPECIES_TREECKO)
     } elif (!flag(FLAG_MERIDIAN_GIFT_TORCHIC)) {
