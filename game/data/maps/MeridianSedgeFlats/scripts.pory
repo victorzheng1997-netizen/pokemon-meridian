@@ -114,11 +114,13 @@ script MeridianSedgeFlats_Suicune {
 // Phase 7 piece 3: double-battle pair ODA & ELLA.
 script MeridianSedgeFlats_DoubleSedgeA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_SEDGE, MeridianSedgeFlats_DoubleSedgeIntroA, MeridianSedgeFlats_DoubleSedgeLost, MeridianSedgeFlats_DoubleSedgeNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_SEDGE, MeridianSedgeFlats_DoubleSedgeRematchIntroA, MeridianSedgeFlats_DoubleSedgeLost, MeridianSedgeFlats_DoubleSedgeNotEnough)
     msgbox(format("ODA: She'll be a better Trainer than me before long."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianSedgeFlats_DoubleSedgeB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_SEDGE, MeridianSedgeFlats_DoubleSedgeIntroB, MeridianSedgeFlats_DoubleSedgeLost, MeridianSedgeFlats_DoubleSedgeNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_SEDGE, MeridianSedgeFlats_DoubleSedgeRematchIntroB, MeridianSedgeFlats_DoubleSedgeLost, MeridianSedgeFlats_DoubleSedgeNotEnough)
     msgbox(format("ELLA: Mudbray loves the flats. It sinks right in!"), MSGBOX_AUTOCLOSE)
 }
 
@@ -136,4 +138,12 @@ text MeridianSedgeFlats_DoubleSedgeLost {
 
 text MeridianSedgeFlats_DoubleSedgeNotEnough {
     format("ODA: You'll need two Pokémon for this one, dear.")
+}
+
+text MeridianSedgeFlats_DoubleSedgeRematchIntroA {
+    format("ODA: ELLA's learned a thing or two since you came by.")
+}
+
+text MeridianSedgeFlats_DoubleSedgeRematchIntroB {
+    format("ELLA: I can keep up with Aunt ODA now! Watch!")
 }

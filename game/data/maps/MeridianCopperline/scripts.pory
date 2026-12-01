@@ -266,11 +266,13 @@ script MeridianCopperline_Zapdos {
 // Phase 7 piece 3: double-battle pair GWEN & GUS.
 script MeridianCopperline_DoubleCopperlineA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_COPPERLINE, MeridianCopperline_DoubleCopperlineIntroA, MeridianCopperline_DoubleCopperlineLost, MeridianCopperline_DoubleCopperlineNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_COPPERLINE, MeridianCopperline_DoubleCopperlineRematchIntroA, MeridianCopperline_DoubleCopperlineLost, MeridianCopperline_DoubleCopperlineNotEnough)
     msgbox(format("GWEN: He started over at one. Again."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianCopperline_DoubleCopperlineB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_COPPERLINE, MeridianCopperline_DoubleCopperlineIntroB, MeridianCopperline_DoubleCopperlineLost, MeridianCopperline_DoubleCopperlineNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_COPPERLINE, MeridianCopperline_DoubleCopperlineRematchIntroB, MeridianCopperline_DoubleCopperlineLost, MeridianCopperline_DoubleCopperlineNotEnough)
     msgbox(format("GUS: Three hundred and twelve... no, eleven..."), MSGBOX_AUTOCLOSE)
 }
 
@@ -288,4 +290,12 @@ text MeridianCopperline_DoubleCopperlineLost {
 
 text MeridianCopperline_DoubleCopperlineNotEnough {
     format("GWEN: We battle as a team. Bring two Pokémon and try us.")
+}
+
+text MeridianCopperline_DoubleCopperlineRematchIntroA {
+    format("GWEN: We can spare a minute before the next pole.")
+}
+
+text MeridianCopperline_DoubleCopperlineRematchIntroB {
+    format("GUS: Four hundred and... Oh! Time for a rematch!")
 }

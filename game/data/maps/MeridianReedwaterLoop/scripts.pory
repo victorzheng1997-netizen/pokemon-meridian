@@ -103,11 +103,13 @@ text MeridianReedwaterLoop_NicoRematchIntro {
 // Phase 7 piece 3: double-battle pair LEO & LARA.
 script MeridianReedwaterLoop_DoubleReedwaterA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_REEDWATER, MeridianReedwaterLoop_DoubleReedwaterIntroA, MeridianReedwaterLoop_DoubleReedwaterLost, MeridianReedwaterLoop_DoubleReedwaterNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_REEDWATER, MeridianReedwaterLoop_DoubleReedwaterRematchIntroA, MeridianReedwaterLoop_DoubleReedwaterLost, MeridianReedwaterLoop_DoubleReedwaterNotEnough)
     msgbox(format("LEO: Our Pokémon get along better than we do. Don't tell LARA."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianReedwaterLoop_DoubleReedwaterB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_REEDWATER, MeridianReedwaterLoop_DoubleReedwaterIntroB, MeridianReedwaterLoop_DoubleReedwaterLost, MeridianReedwaterLoop_DoubleReedwaterNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_REEDWATER, MeridianReedwaterLoop_DoubleReedwaterRematchIntroB, MeridianReedwaterLoop_DoubleReedwaterLost, MeridianReedwaterLoop_DoubleReedwaterNotEnough)
     msgbox(format("LARA: I heard that, LEO."), MSGBOX_AUTOCLOSE)
 }
 
@@ -125,4 +127,12 @@ text MeridianReedwaterLoop_DoubleReedwaterLost {
 
 text MeridianReedwaterLoop_DoubleReedwaterNotEnough {
     format("LEO: Just one Pokémon? Come back with two. We'll wait by the reeds.")
+}
+
+text MeridianReedwaterLoop_DoubleReedwaterRematchIntroA {
+    format("LEO: The herons have flown on. Ready for another?")
+}
+
+text MeridianReedwaterLoop_DoubleReedwaterRematchIntroB {
+    format("LARA: All right, LEO. One more before we head home.")
 }

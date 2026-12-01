@@ -119,11 +119,13 @@ text MeridianTidetop_PercyRematchIntro {
 // Phase 7 piece 3: double-battle pair JUNE & JOE.
 script MeridianTidetop_DoubleTidetopA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_TIDETOP, MeridianTidetop_DoubleTidetopIntroA, MeridianTidetop_DoubleTidetopLost, MeridianTidetop_DoubleTidetopNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_TIDETOP, MeridianTidetop_DoubleTidetopRematchIntroA, MeridianTidetop_DoubleTidetopLost, MeridianTidetop_DoubleTidetopNotEnough)
     msgbox(format("JUNE: He'll talk about that battle all the way home."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianTidetop_DoubleTidetopB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_TIDETOP, MeridianTidetop_DoubleTidetopIntroB, MeridianTidetop_DoubleTidetopLost, MeridianTidetop_DoubleTidetopNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_TIDETOP, MeridianTidetop_DoubleTidetopRematchIntroB, MeridianTidetop_DoubleTidetopLost, MeridianTidetop_DoubleTidetopNotEnough)
     msgbox(format("JOE: Next time I'm bringing a bigger Pokémon!"), MSGBOX_AUTOCLOSE)
 }
 
@@ -141,4 +143,12 @@ text MeridianTidetop_DoubleTidetopLost {
 
 text MeridianTidetop_DoubleTidetopNotEnough {
     format("JUNE: Two of us and one of you? Bring another Pokémon. It's only fair.")
+}
+
+text MeridianTidetop_DoubleTidetopRematchIntroA {
+    format("JUNE: JOE's been practicing. He wants you to see.")
+}
+
+text MeridianTidetop_DoubleTidetopRematchIntroB {
+    format("JOE: This time I'm watching what JUNE does, too!")
 }

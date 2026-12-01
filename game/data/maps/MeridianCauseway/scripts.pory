@@ -135,11 +135,13 @@ text MeridianCauseway_SandbarFisherRematchIntro {
 // Phase 7 piece 3: double-battle pair BEA & BEX.
 script MeridianCauseway_DoubleCausewayA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_CAUSEWAY, MeridianCauseway_DoubleCausewayIntroA, MeridianCauseway_DoubleCausewayLost, MeridianCauseway_DoubleCausewayNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_CAUSEWAY, MeridianCauseway_DoubleCausewayRematchIntroA, MeridianCauseway_DoubleCausewayLost, MeridianCauseway_DoubleCausewayNotEnough)
     msgbox(format("BEA: BEX and I finish each other's... sandwiches."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianCauseway_DoubleCausewayB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_CAUSEWAY, MeridianCauseway_DoubleCausewayIntroB, MeridianCauseway_DoubleCausewayLost, MeridianCauseway_DoubleCausewayNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_CAUSEWAY, MeridianCauseway_DoubleCausewayRematchIntroB, MeridianCauseway_DoubleCausewayLost, MeridianCauseway_DoubleCausewayNotEnough)
     msgbox(format("BEX: BEA always takes the left side. I don't mind."), MSGBOX_AUTOCLOSE)
 }
 
@@ -157,4 +159,12 @@ text MeridianCauseway_DoubleCausewayLost {
 
 text MeridianCauseway_DoubleCausewayNotEnough {
     format("BEA: Only one Pokémon? Come back with a friend for it!")
+}
+
+text MeridianCauseway_DoubleCausewayRematchIntroA {
+    format("BEA: Same sides as last time! Ready, BEX?")
+}
+
+text MeridianCauseway_DoubleCausewayRematchIntroB {
+    format("BEX: We brought a new trick. Well, two!")
 }

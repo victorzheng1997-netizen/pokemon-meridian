@@ -169,11 +169,13 @@ text MeridianHushTrench_NoamRematchIntro {
 // Phase 7 piece 3: double-battle pair NIA & NILS.
 script MeridianHushTrench_DoubleHushA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_HUSH, MeridianHushTrench_DoubleHushIntroA, MeridianHushTrench_DoubleHushLost, MeridianHushTrench_DoubleHushNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_HUSH, MeridianHushTrench_DoubleHushRematchIntroA, MeridianHushTrench_DoubleHushLost, MeridianHushTrench_DoubleHushNotEnough)
     msgbox(format("NIA: The water's warmer near the old station."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianHushTrench_DoubleHushB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_HUSH, MeridianHushTrench_DoubleHushIntroB, MeridianHushTrench_DoubleHushLost, MeridianHushTrench_DoubleHushNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_HUSH, MeridianHushTrench_DoubleHushRematchIntroB, MeridianHushTrench_DoubleHushLost, MeridianHushTrench_DoubleHushNotEnough)
     msgbox(format("NILS: Mind the currents by the stones. They pull harder than they look."), MSGBOX_AUTOCLOSE)
 }
 
@@ -191,4 +193,12 @@ text MeridianHushTrench_DoubleHushLost {
 
 text MeridianHushTrench_DoubleHushNotEnough {
     format("NILS: Just one Pokémon? Paddle back when you've got two.")
+}
+
+text MeridianHushTrench_DoubleHushRematchIntroA {
+    format("NIA: We swam an extra lap today. Ready for round two?")
+}
+
+text MeridianHushTrench_DoubleHushRematchIntroB {
+    format("NILS: Same patch of water. A whole new race!")
 }

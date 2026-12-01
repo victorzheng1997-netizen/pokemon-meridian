@@ -201,11 +201,13 @@ script MeridianKilnRoad_Entei {
 // Phase 7 piece 3: double-battle pair ABE & ROSE.
 script MeridianKilnRoad_DoubleKilnA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_KILN, MeridianKilnRoad_DoubleKilnIntroA, MeridianKilnRoad_DoubleKilnLost, MeridianKilnRoad_DoubleKilnNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_KILN, MeridianKilnRoad_DoubleKilnRematchIntroA, MeridianKilnRoad_DoubleKilnLost, MeridianKilnRoad_DoubleKilnNotEnough)
     msgbox(format("ABE: The kilns used to light this road at night. We'd walk it hand in hand."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianKilnRoad_DoubleKilnB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_KILN, MeridianKilnRoad_DoubleKilnIntroB, MeridianKilnRoad_DoubleKilnLost, MeridianKilnRoad_DoubleKilnNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_KILN, MeridianKilnRoad_DoubleKilnRematchIntroB, MeridianKilnRoad_DoubleKilnLost, MeridianKilnRoad_DoubleKilnNotEnough)
     msgbox(format("ROSE: He still holds my hand. Mostly so he doesn't trip."), MSGBOX_AUTOCLOSE)
 }
 
@@ -223,4 +225,12 @@ text MeridianKilnRoad_DoubleKilnLost {
 
 text MeridianKilnRoad_DoubleKilnNotEnough {
     format("ABE: One Pokémon? ROSE and I never go anywhere without each other. Bring two!")
+}
+
+text MeridianKilnRoad_DoubleKilnRematchIntroA {
+    format("ABE: ROSE and I have been saving this one for you.")
+}
+
+text MeridianKilnRoad_DoubleKilnRematchIntroB {
+    format("ROSE: You've caught your breath, dear? Good. So have we.")
 }

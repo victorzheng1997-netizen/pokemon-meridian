@@ -44346,3 +44346,1172 @@ diff --git a/include/config/item.h b/include/config/item.h
  #define I_TYPE_BOOST_POWER              GEN_LATEST  // In Gen4+, type-enhancing held items increase the power of moves by 1.2x instead of 1.1x (1.05x in the case of Sea Incense).
  #define I_SELL_VALUE_FRACTION           GEN_LATEST  // In Gen9+, items sell for 1/4 of their value instead of 1/2.
  #define I_PRICE                         GEN_LATEST  // Some items have varied in value across generations. See src/data/items.h for values.
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1067,8 +1067,40 @@
+ #define TRAINER_MERIDIAN_DOUBLE_COLDRUN      1039
+ #define TRAINER_MERIDIAN_DOUBLE_HUSH         1040
+
+-#define TRAINERS_COUNT_EMERALD     1041
+-#define MAX_TRAINERS_COUNT_EMERALD 1041
++#define TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_DOCK                     1041
++#define TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_GLACIER                  1042
++#define TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_CHAMPION                 1043
++#define TRAINER_MERIDIAN_DOUBLE_TIDETOP_DOCK                      1044
++#define TRAINER_MERIDIAN_DOUBLE_TIDETOP_GLACIER                   1045
++#define TRAINER_MERIDIAN_DOUBLE_TIDETOP_CHAMPION                  1046
++#define TRAINER_MERIDIAN_DOUBLE_REEDWATER_DOCK                    1047
++#define TRAINER_MERIDIAN_DOUBLE_REEDWATER_GLACIER                 1048
++#define TRAINER_MERIDIAN_DOUBLE_REEDWATER_CHAMPION                1049
++#define TRAINER_MERIDIAN_DOUBLE_SEDGE_DOCK                        1050
++#define TRAINER_MERIDIAN_DOUBLE_SEDGE_GLACIER                     1051
++#define TRAINER_MERIDIAN_DOUBLE_SEDGE_CHAMPION                    1052
++#define TRAINER_MERIDIAN_DOUBLE_QUARRY_DOCK                       1053
++#define TRAINER_MERIDIAN_DOUBLE_QUARRY_GLACIER                    1054
++#define TRAINER_MERIDIAN_DOUBLE_QUARRY_CHAMPION                   1055
++#define TRAINER_MERIDIAN_DOUBLE_KILN_DOCK                         1056
++#define TRAINER_MERIDIAN_DOUBLE_KILN_GLACIER                      1057
++#define TRAINER_MERIDIAN_DOUBLE_KILN_CHAMPION                     1058
++#define TRAINER_MERIDIAN_DOUBLE_FOGHORN_DOCK                      1059
++#define TRAINER_MERIDIAN_DOUBLE_FOGHORN_GLACIER                   1060
++#define TRAINER_MERIDIAN_DOUBLE_FOGHORN_CHAMPION                  1061
++#define TRAINER_MERIDIAN_DOUBLE_COPPERLINE_GLACIER                1062
++#define TRAINER_MERIDIAN_DOUBLE_COPPERLINE_CHAMPION               1063
++#define TRAINER_MERIDIAN_DOUBLE_MOOR_GLACIER                      1064
++#define TRAINER_MERIDIAN_DOUBLE_MOOR_CHAMPION                     1065
++#define TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP_GLACIER                 1066
++#define TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP_CHAMPION                1067
++#define TRAINER_MERIDIAN_DOUBLE_COLDRUN_GLACIER                   1068
++#define TRAINER_MERIDIAN_DOUBLE_COLDRUN_CHAMPION                  1069
++#define TRAINER_MERIDIAN_DOUBLE_HUSH_GLACIER                      1070
++#define TRAINER_MERIDIAN_DOUBLE_HUSH_CHAMPION                     1071
++
++#define TRAINERS_COUNT_EMERALD     1072
++#define MAX_TRAINERS_COUNT_EMERALD 1072
+
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -22756,3 +22756,915 @@
+
+ Pelipper
+ Level: 44
++
++=== TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_DOCK ===
++Name: BEA & BEX
++Class: Twins
++Pic: Twins
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Azumarill
++Level: 29
++Ability: Huge Power
++- Bubble Beam
++- Play Rough
++- Charm
++
++Pelipper
++Level: 31
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Tailwind
++
++=== TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_GLACIER ===
++Name: BEA & BEX
++Class: Twins
++Pic: Twins
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Azumarill
++Level: 43
++Ability: Huge Power
++- Waterfall
++- Play Rough
++- Strength
++- Charm
++
++Pelipper
++Level: 45
++Ability: Keen Eye
++- Air Slash
++- Water Pulse
++- Body Slam
++- Tailwind
++
++=== TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_CHAMPION ===
++Name: BEA & BEX
++Class: Twins
++Pic: Twins
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Azumarill
++Level: 56
++Ability: Huge Power
++- Play Rough
++- Aqua Tail
++- Bounce
++- Charm
++
++Pelipper
++Level: 58
++Ability: Keen Eye
++- Air Slash
++- Water Pulse
++- Body Slam
++- Tailwind
++
++=== TRAINER_MERIDIAN_DOUBLE_TIDETOP_DOCK ===
++Name: JUNE & JOE
++Class: Sis And Bro
++Pic: Sis And Bro
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Swellow
++Level: 29
++Ability: Guts
++- Pluck
++- Secret Power
++- Quick Attack
++
++Lombre
++Level: 31
++Ability: Swift Swim
++- Bubble Beam
++- Mega Drain
++- Leech Seed
++
++=== TRAINER_MERIDIAN_DOUBLE_TIDETOP_GLACIER ===
++Name: JUNE & JOE
++Class: Sis And Bro
++Pic: Sis And Bro
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Swellow
++Level: 43
++Ability: Guts
++- Air Slash
++- Secret Power
++- Steel Wing
++- Quick Attack
++
++Ludicolo
++Level: 45
++Ability: Rain Dish
++- Waterfall
++- Mega Drain
++- Zen Headbutt
++- Leech Seed
++
++=== TRAINER_MERIDIAN_DOUBLE_TIDETOP_CHAMPION ===
++Name: JUNE & JOE
++Class: Sis And Bro
++Pic: Sis And Bro
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Swellow
++Level: 56
++Ability: Guts
++- Air Slash
++- Secret Power
++- Steel Wing
++- Quick Attack
++
++Ludicolo
++Level: 58
++Ability: Rain Dish
++- Waterfall
++- Solar Beam
++- Body Slam
++- Leech Seed
++
++=== TRAINER_MERIDIAN_DOUBLE_REEDWATER_DOCK ===
++Name: LEO & LARA
++Class: Young Couple
++Pic: Young Couple
++Gender: Male
++Music: Cool
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Lombre
++Level: 29
++Ability: Swift Swim
++- Bubble Beam
++- Mega Drain
++- Leech Seed
++
++Masquerain
++Level: 31
++Ability: Intimidate
++- Bubble Beam
++- Icy Wind
++- Stun Spore
++
++=== TRAINER_MERIDIAN_DOUBLE_REEDWATER_GLACIER ===
++Name: LEO & LARA
++Class: Young Couple
++Pic: Young Couple
++Gender: Male
++Music: Cool
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Lombre
++Level: 43
++Ability: Swift Swim
++- Waterfall
++- Mega Drain
++- Zen Headbutt
++- Leech Seed
++
++Masquerain
++Level: 45
++Ability: Intimidate
++- Air Slash
++- Bug Buzz
++- Shadow Ball
++- Stun Spore
++
++=== TRAINER_MERIDIAN_DOUBLE_REEDWATER_CHAMPION ===
++Name: LEO & LARA
++Class: Young Couple
++Pic: Young Couple
++Gender: Male
++Music: Cool
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Ludicolo
++Level: 56
++Ability: Rain Dish
++- Waterfall
++- Solar Beam
++- Body Slam
++- Leech Seed
++
++Masquerain
++Level: 58
++Ability: Intimidate
++- Bug Buzz
++- Air Slash
++- Shadow Ball
++- Stun Spore
++
++=== TRAINER_MERIDIAN_DOUBLE_SEDGE_DOCK ===
++Name: ODA & ELLA
++Class: Sr And Jr
++Pic: Sr And Jr
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Mudbray
++Level: 29
++Ability: Own Tempo
++- Bulldoze
++- Stomp
++- Iron Defense
++
++Quagsire
++Level: 31
++Ability: Damp
++- Water Pulse
++- Mud Shot
++- Yawn
++
++=== TRAINER_MERIDIAN_DOUBLE_SEDGE_GLACIER ===
++Name: ODA & ELLA
++Class: Sr And Jr
++Pic: Sr And Jr
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Mudsdale
++Level: 43
++Ability: Stamina
++- Bulldoze
++- Strength
++- Rock Slide
++- Iron Defense
++
++Quagsire
++Level: 45
++Ability: Damp
++- Waterfall
++- Earthquake
++- Strength
++- Yawn
++
++=== TRAINER_MERIDIAN_DOUBLE_SEDGE_CHAMPION ===
++Name: ODA & ELLA
++Class: Sr And Jr
++Pic: Sr And Jr
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Mudsdale
++Level: 56
++Ability: Stamina
++- High Horsepower
++- Strength
++- Rock Slide
++- Iron Defense
++
++Quagsire
++Level: 58
++Ability: Damp
++- Aqua Tail
++- Earthquake
++- Body Slam
++- Yawn
++
++=== TRAINER_MERIDIAN_DOUBLE_QUARRY_DOCK ===
++Name: DOT & DASH
++Class: Twins
++Pic: Twins
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Boldore
++Level: 29
++Ability: Sturdy
++- Smack Down
++- Headbutt
++- Sand Attack
++
++Carkol
++Level: 31
++Ability: Steam Engine
++- Ancient Power
++- Flame Charge
++- Rock Polish
++
++=== TRAINER_MERIDIAN_DOUBLE_QUARRY_GLACIER ===
++Name: DOT & DASH
++Class: Twins
++Pic: Twins
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Boldore
++Level: 43
++Ability: Sturdy
++- Rock Slide
++- Strength
++- Earthquake
++- Sand Attack
++
++Coalossal
++Level: 45
++Ability: Flame Body
++- Fire Punch
++- Rock Slide
++- Mega Punch
++- Rock Polish
++
++=== TRAINER_MERIDIAN_DOUBLE_QUARRY_CHAMPION ===
++Name: DOT & DASH
++Class: Twins
++Pic: Twins
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Gigalith
++Level: 56
++Ability: Sturdy
++- Stone Edge
++- Earthquake
++- Strength
++- Sand Attack
++
++Coalossal
++Level: 58
++Ability: Flame Body
++- Stone Edge
++- Fire Punch
++- Body Slam
++- Rock Polish
++
++=== TRAINER_MERIDIAN_DOUBLE_KILN_DOCK ===
++Name: ABE & ROSE
++Class: Old Couple
++Pic: Old Couple
++Gender: Male
++Music: Intense
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Numel
++Level: 29
++Ability: Oblivious
++- Bulldoze
++- Lava Plume
++- Secret Power
++
++Growlithe
++Level: 31
++Ability: Intimidate
++- Flame Wheel
++- Retaliate
++- Agility
++
++=== TRAINER_MERIDIAN_DOUBLE_KILN_GLACIER ===
++Name: ABE & ROSE
++Class: Old Couple
++Pic: Old Couple
++Gender: Male
++Music: Intense
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Camerupt
++Level: 43
++Ability: Magma Armor
++- Lava Plume
++- Earth Power
++- Strength
++- Yawn
++
++Arcanine
++Level: 45
++Ability: Intimidate
++- Fire Fang
++- Extreme Speed
++- Crunch
++- Agility
++
++=== TRAINER_MERIDIAN_DOUBLE_KILN_CHAMPION ===
++Name: ABE & ROSE
++Class: Old Couple
++Pic: Old Couple
++Gender: Male
++Music: Intense
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Camerupt
++Level: 56
++Ability: Magma Armor
++- Earth Power
++- Lava Plume
++- Take Down
++- Yawn
++
++Arcanine
++Level: 58
++Ability: Intimidate
++- Fire Fang
++- Play Rough
++- Take Down
++- Agility
++
++=== TRAINER_MERIDIAN_DOUBLE_FOGHORN_DOCK ===
++Name: CORA & JED
++Class: Young Couple
++Pic: Young Couple
++Gender: Male
++Music: Cool
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Manectric
++Level: 27
++Ability: Lightning Rod
++- Thunder Fang
++- Fire Fang
++- Thunder Wave
++
++Linoone
++Level: 29
++Ability: Pickup
++- Headbutt
++- Water Pulse
++- Sand Attack
++
++Pelipper
++Level: 31
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Tailwind
++
++=== TRAINER_MERIDIAN_DOUBLE_FOGHORN_GLACIER ===
++Name: CORA & JED
++Class: Young Couple
++Pic: Young Couple
++Gender: Male
++Music: Cool
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Manectric
++Level: 41
++Ability: Lightning Rod
++- Discharge
++- Strength
++- Fire Fang
++- Thunder Wave
++
++Linoone
++Level: 43
++Ability: Pickup
++- Strength
++- Shadow Ball
++- Water Pulse
++- Sand Attack
++
++Pelipper
++Level: 45
++Ability: Keen Eye
++- Air Slash
++- Water Pulse
++- Body Slam
++- Tailwind
++
++=== TRAINER_MERIDIAN_DOUBLE_FOGHORN_CHAMPION ===
++Name: CORA & JED
++Class: Young Couple
++Pic: Young Couple
++Gender: Male
++Music: Cool
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Manectric
++Level: 54
++Ability: Lightning Rod
++- Discharge
++- Body Slam
++- Fire Fang
++- Thunder Wave
++
++Linoone
++Level: 56
++Ability: Pickup
++- Take Down
++- Shadow Ball
++- Water Pulse
++- Sand Attack
++
++Pelipper
++Level: 58
++Ability: Keen Eye
++- Air Slash
++- Water Pulse
++- Body Slam
++- Tailwind
++
++=== TRAINER_MERIDIAN_DOUBLE_COPPERLINE_GLACIER ===
++Name: GWEN & GUS
++Class: Sis And Bro
++Pic: Sis And Bro
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Boldore
++Level: 41
++Ability: Sturdy
++- Rock Slide
++- Strength
++- Earthquake
++- Sand Attack
++
++Manectric
++Level: 43
++Ability: Lightning Rod
++- Discharge
++- Strength
++- Fire Fang
++- Thunder Wave
++
++Corviknight
++Level: 45
++Ability: Pressure
++- Drill Peck
++- Steel Wing
++- Body Slam
++- Screech
++
++=== TRAINER_MERIDIAN_DOUBLE_COPPERLINE_CHAMPION ===
++Name: GWEN & GUS
++Class: Sis And Bro
++Pic: Sis And Bro
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Gigalith
++Level: 54
++Ability: Sturdy
++- Stone Edge
++- Earthquake
++- Strength
++- Sand Attack
++
++Manectric
++Level: 56
++Ability: Lightning Rod
++- Discharge
++- Body Slam
++- Fire Fang
++- Thunder Wave
++
++Corviknight
++Level: 58
++Ability: Pressure
++- Drill Peck
++- Steel Wing
++- Body Slam
++- Screech
++
++=== TRAINER_MERIDIAN_DOUBLE_MOOR_GLACIER ===
++Name: HUGH & MAE
++Class: Old Couple
++Pic: Old Couple
++Gender: Male
++Music: Intense
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Gliscor
++Level: 41
++Ability: Hyper Cutter
++- Acrobatics
++- Earthquake
++- X-Scissor
++- Screech
++
++Exploud
++Level: 43
++Ability: Soundproof
++- Strength
++- Crunch
++- Shadow Ball
++- Screech
++
++Swellow
++Level: 45
++Ability: Guts
++- Air Slash
++- Secret Power
++- Steel Wing
++- Quick Attack
++
++=== TRAINER_MERIDIAN_DOUBLE_MOOR_CHAMPION ===
++Name: HUGH & MAE
++Class: Old Couple
++Pic: Old Couple
++Gender: Male
++Music: Intense
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Gliscor
++Level: 54
++Ability: Hyper Cutter
++- Earthquake
++- Acrobatics
++- X-Scissor
++- Swords Dance
++
++Exploud
++Level: 56
++Ability: Soundproof
++- Hyper Voice
++- Crunch
++- Earthquake
++- Screech
++
++Swellow
++Level: 58
++Ability: Guts
++- Air Slash
++- Secret Power
++- Steel Wing
++- Quick Attack
++
++=== TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP_GLACIER ===
++Name: IDA & EDIE
++Class: Sr And Jr
++Pic: Sr And Jr
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Vanillish
++Level: 39
++Ability: Ice Body
++- Avalanche
++- Secret Power
++- Water Pulse
++- Harden
++
++Mamoswine
++Level: 41
++Ability: Oblivious
++- Ice Fang
++- Earthquake
++- Strength
++- Ice Shard
++
++Staraptor
++Level: 43
++Ability: Intimidate
++- Secret Power
++- Brave Bird
++- Steel Wing
++- Quick Attack
++
++Talonflame
++Level: 45
++Ability: Flame Body
++- Acrobatics
++- Flame Charge
++- Steel Wing
++- Tailwind
++
++=== TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP_CHAMPION ===
++Name: IDA & EDIE
++Class: Sr And Jr
++Pic: Sr And Jr
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Vanilluxe
++Level: 52
++Ability: Ice Body
++- Icicle Crash
++- Secret Power
++- Water Pulse
++- Harden
++
++Mamoswine
++Level: 54
++Ability: Oblivious
++- Earthquake
++- Ice Fang
++- Take Down
++- Ice Shard
++
++Staraptor
++Level: 56
++Ability: Intimidate
++- Take Down
++- Brave Bird
++- Steel Wing
++- Quick Attack
++
++Talonflame
++Level: 58
++Ability: Flame Body
++- Flare Blitz
++- Acrobatics
++- Steel Wing
++- Tailwind
++
++=== TRAINER_MERIDIAN_DOUBLE_COLDRUN_GLACIER ===
++Name: SIF & SUNA
++Class: Twins
++Pic: Twins
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Vanillish
++Level: 43
++Ability: Ice Body
++- Avalanche
++- Secret Power
++- Water Pulse
++- Harden
++
++Sealeo
++Level: 43
++Ability: Thick Fat
++- Waterfall
++- Aurora Beam
++- Strength
++- Body Slam
++
++Abomasnow
++Level: 44
++Ability: Snow Warning
++- Ice Punch
++- Razor Leaf
++- Strength
++- Ice Shard
++
++Mamoswine
++Level: 45
++Ability: Oblivious
++- Ice Fang
++- Earthquake
++- Strength
++- Ice Shard
++
++=== TRAINER_MERIDIAN_DOUBLE_COLDRUN_CHAMPION ===
++Name: SIF & SUNA
++Class: Twins
++Pic: Twins
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Vanilluxe
++Level: 52
++Ability: Ice Body
++- Icicle Crash
++- Secret Power
++- Water Pulse
++- Harden
++
++Walrein
++Level: 54
++Ability: Thick Fat
++- Waterfall
++- Aurora Beam
++- Body Slam
++- Swords Dance
++
++Abomasnow
++Level: 56
++Ability: Snow Warning
++- Ice Punch
++- Wood Hammer
++- Body Slam
++- Ice Shard
++
++Mamoswine
++Level: 58
++Ability: Oblivious
++- Earthquake
++- Ice Fang
++- Take Down
++- Ice Shard
++
++=== TRAINER_MERIDIAN_DOUBLE_HUSH_GLACIER ===
++Name: NIA & NILS
++Class: Sis And Bro
++Pic: Sis And Bro
++Gender: Female
++Music: Swimmer
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Sealeo
++Level: 43
++Ability: Thick Fat
++- Waterfall
++- Aurora Beam
++- Strength
++- Body Slam
++
++Lanturn
++Level: 44
++Ability: Volt Absorb
++- Discharge
++- Waterfall
++- Secret Power
++- Thunder Wave
++
++Floatzel
++Level: 44
++Ability: Swift Swim
++- Waterfall
++- Crunch
++- Strength
++- Quick Attack
++
++Pelipper
++Level: 45
++Ability: Keen Eye
++- Air Slash
++- Water Pulse
++- Body Slam
++- Tailwind
++
++=== TRAINER_MERIDIAN_DOUBLE_HUSH_CHAMPION ===
++Name: NIA & NILS
++Class: Sis And Bro
++Pic: Sis And Bro
++Gender: Female
++Music: Swimmer
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Walrein
++Level: 52
++Ability: Thick Fat
++- Waterfall
++- Aurora Beam
++- Body Slam
++- Swords Dance
++
++Lanturn
++Level: 54
++Ability: Volt Absorb
++- Discharge
++- Waterfall
++- Take Down
++- Thunder Wave
++
++Floatzel
++Level: 56
++Ability: Swift Swim
++- Aqua Tail
++- Crunch
++- Body Slam
++- Quick Attack
++
++Pelipper
++Level: 58
++Ability: Keen Eye
++- Air Slash
++- Water Pulse
++- Body Slam
++- Tailwind
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1124,6 +1124,10 @@
+ #define FLAG_ITEM_ROUTE_119_RARE_CANDY                              0x404
+ #define FLAG_ITEM_ROUTE_119_HYPER_POTION_1                          0x405
+ #define FLAG_ITEM_ROUTE_120_NUGGET                                  0x406
++
++// Meridian never loads these Hoenn route pickups. Their flags store double rematch wins.
++#define MERIDIAN_DOUBLE_REMATCH_FLAGS_START FLAG_ITEM_ROUTE_102_POTION
++#define MERIDIAN_DOUBLE_REMATCH_FLAGS_END   FLAG_ITEM_ROUTE_120_NUGGET
+ #define FLAG_ITEM_ROUTE_120_FULL_HEAL                               0x407
+ #define FLAG_ITEM_ROUTE_123_CALCIUM                                 0x408
+ #define FLAG_ITEM_ROUTE_123_RARE_CANDY                              0x409 // Unused Flag, leftover from R/S. In Emerald this is a hidden item and uses a different flag
+@@ -1370,7 +1374,7 @@
+ #define FLAG_DEFEATED_METEOR_FALLS_STEVEN                           0x4F8
+
+ #define FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED                       0x4F9
+-#define FLAG_UNUSED_0x4FA                                           0x4FA // Unused Flag
++#define FLAG_MERIDIAN_VS_SEEKER_DOUBLES_MIGRATED                     0x4FA
+
+ #define FLAG_DEFEATED_ELITE_4_SIDNEY                                0x4FB
+ #define FLAG_DEFEATED_ELITE_4_PHOEBE                                0x4FC
+diff --git a/src/new_game.c b/src/new_game.c
+--- a/src/new_game.c
++++ b/src/new_game.c
+@@ -187,6 +187,7 @@
+     InitEventData();
+     FlagSet(FLAG_MERIDIAN_VS_SEEKER_MIGRATED);
+     FlagSet(FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED);
++    FlagSet(FLAG_MERIDIAN_VS_SEEKER_DOUBLES_MIGRATED);
+     FlagSet(FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED);
+     FlagSet(FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED);
+     FlagSet(FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED);
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1118,6 +1118,11 @@
+         return FLAG_MERIDIAN_DOUBLE_HUSH;
+     }
+
++    STATIC_ASSERT(MERIDIAN_DOUBLE_REMATCH_FLAGS_END - MERIDIAN_DOUBLE_REMATCH_FLAGS_START
++                  == TRAINER_MERIDIAN_DOUBLE_HUSH_CHAMPION - TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_DOCK, MeridianDoubleRematchFlags);
++    if (trainerId >= TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_DOCK && trainerId <= TRAINER_MERIDIAN_DOUBLE_HUSH_CHAMPION)
++        return MERIDIAN_DOUBLE_REMATCH_FLAGS_START + trainerId - TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_DOCK;
++
+     STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_2_END < TRAINER_FLAGS_START, MeridianTrainerBankTwoBeforeLegacy);
+     STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_END < DAILY_FLAGS_START, MeridianTrainerBankOneBeforeDaily);
+     if (trainerId >= MERIDIAN_TRAINER_BANK_2_FIRST_ID && trainerId < TRAINER_MERIDIAN_REMNANT_TERA)
+diff --git a/src/vs_seeker.c b/src/vs_seeker.c
+--- a/src/vs_seeker.c
++++ b/src/vs_seeker.c
+@@ -340,9 +340,53 @@
+       MAP_GROUP(MAP_MERIDIAN_VICTORY_ROAD_UPPER), MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_UPPER) },
+     { { TRAINER_MERIDIAN_FINN_REMATCH, TRAINER_MERIDIAN_ROWAN_DOCK, TRAINER_MERIDIAN_ROWAN_GLACIER, TRAINER_MERIDIAN_ROWAN_CHAMPION },
+       MAP_GROUP(MAP_MERIDIAN_SEDGE_FLATS), MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS) },
++    { { TRAINER_MERIDIAN_DOUBLE_TIDETOP, TRAINER_MERIDIAN_DOUBLE_TIDETOP_DOCK, TRAINER_MERIDIAN_DOUBLE_TIDETOP_GLACIER, TRAINER_MERIDIAN_DOUBLE_TIDETOP_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_TIDETOP), MAP_NUM(MAP_MERIDIAN_TIDETOP) },
++    { { TRAINER_MERIDIAN_DOUBLE_REEDWATER, TRAINER_MERIDIAN_DOUBLE_REEDWATER_DOCK, TRAINER_MERIDIAN_DOUBLE_REEDWATER_GLACIER, TRAINER_MERIDIAN_DOUBLE_REEDWATER_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_REEDWATER_LOOP), MAP_NUM(MAP_MERIDIAN_REEDWATER_LOOP) },
++    { { TRAINER_MERIDIAN_DOUBLE_SEDGE, TRAINER_MERIDIAN_DOUBLE_SEDGE_DOCK, TRAINER_MERIDIAN_DOUBLE_SEDGE_GLACIER, TRAINER_MERIDIAN_DOUBLE_SEDGE_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_SEDGE_FLATS), MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS) },
++    { { TRAINER_MERIDIAN_DOUBLE_QUARRY, TRAINER_MERIDIAN_DOUBLE_QUARRY_DOCK, TRAINER_MERIDIAN_DOUBLE_QUARRY_GLACIER, TRAINER_MERIDIAN_DOUBLE_QUARRY_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_OLD_QUARRY_ROAD), MAP_NUM(MAP_MERIDIAN_OLD_QUARRY_ROAD) },
++    { { TRAINER_MERIDIAN_DOUBLE_KILN, TRAINER_MERIDIAN_DOUBLE_KILN_DOCK, TRAINER_MERIDIAN_DOUBLE_KILN_GLACIER, TRAINER_MERIDIAN_DOUBLE_KILN_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_KILN_ROAD), MAP_NUM(MAP_MERIDIAN_KILN_ROAD) },
++    { { TRAINER_MERIDIAN_DOUBLE_COPPERLINE, TRAINER_NONE, TRAINER_MERIDIAN_DOUBLE_COPPERLINE_GLACIER, TRAINER_MERIDIAN_DOUBLE_COPPERLINE_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_COPPERLINE), MAP_NUM(MAP_MERIDIAN_COPPERLINE) },
++    { { TRAINER_MERIDIAN_DOUBLE_MOOR, TRAINER_NONE, TRAINER_MERIDIAN_DOUBLE_MOOR_GLACIER, TRAINER_MERIDIAN_DOUBLE_MOOR_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_MOOR_ROAD), MAP_NUM(MAP_MERIDIAN_MOOR_ROAD) },
++    { { TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP, TRAINER_NONE, TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP_GLACIER, TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_CLOUDSTEP_PATH), MAP_NUM(MAP_MERIDIAN_CLOUDSTEP_PATH) },
++    { { TRAINER_MERIDIAN_DOUBLE_COLDRUN, TRAINER_NONE, TRAINER_MERIDIAN_DOUBLE_COLDRUN_GLACIER, TRAINER_MERIDIAN_DOUBLE_COLDRUN_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_COLDRUN_PASS), MAP_NUM(MAP_MERIDIAN_COLDRUN_PASS) },
++    { { TRAINER_MERIDIAN_DOUBLE_HUSH, TRAINER_NONE, TRAINER_MERIDIAN_DOUBLE_HUSH_GLACIER, TRAINER_MERIDIAN_DOUBLE_HUSH_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_HUSH_TRENCH), MAP_NUM(MAP_MERIDIAN_HUSH_TRENCH) },
++    { { TRAINER_MERIDIAN_DOUBLE_CAUSEWAY, TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_DOCK, TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_GLACIER, TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_CAUSEWAY), MAP_NUM(MAP_MERIDIAN_CAUSEWAY) },
++    { { TRAINER_MERIDIAN_DOUBLE_FOGHORN, TRAINER_MERIDIAN_DOUBLE_FOGHORN_DOCK, TRAINER_MERIDIAN_DOUBLE_FOGHORN_GLACIER, TRAINER_MERIDIAN_DOUBLE_FOGHORN_CHAMPION },
++      MAP_GROUP(MAP_MERIDIAN_FOGHORN_WALK), MAP_NUM(MAP_MERIDIAN_FOGHORN_WALK) },
+ };
+ #undef FOGHORN_REMATCH
+-STATIC_ASSERT(ARRAY_COUNT(sMeridianRematches) <= MAX_REMATCH_ENTRIES, MeridianRematchesFitSave);
++
++#define PRE_DOUBLE_REMATCH_ROWS 89
++
++// Causeway and Foghorn pairs share the final save byte. Each uses its own bit,
++// and a map change clears invitations. Earlier roster entries keep their slots.
++STATIC_ASSERT(ARRAY_COUNT(sMeridianRematches) == MAX_REMATCH_ENTRIES + 1, MeridianRematchRosterSize);
++
++static u32 GetMeridianInvitationSlot(u32 row)
++{
++    return min(row, MAX_REMATCH_ENTRIES - 1);
++}
++
++static u8 GetMeridianInvitationMask(u32 row)
++{
++    return row == MAX_REMATCH_ENTRIES ? 2 : 1;
++}
++
++static bool32 HasMeridianInvitation(u32 row)
++{
++    return (gSaveBlock1Ptr->trainerRematches[GetMeridianInvitationSlot(row)] & GetMeridianInvitationMask(row)) != 0;
++}
+
+ static s32 FindMeridianVsSeekerRow(u16 trainerId)
+ {
+@@ -377,8 +421,13 @@
+     }
+     if (!FlagGet(FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED))
+     {
+-        ClearRematchDefeatFlags(FOGHORN_REMATCH_ROWS, ARRAY_COUNT(sMeridianRematches));
++        ClearRematchDefeatFlags(FOGHORN_REMATCH_ROWS, PRE_DOUBLE_REMATCH_ROWS);
+         FlagSet(FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED);
++    }
++    if (!FlagGet(FLAG_MERIDIAN_VS_SEEKER_DOUBLES_MIGRATED))
++    {
++        ClearRematchDefeatFlags(PRE_DOUBLE_REMATCH_ROWS, ARRAY_COUNT(sMeridianRematches));
++        FlagSet(FLAG_MERIDIAN_VS_SEEKER_DOUBLES_MIGRATED);
+     }
+     MapResetTrainerRematches(0, 0);
+ }
+@@ -575,7 +624,7 @@
+ static u8 GetVsSeekerResponseInArea(void)
+ {
+ #if FREE_MATCH_CALL == FALSE
+-    u32 trainerIdx;
++    bool8 accepted[OBJECT_EVENTS_COUNT] = { FALSE };
+     bool32 trainerHasNotYetBeenFought = FALSE;
+     bool32 trainerWantsRematch = FALSE;
+     for (u32 vsSeekerIdx = 0; vsSeekerIdx < sVsSeeker->trainerCount; vsSeekerIdx++)
+@@ -583,7 +632,7 @@
+         if (!IsTrainerVisibleOnScreen(&sVsSeeker->trainerInfo[vsSeekerIdx]))
+             continue;
+
+-        trainerIdx = sVsSeeker->trainerInfo[vsSeekerIdx].trainerIdx;
++        u16 trainerIdx = sVsSeeker->trainerInfo[vsSeekerIdx].trainerIdx;
+         if (!HasTrainerBeenFought(trainerIdx))
+         {
+             StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerUnfought);
+@@ -591,14 +640,25 @@
+             continue;
+         }
+
+-        if (GetRematchTrainerIdVSSeeker(trainerIdx) == TRAINER_NONE || !RandomPercentage(RNG_NONE, 31))
++        // Both visible members of a pair use the first member's response.
++        u32 first;
++        for (first = 0; first < vsSeekerIdx; first++)
++        {
++            if (sVsSeeker->trainerInfo[first].trainerIdx == trainerIdx
++                && IsTrainerVisibleOnScreen(&sVsSeeker->trainerInfo[first]))
++                break;
++        }
++        if (first == vsSeekerIdx)
++            accepted[first] = GetRematchTrainerIdVSSeeker(trainerIdx) != TRAINER_NONE && RandomPercentage(RNG_NONE, 31);
++
++        if (!accepted[first])
+         {
+             StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerNoRematch);
+             continue;
+         }
+
+         s32 row = FindMeridianVsSeekerRow(trainerIdx);
+-        gSaveBlock1Ptr->trainerRematches[row] = TRUE;
++        gSaveBlock1Ptr->trainerRematches[GetMeridianInvitationSlot(row)] |= GetMeridianInvitationMask(row);
+         StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerRematch);
+         trainerWantsRematch = TRUE;
+     }
+@@ -639,7 +699,7 @@
+ {
+     s32 row = FindMeridianVsSeekerRow(trainerId);
+     return row >= 0 && FlagGet(I_VS_SEEKER_CHARGING)
+-        && gSaveBlock1Ptr->trainerRematches[row] != 0
++        && HasMeridianInvitation(row)
+         && GetRematchTrainerIdVSSeeker(trainerId) != TRAINER_NONE;
+ }
+
+@@ -647,12 +707,12 @@
+ {
+     for (u32 row = 0; row < ARRAY_COUNT(sMeridianRematches); row++)
+     {
+-        if (!gSaveBlock1Ptr->trainerRematches[row])
++        if (!HasMeridianInvitation(row))
+             continue;
+         for (u32 tier = 1; tier <= 3; tier++)
+         {
+             if (sMeridianRematches[row].trainerIds[tier] == trainerId)
+-                gSaveBlock1Ptr->trainerRematches[row] = 0;
++                gSaveBlock1Ptr->trainerRematches[GetMeridianInvitationSlot(row)] &= ~GetMeridianInvitationMask(row);
+         }
+     }
+ }
+diff --git a/asm/macros/event.inc b/asm/macros/event.inc
+--- a/asm/macros/event.inc
++++ b/asm/macros/event.inc
+@@ -803,7 +803,7 @@
+
+ 	@ Starts a rematch double battle. Takes a trainer, intro text, loss text, and text for when you have too few pokemon
+ 	.macro trainerbattle_rematch_double trainer:req, intro_text:req, lose_text:req, not_enough_pkmn_text:req
+-	trainerbattle LOCALID_NONE, \trainer, \intro_text, \lose_text, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, \not_enough_pkmn_text, FALSE, TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, FALSE
++	trainerbattle LOCALID_NONE, \trainer, \intro_text, \lose_text, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, \not_enough_pkmn_text, TRUE, TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, FALSE
+ 	.endm
+
+ 	@ Starts a trainer battle, skipping intro text. Takes a trainer and loss text

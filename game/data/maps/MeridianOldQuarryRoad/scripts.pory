@@ -153,11 +153,13 @@ script(local) MeridianOldQuarryRoad_LarvitarEgg {
 // Phase 7 piece 3: double-battle pair DOT & DASH.
 script MeridianOldQuarryRoad_DoubleQuarryA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_QUARRY, MeridianOldQuarryRoad_DoubleQuarryIntroA, MeridianOldQuarryRoad_DoubleQuarryLost, MeridianOldQuarryRoad_DoubleQuarryNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_QUARRY, MeridianOldQuarryRoad_DoubleQuarryRematchIntroA, MeridianOldQuarryRoad_DoubleQuarryLost, MeridianOldQuarryRoad_DoubleQuarryNotEnough)
     msgbox(format("DOT: The quarry crew used to tap signals on the rock. We learned them from the old foreman."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianOldQuarryRoad_DoubleQuarryB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_QUARRY, MeridianOldQuarryRoad_DoubleQuarryIntroB, MeridianOldQuarryRoad_DoubleQuarryLost, MeridianOldQuarryRoad_DoubleQuarryNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_QUARRY, MeridianOldQuarryRoad_DoubleQuarryRematchIntroB, MeridianOldQuarryRoad_DoubleQuarryLost, MeridianOldQuarryRoad_DoubleQuarryNotEnough)
     msgbox(format("DASH: Tap, tap, tap-tap. That means good battle!"), MSGBOX_AUTOCLOSE)
 }
 
@@ -175,4 +177,12 @@ text MeridianOldQuarryRoad_DoubleQuarryLost {
 
 text MeridianOldQuarryRoad_DoubleQuarryNotEnough {
     format("DOT: Bring a second Pokémon. Otherwise it's just DOT.")
+}
+
+text MeridianOldQuarryRoad_DoubleQuarryRematchIntroA {
+    format("DOT: DOT again!")
+}
+
+text MeridianOldQuarryRoad_DoubleQuarryRematchIntroB {
+    format("DASH: And DASH! Did you get our signal?")
 }

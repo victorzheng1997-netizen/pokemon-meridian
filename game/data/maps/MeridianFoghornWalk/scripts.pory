@@ -171,11 +171,13 @@ script MeridianFoghornWalk_Raikou {
 // Phase 7 piece 3: double-battle pair CORA & JED.
 script MeridianFoghornWalk_DoubleFoghornA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_FOGHORN, MeridianFoghornWalk_DoubleFoghornIntroA, MeridianFoghornWalk_DoubleFoghornLost, MeridianFoghornWalk_DoubleFoghornNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_FOGHORN, MeridianFoghornWalk_DoubleFoghornRematchIntroA, MeridianFoghornWalk_DoubleFoghornLost, MeridianFoghornWalk_DoubleFoghornNotEnough)
     msgbox(format("CORA: The horn's got a rhythm, once you listen for it."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianFoghornWalk_DoubleFoghornB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_FOGHORN, MeridianFoghornWalk_DoubleFoghornIntroB, MeridianFoghornWalk_DoubleFoghornLost, MeridianFoghornWalk_DoubleFoghornNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_FOGHORN, MeridianFoghornWalk_DoubleFoghornRematchIntroB, MeridianFoghornWalk_DoubleFoghornLost, MeridianFoghornWalk_DoubleFoghornNotEnough)
     msgbox(format("JED: CORA can name every boat by its horn. I can't name one."), MSGBOX_AUTOCLOSE)
 }
 
@@ -193,4 +195,12 @@ text MeridianFoghornWalk_DoubleFoghornLost {
 
 text MeridianFoghornWalk_DoubleFoghornNotEnough {
     format("CORA: Come back with two Pokémon. The horn will wait.")
+}
+
+text MeridianFoghornWalk_DoubleFoghornRematchIntroA {
+    format("CORA: The foghorn just went. We've got time!")
+}
+
+text MeridianFoghornWalk_DoubleFoghornRematchIntroB {
+    format("JED: Good timing! Ready for another between blasts?")
 }

@@ -162,11 +162,13 @@ text MeridianMoorRoad_FionaRematchIntro {
 // Phase 7 piece 3: double-battle pair HUGH & MAE.
 script MeridianMoorRoad_DoubleMoorA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_MOOR, MeridianMoorRoad_DoubleMoorIntroA, MeridianMoorRoad_DoubleMoorLost, MeridianMoorRoad_DoubleMoorNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_MOOR, MeridianMoorRoad_DoubleMoorRematchIntroA, MeridianMoorRoad_DoubleMoorLost, MeridianMoorRoad_DoubleMoorNotEnough)
     msgbox(format("HUGH: We used to watch the HIGHMOOR signal blink at night from here."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianMoorRoad_DoubleMoorB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_MOOR, MeridianMoorRoad_DoubleMoorIntroB, MeridianMoorRoad_DoubleMoorLost, MeridianMoorRoad_DoubleMoorNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_MOOR, MeridianMoorRoad_DoubleMoorRematchIntroB, MeridianMoorRoad_DoubleMoorLost, MeridianMoorRoad_DoubleMoorNotEnough)
     msgbox(format("MAE: Walk on, dear. The moor's kinder in daylight."), MSGBOX_AUTOCLOSE)
 }
 
@@ -184,4 +186,12 @@ text MeridianMoorRoad_DoubleMoorLost {
 
 text MeridianMoorRoad_DoubleMoorNotEnough {
     format("HUGH: Two Pokémon, youngster. That's how we battle on the moor.")
+}
+
+text MeridianMoorRoad_DoubleMoorRematchIntroA {
+    format("HUGH: The sky's held for us. Shall we go again?")
+}
+
+text MeridianMoorRoad_DoubleMoorRematchIntroB {
+    format("MAE: Come on, dear. A little wind never stopped us!")
 }

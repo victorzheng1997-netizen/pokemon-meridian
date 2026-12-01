@@ -169,11 +169,13 @@ script MeridianColdrunPass_Articuno {
 // Phase 7 piece 3: double-battle pair SIF & SUNA.
 script MeridianColdrunPass_DoubleColdrunA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_COLDRUN, MeridianColdrunPass_DoubleColdrunIntroA, MeridianColdrunPass_DoubleColdrunLost, MeridianColdrunPass_DoubleColdrunNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_COLDRUN, MeridianColdrunPass_DoubleColdrunRematchIntroA, MeridianColdrunPass_DoubleColdrunLost, MeridianColdrunPass_DoubleColdrunNotEnough)
     msgbox(format("SIF: COLDRUN's just through the pass. The clinic has the warmest chairs."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianColdrunPass_DoubleColdrunB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_COLDRUN, MeridianColdrunPass_DoubleColdrunIntroB, MeridianColdrunPass_DoubleColdrunLost, MeridianColdrunPass_DoubleColdrunNotEnough)
+    trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_COLDRUN, MeridianColdrunPass_DoubleColdrunRematchIntroB, MeridianColdrunPass_DoubleColdrunLost, MeridianColdrunPass_DoubleColdrunNotEnough)
     msgbox(format("SUNA: Race you to the ICEHOUSE! ...Oh. You're not racing."), MSGBOX_AUTOCLOSE)
 }
 
@@ -191,4 +193,12 @@ text MeridianColdrunPass_DoubleColdrunLost {
 
 text MeridianColdrunPass_DoubleColdrunNotEnough {
     format("SUNA: Bring a second Pokémon! It's too cold to wait.")
+}
+
+text MeridianColdrunPass_DoubleColdrunRematchIntroA {
+    format("SIF: SUNA, our hands are warm now. Ready?")
+}
+
+text MeridianColdrunPass_DoubleColdrunRematchIntroB {
+    format("SUNA: Another battle will warm us right up!")
 }
