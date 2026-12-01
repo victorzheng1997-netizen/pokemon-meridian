@@ -29,7 +29,7 @@ Victor asked for 12 paired-trainer double battles across the route maps, plus a 
 
 - **Trainer IDs.** There are 12 new IDs, `TRAINER_MERIDIAN_DOUBLE_*`, numbered 1029–1040. `TRAINERS_COUNT_EMERALD` rises to 1041. The parties are in `src/data/trainers.party` with `Double Battle: Yes`. Each object runs `trainerbattle_double`.
 - **Defeat flags.** Both Meridian trainer-flag banks are full, and default IDs above 1028 would land inside bank 1. So `GetTrainerDefeatFlag` maps each pair explicitly, as it already does for the Farwater and rig trainers. The flags are 12 Emerald story flags that a scan showed only unreachable Hoenn maps set: `0x8C`, `0x8D`, `0x9E`, `0x9F`, `0xA0`–`0xA4` and `0xAA`–`0xAC`, aliased as `FLAG_MERIDIAN_DOUBLE_*`.
-- **No Vs. Seeker rematches yet.** The Vs. Seeker table has 12 rows left, and each pair would also need three tier IDs. That's a follow-up if Victor wants it.
+- **Vs. Seeker rematches** come next, assigned to Sol (Victor, 2026-11-30). The table has 12 rows left, and each pair needs three tier IDs.
 
 ## Tested in mGBA
 
@@ -54,5 +54,5 @@ Victor asked for 12 paired-trainer double battles across the route maps, plus a 
 
 ## Left open
 
-- **Two-trainer sight lines.** Emerald starts a double whenever two single trainers spot the player at once. Hush Trench already has one such pair (KERR and MARRIS). Adding more means moving existing trainers, so that goes to the map polish (pieces 17–23), where each route gets re-scored anyway.
-- **Vs. Seeker rematches for the pairs.** See above.
+- **Two-trainer sight lines.** Emerald starts a double whenever two single trainers spot the player at once. Hush Trench already has one such pair (KERR and MARRIS). Adding more means moving existing trainers, so it goes to the map polish (pieces 17–23), where each route gets re-scored anyway. Victor approved this on 2026-11-30.
+- **Vs. Seeker rematches for the pairs.** Victor said yes on 2026-11-30. Sol builds them with his rematch system, using the remaining rows.
