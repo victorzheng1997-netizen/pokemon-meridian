@@ -18,7 +18,7 @@ Victor asked for eight NPC trades spread across the journey, some of them a rout
 - **Requested Pokémon.** Each one is common on the route just before the trader, and its location is named if the player offers the wrong Pokémon. Corvisquire replaced Rookidee, which appears on Copperline only 4% of the time.
 - **Levels.** As in Emerald, the Pokémon you receive is the same level as the one you gave. IVs sit around 12–22, which is ordinary wild range, so there is no stat inflation.
 - **Natures** suit each Pokémon: Adamant for Machop, Machoke, Graveler and Kirlia, Calm for Shellos, Modest for Chinchou and Horsea, Impish for Duskull. Kirlia's personality value makes it male, so the Dawn Stone works. No trade Pokémon can be shiny.
-- **Evolution items.** The traded Pokémon hold the Dawn Stone, Reaper Cloth and Dragon Scale. They aren't hidden, so they meet decision 6. All three are used from the Bag, in line with the item-use evolution rule.
+- **Evolution items.** The traded Pokémon hold the Dawn Stone, Reaper Cloth and Dragon Scale. They aren't hidden, so they meet decision 6. All three are used from the Bag, in line with the item-use evolution rule. That needed `I_USE_EVO_HELD_ITEMS_FROM_BAG` set to `TRUE` in `include/config/item.h`, which Sol caught on 2026-11-30. Before then, Dusknoir and Kingdra stayed unobtainable.
 - **Trade evolutions.** The engine runs the trade evolution after an in-game trade, so Machoke and Graveler arrive as Machamp and Golem. The Linking Cord in the Quay Supply still covers the wild ones.
 
 ## How it works
