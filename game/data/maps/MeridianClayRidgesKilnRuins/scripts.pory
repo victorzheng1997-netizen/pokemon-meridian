@@ -1,11 +1,5 @@
 mapscripts MeridianClayRidgesKilnRuins_MapScripts {}
 
-script MeridianClayRidgesKilnRuins_HutDoor {
-    warp(MAP_MERIDIAN_CLAY_RIDGES_REST_HUT, 3, 8)
-    waitstate
-    end
-}
-
 script MeridianClayRidgesKilnRuins_Hut {
     msgbox(format("REST HUT\pCome in for some shade."), MSGBOX_SIGN)
 }

@@ -66,10 +66,6 @@ SAFARI_INSIDE = SAFARI_MAPS[1:]
 SAFARI_DESK = (SAFARI_GATE, 8, 4)
 SAFARI_LANDING = (SAFARI_PONDS, 32, 23)
 SAFARI_HABITATS = {SAFARI_PONDS: "Pit Ponds", SAFARI_SCRUB: "Ridge Scrub", SAFARI_KILN: "Kiln Ruins"}
-SAFARI_SCRIPTED_DOORS = {
-    (SAFARI_PONDS, 32, 22): "MeridianClayRidgesPitPonds_Exit",
-    (SAFARI_KILN, 32, 9): "MeridianClayRidgesKilnRuins_HutDoor",
-}
 REGI_CHAMBER_MAPS = tuple(f"MAP_MERIDIAN_{species}_CHAMBER"
                            for species in ("REGIROCK", "REGICE", "REGISTEEL"))
 REGI_PARENT_DOORS = {
@@ -1348,12 +1344,7 @@ def validate(warning_limit=12):
                            or (area.id, x, y) in REGI_PARENT_DOORS)
             require(conditional or area.walkable(*warp_access_position(area, x, y)),
                     f"{area.name}: impassable warp tile: {warp}")
-            scripted_door = SAFARI_SCRIPTED_DOORS.get((area.id, x, y))
-            if scripted_door:
-                require(any((event["x"], event["y"], event["script"]) == (x, y, scripted_door)
-                            for event in area.data["coord_events"]),
-                        f"{area.name}: missing door script at ({x}, {y})")
-            require(conditional or scripted_door or area.behavior(x, y) in WARP_BEHAVIORS
+            require(conditional or area.behavior(x, y) in WARP_BEHAVIORS
                     or (area.id, x, y) == QUARRY_LATCH,
                     f"{area.name}: no warp behavior at ({warp['x']}, {warp['y']})")
             if warp["dest_map"] in native_rooms:

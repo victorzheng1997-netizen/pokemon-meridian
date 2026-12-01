@@ -46315,3 +46315,32 @@ diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/
        "y": 8,
        "width": 1,
        "height": 1
+diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -46,6 +46,8 @@
+ #include "constants/songs.h"
+ #include "constants/trainer_hill.h"
+
++extern const u8 MeridianClayRidgesPitPonds_Exit[];
++
+ static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
+ static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
+
+@@ -1121,6 +1123,16 @@
+             warpEventId = GetWarpEventAtMapPosition(&gMapHeader, position);
+             if (warpEventId != WARP_ID_NONE && IsWarpMetatileBehavior(metatileBehavior) == TRUE)
+             {
++                // An active Safari visit ends only after confirming at the lodge door.
++                if (GetSafariZoneFlag()
++                 && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS)
++                 && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS)
++                 && warpEventId == 0)
++                {
++                    ScriptContext_SetupScript(MeridianClayRidgesPitPonds_Exit);
++                    return TRUE;
++                }
++
+                 StoreInitialPlayerAvatarState();
+                 SetupWarp(&gMapHeader, warpEventId, position);
+                 DoDoorWarp();
