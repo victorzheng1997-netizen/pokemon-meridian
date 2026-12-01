@@ -404,6 +404,39 @@ def ocean_neighbors(area, blocked, tile):
             yield u, v
 
 
+def surf_tiles_from_shores(source_maps, on_foot):
+    # Follow continuous water into maps reached by this stage. Areas gated to
+    # later stages, such as Ferry Run, have their own progression checks.
+    reached_maps = {map_id for map_id, _, _ in on_foot}
+    maps = {area.id: area for area in source_maps if area.id in reached_maps}
+    blocked = {area.id: {(event["x"], event["y"]) for event in area.objects} for area in maps.values()}
+    seeds = {
+        (area.id, x + dx, y + dy)
+        for area in maps.values()
+        for _, x, y in set(encounter_shores(area, SURF_ENCOUNTER_BEHAVIORS)) & on_foot
+        for dx, dy in DIRECTIONS.values()
+        if ocean_surfable(area, x + dx, y + dy) and (x + dx, y + dy) not in blocked[area.id]
+    }
+
+    def neighbors(tile):
+        map_id, x, y = tile
+        area = maps[map_id]
+        for u, v in ocean_neighbors(area, blocked[map_id], (x, y)):
+            if ocean_surfable(area, u, v):
+                yield map_id, u, v
+        push = SURF_CURRENTS.get(area.behavior(x, y))
+        for connection in area.connections:
+            target = maps.get(connection["map"])
+            dx, dy = DIRECTIONS[connection["direction"]]
+            if target is None or (push and push != (dx, dy)):
+                continue
+            landing = crossing(area, target, connection, x + dx, y + dy)
+            if landing and landing not in blocked[target.id] and ocean_surfable(target, *landing):
+                yield target.id, *landing
+
+    return flood(seeds, neighbors)
+
+
 def validate_ferry_run(crown, harbor, ferry, before_hof):
     require((ferry.width, ferry.height) == (32, 56) and not ferry.warps,
             "Ferry Run must keep its 32 × 56 layout without door warps")
@@ -958,14 +991,17 @@ def validate_dex(source_maps, badge_stages):
     require({"MAKUHITA", "SHELLOS", "WOOPER"} <= catchable_before_badge,
             "Missing a pre-badge Rock-type counter")
     print(f"Available before badge 1 on land: {len(catchable_before_badge)} wild species, plus the starter choice.")
+    hm_stage = 8
+    surf_reach = set()
     if surf_tables:
         chart_house = sources["MeridianCrownLandingChartHouse"]
         iona = "MeridianCrownLandingChartHouse_Iona"
         require(re.search(r"giveitem\(ITEM_HM_SURF\)\s+if \(var\(VAR_RESULT\) == TRUE\) \{\s+"
                           r"setflag\(FLAG_MERIDIAN_SURF_RECEIVED\)", map_script(chart_house)),
                 "Iona must set the Surf authorization flag after giving HM03")
-        require([badges for badges, reach in badge_stages if interaction_reachable(chart_house, iona, reach)] == [8],
+        require([badges for badges, reach in badge_stages if interaction_reachable(chart_house, iona, reach)] == [hm_stage],
                 "Iona's Surf HM must first be reachable at the Glacier Badge stage")
+        surf_reach = surf_tiles_from_shores(source_maps, next(reach for stage, reach in badge_stages if stage == hm_stage))
     for area in source_maps:
         periods = surf_tables.get(area.id)
         if periods is None:
@@ -975,9 +1011,11 @@ def validate_dex(source_maps, badge_stages):
             spots = {(area.id, x, y) for x in range(area.width) for y in range(area.height)
                      if ocean_surfable(area, x, y)}
         else:
-            stage = 8
+            stage = hm_stage
             spots = set(encounter_shores(area, SURF_ENCOUNTER_BEHAVIORS))
-        require(any(count == stage and spots & reach for count, reach in badge_stages),
+        require(any(count == stage and spots & reach for count, reach in badge_stages)
+                or (stage == hm_stage and any(map_id == area.id and area.behavior(x, y) in SURF_ENCOUNTER_BEHAVIORS
+                                              for map_id, x, y in surf_reach)),
                 f"{area.name}: no reachable Surf encounter approach")
         require(False in periods, f"{area.name}: Surf needs a daytime fallback")
         for night, table in periods.items():
@@ -1001,7 +1039,12 @@ def validate_dex(source_maps, badge_stages):
                      if ocean_surfable(area, x, y) and area.behavior(x, y) in FISHABLE_BEHAVIORS
                      and any(ocean_surfable(area, x + dx, y + dy) for dx, dy in DIRECTIONS.values())}
         shore_stage = next((badges for badges, tiles in badge_stages if spots & tiles), None)
-        require(shore_stage is not None, f"{area.name}: no reachable fishing bank")
+        if shore_stage is None and any(
+            map_id == area.id and any(ocean_surfable(area, x + dx, y + dy) for dx, dy in DIRECTIONS.values())
+            for map_id, x, y in surf_reach
+        ):
+            shore_stage = hm_stage  # The rod can be used while Surfing.
+        require(shore_stage is not None, f"{area.name}: no reachable fishing position")
         period_tables = fishing_tables[area.id]
         require(False in period_tables, f"{area.name}: fishing needs a daytime fallback")
         for night, table in period_tables.items():
