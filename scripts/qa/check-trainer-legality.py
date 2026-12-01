@@ -52,11 +52,13 @@ def legal(sp,move,level):
     return None
 party=open(E/'src/data/trainers.party').read()
 ALIAS=dict(re.findall(r'(SPECIES_\w+) = (SPECIES_\w+),', open(E/'include/constants/species.h').read()))
-trainers=sys.argv[1:] or re.findall(r'=== (TRAINER_MERIDIAN_\w+) ===',party)
+trainers=set(sys.argv[1:] or re.findall(r'=== (TRAINER_MERIDIAN_\w+) ===',party))
+checked=set()
 failed=0
 for t in re.split(r'\n(?====)',party):
-    h=re.match(r'=== (TRAINER_MERIDIAN_\w+) ===',t)
+    h=re.match(r'=== (TRAINER_\w+) ===',t)
     if not h or h.group(1) not in trainers: continue
+    checked.add(h.group(1))
     name=re.search(r'Name: (.*)',t).group(1)
     for mon in re.split(r'\n\n+',t)[1:]:
         lines=[l for l in mon.strip().split('\n') if l]
@@ -79,5 +81,9 @@ for t in re.split(r'\n(?====)',party):
         if probs: failed+=1
         print(f'{h.group(1)} {name}: {head} Lv{lv} ab={ab} moves={[(m[5:],how[m]) for m in moves]} {"OK" if not probs else "PROBLEM "+str(probs)}')
 
+missing=trainers-checked
+if missing:
+    print(f'Trainer parties not found: {", ".join(sorted(missing))}', file=sys.stderr)
+    failed+=len(missing)
 print(f'{failed} problem(s)')
 sys.exit(1 if failed else 0)

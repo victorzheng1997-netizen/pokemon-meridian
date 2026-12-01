@@ -48383,3 +48383,51 @@ index 474bd79f..71ce2b43 100644
          },
      },
      [COND_MSG_ICE] =
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -4649,4 +4649,11 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
++Magneton
++Level: 51
++Ability: Sturdy
++- Discharge
++- Flash Cannon
++- Thunder Wave
++
+ Skarmory
+ Level: 50
+@@ -4655,11 +4662,4 @@
+ - Drill Peck
+ - Spikes
+-
+-Magneton
+-Level: 51
+-Ability: Sturdy
+-- Discharge
+-- Flash Cannon
+-- Thunder Wave
+
+ Aggron
+@@ -4803,5 +4803,5 @@
+ - Dragon Claw
+ - Crunch
+-- Swords Dance
++- Scary Face
+
+ Dragonite
+@@ -4816,5 +4816,5 @@
+ Ability: Intimidate
+ - Dragon Claw
+-- Crunch
++- Headbutt
+ - Flamethrower
+
+@@ -6370,5 +6370,5 @@
+ Level: 57
+ Ability: Water Absorb
+-- Freeze-Dry
++- Ice Beam
+ - Surf
+ - Body Slam

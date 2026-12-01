@@ -21,6 +21,14 @@ Use lead order, legal moves and held items as the first tuning levers. Review du
 
 **Size.** Medium. Five party records, with a sixth battle as an approach benchmark and one optional encounter script if the level changes. The source audit is read-only. Any party or script change needs a shared-engine candidate for mGBA and sign-off.
 
+### Approved League parties
+
+Claude approved the five parties together on 2026-12-01. The ace curve remains Lv. 51, 53, 55, 57 and 59. Mira and Liss keep their current sets. Anvil leads Magneton and brings Skarmory second. Sable's Haxorus uses Scary Face in place of Swords Dance, and Salamence uses Headbutt in place of Crunch. Dragonite remains Lv. 55. Iona keeps Pelipper on lead and Metagross as her ace. Lapras uses Ice Beam in place of Freeze-Dry, giving Water types a safer pivot.
+
+The paired Share-off starter at Lv. 57 won 4/20 against Sable. At Lv. 59 with teammates at least Lv. 55, the revised party passed 19/20, up from 14/20. Iona passed the Lv. 61 band at 7/20, one win over the campaign threshold and up from 2/20. Piece 16 should track both margins. Anvil passed 19/20 at Lv. 55. The connected Share-on run passed Mira at Lv. 53, Anvil at Lv. 55 and Sable at Lv. 57.
+
+Summit Finn keeps his Lv. 50 ace. Both earned parties won 20/20 with starter parity. The starter was Lv. 50 with Share on and Lv. 53 with Share off at the terrace, then Lv. 52 and Lv. 55 at the lobby. Rayquaza stays Lv. 49 before the League and returns at Lv. 70 after the Hall of Fame on the uncaught branch.
+
 ## 14. Trainer AI and difficulty
 
 Audit all eight Gym Leaders, the opening rival variants and Finn's Sedge Flats, Crown and summit fights. Follow the battle IDs from the map scripts to `src/data/trainers.party`. Compare the current move and replacement decisions on earned saves. Preserve the approved curve and the progression of early-game teaching fights. For a late Leader or rival with poor replacements, try `AI_FLAG_SMART_MON_CHOICES` first. Test `AI_FLAG_SMART_SWITCHING` separately where a team has a legitimate defensive pivot. Use the pinned engine's flags in `include/constants/battle_ai.h` and inspect the conditions in `src/battle_ai_main.c`, `src/battle_ai_switch.c` and `src/battle_ai_items.c`. Apply approved changes per trainer through `patches/meridian.patch`. Keep the existing battle information available to the AI and keep engine-wide behavior unchanged. Tune redundant or ineffective moves with official learnsets where a party edit gives clearer counterplay. Preserve trainer IDs, levels, legitimate stats and Gen 9 battle rules.
