@@ -233,6 +233,11 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
          - Act 2 gets the coverage moves. Thunderbolt is at the Copperhold Relay HQ and Flamethrower at Windbreak's hearth house. The Bellmouth Store gets a utility TM counter.
          - Act 3 gets the big moves. Earthquake and Stone Edge are on Victory Road. The Crown Landing Market gets a TM counter: Fire Blast, Thunder, Blizzard, Hyper Beam, Solar Beam, Play Rough, Dragon Pulse, Nasty Plot and Dragon Dance.
        - **Who:** Neon drafts the exact spots and lines and installs the pickups and counters. Claude reviews. Piece 16 re-paces with the TMs available.
+       - **Engine half done, accepted by Claude 2026-12-01** (fd478f43, ROM `80943b8b…`). TM51–70 are appended in order. 50 TM flags are reserved, `FLAG_MERIDIAN_TM_00`–`_49` at 0x40A–0x43B, clear of every trainer bank and checked by the validator. The TM case holds 57 of 64 (55 TMs, plus Fly and Surf).
+         - All 45 moves are SV TMs, Toxic included (TM175).
+         - The engine's TM compatibility is the union of every official game and learn method, so it's wider than SV's own TM lists. Toxic is the outlier, with 491 extra entries. Evidence: `.local/qa/sol-p7-tms/compatibility.csv`.
+         - **Open for Victor:** keep the union (Claude's recommendation), or switch the 45 to SV-only lists with a fallback for forms SV lacks.
+       - **Placement plan approved** (`.local/qa/neon-p7-tms/PLAN.md`). It has 28 free TMs on 28 maps, plus 8 utility TMs at the Bellmouth Store 2F counter and 9 at the Crown Landing Market counter. Neon is installing it.
   16. **Full pacing matrix.** Every starter in both Exp. Share modes from the start to the Hall of Fame, with starter parity at every target battle. It includes the Renn and Froakie hint and the postgame level bands.
 - **World polish to 9 (7):** 96 of the 116 rated maps still have at least one category at 8.
   17. **High priority:** Copperhold City, Wrackford Port's north lawn and the Gym tile-pair hits.
