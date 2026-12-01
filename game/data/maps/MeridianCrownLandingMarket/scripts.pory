@@ -82,7 +82,7 @@ script MeridianCrownLandingMarket_Shopper {
                 }
             }
         } else {
-            msgbox(format("Ships used to bring new stock every week. Since the storms, it's all hauled over the pass."))
+            msgbox(format("No rush. Today's ticket will keep till you're ready."))
         }
     }
     release

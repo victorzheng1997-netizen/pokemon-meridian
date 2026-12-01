@@ -558,6 +558,15 @@ Phase 7 piece 4, the Safari Zone. Final ROM SHA-256 `c32244bbd7e77076b1f039d31e1
 **Not checked:** animation frame by frame, a physical cartridge, a full campaign run past Badge 4, and the catch odds on this exact ROM (Sol's compiled batches ran on `146debfe`, and the rules code is unchanged since).
 
 
+## Claude review: diploma and daily events (2026-11-30)
+
+Sol's piece 5 (f2b264b, ROM `556b4bcd`) is **accepted with edits**. No layouts changed, so no map scores move.
+
+- **Diploma:** Larch awards it at 181, and the screen reads MERIDIAN POKéDEX with his signature. The follow-up line is warm and short.
+- **Nursery berry and Loto-ID:** these keep existing NPCs and lines, and the prize table is modest. The Loto decline now says "No rush. Today's ticket will keep till you're ready." instead of an unrelated shop line.
+- **Bellmouth trail report:** the report appeared only after declining healing, so most players would never see it. It now opens the nurse's greeting after Badge 3, and the healing question follows. Same-day repeats use one shorter line.
+- **mGBA, ROM `65ab28d0`:** both RTC days, the same-day repeat, healing after the report, the pre-Badge 3 greeting, the Loto decline, and box fit. Evidence is in `.local/qa/claude-p7-daily/`.
+
 ## Claude review: Pokédex completion slice (2026-11-30)
 
 Phase 7 piece 8 by Sol (`1eb4f1a`, `d0ce102`), with Claude's dialogue edits in this commit. Final ROM SHA-256 `768a3cc0e05150ab0d8f7ed7773560086a1a2c5b6843cb2bd75418b5c696bf0e`. **Accepted.**

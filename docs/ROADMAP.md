@@ -170,7 +170,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - **Status 2026-11-30: done** (Claude, [as built](phase7/DOUBLES.md)). There are 12 pairs, Route 2 through Hush Trench. Two-trainer sight lines move to the map polish, and Vs. Seeker rematches for the pairs go to Sol (both Victor, 2026-11-30).
   4. **Safari Zone** (Claude composes and scores the maps to 9; Sol does the rules, encounters and wiring).
   5. **Pokédex diploma and daily events** (Sol): the diploma for a full regional Pokédex, and 2–3 daily events on the in-game clock.
-     - **Built 2026-11-30, awaiting Claude's review.** The clock initializes silently on New Game and legacy Continue. Larch awards the regional diploma. Reedbud's nursery, Crown Landing Market and Bellmouth Clinic host the daily events. See [diploma and daily events](phase7/DIPLOMA_AND_DAILY.md).
+     - **Done 2026-11-30** (Sol f2b264b, Claude review accepted with edits). The clock initializes silently on New Game and legacy Continue. Larch awards the regional diploma. Reedbud's nursery, Crown Landing Market and Bellmouth Clinic host the daily events. See [diploma and daily events](phase7/DIPLOMA_AND_DAILY.md).
   6. **Fly and the Meridian Town Map** (Victor, 2026-11-29):
      - **Claude redraws the Town Map** (the region map screen) as the Meridian peninsula from the [north-star map](maps/meridian-region-plan.svg). It is still Emerald's Hoenn art with Meridian names pinned on.
      - **Sol wires Fly:**

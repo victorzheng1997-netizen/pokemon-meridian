@@ -36,7 +36,7 @@ The shopper who starts at `(14, 5)` runs one free draw per RTC day. The native E
 
 ## Bellmouth Clinic trail report
 
-The nurse at `(7, 2)` offers the usual healing service. After Badge 3, declining healing brings up the trail report. Asking again on the same day repeats the same species and route. The outbreak starts independently of the report and rotates by RTC day. The trainer ID offsets the cycle by save.
+The nurse at `(7, 2)` gives the trail report in her greeting after Badge 3, before the usual healing question, so healing and the report never compete. Later visits on the same day mention the same species and route in one line. Before Badge 3 she keeps her original greeting. The outbreak starts independently of the report and rotates by RTC day. The trainer ID offsets the cycle by save.
 
 Every route in the rotation is open by Badge 3. Each species is already regional and appears in that route's usual land encounter table. The native Emerald outbreak check replaces 50% of eligible land encounter rolls on the day's route, with the usual Repel check and the species' normal level-up moves. Battles and regular encounters use the existing Generation 9 configuration.
 
