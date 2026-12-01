@@ -49153,3 +49153,421 @@ diff --git a/src/overworld.c b/src/overworld.c
          FlagSet(FLAG_MERIDIAN_GIFT_DITTO);
  
      // The diploma has no independent receipt. Preserve the actual item history,
+diff --git a/include/constants/tms_hms.h b/include/constants/tms_hms.h
+--- a/include/constants/tms_hms.h
++++ b/include/constants/tms_hms.h
+@@ -51,7 +51,27 @@
+     F(STEEL_WING) \
+     F(SKILL_SWAP) \
+     F(SNATCH) \
+-    F(OVERHEAT)
++    F(OVERHEAT) \
++    F(THUNDER_WAVE) \
++    F(U_TURN) \
++    F(SWORDS_DANCE) \
++    F(ROCK_SLIDE) \
++    F(VOLT_SWITCH) \
++    F(POISON_JAB) \
++    F(X_SCISSOR) \
++    F(IRON_HEAD) \
++    F(DRAIN_PUNCH) \
++    F(DAZZLING_GLEAM) \
++    F(ENERGY_BALL) \
++    F(WILL_O_WISP) \
++    F(AIR_SLASH) \
++    F(DARK_PULSE) \
++    F(FLASH_CANNON) \
++    F(STONE_EDGE) \
++    F(PLAY_ROUGH) \
++    F(DRAGON_PULSE) \
++    F(NASTY_PLOT) \
++    F(DRAGON_DANCE)
+ 
+ #define FOREACH_HM(F) \
+     F(CUT) \
+diff --git a/src/data/items.h b/src/data/items.h
+--- a/src/data/items.h
++++ b/src/data/items.h
+@@ -13051,220 +13051,277 @@
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM51] =
++    [ITEM_TM_THUNDER_WAVE] =
+     {
+         .name = ITEM_NAME("TM51"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "A weak jolt that\n"
++            "paralyzes the foe."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM52] =
++    [ITEM_TM_U_TURN] =
+     {
+         .name = ITEM_NAME("TM52"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Hits the foe, then\n"
++            "switches the user\n"
++            "out."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM53] =
++    [ITEM_TM_SWORDS_DANCE] =
+     {
+         .name = ITEM_NAME("TM53"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "A dance that\n"
++            "sharply raises\n"
++            "the user's Attack."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM54] =
++    [ITEM_TM_ROCK_SLIDE] =
+     {
+         .name = ITEM_NAME("TM54"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Hurls large rocks.\n"
++            "May make foes\n"
++            "flinch."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM55] =
++    [ITEM_TM_VOLT_SWITCH] =
+     {
+         .name = ITEM_NAME("TM55"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Zaps the foe, then\n"
++            "switches the user\n"
++            "out."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM56] =
++    [ITEM_TM_POISON_JAB] =
+     {
+         .name = ITEM_NAME("TM56"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Stabs the foe with\n"
++            "a toxic limb. May\n"
++            "poison the foe."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM57] =
++    [ITEM_TM_X_SCISSOR] =
+     {
+         .name = ITEM_NAME("TM57"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Slashes the foe\n"
++            "with crossed claws\n"
++            "or scythes."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM58] =
++    [ITEM_TM_IRON_HEAD] =
+     {
+         .name = ITEM_NAME("TM58"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Strikes with a\n"
++            "steel-hard head.\n"
++            "May cause flinching."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM59] =
++    [ITEM_TM_DRAIN_PUNCH] =
+     {
+         .name = ITEM_NAME("TM59"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "A punch that heals\n"
++            "the user for half\n"
++            "the damage dealt."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM60] =
++    [ITEM_TM_DAZZLING_GLEAM] =
+     {
+         .name = ITEM_NAME("TM60"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Damages foes with\n"
++            "a flash of light."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM61] =
++    [ITEM_TM_ENERGY_BALL] =
+     {
+         .name = ITEM_NAME("TM61"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Fires natural power.\n"
++            "May lower the\n"
++            "foe's Sp. Def."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM62] =
++    [ITEM_TM_WILL_O_WISP] =
+     {
+         .name = ITEM_NAME("TM62"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "A sinister flame\n"
++            "that burns the foe."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM63] =
++    [ITEM_TM_AIR_SLASH] =
+     {
+         .name = ITEM_NAME("TM63"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Cuts with a blade\n"
++            "of air. May make\n"
++            "the foe flinch."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM64] =
++    [ITEM_TM_DARK_PULSE] =
+     {
+         .name = ITEM_NAME("TM64"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Emits a dark aura.\n"
++            "May make the foe\n"
++            "flinch."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM65] =
++    [ITEM_TM_FLASH_CANNON] =
+     {
+         .name = ITEM_NAME("TM65"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Fires a light beam.\n"
++            "May lower the\n"
++            "foe's Sp. Def."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM66] =
++    [ITEM_TM_STONE_EDGE] =
+     {
+         .name = ITEM_NAME("TM66"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Stabs the foe with\n"
++            "sharp stones. High\n"
++            "critical-hit ratio."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM67] =
++    [ITEM_TM_PLAY_ROUGH] =
+     {
+         .name = ITEM_NAME("TM67"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Plays rough. May\n"
++            "lower the foe's\n"
++            "Attack."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM68] =
++    [ITEM_TM_DRAGON_PULSE] =
+     {
+         .name = ITEM_NAME("TM68"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Hits the foe with\n"
++            "a shock wave from\n"
++            "the user's mouth."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM69] =
++    [ITEM_TM_NASTY_PLOT] =
+     {
+         .name = ITEM_NAME("TM69"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "Schemes to sharply\n"
++            "raise the user's\n"
++            "Sp. Atk."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+     },
+ 
+-    [ITEM_TM70] =
++    [ITEM_TM_DRAGON_DANCE] =
+     {
+         .name = ITEM_NAME("TM70"),
+         .price = 3000,
+-        .description = COMPOUND_STRING("?????"), // Todo
++        .description = COMPOUND_STRING(
++            "A dance that raises\n"
++            "the user's Attack\n"
++            "and Speed."),
+         .importance = I_REUSABLE_TMS,
+         .pocket = POCKET_TM_HM,
+         .type = ITEM_USE_PARTY_MENU,
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1183,6 +1183,61 @@
+ #define FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL                     0x439
+ #define FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY                  0x43A
+ #define FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL                   0x43B
++
++// Permanent TM pickup and gift flags (0x40A-0x43B). These native Hoenn
++// pickups are unreachable in Meridian. Keep the native aliases for the
++// untouched maps, and check that Meridian never uses them directly.
++#define FLAG_MERIDIAN_TM_00 FLAG_ITEM_ROUTE_127_ZINC
++#define FLAG_MERIDIAN_TM_01 FLAG_ITEM_ROUTE_127_CARBOS
++#define FLAG_MERIDIAN_TM_02 FLAG_ITEM_ROUTE_132_RARE_CANDY
++#define FLAG_MERIDIAN_TM_03 FLAG_ITEM_ROUTE_133_BIG_PEARL
++#define FLAG_MERIDIAN_TM_04 FLAG_ITEM_ROUTE_133_STAR_PIECE
++#define FLAG_MERIDIAN_TM_05 FLAG_ITEM_PETALBURG_CITY_MAX_REVIVE
++#define FLAG_MERIDIAN_TM_06 FLAG_ITEM_PETALBURG_CITY_ETHER
++#define FLAG_MERIDIAN_TM_07 FLAG_ITEM_RUSTBORO_CITY_X_DEFEND
++#define FLAG_MERIDIAN_TM_08 FLAG_ITEM_LILYCOVE_CITY_MAX_REPEL
++#define FLAG_MERIDIAN_TM_09 FLAG_ITEM_MOSSDEEP_CITY_NET_BALL
++#define FLAG_MERIDIAN_TM_10 FLAG_ITEM_METEOR_FALLS_1F_1R_TM_IRON_TAIL
++#define FLAG_MERIDIAN_TM_11 FLAG_ITEM_METEOR_FALLS_1F_1R_FULL_HEAL
++#define FLAG_MERIDIAN_TM_12 FLAG_ITEM_METEOR_FALLS_1F_1R_MOON_STONE
++#define FLAG_MERIDIAN_TM_13 FLAG_ITEM_METEOR_FALLS_1F_1R_PP_UP
++#define FLAG_MERIDIAN_TM_14 FLAG_ITEM_RUSTURF_TUNNEL_POKE_BALL
++#define FLAG_MERIDIAN_TM_15 FLAG_ITEM_RUSTURF_TUNNEL_MAX_ETHER
++#define FLAG_MERIDIAN_TM_16 FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE
++#define FLAG_MERIDIAN_TM_17 FLAG_ITEM_GRANITE_CAVE_B1F_POKE_BALL
++#define FLAG_MERIDIAN_TM_18 FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE
++#define FLAG_MERIDIAN_TM_19 FLAG_ITEM_GRANITE_CAVE_B2F_REPEL
++#define FLAG_MERIDIAN_TM_20 FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY
++#define FLAG_MERIDIAN_TM_21 FLAG_ITEM_PETALBURG_WOODS_X_ATTACK
++#define FLAG_MERIDIAN_TM_22 FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL
++#define FLAG_MERIDIAN_TM_23 FLAG_ITEM_ROUTE_104_POKE_BALL
++#define FLAG_MERIDIAN_TM_24 FLAG_ITEM_PETALBURG_WOODS_ETHER
++#define FLAG_MERIDIAN_TM_25 FLAG_ITEM_MAGMA_HIDEOUT_3F_3R_ECAPE_ROPE
++#define FLAG_MERIDIAN_TM_26 FLAG_ITEM_TRICK_HOUSE_PUZZLE_1_ORANGE_MAIL
++#define FLAG_MERIDIAN_TM_27 FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_HARBOR_MAIL
++#define FLAG_MERIDIAN_TM_28 FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_WAVE_MAIL
++#define FLAG_MERIDIAN_TM_29 FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_SHADOW_MAIL
++#define FLAG_MERIDIAN_TM_30 FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_WOOD_MAIL
++#define FLAG_MERIDIAN_TM_31 FLAG_ITEM_TRICK_HOUSE_PUZZLE_4_MECH_MAIL
++#define FLAG_MERIDIAN_TM_32 FLAG_ITEM_ROUTE_124_YELLOW_SHARD
++#define FLAG_MERIDIAN_TM_33 FLAG_ITEM_TRICK_HOUSE_PUZZLE_6_GLITTER_MAIL
++#define FLAG_MERIDIAN_TM_34 FLAG_ITEM_TRICK_HOUSE_PUZZLE_7_TROPIC_MAIL
++#define FLAG_MERIDIAN_TM_35 FLAG_ITEM_TRICK_HOUSE_PUZZLE_8_BEAD_MAIL
++#define FLAG_MERIDIAN_TM_36 FLAG_ITEM_JAGGED_PASS_BURN_HEAL
++#define FLAG_MERIDIAN_TM_37 FLAG_ITEM_AQUA_HIDEOUT_B1F_MAX_ELIXIR
++#define FLAG_MERIDIAN_TM_38 FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL
++#define FLAG_MERIDIAN_TM_39 FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION
++#define FLAG_MERIDIAN_TM_40 FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP
++#define FLAG_MERIDIAN_TM_41 FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL
++#define FLAG_MERIDIAN_TM_42 FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE
++#define FLAG_MERIDIAN_TM_43 FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL
++#define FLAG_MERIDIAN_TM_44 FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER
++#define FLAG_MERIDIAN_TM_45 FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY
++#define FLAG_MERIDIAN_TM_46 FLAG_ITEM_METEOR_FALLS_B1F_2R_TM_DRAGON_CLAW
++#define FLAG_MERIDIAN_TM_47 FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL
++#define FLAG_MERIDIAN_TM_48 FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY
++#define FLAG_MERIDIAN_TM_49 FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL
++
+ #define FLAG_ITEM_VICTORY_ROAD_1F_MAX_ELIXIR                        0x43C
+ #define FLAG_ITEM_VICTORY_ROAD_1F_PP_UP                             0x43D
+ #define FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC                       0x43E

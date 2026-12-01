@@ -1362,12 +1362,12 @@ FLAG_ITEM_ROUTE_120_NUGGET
 """.split()
 
 
-def validate_trainer_flag_banks(engine, game):
+def validate_save_flag_banks(engine, game):
     toolchain = os.environ.get("TOOLCHAIN") or os.environ.get("DEVKITARM")
     local_compilers = sorted((engine.parent / "tools").glob("arm-gnu-toolchain-*/bin/arm-none-eabi-gcc"))
     compiler = (Path(toolchain) / "bin" / "arm-none-eabi-gcc" if toolchain
                 else local_compilers[0] if local_compilers else shutil.which("arm-none-eabi-gcc"))
-    require(compiler is not None, "ARM GCC is required for the trainer flag audit")
+    require(compiler is not None, "ARM GCC is required for the save flag audit")
     objcopy = Path(compiler).with_name("arm-none-eabi-objcopy")
     cc = [compiler, "-DEMERALD", "-I", "include", "-x", "c"]
     bank_symbols = (
@@ -1378,11 +1378,10 @@ def validate_trainer_flag_banks(engine, game):
     )
     header = '#include "constants/flags.h"\n'
     try:
-        definitions = subprocess.run([*cc, "-E", "-dM", "-"], cwd=engine, input=header, text=True,
-                                     capture_output=True, check=True).stdout
-        flags = sorted(name for name in re.findall(r"^#define (FLAG_\w+)\s", definitions, re.M)
-                       if not name.startswith("FLAG_UNUSED_"))
-        symbols = flags + [bound for bank in bank_symbols for bound in bank]
+        preprocessed = subprocess.run([*cc, "-E", "-dM", "-"], cwd=engine, input=header, text=True,
+                                      capture_output=True, check=True).stdout
+        definitions = dict(re.findall(r"^#define (FLAG_\w+)[ \t]+([^\n]+)", preprocessed, re.M))
+        symbols = sorted(definitions) + [bound for bank in bank_symbols for bound in bank]
         declaration = header + "const unsigned short values[] = {" + ",".join(symbols) + "};\n"
         # Let the pinned compiler expand both aliases and arithmetic.
         with TemporaryDirectory() as scratch:
@@ -1394,7 +1393,7 @@ def validate_trainer_flag_banks(engine, game):
                            capture_output=True, text=True, check=True)
             values = dict(zip(symbols, struct.unpack(f"<{len(symbols)}H", raw.read_bytes())))
     except subprocess.CalledProcessError as error:
-        raise ValueError(f"Could not resolve trainer flag constants: {error.stderr.strip()}") from error
+        raise ValueError(f"Could not resolve save flag constants: {error.stderr.strip()}") from error
 
     banks = [(values[first], values[last]) for first, last in bank_symbols]
     rematch_start, rematch_end = banks[-1]
@@ -1403,21 +1402,36 @@ def validate_trainer_flag_banks(engine, game):
             "Doubles rematch flag range changed. Audit its exact Emerald aliases.")
     require(all(values.get(name) == flag for name, flag in allowed.items()),
             "Doubles rematch Emerald alias changed")
-    collisions = [f"{name} ({values[name]:#05x})" for name in flags
-                  if name not in allowed and any(start <= values[name] <= end for start, end in banks)]
+    collisions = [f"{name} ({values[name]:#05x})" for name in definitions
+                  if not name.startswith("FLAG_UNUSED_") and name not in allowed
+                  and any(start <= values[name] <= end for start, end in banks)]
     require(not collisions, "Named flags overlap trainer defeat banks: " + ", ".join(collisions))
-    dormant = re.compile(r"\b(?:" + "|".join(allowed) + r")\b")
+
+    tm_flags = [f"FLAG_MERIDIAN_TM_{i:02d}" for i in range(50)]
+    tm_values = range(0x40A, 0x43C)
+    require([values.get(name) for name in tm_flags] == list(tm_values),
+            "TM pickup flags must remain contiguous at 0x40A-0x43B")
+    tm_aliases = {definitions[name].strip() for name in tm_flags}
+    require(len(tm_aliases) == len(tm_flags)
+            and all(alias.startswith("FLAG_ITEM_") for alias in tm_aliases),
+            "Each TM pickup flag must alias its dormant Emerald item flag")
+    collisions = [f"{name} ({values[name]:#05x})" for name in definitions
+                  if values[name] in tm_values and name not in tm_flags and name not in tm_aliases]
+    require(not collisions, "Named flags overlap TM pickup flags: " + ", ".join(collisions))
+
+    dormant = re.compile(r"\b(?:" + "|".join(sorted(allowed.keys() | tm_aliases)) + r")\b")
     paths = list((game / "data/maps").glob("Meridian*/*.pory"))
     paths += list((game / "data/maps").glob("Meridian*/map.json"))
     paths += list((game / "src").glob("*.c"))
     for path in paths:
         hit = dormant.search(path.read_text())
-        require(not hit, f"{path}: dormant Emerald flag {hit[0] if hit else ''} is a trainer defeat bit")
+        require(not hit, f"{path}: dormant Emerald flag {hit[0] if hit else ''} is reserved")
     print("Trainer defeat banks: four checked, 31 dormant Emerald aliases verified.")
+    print("TM pickup flags: 50 contiguous bits checked, 50 dormant Emerald aliases verified.")
 
 
 def validate(warning_limit=12):
-    validate_trainer_flag_banks(ENGINE, GAME)
+    validate_save_flag_banks(ENGINE, GAME)
     groups = read_json(ENGINE / "data/maps/map_groups.json")
     require("gMapGroup_Meridian" in groups["group_order"], "Meridian map group is unregistered")
     registered = set(groups["gMapGroup_Meridian"])
