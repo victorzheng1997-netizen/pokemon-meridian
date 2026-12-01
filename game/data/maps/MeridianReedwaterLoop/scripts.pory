@@ -136,3 +136,7 @@ text MeridianReedwaterLoop_DoubleReedwaterRematchIntroA {
 text MeridianReedwaterLoop_DoubleReedwaterRematchIntroB {
     format("LARA: All right, LEO. One more before we head home.")
 }
+
+script MeridianReedwaterLoop_TM_UTurn {
+    finditem(ITEM_TM_U_TURN)
+}

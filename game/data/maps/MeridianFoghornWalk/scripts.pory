@@ -204,3 +204,7 @@ text MeridianFoghornWalk_DoubleFoghornRematchIntroA {
 text MeridianFoghornWalk_DoubleFoghornRematchIntroB {
     format("JED: Good timing! Ready for another between blasts?")
 }
+
+script MeridianFoghornWalk_TM_PoisonJab {
+    finditem(ITEM_TM_POISON_JAB)
+}

@@ -34,3 +34,7 @@ script MeridianDryDock_Device {
 script MeridianDryDock_WarehouseDoor {
     msgbox(format("Locked. A SLUICE notice reads:\pNight shift: gear moved aboard. Leave the warehouse locked."), MSGBOX_SIGN)
 }
+
+script MeridianDryDock_TM_DrainPunch {
+    finditem(ITEM_TM_DRAIN_PUNCH)
+}

@@ -29,3 +29,7 @@ text MeridianSalvageBargeDeck_HobIntro {
 text MeridianSalvageBargeDeck_HobLost {
     "Think I woke the whole dock."
 }
+
+script MeridianSalvageBargeDeck_TM_IronHead {
+    finditem(ITEM_TM_IRON_HEAD)
+}

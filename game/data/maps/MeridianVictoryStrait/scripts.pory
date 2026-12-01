@@ -144,3 +144,7 @@ text MeridianVictoryStrait_MerritRematchIntro {
 text MeridianVictoryStrait_NaiaRematchIntro {
     format("The waves don't bother us anymore. Shall we see what does?")
 }
+
+script MeridianVictoryStrait_TM_DragonClaw {
+    finditem(ITEM_TM_DRAGON_CLAW)
+}

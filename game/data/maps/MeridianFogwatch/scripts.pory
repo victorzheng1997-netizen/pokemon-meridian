@@ -19,3 +19,7 @@ script MeridianFogwatch_PortDirections {
 script MeridianFogwatch_BeachResident {
     msgbox(format("I used to bring my rod down here. Now I bring a chair.\pIf you're after fish, the water's calmer off the piers in WRACKFORD."), MSGBOX_NPC)
 }
+
+script MeridianFogwatch_TM_ShadowBall {
+    finditem(ITEM_TM_SHADOW_BALL)
+}

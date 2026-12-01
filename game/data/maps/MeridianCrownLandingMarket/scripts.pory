@@ -91,3 +91,25 @@ script MeridianCrownLandingMarket_Shopper {
 script MeridianCrownLandingMarket_Girl {
     msgbox(format("Mom says the lamp by the chart house has a Pokémon living in it. A little candle one!"), MSGBOX_NPC)
 }
+
+mart MeridianCrownLandingMarket_TMStock {
+    ITEM_TM_FIRE_BLAST
+    ITEM_TM_THUNDER
+    ITEM_TM_BLIZZARD
+    ITEM_TM_HYPER_BEAM
+    ITEM_TM_SOLAR_BEAM
+    ITEM_TM_PLAY_ROUGH
+    ITEM_TM_DRAGON_PULSE
+    ITEM_TM_NASTY_PLOT
+    ITEM_TM_DRAGON_DANCE
+}
+
+script MeridianCrownLandingMarket_TMClerk {
+    lock
+    faceplayer
+    message(format("Heading for the League? These are our heavy-hitting TMs, all reusable, built for the strait and the summit."))
+    waitmessage
+    pokemart(MeridianCrownLandingMarket_TMStock)
+    msgbox(format("Give the Elite Four a match they'll remember!"))
+    release
+}

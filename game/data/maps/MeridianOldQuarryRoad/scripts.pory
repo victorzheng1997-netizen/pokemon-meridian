@@ -186,3 +186,7 @@ text MeridianOldQuarryRoad_DoubleQuarryRematchIntroA {
 text MeridianOldQuarryRoad_DoubleQuarryRematchIntroB {
     format("DASH: And DASH! Did you get our signal?")
 }
+
+script MeridianOldQuarryRoad_TM_RockSlide {
+    finditem(ITEM_TM_ROCK_SLIDE)
+}

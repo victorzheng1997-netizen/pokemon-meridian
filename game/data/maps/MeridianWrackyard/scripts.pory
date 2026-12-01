@@ -182,3 +182,7 @@ script MeridianWrackyard_Greer {
 text MeridianWrackyard_GreerLost {
     format("So much for first look…")
 }
+
+script MeridianWrackyard_TM_SludgeBomb {
+    finditem(ITEM_TM_SLUDGE_BOMB)
+}

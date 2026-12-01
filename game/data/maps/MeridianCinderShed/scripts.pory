@@ -34,3 +34,7 @@ script MeridianCinderShed_Rusk {
 script MeridianCinderShed_Equipment {
     msgbox(format("New recorder heads sit in padded slots. Each one bears the same brass SLUICE seal."), MSGBOX_SIGN)
 }
+
+script MeridianCinderShed_TM_WillOWisp {
+    finditem(ITEM_TM_WILL_O_WISP)
+}

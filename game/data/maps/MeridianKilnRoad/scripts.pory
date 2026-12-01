@@ -234,3 +234,7 @@ text MeridianKilnRoad_DoubleKilnRematchIntroA {
 text MeridianKilnRoad_DoubleKilnRematchIntroB {
     format("ROSE: You've caught your breath, dear? Good. So have we.")
 }
+
+script MeridianKilnRoad_TM_GigaDrain {
+    finditem(ITEM_TM_GIGA_DRAIN)
+}

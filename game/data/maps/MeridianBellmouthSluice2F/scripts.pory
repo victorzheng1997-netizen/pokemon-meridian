@@ -145,3 +145,7 @@ script MeridianBellmouthSluice2F_Window {
 script MeridianBellmouthSluice2F_Tank {
     msgbox(format("The surface in the tank is perfectly still. A pipe under the glass shakes against its bracket."), MSGBOX_SIGN)
 }
+
+script MeridianBellmouthSluice2F_TM_DarkPulse {
+    finditem(ITEM_TM_DARK_PULSE)
+}

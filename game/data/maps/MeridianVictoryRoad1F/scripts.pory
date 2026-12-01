@@ -58,3 +58,7 @@ text MeridianVictoryRoad1F_IrisRematchIntro {
 text MeridianVictoryRoad1F_MarlRematchIntro {
     format("I took a breather by the water. I'm ready to go again.")
 }
+
+script MeridianVictoryRoad1F_TM_Earthquake {
+    finditem(ITEM_TM_EARTHQUAKE)
+}

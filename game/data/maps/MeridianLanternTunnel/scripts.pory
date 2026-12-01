@@ -45,3 +45,7 @@ script MeridianLanternTunnel_HardStone {
 text MeridianLanternTunnel_OrloRematchIntro {
     format("No carts coming. We've got the tunnel to ourselves for a minute.")
 }
+
+script MeridianLanternTunnel_TM_SwordsDance {
+    finditem(ITEM_TM_SWORDS_DANCE)
+}

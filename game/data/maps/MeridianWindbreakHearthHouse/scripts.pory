@@ -28,5 +28,22 @@ script MeridianWindbreakHearthHouse_Host {
 }
 
 script MeridianWindbreakHearthHouse_Guest {
-    msgbox(format("Mmm, this soup...\pI came up the ridge for the view, but I'm staying for lunch."), MSGBOX_NPC)
+    lock
+    faceplayer
+    checkitem(ITEM_TM_FLAMETHROWER, 1)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_TM_20)
+    }
+    if (!flag(FLAG_MERIDIAN_TM_20)) {
+        msgbox(format("Mmm, nothing beats a warm stove up on this ridge.\pHere, take this Flamethrower TM for the road ahead. Keeps the chill off in more ways than one!"))
+        giveitem(ITEM_TM_FLAMETHROWER)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_TM_20)
+        } else {
+            msgbox(format("Your Bag's full. I'll hold it by the fire."))
+        }
+    } else {
+        msgbox(format("Mmm, this soup...\pI came up the ridge for the view, but I'm staying for lunch."))
+    }
+    release
 }

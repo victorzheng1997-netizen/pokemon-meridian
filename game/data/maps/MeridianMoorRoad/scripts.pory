@@ -195,3 +195,7 @@ text MeridianMoorRoad_DoubleMoorRematchIntroA {
 text MeridianMoorRoad_DoubleMoorRematchIntroB {
     format("MAE: Come on, dear. A little wind never stopped us!")
 }
+
+script MeridianMoorRoad_TM_EnergyBall {
+    finditem(ITEM_TM_ENERGY_BALL)
+}

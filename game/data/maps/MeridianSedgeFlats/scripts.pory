@@ -147,3 +147,7 @@ text MeridianSedgeFlats_DoubleSedgeRematchIntroA {
 text MeridianSedgeFlats_DoubleSedgeRematchIntroB {
     format("ELLA: I can keep up with Aunt ODA now! Watch!")
 }
+
+script MeridianSedgeFlats_TM_Toxic {
+    finditem(ITEM_TM_TOXIC)
+}

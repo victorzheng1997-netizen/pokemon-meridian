@@ -47,3 +47,24 @@ script MeridianBellmouthStore2F_Linnet {
 script MeridianBellmouthStore2F_Directory {
     msgbox(format("DEPARTMENT STORE\n2F: Harbor and field supplies\pStairs down to the main entrance."), MSGBOX_SIGN)
 }
+
+mart BellmouthStore2F_TMStock {
+    ITEM_TM_LIGHT_SCREEN
+    ITEM_TM_REFLECT
+    ITEM_TM_RAIN_DANCE
+    ITEM_TM_SUNNY_DAY
+    ITEM_TM_SANDSTORM
+    ITEM_TM_THUNDER_WAVE
+    ITEM_TM_TAUNT
+    ITEM_TM_REST
+}
+
+script MeridianBellmouthStore2F_TMClerk {
+    lock
+    faceplayer
+    message(format("Welcome to the TM counter! Every disc here can be used as many times as you like. Stock up on field tricks for the road ahead!"))
+    waitmessage
+    pokemart(BellmouthStore2F_TMStock)
+    msgbox(format("A smart move beats raw power half the time. Come back anytime!"))
+    release
+}

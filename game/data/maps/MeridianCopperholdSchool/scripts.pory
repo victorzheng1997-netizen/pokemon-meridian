@@ -18,7 +18,24 @@ script MeridianCopperholdSchool_Teacher {
 }
 
 script MeridianCopperholdSchool_StudentOne {
-    msgbox(format("I'm copying the board so I don't forget.\pElectric is great against Water and Flying...\pBut Grass, Electric and Dragon types shrug it off.\pAnd Ground ignores it completely!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    checkitem(ITEM_TM_VOLT_SWITCH, 1)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_TM_18)
+    }
+    if (!flag(FLAG_MERIDIAN_TM_18)) {
+        msgbox(format("I'm copying the board so I don't forget: Electric hits Water and Flying, but Ground ignores it!\pHere, take my spare Volt Switch TM. Great for tagging out fast when a bad matchup shows up!"))
+        giveitem(ITEM_TM_VOLT_SWITCH)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_TM_18)
+        } else {
+            msgbox(format("Your Bag's full. I'll keep it in my desk."))
+        }
+    } else {
+        msgbox(format("I'm copying the board so I don't forget.\pElectric is great against Water and Flying...\pBut Grass, Electric and Dragon types shrug it off.\pAnd Ground ignores it completely!"))
+    }
+    release
 }
 
 script MeridianCopperholdSchool_StudentTwo {

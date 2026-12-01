@@ -146,6 +146,20 @@
       "trainer_sight_or_berry_tree_id": "2",
       "script": "MeridianOldQuarryRoad_DoubleQuarryB",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIANOLDQUARRYROAD_TM_ROCKSLIDE",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 47,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianOldQuarryRoad_TM_RockSlide",
+      "flag": "FLAG_MERIDIAN_TM_04"
     }
   ],
   "warp_events": [

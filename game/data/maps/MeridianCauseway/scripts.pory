@@ -192,3 +192,7 @@ text MeridianCauseway_DoubleCausewayRematchIntroA {
 text MeridianCauseway_DoubleCausewayRematchIntroB {
     format("BEX: We brought a new trick. Well, two!")
 }
+
+script MeridianCauseway_TM_Facade {
+    finditem(ITEM_TM_FACADE)
+}

@@ -37,3 +37,7 @@ script MeridianSignalTower2F_Board {
         msgbox(format("RELAY STATUS\pRIDGE LINE: OK\nRECEIVER: NO SIGNAL\pReset from the console on 3F."), MSGBOX_SIGN)
     }
 }
+
+script MeridianSignalTower2F_TM_AirSlash {
+    finditem(ITEM_TM_AIR_SLASH)
+}

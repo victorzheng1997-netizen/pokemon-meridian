@@ -152,3 +152,7 @@ text MeridianTidetop_DoubleTidetopRematchIntroA {
 text MeridianTidetop_DoubleTidetopRematchIntroB {
     format("JOE: This time I'm watching what JUNE does, too!")
 }
+
+script MeridianTidetop_TM_Dig {
+    finditem(ITEM_TM_DIG)
+}

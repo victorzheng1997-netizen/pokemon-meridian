@@ -19,7 +19,19 @@ script MeridianBellmouthHouseD_Della {
 script MeridianBellmouthHouseD_Renna {
     lock
     faceplayer
-    if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+    checkitem(ITEM_TM_CALM_MIND, 1)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_TM_11)
+    }
+    if (!flag(FLAG_MERIDIAN_TM_11)) {
+        msgbox(format("Tying splices takes a steady hand and a quiet head. Here, teach your Pokémon Calm Mind. Works wonders when a match gets loud!"))
+        giveitem(ITEM_TM_CALM_MIND)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_TM_11)
+        } else {
+            msgbox(format("Your Bag's full. I'll keep it coiled beside the line."))
+        }
+    } elif (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("DELLA says a good splice is hard to find by feel. I can always find mine."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {

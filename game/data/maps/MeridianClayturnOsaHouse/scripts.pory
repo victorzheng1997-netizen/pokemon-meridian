@@ -1,9 +1,24 @@
 mapscripts MeridianClayturnOsaHouse_MapScripts {}
 
 script MeridianClayturnOsaHouse_Osa {
-    if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("I used to copy the board for ADA. Press too hard and the next sheet remembers every word."), MSGBOX_NPC)
-    } else {
-        msgbox(format("Come in. The kettle's on. Leave your boots by the door unless you'd like me to weigh the mud."), MSGBOX_NPC)
+    lock
+    faceplayer
+    checkitem(ITEM_TM_DAZZLING_GLEAM, 1)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_TM_10)
     }
+    if (!flag(FLAG_MERIDIAN_TM_10)) {
+        msgbox(format("Come in, the kettle's on. Before you head for the harbor, take this. It's Dazzling Gleam. Even dragons can't stand that light!"))
+        giveitem(ITEM_TM_DAZZLING_GLEAM)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_TM_10)
+        } else {
+            msgbox(format("Your Bag's full. I'll set it by the kettle."))
+        }
+    } elif (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
+        msgbox(format("I used to copy the board for ADA. Press too hard and the next sheet remembers every word."))
+    } else {
+        msgbox(format("Come in. The kettle's on. Leave your boots by the door unless you'd like me to weigh the mud."))
+    }
+    release
 }

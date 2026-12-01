@@ -200,3 +200,7 @@ text MeridianCloudstep_DoubleCloudstepRematchIntroA {
 text MeridianCloudstep_DoubleCloudstepRematchIntroB {
     format("EDIE: Grandma taught me a new move on the way up!")
 }
+
+script MeridianCloudstep_TM_Psychic {
+    finditem(ITEM_TM_PSYCHIC)
+}

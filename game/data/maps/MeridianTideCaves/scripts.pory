@@ -97,3 +97,7 @@ script(local) MeridianTideCaves_OpenRegiDoor {
     setmetatile(16, 6, 0x234, TRUE)
     return
 }
+
+script MeridianTideCaves_TM_BulkUp {
+    finditem(ITEM_TM_BULK_UP)
+}

@@ -40,3 +40,7 @@ text MeridianVictoryRoadUpper_GarranRematchIntro {
 text MeridianVictoryRoadUpper_VeraRematchIntro {
     format("I heard the whistle from down the passage. Come on over.")
 }
+
+script MeridianVictoryRoadUpper_TM_StoneEdge {
+    finditem(ITEM_TM_STONE_EDGE)
+}
