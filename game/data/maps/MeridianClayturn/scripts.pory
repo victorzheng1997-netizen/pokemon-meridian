@@ -93,3 +93,10 @@ script MeridianClayturn_Nellie {
 script MeridianClayturn_DayCareSign {
     msgbox(format("POKéMON DAY CARE\nLet us raise your Pokémon for you!"), MSGBOX_SIGN)
 }
+script MeridianClayturn_ReserveSign {
+    if (flag(FLAG_BADGE04_GET)) {
+        msgbox(format("CLAY RIDGES RESERVE\pEntry at the gatehouse."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("CLAY RIDGES RESERVE\pOpens after you earn BELLMOUTH's SIGNAL BADGE."), MSGBOX_SIGN)
+    }
+}

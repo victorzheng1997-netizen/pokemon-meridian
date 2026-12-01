@@ -1,0 +1,51 @@
+mapscripts MeridianClayRidgesGate_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_SYS_SAFARI_MODE)) {
+            special(ExitSafariMode)
+        }
+    }
+}
+
+script MeridianClayRidgesGate_Clerk {
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE04_GET)) {
+        msgbox(format("Hello! You'll need BELLMOUTH's SIGNAL BADGE before you can go into the reserve."))
+        release
+        end
+    }
+    showmoneybox(0, 0)
+    msgbox(format("It's ¥500 for 30 SAFARI BALLS and 600 steps. Going in?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        hidemoneybox
+        release
+        end
+    }
+    checkmoney(500)
+    hidemoneybox
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("You'll need ¥500 to enter. Come back when you're ready."))
+        release
+        end
+    }
+    getpartysize
+    if (var(VAR_RESULT) == PARTY_SIZE) {
+        specialvar(VAR_RESULT, ScriptCheckFreePokemonStorageSpace)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Your party and BOXES are full. Make some room for your catches first."))
+            release
+            end
+        }
+    }
+    removemoney(500)
+    msgbox(format("Here are your SAFARI BALLS. Try the reeds or cast a line from the banks. Enjoy the reserve!"))
+    closemessage
+    special(EnterSafariMode)
+    warp(MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS, 32, 23)
+    waitstate
+    end
+}
+
+script MeridianClayRidgesGate_Rules {
+    msgbox(format("BAIT keeps Pokémon close, but makes them harder to catch.\pA ROCK makes them easier to catch, but more likely to run.\pTo leave early, choose RETIRE or take the lodge door."), MSGBOX_SIGN)
+}

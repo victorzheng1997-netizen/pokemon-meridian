@@ -18,7 +18,7 @@ The roster is all regional species, so the regional Pokédex doesn't grow. The d
 - **Pit ponds (fishing from the banks):** Goldeen, Barboach, Magikarp, Horsea (otherwise Badge 5) and Chinchou. Dratini is rare, with the Good and Super Rods.
 - **Reed beds (tall grass at the pond edges):** Lotad, Wooper, Surskit and Tympole. These keep the early catches easy.
 
-Levels are about 22–28, below Badge 5's juniors. Safari catches can't be battled down, so the starter parity rule isn't affected. Gible (land) and Dratini (Good and Super Rods) are 5% encounters each, so a 600-step trip should turn up about two rare encounters. With 4 Badges, no Gen 9 missing-Badge catch penalty applies at these levels (it starts above Lv 45).
+Levels are 22–28, below Badge 5's juniors. Safari catches can't be battled down, so the starter parity rule isn't affected. Gible occupies 5% of Ridge Scrub land encounters, and Dratini occupies 5% of Pit Ponds encounters on each of the Good and Super Rods. With 4 Badges, no Gen 9 missing-Badge catch penalty applies at these levels (it starts above Lv 45).
 
 ## 3. Rules (Gentle Safari, Victor 2026-11-30)
 
@@ -33,7 +33,7 @@ Levels are about 22–28, below Badge 5's juniors. Safari catches can't be battl
   | Rock | Catch odds doubled while angry (2–6 turns) | Catch odds doubled, and the run chance doubles to **10%** while angry |
   | Gible and Dratini | 1–5% | **5%** each |
 
-  So every action has a real trade-off, and none of them is a sure catch. The Safari Ball stays at Gen 9's ×1.5.
+  Bait and Rock replace each other's effects. Their catch modifiers expire with their counters and apply to the species' base catch rate. The reserve uses a ×1.5 Safari Ball modifier as approved, overriding the pinned expansion's modern ×1 default for Safari battles.
 - **Estimated odds of catching before it runs**, throwing balls only, or after one Rock:
 
   | Catch rate | Example | Classic | Gentle |
@@ -43,7 +43,7 @@ Levels are about 22–28, below Badge 5's juniors. Safari catches can't be battl
   | 180 | Sandile | about 85% / 91% | **about 94% / 97%** |
   | 255 | Trapinch, Magikarp | about 91% | **about 97%** |
 
-  These are estimates from the capture formula. Sol's mGBA tests confirm the run chance and the Bait and Rock counters.
+  These are design estimates from the capture formula. In 600 mGBA samples per condition at species catch rate 45, the compiled capture routine caught 29 with Bait, 57 with no modifier and 133 with Rock. These samples each used one ball at full HP.
 - **Inside the Safari** there's no Fly, no Escape Rope and no battling with your own team, as in Emerald. Following Pokémon (piece 12) stay off.
 - **Time up or out of balls** sends the player back to the gatehouse. Emerald's warp points at Route 121, so Sol repoints it.
 - **Old saves.** Continue inside the Safari has to be handled, along with pending warps and repeat Continue, under the usual gates.
@@ -54,7 +54,7 @@ All three outdoor maps use General + Lavaridge, like Kiln Road. Drafts are in `.
 
 | Map | Size | Content |
 | --- | --- | --- |
-| Clayturn Town | 46×24 → **52×24** | The main road runs on east to a green-roofed Reserve gatehouse (the Drivers' Rest assembly) at (44–48, 4–8), door (46,8), sign (43,9). Columns 0–43 are unchanged, so every existing event keeps its coordinates. |
+| Clayturn Town | 46×24 → **52×24** | The main road runs east to a green-roofed reserve gatehouse (the Drivers' Rest assembly) at (44–48, 4–8), door (46,8), sign (43,9). The path tiles change near the sign, and the existing events keep their coordinates. Continue moves a player saved on the new sign tile one step west to (42,9). |
 | Reserve Gate | Emerald's Safari entrance interior (`LAYOUT_ROUTE121_SAFARI_ZONE_ENTRANCE`) | Desk, fee and rules |
 | Pit Ponds (west) | 40×30 | The Old Pit, a big flooded clay pit with drying racks on its dredged bank, a reed pond and a small west pit. The lodge door (32,22) is where the player arrives. The trunk path runs north to Kiln Ruins, and the plaza runs east to Ridge Scrub. |
 | Ridge Scrub (east) | 40×30 | Clay mounds, scrub, and the Red Terrace (a raised clay yard with stairs). An east lane drops over two one-way ledges back to the plaza. |
@@ -74,3 +74,9 @@ All three outdoor maps use General + Lavaridge, like Kiln Road. Drafts are in `.
 1. Claude drafts the four layouts while Sol finishes the double-pair rematches. Sol is the only builder until then.
 2. Sol registers the maps, the gate events and warps, the encounter tables, the Gentle rules and the return warp.
 3. Claude installs and scores the layouts to 9, and checks both directions of every seam in mGBA.
+
+## 7. Implementation
+
+- The clerk checks the Signal Badge and party and box space before charging. The reserve mats in the gatehouse serve as landing points. The lodge and RETIRE end the visit, and exhausted steps or balls return the player to the gatehouse.
+- Continue from any habitat or the rest hut returns to the gatehouse desk area, including a pending warp to any of those maps. Safari supplies reset on Continue.
+- Pit Ponds holds a hidden Pearl, Ridge Scrub holds Soft Sand, and the kiln yard holds a PP Up. The reserve reuses the dormant Hoenn Safari map section ID so existing Pokémon met locations retain their indices. The Town Map placement is part of Claude's layout pass.

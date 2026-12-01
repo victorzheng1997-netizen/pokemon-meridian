@@ -1,0 +1,67 @@
+{
+  "id": "MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS",
+  "name": "MeridianClayRidgesPitPonds",
+  "layout": "LAYOUT_MERIDIAN_CLAY_RIDGES_PIT_PONDS",
+  "music": "MUS_SAFARI_ZONE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MERIDIAN_CLAY_RIDGES",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_MERIDIAN_CLAY_RIDGES_RIDGE_SCRUB",
+      "offset": 0,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_MERIDIAN_CLAY_RIDGES_KILN_RUINS",
+      "offset": 20,
+      "direction": "up"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 32,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_CLAY_RIDGES_GATE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "MeridianClayRidgesPitPonds_Exit"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MeridianClayRidgesPitPonds_Lodge"
+    },
+    {
+      "type": "hidden_item",
+      "x": 13,
+      "y": 14,
+      "elevation": 0,
+      "item": "ITEM_PEARL",
+      "flag": "FLAG_HIDDEN_ITEM_CLAY_RIDGES_PEARL"
+    }
+  ]
+}

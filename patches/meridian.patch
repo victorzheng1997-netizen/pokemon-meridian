@@ -45515,3 +45515,779 @@ diff --git a/asm/macros/event.inc b/asm/macros/event.inc
  	.endm
 
  	@ Starts a trainer battle, skipping intro text. Takes a trainer and loss text
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1301,6 +1301,11 @@
+     "MeridianRegiceChamber",
+     "MeridianRegisteelChamber",
+     "MeridianNewmoonIslet",
+-    "MeridianSalvageRig"
++    "MeridianSalvageRig",
++    "MeridianClayRidgesGate",
++    "MeridianClayRidgesPitPonds",
++    "MeridianClayRidgesRidgeScrub",
++    "MeridianClayRidgesKilnRuins",
++    "MeridianClayRidgesRestHut"
+   ]
+ }
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9987,7 +9987,7 @@
+     {
+       "id": "LAYOUT_MERIDIAN_CLAYTURN",
+       "name": "MeridianClayturn_Layout",
+-      "width": 46,
++      "width": 52,
+       "height": 24,
+       "primary_tileset": "gTileset_General",
+       "secondary_tileset": "gTileset_Slateport",
+@@ -10660,6 +10660,39 @@
+       "secondary_tileset": "gTileset_Facility",
+       "border_filepath": "data/layouts/MeridianSalvageRig/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianSalvageRig/map.bin"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CLAY_RIDGES_PIT_PONDS",
++      "name": "MeridianClayRidgesPitPonds_Layout",
++      "width": 40,
++      "height": 30,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Lavaridge",
++      "border_filepath": "data/layouts/MeridianClayRidgesPitPonds/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianClayRidgesPitPonds/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CLAY_RIDGES_RIDGE_SCRUB",
++      "name": "MeridianClayRidgesRidgeScrub_Layout",
++      "width": 40,
++      "height": 30,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Lavaridge",
++      "border_filepath": "data/layouts/MeridianClayRidgesRidgeScrub/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianClayRidgesRidgeScrub/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CLAY_RIDGES_KILN_RUINS",
++      "name": "MeridianClayRidgesKilnRuins_Layout",
++      "width": 40,
++      "height": 24,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Lavaridge",
++      "border_filepath": "data/layouts/MeridianClayRidgesKilnRuins/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianClayRidgesKilnRuins/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -457,10 +457,10 @@
+       "height": 1
+     },
+     {
+-      "id": "MAPSEC_SAFARI_ZONE",
+-      "name": "SAFARI ZONE",
+-      "x": 16,
+-      "y": 2,
++      "id": "MAPSEC_MERIDIAN_CLAY_RIDGES",
++      "name": "CLAY RIDGES RESERVE",
++      "x": 17,
++      "y": 8,
+       "width": 1,
+       "height": 1
+     },
+diff --git a/src/data/region_map/region_map_sections.constants.json.txt b/src/data/region_map/region_map_sections.constants.json.txt
+--- a/src/data/region_map/region_map_sections.constants.json.txt
++++ b/src/data/region_map/region_map_sections.constants.json.txt
+@@ -10,6 +10,9 @@
+     MAPSEC_COUNT
+ };
+
++// Meridian reuses the dormant Hoenn Safari section without moving saved met locations.
++#define MAPSEC_SAFARI_ZONE MAPSEC_MERIDIAN_CLAY_RIDGES
++
+ // Special location IDs that use the same value space as MAPSECs.
+ #define METLOC_SPECIAL_EGG         0xFD
+ #define METLOC_IN_GAME_TRADE       0xFE
+diff --git a/src/pokedex_area_screen.c b/src/pokedex_area_screen.c
+--- a/src/pokedex_area_screen.c
++++ b/src/pokedex_area_screen.c
+@@ -343,7 +343,8 @@
+             continue;
+         // Meridian: only Meridian sections have cells on the Town Map. Emerald's leftover tables
+         // would only fill the highlight slots, so they're skipped.
+-        if (headerSectionId < MAPSEC_MERIDIAN_BREAKWATER || headerSectionId >= MAPSEC_NONE)
++        if (headerSectionId != MAPSEC_MERIDIAN_CLAY_RIDGES
++         && (headerSectionId < MAPSEC_MERIDIAN_BREAKWATER || headerSectionId >= MAPSEC_NONE))
+             continue;
+         // Meridian: mirror the in-game time-of-day fallback (GetTimeOfDayForEncounters), so a
+         // table that only fills the fallback slot shows at every time of day.
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1224,6 +1224,11 @@
+ #define FLAG_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL                      0x464
+ #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
+ #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
++
++#define FLAG_HIDDEN_ITEM_CLAY_RIDGES_PEARL        FLAG_ITEM_ROUTE_123_RARE_CANDY
++#define FLAG_HIDDEN_ITEM_CLAY_RIDGES_SOFT_SAND    FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL
++#define FLAG_HIDDEN_ITEM_CLAY_RIDGES_PP_UP        FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR
++
+ #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
+ #define FLAG_ITEM_MERIDIAN_TIDETOP_LOOKOUT 0x468
+ #define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -40209,6 +40209,268 @@
+               }
+             ]
+           }
++        },
++        {
++          "map": "MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS",
++          "base_label": "gMeridianClayRidgesPitPonds",
++          "land_mons": {
++            "encounter_rate": 20,
++            "mons": [
++              {
++                "min_level": 22,
++                "max_level": 26,
++                "species": "SPECIES_LOTAD"
++              },
++              {
++                "min_level": 23,
++                "max_level": 27,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 24,
++                "max_level": 28,
++                "species": "SPECIES_SURSKIT"
++              },
++              {
++                "min_level": 25,
++                "max_level": 26,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 22,
++                "max_level": 27,
++                "species": "SPECIES_LOTAD"
++              },
++              {
++                "min_level": 23,
++                "max_level": 28,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 24,
++                "max_level": 26,
++                "species": "SPECIES_SURSKIT"
++              },
++              {
++                "min_level": 25,
++                "max_level": 27,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 22,
++                "max_level": 28,
++                "species": "SPECIES_LOTAD"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 24,
++                "max_level": 27,
++                "species": "SPECIES_SURSKIT"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_TYMPOLE"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 25,
++            "mons": [
++              {
++                "min_level": 22,
++                "max_level": 26,
++                "species": "SPECIES_GOLDEEN"
++              },
++              {
++                "min_level": 23,
++                "max_level": 27,
++                "species": "SPECIES_MAGIKARP"
++              },
++              {
++                "min_level": 24,
++                "max_level": 28,
++                "species": "SPECIES_BARBOACH"
++              },
++              {
++                "min_level": 25,
++                "max_level": 26,
++                "species": "SPECIES_HORSEA"
++              },
++              {
++                "min_level": 22,
++                "max_level": 27,
++                "species": "SPECIES_CHINCHOU"
++              },
++              {
++                "min_level": 23,
++                "max_level": 28,
++                "species": "SPECIES_HORSEA"
++              },
++              {
++                "min_level": 24,
++                "max_level": 26,
++                "species": "SPECIES_CHINCHOU"
++              },
++              {
++                "min_level": 25,
++                "max_level": 27,
++                "species": "SPECIES_GOLDEEN"
++              },
++              {
++                "min_level": 22,
++                "max_level": 28,
++                "species": "SPECIES_DRATINI"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_DRATINI"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_CLAY_RIDGES_RIDGE_SCRUB",
++          "base_label": "gMeridianClayRidgesRidgeScrub",
++          "land_mons": {
++            "encounter_rate": 20,
++            "mons": [
++              {
++                "min_level": 22,
++                "max_level": 26,
++                "species": "SPECIES_TRAPINCH"
++              },
++              {
++                "min_level": 23,
++                "max_level": 27,
++                "species": "SPECIES_SANDILE"
++              },
++              {
++                "min_level": 24,
++                "max_level": 28,
++                "species": "SPECIES_MUDBRAY"
++              },
++              {
++                "min_level": 25,
++                "max_level": 26,
++                "species": "SPECIES_GLIGAR"
++              },
++              {
++                "min_level": 22,
++                "max_level": 27,
++                "species": "SPECIES_DRILBUR"
++              },
++              {
++                "min_level": 23,
++                "max_level": 28,
++                "species": "SPECIES_TRAPINCH"
++              },
++              {
++                "min_level": 24,
++                "max_level": 26,
++                "species": "SPECIES_GIBLE"
++              },
++              {
++                "min_level": 25,
++                "max_level": 27,
++                "species": "SPECIES_SANDILE"
++              },
++              {
++                "min_level": 22,
++                "max_level": 28,
++                "species": "SPECIES_MUDBRAY"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_DRILBUR"
++              },
++              {
++                "min_level": 24,
++                "max_level": 27,
++                "species": "SPECIES_GLIGAR"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_DRILBUR"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_CLAY_RIDGES_KILN_RUINS",
++          "base_label": "gMeridianClayRidgesKilnRuins",
++          "land_mons": {
++            "encounter_rate": 20,
++            "mons": [
++              {
++                "min_level": 22,
++                "max_level": 26,
++                "species": "SPECIES_NUMEL"
++              },
++              {
++                "min_level": 23,
++                "max_level": 27,
++                "species": "SPECIES_GROWLITHE"
++              },
++              {
++                "min_level": 24,
++                "max_level": 28,
++                "species": "SPECIES_NUMEL"
++              },
++              {
++                "min_level": 25,
++                "max_level": 26,
++                "species": "SPECIES_GROWLITHE"
++              },
++              {
++                "min_level": 22,
++                "max_level": 27,
++                "species": "SPECIES_SANDILE"
++              },
++              {
++                "min_level": 23,
++                "max_level": 28,
++                "species": "SPECIES_MUDBRAY"
++              },
++              {
++                "min_level": 24,
++                "max_level": 26,
++                "species": "SPECIES_DRILBUR"
++              },
++              {
++                "min_level": 25,
++                "max_level": 27,
++                "species": "SPECIES_GLIGAR"
++              },
++              {
++                "min_level": 22,
++                "max_level": 28,
++                "species": "SPECIES_TRAPINCH"
++              },
++              {
++                "min_level": 23,
++                "max_level": 26,
++                "species": "SPECIES_DRILBUR"
++              },
++              {
++                "min_level": 24,
++                "max_level": 27,
++                "species": "SPECIES_NUMEL"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_GROWLITHE"
++              }
++            ]
++          }
+         }
+       ]
+     },
+diff --git a/src/wild_encounter.c b/src/wild_encounter.c
+--- a/src/wild_encounter.c
++++ b/src/wild_encounter.c
+@@ -325,6 +325,12 @@
+     u8 rand = Random() % max(max(ENCOUNTER_CHANCE_FISHING_MONS_OLD_ROD_TOTAL, ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_TOTAL),
+                              ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_TOTAL);
+
++    // Pit Ponds shares the last Super Rod slot with the Good Rod.
++    if (rod == GOOD_ROD && rand >= ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_TOTAL - 5
++     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS)
++     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS))
++        return NUM_FISHING_MONS_ENCOUNTER_SLOTS - 1;
++
+     if (LURE_STEP_COUNT != 0 && (Random() % 10 < 2))
+         swap = TRUE;
+
+diff --git a/include/constants/global.h b/include/constants/global.h
+--- a/include/constants/global.h
++++ b/include/constants/global.h
+@@ -76,6 +76,10 @@
+     #define IS_FRLG 0
+     #endif
+ #endif
++// Meridian uses the Bait and Rock Safari rules without changing the Emerald engine mode.
++#define MERIDIAN_GENTLE_SAFARI (!IS_FRLG)
++#define SAFARI_BAIT_AND_ROCK (IS_FRLG || MERIDIAN_GENTLE_SAFARI)
++
+ #define GAME_LANGUAGE (LANGUAGE_ENGLISH)
+
+ // party sizes
+diff --git a/src/battle_controller_safari.c b/src/battle_controller_safari.c
+--- a/src/battle_controller_safari.c
++++ b/src/battle_controller_safari.c
+@@ -298,7 +298,7 @@
+     s32 i;
+
+     gBattlerControllerFuncs[battler] = HandleChooseActionAfterDma3;
+-    BattlePutTextOnWindow(IS_FRLG ? gText_SafariZoneMenuFrlg : gText_SafariZoneMenu, B_WIN_ACTION_MENU);
++    BattlePutTextOnWindow(SAFARI_BAIT_AND_ROCK ? gText_SafariZoneMenuFrlg : gText_SafariZoneMenu, B_WIN_ACTION_MENU);
+
+     for (i = 0; i < 4; i++)
+         ActionSelectionDestroyCursorAt(i);
+diff --git a/src/battle_main.c b/src/battle_main.c
+--- a/src/battle_main.c
++++ b/src/battle_main.c
+@@ -2829,8 +2829,9 @@
+     gBattleStruct->runTries = 0;
+     gBattleStruct->safariGoNearCounter = 0;
+     gBattleStruct->safariPkblThrowCounter = 0;
+-    gBattleStruct->safariCatchFactor = gSpeciesInfo[GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)].catchRate * 100 / 1275;
+-    gBattleStruct->safariEscapeFactor = 3;
++    u32 safariCatchRate = gSpeciesInfo[GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)].catchRate;
++    gBattleStruct->safariCatchFactor = MERIDIAN_GENTLE_SAFARI ? safariCatchRate : safariCatchRate * 100 / 1275;
++    gBattleStruct->safariEscapeFactor = MERIDIAN_GENTLE_SAFARI ? 1 : 3;
+     gBattleStruct->wildVictorySong = 0;
+     gBattleStruct->moneyMultiplier = 1;
+
+@@ -3979,7 +3980,7 @@
+                     }
+                     break;
+                 case B_ACTION_SAFARI_POKEBLOCK:
+-                    if (!IS_FRLG)
++                    if (!SAFARI_BAIT_AND_ROCK)
+                     {
+                         BtlController_EmitChooseItem(battler, B_COMM_TO_CONTROLLER, gBattleStruct->battlerPartyOrders[battler]);
+                         MarkBattlerForControllerExec(battler);
+@@ -4188,7 +4189,7 @@
+                     gBattleCommunication[battler]++;
+                     break;
+                 case B_ACTION_SAFARI_POKEBLOCK:
+-                    if (IS_FRLG)
++                    if (SAFARI_BAIT_AND_ROCK)
+                     {
+                         gBattleCommunication[battler]++;
+                     }
+diff --git a/src/safari_zone.c b/src/safari_zone.c
+--- a/src/safari_zone.c
++++ b/src/safari_zone.c
+@@ -58,7 +58,7 @@
+     SetSafariZoneFlag();
+     ClearAllPokeblockFeeders();
+     gNumSafariBalls = 30;
+-    if (IS_FRLG)
++    if (SAFARI_BAIT_AND_ROCK)
+         gSafariZoneStepCounter = 600;
+     else
+         gSafariZoneStepCounter = 500;
+@@ -83,7 +83,8 @@
+     }
+
+     DecrementFeederStepCounters();
+-    gSafariZoneStepCounter--;
++    if (gSafariZoneStepCounter != 0)
++        gSafariZoneStepCounter--;
+     if (gSafariZoneStepCounter == 0)
+     {
+         ScriptContext_SetupScript(SafariZone_EventScript_TimesUp);
+diff --git a/data/battle_scripts_2.s b/data/battle_scripts_2.s
+--- a/data/battle_scripts_2.s
++++ b/data/battle_scripts_2.s
+@@ -248,7 +248,7 @@
+ BattleScript_ActionWatchesCarefully:
+ 	printfromtable gSafariReactionStringIds
+ 	waitmessage B_WAIT_TIME_LONG
+-#if IS_FRLG
++#if SAFARI_BAIT_AND_ROCK
+ 	playanimation BS_OPPONENT1, B_ANIM_SAFARI_REACTION
+ #endif
+ 	end
+diff --git a/data/scripts/safari_zone.inc b/data/scripts/safari_zone.inc
+--- a/data/scripts/safari_zone.inc
++++ b/data/scripts/safari_zone.inc
+@@ -8,7 +8,7 @@
+ #if IS_FRLG
+ 	setwarp MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 4, 1
+ #else
+-	setwarp MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, 2, 5
++	setwarp MAP_MERIDIAN_CLAY_RIDGES_GATE, 2, 5
+ #endif
+ 	end
+
+@@ -22,7 +22,7 @@
+ #if IS_FRLG
+ 	warp MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 4, 1
+ #else
+-	warp MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, 2, 5
++	warp MAP_MERIDIAN_CLAY_RIDGES_GATE, 2, 5
+ #endif
+ 	waitstate
+ 	end
+diff --git a/src/start_menu.c b/src/start_menu.c
+--- a/src/start_menu.c
++++ b/src/start_menu.c
+@@ -439,7 +439,7 @@
+     sSafariBallsWindowId = AddWindow(&sWindowTemplate_SafariBalls);
+     PutWindowTilemap(sSafariBallsWindowId);
+     DrawStdWindowFrame(sSafariBallsWindowId, FALSE);
+-    if (IS_FRLG)
++    if (SAFARI_BAIT_AND_ROCK)
+     {
+         ConvertIntToDecimalStringN(gStringVar1, gSafariZoneStepCounter, STR_CONV_MODE_RIGHT_ALIGN, 3);
+         ConvertIntToDecimalStringN(gStringVar2, 600, STR_CONV_MODE_RIGHT_ALIGN, 3);
+diff --git a/src/battle_ai_main.c b/src/battle_ai_main.c
+--- a/src/battle_ai_main.c
++++ b/src/battle_ai_main.c
+@@ -6711,6 +6711,13 @@
+ // Safari Pokémon logic
+ static s32 AI_Safari(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+ {
++    if (MERIDIAN_GENTLE_SAFARI)
++    {
++        // Resolve the wild reaction after the player's current action.
++        AI_Watch();
++        return score;
++    }
++
+     u32 safariFleeRate = gBattleStruct->safariEscapeFactor * 5; // Safari flee rate, from 0-20.
+
+     if ((Random() % 100) < safariFleeRate)
+diff --git a/src/battle_util.c b/src/battle_util.c
+--- a/src/battle_util.c
++++ b/src/battle_util.c
+@@ -805,14 +805,26 @@
+     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
+     gBattle_BG0_X = 0;
+     gBattle_BG0_Y = 0;
+-    if (IS_FRLG)
++    if (MERIDIAN_GENTLE_SAFARI && gBattleStruct->safariBaitThrowCounter == 0)
++    {
++        u32 fleeRate = gBattleStruct->safariEscapeFactor * 5;
++        if (gBattleStruct->safariRockThrowCounter != 0)
++            fleeRate *= 2;
++        if (Random() % 100 < fleeRate)
++        {
++            HandleAction_Run();
++            return;
++        }
++    }
++    if (SAFARI_BAIT_AND_ROCK)
+     {
+         if (gBattleStruct->safariRockThrowCounter != 0)
+         {
+             gBattleStruct->safariRockThrowCounter--;
+             if (gBattleStruct->safariRockThrowCounter == 0)
+             {
+-                gBattleStruct->safariCatchFactor = gSpeciesInfo[GetMonData(gParties[B_TRAINER_OPPONENT_A], MON_DATA_SPECIES)].catchRate * 100 / 1275;
++                if (!MERIDIAN_GENTLE_SAFARI)
++                    gBattleStruct->safariCatchFactor = gSpeciesInfo[GetMonData(gParties[B_TRAINER_OPPONENT_A], MON_DATA_SPECIES)].catchRate * 100 / 1275;
+                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_MON_WATCHING;
+             }
+             else
+@@ -874,7 +886,7 @@
+     gBattle_BG0_X = 0;
+     gBattle_BG0_Y = 0;
+
+-    if (IS_FRLG)
++    if (SAFARI_BAIT_AND_ROCK)
+     {
+         // throw bait
+         gBattleStruct->safariBaitThrowCounter += Random() % 5 + 2;
+@@ -882,10 +894,13 @@
+             gBattleStruct->safariBaitThrowCounter = 6;
+
+         gBattleStruct->safariRockThrowCounter = 0;
+-        gBattleStruct->safariCatchFactor >>= 1;
+-
+-        if (gBattleStruct->safariCatchFactor <= 2)
+-            gBattleStruct->safariCatchFactor = 3;
++        if (!MERIDIAN_GENTLE_SAFARI)
++        {
++            gBattleStruct->safariCatchFactor >>= 1;
++
++            if (gBattleStruct->safariCatchFactor <= 2)
++                gBattleStruct->safariCatchFactor = 3;
++        }
+
+         gBattlescriptCurrInstr = gBattlescriptsForSafariActions[5];
+     }
+@@ -924,7 +939,7 @@
+     gBattle_BG0_X = 0;
+     gBattle_BG0_Y = 0;
+
+-    if (IS_FRLG)
++    if (SAFARI_BAIT_AND_ROCK)
+     {
+         // throw rock
+         gBattleStruct->safariRockThrowCounter += Random() % 5 + 2;
+@@ -932,10 +947,13 @@
+             gBattleStruct->safariRockThrowCounter = 6;
+
+         gBattleStruct->safariBaitThrowCounter = 0;
+-        gBattleStruct->safariCatchFactor <<= 1;
+-
+-        if (gBattleStruct->safariCatchFactor > 20)
+-            gBattleStruct->safariCatchFactor = 20;
++        if (!MERIDIAN_GENTLE_SAFARI)
++        {
++            gBattleStruct->safariCatchFactor <<= 1;
++
++            if (gBattleStruct->safariCatchFactor > 20)
++                gBattleStruct->safariCatchFactor = 20;
++        }
+
+         gBattlescriptCurrInstr = gBattlescriptsForSafariActions[4];
+     }
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -8014,7 +8014,9 @@
+             ball->multiplier = 400;
+         break;
+     case BALL_SAFARI:
+-        if (B_SAFARI_BALL_MODIFIER == GEN_1)
++        if (MERIDIAN_GENTLE_SAFARI && (gBattleTypeFlags & BATTLE_TYPE_SAFARI))
++            ball->multiplier = 150;
++        else if (B_SAFARI_BALL_MODIFIER == GEN_1)
+             ball->multiplier = 200;
+         else if (B_SAFARI_BALL_MODIFIER <= GEN_7)
+             ball->multiplier = 150;
+@@ -8069,7 +8071,20 @@
+     s32 catchRate;
+
+     if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
+-        catchRate = gBattleStruct->safariCatchFactor * 1275 / 100;
++    {
++        if (MERIDIAN_GENTLE_SAFARI)
++        {
++            catchRate = gBattleStruct->safariCatchFactor;
++            if (gBattleStruct->safariPkblThrowCounter != 0) // Bait counter
++                catchRate = max(1, catchRate / 2);
++            else if (gBattleStruct->safariGoNearCounter != 0) // Rock counter
++                catchRate = min(255, catchRate * 2);
++        }
++        else
++        {
++            catchRate = gBattleStruct->safariCatchFactor * 1275 / 100;
++        }
++    }
+     else
+         catchRate = GetBattleMonCatchRate(battleMon);
+
+diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -1141,6 +1141,10 @@
+     {
+         if ((u16)warpEvent->x == x && (u16)warpEvent->y == y)
+         {
++            // These gatehouse mats are landing points. The clerk handles entry.
++            if (warpEvent->mapGroup == MAP_GROUP(MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS)
++             && warpEvent->mapNum == MAP_NUM(MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS))
++                return WARP_ID_NONE;
+             if ((warpEvent->elevation == elevation || warpEvent->elevation == ELEVATION_TRANSITION)
+              && MeridianCanEnterPostgameMap(warpEvent->mapGroup, warpEvent->mapNum))
+                 return i;
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -1592,6 +1592,9 @@
+
+ bool8 Overworld_MapTypeAllowsTeleportAndFly(enum MapType mapType)
+ {
++    if (GetSafariZoneFlag())
++        return FALSE;
++
+     if (mapType == MAP_TYPE_ROUTE
+      || mapType == MAP_TYPE_TOWN
+      || mapType == MAP_TYPE_OCEAN_ROUTE
+@@ -2538,6 +2541,18 @@
+     }
+
+     const struct WarpData *resume = UseContinueGameWarp() ? continueWarp : location;
++    // Safari supplies are transient and the Safari menu does not allow saving.
++    // An interrupted save or pending warp inside the reserve resumes at the desk.
++    if (resume->mapGroup == MAP_GROUP(MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS)
++     && resume->mapNum >= MAP_NUM(MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS)
++     && resume->mapNum <= MAP_NUM(MAP_MERIDIAN_CLAY_RIDGES_REST_HUT))
++    {
++        ClearContinueGameWarpStatus();
++        SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_CLAY_RIDGES_GATE),
++                           MAP_NUM(MAP_MERIDIAN_CLAY_RIDGES_GATE), WARP_ID_NONE, 2, 5);
++        return TRUE;
++    }
++
+     if (resume->mapGroup == MAP_GROUP(MAP_MERIDIAN_GULLS_REST_HARBOR)
+      && resume->mapNum >= MAP_NUM(MAP_MERIDIAN_GULLS_REST_HARBOR)
+      && resume->mapNum <= MAP_NUM(MAP_MERIDIAN_ROUTE16_FERRY_RUN)
+@@ -2740,6 +2755,7 @@
+         [MAP_NUM(MAP_MERIDIAN_REGISTEEL_CHAMBER)] = {8, 28},
+         [MAP_NUM(MAP_MERIDIAN_NEWMOON_ISLET)] = {35, 1},
+         [MAP_NUM(MAP_MERIDIAN_SALVAGE_RIG)] = {16, 1},
++        [MAP_NUM(MAP_MERIDIAN_CLAY_RIDGES_GATE)] = {14, 12},
+     };
+
+     if (location->mapNum >= ARRAY_COUNT(sResumePositions))
+@@ -2838,6 +2854,9 @@
+     position = GetMeridianWeirResumePosition(location->mapNum, position);
+     position = MeridianRegiContinuePosition(location->mapNum, position);
+     position = MeridianFarwaterContinuePosition(location->mapNum, position);
++    // The reserve sign occupies one former walkable Clayturn tile.
++    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_CLAYTURN) && position.x == 43 && position.y == 9)
++        position.x = 42;
+
+     if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
+      || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY) && position.x == 1 && position.y == 7))
+diff --git a/src/event_object_movement.c b/src/event_object_movement.c
+--- a/src/event_object_movement.c
++++ b/src/event_object_movement.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "safari_zone.h"
+ #include "malloc.h"
+ #include "battle_anim.h"
+ #include "battle_pyramid.h"
+@@ -2354,6 +2355,7 @@
+     if (OW_POKEMON_OBJECT_EVENTS == FALSE
+      || OW_FOLLOWERS_ENABLED == FALSE
+      || FlagGet(B_FLAG_FOLLOWERS_DISABLED)
++     || GetSafariZoneFlag()
+      || !GetFollowerInfo(&species, &shiny, &female)
+      || SpeciesToGraphicsInfo(species, shiny, female) == NULL
+      || (gMapHeader.mapType == MAP_TYPE_INDOOR && SpeciesToGraphicsInfo(species, shiny, female)->oam->size > ST_OAM_SIZE_2)
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -269,6 +269,11 @@
+ 	.include "data/maps/MeridianRegisteelChamber/scripts.inc"
+ 	.include "data/maps/MeridianNewmoonIslet/scripts.inc"
+ 	.include "data/maps/MeridianSalvageRig/scripts.inc"
++	.include "data/maps/MeridianClayRidgesGate/scripts.inc"
++	.include "data/maps/MeridianClayRidgesPitPonds/scripts.inc"
++	.include "data/maps/MeridianClayRidgesRidgeScrub/scripts.inc"
++	.include "data/maps/MeridianClayRidgesKilnRuins/scripts.inc"
++	.include "data/maps/MeridianClayRidgesRestHut/scripts.inc"
+
+
+ 	.include "data/maps/PetalburgCity/scripts.inc"

@@ -1,0 +1,5 @@
+mapscripts MeridianClayRidgesRidgeScrub_MapScripts {}
+
+script MeridianClayRidgesRidgeScrub_Trail {
+    msgbox(format("RIDGE SCRUB\pFollow the west path to PIT PONDS or the north path to KILN RUINS."), MSGBOX_SIGN)
+}

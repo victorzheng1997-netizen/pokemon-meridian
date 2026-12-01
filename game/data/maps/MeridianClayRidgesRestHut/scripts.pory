@@ -1,0 +1,5 @@
+mapscripts MeridianClayRidgesRestHut_MapScripts {}
+
+script MeridianClayRidgesRestHut_Keeper {
+    msgbox(format("Take a minute in the shade. The steps you have left are still yours."), MSGBOX_NPC)
+}

@@ -57,6 +57,19 @@ FERRY_RUN = GULLS_REST_MAPS[-1]
 FARWATER_SHOALS = "MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS"
 NEWMOON_ISLET = "MAP_MERIDIAN_NEWMOON_ISLET"
 SALVAGE_RIG = "MAP_MERIDIAN_SALVAGE_RIG"
+SAFARI_GATE, SAFARI_PONDS, SAFARI_SCRUB, SAFARI_KILN, SAFARI_HUT = (
+    "MAP_MERIDIAN_CLAY_RIDGES_" + suffix
+    for suffix in ("GATE", "PIT_PONDS", "RIDGE_SCRUB", "KILN_RUINS", "REST_HUT")
+)
+SAFARI_MAPS = (SAFARI_GATE, SAFARI_PONDS, SAFARI_SCRUB, SAFARI_KILN, SAFARI_HUT)
+SAFARI_INSIDE = SAFARI_MAPS[1:]
+SAFARI_DESK = (SAFARI_GATE, 8, 4)
+SAFARI_LANDING = (SAFARI_PONDS, 32, 23)
+SAFARI_HABITATS = {SAFARI_PONDS: "Pit Ponds", SAFARI_SCRUB: "Ridge Scrub", SAFARI_KILN: "Kiln Ruins"}
+SAFARI_SCRIPTED_DOORS = {
+    (SAFARI_PONDS, 32, 22): "MeridianClayRidgesPitPonds_Exit",
+    (SAFARI_KILN, 32, 9): "MeridianClayRidgesKilnRuins_HutDoor",
+}
 REGI_CHAMBER_MAPS = tuple(f"MAP_MERIDIAN_{species}_CHAMBER"
                            for species in ("REGIROCK", "REGICE", "REGISTEEL"))
 REGI_PARENT_DOORS = {
@@ -66,7 +79,7 @@ REGI_PARENT_DOORS = {
 }
 POSTGAME_MAPS = (FARWATER_SHOALS, *REGI_CHAMBER_MAPS, NEWMOON_ISLET, SALVAGE_RIG)
 HALL_OF_FAME_STAGE = 9
-NATIVE_LAYOUT_MAPS = (*LEAGUE_MAPS, *GULLS_REST_MAPS[2:4], *REGI_CHAMBER_MAPS)
+NATIVE_LAYOUT_MAPS = (*LEAGUE_MAPS, *GULLS_REST_MAPS[2:4], *REGI_CHAMBER_MAPS, SAFARI_GATE, SAFARI_HUT)
 GULLS_REST_NATIVE_ROOMS = (
     "BattlePikeLobby", "BattleDomeLobby", "BattleFactoryLobby", "Lounge4",
     "BattleTowerLobby", "BattleArenaLobby", "BattlePalaceLobby", "BattlePyramidLobby",
@@ -87,6 +100,8 @@ NO_WILD_ENCOUNTERS = {
     *DROWNED_GAUGE_FLOORS,
     *LEAGUE_MAPS,
     *REGI_CHAMBER_MAPS,
+    SAFARI_GATE,
+    SAFARI_HUT,
 }
 # Native Emerald behaviors used by Meridian's doors, ladders, and exit mats.
 ANIMATED_DOOR = 0x69
@@ -280,8 +295,11 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=(), *, ext
         map_id, x, y = queue.popleft()
         area = maps[map_id]
         neighbors = set()
-        if (x, y) in area.warp_tiles and area.warp_tiles[x, y]["dest_map"] not in external_maps:
-            neighbors.add(warp_landing(maps, area.warp_tiles[x, y]))
+        warp = area.warp_tiles.get((x, y))
+        if warp and warp["dest_map"] not in external_maps and warp["dest_map"] != SAFARI_PONDS:
+            neighbors.add(warp_landing(maps, warp))
+        if (map_id, x, y) == SAFARI_DESK and SIGNAL_BADGE in hidden_flags:
+            neighbors.add(SAFARI_LANDING)
 
         for dx, dy in DIRECTIONS.values():
             nx, ny = x + dx, y + dy
@@ -929,7 +947,9 @@ def validate_dex(source_maps, badge_stages):
                 require(1 <= slot["min_level"] <= slot["max_level"] <= 100, f"{area.name}: invalid encounter level")
                 rates[species] += weight
             period = ("night" if night else "day") if len(periods) > 1 else ""
-            method = "Pass Tunnel" if area.id == "MAP_MERIDIAN_PASS_TUNNEL" else period
+            method = "Pass Tunnel" if area.id == "MAP_MERIDIAN_PASS_TUNNEL" else SAFARI_HABITATS.get(area.id, period)
+            if area.id == SAFARI_SCRUB:
+                require(rates["GIBLE"] == 5, "Ridge Scrub: Gible must occupy 5% of land encounters")
             reachable_tables.append((area.data["region_map_section"], first_badge_count, slots, weights, method))
             levels = f"Lv. {min(slot['min_level'] for slot in slots)}–{max(slot['max_level'] for slot in slots)}"
             summary = ", ".join(f"{species} {rate}%" for species, rate in rates.most_common())
@@ -998,6 +1018,14 @@ def validate_dex(source_maps, badge_stages):
                         f"{area.name}: invalid fishing slot {slot}")
             for rod, indices in fishing["groups"].items():
                 rates = [fishing["encounter_rates"][i] for i in indices]
+                if area.id == SAFARI_PONDS and rod == "good_rod":
+                    # The reserve splits the last Good Rod slot with the last Super Rod slot.
+                    rates[-1] -= 5
+                    indices = [*indices, fishing["groups"]["super_rod"][-1]]
+                    rates.append(5)
+                if area.id == SAFARI_PONDS:
+                    dratini = sum(rate for i, rate in zip(indices, rates) if slots[i]["species"] == "SPECIES_DRATINI")
+                    require(dratini == (0 if rod == "old_rod" else 5), f"Pit Ponds: wrong {rod} Dratini rate")
                 require(sum(rates) == 100, f"{rod}: encounter weights must sum to 100")
                 stage = max(shore_stage, ROD_GIFTS[rod][2])
                 label = rod.replace("_", " ").title()
@@ -1265,6 +1293,8 @@ def validate(warning_limit=12):
     layout_ids = [area.data["layout"] for area in source_maps
                   if area.id not in LEAGUE_MAPS[1:8:2]]
     require(len(set(layout_ids)) == len(layout_ids), "Duplicate map layout ID outside the League's shared hall")
+    require(groups["gMapGroup_Meridian"][139:144] == [maps[map_id].name for map_id in SAFARI_MAPS],
+            "Clay Ridges Reserve: map IDs moved")
 
     gulls_rest = [maps[map_id] for map_id in GULLS_REST_MAPS]
     require(groups["gMapGroup_Meridian"][128:133] == [area.name for area in gulls_rest],
@@ -1318,7 +1348,13 @@ def validate(warning_limit=12):
                            or (area.id, x, y) in REGI_PARENT_DOORS)
             require(conditional or area.walkable(*warp_access_position(area, x, y)),
                     f"{area.name}: impassable warp tile: {warp}")
-            require(conditional or area.behavior(x, y) in WARP_BEHAVIORS or (area.id, x, y) == QUARRY_LATCH,
+            scripted_door = SAFARI_SCRIPTED_DOORS.get((area.id, x, y))
+            if scripted_door:
+                require(any((event["x"], event["y"], event["script"]) == (x, y, scripted_door)
+                            for event in area.data["coord_events"]),
+                        f"{area.name}: missing door script at ({x}, {y})")
+            require(conditional or scripted_door or area.behavior(x, y) in WARP_BEHAVIORS
+                    or (area.id, x, y) == QUARRY_LATCH,
                     f"{area.name}: no warp behavior at ({warp['x']}, {warp['y']})")
             if warp["dest_map"] in native_rooms:
                 room = native_rooms[warp["dest_map"]]
@@ -1588,6 +1624,17 @@ def validate(warning_limit=12):
     after_intake = walk(maps, start, survey_flags | {COLDRUN_PRESSURE_LOG}, moved)
     glacier_flags = survey_flags | {COLDRUN_PRESSURE_LOG, GLACIER_BADGE}
     after_glacier = walk(maps, start, glacier_flags, moved)
+    require(SAFARI_DESK in after_kiln and not any(tile[0] in SAFARI_INSIDE for tile in after_kiln),
+            "Clay Ridges Reserve: only the desk may be reached before the Signal Badge")
+    require(set(SAFARI_INSIDE) <= {tile[0] for tile in before_bridge},
+            "Clay Ridges Reserve: all habitats and the hut must open after the Signal Badge")
+    for map_id in SAFARI_MAPS:
+        area = maps[map_id]
+        require(not area.data["allow_escaping"] and area.data["region_map_section"] == "MAPSEC_MERIDIAN_CLAY_RIDGES",
+                f"{area.name}: wrong escape or map section setting")
+        for event in area.data["bg_events"]:
+            require(interaction_position_reachable(area, event, before_bridge),
+                    f"{area.name}: unreachable Safari sign or item at ({event['x']}, {event['y']})")
     wrackyard = maps["MAP_MERIDIAN_WRACKYARD"]
     venn_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Venn", COPPER_BADGE)
     optional_yard_sights = set().union(*(trainer_sight_tiles(wrackyard, f"MeridianWrackyard_{name}", "0")
@@ -1727,10 +1774,10 @@ def validate(warning_limit=12):
         name for name in maps if name.startswith(("MAP_MERIDIAN_REEDBUD", "MAP_MERIDIAN_REEDCROSS"))
     }
     # Moor Road's pocket outside the latched drovers' gate is reachable from Bellmouth.
-    third_badge_maps = {"MAP_MERIDIAN_KILN_ROAD", "MAP_MERIDIAN_MOOR_ROAD"} | {
+    third_badge_maps = {"MAP_MERIDIAN_KILN_ROAD", "MAP_MERIDIAN_MOOR_ROAD", SAFARI_GATE} | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_BELLMOUTH", "MAP_MERIDIAN_CLAYTURN"))
     }
-    fourth_badge_maps = {"MAP_MERIDIAN_FOGHORN_WALK", "MAP_MERIDIAN_DRY_DOCK"} | {
+    fourth_badge_maps = {"MAP_MERIDIAN_FOGHORN_WALK", "MAP_MERIDIAN_DRY_DOCK", *SAFARI_INSIDE} | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_FOGWATCH", "MAP_MERIDIAN_WRACKFORD", "MAP_MERIDIAN_SALVAGE_BARGE"))
     }
     fifth_badge_maps = {"MAP_MERIDIAN_WRACKYARD"} | {

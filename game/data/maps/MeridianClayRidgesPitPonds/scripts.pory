@@ -1,0 +1,16 @@
+mapscripts MeridianClayRidgesPitPonds_MapScripts {}
+
+script MeridianClayRidgesPitPonds_Exit {
+    lockall
+    msgbox(format("Leave the reserve for today?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        warp(MAP_MERIDIAN_CLAY_RIDGES_GATE, 2, 5)
+        waitstate
+        end
+    }
+    releaseall
+}
+
+script MeridianClayRidgesPitPonds_Lodge {
+    msgbox(format("PIT PONDS\pLodge and exit here.\nKILN RUINS to the north.\nRIDGE SCRUB to the east."), MSGBOX_SIGN)
+}
