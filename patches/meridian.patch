@@ -48455,3 +48455,52 @@ diff --git a/src/data/pokemon/species_info/gen_3_families.h b/src/data/pokemon/s
 +        .abilities = { ABILITY_TORRENT, ABILITY_NONE, ABILITY_SWIFT_SWIM },
          .bodyColor = BODY_COLOR_BLUE,
          .speciesName = _("Swampert"),
+diff --git a/include/battle.h b/include/battle.h
+--- a/include/battle.h
++++ b/include/battle.h
+@@ -484,6 +484,7 @@
+     u16 stolen:1;
+     u16 restoreAfterBattle:1;
+     u16 wildItemPending:1;
++    u16 receivedTrainerItem:1;
+ };
+
+ struct BattleVideo {
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -1585,6 +1585,15 @@
+
+     if (!stealWildItem)
+     {
++        if (B_RETURN_STOLEN_NPC_ITEMS >= GEN_5
++         && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
++         && !(gBattleTypeFlags & BATTLE_TYPE_LINK)
++         && GetBattlerTrainer(battlerStealer) == B_TRAINER_PLAYER
++         && !IsOnPlayerSide(itemBattler))
++        {
++            GetLostItemState(B_TRAINER_PLAYER, gBattlerPartyIndexes[battlerStealer])->receivedTrainerItem = TRUE;
++        }
++
+         RecordItemEffectBattle(battlerStealer, GetItemHoldEffect(gLastUsedItem));
+         gBattleMons[battlerStealer].item = gLastUsedItem;
+
+diff --git a/src/battle_util.c b/src/battle_util.c
+--- a/src/battle_util.c
++++ b/src/battle_util.c
+@@ -9319,5 +9319,15 @@
+                 continue;
+             }
+
++            if (lostItem->receivedTrainerItem)
++            {
++                // Discard the borrowed item even if there is no original item to restore.
++                enum Item item = ITEM_NONE;
++                if (lostItem->restoreAfterBattle && GetItemPocket(originaItem) != POCKET_BERRIES)
++                    item = originaItem;
++                SetMonData(&gParties[trainer][partySlot], MON_DATA_HELD_ITEM, &item);
++                continue;
++            }
++
+             if (!lostItem->stolen && !lostItem->restoreAfterBattle)
+                 continue;

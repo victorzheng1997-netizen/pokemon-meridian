@@ -247,7 +247,7 @@ def script_sources(game, source_stages, item_requirements, starters, order):
                     "|| !flag(FLAG_MERIDIAN_GIFT_STARTER_B))) {\n        call(MeridianLab_GiveStarters)")
             if (gift is None or gate not in script
                     or set(re.findall(r"\bSPECIES_(\w+)\b", gift[1])) != set(starters)
-                    or gift[1].count("givemon(VAR_0x8006, 15)") != 2):
+                    or len(re.findall(r"givemon\(VAR_0x8006,\s*15(?:,[^\n)]*)?\)", gift[1])) != 2):
                 raise ValueError("Could not verify Larch's two starter gifts after Badge 4")
             for starter in starters:
                 pokemon[starter].append((4, "Larch's lab, one-time Lv. 15 gift if unpicked, after the Signal Badge"))
@@ -268,7 +268,8 @@ def script_sources(game, source_stages, item_requirements, starters, order):
                 for name in species:
                     if name in order:
                         pokemon[name].append((stage, source))
-            expected_gifts = 1
+            # The Reedcross gift has separate givemon commands for its two ability slots.
+            expected_gifts = 2 if path.parent.name == "MeridianReedcrossMenderHouse" else 1
         if path.parent.name == "MeridianClayturn":
             label = "MeridianClayturn_DayCareKeeper"
             npc = re.search(rf"(?m)^script {label} \{{\n([\s\S]*?)^\}}", script)
@@ -521,7 +522,7 @@ def render(engine, game, order, starters, tables, source_stages):
         else:
             availability = "Unavailable in a fresh save"
         if species == "GRENINJA":
-            details.append("Larch's starter gains Battle Bond")
+            details.append("Only the original Breakwater starter gains Battle Bond")
         elif species == "ROCKRUFF":
             details.append("Trainer sighting from your rival or Gemma")
         elif species == "AZURILL":

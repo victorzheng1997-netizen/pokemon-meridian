@@ -55,6 +55,12 @@ ALIAS=dict(re.findall(r'(SPECIES_\w+) = (SPECIES_\w+),', open(E/'include/constan
 trainers=set(sys.argv[1:] or re.findall(r'=== (TRAINER_MERIDIAN_\w+) ===',party))
 checked=set()
 failed=0
+# Check the approved hidden slots even when no trainer uses them.
+for species in ('SPECIES_MUDKIP', 'SPECIES_MARSHTOMP', 'SPECIES_SWAMPERT'):
+    abilities=re.findall(r'ABILITY_\w+',field(species,'abilities') or '')
+    if abilities != ['ABILITY_TORRENT', 'ABILITY_NONE', 'ABILITY_SWIFT_SWIM']:
+        print(f'{species}: expected Torrent in slot 0 and Meridian Swift Swim in slot 2', file=sys.stderr)
+        failed+=1
 for t in re.split(r'\n(?====)',party):
     h=re.match(r'=== (TRAINER_\w+) ===',t)
     if not h or h.group(1) not in trainers: continue
@@ -73,8 +79,8 @@ for t in re.split(r'\n(?====)',party):
         if sp not in blocks: probs.append('unknown species')
         if lv is not None and lv<minlevel(sp): probs.append(f'below evolution level {minlevel(sp)}')
         if ab:
-            abil=field(sp,'abilities') or ''
-            if 'ABILITY_'+re.sub(r'[^A-Z0-9]','_',ab.upper()).strip('_') not in abil: probs.append(f'ability {ab} not in {abil}')
+            abilities=re.findall(r'ABILITY_\w+',field(sp,'abilities') or '')
+            if 'ABILITY_'+re.sub(r'[^A-Z0-9]','_',ab.upper()).strip('_') not in abilities: probs.append(f'ability {ab} not in {abilities}')
         how={mv:legal(sp,mv,lv or 100) for mv in moves}
         bad=[mv for mv,h2 in how.items() if not h2]
         if bad: probs.append(f'illegal moves {bad}')

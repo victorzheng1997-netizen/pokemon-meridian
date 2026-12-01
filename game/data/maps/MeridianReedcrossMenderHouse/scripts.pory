@@ -41,17 +41,13 @@ script MeridianReedcrossMenderHouse_Resident {
 }
 
 script(local) MeridianReedcrossMenderHouse_GiveStarter {
-    if (flag(FLAG_IS_CHAMPION)) {
-        call(MeridianReedcrossMenderHouse_ChooseAbility)
-        if (var(VAR_RESULT) == 0) {
-            givemon(VAR_0x8006, 10, abilityNum=0)
-        } elif (var(VAR_RESULT) == 1) {
-            givemon(VAR_0x8006, 10, abilityNum=NUM_NORMAL_ABILITY_SLOTS)
-        } else {
-            return
-        }
+    call(MeridianReedcrossMenderHouse_ChooseAbility)
+    if (var(VAR_RESULT) == 0) {
+        givemon(VAR_0x8006, 10, abilityNum=0)
+    } elif (var(VAR_RESULT) == 1) {
+        givemon(VAR_0x8006, 10, abilityNum=NUM_NORMAL_ABILITY_SLOTS)
     } else {
-        givemon(VAR_0x8006, 10)
+        return
     }
     if (var(VAR_RESULT) == MON_CANT_GIVE) {
         msgbox(format("Your party and BOXES are both full! Make some room and come back."))
@@ -77,7 +73,7 @@ script(local) MeridianReedcrossMenderHouse_GiveStarter {
 }
 
 script(local) MeridianReedcrossMenderHouse_ChooseAbility {
-    message("Which ability would you like?")
+    message(format("Before you two set off, which ability suits your new partner?"))
     waitmessage
     switch (var(VAR_0x8006)) {
         case SPECIES_TREECKO:

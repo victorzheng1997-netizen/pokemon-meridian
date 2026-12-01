@@ -18,7 +18,7 @@ Victor picked the eight gifts in [ROADMAP decision 3](../ROADMAP.md#phase-7-chec
 | The unpicked fossil | UMI, BELLMOUTH MUSEUM | After the Hall of Fame and the first revival | 20 | `FLAG_MERIDIAN_GIFT_LILEEP` / `_ANORITH` (`0x4E4`–`0x4E5`) |
 | Ditto | Outside keeper, CLAYTURN DAY CARE | After the Hall of Fame. A waiting Egg takes priority. | 25 | `FLAG_MERIDIAN_GIFT_DITTO` (`0x4E6`) |
 
-**Curve.** Every gift before the League sits below the next Gym's juniors and well below the starter, so the [starter parity rule](../standards/MECHANICS.md) holds. The base-form starters at 15 are one level short of Fennekin's and Froakie's evolution. Beldum is level 5, as Steven's is in Emerald (Victor, 2026-11-30). Moves and abilities are the engine's defaults for the species and level, so every gift is Gen 9 legal. The gift Froakie gets its normal ability: the Battle Bond exception covers only the player's own starter.
+**Curve.** Every gift before the League sits below the next Gym's juniors and well below the starter, so the [starter parity rule](../standards/MECHANICS.md) holds. The base-form starters at 15 are one level short of Fennekin's and Froakie's evolution. Beldum is level 5, as Steven's is in Emerald (Victor, 2026-11-30). Gifts use the engine's default level-up moves. The starter abilities follow the rules below.
 
 **Hints.** After handing over HM02, the rival at WRACKFORD mentions that LARCH asked after the player, until both starters are collected. Eevee's giver points to the stone shops at CINDER QUAY and REEDBUD.
 
@@ -32,6 +32,16 @@ Victor picked the eight gifts in [ROADMAP decision 3](../ROADMAP.md#phase-7-chec
 - **Reedcross and Museum choices** record each individual claim, including the original choice. When a returning Champion has only the old choice flag, the giver restores the first choice from the caught record. Treecko and Torchic were exclusive to the gift, so if neither was caught, the first gift was Mudkip. A wild Mudkip catch does not consume the Mudkip gift. Lileep and Anorith were exclusive to the Museum.
 - **Peta's Eevee** remains a one-time gift. Bring it or an Eeveelution to the Clayturn Day Care with Ditto to hatch more Eevee for the other evolutions.
 - **Flags.** These were unused Emerald system flags outside every range define. The trainer-flag bank starts at `0x8E5` and the Match Call registrations at `0x15C`, so both were avoided. `0x71` is Ruby and Sapphire's Cave of Origin flag: Emerald never sets it, and only unreachable Hoenn maps read it.
+
+## Starter abilities in piece 13
+
+The Seabell choice and Larch's two unpicked gifts always use the hidden ability. Turtwig gets Shell Armor, Fennekin gets Magician and Froakie gets Protean. Only the original Breakwater Froakie gets Battle Bond when it evolves into Greninja. The gift changes apply to newly received Pokémon. Existing Seabell starters retain their saved ability slots.
+
+The Reedcross float maker offers the ability choice on the first gift and on each remaining gift after the Hall of Fame. Treecko can have Overgrow or Unburden, Torchic can have Blaze or Speed Boost, and Mudkip can have Torrent or Swift Swim. Canceling the ability menu leaves the gift available. A full party sends the gift to the PC, with the chosen ability.
+
+Swift Swim replaces Damp in the hidden slot for Mudkip, Marshtomp and base Swampert, bringing Mega Swampert's official rain ability to the whole line. No trainer party requests that slot. Ordinary wild encounters use Torrent, including Super Rod Marshtomp on Route 1. A Tidepool Cave Mudkip can roll slot 2 through DexNav after the species has been caught. Any Mudkip-line Pokémon already in slot 2 now resolves to Swift Swim. [Mechanics and trainer item handling](../standards/MECHANICS.md#approved-starter-ability-exceptions)
+
+The piece 13 mGBA checks exercised all three Lab choices and all unpicked gifts, all 12 Reedcross species and ability combinations across first and postgame gifts, decline and retry, full party and PC, and ordinary and pending-warp legacy Continues on both maps. Old Seabell Turtwig and Fennekin kept Overgrow and Blaze. Mudkip kept Swift Swim through both evolutions, and the evolved Swampert's Speed went from 51 to 102 in Pelipper's rain in a scripted battle. The scripted Magician check confirmed that Leftovers stolen from a trainer was usable during the battle and cleared afterward. [Final ROM and League recheck](BALANCE_PLAN.md#piece-13-recheck-with-final-abilities)
 
 ## Piece 7 mGBA checks
 

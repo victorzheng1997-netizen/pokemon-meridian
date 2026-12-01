@@ -37,3 +37,12 @@ Use Generation 9 battle mechanics by default wherever the pinned `pokeemerald-ex
 - For pacing and battle balance tests, the player's starter or its evolution must be the highest-level party member or tied for highest at the first turn of each target battle. Record the starter's level and the party maximum at that turn. Use normal gameplay to reach parity and record any additional training. Tests of an unprepared party can provide diagnostic evidence alongside the parity results.
 - **The fair player for automated pacing runs (Victor, 2026-11-27).** Every driver follows the [fair-player protocol](../phase5/FAIR_PLAYER.md) for route traversal, wild encounters, catches, battle decisions and evidence.
 - Include these standards in future subagent briefs for mechanics-related work. Verify compliance when integrating delegated changes.
+
+### Approved starter ability exceptions
+
+- **Battle Bond.** Only the original Lv. 5 Froakie met at the Breakwater gets the Battle Bond Greninja form at evolution. Froakie and Frogadier use Protean before then. The form uses the Gen 7 Ash-Greninja transformation to reward the player's journey with that starter. Larch's later Froakie gift keeps Protean through Greninja.
+- **Mudkip line.** The hidden ability in slot 2 of Mudkip, Marshtomp and base Swampert is Swift Swim in place of Damp. Victor chose it to make the line's hidden ability a direct option on rain teams, using Mega Swampert's official ability and the engine's ordinary rain effect. Torrent remains the normal ability. The change applies wherever those species use slot 2, including gifts, evolution and DexNav. Saved Pokémon retain their slot, so an existing slot-2 Pokémon in this line resolves to Swift Swim.
+
+### Trainer held-item theft
+
+The pinned engine sets `B_RETURN_STOLEN_NPC_ITEMS` to `GEN_LATEST` (Gen 9). Its theft path writes the held item through to the party during battle, and the original cleanup skipped a Pokémon that started empty-handed. Meridian records the recipient of a steal from an opposing trainer. Magician can use the stolen item during the battle. At battle end the recipient's held slot is cleared, or its original non-Berry item is restored under the normal rules. The stolen item never enters the Bag. Wild item handling follows the engine's existing rules.

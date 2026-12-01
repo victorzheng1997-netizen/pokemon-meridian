@@ -29,6 +29,21 @@ The paired Share-off starter at Lv. 57 won 4/20 against Sable. At Lv. 59 with te
 
 Summit Finn keeps his Lv. 50 ace. Both earned parties won 20/20 with starter parity. The starter was Lv. 50 with Share on and Lv. 53 with Share off at the terrace, then Lv. 52 and Lv. 55 at the lobby. Rayquaza stays Lv. 49 before the League and returns at Lv. 70 after the Hall of Fame on the uncaught branch.
 
+#### Piece 13 recheck with final abilities
+
+The linked ROM is `6d32c56f9cc6522aad5f3921d9827b30ed60609d08e06aba5970c293cf1402c7`. The scripted mGBA batches reused the earned Share-off checkpoints with only Delphox's ability slot set to Magician, plus the existing leads, bag contents and 20-attempt frame-delay schedule. Delays start at 17 frames for ace+2 and 28 frames for ace+4, with a 29-frame step. The driver records each build's resulting RNG state. The earlier Magician comparator used the pre-tuning parties and preceded the trainer item cleanup fix.
+
+| Seat and band | Approved party, original ability | Pre-tuning party, Magician | Final ROM, Magician | Final turn-one starter / party max |
+| --- | ---: | ---: | ---: | --- |
+| Sable ace+2 | 4/20 | 2/20 | 4/20 | 57 / 57 |
+| Sable ace+4 | 19/20 | 18/20 | 19/20 | 59 / 59, all teammates Lv. 55 |
+| Iona ace+2 | 7/20 | 3/20 | 8/20 | 61 / 61 |
+| Iona ace+4 |  | 7/20 |  |  |
+
+Piece 16 should watch Sable's two-win shortfall at ace+2 and her reliance on the fallback in this Share-off party. Iona's original result was one win above the six-win threshold. The final Magician party was two wins above it. Piece 13 covers this paired Fennekin checkpoint recheck. Piece 16 covers every starter and both Exp. Share settings from New Game. Local evidence is under `.local/qa/sol-p7-league/piece13-final/`, including ROM and ELF hashes, per-run CSVs and the ability checks.
+
+The native delay schedule reproduced all 20 comparator RNG states for both ace+2 batches. Sable's ace+4 preparation gave a different starting RNG state at each delay. A supplemental ace+4 run loaded the comparator's exact 20 pre-battle RNG states after the same preparation and passed 20/20 with starter parity at 59 / 59.
+
 ## 14. Trainer AI and difficulty
 
 Audit all eight Gym Leaders, the opening rival variants and Finn's Sedge Flats, Crown and summit fights. Follow the battle IDs from the map scripts to `src/data/trainers.party`. Compare the current move and replacement decisions on earned saves. Preserve the approved curve and the progression of early-game teaching fights. For a late Leader or rival with poor replacements, try `AI_FLAG_SMART_MON_CHOICES` first. Test `AI_FLAG_SMART_SWITCHING` separately where a team has a legitimate defensive pivot. Use the pinned engine's flags in `include/constants/battle_ai.h` and inspect the conditions in `src/battle_ai_main.c`, `src/battle_ai_switch.c` and `src/battle_ai_items.c`. Apply approved changes per trainer through `patches/meridian.patch`. Keep the existing battle information available to the AI and keep engine-wide behavior unchanged. Tune redundant or ineffective moves with official learnsets where a party edit gives clearer counterplay. Preserve trainer IDs, levels, legitimate stats and Gen 9 battle rules.
