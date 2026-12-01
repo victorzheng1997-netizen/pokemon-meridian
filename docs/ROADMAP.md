@@ -237,7 +237,11 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
          - All 45 moves are SV TMs, Toxic included (TM175).
          - The engine's TM compatibility is the union of every official game and learn method, so it's wider than SV's own TM lists. Toxic is the outlier, with 491 extra entries. Evidence: `.local/qa/sol-p7-tms/compatibility.csv`.
          - **Victor chose to keep the union (2026-12-01).** It's written down as an intentional rule in [MECHANICS.md](standards/MECHANICS.md#implementation-rules).
-       - **Placement plan approved** (`.local/qa/neon-p7-tms/PLAN.md`). It has 28 free TMs on 28 maps, plus 8 utility TMs at the Bellmouth Store 2F counter and 9 at the Crown Landing Market counter. Neon is installing it.
+       - **Placement plan approved** (`.local/qa/neon-p7-tms/PLAN.md`). It has 28 free TMs on 28 maps, plus 8 utility TMs at the Bellmouth Store 2F counter and 9 at the Crown Landing Market counter.
+       - **Installed and accepted (Claude, 2026-12-01).** Neon's commit 451824b4: 24 TM balls, 4 NPC gifts and the 2 counters. It uses `FLAG_MERIDIAN_TM_00`–`_27`. Shared ROM `1fd4c112…`.
+         - The validator passes. In mGBA, every pickup and gift was received, its flag set, and it survived a save, a Continue and re-entering the map. Both counters sold.
+         - Not checked: the full-Bag branch, and teaching every TM.
+         - Follow-up for Sol: TM51–70 all cost ₽3,000 in the engine. Play Rough, Dragon Pulse, Nasty Plot and Dragon Dance should probably match the Crown counter's ₽5,500.
   16. **Full pacing matrix.** Every starter in both Exp. Share modes from the start to the Hall of Fame, with starter parity at every target battle. It includes the Renn and Froakie hint and the postgame level bands.
 - **World polish to 9 (7):** 96 of the 116 rated maps still have at least one category at 8.
   17. **High priority:** Copperhold City, Wrackford Port's north lawn and the Gym tile-pair hits.
