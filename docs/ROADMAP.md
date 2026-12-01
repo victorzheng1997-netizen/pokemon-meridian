@@ -208,6 +208,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - **The toggle:** an Options menu row bound to the engine's follower-disable flag (`B_FLAG_FOLLOWERS_DISABLED`), the same way the Exp. Share row works. It defaults to on, and turning it off restores the classic look straight away.
      - **Scripts:** every scene that moves the player gets the follower hidden or moved with it.
      - **Tests:** every cutscene and scripted walk, doors and warps, ledges, Surf, the bike, Fly, the ferries, the Gauntlet, the Safari Zone, large and Legendary sprites, toggling in both directions, old saves and Continue. The softlock sweep (piece 32) also covers both settings.
+     - **Design and scene audit done 2026-11-30 (Claude):** [following Pokémon design](phase7/FOLLOWERS.md). Every species has a native sprite. The engine already handles scripted movement. Followers are put away in Gauntlet facility rooms. Hoenn-only chat lines are remapped to Meridian places.
 - **Balance (4):**
   13. **League balance pass.** Final Elite Four and Champion Iona parties (currently provisional), and Rayquaza's level.
   14. **Trainer AI and difficulty.** Leaders and rivals play well, with no stat inflation.
