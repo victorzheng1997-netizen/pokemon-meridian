@@ -48431,3 +48431,27 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Ice Beam
  - Surf
  - Body Slam
+diff --git a/src/data/pokemon/species_info/gen_3_families.h b/src/data/pokemon/species_info/gen_3_families.h
+--- a/src/data/pokemon/species_info/gen_3_families.h
++++ b/src/data/pokemon/species_info/gen_3_families.h
+@@ -646,5 +646,5 @@
+         .growthRate = GROWTH_MEDIUM_SLOW,
+         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_WATER_1),
+-        .abilities = { ABILITY_TORRENT, ABILITY_NONE, ABILITY_DAMP },
++        .abilities = { ABILITY_TORRENT, ABILITY_NONE, ABILITY_SWIFT_SWIM },
+         .bodyColor = BODY_COLOR_BLUE,
+         .speciesName = _("Mudkip"),
+@@ -717,5 +717,5 @@
+         .growthRate = GROWTH_MEDIUM_SLOW,
+         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_WATER_1),
+-        .abilities = { ABILITY_TORRENT, ABILITY_NONE, ABILITY_DAMP },
++        .abilities = { ABILITY_TORRENT, ABILITY_NONE, ABILITY_SWIFT_SWIM },
+         .bodyColor = BODY_COLOR_BLUE,
+         .speciesName = _("Marshtomp"),
+@@ -797,5 +797,5 @@
+         .growthRate = GROWTH_MEDIUM_SLOW,
+         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_WATER_1),
+-        .abilities = { ABILITY_TORRENT, ABILITY_NONE, ABILITY_DAMP },
++        .abilities = { ABILITY_TORRENT, ABILITY_NONE, ABILITY_SWIFT_SWIM },
+         .bodyColor = BODY_COLOR_BLUE,
+         .speciesName = _("Swampert"),

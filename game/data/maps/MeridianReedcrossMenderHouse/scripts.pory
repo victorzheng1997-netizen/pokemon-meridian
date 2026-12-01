@@ -41,7 +41,18 @@ script MeridianReedcrossMenderHouse_Resident {
 }
 
 script(local) MeridianReedcrossMenderHouse_GiveStarter {
-    givemon(VAR_0x8006, 10)
+    if (flag(FLAG_IS_CHAMPION)) {
+        call(MeridianReedcrossMenderHouse_ChooseAbility)
+        if (var(VAR_RESULT) == 0) {
+            givemon(VAR_0x8006, 10, abilityNum=0)
+        } elif (var(VAR_RESULT) == 1) {
+            givemon(VAR_0x8006, 10, abilityNum=NUM_NORMAL_ABILITY_SLOTS)
+        } else {
+            return
+        }
+    } else {
+        givemon(VAR_0x8006, 10)
+    }
     if (var(VAR_RESULT) == MON_CANT_GIVE) {
         msgbox(format("Your party and BOXES are both full! Make some room and come back."))
         return
@@ -61,6 +72,20 @@ script(local) MeridianReedcrossMenderHouse_GiveStarter {
     } else {
         call(MeridianGift_Received)
         msgbox(format("There. I'll tell the sailor another one found a good partner."))
+    }
+    return
+}
+
+script(local) MeridianReedcrossMenderHouse_ChooseAbility {
+    message("Which ability would you like?")
+    waitmessage
+    switch (var(VAR_0x8006)) {
+        case SPECIES_TREECKO:
+            dynmultichoice(0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, MeridianReedcrossMenderHouse_Overgrow, MeridianReedcrossMenderHouse_Unburden)
+        case SPECIES_TORCHIC:
+            dynmultichoice(0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, MeridianReedcrossMenderHouse_Blaze, MeridianReedcrossMenderHouse_SpeedBoost)
+        case SPECIES_MUDKIP:
+            dynmultichoice(0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, MeridianReedcrossMenderHouse_Torrent, MeridianReedcrossMenderHouse_SwiftSwim)
     }
     return
 }
@@ -106,4 +131,28 @@ text MeridianReedcrossMenderHouse_MudkipName {
 
 text MeridianReedcrossMenderHouse_NotNowName {
     "Not now"
+}
+
+text MeridianReedcrossMenderHouse_Overgrow {
+    "Overgrow"
+}
+
+text MeridianReedcrossMenderHouse_Unburden {
+    "Unburden"
+}
+
+text MeridianReedcrossMenderHouse_Blaze {
+    "Blaze"
+}
+
+text MeridianReedcrossMenderHouse_SpeedBoost {
+    "Speed Boost"
+}
+
+text MeridianReedcrossMenderHouse_Torrent {
+    "Torrent"
+}
+
+text MeridianReedcrossMenderHouse_SwiftSwim {
+    "Swift Swim"
 }

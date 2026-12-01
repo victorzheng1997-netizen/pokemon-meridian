@@ -67,7 +67,7 @@ script MeridianLab_Turtwig {
     waitmessage
     multichoicedefault(20, 8, MULTI_YESNO, 1, FALSE)
     if (var(VAR_RESULT) == 0) {
-        givemon(SPECIES_TURTWIG, 5)
+        givemon(SPECIES_TURTWIG, 5, abilityNum=NUM_NORMAL_ABILITY_SLOTS)
         setvar(VAR_0x8008, MERIDIAN_STARTER_TURTWIG)
         call(MeridianLab_FinishChoice)
     }
@@ -81,7 +81,7 @@ script MeridianLab_Fennekin {
     waitmessage
     multichoicedefault(20, 8, MULTI_YESNO, 1, FALSE)
     if (var(VAR_RESULT) == 0) {
-        givemon(SPECIES_FENNEKIN, 5)
+        givemon(SPECIES_FENNEKIN, 5, abilityNum=NUM_NORMAL_ABILITY_SLOTS)
         setvar(VAR_0x8008, MERIDIAN_STARTER_FENNEKIN)
         call(MeridianLab_FinishChoice)
     }
@@ -237,7 +237,7 @@ script(local) MeridianLab_GiveStarters {
         } else {
             setvar(VAR_0x8006, SPECIES_TURTWIG)
         }
-        givemon(VAR_0x8006, 15)
+        givemon(VAR_0x8006, 15, abilityNum=NUM_NORMAL_ABILITY_SLOTS)
         if (var(VAR_RESULT) == MON_CANT_GIVE) {
             call(MeridianLab_StartersNoRoom)
             return
@@ -251,7 +251,7 @@ script(local) MeridianLab_GiveStarters {
         } else {
             setvar(VAR_0x8006, SPECIES_FROAKIE)
         }
-        givemon(VAR_0x8006, 15)
+        givemon(VAR_0x8006, 15, abilityNum=NUM_NORMAL_ABILITY_SLOTS)
         if (var(VAR_RESULT) == MON_CANT_GIVE) {
             call(MeridianLab_StartersNoRoom)
             return
