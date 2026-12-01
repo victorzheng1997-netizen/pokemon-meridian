@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS",
   "name": "MeridianRoute17FarwaterShoals",
   "layout": "LAYOUT_MERIDIAN_ROUTE17_FARWATER_SHOALS",
-  "music": "MUS_SAILING",
+  "music": "MUS_ROUTE120",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS",
   "requires_flash": false,

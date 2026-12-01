@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_REEDCROSS_MENDER_HOUSE",
   "name": "MeridianReedcrossMenderHouse",
   "layout": "LAYOUT_MERIDIAN_REEDCROSS_MENDER_HOUSE",
-  "music": "MUS_DEWFORD",
+  "music": "MUS_PETALBURG",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_REEDCROSS",
   "requires_flash": false,

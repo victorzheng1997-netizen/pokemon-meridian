@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_LANTERN_EAST_HOUSE",
   "name": "MeridianLanternEastHouse",
   "layout": "LAYOUT_MERIDIAN_LANTERN_EAST_HOUSE",
-  "music": "MUS_SLATEPORT",
+  "music": "MUS_OLDALE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_LANTERN_TOWN",
   "requires_flash": false,

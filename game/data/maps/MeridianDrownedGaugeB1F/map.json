@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_DROWNED_GAUGE_B1F",
   "name": "MeridianDrownedGaugeB1F",
   "layout": "LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F",
-  "music": "MUS_AQUA_MAGMA_HIDEOUT",
+  "music": "MUS_CAVE_OF_ORIGIN",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_DROWNED_GAUGE",
   "requires_flash": false,

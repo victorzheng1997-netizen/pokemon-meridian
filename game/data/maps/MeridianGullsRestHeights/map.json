@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_GULLS_REST_HEIGHTS",
   "name": "MeridianGullsRestHeights",
   "layout": "LAYOUT_MERIDIAN_GULLS_REST_HEIGHTS",
-  "music": "MUS_LILYCOVE",
+  "music": "MUS_B_FRONTIER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_GULLS_REST",
   "requires_flash": false,

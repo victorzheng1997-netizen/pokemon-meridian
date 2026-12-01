@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_WINDBREAK",
   "name": "MeridianWindbreak",
   "layout": "LAYOUT_MERIDIAN_WINDBREAK",
-  "music": "MUS_ROUTE119",
+  "music": "MUS_FALLARBOR",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_WINDBREAK",
   "requires_flash": false,

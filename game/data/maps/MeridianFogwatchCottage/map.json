@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_FOGWATCH_COTTAGE",
   "name": "MeridianFogwatchCottage",
   "layout": "LAYOUT_MERIDIAN_FOGWATCH_COTTAGE",
-  "music": "MUS_SLATEPORT",
+  "music": "MUS_VERDANTURF",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_FOGWATCH",
   "requires_flash": false,

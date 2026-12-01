@@ -244,6 +244,14 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - tracks change cleanly at seams, doors and scenes;
      - sound effects and cries stay the engine's own.
      - Claude proposes a track for each area, and Victor approves or swaps them before they lock.
+     - **Map tracks locked (Victor approved, 2026-12-01).** 12 changes to 24 maps, all Emerald tracks:
+       - towns: Lantern Town → Oldale, Reedcross → Petalburg, Fogwatch → Verdanturf, Windbreak → Fallarbor, Gull's Rest → Battle Frontier;
+       - routes: Tidetop → Route 101, Coldrun Pass → Route 122, Ferry Run and Farwater Shoals → Route 120;
+       - interiors: Pump House → Mt. Pyre, Drowned Gauge B1F → Cave of Origin, Copperhold School → Trainer School, Chart House → Lilycove Museum.
+       - Slateport drops from 3 places to 1, Route 119 from 6 to 4, and the hideout track from 3 to 2. Victory Road stays on the League rooms, as in Emerald.
+       - Reedwater Loop keeps Route 119: `MUS_ROUTE118` is Emerald's placeholder that plays the Route 110 or 119 track depending on position, not a track of its own.
+       - mGBA checked the arrival track on every changed map and both directions of every walkable seam. Evidence: `.local/qa/claude-p7-music/music-check.log`.
+     - Still to do: encounter and battle music.
   27. **Ending and credits:** the Hall of Fame, the credits and the return afterward.
 - **Cleanup, release checks and the guide (8):**
   28. **Code and file cleanup** (Victor, 2026-11-30). This runs once the content is final, after piece 27 and before the release checks, so the checks test the cleaned game.

@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_CROWN_LANDING_CHART_HOUSE",
   "name": "MeridianCrownLandingChartHouse",
   "layout": "LAYOUT_MERIDIAN_CROWN_LANDING_CHART_HOUSE",
-  "music": "MUS_OCEANIC_MUSEUM",
+  "music": "MUS_LILYCOVE_MUSEUM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MERIDIAN_CROWN_LANDING",
   "requires_flash": false,
