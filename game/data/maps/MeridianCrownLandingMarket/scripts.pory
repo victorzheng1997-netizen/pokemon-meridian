@@ -18,6 +18,9 @@ mart MeridianCrownLandingMarket_Stock2 {
     ITEM_X_SP_DEF
     ITEM_X_SPEED
     ITEM_DUSK_STONE
+    ITEM_DEEP_SEA_TOOTH
+    ITEM_DEEP_SEA_SCALE
+    ITEM_RAZOR_CLAW
 }
 
 script MeridianCrownLandingMarket_Clerk {

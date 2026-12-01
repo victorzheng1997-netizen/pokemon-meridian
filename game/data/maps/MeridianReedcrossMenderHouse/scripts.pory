@@ -4,6 +4,17 @@ script MeridianReedcrossMenderHouse_Resident {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_GIFT_HOENN_STARTER)) {
+        if (flag(FLAG_IS_CHAMPION)) {
+            call(MeridianReedcrossMenderHouse_RemainingStarter)
+            if (var(VAR_0x8006) != SPECIES_NONE) {
+                msgbox(format("A sailor brought the other partners back to REEDCROSS. Could you take one along?"), MSGBOX_YESNO)
+                if (var(VAR_RESULT) == YES) {
+                    call(MeridianReedcrossMenderHouse_GiveStarter)
+                }
+                release
+                end
+            }
+        }
         msgbox(format("I make the floats. If one rolls under the table, leave it there. My Skitty thinks she's got a secret stash."))
         release
         end
@@ -23,16 +34,60 @@ script MeridianReedcrossMenderHouse_Resident {
             release
             end
     }
+    call(MeridianReedcrossMenderHouse_GiveStarter)
+    release
+}
+
+script(local) MeridianReedcrossMenderHouse_GiveStarter {
     givemon(VAR_0x8006, 10)
     if (var(VAR_RESULT) == MON_CANT_GIVE) {
         msgbox(format("Your party and BOXES are both full! Make some room and come back."))
-        release
-        end
+        return
     }
-    setflag(FLAG_MERIDIAN_GIFT_HOENN_STARTER)
-    call(MeridianGift_Received)
-    msgbox(format("Good. The other two will find their partners soon. A sailor's always coming through REEDCROSS."))
-    release
+    switch (var(VAR_0x8006)) {
+        case SPECIES_TREECKO:
+            setflag(FLAG_MERIDIAN_GIFT_TREECKO)
+        case SPECIES_TORCHIC:
+            setflag(FLAG_MERIDIAN_GIFT_TORCHIC)
+        case SPECIES_MUDKIP:
+            setflag(FLAG_MERIDIAN_GIFT_MUDKIP)
+    }
+    if (!flag(FLAG_MERIDIAN_GIFT_HOENN_STARTER)) {
+        setflag(FLAG_MERIDIAN_GIFT_HOENN_STARTER)
+        call(MeridianGift_Received)
+        msgbox(format("Good. The other two will find their partners soon. A sailor's always coming through REEDCROSS."))
+    } else {
+        call(MeridianGift_Received)
+        msgbox(format("I'll tell the sailor who came for them. Safe travels, both of you."))
+    }
+    return
+}
+
+script(local) MeridianReedcrossMenderHouse_RemainingStarter {
+    if (!flag(FLAG_MERIDIAN_GIFT_TREECKO) && !flag(FLAG_MERIDIAN_GIFT_TORCHIC) && !flag(FLAG_MERIDIAN_GIFT_MUDKIP)) {
+        // Before the species flags existed, only the gift could register Treecko or Torchic.
+        getcaughtmon(SPECIES_TREECKO)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_GIFT_TREECKO)
+        } else {
+            getcaughtmon(SPECIES_TORCHIC)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_MERIDIAN_GIFT_TORCHIC)
+            } else {
+                setflag(FLAG_MERIDIAN_GIFT_MUDKIP)
+            }
+        }
+    }
+    if (!flag(FLAG_MERIDIAN_GIFT_TREECKO)) {
+        setvar(VAR_0x8006, SPECIES_TREECKO)
+    } elif (!flag(FLAG_MERIDIAN_GIFT_TORCHIC)) {
+        setvar(VAR_0x8006, SPECIES_TORCHIC)
+    } elif (!flag(FLAG_MERIDIAN_GIFT_MUDKIP)) {
+        setvar(VAR_0x8006, SPECIES_MUDKIP)
+    } else {
+        setvar(VAR_0x8006, SPECIES_NONE)
+    }
+    return
 }
 
 text MeridianReedcrossMenderHouse_TreeckoName {

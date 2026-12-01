@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
+from itertools import product
 import json
 import os
 from pathlib import Path
@@ -38,8 +39,17 @@ OTHER_EVOLUTION_PARENTS = {"ROCKRUFF_OWN_TEMPO": "Own Tempo Rockruff"}
 EVOLUTION_SHOPS = {
     "MeridianReedbudMart": ("Reedbud Supply", "MeridianReedbudMart_Stock", "MeridianReedbudMart_Clerk"),
     "MeridianCinderMart": ("Quay Supply", "MeridianCinderMart_Stock", "MeridianCinderMart_Clerk"),
+    "MeridianBellmouthStore2F": ("Bellmouth Store 2F", "BellmouthStore2F_Stock", "MeridianBellmouthStore2F_Idra"),
     "MeridianCrownLandingMarket": ("Late Market's second counter", "MeridianCrownLandingMarket_Stock2",
                                   "MeridianCrownLandingMarket_Clerk2"),
+}
+EVOLUTION_PICKUPS = {
+    "MeridianColdrun": ("visible pickup by the Coldrun Village clinic", "MeridianColdrun_IceStone",
+                        "ITEM_ICE_STONE"),
+}
+GIFT_CHOICES = {
+    "MeridianReedcrossMenderHouse": ("FLAG_MERIDIAN_GIFT_HOENN_STARTER", "Reedcross float maker"),
+    "MeridianBellmouthMuseum": ("FLAG_MERIDIAN_GIFT_FOSSIL", "Bellmouth Museum"),
 }
 PHASE7_GIFTS = {
     "MeridianReedcrossMenderHouse": (1, "Reedcross Mender's house (one-time Lv. 10 starter choice)",
@@ -136,6 +146,10 @@ def describe_evolution(parent, method, parameter, conditions, form):
                 return rule("level up with high friendship")
             if condition in (f"{friendship},{daylight}", f"{daylight},{friendship}"):
                 return rule("level up with high friendship outside of night")
+            if condition == f"{friendship},{{IF_TIME,TIME_NIGHT}}":
+                return rule("level up with high friendship at night")
+            if condition == f"{friendship},{{IF_KNOWS_MOVE_TYPE,TYPE_FAIRY}}":
+                return rule("level up with high friendship while knowing a Fairy-type move")
             known_move = re.fullmatch(r"\{IF_KNOWS_MOVE,MOVE_(\w+)\}", condition)
             if known_move:
                 move = known_move[1].replace("_", " ").title()
@@ -159,12 +173,13 @@ def describe_evolution(parent, method, parameter, conditions, form):
             return rule(f"trade while holding a {name}", supported=False, item=held_item[1])
     if method == "EVO_ITEM" and parameter.startswith("ITEM_"):
         name = parameter.removeprefix("ITEM_").replace("_", " ").title()
+        article = "an" if name[0] in "AEIOU" else "a"
         if not conditions:
-            return rule(f"use a {name}", item=parameter)
+            return rule(f"use {article} {name}", item=parameter)
         if re.sub(r"\s+", "", conditions) == "{IF_GENDER,MON_MALE}":
-            return rule(f"use a {name} on a male {parent.title()}", item=parameter)
-        if parameter == "ITEM_RAZOR_FANG" and re.sub(r"\s+", "", conditions) == "{IF_TIME,TIME_NIGHT}":
-            return rule(f"use a {name} at night", item=parameter)
+            return rule(f"use {article} {name} on a male {parent.title()}", item=parameter)
+        if re.sub(r"\s+", "", conditions) == "{IF_TIME,TIME_NIGHT}":
+            return rule(f"use {article} {name} at night", item=parameter)
     raise ValueError(f"Availability needs a rule for {method}, {parameter}, {conditions}")
 
 
@@ -197,15 +212,17 @@ def trade_sources(engine, wild, blocks, aliases, names):
         yield species, stage, detail, item, f"held by {names[species]} received from {site}"
 
 
-def script_sources(game, shop_stages, item_requirements, starters, order):
+def script_sources(game, source_stages, item_requirements, starters, order):
     items = {}
     pokemon = defaultdict(list)
+    choices = []
     survey = []
     for path in sorted((game / "data/maps").glob("Meridian*/scripts.pory")):
         script = path.read_text()
+        events = json.loads(path.with_name("map.json").read_text())
         if path.parent.name in EVOLUTION_SHOPS:
             shop, stock, clerk = EVOLUTION_SHOPS[path.parent.name]
-            stage = shop_stages[path.parent.name]
+            stage = source_stages[path.parent.name]
             mart = re.search(rf"(?m)^mart {stock} \{{\n([\s\S]*?)^\}}", script)
             npc = re.search(rf"(?m)^script {clerk} \{{\n([\s\S]*?)^\}}", script)
             if mart is None or npc is None or not re.search(rf"(?m)^    pokemart\({stock}\)$", npc[1]):
@@ -214,6 +231,14 @@ def script_sources(game, shop_stages, item_requirements, starters, order):
                 if item not in items or stage < items[item][0]:
                     items[item] = stage, shop
             script = script[:mart.start()] + script[mart.end():]
+        if path.parent.name in EVOLUTION_PICKUPS:
+            site, label, item = EVOLUTION_PICKUPS[path.parent.name]
+            if (f"script {label} {{\n    finditem({item})\n}}" not in script
+                    or not any(obj["script"] == label and obj["graphics_id"] == "OBJ_EVENT_GFX_ITEM_BALL"
+                               and obj["flag"] != "0" for obj in events["object_events"])):
+                raise ValueError(f"Could not verify the visible pickup at {site}")
+            items[item] = source_stages[path.parent.name], site
+            script = script.replace(f"finditem({item})", "")
 
         expected_gifts = 0
         if path.parent.name == "MeridianLab":
@@ -231,9 +256,27 @@ def script_sources(game, shop_stages, item_requirements, starters, order):
             stage, source, species = PHASE7_GIFTS[path.parent.name]
             if not all(re.search(rf"\bSPECIES_{name}\b", script) for name in species):
                 raise ValueError(f"Could not verify the Phase 7 gift in {path.parent.name}")
-            for name in species:
-                if name in order:
-                    pokemon[name].append((stage, source))
+            if path.parent.name in GIFT_CHOICES:
+                flag, giver = GIFT_CHOICES[path.parent.name]
+                if not (f"flag({flag})" in script and "flag(FLAG_IS_CHAMPION)" in script
+                        and all(f"setflag(FLAG_MERIDIAN_GIFT_{name})" in script for name in species)):
+                    raise ValueError(f"Could not verify postgame gifts in {path.parent.name}")
+                choices.append({name: (stage, source) for name in species})
+                for name in species:
+                    pokemon[name].append((HALL_OF_FAME_STAGE, f"{giver} (remaining gift after the Hall of Fame)"))
+            else:
+                for name in species:
+                    if name in order:
+                        pokemon[name].append((stage, source))
+            expected_gifts = 1
+        if path.parent.name == "MeridianClayturn":
+            label = "MeridianClayturn_DayCareKeeper"
+            npc = re.search(rf"(?m)^script {label} \{{\n([\s\S]*?)^\}}", script)
+            if (npc is None or not any(obj["script"] == label for obj in events["object_events"])
+                    or "goto(Route117_EventScript_DaycareMan)" not in npc[1]
+                    or "flag(FLAG_IS_CHAMPION)" not in npc[1]
+                    or "givemon(SPECIES_DITTO, 25)" not in npc[1]):
+                raise ValueError("Could not verify the Clayturn postgame Ditto and Day Care")
             expected_gifts = 1
         if path.parent.name == CROWN_FERRY_OFFICE:
             npc = re.search(rf"(?m)^script {CROWN_FERRY_CLERK} \{{\n([\s\S]*?)^\}}", script)
@@ -246,7 +289,6 @@ def script_sources(game, shop_stages, item_requirements, starters, order):
 
         # Require explicit source coverage for new gifts, shops, and other sources.
         tokens = set(re.findall(r"\bITEM_\w+\b", script))
-        events = json.loads(path.with_name("map.json").read_text())
         if path.parent.name == "MeridianRoute17FarwaterShoals":
             keeper = "MeridianRoute17FarwaterShoals_EggKeeper"
             gift = re.search(rf"(?m)^script {keeper} \{{\n([\s\S]*?)^\}}", script)
@@ -290,7 +332,8 @@ def script_sources(game, shop_stages, item_requirements, starters, order):
                 f"Lv. {encounters[1]} after the Hall of Fame)"
             ))
             expected_static_battles = 2
-        native_daycare = {"Route117_EventScript_DaycareMan", "Route117_PokemonDayCare_EventScript_DaycareWoman"}
+        native_daycare = {"Route117_EventScript_DaycareMan", "Route117_PokemonDayCare_EventScript_DaycareWoman",
+                          "MeridianClayturn_DayCareKeeper"}
         event_scripts = {event["script"] for event in events["object_events"] if event.get("script")}
         new_daycare_source = any("daycare" in name.lower() for name in event_scripts - native_daycare)
         source_special = re.search(
@@ -299,7 +342,7 @@ def script_sources(game, shop_stages, item_requirements, starters, order):
         if (item_requirements & tokens or len(gifts) != expected_gifts
                 or len(wild_or_trade) != expected_static_battles or new_daycare_source or source_special):
             raise ValueError(f"Model the new availability source in {path.parent.name}")
-    return items, pokemon, survey
+    return items, pokemon, choices, survey
 
 
 def wild_sources(engine, tables):
@@ -344,7 +387,7 @@ def badge_label(stage):
     return "Hall of Fame" if stage == HALL_OF_FAME_STAGE else f"{stage} badge{'s' if stage != 1 else ''}"
 
 
-def render(engine, game, order, starters, tables, shop_stages):
+def render(engine, game, order, starters, tables, source_stages):
     blocks, aliases = engine_species(engine)
     item_config = (engine / "include/config/item.h").read_text()
     held_item_mode = re.search(r"(?m)^#define\s+I_USE_EVO_HELD_ITEMS_FROM_BAG\s+(TRUE|FALSE)\b", item_config)
@@ -378,7 +421,7 @@ def render(engine, game, order, starters, tables, shop_stages):
 
     wild = wild_sources(engine, tables)
     item_requirements = {rule.item for options in incoming.values() for rule in options if rule.item}
-    items, scripted, survey = script_sources(game, shop_stages, item_requirements, starters, order)
+    items, scripted, choices, survey = script_sources(game, source_stages, item_requirements, starters, order)
     for species, stage, detail, item, item_source in trade_sources(engine, wild, blocks, aliases, names):
         scripted[species].append((stage, detail))
         if item in item_requirements and (item not in items or stage < items[item][0]):
@@ -401,14 +444,20 @@ def render(engine, game, order, starters, tables, shop_stages):
             items[item] = earliest, " or ".join(sorted(label for stage, label in sources if stage == earliest))
 
     base = {species: min(badges for badges, _ in locations) for species, locations in wild.items()}
+    early_gifts = {name: source for group in choices for name, source in group.items()}
     for species, locations in scripted.items():
-        base[species] = min(badges for badges, _ in wild.get(species, []) + locations)
-    by_starter = {starter: evolve_sources({**base, starter: 0}, incoming, items) for starter in starters}
+        base[species] = min(stage for stage, _ in wild.get(species, []) + locations)
+    by_choice = {}
+    for starter, *gifts in product(starters, *choices):
+        starting = {**base, starter: 0}
+        for name in gifts:
+            starting[name] = min(starting[name], early_gifts[name][0])
+        by_choice[(starter, *gifts)] = evolve_sources(starting, incoming, items)
     legacy = evolve_sources(dict.fromkeys(LEGACY_STARTERS, 0), incoming, items)
-    reachable = {species: min(stages[species] for stages in by_starter.values() if species in stages)
-                 for species in set().union(*by_starter.values())}
-    unrestricted = len(set.intersection(*(set(stages) for stages in by_starter.values())))
-    fresh_totals = sorted({len(stages) for stages in by_starter.values()})
+    reachable = {species: min(stages[species] for stages in by_choice.values() if species in stages)
+                 for species in set().union(*by_choice.values())}
+    unrestricted = len(set.intersection(*(set(stages) for stages in by_choice.values())))
+    fresh_totals = sorted({len(stages) for stages in by_choice.values()})
     per_save = str(fresh_totals[0]) if len(fresh_totals) == 1 else f"{fresh_totals[0]}–{fresh_totals[-1]}"
     lines = [
         "# Meridian regional availability", "",
@@ -416,9 +465,9 @@ def render(engine, game, order, starters, tables, shop_stages):
         "- The report covers a fresh local save through the League route and Ferry Run after the Hall of Fame.",
         "- A zero-badge source may still require clearing the rival battle at the Route 1 gate. Level requirements describe when an evolution can occur and can require substantial training.",
         "- Surf encounters require HM03 from Iona at Crown Landing after the Glacier Badge. Victory Strait also requires shutting down the Drowned Gauge transmitter.",
-        f"- {len(wild)} regional species have direct wild sources. {unrestricted} entries can be obtained independently of starter choice. Larch gives the two unpicked starters after the Signal Badge.",
+        f"- {len(wild)} regional species have direct wild sources. {unrestricted} entries can be obtained with any starter and fossil choices. Larch gives the unpicked Meridian starters after the Signal Badge. The Reedcross float maker and Bellmouth Museum give the remaining Hoenn starters and fossil after the Hall of Fame.",
         f"- One fresh save can obtain {per_save} of the {len(order)} entries under the listed conditions.",
-        f"- Across all starter choices, {len(reachable)} entries have a fresh-save source. Badge counts below use the earliest stage across those choices.",
+        f"- Across all starter and fossil choices, {len(reachable)} entries have a fresh-save source. Badge counts below use the earliest stage across those choices.",
         f"- {sum(stage == 1 for stage in reachable.values())} regional entries first become obtainable after the Shoal Badge, which opens Tidetop Trail and Reedbud Town.",
         f"- {sum(stage == 2 for stage in reachable.values())} regional entries first become obtainable after the Reed Badge, which opens Sedge Flats.",
         f"- {sum(stage == 3 for stage in reachable.values())} regional entries first become obtainable after the Kiln Badge, which opens Kiln Road and Bellmouth.",
@@ -430,9 +479,9 @@ def render(engine, game, order, starters, tables, shop_stages):
         f"- {sum(stage == HALL_OF_FAME_STAGE for stage in reachable.values())} regional entries first become obtainable after the Hall of Fame.",
         "- Wild percentages describe species selection after an encounter starts. Fishing odds are per rod. Locations list a time of day wherever a table varies.",
         "- Friendship and time requirements use the pinned engine's rules. Time-dependent evolutions require a working in-game clock.",
-        "- Trainer sightings can add seen records. Clayturn's Day Care opens after the Kiln Badge. The counts use wild, starter, gift, NPC trade and evolution sources. Link trades are unavailable.",
+        "- Earliest stages apply to each entry individually. To collect all the Eeveelutions, breed Peta's Eevee or one of its evolutions at the Clayturn Day Care. The outside keeper gives one Ditto after the Hall of Fame. Ditto is outside the regional list. Link trades are unavailable.",
         "- Wild Wooper and Zigzagoon are their original forms. Wild Shellos are West Sea. Maren trades East Sea Shellos, which evolves into East Sea Gastrodon at Lv. 30. Own Tempo Rockruff and Dusk Lycanroc have no fresh-save source.",
-        "- [Non-regional gifts](phase7/GIFTS.md) include Treecko or Torchic at Reedcross, Eevee at Clayturn, the Larvitar Egg on Old Quarry Road, Lileep or Anorith at Bellmouth Museum, the Riolu Egg at Windbreak, and Iona's postgame Beldum.",
+        "- King's Rock, Razor Claw, Deep Sea Tooth and Deep Sea Scale are in stock. Their evolution targets are outside the regional list.",
         *(["- The prepared engine disables Bag use for trade-held evolution items. The Reaper Cloth and Dragon Scale are obtainable, with Dusknoir and Kingdra still unavailable."]
           if held_item_mode[1] == "FALSE" else []),
         "", "| No. | Pokémon | Earliest availability | Source or requirement |",
@@ -443,6 +492,8 @@ def render(engine, game, order, starters, tables, shop_stages):
         details = [location for _, location in wild[species]] if species in wild else []
         if species in starters:
             details.append("Larch's lab, choose this starter at Lv. 5")
+        if species in early_gifts:
+            details.append(early_gifts[species][1])
         details.extend(location for _, location in scripted.get(species, []))
         for rule in options:
             action = f"{names[rule.parent]} → {rule.form + ' form, ' if rule.form else ''}{rule.description}"
@@ -454,12 +505,15 @@ def render(engine, game, order, starters, tables, shop_stages):
         if species in reachable:
             stage = reachable[species]
             availability = badge_label(stage)
-            early_starters = [names[starter] for starter, stages in by_starter.items() if stages.get(species) == stage]
-            if len(early_starters) < len(starters):
-                availability += f" · Choose {' or '.join(early_starters)}"
-                all_stages = [stages[species] for stages in by_starter.values() if species in stages]
-                if len(all_stages) == len(starters) and len(set(all_stages)) == 2:
-                    availability += f" · {badge_label(max(all_stages))} otherwise"
+            early_choices = [choice for choice, stages in by_choice.items() if stages.get(species) == stage]
+            if len(early_choices) < len(by_choice):
+                for group in zip(*early_choices):
+                    options = tuple(dict.fromkeys(group))
+                    if len(options) == 1:
+                        availability += f" · Choose {names[options[0]]}"
+                later = max(stages[species] for stages in by_choice.values() if species in stages)
+                if later != stage:
+                    availability += f" · {badge_label(later)} otherwise"
         elif species in legacy:
             availability = "Legacy save only"
             if species in LEGACY_STARTERS:

@@ -43,6 +43,17 @@ script MeridianBellmouthMuseum_Umi {
         release
         end
     }
+    if (flag(FLAG_IS_CHAMPION) && flag(FLAG_MERIDIAN_GIFT_FOSSIL)) {
+        call(MeridianBellmouthMuseum_RemainingFossil)
+        if (var(VAR_0x8006) != SPECIES_NONE) {
+            msgbox(format("The board gave us leave to revive the other fossil. Would you take it with you?"), MSGBOX_YESNO)
+            if (var(VAR_RESULT) == YES) {
+                call(MeridianBellmouthMuseum_ReviveFossil)
+            }
+            release
+            end
+        }
+    }
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("Read the little note next to the bell. Everyone reads the dates and walks right past the pillow."))
     } else {
@@ -92,6 +103,11 @@ script(local) MeridianBellmouthMuseum_Fossil {
             msgbox(format("Take your time. They've waited a few million years already."))
             return
     }
+    call(MeridianBellmouthMuseum_ReviveFossil)
+    return
+}
+
+script(local) MeridianBellmouthMuseum_ReviveFossil {
     msgbox(format("Wonderful! Give the restorer a moment...\p...\p...There!"))
     givemon(VAR_0x8006, 20)
     if (var(VAR_RESULT) == MON_CANT_GIVE) {
@@ -99,8 +115,32 @@ script(local) MeridianBellmouthMuseum_Fossil {
         return
     }
     setflag(FLAG_MERIDIAN_GIFT_FOSSIL)
+    if (var(VAR_0x8006) == SPECIES_LILEEP) {
+        setflag(FLAG_MERIDIAN_GIFT_LILEEP)
+    } else {
+        setflag(FLAG_MERIDIAN_GIFT_ANORITH)
+    }
     call(MeridianGift_Received)
     msgbox(format("Imagine. The last time it saw the sky, the coast was somewhere else entirely."))
+    return
+}
+
+script(local) MeridianBellmouthMuseum_RemainingFossil {
+    if (!flag(FLAG_MERIDIAN_GIFT_LILEEP) && !flag(FLAG_MERIDIAN_GIFT_ANORITH)) {
+        getcaughtmon(SPECIES_LILEEP)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_GIFT_LILEEP)
+        } else {
+            setflag(FLAG_MERIDIAN_GIFT_ANORITH)
+        }
+    }
+    if (!flag(FLAG_MERIDIAN_GIFT_LILEEP)) {
+        setvar(VAR_0x8006, SPECIES_LILEEP)
+    } elif (!flag(FLAG_MERIDIAN_GIFT_ANORITH)) {
+        setvar(VAR_0x8006, SPECIES_ANORITH)
+    } else {
+        setvar(VAR_0x8006, SPECIES_NONE)
+    }
     return
 }
 

@@ -1,5 +1,9 @@
 mapscripts MeridianColdrun_MapScripts {}
 
+script MeridianColdrun_IceStone {
+    finditem(ITEM_ICE_STONE)
+}
+
 script MeridianColdrun_Arrival {
     msgbox(format("COLDRUN VILLAGE\pClinic by the road. ICEHOUSE and GYM above the reservoir."), MSGBOX_SIGN)
 }

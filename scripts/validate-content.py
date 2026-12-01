@@ -1973,7 +1973,7 @@ def validate(warning_limit=12):
         require(interaction_reachable(market, clerk, after_glacier), f"Crown Landing: {clerk} is unreachable")
     daycare = maps["MAP_MERIDIAN_CLAYTURN_DAY_CARE"]
     require(interaction_reachable(daycare, "Route117_PokemonDayCare_EventScript_DaycareWoman", after_kiln)
-            and interaction_reachable(maps["MAP_MERIDIAN_CLAYTURN"], "Route117_EventScript_DaycareMan", after_kiln),
+            and interaction_reachable(maps["MAP_MERIDIAN_CLAYTURN"], "MeridianClayturn_DayCareKeeper", after_kiln),
             "Clayturn: both Day Care attendants must be reachable after the Kiln Badge")
     cold_juniors = set().union(*(trainer_sight_tiles(cold_gym, f"MeridianColdrunGym_{name}", "0")
                                  for name in ("Elsie", "Neve", "Ross", "Vail")))
@@ -2092,19 +2092,22 @@ if __name__ == "__main__":
     warning_limit = None if args.all_advisories else 12
     try:
         if args.availability:
-            from availability import EVOLUTION_SHOPS, render
+            from availability import EVOLUTION_PICKUPS, EVOLUTION_SHOPS, render
 
             with redirect_stdout(sys.stderr):
                 dex, maps, badge_stages = validate(warning_limit)
-                shop_stages = {}
+                source_stages = {}
                 for area in maps:
-                    if area.name not in EVOLUTION_SHOPS:
+                    if area.name in EVOLUTION_SHOPS:
+                        _, _, script = EVOLUTION_SHOPS[area.name]
+                    elif area.name in EVOLUTION_PICKUPS:
+                        _, script, _ = EVOLUTION_PICKUPS[area.name]
+                    else:
                         continue
-                    _, _, clerk = EVOLUTION_SHOPS[area.name]
-                    stage = next((count for count, tiles in badge_stages if interaction_reachable(area, clerk, tiles)), None)
-                    require(stage is not None, f"Unreachable evolution shop: {area.name}")
-                    shop_stages[area.name] = stage
-            print(render(ENGINE, GAME, *dex, shop_stages))
+                    stage = next((count for count, tiles in badge_stages if interaction_reachable(area, script, tiles)), None)
+                    require(stage is not None, f"Unreachable evolution item source: {area.name}")
+                    source_stages[area.name] = stage
+            print(render(ENGINE, GAME, *dex, source_stages))
         else:
             validate(warning_limit)
     except (OSError, ValueError, KeyError, StopIteration) as error:

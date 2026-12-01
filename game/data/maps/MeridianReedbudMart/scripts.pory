@@ -10,6 +10,8 @@ mart MeridianReedbudMart_Stock {
     ITEM_REPEL
     ITEM_WATER_STONE
     ITEM_SHINY_STONE
+    ITEM_LEAF_STONE
+    ITEM_SUN_STONE
 }
 
 script MeridianReedbudMart_Clerk {

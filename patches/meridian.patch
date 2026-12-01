@@ -46344,3 +46344,165 @@ diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
                  StoreInitialPlayerAvatarState();
                  SetupWarp(&gMapHeader, warpEventId, position);
                  DoDoorWarp();
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1351,13 +1351,13 @@
+ #define FLAG_UNUSED_0x4DD                                           0x4DD // Unused Flag
+ #define FLAG_UNUSED_0x4DE                                           0x4DE // Unused Flag
+ #define FLAG_UNUSED_0x4DF                                           0x4DF // Unused Flag
+-#define FLAG_UNUSED_0x4E0                                           0x4E0 // Unused Flag
+-#define FLAG_UNUSED_0x4E1                                           0x4E1 // Unused Flag
+-#define FLAG_UNUSED_0x4E2                                           0x4E2 // Unused Flag
+-#define FLAG_UNUSED_0x4E3                                           0x4E3 // Unused Flag
+-#define FLAG_UNUSED_0x4E4                                           0x4E4 // Unused Flag
+-#define FLAG_UNUSED_0x4E5                                           0x4E5 // Unused Flag
+-#define FLAG_UNUSED_0x4E6                                           0x4E6 // Unused Flag
++#define FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE                      0x4E0
++#define FLAG_MERIDIAN_GIFT_TREECKO                                0x4E1
++#define FLAG_MERIDIAN_GIFT_TORCHIC                                0x4E2
++#define FLAG_MERIDIAN_GIFT_MUDKIP                                 0x4E3
++#define FLAG_MERIDIAN_GIFT_LILEEP                                 0x4E4
++#define FLAG_MERIDIAN_GIFT_ANORITH                                0x4E5
++#define FLAG_MERIDIAN_GIFT_DITTO                                  0x4E6
+ #define FLAG_UNUSED_0x4E7                                           0x4E7 // Unused Flag
+ #define FLAG_UNUSED_0x4E8                                           0x4E8 // Unused Flag
+ #define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2854,6 +2854,10 @@
+     position = GetMeridianWeirResumePosition(location->mapNum, position);
+     position = MeridianRegiContinuePosition(location->mapNum, position);
+     position = MeridianFarwaterContinuePosition(location->mapNum, position);
++    // The unclaimed Ice Stone occupies one former walkable Coldrun tile.
++    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN) && position.x == 11 && position.y == 16
++     && !FlagGet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE))
++        position.x = 10;
+     // The reserve sign occupies one former walkable Clayturn tile.
+     if (location->mapNum == MAP_NUM(MAP_MERIDIAN_CLAYTURN) && position.x == 43 && position.y == 9)
+         position.x = 42;
+diff --git a/src/data/pokemon/species_info/gen_1_families.h b/src/data/pokemon/species_info/gen_1_families.h
+--- a/src/data/pokemon/species_info/gen_1_families.h
++++ b/src/data/pokemon/species_info/gen_1_families.h
+@@ -18335,9 +18335,7 @@
+                                 {EVO_LEVEL, 0, SPECIES_UMBREON, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD}, {IF_TIME, TIME_NIGHT})}
+                             #endif
+                             #if P_GEN_4_CROSS_EVOS
+-                                ,{EVO_LEVEL, 0, SPECIES_LEAFEON, CONDITIONS({IF_IN_MAP, MAP_PETALBURG_WOODS})},
+-                                {EVO_ITEM, ITEM_LEAF_STONE, SPECIES_LEAFEON},
+-                                {EVO_LEVEL, 0, SPECIES_GLACEON, CONDITIONS({IF_IN_MAP, MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM})},
++                                ,{EVO_ITEM, ITEM_LEAF_STONE, SPECIES_LEAFEON},
+                                 {EVO_ITEM, ITEM_ICE_STONE, SPECIES_GLACEON}
+                             #endif
+                             ),
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -8137,14 +8137,19 @@
+         return FALSE;
+ 
+     if (B_CRITICAL_CAPTURE_LOCAL_DEX == TRUE)
+-        totalDexCount = REGIONAL_DEX_COUNT;
+-    else
++    {
++        totalDexCount = REGIONAL_DEX_COUNT - 1;
++        numCaught = GetRegionalPokedexCount(FLAG_GET_CAUGHT);
++    }
++    else
++    {
+         totalDexCount = NATIONAL_DEX_COUNT;
++        numCaught = GetNationalPokedexCount(FLAG_GET_CAUGHT);
++    }
+ 
+     if (CheckBagHasItem(ITEM_CATCHING_CHARM, 1))
+         charmBoost = (100 + B_CATCHING_CHARM_BOOST) / 100;
+ 
+-    numCaught = GetNationalPokedexCount(FLAG_GET_CAUGHT);
+     if (numCaught > (totalDexCount * 600) / 650)
+         odds = (odds * (250 * charmBoost)) / 100;
+     else if (numCaught > (totalDexCount * 450) / 650)
+diff --git a/src/pokedex.c b/src/pokedex.c
+--- a/src/pokedex.c
++++ b/src/pokedex.c
+@@ -2091,7 +2091,7 @@
+     {
+     default:
+     case DEX_MODE_HOENN:
+-        temp_dexCount = REGIONAL_DEX_COUNT;
++        temp_dexCount = REGIONAL_DEX_COUNT - 1;
+         temp_isHoennDex = TRUE;
+         break;
+     case DEX_MODE_NATIONAL:
+@@ -2102,7 +2102,7 @@
+         }
+         else
+         {
+-            temp_dexCount = REGIONAL_DEX_COUNT;
++            temp_dexCount = REGIONAL_DEX_COUNT - 1;
+             temp_isHoennDex = TRUE;
+         }
+         break;
+@@ -4600,7 +4600,8 @@
+     for (i = 0; i < HOENN_DEX_COUNT - 1; i++)
+     {
+         j = HoennToNationalOrder(i + 1);
+-        if (!(gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired) && !GetSetPokedexFlag(j, FLAG_GET_CAUGHT))
++        enum Species species = NationalPokedexNumToSpecies(j);
++        if (!(gSpeciesInfo[species].isMythical && !gSpeciesInfo[species].dexForceRequired) && !GetSetPokedexFlag(j, FLAG_GET_CAUGHT))
+             return FALSE;
+     }
+     return TRUE;
+@@ -4614,7 +4615,8 @@
+     for (i = 0; i < KANTO_DEX_COUNT - 1; i++)
+     {
+         j = KantoToNationalOrder(i + 1);
+-        if (!(gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired) && !GetSetPokedexFlag(j, FLAG_GET_CAUGHT))
++        enum Species species = NationalPokedexNumToSpecies(j);
++        if (!(gSpeciesInfo[species].isMythical && !gSpeciesInfo[species].dexForceRequired) && !GetSetPokedexFlag(j, FLAG_GET_CAUGHT))
+             return FALSE;
+     }
+     return TRUE;
+diff --git a/src/birch_pc.c b/src/birch_pc.c
+--- a/src/birch_pc.c
++++ b/src/birch_pc.c
+@@ -52,11 +52,11 @@
+ {
+     u32 i, j;
+     u16 maxDex = REGIONAL_DEX_COUNT - 1;
+-    // doesNotCountForRegionalPokedex
+-    for (i = 0; i < REGIONAL_DEX_COUNT; i++)
++    for (i = 0; i < REGIONAL_DEX_COUNT - 1; i++)
+     {
+-        j = NationalPokedexNumToSpecies(RegionalToNationalOrder(i + 1));
+-        if (gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired)
++        j = RegionalToNationalOrder(i + 1);
++        enum Species species = NationalPokedexNumToSpecies(j);
++        if (gSpeciesInfo[species].isMythical && !gSpeciesInfo[species].dexForceRequired)
+         {
+             if (GetSetPokedexFlag(j, FLAG_GET_CAUGHT))
+                 count--;
+diff --git a/src/pokemon.c b/src/pokemon.c
+--- a/src/pokemon.c
++++ b/src/pokemon.c
+@@ -5069,7 +5069,7 @@
+     else
+     {
+         species = SpeciesToRegionalPokedexNum(species);
+-        if (species <= REGIONAL_DEX_COUNT)
++        if (species != 0 && species < REGIONAL_DEX_COUNT)
+             return species;
+         return 0xFFFF;
+     }
+@@ -5092,10 +5092,7 @@
+ 
+ bool32 IsSpeciesInHoennDex(enum Species species)
+ {
+-    if (SpeciesToHoennPokedexNum(species) > HOENN_DEX_COUNT)
+-        return FALSE;
+-    else
+-        return TRUE;
++    return SpeciesToHoennPokedexNum(species) != HOENN_DEX_NONE;
+ }
+ 
+ u16 GetBattleBGM(void)

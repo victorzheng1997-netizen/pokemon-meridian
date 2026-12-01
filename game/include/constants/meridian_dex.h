@@ -156,7 +156,34 @@
     F(FRILLISH) \
     F(JELLICENT) \
     F(CARVANHA) \
-    F(SHARPEDO)
+    F(SHARPEDO) \
+    F(TREECKO) \
+    F(GROVYLE) \
+    F(SCEPTILE) \
+    F(TORCHIC) \
+    F(COMBUSKEN) \
+    F(BLAZIKEN) \
+    F(EEVEE) \
+    F(VAPOREON) \
+    F(JOLTEON) \
+    F(FLAREON) \
+    F(ESPEON) \
+    F(UMBREON) \
+    F(LEAFEON) \
+    F(GLACEON) \
+    F(SYLVEON) \
+    F(LARVITAR) \
+    F(PUPITAR) \
+    F(TYRANITAR) \
+    F(RIOLU) \
+    F(LUCARIO) \
+    F(LILEEP) \
+    F(CRADILY) \
+    F(ANORITH) \
+    F(ARMALDO) \
+    F(BELDUM) \
+    F(METANG) \
+    F(METAGROSS)
 
 // Planning numbers stay outside the live dex until their entries are registered.
 #define MERIDIAN_DEX_RESERVED_DARKRAI 249

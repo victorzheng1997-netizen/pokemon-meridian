@@ -93,6 +93,29 @@ script MeridianClayturn_Nellie {
 script MeridianClayturn_DayCareSign {
     msgbox(format("POKéMON DAY CARE\nLet us raise your Pokémon for you!"), MSGBOX_SIGN)
 }
+
+script MeridianClayturn_DayCareKeeper {
+    // A waiting Egg takes priority over the postgame gift.
+    if (!flag(FLAG_IS_CHAMPION) || flag(FLAG_MERIDIAN_GIFT_DITTO) || flag(FLAG_PENDING_DAYCARE_EGG)) {
+        goto(Route117_EventScript_DaycareMan)
+    }
+    lock
+    faceplayer
+    msgbox(format("This Ditto keeps the other Pokémon company. How would you like to take it along?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        setvar(VAR_0x8006, SPECIES_DITTO)
+        givemon(SPECIES_DITTO, 25)
+        if (var(VAR_RESULT) == MON_CANT_GIVE) {
+            msgbox(format("Your party and BOXES are full. Ditto can wait here."))
+        } else {
+            setflag(FLAG_MERIDIAN_GIFT_DITTO)
+            call(MeridianGift_Received)
+            msgbox(format("If you bring Ditto back with a partner, I'll keep an eye out for an EGG."))
+        }
+    }
+    release
+}
+
 script MeridianClayturn_ReserveSign {
     if (flag(FLAG_BADGE04_GET)) {
         msgbox(format("CLAY RIDGES RESERVE\pEntry at the gatehouse."), MSGBOX_SIGN)
