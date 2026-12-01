@@ -557,3 +557,28 @@ Phase 7 piece 4, the Safari Zone. Final ROM SHA-256 `c32244bbd7e77076b1f039d31e1
 
 **Not checked:** animation frame by frame, a physical cartridge, a full campaign run past Badge 4, and the catch odds on this exact ROM (Sol's compiled batches ran on `146debfe`, and the rules code is unchanged since).
 
+
+## Claude review: Pokédex completion slice (2026-11-30)
+
+Phase 7 piece 8 by Sol (`1eb4f1a`, `d0ce102`), with Claude's dialogue edits in this commit. Final ROM SHA-256 `768a3cc0e05150ab0d8f7ed7773560086a1a2c5b6843cb2bd75418b5c696bf0e`. **Accepted.**
+
+- **Map changes.** Two event changes; no layouts changed.
+  - The Coldrun Ice Stone ball sits at (11,16), the tile Claude approved. Sol's frames `before-ice` and `after-ice` show it visible from the clinic door approach with the doorway and the x=12 lane clear. It's collected cleanly and stays gone after Continue.
+  - The Clayturn Day Care keeper keeps the same object and spot, with a new script.
+  - Scores for Coldrun Village and Clayturn Town are unchanged.
+- **Dialogue (Claude's edits).**
+  - Reedcross: the postgame offer no longer says the player had left Pokémon there. It works whether one or two are left, and there's a new decline line.
+  - Museum: a warmer greeting, and a new decline line.
+  - Clayturn keeper: "DITTO" is spelled consistently, and there's a new decline line.
+  - All six offer, decline and receive lines were read in mGBA (`.local/qa/claude-p7-safari/p8_lines.py`, `p8_lines.log`, `frames-p8/`), and the text fits its boxes.
+- **Sol's evidence reviewed.**
+  - The regional dex is 181, with #001–154 byte-identical. The ROM-linked source audit matches 181 of 181 entries.
+  - All 18 starter × Hoenn starter × fossil combinations reach 181.
+  - Day Care Eggs hatched for a normal pair, Ditto + Eevee, and Ditto + Manaphy → Phione.
+  - The postgame gifts pass the Hall of Fame gate, decline and return, full-party-to-PC, and no repeats.
+  - New shop stock, prices and Bag evolutions pass.
+  - The Pokédex scrolls to #181, and the diploma check awards at 181.
+  - Legacy, pending and repeat Continue pass on all seven changed maps.
+  - `validate-content.py` passes 144 maps, and the trainer legality check reports 0 problems.
+- **Left for piece 5:** the diploma screen still says HOENN, and the Meridian giver isn't set yet.
+- **Not tested:** a live capture-RNG trial, and a full 181-entry collection run.

@@ -106,12 +106,14 @@ script MeridianClayturn_DayCareKeeper {
         setvar(VAR_0x8006, SPECIES_DITTO)
         givemon(SPECIES_DITTO, 25)
         if (var(VAR_RESULT) == MON_CANT_GIVE) {
-            msgbox(format("Your party and BOXES are full. Ditto can wait here."))
+            msgbox(format("Oh, your party and BOXES are full. DITTO can wait here a while."))
         } else {
             setflag(FLAG_MERIDIAN_GIFT_DITTO)
             call(MeridianGift_Received)
             msgbox(format("Leave DITTO here with a partner sometime. You might come back to find an EGG!"))
         }
+    } else {
+        msgbox(format("All right. DITTO doesn't mind. It's happy as anything here."))
     }
     release
 }

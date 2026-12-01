@@ -7,9 +7,11 @@ script MeridianReedcrossMenderHouse_Resident {
         if (flag(FLAG_IS_CHAMPION)) {
             call(MeridianReedcrossMenderHouse_RemainingStarter)
             if (var(VAR_0x8006) != SPECIES_NONE) {
-                msgbox(format("The sailor brought back the POKéMON you left with me.\pWould you take one along?"), MSGBOX_YESNO)
+                msgbox(format("You know, the ones still here never did go with anyone. I think they were waiting for you.\pWould you take one along?"), MSGBOX_YESNO)
                 if (var(VAR_RESULT) == YES) {
                     call(MeridianReedcrossMenderHouse_GiveStarter)
+                } else {
+                    msgbox(format("No rush. They'll be right here by the floats."))
                 }
                 release
                 end
@@ -58,7 +60,7 @@ script(local) MeridianReedcrossMenderHouse_GiveStarter {
         msgbox(format("Good. The other two will find their partners soon. A sailor's always coming through REEDCROSS."))
     } else {
         call(MeridianGift_Received)
-        msgbox(format("I'll tell the sailor you've got company. Safe travels, you two."))
+        msgbox(format("There. I'll tell the sailor another one found a good partner."))
     }
     return
 }

@@ -46,9 +46,11 @@ script MeridianBellmouthMuseum_Umi {
     if (flag(FLAG_IS_CHAMPION) && flag(FLAG_MERIDIAN_GIFT_FOSSIL)) {
         call(MeridianBellmouthMuseum_RemainingFossil)
         if (var(VAR_0x8006) != SPECIES_NONE) {
-            msgbox(format("I saved the other fossil for you.\pShall we see who's been waiting inside?"), MSGBOX_YESNO)
+            msgbox(format("Oh, it's you! I kept the other fossil aside, just in case.\pShall we see who's been waiting inside?"), MSGBOX_YESNO)
             if (var(VAR_RESULT) == YES) {
                 call(MeridianBellmouthMuseum_ReviveFossil)
+            } else {
+                msgbox(format("That's fine. It's waited this long. It can wait a little more."))
             }
             release
             end
