@@ -124,6 +124,11 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
    - **(c) One-save completion:** every regional Pokémon must be obtainable on one save. The unpicked-starter gift covers the starters. The diploma rewards completion, and piece 8 verifies every entry in the ROM.
      - **Victor, 2026-11-30:** After the Hall of Fame, the Reedcross float maker gives the two unpicked Hoenn starters, including Mudkip if it was unpicked. Bellmouth Museum revives the other fossil. The first choices stay available at their original points in the story.
      - **Victor, 2026-11-30:** After the Hall of Fame, the keeper outside the Clayturn Day Care gives one Ditto for breeding. Peta's Eevee remains a one-time gift. Ditto is outside the regional Pokédex.
+     - **Victor, 2026-12-01, hidden abilities:**
+       - **Starters:** Turtwig and Fennekin always come with their hidden ability, Shell Armor and Magician, on new games. Froakie keeps Battle Bond.
+       - **Postgame Gen 3 gifts:** the player chooses the normal or hidden ability.
+       - **Mudkip line:** its hidden ability becomes Swift Swim, Mega Swampert's official ability, instead of Damp. This is the second approved Gen 9 data exception after Battle Bond, scoped to the Mudkip line.
+       - **Who builds it:** Sol, as the first change in piece 13, so the League batches use the final abilities.
 7. ~~**Agents.**~~ **Decided 2026-11-29, for now** (Victor regroups as limits and resets change): Sol gets a new thread at the start of the next work session, with one standalone handoff covering the Phase 7 build. Neon's routine Phase 7 jobs are pre-approved once Neon is back around 2026-12-03: walks, pacing runs, the Day Care breeding test, and the item and Pokédex reachability checks. New or unusual Neon jobs still go to Victor. **Update 2026-11-30:** Sol's new thread f809def5 also died with the provider 400, which happens at OpenAI's edge and is not caused by the commands. Victor had Claude take over Sol's Phase 7 pieces. Slices 5a (7ed5ace) and 6a (5e2ab16) are done.
 8. **Claude's gap check (Victor, 2026-11-30):**
    - **Badge icons:** keep Emerald's art on the Trainer Card. Victor is fine with it.
