@@ -558,6 +558,13 @@ Phase 7 piece 4, the Safari Zone. Final ROM SHA-256 `c32244bbd7e77076b1f039d31e1
 **Not checked:** animation frame by frame, a physical cartridge, a full campaign run past Badge 4, and the catch odds on this exact ROM (Sol's compiled batches ran on `146debfe`, and the rules code is unchanged since).
 
 
+## Claude review: Neon's ferry fix, the first trial-lane commit (2026-12-01)
+
+Neon's `7084136` is **accepted**.
+- **The change:** two `sign` bg_events at (26, 46) and (27, 46) in `MeridianGullsRestHarbor/map.json`, both pointing at the existing ferry script. It touched only that file, and the new events are appended after the existing ones, so existing event indices don't change.
+- **Why this fix:** bg_events at elevation 0 match from the elevation-3 dock. The object itself is pinned to the water's elevation, so it can't be fixed by changing its elevation.
+- **Shared ROM `9aafc4c2`:** 9/9 pass covering the dock, water boarding, the round trip with followers on and off, and legacy pending-warp and repeat Continue. The validator passes.
+
 ## Claude review: piece 17, Copperhold, Wrackford and the Gym tile pairs (2026-12-01)
 
 These are Claude's own layout changes, on shared ROM `cec35a9e`. Evidence is in `.local/qa/claude-p7-polish/`: `p17walk.py`, its logs and the frames.
