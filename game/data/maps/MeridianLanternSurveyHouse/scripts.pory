@@ -1,7 +1,27 @@
 mapscripts MeridianLanternSurveyHouse_MapScripts {}
 
 script MeridianLanternSurveyHouse_Volunteer {
-    msgbox(format("I let the kids call out the numbers while I write. They shout zero loudest. That's how I know they've got it right."), MSGBOX_NPC)
+    lock
+    faceplayer
+    checkitem(ITEM_ITEMFINDER, 1)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_ITEMFINDER_RECEIVED)
+    }
+    if (flag(FLAG_MERIDIAN_ITEMFINDER_RECEIVED)) {
+        msgbox(format("I let the kids call out the numbers while I write. They shout zero loudest. That's how I know they've got it right."))
+    } else {
+        msgbox(format("Working the survey for PROF. LARCH? Folks drop all sorts along these trails.\pTake this spare DOWSING MACHINE. Switch it on and it chimes when something's hidden nearby."))
+        checkitemspace(ITEM_ITEMFINDER, 1)
+        if (var(VAR_RESULT) == TRUE) {
+            giveitem(ITEM_ITEMFINDER)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_MERIDIAN_ITEMFINDER_RECEIVED)
+            }
+        } else {
+            msgbox(format("BAG full? I'll leave the Dowsing Machine on the desk until you make space."))
+        }
+    }
+    release
 }
 
 script MeridianLanternSurveyHouse_Partner {

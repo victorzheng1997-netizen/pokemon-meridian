@@ -12,6 +12,30 @@ script MeridianCauseway_WestSign {
     msgbox(format("ROUTE 2: LANTERN BRIDGE\nEast: SALTBLOOM TOWN\pSurvey gauges: one at each landing."), MSGBOX_SIGN)
 }
 
+script MeridianCauseway_Gardener {
+    lock
+    faceplayer
+    checkitem(ITEM_WAILMER_PAIL, 1)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_WAILMER_PAIL_RECEIVED)
+    }
+    if (flag(FLAG_MERIDIAN_WAILMER_PAIL_RECEIVED)) {
+        msgbox(format("ORAN and CHERI BERRIES take well to the sea air. Yours should do fine here."))
+    } else {
+        msgbox(format("See that soft soil by the bridge? Berries grow fast if you keep them watered.\pTake my spare WAILMER PAIL. Give your plants a splash now and then!"))
+        checkitemspace(ITEM_WAILMER_PAIL, 1)
+        if (var(VAR_RESULT) == TRUE) {
+            giveitem(ITEM_WAILMER_PAIL)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_MERIDIAN_WAILMER_PAIL_RECEIVED)
+            }
+        } else {
+            msgbox(format("Your BAG's packed tight! I'll have the pail when you have room."))
+        }
+    }
+    release
+}
+
 script MeridianCauseway_EastSign {
     msgbox("West: LANTERN CENTER\nEast: SALTBLOOM TOWN", MSGBOX_SIGN)
 }

@@ -48707,3 +48707,32 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
                }
              ]
            }
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -128,6 +128,7 @@
+ #define FLAG_COLLECTED_ALL_SILVER_SYMBOLS    0x5C
+ #define FLAG_GOOD_LUCK_SAFARI_ZONE           0x5D // Set after talking to NPC blocking Safari Zone entrance/exit once.
+ #define FLAG_RECEIVED_WAILMER_PAIL           0x5E
++#define FLAG_MERIDIAN_WAILMER_PAIL_RECEIVED  FLAG_RECEIVED_WAILMER_PAIL
+ #define FLAG_RECEIVED_POKEBLOCK_CASE         0x5F
+ #define FLAG_RECEIVED_SECRET_POWER           0x60
+ #define FLAG_MET_TEAM_AQUA_HARBOR            0x61
+@@ -1386,7 +1387,7 @@
+ #define FLAG_DEFEATED_ELITE_4_GLACIA                                0x4FD
+ #define FLAG_DEFEATED_ELITE_4_DRAKE                                 0x4FE
+ 
+-#define FLAG_UNUSED_0x4FF                                           0x4FF // Unused Flag
++#define FLAG_MERIDIAN_ESCAPE_ROPE_RECEIVED                          0x4FF
+ 
+ // Trainer Flags
+ // Trainer flags occupy 0x500 - 0x85F, the last 9 of which are unused
+@@ -1573,7 +1574,7 @@
+ #define FLAG_ARRIVED_AT_NAVEL_ROCK                  (SYSTEM_FLAGS + 0x81)
+ #define FLAG_LANDMARK_TRAINER_HILL                  (SYSTEM_FLAGS + 0x82)
+ 
+-#define FLAG_UNUSED_0x8E3                           (SYSTEM_FLAGS + 0x83) // Unused Flag
++#define FLAG_MERIDIAN_ITEMFINDER_RECEIVED            (SYSTEM_FLAGS + 0x83) // 0x8E3
+ 
+ #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
+ 

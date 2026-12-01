@@ -16,3 +16,27 @@ script MeridianSaltwickClinic_Nurse {
     }
     release
 }
+
+script MeridianSaltwickClinic_Caver {
+    lock
+    faceplayer
+    checkitem(ITEM_ESCAPE_ROPE, 1)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_ESCAPE_ROPE_RECEIVED)
+    }
+    if (flag(FLAG_MERIDIAN_ESCAPE_ROPE_RECEIVED)) {
+        msgbox(format("That rope's saved my boots more than once. Keep it handy down there."))
+    } else {
+        msgbox(format("Heading up to TIDEPOOL CAVE? The ledges get slick when the tide turns.\pHere, take my spare ESCAPE ROPE. It's good for as many trips as you need."))
+        checkitemspace(ITEM_ESCAPE_ROPE, 1)
+        if (var(VAR_RESULT) == TRUE) {
+            giveitem(ITEM_ESCAPE_ROPE)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_MERIDIAN_ESCAPE_ROPE_RECEIVED)
+            }
+        } else {
+            msgbox(format("No room in your BAG? I'll keep it coiled here for you."))
+        }
+    }
+    release
+}
