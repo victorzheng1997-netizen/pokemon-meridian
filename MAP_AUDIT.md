@@ -35,7 +35,12 @@ These are the latest category scores per map, collected from every category tabl
 | Dry Dock | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
 | Bellmouth City | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#moor-road-with-the-highmoor-and-bellmouth-mouths-2026-11-24) |
 | Kiln Road | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
-| Clayturn Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
+| Clayturn Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
+| Clay Ridges Reserve Gate (native Safari entrance) | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
+| Clay Ridges Pit Ponds | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
+| Clay Ridges Ridge Scrub | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
+| Clay Ridges Kiln Ruins | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
+| Clay Ridges Rest Hut (native Safari rest house) | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
 | Clayturn interiors | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Bellmouth Store 1F/2F, Ferry, Name Rater, Houses A–D | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
@@ -521,4 +526,34 @@ R is a dash on all three maps because no trainers or items are placed yet. Chapt
 **Salvage rig R 9.** Three crew trainers (Tam, Loa and Kell) guard the west walkway, the east walkway and the lower deck. The Max Elixir and the Ability Capsule sit beside the crates at (7,11) and (21,11), so both walkways pay off. The platform ends with the tag battle against Rusk and the chief at the transmitter console. The weather is shade.
 
 **Story.** The rig opens on the first visit to Farwater's south sandbar, not on the Egg, so a full party can't stall the story. Rusk's motive is lost wages and one last signal to lure something rare to sell, and he leaves to tell his crew the truth. Iona's debrief on the Heights unlocks her Rematch Hall bout, Lv. 66–70 with Metagross as her ace, which ties the rival's Hall ace. Larch's report at the Lab then rearms any late, uncaught encounters.
+
+## Claude review: Clay Ridges Reserve (2026-11-30)
+
+Phase 7 piece 4, the Safari Zone. Final ROM SHA-256 `c32244bbd7e77076b1f039d31e1428a392a20b0d5568820606f31cc57c412a3e`. This covers Claude's layouts (`b8a5bf6` plus the scenery pass in this commit), on top of Sol's gameplay (`cf858d0`, `6867b65`). Evidence: `.local/qa/claude-p7-safari/` (`views.py`, 28 frames in `frames/`, `doors.py`, `scan.log`, `validate2.log`).
+
+**What was checked**
+- **mGBA walks.** 28 scripted views ran across Clayturn's east end and all three reserve maps. Every target was reached by a real D-pad walk from the lodge arrival, the Pit → Kiln seam and the Kiln → Ridge seam, with wild encounters off. Sol's runs cover all six seam lanes both ways, both hut exits, the lodge prompt (cancel and exit), time-up, retire and repeat Continue on `d64dbe80`. That ROM differs from this one only in Pit Ponds and Ridge Scrub scenery cells, which move no events.
+- **Doors.** The General house's painted door is `0x021`, the animated door on column 1. Both houses moved one tile right onto the wired (32,22) and (32,9). In mGBA the Rest Hut door warps natively, and the lodge door now opens Sol's leave prompt.
+- **Ponds.** All 134 pond tiles are the native fishable Safari NW/SW assembly (MB `0x10`, elevation 1), with the `0x002` bank under each bottom row. The rounded `0x0C8`–`0x0DA` pieces are walkable shallows (MB `0x16`), not fishing water, and are gone. All three rods hooked from the banks in Sol's run.
+- **Static checks.** `scripts/validate-content.py` passes 144 maps, and the Kiln Ruins (14,2) dead-end advisory is closed. The only advisories left are two pockets behind the desk in the native Gate interior. The assembly scan shows no Clay Ridges or Clayturn findings. A local copy of the scanner falls back to the engine for native-reuse layouts. The shared script still errors on `Route121_SafariZoneEntrance`; tell Sol before changing it.
+- **Town Map.** CLAY RIDGES RESERVE has a cell at (18,8), east of Clayturn, with a road link.
+
+**Notes per map**
+- **Clayturn Town (52×24).** The main road runs on to a green-roofed gatehouse at the east end, with a sign. Columns 0–43 are byte-identical. V stays 8 because the gatehouse reuses the Drivers' Rest assembly, so the town has two matching civic halls.
+- **Pit Ponds.**
+  - The landmark is the Old Pit, a stepped flooded clay pit, with drying racks on its dredged clay bank. The Pearl is there.
+  - The reed pond and the small west pit are also fishable.
+  - The lodge sits at the plaza, and the trunk path north is readable from the arrival.
+  - Scenery pass: a spoil heap south of the reed pond, a tree pair on the west field, and flowers at the small pit.
+- **Ridge Scrub.**
+  - Clay mounds and scrub, with a sand flat in the middle field for the Trapinch and Sandile flavor.
+  - The Red Terrace is a raised clay yard with stairs, and the Soft Sand is on it.
+  - The east lane drops over two one-way ledges back to the plaza, with a tree line so the lower lane can't be entered from the side.
+- **Kiln Ruins.**
+  - The landmark is the sealed old kiln (Kiln Road's terrace with its arch), in a walled clay yard with racks and stairs. The PP Up is there.
+  - The rest hut is beside it, and a sign explains the kiln.
+  - A tree band now closes the strip behind the yard.
+- **Gate and Rest Hut.** Both are native Emerald Safari interiors. V is 8 because they keep Lilycove's Safari furnishing.
+
+**Not checked:** animation frame by frame, a physical cartridge, a full campaign run past Badge 4, and the catch odds on this exact ROM (Sol's compiled batches ran on `146debfe`, and the rules code is unchanged since).
 

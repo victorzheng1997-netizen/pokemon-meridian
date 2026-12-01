@@ -69,7 +69,11 @@ All three outdoor maps use General + Lavaridge, like Kiln Road. Drafts are in `.
 3. **Price:** ₽500 for 30 balls and 600 steps.
 4. **Difficulty:** the Gentle Safari rules in §3.
 
-## 6. Order of work
+## 6. Status (2026-11-30)
+
+Built and signed off. Gameplay by Sol (`cf858d0`, `6867b65`), layouts, Town Map cell and scores by Claude (`b8a5bf6` and the follow-up). Final ROM `c32244bb`. Scores: [MAP_AUDIT](../../MAP_AUDIT.md#claude-review-clay-ridges-reserve-2026-11-30).
+
+## 7. Order of work (as planned)
 
 1. Claude drafts the four layouts while Sol finishes the double-pair rematches. Sol is the only builder until then.
 2. Sol registers the maps, the gate events and warps, the encounter tables, the Gentle rules and the return warp.
