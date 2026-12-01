@@ -55,6 +55,6 @@ Tests are in `.local/qa/claude-p7-trades/trades_check.py` (log `run1.log`), run 
 - using the three held items from the Bag;
 - a fresh-save run past each trader.
 
-## Left for piece 8
+## Regional availability
 
-The availability report (`scripts/validate-content.py --availability`) doesn't know about trades yet. Piece 8 should add them, which closes the Machop, Gallade, Dusknoir and Kingdra gaps in `AVAILABILITY.md`.
+Piece 8 includes all eight trades in the [regional availability report](../AVAILABILITY.md). The linked ROM audit checked their species, held items and event scripts against the report.

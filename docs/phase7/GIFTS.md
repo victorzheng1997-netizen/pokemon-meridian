@@ -1,4 +1,4 @@
-# Gift Pokémon (Phase 7 piece 7, as built 2026-11-30)
+# Gift Pokémon (Phase 7 pieces 7 and 8)
 
 Victor picked the eight gifts in [ROADMAP decision 3](../ROADMAP.md#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). Lapras was already in the game at the Crown Landing ferry office. Claude built the other seven on 2026-11-30, taking over Sol's piece. ROM `05ba0a82450e24c5` (Beldum at level 5; the other gifts were tested on `0b6d2c6c`).
 
@@ -14,6 +14,9 @@ Victor picked the eight gifts in [ROADMAP decision 3](../ROADMAP.md#phase-7-chec
 | Riolu Egg | The host, Hearth House, WINDBREAK VILLAGE | On reaching Windbreak (Badges 6–7) | Egg | `FLAG_MERIDIAN_GIFT_RIOLU_EGG` (`0x88F`) |
 | Beldum | IONA, GULL'S REST HEIGHTS | After the League, at her debrief | 5 | `FLAG_MERIDIAN_GIFT_BELDUM` (alias of `0x71`) |
 | Lapras | Ferry office, CROWN LANDING | Unchanged | 35 | `FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED` |
+| The two unpicked Hoenn starters | The float maker, Mender's house, REEDCROSS VILLAGE | After the Hall of Fame and the first Hoenn starter gift | 10 each | `FLAG_MERIDIAN_GIFT_TREECKO` / `_TORCHIC` / `_MUDKIP` (`0x4E1`–`0x4E3`) |
+| The unpicked fossil | UMI, BELLMOUTH MUSEUM | After the Hall of Fame and the first revival | 20 | `FLAG_MERIDIAN_GIFT_LILEEP` / `_ANORITH` (`0x4E4`–`0x4E5`) |
+| Ditto | Outside keeper, CLAYTURN DAY CARE | After the Hall of Fame. A waiting Egg takes priority. | 25 | `FLAG_MERIDIAN_GIFT_DITTO` (`0x4E6`) |
 
 **Curve.** Every gift before the League sits below the next Gym's juniors and well below the starter, so the [starter parity rule](../standards/MECHANICS.md) holds. The base-form starters at 15 are one level short of Fennekin's and Froakie's evolution. Beldum is level 5, as Steven's is in Emerald (Victor, 2026-11-30). Moves and abilities are the engine's defaults for the species and level, so every gift is Gen 9 legal. The gift Froakie gets its normal ability: the Battle Bond exception covers only the player's own starter.
 
@@ -26,9 +29,11 @@ Victor picked the eight gifts in [ROADMAP decision 3](../ROADMAP.md#phase-7-chec
 - **Pokémon** go to the party, or to the PC when the party is full. If both are full, the giver keeps the offer open.
 - **Eggs** need a party slot, as with Emerald's Lavaridge Egg. If the party is full, the giver asks the player to make room.
 - **LARCH's two starters** use one flag each, so a full PC between them can't duplicate the first. Saves made before `VAR_MERIDIAN_STARTER_CHOICE` existed get it settled by the new special `MeridianResolveStarterChoice` (in `credits.c`), using the same Pokédex and party test as the credits.
+- **Reedcross and Museum choices** record each individual claim, including the original choice. When a returning Champion has only the old choice flag, the giver restores the first choice from the caught record. Treecko and Torchic were exclusive to the gift, so if neither was caught, the first gift was Mudkip. A wild Mudkip catch does not consume the Mudkip gift. Lileep and Anorith were exclusive to the Museum.
+- **Peta's Eevee** remains a one-time gift. Bring it or an Eeveelution to the Clayturn Day Care with Ditto to hatch more Eevee for the other evolutions.
 - **Flags.** These were unused Emerald system flags outside every range define. The trainer-flag bank starts at `0x8E5` and the Match Call registrations at `0x15C`, so both were avoided. `0x71` is Ruby and Sapphire's Cave of Origin flag: Emerald never sets it, and only unreachable Hoenn maps read it.
 
-## Tested in mGBA
+## Piece 7 mGBA checks
 
 `.local/qa/claude-p7-gifts/gifts_check.py` (log `run1.log`) and `egg_full.py`, run on the postgame save `rig-nooks.sav`.
 
@@ -51,6 +56,21 @@ Victor picked the eight gifts in [ROADMAP decision 3](../ROADMAP.md#phase-7-chec
 - an Egg hatching;
 - a fresh New Game playthrough of the timing.
 
-## Left for piece 8
+## Regional Pokédex in piece 8
 
-These gift lines aren't in the regional Pokédex yet: Treecko, Torchic and Mudkip, Eevee and its evolutions, Larvitar, Riolu, Lileep, Anorith and Beldum, with their evolutions. Piece 8 appends them without renumbering, as agreed in the ROADMAP.
+The Pokédex grows from 154 to 181 with 27 appended entries. Existing numbers stay the same, including Mudkip, Marshtomp and Swampert at #050–052. The additions appear in this order, with each evolutionary line grouped together.
+
+| Numbers | Evolutionary line |
+| --- | --- |
+| 155–157 | Treecko, Grovyle, Sceptile |
+| 158–160 | Torchic, Combusken, Blaziken |
+| 161–169 | Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon, Sylveon |
+| 170–172 | Larvitar, Pupitar, Tyranitar |
+| 173–174 | Riolu, Lucario |
+| 175–176 | Lileep, Cradily |
+| 177–178 | Anorith, Armaldo |
+| 179–181 | Beldum, Metang, Metagross |
+
+Ditto, Manaphy and Phione are outside the regional Pokédex. See [regional availability](../AVAILABILITY.md) for the paths to all 181 entries.
+
+In mGBA, all three first Hoenn starter choices and both first fossil choices gave the correct remaining gifts after the Hall of Fame. The same checks passed with legacy saves carrying only the original choice flags. With a full party, the remaining starters, fossil and Ditto went to the PC and could only be claimed once. Peta's Eevee remained a one-time gift. The Day Care hatched Zigzagoon from a normal pair, Eevee from Eevee and Ditto, and Phione from Manaphy and Ditto. The Manaphy hatched from the Farwater Shoals gift Egg.

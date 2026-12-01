@@ -101,7 +101,7 @@ script MeridianClayturn_DayCareKeeper {
     }
     lock
     faceplayer
-    msgbox(format("This Ditto keeps the other Pokémon company. How would you like to take it along?"), MSGBOX_YESNO)
+    msgbox(format("DITTO's made friends with just about everyone here.\pWould you take it out to meet a few more?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         setvar(VAR_0x8006, SPECIES_DITTO)
         givemon(SPECIES_DITTO, 25)
@@ -110,7 +110,7 @@ script MeridianClayturn_DayCareKeeper {
         } else {
             setflag(FLAG_MERIDIAN_GIFT_DITTO)
             call(MeridianGift_Received)
-            msgbox(format("If you bring Ditto back with a partner, I'll keep an eye out for an EGG."))
+            msgbox(format("Leave DITTO here with a partner sometime. You might come back to find an EGG!"))
         }
     }
     release

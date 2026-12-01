@@ -39,19 +39,19 @@ Re-run the [Phase 5 money ledger](../phase5/GYM_CURVE_PIECE_2.md#money-economy-c
 
 ### Evolution items
 
-Every evolution item needed by the regional roster, including the piece 8 additions, gets a shop, reward or visible pickup. Keep the existing easy sources and put the remaining items at the following stops. Badge counts give the first expected access during ordinary progression.
+Every evolution item needed by the regional roster, including the piece 8 additions, has a shop, reward or visible pickup. Badge counts give the first expected access during ordinary progression.
 
-| Item | Proposed easy source | Earliest |
+| Item | Easy source | Earliest |
 | --- | --- | --- |
-| Leaf Stone and Sun Stone | Add both to [`MeridianReedbudMart_Stock`](../../game/data/maps/MeridianReedbudMart/scripts.pory) with the Water and Shiny Stones. | 1 badge |
-| King's Rock | Add to [`BellmouthStore2F_Stock`](../../game/data/maps/MeridianBellmouthStore2F/scripts.pory). | 3 badges |
+| Leaf Stone and Sun Stone | Reedbud Mart, with the Water and Shiny Stones. | 1 badge |
+| King's Rock | Bellmouth Store 2F. | 3 badges |
 | Dawn Stone | Keep the one held by Merrit's male Kirlia when trading Whismur in [`MeridianBellmouthHouseC`](../../game/data/maps/MeridianBellmouthHouseC/scripts.pory). | 4 badges |
 | Reaper Cloth | Keep the one held by Odile's Duskull when trading Electrike in [`MeridianFogwatchCottage`](../../game/data/maps/MeridianFogwatchCottage/scripts.pory). | 4 badges |
 | Dragon Scale | Keep the one held by Tess's Horsea when trading Magnemite in [`MeridianCopperholdHouse`](../../game/data/maps/MeridianCopperholdHouse/scripts.pory). | 5 badges |
-| Ice Stone | Add a visible pickup on Coldrun Village's clinic approach for Glaceon. Use [`MeridianColdrun`](../../game/data/maps/MeridianColdrun/map.json) for the object and matching script once Claude reviews the location. | 7 badges |
-| Deep Sea Tooth, Deep Sea Scale and Razor Claw | Add to the [Crown Landing Late Market second counter](../../game/data/maps/MeridianCrownLandingMarket/scripts.pory). Stock both Clamperl items to cover both outcomes if its line enters the roster. | 8 badges |
+| Ice Stone | Visible pickup on the Coldrun Village clinic approach at (11, 16), for Glaceon. | 7 badges |
+| Deep Sea Tooth, Deep Sea Scale and Razor Claw | Crown Landing Late Market, second counter. | 8 badges |
 
-The prepared engine's `include/config/item.h` sets `I_USE_EVO_HELD_ITEMS_FROM_BAG` to `FALSE`. In `src/data/items.h` that gives Reaper Cloth and Dragon Scale `ItemUseOutOfBattle_CannotUse`. Confirm and enable the pinned engine's intended Bag setting in `patches/meridian.patch` under decision 6(b). Audit its full item list and evolution conditions before adopting it, including Razor Claw and the already-sold Razor Fang. Verify time or other species conditions for the evolution that applies, plus the normal held effects in battle. The Dawn Stone already uses the stone handler. Keep the Linking Cord at Quay Supply for Machoke, Graveler and Boldore. Record the local Bag alternatives as an intentional evolution ruleset choice. [Decision 6](../ROADMAP.md) · [Trade sources](TRADES.md)
+The engine enables `I_USE_EVO_HELD_ITEMS_FROM_BAG` as the local alternative to trading, in line with decision 6(b). The Linking Cord remains at Quay Supply for Machoke, Graveler and Boldore. King's Rock, Razor Claw and both Deep Sea items have their normal evolution targets outside the regional roster. Leafeon and Glaceon use their Gen 9 stone methods. [Decision 6](../ROADMAP.md) · [Trade sources](TRADES.md)
 
 **Verification.** Trace each item to a reachable shop, reward or visible pickup and check the preceding gate. Test actual checkout prices, class payouts including route doubles, and the supply basket with earned money. In mGBA, remove the traded items, use them from the Bag on male Kirlia, Dusclops and Seadra, and verify the intended species and item consumption. Test ineligible recipients, linking and time conditions as applicable. Verify one-time rewards persist and can be retried with space after a full Bag. Walk any changed area in both directions, test prior saves and repeat Continue around changed pickups or reward events, and obtain Claude's map score and review. Update the shop and pickup source model in [`scripts/availability.py`](../../scripts/availability.py) and check the regenerated report against the candidate. Piece 8 owns the full one-save Pokédex check.
 
