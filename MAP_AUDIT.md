@@ -31,7 +31,7 @@ These are the latest category scores per map, collected from every category tabl
 | Quay Supply | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Kiln Shed | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Cinder Gym | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Wrackford Port | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
+| Wrackford Port | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
 | Dry Dock | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
 | Bellmouth City | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#moor-road-with-the-highmoor-and-bellmouth-mouths-2026-11-24) |
 | Kiln Road | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
@@ -63,7 +63,7 @@ These are the latest category scores per map, collected from every category tabl
 | Salvage barge hold | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
 | Wrackford Gym | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
 | Wrackyard | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#lengthened-wrackyard-2026-11-23) |
-| Copperhold City | 8 | 9 | 8 | 9 | 8 | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23) |
+| Copperhold City | 9 | 9 | 9 | 9 | 8 | 9 | 8 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
 | Copperhold Bike Shop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23) |
 | Copperhold Trainer School | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperhold Move Tutor House | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
@@ -71,7 +71,7 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold Relay HQ 1F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperhold Relay HQ B1F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperhold Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
-| Copperline | 8 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
+| Copperline | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
 | Windbreak Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
 | Windbreak Watch House | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
 | Windbreak Hearth House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
@@ -557,6 +557,34 @@ Phase 7 piece 4, the Safari Zone. Final ROM SHA-256 `c32244bbd7e77076b1f039d31e1
 
 **Not checked:** animation frame by frame, a physical cartridge, a full campaign run past Badge 4, and the catch odds on this exact ROM (Sol's compiled batches ran on `146debfe`, and the rules code is unchanged since).
 
+
+## Claude review: piece 17, Copperhold, Wrackford and the Gym tile pairs (2026-12-01)
+
+These are Claude's own layout changes, on shared ROM `cec35a9e`. Evidence is in `.local/qa/claude-p7-polish/`: `p17walk.py`, its logs and the frames.
+
+**Copperhold.**
+- **The river seam (W).** Copperline's river used to run off its south edge into Copperhold's tree tops. It now continues into a pond behind the relay HQ, as the HQ's water intake.
+  - **Tiles:** the same General pond water as Copperline (`0B8`/`0A1`/`0BA` at elevation 1), at x 40–49, rows 0–10, with the `002` bank on row 11.
+  - **Alignment:** the edges match Copperline's river at x 16–25 exactly through the `up` 24 connection.
+- **The hedge column at x 28, rows 0–7 (T).** It's now a vertical fence (`542`), a railing between the north path and the Gym terrace. A first draft used grass, and the validator caught that it let players walk onto the tram-only terrace. The fence keeps it blocked, and the validator passes on 144 maps.
+- **mGBA:**
+  - Surfing from the bank north across the seam into Copperline and back, then landing.
+  - Walking the north path both ways across the Copperline seam.
+  - The fence blocks.
+  - Legacy saved and pending-warp Continue, each with repeat Continue.
+- **Scores.** T and W rise to 9. R and F stay at 8 until piece 16's earned pacing runs re-score them, as the polish notes ask.
+- **Sol:** asked to add a Copperhold water table (Copperline has only a land table, so there is nothing to mirror).
+
+**Copperline.** W rises to 9 with the river's new course. T and V stay for the Act 3 pass.
+
+**Wrackford Port.** The plain north lawn has a purpose now, using native Slateport props on grass:
+- a boat-repair corner, with an upturned hull (`265`–`267`) at (14–16, 7) above a beached rowboat (`26D`–`26F`) at (15–17, 9);
+- two crate stacks (`32E`/`32F`/`33E`/`33F`) along the warehouse at (26–27, 4–5) and (26–27, 7–8);
+- flower beds by the clinic and the Gym approach.
+
+No events moved. Every walkable cell stays connected except the 14 now blocked. In mGBA every new prop blocks and the flowers stay walkable, and legacy saved, pending and repeat Continue pass. T, V and G rise to 9. R stays at 8, because the lawn adds no reward.
+
+**Gym tile pairs.** The flagged hits in Copperhold, Cinder, Highmoor and Bellmouth Gyms are secondary tiles touching copies of themselves that Emerald's reference maps never place that way. Checked by eye, they are all ordinary repeats of floor, brick, wall lattice, mat or railing, and they render correctly. Nothing changes. The renders are `pairs-*.png`.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
