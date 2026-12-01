@@ -47340,8 +47340,8 @@ diff --git a/data/maps/BattleFrontier_Lounge1/scripts.inc b/data/maps/BattleFron
 +	.string "shall we do some training?$"
 +
 +MeridianJudge_Text_Caps:
-+	.string "One stat with silver. Every stat that\n"
-+	.string "needs it with gold.$"
++	.string "A Bottle Cap trains one stat.\n"
++	.string "A Gold Bottle Cap trains them all!$"
 +
 +MeridianJudge_Text_ChooseMon:
 +	.string "Which partner shall we train?$"
@@ -47361,8 +47361,8 @@ diff --git a/data/maps/BattleFrontier_Lounge1/scripts.inc b/data/maps/BattleFron
 +	.string "CORNER and we'll get started.$"
 +
 +MeridianJudge_Text_NotReady:
-+	.string "Bring me a hatched Pokémon at\n"
-+	.string "level 50 or higher. Then we can train.$"
++	.string "Your partner needs to reach level 50\n"
++	.string "first. Then we can train!$"
 +
 +MeridianJudge_Text_AlreadyTrained:
 +	.string "No training needed there.\n"

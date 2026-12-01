@@ -558,6 +558,15 @@ Phase 7 piece 4, the Safari Zone. Final ROM SHA-256 `c32244bbd7e77076b1f039d31e1
 **Not checked:** animation frame by frame, a physical cartridge, a full campaign run past Badge 4, and the catch odds on this exact ROM (Sol's compiled batches ran on `146debfe`, and the rules code is unchanged since).
 
 
+## Claude review: quality-of-life options (2026-11-30)
+
+Sol's piece 10 (5b4f2f5, ROM `d2c42423`) is **accepted with edits**. No layouts changed, so no map scores move.
+
+- **Engine options:** fast text, the first-pickup descriptions (with old saves migrated quietly), fishing without the timing press, and no repeat seam banner all match the spec. The frames are clean.
+- **The Exchange Corner and Lounge 1** reuse existing NPCs. The prices are the BDSP BP costs, and the Gold Bottle Cap costs 150 BP, the same as six Bottle Caps.
+- **Edits:** the judge's cap line now reads "A Bottle Cap trains one stat. / A Gold Bottle Cap trains them all!" instead of "One stat with silver…". The level gate now reads "Your partner needs to reach level 50 / first. Then we can train!" instead of "a hatched Pokémon".
+- **mGBA, ROM `7f785974`:** Sol's `trainer` check passes on both save lineages with the new lines. Evidence is in `.local/qa/claude-p7-qol/`.
+
 ## Claude review: diploma and daily events (2026-11-30)
 
 Sol's piece 5 (f2b264b, ROM `556b4bcd`) is **accepted with edits**. No layouts changed, so no map scores move.
