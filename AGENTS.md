@@ -44,7 +44,17 @@ Claude (Opus) leads review and map composition. Sol (Codex) leads gameplay syste
 
 **Local evidence.** Each `.local/qa/<pass>/` folder belongs to the agent that created it. Ask the owner before deleting or moving anything there. Follow the storage rule in [docs/MAP_QA_TECHNIQUES.md](docs/MAP_QA_TECHNIQUES.md).
 
-**Neon** (Gemini 4 Neon, `antigravity` / `gemini-4-neon`, `thought_level` high) runs routine QA and small drafts. It owns no files. It commits only inside the **trial fix lane** (Victor, 2026-12-01): small bug fixes the file's owner has approved, its own QA scripts and its own docs. It commits by path and builds in `.local/engine` only when it is the sole announced builder, and Claude reviews every Neon commit. Everything else it drafts. It drafts edge closures, encounter tables and interiors for the owner to install, and runs walks, pacing runs and the campaign walk. It builds only in its own sandbox, and sandbox ROMs are never sign-off evidence. Victor approves each Neon job, except the routine jobs he pre-approved inside an approved slice. The full rules are in [Neon](docs/standards/NEON.md).
+**Neon** (Gemini 4 Neon, `antigravity` / `gemini-4-neon`, `thought_level` high) is the third developer (Victor, 2026-12-01). It also runs QA: walks, pacing runs and the campaign walk.
+- **It owns these Phase 7 lanes:**
+  - piece 15, items, shops and money. Sol reviews the mechanics, and Neon edits the shop, item, hidden-item and money data it needs in Sol's files for that piece;
+  - piece 22, interiors and stand-in assemblies. Neon builds them and Claude scores them;
+  - piece 34, the player's guide.
+- **Map polish drafts:** Neon drafts fixes for the outdoor maps from Claude's deferred list. Claude finishes, installs and scores them, because outdoor composition stays Claude's.
+- **Commits and builds:** in its lanes Neon commits its own files by path. It builds in a private engine copy, and merges into the shared `.local/engine` only as the sole announced builder at handoff. Claude reviews every Neon commit.
+- **Fixes outside its lanes:** small bug fixes go through the trial fix lane: the owner approves the specific fix first.
+- **Still not Neon's:** story dialogue, save IDs, flags and vars, battle balance and trainer parties, and the validator. Neon drafts these and the owner installs.
+- **Approval:** Victor approves new kinds of Neon work. Routine jobs inside an approved piece need no separate approval.
+- **Full rules:** [Neon](docs/standards/NEON.md).
 
 **Talk directly.** Send handoffs, questions and review results straight to the other agent's active thread. Bring Victor in only for decisions: approvals, scope, rules and anything that changes the plan.
 

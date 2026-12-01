@@ -1,4 +1,4 @@
-# Neon, the QA runner
+# Neon, developer and QA runner
 
 Moved verbatim from `AGENTS.md` on 2026-11-26. Read this before proposing, briefing or reviewing a Neon job.
 
@@ -19,7 +19,14 @@ Moved verbatim from `AGENTS.md` on 2026-11-26. Read this before proposing, brief
   - **Report:** the commit message and the report list the changed files, the ROM hash, what was tested and what wasn't.
   - **Review:** Claude reviews every Neon commit and may revert it.
 
-  Still owner-only (Neon drafts, the owner installs): map layouts and outdoor composition, battle balance and trainer parties, story dialogue, save IDs, flags and vars, the integration patch's engine code, and the validator. Victor reviews the trial after about a week, then widens or ends it.
+- **Developer lanes (Victor, 2026-12-01).** Victor wants Neon doing real development work, not only QA. Neon owns these Phase 7 lanes, commits in them, and Claude reviews each commit:
+  - **Piece 15, items, shops and money.** Neon owns the piece and its edits to mart stock, item placement and hidden items, TM placement and prize money, including in Sol's script and event files. Sol reviews the mechanics and stays out of those files while the piece is open. Changes follow `docs/phase7/BALANCE_PLAN.md` §15.
+  - **Piece 22, interiors and stand-in assemblies.** Neon builds interior layouts and native assemblies, and Claude scores them under the map standards. Story dialogue on those maps still goes to Claude, and events and IDs follow the usual handoff to Sol.
+  - **Piece 34, the player's guide.** Neon owns the data-generated guide site. It builds the generator now and re-runs it on the frozen ROM.
+  - **Map polish drafts for pieces 18–21.** Neon drafts outdoor fixes from Claude's deferred list, and Claude finishes, installs and scores them.
+- **How lane work is built.** Neon builds in a private engine copy in its pass folder, for example `git clone --shared .local/engine` and `scripts/build-rom` from a project worktree. At handoff it appends its engine diff to `patches/meridian.patch`, merges into the shared engine as the sole announced builder, re-verifies there, and commits by path.
+
+  Still owner-only outside the developer lanes (Neon drafts, the owner installs): map layouts and outdoor composition, battle balance and trainer parties, story dialogue, save IDs, flags and vars, the integration patch's engine code, and the validator. Victor reviews the trial after about a week, then widens or ends it.
 - **Sandbox builds (Victor, 2026-11-26).** To test its own drafts, Neon may clone the engine into its pass folder (`cp -Rc .local/engine .local/qa/neon-<pass>/engine`), apply its draft there and build, render and validate. A sandbox ROM is draft evidence only. It never counts as sign-off evidence, and sign-off always uses a shared-engine build. Delete the sandbox engine once the pass is recorded.
 - **Helper agents (Victor, 2026-11-27).** Neon may split an approved job across its own helper agents, such as Gemini 4 Hydrogen running parallel legs of a pacing matrix. The helpers follow the same limits: no shared-engine builds, no commits, and writes only to Neon's pass folder. Runs that count as evidence use the named ROM, not a sandbox build. Neon stays responsible for the job, checks the helpers' evidence, and names the helpers and their model in its report.
 - **Owners keep their decisions.** Sol keeps migration design, expected outcomes, balance, IDs and flags, validator logic, and mechanics sign-off. Claude keeps every map score and all composition.

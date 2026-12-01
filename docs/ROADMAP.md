@@ -218,15 +218,16 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
 - **Balance (4):**
   13. **League balance pass.** Approved parties and starter abilities implemented. On the final ROM Sable passed 19/20 at ace+4 after 4/20 at ace+2, and Iona passed 8/20 at ace+2. Rayquaza stays Lv. 49 before the League and Lv. 70 after the Hall of Fame. Ready for Claude's review. [League evidence and piece 16 follow-up](phase7/BALANCE_PLAN.md#piece-13-recheck-with-final-abilities) · [Starter abilities](phase7/GIFTS.md#starter-abilities-in-piece-13)
   14. **Trainer AI and difficulty.** Leaders and rivals play well, with no stat inflation.
-  15. **Items, shops and money** compared with Emerald: shop stock, TM placement, prize money and hidden-item density. Every evolution item comes from a shop, a reward or a visible overworld item (decision 6).
+  15. **Items, shops and money** (Neon, with Sol reviewing mechanics; Victor, 2026-12-01) compared with Emerald: shop stock, TM placement, prize money and hidden-item density. Every evolution item comes from a shop, a reward or a visible overworld item (decision 6).
   16. **Full pacing matrix.** Every starter in both Exp. Share modes from the start to the Hall of Fame, with starter parity at every target battle. It includes the Renn and Froakie hint and the postgame level bands.
 - **World polish to 9 (7):** 96 of the 116 rated maps still have at least one category at 8.
   17. **High priority:** Copperhold City, Wrackford Port's north lawn and the Gym tile-pair hits.
+  - **Pieces 18–21:** Neon drafts fixes from the deferred list, and Claude finishes, installs and scores them (Victor, 2026-12-01).
   18. **Act 1 maps**, Seabell through Badge 3.
   19. **Act 2 maps**, Badges 4–6.
   20. **Act 3 maps**, Badges 7–8, Victory Road and the League.
   21. **Gull's Rest and the postgame maps.**
-  22. **Interiors and stand-in assemblies:** the shared furniture sets, the barge, the Pump House, the weir, the headframe and the lamps.
+  22. **Interiors and stand-in assemblies** (Neon builds, Claude scores; Victor, 2026-12-01): the shared furniture sets, the barge, the Pump House, the weir, the headframe and the lamps.
   23. **Frontier Pass map screen**, redrawn for Gull's Rest.
 - **Words, art and sound (4):**
   24. **Full dialogue read**, aiming for Gen 3 warmth and a distinct voice per speaker, and checked in mGBA.
@@ -249,7 +250,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
   31. **Save compatibility:** old saves at each phase boundary, including pending warps and repeat Continue.
   32. **Softlock sweep:** every gate, scene, whiteout return and one-way drop.
   33. **Patch round trip** on the exact named base.
-  34. **The Meridian player's guide** (Victor, 2026-11-30). A full, high-quality guide in the spirit of Bulbapedia, with interactive pages, charts and graphs. It's written on the frozen ROM, after the release checks, so every number matches the game.
+  34. **The Meridian player's guide** (Victor, 2026-11-30; Neon owns it from 2026-12-01). A full, high-quality guide in the spirit of Bulbapedia, with interactive pages, charts and graphs. It's written on the frozen ROM, after the release checks, so every number matches the game.
      - **Data straight from the game.** A script reads the game's own data (species, learnsets, encounter tables, trainers and their parties, items, shops, TMs and maps) and generates the pages. No number is typed by hand, and the script is rerun if the ROM changes.
      - **Pages:**
        - a Pokédex entry for each Pokémon, with base stats as a chart, types, abilities, its evolution line, learnsets and where to find it, by method and time of day;
