@@ -44,7 +44,48 @@ script MeridianCrownLandingMarket_Clerk2 {
 }
 
 script MeridianCrownLandingMarket_Shopper {
-    msgbox(format("Ships used to bring new stock every week. Since the storms, it's all hauled over the pass."), MSGBOX_NPC)
+    lock
+    faceplayer
+    dotimebasedevents
+    if (var(VAR_POKELOT_PRIZE_ITEM) != ITEM_NONE) {
+        msgbox(format("I've still got your LOTO-ID prize tucked away. Here you are!"))
+        giveitem(VAR_POKELOT_PRIZE_ITEM)
+        if (var(VAR_RESULT) == TRUE) {
+            setvar(VAR_POKELOT_PRIZE_ITEM, ITEM_NONE)
+        } else {
+            msgbox(format("Still a tight fit, eh? It'll be here when you've made room."))
+        }
+    } elif (flag(FLAG_DAILY_PICKED_LOTO_TICKET)) {
+        msgbox(format("One draw a day. Come by tomorrow and we'll try a fresh ticket!"))
+    } else {
+        msgbox(format("LOTO-ID! I check the last digits of the ID numbers in your party and on your PC.\pMatch two or more to win. Shall we draw a ticket?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            setflag(FLAG_DAILY_PICKED_LOTO_TICKET)
+            special(RetrieveLotteryNumber)
+            copyvar(VAR_0x8008, VAR_RESULT)
+            special(BufferLottoTicketNumber)
+            msgbox(format("Today's ticket is {STR_VAR_1}. Let's see what you've got…"))
+            copyvar(VAR_RESULT, VAR_0x8008)
+            special(PickLotteryCornerTicket)
+            if (var(VAR_0x8004) == 0) {
+                msgbox(format("No prize today. Come try again tomorrow!"))
+            } else {
+                if (var(VAR_0x8006) == 0) {
+                    msgbox(format("You have a match! It's {STR_VAR_1}, right there in your party."))
+                } else {
+                    msgbox(format("You have a match! It's {STR_VAR_1} in your PC."))
+                }
+                giveitem(VAR_0x8005)
+                if (var(VAR_RESULT) != TRUE) {
+                    copyvar(VAR_POKELOT_PRIZE_ITEM, VAR_0x8005)
+                    msgbox(format("Your BAG's full. I'll keep your prize safe until you come back."))
+                }
+            }
+        } else {
+            msgbox(format("Ships used to bring new stock every week. Since the storms, it's all hauled over the pass."))
+        }
+    }
+    release
 }
 
 script MeridianCrownLandingMarket_Girl {

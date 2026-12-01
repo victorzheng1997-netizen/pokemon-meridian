@@ -16,6 +16,20 @@ script MeridianLab_Sedge {
         release
         end
     }
+    if (flag(FLAG_MERIDIAN_DIPLOMA_RECEIVED)) {
+        msgbox(format("LARCH: Every page filled, {PLAYER}. I still smile when I see it."))
+    } elif (flag(FLAG_SYS_POKEDEX_GET)) {
+        specialvar(VAR_RESULT, HasAllHoennMons)
+        if (var(VAR_RESULT) == TRUE) {
+            msgbox(format("LARCH: You've filled every page of the MERIDIAN Pokédex!\pAll those miles, all those muddy boots. This belongs to you."))
+            setflag(FLAG_MERIDIAN_DIPLOMA_RECEIVED)
+            playfanfare(MUS_OBTAIN_ITEM)
+            waitfanfare
+            special(Special_ShowDiploma)
+            release
+            end
+        }
+    }
     if (flag(FLAG_IS_CHAMPION)) {
         call(MeridianLab_Survey)
     } elif (flag(FLAG_BADGE03_GET)) {

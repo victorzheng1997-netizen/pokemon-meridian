@@ -146,15 +146,26 @@ script MeridianReedbud_NurserySign {
 script MeridianReedbud_NurseryKeeper {
     lock
     faceplayer
-    if (flag(FLAG_MERIDIAN_REEDBUD_NURSERY_BERRIES)) {
-        msgbox(format("The reeds break the current. Without them, last spring's seedlings would be halfway to the quay."))
-    } else {
+    dotimebasedevents
+    if (!flag(FLAG_MERIDIAN_REEDBUD_NURSERY_BERRIES)) {
         msgbox(format("Ah! One more step and you'd have got a whole spring's work on your boot.\pThe Pecha Berries are already ripe. Here, have a couple."))
         giveitem(ITEM_PECHA_BERRY, 2)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_REEDBUD_NURSERY_BERRIES)
+            setflag(FLAG_MERIDIAN_DAILY_NURSERY_BERRY)
         } else {
             msgbox("I'll keep them in the shade for you.")
+        }
+    } elif (flag(FLAG_MERIDIAN_DAILY_NURSERY_BERRY)) {
+        msgbox(format("The reeds break the current. Without them, last spring's seedlings would be halfway to the quay.\pCome back tomorrow. I'll see what's ripe."))
+    } else {
+        msgbox(format("I picked one for you this morning. Go on, take it!"))
+        specialvar(VAR_0x8004, MeridianDailyBerry)
+        giveitem(VAR_0x8004)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_DAILY_NURSERY_BERRY)
+        } else {
+            msgbox("I'll keep it in the shade for you.")
         }
     }
     release

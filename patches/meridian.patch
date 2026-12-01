@@ -46506,3 +46506,254 @@ diff --git a/src/pokemon.c b/src/pokemon.c
  }
  
  u16 GetBattleBGM(void)
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1358,7 +1358,7 @@
+ #define FLAG_MERIDIAN_GIFT_LILEEP                                 0x4E4
+ #define FLAG_MERIDIAN_GIFT_ANORITH                                0x4E5
+ #define FLAG_MERIDIAN_GIFT_DITTO                                  0x4E6
+-#define FLAG_UNUSED_0x4E7                                           0x4E7 // Unused Flag
++#define FLAG_MERIDIAN_DIPLOMA_RECEIVED                             0x4E7
+ #define FLAG_UNUSED_0x4E8                                           0x4E8 // Unused Flag
+ #define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
+ #define FLAG_UNUSED_0x4EA                                           0x4EA // Unused Flag
+@@ -1650,10 +1650,10 @@
+ // These flags are cleared once per day
+ // The start and end are byte-aligned because the flags are cleared in byte increments
+ #define DAILY_FLAGS_START                           (FLAG_UNUSED_0x91F + (8 - FLAG_UNUSED_0x91F % 8))
+-#define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
++#define FLAG_MERIDIAN_DAILY_NURSERY_BERRY           (DAILY_FLAGS_START + 0x0)
+ #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
+ #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
+-#define FLAG_UNUSED_0x923                           (DAILY_FLAGS_START + 0x3)  // Unused Flag
++#define FLAG_MERIDIAN_DAILY_OUTBREAK_REPORTED       (DAILY_FLAGS_START + 0x3)
+ #define FLAG_UNUSED_0x924                           (DAILY_FLAGS_START + 0x4)  // Unused Flag
+ #define FLAG_UNUSED_0x925                           (DAILY_FLAGS_START + 0x5)  // Unused Flag
+ #define FLAG_UNUSED_0x926                           (DAILY_FLAGS_START + 0x6)  // Unused Flag
+diff --git a/data/specials.inc b/data/specials.inc
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -655,3 +655,5 @@
+ 	def_special MeridianPostgameResumeRigLead
+ 	def_special MeridianSurveyCanChooseTagParty
+ 	def_special MeridianResolveStarterChoice
++	def_special MeridianDailyBerry
++	def_special MeridianDailyOutbreakReport
+diff --git a/src/field_specials.c b/src/field_specials.c
+--- a/src/field_specials.c
++++ b/src/field_specials.c
+@@ -188,6 +188,17 @@
+ static const u8 sText_Phoebe[] = _("PHOEBE");
+ static const u8 sText_Glacia[] = _("GLACIA");
+ 
++u16 MeridianDailyBerry(void)
++{
++    static const u16 berries[] = {
++        ITEM_ORAN_BERRY, ITEM_ORAN_BERRY, ITEM_ORAN_BERRY,
++        ITEM_PECHA_BERRY, ITEM_PECHA_BERRY, ITEM_CHERI_BERRY,
++        ITEM_CHESTO_BERRY, ITEM_SITRUS_BERRY,
++    };
++    rng_value_t rng = LocalRandomSeed(gSaveBlock1Ptr->dailySeed ^ 0x42455252);
++    return berries[LocalRandom32(&rng) % ARRAY_COUNT(berries)];
++}
++
+ void Special_ShowDiploma(void)
+ {
+     SetMainCallback2(CB2_ShowDiploma);
+diff --git a/src/diploma.c b/src/diploma.c
+--- a/src/diploma.c
++++ b/src/diploma.c
+@@ -13,11 +13,9 @@
+ #include "text.h"
+ #include "overworld.h"
+ #include "menu.h"
+-#include "pokedex.h"
+ #include "constants/rgb.h"
+ 
+-extern const u8 gText_DexNational[];
+-extern const u8 gText_DexHoenn[];
++extern const u8 gText_DexMeridian[];
+ extern const u8 gText_PokedexDiploma[];
+ 
+ static void MainCB2(void);
+@@ -127,16 +125,8 @@
+ 
+ static void DisplayDiplomaText(void)
+ {
+-    if (HasAllMons())
+-    {
+-        SetGpuReg(REG_OFFSET_BG1HOFS, DISPLAY_WIDTH + 16);
+-        StringCopy(gStringVar1, gText_DexNational);
+-    }
+-    else
+-    {
+-        SetGpuReg(REG_OFFSET_BG1HOFS, 0);
+-        StringCopy(gStringVar1, gText_DexHoenn);
+-    }
++    SetGpuReg(REG_OFFSET_BG1HOFS, 0);
++    StringCopy(gStringVar1, gText_DexMeridian);
+     StringExpandPlaceholders(gStringVar4, gText_PokedexDiploma);
+     PrintDiplomaText(gStringVar4, 0, 1);
+     PutWindowTilemap(0);
+diff --git a/src/strings.c b/src/strings.c
+--- a/src/strings.c
++++ b/src/strings.c
+@@ -901,9 +901,8 @@
+ const u8 gText_LoadErrorEndingSession[] = _("Loading error.\nEnding session.");
+ const u8 gJPText_Player[] = _("プレイヤー"); // Unused
+ const u8 gJPText_Sama[] = _("さま"); // Unused
+-const u8 gText_DexHoenn[] = _("HOENN");
+-const u8 gText_DexNational[] = _("NATIONAL");
+-const u8 gText_PokedexDiploma[] = _("PLAYER: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_RED}{PLAYER}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}\n\nThis document certifies\nthat you have successfully\ncompleted your\n{STR_VAR_1} POKéDEX.\n\n{CLEAR_TO 66}{COLOR RED}{SHADOW LIGHT_RED}GAME FREAK");
++const u8 gText_DexMeridian[] = _("MERIDIAN");
++const u8 gText_PokedexDiploma[] = _("PLAYER: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_RED}{PLAYER}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}\n\nThis document certifies\nthat you have successfully\ncompleted your\n{STR_VAR_1} POKéDEX.\n\n{CLEAR_TO 66}{COLOR RED}{SHADOW LIGHT_RED}PROF. LARCH");
+ const u8 gJPText_GameFreak[] = _("{COLOR RED}{SHADOW LIGHT_RED}ゲ-ムフリ-ク"); // Unused
+ const u8 gText_DiplomaEmpty[] = _("{COLOR RED}{SHADOW LIGHT_RED}"); // Unused
+ const u8 gText_Hoenn[] = _("MERIDIAN");
+diff --git a/src/lottery_corner.c b/src/lottery_corner.c
+--- a/src/lottery_corner.c
++++ b/src/lottery_corner.c
+@@ -14,9 +14,9 @@
+ static const u16 sLotteryPrizes[] =
+ {
+     ITEM_PP_UP,
+-    ITEM_EXP_SHARE,
+     ITEM_MAX_REVIVE,
+-    ITEM_MASTER_BALL,
++    ITEM_RARE_CANDY,
++    ITEM_PP_MAX,
+ };
+ 
+ static u8 GetMatchingDigits(u16 winNumber, u32 otId);
+@@ -67,7 +67,7 @@
+                 u32 otId = GetMonData(mon, MON_DATA_OT_ID);
+                 u8 numMatchingDigits = GetMatchingDigits(gSpecialVar_Result, otId);
+ 
+-                if (numMatchingDigits > gSpecialVar_0x8004 && numMatchingDigits > 1)
++                if (numMatchingDigits > gSpecialVar_0x8004 + 1)
+                 {
+                     gSpecialVar_0x8004 = numMatchingDigits - 1;
+                     box = TOTAL_BOXES_COUNT;
+@@ -91,7 +91,7 @@
+                 u32 otId = GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], MON_DATA_OT_ID);
+                 u8 numMatchingDigits = GetMatchingDigits(gSpecialVar_Result, otId);
+ 
+-                if (numMatchingDigits > gSpecialVar_0x8004 && numMatchingDigits > 1)
++                if (numMatchingDigits > gSpecialVar_0x8004 + 1)
+                 {
+                     gSpecialVar_0x8004 = numMatchingDigits - 1;
+                     box = i;
+diff --git a/include/mass_outbreak.h b/include/mass_outbreak.h
+--- a/include/mass_outbreak.h
++++ b/include/mass_outbreak.h
+@@ -16,6 +16,7 @@
+ 
+ void PrepareTvShowForRandomOutbreak(TVShow *show);
+ void UpdateMassOutbreakDaysLeft(u16 days);
++void UpdateMeridianDailyOutbreak(void);
+ bool32 IsMassOutbreakActive(void);
+ bool8 SetUpMassOutbreakEncounter(u8 flags);
+ bool8 DoMassOutbreakEncounterTest(void);
+diff --git a/src/clock.c b/src/clock.c
+--- a/src/clock.c
++++ b/src/clock.c
+@@ -35,6 +35,7 @@
+     {
+         RtcCalcLocalTime();
+         UpdatePerDay(&gLocalTime);
++        UpdateMeridianDailyOutbreak();
+         UpdatePerMinute(&gLocalTime);
+     }
+ }
+diff --git a/src/mass_outbreak.c b/src/mass_outbreak.c
+--- a/src/mass_outbreak.c
++++ b/src/mass_outbreak.c
+@@ -1,11 +1,14 @@
+ #include "global.h"
++#include "clock.h"
+ #include "event_data.h"
+ #include "main.h"
+ #include "mass_outbreak.h"
++#include "new_game.h"
+ #include "overworld.h"
+ #include "random.h"
+ #include "region_map.h"
+ #include "script.h"
++#include "string_util.h"
+ #include "wild_encounter.h"
+ 
+ static const struct MassOutbreak sPokeOutbreakSpeciesList[OUTBREAK_COUNT] = {
+@@ -110,6 +113,43 @@
+     StartMassOutbreak(sPokeOutbreakSpeciesList[outbreakIdx]);
+ }
+ 
++static const struct MassOutbreak sMeridianDailyOutbreaks[] = {
++    { .species = SPECIES_SHROOMISH,  .level =  5, .location = MAP_MERIDIAN_CAUSEWAY },
++    { .species = SPECIES_RALTS,      .level = 11, .location = MAP_MERIDIAN_TIDETOP },
++    { .species = SPECIES_MUDBRAY,    .level = 16, .location = MAP_MERIDIAN_SEDGE_FLATS },
++    { .species = SPECIES_GROWLITHE,  .level = 19, .location = MAP_MERIDIAN_KILN_ROAD },
++    { .species = SPECIES_TAILLOW,    .level =  6, .location = MAP_MERIDIAN_CAUSEWAY },
++    { .species = SPECIES_FLETCHLING, .level = 12, .location = MAP_MERIDIAN_TIDETOP },
++    { .species = SPECIES_CHEWTLE,    .level = 14, .location = MAP_MERIDIAN_SEDGE_FLATS },
++    { .species = SPECIES_TORKOAL,    .level = 18, .location = MAP_MERIDIAN_KILN_ROAD },
++};
++
++void UpdateMeridianDailyOutbreak(void)
++{
++    if (!FlagGet(FLAG_BADGE03_GET) || IsMassOutbreakActive())
++        return;
++
++    // All four routes are open by Badge 3. Offset the rotation per save.
++    u32 day = VarGet(VAR_DAYS);
++    u32 trainerId = GetTrainerId(gSaveBlock2Ptr->playerTrainerId);
++    struct MassOutbreak outbreak = sMeridianDailyOutbreaks[(day + trainerId) % ARRAY_COUNT(sMeridianDailyOutbreaks)];
++    outbreak.probability = 50;
++    outbreak.duration = 1;
++    StartMassOutbreak(outbreak);
++}
++
++bool32 MeridianDailyOutbreakReport(void)
++{
++    if (!IsMassOutbreakActive())
++        return FALSE;
++
++    const struct MapHeader *map = Overworld_GetMapHeaderByGroupAndId(
++        gSaveBlock1Ptr->outbreakLocationMapGroup, gSaveBlock1Ptr->outbreakLocationMapNum);
++    StringCopy(gStringVar1, GetSpeciesName(gSaveBlock1Ptr->outbreakPokemonSpecies));
++    GetMapName(gStringVar2, map->regionMapSectionId, 0);
++    return TRUE;
++}
++
+ void UpdateMassOutbreakDaysLeft(u16 days)
+ {
+     if (gSaveBlock1Ptr->outbreakDaysLeft <= days)
+@@ -129,14 +169,26 @@
+         return FALSE;
+ 
+     CreateWildMon(gSaveBlock1Ptr->outbreakPokemonSpecies, gSaveBlock1Ptr->outbreakPokemonLevel);
+-    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+-        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], gSaveBlock1Ptr->outbreakPokemonMoves[i], i);
++    // An empty moveset keeps the ordinary level-up moves from CreateWildMon.
++    for (u32 i = 0; i < MAX_MON_MOVES; i++)
++    {
++        if (gSaveBlock1Ptr->outbreakPokemonMoves[i] != MOVE_NONE)
++        {
++            for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
++                SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], gSaveBlock1Ptr->outbreakPokemonMoves[slot], slot);
++            break;
++        }
++    }
+ 
+     return TRUE;
+ }
+ 
+ bool8 DoMassOutbreakEncounterTest(void)
+ {
++    // Refresh an outbreak if midnight passed while the player stayed on a route.
++    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_CAUSEWAY) && FlagGet(FLAG_BADGE03_GET))
++        DoTimeBasedEvents();
++
+     if (gSaveBlock1Ptr->outbreakDaysLeft == 0)
+         return FALSE;
+ 

@@ -7,12 +7,27 @@ mapscripts MeridianBellmouthClinic_MapScripts {
 script MeridianBellmouthClinic_Nurse {
     lock
     faceplayer
-    msgbox(format("Come in out of the fog. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(format("Come in out of the fog. I've got the trail report, too.\pShall I rest your Pokémon?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("Come in out of the fog. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    }
     if (var(VAR_RESULT) == YES) {
         playfanfare(MUS_HEAL)
         special(HealPlayerParty)
         waitfanfare
         msgbox(format("There you go. The harbor is just up the street."))
+    } elif (flag(FLAG_BADGE03_GET)) {
+        dotimebasedevents
+        specialvar(VAR_RESULT, MeridianDailyOutbreakReport)
+        if (var(VAR_RESULT) == TRUE) {
+            if (flag(FLAG_MERIDIAN_DAILY_OUTBREAK_REPORTED)) {
+                msgbox(format("Same report as before. You'll find lots of {STR_VAR_1} on {STR_VAR_2}."))
+            } else {
+                msgbox(format("Word from the trail! There are lots of {STR_VAR_1} on {STR_VAR_2} today."))
+                setflag(FLAG_MERIDIAN_DAILY_OUTBREAK_REPORTED)
+            }
+        }
     }
     release
 }
