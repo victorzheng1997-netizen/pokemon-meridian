@@ -120,10 +120,10 @@ INTENTIONAL_DISCONNECTED_AREAS = {
 SHIP_BOARDING_STAIRS = 0x1B
 EAST_ARROW_WARP = 0x62
 WARP_BEHAVIORS = {0x60, 0x61, EAST_ARROW_WARP, 0x65, ANIMATED_DOOR, SHIP_BOARDING_STAIRS}
-FISHABLE_BEHAVIORS = {0x10, 0x11, 0x12, 0x14, 0x15, 0x20, 0x21, 0x22, 0x23}
 # Behaviors that allow both launching from a bank and rolling a Surf encounter.
 SURF_ENCOUNTER_BEHAVIORS = {0x10, 0x11, 0x12, 0x15}
 SURF_CURRENTS = {0x50: (1, 0), 0x51: (-1, 0), 0x52: (0, -1), 0x53: (0, 1)}
+FISHABLE_BEHAVIORS = SURF_ENCOUNTER_BEHAVIORS | {0x14} | SURF_CURRENTS.keys()
 ROD_GIFTS = {
     "old_rod": ("MeridianLanternTown", "MeridianLanternTown_Angler", 0),
     "good_rod": ("MeridianBellmouth", "MeridianBellmouth_DockWatch", 3),
@@ -1001,6 +1001,7 @@ def validate_dex(source_maps, badge_stages):
                 "Iona must set the Surf authorization flag after giving HM03")
         require([badges for badges, reach in badge_stages if interaction_reachable(chart_house, iona, reach)] == [hm_stage],
                 "Iona's Surf HM must first be reachable at the Glacier Badge stage")
+    if surf_tables or fishing_tables:
         surf_reach = surf_tiles_from_shores(source_maps, next(reach for stage, reach in badge_stages if stage == hm_stage))
     for area in source_maps:
         periods = surf_tables.get(area.id)
@@ -1039,11 +1040,13 @@ def validate_dex(source_maps, badge_stages):
                      if ocean_surfable(area, x, y) and area.behavior(x, y) in FISHABLE_BEHAVIORS
                      and any(ocean_surfable(area, x + dx, y + dy) for dx, dy in DIRECTIONS.values())}
         shore_stage = next((badges for badges, tiles in badge_stages if spots & tiles), None)
-        if shore_stage is None and any(
+        can_cast_from_surf = any(
             map_id == area.id and any(ocean_surfable(area, x + dx, y + dy) for dx, dy in DIRECTIONS.values())
             for map_id, x, y in surf_reach
-        ):
-            shore_stage = hm_stage  # The rod can be used while Surfing.
+        )
+        if can_cast_from_surf:
+            # A cast while Surfing can be earlier than the first legal bank.
+            shore_stage = hm_stage if shore_stage is None else min(shore_stage, hm_stage)
         require(shore_stage is not None, f"{area.name}: no reachable fishing position")
         period_tables = fishing_tables[area.id]
         require(False in period_tables, f"{area.name}: fishing needs a daytime fallback")

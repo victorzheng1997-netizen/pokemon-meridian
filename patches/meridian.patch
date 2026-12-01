@@ -48516,3 +48516,194 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  
  Abomasnow
  Level: 41
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -38071,6 +38071,95 @@
+           }
+         },
+         {
++          "map": "MAP_MERIDIAN_COPPERHOLD",
++          "base_label": "gMeridianCopperhold",
++          "water_mons": {
++            "encounter_rate": 4,
++            "mons": [
++              {
++                "min_level": 32,
++                "max_level": 34,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 32,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_PALPITOAD"
++              },
++              {
++                "min_level": 33,
++                "max_level": 34,
++                "species": "SPECIES_AZUMARILL"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 28,
++                "max_level": 29,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 28,
++                "max_level": 30,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 29,
++                "max_level": 31,
++                "species": "SPECIES_BARBOACH"
++              },
++              {
++                "min_level": 29,
++                "max_level": 31,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 29,
++                "max_level": 31,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_PALPITOAD"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_LOMBRE"
++              },
++              {
++                "min_level": 32,
++                "max_level": 33,
++                "species": "SPECIES_AZUMARILL"
++              }
++            ]
++          }
++        },
++        {
+           "map": "MAP_MERIDIAN_COPPERLINE",
+           "base_label": "gMeridianCopperline",
+           "land_mons": {
+@@ -38135,6 +38224,91 @@
+                 "min_level": 29,
+                 "max_level": 31,
+                 "species": "SPECIES_DRILBUR"
++              }
++            ]
++          },
++          "water_mons": {
++            "encounter_rate": 4,
++            "mons": [
++              {
++                "min_level": 32,
++                "max_level": 34,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 32,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_PALPITOAD"
++              },
++              {
++                "min_level": 33,
++                "max_level": 34,
++                "species": "SPECIES_AZUMARILL"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 28,
++                "max_level": 29,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 28,
++                "max_level": 30,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 29,
++                "max_level": 31,
++                "species": "SPECIES_BARBOACH"
++              },
++              {
++                "min_level": 29,
++                "max_level": 31,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 29,
++                "max_level": 31,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_PALPITOAD"
++              },
++              {
++                "min_level": 31,
++                "max_level": 33,
++                "species": "SPECIES_LOMBRE"
++              },
++              {
++                "min_level": 32,
++                "max_level": 33,
++                "species": "SPECIES_AZUMARILL"
+               }
+             ]
+           }
