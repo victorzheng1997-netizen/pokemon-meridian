@@ -158,3 +158,30 @@ text MeridianMoorRoad_DuncanRematchIntro {
 text MeridianMoorRoad_FionaRematchIntro {
     format("You've come a fair way. Fancy a battle before the next climb?")
 }
+
+// Phase 7 piece 3: double-battle pair HUGH & MAE.
+script MeridianMoorRoad_DoubleMoorA {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_MOOR, MeridianMoorRoad_DoubleMoorIntroA, MeridianMoorRoad_DoubleMoorLost, MeridianMoorRoad_DoubleMoorNotEnough)
+    msgbox(format("HUGH: We used to watch the HIGHMOOR signal blink at night from here."), MSGBOX_AUTOCLOSE)
+}
+
+script MeridianMoorRoad_DoubleMoorB {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_MOOR, MeridianMoorRoad_DoubleMoorIntroB, MeridianMoorRoad_DoubleMoorLost, MeridianMoorRoad_DoubleMoorNotEnough)
+    msgbox(format("MAE: Walk on, dear. The moor's kinder in daylight."), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianMoorRoad_DoubleMoorIntroA {
+    format("HUGH: The storms roll over this moor like old friends.")
+}
+
+text MeridianMoorRoad_DoubleMoorIntroB {
+    format("MAE: And we roll right back! Show us what you've got, dear.")
+}
+
+text MeridianMoorRoad_DoubleMoorLost {
+    format("MAE: My, my. HUGH, did you see that?")
+}
+
+text MeridianMoorRoad_DoubleMoorNotEnough {
+    format("HUGH: Two Pokémon, youngster. That's how we battle on the moor.")
+}

@@ -160,6 +160,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianColdrunPass_Articuno",
       "flag": "FLAG_MERIDIAN_SURVEY_HIDE_A"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COLDRUNPASS_DOUBLE_A",
+      "graphics_id": "OBJ_EVENT_GFX_TWIN",
+      "x": 14,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianColdrunPass_DoubleColdrunA",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COLDRUNPASS_DOUBLE_B",
+      "graphics_id": "OBJ_EVENT_GFX_TWIN",
+      "x": 15,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianColdrunPass_DoubleColdrunB",
+      "flag": "0"
     }
   ],
   "warp_events": [

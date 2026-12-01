@@ -165,3 +165,30 @@ script MeridianColdrunPass_Articuno {
     }
     release
 }
+
+// Phase 7 piece 3: double-battle pair SIF & SUNA.
+script MeridianColdrunPass_DoubleColdrunA {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_COLDRUN, MeridianColdrunPass_DoubleColdrunIntroA, MeridianColdrunPass_DoubleColdrunLost, MeridianColdrunPass_DoubleColdrunNotEnough)
+    msgbox(format("SIF: COLDRUN's just through the pass. The clinic has the warmest chairs."), MSGBOX_AUTOCLOSE)
+}
+
+script MeridianColdrunPass_DoubleColdrunB {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_COLDRUN, MeridianColdrunPass_DoubleColdrunIntroB, MeridianColdrunPass_DoubleColdrunLost, MeridianColdrunPass_DoubleColdrunNotEnough)
+    msgbox(format("SUNA: Race you to the ICEHOUSE! ...Oh. You're not racing."), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianColdrunPass_DoubleColdrunIntroA {
+    format("SIF: Cold? We don't feel cold.")
+}
+
+text MeridianColdrunPass_DoubleColdrunIntroB {
+    format("SUNA: We were born in a snowstorm! Both of us!")
+}
+
+text MeridianColdrunPass_DoubleColdrunLost {
+    format("SIF & SUNA: Brrr. Okay, now we feel it.")
+}
+
+text MeridianColdrunPass_DoubleColdrunNotEnough {
+    format("SUNA: Bring a second Pokémon! It's too cold to wait.")
+}

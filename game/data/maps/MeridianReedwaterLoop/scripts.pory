@@ -99,3 +99,30 @@ text MeridianReedwaterLoop_SanaRematchIntro {
 text MeridianReedwaterLoop_NicoRematchIntro {
     format("My sleeves are rolled up this time. All clear for another battle!")
 }
+
+// Phase 7 piece 3: double-battle pair LEO & LARA.
+script MeridianReedwaterLoop_DoubleReedwaterA {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_REEDWATER, MeridianReedwaterLoop_DoubleReedwaterIntroA, MeridianReedwaterLoop_DoubleReedwaterLost, MeridianReedwaterLoop_DoubleReedwaterNotEnough)
+    msgbox(format("LEO: Our Pokémon get along better than we do. Don't tell LARA."), MSGBOX_AUTOCLOSE)
+}
+
+script MeridianReedwaterLoop_DoubleReedwaterB {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_REEDWATER, MeridianReedwaterLoop_DoubleReedwaterIntroB, MeridianReedwaterLoop_DoubleReedwaterLost, MeridianReedwaterLoop_DoubleReedwaterNotEnough)
+    msgbox(format("LARA: I heard that, LEO."), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianReedwaterLoop_DoubleReedwaterIntroA {
+    format("LEO: We came out to watch the herons. Want to battle instead?")
+}
+
+text MeridianReedwaterLoop_DoubleReedwaterIntroB {
+    format("LARA: LEO, you promised this would be a calm walk!")
+}
+
+text MeridianReedwaterLoop_DoubleReedwaterLost {
+    format("LARA: Well, that was a lovely way to lose.")
+}
+
+text MeridianReedwaterLoop_DoubleReedwaterNotEnough {
+    format("LEO: Just one Pokémon? Come back with two. We'll wait by the reeds.")
+}

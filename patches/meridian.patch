@@ -44040,3 +44040,297 @@ diff --git a/src/data/trade.h b/src/data/trade.h
  };
  
  static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1053,9 +1053,23 @@
+ #define TRAINER_MERIDIAN_RIG_CHIEF                      1027
+ #define TRAINER_MERIDIAN_HALL_IONA                      1028
+ 
+-#define TRAINERS_COUNT_EMERALD     1029
+-#define MAX_TRAINERS_COUNT_EMERALD 1029
++// Phase 7 piece 3: route double-battle pairs
++#define TRAINER_MERIDIAN_DOUBLE_CAUSEWAY     1029
++#define TRAINER_MERIDIAN_DOUBLE_TIDETOP      1030
++#define TRAINER_MERIDIAN_DOUBLE_REEDWATER    1031
++#define TRAINER_MERIDIAN_DOUBLE_SEDGE        1032
++#define TRAINER_MERIDIAN_DOUBLE_QUARRY       1033
++#define TRAINER_MERIDIAN_DOUBLE_KILN         1034
++#define TRAINER_MERIDIAN_DOUBLE_FOGHORN      1035
++#define TRAINER_MERIDIAN_DOUBLE_COPPERLINE   1036
++#define TRAINER_MERIDIAN_DOUBLE_MOOR         1037
++#define TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP    1038
++#define TRAINER_MERIDIAN_DOUBLE_COLDRUN      1039
++#define TRAINER_MERIDIAN_DOUBLE_HUSH         1040
+ 
++#define TRAINERS_COUNT_EMERALD     1041
++#define MAX_TRAINERS_COUNT_EMERALD 1041
++
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+ #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_FRLG
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -205,6 +205,19 @@
+ #define FLAG_MERIDIAN_TRADE_HORSEA           FLAG_RECEIVED_TM_SHOCK_WAVE
+ #define FLAG_MERIDIAN_TRADE_MACHOKE          FLAG_RECEIVED_TM_OVERHEAT
+ #define FLAG_MERIDIAN_TRADE_GRAVELER         FLAG_RECEIVED_TM_FACADE
++// Meridian (Phase 7 piece 3): route double-battle pair defeats. Emerald sets these only in unreachable Hoenn maps.
++#define FLAG_MERIDIAN_DOUBLE_CAUSEWAY     FLAG_RECEIVED_6_SODA_POP
++#define FLAG_MERIDIAN_DOUBLE_TIDETOP      FLAG_DEFEATED_SEASHORE_HOUSE
++#define FLAG_MERIDIAN_DOUBLE_REEDWATER    FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE
++#define FLAG_MERIDIAN_DOUBLE_SEDGE        FLAG_INTERACTED_WITH_DEVON_EMPLOYEE_GOODS_STOLEN
++#define FLAG_MERIDIAN_DOUBLE_QUARRY       FLAG_COOL_PAINTING_MADE
++#define FLAG_MERIDIAN_DOUBLE_KILN         FLAG_BEAUTY_PAINTING_MADE
++#define FLAG_MERIDIAN_DOUBLE_FOGHORN      FLAG_CUTE_PAINTING_MADE
++#define FLAG_MERIDIAN_DOUBLE_COPPERLINE   FLAG_SMART_PAINTING_MADE
++#define FLAG_MERIDIAN_DOUBLE_MOOR         FLAG_TOUGH_PAINTING_MADE
++#define FLAG_MERIDIAN_DOUBLE_CLOUDSTEP    FLAG_RECEIVED_TM_AERIAL_ACE
++#define FLAG_MERIDIAN_DOUBLE_COLDRUN      FLAG_RECEIVED_TM_CALM_MIND
++#define FLAG_MERIDIAN_DOUBLE_HUSH         FLAG_RECEIVED_TM_WATER_PULSE
+ #define FLAG_FORCE_MIRAGE_TOWER_VISIBLE      0x9D
+ #define FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE   0x9E
+ #define FLAG_INTERACTED_WITH_DEVON_EMPLOYEE_GOODS_STOLEN 0x9F
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -22555,3 +22555,204 @@
+ - Zen Headbutt
+ - Bullet Punch
+ - Hammer Arm
++
++=== TRAINER_MERIDIAN_DOUBLE_CAUSEWAY ===
++Name: BEA & BEX
++Class: Twins
++Pic: Twins
++Gender: Female
++Music: Twins
++Double Battle: Yes
++
++Marill
++Level: 8
++
++Wingull
++Level: 8
++
++=== TRAINER_MERIDIAN_DOUBLE_TIDETOP ===
++Name: JUNE & JOE
++Class: Sis And Bro
++Pic: Sis And Bro
++Gender: Female
++Music: Twins
++Double Battle: Yes
++
++Taillow
++Level: 13
++
++Lotad
++Level: 13
++
++=== TRAINER_MERIDIAN_DOUBLE_REEDWATER ===
++Name: LEO & LARA
++Class: Young Couple
++Pic: Young Couple
++Gender: Male
++Music: Cool
++Double Battle: Yes
++
++Lombre
++Level: 15
++
++Surskit
++Level: 15
++
++=== TRAINER_MERIDIAN_DOUBLE_SEDGE ===
++Name: ODA & ELLA
++Class: Sr And Jr
++Pic: Sr And Jr
++Gender: Female
++Music: Twins
++Double Battle: Yes
++
++Mudbray
++Level: 18
++
++Wooper
++Level: 17
++
++=== TRAINER_MERIDIAN_DOUBLE_QUARRY ===
++Name: DOT & DASH
++Class: Twins
++Pic: Twins
++Gender: Female
++Music: Twins
++Double Battle: Yes
++
++Roggenrola
++Level: 21
++
++Carkol
++Level: 21
++
++=== TRAINER_MERIDIAN_DOUBLE_KILN ===
++Name: ABE & ROSE
++Class: Old Couple
++Pic: Old Couple
++Gender: Male
++Music: Intense
++Double Battle: Yes
++
++Numel
++Level: 23
++
++Growlithe
++Level: 23
++
++=== TRAINER_MERIDIAN_DOUBLE_FOGHORN ===
++Name: CORA & JED
++Class: Young Couple
++Pic: Young Couple
++Gender: Male
++Music: Cool
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Electrike
++Level: 25
++
++Linoone
++Level: 25
++
++Pelipper
++Level: 26
++
++=== TRAINER_MERIDIAN_DOUBLE_COPPERLINE ===
++Name: GWEN & GUS
++Class: Sis And Bro
++Pic: Sis And Bro
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Boldore
++Level: 34
++
++Manectric
++Level: 35
++
++Corvisquire
++Level: 35
++
++=== TRAINER_MERIDIAN_DOUBLE_MOOR ===
++Name: HUGH & MAE
++Class: Old Couple
++Pic: Old Couple
++Gender: Male
++Music: Intense
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Gligar
++Level: 36
++
++Loudred
++Level: 36
++
++Swellow
++Level: 37
++
++=== TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP ===
++Name: IDA & EDIE
++Class: Sr And Jr
++Pic: Sr And Jr
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Vanillish
++Level: 39
++
++Piloswine
++Level: 40
++
++Staraptor
++Level: 40
++
++Talonflame
++Level: 40
++
++=== TRAINER_MERIDIAN_DOUBLE_COLDRUN ===
++Name: SIF & SUNA
++Class: Twins
++Pic: Twins
++Gender: Female
++Music: Twins
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Vanillish
++Level: 43
++
++Sealeo
++Level: 43
++
++Abomasnow
++Level: 44
++
++Piloswine
++Level: 44
++
++=== TRAINER_MERIDIAN_DOUBLE_HUSH ===
++Name: NIA & NILS
++Class: Sis And Bro
++Pic: Sis And Bro
++Gender: Female
++Music: Swimmer
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Sealeo
++Level: 43
++
++Lanturn
++Level: 44
++
++Floatzel
++Level: 44
++
++Pelipper
++Level: 44
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1092,6 +1092,30 @@
+         return FLAG_MERIDIAN_RIG_TAG_WON;
+     case TRAINER_MERIDIAN_HALL_IONA:
+         return FLAG_MERIDIAN_HALL_IONA_DEFEATED;
++    case TRAINER_MERIDIAN_DOUBLE_CAUSEWAY:
++        return FLAG_MERIDIAN_DOUBLE_CAUSEWAY;
++    case TRAINER_MERIDIAN_DOUBLE_TIDETOP:
++        return FLAG_MERIDIAN_DOUBLE_TIDETOP;
++    case TRAINER_MERIDIAN_DOUBLE_REEDWATER:
++        return FLAG_MERIDIAN_DOUBLE_REEDWATER;
++    case TRAINER_MERIDIAN_DOUBLE_SEDGE:
++        return FLAG_MERIDIAN_DOUBLE_SEDGE;
++    case TRAINER_MERIDIAN_DOUBLE_QUARRY:
++        return FLAG_MERIDIAN_DOUBLE_QUARRY;
++    case TRAINER_MERIDIAN_DOUBLE_KILN:
++        return FLAG_MERIDIAN_DOUBLE_KILN;
++    case TRAINER_MERIDIAN_DOUBLE_FOGHORN:
++        return FLAG_MERIDIAN_DOUBLE_FOGHORN;
++    case TRAINER_MERIDIAN_DOUBLE_COPPERLINE:
++        return FLAG_MERIDIAN_DOUBLE_COPPERLINE;
++    case TRAINER_MERIDIAN_DOUBLE_MOOR:
++        return FLAG_MERIDIAN_DOUBLE_MOOR;
++    case TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP:
++        return FLAG_MERIDIAN_DOUBLE_CLOUDSTEP;
++    case TRAINER_MERIDIAN_DOUBLE_COLDRUN:
++        return FLAG_MERIDIAN_DOUBLE_COLDRUN;
++    case TRAINER_MERIDIAN_DOUBLE_HUSH:
++        return FLAG_MERIDIAN_DOUBLE_HUSH;
+     }
+ 
+     STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_2_END < TRAINER_FLAGS_START, MeridianTrainerBankTwoBeforeLegacy);

@@ -167,3 +167,30 @@ script MeridianFoghornWalk_Raikou {
     }
     release
 }
+
+// Phase 7 piece 3: double-battle pair CORA & JED.
+script MeridianFoghornWalk_DoubleFoghornA {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_FOGHORN, MeridianFoghornWalk_DoubleFoghornIntroA, MeridianFoghornWalk_DoubleFoghornLost, MeridianFoghornWalk_DoubleFoghornNotEnough)
+    msgbox(format("CORA: The horn's got a rhythm, once you listen for it."), MSGBOX_AUTOCLOSE)
+}
+
+script MeridianFoghornWalk_DoubleFoghornB {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_FOGHORN, MeridianFoghornWalk_DoubleFoghornIntroB, MeridianFoghornWalk_DoubleFoghornLost, MeridianFoghornWalk_DoubleFoghornNotEnough)
+    msgbox(format("JED: CORA can name every boat by its horn. I can't name one."), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianFoghornWalk_DoubleFoghornIntroA {
+    format("CORA: We're timing the foghorn! Between blasts, we battle.")
+}
+
+text MeridianFoghornWalk_DoubleFoghornIntroB {
+    format("JED: That's our system. Ready? It's about to go off!")
+}
+
+text MeridianFoghornWalk_DoubleFoghornLost {
+    format("JED: ...We missed the horn. Worth it.")
+}
+
+text MeridianFoghornWalk_DoubleFoghornNotEnough {
+    format("CORA: Come back with two Pokémon. The horn will wait.")
+}

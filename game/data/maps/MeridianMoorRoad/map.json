@@ -151,6 +151,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianMoorRoad_OutlookItem",
       "flag": "FLAG_ITEM_MERIDIAN_MOOR_ROAD_SHARP_BEAK"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_MOORROAD_DOUBLE_A",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 20,
+      "y": 40,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianMoorRoad_DoubleMoorA",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_MOORROAD_DOUBLE_B",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 21,
+      "y": 40,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "MeridianMoorRoad_DoubleMoorB",
+      "flag": "0"
     }
   ],
   "warp_events": [],

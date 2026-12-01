@@ -163,3 +163,30 @@ text MeridianCloudstep_LeifRematchIntro {
 text MeridianCloudstep_SonjaRematchIntro {
     format("It's bright above the clouds today. Good weather for a battle.")
 }
+
+// Phase 7 piece 3: double-battle pair IDA & EDIE.
+script MeridianCloudstep_DoubleCloudstepA {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP, MeridianCloudstep_DoubleCloudstepIntroA, MeridianCloudstep_DoubleCloudstepLost, MeridianCloudstep_DoubleCloudstepNotEnough)
+    msgbox(format("IDA: Take the steps slowly. The cloud lifts by noon."), MSGBOX_AUTOCLOSE)
+}
+
+script MeridianCloudstep_DoubleCloudstepB {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP, MeridianCloudstep_DoubleCloudstepIntroB, MeridianCloudstep_DoubleCloudstepLost, MeridianCloudstep_DoubleCloudstepNotEnough)
+    msgbox(format("EDIE: I'm going to climb it every year, just like her!"), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianCloudstep_DoubleCloudstepIntroA {
+    format("IDA: Up here the air's so thin, you battle with your whole heart.")
+}
+
+text MeridianCloudstep_DoubleCloudstepIntroB {
+    format("EDIE: Grandma IDA climbed this path when she was my age!")
+}
+
+text MeridianCloudstep_DoubleCloudstepLost {
+    format("IDA: Breathtaking. Truly.")
+}
+
+text MeridianCloudstep_DoubleCloudstepNotEnough {
+    format("IDA: Catch your breath, and bring a second Pokémon. Then we'll talk.")
+}

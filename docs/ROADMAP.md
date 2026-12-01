@@ -9,7 +9,7 @@
 | 4. Region | Complete, 44/44 (`23648c2`). [Archived checklist](ROADMAP_ARCHIVE.md#phase-4-checklist) | Every main settlement, route, and navigable dungeon is linked. Defeat eight gyms and approach Victory Road. Validate field ability gates and routes back to healing. |
 | 5. Campaign | Complete, 27/27 (`529ed40`). See the [Phase 5 checklist](#phase-5-checklist-victor-2026-11-26). | Shut down Sluice's Hush Trench transmitter, see Rayquaza descend at Victory Road, clear the League, and continue a Hall of Fame save. Verify the optional encounter and postgame retry. |
 | 6. Postgame | Complete, 28/28. See the [Phase 6 checklist](#phase-6-checklist-victor-2026-11-29) and the [streak matrix](phase6/GAUNTLET_ZONING.md#15-streak-and-continue-matrix-claude-2026-11-29). | Enter a postgame area, find optional legendary encounters, rematch trainers, and play the Gauntlet: all seven Battle Frontier facilities on Gull's Rest Island, with Emerald's mechanics and native interiors, around an original hub (Victor, 2026-11-28). See [the Gauntlet decision](#the-gauntlet-victor-2026-11-28). |
-| 7. Release | Locked, 35 pieces, 5 done (1, 2, 6, 7 and 9), with slice 5a done. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
+| 7. Release | Locked, 35 pieces, 6 done (1, 2, 3, 6, 7 and 9), with slice 5a done. See the [Phase 7 checklist](#phase-7-checklist-proposed-by-claude-2026-11-29-awaiting-victor). | Run the final world-polishing pass to bring every map to 9/10. Test complete playthroughs across starter picks, audit art and audio, verify save compatibility boundaries, eliminate reproducible softlocks, and validate a patch round trip on the exact named base. |
 
 ## Earlier phases
 
@@ -165,6 +165,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
   2. **NPC trades** (Sol): 8 trades spread across the journey, some carrying evolution items or trade-evolution species.
      - **Status 2026-11-30: done** (Claude, [as built](phase7/TRADES.md)). They supply Machop and the Gallade, Dusknoir and Kingdra items. Adding trades to the availability report moves to piece 8.
   3. **Route double battles** (Sol, objects placed with Claude): 12 paired trainers across the 25 route maps, plus a few two-trainer sight lines.
+     - **Status 2026-11-30: done** (Claude, [as built](phase7/DOUBLES.md)). There are 12 pairs, Route 2 through Hush Trench. Two-trainer sight lines move to the map polish, and Vs. Seeker rematches for the pairs are an open follow-up.
   4. **Safari Zone** (Claude composes and scores the maps to 9; Sol does the rules, encounters and wiring).
   5. **Pokédex diploma and daily events** (Sol): the diploma for a full regional Pokédex, and 2–3 daily events on the in-game clock.
   6. **Fly and the Meridian Town Map** (Victor, 2026-11-29):

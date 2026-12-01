@@ -115,3 +115,30 @@ text MeridianTidetop_OatesRematchIntro {
 text MeridianTidetop_PercyRematchIntro {
     format("There you are! I was starting to doze off, too.")
 }
+
+// Phase 7 piece 3: double-battle pair JUNE & JOE.
+script MeridianTidetop_DoubleTidetopA {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_TIDETOP, MeridianTidetop_DoubleTidetopIntroA, MeridianTidetop_DoubleTidetopLost, MeridianTidetop_DoubleTidetopNotEnough)
+    msgbox(format("JUNE: He'll talk about that battle all the way home."), MSGBOX_AUTOCLOSE)
+}
+
+script MeridianTidetop_DoubleTidetopB {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_TIDETOP, MeridianTidetop_DoubleTidetopIntroB, MeridianTidetop_DoubleTidetopLost, MeridianTidetop_DoubleTidetopNotEnough)
+    msgbox(format("JOE: Next time I'm bringing a bigger Pokémon!"), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianTidetop_DoubleTidetopIntroA {
+    format("JUNE: My little brother wants to battle. I'm only here to make sure he doesn't cry.")
+}
+
+text MeridianTidetop_DoubleTidetopIntroB {
+    format("JOE: I won't cry! JUNE, watch this!")
+}
+
+text MeridianTidetop_DoubleTidetopLost {
+    format("JOE: ...I'm not crying. The wind's in my eyes.")
+}
+
+text MeridianTidetop_DoubleTidetopNotEnough {
+    format("JUNE: Two of us and one of you? Bring another Pokémon. It's only fair.")
+}

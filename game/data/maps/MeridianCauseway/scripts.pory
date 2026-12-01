@@ -131,3 +131,30 @@ text MeridianCauseway_InletFisherRematchIntro {
 text MeridianCauseway_SandbarFisherRematchIntro {
     format("Something tugged my line again. It can wait this time!")
 }
+
+// Phase 7 piece 3: double-battle pair BEA & BEX.
+script MeridianCauseway_DoubleCausewayA {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_CAUSEWAY, MeridianCauseway_DoubleCausewayIntroA, MeridianCauseway_DoubleCausewayLost, MeridianCauseway_DoubleCausewayNotEnough)
+    msgbox(format("BEA: BEX and I finish each other's... sandwiches."), MSGBOX_AUTOCLOSE)
+}
+
+script MeridianCauseway_DoubleCausewayB {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_CAUSEWAY, MeridianCauseway_DoubleCausewayIntroB, MeridianCauseway_DoubleCausewayLost, MeridianCauseway_DoubleCausewayNotEnough)
+    msgbox(format("BEX: BEA always takes the left side. I don't mind."), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianCauseway_DoubleCausewayIntroA {
+    format("BEA: We're twins! We do everything together. Even battles!")
+}
+
+text MeridianCauseway_DoubleCausewayIntroB {
+    format("BEX: Two against one? No, two against two! Ready?")
+}
+
+text MeridianCauseway_DoubleCausewayLost {
+    format("BEA & BEX: We lost together, too!")
+}
+
+text MeridianCauseway_DoubleCausewayNotEnough {
+    format("BEA: Only one Pokémon? Come back with a friend for it!")
+}

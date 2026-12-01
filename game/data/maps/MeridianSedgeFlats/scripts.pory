@@ -110,3 +110,30 @@ script MeridianSedgeFlats_Suicune {
     }
     release
 }
+
+// Phase 7 piece 3: double-battle pair ODA & ELLA.
+script MeridianSedgeFlats_DoubleSedgeA {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_SEDGE, MeridianSedgeFlats_DoubleSedgeIntroA, MeridianSedgeFlats_DoubleSedgeLost, MeridianSedgeFlats_DoubleSedgeNotEnough)
+    msgbox(format("ODA: She'll be a better Trainer than me before long."), MSGBOX_AUTOCLOSE)
+}
+
+script MeridianSedgeFlats_DoubleSedgeB {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_SEDGE, MeridianSedgeFlats_DoubleSedgeIntroB, MeridianSedgeFlats_DoubleSedgeLost, MeridianSedgeFlats_DoubleSedgeNotEnough)
+    msgbox(format("ELLA: Mudbray loves the flats. It sinks right in!"), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianSedgeFlats_DoubleSedgeIntroA {
+    format("ODA: ELLA's learning to battle. Go easy on her. Not too easy, though.")
+}
+
+text MeridianSedgeFlats_DoubleSedgeIntroB {
+    format("ELLA: Aunt ODA says mud is good for Pokémon! Let's find out!")
+}
+
+text MeridianSedgeFlats_DoubleSedgeLost {
+    format("ELLA: We got muddy AND we lost!")
+}
+
+text MeridianSedgeFlats_DoubleSedgeNotEnough {
+    format("ODA: You'll need two Pokémon for this one, dear.")
+}

@@ -262,3 +262,30 @@ script MeridianCopperline_Zapdos {
     }
     release
 }
+
+// Phase 7 piece 3: double-battle pair GWEN & GUS.
+script MeridianCopperline_DoubleCopperlineA {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_COPPERLINE, MeridianCopperline_DoubleCopperlineIntroA, MeridianCopperline_DoubleCopperlineLost, MeridianCopperline_DoubleCopperlineNotEnough)
+    msgbox(format("GWEN: He started over at one. Again."), MSGBOX_AUTOCLOSE)
+}
+
+script MeridianCopperline_DoubleCopperlineB {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_COPPERLINE, MeridianCopperline_DoubleCopperlineIntroB, MeridianCopperline_DoubleCopperlineLost, MeridianCopperline_DoubleCopperlineNotEnough)
+    msgbox(format("GUS: Three hundred and twelve... no, eleven..."), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianCopperline_DoubleCopperlineIntroA {
+    format("GWEN: My brother and I are walking the line all the way to COPPERHOLD.")
+}
+
+text MeridianCopperline_DoubleCopperlineIntroB {
+    format("GUS: I'm counting the poles! Three hundred and... uh. Let's battle!")
+}
+
+text MeridianCopperline_DoubleCopperlineLost {
+    format("GUS: I lost count AND the battle!")
+}
+
+text MeridianCopperline_DoubleCopperlineNotEnough {
+    format("GWEN: We battle as a team. Bring two Pokémon and try us.")
+}

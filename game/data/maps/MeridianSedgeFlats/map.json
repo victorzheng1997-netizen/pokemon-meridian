@@ -67,6 +67,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianSedgeFlats_Suicune",
       "flag": "FLAG_MERIDIAN_SURVEY_HIDE_A"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_SEDGEFLATS_DOUBLE_A",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 38,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "MeridianSedgeFlats_DoubleSedgeA",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_SEDGEFLATS_DOUBLE_B",
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
+      "x": 39,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "MeridianSedgeFlats_DoubleSedgeB",
+      "flag": "0"
     }
   ],
   "warp_events": [],

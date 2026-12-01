@@ -174,6 +174,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianHushTrench_BeachItem",
       "flag": "FLAG_ITEM_MERIDIAN_HUSH_TRENCH_JETTY"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_HUSHTRENCH_DOUBLE_A",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F",
+      "x": 10,
+      "y": 28,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianHushTrench_DoubleHushA",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_HUSHTRENCH_DOUBLE_B",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M",
+      "x": 11,
+      "y": 28,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MeridianHushTrench_DoubleHushB",
+      "flag": "0"
     }
   ],
   "warp_events": [

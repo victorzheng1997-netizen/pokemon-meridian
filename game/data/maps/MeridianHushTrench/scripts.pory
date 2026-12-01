@@ -165,3 +165,30 @@ text MeridianHushTrench_BreaRematchIntro {
 text MeridianHushTrench_NoamRematchIntro {
     format("Hold on while I find my footing. There! Ready?")
 }
+
+// Phase 7 piece 3: double-battle pair NIA & NILS.
+script MeridianHushTrench_DoubleHushA {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_HUSH, MeridianHushTrench_DoubleHushIntroA, MeridianHushTrench_DoubleHushLost, MeridianHushTrench_DoubleHushNotEnough)
+    msgbox(format("NIA: The water's warmer near the old station."), MSGBOX_AUTOCLOSE)
+}
+
+script MeridianHushTrench_DoubleHushB {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_HUSH, MeridianHushTrench_DoubleHushIntroB, MeridianHushTrench_DoubleHushLost, MeridianHushTrench_DoubleHushNotEnough)
+    msgbox(format("NILS: Mind the currents by the stones. They pull harder than they look."), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianHushTrench_DoubleHushIntroA {
+    format("NIA: We swim the trench every morning. Can you keep up?")
+}
+
+text MeridianHushTrench_DoubleHushIntroB {
+    format("NILS: Two swimmers, two Pokémon at a time. That's the rule out here!")
+}
+
+text MeridianHushTrench_DoubleHushLost {
+    format("NIA: We'll beat you next time. Maybe on dry land.")
+}
+
+text MeridianHushTrench_DoubleHushNotEnough {
+    format("NILS: Just one Pokémon? Paddle back when you've got two.")
+}
