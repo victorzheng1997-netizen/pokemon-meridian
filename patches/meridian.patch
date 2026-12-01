@@ -47400,3 +47400,714 @@ diff --git a/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc b/data/m
  
  MeridianExchange_TrainingPrizes:
  	setvar VAR_0x8004, SCROLL_MULTI_MERIDIAN_TRAINING_PRIZES
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1483,8 +1483,8 @@
+ #define FLAG_SYS_MIX_RECORD                         (SYSTEM_FLAGS + 0x34)
+ #define FLAG_SYS_CLOCK_SET                          (SYSTEM_FLAGS + 0x35)
+ #define FLAG_SYS_NATIONAL_DEX                       (SYSTEM_FLAGS + 0x36)
+-#define FLAG_SYS_CAVE_SHIP                          (SYSTEM_FLAGS + 0x37) // Unused Flag, leftover from R/S debug, presumably used by Emerald's debug too
+-#define FLAG_SYS_CAVE_WONDER                        (SYSTEM_FLAGS + 0x38) // Unused Flag, same as above
++#define FLAG_MERIDIAN_DEXNAV_GET                    (SYSTEM_FLAGS + 0x37) // 0x897, formerly unused R/S debug flag
++#define FLAG_MERIDIAN_DEXNAV_DETECTOR               (SYSTEM_FLAGS + 0x38) // 0x898, formerly unused R/S debug flag
+ #define FLAG_SYS_CAVE_BATTLE                        (SYSTEM_FLAGS + 0x39) // Unused Flag, same as above
+ #define FLAG_SYS_SHOAL_TIDE                         (SYSTEM_FLAGS + 0x3A)
+ #define FLAG_SYS_RIBBON_GET                         (SYSTEM_FLAGS + 0x3B)
+@@ -1725,7 +1725,7 @@
+ #define FLAG_HIDE_MAP_NAME_POPUP                (SPECIAL_FLAGS_START + 0x0)
+ #define FLAG_DONT_TRANSITION_MUSIC              (SPECIAL_FLAGS_START + 0x1)
+ #define FLAG_ENABLE_MULTI_CORRIDOR_DOOR         (SPECIAL_FLAGS_START + 0x2)
+-#define FLAG_SPECIAL_FLAG_UNUSED_0x4003         (SPECIAL_FLAGS_START + 0x3) // Unused Flag
++#define FLAG_MERIDIAN_DEXNAV_SEARCHING          (SPECIAL_FLAGS_START + 0x3) // Active field search, in RAM only
+ #define FLAG_STORING_ITEMS_IN_PYRAMID_BAG       (SPECIAL_FLAGS_START + 0x4)
+ #define FLAG_SAFE_FOLLOWER_MOVEMENT             (SPECIAL_FLAGS_START + 0x5) // When set, applymovement does not put the follower inside a pokeball
+                                                                             // Also, scripted movements on the player will move follower(s), too
+diff --git a/include/constants/vars.h b/include/constants/vars.h
+--- a/include/constants/vars.h
++++ b/include/constants/vars.h
+@@ -273,8 +273,8 @@
+ #define VAR_MERIDIAN_POSTGAME_GAUGES                      0x40FB
+ #define VAR_MERIDIAN_POSTGAME_TRIED                       0x40FC
+ #define VAR_MERIDIAN_POSTGAME_CAUGHT                      0x40FD
+-#define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
+-#define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
++#define VAR_MERIDIAN_DEXNAV_SPECIES                       0x40FE
++#define VAR_MERIDIAN_DEXNAV_STEPS                         0x40FF
+
+ #define VARS_END                                         0x40FF
+ #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
+diff --git a/include/config/dexnav.h b/include/config/dexnav.h
+--- a/include/config/dexnav.h
++++ b/include/config/dexnav.h
+@@ -1,15 +1,16 @@
+ #ifndef GUARD_CONFIG_DEXNAV_H
+ #define GUARD_CONFIG_DEXNAV_H
+
+-#define DEXNAV_ENABLED                FALSE  // Whether or not DexNav is enabled. If TRUE, flags/vars below must all be non-zero
+-#define USE_DEXNAV_SEARCH_LEVELS      FALSE  /* WARNING: POSSIBLY EXCEEDS SAVEBLOCK SPACE! REQUIRES 1 BYTE PER SPECIES */
++#define DEXNAV_ENABLED                TRUE
++#define USE_DEXNAV_SEARCH_LEVELS      TRUE
++#define DEXNAV_SEARCH_LEVEL_CAPACITY  201 // Regional entries, with 20 slots reserved for additions.
+
+ // Flag/var defines
+-#define DN_FLAG_SEARCHING             0 // Searching for mon
+-#define DN_FLAG_DEXNAV_GET            0 // DexNav shows in start menu
+-#define DN_FLAG_DETECTOR_MODE         0 // Allow player to find hidden mons
+-#define DN_VAR_SPECIES                0 // Registered DexNav species
+-#define DN_VAR_STEP_COUNTER           0 // Steps for finding hidden Pokémon
++#define DN_FLAG_SEARCHING             FLAG_MERIDIAN_DEXNAV_SEARCHING
++#define DN_FLAG_DEXNAV_GET            FLAG_MERIDIAN_DEXNAV_GET
++#define DN_FLAG_DETECTOR_MODE         FLAG_MERIDIAN_DEXNAV_DETECTOR
++#define DN_VAR_SPECIES                VAR_MERIDIAN_DEXNAV_SPECIES
++#define DN_VAR_STEP_COUNTER           VAR_MERIDIAN_DEXNAV_STEPS
+
+ // Search parameters
+ #define DEXNAV_TIMEOUT                  15  // 15 seconds is the time out. Max of 1092 seconds allowed
+diff --git a/include/global.h b/include/global.h
+--- a/include/global.h
++++ b/include/global.h
+@@ -262,9 +262,6 @@
+ #if FNPC_ENABLE_NPC_FOLLOWERS
+     struct NPCFollower NPCfollower;
+ #endif
+-#if USE_DEXNAV_SEARCH_LEVELS == TRUE
+-    u8 dexNavSearchLevels[NUM_SPECIES];
+-#endif
+     u8 dexNavChain;
+ #if APRICORN_TREE_COUNT > 0
+     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
+@@ -272,6 +269,9 @@
+ #if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
+     // Append to preserve the existing offsets in legacy saves.
+     u8 itemFlags[ITEM_FLAGS_COUNT];
++#endif
++#if USE_DEXNAV_SEARCH_LEVELS == TRUE
++    u8 dexNavSearchLevels[DEXNAV_SEARCH_LEVEL_CAPACITY]; // Index is regional Dex number minus one.
+ #endif
+ }; /* max size 1624 bytes */
+
+diff --git a/src/save.c b/src/save.c
+--- a/src/save.c
++++ b/src/save.c
+@@ -78,6 +78,14 @@
+ // These will produce an error if a save struct is larger than the space
+ // alloted for it in the flash.
+ STATIC_ASSERT(sizeof(struct SaveBlock3) <= SAVE_BLOCK_3_CHUNK_SIZE * NUM_SECTORS_PER_SLOT, SaveBlock3FreeSpace);
++STATIC_ASSERT(offsetof(struct SaveBlock3, dexNavChain) == 0x00, MeridianDexNavChainSaveOffset);
++#if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
++STATIC_ASSERT(offsetof(struct SaveBlock3, itemFlags) == 0x01, MeridianPickupHistorySaveOffset);
++#endif
++#if USE_DEXNAV_SEARCH_LEVELS == TRUE
++STATIC_ASSERT(offsetof(struct SaveBlock3, dexNavSearchLevels) == 0x6F, MeridianDexNavSearchLevelSaveOffset);
++STATIC_ASSERT(sizeof(struct SaveBlock3) % 2 == 0, MeridianSaveBlock3HalfwordAligned);
++#endif
+ STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE, SaveBlock2FreeSpace);
+ STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1), SaveBlock1FreeSpace);
+ STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
+diff --git a/include/dexnav.h b/include/dexnav.h
+--- a/include/dexnav.h
++++ b/include/dexnav.h
+@@ -69,6 +69,7 @@
+ #define DEXNAV_MASK_SPECIES         0x3FFF  // First 14 bits
+ #define DEXNAV_MASK_ENVIRONMENT     0xC000  // Last two bit
+
++bool32 CanUseDexNav(void);
+ void EndDexNavSearch(void);
+ void Task_OpenDexNavFromStartMenu(u8 taskId);
+ bool32 TryStartDexNavSearch(void);
+diff --git a/include/menu.h b/include/menu.h
+--- a/include/menu.h
++++ b/include/menu.h
+@@ -103,7 +103,7 @@
+ u8 Menu_MoveCursor(s8 cursorDelta);
+ u8 Menu_MoveCursorNoWrapAround(s8 cursorDelta);
+ void DrawStdWindowFrame(u8 windowId, bool8 copyToVram);
+-u8 AddStartMenuWindow(u8 numActions);
++u8 AddStartMenuWindow(u8 height);
+ u8 InitMenuNormal(u8 windowId, u8 fontId, u8 left, u8 top, u8 cursorHeight, u8 numChoices, u8 initialCursorPos);
+ void LoadMessageBoxAndFrameGfx(u8 windowId, bool8 copyToVram);
+ void RemoveStartMenuWindow(void);
+diff --git a/src/menu.c b/src/menu.c
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -390,10 +390,10 @@
+     CreateYesNoMenu(&sYesNo_WindowTemplates, STD_WINDOW_BASE_TILE_NUM, STD_WINDOW_PALETTE_NUM, initialCursorPos);
+ }
+
+-u8 AddStartMenuWindow(u8 numActions)
++u8 AddStartMenuWindow(u8 height)
+ {
+     if (sStartMenuWindowId == WINDOW_NONE)
+-        sStartMenuWindowId = AddWindowParameterized(0, 22, 1, 7, (numActions * 2) + 2, 15, 0x139);
++        sStartMenuWindowId = AddWindowParameterized(0, 22, 1, 7, height, 15, 0x139);
+     return sStartMenuWindowId;
+ }
+
+diff --git a/src/start_menu.c b/src/start_menu.c
+--- a/src/start_menu.c
++++ b/src/start_menu.c
+@@ -89,7 +89,7 @@
+ EWRAM_DATA static u8 sBattlePyramidFloorWindowId = 0;
+ EWRAM_DATA static u8 sStartMenuCursorPos = 0;
+ EWRAM_DATA static u8 sNumStartMenuActions = 0;
+-EWRAM_DATA static u8 sCurrentStartMenuActions[9] = {0};
++EWRAM_DATA static u8 sCurrentStartMenuActions[10] = {0};
+ EWRAM_DATA static s8 sInitStartMenuData[2] = {0};
+
+ EWRAM_DATA static u8 (*sSaveDialogCallback)(void) = NULL;
+@@ -331,7 +331,7 @@
+     if (FlagGet(FLAG_SYS_POKEDEX_GET) == TRUE)
+         AddStartMenuAction(MENU_ACTION_POKEDEX);
+
+-    if (DN_FLAG_DEXNAV_GET != 0 && FlagGet(DN_FLAG_DEXNAV_GET))
++    if (CanUseDexNav())
+         AddStartMenuAction(MENU_ACTION_DEXNAV);
+
+     if (FlagGet(FLAG_SYS_POKEMON_GET) == TRUE)
+@@ -486,20 +486,27 @@
+     }
+ }
+
++static u8 StartMenuRowHeight(void)
++{
++    return sNumStartMenuActions > 8 ? 13 : 16;
++}
++
+ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
+ {
+     s8 index = *pIndex;
++    const u8 rowHeight = StartMenuRowHeight();
+
+     do
+     {
++        u8 y = index * rowHeight + 9;
+         if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
+         {
+-            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + 9);
++            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, y);
+         }
+         else
+         {
+             StringExpandPlaceholders(gStringVar4, sStartMenuItems[sCurrentStartMenuActions[index]].text);
+-            AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, (index << 4) + 9, TEXT_SKIP_DRAW, NULL);
++            AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, y, TEXT_SKIP_DRAW, NULL);
+         }
+
+         index++;
+@@ -520,6 +527,10 @@
+ static bool32 InitStartMenuStep(void)
+ {
+     s8 state = sInitStartMenuData[0];
++    u8 rowHeight = StartMenuRowHeight();
++    u8 windowHeight = sNumStartMenuActions * 2 + 2;
++    if (rowHeight != 16)
++        windowHeight = (sNumStartMenuActions * rowHeight + 7) / 8 + 1;
+
+     switch (state)
+     {
+@@ -532,7 +543,7 @@
+         break;
+     case 2:
+         LoadMessageBoxAndBorderGfx();
+-        DrawStdWindowFrame(AddStartMenuWindow(sNumStartMenuActions), FALSE);
++        DrawStdWindowFrame(AddStartMenuWindow(windowHeight), FALSE);
+         sInitStartMenuData[1] = 0;
+         sInitStartMenuData[0]++;
+         break;
+@@ -548,7 +559,7 @@
+             sInitStartMenuData[0]++;
+         break;
+     case 5:
+-        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, sNumStartMenuActions, sStartMenuCursorPos);
++        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, rowHeight, sNumStartMenuActions, sStartMenuCursorPos);
+         CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
+         return TRUE;
+     }
+@@ -652,10 +663,6 @@
+             if (GetNationalPokedexCount(FLAG_GET_SEEN) == 0)
+                 return FALSE;
+         }
+-        if (sCurrentStartMenuActions[sStartMenuCursorPos] == MENU_ACTION_DEXNAV
+-          && MapHasNoEncounterData())
+-            return FALSE;
+-
+         gMenuCallback = sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void;
+
+         if (gMenuCallback != StartMenuSaveCallback
+diff --git a/src/dexnav.c b/src/dexnav.c
+--- a/src/dexnav.c
++++ b/src/dexnav.c
+@@ -37,6 +37,7 @@
+ #include "random.h"
+ #include "region_map.h"
+ #include "rtc.h"
++#include "safari_zone.h"
+ #include "scanline_effect.h"
+ #include "script.h"
+ #include "script_pokemon_util.h"
+@@ -65,6 +66,9 @@
+ STATIC_ASSERT(DN_FLAG_DETECTOR_MODE != 0, DNFlagDetectorMode_Must_Not_Be_Zero);
+ STATIC_ASSERT(DN_VAR_SPECIES != 0, DNVarSpecies_Must_Not_Be_Zero);
+ STATIC_ASSERT(DN_VAR_STEP_COUNTER != 0, DNVarStepCounter_Must_Not_Be_Zero);
++#endif
++#if USE_DEXNAV_SEARCH_LEVELS == TRUE
++STATIC_ASSERT(REGIONAL_DEX_COUNT - 1 <= DEXNAV_SEARCH_LEVEL_CAPACITY, MeridianDexNavSearchLevelCount);
+ #endif
+
+ // Defines
+@@ -575,19 +579,26 @@
+ static bool8 DexNavPickTile(enum EncounterType environment, u8 areaX, u8 areaY, bool8 smallScan)
+ {
+     // area of map to cover starting from camera position {-7, -7}
+-    s16 topX = gSaveBlock1Ptr->pos.x - SCANSTART_X + (smallScan * 5);
+-    s16 topY = gSaveBlock1Ptr->pos.y - SCANSTART_Y + (smallScan * 5);
+-    s16 botX = topX + areaX;
+-    s16 botY = topY + areaY;
++    const struct MapLayout *layout = gMapHeader.mapLayout;
++    const s16 startX = gSaveBlock1Ptr->pos.x - SCANSTART_X + (smallScan * 5);
++    const s16 startY = gSaveBlock1Ptr->pos.y - SCANSTART_Y + (smallScan * 5);
++    s16 topX = max(startX, MAP_OFFSET);
++    s16 topY = max(startY, MAP_OFFSET);
++    s16 botX = min(startX + areaX, layout->width + MAP_OFFSET);
++    s16 botY = min(startY + areaY, layout->height + MAP_OFFSET);
++    if (botX <= topX || botY <= topY)
++        return FALSE;
+     u8 i;
+     bool8 nextIter;
+-    u8 scale = 0;
++    s32 scale = 0;
+     u8 weight = 0;
+     enum MapType currMapType = GetCurrentMapType();
++    const u8 playerElevation = PlayerGetElevation();
+     u8 tileBehaviour;
+     u8 tileBuffer = 2;
+-    u8 *xPos = AllocZeroed((botX - topX) * (botY - topY) * sizeof(u8));
+-    u8 *yPos = AllocZeroed((botX - topX) * (botY - topY) * sizeof(u8));
++    struct Coords16 *tiles = Alloc((botX - topX) * (botY - topY) * sizeof(*tiles));
++    if (tiles == NULL)
++        return FALSE;
+     u32 iter = 0;
+     bool32 ret = FALSE;
+
+@@ -613,7 +624,7 @@
+
+             for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+             {
+-                if (gObjectEvents[i].currentCoords.x == topX && gObjectEvents[i].currentCoords.y == topY)
++                if (gObjectEvents[i].active && gObjectEvents[i].currentCoords.x == topX && gObjectEvents[i].currentCoords.y == topY)
+                 {
+                     // cannot be on a tile where an object exists
+                     nextIter = TRUE;
+@@ -636,11 +647,12 @@
+                     if (currMapType == MAP_TYPE_UNDERGROUND)
+                     {
+                         // inside (cave)
+-                        if (IsElevationMismatchAt(gObjectEvents[gPlayerAvatar.spriteId].currentElevation, topX, topY))
++                        if (IsElevationMismatchAt(playerElevation, topX, topY))
+                             break; //occurs at same z coord
+
+                         scale = 440 - (smallScan * 200) - (GetPlayerDistance(topX, topY) / 2)  - (2 * (topX + topY));
+-                        weight = ((Random() % scale) < 1) && !MapGridGetCollisionAt(topX, topY);
++                        // Keep the native 8-bit weight calculation, with a nonzero divisor.
++                        weight = (Random() % max(1, (u8)scale) < 1) && !MapGridGetCollisionAt(topX, topY);
+                     }
+                     else
+                     {
+@@ -654,7 +666,7 @@
+                 if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehaviour))
+                 {
+                     u8 scale = 320 - (smallScan * 200) - (GetPlayerDistance(topX, topY) / 2);
+-                    if (IsElevationMismatchAt(gObjectEvents[gPlayerAvatar.spriteId].currentElevation, topX, topY))
++                    if (IsElevationMismatchAt(playerElevation, topX, topY))
+                         break;
+
+                     weight = (Random() % scale <= 1) && !MapGridGetCollisionAt(topX, topY);
+@@ -666,8 +678,7 @@
+
+             if (weight > 0)
+             {
+-                xPos[iter] = topX;
+-                yPos[iter] = topY;
++                tiles[iter] = (struct Coords16){topX, topY};
+                 iter++;
+             }
+
+@@ -675,19 +686,18 @@
+         }
+
+         topY++;
+-        topX = gSaveBlock1Ptr->pos.x - SCANSTART_X + (smallScan * 5);
++        topX = max(startX, MAP_OFFSET);
+     }
+
+     if (iter > 0)
+     {
+         i = Random() % iter;
+-        sDexNavSearchDataPtr->tileX = xPos[i];
+-        sDexNavSearchDataPtr->tileY = yPos[i];
++        sDexNavSearchDataPtr->tileX = tiles[i].x;
++        sDexNavSearchDataPtr->tileY = tiles[i].y;
+         ret = TRUE;
+     }
+
+-    Free(xPos);
+-    Free(yPos);
++    Free(tiles);
+
+     return ret;
+ }
+@@ -777,15 +787,25 @@
+     LoadCompressedSpriteSheetUsingHeap(&sHiddenMonIconSpriteSheet);
+ }
+
++#if USE_DEXNAV_SEARCH_LEVELS == TRUE
++static u8 *GetSearchLevelPointer(enum Species species)
++{
++    u32 dexNum = SpeciesToRegionalPokedexNum(species);
++    if (dexNum == 0 || dexNum >= REGIONAL_DEX_COUNT)
++        return NULL;
++
++    return &gSaveBlock3Ptr->dexNavSearchLevels[dexNum - 1];
++}
++#endif
++
+ static u8 GetSearchLevel(enum Species species)
+ {
+-    u8 searchLevel;
+ #if USE_DEXNAV_SEARCH_LEVELS == TRUE
+-    searchLevel = gSaveBlock3Ptr->dexNavSearchLevels[species];
+-#else
+-    searchLevel = 0;
++    const u8 *level = GetSearchLevelPointer(species);
++    if (level != NULL)
++        return *level;
+ #endif
+-    return searchLevel;
++    return 0;
+ }
+
+ static void SetUpDexNavSearch(void)
+@@ -837,6 +857,9 @@
+
+ static bool8 InitDexNavSearch(enum Species species, u32 environment)
+ {
++    if (!CanUseDexNav() || ScriptContext_IsEnabled() || FlagGet(DN_FLAG_SEARCHING))
++        return FALSE;
++
+     sDexNavSearchDataPtr = AllocZeroed(sizeof(struct DexNavSearch));
+     if (sDexNavSearchDataPtr == NULL)
+     {
+@@ -945,11 +968,26 @@
+     RevealHiddenMon();
+ }
+
++bool32 CanUseDexNav(void)
++{
++    if (!DEXNAV_ENABLED || !FlagGet(DN_FLAG_DEXNAV_GET) || GetSafariZoneFlag()
++        || gMapHeader.regionMapSectionId == MAPSEC_BATTLE_FRONTIER)
++        return FALSE;
++
++    // These maps still block DexNav when a Continue fixture has no Safari session.
++    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
++    return map != MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS
++        && map != MAP_MERIDIAN_CLAY_RIDGES_RIDGE_SCRUB
++        && map != MAP_MERIDIAN_CLAY_RIDGES_KILN_RUINS;
++}
++
+ bool32 TryStartDexNavSearch(void)
+ {
++    if (!CanUseDexNav() || ArePlayerFieldControlsLocked() || ScriptContext_IsEnabled())
++        return FALSE;
++
+     u16 val = VarGet(DN_VAR_SPECIES);
+-
+-    if (FlagGet(DN_FLAG_SEARCHING) && sDexNavSearchDataPtr->hiddenSearch)
++    if (sDexNavSearchDataPtr != NULL && sDexNavSearchDataPtr->hiddenSearch)
+     {
+         RevealHiddenSearch();
+         return FALSE;
+@@ -966,12 +1004,13 @@
+
+ void EndDexNavSearch(void)
+ {
+-    if (!FlagGet(DN_FLAG_SEARCHING) || sDexNavSearchDataPtr == NULL)
++    FlagClear(DN_FLAG_SEARCHING);
++    if (sDexNavSearchDataPtr == NULL)
+         return;
+     RemoveDexNavWindowAndGfx();
+-    FieldEffectStop(&gSprites[sDexNavSearchDataPtr->fldEffSpriteId], sDexNavSearchDataPtr->fldEffId);
++    if (sDexNavSearchDataPtr->fldEffSpriteId != MAX_SPRITES)
++        FieldEffectStop(&gSprites[sDexNavSearchDataPtr->fldEffSpriteId], sDexNavSearchDataPtr->fldEffId);
+     FREE_AND_SET_NULL(sDexNavSearchDataPtr);
+-    FlagClear(DN_FLAG_SEARCHING);
+ }
+
+ static void EndDexNavSearchSetupScript(const u8 *script)
+@@ -1099,9 +1138,8 @@
+         CreateDexNavWildMon(sDexNavSearchDataPtr->species, sDexNavSearchDataPtr->potential, sDexNavSearchDataPtr->monLevel,
+                             sDexNavSearchDataPtr->abilityNum, sDexNavSearchDataPtr->heldItem, sDexNavSearchDataPtr->moves);
+
++        // Locking field controls also cleans up the search window and marker.
+         ScriptContext_SetupScript(EventScript_StartDexNavBattle);
+-        FREE_AND_SET_NULL(sDexNavSearchDataPtr);
+-        FlagClear(DN_FLAG_SEARCHING);
+         return TRUE;
+     }
+
+@@ -1117,6 +1155,7 @@
+         && !sDexNavSearchDataPtr->hiddenSearch)
+     {
+         FieldEffectStop(&gSprites[sDexNavSearchDataPtr->fldEffSpriteId], sDexNavSearchDataPtr->fldEffId);
++        sDexNavSearchDataPtr->fldEffSpriteId = MAX_SPRITES;
+
+         if (!TryStartHiddenMonFieldEffect(sDexNavSearchDataPtr->environment, 10, 10, TRUE))
+         {
+@@ -1224,8 +1263,10 @@
+     for (u32 i = 0; eggMoveLearnset[i] != MOVE_UNAVAILABLE; i++)
+         numEggMoves++;
+
+-    enum Move result = *(const u16 *)(RandomElementArray(RNG_DEXNAV_RANDOM_EGG_MOVE, eggMoveLearnset, sizeof(u16), numEggMoves));
+-    return result;
++    if (numEggMoves == 0)
++        return MOVE_NONE;
++
++    return *(const u16 *)RandomElementArray(RNG_DEXNAV_RANDOM_EGG_MOVE, eggMoveLearnset, sizeof(u16), numEggMoves);
+ }
+
+ static void DexNavGenerateMoveset(enum Species species, u8 searchLevel, u8 encounterLevel, u16 *moveDst)
+@@ -1275,7 +1316,17 @@
+
+     // set first move slot to a random egg move if search level is good enough
+     if (genMove)
+-        moveDst[0] = GetRandomEggMove(GetEggSpecies(species));
++    {
++        enum Move eggMove = GetRandomEggMove(GetEggSpecies(species));
++        if (eggMove == MOVE_NONE)
++            return;
++        for (i = 0; i < MAX_MON_MOVES; i++)
++        {
++            if (moveDst[i] == eggMove)
++                return;
++        }
++        moveDst[0] = eggMove;
++    }
+ }
+
+ static enum Item DexNavGenerateHeldItem(enum Species species, u8 searchLevel)
+@@ -2468,133 +2519,76 @@
+ /////////////////////////
+ bool32 TryFindHiddenPokemon(void)
+ {
+-    u16 *stepPtr = GetVarPointer(DN_VAR_STEP_COUNTER);
+-
+-    if (DEXNAV_ENABLED == 0
+-            || sDexNavSearchDataPtr == NULL
+-            || !FlagGet(DN_FLAG_DETECTOR_MODE)
+-            || FlagGet(DN_FLAG_SEARCHING)
+-            || GetFlashLevel() > 0)
+-    {
+-        if (stepPtr != NULL)
+-            (*stepPtr) = 0;
++    if (!CanUseDexNav() || !FlagGet(DN_FLAG_DETECTOR_MODE) || FlagGet(DN_FLAG_SEARCHING)
++        || ArePlayerFieldControlsLocked() || ScriptContext_IsEnabled() || GetFlashLevel() > 0)
+         return FALSE;
+-    }
+-
+-    (*stepPtr)++;
+-    (*stepPtr) %= HIDDEN_MON_STEP_COUNT;
+-    if ((*stepPtr) == 0 && (Random() % 100 < HIDDEN_MON_SEARCH_RATE))
+-    {
+-        // hidden Pokémon
+-        u32 headerId = GetCurrentMapWildMonHeaderId();
+-        u8 index;
+-        enum Species species;
+-        enum EncounterType environment;
+-
+-        if (headerId == HEADER_NONE)
++
++    u16 *stepCounter = GetVarPointer(DN_VAR_STEP_COUNTER);
++    *stepCounter = (*stepCounter + 1) % HIDDEN_MON_STEP_COUNT;
++    if (*stepCounter != 0 || Random() % 100 >= HIDDEN_MON_SEARCH_RATE)
++        return FALSE;
++
++    u32 headerId = GetCurrentMapWildMonHeaderId();
++    if (headerId == HEADER_NONE)
++        return FALSE;
++
++    bool32 surfing = TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) != 0;
++    enum WildPokemonArea area = surfing ? WILD_AREA_WATER : WILD_AREA_LAND;
++    enum EncounterType environment = surfing ? ENCOUNTER_TYPE_WATER : ENCOUNTER_TYPE_LAND;
++    enum TimeOfDay timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_HIDDEN);
++    const struct WildPokemonInfo *hidden = gWildMonHeaders[headerId].encounterTypes[timeOfDay].hiddenMonsInfo;
++    bool32 isHiddenMon = hidden != NULL && hidden->encounterRate == surfing
++        && Random() % 100 < HIDDEN_MON_PROBABILTY;
++
++    const struct WildPokemonInfo *info;
++    u8 index;
++    if (isHiddenMon)
++    {
++        info = hidden;
++        index = ChooseHiddenMonIndex();
++        if (index == 0xFF)
+             return FALSE;
+-
+-        enum TimeOfDay timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_HIDDEN);
+-        const struct WildPokemonInfo *hiddenMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].hiddenMonsInfo;
+-        bool8 isHiddenMon = FALSE;
+-
+-        // while you can still technically find hidden Pokémon if there are not hidden-only Pokémon on a map,
+-        // this prevents any potential lagging on maps you dont want hidden Pokémon to appear on
+-        if (hiddenMonsInfo == NULL)
++    }
++    else
++    {
++        timeOfDay = GetTimeOfDayForEncounters(headerId, area);
++        const struct WildPokemonHeader *header = &gWildMonHeaders[headerId];
++        info = surfing ? header->encounterTypes[timeOfDay].waterMonsInfo : header->encounterTypes[timeOfDay].landMonsInfo;
++        if (info == NULL || info->encounterRate == 0)
+             return FALSE;
+-
+-        // encounter rate signifies surfing (1) or land mons (0)!
+-        // again, for simplicity
+-        switch (hiddenMonsInfo->encounterRate)
+-        {
+-        case 0: // land
+-            // there are surely better ways to do this, but this allows greatest flexibility
+-            if (Random() % 100 < HIDDEN_MON_PROBABILTY)
+-            {
+-                index = ChooseHiddenMonIndex();
+-                if (index == 0xFF)
+-                    return FALSE;//no hidden info
+-                species = hiddenMonsInfo->wildPokemon[index].species;
+-                isHiddenMon = TRUE;
+-                environment = ENCOUNTER_TYPE_HIDDEN;
+-            }
+-            else
+-            {
+-                species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo->wildPokemon[ChooseWildMonIndex_Land()].species;
+-                environment = ENCOUNTER_TYPE_LAND;
+-            }
+-            break;
+-        case 1: // water
+-            if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+-            {
+-                if (Random() % 100 < HIDDEN_MON_PROBABILTY)
+-                {
+-                    index = ChooseHiddenMonIndex();
+-                    if (index == 0xFF)
+-                        return FALSE;//no hidden info
+-                    species = hiddenMonsInfo->wildPokemon[index].species;
+-                    isHiddenMon = TRUE;
+-                    environment = ENCOUNTER_TYPE_HIDDEN;
+-                }
+-                else
+-                {
+-                    species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo->wildPokemon[ChooseWildMonIndex_Water()].species;
+-                    environment = ENCOUNTER_TYPE_WATER;
+-
+-                }
+-            }
+-            else
+-            {
+-                // not surfing -> can't find hidden water mons
+-                return FALSE;
+-            }
+-            break;
+-        default:
+-            return FALSE;
+-        }
+-
+-        if (species == SPECIES_NONE)
+-            return FALSE;
+-
+-        sDexNavSearchDataPtr = AllocZeroed(sizeof(struct DexNavSearch));
+-        FlagSet(DN_FLAG_SEARCHING);
+-        // init search data
+-        sDexNavSearchDataPtr->isHiddenMon = isHiddenMon;
+-        sDexNavSearchDataPtr->species = species;
+-        sDexNavSearchDataPtr->hiddenSearch = TRUE;
+-        sDexNavSearchDataPtr->environment = environment;    // updated in DexNavTryGenerateMonLevel if hidden mon
+-        sDexNavSearchDataPtr->monLevel = DexNavTryGenerateMonLevel(species, environment);
+-        if (sDexNavSearchDataPtr->monLevel == MON_LEVEL_NONEXISTENT)
+-        {
+-            FREE_AND_SET_NULL(sDexNavSearchDataPtr);
+-            FlagClear(DN_FLAG_SEARCHING);
+-            return FALSE;
+-        }
+-
+-        // find tile for hidden mon and start effect if possible
+-        if (!TryStartHiddenMonFieldEffect(sDexNavSearchDataPtr->environment, 8, 8, TRUE))
+-        {
+-            FREE_AND_SET_NULL(sDexNavSearchDataPtr);
+-            FlagClear(DN_FLAG_SEARCHING);
+-            return FALSE;
+-        }
+-
+-        // exclamation mark over player
+-        gFieldEffectArguments[0] = gSaveBlock1Ptr->pos.x;
+-        gFieldEffectArguments[1] = gSaveBlock1Ptr->pos.y;
+-        gFieldEffectArguments[2] = gSprites[gPlayerAvatar.spriteId].subpriority - 1;
+-        gFieldEffectArguments[3] = 2;
+-        ObjectEventGetLocalIdAndMap(&gObjectEvents[gPlayerAvatar.objectEventId], &gFieldEffectArguments[0], &gFieldEffectArguments[1], &gFieldEffectArguments[2]);
+-        FieldEffectStart(FLDEFF_EXCLAMATION_MARK_ICON);
+-
+-        PlayCry_Script(species, 0);
+-        SetUpDexNavSearch();
+-        HideMapNamePopUpWindow();
+-        ChangeBgY_ScreenOff(0, 0, 0);
+-        return FALSE;   // we dont actually want to enable the script context or the game will freeze
+-    }
+-
+-    return FALSE;
++        index = surfing ? ChooseWildMonIndex_Water() : ChooseWildMonIndex_Land();
++    }
++
++    const struct WildPokemon *mon = &info->wildPokemon[index];
++    if (mon->species == SPECIES_NONE)
++        return FALSE;
++
++    sDexNavSearchDataPtr = AllocZeroed(sizeof(struct DexNavSearch));
++    if (sDexNavSearchDataPtr == NULL)
++        return FALSE;
++
++    sDexNavSearchDataPtr->isHiddenMon = isHiddenMon;
++    sDexNavSearchDataPtr->species = mon->species;
++    sDexNavSearchDataPtr->hiddenSearch = TRUE;
++    sDexNavSearchDataPtr->environment = environment;
++    // Natural signals use the selected encounter slot's own level range.
++    sDexNavSearchDataPtr->monLevel = RandomUniform(RNG_DEXNAV_ENCOUNTER_LEVEL, mon->minLevel, mon->maxLevel);
++    if (!TryStartHiddenMonFieldEffect(environment, 8, 8, TRUE))
++    {
++        FREE_AND_SET_NULL(sDexNavSearchDataPtr);
++        return FALSE;
++    }
++
++    FlagSet(DN_FLAG_SEARCHING);
++    ObjectEventGetLocalIdAndMap(&gObjectEvents[gPlayerAvatar.objectEventId],
++        &gFieldEffectArguments[0], &gFieldEffectArguments[1], &gFieldEffectArguments[2]);
++    FieldEffectStart(FLDEFF_EXCLAMATION_MARK_ICON);
++
++    PlayCry_Script(mon->species, 0);
++    SetUpDexNavSearch();
++    HideMapNamePopUpWindow();
++    ChangeBgY_ScreenOff(0, 0, 0);
++    return FALSE; // The player keeps moving when a signal appears.
+ }
+
+ static void DrawSearchIcon(void)
+@@ -2649,10 +2643,11 @@
+     return chainBonus + rndBonus;
+ }
+
+-void TryIncrementSpeciesSearchLevel()
++void TryIncrementSpeciesSearchLevel(void)
+ {
+ #if USE_DEXNAV_SEARCH_LEVELS == TRUE
+-    if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER && gSaveBlock3Ptr->dexNavSearchLevels[gDexNavSpecies] < 255)
+-        gSaveBlock3Ptr->dexNavSearchLevels[gDexNavSpecies]++;
++    u8 *level = GetSearchLevelPointer(gDexNavSpecies);
++    if (level != NULL && *level < 255)
++        (*level)++;
+ #endif
+ }

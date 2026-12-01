@@ -29,6 +29,15 @@ script MeridianSaltwick_Neri {
             msgbox(format("NORA: Would you take a look at the gauges on ROUTE 2? I've got space for two readings right here. Brass case at each end of LANTERN BRIDGE."))
         }
     }
+    if (flag(FLAG_BADGE01_GET) && !flag(FLAG_MERIDIAN_DEXNAV_GET)) {
+        msgbox(format("NORA: Oh, before you go! LARCH left something for your survey. Here, give it a try."))
+        playfanfare(MUS_OBTAIN_ITEM)
+        msgbox(format("{PLAYER} received the DexNav!"))
+        waitfanfare
+        setflag(FLAG_MERIDIAN_DEXNAV_GET)
+        setflag(FLAG_MERIDIAN_DEXNAV_DETECTOR)
+        msgbox(format("NORA: Open DexNav from your menu. Press R to mark a Pokémon, then R out in the field to look for it.\pIf you hear a rustle, hold A and take slow steps. Give the little thing a chance to get used to you."))
+    }
     release
 }
 

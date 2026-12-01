@@ -204,6 +204,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - It needs a save var or flag from a confirmed spare.
      - **Tests:** a search on every land, Surf and rod table, plus chains, old saves and Continue.
      - **Design done 2026-11-30 (Claude):** [DexNav design](phase7/DEXNAV.md). It opens from the Start menu, is received after Badge 1 in Saltbloom, and is off in the Safari Zone and the Gauntlet. It uses regional search levels. Sol builds it.
+     - **Built 2026-12-01, awaiting Claude's review.** Nora grants DexNav after Badge 1. All 45 eligible land and Surf tables reached battle entry in mGBA. The five-win chain, search level persistence, detector, rod casts, access blocks and legacy Continue checks passed. See the [as-built notes](phase7/DEXNAV.md#as-built).
   12. **Following Pokémon, with an Options toggle** (Victor, 2026-11-30): the lead Pokémon walks behind the player, as in HeartGold and SoulSilver (`OW_FOLLOWERS_ENABLED`).
      - **The toggle:** an Options menu row bound to the engine's follower-disable flag (`B_FLAG_FOLLOWERS_DISABLED`), the same way the Exp. Share row works. It defaults to on, and turning it off restores the classic look straight away.
      - **Scripts:** every scene that moves the player gets the follower hidden or moved with it.

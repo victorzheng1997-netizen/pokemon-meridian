@@ -27,4 +27,25 @@ Victor added DexNav on 2026-11-30 to help one-save Pokédex completion. Claude w
 
 ## As built
 
-Sol fills this in.
+Nora gives DexNav in Saltbloom after the Shoal Badge. Her survey dialogue and any Great Ball turn-in come first. The gift and detector unlock follow in the same conversation, even if the gauge quest is unfinished or she is still holding the Great Balls.
+
+DexNav opens from Start. In the selector, A searches for the selected Pokémon and R registers a seen species. In the field, R searches for the registered species or reveals a detector signal. Hold A while moving to sneak toward a signal. The selector reads the current map's active land and Surf tables, including night variants. It opens with empty slots on maps without encounter data. Fishing uses the regular rods. The Start menu, R shortcut and detector are unavailable in Safari sessions, the three Clay Ridges reserve maps and every Battle Frontier map section. Field scripts suppress R and detector rolls.
+
+SaveBlock 3 has 1,624 bytes across 14 logical save sectors. The previous ROM used 111 bytes, leaving 1,513 free. The linked ARM build uses 312 bytes with DexNav, leaving 1,312 free. Prior saves from three lineages had zeroes throughout the new range. The sector offsets and checksum lengths are unchanged.
+
+| Field | Location |
+| --- | --- |
+| Native chain | SaveBlock 3 `+0x00` |
+| First-pickup history | SaveBlock 3 `+0x01`–`+0x6E` |
+| Regional search levels | SaveBlock 3 `+0x6F`–`+0x137`, with 181 live bytes and 20 reserved bytes. An entry uses its regional number minus one as the array index. |
+| `DN_FLAG_DEXNAV_GET` | Permanent `0x897` |
+| `DN_FLAG_DETECTOR_MODE` | Permanent `0x898` |
+| `DN_FLAG_SEARCHING` | RAM-only special flag `0x4003`. An active signal also closes when the field locks. |
+| `DN_VAR_SPECIES` | `0x40FE`, registered species and encounter type |
+| `DN_VAR_STEP_COUNTER` | `0x40FF`, detector step counter |
+
+The two permanent flags replace unused Ruby and Sapphire debug flags outside Meridian's trainer banks. The two vars were unused in the pinned engine. Existing map IDs and warp slots keep their assignments.
+
+The detector now starts from free movement when no signal is active. Meridian lacks hidden-only tables, so natural signals use the active land table on foot and the active Surf table while surfing. They use the engine's slot weights and select a level within that slot. The configured 100-step interval, 25% check and 15% hidden-only roll are retained, with the last roll applicable only to a compatible hidden-only table. Like an intentional DexNav search, a signal can appear while Repel is active. This detector fallback is the intentional deviation from the pinned engine. Manual searches keep the engine's chain, level bonuses, shiny rolls and Generation 9 battle configuration.
+
+mGBA controller, flash and linked-ROM evidence is in `.local/qa/sol-p7-dexnav/REPORT.md`.
