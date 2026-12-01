@@ -558,6 +558,16 @@ Phase 7 piece 4, the Safari Zone. Final ROM SHA-256 `c32244bbd7e77076b1f039d31e1
 **Not checked:** animation frame by frame, a physical cartridge, a full campaign run past Badge 4, and the catch odds on this exact ROM (Sol's compiled batches ran on `146debfe`, and the rules code is unchanged since).
 
 
+## Claude review: DexNav (2026-12-01)
+
+Sol's piece 11 (19e986d, ROM `0710df5e`) is **accepted as built**. No layouts changed.
+
+- **Nora's gift** follows her existing branch in every gauge state, including when the Bag is full. Larch is named once.
+- **Her how-to line matches the engine:** R registers a Pokémon and R in the field starts the search. Holding A creeps, which `field_player_avatar.c` confirms.
+- **The selector, chain and detector frames are clean.** The ten-row Start menu keeps EXIT on screen.
+- **Save layout:** SaveBlock 3 uses 312 of 1,624 bytes. Search levels are at `+0x6F`–`+0x137`, and the earlier fields didn't move.
+- **Re-checked on the merged followers build (ROM `c0ea6d23`):** Sol's `giver`, `blocks`, `detector` and `chain` checks all pass.
+
 ## Claude review: quality-of-life options (2026-11-30)
 
 Sol's piece 10 (5b4f2f5, ROM `d2c42423`) is **accepted with edits**. No layouts changed, so no map scores move.

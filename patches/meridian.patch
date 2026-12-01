@@ -48111,3 +48111,275 @@ diff --git a/src/dexnav.c b/src/dexnav.c
 +        (*level)++;
  #endif
  }
+diff --git a/include/config/overworld.h b/include/config/overworld.h
+index 154b7c24..4ce516b3 100644
+--- a/include/config/overworld.h
++++ b/include/config/overworld.h
+@@ -58,13 +58,13 @@
+                                                   // 16x32, 32x32, 64x64 etc are fine
+ #define OW_MON_WANDER_WALK             TRUE       // If true, OW Pokémon with MOVEMENT_TYPE_WANDER will walk-in-place in between steps.
+ // Follower Pokémon
+-#define OW_FOLLOWERS_ENABLED           FALSE      // Enables follower Pokémon, HGSS style. Requires OW_POKEMON_OBJECT_EVENTS. Note that additional scripting may be required for them to be fully supported!
++#define OW_FOLLOWERS_ENABLED           TRUE       // Enables follower Pokémon, HGSS style. Requires OW_POKEMON_OBJECT_EVENTS. Note that additional scripting may be required for them to be fully supported!
+ #define OW_FOLLOWERS_BOBBING           TRUE       // If TRUE, follower Pokémon will bob up and down during their idle & walking animations
+ #define OW_FOLLOWERS_POKEBALLS         TRUE       // If TRUE, follower Pokémon will emerge from the Poké Ball they are stored in, instead of a normal Poké Ball
+ #define OW_FOLLOWERS_WEATHER_FORMS     FALSE      // If TRUE, Castform and Cherrim gain FORM_CHANGE_OVERWORLD_WEATHER, which will make them transform in the overworld based on the weather.
+ #define OW_FOLLOWERS_COPY_WILD_PKMN    FALSE      // If TRUE, follower Pokémon that know Transform or have Illusion/Imposter will copy wild Pokémon at random.
+ #define OW_BATTLE_ONLY_FORMS           TRUE       // If TRUE, loads overworld sprites for battle-only forms like Mega Evos. Requires OW_POKEMON_OBJECT_EVENTS.
+-#define B_FLAG_FOLLOWERS_DISABLED      0          // Enables / Disables followers by using a flag. Helpful to disable followers for a period of time.
++#define B_FLAG_FOLLOWERS_DISABLED      FLAG_SYS_CAVE_BATTLE // Meridian: 0x899, formerly unused R/S debug flag; set = the Options FOLLOWER row is OFF. Enables / Disables followers by using a flag. Helpful to disable followers for a period of time.
+ #define OW_FOLLOWERS_SCRIPT_MOVEMENT   TRUE       // If TRUE, follower Pokémon only go back to their Poké Ball if a non-player collides with them by setting the FLAG_SAFE_FOLLOWER_MOVEMENT flag by default.
+ // Follower Pokémon Restrictions
+ // If set, the only Pokémon allowed to follow you will be those matching species, met location, and/or met level; These accept vars, too: VAR_TEMP_1, etc
+diff --git a/src/option_menu.c b/src/option_menu.c
+index bc5897ef..ab5e3d81 100644
+--- a/src/option_menu.c
++++ b/src/option_menu.c
+@@ -28,7 +28,8 @@
+ #define tWindowFrameType data[6]
+ 
+ #define tExpShareOff data[7]
+-#define OPTION_ROW_HEIGHT 14
++#define tFollowersOff data[8]
++#define OPTION_ROW_HEIGHT 12
+ 
+ enum
+ {
+@@ -39,6 +40,7 @@ enum
+     MENUITEM_BUTTONMODE,
+     MENUITEM_FRAMETYPE,
+     MENUITEM_EXP_SHARE,
++    MENUITEM_FOLLOWERS,
+     MENUITEM_CANCEL,
+     MENUITEM_COUNT,
+ };
+@@ -74,6 +76,7 @@ static void FrameType_DrawChoices(u8 selection);
+ static u8 ButtonMode_ProcessInput(u8 selection);
+ static void ButtonMode_DrawChoices(u8 selection);
+ static void ExpShare_DrawChoices(u8 selection);
++static void Followers_DrawChoices(u8 selection);
+ static void DrawHeaderText(void);
+ static void DrawOptionMenuTexts(void);
+ static void DrawBgWindowFrames(void);
+@@ -109,6 +112,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
+     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
+     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
+     [MENUITEM_EXP_SHARE]   = COMPOUND_STRING("EXP. SHARE"),
++    [MENUITEM_FOLLOWERS]   = COMPOUND_STRING("FOLLOWER"),
+     [MENUITEM_CANCEL]      = COMPOUND_STRING("CANCEL"),
+ };
+ 
+@@ -273,6 +277,8 @@ void CB2_InitOptionMenu(void)
+         {
+             gTasks[taskId].tExpShareOff = !FlagGet(I_EXP_SHARE_FLAG);
+             ExpShare_DrawChoices(gTasks[taskId].tExpShareOff);
++            gTasks[taskId].tFollowersOff = FlagGet(B_FLAG_FOLLOWERS_DISABLED);
++            Followers_DrawChoices(gTasks[taskId].tFollowersOff);
+         }
+ 
+ 
+@@ -385,6 +391,14 @@ static void Task_OptionMenuProcessInput(u8 taskId)
+             if (previousOption != gTasks[taskId].tExpShareOff)
+                 ExpShare_DrawChoices(gTasks[taskId].tExpShareOff);
+             break;
++        case MENUITEM_FOLLOWERS:
++            if (!HasExpShareOption())
++                return;
++            previousOption = gTasks[taskId].tFollowersOff;
++            gTasks[taskId].tFollowersOff = BattleScene_ProcessInput(previousOption);
++            if (previousOption != gTasks[taskId].tFollowersOff)
++                Followers_DrawChoices(gTasks[taskId].tFollowersOff);
++            break;
+         default:
+             return;
+         }
+@@ -412,6 +426,10 @@ static void Task_OptionMenuSave(u8 taskId)
+             FlagClear(I_EXP_SHARE_FLAG);
+         else
+             FlagSet(I_EXP_SHARE_FLAG);
++        if (gTasks[taskId].tFollowersOff)
++            FlagSet(B_FLAG_FOLLOWERS_DISABLED);
++        else
++            FlagClear(B_FLAG_FOLLOWERS_DISABLED);
+     }
+ 
+     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+@@ -681,6 +699,15 @@ static void ExpShare_DrawChoices(u8 selection)
+                          y, selection);
+ }
+ 
++static void Followers_DrawChoices(u8 selection)
++{
++    u8 y = MENUITEM_FOLLOWERS * OPTION_ROW_HEIGHT;
++    DrawOptionMenuChoice(gText_BattleSceneOn, 104, y, !selection);
++    DrawOptionMenuChoice(gText_BattleSceneOff,
++                         GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198),
++                         y, selection);
++}
++
+ static void DrawHeaderText(void)
+ {
+     FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
+diff --git a/src/event_object_movement.c b/src/event_object_movement.c
+index c3f9b8da..1f1b6cd1 100644
+--- a/src/event_object_movement.c
++++ b/src/event_object_movement.c
+@@ -2339,6 +2339,46 @@ bool8 GetFollowerInfo(enum Species *species, bool32 *shiny, bool32 *female)
+     return GetMonInfo(GetFirstLiveMon(), species, shiny, female);
+ }
+ 
++// Meridian: the Gauntlet's challenge rooms swap in rentals and selected parties and script every step,
++// so the follower stays in its ball there. Lobbies, lounges and the Exchange Corner keep it out.
++static const u16 sMeridianGauntletChallengeMaps[] =
++{
++    MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM,
++    MAP_BATTLE_FRONTIER_BATTLE_ARENA_CORRIDOR,
++    MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM,
++    MAP_BATTLE_FRONTIER_BATTLE_DOME_CORRIDOR,
++    MAP_BATTLE_FRONTIER_BATTLE_DOME_PRE_BATTLE_ROOM,
++    MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM,
++    MAP_BATTLE_FRONTIER_BATTLE_FACTORY_PRE_BATTLE_ROOM,
++    MAP_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM,
++    MAP_BATTLE_FRONTIER_BATTLE_PALACE_CORRIDOR,
++    MAP_BATTLE_FRONTIER_BATTLE_PIKE_CORRIDOR,
++    MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_FINAL,
++    MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL,
++    MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS,
++    MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM,
++    MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR,
++    MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP,
++    MAP_BATTLE_FRONTIER_BATTLE_TOWER_BATTLE_ROOM,
++    MAP_BATTLE_FRONTIER_BATTLE_TOWER_CORRIDOR,
++    MAP_BATTLE_FRONTIER_BATTLE_TOWER_ELEVATOR,
++    MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_BATTLE_ROOM,
++    MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_CORRIDOR,
++    MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM,
++};
++
++static bool32 IsMeridianGauntletChallengeMap(void)
++{
++    u32 i;
++    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
++    for (i = 0; i < ARRAY_COUNT(sMeridianGauntletChallengeMaps); i++)
++    {
++        if (sMeridianGauntletChallengeMaps[i] == map)
++            return TRUE;
++    }
++    return FALSE;
++}
++
+ // Update following Pokémon if any
+ void UpdateFollowingPokemon(void)
+ {
+@@ -2360,6 +2400,7 @@ void UpdateFollowingPokemon(void)
+      || SpeciesToGraphicsInfo(species, shiny, female) == NULL
+      || (gMapHeader.mapType == MAP_TYPE_INDOOR && SpeciesToGraphicsInfo(species, shiny, female)->oam->size > ST_OAM_SIZE_2)
+      || FlagGet(FLAG_TEMP_HIDE_FOLLOWER)
++     || IsMeridianGauntletChallengeMap()
+      || PlayerHasFollowerNPC()
+      )
+     {
+diff --git a/src/follower_helper.c b/src/follower_helper.c
+index 474bd79f..71ce2b43 100644
+--- a/src/follower_helper.c
++++ b/src/follower_helper.c
+@@ -107,16 +107,18 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
+         .emotion = FOLLOWER_EMOTION_HAPPY,
+         .conditions =
+         {
+-            MATCH_MAP(MAP_EVER_GRANDE_CITY),
++            MATCH_MAP(MAP_MERIDIAN_LEAGUE_GATE),
+         },
+     },
+     [COND_MSG_ROUTE_112] =
+     {
+         .text = sCondMsg07,
+         .emotion = FOLLOWER_EMOTION_HAPPY,
++        .orFlag = 1,
+         .conditions =
+         {
+-            MATCH_MAP(MAP_ROUTE112),
++            MATCH_MAP(MAP_MERIDIAN_CLOUDSTEP_PATH),
++            MATCH_MAP(MAP_MERIDIAN_COLDRUN_PASS),
+         },
+     },
+     [COND_MSG_DAY_CARE] =
+@@ -126,7 +128,7 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
+         .emotion = FOLLOWER_EMOTION_NEUTRAL,
+         .conditions =
+         {
+-            MATCH_MAP(MAP_ROUTE117_POKEMON_DAY_CARE)
++            MATCH_MAP(MAP_MERIDIAN_CLAYTURN_DAY_CARE)
+         },
+     },
+     [COND_MSG_MART] =
+@@ -155,7 +157,7 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
+         .emotion = FOLLOWER_EMOTION_PENSIVE,
+         .conditions =
+         {
+-            MATCH_MAP(MAP_MAUVILLE_CITY_BIKE_SHOP)
++            MATCH_MAP(MAP_MERIDIAN_COPPERHOLD_BIKE_SHOP)
+         },
+     },
+     [COND_MSG_MACHINES] =
+@@ -166,9 +168,11 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
+         .orFlag = 1, // match any of these maps
+         .conditions =
+         {
+-            MATCH_MAP(MAP_NEW_MAUVILLE_INSIDE),
+-            MATCH_MAP(MAP_SLATEPORT_CITY_STERNS_SHIPYARD_1F),
+-            MATCH_MAP(MAP_SLATEPORT_CITY_STERNS_SHIPYARD_2F),
++            MATCH_MAP(MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_1F),
++            MATCH_MAP(MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F),
++            MATCH_MAP(MAP_MERIDIAN_SIGNAL_TOWER),
++            MATCH_MAP(MAP_MERIDIAN_SIGNAL_TOWER_2F),
++            MATCH_MAP(MAP_MERIDIAN_SIGNAL_TOWER_3F),
+         },
+     },
+     [COND_MSG_SAILING] =
+@@ -236,7 +240,7 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
+         .emotion = FOLLOWER_EMOTION_SURPRISE,
+         .conditions =
+         {
+-            MATCH_MAP(MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM),
++            MATCH_MAP(MAP_MERIDIAN_COLDRUN_ICEHOUSE),
+         },
+     },
+     [COND_MSG_ROUTE_117] =
+@@ -245,7 +249,7 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
+         .emotion = FOLLOWER_EMOTION_SURPRISE,
+         .conditions =
+         {
+-            MATCH_MAP(MAP_ROUTE117),
++            MATCH_MAP(MAP_MERIDIAN_REEDBUD),
+         },
+     },
+     [COND_MSG_DRAGON_GROWL] =
+@@ -255,7 +259,7 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
+         .conditions =
+         {
+             MATCH_TYPES(TYPE_DRAGON, TYPE_DRAGON),
+-            MATCH_MAPSEC(MAPSEC_SKY_PILLAR),
++            MATCH_MAPSEC(MAPSEC_MERIDIAN_VICTORY_STRAIT),
+         },
+     },
+     [COND_MSG_FEAR] =
+@@ -266,8 +270,7 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
+         .conditions =
+         {
+             MATCH_NOT_TYPES(TYPE_GHOST, TYPE_GHOST),
+-            MATCH_MAPSEC(MAPSEC_MT_PYRE),
+-            MATCH_MUSIC(MUS_MT_PYRE),
++            MATCH_MAPSEC(MAPSEC_MERIDIAN_DROWNED_GAUGE),
+         },
+     },
+     [COND_MSG_FIRE_RAIN] =
+@@ -336,7 +339,7 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
+         .emotion = FOLLOWER_EMOTION_PENSIVE,
+         .conditions =
+         {
+-            MATCH_MAPSEC(MAPSEC_PETALBURG_WOODS),
++            MATCH_MAPSEC(MAPSEC_MERIDIAN_SEDGE_FLATS),
+         },
+     },
+     [COND_MSG_ICE] =

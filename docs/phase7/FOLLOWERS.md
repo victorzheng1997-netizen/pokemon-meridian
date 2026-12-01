@@ -11,7 +11,7 @@ Victor added this on 2026-11-30: the lead Pokémon walks behind the player, as i
 | Sprites | **All 181 regional entries have native follower sprites.** So do the forms (Lycanroc, Shellos and Gastrodon), the gifts (Ditto, Manaphy, Phione, Lapras, Darkrai) and every Legendary, including the Battle Bond and Ash Greninja forms. Rayquaza is the only 64×64 sprite. Claude audited the species data on 2026-11-30. `OW_SUBSTITUTE_PLACEHOLDER` stays on as a safety net. |
 | Scripted scenes | The engine already returns the follower to its ball on any `applymovement`, unless `FLAG_SAFE_FOLLOWER_MOVEMENT` is set. That covers the 45 `applymovement` scenes in 19 Meridian maps. The scripts don't need hand edits unless a test shows a problem. See the audit below for the cases the engine does not cover. |
 | The Gauntlet | Followers stay out in the lounges, lobbies and the Exchange Corner. **They are put away during facility challenges**: the battle rooms, Pyramid floors, Pike rooms and Factory rooms. Rentals, party swaps and Pyramid darkness would otherwise show the wrong Pokémon or clip. Use a temporary hide, not the player's Options flag. |
-| Safari Zone | Followers stay out, as in HGSS. |
+| Safari Zone | **Off, as the engine already does it** (`GetSafariZoneFlag` in `UpdateFollowingPokemon`). The first draft of this design said followers stay out. The engine's own rule is simpler and matches the Safari's ball-only play (Claude, 2026-12-01). |
 | Follower chat lines | The engine has location lines bound to Hoenn maps that never fire here. Remap them to Meridian places (table below). Keep the generic lines (weather, types, Marts, Victory Road music) as they are. Drop the boat lines, because the ferry has no on-board map. |
 
 ### Follower lines remapped
@@ -58,6 +58,19 @@ Not covered by `applymovement`. Check each one specifically:
 - Each remapped chat line fires on its map.
 - The Gauntlet hide in a facility room, and that the follower comes back in the lobby.
 
-## As built
+## As built (Claude, 2026-12-01)
 
-The builder fills this in.
+- **Patch:** four engine files, appended to `patches/meridian.patch`.
+  - `include/config/overworld.h`: `OW_FOLLOWERS_ENABLED TRUE`, and `B_FLAG_FOLLOWERS_DISABLED` set to `FLAG_SYS_CAVE_BATTLE` (`0x899`), a formerly unused R/S debug flag next to DexNav's `0x897`/`0x898`. A set flag means OFF.
+  - `src/option_menu.c`: a **FOLLOWER ON / OFF** row after EXP. SHARE, on the in-game Options only, like Exp. Share. The row height drops from 14 to 12 pixels so the nine rows and CANCEL fit the existing window.
+  - `src/event_object_movement.c`: `IsMeridianGauntletChallengeMap()` keeps the follower in its ball on the 22 Frontier challenge maps (battle rooms, corridors, pre-battle rooms, Pike rooms, Pyramid floors and top, and the Tower elevator and multi rooms). Lobbies, lounges and the Exchange Corner are unchanged.
+  - `src/follower_helper.c`: the Hoenn-bound chat lines are remapped as in the table above. The boat line stays bound to Lilycove's elevator, which can't be reached, so it never fires.
+- **mGBA** (`.local/qa/claude-p7-followers/`):
+  - An old Hall of Fame save loads with the follower out.
+  - Options OFF hides it at once. ON brings it back on the next step. OFF survives in-game Save and Continue.
+  - The Options frame fits all nine rows.
+  - The Day Care chat line fired ("Sniff sniff, something smells good!").
+  - The Gauntlet guard probe: the follower is out in the Tower Lobby, Lounge 1 and the Exchange Corner, and stays in its ball in the Tower Corridor, Pyramid Floor, Factory Pre-Battle Room and Pike Three-Path Room.
+  - A door exit from the Day Care to Clayturn keeps the follower.
+- **Merged on main 2026-12-01 over DexNav (19e986d), ROM `c0ea6d23`.** All the checks above re-ran green. Sol's DexNav `giver`, `blocks`, `detector` and `chain` checks also passed with followers on (`.local/qa/claude-p7-dexnav-regress/`).
+- **Not yet run:** the rest of the scene audit list (story scenes, scripted warps, the ferry, Surf, the bike, Fly, ledges, Rayquaza, party changes and the busy maps). The engine handles these natively. They go to the softlock sweep (piece 32) and Neon's routine walks with followers both on and off.
