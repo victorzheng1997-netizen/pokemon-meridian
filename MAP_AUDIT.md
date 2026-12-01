@@ -558,6 +558,19 @@ Phase 7 piece 4, the Safari Zone. Final ROM SHA-256 `c32244bbd7e77076b1f039d31e1
 **Not checked:** animation frame by frame, a physical cartridge, a full campaign run past Badge 4, and the catch odds on this exact ROM (Sol's compiled batches ran on `146debfe`, and the rules code is unchanged since).
 
 
+## Claude review: League balance and starter abilities (2026-12-01)
+
+Sol's piece 13 (`2cdd477`, `596f8ce` and `1914f72`, ROM `6d32c56f`) is **accepted as built**. No layouts changed.
+
+- **Parties:** the approved five-seat changes are in. Sable passes only on the ace+4 fallback: 19/20 on the standard seed schedule, and 4/20 at ace+2. Iona is 8/20 at ace+2. Piece 16 watches both.
+- **Abilities, matching Vic's 2026-12-01 decisions:**
+  - Turtwig and Fennekin have their hidden abilities on new games and as Larch's later gifts. Froakie keeps Protean, then Battle Bond only on the original starter.
+  - Every Reedcross gift lets the player choose the ability.
+  - The Mudkip line's Swift Swim is documented as the second exception.
+  - Old saves keep Overgrow and Blaze.
+- **Magician:** stolen trainer items no longer stay with the player. The old ROM let Delphox keep a trainer's Leftovers. Passing a stolen item to an ally through another move is noted as an edge case.
+- **Dialogue:** the Reedcross prompt "Before you two set off, which ability suits your new partner?" is warm and fits one box. Kept.
+
 ## Claude review: DexNav (2026-12-01)
 
 Sol's piece 11 (19e986d, ROM `0710df5e`) is **accepted as built**. No layouts changed.
