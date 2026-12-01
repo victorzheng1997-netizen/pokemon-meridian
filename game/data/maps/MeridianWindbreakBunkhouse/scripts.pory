@@ -1,9 +1,44 @@
 mapscripts MeridianWindbreakBunkhouse_MapScripts {}
 
 script MeridianWindbreakBunkhouse_Foreman {
-    msgbox(format("This is where the bridge crew bunks between shifts.\pAfter that storm, we'll be patching planks for a month!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (!flag(FLAG_MERIDIAN_TRADE_MACHOKE)) {
+        goto(MeridianWindbreakBunkhouse_Trade)
+    }
+    msgbox(format("This is where the bridge crew bunks between shifts.\pAfter that storm, we'll be patching planks for a month!"))
+    release
 }
 
 script MeridianWindbreakBunkhouse_Rookie {
     msgbox(format("First week on the crew, and the bridge falls apart!\pThe foreman says it builds character. My arms say otherwise."), MSGBOX_NPC)
+}
+
+// Phase 7 piece 2: NPC trade.
+script(local) MeridianWindbreakBunkhouse_Trade {
+    ingame_trade(INGAME_TRADE_MERIDIAN_MACHOKE, MeridianWindbreakBunkhouse_TradeAsk, MeridianWindbreakBunkhouse_TradeDecline, MeridianWindbreakBunkhouse_TradeWrong, MeridianWindbreakBunkhouse_TradeDone)
+    setflag(FLAG_MERIDIAN_TRADE_MACHOKE)
+    release
+    end
+}
+
+script(local) MeridianWindbreakBunkhouse_TradeDecline {
+    msgbox(format("No deal? The rookie can keep running notes, then."))
+    release
+    end
+}
+
+script(local) MeridianWindbreakBunkhouse_TradeWrong {
+    bufferspeciesname(STR_VAR_1, VAR_0x8009)
+    msgbox(format("That's not a {STR_VAR_1}. Big black-and-blue birds. They nest along COPPERLINE."))
+    release
+    end
+}
+
+text MeridianWindbreakBunkhouse_TradeAsk {
+    format("My Machoke can carry a bridge plank on each shoulder. What I need is a bird to fly notes across the gap!\pTrade your {STR_VAR_1} for my {STR_VAR_2}? It's earned a change of scenery.")
+}
+
+text MeridianWindbreakBunkhouse_TradeDone {
+    format("GIRDER's yours now. Mind the planks on your way out!")
 }

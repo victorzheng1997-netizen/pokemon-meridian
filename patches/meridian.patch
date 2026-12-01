@@ -43862,3 +43862,181 @@ diff --git a/data/specials.inc b/data/specials.inc
  	def_special MeridianPostgameResumeRigLead
  	def_special MeridianSurveyCanChooseTagParty
 +	def_special MeridianResolveStarterChoice
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -196,6 +196,15 @@
+ #define FLAG_PACIFIDLOG_NPC_TRADE_COMPLETED  0x9A
+ #define FLAG_FORTREE_NPC_TRADE_COMPLETED     0x9B
+ #define FLAG_BATTLE_FRONTIER_TRADE_DONE      0x9C
++// Meridian (Phase 7 piece 2): NPC trades. Emerald sets these only in Hoenn maps Meridian never reaches.
++#define FLAG_MERIDIAN_TRADE_MACHOP           FLAG_RUSTBORO_NPC_TRADE_COMPLETED
++#define FLAG_MERIDIAN_TRADE_SHELLOS          FLAG_PACIFIDLOG_NPC_TRADE_COMPLETED
++#define FLAG_MERIDIAN_TRADE_CHINCHOU         FLAG_FORTREE_NPC_TRADE_COMPLETED
++#define FLAG_MERIDIAN_TRADE_KIRLIA           FLAG_RECEIVED_TM_ROCK_TOMB
++#define FLAG_MERIDIAN_TRADE_DUSKULL          FLAG_RECEIVED_TM_BULK_UP
++#define FLAG_MERIDIAN_TRADE_HORSEA           FLAG_RECEIVED_TM_SHOCK_WAVE
++#define FLAG_MERIDIAN_TRADE_MACHOKE          FLAG_RECEIVED_TM_OVERHEAT
++#define FLAG_MERIDIAN_TRADE_GRAVELER         FLAG_RECEIVED_TM_FACADE
+ #define FLAG_FORCE_MIRAGE_TOWER_VISIBLE      0x9D
+ #define FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE   0x9E
+ #define FLAG_INTERACTED_WITH_DEVON_EMPLOYEE_GOODS_STOLEN 0x9F
+diff --git a/include/constants/trade.h b/include/constants/trade.h
+--- a/include/constants/trade.h
++++ b/include/constants/trade.h
+@@ -21,6 +21,15 @@
+     INGAME_TRADE_ELECTRODE,
+     INGAME_TRADE_TANGELA,
+     INGAME_TRADE_SEEL,
++    // Meridian (Phase 7 piece 2)
++    INGAME_TRADE_MERIDIAN_MACHOP,
++    INGAME_TRADE_MERIDIAN_SHELLOS,
++    INGAME_TRADE_MERIDIAN_CHINCHOU,
++    INGAME_TRADE_MERIDIAN_KIRLIA,
++    INGAME_TRADE_MERIDIAN_DUSKULL,
++    INGAME_TRADE_MERIDIAN_HORSEA,
++    INGAME_TRADE_MERIDIAN_MACHOKE,
++    INGAME_TRADE_MERIDIAN_GRAVELER,
+ };
+ 
+ // Return values for CanTradeSelectedMon and CanSpinTradeMon
+diff --git a/src/data/trade.h b/src/data/trade.h
+--- a/src/data/trade.h
++++ b/src/data/trade.h
+@@ -1211,7 +1211,135 @@
+         .otGender = MALE,
+         .sheen = 10,
+         .requestedSpecies = SPECIES_PONYTA
+-    }
++    },
++    [INGAME_TRADE_MERIDIAN_MACHOP] =
++    {
++        .nickname = _("BUTTONS"),
++        .species = SPECIES_MACHOP,
++        .ivs = {20, 22, 18, 16, 14, 18},
++        .abilityNum = 0,
++        .otId = 61204,
++        .conditions = {5, 5, 5, 5, 5},
++        .personality = 0x80,
++        .heldItem = ITEM_NONE,
++        .mailNum = -1,
++        .otName = _("WREN"),
++        .otGender = FEMALE,
++        .sheen = 10,
++        .requestedSpecies = SPECIES_ZIGZAGOON
++    },
++    [INGAME_TRADE_MERIDIAN_SHELLOS] =
++    {
++        .nickname = _("BLUEBELL"),
++        .species = SPECIES_SHELLOS_EAST,
++        .ivs = {22, 14, 20, 16, 18, 22},
++        .abilityNum = 0,
++        .otId = 40817,
++        .conditions = {5, 5, 5, 5, 5},
++        .personality = 0x2D,
++        .heldItem = ITEM_NONE,
++        .mailNum = -1,
++        .otName = _("MAREN"),
++        .otGender = FEMALE,
++        .sheen = 10,
++        .requestedSpecies = SPECIES_LOTAD
++    },
++    [INGAME_TRADE_MERIDIAN_CHINCHOU] =
++    {
++        .nickname = _("BEACON"),
++        .species = SPECIES_CHINCHOU,
++        .ivs = {20, 14, 16, 18, 22, 18},
++        .abilityNum = 0,
++        .otId = 53390,
++        .conditions = {5, 5, 5, 5, 5},
++        .personality = 0x41,
++        .heldItem = ITEM_NONE,
++        .mailNum = -1,
++        .otName = _("MILO"),
++        .otGender = MALE,
++        .sheen = 10,
++        .requestedSpecies = SPECIES_ROLYCOLY
++    },
++    [INGAME_TRADE_MERIDIAN_KIRLIA] =
++    {
++        .nickname = _("SIR WICK"),
++        .species = SPECIES_KIRLIA,
++        .ivs = {18, 22, 16, 20, 18, 16},
++        .abilityNum = 0,
++        .otId = 47722,
++        .conditions = {5, 5, 5, 5, 5},
++        .personality = 0x99,
++        .heldItem = ITEM_DAWN_STONE,
++        .mailNum = -1,
++        .otName = _("MERRIT"),
++        .otGender = MALE,
++        .sheen = 10,
++        .requestedSpecies = SPECIES_WHISMUR
++    },
++    [INGAME_TRADE_MERIDIAN_DUSKULL] =
++    {
++        .nickname = _("FOGHORN"),
++        .species = SPECIES_DUSKULL,
++        .ivs = {20, 16, 22, 14, 16, 22},
++        .abilityNum = 0,
++        .otId = 58861,
++        .conditions = {5, 5, 5, 5, 5},
++        .personality = 0x9E,
++        .heldItem = ITEM_REAPER_CLOTH,
++        .mailNum = -1,
++        .otName = _("ODILE"),
++        .otGender = FEMALE,
++        .sheen = 10,
++        .requestedSpecies = SPECIES_ELECTRIKE
++    },
++    [INGAME_TRADE_MERIDIAN_HORSEA] =
++    {
++        .nickname = _("CURLY"),
++        .species = SPECIES_HORSEA,
++        .ivs = {18, 14, 16, 22, 22, 16},
++        .abilityNum = 0,
++        .otId = 44537,
++        .conditions = {5, 5, 5, 5, 5},
++        .personality = 0x8C,
++        .heldItem = ITEM_DRAGON_SCALE,
++        .mailNum = -1,
++        .otName = _("TESS"),
++        .otGender = FEMALE,
++        .sheen = 10,
++        .requestedSpecies = SPECIES_MAGNEMITE
++    },
++    [INGAME_TRADE_MERIDIAN_MACHOKE] =
++    {
++        .nickname = _("GIRDER"),
++        .species = SPECIES_MACHOKE,
++        .ivs = {22, 22, 18, 14, 14, 18},
++        .abilityNum = 0,
++        .otId = 50963,
++        .conditions = {5, 5, 5, 5, 5},
++        .personality = 0x80,
++        .heldItem = ITEM_NONE,
++        .mailNum = -1,
++        .otName = _("BRAM"),
++        .otGender = MALE,
++        .sheen = 10,
++        .requestedSpecies = SPECIES_CORVISQUIRE
++    },
++    [INGAME_TRADE_MERIDIAN_GRAVELER] =
++    {
++        .nickname = _("PEBBLES"),
++        .species = SPECIES_GRAVELER,
++        .ivs = {20, 22, 22, 12, 14, 18},
++        .abilityNum = 0,
++        .otId = 62318,
++        .conditions = {5, 5, 5, 5, 5},
++        .personality = 0x80,
++        .heldItem = ITEM_NONE,
++        .mailNum = -1,
++        .otName = _("ANSEL"),
++        .otGender = MALE,
++        .sheen = 10,
++        .requestedSpecies = SPECIES_SPHEAL
++    },
+ };
+ 
+ static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =

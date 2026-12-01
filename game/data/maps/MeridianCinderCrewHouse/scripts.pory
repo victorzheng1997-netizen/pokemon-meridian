@@ -3,6 +3,9 @@ mapscripts MeridianCinderCrewHouse_MapScripts {}
 script MeridianCinderCrewHouse_Milo {
     lock
     faceplayer
+    if (flag(FLAG_MERIDIAN_CREW_HOUSE_SUPPLIES) && !flag(FLAG_MERIDIAN_TRADE_CHINCHOU)) {
+        goto(MeridianCinderCrewHouse_Trade)
+    }
     if (flag(FLAG_MERIDIAN_CREW_HOUSE_SUPPLIES)) {
         if (flag(FLAG_BADGE03_GET)) {
             msgbox(format("MILO: The KILN BADGE, eh? The road crew will want to hear all about it."))
@@ -24,4 +27,33 @@ script MeridianCinderCrewHouse_Milo {
 
 script MeridianCinderCrewHouse_Notice {
     msgbox(format("A roster lists the dock crews and their partners.\pUnder Buizel: Keep away from the lunch tin."), MSGBOX_SIGN)
+}
+
+// Phase 7 piece 2: NPC trade.
+script(local) MeridianCinderCrewHouse_Trade {
+    ingame_trade(INGAME_TRADE_MERIDIAN_CHINCHOU, MeridianCinderCrewHouse_TradeAsk, MeridianCinderCrewHouse_TradeDecline, MeridianCinderCrewHouse_TradeWrong, MeridianCinderCrewHouse_TradeDone)
+    setflag(FLAG_MERIDIAN_TRADE_CHINCHOU)
+    release
+    end
+}
+
+script(local) MeridianCinderCrewHouse_TradeDecline {
+    msgbox(format("MILO: No? BEACON and the quench tank will keep arguing, then."))
+    release
+    end
+}
+
+script(local) MeridianCinderCrewHouse_TradeWrong {
+    bufferspeciesname(STR_VAR_1, VAR_0x8009)
+    msgbox(format("MILO: That's not a {STR_VAR_1}. Look for little coal lumps rolling around LANTERN TUNNEL."))
+    release
+    end
+}
+
+text MeridianCinderCrewHouse_TradeAsk {
+    format("MILO: My Chinchou used to light the deck for me on night runs. Now I work the kilns, and it keeps trying to swim in the quench tank!\pA {STR_VAR_1} would feel right at home here. Trade you my {STR_VAR_2} for one?")
+}
+
+text MeridianCinderCrewHouse_TradeDone {
+    format("MILO: BEACON's happiest near the water. Let it swim, and it'll light your way.")
 }

@@ -1,7 +1,13 @@
 mapscripts MeridianCopperholdHouse_MapScripts {}
 
 script MeridianCopperholdHouse_Parent {
-    msgbox(format("I fix tram cables for a living. I come home with grease up to my elbows!\pThe kids think it's the funniest thing in the world."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (!flag(FLAG_MERIDIAN_TRADE_HORSEA)) {
+        goto(MeridianCopperholdHouse_Trade)
+    }
+    msgbox(format("I fix tram cables for a living. I come home with grease up to my elbows!\pThe kids think it's the funniest thing in the world."))
+    release
 }
 
 script MeridianCopperholdHouse_Child {
@@ -10,4 +16,33 @@ script MeridianCopperholdHouse_Child {
 
 script MeridianCopperholdHouse_Television {
     msgbox(format("A show about bicycles is on. The host is pedaling very, very fast."), MSGBOX_SIGN)
+}
+
+// Phase 7 piece 2: NPC trade.
+script(local) MeridianCopperholdHouse_Trade {
+    ingame_trade(INGAME_TRADE_MERIDIAN_HORSEA, MeridianCopperholdHouse_TradeAsk, MeridianCopperholdHouse_TradeDecline, MeridianCopperholdHouse_TradeWrong, MeridianCopperholdHouse_TradeDone)
+    setflag(FLAG_MERIDIAN_TRADE_HORSEA)
+    release
+    end
+}
+
+script(local) MeridianCopperholdHouse_TradeDecline {
+    msgbox(format("No? Then it's grease to the elbows for me, as usual!"))
+    release
+    end
+}
+
+script(local) MeridianCopperholdHouse_TradeWrong {
+    bufferspeciesname(STR_VAR_1, VAR_0x8009)
+    msgbox(format("That's not a {STR_VAR_1}. They hum around the power lines up on WRACKYARD."))
+    release
+    end
+}
+
+text MeridianCopperholdHouse_TradeAsk {
+    format("The kids caught a Horsea at the harbor. It came up clutching this shiny scale!\pBut a {STR_VAR_1} would help me find breaks in the tram cables. Would you trade your {STR_VAR_1} for my {STR_VAR_2}?")
+}
+
+text MeridianCopperholdHouse_TradeDone {
+    format("Look after CURLY. That scale must mean something to it.")
 }

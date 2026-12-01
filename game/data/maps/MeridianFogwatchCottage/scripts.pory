@@ -1,5 +1,40 @@
 mapscripts MeridianFogwatchCottage_MapScripts {}
 
 script MeridianFogwatchCottage_Keeper {
-    msgbox(format("My brother steers a freight boat. If he can hear the horn, I can go back to sleep.\pWhen it goes quiet, we don't wait for the fog to lift. Somebody goes up to check it."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (!flag(FLAG_MERIDIAN_TRADE_DUSKULL)) {
+        goto(MeridianFogwatchCottage_Trade)
+    }
+    msgbox(format("My brother steers a freight boat. If he can hear the horn, I can go back to sleep.\pWhen it goes quiet, we don't wait for the fog to lift. Somebody goes up to check it."))
+    release
+}
+
+// Phase 7 piece 2: NPC trade.
+script(local) MeridianFogwatchCottage_Trade {
+    ingame_trade(INGAME_TRADE_MERIDIAN_DUSKULL, MeridianFogwatchCottage_TradeAsk, MeridianFogwatchCottage_TradeDecline, MeridianFogwatchCottage_TradeWrong, MeridianFogwatchCottage_TradeDone)
+    setflag(FLAG_MERIDIAN_TRADE_DUSKULL)
+    release
+    end
+}
+
+script(local) MeridianFogwatchCottage_TradeDecline {
+    msgbox(format("Fine, fine. FOGHORN and I will keep haunting the place."))
+    release
+    end
+}
+
+script(local) MeridianFogwatchCottage_TradeWrong {
+    bufferspeciesname(STR_VAR_1, VAR_0x8009)
+    msgbox(format("That's not an {STR_VAR_1}. They crackle about in the grass on FOGHORN WALK."))
+    release
+    end
+}
+
+text MeridianFogwatchCottage_TradeAsk {
+    format("This Duskull drifts round the horn house at night wrapped in an old cloth. It frightens the freight crews half to death!\pAn {STR_VAR_1} would be better company in the fog. Would you trade your {STR_VAR_1} for my {STR_VAR_2}?")
+}
+
+text MeridianFogwatchCottage_TradeDone {
+    format("FOGHORN won't let go of that cloth. I've given up asking what it's for.")
 }

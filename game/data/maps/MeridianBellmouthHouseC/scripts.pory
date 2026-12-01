@@ -3,6 +3,9 @@ mapscripts MeridianBellmouthHouseC_MapScripts {}
 script MeridianBellmouthHouseC_Merrit {
     lock
     faceplayer
+    if (flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_TRADE_KIRLIA)) {
+        goto(MeridianBellmouthHouseC_Trade)
+    }
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("The trick is trimming the wick when it isn't lit. I learned that on the other hand."))
     } else {
@@ -30,4 +33,33 @@ script MeridianBellmouthHouseC_Teo {
         }
     }
     release
+}
+
+// Phase 7 piece 2: NPC trade.
+script(local) MeridianBellmouthHouseC_Trade {
+    ingame_trade(INGAME_TRADE_MERIDIAN_KIRLIA, MeridianBellmouthHouseC_TradeAsk, MeridianBellmouthHouseC_TradeDecline, MeridianBellmouthHouseC_TradeWrong, MeridianBellmouthHouseC_TradeDone)
+    setflag(FLAG_MERIDIAN_TRADE_KIRLIA)
+    release
+    end
+}
+
+script(local) MeridianBellmouthHouseC_TradeDecline {
+    msgbox(format("No? Then SIR WICK and I will go on being quiet together."))
+    release
+    end
+}
+
+script(local) MeridianBellmouthHouseC_TradeWrong {
+    bufferspeciesname(STR_VAR_1, VAR_0x8009)
+    msgbox(format("That's no {STR_VAR_1}. You'd hear one before you saw it!"))
+    release
+    end
+}
+
+text MeridianBellmouthHouseC_TradeAsk {
+    format("This Kirlia turned up on my step holding a stone that shines like dawn. It won't put it down.\pIt's polite, but it's too quiet for this house. A {STR_VAR_1} would at least make some noise. Trade your {STR_VAR_1} for my {STR_VAR_2}?")
+}
+
+text MeridianBellmouthHouseC_TradeDone {
+    format("SIR WICK still has that stone. Maybe it's waiting for the right moment to use it.")
 }
