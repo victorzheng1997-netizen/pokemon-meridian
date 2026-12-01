@@ -48504,3 +48504,15 @@ diff --git a/src/battle_util.c b/src/battle_util.c
 +
              if (!lostItem->stolen && !lostItem->restoreAfterBattle)
                  continue;
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19460,7 +19460,7 @@
+ Pic: Elite Four Glacia
+ Gender: Female
+ Music: Female
+-AI: Check Bad Move / Try To Faint / Check Viability
++AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
+ 
+ Abomasnow
+ Level: 41
