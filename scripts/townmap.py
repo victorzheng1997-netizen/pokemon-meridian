@@ -145,6 +145,7 @@ TOWNS = {  # section: (cell, marker)
 POIS = {  # section: (cell, marker)
     'TIDE_CAVES': ((15, 12), 'cave'), 'LANTERN_TUNNEL': ((12, 12), 'cave'), 'DRY_DOCK': ((22, 7), 'poi'),
     'NEWMOON_ISLET': ((4, 10), 'islet'), 'SALVAGE_RIG': ((9, 10), 'rig'), 'DROWNED_GAUGE': ((10, 5), 'cave'),
+    'CLAY_RIDGES': ((18, 8), 'poi'),
 }
 ROUTES = {  # section: (polyline from end to end, the section's own cells, 'land'|'sea')
     'BRACKISH': ([(6, 13), (7, 13), (8, 13), (9, 13), (10, 13)], 'land'),
@@ -167,7 +168,7 @@ ROUTES = {  # section: (polyline from end to end, the section's own cells, 'land
 }
 EXTRA_LINKS = [  # direct town-to-town or town-to-POI joins drawn as road (no cells of their own)
     ((14, 13), (15, 12), 'land'), ((17, 12), (18, 12), 'land'), ((17, 7), (17, 8), 'land'), ((20, 7), (21, 7), 'land'),
-    ((21, 7), (22, 7), 'land'), ((14, 4), (15, 4), 'land'), ((12, 12), (12, 13), 'land'),
+    ((21, 7), (22, 7), 'land'), ((14, 4), (15, 4), 'land'), ((17, 8), (18, 8), 'land'), ((12, 12), (12, 13), 'land'),
     ((8, 8), (7, 9), 'sea'), ((4, 8), (5, 9), 'sea'),
 ]
 EXTRA_CELLS = {'GULLS_REST': [(5, 9), (7, 9)]}  # more cursor cells for a section (island)
