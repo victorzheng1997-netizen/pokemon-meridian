@@ -265,7 +265,31 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
        - Slateport drops from 3 places to 1, Route 119 from 6 to 4, and the hideout track from 3 to 2. Victory Road stays on the League rooms, as in Emerald.
        - Reedwater Loop keeps Route 119: `MUS_ROUTE118` is Emerald's placeholder that plays the Route 110 or 119 track depending on position, not a track of its own.
        - mGBA checked the arrival track on every changed map and both directions of every walkable seam. Evidence: `.local/qa/claude-p7-music/music-check.log`.
-     - Still to do: encounter and battle music.
+     - **Battle and encounter music approved (Victor, 2026-12-01; Sol reviewed the source).** All Emerald tracks. Plan page: https://claude.ai/artifact/RHonS3JaX2rKGYag7VofsM. Sol installs, Claude checks in mGBA.
+       1. **Jingles by trainer type** follow Emerald's choice for each type: 153 ordinary rows. Only the `Music:` field changes, on every rematch row too, and headers, order and classes stay.
+       2. **The Sluice crew** (33 rows) gets the Aqua jingle, and `TRAINER_CLASS_SLUICE_WORKER` joins `MUS_VS_AQUA_MAGMA` in `GetBattleBGM`. The Rig multi-battle gets the grunt theme and no new scripted cue.
+       3. **Vane:**
+          - `trainerbattle_no_intro` gains an optional trailing music argument, and Vane passes NO_MUSIC.
+          - `playbgm(MUS_ENCOUNTER_AQUA)` plays before both his first speech and his retry speech.
+          - `GetBattleBGM` checks for `TRAINER_MERIDIAN_VANE` in the regular-trainer branch and returns `MUS_VS_AQUA_MAGMA_LEADER`. His class stays Gentleman.
+       4. **Leaders play no jingle**, which takes NO_MUSIC on 16 calls:
+          - the seven Gym leaders that lack it (Isla, Tilda and Orrin keep their won pointers; Halda, Corwin, Renn and Petra get an explicit `NULL, NO_MUSIC`);
+          - all eight Gull's Rest Hall leader copies;
+          - Hall Iona.
+          - Claude's call: the rule covers rematches too.
+       5. **Darkrai** joins the Deoxys case in `BattleSetup_StartLegendaryBattle` (`MUS_RG_VS_DEOXYS`, Blur transition).
+       - **Kept:**
+         - a mixed two-trainer double uses opponent A's battle theme, the engine's rule;
+         - League Iona's and the E4's scripted cues stay unless the audio check finds a flash.
+       - **mGBA sign-off covers:**
+         - a rematch;
+         - a double with two separate trainers;
+         - a Gym leader with a won pointer and one without;
+         - a Hall leader;
+         - the Rig with each partner;
+         - Vane's first approach, his retry, the return trip and the cut-power silence;
+         - Darkrai and one unchanged survey Legendary;
+         - a legacy Continue.
   27. **Ending and credits:** the Hall of Fame, the credits and the return afterward.
 - **Cleanup, release checks and the guide (8):**
   28. **Code and file cleanup** (Victor, 2026-11-30). This runs once the content is final, after piece 27 and before the release checks, so the checks test the cleaned game.
