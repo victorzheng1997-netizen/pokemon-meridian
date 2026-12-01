@@ -15,7 +15,7 @@ Claude drafted this on 2026-11-30, and Victor approved it the same day: option A
 The roster is all regional species, so the regional Pokédex doesn't grow. The draw is early access, at Safari odds, to species that otherwise wait for Surf after Badge 8 or appear only rarely:
 
 - **Clay scrub (land):** Trapinch, Sandile, Mudbray, Gligar, Drilbur (otherwise Badge 5), Numel, Growlithe. Gible is rare.
-- **Pit ponds (fishing from the piers):** Goldeen, Barboach, Magikarp, Horsea (otherwise Badge 5) and Chinchou. Dratini is rare, with the Good and Super Rods.
+- **Pit ponds (fishing from the banks):** Goldeen, Barboach, Magikarp, Horsea (otherwise Badge 5) and Chinchou. Dratini is rare, with the Good and Super Rods.
 - **Reed beds (tall grass at the pond edges):** Lotad, Wooper, Surskit and Tympole. These keep the early catches easy.
 
 Levels are about 22–28, below Badge 5's juniors. Safari catches can't be battled down, so the starter parity rule isn't affected. Gible (land) and Dratini (Good and Super Rods) are 5% encounters each, so a 600-step trip should turn up about two rare encounters. With 4 Badges, no Gen 9 missing-Badge catch penalty applies at these levels (it starts above Lv 45).
@@ -48,16 +48,19 @@ Levels are about 22–28, below Badge 5's juniors. Safari catches can't be battl
 - **Time up or out of balls** sends the player back to the gatehouse. Emerald's warp points at Route 121, so Sol repoints it.
 - **Old saves.** Continue inside the Safari has to be handled, along with pending warps and repeat Continue, under the usual gates.
 
-## 4. Maps
+## 4. Maps (Claude's drafts, 2026-11-30)
 
-| Map | Size (about) | Content |
+All three outdoor maps use General + Lavaridge, like Kiln Road. Drafts are in `.local/qa/claude-p7-safari/` (`pit.py`, `ridge.py`, `kiln.py`, `clayturn.py`).
+
+| Map | Size | Content |
 | --- | --- | --- |
-| Clayturn Reserve Gate | Interior, Emerald-gate size | Reception desk, entry fee, rule sign, exit |
-| Reserve, west (Pit Ponds) | 40×30 | Flooded clay pits, fishing piers, reed edges |
-| Reserve, east (Ridge Scrub) | 40×30 | Red clay terraces, a one-way ledge loop, sand patches |
-| Reserve, north (Kiln Ruins) | 30×24 | Old kiln chimneys as the landmark, a rest hut and a few hidden items |
+| Clayturn Town | 46×24 → **52×24** | The main road runs on east to a green-roofed Reserve gatehouse (the Drivers' Rest assembly) at (44–48, 4–8), door (46,8), sign (43,9). Columns 0–43 are unchanged, so every existing event keeps its coordinates. |
+| Reserve Gate | Emerald's Safari entrance interior (`LAYOUT_ROUTE121_SAFARI_ZONE_ENTRANCE`) | Desk, fee and rules |
+| Pit Ponds (west) | 40×30 | The Old Pit, a big flooded clay pit with drying racks on its dredged bank, a reed pond and a small west pit. The lodge door (32,22) is where the player arrives. The trunk path runs north to Kiln Ruins, and the plaza runs east to Ridge Scrub. |
+| Ridge Scrub (east) | 40×30 | Clay mounds, scrub, and the Red Terrace (a raised clay yard with stairs). An east lane drops over two one-way ledges back to the plaza. |
+| Kiln Ruins (north) | 40×24 | The sealed old kiln in its walled clay yard (stairs at its east end), and a rest hut at door (32,9) using Emerald's Safari rest house interior |
 
-The three outdoor areas connect in a loop with the gate between them, so a 600-step visit can see everything once. Every map has a landmark and a clear next turn. Each is scored to 9 before sign-off.
+**Connections:** Pit Ponds ↔ Ridge Scrub side by side (offset 0, crossing on rows 23–24). Kiln Ruins sits over both, at offset 20 over Pit Ponds and −20 over Ridge Scrub. Its paths meet Pit Ponds' trunk (Pit x 28–29) and Ridge Scrub's path (Ridge x 10–11). The loop is plaza → Pit Ponds → Kiln Ruins → Ridge Scrub → plaza, about 230 steps, so a 600-step visit can see everything once. Every map is scored to 9 before sign-off.
 
 ## 5. Decisions (Victor, 2026-11-30)
 
