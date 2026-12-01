@@ -41,6 +41,26 @@ EVOLUTION_SHOPS = {
     "MeridianCrownLandingMarket": ("Late Market's second counter", "MeridianCrownLandingMarket_Stock2",
                                   "MeridianCrownLandingMarket_Clerk2"),
 }
+PHASE7_GIFTS = {
+    "MeridianReedcrossMenderHouse": (1, "Reedcross Mender's house (one-time Lv. 10 starter choice)",
+                                      ("TREECKO", "TORCHIC", "MUDKIP")),
+    "MeridianClayturnDriversRest": (3, "Clayturn drivers' rest (one-time Lv. 15 gift)", ("EEVEE",)),
+    "MeridianOldQuarryRoad": (3, "Old Quarry Road (one-time Egg after the Super Repel)", ("LARVITAR",)),
+    "MeridianBellmouthMuseum": (4, "Bellmouth Museum (one-time Lv. 20 fossil choice)", ("LILEEP", "ANORITH")),
+    "MeridianWindbreakHearthHouse": (6, "Windbreak Hearth House (one-time Egg)", ("RIOLU",)),
+    "MeridianGullsRestHeights": (HALL_OF_FAME_STAGE, "Iona's debrief (one-time Lv. 5 gift)", ("BELDUM",)),
+}
+TRADE_SITES = {
+    "MeridianLanternEastHouse": (0, "Wren in Lantern Town", "MACHOP"),
+    "MeridianReedcrossEastHouse": (1, "Maren in Reedcross", "SHELLOS"),
+    "MeridianCinderCrewHouse": (2, "Milo in Cinder Quay after his Burn Heals", "CHINCHOU"),
+    "MeridianBellmouthHouseC": (4, "Merrit in Bellmouth", "KIRLIA"),
+    "MeridianFogwatchCottage": (4, "Odile in Fogwatch", "DUSKULL"),
+    "MeridianCopperholdHouse": (5, "Tess in Copperhold", "HORSEA"),
+    "MeridianWindbreakBunkhouse": (6, "Bram in Windbreak", "MACHOKE"),
+    "MeridianCrownLandingHouseA": (8, "Ansel in Crown Landing", "GRAVELER"),
+}
+TRADE_CALL = re.compile(r"\bingame_trade\(\s*INGAME_TRADE_MERIDIAN_(\w+)\s*,")
 EVOLUTION = re.compile(
     r"\{\s*(EVO_\w+),\s*(\w+),\s*SPECIES_(\w+)"
     r"(?:,\s*CONDITIONS\((.*?)\))?\s*\}",
@@ -148,9 +168,38 @@ def describe_evolution(parent, method, parameter, conditions, form):
     raise ValueError(f"Availability needs a rule for {method}, {parameter}, {conditions}")
 
 
-def script_sources(game, shop_stages, item_requirements, starter_count):
+def trade_sources(engine, wild, blocks, aliases, names):
+    data = (engine / "src/data/trade.h").read_text()
+    entries = dict(re.findall(r"(?m)^    \[INGAME_TRADE_MERIDIAN_(\w+)\]\s*=\s*\{(.*?)^    \},", data, re.S))
+    if entries.keys() != {trade for _, _, trade in TRADE_SITES.values()}:
+        raise ValueError("Could not match the engine's Meridian trade entries to their locations")
+    for site_stage, site, trade in TRADE_SITES.values():
+        entry = entries[trade]
+        requested = re.search(r"\.requestedSpecies\s*=\s*SPECIES_(\w+)", entry)[1]
+        offered = re.search(r"\.species\s*=\s*SPECIES_(\w+)", entry)[1]
+        item = re.search(r"\.heldItem\s*=\s*(ITEM_\w+)", entry)[1]
+        if requested not in wild:
+            raise ValueError(f"Could not verify a direct wild source for {site}'s requested Pokémon")
+        stage = max(site_stage, min(badges for badges, _ in wild[requested]))
+        detail = f"Trade {names[requested]} to {site}"
+        species = offered
+        for method, _, target, conditions in evolution_steps(blocks[aliases.get(offered, offered)]):
+            if method == "EVO_TRADE" and not conditions:
+                species = target
+                detail += f" ({names[offered]} evolves on arrival)"
+                break
+        if species == "SHELLOS_EAST":
+            species = "SHELLOS"
+            detail += " for East Sea Shellos"
+        if item != "ITEM_NONE":
+            held = item.removeprefix("ITEM_").replace("_", " ").title()
+            detail += f" (holding {held})"
+        yield species, stage, detail, item, f"held by {names[species]} received from {site}"
+
+
+def script_sources(game, shop_stages, item_requirements, starters, order):
     items = {}
-    pokemon = {}
+    pokemon = defaultdict(list)
     survey = []
     for path in sorted((game / "data/maps").glob("Meridian*/scripts.pory")):
         script = path.read_text()
@@ -166,14 +215,33 @@ def script_sources(game, shop_stages, item_requirements, starter_count):
                     items[item] = stage, shop
             script = script[:mart.start()] + script[mart.end():]
 
-        expected_gifts = starter_count if path.parent.name == "MeridianLab" else 0
+        expected_gifts = 0
+        if path.parent.name == "MeridianLab":
+            gift = re.search(r"(?m)^script\(local\) MeridianLab_GiveStarters \{\n([\s\S]*?)^\}", script)
+            gate = ("if (flag(FLAG_BADGE04_GET) && (!flag(FLAG_MERIDIAN_GIFT_STARTER_A) "
+                    "|| !flag(FLAG_MERIDIAN_GIFT_STARTER_B))) {\n        call(MeridianLab_GiveStarters)")
+            if (gift is None or gate not in script
+                    or set(re.findall(r"\bSPECIES_(\w+)\b", gift[1])) != set(starters)
+                    or gift[1].count("givemon(VAR_0x8006, 15)") != 2):
+                raise ValueError("Could not verify Larch's two starter gifts after Badge 4")
+            for starter in starters:
+                pokemon[starter].append((4, "Larch's lab, one-time Lv. 15 gift if unpicked, after the Signal Badge"))
+            expected_gifts = len(starters) + 3  # Two starter gifts and the shared Egg script.
+        if path.parent.name in PHASE7_GIFTS:
+            stage, source, species = PHASE7_GIFTS[path.parent.name]
+            if not all(re.search(rf"\bSPECIES_{name}\b", script) for name in species):
+                raise ValueError(f"Could not verify the Phase 7 gift in {path.parent.name}")
+            for name in species:
+                if name in order:
+                    pokemon[name].append((stage, source))
+            expected_gifts = 1
         if path.parent.name == CROWN_FERRY_OFFICE:
             npc = re.search(rf"(?m)^script {CROWN_FERRY_CLERK} \{{\n([\s\S]*?)^\}}", script)
             gift = re.search(r"\bgivemon\(SPECIES_LAPRAS,\s*(\d+)\)", npc[1]) if npc else None
             gate = "if (flag(FLAG_MERIDIAN_SURF_RECEIVED) && !flag(FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED))"
             if gift is None or gate not in npc[1][:gift.start()]:
                 raise ValueError("Could not verify the Crown Landing Lapras gift after HM03")
-            pokemon["LAPRAS"] = 8, f"Crown Landing Ferry Office (one-time Lv. {gift[1]} gift after Iona gives HM03)"
+            pokemon["LAPRAS"].append((8, f"Crown Landing Ferry Office (one-time Lv. {gift[1]} gift after Iona gives HM03)"))
             expected_gifts = 1
 
         # Require explicit source coverage for new gifts, shops, and other sources.
@@ -188,8 +256,13 @@ def script_sources(game, shop_stages, item_requirements, starter_count):
             survey.append(("Manaphy", "1 on hatch", "Farwater Shoals south sandbar",
                            "restoration, one-time Egg gift with room in the party"))
         tokens.update(event.get("item") for event in events["bg_events"] if event.get("type") == "hidden_item")
-        gifts = re.findall(r"\b(?:givemon|giveegg)\s*\(", script)
+        gifts = re.findall(r"\b(?:(?:givemon|giveegg)\s*\(|call\(MeridianGift_GiveEgg\))", script)
         wild_or_trade = re.findall(r"\b(?:setwildbattle|dowildbattle|in_game_trade|trade)\s*\(", script, re.I)
+        trade_site = TRADE_SITES.get(path.parent.name)
+        if TRADE_CALL.findall(script) != ([trade_site[2]] if trade_site else []):
+            raise ValueError(f"Could not verify the Meridian trade in {path.parent.name}")
+        if len(re.findall(r"\bingame_trade\s*\(", script)) != (1 if trade_site else 0):
+            raise ValueError(f"Model the new trade in {path.parent.name}")
         expected_static_battles = 0
         if path.parent.name in SURVEY_SOURCES:
             site, species = SURVEY_SOURCES[path.parent.name]
@@ -212,10 +285,10 @@ def script_sources(game, shop_stages, item_requirements, starter_count):
             )
             if encounters is None or "flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)" not in script:
                 raise ValueError("Could not verify the Rayquaza encounter after the arrival scene")
-            pokemon["RAYQUAZA"] = 8, (
+            pokemon["RAYQUAZA"].append((8,
                 f"Headland Ledge (Lv. {encounters[2]} after shutdown and arrival, "
                 f"Lv. {encounters[1]} after the Hall of Fame)"
-            )
+            ))
             expected_static_battles = 2
         native_daycare = {"Route117_EventScript_DaycareMan", "Route117_PokemonDayCare_EventScript_DaycareWoman"}
         event_scripts = {event["script"] for event in events["object_events"] if event.get("script")}
@@ -253,6 +326,24 @@ def wild_sources(engine, tables):
     return sources
 
 
+def evolve_sources(reachable, incoming, items):
+    while True:
+        previous = reachable.copy()
+        for species, options in incoming.items():
+            for rule in options:
+                if rule.parent not in reachable:
+                    continue
+                stage = rule.earliest(reachable[rule.parent], items)
+                if stage is not None and (species not in reachable or stage < reachable[species]):
+                    reachable[species] = stage
+        if reachable == previous:
+            return reachable
+
+
+def badge_label(stage):
+    return "Hall of Fame" if stage == HALL_OF_FAME_STAGE else f"{stage} badge{'s' if stage != 1 else ''}"
+
+
 def render(engine, game, order, starters, tables, shop_stages):
     blocks, aliases = engine_species(engine)
     item_config = (engine / "include/config/item.h").read_text()
@@ -287,7 +378,11 @@ def render(engine, game, order, starters, tables, shop_stages):
 
     wild = wild_sources(engine, tables)
     item_requirements = {rule.item for options in incoming.values() for rule in options if rule.item}
-    items, scripted, survey = script_sources(game, shop_stages, item_requirements, len(starters))
+    items, scripted, survey = script_sources(game, shop_stages, item_requirements, starters, order)
+    for species, stage, detail, item, item_source in trade_sources(engine, wild, blocks, aliases, names):
+        scripted[species].append((stage, detail))
+        if item in item_requirements and (item not in items or stage < items[item][0]):
+            items[item] = stage, item_source
     if scripted.keys() - set(order):
         raise ValueError("A scripted Pokémon is missing from the regional order")
     held_sources = defaultdict(list)
@@ -305,29 +400,15 @@ def render(engine, game, order, starters, tables, shop_stages):
         if item not in items or earliest < items[item][0]:
             items[item] = earliest, " or ".join(sorted(label for stage, label in sources if stage == earliest))
 
-    reachable = {species: (min(badges for badges, _ in locations), None) for species, locations in wild.items()}
-    for species, (stage, _) in scripted.items():
-        if species not in reachable or stage < reachable[species][0]:
-            reachable[species] = stage, None
-    reachable.update({species: (0, species) for species in starters})
-    legacy = set(LEGACY_STARTERS)
-    while True:
-        previous = (reachable.copy(), legacy.copy())
-        for species, options in incoming.items():
-            for rule in options:
-                if rule.parent in reachable:
-                    parent_stage, choice = reachable[rule.parent]
-                    stage = rule.earliest(parent_stage, items)
-                    if stage is not None and (species not in reachable or stage < reachable[species][0]):
-                        reachable[species] = stage, choice
-                if rule.parent in legacy and rule.earliest(0, items) is not None:
-                    legacy.add(species)
-        if (reachable, legacy) == previous:
-            break
-
-    unrestricted = sum(choice is None for _, choice in reachable.values())
-    choices = Counter(choice for _, choice in reachable.values() if choice)
-    fresh_totals = sorted({unrestricted + choices[starter] for starter in starters})
+    base = {species: min(badges for badges, _ in locations) for species, locations in wild.items()}
+    for species, locations in scripted.items():
+        base[species] = min(badges for badges, _ in wild.get(species, []) + locations)
+    by_starter = {starter: evolve_sources({**base, starter: 0}, incoming, items) for starter in starters}
+    legacy = evolve_sources(dict.fromkeys(LEGACY_STARTERS, 0), incoming, items)
+    reachable = {species: min(stages[species] for stages in by_starter.values() if species in stages)
+                 for species in set().union(*by_starter.values())}
+    unrestricted = len(set.intersection(*(set(stages) for stages in by_starter.values())))
+    fresh_totals = sorted({len(stages) for stages in by_starter.values()})
     per_save = str(fresh_totals[0]) if len(fresh_totals) == 1 else f"{fresh_totals[0]}–{fresh_totals[-1]}"
     lines = [
         "# Meridian regional availability", "",
@@ -335,23 +416,25 @@ def render(engine, game, order, starters, tables, shop_stages):
         "- The report covers a fresh local save through the League route and Ferry Run after the Hall of Fame.",
         "- A zero-badge source may still require clearing the rival battle at the Route 1 gate. Level requirements describe when an evolution can occur and can require substantial training.",
         "- Surf encounters require HM03 from Iona at Crown Landing after the Glacier Badge. Victory Strait also requires shutting down the Drowned Gauge transmitter.",
-        f"- {len(wild)} regional species have direct wild sources. {unrestricted} entries can be obtained independently of starter choice. Each fresh save adds the chosen starter line "
-        + "(" + ", ".join(f"{names[starter]}: {choices[starter]} entries" for starter in starters) + ").",
+        f"- {len(wild)} regional species have direct wild sources. {unrestricted} entries can be obtained independently of starter choice. Larch gives the two unpicked starters after the Signal Badge.",
         f"- One fresh save can obtain {per_save} of the {len(order)} entries under the listed conditions.",
-        f"- Across all starter choices, {len(reachable)} entries have a fresh-save source. The starter lines are mutually exclusive on one save.",
-        f"- {sum(stage == 1 for stage, _ in reachable.values())} regional entries first become obtainable after the Shoal Badge, which opens Tidetop Trail and Reedbud Town.",
-        f"- {sum(stage == 2 for stage, _ in reachable.values())} regional entries first become obtainable after the Reed Badge, which opens Sedge Flats.",
-        f"- {sum(stage == 3 for stage, _ in reachable.values())} regional entries first become obtainable after the Kiln Badge, which opens Kiln Road and Bellmouth.",
-        f"- {sum(stage == 4 for stage, _ in reachable.values())} regional entries first become obtainable after the Signal Badge and Pell's lead open Foghorn Walk.",
-        f"- {sum(stage == 5 for stage, _ in reachable.values())} regional entries first become obtainable after the Dock Badge opens Wrackyard.",
-        f"- {sum(stage == 6 for stage, _ in reachable.values())} regional entries first become obtainable after the Copper Badge opens Copperline.",
-        f"- {sum(stage == 7 for stage, _ in reachable.values())} regional entries first become obtainable after the Summit Badge and Pell's survey open Cloudstep Path.",
-        f"- {sum(stage == 8 for stage, _ in reachable.values())} regional entries first become obtainable in the Glacier Badge stretch, from Coldrun Pass through Victory Strait.",
-        f"- {sum(stage == HALL_OF_FAME_STAGE for stage, _ in reachable.values())} regional entries first become obtainable after the Hall of Fame.",
+        f"- Across all starter choices, {len(reachable)} entries have a fresh-save source. Badge counts below use the earliest stage across those choices.",
+        f"- {sum(stage == 1 for stage in reachable.values())} regional entries first become obtainable after the Shoal Badge, which opens Tidetop Trail and Reedbud Town.",
+        f"- {sum(stage == 2 for stage in reachable.values())} regional entries first become obtainable after the Reed Badge, which opens Sedge Flats.",
+        f"- {sum(stage == 3 for stage in reachable.values())} regional entries first become obtainable after the Kiln Badge, which opens Kiln Road and Bellmouth.",
+        f"- {sum(stage == 4 for stage in reachable.values())} regional entries first become obtainable from the Signal Badge onward, including Foghorn Walk after Pell's lead.",
+        f"- {sum(stage == 5 for stage in reachable.values())} regional entries first become obtainable after the Dock Badge opens Wrackyard.",
+        f"- {sum(stage == 6 for stage in reachable.values())} regional entries first become obtainable after the Copper Badge opens Copperline.",
+        f"- {sum(stage == 7 for stage in reachable.values())} regional entries first become obtainable after the Summit Badge and Pell's survey open Cloudstep Path.",
+        f"- {sum(stage == 8 for stage in reachable.values())} regional entries first become obtainable in the Glacier Badge stretch, from Coldrun Pass through Victory Strait.",
+        f"- {sum(stage == HALL_OF_FAME_STAGE for stage in reachable.values())} regional entries first become obtainable after the Hall of Fame.",
         "- Wild percentages describe species selection after an encounter starts. Fishing odds are per rod. Locations list a time of day wherever a table varies.",
         "- Friendship and time requirements use the pinned engine's rules. Time-dependent evolutions require a working in-game clock.",
-        "- Trainer sightings can add seen records. Clayturn's Day Care opens after the Kiln Badge. The counts use wild, starter, gift and evolution sources. Link trades are unavailable.",
-        "- Wild Wooper and Zigzagoon are their original forms. The cave encounter is West Sea Shellos. Own Tempo Rockruff and Dusk Lycanroc have no fresh-save source.",
+        "- Trainer sightings can add seen records. Clayturn's Day Care opens after the Kiln Badge. The counts use wild, starter, gift, NPC trade and evolution sources. Link trades are unavailable.",
+        "- Wild Wooper and Zigzagoon are their original forms. Wild Shellos are West Sea. Maren trades East Sea Shellos, which evolves into East Sea Gastrodon at Lv. 30. Own Tempo Rockruff and Dusk Lycanroc have no fresh-save source.",
+        "- [Non-regional gifts](phase7/GIFTS.md) include Treecko or Torchic at Reedcross, Eevee at Clayturn, the Larvitar Egg on Old Quarry Road, Lileep or Anorith at Bellmouth Museum, the Riolu Egg at Windbreak, and Iona's postgame Beldum.",
+        *(["- The prepared engine disables Bag use for trade-held evolution items. The Reaper Cloth and Dragon Scale are obtainable, with Dusknoir and Kingdra still unavailable."]
+          if held_item_mode[1] == "FALSE" else []),
         "", "| No. | Pokémon | Earliest availability | Source or requirement |",
         "| --- | --- | --- | --- |",
     ]
@@ -360,8 +443,7 @@ def render(engine, game, order, starters, tables, shop_stages):
         details = [location for _, location in wild[species]] if species in wild else []
         if species in starters:
             details.append("Larch's lab, choose this starter at Lv. 5")
-        if species in scripted:
-            details.append(scripted[species][1])
+        details.extend(location for _, location in scripted.get(species, []))
         for rule in options:
             action = f"{names[rule.parent]} → {rule.form + ' form, ' if rule.form else ''}{rule.description}"
             if rule.item and rule.item in items:
@@ -370,11 +452,14 @@ def render(engine, game, order, starters, tables, shop_stages):
                 action += " (unavailable here)"
             details.append(action)
         if species in reachable:
-            stage, choice = reachable[species]
-            availability = ("Hall of Fame" if stage == HALL_OF_FAME_STAGE
-                            else f"{stage} badge{'s' if stage != 1 else ''}")
-            if choice:
-                availability += f" · Choose {names[choice]}"
+            stage = reachable[species]
+            availability = badge_label(stage)
+            early_starters = [names[starter] for starter, stages in by_starter.items() if stages.get(species) == stage]
+            if len(early_starters) < len(starters):
+                availability += f" · Choose {' or '.join(early_starters)}"
+                all_stages = [stages[species] for stages in by_starter.values() if species in stages]
+                if len(all_stages) == len(starters) and len(set(all_stages)) == 2:
+                    availability += f" · {badge_label(max(all_stages))} otherwise"
         elif species in legacy:
             availability = "Legacy save only"
             if species in LEGACY_STARTERS:
