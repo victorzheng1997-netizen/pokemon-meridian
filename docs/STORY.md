@@ -124,3 +124,9 @@ The rival uses the protagonist art the player didn't choose, as in Emerald, but 
 They replace the old placeholder rival everywhere: every story battle, the Arena Brain (ARENA TYCOON ROWAN/MARIN), the finale tag battle and the rematches. Internal script and trainer names keep the old IDs for save compatibility.
 
 Built and accepted 2026-11-30: Sol's `4711633`, `d469f27` and `77fc774`, ROM `619fde01…`. Defeat flags are shared, and the `0x2A9` migration kept legacy wins. Copperline's trainer #954 is renamed Merryn to avoid a name clash.
+
+## Postgame
+
+### Iona's Rematch
+
+Iona opens her final rematch at Gull's Rest Rematch Hall after the Farwater rig chapter. Her ace is Lv. 70. This is a late postgame battle. Train the whole party before you challenge her. If the Lv. 72 band is rough, try a Lv. 74 lead with teammates around Lv. 70. Bring answers to her rain team as well as Metagross.
