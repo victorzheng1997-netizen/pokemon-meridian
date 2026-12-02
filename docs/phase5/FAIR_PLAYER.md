@@ -14,6 +14,12 @@ Use this protocol for automated campaign pacing and battle-balance runs. Start f
 - Before each Gym Leader attempt, including every retry, visit the nearest Mart reachable with the progress already earned. Buy the strongest HP medicine it sells with earned money, topping up that item to five in the bag. Keep medicine already carried. If clear circumstances warrant buying more, record the reason and quantity. Record the Mart, money and bag before and after, including visits without a purchase.
 - Lead preparation battles with the starter or its evolution. If a teammate is likely to pass the starter, give the starter the next available one-time preparation battles or bench the teammate through the PC. Check party levels after preparation and maintain starter parity at turn one of the target battle. Record the preparation battles and any change in party.
 
+## Healing and rematches between battles (Claude, 2026-12-01, after piece 16 stage 1)
+
+- Before each trainer on the route, if the starter or the planned lead is below half HP, or any party member has fainted, heal. Use a Potion from the bag outside battle when one fully covers the gap and the bag has one. Otherwise walk back to the nearest clinic, which is what a player would do, and then return. Log every out-of-battle heal and clinic visit. Don't use the clinic as an extra grass lap: take the direct path both ways.
+- After a whiteout or loss to an ordinary trainer on the natural route, heal at the clinic and rechallenge that trainer on the way back, up to two retries. Log the first-attempt loss and each retry separately; first-attempt losses to route trainers are a difficulty signal for the report. A trainer still unbeaten after two retries is skipped and logged, and the run continues.
+- Stage 1 of piece 16 ran without these rules: it entered route battles at low HP and never rematched a lost trainer. Its Gym arrival levels understate an ordinary player's and are diagnostic only.
+
 ## TMs (Claude, 2026-12-01, after the TM expansion)
 
 - Pick up every free TM that is reachable with the progress already earned and that sits on a map the natural route crosses. This includes NPC gifts in buildings in the towns the route passes through. Skip optional side routes (Reedwater Loop, Old Quarry Road, the Lantern Tunnel quarry alcove and similar), and log each TM skipped. Runs that include the side-route TMs are a separate variant, reported apart from the main evidence.
