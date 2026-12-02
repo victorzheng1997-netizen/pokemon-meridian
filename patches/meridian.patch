@@ -5851,7 +5851,7 @@ index 89a2bf4c..9e2118a6 100644
      WarpIntoMap();
  }
  
-@@ -211,7 +212,15 @@ void NewGameInitData(void)
+@@ -211,7 +212,16 @@ void NewGameInitData(void)
      ResetFanClub();
      ResetLotteryCorner();
      UpdateDailySeed();
@@ -5864,6 +5864,7 @@ index 89a2bf4c..9e2118a6 100644
 +        FlagSet(FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED);
 +        SetLastHealLocationWarp(HEAL_LOCATION_MERIDIAN_HOME);
 +        FlagSet(FLAG_SYS_B_DASH);
++        FlagSet(FLAG_MERIDIAN_EXP_SHARE);
 +    }
      if (IS_FRLG)
          RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
