@@ -30,7 +30,7 @@ script MeridianColdrun_Pass {
 
 script MeridianColdrun_Finn {
     if (flag(FLAG_BADGE08_GET)) {
-        msgbox(format("Eight badges! The pass is open. I'm heading over to CROWN LANDING. Bet I beat you there!"), MSGBOX_NPC)
+        msgbox(format("Eight BADGES! The pass is open. I'm heading over to CROWN LANDING. Bet I beat you there!"), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
         msgbox(format("Ours missed a whole hour. MINA had water moving through it the whole time. How does a gauge forget that?"), MSGBOX_NPC)
     } else {

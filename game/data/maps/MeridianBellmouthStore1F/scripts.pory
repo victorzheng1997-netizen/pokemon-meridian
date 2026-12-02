@@ -18,7 +18,7 @@ script MeridianBellmouthStore1F_Mae {
         msgbox(format("If you came for one Potion, I'll sell you one Potion. My boss won't hear a word from me."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("Let me clear a bit of counter for that badge."))
+            msgbox(format("Let me clear a bit of counter for that BADGE."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("For the cliff road? Put the medicine somewhere it won't get wet."))
@@ -35,7 +35,7 @@ script MeridianBellmouthStore1F_Solly {
         msgbox(format("I bought six Poké Balls for my first trip. I dropped two just trying to get one out of the bag."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("My first badge was a lot less shiny after a week in my pocket."))
+            msgbox(format("My first BADGE was a lot less shiny after a week in my pocket."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("PELL's usually the one who tells us to slow down. Did you see him go?"))

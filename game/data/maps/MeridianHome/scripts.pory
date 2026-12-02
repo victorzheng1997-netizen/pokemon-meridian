@@ -11,7 +11,7 @@ script MeridianHome_Mara {
             msgbox(format("AUNT JUNE: There! You two look much better. Come home whenever you need a rest."))
         }
     } else {
-        msgbox(format("AUNT JUNE: Up already, {PLAYER}? PROF. LARCH came by before I'd put the kettle on.\pHis lab's north of the beacon square. Go see what couldn't wait."))
+        msgbox(format("AUNT JUNE: Oh! You're up! Good, because PROF. LARCH was knocking before I'd even put the kettle on.\pHe looked like he'd seen a ghost Pokémon! His lab's just north of the beacon square.\pGo on, before he wears a hole in the floor!"))
     }
     release
 }

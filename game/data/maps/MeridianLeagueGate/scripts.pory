@@ -75,10 +75,10 @@ script MeridianLeagueGate_BadgeCheck {
     lockall
     call(MeridianLeagueGate_HasBadges)
     if (var(VAR_RESULT) == TRUE) {
-        msgbox(format("All eight badges. Take a good look back at the road you walked. Then go on through."))
+        msgbox(format("All eight BADGES. Take a good look back at the road you walked. Then go on through."))
         setflag(FLAG_TEMP_2)
     } else {
-        msgbox(format("Come back when you've earned all eight badges. We'll be here."))
+        msgbox(format("Come back when you've earned all eight BADGES. We'll be here."))
         closemessage
         applymovement(LOCALID_PLAYER, moves(walk_down))
         waitmovement(0)
@@ -87,5 +87,5 @@ script MeridianLeagueGate_BadgeCheck {
 }
 
 script MeridianLeagueGate_Guard {
-    msgbox(format("The arch is where we check your badges."), MSGBOX_NPC)
+    msgbox(format("The arch is where we check your BADGES."), MSGBOX_NPC)
 }

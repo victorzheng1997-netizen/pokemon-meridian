@@ -10,7 +10,7 @@ script MeridianLanternSurveyHouse_Volunteer {
     if (flag(FLAG_MERIDIAN_ITEMFINDER_RECEIVED)) {
         msgbox(format("I let the kids call out the numbers while I write. They shout zero loudest. That's how I know they've got it right."))
     } else {
-        msgbox(format("Working the survey for PROF. LARCH? Folks drop all sorts along these trails.\pTake this spare DOWSING MACHINE. Switch it on and it chimes when something's hidden nearby."))
+        msgbox(format("You're helping PROF. LARCH with the survey? Bless you! Folks drop all sorts of things along these trails, you know.\pHere, take my spare DOWSING MACHINE. Switch it on, and it chimes when something's hidden nearby!"))
         checkitemspace(ITEM_ITEMFINDER, 1)
         if (var(VAR_RESULT) == TRUE) {
             giveitem(ITEM_ITEMFINDER)

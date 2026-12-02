@@ -5,7 +5,7 @@ script MeridianReedwaterLoop_WestWarden {
 }
 
 script MeridianReedwaterLoop_EastWarden {
-    msgbox(format("The old weir still catches the current. I nearly lost my boots checking it.\pIsla lets REED BADGE holders through. Come back when you've earned yours!"), MSGBOX_NPC)
+    msgbox(format("The old weir still catches the current. I nearly lost my boots checking it!\pISLA lets REED BADGE holders through. Come back when you've earned yours!"), MSGBOX_NPC)
 }
 
 script MeridianReedwaterLoop_WestSign {

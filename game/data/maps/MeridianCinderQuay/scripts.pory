@@ -45,7 +45,7 @@ script MeridianCinderQuay_FreightSign {
 
 script MeridianCinderQuay_Foreman {
     if (flag(FLAG_BADGE03_GET)) {
-        msgbox(format("TILDA gave you the badge? Nice work. Take the lane beside the GYM. It'll carry you past the brickworks to BELLMOUTH CITY."), MSGBOX_NPC)
+        msgbox(format("TILDA gave you the BADGE? Nice work! Not many walk out of that heat still smiling.\pTake the lane beside the GYM. It'll carry you past the brickworks to BELLMOUTH CITY."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
         msgbox(format("You found the return sheet? TILDA's already thrown open the practice floor. Go on in."), MSGBOX_NPC)
     } else {

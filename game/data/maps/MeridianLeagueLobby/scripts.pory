@@ -53,7 +53,7 @@ script MeridianLeagueLobby_Visitor {
 
 script MeridianLeagueLobby_SendOff {
     lockall
-    msgbox(format("Eight badges and the whole coast behind you. Good luck in there."))
+    msgbox(format("Eight BADGES and the whole coast behind you. Good luck in there."))
     closemessage
     applymovement(LOCALID_MERIDIAN_LEAGUE_LEFT_GUARD, moves(walk_left, face_down))
     applymovement(LOCALID_MERIDIAN_LEAGUE_RIGHT_GUARD, moves(walk_right, face_down))

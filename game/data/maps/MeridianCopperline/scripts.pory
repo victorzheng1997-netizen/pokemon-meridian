@@ -90,7 +90,7 @@ script MeridianCopperline_HardStone {
 script MeridianCopperline_Lis {
     trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_LIS, MeridianCopperline_LisIntro, MeridianCopperline_LisLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_COPPERLINE_LIS, MeridianCopperline_LisRematchIntro, MeridianCopperline_LisLost)
-    msgbox(format("Corwin's birds dive fast. Electric moves knock them right out of the sky.\pThere's Manectric in the grass back there, if you need one."), MSGBOX_NPC)
+    msgbox(format("CORWIN's birds dive fast. Electric moves knock them right out of the sky.\pThere's Manectric in the grass back there, if you need one."), MSGBOX_NPC)
 }
 
 text MeridianCopperline_LisIntro {
@@ -118,7 +118,7 @@ text MeridianCopperline_RhoLost {
 script MeridianCopperline_Thane {
     trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_THANE, MeridianCopperline_ThaneIntro, MeridianCopperline_ThaneLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_COPPERLINE_THANE, MeridianCopperline_ThaneRematchIntro, MeridianCopperline_ThaneLost)
-    msgbox(format("Boldore can tough out a Flying move. That's handy against a Flying Gym."), MSGBOX_NPC)
+    msgbox(format("Boldore can tough out a Flying move. That's handy against a Flying GYM."), MSGBOX_NPC)
 }
 
 text MeridianCopperline_ThaneIntro {

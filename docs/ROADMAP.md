@@ -253,7 +253,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
   22. **Interiors and stand-in assemblies** (Neon builds, Claude scores; Victor, 2026-12-01): the shared furniture sets, the barge, the Pump House, the weir, the headframe and the lamps.
   23. **Frontier Pass map screen**, redrawn for Gull's Rest.
 - **Words, art and sound (4):**
-  24. **Full dialogue read**, aiming for Gen 3 warmth and a distinct voice per speaker, and checked in mGBA.
+  24. **Full dialogue read**, aiming for Gen 3 warmth and a distinct voice per speaker, and checked in mGBA. **Done by Claude 2026-12-01**, awaiting Vic's read in piece 30. Claude read every story and NPC line in all 144 maps and rewrote 51 strings, mostly in Act 1, where the voice was flattest: June, Larch, the rival, Nora, Gemma, Isla and Tilda. Speakers stayed distinct, and no line changes a flag, branch or item. A casing sweep made BADGE, GYM, LEAGUE, ELITE FOUR and CHAMPION uppercase in 19 more strings, in the Gen 3 style. ROM `9630402c…`, and the validator passed 144 maps. In mGBA, the revised Windbreak and League Gate lines show with correct wraps and page breaks. Hale's pre-battle line wasn't seen because the fixture save had already beaten him; that edit only changes casing. Drafts and tools are in `.local/qa/claude-p7-dialogue/`.
   25. **Art audit:** the native-resolution art pass and the original artwork left open from Phase 1.
   26. **Music, sound and seams, as in Emerald:**
      - every area uses the kind of track Emerald uses for that kind of place;

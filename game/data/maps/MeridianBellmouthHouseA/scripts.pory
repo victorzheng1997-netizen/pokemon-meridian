@@ -23,7 +23,7 @@ script MeridianBellmouthHouseA_Tavi {
         msgbox(format("Gran says I can learn to mend a sail when I stop sewing my sleeves to it."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("I made my partner a badge out of scrap cloth. They ate the backing."))
+            msgbox(format("I made my partner a BADGE out of scrap cloth. They ate the backing."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("I saw PELL cut past the window. Gran says we can leave the lamp on."))

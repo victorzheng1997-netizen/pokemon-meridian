@@ -51,7 +51,7 @@ script(local) MeridianSignalTower_HaleTurnBack {
 }
 
 script(local) MeridianSignalTower_HaleBattle {
-    msgbox(format("HALE: A Summit Badge, eh? Then CORWIN's cleared you.\pBut I've stood watch here thirty years, and I test everyone who climbs. Show me your footing!"))
+    msgbox(format("HALE: A SUMMIT BADGE, eh? Then CORWIN's cleared you.\pBut I've stood watch here thirty years, and I test everyone who climbs. Show me your footing!"))
     trainerbattle_no_intro(TRAINER_MERIDIAN_SIGNAL_TOWER_HALE, MeridianSignalTower_HaleLost)
     setvar(VAR_TEMP_1, 1)
     msgbox(format("HALE: Go on up. Mind the shaft on the next floor. The wind comes straight up it."))

@@ -35,7 +35,7 @@ script MeridianBellmouthStore2F_Linnet {
         msgbox(format("I wrote a list. I left it downstairs. I'll make a new list, starting with stairs."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("If I wore a badge I could pin the list under it."))
+            msgbox(format("If I wore a BADGE I could pin the list under it."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("The last crate of Full Heals came in dry. Wish I could say the same for my coat."))

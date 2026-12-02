@@ -67,7 +67,7 @@ text(local) MeridianGullsRestRematchHall_GemmaName {
 }
 
 text(local) MeridianGullsRestRematchHall_GemmaIntro {
-    format("GEMMA: Let's see how much that first badge has taught us both.")
+    format("GEMMA: Let's see how much that first BADGE has taught us both.")
 }
 
 text(local) MeridianGullsRestRematchHall_GemmaLost {
@@ -211,7 +211,7 @@ text(local) MeridianGullsRestRematchHall_RivalName {
 }
 
 text(local) MeridianGullsRestRematchHall_RivalIntro {
-    format("{RIVAL}: Champion or not, I'm still chasing you! Come on, one more!")
+    format("{RIVAL}: CHAMPION or not, I'm still chasing you! Come on, one more!")
 }
 
 text(local) MeridianGullsRestRematchHall_RivalLost {

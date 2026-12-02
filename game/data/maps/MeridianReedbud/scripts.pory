@@ -70,7 +70,7 @@ script MeridianReedbud_Bess {
     if (flag(FLAG_BADGE02_GET)) {
         msgbox(format("You'll find CINDER QUAY past the east gate. I'll stay and keep this wheel oiled."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
-        msgbox(format("Hear it? Same little catch on every turn. I told them it still worked.\pTake that receipt to ISLA at the GYM. She'll listen."), MSGBOX_NPC)
+        msgbox(format("Hear it? Same little catch on every turn, sweet as anything. I TOLD them it still worked!\pTake that receipt to ISLA at the GYM. She'll listen to you."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
         msgbox(format("They called off the cart? Ha! Go on, then. The drum's across the plank. Put an ear to it."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_REEDBUD_SLUICE_OPEN)) {

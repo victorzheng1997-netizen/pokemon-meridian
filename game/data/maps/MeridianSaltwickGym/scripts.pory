@@ -7,9 +7,9 @@ script MeridianSaltwickGym_Mica {
     if (!flag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)) {
         call(MeridianSaltwickGym_GiveRockTomb)
     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("GEMMA: A new drum with no marks? That's odd. Tell NORA what you read. She keeps the delivery records."))
+        msgbox(format("GEMMA: A new drum with no marks on it? Huh. That's not right.\pTell NORA what you read. She keeps the delivery records."))
     } else {
-        msgbox(format("GEMMA: Your BADGE opens the high shelf in TIDEPOOL CAVE. There's a survey ledger up there."))
+        msgbox(format("GEMMA: Still here? That BADGE opens the high shelf in TIDEPOOL CAVE.\pGo on, there's a survey ledger up there waiting for you."))
     }
     release
 }
@@ -20,7 +20,7 @@ script MeridianSaltwickGym_MicaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("GEMMA: You knew when to give ground. Took me years to learn that.\pShow your BADGE at TIDEPOOL CAVE. It'll get you to the high shelf. Here, take this too."))
+    msgbox(format("GEMMA: Ha! You knew when to give ground and when to push. Took me years to learn that.\pThat's the SHOAL BADGE. Show it at TIDEPOOL CAVE, and they'll let you up to the high shelf.\pOh, and take this too!"))
     call(MeridianSaltwickGym_GiveRockTomb)
     release
 }
@@ -29,7 +29,7 @@ script MeridianSaltwickGym_GiveRockTomb {
     giveitem(ITEM_TM_ROCK_TOMB)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)
-        msgbox(format("GEMMA: Rock Tomb lowers the target's Speed. It's great against a fast foe!\pYou can use this TM as often as you like."))
+        msgbox(format("GEMMA: That's Rock Tomb! It buries the foe in rocks and slows it right down. Perfect for anything that runs circles around you.\pA TM never wears out, so use it as often as you like!"))
     } else {
         msgbox(format("GEMMA: Your Bag is full. I'll hold the TM here for you."))
     }

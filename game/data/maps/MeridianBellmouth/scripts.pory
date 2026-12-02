@@ -241,7 +241,7 @@ script MeridianBellmouth_Sima {
         msgbox(format("The museum has the storm bell. People say it sounded lovely. I slept in my boots every night it rang."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("Keep that badge somewhere you can reach it with cold hands."))
+            msgbox(format("Keep that BADGE somewhere you can reach it with cold hands."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("Out east the water can go quiet in a hurry. I'd stay on the high road."))
@@ -273,7 +273,7 @@ script MeridianBellmouth_Gus {
         msgbox(format("One Wingull. Two Wingull. That first one's moving, so I have to start over."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("If they'd sit in a row like your badges, I could do this in half the time."))
+            msgbox(format("If they'd sit in a row like your BADGES, I could do this in half the time."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("I lost my place when PELL went by. There was one on his roof. I'm sure of that one."))

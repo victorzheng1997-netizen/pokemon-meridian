@@ -53,5 +53,5 @@ script MeridianLanternTown_SignalLamp {
 }
 
 script MeridianLanternTown_TunnelGuard {
-    msgbox(format("The carts stopped running when the rock started coming down.\pI can let you through once you have the SHOAL BADGE."), MSGBOX_NPC)
+    msgbox(format("Sorry, the quarry carts stopped running when the rock started coming down. It's not safe in there!\pCome back with the SHOAL BADGE, and I'll know you can handle yourself."), MSGBOX_NPC)
 }

@@ -40,34 +40,34 @@ script MeridianLab_Sedge {
     } elif (flag(FLAG_BADGE03_GET)) {
         msgbox(format("LARCH: I keep thinking about the names on those forms. You don't sign off on a working drum by mistake.\pKeep following SLUICE RECLAMATION's paperwork, {PLAYER}. I'll watch the gauges here."))
     } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
-        msgbox(format("LARCH: Both of them still worked? I could have forgiven one bad reading.\pTake that to TILDA at the CINDER QUAY GYM. She knows what good equipment sounds like."))
+        msgbox(format("LARCH: Both of them still worked? Both?! One bad reading, I could forgive. But two? Something doesn't add up.\pTake that to TILDA at the CINDER QUAY GYM. She knows what good equipment sounds like."))
     } elif (flag(FLAG_BADGE02_GET)) {
-        msgbox(format("LARCH: Let me see the stamp. CINDER QUAY! I know that bench. They keep the shipping records at the KILN SHED.\pGo east across SEDGE FLATS and see what they wrote down."))
+        msgbox(format("LARCH: Let me see that stamp… CINDER QUAY! I know that workbench! They keep the shipping records in the KILN SHED.\pHead east across SEDGE FLATS and find out what they wrote down. Oh, this is getting good!"))
     } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
-        msgbox(format("LARCH: It turns? Good old thing. So what did they take it out for?\pShow the receipt to ISLA at the REEDBUD GYM. She'll know who to ask."))
+        msgbox(format("LARCH: It still turns? Ha! Good old thing. Then why on earth did they rip it out?\pShow that receipt to ISLA at the REEDBUD GYM. If anyone knows who signed it, she will."))
     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("LARCH: A new gauge in REEDBUD TOWN, and the ribbon's been blank ever since? See if anyone kept the old drum.\pTake the ladder by the ledger. It comes out on TIDETOP TRAIL."))
+        msgbox(format("LARCH: A brand-new gauge in REEDBUD TOWN, and the ribbon's been blank ever since? That's no coincidence!\pSee if anyone kept the old drum. Take the ladder by the ledger. It comes out on TIDETOP TRAIL."))
     } elif (flag(FLAG_BADGE01_GET)) {
-        msgbox(format("LARCH: You got the SHOAL BADGE! Don't put it away yet. They'll want to see it at TIDEPOOL CAVE.\pThe ledger's up on the high shelf."))
+        msgbox(format("LARCH: The SHOAL BADGE! Look at it shine! Don't put it away just yet. The warden at TIDEPOOL CAVE will want to see it.\pThe ledger's up on the high shelf. I can't wait to hear what's in it!"))
     } elif (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
-        msgbox(format("LARCH: Seven to the west. None to the east. Even on a bad morning, the east gauge catches one.\pGEMMA knows TIDEPOOL CAVE. Earn her BADGE and ask her about the survey shelf."))
+        msgbox(format("LARCH: Seven to the west… and none to the east? Not one? Even on a bad morning, the east gauge catches something!\pGEMMA knows TIDEPOOL CAVE inside and out. Earn her BADGE, then ask her about the survey shelf."))
     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("LARCH: Find NORA by the square in SALTBLOOM TOWN. Her eyes are sharper than mine on a ribbon."))
+        msgbox(format("LARCH: Go find NORA by the square in SALTBLOOM TOWN. Her eyes are much sharper than mine on a ribbon.\pDon't tell her I said so!"))
     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD) || flag(FLAG_MERIDIAN_WEST_GAUGE_READ) || flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("LARCH: I need both ribbons, or I'm just guessing. There's a gauge at each end of the bridge on ROUTE 2.\pTake both readings to NORA in SALTBLOOM TOWN."))
+        msgbox(format("LARCH: One ribbon isn't enough. Without both, I'm only guessing!\pThere's a gauge at each end of the bridge on ROUTE 2. Take both readings to NORA in SALTBLOOM TOWN."))
     } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
-        msgbox(format("LARCH: The keeper at LANTERN CENTER hears every cry on that road. Ask them what they heard last night. Follow ROUTE 1 east."))
+        msgbox(format("LARCH: The keeper at LANTERN CENTER hears every cry on that road. Ask what they heard last night!\pJust follow ROUTE 1 east."))
     } elif (flag(FLAG_SYS_POKEMON_GET)) {
         msgbox(format("LARCH: {RIVAL}'s waiting by the east gate. Say hello on your way out!"))
     } else {
-        msgbox(format("LARCH: {PLAYER}! I came in expecting to hear the Wingull fussing over the roof. Nothing. Then I checked the tide gauges. Blank.\pAsk the keeper at LANTERN CENTER what they heard last night.\pYou'd better take a partner. See that one leaning out? They've been doing that since you walked in."))
+        msgbox(format("LARCH: {PLAYER}! Thank goodness. Listen… do you hear that?\pNothing! Not one Wingull on the roof. Twenty years they've woken me up, and today… nothing.\pAnd the tide gauges! Blank ribbons, every one. Gauges don't just stop!\pThe keeper at LANTERN CENTER hears every cry on that road. Could you ask what they heard last night?\pOh, but not alone! Take a partner. See that one leaning out? It's been doing that since you walked in!"))
     }
     release
 }
 
 script MeridianLab_Turtwig {
     lock
-    msgbox(format("Turtwig is a Grass-type partner.\pTake your time. You can meet all three!"))
+    msgbox(format("Turtwig, the Grass type! Its shell is made of soil, and it hardens when it drinks water. Sturdy little thing!\pTake your time. You can meet all three!"))
     message(format("Choose Turtwig as your partner?"))
     waitmessage
     multichoicedefault(20, 8, MULTI_YESNO, 1, FALSE)
@@ -81,7 +81,7 @@ script MeridianLab_Turtwig {
 
 script MeridianLab_Fennekin {
     lock
-    msgbox(format("Fennekin is a Fire-type partner.\pTake your time. You can meet all three!"))
+    msgbox(format("Fennekin, the Fire type! It snacks on twigs to keep its little flame going.\pTake your time. You can meet all three!"))
     message(format("Choose Fennekin as your partner?"))
     waitmessage
     multichoicedefault(20, 8, MULTI_YESNO, 1, FALSE)
@@ -95,7 +95,7 @@ script MeridianLab_Fennekin {
 
 script MeridianLab_Froakie {
     lock
-    msgbox(format("Froakie is a Water-type partner.\pTake your time. You can meet all three!"))
+    msgbox(format("Froakie, the Water type! It wraps itself in springy bubbles to stay safe, and it's quick on its feet.\pTake your time. You can meet all three!"))
     message(format("Choose Froakie as your partner?"))
     waitmessage
     multichoicedefault(20, 8, MULTI_YESNO, 1, FALSE)
@@ -121,7 +121,7 @@ script(local) MeridianLab_FinishChoice {
     removeobject(LOCALID_MERIDIAN_FROAKIE)
     giveitem(ITEM_POKE_BALL, 10)
     giveitem(ITEM_POTION, 3)
-    msgbox(format("LARCH: Your Pokédex is ready. See what you find out there!\p{RIVAL}'s waiting by the east gate."))
+    msgbox(format("LARCH: And this is for you: your very own Pokédex!\pFill it with whatever you find out there. Big ones, small ones, strange ones. Especially the strange ones!\p{RIVAL}'s waiting by the east gate. Off you go!"))
     return
 }
 

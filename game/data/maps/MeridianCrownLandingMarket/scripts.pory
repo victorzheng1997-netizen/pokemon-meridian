@@ -107,9 +107,9 @@ mart MeridianCrownLandingMarket_TMStock {
 script MeridianCrownLandingMarket_TMClerk {
     lock
     faceplayer
-    message(format("Heading for the League? These are our heavy-hitting TMs, all reusable, built for the strait and the summit."))
+    message(format("Heading for the LEAGUE? These are our heavy-hitting TMs, all reusable, built for the strait and the summit."))
     waitmessage
     pokemart(MeridianCrownLandingMarket_TMStock)
-    msgbox(format("Give the Elite Four a match they'll remember!"))
+    msgbox(format("Give the ELITE FOUR a match they'll remember!"))
     release
 }

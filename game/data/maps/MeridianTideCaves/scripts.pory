@@ -48,9 +48,9 @@ script MeridianTideCaves_Warden {
     if (flag(FLAG_MERIDIAN_LEDGER_READ)) {
         msgbox(format("You want TIDETOP TRAIL? Take the ladder by the ledger, then head east for REEDBUD TOWN.\pComing back, hang on to the wall by that slick patch."), MSGBOX_NPC)
     } elif (flag(FLAG_BADGE01_GET)) {
-        msgbox(format("That's GEMMA's badge. The shelf is just up that ledge. Watch your footing!"), MSGBOX_NPC)
+        msgbox(format("Is that GEMMA's BADGE? Well, look at you! The shelf's just up that ledge. Watch your footing!"), MSGBOX_NPC)
     } else {
-        msgbox(format("Easy! I watched a sailor go down on that ledge yesterday. SHOAL BADGE holders only.\pTalk to GEMMA at the GYM. She knows this cave better than I do."), MSGBOX_NPC)
+        msgbox(format("Whoa, easy there! I watched a sailor slip right off that ledge yesterday. Sorry, SHOAL BADGE holders only.\pGo talk to GEMMA at the GYM. She knows this cave better than I do."), MSGBOX_NPC)
     }
 }
 

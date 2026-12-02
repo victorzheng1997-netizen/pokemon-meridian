@@ -103,7 +103,7 @@ script MeridianBellmouthGym_OrrinWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("ORRIN: Whole hall ringing and you still knew what to do. I'd take you on my watch."))
+    msgbox(format("ORRIN: Ha! The whole hall ringing, and you still knew exactly what to do.\pI'd take you on my watch any day."))
     call(MeridianBellmouthGym_ShippingLead)
     call(MeridianBellmouthGym_GiveTM)
     release

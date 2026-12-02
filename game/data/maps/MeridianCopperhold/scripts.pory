@@ -192,7 +192,7 @@ script MeridianCopperhold_TutorFan {
 
 script MeridianCopperhold_Gardener {
     if (flag(FLAG_BADGE06_GET)) {
-        msgbox(format("Oh my, HALDA's Badge! Well done, dear.\pShe finally came down for tea, too. Tell her the marigolds are out!"), MSGBOX_NPC)
+        msgbox(format("Oh my, HALDA's BADGE! Well done, dear.\pShe finally came down for tea, too. Tell her the marigolds are out!"), MSGBOX_NPC)
     } else {
         msgbox(format("Everyone talks about the tram and the wires. Nobody talks about my marigolds!\pThe hill keeps the soil warm, you see. That's why they bloom so bright."), MSGBOX_NPC)
     }

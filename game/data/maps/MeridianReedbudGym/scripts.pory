@@ -7,7 +7,7 @@ script MeridianReedbudGym_Isla {
     if (!flag(FLAG_MERIDIAN_BULLET_SEED_RECEIVED)) {
         call(MeridianReedbudGym_GiveTM)
     } else {
-        msgbox(format("The old drum worked. Someone had a reason to take it out. We need to ask who sent the replacement from CINDER QUAY."))
+        msgbox(format("That old drum worked fine. Someone had a reason to take it out…\pWe need to find out who sent the replacement from CINDER QUAY."))
     }
     release
 }
@@ -18,7 +18,7 @@ script MeridianReedbudGym_IslaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("ISLA: You gave me some room to think. Thanks. If the old drum worked, somebody wanted it gone.\pGo east to CINDER QUAY. The KILN SHED keeps the shipping records."))
+    msgbox(format("ISLA: Phew… You gave me some room to think. Thank you. I needed that.\pIf the old drum worked, then somebody wanted it gone. And I don't like that one bit.\pGo east to CINDER QUAY. The KILN SHED keeps the shipping records."))
     call(MeridianReedbudGym_GiveTM)
     release
 }

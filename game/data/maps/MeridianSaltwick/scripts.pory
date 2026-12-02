@@ -4,7 +4,7 @@ script MeridianSaltwick_Neri {
     lock
     faceplayer
     if (!flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED) && flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("NORA: Seven in the west and a clean ribbon in the east. Feel that paper. There isn't even a scratch.\pI'll send both readings to LARCH. Here, you'll want a few of these."))
+        msgbox(format("NORA: Seven in the west, and the east ribbon's clean. Here, feel that paper. Not even a scratch!\pA gauge doesn't sit idle all night. I'll send both readings to LARCH right away.\pYou did good work. Here, you'll want a few of these!"))
         setflag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)
         setflag(FLAG_MERIDIAN_SURVEY_SUPPLIES_PENDING)
     }
@@ -22,11 +22,11 @@ script MeridianSaltwick_Neri {
         call(MeridianSaltwick_NextStep)
     } else {
         if (flag(FLAG_MERIDIAN_WEST_GAUGE_READ)) {
-            msgbox(format("NORA: I've got the west. Can you bring me the east? Check the brass case where LANTERN BRIDGE reaches SALTBLOOM TOWN."))
+            msgbox(format("NORA: That's the west reading, thanks! Now I need the east one.\pIt's in the brass case where LANTERN BRIDGE meets SALTBLOOM TOWN."))
         } elif (flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-            msgbox(format("NORA: I've got the east. Can you bring me the west? Check the brass case at the LANTERN CENTER end of the bridge."))
+            msgbox(format("NORA: That's the east reading, thanks! Now I need the west one.\pCheck the brass case at the LANTERN CENTER end of the bridge."))
         } else {
-            msgbox(format("NORA: Would you take a look at the gauges on ROUTE 2? I've got space for two readings right here. Brass case at each end of LANTERN BRIDGE."))
+            msgbox(format("NORA: Helping with the survey? Wonderful, I could use a young pair of legs!\pThere's a brass gauge case at each end of LANTERN BRIDGE on ROUTE 2. Bring me both readings, and I'll tell you what they mean."))
         }
     }
     if (flag(FLAG_BADGE01_GET) && !flag(FLAG_MERIDIAN_DEXNAV_GET)) {
@@ -45,11 +45,11 @@ script(local) MeridianSaltwick_NextStep {
     if (flag(FLAG_BADGE02_GET)) {
         msgbox(format("NORA: LARCH keeps me posted on your survey. Come back and tell me everything when it's done!"))
     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("NORA: A brand-new gauge and it never made a mark? I'd be sending that straight back. I'll ask LARCH who signed for it."))
+        msgbox(format("NORA: A brand-new gauge, and it never made a single mark? Hmph! I'd send that straight back where it came from.\pI'll ask LARCH who signed for it."))
     } elif (flag(FLAG_BADGE01_GET)) {
-        msgbox(format("NORA: A SHOAL BADGE! Show that to the warden in TIDEPOOL CAVE. Then see what the old ledger says up on the high shelf."))
+        msgbox(format("NORA: A SHOAL BADGE! GEMMA doesn't hand those out lightly, you know.\pShow it to the warden in TIDEPOOL CAVE, then see what the old ledger on the high shelf has to say."))
     } else {
-        msgbox(format("NORA: GEMMA's GYM is north of the square. TIDEPOOL CAVE is past the clinic.\pShe likes Rock types. A Shellos from the cave could give her a surprise. So could a Shroomish from ROUTE 2."))
+        msgbox(format("NORA: Going to see GEMMA? Her GYM's north of the square. Fair warning: she loves Rock types.\pA Shellos from TIDEPOOL CAVE, past the clinic, could give her a nasty surprise. So could a Shroomish from ROUTE 2!"))
     }
 }
 

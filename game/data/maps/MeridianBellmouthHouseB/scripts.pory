@@ -23,7 +23,7 @@ script MeridianBellmouthHouseB_Fia {
         msgbox(format("Len keeps all his old ledgers. When the table wobbles, he puts another one under it."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("If you lose that badge behind the couch, you'll find about ten others and a teaspoon."))
+            msgbox(format("If you lose that BADGE behind the couch, you'll find about ten others and a teaspoon."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("Len took the old WRACKFORD PORT ledger down again. His lunch's gone cold."))

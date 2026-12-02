@@ -6,7 +6,7 @@ script MeridianWindbreak_Keeper {
 
 script MeridianWindbreak_Crew {
     if (flag(FLAG_BADGE07_GET)) {
-        msgbox(format("The bridge is solid now, and so is your badge!\pCORWIN doesn't hand those out to just anybody."), MSGBOX_NPC)
+        msgbox(format("The bridge is solid now, and so is your BADGE!\pCORWIN doesn't hand those out to just anybody."), MSGBOX_NPC)
     } else {
         msgbox(format("I was on the bridge crew when the planks came loose.\pYour friend {RIVAL} held that brace like a champ!\pWe're bolting new planks down at first light."), MSGBOX_NPC)
     }
@@ -24,7 +24,7 @@ script MeridianWindbreak_Neighbor {
     if (flag(FLAG_BADGE07_GET)) {
         msgbox(format("HIGHMOOR's tower has been quiet ever since the storm.\pI do hope somebody gets that signal working again."), MSGBOX_NPC)
     } else {
-        msgbox(format("Highmoor's clinic is just down the lane, dear.\pDo rest up before you climb to CORWIN's Gym. The wind up there bites!"), MSGBOX_NPC)
+        msgbox(format("HIGHMOOR's clinic is just down the lane, dear.\pDo rest up before you climb to CORWIN's GYM. The wind up there bites!"), MSGBOX_NPC)
     }
 }
 
@@ -33,7 +33,7 @@ script MeridianWindbreak_Girl {
 }
 
 script MeridianWindbreak_Traveler {
-    msgbox(format("That's HIGHMOOR TOWN past the trees. Clinic, Gym, and the big Signal Tower.\pThe tower's been on the fritz since the storm, though."), MSGBOX_NPC)
+    msgbox(format("That's HIGHMOOR TOWN past the trees. Clinic, GYM, and the big SIGNAL TOWER.\pThe tower's been on the fritz since the storm, though."), MSGBOX_NPC)
 }
 
 script MeridianWindbreak_Elder {
