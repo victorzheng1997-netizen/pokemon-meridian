@@ -41,3 +41,19 @@ script MeridianColdrun_Finn {
 script MeridianColdrun_Tender {
     msgbox(format("I check this bank every thaw. If the water reaches my boots, it's time to open the spillway."), MSGBOX_NPC)
 }
+
+script MeridianColdrun_IceCutter {
+    msgbox(format("I used to haul ice from here. These days I just bring MINA tea."), MSGBOX_NPC)
+}
+
+script MeridianColdrun_GymKid {
+    msgbox(format("I count the steps on my way to the GYM. I always lose count on the way home."), MSGBOX_NPC)
+}
+
+script MeridianColdrun_GroveKeeper {
+    msgbox(format("The birds like the middle tree best. They leave little feathers in the grass."), MSGBOX_NPC)
+}
+
+script MeridianColdrun_BankAngler {
+    msgbox(format("I left a Max Repel at the end of the east lane. If you're off to the pass, it's yours."), MSGBOX_NPC)
+}

@@ -67,6 +67,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianColdrun_IceStone",
       "flag": "FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COLDRUN_ICE_CUTTER",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "x": 31,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianColdrun_IceCutter",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COLDRUN_GYM_KID",
+      "graphics_id": "OBJ_EVENT_GFX_SCHOOL_KID_M",
+      "x": 36,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianColdrun_GymKid",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COLDRUN_GROVE_KEEPER",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 17,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianColdrun_GroveKeeper",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COLDRUN_BANK_ANGLER",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 34,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianColdrun_BankAngler",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -204,6 +260,22 @@
       "elevation": 3,
       "item": "ITEM_STARDUST",
       "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_COLDRUN_STARDUST"
+    },
+    {
+      "type": "hidden_item",
+      "x": 51,
+      "y": 40,
+      "elevation": 3,
+      "item": "ITEM_MAX_REPEL",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_COLDRUN_MAX_REPEL"
+    },
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 17,
+      "elevation": 3,
+      "item": "ITEM_PRETTY_FEATHER",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_COLDRUN_PRETTY_FEATHER"
     }
   ]
 }

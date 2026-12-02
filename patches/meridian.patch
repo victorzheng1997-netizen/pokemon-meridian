@@ -53040,7 +53040,7 @@ diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 diff --git a/include/constants/flags.h b/include/constants/flags.h
 --- a/include/constants/flags.h
 +++ b/include/constants/flags.h
-@@ -1300,6 +1300,29 @@
+@@ -1300,6 +1300,31 @@
  // Meridian pacing pickups use two dormant Route 103 item flags.
  #define FLAG_ITEM_MERIDIAN_SEDGE_EXP_CANDY          FLAG_ITEM_ROUTE_103_GUARD_SPEC
  #define FLAG_ITEM_MERIDIAN_KILN_EXP_CANDY           FLAG_ITEM_ROUTE_103_PP_UP
@@ -53061,6 +53061,8 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_HIGHMOOR_STARDUST               FLAG_HIDDEN_ITEM_UNDERWATER_126_BLUE_SHARD
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_WINDBREAK_BIG_MUSHROOM          FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_1
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_COLDRUN_STARDUST                FLAG_HIDDEN_ITEM_UNDERWATER_126_HEART_SCALE
++#define FLAG_HIDDEN_ITEM_MERIDIAN_COLDRUN_MAX_REPEL               FLAG_HIDDEN_ITEM_UNDERWATER_127_STAR_PIECE
++#define FLAG_HIDDEN_ITEM_MERIDIAN_COLDRUN_PRETTY_FEATHER           FLAG_HIDDEN_ITEM_UNDERWATER_127_HP_UP
 +#define FLAG_ITEM_MERIDIAN_ICEHOUSE_STAR_PIECE                    FLAG_ITEM_ROUTE_124_BLUE_SHARD
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_CLOUDSTEP_STAR_PIECE            FLAG_HIDDEN_ITEM_UNDERWATER_126_ULTRA_BALL
 +#define FLAG_ITEM_MERIDIAN_PASS_TUNNEL_NUGGET                     FLAG_ITEM_SAFARI_ZONE_NORTH_WEST_TM_SOLAR_BEAM
