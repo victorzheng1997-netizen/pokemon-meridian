@@ -62,7 +62,7 @@ These are the latest category scores per map, collected from every category tabl
 | Salvage barge deck | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
 | Salvage barge hold | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
 | Wrackford Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
-| Wrackyard | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
+| Wrackyard | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-wrackyard-terrace-ledge-2026-12-02) |
 | Wrackford Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
 | Copperhold Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
 | Highmoor Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
@@ -763,6 +763,19 @@ Neon's `44da3a58` is **accepted**. It changes 12 layouts and nothing else (no ev
   - Clayturn Yard Cottage is Lantern East House with the rug moved, and Clayturn Osa House is Lantern West House mirrored. Emerald reuses house rooms across towns the same way, and the pairs are an act apart.
   - The Yard Cottage's right chair sits on the rug's edge column at (5, 5).
 - **Wiring left (Sol):** the three Clayturn cottages (Osa, East, Yard) still point at Bellmouth Houses D, B and A in `layouts.json`. Neon's three new `map.bin` files only take effect once the patch points those layouts at their own `MeridianClayturn*/map.bin`. The IDs, sizes and tilesets don't change.
+
+## Claude review: Wrackyard terrace ledge (2026-12-02)
+
+This is Claude's own change, on private ROM `de1a5ce4…c5fa`: the shared engine after Sol's `31587b1b`, plus this one layout.
+
+- **Wrackyard (T 8 → 9).** The terrace's west ledge (x 33, rows 38–52) used to stop abruptly in grass, so it read as a loose line. It now ends in Emerald's rounded bottom cap `506` at (33, 53), the way Route 123 finishes the same ledge. Its length matches Route 115's 15-tile west ledge. Flowers at (37, 48), (34, 51) and (37, 52) dress the terrace, as Route 115 does, and stay off Ned's sight column (x 36). The seam-matched hedge stub at (4, 62–63) is justified, so it no longer holds T back.
+- **Collision:** only (33, 53) becomes blocked. The terrace entry is unchanged along x 34–37.
+- **Checks:**
+  - The validator passes 144 maps.
+  - In mGBA, a west jump from (34, 52) lands at (32, 52).
+  - The cap blocks the move up from (33, 54).
+  - The walk up x 34 from the haul road reaches (34, 51).
+  - Frames: `.local/qa/claude-p7-act2/wy-ledge-frames.png`.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
