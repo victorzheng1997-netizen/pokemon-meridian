@@ -84,6 +84,17 @@ text MeridianSaltwickGym_NavaLost {
 }
 
 script MeridianSaltwickGym_Guide {
+    if (!flag(FLAG_BADGE01_GET) && !flag(FLAG_MERIDIAN_SALTBLOOM_GUIDE_POTION)) {
+        lock
+        faceplayer
+        msgbox(format("First GYM? Here. We keep a few of these for new challengers."))
+        giveitem(ITEM_POTION)
+        if (var(VAR_RESULT)) {
+            setflag(FLAG_MERIDIAN_SALTBLOOM_GUIDE_POTION)
+        }
+        release
+        end
+    }
     if (flag(FLAG_BADGE01_GET)) {
         msgbox(format("Nice BADGE! If you passed any of the crew, they're still happy to spar."), MSGBOX_NPC)
     } else {

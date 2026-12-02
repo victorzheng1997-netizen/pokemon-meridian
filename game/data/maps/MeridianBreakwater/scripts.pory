@@ -67,7 +67,7 @@ script MeridianBreakwater_Welcome {
 }
 
 script MeridianBreakwater_LabSign {
-    msgbox("LARCH'S FIELD LAB\nCoastal migration survey", MSGBOX_SIGN)
+    msgbox(format("LARCH'S FIELD LAB\nCoastal migration survey\pA note from LARCH: If you find the Poké Ball I dropped in the side garden, it's yours."), MSGBOX_SIGN)
 }
 
 script MeridianBreakwater_EastSign {

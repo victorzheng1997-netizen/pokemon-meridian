@@ -18,7 +18,7 @@ text MeridianVictoryRoadUpper_GarranLost {
 script MeridianVictoryRoadUpper_Vera {
     trainerbattle_single(TRAINER_MERIDIAN_VR_VERA, MeridianVictoryRoadUpper_VeraIntro, MeridianVictoryRoadUpper_VeraLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_VR_VERA, MeridianVictoryRoadUpper_VeraRematchIntro, MeridianVictoryRoadUpper_VeraLost)
-    msgbox(format("The quiet down here grows on you. I think I will stay a while."), MSGBOX_NPC)
+    msgbox(format("The quiet down here grows on you. I think I will stay a while.\pBefore you head up, check the southeast shelf. There's a FULL RESTORE tucked away there."), MSGBOX_NPC)
 }
 
 text MeridianVictoryRoadUpper_VeraIntro {

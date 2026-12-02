@@ -17,7 +17,7 @@ script MeridianWindbreak_Kid {
 }
 
 script MeridianWindbreak_Watcher {
-    msgbox(format("From here you can see the whole crossing.\pThe river, the gorge, the bridge...\pThe day the planks fell, I watched the whole rescue from this spot."), MSGBOX_NPC)
+    msgbox(format("From here you can see the whole crossing.\pThe river, the gorge, the bridge...\pThe day the planks fell, I watched the whole rescue from this spot.\pWhen the wind drops, look in the grass east of the lookout. I saw a big mushroom there."), MSGBOX_NPC)
 }
 
 script MeridianWindbreak_Neighbor {

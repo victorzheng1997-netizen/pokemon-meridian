@@ -50,7 +50,7 @@ script MeridianHeadlandLedge_Rayquaza {
 script MeridianHeadlandLedge_Nell {
     trainerbattle_single(TRAINER_MERIDIAN_VR_NELL, MeridianHeadlandLedge_NellIntro, MeridianHeadlandLedge_NellLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_VR_NELL, MeridianHeadlandLedge_NellRematchIntro, MeridianHeadlandLedge_NellLost)
-    msgbox(format("The old terrace is out that way. I leave it to whatever's up there."), MSGBOX_NPC)
+    msgbox(format("The old terrace is out that way. I leave it to whatever's up there.\pThe last team left a MAX ELIXIR by the east wall of the terrace."), MSGBOX_NPC)
 }
 
 text MeridianHeadlandLedge_NellIntro {

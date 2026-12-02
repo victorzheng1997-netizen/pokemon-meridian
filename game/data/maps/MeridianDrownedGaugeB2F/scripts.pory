@@ -103,7 +103,7 @@ text MeridianDrownedGaugeB2F_VaneLost {
 
 script MeridianDrownedGaugeB2F_Iven {
     trainerbattle_single(TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN, MeridianDrownedGaugeB2F_IvenIntro, MeridianDrownedGaugeB2F_IvenLost)
-    msgbox(format("VANE has the controls on the dais. I just keep this bench running."), MSGBOX_NPC)
+    msgbox(format("VANE has the controls on the dais. I just keep this bench running.\pTake the ELIXIR off the bench if you need it."), MSGBOX_NPC)
 }
 
 text MeridianDrownedGaugeB2F_IvenIntro {

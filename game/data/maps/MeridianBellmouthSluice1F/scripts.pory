@@ -58,3 +58,7 @@ text MeridianBellmouthSluice1F_JoryIntro {
 text MeridianBellmouthSluice1F_JoryLost {
     format("Go on, then. I was downstairs getting tea.")
 }
+
+script MeridianBellmouthSluice1F_FirstAid {
+    finditem(ITEM_SUPER_POTION)
+}

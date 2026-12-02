@@ -61,7 +61,7 @@ script(local) MeridianReedbudPumpHouse_MerritBusy {
 script MeridianReedbudPumpHouse_Desk {
     lockall
     if (flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
-        msgbox(format("REEDBUD DRUM. Bench test passed. Scrap pickup canceled.\pA copy of the replacement receipt is still tucked under the drum's latch."))
+        msgbox(format("REEDBUD DRUM. Bench test passed. Scrap pickup canceled.\pA copy of the replacement receipt is still tucked under the drum's latch.\pA crew note reads: Spare ETHER in the southeast bay. Help yourself."))
     } else {
         goto_if_not_defeated(TRAINER_MERIDIAN_PUMP_NOLL, MeridianReedbudPumpHouse_DeskHeld)
         goto_if_not_defeated(TRAINER_MERIDIAN_PUMP_ETTA, MeridianReedbudPumpHouse_DeskHeld)

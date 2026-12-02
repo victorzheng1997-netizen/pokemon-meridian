@@ -17,7 +17,7 @@ script MeridianColdrun_Gym {
 }
 
 script MeridianColdrun_Reservoir {
-    msgbox(format("COLDRUN RESERVOIR\pSnowmelt comes in here. The spillway keeps the level steady."), MSGBOX_SIGN)
+    msgbox(format("COLDRUN RESERVOIR\pSnowmelt comes in here. The spillway keeps the level steady.\pA note from the keeper: Found an ICE STONE. Left it by the west bank."), MSGBOX_SIGN)
 }
 
 script MeridianColdrun_Pass {

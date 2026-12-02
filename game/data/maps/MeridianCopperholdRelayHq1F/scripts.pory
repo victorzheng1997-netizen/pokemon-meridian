@@ -43,3 +43,7 @@ text MeridianCopperholdRelayHq1F_DrewIntro {
 text MeridianCopperholdRelayHq1F_DrewLost {
     format("Fine, fine. Consider yourself signed in.")
 }
+
+script MeridianCopperholdRelayHq1F_FirstAid {
+    finditem(ITEM_PARALYZE_HEAL)
+}

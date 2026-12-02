@@ -21,7 +21,7 @@ text MeridianDrownedGaugeB1F_TarnLost {
 
 script MeridianDrownedGaugeB1F_Pella {
     trainerbattle_single(TRAINER_MERIDIAN_DROWNED_GAUGE_PELLA, MeridianDrownedGaugeB1F_PellaIntro, MeridianDrownedGaugeB1F_PellaLost)
-    msgbox(format("Let me know if you spot anything shiny."), MSGBOX_NPC)
+    msgbox(format("Let me know if you spot anything shiny.\pI saw something gleam on the floor just west of me."), MSGBOX_NPC)
 }
 
 text MeridianDrownedGaugeB1F_PellaIntro {

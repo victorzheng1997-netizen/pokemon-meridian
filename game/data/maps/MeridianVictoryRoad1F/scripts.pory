@@ -32,7 +32,7 @@ text MeridianVictoryRoad1F_IrisLost {
 script MeridianVictoryRoad1F_Marl {
     trainerbattle_single(TRAINER_MERIDIAN_VR_MARL, MeridianVictoryRoad1F_MarlIntro, MeridianVictoryRoad1F_MarlLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_VR_MARL, MeridianVictoryRoad1F_MarlRematchIntro, MeridianVictoryRoad1F_MarlLost)
-    msgbox(format("You can cross the pool with SURF. The climb goes by the east hall."), MSGBOX_NPC)
+    msgbox(format("You can cross the pool with SURF. The climb goes by the east hall.\pCheck the far end of the north channel. Something glints there in the dark."), MSGBOX_NPC)
 }
 
 text MeridianVictoryRoad1F_MarlIntro {

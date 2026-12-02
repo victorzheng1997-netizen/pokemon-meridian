@@ -148,3 +148,7 @@ text MeridianVictoryStrait_NaiaRematchIntro {
 script MeridianVictoryStrait_TM_DragonClaw {
     finditem(ITEM_TM_DRAGON_CLAW)
 }
+
+script MeridianVictoryStrait_CliffSupply {
+    finditem(ITEM_MAX_REPEL)
+}

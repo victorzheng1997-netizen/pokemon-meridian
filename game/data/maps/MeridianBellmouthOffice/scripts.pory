@@ -15,6 +15,6 @@ script MeridianBellmouthOffice_Records {
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("The public log now reads WRACKFORD PORT, BERTH THREE. The original entry was crossed out."), MSGBOX_SIGN)
     } else {
-        msgbox(format("A shipping sheet is drying beside the ledger."), MSGBOX_SIGN)
+        msgbox(format("A shipping sheet is drying beside the ledger.\pA note in the margin reads: Loose GREAT BALL sample, east parcel stack."), MSGBOX_SIGN)
     }
 }

@@ -55,6 +55,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianBellmouthOffice_Records"
+    },
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 8,
+      "elevation": 3,
+      "item": "ITEM_GREAT_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_SHIPPING_SAMPLE"
     }
   ]
 }

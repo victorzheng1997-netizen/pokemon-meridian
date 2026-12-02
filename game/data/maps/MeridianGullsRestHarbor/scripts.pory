@@ -79,3 +79,7 @@ script MeridianGullsRestHarbor_MartSign {
 script MeridianGullsRestHarbor_HomeResident {
     msgbox(format("When the ferry ties up, you can hear the whole town wake up."), MSGBOX_NPC)
 }
+
+script MeridianGullsRestHarbor_QuaySupply {
+    finditem(ITEM_FULL_HEAL)
+}

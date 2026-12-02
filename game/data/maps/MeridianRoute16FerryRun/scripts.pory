@@ -52,7 +52,11 @@ text MeridianRoute16FerryRun_AderLost {
 
 script MeridianRoute16FerryRun_Luma {
     trainerbattle_single(TRAINER_MERIDIAN_FERRY_LUMA, MeridianRoute16FerryRun_LumaIntro, MeridianRoute16FerryRun_LumaLost)
-    msgbox(format("The little lights come out when the water gets dark."), MSGBOX_NPC)
+    if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 4) {
+        msgbox(format("I saw a red flash by the little shoal southeast of here. Far too fast for a ferry!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("The little lights come out when the water gets dark."), MSGBOX_NPC)
+    }
 }
 
 text MeridianRoute16FerryRun_LumaIntro {

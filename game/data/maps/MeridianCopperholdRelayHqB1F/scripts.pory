@@ -135,7 +135,7 @@ script MeridianCopperholdRelayHqB1F_PowerLog {
 
 script MeridianCopperholdRelayHqB1F_Cora {
     trainerbattle_single(TRAINER_MERIDIAN_RELAY_HQ_WORKER_2, MeridianCopperholdRelayHqB1F_CoraIntro, MeridianCopperholdRelayHqB1F_CoraLost)
-    msgbox(format("Step on the green button, and the green barriers drop.\pThe blue one pops up instead.\pSimple, once you've stubbed your toe on it."), MSGBOX_NPC)
+    msgbox(format("Step on the green button, and the green barriers drop.\pThe blue one pops up instead.\pSimple, once you've stubbed your toe on it.\pWe left the THUNDERBOLT disc on the side of the switch floor. You can keep it if you reach it."), MSGBOX_NPC)
 }
 
 text MeridianCopperholdRelayHqB1F_CoraIntro {

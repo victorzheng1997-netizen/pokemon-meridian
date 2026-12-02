@@ -41,3 +41,7 @@ script MeridianNewmoonIslet_MaxRevive {
 script MeridianNewmoonIslet_LumBerry {
     finditem(ITEM_LUM_BERRY)
 }
+
+script MeridianNewmoonIslet_LandingSupply {
+    finditem(ITEM_MAX_ETHER)
+}

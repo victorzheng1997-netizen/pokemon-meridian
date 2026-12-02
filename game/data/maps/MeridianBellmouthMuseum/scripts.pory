@@ -57,7 +57,7 @@ script MeridianBellmouthMuseum_Umi {
         }
     }
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("Read the little note next to the bell. Everyone reads the dates and walks right past the pillow."))
+        msgbox(format("Read the little note next to the bell. Everyone reads the dates and walks right past the pillow.\pIf you dig up a fossil in the CLAY RIDGES, bring it in after you earn ORRIN's BADGE."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
             msgbox(format("Children always try the long note first. Try stopping them once they've started."))

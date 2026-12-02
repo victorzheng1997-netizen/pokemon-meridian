@@ -173,7 +173,7 @@ script MeridianGullsRestHeights_ArenaSign {
 }
 
 script MeridianGullsRestHeights_ExchangeSign {
-    msgbox(format("EXCHANGE CORNER\pSpend your BATTLE POINTS here."), MSGBOX_SIGN)
+    msgbox(format("EXCHANGE CORNER\pSpend your BATTLE POINTS here.\pSaving up for a CHOICE BAND? Bring 64 BP."), MSGBOX_SIGN)
 }
 
 script MeridianGullsRestHeights_RankingSign {

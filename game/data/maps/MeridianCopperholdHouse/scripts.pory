@@ -11,7 +11,7 @@ script MeridianCopperholdHouse_Parent {
 }
 
 script MeridianCopperholdHouse_Child {
-    msgbox(format("When I grow up, I'm going to ride the tram all day long!\pUp and down, up and down... Forever!"), MSGBOX_NPC)
+    msgbox(format("When I grow up, I'm going to ride the tram all day long!\pDad says the Pokémon he wants for our Horsea lives by the WRACKYARD power lines.\pUp and down, up and down... Forever!"), MSGBOX_NPC)
 }
 
 script MeridianCopperholdHouse_Television {

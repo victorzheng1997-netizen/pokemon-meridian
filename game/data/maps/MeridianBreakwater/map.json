@@ -136,6 +136,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianBreakwater_Gauge"
+    },
+    {
+      "type": "hidden_item",
+      "x": 23,
+      "y": 8,
+      "elevation": 3,
+      "item": "ITEM_POKE_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_SEABELL_LAB_YARD"
     }
   ]
 }
