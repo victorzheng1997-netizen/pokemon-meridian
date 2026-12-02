@@ -54,8 +54,8 @@ These are the latest category scores per map, collected from every category tabl
 | Reedcross Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s2-maps-2026-11-26) |
 | Reedcross houses | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Reedbud Pump House | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
-| Lantern Tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
-| Old Quarry Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
+| Lantern Tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-3-lantern-tunnel-clayturn-nits-and-outdoor-drafts-2026-12-02) |
+| Old Quarry Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-piece-22-slice-3-lantern-tunnel-clayturn-nits-and-outdoor-drafts-2026-12-02) |
 | Fogwatch Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Fogwatch shop | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
 | Keeper's cottage | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
@@ -787,6 +787,28 @@ This is Claude's own change, on private ROM `ee09c5e2…`: the shared engine aft
   - The Net Ball at (8, 4) and the U-turn TM at (68, 15) now sit on plain grass instead of a grass corner. They're in the same cells and easier to see.
   - The validator passes 144 maps, including the double trainers' and Nico's sight lines.
 - **mGBA:** frames at four positions match the render (`.local/qa/claude-p7-act2/rl-frames.png`). The new sand corner at (7, 13) is walkable.
+
+## Claude review: Neon piece 22 slice 3, Lantern Tunnel, Clayturn nits and outdoor drafts (2026-12-02)
+
+Neon's `d65f84ab` (three interior layouts) and `307cfa0b` (guide tips) are **accepted**. Of the three outdoor drafts, Claude installed two in part and rejected one. Claude's private ROM is `dbf14c3a…79af`: the shared engine plus every layout at this commit. Frames are in `.local/qa/claude-p7-act2/s3-frames.png`.
+
+- **Lantern Tunnel (V and G 8 → 9).** The four boxy outcrops are now rounded Granite Cave rock with boulder crowns. The two void slits in the north wall are now closed rock ribs, and the south notch is a rounded bump. Cracked floor marks the haul path.
+  - Every NPC, item and sign can still be reached, and nothing walkable is cut off.
+  - Orlo's sight line passes the validator.
+- **Clayturn cottages (still 9).** This clears the two slice 2 nits. The Yard Cottage is now a plank-floored family room, and Osa's house is a tatami tea room with a step-down entry to match her "leave your boots by the door" line. Neither copies a Lantern room now, and every cell can be reached.
+- **Guide tips (`307cfa0b`).** Each Gym Leader's page has a preparation tip that uses only obtainable species, items and TMs. Spot checks:
+  - Gemma's Rock Gym recommends Water, Grass and Fighting.
+  - Orrin's tip matches queue D.
+  - Renn's tip names the Foghorn Walk Magnet, one of two Magnets in the game.
+- **Outdoor drafts:**
+  - **Reedwater weir: installed with changes.** Neon drafted on the map before the pools were rounded, so Claude moved its idea onto the current pool. Three staggered rocks at (32–33, 14–15), (36–37, 15–16) and (41–42, 14–15) replace the row of four. Claude left out the north-pool rock and the square reed notches. The rocks still leave a Surf lane under the bridge.
+  - **Old Quarry Road: installed in part.** The grey steps at (43–46, 17–18) are now a cut through the brown cliff, using the native cliff end pieces. In mGBA it walks both ways between (44, 15) and (44, 20).
+    - **Winch house not installed.** NPCs call this spot "the old winch", and a doorless house doesn't read as one, so the timber frame stays.
+    - **G stays 8** for the cove's straight rock edge.
+  - **Lantern lamp: rejected.** The pavilion is Slateport's Battle Tent cut down to 4 tiles wide with its door removed. It reads as a building, not a lamp, and it breaks a native assembly. The white beacon stays until Claude composes the lamp in piece 18.
+- **Checks:**
+  - The validator passes 144 maps.
+  - In mGBA, the weir, the quarry pass in both directions, both tunnel halves and both cottages match their renders.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
