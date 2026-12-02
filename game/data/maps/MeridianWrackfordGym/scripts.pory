@@ -116,5 +116,5 @@ text MeridianWrackfordGym_OrlaIntro {
 }
 
 text MeridianWrackfordGym_OrlaLost {
-    "I saw that wave coming and still got soaked."
+    "I saw that wave coming\nand still got soaked."
 }

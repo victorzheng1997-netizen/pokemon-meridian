@@ -66,7 +66,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "MeridianWrackyard_Mack",
-      "flag": "FLAG_BADGE06_GET"
+      "flag": "0"
     },
     {
       "local_id": "LOCALID_MERIDIAN_WRACKYARD_VENN",
@@ -80,7 +80,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "5",
       "script": "MeridianWrackyard_Venn",
-      "flag": "FLAG_BADGE06_GET"
+      "flag": "0"
     },
     {
       "local_id": "LOCALID_MERIDIAN_WRACKYARD_BRYN",

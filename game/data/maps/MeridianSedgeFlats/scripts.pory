@@ -9,6 +9,10 @@ mapscripts MeridianSedgeFlats_MapScripts {
 }
 
 script MeridianSedgeFlats_Finn {
+    vsseeker_rematchid(TRAINER_MERIDIAN_FINN_REMATCH)
+    if (flag(FLAG_MERIDIAN_FINN_CROSSING_CLEAR)) {
+        trainerbattle_rematch(TRAINER_MERIDIAN_FINN_REMATCH, MeridianSedgeFlats_RivalRematchIntro, MeridianSedgeFlats_FinnLost)
+    }
     if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 1) {
         if (var(VAR_MERIDIAN_POSTGAME_GAUGES) == MERIDIAN_SURVEY_ALL_GAUGES) {
             msgbox(format("{RIVAL}: All eight already? Hurry and show LARCH! I think I'll stay a while. The flats are nice when it's this quiet."), MSGBOX_NPC)
@@ -18,7 +22,6 @@ script MeridianSedgeFlats_Finn {
         end
     }
     trainerbattle_single(TRAINER_MERIDIAN_FINN_REMATCH, MeridianSedgeFlats_FinnIntro, MeridianSedgeFlats_FinnLost, MeridianSedgeFlats_FinnWon)
-    trainerbattle_rematch(TRAINER_MERIDIAN_FINN_REMATCH, MeridianSedgeFlats_RivalRematchIntro, MeridianSedgeFlats_FinnLost)
     if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
         msgbox(format("{RIVAL}: They took a working drum from here, too? I put my name on this station. I was proud of it.\pI'm going back through my old sheets. I need to see what I missed."), MSGBOX_NPC)
     } else {

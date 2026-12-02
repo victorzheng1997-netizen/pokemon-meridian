@@ -51896,3 +51896,52 @@ diff --git a/src/mystery_gift.c b/src/mystery_gift.c
      FLAG_WONDER_CARD_UNUSED_15,
 +#endif
      FLAG_WONDER_CARD_UNUSED_16,
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -3689,2 +3689,41 @@
+
++static void RestoreMeridianRematchObjects(void)
++{
++    const struct WarpData *location = &gSaveBlock1Ptr->location;
++    u16 map = (location->mapGroup << 8) | location->mapNum;
++    u16 oldHideFlag;
++    switch (map)
++    {
++    case MAP_MERIDIAN_WRACKYARD:
++        oldHideFlag = FLAG_BADGE06_GET;
++        break;
++    case MAP_MERIDIAN_CLOUDSTEP_PATH:
++        oldHideFlag = FLAG_BADGE08_GET;
++        break;
++    default:
++        return;
++    }
++
++    // Old saves kept these hide flags in the map's saved object templates.
++    const struct Coords16 *player = &gSaveBlock1Ptr->pos;
++    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
++    {
++        const struct ObjectEventTemplate *current = &gMapHeader.events->objectEvents[i];
++        struct ObjectEventTemplate *saved = &gSaveBlock1Ptr->objectEventTemplates[i];
++        if (saved->localId != current->localId || saved->flagId != oldHideFlag || current->flagId != 0)
++            continue;
++
++        saved->flagId = current->flagId;
++        // A save can be standing where a hidden object used to be. The next
++        // camera step will spawn that object once the player has moved away.
++        if (FlagGet(oldHideFlag)
++         && saved->x >= player->x - MAP_OFFSET - 2 && saved->x <= player->x + MAP_OFFSET_W - MAP_OFFSET + 2
++         && saved->y >= player->y - MAP_OFFSET && saved->y <= player->y + MAP_OFFSET_H - MAP_OFFSET
++         && (saved->x != player->x || saved->y != player->y))
++        {
++            TrySpawnObjectEventTemplate(saved, location->mapNum, location->mapGroup, 0, 0);
++        }
++    }
++}
++
+ static void InitObjectEventsReturnToField(void)
+@@ -3692,2 +3731,3 @@
+     SpawnObjectEventsOnReturnToField(0, 0);
++    RestoreMeridianRematchObjects();
+     RotatingGate_InitPuzzleAndGraphics();

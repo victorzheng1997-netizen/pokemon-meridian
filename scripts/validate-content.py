@@ -332,11 +332,16 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=(), *, ext
     return seen
 
 
-def trainer_sight_tiles(area, script, badge, *, surf=False):
+def trainer_sight_tiles(area, script, flag, *, surf=False, optional_after=None):
     trainer = next((event for event in area.objects if event.get("script") == script), None)
     require(trainer is not None, f"{area.name}: missing required battle {script}")
-    require(trainer["trainer_type"] == "TRAINER_TYPE_NORMAL" and trainer["flag"] == badge,
+    require(trainer["trainer_type"] == "TRAINER_TYPE_NORMAL" and trainer["flag"] == flag,
             f"{area.name}: {script} has the wrong sight type or visibility flag")
+    if optional_after:
+        guard = f'if (flag({optional_after}) && var(VAR_LAST_TALKED) != {trainer["local_id"]})'
+        require(re.search(rf"script {script} \{{\s+vsseeker_rematchid\(\w+\)\s+{re.escape(guard)}\s+\{{\s+end",
+                          map_script(area)),
+                f"{area.name}: {script} must remain available by interaction after {optional_after}")
     prefix = "MOVEMENT_TYPE_FACE_"
     facing = trainer["movement_type"].removeprefix(prefix).lower()
     require(trainer["movement_type"].startswith(prefix) and facing in DIRECTIONS,
@@ -1782,7 +1787,7 @@ def validate(warning_limit=12):
             require(interaction_position_reachable(area, event, before_bridge),
                     f"{area.name}: unreachable Safari sign or item at ({event['x']}, {event['y']})")
     wrackyard = maps["MAP_MERIDIAN_WRACKYARD"]
-    venn_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Venn", COPPER_BADGE)
+    venn_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Venn", "0", optional_after=COPPER_BADGE)
     optional_yard_sights = set().union(*(trainer_sight_tiles(wrackyard, f"MeridianWrackyard_{name}", "0")
                                         for name in ("Bryn", "Ned", "Gus")))
     tram_closed = tram_gate | test_bay | copperline_gate
@@ -1798,7 +1803,7 @@ def validate(warning_limit=12):
     scrap = next(event for event in wrackyard.data["bg_events"]
                  if event.get("flag") == "FLAG_HIDDEN_ITEM_MERIDIAN_WRACKYARD_IRON")
     require(interaction_position_reachable(wrackyard, scrap, short_yard), "Wrackyard's scrap pit reward is unreachable")
-    mack_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Mack", COPPER_BADGE)
+    mack_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Mack", "0", optional_after=COPPER_BADGE)
     before_mack = walk(maps, start, dock_flags, moved, tram_gate | test_bay | copperline_gate | mack_sight)
     require(not any(map_id == copperhold.id for map_id, _, _ in before_mack)
             and any(map_id == copperhold.id for map_id, _, _ in before_tram),
@@ -1857,7 +1862,7 @@ def validate(warning_limit=12):
             "Copperhold: all three relays must wait for the relay HQ feed")
     hq_after_green = hq_tiles(hq_after)
     cloudstep = maps["MAP_MERIDIAN_CLOUDSTEP_PATH"]
-    tess_sight = trainer_sight_tiles(cloudstep, "MeridianCloudstep_Tess", "FLAG_BADGE08_GET")
+    tess_sight = trainer_sight_tiles(cloudstep, "MeridianCloudstep_Tess", "0", optional_after="FLAG_BADGE08_GET")
     before_tess = walk(maps, start, survey_flags, moved, ice_crossing | tess_sight)
     require(not any(map_id == "MAP_MERIDIAN_COLDRUN" for map_id, _, _ in before_tess)
             and any(map_id == "MAP_MERIDIAN_COLDRUN" for map_id, _, _ in after_survey),

@@ -27,6 +27,10 @@ text MeridianCloudstep_RunaLost {
 }
 
 script MeridianCloudstep_Tess {
+    vsseeker_rematchid(TRAINER_MERIDIAN_TESS)
+    if (flag(FLAG_BADGE08_GET) && var(VAR_LAST_TALKED) != LOCALID_MERIDIAN_CLOUDSTEP_TESS) {
+        end
+    }
     trainerbattle_single(TRAINER_MERIDIAN_TESS, MeridianCloudstep_TessIntro, MeridianCloudstep_TessLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_TESS, MeridianCloudstep_TessRematchIntro, MeridianCloudstep_TessLost)
     msgbox(format("Take the stairs at the next bend. If you need to heal, HIGHMOOR's clinic is the way we came."), MSGBOX_NPC)
@@ -37,7 +41,7 @@ text MeridianCloudstep_TessIntro {
 }
 
 text MeridianCloudstep_TessLost {
-    "You switch partners faster than I switch boots."
+    "You switch partners\nfaster than I switch boots."
 }
 
 script MeridianCloudstep_Siv {

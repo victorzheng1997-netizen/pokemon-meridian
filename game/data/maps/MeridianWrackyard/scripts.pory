@@ -46,6 +46,10 @@ text MeridianWrackyard_DaxLost {
 }
 
 script MeridianWrackyard_Mack {
+    vsseeker_rematchid(TRAINER_MERIDIAN_MACK)
+    if (flag(FLAG_BADGE06_GET) && var(VAR_LAST_TALKED) != LOCALID_MERIDIAN_WRACKYARD_MACK) {
+        end
+    }
     trainerbattle_single(TRAINER_MERIDIAN_MACK, MeridianWrackyard_MackIntro, MeridianWrackyard_MackLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_MACK, MeridianWrackyard_MackRematchIntro, MeridianWrackyard_MackLost)
     msgbox(format("I'm heading home. If you need to patch up, the clinic's on COPPERHOLD's lower street."), MSGBOX_NPC)
@@ -70,6 +74,10 @@ script MeridianWrackyard_SoftSand {
 }
 
 script MeridianWrackyard_Venn {
+    vsseeker_rematchid(TRAINER_MERIDIAN_WRACKYARD_VENN)
+    if (flag(FLAG_BADGE06_GET) && var(VAR_LAST_TALKED) != LOCALID_MERIDIAN_WRACKYARD_VENN) {
+        end
+    }
     trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_VENN, MeridianWrackyard_VennIntro, MeridianWrackyard_VennLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_WRACKYARD_VENN, MeridianWrackyard_VennRematchIntro, MeridianWrackyard_VennLost)
     msgbox(format("Keep climbing. The road bends east at the old lift."), MSGBOX_NPC)
