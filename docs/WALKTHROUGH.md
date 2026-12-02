@@ -30,6 +30,8 @@ The Kiln Badge opens the freight gate beside Cinder Gym. Follow Kiln Road past t
 
 With the Signal Badge and Pell's berth number, leave Bellmouth City east along Foghorn Walk. In Wrackford Port, follow the quay to your rival at Dry Dock's berth three. Check the water beside the hull, then use the west winch at Wrackford Gym to reach Renn. Speak to Renn after defeating him to collect the Dock Badge and Water Pulse.
 
+Bring a Pokémon with Grass or Electric moves for Renn's Drednaw.
+
 ## Copper Badge
 
 After claiming the Dock Badge, take Wrackford Port’s north road through Wrackyard and battle Mack near the eastern exit. Heal at Copperhold Clinic and reset the three relays beside the clinic, the tram station, and the east yard. Step through the red door at the lower depot to ride up. Step through the upper station's red door under the green roof to ride down. On the terrace, use the Gym's test switch to reach Halda Finch. Speak to her after the win for the Copper Badge and TM34 Shock Wave.
@@ -41,6 +43,12 @@ With the Copper Badge, follow the trail north from the upper terrace into Copper
 ## Glacier Badge
 
 With the Summit Badge and survey, take Cloudstep Path east from Highmoor Town. Battle Tess at the foot of the west stairs. Heal at Coldrun Village's clinic, ask Mina for the pressure log at the Icehouse, then use the winter intake inside the Gym. Speak to Petra after the battle for the Glacier Badge and reusable TM13 Ice Beam. Coldrun Pass remains closed while the crews clear the upper road.
+
+Lead against Petra with a Fighting type and save an Electric type for Walrein.
+
+## League preparation
+
+Bring a Steel type for Liss. You can catch Magnemite in Wrackyard and evolve it into Magneton at Lv. 30.
 
 ## Side trips
 
