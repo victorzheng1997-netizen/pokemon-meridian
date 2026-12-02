@@ -6309,16 +6309,6 @@ diff --git a/src/evolution_scene.c b/src/evolution_scene.c
              SetMonData(mon, MON_DATA_EVOLUTION_TRACKER, &zero);
              CalculateMonStats(mon);
              EvolutionRenameMon(mon, gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies);
-diff --git a/src/data/graphics/pokemon.h b/src/data/graphics/pokemon.h
---- a/src/data/graphics/pokemon.h
-+++ b/src/data/graphics/pokemon.h
-@@ -19693,5 +19693,5 @@
-     const u32 gMonFrontPic_GreninjaAsh[] = INCGFX_U32("graphics/pokemon/greninja/ash/anim_front.png", ".4bpp.smol");
-     const u16 gMonPalette_GreninjaAsh[] = INCGFX_U16("graphics/pokemon/greninja/ash/normal.pal", ".gbapal");
--    const u32 gMonBackPic_GreninjaAsh[] = INCGFX_U32("graphics/pokemon/greninja/ash/back.png", ".4bpp.smol");
-+    const u32 gMonBackPic_GreninjaAsh[] = INCGFX_U32("graphics/pokemon/greninja/ash/meridian_back.png", ".4bpp.smol");
-     const u16 gMonShinyPalette_GreninjaAsh[] = INCGFX_U16("graphics/pokemon/greninja/ash/shiny.pal", ".gbapal");
-     const u8 gMonIcon_GreninjaAsh[] = INCGFX_U8("graphics/pokemon/greninja/ash/icon.png", ".4bpp");
 diff --git a/include/constants/trainers.h b/include/constants/trainers.h
 --- a/include/constants/trainers.h
 +++ b/include/constants/trainers.h
@@ -54673,3 +54663,105 @@ diff --git a/src/tv.c b/src/tv.c
      // If the player is checking the TV in their house it will only refer to their Mom.
      if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
      {
+diff --git a/data/maps/BattleFrontier_BattlePyramidTop/map.json b/data/maps/BattleFrontier_BattlePyramidTop/map.json
+index 5286cd90..8a343276 100644
+--- a/data/maps/BattleFrontier_BattlePyramidTop/map.json
++++ b/data/maps/BattleFrontier_BattlePyramidTop/map.json
+@@ -31,7 +31,7 @@
+     },
+     {
+       "local_id": "LOCALID_BRANDON",
+-      "graphics_id": "OBJ_EVENT_GFX_BRANDON",
++      "graphics_id": "OBJ_EVENT_GFX_GLACIA",
+       "x": 17,
+       "y": 7,
+       "elevation": 0,
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 0aba2ee7..2c8fae50 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -4733,7 +4733,7 @@ Ability: Pressure
+ === TRAINER_GLACIA ===
+ Name: LISS OREN
+ Class: Elite Four
+-Pic: Elite Four Glacia
++Pic: Pike Queen Lucy
+ Gender: Female
+ Music: Elite Four
+ Items: Full Restore
+@@ -6331,7 +6331,7 @@ Ability: Poison Point
+ === TRAINER_WALLACE ===
+ Name: IONA MERES
+ Class: Champion
+-Pic: Cooltrainer F
++Pic: Leader Winona
+ Gender: Female
+ Music: Female
+ Items: Full Restore
+@@ -15461,7 +15461,7 @@ Ability: Keen Eye
+ === TRAINER_MERIDIAN_HALL_ISLA ===
+ Name: ISLA
+ Class: Leader
+-Pic: Leader Erika FRLG
++Pic: Arena Tycoon Greta
+ Gender: Female
+ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+@@ -17764,7 +17764,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ === TRAINER_ANABEL ===
+ Name: IONA
+ Class: Champion
+-Pic: Cooltrainer F
++Pic: Leader Winona
+ Gender: Female
+ Music: Female
+ Double Battle: No
+@@ -17790,7 +17790,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ === TRAINER_SPENSER ===
+ Name: LISS
+ Class: Palace Maven
+-Pic: Elite Four Glacia
++Pic: Pike Queen Lucy
+ Gender: Female
+ Music: Female
+ Double Battle: No
+@@ -18962,7 +18962,7 @@ Level: 13
+ === TRAINER_MERIDIAN_ISLA ===
+ Name: ISLA
+ Class: Leader
+-Pic: Leader Erika FRLG
++Pic: Arena Tycoon Greta
+ Gender: Female
+ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+@@ -22526,7 +22526,7 @@ Ability: Battle Armor
+ === TRAINER_MERIDIAN_HALL_IONA ===
+ Name: IONA
+ Class: Champion
+-Pic: Cooltrainer F
++Pic: Leader Winona
+ Gender: Female
+ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+diff --git a/src/frontier_util.c b/src/frontier_util.c
+index 6e98721b..4c901319 100644
+--- a/src/frontier_util.c
++++ b/src/frontier_util.c
+@@ -98,7 +98,7 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
+     [FRONTIER_FACILITY_TOWER] =
+     {
+         .trainerId = TRAINER_ANABEL,
+-        .objEventGfx = OBJ_EVENT_GFX_WOMAN_4,
++        .objEventGfx = OBJ_EVENT_GFX_WINONA,
+         .isFemale = TRUE,
+         .lostTexts = {
+             COMPOUND_STRING("You kept your footing. Well done."),
+@@ -134,7 +134,7 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
+     [FRONTIER_FACILITY_PALACE] =
+     {
+         .trainerId = TRAINER_SPENSER,
+-        .objEventGfx = OBJ_EVENT_GFX_GLACIA,
++        .objEventGfx = OBJ_EVENT_GFX_LUCY,
+         .isFemale = TRUE,
+         .lostTexts = {
+             COMPOUND_STRING("What a lovely way to lose."),
