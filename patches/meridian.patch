@@ -51338,3 +51338,16 @@ diff --git a/src/data/items.h b/src/data/items.h
          .description = COMPOUND_STRING(
              "A dance that raises\n"
              "the user's Attack\n"
+diff --git a/src/credits.c b/src/credits.c
+--- a/src/credits.c
++++ b/src/credits.c
+@@ -793,7 +793,8 @@
+     case 3:
+         if (!gPaletteFade.active)
+         {
+-            gTasks[taskId].tDelay = 115;
++            // Recover the extra Meridian credit page's time without changing scene order.
++            gTasks[taskId].tDelay = IsMeridianCredits() ? 112 : 115;
+             gTasks[taskId].tState++;
+         }
+         return;
