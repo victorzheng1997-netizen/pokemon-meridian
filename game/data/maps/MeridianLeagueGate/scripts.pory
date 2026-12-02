@@ -87,5 +87,5 @@ script MeridianLeagueGate_BadgeCheck {
 }
 
 script MeridianLeagueGate_Guard {
-    msgbox(format("The arch is where we check your BADGES."), MSGBOX_NPC)
+    msgbox(format("The arch is where we check your BADGES.\pThere's a nurse and a shop inside. Rest up before you face the ELITE FOUR."), MSGBOX_NPC)
 }

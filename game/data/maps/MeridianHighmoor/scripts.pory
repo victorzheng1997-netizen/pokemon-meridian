@@ -8,7 +8,7 @@ mapscripts MeridianHighmoor_MapScripts {
 }
 
 script MeridianHighmoor_Welcome {
-    msgbox(format("HIGHMOOR TOWN\pClinic first. GYM uphill. SIGNAL TOWER at the end of the street."), MSGBOX_SIGN)
+    msgbox(format("HIGHMOOR TOWN\pClinic first. GYM uphill. SIGNAL TOWER at the end of the street.\pAfter a hard wind, look for a sparkle in the grove southwest of the clinic."), MSGBOX_SIGN)
 }
 
 script MeridianHighmoor_ClinicSign {

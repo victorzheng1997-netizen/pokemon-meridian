@@ -11,7 +11,11 @@ script MeridianWindbreakBunkhouse_Foreman {
 }
 
 script MeridianWindbreakBunkhouse_Rookie {
-    msgbox(format("First week on the crew, and the bridge falls apart!\pThe foreman says it builds character. My arms say otherwise."), MSGBOX_NPC)
+    if (!flag(FLAG_MERIDIAN_TRADE_MACHOKE)) {
+        msgbox(format("First week on the crew, and I'm carrying every note myself!\pThere's Corvisquire in the grass on COPPERLINE. The foreman could use one to fly notes across the gap."), MSGBOX_NPC)
+    } else {
+        msgbox(format("First week on the crew, and the bridge falls apart!\pThe foreman says it builds character. My arms say otherwise."), MSGBOX_NPC)
+    }
 }
 
 // Phase 7 piece 2: NPC trade.

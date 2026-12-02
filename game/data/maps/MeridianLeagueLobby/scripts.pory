@@ -48,7 +48,7 @@ script MeridianLeagueLobby_Guard {
 }
 
 script MeridianLeagueLobby_Visitor {
-    msgbox(format("The wind stopped while I was on the stairs. I could hear Wingull halfway up the cliff."), MSGBOX_NPC)
+    msgbox(format("The wind stopped while I was on the stairs. I could hear Wingull halfway up the cliff.\pThe nurse can fill up your moves' PP. If you found an Ether on the way here, save it for the battles ahead."), MSGBOX_NPC)
 }
 
 script MeridianLeagueLobby_SendOff {

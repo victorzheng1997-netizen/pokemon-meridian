@@ -1,7 +1,7 @@
 mapscripts MeridianWindbreakWatchHouse_MapScripts {}
 
 script MeridianWindbreakWatchHouse_Watcher {
-    msgbox(format("I read the barometer every hour, on the hour.\pWhen the needle drops fast, I ring the bell and everyone runs for the shelter!"), MSGBOX_NPC)
+    msgbox(format("I read the barometer every hour, on the hour.\pWhen the needle drops fast, I ring the bell and everyone runs for the shelter!\pIf the snow blows sideways on CLOUDSTEP PATH, stop at the wind shelter. The trail turns uphill from there."), MSGBOX_NPC)
 }
 
 script MeridianWindbreakWatchHouse_Partner {
