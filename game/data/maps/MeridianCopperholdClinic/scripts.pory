@@ -16,3 +16,25 @@ script MeridianCopperholdClinic_Nurse {
     }
     release
 }
+
+script MeridianCopperholdClinic_Mart {
+    lock
+    faceplayer
+    message(format("Fresh stock off the hillside tram. What can I pack for you?"))
+    waitmessage
+    pokemart(MeridianCopperholdClinic_Stock)
+    msgbox(format("Stay grounded out there."))
+    release
+}
+
+mart MeridianCopperholdClinic_Stock {
+    ITEM_GREAT_BALL
+    ITEM_ULTRA_BALL
+    ITEM_TIMER_BALL
+    ITEM_SUPER_POTION
+    ITEM_HYPER_POTION
+    ITEM_PARALYZE_HEAL
+    ITEM_FULL_HEAL
+    ITEM_REVIVE
+    ITEM_SUPER_REPEL
+}

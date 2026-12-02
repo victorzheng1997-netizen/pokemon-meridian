@@ -16,3 +16,25 @@ script MeridianColdrunClinic_Nurse {
     }
     release
 }
+
+script MeridianColdrunClinic_Mart {
+    lock
+    faceplayer
+    message(format("Last supply counter before the pass. Stocking up?"))
+    waitmessage
+    pokemart(MeridianColdrunClinic_Stock)
+    msgbox(format("Travel safe through the snow."))
+    release
+}
+
+mart MeridianColdrunClinic_Stock {
+    ITEM_GREAT_BALL
+    ITEM_ULTRA_BALL
+    ITEM_DUSK_BALL
+    ITEM_HYPER_POTION
+    ITEM_MAX_POTION
+    ITEM_ICE_HEAL
+    ITEM_FULL_HEAL
+    ITEM_REVIVE
+    ITEM_MAX_REPEL
+}

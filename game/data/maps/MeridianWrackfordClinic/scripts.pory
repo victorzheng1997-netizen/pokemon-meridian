@@ -16,3 +16,24 @@ script MeridianWrackfordClinic_Nurse {
     }
     release
 }
+
+script MeridianWrackfordClinic_Mart {
+    lock
+    faceplayer
+    message(format("Harbor supplies at this counter. Need gear for the quay?"))
+    waitmessage
+    pokemart(MeridianWrackfordClinic_Stock)
+    msgbox(format("Fair weather out on the docks."))
+    release
+}
+
+mart MeridianWrackfordClinic_Stock {
+    ITEM_POKE_BALL
+    ITEM_GREAT_BALL
+    ITEM_DIVE_BALL
+    ITEM_SUPER_POTION
+    ITEM_HYPER_POTION
+    ITEM_FULL_HEAL
+    ITEM_REVIVE
+    ITEM_SUPER_REPEL
+}

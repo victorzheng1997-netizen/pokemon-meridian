@@ -16,3 +16,25 @@ script MeridianHighmoorClinic_Nurse {
     }
     release
 }
+
+script MeridianHighmoorClinic_Mart {
+    lock
+    faceplayer
+    message(format("Highland supplies, dry and packed tight. What do you need?"))
+    waitmessage
+    pokemart(MeridianHighmoorClinic_Stock)
+    msgbox(format("Keep your pack buckled on the ridge."))
+    release
+}
+
+mart MeridianHighmoorClinic_Stock {
+    ITEM_GREAT_BALL
+    ITEM_ULTRA_BALL
+    ITEM_REPEAT_BALL
+    ITEM_HYPER_POTION
+    ITEM_MAX_POTION
+    ITEM_FULL_HEAL
+    ITEM_REVIVE
+    ITEM_SUPER_REPEL
+    ITEM_MAX_REPEL
+}
