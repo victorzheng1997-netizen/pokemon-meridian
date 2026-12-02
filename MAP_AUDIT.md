@@ -32,10 +32,10 @@ These are the latest category scores per map, collected from every category tabl
 | Kiln Shed | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Cinder Gym | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Wrackford Port | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
-| Dry Dock | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
+| Dry Dock | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth City | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#moor-road-with-the-highmoor-and-bellmouth-mouths-2026-11-24) |
-| Kiln Road | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
-| Clayturn Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
+| Kiln Road | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
+| Clayturn Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Clay Ridges Reserve Gate (native Safari entrance) | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
 | Clay Ridges Pit Ponds | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
 | Clay Ridges Ridge Scrub | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
@@ -45,7 +45,7 @@ These are the latest category scores per map, collected from every category tabl
 | Bellmouth Store 1F/2F, Ferry, Name Rater, Houses A–D | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Sluice field office 1F/2F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
-| Foghorn Walk | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
+| Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Lantern Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s1-maps-2026-11-26) |
 | Lantern houses | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#lantern-town-and-route-1-badges-13-stretch-first-slice-2026-11-20) |
@@ -56,13 +56,13 @@ These are the latest category scores per map, collected from every category tabl
 | Reedbud Pump House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#reedbud-pump-house-and-revised-reedbud-2026-11-20) |
 | Lantern Tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
 | Old Quarry Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
-| Fogwatch Village | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-surf-s1-maps-2026-11-26) |
+| Fogwatch Village | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Fogwatch shop | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
 | Keeper's cottage | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
 | Salvage barge deck | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
 | Salvage barge hold | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
 | Wrackford Gym | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
-| Wrackyard | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#lengthened-wrackyard-2026-11-23) |
+| Wrackyard | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Copperhold City | 9 | 9 | 9 | 9 | 8 | 9 | 8 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
 | Copperhold Bike Shop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23) |
 | Copperhold Trainer School | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
@@ -634,6 +634,37 @@ These are Claude's own layout changes, on ROM `2083ddf9…c2de`. That ROM is Sol
 - **Validator:** it passed 144 maps, including the gates through Coldrun Gym.
 - **Tree-joint advisories:** these rose on the converted maps, Saltwick 72, Reedbud 38, Cinder 28, Sedge 15 and Old Quarry 16. I checked every newly flagged cell in a marked contact sheet (`work/clusters.png`). The doubled halves on Saltwick's south row and Reedbud's bottom row were real faults and are fixed. The rest are one-column forest edges, native small trees under caps (`1CE`/`1CF` over `1E4`), and rounded tips (`00E`/`00F`). All of them read correctly in mGBA. The validator's 2 × 2 tree model doesn't cover these pieces.
 - **mGBA:** frames from 14 positions match the renders. The Old Quarry fixture inside the forest was moved to the path by the existing Continue relocation, and the renders cover the clearings.
+
+## Claude review: piece 19 slice 1, Act 2 outdoor maps (2026-12-02)
+
+These are Claude's own layout changes, on private ROM `8cf4381e…9a53`. That ROM is the shared engine at `2a6276d4` plus these six layouts, and nothing else. Evidence is in `.local/qa/claude-p7-act2/`: the drafting scripts (`kiln_fix.py`, `fog.py`, `wy.py`, `forest2.py`, `fw.py`, `clay.py`), the `cap/` frames and `cap-sheet.png`.
+
+- **Kiln Road (T, V and G 8 → 9).** The south half's hedge fill is now native 2-wide tree stacks, so it matches the north half's trees and the abrupt join at rows 27–28 is gone.
+  - Leftover single columns sit at the map edge, where they meet the hedge border, or become grass verge.
+  - The west strip beside the kiln uses the native bottom-up stack, with its trunk row at row 44.
+  - The open quarry grass now holds a rain-filled clay pit: the General rounded puddle (`0C8`–`0DA`, walkable shallows) at (16–18, 15–16), between the two existing trees, with flowers around it.
+  - The tall-grass rectangles have their corners clipped.
+  - **R stays 8** until Sol's Exp. Candy S lands on the main line.
+- **Foghorn Walk (V and G 8 → 9).** The 6-wide mound under the horn is now a two-tree grove with flowers. The west 4-wide mound is now a rain pool (the same puddle, walkable). Flowers frame the horn plaza, and every tall-grass block has irregular corners. The field now has three kinds of feature instead of six similar mounds.
+- **Wrackyard (V and G 8 → 9).**
+  - **G:** a fishable drainage pond (the native Safari NW/SW assembly with its `002` bank) fills the east end of the long tall-grass field at (22–26, 30–32). **Sol:** it needs a water table.
+  - **V:** the breakers' yard has eight drums (Facility `284`/`285`/`21D`) among the stacks, away from Bryn's row-49 sight line.
+  - **T stays 8.** The verge stub at (4, 21–23) is now grass. The stub at (4, 62–63) stays, because it matches Wrackford's hedge across the seam (the validator flags any mismatch), and the terrace ledge still reads as a thin line.
+- **Dry Dock (T, V and G 8 → 9).** The hedge ring is now forest. The top band is two whole trees with a trunk row, so there is no new walkable row and no spur.
+- **Fogwatch Village (V 8 → 9).** The east hedge band is now forest. The beach wall of mounds is broken: the west mound is 5 wide, with a tree and flowers opening a view to the shore. **R stays 8** for Neon's piece 15 sell-item finds.
+- **Clayturn Town (V 8 → 9).** The reserve gatehouse no longer repeats the Drivers' Rest hall. It is now the native General red-roof house (Lavaridge's word-for-word block, animated door `021` on column 1), which matches the Rest Hut inside the reserve. The door stays at (46, 8), so the warp is unchanged.
+- **Not changed:** Wrackford, Bellmouth and Copperhold keep their hedges. They already score 9, Bellmouth's west hedge is a deliberate one-column edge, and converting Wrackford would break its tree phase at the Wrackyard seam.
+
+**Checks.**
+- **Collision:** no walkable cell became blocked on any map except Kiln Road's two bypass cells beside Beck at (22, 28–29), which stay hedge. The validator caught that bypass in the first draft. Newly walkable cells are grass verge or puddle only: Kiln Road (15, 29), (2, 45), (30, 49), (4, 53); Wrackyard (4, 21–23); Fogwatch (34, 11), (11–13, 18–20); Clayturn's freed hall footprint. The new pond cells are water, which needs Surf. No event, warp or sign moved.
+- **Validator:** it passes 144 maps. Fogwatch's (20, 16) stall spur predates this change, and this pass removed its twin at (11, 16).
+- **mGBA:** frames from 15 positions match the renders. In mGBA the edge leftovers draw as the dense forest of the hedge border. Walks confirmed:
+  - the Kiln Road puddle is walkable;
+  - Beck's west cell blocks;
+  - the Wrackyard pond bank blocks;
+  - the Foghorn grove flowers are walkable;
+  - the Clayturn gatehouse door warps into the Reserve Gate and back to (46, 9).
+- **Not exercised:** legacy Continue on these maps. Victor approved a clean save break before his playthrough, so development saves need no relocation. Trainer battles and fishing in the new pond were not exercised either.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
