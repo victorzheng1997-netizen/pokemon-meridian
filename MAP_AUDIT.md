@@ -96,7 +96,7 @@ These are the latest category scores per map, collected from every category tabl
 | Drowned Gauge Station 1F | 8 | 9 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-station-1f-hall-2026-12-02) |
 | Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
 | Drowned Gauge Station B2F | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
-| Victory Strait | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-strait-v1-2026-11-27) |
+| Victory Strait | 9 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-piece-20-victory-strait-edges-2026-12-02) |
 | Victory Road 1F | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
 | Headland Ledge | 8 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
 | Victory Road Upper | 8 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-piece-20-victory-road-upper-summit-2026-12-02) |
@@ -851,6 +851,25 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: piece 20, Victory Strait edges (2026-12-02)
+
+- **T 8 → 9.** Like Hush Trench, the west and east edges were columns of alternating 2×2 rocks, so they read as fences. Seven bands now mix the 2×2 rocks with the 3×3 boulder and the 4×3 crag, using the same native words as the Hush pass, taken from Hush's pre-pass layout. Some of the formations are offset by one column.
+  - **West:** rows 4–13, 24–31 and 58–62.
+  - **East:** rows 6–13, 30–36, 47–54 and 58–62.
+  - **Left alone:**
+    - the race band (rows 32–53, west), where the current runs from x 2;
+    - the island formations;
+    - row 56's 36-cell trigger line;
+    - the reef gate along rows 2–3, which is meant to read as a reef line with one passage.
+  - The script refuses to overwrite anything but water or edge rocks, and refuses any event cell. 141 cells changed.
+- **Checks:**
+  - The validator passes all 144 maps.
+  - mGBA frames at five edge positions on private ROM `c91cb5ea…` read as scattered crags under the shade weather (`.local/qa/claude-p20/strait-ingame.png`).
+- **Still 8:**
+  - V: the island's south skirt.
+  - N and G.
+  - R: the second visible item, which is Sol's event, with the spare flag `0x299` noted in V1.
 
 ## Claude review: piece 20, Victory Road Upper summit (2026-12-02)
 
