@@ -321,3 +321,7 @@ Froakie's Share-on ace +2 result rose from 5/20 to 9/20 with a Lv. 53 Magneton i
 ### Piece 16 follow-up B · Petra
 
 At ace +2 with Exp. Share off, the prepared Turtwig party improved from 0/20 to 19/20 and Fennekin from 1/20 to 20/20. Both used a Lv. 43 Hariyama on lead and a Lv. 43 or 44 Magneton in reserve. Both starters were Lv. 48 and shared or led the party maximum. Kiln Road Makuhita is Lv. 21–23 and evolves at Lv. 24. Wrackyard Magnemite is Lv. 25–28 and evolves at Lv. 30. Mina gives Turtwig's Hariyama access to Brick Break at the Coldrun Icehouse before Petra. Fennekin kept its native Drain Punch Hariyama and modeled additional training. These are legal party-preparation diagnostics on the frozen candidate. Walrein retained Sitrus Berry. [Party, level and wallet comparison](../../.local/qa/sol-p16/followups/B-PETRA.md)
+
+### Piece 16 follow-up C · Renn
+
+Froakie with Exp. Share off went from 0/20 to 20/20 at ace +2 on the frozen candidate. Lv. 31 Drednaw closed all 20 baseline losses. The covered team led with Lv. 31 Manectric from a modeled Foghorn Walk Electrike catch at Lv. 23–26 and trained its own Shroomish into Lv. 31 Breloom with Giga Drain. Frogadier led the level band at Lv. 33 in all 40 trials. Both arms started with ₽22,276. Renn's party can stay as it is. [Parties, RNG trials and native win save](../../.local/qa/sol-p16/followups/C-RENN.md)
