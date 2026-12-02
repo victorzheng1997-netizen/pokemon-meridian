@@ -52373,3 +52373,254 @@ diff --git a/src/overworld.c b/src/overworld.c
 
  #if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
      if (!FlagGet(FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED))
+
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -713,7 +713,7 @@
+ Masquerain
+ Level: 31
+ Ability: Intimidate
+-- Bubble Beam
++- Air Cutter
+ - Icy Wind
+ - Stun Spore
+
+@@ -827,7 +827,7 @@
+ Ability: Intimidate
+ - Air Slash
+ - Bug Buzz
+-- Shadow Ball
++- Energy Ball
+ - Stun Spore
+
+ === TRAINER_MERIDIAN_KITTO_CHAMPION ===
+@@ -844,7 +844,7 @@
+ - Bug Buzz
+ - Air Slash
+ - Shadow Ball
+-- Stun Spore
++- Quiver Dance
+
+ === TRAINER_DUSTY_2 ===
+ Name: DUSTY
+@@ -2793,7 +2793,7 @@
+ Ability: Damp
+ - Aqua Tail
+ - Earthquake
+-- Body Slam
++- Ice Punch
+ - Yawn
+
+ === TRAINER_MERIDIAN_SANDBAR_FISHER_DOCK ===
+@@ -6629,7 +6629,7 @@
+ - Iron Defense
+
+ Coalossal
+-Level: 58
++Level: 60
+ Ability: Flame Body
+ - Stone Edge
+ - Fire Punch
+@@ -13816,7 +13816,7 @@
+ Level: 44
+ Ability: Guts
+ - Air Slash
+-- Secret Power
++- U-turn
+ - Steel Wing
+ - Quick Attack
+
+@@ -13881,7 +13881,7 @@
+ Ability: Effect Spore
+ - Seed Bomb
+ - Brick Break
+-- Strength
++- Rock Tomb
+ - Mach Punch
+
+ Hariyama
+@@ -14147,7 +14147,7 @@
+ Ability: Snow Warning
+ - Ice Punch
+ - Razor Leaf
+-- Strength
++- Blizzard
+ - Ice Shard
+
+ Mamoswine
+@@ -14212,7 +14212,7 @@
+ - Lava Plume
+ - Earth Power
+ - Rock Slide
+-- Yawn
++- Sandstorm
+
+ Excadrill
+ Level: 45
+@@ -14273,7 +14273,7 @@
+ Exploud
+ Level: 45
+ Ability: Soundproof
+-- Strength
++- Echoed Voice
+ - Shadow Ball
+ - Crunch
+ - Screech
+@@ -14560,7 +14560,7 @@
+ - Razor Shell
+ - Rock Slide
+ - Strength
+-- Rock Polish
++- X-Scissor
+
+ === TRAINER_MERIDIAN_HUSH_NOAM_CHAMPION ===
+ Name: NOAM
+@@ -14591,7 +14591,7 @@
+ Ability: Clear Body
+ - Poison Jab
+ - Waterfall
+-- Secret Power
++- Acid Armor
+ - Screech
+
+ Pelipper
+@@ -14647,7 +14647,7 @@
+ Ability: Sniper
+ - Waterfall
+ - Dragon Breath
+-- Body Slam
++- Focus Energy
+ - Yawn
+
+ === TRAINER_MERIDIAN_STRAIT_TAVIS_CHAMPION ===
+@@ -14929,7 +14929,7 @@
+ - Razor Shell
+ - Rock Slide
+ - Jaw Lock
+-- Rock Polish
++- Poison Jab
+
+ Lanturn
+ Level: 49
+@@ -14998,7 +14998,7 @@
+ Ability: Intimidate
+ - Waterfall
+ - Crunch
+-- Strength
++- Iron Head
+ - Thunder Wave
+
+ === TRAINER_ANDRES_1 ===
+@@ -15055,7 +15055,7 @@
+ Ability: Sturdy
+ - Rock Slide
+ - Bulldoze
+-- Strength
++- Smack Down
+ - Rock Polish
+
+ === TRAINER_CORY_1 ===
+@@ -15115,7 +15115,7 @@
+ Level: 49
+ Ability: Pure Power
+ - Zen Headbutt
+-- Brick Break
++- Drain Punch
+ - Ice Punch
+ - Work Up
+
+@@ -15213,7 +15213,7 @@
+ Whiscash
+ Level: 48
+ Ability: Oblivious
+-- Waterfall
++- Muddy Water
+ - Earthquake
+ - Zen Headbutt
+ - Strength
+@@ -15272,7 +15272,7 @@
+ - Dragon Claw
+ - Pluck
+ - Body Slam
+-- Secret Power
++- Roost
+
+ === TRAINER_MERIDIAN_VR_NELL_CHAMPION ===
+ Name: NELL
+@@ -15310,7 +15310,7 @@
+ Level: 50
+ Ability: No Guard
+ - Brick Break
+-- Strength
++- Bullet Punch
+ - Rock Slide
+ - Bulk Up
+
+@@ -15373,7 +15373,7 @@
+ Banette
+ Level: 49
+ Ability: Insomnia
+-- Shadow Ball
++- Hex
+ - Body Slam
+ - Psychic
+ - Will-O-Wisp
+@@ -22768,18 +22768,18 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Azumarill
+-Level: 29
++Level: 27
+ Ability: Huge Power
+ - Bubble Beam
+ - Play Rough
+ - Charm
+
+ Pelipper
+-Level: 31
++Level: 29
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+-- Tailwind
++- Wide Guard
+
+ === TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_GLACIER ===
+ Name: BEA & BEX
+@@ -22864,7 +22864,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Swellow
+-Level: 43
++Level: 39
+ Ability: Guts
+ - Air Slash
+ - Secret Power
+@@ -22872,7 +22872,7 @@
+ - Quick Attack
+
+ Ludicolo
+-Level: 45
++Level: 41
+ Ability: Rain Dish
+ - Waterfall
+ - Mega Drain
+@@ -23499,7 +23499,7 @@
+ - Quick Attack
+
+ Talonflame
+-Level: 58
++Level: 61
+ Ability: Flame Body
+ - Flare Blitz
+ - Acrobatics
+@@ -23663,7 +23663,7 @@
+ - Quick Attack
+
+ Pelipper
+-Level: 58
++Level: 60
+ Ability: Keen Eye
+ - Air Slash
+ - Water Pulse
