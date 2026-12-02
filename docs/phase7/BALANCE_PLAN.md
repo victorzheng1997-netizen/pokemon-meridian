@@ -186,7 +186,7 @@ The only changed field in the disposable ROM was trainer 885's Walrein held item
 
 Turtwig on still falls below 12/20 at ace +2. The driver's opening spends Magneton's HP on Abomasnow. In the seven ace +2 losses that ended on Walrein, Magneton then switched directly to Hariyama on Walrein's first turn in all seven. Hariyama entered on Surf, and a slower, weakened Magneton later fainted before it could fire Thunderbolt. The driver recognizes the type answers, but its opening and hard switch leave both vulnerable to the same sequence. In seed 18, Hariyama switched out at 49 HP with Walrein at 19 HP. Pelipper took the entry hit and fainted before using Shock Wave, then Magneton, Torterra and Hariyama also fell before delivering a hit. In the other three losses Walrein fell and the rest of Petra's team finished the fight.
 
-Removing the berry materially helps Turtwig off at ace +4 and improves both Turtwig lines at ace +2. It leaves the two type-favored lines strong at ace +2. Recommend keeping the berry decision open for a replay with a different scripted opening that preserves one of Magneton or Hariyama at full HP for Walrein. The changes are measurement only. [Paired battle and decision logs](../../.local/qa/sol-p7-balance-1202/petra/parties/)
+Removing the berry materially helps Turtwig off at ace +4 and improves both Turtwig lines at ace +2. It leaves the two type-favored lines strong at ace +2. This trial prompted [a replay with a different opening](#queue-d-accepted-results) that preserved Magneton for Walrein. [Paired battle and decision logs](../../.local/qa/sol-p7-balance-1202/petra/parties/)
 
 ### Route experience before Tilda, Orrin and Corwin
 
@@ -234,3 +234,65 @@ Each cell shows first-attempt wins out of 20 followed by the party's turn-one le
 In the targeted replays, the Share-on median arrived at Lv. 22 for Tilda, 27 for Orrin and 37 for Corwin. These replays took the direct route with selected preparation fights. The all-fights numbers above are projections, with some optional fights absent from the native run. The single-battle driver skipped Oda and Ella's double, some optional Kiln fights and several full-protocol TM and coverage checks. The Fennekin-off Orrin and Corwin fixtures and the Froakie-off Corwin fixture carry earlier diagnostic levels into the measured legs. The earned-level Share-off columns record route pacing. Victor's Share-off difficulty bands are ace +2 and ace +4. No Leader was adjusted in this slice.
 
 On the shared build, all 20 treasure flags and both candy flags persisted across native Continue. Len's badge gate, full-Bag retry and one-gift limit passed. Native Old, Good and Super Rod casts at Wrackyard and all 20 compiled day and night slots passed. Content validation covered 144 maps and trainer legality had zero problems. The shared ROM SHA-256 is `eedacce0363b7dab1e9ddcec8a3b3f5c2b0e7b3a66296121a0a682eb4eb3673e`. The ELF SHA-256 is `92f49b2af77b691fdfe29479b6ecde73c26a342dc39421d68deab1cd06c68945`.
+
+### Queue D accepted results
+
+Claude accepted keeping the existing Leader parties. All six flagged Share-on lines reached at least 10/20 at the same starter level with legal player preparation. The five private trainer drafts remain unused.
+
+The table shows scripted first-attempt wins and turn-one starter levels. Arrows show original → prepared results on the same 20 seeds and from the same target fixture. The Share-off ace +2 and ace +4 replays raised only the starter, preserving reserve levels, money and medicine. In the Petra rows, S denotes the Sitrus Berry arm.
+
+| Target | Line | Earned | Ace +2 | Ace +4 | ROM |
+| --- | --- | --- | --- | --- | --- |
+| Tilda | turtwig-on | 4/20 → 11/20 (Lv. 23) | — | — | T |
+| Tilda | turtwig-off | 0/20 (Lv. 22) | 4/20 (Lv. 26) | 8/20 (Lv. 28) | T |
+| Tilda | fennekin-on | 6/20 → 18/20 (Lv. 22) | — | — | T |
+| Tilda | fennekin-off | 6/20 (Lv. 22) | 0/20 (Lv. 26) | 6/20 (Lv. 28) | T |
+| Tilda | froakie-on | 20/20 (Lv. 22) | — | — | T |
+| Tilda | froakie-off | 20/20 (Lv. 23) | 20/20 (Lv. 26) | 20/20 (Lv. 28) | T |
+| Orrin | turtwig-on | 6/20 → 17/20 (Lv. 27) | — | — | T |
+| Orrin | turtwig-off | 0/20 (Lv. 27) | 6/20 (Lv. 31) | 20/20 (Lv. 33) | T |
+| Orrin | fennekin-on | 12/20 (Lv. 25) | — | — | T |
+| Orrin | fennekin-off | 16/20 (Lv. 29) | 12/20 (Lv. 31) | 13/20 (Lv. 33) | T |
+| Orrin | froakie-on | 1/20 → 10/20 (Lv. 27) | — | — | T |
+| Orrin | froakie-off | 0/20 (Lv. 27) | 1/20 (Lv. 31) | 9/20 (Lv. 33) | T |
+| Corwin | turtwig-on | 1/20 → 12/20 (Lv. 38) | — | — | C |
+| Corwin | turtwig-off | 1/20 (Lv. 39) | 17/20 (Lv. 44) | 19/20 (Lv. 46) | C |
+| Corwin | fennekin-on | 0/20 → 19/20 (Lv. 37) | — | — | C |
+| Corwin | fennekin-off | 12/20 (Lv. 39) | 20/20 (Lv. 44) | 19/20 (Lv. 46) | C |
+| Corwin | froakie-on | 20/20 (Lv. 36) | — | — | C |
+| Corwin | froakie-off | 6/20 (Lv. 40) | 5/20 (Lv. 44) | 8/20 (Lv. 46) | C |
+| Petra | turtwig-on | — | S 7 → 14/20, no berry 10 → 14/20 (Lv. 48) | — | P / PN |
+| Petra | turtwig-off | — | S 1 → 17/20, no berry 8 → 19/20 (Lv. 48) | S 7 → 15/20, no berry 12 → 18/20 (Lv. 50) | P / PN |
+
+ROM SHA-256 for each snapshot.
+
+- **T** Tilda and Orrin route build `0a2d944cbb33a5ac1850487df100c3d426e99331b8ed93df7a3ef3dbf236c75c`.
+- **C** Corwin route build `eedacce0363b7dab1e9ddcec8a3b3f5c2b0e7b3a66296121a0a682eb4eb3673e`.
+- **P** Petra with Sitrus Berry `2a6276d4760f548dac25f66a56519f8ff8f275b83dbf8363d04130dce3a5bbbf`.
+- **PN** Petra without Sitrus Berry `9851de438384cd67d8bdb739b97b1d5a7e065838cd0d1a1135281eb972ff7ea2`.
+
+**Petra keeps Walrein's Sitrus Berry.** Leading Hariyama into Abomasnow saved Magneton for Walrein. The replay also avoided switching Hariyama directly into Walrein's Surf. Turtwig-on reached 14/20 at ace +2 with either item arm, clearing the 12/20 bar. The Sitrus arm reached 17/20 and 15/20 for Turtwig-off at ace +2 and +4.
+
+#### Share-on preparation that cleared 10/20
+
+| Leader | Starter | Preparation |
+| --- | --- | --- |
+| Tilda | Turtwig | Lead Shellos with an Oran Berry. Teach Rock Tomb over Water Gun so it can hit Carkol without activating Steam Engine. Keep Water Pulse and Recover. |
+| Tilda | Fennekin | Lead Tympole with an Oran Berry. Teach Makuhita Dig over Arm Thrust and keep Force Palm. |
+| Orrin | Turtwig | Lead Lv. 24 Geodude in place of Staravia, with Rock Tomb, Bulldoze, Smack Down and Defense Curl. Save Shellos and its Ancient Power for Noctowl through Reflect. The tested team also used the optional Hard Stone on Shellos and Rock Tomb on Breloom. |
+| Orrin | Froakie | Lead Lv. 22 Geodude in place of Golbat with the same Rock and Ground moves. Replace Wingull with Lv. 22 Kiln Road Makuhita, with Force Palm, Fake Out, Rock Tomb and Knock Off. Geodude answers Staravia and Makuhita covers the Normal matchup. Linoone finished 15 of 19 original losses. |
+| Corwin | Turtwig | Lead Lv. 33 Copperline Manectric in place of Breloom, with Thunderbolt and Magnet. Teach Torterra and Gastrodon Rock Tomb over Bite and Mud-Slap, respectively. |
+| Corwin | Fennekin | Lead Lv. 35 Copperline Manectric in place of Palpitoad, with Thunderbolt and Magnet. Teach Delphox Shock Wave over Ember. |
+
+The Bellmouth Gym Guide already points players to Makuhita and Force Palm. All 1,160 valid new scripted battles met starter parity. The preparation was selected on the same seeds used to measure it. Captures and training for the prepared reserves were modeled. [Trial report](../../.local/qa/sol-p7-balance-d/REPORT.md) · [Exact preparations and private trainer drafts](../../.local/qa/sol-p7-balance-d/DRAFT.md) · [Arm ledger](../../.local/qa/sol-p7-balance-d/ledger.json)
+
+#### Piece 16 follow-up
+
+Repeat four Share-off ace +4 diagnostics with the whole party at ace +4, using the same target saves, rosters, seeds and medicine. Record turn-one levels, starter parity, wins and the last active opponent in losses. Compare against the starter-only results.
+
+| Leader | Starter | Starter-only ace +4 wins |
+| --- | --- | --- |
+| Tilda | Turtwig | 8/20 |
+| Tilda | Fennekin | 6/20 |
+| Orrin | Froakie | 9/20 |
+| Corwin | Froakie | 8/20 |
