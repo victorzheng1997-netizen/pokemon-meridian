@@ -202,6 +202,32 @@ def verify_integrity(
     else:
         checks.append("Froakie line: starter-only Battle Bond notes present on all 4 entries + Frogadier->Battle Bond link")
 
+    # 6. Verify Gym Leader preparation & type-coverage tips (obtainable-only)
+    gym_by_name = {g["name"].lower(): g for g in data["bosses"]["gyms"]}
+    missing_tips = [g["name"] for g in data["bosses"]["gyms"] if not g.get("prep_tip")]
+    bad_species_tips = [
+        g["name"] for g in data["bosses"]["gyms"]
+        if any(bad in g.get("prep_tip", "").lower() for bad in ("shinx", "luxio", "luxray"))
+    ]
+    required_terms = {
+        "tilda": ("Shellos", "Tympole", "Rock Tomb", "Dig"),
+        "orrin": ("Geodude", "Makuhita", "Hard Stone"),
+        "corwin": ("Manectric", "Thunderbolt", "Magnet"),
+        "petra": ("Hariyama", "Magneton", "Sitrus Berry"),
+    }
+    missing_terms = []
+    for lname, terms in required_terms.items():
+        tip = (gym_by_name.get(lname) or {}).get("prep_tip", "")
+        for term in terms:
+            if term not in tip:
+                missing_terms.append((lname, term))
+    if missing_tips or bad_species_tips or missing_terms:
+        errors.append(
+            f"Gym prep tips check failed: missing={missing_tips}, unobtainable={bad_species_tips}, missing_terms={missing_terms}"
+        )
+    else:
+        checks.append("Gym prep tips: all 8 Leaders have obtainable-only coverage tips (Tilda/Orrin/Corwin/Petra Queue D verified)")
+
     return errors, checks
 
 

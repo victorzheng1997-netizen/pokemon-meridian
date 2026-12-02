@@ -971,6 +971,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
             </div>
           `).join("")}
         </div>
+        ${t.prep_tip ? `<div class="note-box"><strong>Preparation &amp; Type Coverage:</strong> ${esc(t.prep_tip)}</div>` : ""}
       </div>
     `;
   }

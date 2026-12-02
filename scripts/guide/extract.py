@@ -1338,6 +1338,52 @@ def extract_all(
         print(f"Warning: availability report integration skipped: {exc}", file=sys.stderr)
 
     # Categorize Bosses (Gyms 1-8 — extracted directly from each Gym's scripts.pory!)
+    gym_prep_tips = {
+        "MeridianSaltwickGym": (
+            "Water, Grass, and Fighting answers carry this fight: Turtwig or Froakie, plus Route 2 Marill, "
+            "Tympole, Wooper, or Shroomish, and Tidepool Cave Shellos or Makuhita. Grab the free Oran Berries "
+            "in Tidepool Cave or Saltbloom's Brine House before challenging."
+        ),
+        "MeridianReedbudGym": (
+            "Bring Flying, Bug, Poison, or Fire coverage: Fennekin, Route 1/2 Wingull or Taillow, "
+            "Tidetop Trail Starly, Fletchling, or Venipede, or Tidepool Cave Zubat. TM39 Rock Tomb from Gemma "
+            "also gives non-Flying teammates solid neutral pressure."
+        ),
+        "MeridianCinderGym": (
+            "Lead Shellos (Tidepool Cave) or Tympole (Route 2 / Reedcross / Sedge Flats) holding an Oran Berry "
+            "(Tidepool Cave). Teach Shellos TM39 Rock Tomb (from Gemma) so it can hit Carkol without triggering "
+            "Steam Engine while keeping Water Pulse and Recover, or teach Makuhita TM28 Dig (Tidetop Trail) "
+            "alongside Force Palm. Avoid sending Grass types into Growlithe or Flying types into Carkol's Rock move."
+        ),
+        "MeridianBellmouthGym": (
+            "Pair Rock and Fighting cover: Geodude (Tidepool Cave or Lantern Tunnel, with Rock Tomb, Bulldoze, "
+            "Smack Down, and Defense Curl) checks Staravia, while Makuhita (Kiln Road Lv. 21–23 or Tidepool Cave, "
+            "with Force Palm, Fake Out, Rock Tomb, and Knock Off) breaks the Normal lineup and Linoone. "
+            "Noctowl's Reflect and Echoed Voice punish physical chip—save a special/Rock answer like Shellos "
+            "with Ancient Power and Lantern Tunnel's Hard Stone for a clean switch."
+        ),
+        "MeridianWrackfordGym": (
+            "Electric and Grass attackers shine here: wild Electrike on Foghorn Walk (31% encounter), "
+            "Shroomish/Breloom or Lombre from Reedcross and Foghorn Walk, Grotle/Torterra, and TM09 Bullet Seed "
+            "from Isla. Grab the Magnet on Foghorn Walk to boost Electric STAB."
+        ),
+        "MeridianCopperholdGym": (
+            "Ground types shut down Halda's Electric core: Sandile, Mudbray, or Drilbur from Wrackyard or Kiln Road, "
+            "plus Torterra, Gastrodon, or Palpitoad. Use TM28 Dig (Tidetop Trail) if a teammate needs Ground coverage."
+        ),
+        "MeridianHighmoorGym": (
+            "Lead a wild Copperline Manectric (Lv. 33–36, 30% encounter) taught TM24 Thunderbolt "
+            "(Copperhold Relay HQ B1F) and holding the saved Magnet (Copperhold Signal Tower 2F or Foghorn Walk)—"
+            "fast STAB Thunderbolt cleanly handles Pelipper and the rest of the Flying roster. Back it up with "
+            "TM39 Rock Tomb on Torterra or Gastrodon, or TM34 Shock Wave (from Halda) on Delphox."
+        ),
+        "MeridianColdrunGym": (
+            "Lead Hariyama (Makuhita from Tidepool Cave / Kiln Road, or wild Hariyama in Pass Tunnel) into "
+            "Abomasnow, and save Magneton (Magnemite from Wrackyard / Copperline) for Walrein. Avoid hard-switching "
+            "Magneton into Abomasnow or Hariyama into Walrein's Surf—bring Hariyama back on a free switch and "
+            "plan around Walrein's Sitrus Berry."
+        ),
+    }
     gym_leaders_spec = [
         ("Badge 1 — Shoal Badge", "Rock", "MeridianSaltwick", "MeridianSaltwickGym", "TM39 Rock Tomb"),
         ("Badge 2 — Reed Badge", "Grass", "MeridianReedbud", "MeridianReedbudGym", "TM09 Bullet Seed"),
@@ -1355,10 +1401,14 @@ def extract_all(
         # Leader is the highest-ace trainer in the Gym (preferring LEADER class on ties)
         leader_tid = max(tids, key=lambda t: (trainers[t]["ace_level"], "leader" in trainers[t]["class"].lower())) if tids else None
         if leader_tid and leader_tid in trainers:
+            prep_tip = gym_prep_tips.get(gm, "")
+            if prep_tip:
+                trainers[leader_tid]["prep_tip"] = prep_tip
             entry = dict(trainers[leader_tid])
             entry.update({
                 "badge_label": badge_label, "specialty": spec_type, "reward": reward,
                 "map": town_map, "map_name": map_display_names.get(town_map, town_map), "spoiler": False,
+                "prep_tip": prep_tip,
             })
             gym_bosses.append(entry)
 
