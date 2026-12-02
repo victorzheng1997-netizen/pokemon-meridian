@@ -76,7 +76,7 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold Relay HQ 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Copperhold Relay HQ B1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Copperhold Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
-| Copperline | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
+| Copperline | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-copperline-saddle-mounds-and-band-2026-12-02) |
 | Windbreak Village | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-windbreak-shrubs-2026-12-02) |
 | Windbreak Watch House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Hearth House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -861,6 +861,22 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: piece 20, Copperline saddle mounds and band (2026-12-02)
+
+Copperline's T and V 8s came from two things. The saddle's two rock masses at (66–71, 13–16) and (66–71, 18–21) were identical square blocks with a repeated middle row. The 24-tile ledge band at rows 11–12 ran long and straight.
+
+- **Mounds:** both blocks are now stepped mounds built from General's primary pieces, following Route 119's native assembly (0, 35).
+  - The north mound steps down to the east with `04BF`.
+  - The south mound steps down to the west with the mirrored `04BE`, as at Route 111 (24, 24).
+  - The south step opens (66–67, 18) as lane edge, so the lane now flares where it passes between the mounds.
+- **Band:** a one-row buttress at (47–52, 13) sits under the band's west half. It uses the native bottom inner corners `0489` and `0474` (Route 111 (25, 4), Lilycove (49, 24)).
+- **Unchanged:** the stairs, every event and every sight line. The Hiker's sight at (52, 6) runs above the band.
+- **Checks:**
+  - The validator passes 153 maps on a clean worktree of `e8206108` plus this layout.
+  - Shared ROM SHA-256 `ca82b848…`. The mGBA frames match the render (`.local/qa/claude-p20/cl-ingame.png`).
+  - Walked: the lane between the mounds from (64, 17) east, stopped at the townsperson on (73, 17); the new lane cells (65, 18) → (67, 18); row 14 under the buttress from (44, 14) to (54, 14). (50, 14) is blocked going up.
+- **Scores:** T 8 → 9 and V 8 → 9. The masses no longer repeat, and the band has a tier.
 
 ## Claude review: piece 20, Windbreak shrubs (2026-12-02)
 
