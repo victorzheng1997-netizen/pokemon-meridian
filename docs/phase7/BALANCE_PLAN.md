@@ -170,3 +170,20 @@ Twenty scripted first attempts per cell on ROM `2a6276d4760f548dac25f66a56519f8f
 The Fennekin-on and Froakie-on starter levels came directly from pre-Petra checkpoints. The other four route-level bands subtract diagnostic levels applied at earlier stalls from the later checkpoint. That is a level estimate. Carryover in EXP and EVs can differ from an uninterrupted route. At ace +2 and +4 the whole party moves up together, preserving its level spread. Each line has one roster, so these are composition checks and do not estimate win rates over all obtainable parties.
 
 **Candidate for review.** Test removing Walrein's Sitrus Berry while keeping its level and moves. Walrein was last active in 19 of the 32 Turtwig losses at ace +2. In 10 of those 19, it ended on 42 HP or less, the amount its Sitrus Berry can restore from a 171 HP bar. At ace +4 it was last active in 12 of 13 Turtwig-off losses. These are reasons to measure the item change, not projected wins. Repeat the Turtwig lines and check the strong Fennekin and Froakie lines before any installation. Petra's party was unchanged in this test. [Fixture provenance, moves, and turn logs](../../.local/qa/sol-p7-balance-1202/petra/parties/)
+
+#### Petra paired Sitrus Berry trial
+
+The only changed field in the disposable ROM was trainer 885's Walrein held item. Walrein stayed at Lv. 46 with the same moves, stats and AI. ROM SHA-256 `9851de438384cd67d8bdb739b97b1d5a7e065838cd0d1a1135281eb972ff7ea2`. The 260 first attempts match the previous table's saved parties, starting medicine and RNG states. Entries below show wins out of 20 as Sitrus → no berry.
+
+| Starter and Exp. Share | Route level | Ace +2 | Ace +4 | Last active opponent in no-berry ace +2 losses |
+| --- | ---: | ---: | ---: | --- |
+| Turtwig on | 0 → 1 | 7 → 10 | — | Walrein 7, Froslass 1, Vanillish 1, Piloswine 1 |
+| Turtwig off | 0 → 0 | 1 → 8 | 7 → 12 | Walrein 8, Froslass 2, Vanillish 2 |
+| Fennekin on | 20 → 19 | 19 → 20 | — | — |
+| Fennekin off | 0 → 0 | 20 → 18 | — | Piloswine 1, Froslass 1 |
+| Froakie on | 15 → 16 | 20 → 20 | — | — |
+| Froakie off | 18 → 18 | 20 → 20 | — | — |
+
+Turtwig on still falls below 12/20 at ace +2. The driver's opening spends Magneton's HP on Abomasnow. In the seven ace +2 losses that ended on Walrein, Magneton then switched directly to Hariyama on Walrein's first turn in all seven. Hariyama entered on Surf, and a slower, weakened Magneton later fainted before it could fire Thunderbolt. The driver recognizes the type answers, but its opening and hard switch leave both vulnerable to the same sequence. In seed 18, Hariyama switched out at 49 HP with Walrein at 19 HP. Pelipper took the entry hit and fainted before using Shock Wave, then Magneton, Torterra and Hariyama also fell before delivering a hit. In the other three losses Walrein fell and the rest of Petra's team finished the fight.
+
+Removing the berry materially helps Turtwig off at ace +4 and improves both Turtwig lines at ace +2. It leaves the two type-favored lines strong at ace +2. Recommend keeping the berry decision open for a replay with a different scripted opening that preserves one of Magneton or Hariyama at full HP for Walrein. The changes are measurement only. [Paired battle and decision logs](../../.local/qa/sol-p7-balance-1202/petra/parties/)
