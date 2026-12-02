@@ -217,3 +217,20 @@ Neon's approved placements add 20 one-time pickups, 15 hidden and five visible. 
 | 3 | 8 | ₽32,500 |
 
 The piece 2 required-route budget was ₽58,664 short of the ₽92,000 League kit. Selling every new pickup outside the reserve can cover that modeled shortfall, before extra spending. Actual income depends on which finds the player makes. Len in Bellmouth gives the Amulet Coin after the Signal Badge. Its holder must participate in a prize-paying battle to double the payout. The gift can be retried if the Bag is full and can be claimed once.
+
+### Route battle replay results
+
+Each cell shows first-attempt wins out of 20 followed by the party's turn-one levels in slot order. All 360 trials met starter parity. The Corwin replay crossed Wren's sight line, healed on the Copperline leg when necessary, and used the new Highmoor clinic counter. The Tilda and Orrin trials used a private build with their route changes. [Parties, money, supplies, losses and build hashes](../../.local/qa/sol-p7-balance-1202/REPORT.md#b-route-exp-and-scripted-first-attempts)
+
+| Starter and Exp. Share | Tilda | Orrin | Corwin |
+| --- | --- | --- | --- |
+| turtwig-on | 4/20 · 23/19/18/19 | 6/20 · 27/24/24/24 | 1/20 · 38/33/32/34 |
+| turtwig-off | 0/20 · 22/8/16/16 | 0/20 · 27/8/23/10 | 1/20 · 39/8/29/10 |
+| fennekin-on | 6/20 · 22/16/18/20 | 12/20 · 25/22/23/24 | 0/20 · 37/33/35/35 |
+| fennekin-off | 6/20 · 22/11/7/19 | 16/20 · 29/17/11/25 | 12/20 · 39/22/35/29 |
+| froakie-on | 20/20 · 22/17/18/19 | 1/20 · 27/21/22/23 | 20/20 · 36/33/34/33/33/34 |
+| froakie-off | 20/20 · 23/4/5/11/13 | 0/20 · 27/4/5/11/13 | 6/20 · 40/7/15/18/16 |
+
+In the targeted replays, the Share-on median arrived at Lv. 22 for Tilda, 27 for Orrin and 37 for Corwin. These replays took the direct route with selected preparation fights. The all-fights numbers above are projections, with some optional fights absent from the native run. The single-battle driver skipped Oda and Ella's double, some optional Kiln fights and several full-protocol TM and coverage checks. The Fennekin-off Orrin and Corwin fixtures and the Froakie-off Corwin fixture carry earlier diagnostic levels into the measured legs. The earned-level Share-off columns record route pacing. Victor's Share-off difficulty bands are ace +2 and ace +4. No Leader was adjusted in this slice.
+
+On the shared build, all 20 treasure flags and both candy flags persisted across native Continue. Len's badge gate, full-Bag retry and one-gift limit passed. Native Old, Good and Super Rod casts at Wrackyard and all 20 compiled day and night slots passed. Content validation covered 144 maps and trainer legality had zero problems. The shared ROM SHA-256 is `eedacce0363b7dab1e9ddcec8a3b3f5c2b0e7b3a66296121a0a682eb4eb3673e`. The ELF SHA-256 is `92f49b2af77b691fdfe29479b6ecde73c26a342dc39421d68deab1cd06c68945`.
