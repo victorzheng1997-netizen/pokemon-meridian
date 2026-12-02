@@ -63,8 +63,45 @@ The latest audited source `3bd7da04` includes the subsequently accepted Copperli
 
 No confirmed gameplay defect or layout defect emerged from the completed checks. Candidate failures from stale fixtures, a native cutscene moving the player before the driver sampled coordinates, and incorrect party-menu slot assumptions were retested where noted.
 
-## Remaining release coverage
+## Piece 32 close-out
 
-- The inventory still has individual native branches without full pre-scene and post-scene replay. Examples include isolated HQ switch reload variants and some survey dialogue and encounter outcomes. The static gate ledger tracks the supported source paths and both Reedbud native initialization hooks have separate runtime evidence.
-- The Gauntlet samples cover all seven facilities. The full loss and retirement matrix across both FOLLOWER settings remains open, including a native wild-battle loss in Pyramid. Procedural layouts were sampled.
-- The 45-section callback probe used one representative map and configured heal location per section. The listed real losses and playthroughs provide encounter-level evidence for selected cases. The entire inventory has yet to be replayed in mGBA on the release candidate.
+The close-out used the same private `3bd7da04` ROM and ELF recorded above. Save setups used disposable fixtures. Battle outcomes came from controller input and the native battle engine. The near-loss fixtures supplied a single usable party member at 1 HP, with Splash used in the Gauntlet loss branches. Some win and capture fixtures reduced the opponent's HP or provided a ball.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Gauntlet loss and retirement | All 28 cases passed, covering Tower, Dome, Palace, Arena, Factory, Pike and Pyramid, with FOLLOWER on and off for each outcome. Saved and reopened the lobby before entry. Both Continues after the outcome returned to the lobby with all six party members, their held items and HP, and the original Bag. The best streak remained 9. The active streak bit cleared while the stored count remained as the last run's count. Pyramid's loss began with an actual step encounter on the generated floor. | [Facility logs](../../.local/qa/sol-p7-softlock/closeout/logs/) · [Pyramid wild loss, on](../../.local/qa/sol-p7-softlock/closeout/logs/Pyramid-loss-on.log) · [Pyramid wild loss, off](../../.local/qa/sol-p7-softlock/closeout/logs/Pyramid-loss-off.log) |
+| Copperhold Relay HQ switches | 20/20 passed. Used ordinary and pending Continue with both FOLLOWER settings, then a native Save and Continue before the switch and two more after it. On 1F, the console at (7, 3) opened the blast door at (9, 7–8). On B1F, stepping onto (17, 12) changed the barriers and using the power log at (24, 2) after Rusk restored the generator. Synthetic feed-only loads reconstructed the open geometry on both floors. | [Relay switch matrix](../../.local/qa/sol-p7-softlock/closeout/hq.log) |
+| Survey battles | Verified the Pokémon's recorded attempt, scene or clinic return, and actor visibility after Save and repeat Continue. Later chapter reports rearmed uncaught encounters and kept caught Pokémon hidden. All 122 cases passed across the two FOLLOWER settings. Each setting covered KO, whiteout, run and catch for the six birds and beasts, the three Regis, Cresselia, Darkrai, Latias and Latios. Also checked both PC deliveries, a full-pouch Lunar Feather recovery and both outcomes for all three remnant trainers. | [FOLLOWER on](../../.local/qa/sol-p7-softlock/closeout/survey-on.log) · [FOLLOWER off](../../.local/qa/sol-p7-softlock/closeout/survey-off.log) |
+| Survey dialogue | The logs include Larch's Survey Log and full-pouch retry, eight gauge readings, Vane and the remnant report, Gull's Rest's shared dream and relief, the lunar survey and feather recovery, Iona's rematch unlock and the Farwater Egg Keeper. | [FOLLOWER on](../../.local/qa/sol-p7-softlock/closeout/survey-on.log) · [FOLLOWER off](../../.local/qa/sol-p7-softlock/closeout/survey-off.log) |
+
+Five Rayquaza outcomes on Headland Ledge passed separately, including clinic return and delivery to the party or PC. The expanded Coldrun Escape Rope tests also passed at the new Icehouse exterior landing (31, 10) and doorway (31, 9). [Rayquaza replay](../../.local/qa/sol-p7-softlock-closeout-adapters/logs/rayquaza.log) · [Field-item replay](../../.local/qa/sol-p7-softlock-closeout-adapters/logs/field-tools.log)
+
+The whiteout route check uses one representative map and configured heal point per region. Procedural floors and simultaneous moving-NPC positions were sampled. The scripted losses and the checkpoint replays document the specific branches above.
+
+## Piece 35 frozen release-candidate replay
+
+Run from the frozen source checkout with the release ROM and matching ELF in a prepared private engine. Keep the archived `.local/qa/sol-p7-softlock/` drivers, the dependencies under `.local/qa/`, the local Python environment, and the mGBA QA runner. The replay copies fixtures into a new evidence directory. Preserve the earned checkpoints if the save schema is unchanged. If IDs or geometry changed, refresh each affected fixture on the release candidate and record its source and new approach.
+
+```bash
+# RC is the absolute path to the frozen source snapshot. Its compiled
+# RELEASE=1 ROM, ELF, generated headers, and map data are in .local/engine.
+RC=/absolute/path/to/frozen-release-checkout
+RUN=rc-1
+EVIDENCE=".local/qa/sol-p7-softlock-$RUN"
+
+bash scripts/qa/replay-softlocks.sh "$RC" "$RUN"
+```
+
+The [replay runner](../../scripts/qa/replay-softlocks.sh) contains the command for each native batch. It covers registered and regional whiteouts, required losses and blockers, the relay switches, trigger exchanges, ferry and coastal gates, Gym puzzles, field items, the League and Hall of Fame, Victory Road, Safari, all seven Gauntlet facilities, survey outcomes and Coldrun. To regenerate just the compiled-source ledgers, or repeat the checker after updating an RC fixture, run the same commands individually.
+
+```bash
+mkdir -p "$EVIDENCE"
+shasum -a 256 "$RC/.local/engine/pokeemerald.gba" "$RC/.local/engine/pokeemerald.elf"
+.local/venv/bin/python scripts/qa/test-softlocks.py
+.local/venv/bin/python scripts/qa/check-softlocks.py --engine "$RC/.local/engine" \
+  --inventory "$EVIDENCE/inventory.json" --escape "$EVIDENCE/escape.json"
+.local/venv/bin/python scripts/qa/check-progression-gates.py --engine "$RC/.local/engine" --all
+.local/venv/bin/python "$RC/scripts/validate-content.py"
+```
+
+Review the regenerated inventory against every replay log. Resolve newly added or moved sites, native branches outside the script model, and every `REVIEW` result. Record the map and coordinates for any unresolved case. Piece 35 owns the replay and release sign-off on the frozen ROM.
