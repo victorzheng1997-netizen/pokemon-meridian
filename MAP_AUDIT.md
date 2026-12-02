@@ -92,7 +92,7 @@ These are the latest category scores per map, collected from every category tabl
 | Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Coldrun Pass tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Crown Landing | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-hush-trench-h1-2026-11-27) |
-| Hush Trench | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-hush-trench-h1-2026-11-27) |
+| Hush Trench | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-hush-trench-edges-2026-12-02) |
 | Drowned Gauge Station 1F | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
 | Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
 | Drowned Gauge Station B2F | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
@@ -851,6 +851,26 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: piece 20, Hush Trench edges (2026-12-02)
+
+The H1 review left three polish items for the 9 pass. Neon's installed draft had already done two of them: the south reef and the mouth landmark. This pass finishes the third, the coast, and fixes the last fence-like edge.
+
+- **West edge (T).** x 0–1 was a stack of alternating 2×2 rocks, so it read as a fence. Rows 0–29 and 54–75 now mix:
+  - the 2×2 rocks;
+  - Route 131's 3×3 boulder (the mouth landmark's own cells);
+  - the 4×3 crag from the south reef;
+  - offsets of one column.
+
+  Every word is copied from cells already on the map. The only cells newly blocked are open water at x 0–3. The water cells left behind the rocks are sealed off and can't be reached.
+- **North coast (V).** Rows 12–39 repeated one four-row stratum. The Sky Pillar cove from rows 67–70 is now repeated at rows 20–23. Its rows sit between the same coast rows as the original (rows 19 and 24 match rows 66 and 71 word for word). The cove opens two water cells at x 33, which join the open lane.
+- **Checks:**
+  - The validator passes all 144 maps.
+  - No event cell changed.
+  - In mGBA (private ROM `70c0bf7c…`), frames of the west edge at rows 4, 17, 62 and 73 and of the cove read as natural crags and a stepped cliff (`.local/qa/claude-p20/hush-ingame.png`, `r/hush-cove2.png`).
+- **Scores:** every category is 9.
+  - T and V rise because the fence and the repeated stratum are gone.
+  - W, N and R rise because the H1 polish list is now complete and none of its items concerned them. The mouth lane, the currents and the stack landmark already carried navigation, and the five pickups, the healer and six trainer stops carry reward.
 
 ## Claude review: Act 1 shops and Copperhold F (2026-12-02)
 
