@@ -153,3 +153,20 @@ Victor approved removing Roselia's Oran Berry and lowering her from Lv. 19 to Lv
 | Froakie off | 23/120 (3.8/20) | 54/120 (9.0/20) | 62/120 (10.3/20) |
 
 Turtwig with Exp. Share on and Froakie with it off reach their target bands. Victor accepted the Fennekin matchup against Lombre as part of Isla's difficulty. Lombre was the last active opponent in 39 of 50 Fennekin-on losses and 42 of 62 Fennekin-off losses at Lv. 18.
+
+### Petra team composition (2026-12-02)
+
+Twenty scripted first attempts per cell on ROM `2a6276d4760f548dac25f66a56519f8ff8f275b83dbf8363d04130dce3a5bbbf` (ELF `fc9d4f8f30cef60cd156edd2661b70023422649a407df729d3f6437be789a0c3`). The teams are four-Pokémon fixtures built from pre-Petra campaign saves, using species and moves obtainable before Coldrun Gym. They preserve the saved stats for returning party members and use Hardy, 15 IVs per stat and zero EVs for additions. Each starts at full HP, has no held items and gets five Super Potions at ₽700 each (₽3,500 total, affordable from every source wallet). The starter led and held turn-one level parity in all 300 battles.
+
+| Starter and Exp. Share | Party order | Route level · wins | Ace +2 · wins | Ace +4 · wins |
+| --- | --- | --- | --- | --- |
+| Turtwig on | Torterra, Hariyama, Magneton, Pelipper | 46/42/43/42 · 0/20 | 48/44/45/44 · 7/20 | — |
+| Turtwig off | Torterra, Hariyama, Magneton, Pelipper | 44/40/41/39 · 0/20 | 48/44/45/43 · 1/20 | 50/46/47/45 · 7/20 |
+| Fennekin on | Delphox, Pelipper, Seismitoad, Hariyama | 46/41/42/40 · 20/20 | 48/43/44/42 · 19/20 | — |
+| Fennekin off | Delphox, Pelipper, Seismitoad, Hariyama | 41/37/38/38 · 0/20 | 48/44/45/45 · 20/20 | 50/46/47/47 · 20/20 |
+| Froakie on | Greninja, Hariyama, Manectric, Arcanine | 45/41/39/41 · 15/20 | 48/44/42/44 · 20/20 | — |
+| Froakie off | Greninja, Hariyama, Manectric, Arcanine | 45/40/39/40 · 18/20 | 48/43/42/43 · 20/20 | 50/45/44/45 · 20/20 |
+
+The Fennekin-on and Froakie-on starter levels came directly from pre-Petra checkpoints. The other four route-level bands subtract diagnostic levels applied at earlier stalls from the later checkpoint. That is a level estimate. Carryover in EXP and EVs can differ from an uninterrupted route. At ace +2 and +4 the whole party moves up together, preserving its level spread. Each line has one roster, so these are composition checks and do not estimate win rates over all obtainable parties.
+
+**Candidate for review.** Test removing Walrein's Sitrus Berry while keeping its level and moves. Walrein was last active in 19 of the 32 Turtwig losses at ace +2. In 10 of those 19, it ended on 42 HP or less, the amount its Sitrus Berry can restore from a 171 HP bar. At ace +4 it was last active in 12 of 13 Turtwig-off losses. These are reasons to measure the item change, not projected wins. Repeat the Turtwig lines and check the strong Fennekin and Froakie lines before any installation. Petra's party was unchanged in this test. [Fixture provenance, moves, and turn logs](../../.local/qa/sol-p7-balance-1202/petra/parties/)
