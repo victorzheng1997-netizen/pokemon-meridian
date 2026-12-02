@@ -113,7 +113,16 @@ These are the latest category scores per map, collected from every category tabl
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Crown Landing clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing chart house | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
-| Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
+| Coldrun Village | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun House 1 | 9 | 8 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun House 2 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun House 3 | 9 | 8 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun House 4 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun House 5 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun House 6 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun House 7 | 9 | 8 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun House 8 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun Mart | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Crown Landing late market | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing tutor house | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing ferry office | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -852,6 +861,25 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: Coldrun Village expansion (2026-12-02)
+
+Business Sol wired my approved 56×44 Sootopolis-style Coldrun in `ef1e1d1b`: 12 buildings, the new Mart, eight houses (map IDs 144–152), the moved Fly point, Continue fallback and Ice Stone, and the new connection offsets. This review covers the village, the nine new interiors and one composition fix.
+
+- **Fix: the west terrace grove.** The terrace at (13–18, 14–21) was a bare 6×8 plateau. It now has a lawn (rows 14–18) with three native trees along the back face, the same assembly as the reservoir banks. No event moved.
+- **Checks:**
+  - The validator passes 153 maps on a clean worktree of `d5bf64d1` plus this layout. Its new advisory, (13, 14), is the six tree-top cells behind the trunks, like the existing (41, 4) strip behind House 2.
+  - Shared ROM SHA-256 `edee98dc…`. In mGBA, twelve camera frames (west seam, Clinic, main street, Mart, Icehouse forecourt, both house tiers, Gym, east seam) match the render (`.local/qa/claude-p20/coldrun-ingame.png`).
+  - All twelve stairs walk in both tiers, along with both reservoir stairs, both seams (Cloudstep (82, 14), Coldrun Pass (1, 17)), the grove and the east lane (`coldrun-walks2.png`, `grove-ingame.png`).
+  - Sol's checks stand: all twelve doors, Fly, the Continue cases, the Ice Stone and fishing.
+- **Sol's advisories:**
+  - The six non-native ridge joins (37, 3), (51, 4), (52, 11), (52, 21), (12, 13) and (50, 40) sit in crag texture or lane bends and read cleanly at camera scale. I'm keeping them.
+  - The (13, 12) and (34, 20) spurs are the street's west tip and the Gym lawn, and they read as intended.
+- **Scores:**
+  - Village T 8 → 9: the terraces follow native Sootopolis joins.
+  - Village V 8 → 9: it has the Icehouse summit, the reservoir and the grove.
+  - Village R stays 8. The east lane (51, 29–40) is a 12-tile dead end with nothing at its foot, and for a town this size there are few people outdoors. Both requests are with Sol.
+  - Interiors: Houses 1, 3 and 7 share one tatami template, so their V and W are 8. The other six houses and the Mart are 9 across. House 2's two unreachable template cells are dead floor behind furniture.
 
 ## Claude review: piece 20, Drowned Gauge B2F machine room (2026-12-02)
 
