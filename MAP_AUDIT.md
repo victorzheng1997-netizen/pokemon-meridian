@@ -8,13 +8,13 @@ These are the latest category scores per map, collected from every category tabl
 
 | Map | T | V | W | N | R | C | F | G | Latest review |
 | --- | -: | -: | -: | -: | -: | -: | -: | -: | --- |
-| Seabell Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
+| Seabell Town | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
 | Player's Home | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Larch's Lab | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Route 1 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s2-maps-2026-11-26) |
+| Route 1 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
 | Lantern Center | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Route 2 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
-| Saltbloom Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
+| Route 2 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
+| Saltbloom Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
 | Saltbloom Mart | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Saltbloom Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Saltbloom Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#saltbloom-gym-juniors-and-dais-2026-11-20) |
@@ -49,7 +49,7 @@ These are the latest category scores per map, collected from every category tabl
 | Bellmouth Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Lantern Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s1-maps-2026-11-26) |
 | Lantern houses | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#lantern-town-and-route-1-badges-13-stretch-first-slice-2026-11-20) |
-| Route 2 / LANTERN BRIDGE | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#route-2--lantern-bridge-expansion-2026-11-20) |
+| Route 2 / LANTERN BRIDGE | — | — | — | — | — | — | — | — | Superseded by the Route 2 row |
 | Shipping Records | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#shipping-records-and-the-810-gate-2026-11-20) |
 | Reedcross Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s2-maps-2026-11-26) |
 | Reedcross houses | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#reedcross-village-2026-11-20) |
@@ -592,6 +592,21 @@ These are Claude's own layout changes, on shared ROM `cec35a9e`. Evidence is in 
 No events moved. Every walkable cell stays connected except the 14 now blocked. In mGBA every new prop blocks and the flowers stay walkable, and legacy saved, pending and repeat Continue pass. T, V and G rise to 9. R stays at 8, because the lawn adds no reward.
 
 **Gym tile pairs.** The flagged hits in Copperhold, Cinder, Highmoor and Bellmouth Gyms are secondary tiles touching copies of themselves that Emerald's reference maps never place that way. Checked by eye, they are all ordinary repeats of floor, brick, wall lattice, mat or railing, and they render correctly. Nothing changes. The renders are `pairs-*.png`.
+
+## Claude review: piece 18 slice 1, Seabell to Saltbloom (2026-12-01)
+
+These are Claude's own layout changes, on shared ROM `d8ddbb45…`, which includes Sol's Exp. Share default, `d500b337`. Evidence is in `.local/qa/claude-p7-act1/`: the scripts `kit.py`, `capwalk.py` and the per-map drafts, plus the `cap/` frames and `cap-sheet.png`.
+
+- **Seabell Town (V 8 → 9).** The northeast corner had staggered trees with 1-tile grass slivers leading nowhere, plus a hedge column (`0C7`) at the Route 1 seam. It's now a clean dense forest block, x 26–31 down to row 11 and x 24–25 to row 3, paired to Route 1's forest across the seam. The lab's east side is a small yard with three flower tiles. R and G stay at 8.
+- **Route 1 (V 8 → 9).** The 24-tile east straight now dips one row at x 44–49 and rejoins at x 50, so the sign and the Lantern seam stay put. The rectangle of tall grass south of the ledge has irregular ends. In mGBA, a 24-step walk along the road went through the bend into Lantern Town.
+- **Lantern Town (no score change).** The hedge stub at x 31, rows 6–7, under the tunnel rock is now a tree pair. The shore hedge at (30–31, 18) is a tree, on both sides of the Route 2 seam. V stays at 8 for the lamp stand-in, which is Neon's piece 22.
+- **Route 2 (T 8 → 9, V 8 → 9).** The hedge bands along the top, the whole east edge and the shoreline are now native 2-wide tree stacks, using the upper (`1D4`), lower (`1DC`) and trunk (`1E4`) tiles. Odd leftover columns use single bushes (`0CE`). G stays at 8 for the repeated mound shapes, which are on the list for Route 3.
+- **Saltbloom Town (V 8 → 9).** The hedge ring is now forest. The empty grass lane on the west edge, x 1 rows 1–7 and 18–20, is closed. G stays at 8 for the grove and drying-bed spur advisories.
+
+**Checks.**
+- The validator passed 144 maps.
+- In mGBA, frames from twelve positions match the renders. Two fixture placements landed off-target (Route 2 top, Saltbloom south), and the renders cover those areas.
+- Collision diff: Route 1 and Route 2 are unchanged. 42 cells are newly blocked, listed in `newly-blocked.txt`: 30 in Seabell, 10 in Saltbloom and 2 in Lantern. Old saves standing on them need a stateless Continue relocation, like the existing Reedbud spit one. **Sol has been asked to add it.** Until then, C stays as scored, but the legacy-Continue gate for this slice is open.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
