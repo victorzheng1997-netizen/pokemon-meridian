@@ -250,8 +250,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
        - **Stage 2** (Badges 4–6, `stage2/REPORT.md`): froakie-on cleared at the first try, with 40/40 trainers and ₽36,620. fennekin-off stalls at Orrin: 8/20 from the pre-Orrin save at the earned level and 20/20 at two levels higher. That fits the harder Exp. Share off mode, so the party is unchanged. Froakie before Renn wins 20/20.
        - **Watch items, decide after the break:**
          1. **Share-off money.** fennekin-off hit ₽0 before Tilda and again at Orrin, and benched Hariyama to keep starter parity. Check payouts and the price of healing items (piece 15 economy).
-         2. **Pip's Surskit vs. Fennekin.** On 7 of 20 fennekin-on seeds with low Sp. Def, Lv 5 Water Gun beats a full-HP Fennekin, and Pip ends at 13/20 overall. Pip is an early trainer, so consider a lower level or a weaker move.
-         3. **Sandbar Fisher vs. Fennekin:** 13 first-attempt losses, 9 of them never won.
+         2–3. **Pip and Walt vs. Fennekin: fixed in `ceefa9dc`** (ROM `9ce22a99…`). Pip's Surskit uses Thief, and Fennekin now wins 19/20. Walt is optional, and his Binacle is now Lv 7 with Pickpocket, so Fennekin wins 12/20. Rill is unchanged. Details are in `BALANCE_PLAN.md`.
          4. **Turtwig at Isla and the Sedge rival.** turtwig-on passes Isla 17/20 and the rival 14/17, with all 3 stalls on Staravia. turtwig-off passes Isla 10/20 and the rival 5/10. Flying against Grass is the natural matchup, but Turtwig with the share off may be too hard here.
        - **Still open:** Turtwig before Renn (needs a Stage 1c Turtwig save carried forward), then Stage 2 for the other lines, Stage 3 and the postgame.
 - **World polish to 9 (7):** 96 of the 116 rated maps still have at least one category at 8.
