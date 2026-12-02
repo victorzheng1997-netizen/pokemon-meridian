@@ -12,6 +12,8 @@ This guide explains how the November 2026 full-map audit found and fixed misplac
 
 The static render flattens layers and can't show the map border, camera framing, animation or sprite priority. The emulator frames can't show the whole layout. Use both.
 
+Run `.local/venv/bin/python scripts/qa/smoke.py` after building a new ROM. It checks the opening route, a wild battle, native Save and Continue, a pending warp slot, the content validator and the save lock. The report lists the release-ROM command and evidence paths. [Per-build smoke test](phase7/SMOKE_TEST.md)
+
 ## 2. Learn the native assembly before judging a tile
 
 Don't guess what a metatile is for. For each family you touch:

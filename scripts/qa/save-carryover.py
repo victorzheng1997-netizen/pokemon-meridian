@@ -150,8 +150,10 @@ class Game:
     def __init__(self, emulator, build, fmt):
         self.emu = emulator
         self.addr = build.address
-        self.player_party = build.word(build.address("gPlayerPartyPtr"))
-        self.player_party_count = build.word(build.address("gPlayerPartyCountPtr"))
+        # B_TRAINER_PLAYER is the first entry in both arrays. The deprecated
+        # gPlayerParty*Ptr aliases are stripped from the release ELF by LTO.
+        self.player_party = build.address("gParties")
+        self.player_party_count = build.address("gPartiesCount")
         self.fmt = fmt
 
     def read(self, symbol, size):
