@@ -798,7 +798,7 @@ index 2b25587a..597918b5 100644
 +      "primary_tileset": "gTileset_Building",
 +      "secondary_tileset": "gTileset_GenericBuilding",
 +      "border_filepath": "data/layouts/MeridianBellmouthHouseD/border.bin",
-+      "blockdata_filepath": "data/layouts/MeridianBellmouthHouseD/map.bin",
++      "blockdata_filepath": "data/layouts/MeridianClayturnOsaHouse/map.bin",
 +      "layout_version": "emerald"
 +    },
 +    {
@@ -809,7 +809,7 @@ index 2b25587a..597918b5 100644
 +      "primary_tileset": "gTileset_Building",
 +      "secondary_tileset": "gTileset_GenericBuilding",
 +      "border_filepath": "data/layouts/MeridianBellmouthHouseA/border.bin",
-+      "blockdata_filepath": "data/layouts/MeridianBellmouthHouseA/map.bin",
++      "blockdata_filepath": "data/layouts/MeridianClayturnYardCottage/map.bin",
 +      "layout_version": "emerald"
 +    },
 +    {
@@ -820,7 +820,7 @@ index 2b25587a..597918b5 100644
 +      "primary_tileset": "gTileset_Building",
 +      "secondary_tileset": "gTileset_GenericBuilding",
 +      "border_filepath": "data/layouts/MeridianBellmouthHouseB/border.bin",
-+      "blockdata_filepath": "data/layouts/MeridianBellmouthHouseB/map.bin",
++      "blockdata_filepath": "data/layouts/MeridianClayturnEastCottage/map.bin",
 +      "layout_version": "emerald"
 +    },
 +    {
