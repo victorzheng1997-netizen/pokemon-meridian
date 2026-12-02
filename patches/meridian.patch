@@ -51860,3 +51860,39 @@ diff --git a/src/battle_set_effect.c b/src/battle_set_effect.c
          CheckSetUnburden(se->effectBattler);
 
          BtlController_EmitSetMonData(se->effectBattler, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[se->effectBattler].item), &gBattleMons[se->effectBattler].item);
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -399,4 +399,4 @@
+ #define FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED                    0x149
+-#define FLAG_WONDER_CARD_UNUSED_14           0x14A
+-#define FLAG_WONDER_CARD_UNUSED_15           0x14B
++#define FLAG_MERIDIAN_CINDER_SUPPLIES_RECEIVED                    0x14A
++#define FLAG_MERIDIAN_BELLMOUTH_SUPPLIES_RECEIVED                 0x14B
+ #define FLAG_WONDER_CARD_UNUSED_16           0x14C
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -10360,3 +10360,3 @@
+ Staravia
+-Level: 18
++Level: 16
+ Ability: Intimidate
+@@ -19013,3 +19013,3 @@
+ Staravia
+-Level: 18
++Level: 16
+ Ability: Intimidate
+diff --git a/src/mystery_gift.c b/src/mystery_gift.c
+--- a/src/mystery_gift.c
++++ b/src/mystery_gift.c
+@@ -317,4 +317,9 @@
+     0,
++#ifdef FLAG_MERIDIAN_CINDER_SUPPLIES_RECEIVED
++    0,
++    0,
++#else
+     FLAG_WONDER_CARD_UNUSED_14,
+     FLAG_WONDER_CARD_UNUSED_15,
++#endif
+     FLAG_WONDER_CARD_UNUSED_16,
