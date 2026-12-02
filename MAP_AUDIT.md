@@ -24,13 +24,13 @@ These are the latest category scores per map, collected from every category tabl
 | Reedwater Loop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedwater-loop-pools-and-grass-2026-12-02) |
 | Reedbud Clinic | 9 | 9 | 9 | 9 | — | 9 | 8 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Reedbud Supply | 9 | 9 | 9 | 9 | — | 9 | 8 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
-| Reedbud Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Reedbud Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedbud-gates-and-cinder-walls-2026-12-02) |
 | Sedge Flats | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Cinder Quay | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Cinder Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Quay Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Kiln Shed | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
-| Cinder Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Cinder Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedbud-gates-and-cinder-walls-2026-12-02) |
 | Wrackford Port | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Dry Dock | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
@@ -851,6 +851,27 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: Reedbud gates and Cinder walls (2026-12-02)
+
+Victor found both Gyms still rough after slice 3, so Claude and Sol did a joint pass. Claude composed the layouts, and Sol did the events, the gate code and the verification. Committed together in `1c5a2911`.
+
+- **Reedbud Gym:** now uses Fortree's own mechanic, two rotating gates.
+  - **Gate 1:** a T1 gate at pivot (9, 12) across the hall mouth, which narrows to x 8–9.
+  - **Gate 2:** an L1 gate at pivot (13, 7) on the climb to Sorrel's row. (13, 8–9) now joins the east clump.
+  - **Sweeps and trainers:** both sweeps are plain `0x3202`. Taiga's sight drops to 2 and Sorrel's to 3, so no trainer's approach can end in a sweep or block the way to Isla.
+  - **Sol's model:** 33,792 reachable states across 12 trainer combinations. Every one can reach Isla and a door, and the minimum solution is two pushes.
+- **Cinder Gym:** Lavaridge's two-row walls (`606` cap over `60E` face) on rows 5–6 and 10–11, with `614`/`60C` posts framing the shutter gaps.
+  - **Columns:** wall columns form corridors in every tier.
+  - **Vents:** twelve `212`/`213` floor vents. They're inert because no warp events sit on them, and walking over one stays on the map.
+  - **Events:** Tilda moves to (9, 2) on the dais top row, and Clay to (12, 4).
+- **Scores:** both Gyms score 9 in every category.
+- **Checks:**
+  - **Sol's mGBA run** (shared ROM SHA-256 `27b8dcf7…`):
+    - Reedbud: both gate solutions, Isla talked to from (9, 4), the walk out, follower restore, and Continue above both gates (the gates reset).
+    - Cinder: both shutter orders, including through Save and Continue, Continue at six checkpoints, Clay's auto-challenge from (9, 4), and Tilda from (9, 3).
+  - **Not tested:** full Gym battles and rewards, and legacy saves made inside the old layouts. Those saves are covered by the approved save break.
+  - **Evidence:** `.local/qa/sol-p7-gym-gates/`. Claude reviewed the contact sheet.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
