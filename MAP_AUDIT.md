@@ -19,14 +19,14 @@ These are the latest category scores per map, collected from every category tabl
 | Saltbloom Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Saltbloom Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#saltbloom-gym-juniors-and-dais-2026-11-20) |
 | Tidepool Cave | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#tidepool-cave-second-tide-pool-810-pass) |
-| Tidetop Trail | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s2-maps-2026-11-26) |
-| Reedbud Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
-| Reedwater Loop | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
+| Tidetop Trail | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
+| Reedbud Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
+| Reedwater Loop | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Reedbud Clinic | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Reedbud Supply | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Reedbud Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Sedge Flats | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
-| Cinder Quay | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s2-maps-2026-11-26) |
+| Sedge Flats | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
+| Cinder Quay | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Cinder Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Quay Supply | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Kiln Shed | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
@@ -55,7 +55,7 @@ These are the latest category scores per map, collected from every category tabl
 | Reedcross houses | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#reedcross-village-2026-11-20) |
 | Reedbud Pump House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#reedbud-pump-house-and-revised-reedbud-2026-11-20) |
 | Lantern Tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
-| Old Quarry Road | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
+| Old Quarry Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Fogwatch Village | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-surf-s1-maps-2026-11-26) |
 | Fogwatch shop | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
 | Keeper's cottage | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
@@ -614,6 +614,26 @@ These are Claude's own layout changes, on shared ROM `d8ddbb45…`, which includ
 - **Seabell G → 9.** The west forest edge is a clean stack at x 2–3. The two north hedges are now lower canopy halves. The open strip at x 14–17, rows 0–1, which read as an exit, is now two tree pairs, and a leftover stump above the lab is gone. **R stays at 8.** A hidden pickup in the lab yard would need a reclaimed save flag, because the native permanent item-flag range is full, so Sol left it out.
 - **Relocation.** Sol's `80a04c8a` relocates all 67 cumulative newly blocked cells, and 134 mGBA cases passed. Claude's frames from seven positions match the renders. The validator passes with no spur advisories on these maps.
 - **Lantern Town V and G stay at 8** until the lamp stand-in is replaced in piece 22.
+
+## Claude review: piece 18 slice 2, Tidetop to Old Quarry Road (2026-12-01)
+
+These are Claude's own layout changes, on ROM `2083ddf9…c2de`. That ROM is Sol's balance commit `3817bf4a` plus these layouts. Evidence is in `.local/qa/claude-p7-act1/`: `retile.py`, `fixtrees.py`, `quarry2.py`, `sedge2.py`, `tidetop3.py`, `reedcross.py`, the `cap3/` frames and `cap3-sheet.png`.
+
+- **Tidetop Trail (V 8 → 9).** The 36-tile straight road east of the bridge narrows twice. The bottom edge rises at x 33–38, and the top edge drops at x 44–49, with flowers in each gap. Both tide pools are rounded inside their old outlines. The hedges are now trees.
+- **Reedbud Town (V 8 → 9, G 8 → 9).** The hedge ring is now forest. Three sand spits of different widths break up the river's straight south shore. The bottom forest row was re-paired so the map's edge row continues the trees above it.
+- **Reedcross Village (stays 9).** The two lower ponds have stepped corners and different sizes. The only collision change is water turning into sand.
+- **Sedge Flats (V 8 → 9, G 8 → 9).** The hedges are now trees, and the gauge pad is a clean 3 × 3 stone pad. The light-blue puddle keeps its rounded rectangle: the native puddle set has no inner corners, and Emerald's puddles use the same shape. R stays at 8.
+- **Cinder Quay (V 8 → 9, G 8 → 9).** The hedges are now trees.
+- **Old Quarry Road (T 8 → 9, V 8 → 9).** Two clearings break up the flat forest block below the cliff, at x 24–27 and x 36–37. They use the same trunk-row and rounded-tip (`00E`/`00F`) pattern as the foreman's pocket. **G stays at 8** for the cove's straight rock edge. This rock-water set has no inner corners that I could confirm.
+- **Reedwater Loop (T 8 → 9, G 8 → 9).** The hedges are now trees. **V stays at 8** for the rectangular pools and blocks of tall grass, which are noted for the final polish pass.
+- **Route 2 and Saltbloom (stay 9).** Bushes left inside the forest were filled in. Saltbloom's south tree row was re-paired into whole trees.
+- **Tidepool Cave (no change).** The dark outer void is the native cave border, as in Emerald's own caves. V, N and G stay at 8.
+
+**Checks.**
+- **Collision:** no walkable cell on any of the nine maps became blocked, so no Continue relocation is needed. The only newly walkable cells are 3 on Tidetop, 4 on Reedbud and 9 on Reedcross, all sand that used to be pool water, plus 12 unreachable cells in the Old Quarry Road clearings.
+- **Validator:** it passed 144 maps, including the gates through Coldrun Gym.
+- **Tree-joint advisories:** these rose on the converted maps, Saltwick 72, Reedbud 38, Cinder 28, Sedge 15 and Old Quarry 16. I checked every newly flagged cell in a marked contact sheet (`work/clusters.png`). The doubled halves on Saltwick's south row and Reedbud's bottom row were real faults and are fixed. The rest are one-column forest edges, native small trees under caps (`1CE`/`1CF` over `1E4`), and rounded tips (`00E`/`00F`). All of them read correctly in mGBA. The validator's 2 × 2 tree model doesn't cover these pieces.
+- **mGBA:** frames from 14 positions match the renders. The Old Quarry fixture inside the forest was moved to the path by the existing Continue relocation, and the renders cover the clearings.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 

@@ -246,7 +246,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
 - **World polish to 9 (7):** 96 of the 116 rated maps still have at least one category at 8.
   17. **High priority:** Copperhold City, Wrackford Port's north lawn and the Gym tile-pair hits.
   - **Pieces 18–21:** Neon drafts fixes from the deferred list, and Claude finishes, installs and scores them (Victor, 2026-12-01).
-  18. **Act 1 maps**, Seabell through Badge 3. *In progress (Claude).* Slice 1 is 329999cf, covering Seabell, Route 1, Lantern, Route 2 and Saltbloom ([review](../MAP_AUDIT.md#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01)). Sol is adding the Continue relocation for cells that are now blocked.
+  18. **Act 1 maps**, Seabell through Badge 3. *In progress (Claude).* Slice 1 is 329999cf, covering Seabell, Route 1, Lantern, Route 2 and Saltbloom ([review](../MAP_AUDIT.md#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01)). Sol's relocation is in be757a2b and 80a04c8a. Slice 2 covers Tidetop, Reedbud, Reedcross, Reedwater Loop, Sedge Flats, Cinder Quay and Old Quarry Road ([review](../MAP_AUDIT.md#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01)). It blocks no walkable cells. Still at 8: Reedwater Loop V, Old Quarry Road G, Sedge Flats R, Tidepool Cave V, N and G, and Lantern V and G (piece 22).
   19. **Act 2 maps**, Badges 4–6.
   20. **Act 3 maps**, Badges 7–8, Victory Road and the League.
   21. **Gull's Rest and the postgame maps.**
