@@ -47,7 +47,7 @@ These are the latest category scores per map, collected from every category tabl
 | Sluice field office 1F/2F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
-| Lantern Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s1-maps-2026-11-26) |
+| Lantern Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-lantern-town-signal-lamp-2026-12-02) |
 | Lantern houses | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Route 2 / LANTERN BRIDGE | — | — | — | — | — | — | — | — | Superseded by the Route 2 row |
 | Shipping Records | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
@@ -827,6 +827,15 @@ Piece 18. Claude's layout-only pass on `MeridianOldQuarryRoad`. No events, warps
 - **Shoreline:** it now uses the native rock-shore inner corners (`198` and `19A`), as on Route 103 and Route 131. A wooded point juts down from the cliff foot at x 10–13, and the east shore steps in at x 18–19. Both use 2 × 2 trees on the forest's word. The sea rock under the point moved to (10–11, 24–25).
 - **Score:** G 8 → 9.
 - **Checks:** the validator passes 144 maps. In mGBA from (15, 16), on the private build of `1e8b5b27` plus this layout (ROM SHA-1 `432f9e064406d2818c213fe105498979769fec66`), the point and the inlet match the render. Frame in `.local/qa/claude-p7-act2/oq-frames.png`.
+
+## Claude review: Lantern Town signal lamp (2026-12-02)
+
+Piece 18. Claude's layout-only pass on `MeridianLanternTown`. No events, warps or seams moved.
+
+- **Before:** the white signal lamp (Slateport's harbor monument) stood on a borrowed plaza block, and its top tile sat inside the sand path. Neon's pavilion draft was rejected earlier as a cut-down Battle Tent.
+- **Lamp:** the lamp now stands in Slateport's own monument bed at (22–27, 12–16): the stone curb (`2DE`/`34C`/`2DD`, `345`/`343`, `2D6`/`33C`/`2D5`) around a grass plot, with every word copied from Slateport. The path now ends at x 21 with its native end caps, beside the lamp sign. The lawn above the bed gets one flower.
+- **Scores:** V 8 → 9, G 8 → 9.
+- **Checks:** the validator passes 144 maps. The two waterfront advisories at the jetty were already there. In mGBA, on the private build of `2ad64bb0` plus this layout (ROM SHA-1 `9a24c6b7e3f817c6e9f3e54841751e24e0692f57`), the player walks onto the curb at (24, 16), the lamp blocks, and A shows the lamp's warm-glass line. Frames in `.local/qa/claude-p7-act2/lt-frames.png` and `lt-c.png`.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
