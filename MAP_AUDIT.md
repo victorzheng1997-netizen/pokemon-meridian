@@ -59,8 +59,8 @@ These are the latest category scores per map, collected from every category tabl
 | Fogwatch Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Fogwatch shop | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
 | Keeper's cottage | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
-| Salvage barge deck | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
-| Salvage barge hold | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
+| Salvage barge deck | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
+| Salvage barge hold | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
 | Wrackford Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Wrackyard | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Wrackford Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
@@ -723,6 +723,26 @@ These are Claude's own layout changes, on private ROM `227403bf…ffcb`. That RO
 - **Validator:** passes 144 maps. The first draft's elevation-0 lamp failed Iva's sight check, which is how the elevation fix above came about.
 - **mGBA:** walks from the door to the mat gap (8, 8) and up to (8, 7). Both statues block from (1, 3) and (14, 3). The pads are walkable to (0, 6) and (15, 6). In Wrackford, both lamp cells (5, 13) and (12, 13) are walkable, and the statue stand below blocks.
 - **Not exercised:** the trainer battles (the postgame save has them beaten).
+
+## Claude review: Neon piece 22 slice 1, Salvage barge deck and hold (2026-12-02)
+
+Neon's `f66af42b` is **accepted as built**. It changes layouts only, with no event, warp, trainer or script changes, on Neon's private ROM `0f283821…6c30`. Evidence is in `.local/qa/neon-p7-barge/frames/`, plus Claude's before/after render `.local/qa/claude-p7-act2/barge-review.png`.
+
+- **Hold (T and V 8 → 9).**
+  - The aft partition is now staggered single crates (brown at x 4–5, yellow at x 2–3), with no lid-on-base stacking in either gate state.
+  - The east lane has a cargo stack on the hull, a 2-wide corridor and three S.S. Tidal drums, with native floor shadows throughout.
+- **Deck (V 8 → 9).**
+  - Cabin number plates sit beside both doors.
+  - There's a cargo stack under the north bulkhead (plain hull panels above it, so no porthole is clipped), a stern crate framing the Nugget, and a crate in the lower-left corner.
+- **Claude's checks:**
+  - **Collision diff:**
+    - The newly blocked cells are all crate or drum footprints.
+    - The newly walkable cells are small nooks: the hold's (4–5, 4), (4–5, 7–8), (4–5, 11), the gaps between the x 13 and x 16 stacks, and the deck's (0, 7).
+    - None of them leads anywhere new.
+  - **Bay seal:** a flood fill from the hold stair (18, 2), with the script's gate cells (4–5, 9–10) and both crew blocking, reaches no cell at x ≤ 3. The canister cells stay sealed until Breck's gate opens.
+  - **Sight:** Hob's crate sits behind him, so his downward sight is clear.
+  - **Neon's walks:** both trainer-free bypasses, the closed and open gate states, and the canister read all match its frames.
+- **Not exercised:** Breck's live battle and the gate change it triggers, which are unchanged scripts.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
