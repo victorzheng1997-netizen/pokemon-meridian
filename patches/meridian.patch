@@ -52767,3 +52767,131 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  #define FLAG_ITEM_MERIDIAN_PUMP_ETHER 0x472
  #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
  #define FLAG_ITEM_ROUTE_109_POTION                                  0x474
+
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -37999,6 +37999,61 @@
+                 "species": "SPECIES_BINACLE"
+               }
+             ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 24,
++                "max_level": 26,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 24,
++                "max_level": 25,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_BARBOACH"
++              },
++              {
++                "min_level": 25,
++                "max_level": 27,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 26,
++                "max_level": 28,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 32,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 32,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 30,
++                "max_level": 32,
++                "species": "SPECIES_PALPITOAD"
++              },
++              {
++                "min_level": 30,
++                "max_level": 32,
++                "species": "SPECIES_WHISCASH"
++              },
++              {
++                "min_level": 31,
++                "max_level": 32,
++                "species": "SPECIES_AZUMARILL"
++              }
++            ]
+           }
+         },
+         {
+@@ -38066,6 +38121,61 @@
+                 "min_level": 26,
+                 "max_level": 28,
+                 "species": "SPECIES_DUSKULL"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 24,
++                "max_level": 26,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 24,
++                "max_level": 25,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_BARBOACH"
++              },
++              {
++                "min_level": 25,
++                "max_level": 27,
++                "species": "SPECIES_BUIZEL"
++              },
++              {
++                "min_level": 26,
++                "max_level": 28,
++                "species": "SPECIES_TYMPOLE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 32,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 30,
++                "max_level": 32,
++                "species": "SPECIES_FLOATZEL"
++              },
++              {
++                "min_level": 30,
++                "max_level": 32,
++                "species": "SPECIES_PALPITOAD"
++              },
++              {
++                "min_level": 30,
++                "max_level": 32,
++                "species": "SPECIES_WHISCASH"
++              },
++              {
++                "min_level": 31,
++                "max_level": 32,
++                "species": "SPECIES_AZUMARILL"
+               }
+             ]
+           }

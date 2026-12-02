@@ -201,3 +201,7 @@ Removing the berry materially helps Turtwig off at ace +4 and improves both Turt
 | Corwin 42 | 43 → 43 | 42 → 42 | 33 → 34 | 32 → 33 |
 
 The paired projection uses 600 draws per scenario and the scaled EXP formula from the tracked model. It uses the route audit's encounter counts and 80% starter participation, with a second participant in doubles. It carries forward EXP from earlier legs. Holding the post-Halda saves fixed, Wren adds about 2,650–3,200 starter EXP on the direct route. This is a level for each of the three Share-on starters in the model. Her move adds zero EXP to the full-route schedule, which already counted her. The direct and full routes assume earlier battle wins. [Projection and model code](../../.local/qa/sol-p7-balance-1202/route/projection.json)
+
+### Wrackyard pond
+
+The fishable pond at (22–26, 30–32) uses the same rod tables by day and night. The Old Rod rolls Wooper or Marill at Lv. 24–26. The Good Rod rolls Barboach, Buizel or Tympole at Lv. 25–28. The Super Rod rolls Quagsire, Floatzel, Palpitoad, Whiscash or Azumarill at Lv. 30–32. The pond uses native per-rod encounter rates, keeps each species' existing earliest availability, and does not alter the land tables. Fishing is an optional source of EXP and Water coverage before Halda.
