@@ -242,6 +242,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
          - The validator passes. In mGBA, every pickup and gift was received, its flag set, and it survived a save, a Continue and re-entering the map. Both counters sold.
          - Not checked: the full-Bag branch, and teaching every TM.
          - Follow-up for Sol: TM51–70 all cost ₽3,000 in the engine. Play Rough, Dragon Pulse, Nasty Plot and Dragon Dance should probably match the Crown counter's ₽5,500.
+     - **Reopened for Act 2–3 and done (Claude, 2026-12-02).** Neon's clinic Mart counters in Wrackford, Copperhold, Highmoor and Coldrun (6a0e8d43, accepted in 00154e7f). Sol's 20 sell-item pickups (₽61,250), Len's Amulet Coin after Badge 4 (3d995add) and two Exp. Candy pickups (fa8793bf).
   16. **Full pacing matrix.** *(Exp. Share now defaults to on for new games. Victor approved it on 2026-12-01. Sol's d500b337 sets the flag in `NewGameInitData`, and Claude accepted it. Old saves keep their setting. See [Expansion plan item 2](EXPANSION_PLAN.md).)* Every starter in both Exp. Share modes from the start to the Hall of Fame, with starter parity at every target battle. It includes the Renn and Froakie hint and the postgame level bands.
      - **Progress (Claude, 2026-12-02).** Neon runs it on the frozen ROM, and the stages are in `.local/qa/neon-p7-pacing/`.
        - **Stage 1b** (Act 1): route wins rose from 79% to 96% after the fair-player rules for healing and rematches (`docs/phase5/FAIR_PLAYER.md`).
