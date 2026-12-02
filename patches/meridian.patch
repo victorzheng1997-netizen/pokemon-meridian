@@ -51469,3 +51469,18 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Rock Throw
  - Tackle
  - Leer
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18749,3 +18749,3 @@
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+-- Water Gun
++- Thief
+
+@@ -19940,4 +19940,4 @@
+ Binacle
+-Level: 8
+-Ability: Tough Claws
++Level: 7
++Ability: Pickpocket
+ - Scratch

@@ -113,3 +113,21 @@ Finish and review pieces 13–15 one slice at a time, with a single shared-engin
 - Gemma's Rockruff drops its Oran Berry and uses Rock Throw. The Lv. 15 candidates won 2 of 20 for Fennekin with the item change alone and 9 of 20 after the move change, both below the 10-win target. Moving Rockruff to Lv. 14 brought Fennekin to 14 wins and Froakie to 20 at their earned Lv. 13 checkpoints. Rock Throw is legal from Lv. 12, and Gemma still awards the Rock Tomb TM.
 
 The comparisons used 20 paired frame delays and checked the actual RNG values, with turn-one starter parity in every trial. The targeted checks use earned parties and do not replace the campaign reruns. [Paired results and ROM hashes](../../.local/qa/sol-p7-stage1-balance/REPORT.md)
+
+### Early route trainers after Stage 1c (Claude, 2026-12-02)
+
+Sol started this job and ran out of usage partway through. Claude finished it with Sol's scripts, which are in `.local/qa/sol-p7-early-trainers/` (`candidate.py`, `trials.py` and the `claude-*` logs).
+- **Pip's Lv. 5 Surskit replaces Water Gun with Thief.** On seeds where Fennekin has low Sp. Def, Water Gun did 12 damage without a crit, a sure 2HKO, and Pip won 13 of 20. With Thief, Fennekin wins 19 of 20 from full HP at Lv. 5. Froakie and both Turtwig lines win 20 of 20. Swift gave Fennekin the same result but cost Turtwig a win. Thief is legal as a Gen 9 TM move. Trainer Thief can take a held Berry permanently (`B_TRAINERS_KNOCK_OFF_ITEMS`), but players rarely hold one this early.
+- **Walt's Binacle is Lv. 7 with Pickpocket instead of Lv. 8 with Tough Claws.** Walt never spots the player, and he stands at the end of the sandbar spur on Route 2, at (42, 6), off the main path. That makes him optional, so the target is 10 of 20. From the earned checkpoint (Fennekin Lv. 10), the arms scored:
+  - Tough Claws at Lv. 8: 7/20 (baseline);
+  - Sniper: 5/20;
+  - Pickpocket at Lv. 8: 6/20;
+  - Mud-Slap: 0/20;
+  - Lv. 7: 9/20;
+  - **Lv. 7 with Pickpocket: 12/20**;
+  - Lv. 6: 20/20, which made the fight trivial for every starter.
+  The other three lines win 20 of 20 in every arm.
+- **Rill is unchanged.** Fennekin with the share on wins 19 of 20 and Froakie with it off wins 20 of 20.
+
+Final candidate ROM `9ce22a99fdcd31ea1b7838ecbc6f960227db1d0337ac54b4db71df72bce2f1c8` (`claude-ppl7-rom/`). It passed the validator on 144 maps and the Gen 9 trainer legality check with 0 problems. The rematch copies are unchanged.
+
