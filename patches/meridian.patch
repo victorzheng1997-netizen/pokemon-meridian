@@ -49355,7 +49355,8 @@ diff --git a/src/data/items.h b/src/data/items.h
 +    [ITEM_TM_THUNDER_WAVE] =
      {
          .name = ITEM_NAME("TM51"),
-         .price = 3000,
+-        .price = 3000,
++        .price = 2000,
 -        .description = COMPOUND_STRING("?????"), // Todo
 +        .description = COMPOUND_STRING(
 +            "A weak jolt that\n"
