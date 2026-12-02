@@ -53330,3 +53330,117 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  #define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
  
  #define FLAG_DEFEATED_DEOXYS                 0x1AC
+diff --git a/include/config/battle.h b/include/config/battle.h
+index 70db4356..b7cab8aa 100644
+--- a/include/config/battle.h
++++ b/include/config/battle.h
+@@ -283,7 +283,7 @@
+ #define B_FLAG_BADGE_BOOST_SPDEF    FLAG_BADGE07_GET // If this flag is set and B_BADGE_BOOST == GEN_3, it will increase the Sp. Def of the player's Pokémon.
+ // Other battle flags
+ #define B_FLAG_INVERSE_BATTLE       0     // If this flag is set, the battle's type chart inverted. For example, Fire is super effective against Water.
+-#define B_FLAG_AI_VS_AI_BATTLE      FLAG_MERIDIAN_QA_AI_VS_AI // Campaign QA only. Clear on returning to the field.
++#define B_FLAG_AI_VS_AI_BATTLE      (DISABLED_ON_RELEASE ? FLAG_MERIDIAN_QA_AI_VS_AI : 0) // Campaign QA only.
+ #define B_FLAG_DYNAMAX_BATTLE       0     // If this flag is set, the ability to Dynamax in battle is enabled for all Trainers.
+ #define B_FLAG_TERA_ORB_CHARGED     0     // If this flag is set, the Tera Orb is charged. It is automatically set upon healing and cleared upon Terastallizing once configured.
+ #define B_FLAG_TERA_ORB_NO_COST     0     // If this flag is set, the Tera Orb does not use up its charge upon Terastallization. In SV, this occurs after an event with Terapagos.
+diff --git a/include/faraway_island.h b/include/faraway_island.h
+index f7cef9b8..274069dc 100755
+--- a/include/faraway_island.h
++++ b/include/faraway_island.h
+@@ -1,7 +1,7 @@
+ #ifndef GUARD_FARAWAY_ISLAND_H
+ #define GUARD_FARAWAY_ISLAND_H
+ 
+-u32 GetMewMoveDirection(void);
++enum Direction GetMewMoveDirection(void);
+ bool8 ShouldMewShakeGrass(struct ObjectEvent *objectEvent);
+ void UpdateFarawayIslandStepCounter(void);
+ bool8 ObjectEventIsFarawayIslandMew(struct ObjectEvent *objectEvent);
+diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
+index 7551d003..981582ce 100644
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -522,7 +522,9 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
+         return EventScript_WirelessBoxResults;
+     if (MetatileBehavior_IsCableBoxResults2(metatileBehavior, direction) == TRUE)
+         return EventScript_CableBoxResults;
+-    if (MetatileBehavior_IsQuestionnaire(metatileBehavior) == TRUE)
++    if (MetatileBehavior_IsQuestionnaire(metatileBehavior) == TRUE
++     && (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_MERIDIAN_FOGWATCH_SHOP)
++         || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_MERIDIAN_FOGWATCH_SHOP)))
+         return EventScript_Questionnaire;
+     if (MetatileBehavior_IsTrainerHillTimer(metatileBehavior) == TRUE)
+         return EventScript_TrainerHillTimer;
+diff --git a/src/intro_frlg.c b/src/intro_frlg.c
+index 96c46ec9..44f3f359 100644
+--- a/src/intro_frlg.c
++++ b/src/intro_frlg.c
+@@ -11,6 +11,7 @@
+ #include "intro_frlg.h"
+ #include "malloc.h"
+ #include "menu.h"
++#include "multiboot_pokemon_colosseum.h"
+ #include "new_game.h"
+ #include "palette.h"
+ #include "random.h"
+@@ -246,9 +247,6 @@ static void SpriteCB_NidorinoRecoil(struct Sprite *sprite);
+ static void SpriteCB_NidorinoHop(struct Sprite *sprite);
+ static void SpriteCB_NidorinoAttack(struct Sprite *sprite);
+ 
+-extern const u32 gMultiBootProgram_PokemonColosseum_Start[];
+-extern const u32 gMultiBootProgram_PokemonColosseum_End[];
+-
+ static const u16 sCopyright_Pal[] = INCGFX_U16("graphics/intro_frlg/copyright.pal", ".gbapal");
+ static const u32 sCopyright_Gfx[]  = INCGFX_U32("graphics/intro_frlg/copyright.png", ".4bpp.smol");
+ static const u32 sCopyright_Map[]  = INCBIN_U32( "graphics/intro_frlg/copyright.bin.smolTM");
+@@ -976,7 +974,7 @@ bool8 SetUpCopyrightScreenFrlg(void)
+                 {
+                     if (*(u32 *)(EWRAM_START + 0xAC) == COLOSSEUM_GAME_CODE)
+                     {
+-                        CpuCopy16(gMultiBootProgram_PokemonColosseum_Start, (void *)EWRAM_START, 0x28000);
++                        CpuCopy16(gMultiBootProgram_PokemonColosseum_Start, (void *)EWRAM_START, sizeof(gMultiBootProgram_PokemonColosseum_Start));
+                         *(u32 *)(EWRAM_START + 0xAC) = COLOSSEUM_GAME_CODE;
+                     }
+                     GameCubeMultiBoot_ExecuteProgram(&sGcmb);
+diff --git a/src/mystery_gift_client.c b/src/mystery_gift_client.c
+index 36a8c10a..732a1fbd 100644
+--- a/src/mystery_gift_client.c
++++ b/src/mystery_gift_client.c
+@@ -25,8 +25,6 @@ static void MysteryGiftClient_Init(struct MysteryGiftClient *, u32, u32);
+ static u32 MysteryGiftClient_CallFunc(struct MysteryGiftClient *);
+ static void MysteryGiftClient_Free(struct MysteryGiftClient *);
+ 
+-extern const struct MysteryGiftClientCmd gMysteryGiftClientScript_Init[];
+-
+ void MysteryGiftClient_Create(bool32 isWonderNews)
+ {
+     sClient = AllocZeroed(sizeof(*sClient));
+@@ -99,7 +97,11 @@ static void MysteryGiftClient_InitSendWord(struct MysteryGiftClient *client, u32
+ 
+ static u32 Client_Init(struct MysteryGiftClient *client)
+ {
+-    memcpy(client->script, gMysteryGiftClientScript_Init, MG_LINK_BUFFER_SIZE);
++    static const struct MysteryGiftClientCmd sInitScript[] = {
++        {CLI_RECV, MG_LINKID_CLIENT_SCRIPT},
++        {CLI_COPY_RECV},
++    };
++    memcpy(client->script, sInitScript, sizeof(sInitScript));
+     client->cmdidx = 0;
+     client->funcId = FUNC_RUN;
+     client->funcState = 0;
+diff --git a/src/mystery_gift_scripts.c b/src/mystery_gift_scripts.c
+index 0bad35eb..39df90d9 100644
+--- a/src/mystery_gift_scripts.c
++++ b/src/mystery_gift_scripts.c
+@@ -10,11 +10,6 @@ static const u8 sText_CanceledReadingCard[] = _("Canceled reading\nthe Card.");
+ // Client scripts
+ //==================
+ 
+-const struct MysteryGiftClientCmd gMysteryGiftClientScript_Init[] = {
+-    {CLI_RECV, MG_LINKID_CLIENT_SCRIPT},
+-    {CLI_COPY_RECV}
+-};
+-
+ static const struct MysteryGiftClientCmd sClientScript_SendGameData[] = {
+     {CLI_LOAD_GAME_DATA},
+     {CLI_SEND_LOADED},
