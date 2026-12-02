@@ -54,7 +54,7 @@ text MeridianColdrunGym_SkyeLost {
 }
 
 script MeridianColdrunGym_Petra {
-    trainerbattle_single(TRAINER_MERIDIAN_PETRA, MeridianColdrunGym_PetraIntro, MeridianColdrunGym_PetraLost)
+    trainerbattle_single(TRAINER_MERIDIAN_PETRA, MeridianColdrunGym_PetraIntro, MeridianColdrunGym_PetraLost, NULL, NO_MUSIC)
     lock
     faceplayer
     if (!flag(FLAG_BADGE08_GET)) {

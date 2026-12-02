@@ -59,7 +59,7 @@ script(local) MeridianGullsRestRematchHall_Won {
 script(local) MeridianGullsRestRematchHall_Gemma {
     setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_GEMMA)
     cleartrainerflag(TRAINER_MERIDIAN_HALL_GEMMA)
-    trainerbattle_single(TRAINER_MERIDIAN_HALL_GEMMA, MeridianGullsRestRematchHall_GemmaIntro, MeridianGullsRestRematchHall_GemmaLost, MeridianGullsRestRematchHall_Won)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_GEMMA, MeridianGullsRestRematchHall_GemmaIntro, MeridianGullsRestRematchHall_GemmaLost, MeridianGullsRestRematchHall_Won, NO_MUSIC)
 }
 
 text(local) MeridianGullsRestRematchHall_GemmaName {
@@ -77,7 +77,7 @@ text(local) MeridianGullsRestRematchHall_GemmaLost {
 script(local) MeridianGullsRestRematchHall_Isla {
     setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_ISLA)
     cleartrainerflag(TRAINER_MERIDIAN_HALL_ISLA)
-    trainerbattle_single(TRAINER_MERIDIAN_HALL_ISLA, MeridianGullsRestRematchHall_IslaIntro, MeridianGullsRestRematchHall_IslaLost, MeridianGullsRestRematchHall_Won)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_ISLA, MeridianGullsRestRematchHall_IslaIntro, MeridianGullsRestRematchHall_IslaLost, MeridianGullsRestRematchHall_Won, NO_MUSIC)
 }
 
 text(local) MeridianGullsRestRematchHall_IslaName {
@@ -95,7 +95,7 @@ text(local) MeridianGullsRestRematchHall_IslaLost {
 script(local) MeridianGullsRestRematchHall_Tilda {
     setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_TILDA)
     cleartrainerflag(TRAINER_MERIDIAN_HALL_TILDA)
-    trainerbattle_single(TRAINER_MERIDIAN_HALL_TILDA, MeridianGullsRestRematchHall_TildaIntro, MeridianGullsRestRematchHall_TildaLost, MeridianGullsRestRematchHall_Won)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_TILDA, MeridianGullsRestRematchHall_TildaIntro, MeridianGullsRestRematchHall_TildaLost, MeridianGullsRestRematchHall_Won, NO_MUSIC)
 }
 
 text(local) MeridianGullsRestRematchHall_TildaName {
@@ -113,7 +113,7 @@ text(local) MeridianGullsRestRematchHall_TildaLost {
 script(local) MeridianGullsRestRematchHall_Orrin {
     setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_ORRIN)
     cleartrainerflag(TRAINER_MERIDIAN_HALL_ORRIN)
-    trainerbattle_single(TRAINER_MERIDIAN_HALL_ORRIN, MeridianGullsRestRematchHall_OrrinIntro, MeridianGullsRestRematchHall_OrrinLost, MeridianGullsRestRematchHall_Won)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_ORRIN, MeridianGullsRestRematchHall_OrrinIntro, MeridianGullsRestRematchHall_OrrinLost, MeridianGullsRestRematchHall_Won, NO_MUSIC)
 }
 
 text(local) MeridianGullsRestRematchHall_OrrinName {
@@ -131,7 +131,7 @@ text(local) MeridianGullsRestRematchHall_OrrinLost {
 script(local) MeridianGullsRestRematchHall_Renn {
     setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_RENN)
     cleartrainerflag(TRAINER_MERIDIAN_HALL_RENN)
-    trainerbattle_single(TRAINER_MERIDIAN_HALL_RENN, MeridianGullsRestRematchHall_RennIntro, MeridianGullsRestRematchHall_RennLost, MeridianGullsRestRematchHall_Won)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_RENN, MeridianGullsRestRematchHall_RennIntro, MeridianGullsRestRematchHall_RennLost, MeridianGullsRestRematchHall_Won, NO_MUSIC)
 }
 
 text(local) MeridianGullsRestRematchHall_RennName {
@@ -149,7 +149,7 @@ text(local) MeridianGullsRestRematchHall_RennLost {
 script(local) MeridianGullsRestRematchHall_Halda {
     setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_HALDA)
     cleartrainerflag(TRAINER_MERIDIAN_HALL_HALDA)
-    trainerbattle_single(TRAINER_MERIDIAN_HALL_HALDA, MeridianGullsRestRematchHall_HaldaIntro, MeridianGullsRestRematchHall_HaldaLost, MeridianGullsRestRematchHall_Won)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_HALDA, MeridianGullsRestRematchHall_HaldaIntro, MeridianGullsRestRematchHall_HaldaLost, MeridianGullsRestRematchHall_Won, NO_MUSIC)
 }
 
 text(local) MeridianGullsRestRematchHall_HaldaName {
@@ -167,7 +167,7 @@ text(local) MeridianGullsRestRematchHall_HaldaLost {
 script(local) MeridianGullsRestRematchHall_Corwin {
     setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_CORWIN)
     cleartrainerflag(TRAINER_MERIDIAN_HALL_CORWIN)
-    trainerbattle_single(TRAINER_MERIDIAN_HALL_CORWIN, MeridianGullsRestRematchHall_CorwinIntro, MeridianGullsRestRematchHall_CorwinLost, MeridianGullsRestRematchHall_Won)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_CORWIN, MeridianGullsRestRematchHall_CorwinIntro, MeridianGullsRestRematchHall_CorwinLost, MeridianGullsRestRematchHall_Won, NO_MUSIC)
 }
 
 text(local) MeridianGullsRestRematchHall_CorwinName {
@@ -185,7 +185,7 @@ text(local) MeridianGullsRestRematchHall_CorwinLost {
 script(local) MeridianGullsRestRematchHall_Petra {
     setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_PETRA)
     cleartrainerflag(TRAINER_MERIDIAN_HALL_PETRA)
-    trainerbattle_single(TRAINER_MERIDIAN_HALL_PETRA, MeridianGullsRestRematchHall_PetraIntro, MeridianGullsRestRematchHall_PetraLost, MeridianGullsRestRematchHall_Won)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_PETRA, MeridianGullsRestRematchHall_PetraIntro, MeridianGullsRestRematchHall_PetraLost, MeridianGullsRestRematchHall_Won, NO_MUSIC)
 }
 
 text(local) MeridianGullsRestRematchHall_PetraName {
@@ -221,7 +221,7 @@ text(local) MeridianGullsRestRematchHall_RivalLost {
 script(local) MeridianGullsRestRematchHall_Iona {
     setvar(VAR_TEMP_1, TRAINER_MERIDIAN_HALL_IONA)
     cleartrainerflag(TRAINER_MERIDIAN_HALL_IONA)
-    trainerbattle_single(TRAINER_MERIDIAN_HALL_IONA, MeridianGullsRestRematchHall_IonaIntro, MeridianGullsRestRematchHall_IonaLost, MeridianGullsRestRematchHall_Won)
+    trainerbattle_single(TRAINER_MERIDIAN_HALL_IONA, MeridianGullsRestRematchHall_IonaIntro, MeridianGullsRestRematchHall_IonaLost, MeridianGullsRestRematchHall_Won, NO_MUSIC)
 }
 
 text(local) MeridianGullsRestRematchHall_IonaName {

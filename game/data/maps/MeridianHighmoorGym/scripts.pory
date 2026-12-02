@@ -63,7 +63,7 @@ text MeridianHighmoorGym_NilaLost {
 }
 
 script MeridianHighmoorGym_Corwin {
-    trainerbattle_single(TRAINER_MERIDIAN_CORWIN, MeridianHighmoorGym_CorwinIntro, MeridianHighmoorGym_CorwinLost)
+    trainerbattle_single(TRAINER_MERIDIAN_CORWIN, MeridianHighmoorGym_CorwinIntro, MeridianHighmoorGym_CorwinLost, NULL, NO_MUSIC)
     lock
     faceplayer
     if (!flag(FLAG_BADGE07_GET)) {

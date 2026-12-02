@@ -56,7 +56,7 @@ text MeridianWrackfordGym_LedaLost {
 }
 
 script MeridianWrackfordGym_Renn {
-    trainerbattle_single(TRAINER_MERIDIAN_RENN, MeridianWrackfordGym_RennIntro, MeridianWrackfordGym_RennLost)
+    trainerbattle_single(TRAINER_MERIDIAN_RENN, MeridianWrackfordGym_RennIntro, MeridianWrackfordGym_RennLost, NULL, NO_MUSIC)
     lock
     faceplayer
     if (!flag(FLAG_BADGE05_GET)) {

@@ -1,7 +1,7 @@
 mapscripts MeridianReedbudGym_MapScripts {}
 
 script MeridianReedbudGym_Isla {
-    trainerbattle_single(TRAINER_MERIDIAN_ISLA, MeridianReedbudGym_IslaIntro, MeridianReedbudGym_IslaLost, MeridianReedbudGym_IslaWon)
+    trainerbattle_single(TRAINER_MERIDIAN_ISLA, MeridianReedbudGym_IslaIntro, MeridianReedbudGym_IslaLost, MeridianReedbudGym_IslaWon, NO_MUSIC)
     lock
     faceplayer
     if (!flag(FLAG_MERIDIAN_BULLET_SEED_RECEIVED)) {

@@ -49571,3 +49571,1770 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  #define FLAG_ITEM_VICTORY_ROAD_1F_MAX_ELIXIR                        0x43C
  #define FLAG_ITEM_VICTORY_ROAD_1F_PP_UP                             0x43D
  #define FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC                       0x43E
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -302,7 +302,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Araquanid
+@@ -517,7 +517,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Araquanid
+@@ -641,7 +641,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Araquanid
+@@ -1046,7 +1046,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gastrodon
+@@ -1061,7 +1061,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gastrodon
+@@ -1327,7 +1327,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gastrodon
+@@ -1930,7 +1930,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Palpitoad
+@@ -1952,7 +1952,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Seismitoad
+@@ -2135,7 +2135,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Seismitoad
+@@ -2741,7 +2741,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+@@ -2756,7 +2756,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+@@ -2785,7 +2785,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+@@ -2801,7 +2801,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Binacle
+@@ -2816,7 +2816,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Barbaracle
+@@ -2832,7 +2832,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Barbaracle
+@@ -2918,7 +2918,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+@@ -2940,7 +2940,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+@@ -2964,7 +2964,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+@@ -3976,7 +3976,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+@@ -3991,7 +3991,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+@@ -4028,7 +4028,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+@@ -4140,7 +4140,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+@@ -4320,7 +4320,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+@@ -5376,7 +5376,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+@@ -5672,7 +5672,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Shellos
+@@ -5996,7 +5996,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gastrodon
+@@ -6051,7 +6051,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gastrodon
+@@ -6152,7 +6152,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lombre
+@@ -6174,7 +6174,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lombre
+@@ -6287,7 +6287,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Ludicolo
+@@ -6525,7 +6525,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Carkol
+@@ -6561,7 +6561,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Coalossal
+@@ -6601,7 +6601,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Coalossal
+@@ -6641,7 +6641,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Growlithe
+@@ -6766,7 +6766,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Growlithe
+@@ -6798,7 +6798,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Arcanine
+@@ -6830,7 +6830,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Loudred
+@@ -6937,7 +6937,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Exploud
+@@ -7151,7 +7151,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Exploud
+@@ -7375,7 +7375,7 @@
+ Class: Expert
+ Pic: Expert F
+ Gender: Female
+-Music: Female
++Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Torkoal
+@@ -7417,7 +7417,7 @@
+ Class: Expert
+ Pic: Expert F
+ Gender: Female
+-Music: Female
++Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Torkoal
+@@ -7594,7 +7594,7 @@
+ Class: Expert
+ Pic: Expert F
+ Gender: Female
+-Music: Female
++Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Torkoal
+@@ -7896,7 +7896,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lycanroc
+@@ -7918,7 +7918,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lycanroc
+@@ -7942,7 +7942,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lycanroc
+@@ -7966,7 +7966,7 @@
+ Class: Ruin Maniac
+ Pic: Ruin Maniac
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Trapinch
+@@ -8046,7 +8046,7 @@
+ Class: Ruin Maniac
+ Pic: Ruin Maniac
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Flygon
+@@ -8362,7 +8362,7 @@
+ Class: Ruin Maniac
+ Pic: Ruin Maniac
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Flygon
+@@ -8532,7 +8532,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+@@ -8554,7 +8554,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+@@ -8576,7 +8576,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+@@ -8598,7 +8598,7 @@
+ Class: Swimmer F
+ Pic: Swimmer F
+ Gender: Female
+-Music: Female
++Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -8620,7 +8620,7 @@
+ Class: Swimmer F
+ Pic: Swimmer F
+ Gender: Female
+-Music: Female
++Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -8642,7 +8642,7 @@
+ Class: Swimmer F
+ Pic: Swimmer F
+ Gender: Female
+-Music: Female
++Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -8677,7 +8677,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lombre
+@@ -8692,7 +8692,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Ludicolo
+@@ -8708,7 +8708,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Ludicolo
+@@ -8724,7 +8724,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Breloom
+@@ -8746,7 +8746,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Breloom
+@@ -8770,7 +8770,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Breloom
+@@ -8860,7 +8860,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Excadrill
+@@ -8892,7 +8892,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Excadrill
+@@ -9134,7 +9134,7 @@
+ Class: Cooltrainer
+ Pic: Cooltrainer F
+ Gender: Female
+-Music: Female
++Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mudsdale
+@@ -9158,7 +9158,7 @@
+ Class: Cooltrainer
+ Pic: Cooltrainer F
+ Gender: Female
+-Music: Female
++Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mudsdale
+@@ -9519,7 +9519,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Boldore
+@@ -9551,7 +9551,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gigalith
+@@ -12386,7 +12386,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Female
+-Music: Female
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Boldore
+@@ -12418,7 +12418,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Female
+-Music: Female
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gigalith
+@@ -12450,7 +12450,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Swellow
+@@ -12567,7 +12567,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Swellow
+@@ -12612,7 +12612,7 @@
+ Class: Expert
+ Pic: Expert F
+ Gender: Female
+-Music: Cool
++Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Abomasnow
+@@ -12636,7 +12636,7 @@
+ Class: Expert
+ Pic: Expert F
+ Gender: Female
+-Music: Cool
++Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Abomasnow
+@@ -14371,7 +14371,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lanturn
+@@ -14395,7 +14395,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lanturn
+@@ -14631,7 +14631,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lanturn
+@@ -14655,7 +14655,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lanturn
+@@ -15039,7 +15039,7 @@
+ Class: Ruin Maniac
+ Pic: Ruin Maniac
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+@@ -15084,7 +15084,7 @@
+ Class: Ruin Maniac
+ Pic: Ruin Maniac
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+@@ -15108,7 +15108,7 @@
+ Class: Cooltrainer
+ Pic: Cooltrainer F
+ Gender: Female
+-Music: Female
++Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Medicham
+@@ -15183,7 +15183,7 @@
+ Class: Cooltrainer
+ Pic: Cooltrainer F
+ Gender: Female
+-Music: Female
++Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Medicham
+@@ -15207,7 +15207,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Whiscash
+@@ -15231,7 +15231,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Whiscash
+@@ -15255,7 +15255,7 @@
+ Class: Bird Keeper
+ Pic: Bird Keeper
+ Gender: Male
+-Music: Male
++Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -15279,7 +15279,7 @@
+ Class: Bird Keeper
+ Pic: Bird Keeper
+ Gender: Male
+-Music: Male
++Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -15303,7 +15303,7 @@
+ Class: Black Belt
+ Pic: Black Belt
+ Gender: Male
+-Music: Male
++Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Machamp
+@@ -15335,7 +15335,7 @@
+ Class: Black Belt
+ Pic: Black Belt
+ Gender: Male
+-Music: Male
++Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Machamp
+@@ -15367,7 +15367,7 @@
+ Class: Hex Maniac
+ Pic: Hex Maniac
+ Gender: Female
+-Music: Female
++Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Banette
+@@ -15391,7 +15391,7 @@
+ Class: Hex Maniac
+ Pic: Hex Maniac
+ Gender: Female
+-Music: Female
++Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Banette
+@@ -15979,7 +15979,7 @@
+ Class: Sailor
+ Pic: Sailor
+ Gender: Male
+-Music: Swimmer
++Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -18754,7 +18754,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ 
+ Dewpider
+ Level: 5
+@@ -18785,7 +18785,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ 
+ Tympole
+ Level: 8
+@@ -18822,7 +18822,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Check Bad Move
+ 
+ Zubat
+@@ -18840,7 +18840,7 @@
+ Class: Black Belt
+ Pic: Black Belt
+ Gender: Male
+-Music: Male
++Music: Intense
+ AI: Basic Trainer
+ 
+ Geodude
+@@ -18936,7 +18936,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ 
+ Wooper
+ Level: 14
+@@ -18950,7 +18950,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ 
+ Budew
+ Level: 13
+@@ -19089,7 +19089,7 @@
+ Class: Tuber F
+ Pic: Tuber F
+ Gender: Female
+-Music: Female
++Music: Girl
+ 
+ Whismur
+ Level: 17
+@@ -19146,7 +19146,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ 
+ Chewtle
+ Level: 24
+@@ -19167,7 +19167,7 @@
+ Class: Swimmer F
+ Pic: Swimmer F
+ Gender: Female
+-Music: Female
++Music: Swimmer
+ 
+ Shellos
+ Level: 26
+@@ -19220,7 +19220,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ 
+ Drilbur
+ Level: 25
+@@ -19248,7 +19248,7 @@
+ Class: Cooltrainer
+ Pic: Cooltrainer F
+ Gender: Female
+-Music: Female
++Music: Cool
+ 
+ Magnemite
+ Level: 27
+@@ -19321,7 +19321,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ 
+ Boldore
+ Level: 36
+@@ -19349,7 +19349,7 @@
+ Class: Cooltrainer
+ Pic: Cooltrainer F
+ Gender: Female
+-Music: Female
++Music: Cool
+ 
+ Corvisquire
+ Level: 36
+@@ -19403,7 +19403,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Female
+-Music: Female
++Music: Hiker
+ 
+ Boldore
+ Level: 39
+@@ -19431,7 +19431,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ 
+ Snover
+ Level: 35
+@@ -19526,7 +19526,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ 
+ Swellow
+ Level: 40
+@@ -19547,7 +19547,7 @@
+ Class: Expert
+ Pic: Expert F
+ Gender: Female
+-Music: Female
++Music: Intense
+ 
+ Taillow
+ Level: 17
+@@ -19585,7 +19585,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ 
+ Chewtle
+ Level: 24
+@@ -19598,7 +19598,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ 
+ Magnemite
+ Level: 25
+@@ -19617,7 +19617,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Female
+-Music: Male
++Music: Aqua
+ 
+ Shellos
+ Level: 24
+@@ -19636,7 +19636,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ 
+ Binacle
+ Level: 25
+@@ -19649,7 +19649,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Female
+-Music: Male
++Music: Aqua
+ 
+ Carkol
+ Level: 26
+@@ -19668,7 +19668,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ 
+ Rolycoly
+ Level: 21
+@@ -19701,7 +19701,7 @@
+ Class: Hiker
+ Pic: Hiker
+ Gender: Male
+-Music: Male
++Music: Hiker
+ 
+ Growlithe
+ Level: 22
+@@ -19728,7 +19728,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ 
+ Whismur
+ Level: 21
+@@ -19780,7 +19780,7 @@
+ Class: Expert
+ Pic: Expert F
+ Gender: Female
+-Music: Female
++Music: Intense
+ 
+ Torkoal
+ Level: 24
+@@ -19807,7 +19807,7 @@
+ Class: Swimmer F
+ Pic: Swimmer F
+ Gender: Female
+-Music: Female
++Music: Swimmer
+ 
+ Wingull
+ Level: 24
+@@ -19826,7 +19826,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ 
+ Lombre
+ Level: 25
+@@ -19839,7 +19839,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ 
+ Shroomish
+ Level: 26
+@@ -19890,7 +19890,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Basic Trainer
+ 
+ Shellos
+@@ -19919,7 +19919,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Basic Trainer
+ 
+ Wooper
+@@ -19933,7 +19933,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Basic Trainer
+ 
+ Binacle
+@@ -19967,7 +19967,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Basic Trainer
+ 
+ Binacle
+@@ -20015,7 +20015,7 @@
+ Class: Expert
+ Pic: Expert F
+ Gender: Female
+-Music: Female
++Music: Intense
+ AI: Basic Trainer
+ 
+ Numel
+@@ -20049,7 +20049,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Machop
+@@ -20064,7 +20064,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Female
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Tympole
+@@ -20079,7 +20079,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Rolycoly
+@@ -20129,7 +20129,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Basic Trainer
+ 
+ Wooper
+@@ -20151,7 +20151,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Basic Trainer
+ 
+ Shellos
+@@ -20173,7 +20173,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Basic Trainer
+ 
+ Lotad
+@@ -20253,7 +20253,7 @@
+ Class: Picnicker
+ Pic: Picnicker
+ Gender: Female
+-Music: Female
++Music: Girl
+ AI: Basic Trainer
+ 
+ Rockruff
+@@ -20275,7 +20275,7 @@
+ Class: Ruin Maniac
+ Pic: Ruin Maniac
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Basic Trainer
+ 
+ Trapinch
+@@ -20312,7 +20312,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Loudred
+@@ -20336,7 +20336,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Female
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Magnemite
+@@ -20351,7 +20351,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Makuhita
+@@ -20366,7 +20366,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Carkol
+@@ -20381,7 +20381,7 @@
+ Class: Swimmer F
+ Pic: Swimmer F
+ Gender: Female
+-Music: Female
++Music: Swimmer
+ AI: Basic Trainer
+ 
+ Tympole
+@@ -20396,7 +20396,7 @@
+ Class: Swimmer F
+ Pic: Swimmer F
+ Gender: Female
+-Music: Female
++Music: Swimmer
+ AI: Basic Trainer
+ 
+ Marill
+@@ -20433,7 +20433,7 @@
+ Class: Cooltrainer
+ Pic: Cooltrainer F
+ Gender: Female
+-Music: Female
++Music: Cool
+ AI: Basic Trainer
+ 
+ Mudbray
+@@ -20492,7 +20492,7 @@
+ Class: Sluice Worker
+ Pic: Hiker
+ Gender: Male
+-Music: Intense
++Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Numel
+@@ -20515,7 +20515,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Manectric
+@@ -20531,7 +20531,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Magnemite
+@@ -20553,7 +20553,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Female
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Mudbray
+@@ -20569,7 +20569,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Drilbur
+@@ -20593,7 +20593,7 @@
+ Class: Guitarist
+ Pic: Guitarist
+ Gender: Male
+-Music: Male
++Music: Intense
+ AI: Basic Trainer
+ 
+ Magnemite
+@@ -20867,7 +20867,7 @@
+ Class: Expert
+ Pic: Expert M
+ Gender: Male
+-Music: Cool
++Music: Intense
+ AI: Check Bad Move
+ 
+ Corvisquire
+@@ -20926,7 +20926,7 @@
+ Class: Guitarist
+ Pic: Guitarist
+ Gender: Male
+-Music: Male
++Music: Intense
+ AI: Basic Trainer
+ 
+ Manectric
+@@ -20992,7 +20992,7 @@
+ Class: Expert
+ Pic: Expert F
+ Gender: Female
+-Music: Cool
++Music: Intense
+ AI: Check Bad Move
+ 
+ Snover
+@@ -21632,7 +21632,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Basic Trainer
+ 
+ Lanturn
+@@ -21706,7 +21706,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Floatzel
+@@ -21728,7 +21728,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Lanturn
+@@ -21750,7 +21750,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Drednaw
+@@ -21772,7 +21772,7 @@
+ Class: Sluice Worker
+ Pic: Aqua Grunt F
+ Gender: Female
+-Music: Female
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Floatzel
+@@ -21787,7 +21787,7 @@
+ Class: Sluice Worker
+ Pic: Sailor
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Barbaracle
+@@ -21809,7 +21809,7 @@
+ Class: Sluice Worker
+ Pic: Aqua Grunt F
+ Gender: Female
+-Music: Female
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Pelipper
+@@ -21831,7 +21831,7 @@
+ Class: Sluice Worker
+ Pic: Aqua Grunt F
+ Gender: Female
+-Music: Female
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Starmie
+@@ -21846,7 +21846,7 @@
+ Class: Sluice Worker
+ Pic: Aqua Grunt M
+ Gender: Male
+-Music: Male
++Music: Aqua
+ AI: Basic Trainer
+ 
+ Lanturn
+@@ -21928,7 +21928,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Basic Trainer
+ 
+ Chinchou
+@@ -21987,7 +21987,7 @@
+ Class: Ruin Maniac
+ Pic: Ruin Maniac
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Golbat
+@@ -22009,7 +22009,7 @@
+ Class: Cooltrainer
+ Pic: Cooltrainer F
+ Gender: Female
+-Music: Female
++Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Medicham
+@@ -22031,7 +22031,7 @@
+ Class: Fisherman
+ Pic: Fisherman
+ Gender: Male
+-Music: Male
++Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Whiscash
+@@ -22053,7 +22053,7 @@
+ Class: Bird Keeper
+ Pic: Bird Keeper
+ Gender: Male
+-Music: Male
++Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -22075,7 +22075,7 @@
+ Class: Black Belt
+ Pic: Black Belt
+ Gender: Male
+-Music: Male
++Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Machoke
+@@ -22104,7 +22104,7 @@
+ Class: Hex Maniac
+ Pic: Hex Maniac
+ Gender: Female
+-Music: Female
++Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Banette
+@@ -22166,7 +22166,7 @@
+ Class: Sluice Worker
+ Pic: Aqua Grunt F
+ Gender: Female
+-Music: Intense
++Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+@@ -22206,7 +22206,7 @@
+ Class: Sluice Worker
+ Pic: Aqua Grunt M
+ Gender: Male
+-Music: Intense
++Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Abomasnow
+@@ -22246,7 +22246,7 @@
+ Class: Sluice Worker
+ Pic: Aqua Grunt F
+ Gender: Female
+-Music: Intense
++Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Skarmory
+@@ -22374,7 +22374,7 @@
+ Class: Sluice Worker
+ Pic: Aqua Grunt M
+ Gender: Male
+-Music: Intense
++Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Floatzel
+@@ -22396,7 +22396,7 @@
+ Class: Sluice Worker
+ Pic: Aqua Grunt F
+ Gender: Female
+-Music: Intense
++Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lanturn
+@@ -22418,7 +22418,7 @@
+ Class: Sluice Worker
+ Pic: Aqua Grunt M
+ Gender: Male
+-Music: Intense
++Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Carracosta
+@@ -22440,7 +22440,7 @@
+ Class: Sluice Worker
+ Pic: Hiker
+ Gender: Male
+-Music: Intense
++Music: Aqua
+ Multi Party: Half
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -22473,7 +22473,7 @@
+ Class: Sluice Worker
+ Pic: Aqua Grunt M
+ Gender: Male
+-Music: Intense
++Music: Aqua
+ Multi Party: Half
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -22575,7 +22575,7 @@
+ Class: Sis And Bro
+ Pic: Sis And Bro
+ Gender: Female
+-Music: Twins
++Music: Swimmer
+ Double Battle: Yes
+ 
+ Taillow
+@@ -22589,7 +22589,7 @@
+ Class: Young Couple
+ Pic: Young Couple
+ Gender: Male
+-Music: Cool
++Music: Girl
+ Double Battle: Yes
+ 
+ Lombre
+@@ -22645,7 +22645,7 @@
+ Class: Young Couple
+ Pic: Young Couple
+ Gender: Male
+-Music: Cool
++Music: Girl
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -22663,7 +22663,7 @@
+ Class: Sis And Bro
+ Pic: Sis And Bro
+ Gender: Female
+-Music: Twins
++Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -22835,7 +22835,7 @@
+ Class: Sis And Bro
+ Pic: Sis And Bro
+ Gender: Female
+-Music: Twins
++Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -22858,7 +22858,7 @@
+ Class: Sis And Bro
+ Pic: Sis And Bro
+ Gender: Female
+-Music: Twins
++Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -22883,7 +22883,7 @@
+ Class: Sis And Bro
+ Pic: Sis And Bro
+ Gender: Female
+-Music: Twins
++Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -22908,7 +22908,7 @@
+ Class: Young Couple
+ Pic: Young Couple
+ Gender: Male
+-Music: Cool
++Music: Girl
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -22931,7 +22931,7 @@
+ Class: Young Couple
+ Pic: Young Couple
+ Gender: Male
+-Music: Cool
++Music: Girl
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -22956,7 +22956,7 @@
+ Class: Young Couple
+ Pic: Young Couple
+ Gender: Male
+-Music: Cool
++Music: Girl
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -23200,7 +23200,7 @@
+ Class: Young Couple
+ Pic: Young Couple
+ Gender: Male
+-Music: Cool
++Music: Girl
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -23230,7 +23230,7 @@
+ Class: Young Couple
+ Pic: Young Couple
+ Gender: Male
+-Music: Cool
++Music: Girl
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -23263,7 +23263,7 @@
+ Class: Young Couple
+ Pic: Young Couple
+ Gender: Male
+-Music: Cool
++Music: Girl
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -23296,7 +23296,7 @@
+ Class: Sis And Bro
+ Pic: Sis And Bro
+ Gender: Female
+-Music: Twins
++Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+@@ -23329,7 +23329,7 @@
+ Class: Sis And Bro
+ Pic: Sis And Bro
+ Gender: Female
+-Music: Twins
++Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+diff --git a/asm/macros/event.inc b/asm/macros/event.inc
+--- a/asm/macros/event.inc
++++ b/asm/macros/event.inc
+@@ -806,9 +806,9 @@
+ 	trainerbattle LOCALID_NONE, \trainer, \intro_text, \lose_text, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, \not_enough_pkmn_text, TRUE, TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, FALSE
+ 	.endm
+ 
+-	@ Starts a trainer battle, skipping intro text. Takes a trainer and loss text
+-	.macro trainerbattle_no_intro trainer:req, lose_text:req
+-	trainerbattle LOCALID_NONE, \trainer, NULL, \lose_text, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, TRUE
++	@ Starts a trainer battle, skipping intro text. Takes a trainer, loss text and optional music flag
++	.macro trainerbattle_no_intro trainer:req, lose_text:req, music=TRUE
++	trainerbattle LOCALID_NONE, \trainer, NULL, \lose_text, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, \music, FALSE, FALSE, TRUE, FALSE, FALSE, TRUE
+ 	.endm
+ 
+ 	@ Starts a double battle with the player against two trainers
+diff --git a/src/pokemon.c b/src/pokemon.c
+--- a/src/pokemon.c
++++ b/src/pokemon.c
+@@ -5130,7 +5130,12 @@
+         else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL)
+             trainerClass = TRAINER_CLASS_EXPERT;
+         else
++        {
++            if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_MERIDIAN_VANE)
++                return MUS_VS_AQUA_MAGMA_LEADER;
++
+             trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
++        }
+ 
+         switch (trainerClass)
+         {
+@@ -5141,6 +5146,7 @@
+         case TRAINER_CLASS_TEAM_MAGMA:
+         case TRAINER_CLASS_AQUA_ADMIN:
+         case TRAINER_CLASS_MAGMA_ADMIN:
++        case TRAINER_CLASS_SLUICE_WORKER:
+             return MUS_VS_AQUA_MAGMA;
+         case TRAINER_CLASS_LEADER:
+             return MUS_VS_GYM_LEADER;
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -608,6 +608,7 @@
+     case SPECIES_DEOXYS_ATTACK:
+     case SPECIES_DEOXYS_DEFENSE:
+     case SPECIES_DEOXYS_SPEED:
++    case SPECIES_DARKRAI:
+         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RG_VS_DEOXYS);
+         break;
+     case SPECIES_LUGIA:
+diff --git a/src/data/items.h b/src/data/items.h
+--- a/src/data/items.h
++++ b/src/data/items.h
+@@ -13275,7 +13275,7 @@
+     [ITEM_TM_PLAY_ROUGH] =
+     {
+         .name = ITEM_NAME("TM67"),
+-        .price = 3000,
++        .price = 5500,
+         .description = COMPOUND_STRING(
+             "Plays rough. May\n"
+             "lower the foe's\n"
+@@ -13289,7 +13289,7 @@
+     [ITEM_TM_DRAGON_PULSE] =
+     {
+         .name = ITEM_NAME("TM68"),
+-        .price = 3000,
++        .price = 5500,
+         .description = COMPOUND_STRING(
+             "Hits the foe with\n"
+             "a shock wave from\n"
+@@ -13303,7 +13303,7 @@
+     [ITEM_TM_NASTY_PLOT] =
+     {
+         .name = ITEM_NAME("TM69"),
+-        .price = 3000,
++        .price = 5500,
+         .description = COMPOUND_STRING(
+             "Schemes to sharply\n"
+             "raise the user's\n"
+@@ -13317,7 +13317,7 @@
+     [ITEM_TM_DRAGON_DANCE] =
+     {
+         .name = ITEM_NAME("TM70"),
+-        .price = 3000,
++        .price = 5500,
+         .description = COMPOUND_STRING(
+             "A dance that raises\n"
+             "the user's Attack\n"

@@ -93,7 +93,7 @@ text MeridianCinderGym_ClayLost {
 }
 
 script MeridianCinderGym_Tilda {
-    trainerbattle_single(TRAINER_MERIDIAN_TILDA, MeridianCinderGym_TildaIntro, MeridianCinderGym_TildaLost, MeridianCinderGym_TildaWon)
+    trainerbattle_single(TRAINER_MERIDIAN_TILDA, MeridianCinderGym_TildaIntro, MeridianCinderGym_TildaLost, MeridianCinderGym_TildaWon, NO_MUSIC)
     lock
     faceplayer
     if (!flag(FLAG_MERIDIAN_CINDER_OVERHEAT_RECEIVED)) {

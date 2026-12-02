@@ -83,6 +83,7 @@ script MeridianDrownedGaugeB2F_Vane {
     if (defeated(TRAINER_MERIDIAN_VANE)) {
         msgbox(format("VANE: Go on. The switch is right there. I won't stop you."))
     } else {
+        playbgm(MUS_ENCOUNTER_AQUA, FALSE)
         if (flag(FLAG_MERIDIAN_VANE_INTRO_SEEN)) {
             msgbox(format("VANE: Back again? Good. Let's settle this properly, then!"))
         } else {
@@ -90,7 +91,7 @@ script MeridianDrownedGaugeB2F_Vane {
             setflag(FLAG_MERIDIAN_VANE_INTRO_SEEN)
         }
         setrespawn(HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC)
-        trainerbattle_no_intro(TRAINER_MERIDIAN_VANE, MeridianDrownedGaugeB2F_VaneLost)
+        trainerbattle_no_intro(TRAINER_MERIDIAN_VANE, MeridianDrownedGaugeB2F_VaneLost, NO_MUSIC)
         msgbox(format("VANE: Ha… My father used to listen for Wingull. Their calls told him how close he was to shore.\p…Go on, then. You pull it."))
     }
     releaseall

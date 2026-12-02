@@ -50,7 +50,7 @@ text MeridianCopperholdGym_LuceLost {
 }
 
 script MeridianCopperholdGym_Halda {
-    trainerbattle_single(TRAINER_MERIDIAN_HALDA, MeridianCopperholdGym_HaldaIntro, MeridianCopperholdGym_HaldaLost)
+    trainerbattle_single(TRAINER_MERIDIAN_HALDA, MeridianCopperholdGym_HaldaIntro, MeridianCopperholdGym_HaldaLost, NULL, NO_MUSIC)
     lock
     faceplayer
     if (!flag(FLAG_BADGE06_GET)) {

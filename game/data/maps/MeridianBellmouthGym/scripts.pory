@@ -86,7 +86,7 @@ text MeridianBellmouthGym_NicoLost {
 }
 
 script MeridianBellmouthGym_Orrin {
-    trainerbattle_single(TRAINER_MERIDIAN_ORRIN, MeridianBellmouthGym_OrrinIntro, MeridianBellmouthGym_OrrinLost, MeridianBellmouthGym_OrrinWon)
+    trainerbattle_single(TRAINER_MERIDIAN_ORRIN, MeridianBellmouthGym_OrrinIntro, MeridianBellmouthGym_OrrinLost, MeridianBellmouthGym_OrrinWon, NO_MUSIC)
     lock
     faceplayer
     if (!flag(FLAG_MERIDIAN_ROAR_RECEIVED)) {
