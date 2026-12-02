@@ -8,13 +8,13 @@ These are the latest category scores per map, collected from every category tabl
 
 | Map | T | V | W | N | R | C | F | G | Latest review |
 | --- | -: | -: | -: | -: | -: | -: | -: | -: | --- |
-| Seabell Town | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
+| Seabell Town | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
 | Player's Home | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Larch's Lab | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Route 1 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
 | Lantern Center | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Route 2 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
-| Saltbloom Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
+| Route 2 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
+| Saltbloom Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
 | Saltbloom Mart | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Saltbloom Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Saltbloom Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#saltbloom-gym-juniors-and-dais-2026-11-20) |
@@ -606,7 +606,14 @@ These are Claude's own layout changes, on shared ROM `d8ddbb45…`, which includ
 **Checks.**
 - The validator passed 144 maps.
 - In mGBA, frames from twelve positions match the renders. Two fixture placements landed off-target (Route 2 top, Saltbloom south), and the renders cover those areas.
-- Collision diff: Route 1 and Route 2 are unchanged. 42 cells are newly blocked, listed in `newly-blocked.txt`: 30 in Seabell, 10 in Saltbloom and 2 in Lantern. Old saves standing on them need a stateless Continue relocation, like the existing Reedbud spit one. **Sol has been asked to add it.** Until then, C stays as scored, but the legacy-Continue gate for this slice is open.
+- Collision diff: Route 1 and Route 2 are unchanged. 42 cells are newly blocked, listed in `newly-blocked.txt`: 30 in Seabell, 10 in Saltbloom and 2 in Lantern. Old saves standing on them need a stateless Continue relocation, like the existing Reedbud spit one. **Sol added it** in `be757a2b`, extended in `80a04c8a`, so the gate is closed.
+
+**Follow-up: the remaining 8s (same day, ROM `bdccd652…`, which matches Sol's private draft byte for byte).**
+- **Saltbloom G → 9.** The dead-end grass lane beside the drying beds (x 31–32, rows 16–23) is now a tree stack joined to the east forest. The survey gauge sits between two bushes.
+- **Route 2 G → 9.** The three identical 6 × 3 rock mounds now come in different sizes. The west one is 6 × 4 and grew into the blocked tree row above it. The east one is 4 × 3, and its old right column became the tall grass beside it. The shore mound is unchanged.
+- **Seabell G → 9.** The west forest edge is a clean stack at x 2–3. The two north hedges are now lower canopy halves. The open strip at x 14–17, rows 0–1, which read as an exit, is now two tree pairs, and a leftover stump above the lab is gone. **R stays at 8.** A hidden pickup in the lab yard would need a reclaimed save flag, because the native permanent item-flag range is full, so Sol left it out.
+- **Relocation.** Sol's `80a04c8a` relocates all 67 cumulative newly blocked cells, and 134 mGBA cases passed. Claude's frames from seven positions match the renders. The validator passes with no spur advisories on these maps.
+- **Lantern Town V and G stay at 8** until the lamp stand-in is replaced in piece 22.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
