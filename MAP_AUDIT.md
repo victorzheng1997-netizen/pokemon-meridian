@@ -41,19 +41,19 @@ These are the latest category scores per map, collected from every category tabl
 | Clay Ridges Ridge Scrub | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
 | Clay Ridges Kiln Ruins | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
 | Clay Ridges Rest Hut (native Safari rest house) | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
-| Clayturn interiors | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
+| Clayturn interiors | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Bellmouth Store 1F/2F, Ferry, Name Rater, Houses A–D | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Sluice field office 1F/2F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Lantern Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s1-maps-2026-11-26) |
-| Lantern houses | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#lantern-town-and-route-1-badges-13-stretch-first-slice-2026-11-20) |
+| Lantern houses | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Route 2 / LANTERN BRIDGE | — | — | — | — | — | — | — | — | Superseded by the Route 2 row |
-| Shipping Records | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#shipping-records-and-the-810-gate-2026-11-20) |
+| Shipping Records | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Reedcross Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s2-maps-2026-11-26) |
-| Reedcross houses | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#reedcross-village-2026-11-20) |
-| Reedbud Pump House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#reedbud-pump-house-and-revised-reedbud-2026-11-20) |
+| Reedcross houses | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
+| Reedbud Pump House | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Lantern Tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
 | Old Quarry Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Fogwatch Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
@@ -743,6 +743,26 @@ Neon's `f66af42b` is **accepted as built**. It changes layouts only, with no eve
   - **Sight:** Hob's crate sits behind him, so his downward sight is clear.
   - **Neon's walks:** both trainer-free bypasses, the closed and open gate states, and the canister read all match its frames.
 - **Not exercised:** Breck's live battle and the gate change it triggers, which are unchanged scripts.
+
+## Claude review: Neon piece 22 slice 2, Pump House, Shipping Records and ten houses (2026-12-02)
+
+Neon's `44da3a58` is **accepted**. It changes 12 layouts and nothing else (no events, warps, trainers or scripts), on Neon's private ROM `3aaeb093…bde4`. Evidence is in `.local/qa/neon-p7-slice2/` (frames, `collision_diff.txt`) and Claude's before/after sheet `.local/qa/claude-p7-act2/neon22s2.png`.
+
+- **Ten houses (V and G 8 → 9).** The single yellow-wood room behind every door is gone. Each room now uses a complete native Emerald house set that fits its resident:
+  - **Lantern:** a checkered kitchen, a Pacifidlog timber workroom and a survey office.
+  - **Reedcross:** three Briney-style tatami rooms, which reads as one village style.
+  - **Clayturn:** a tea parlor, the Drivers' Rest with a kitchen and bunks, a bedroom cottage and a timber cottage.
+- **Shipping Records (V 8 → 9).** A Birch's Lab terminal replaces the duplicate shelf, and a parcel staging corner replaces the duplicate desk. R stays 8, since there is no find.
+- **Reedbud Pump House (V and G 8 → 9).** The bare green entry is now a teal workshop vestibule with a Stern's Shipyard blueprint desk. A control cabinet, crane hooks, a girder along the basin and an inspection strip fill the open floor. R stays 8.
+- **Claude's checks on all 12:**
+  - No NPC stands on a solid cell.
+  - Every NPC and sign has a reachable cell next to it.
+  - No walkable pocket can't be reached, apart from the Pump House basin, which was enclosed before this change too. The girder leaves two one-cell wall notches at (0, 3) and (0, 8), which is ordinary for an interior.
+  - Neon's mGBA frames match the renders.
+- **Nits, not blocking:**
+  - Clayturn Yard Cottage is Lantern East House with the rug moved, and Clayturn Osa House is Lantern West House mirrored. Emerald reuses house rooms across towns the same way, and the pairs are an act apart.
+  - The Yard Cottage's right chair sits on the rug's edge column at (5, 5).
+- **Wiring left (Sol):** the three Clayturn cottages (Osa, East, Yard) still point at Bellmouth Houses D, B and A in `layouts.json`. Neon's three new `map.bin` files only take effect once the patch points those layouts at their own `MeridianClayturn*/map.bin`. The IDs, sizes and tilesets don't change.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
