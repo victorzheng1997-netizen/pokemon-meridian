@@ -18,7 +18,7 @@ These are the latest category scores per map, collected from every category tabl
 | Saltbloom Mart | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Saltbloom Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Saltbloom Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#saltbloom-gym-juniors-and-dais-2026-11-20) |
-| Tidepool Cave | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#tidepool-cave-second-tide-pool-810-pass) |
+| Tidepool Cave | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-tidepool-cave-exit-and-wall-stubs-2026-12-02) |
 | Tidetop Trail | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Reedbud Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Reedwater Loop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedwater-loop-pools-and-grass-2026-12-02) |
@@ -809,6 +809,15 @@ Neon's `d65f84ab` (three interior layouts) and `307cfa0b` (guide tips) are **acc
 - **Checks:**
   - The validator passes 144 maps.
   - In mGBA, the weir, the quarry pass in both directions, both tunnel halves and both cottages match their renders.
+
+## Claude review: Tidepool Cave exit and wall stubs (2026-12-02)
+
+Piece 18 (Act 1 polish). Claude's layout-only pass on `MeridianTideCaves`. No events, warps or seams moved.
+
+- **Below the south exit:** rows 22–24 were a ragged blocked chamber with loose wall corners, so the area past the Saltwick exit read as a room. They are now one plain floor strip under the exit wall (x 8–20), edged by `210`/`212` with void outside, as in Granite Cave 1F's south exit. Still blocked and unreachable.
+- **Wall stubs:** lone wall pieces at (4, 11), (19, 7) and (20, 11) stood in open floor. They are now floor (`0x3211`), and each cell walks in mGBA. The west spur at row 10 stays as a ledge outcrop.
+- **Scores:** V 8 → 9, N 8 → 9 (the exit now reads as the only way out), G 8 → 9.
+- **Checks:** the validator passes 144 maps. Claude's mGBA frames at the exit, the west spur and the east pool match the render, on the private build of `f1821cbb` plus this layout (ROM SHA-1 `5cce7885c6f3dc9f01739a1face70148182492f8`). Frames in `.local/qa/claude-p7-act2/tc-frames.png`.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
