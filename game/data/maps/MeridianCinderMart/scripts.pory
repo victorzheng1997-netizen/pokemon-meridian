@@ -19,7 +19,7 @@ script MeridianCinderMart_Clerk {
     lock
     faceplayer
     if (!flag(FLAG_MERIDIAN_CINDER_SUPPLIES_RECEIVED)) {
-        msgbox(format("Here, take these for the GYM. It gets hot in there!"))
+        msgbox(format("Off to see TILDA? Take these, on the house. That GYM gets hot!"))
         giveitem(ITEM_SUPER_POTION, 2)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_CINDER_SUPPLIES_RECEIVED)
