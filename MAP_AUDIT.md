@@ -113,7 +113,7 @@ These are the latest category scores per map, collected from every category tabl
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Crown Landing clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing chart house | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
-| Coldrun Village | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Coldrun House 1 | 9 | 8 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Coldrun House 2 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Coldrun House 3 | 9 | 8 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
@@ -895,7 +895,8 @@ Business Sol wired my approved 56×44 Sootopolis-style Coldrun in `ef1e1d1b`: 12
 - **Scores:**
   - Village T 8 → 9: the terraces follow native Sootopolis joins.
   - Village V 8 → 9: it has the Icehouse summit, the reservoir and the grove.
-  - Village R stays 8. The east lane (51, 29–40) is a 12-tile dead end with nothing at its foot, and for a town this size there are few people outdoors. Both requests are with Sol.
+  - Village R was 8: the east lane (51, 29–40) was a 12-tile dead end with nothing at its foot, and there were few people outdoors for a town this size.
+  - **R 8 → 9 (Sol `211d769c`).** A Max Repel now sits at the lane's foot (51, 40), hinted by the reservoir angler, and a Pretty Feather sits in the grove (15, 17), hinted by the grove keeper. Four face-only townsfolk stand at the Icehouse, the Gym lawn, the grove and the reservoir, each with one short, warm line. Sol's mGBA run covers both pickups, flag persistence through Continue, both seams and Continue on each NPC cell (ROM `0d60a8ad…`, `.local/qa/sol-coldrun-rewards/`). The full-Bag path is untested.
   - Interiors: Houses 1, 3 and 7 share one tatami template, so their V and W are 8. The other six houses and the Mart are 9 across. House 2's two unreachable template cells are dead floor behind furniture.
 
 ## Claude review: piece 20, Drowned Gauge B2F machine room (2026-12-02)
