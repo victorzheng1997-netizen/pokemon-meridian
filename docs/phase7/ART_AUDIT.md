@@ -86,6 +86,24 @@ Status codes: **OK** means native and correct. **Fixed** means fixed in this pie
 2. **Title (T3).** Keep Emerald's Rayquaza backdrop and opening movie, which fit Rayquaza's role in Meridian's ending (recommended), or recolour the backdrop as a Meridian edit.
 3. **Ash-Greninja back (P1).** Switch back to the expansion's native back sprite (recommended), or keep the community sprite and add MM980 and PorousMist326 to the credits and the README.
 
+## Victor's decisions (2026-12-03)
+
+1. **Portraits: A, a native re-pick.** No recolours. Claude chose the pairs below. Each is an unused Emerald pair whose field sprite and portrait show the same person. No other reachable trainer or object uses them: the vanilla Winona rows and Fortree Gym can't be reached, and the Lucy and Greta pictures and sprites were freed when Meridian Brains replaced Emerald's.
+
+   | Character | Before (field / battle) | After (field / battle) | Why |
+   | --- | --- | --- | --- |
+   | Isla, Grass Leader | Phoebe / Erika (FRLG) | Greta / Greta | A practical, outdoorsy look for the plant doctor. Erika's and the other FRLG field sprites (Lorelei, Sabrina) still don't draw in this build (sandbox check, 12-03). |
+   | Iona, Champion and Tower Brain | Woman 4 / Cooltrainer F | Winona / Winona | A calm, caped figure in blue and white who suits a rain team and the sea. |
+   | Liss Oren, Elite Four and Palace Brain | Glacia / Glacia (shared with Petra) | Lucy / Lucy | A dramatic look for the Elite Four. It ends the Glacia duplicate. |
+   | Larch | Scientist 1 / Birch (intro) | Birch / Birch | Matches the intro. |
+   | Petra at the Pyramid summit | Brandon (map object) / Glacia | Glacia / Glacia | The summit object was still Emerald's Brandon. |
+
+   Mira keeps Phoebe, and Isla's move ends the Phoebe duplicate. [Contact sheet](../../.local/qa/claude-p25/key-portraits-before-after.png) · [Sandbox field check](../../.local/qa/claude-p25/key-sandbox-field.png)
+2. **Title: keep** Emerald's Rayquaza backdrop and opening movie as they are. They fit Rayquaza's role in Meridian's ending.
+3. **Ash-Greninja: switch to** the expansion's native `ash/back.png`, and drop the community MM980 sprite.
+
+Business Sol installs points 1 and 3. Sol's text sweep (`fbaa30e0`) covered T2, X1 and X2.
+
 ## Brief for Sol (text only, `patches/meridian.patch`)
 
 - **T2.** `strings.c:46`: make `gText_ThisIsAPokemon` read `_("Lotad is a good survey partner.{PAUSE 96}\p")`, or point `main_menu.c:1382` at `gText_Birch_Pokemon`, in which case Claude adds `{PAUSE 96}\p` there.
