@@ -332,6 +332,10 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
      - **Code:** dead code in the engine patch, unused flags and vars, temporary test hooks. IDs, flags and anything old saves rely on stay as they are.
      - **Scripts and data:** unused map scripts, leftover placeholder text and objects, and `scripts/qa/`.
      - **Docs:** fold the phase docs and archives into a final set that matches the game.
+     - **Sol's release scout (2026-12-02):**
+       - Gate the AI-vs-AI QA path in release or clear its flag on load. The battle controller still reads it under `RELEASE=1` if a development save carries the bit. Engine references: `include/constants/flags.h:767`, `include/config/battle.h:286`, `src/battle_controllers.c:59,296`.
+       - Remove the inherited questionnaire from Fogwatch Shop (0, 4) or block its interaction in the event layer. The prompt opens from (0, 5) in mGBA. Engine references: `src/field_control_avatar.c:525`, `data/scripts/questionnaire.inc:27,43`.
+       - **Release LTO notes:** Colosseum multiboot declaration mismatch (`src/intro_frlg.c:249`, `include/multiboot_pokemon_colosseum.h:4`), Faraway Island Mew return-type mismatch (`include/faraway_island.h:4`, `src/faraway_island.c:46`), and an overread warning in the legacy Mystery Gift client (`src/mystery_gift_client.c:102`, `src/mystery_gift_scripts.c:13`).
   29. **Scripted campaign walks**, one per starter, from the start through the postgame.
   30. **Unguided human playthrough** by Victor, on the fully built game, followed by a last fix pass for bugs and missed features.
   31. **Save compatibility:** old saves at each phase boundary, including pending warps and repeat Continue.
