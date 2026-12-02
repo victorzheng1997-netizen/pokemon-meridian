@@ -135,4 +135,6 @@ Final candidate ROM `9ce22a99fdcd31ea1b7838ecbc6f960227db1d0337ac54b4db71df72bce
 
 - Rowan and Marin both send out a Lv. 16 Staravia in the Sedge Flats story battle (ID 868). The Lv. 18 setup gave Turtwig 12/20 wins with Exp. Share on and 5/20 with it off. The Lv. 16 arm gave 18/20 and 12/20, respectively. The prize calculation uses the last party member's level, so both rivals now pay ₽960, down ₽120 from ₽1,080.
 - Quay Supply's clerk gives two Super Potions before Tilda. Mae at Bellmouth Department Store 1F gives three before Orrin. Each gift is available on the first successful claim, with another chance if the Bag was full. Super Potions still sell for ₽700.
+- The Fennekin-off mGBA replay from the earned Reed Badge save bought three Super Potions and took the two gifts before Tilda's first attempt, leaving ₽1,648. It entered the retry with five Super Potions and ₽1,144. It lost both battles and ended with four Super Potions and ₽640.
+- Repricing the recorded Stage 1b and Stage 2 itinerary with the new gifts and rival payout leaves ₽1,076 after the Tilda retry's shopping and ₽1,692 after buying five Super Potions on the Orrin retry. The projected balance after the second Orrin whiteout is ₽828. This calculation holds the recorded battles and item consumption fixed.
 
