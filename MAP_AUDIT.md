@@ -99,7 +99,7 @@ These are the latest category scores per map, collected from every category tabl
 | Victory Strait | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-strait-v1-2026-11-27) |
 | Victory Road 1F | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
 | Headland Ledge | 8 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
-| Victory Road Upper | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
+| Victory Road Upper | 8 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-piece-20-victory-road-upper-summit-2026-12-02) |
 | League Gate | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-victory-road-2026-11-28) |
 | League Lobby (native Ever Grande League 1F) | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
 | League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
@@ -851,6 +851,19 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: piece 20, Victory Road Upper summit (2026-12-02)
+
+- **A second landmark on the summit run (V, W, N 8 → 9).** This was the Victory Road review's polish idea. Two blue crystals from the dais ring now flank the summit doorway, at (30, 2) and (32, 2), copied word for word from (18, 10). From the stair head, the way on now reads at once. The crystals also tie the summit back to the chamber below. A white crystal at (15, 4) marks the west alcove.
+- **mGBA** (private ROM `733c73e6…`):
+  - The player walks from (31, 4) to (31, 2), and (30, 2) blocks.
+  - Up from (31, 2) warps to League Gate (8, 32).
+  - Frame: `.local/qa/claude-p20/r/vru-ingame.png`.
+  - The validator passes all 144 maps.
+- **Still 8:**
+  - T: plain wall corners on the lower terraces.
+  - R: one item on the run.
+  - G: these stay for the final pass.
 
 ## Claude review: piece 20, Drowned Gauge Station 1F hall (2026-12-02)
 
