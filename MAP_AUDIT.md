@@ -63,6 +63,10 @@ These are the latest category scores per map, collected from every category tabl
 | Salvage barge hold | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
 | Wrackford Gym | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
 | Wrackyard | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
+| Wrackford Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
+| Copperhold Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
+| Highmoor Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
+| Coldrun Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
 | Copperhold City | 9 | 9 | 9 | 9 | 8 | 9 | 8 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
 | Copperhold Bike Shop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23) |
 | Copperhold Trainer School | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
@@ -634,6 +638,15 @@ These are Claude's own layout changes, on ROM `2083ddf9…c2de`. That ROM is Sol
 - **Validator:** it passed 144 maps, including the gates through Coldrun Gym.
 - **Tree-joint advisories:** these rose on the converted maps, Saltwick 72, Reedbud 38, Cinder 28, Sedge 15 and Old Quarry 16. I checked every newly flagged cell in a marked contact sheet (`work/clusters.png`). The doubled halves on Saltwick's south row and Reedbud's bottom row were real faults and are fixed. The rest are one-column forest edges, native small trees under caps (`1CE`/`1CF` over `1E4`), and rounded tips (`00E`/`00F`). All of them read correctly in mGBA. The validator's 2 × 2 tree model doesn't cover these pieces.
 - **mGBA:** frames from 14 positions match the renders. The Old Quarry fixture inside the forest was moved to the path by the existing Continue relocation, and the renders cover the clearings.
+
+## Claude review: Neon piece 15 clinic Mart counters (2026-12-02)
+
+Neon's `6a0e8d43`, private ROM `30633089…2ebf4`, is **accepted as built**. Frames are in `.local/qa/neon-p7-clinics/frames/`.
+
+- **Counter.** Each of the Wrackford, Copperhold, Highmoor and Coldrun clinics has a complete native counter on the left wall: top `2D8`/`2D9`/`2CF`, `MB_COUNTER` front `2D6`/`2E0`/`2D7`, and a `220`/`26C` shadow. The clerk stands behind it at (1, 2). A wall plant at (3, 0–2) closes the gap to the nurse's counter. Victor chose a counter inside the clinic over new Mart buildings (2026-12-02).
+- **Room.** The rest matches the native Pokémon Center 1F: the TV pair, the full three-row Poké Ball emblem, and the wall corners. Each clinic has its own native lounge arrangement (bookshelf, glass table, stools, plants), so the four don't repeat, and two open rows stay in front of the counter. Layout size, map IDs, warps and warp order are unchanged.
+- **Stock** steps up by badge: Wrackford 4→5, Copperhold 5→6, Highmoor 6→7, Coldrun 7→8. Max Potion first appears at Highmoor, matching Emerald's six-badge timing. No Escape Rope, Rare Candy, PP items or Full Restore before Crown Landing. Sol reviews the mechanics as the piece 15 owner.
+- **Checked by Neon in mGBA:** one purchase at every counter, selling a Nugget for ₽5,000, and reaching the nurse and the PC. The validator passes 144 maps.
 
 ## Claude review: piece 19 slice 1, Act 2 outdoor maps (2026-12-02)
 
