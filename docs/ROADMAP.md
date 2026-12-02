@@ -306,7 +306,17 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
          - Darkrai and one unchanged survey Legendary;
          - a legacy Continue.
   27. **Ending and credits:** the Hall of Fame, the credits and the return afterward.
-- **Cleanup, release checks and the guide (8):**
+     - **Done, accepted by Claude 2026-12-01** (46736255, 00ae8ace; ROM `92c13780…`). Evidence: `.local/qa/sol-p7-ending/`.
+       - **Credits:** the Meridian pages now fit MUS_CREDITS. THE END lands 137 frames before the music ends, against 126 upstream.
+       - **Checked in mGBA:**
+         - the Hall of Fame record, with all six Pokémon, nicknames, levels and OT;
+         - the Meridian pages and all three starter slides;
+         - the rival art in both bike pairings;
+         - a second clear adding a new entry;
+         - an older Champion save reaching the postgame.
+       - **New: the Champion nurse line at the Crown Landing Clinic.** It shows only in chapter 0 and points to Larch, then the ferry.
+       - **New: Larch gives the Survey Log before any pending starter gift**, which was checked with a full party and a full PC.
+       - **Intentional difference from Emerald:** a repeat clear skips the credits.- **Cleanup, release checks and the guide (8):**
   28. **Code and file cleanup** (Victor, 2026-11-30). This runs once the content is final, after piece 27 and before the release checks, so the checks test the cleaned game.
      - **Code:** dead code in the engine patch, unused flags and vars, temporary test hooks. IDs, flags and anything old saves rely on stay as they are.
      - **Scripts and data:** unused map scripts, leftover placeholder text and objects, and `scripts/qa/`.
