@@ -90,8 +90,10 @@ script MeridianCopperholdRelayHqB1F_Rusk {
     faceplayer
     if (!defeated(TRAINER_MERIDIAN_RELAY_HQ_RUSK)) {
         call(MeridianCopperholdRelayHqB1F_RuskBattle)
-    } else {
+    } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
         msgbox(format("RUSK: The log's on the console behind me. Go on. Read it."))
+    } else {
+        msgbox(format("RUSK: The feed's back on. Your tram will run.\pI've got a call to make about Cal's shift. Go on, now."))
     }
     release
 }
