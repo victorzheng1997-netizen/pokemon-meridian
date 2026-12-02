@@ -21,7 +21,7 @@ These are the latest category scores per map, collected from every category tabl
 | Tidepool Cave | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#tidepool-cave-second-tide-pool-810-pass) |
 | Tidetop Trail | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Reedbud Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
-| Reedwater Loop | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
+| Reedwater Loop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedwater-loop-pools-and-grass-2026-12-02) |
 | Reedbud Clinic | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Reedbud Supply | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Reedbud Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
@@ -776,6 +776,17 @@ This is Claude's own change, on private ROM `de1a5ce4…c5fa`: the shared engine
   - The cap blocks the move up from (33, 54).
   - The walk up x 34 from the haul road reaches (34, 51).
   - Frames: `.local/qa/claude-p7-act2/wy-ledge-frames.png`.
+
+## Claude review: Reedwater Loop pools and grass (2026-12-02)
+
+This is Claude's own change, on private ROM `ee09c5e2…`: the shared engine after `31587b1b`, plus this layout and Wrackyard's. The script is `.local/qa/claude-p7-act2/rloop.py`.
+
+- **Reedwater Loop (V 8 → 9).** The four sand pools were square-cornered rectangles, and they're now rounded. Each outer corner is cut with the native sand-pool inner and outer pieces (`12B`/`12D`/`11B`/`11D` with `146`/`145`/`13E`/`13D`), which gives 18 rounded corners. Corners next to the docks stay square. The rocks are kept tiles and don't move. The 18 square corners of the tall-grass blocks are clipped to plain grass.
+- **Collision and events:**
+  - No cell became blocked. The only newly walkable cells are the cut corner cells, which were pool edges and are now sand next to the shore.
+  - The Net Ball at (8, 4) and the U-turn TM at (68, 15) now sit on plain grass instead of a grass corner. They're in the same cells and easier to see.
+  - The validator passes 144 maps, including the double trainers' and Nico's sight lines.
+- **mGBA:** frames at four positions match the render (`.local/qa/claude-p7-act2/rl-frames.png`). The new sand corner at (7, 13) is walkable.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
