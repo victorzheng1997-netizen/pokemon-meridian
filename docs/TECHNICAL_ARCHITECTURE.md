@@ -8,6 +8,29 @@
 - `.local/engine/` is the prepared editor and build tree. It contains generated assembly, engine assets, intermediate objects, debug symbols, and the local ROM. Keep saves and debugging files under `.local/`.
 - Battle, inventory, Pokémon storage, save serialization, and naming are engine features. The save structure is unchanged from the pinned engine, and Meridian uses the independent cartridge code `MRDE`.
 
+### Rebuild from scratch
+
+Run from a fresh Meridian checkout on Apple Silicon macOS with Homebrew and Xcode Command Line Tools. The Phase 7 piece 33 reference build used Arm GNU Toolchain 14.2.Rel1 (GCC 14.2.1, Binutils 2.43.1) and Poryscript 3.6.1, both pinned by `scripts/setup-macos`. The host used macOS 27.0.1, Apple Git 2.50.1, Apple clang 17.0.0, GNU Make 3.81, Python 3.9.6, pkg-config 3.0.10, and libpng 1.6.59.
+
+```sh
+(
+    set -eu
+    test ! -e .local/engine
+    ./scripts/setup-macos
+    git clone --depth 1 --single-branch --branch expansion/1.17.2 \
+        https://github.com/rh-hideout/pokeemerald-expansion.git .local/engine
+    test "$(git -C .local/engine rev-parse HEAD)" = 79dd436920845ebc145577649de624f65298c209
+    git -C .local/engine apply --verbose --check --whitespace=error-all \
+        "$PWD/patches/meridian.patch"
+    ./scripts/build-rom
+    printf '%s  %s\n' \
+        92c13780955c3cc5e4cbaf7dab1cb4173c573054396a45187774903f4d1054b4 \
+        .local/engine/pokeemerald.gba | shasum -a 256 -c
+)
+```
+
+The build script applies the patch, syncs `game/`, compiles the Poryscript sources, and links the ROM. It creates `.local/applied-integration.patch` and `.local/content-hashes.json` during the build. The checksum above is for the 2026-12-01 reference ROM.
+
 ## Opening state
 
 New Game initializes normal expansion save data, then starts on the home heal point at tile (5, 4). The lab grants a level 5 starter, enables the party and Pokédex, and adds 10 Poké Balls and 3 Potions. Flags use the engine's persistent flag storage. The three starter objects are suppressed by the standard party-unlock flag. Finn occupies the only connected exit tile before their battle resolves and is removed on either outcome. The cove cache uses its own permanent one-time flag.

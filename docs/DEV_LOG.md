@@ -2,6 +2,10 @@
 
 Entries before the 2026-11-18 naming pass use the original names. Breakwater Reach is now Seabell Town, Brackish Path Route 1, Lantern Station Lantern Center, Lantern Causeway Route 2, Saltwick Saltbloom Town, Tide Caves Tidepool Cave, and Fenrow Reedbud Town. Sedge is now Professor Larch, Tern is Finn, Neri is Nora, and Mica is Gemma. Map IDs such as `MeridianBreakwater` and `MeridianSaltwick` keep the original names for save compatibility.
 
+## 2026-12-01 · Phase 7 patch round trip
+
+A clean build from expansion 1.17.2 reproduced the shared ROM and ELF byte for byte after the integration patch captured two shared-engine edits. The Ash-Greninja back sprite uses its existing 56 × 56 size, and the inherited Slateport shipyard border keeps the exact bytes already linked into the reference. The content validator passed all 144 maps, and headless mGBA reached the New Game menu. [Rebuild instructions](TECHNICAL_ARCHITECTURE.md#rebuild-from-scratch) · [Comparison evidence](../.local/qa/sol-p7-roundtrip/REPORT.md)
+
 ## 2026-11-19 · Reedbud and Cinder Gym juniors
 
 Each Gym now has three juniors. The expansion curve reads the four budgeted teams from the registered trainer data. All four use legal Gen 9 level-up moves and abilities from the pinned engine. [Legality audit](../.local/qa/reedbud-cinder-juniors-sol/legality.log)

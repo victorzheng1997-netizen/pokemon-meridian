@@ -1,3 +1,12 @@
+diff --git a/data/layouts/SlateportCity_SternsShipyard_2F/border.bin b/data/layouts/SlateportCity_SternsShipyard_2F/border.bin
+index 19d90667980ced4e6b00a744509ce6de9504511a..55bd5fc5cb4598fdb365300fc8d3d1a40a4165be 100644
+GIT binary patch
+literal 17
+OcmXpoG%zwi!dw6y0|OTT
+
+literal 8
+LcmZQ%Vgy3~06YK<
+
 diff --git a/data/event_scripts.s b/data/event_scripts.s
 index bc9688b6..3ee305ee 100644
 --- a/data/event_scripts.s
@@ -6275,6 +6284,15 @@ diff --git a/src/data/pokemon/species_info/gen_6_families.h b/src/data/pokemon/s
          .eggCycles = 20,
          .friendship = STANDARD_FRIENDSHIP,
          .growthRate = GROWTH_MEDIUM_SLOW,
+@@ -857,7 +857,7 @@
+         ),
+         .frontAnimId = ANIM_V_STRETCH,
+         .backPic = gMonBackPic_GreninjaAsh,
+-        .backPicSize = MON_COORDS_SIZE(64, 48),
++        .backPicSize = MON_COORDS_SIZE(56, 56),
+         .backPicYOffset = 11,
+         .backAnimId = BACK_ANIM_SHAKE_GLOW_BLUE,
+         .palette = gMonPalette_GreninjaAsh,
 diff --git a/src/evolution_scene.c b/src/evolution_scene.c
 --- a/src/evolution_scene.c
 +++ b/src/evolution_scene.c
