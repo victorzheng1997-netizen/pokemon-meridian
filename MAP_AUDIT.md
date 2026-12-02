@@ -77,7 +77,7 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold Relay HQ B1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Copperhold Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperline | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
-| Windbreak Village | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Windbreak Village | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-windbreak-shrubs-2026-12-02) |
 | Windbreak Watch House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Hearth House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -861,6 +861,23 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: piece 20, Windbreak shrubs (2026-12-02)
+
+Windbreak's open notes were these. T: the white-stone rim's south ends stop with no end cap, and Emerald has no end piece for it. V: the lawns either side of the lane are open, and the lookout faces a rock face.
+
+- **Change:** I placed Slateport's native round shrub (`3643`) in four spots.
+  - Each open rim end gets a shrub cap, at (10, 10) and (21, 10).
+  - Three shrubs flank each north house on its yard side, like Slateport's Contest Hall: (7, 5–7) and (23, 5–7).
+  - (26, 15–18) beside the Bunkhouse was an invisible wall (`0401`, plain grass with collision). It's now a visible shrub row with the same collision.
+  - One shrub frames each end of the lookout rail, at (2, 17) and (14, 17). The hidden item at (15, 17) now sits just past the rail's end.
+  - No event, path or sight line changed.
+- **Checks:**
+  - The validator passes 153 maps on a clean worktree of `2184a12a` plus this layout.
+  - Shared ROM SHA-256 `6aa55ab3…`. In mGBA, the frames match the render (`.local/qa/claude-p20/wb-ingame.png`). The shrubs block at (26, 16), and the lookout lawn still walks from (4, 16) to (15, 16).
+- **Scores:**
+  - T 8 → 9: every rim end now stops at a shrub.
+  - V stays 8. The lookout still drops to treetops with no view. Water would need a bank against the trees, and Emerald has no such edge in these tilesets. This is deferred to the final polish pass.
 
 ## Claude review: Coldrun Village expansion (2026-12-02)
 
