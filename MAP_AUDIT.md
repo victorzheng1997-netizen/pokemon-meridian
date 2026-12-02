@@ -8,7 +8,7 @@ These are the latest category scores per map, collected from every category tabl
 
 | Map | T | V | W | N | R | C | F | G | Latest review |
 | --- | -: | -: | -: | -: | -: | -: | -: | -: | --- |
-| Seabell Town | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
+| Seabell Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Player's Home | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Larch's Lab | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Route 1 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
@@ -17,7 +17,7 @@ These are the latest category scores per map, collected from every category tabl
 | Saltbloom Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
 | Saltbloom Mart | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-act-1-shops-and-copperhold-f-2026-12-02) |
 | Saltbloom Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
-| Saltbloom Gym | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Saltbloom Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Tidepool Cave | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-tidepool-cave-exit-and-wall-stubs-2026-12-02) |
 | Tidetop Trail | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Reedbud Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
@@ -42,23 +42,24 @@ These are the latest category scores per map, collected from every category tabl
 | Clay Ridges Kiln Ruins | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
 | Clay Ridges Rest Hut (native Safari rest house) | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
 | Clayturn interiors | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
-| Bellmouth Store 1F/2F, Ferry, Name Rater, Houses A–D | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
-| Bellmouth Museum | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
-| Sluice field office 1F/2F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
+| Bellmouth Store 1F/2F, Ferry, Houses A–D | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Bellmouth Name Rater | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
+| Bellmouth Museum | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Lantern Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-lantern-town-signal-lamp-2026-12-02) |
 | Lantern houses | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Route 2 / LANTERN BRIDGE | — | — | — | — | — | — | — | — | Superseded by the Route 2 row |
-| Shipping Records | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
+| Shipping Records | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Reedcross Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s2-maps-2026-11-26) |
 | Reedcross houses | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
-| Reedbud Pump House | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
+| Reedbud Pump House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Lantern Tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-3-lantern-tunnel-clayturn-nits-and-outdoor-drafts-2026-12-02) |
 | Old Quarry Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-old-quarry-road-cove-shoreline-2026-12-02) |
 | Fogwatch Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
-| Fogwatch shop | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
-| Keeper's cottage | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
+| Fogwatch shop | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Keeper's cottage | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Salvage barge deck | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
 | Salvage barge hold | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
 | Wrackford Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
@@ -71,12 +72,12 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold Bike Shop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23) |
 | Copperhold Trainer School | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperhold Move Tutor House | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
-| Copperhold House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23) |
-| Copperhold Relay HQ 1F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
-| Copperhold Relay HQ B1F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
+| Copperhold House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Copperhold Relay HQ 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Copperhold Relay HQ B1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Copperhold Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperline | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
-| Windbreak Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
+| Windbreak Village | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Windbreak Watch House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Hearth House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -93,21 +94,21 @@ These are the latest category scores per map, collected from every category tabl
 | Coldrun Pass tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Hush Trench | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-hush-trench-edges-2026-12-02) |
-| Drowned Gauge Station 1F | 8 | 9 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-station-1f-hall-2026-12-02) |
-| Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
-| Drowned Gauge Station B2F | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
-| Victory Strait | 9 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-piece-20-victory-strait-edges-2026-12-02) |
-| Victory Road 1F | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
-| Headland Ledge | 8 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
-| Victory Road Upper | 8 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-piece-20-victory-road-upper-summit-2026-12-02) |
+| Drowned Gauge Station 1F | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Drowned Gauge Station B2F | 8 | 8 | 8 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Victory Strait | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Victory Road 1F | 8 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Headland Ledge | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Victory Road Upper | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | League Gate | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | League Lobby (native Ever Grande League 1F) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
-| Gull's Rest Harbor | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-21-gulls-rest-harbor-and-heights-2026-12-02) |
-| Gull's Rest Heights | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-21-gulls-rest-harbor-and-heights-2026-12-02) |
-| Route 16 Ferry Run | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-ferry-run-and-the-rematch-hall-2026-11-29) |
+| Gull's Rest Harbor | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Gull's Rest Heights | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Route 16 Ferry Run | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Route 17 Farwater Shoals | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-4-2026-11-29) |
-| Newmoon Islet | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-3-2026-11-29) |
+| Newmoon Islet | 8 | 9 | 8 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Salvage rig | 8 | 8 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-5-and-the-finale-2026-11-29) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Crown Landing clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -118,7 +119,7 @@ These are the latest category scores per map, collected from every category tabl
 | Crown Landing ferry office | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing battle hall | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing House A | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
-| Crown Landing House B | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5b-crown-landings-hub-2026-11-24) |
+| Crown Landing House B | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 
 Some smaller interiors were scored as one overall number before category ratings existed, such as several clinics and houses. Every one of them is at 8 or above, according to the [8/10 gate review](MAP_AUDIT_ARCHIVE.md#shipping-records-and-the-810-gate-2026-11-20). Give each one a category row the next time it changes.
 
@@ -851,6 +852,23 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: piece 21, Sol's rewards and interior drafts (2026-12-02)
+
+Business Sol's reward commit `b332b020` adds eight pickups and fifteen hints across 23 maps. Sol drafted 20 interior and area layouts in `.local/qa/sol-p21-drafts/`. Sol's mGBA evidence covers every new pickup (Bag +1, flag set, the rig's `0x299` untouched), every hint, local walks, the reserve mats, and normal, pending and repeat Continue. I installed 15 drafts. Private ROM SHA-256 `3b7f5887…`; the validator passes all 144 maps. In-game frames: `.local/qa/claude-p20/p21-ingame.png`.
+
+- **Installed whole (11):** Bellmouth Store 1F (planter set apart), Store 2F (aisle-end plants), Ferry (chart desk), Houses A and B (back-wall cabinet, window, sideboard), Sluice Field Office 1F and 2F (chart tables), Fogwatch Shop (plant), Keeper's Cottage (jar pair), and Relay HQ 1F and B1F (chart station, equipment cabinet).
+- **Installed without the beds (4):** Bellmouth Houses C and D, the Copperhold House and Crown Landing House B keep their back-wall pieces. Each draft's new bed stood alone in the middle of the floor; Emerald beds stand against the back wall.
+- **Not installed (5):**
+  - The Name Rater and the Copperhold Tutor House: the only change was a bench floating mid-room.
+  - The Clay Ridges Rest Hut: the only change was a floating bed.
+  - The Reserve Gate: the seats read fine, but the map uses Emerald's own layout, and the repo has no override path for native layouts.
+  - Cloudstep Path: the copied Sootopolis shelf draws as faint scratches over a 5×2 block of collision. That reads as an invisible wall.
+- **Scores:**
+  - V 8 → 9 on all 15 installed interiors. The Name Rater gets its own row, at 8.
+  - R 8 → 9 on the 22 reward maps, now that each optional reward has a placed pickup or a hint that points to it.
+  - Coldrun Village's R waits for its expansion review.
+  - The Tutor House, Rest Hut, Reserve Gate and Cloudstep stay at V 8.
 
 ## Claude review: piece 21, Gull's Rest Harbor and Heights (2026-12-02)
 
