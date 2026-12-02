@@ -107,7 +107,7 @@ These are the latest category scores per map, collected from every category tabl
 | Gull's Rest Harbor | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Gull's Rest Heights | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
-| Route 17 Farwater Shoals | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-4-2026-11-29) |
+| Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
 | Newmoon Islet | 8 | 9 | 8 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Salvage rig | 8 | 8 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-5-and-the-finale-2026-11-29) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
@@ -861,6 +861,16 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: piece 20, Farwater sandbar rocks (2026-12-02)
+
+The 2026-11-29 review noted that Farwater's four sandbars were plain sand.
+
+- **Change:** I set Emerald's small beach rock (`0E2`, word `34E2`) on each of the four sandbars, at (14, 13), (23, 23), (27, 22), (12, 31), (22, 45) and (27, 44). The same primary tile sits on sand at Routes 106, 118 and 131 and in Lilycove. Every rock stands on an inner sand cell, away from the items at (12, 12) and (25, 44) and each bar's landing edge.
+- **Checks:**
+  - The validator passes 153 maps on a clean worktree of `52e0679a` plus this layout.
+  - Shared ROM SHA-256 `7e893c4f…`. I took mGBA frames on each bar using Sol's sandbar fixture. A plain postgame save resumes at the Crown Landing clinic. The frames match the render (`.local/qa/claude-p20/fw-ingame.png`).
+- **Scores:** V 8 → 9. T and G stay 8 for the final pass's side-by-side check against native sea routes.
 
 ## Claude review: piece 20, Ferry Run reef (2026-12-02)
 
