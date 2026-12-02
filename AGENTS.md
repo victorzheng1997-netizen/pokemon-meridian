@@ -62,11 +62,11 @@ Claude (Opus) leads review and map composition. Sol (Codex) leads gameplay syste
 - every changed map and rated category clears 8, with 9 as the final polish target;
 - Gen 9 legality;
 - one shared-engine builder;
-- stable save identifiers;
+- stable save identifiers from the release-candidate build on (Victor approved one clean save break before his playthrough, 2026-12-02; development saves need no migration);
 - starter parity at pacing targets;
 - both seam directions;
 - pre-unlock bypass checks;
-- legacy Continue paths, including pending warps and repeat Continue.
+- Continue paths on the current build, including pending warps and repeat Continue. Legacy Continue from older builds applies from the release candidate on.
 
 ## Saving usage (Victor, 2026-11-26)
 
