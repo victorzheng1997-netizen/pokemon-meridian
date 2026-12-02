@@ -1,6 +1,5 @@
 mapscripts MeridianCopperhold_MapScripts {
     MAP_SCRIPT_ON_LOAD {
-        call(MeridianCopperhold_LegacyFeed)
         call(MeridianCopperhold_UpdateRelays)
         if (!flag(FLAG_BADGE06_GET)) {
             setmetatile(29, 7, 0x148, TRUE)
@@ -8,16 +7,6 @@ mapscripts MeridianCopperhold_MapScripts {
             setmetatile(31, 7, 0x14A, TRUE)
         }
     }
-}
-
-# Saves from before the relay HQ already had power: any relay, a running tram or the badge.
-script(local) MeridianCopperhold_LegacyFeed {
-    if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
-        if (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) || flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) || flag(FLAG_MERIDIAN_TRAM_RELAY_EAST) || flag(FLAG_BADGE06_GET)) {
-            setflag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)
-        }
-    }
-    return
 }
 
 script(local) MeridianCopperhold_UpdateRelays {

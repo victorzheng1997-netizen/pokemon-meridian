@@ -101,15 +101,7 @@ struct Coords16 MeridianFarwaterContinuePosition(u8 mapNum, struct Coords16 posi
 
 struct Coords16 MeridianRegiContinuePosition(u8 mapNum, struct Coords16 position)
 {
-    // Continue on the approach, including older saves on the new ice rock or boulder.
-    if (mapNum == MAP_NUM(MAP_MERIDIAN_TIDE_CAVES) && position.x == 15 && position.y == 6)
-        position.y = 7;
-    if (mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN_ICEHOUSE) && position.x == 11 && position.y == 3)
-        position.y = 4;
-    if (mapNum == MAP_NUM(MAP_MERIDIAN_WRACKYARD)
-     && ((position.x == 23 && position.y == 7) || (position.x == 25 && position.y >= 5 && position.y <= 7)))
-        position.y = 8;
-
+    // Restart current chamber triggers that normally require stepping onto a tile.
     if (MeridianIsRegiChamber(MAP_GROUP(MAP_MERIDIAN_REGIROCK_CHAMBER), mapNum) && position.x == 8)
     {
         if (position.y == 29 || position.y == 11)

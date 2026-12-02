@@ -1,8 +1,4 @@
-mapscripts MeridianReedbudPumpHouse_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        call(MeridianReedbud_SyncLegacyPumpHouse)
-    }
-}
+mapscripts MeridianReedbudPumpHouse_MapScripts {}
 
 script MeridianReedbudPumpHouse_Noll {
     trainerbattle_single(TRAINER_MERIDIAN_PUMP_NOLL, MeridianReedbudPumpHouse_NollIntro, MeridianReedbudPumpHouse_NollLost)

@@ -1,6 +1,5 @@
 mapscripts MeridianReedbud_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        call(MeridianReedbud_SyncLegacyPumpHouse)
         if (flag(FLAG_BADGE02_GET)) {
             setobjectxyperm(LOCALID_MERIDIAN_REEDBUD_GATE, 35, 10)
             setobjectmovementtype(LOCALID_MERIDIAN_REEDBUD_GATE, MOVEMENT_TYPE_FACE_DOWN)
@@ -23,14 +22,6 @@ mapscripts MeridianReedbud_MapScripts {
             setmetatile(22, 20, 0x1AC, TRUE)
         }
     }
-}
-
-script MeridianReedbud_SyncLegacyPumpHouse {
-    if (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ) && !flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
-        setflag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)
-        setflag(FLAG_ITEM_MERIDIAN_PUMP_ETHER)
-    }
-    return
 }
 
 script MeridianReedbud_Welcome {

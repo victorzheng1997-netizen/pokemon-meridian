@@ -9,8 +9,8 @@ mapscripts MeridianSignalTower_MapScripts {
     ]
 }
 
-// An old save from the one-room tower can resume on HALE's trigger cell (13, 2),
-// and a coord event only fires on a completed step. Run the trigger once on load.
+// A pending Continue warp can land on HALE's trigger without completing a step.
+// Run the encounter check once on load.
 script MeridianSignalTower_ResumeOnTrigger {
     setvar(VAR_TEMP_2, 1)
     getplayerxy(VAR_TEMP_3, VAR_TEMP_4)

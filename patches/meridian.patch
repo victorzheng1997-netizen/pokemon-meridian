@@ -53350,7 +53350,7 @@ index f7cef9b8..274069dc 100755
 @@ -1,7 +1,7 @@
  #ifndef GUARD_FARAWAY_ISLAND_H
  #define GUARD_FARAWAY_ISLAND_H
- 
+
 -u32 GetMewMoveDirection(void);
 +enum Direction GetMewMoveDirection(void);
  bool8 ShouldMewShakeGrass(struct ObjectEvent *objectEvent);
@@ -53386,7 +53386,7 @@ index 96c46ec9..44f3f359 100644
 @@ -246,9 +247,6 @@ static void SpriteCB_NidorinoRecoil(struct Sprite *sprite);
  static void SpriteCB_NidorinoHop(struct Sprite *sprite);
  static void SpriteCB_NidorinoAttack(struct Sprite *sprite);
- 
+
 -extern const u32 gMultiBootProgram_PokemonColosseum_Start[];
 -extern const u32 gMultiBootProgram_PokemonColosseum_End[];
 -
@@ -53409,14 +53409,14 @@ index 36a8c10a..732a1fbd 100644
 @@ -25,8 +25,6 @@ static void MysteryGiftClient_Init(struct MysteryGiftClient *, u32, u32);
  static u32 MysteryGiftClient_CallFunc(struct MysteryGiftClient *);
  static void MysteryGiftClient_Free(struct MysteryGiftClient *);
- 
+
 -extern const struct MysteryGiftClientCmd gMysteryGiftClientScript_Init[];
 -
  void MysteryGiftClient_Create(bool32 isWonderNews)
  {
      sClient = AllocZeroed(sizeof(*sClient));
 @@ -99,7 +97,11 @@ static void MysteryGiftClient_InitSendWord(struct MysteryGiftClient *client, u32
- 
+
  static u32 Client_Init(struct MysteryGiftClient *client)
  {
 -    memcpy(client->script, gMysteryGiftClientScript_Init, MG_LINK_BUFFER_SIZE);
@@ -53435,7 +53435,7 @@ index 0bad35eb..39df90d9 100644
 @@ -10,11 +10,6 @@ static const u8 sText_CanceledReadingCard[] = _("Canceled reading\nthe Card.");
  // Client scripts
  //==================
- 
+
 -const struct MysteryGiftClientCmd gMysteryGiftClientScript_Init[] = {
 -    {CLI_RECV, MG_LINKID_CLIENT_SCRIPT},
 -    {CLI_COPY_RECV}
@@ -53444,3 +53444,1149 @@ index 0bad35eb..39df90d9 100644
  static const struct MysteryGiftClientCmd sClientScript_SendGameData[] = {
      {CLI_LOAD_GAME_DATA},
      {CLI_SEND_LOADED},
+diff --git a/data/specials.inc b/data/specials.inc
+index be8e9b54..d080f953 100644
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -654,7 +654,11 @@ gSpecials::
+ 	def_special MeridianSurveyGiveManaphyEgg
+ 	def_special MeridianPostgameResumeRigLead
+ 	def_special MeridianSurveyCanChooseTagParty
+-	def_special MeridianResolveStarterChoice
++	@ Reserve the former starter migration slot to keep subsequent special IDs stable.
++.if ALLOCATE_SPECIAL_TABLE
++	.4byte 0
++.endif
++	.set __special__, __special__ + 1
+ 	def_special MeridianDailyBerry
+ 	def_special MeridianDailyOutbreakReport
+ 	def_special MeridianGetTrainingPrize
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index b9f61151..bfdfe188 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -392,14 +392,14 @@
+ #define FLAG_MERIDIAN_GIFT_ANORITH                                0x142
+ #define FLAG_MERIDIAN_GIFT_DITTO                                  0x143
+ #define FLAG_MERIDIAN_DIPLOMA_RECEIVED                            0x144
+-#define FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED                    0x145
++#define FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED                    0x145 // Reserved for development save bookkeeping.
+ #define FLAG_MERIDIAN_RIG_WEST                                    0x146
+ #define FLAG_MERIDIAN_RIG_EAST                                    0x147
+ #define FLAG_MERIDIAN_RIG_DECK                                    0x148
+-#define FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED                    0x149
++#define FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED                    0x149 // Reserved for development save bookkeeping.
+ #define FLAG_MERIDIAN_CINDER_SUPPLIES_RECEIVED                    0x14A
+ #define FLAG_MERIDIAN_BELLMOUTH_SUPPLIES_RECEIVED                 0x14B
+-#define FLAG_MERIDIAN_GIFT_RECEIPTS_REPAIRED                     0x14C
++#define FLAG_MERIDIAN_GIFT_RECEIPTS_REPAIRED                     0x14C // Reserved for development save bookkeeping.
+ #define FLAG_WONDER_CARD_UNUSED_17           0x14D
+ #define NUM_WONDER_CARD_FLAGS                (1 + FLAG_WONDER_CARD_UNUSED_17 - FLAG_RECEIVED_AURORA_TICKET)
+
+@@ -563,8 +563,8 @@
+ #define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
+ #define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
+ #define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
+-#define FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED 0x1E1
+-#define FLAG_MERIDIAN_CAUSEWAY_EXPANSION_MIGRATED 0x1E2
++#define FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED 0x1E1 // Reserved for development save bookkeeping.
++#define FLAG_MERIDIAN_CAUSEWAY_EXPANSION_MIGRATED 0x1E2 // Reserved for development save bookkeeping.
+ #define FLAG_MERIDIAN_CAUSEWAY_BERRIES_PLANTED 0x1E3
+
+ // Mystery Gift Flags (Unknown)
+@@ -766,12 +766,12 @@
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_VR_TERRACE 0x2A3
+ #define FLAG_MERIDIAN_QA_AI_VS_AI 0x2A4
+ #define FLAG_MERIDIAN_VS_SEEKER_ACTIVE 0x2A5
+-#define FLAG_MERIDIAN_VS_SEEKER_MIGRATED 0x2A6
++#define FLAG_MERIDIAN_VS_SEEKER_MIGRATED 0x2A6 // Reserved for development save bookkeeping.
+ #define FLAG_MERIDIAN_VS_SEEKER_CLAIMED 0x2A7
+-#define FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED 0x2A8
+-#define FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED 0x2A9
+-#define FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED 0x2AA
+-#define FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED 0x2AB
++#define FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED 0x2A8 // Reserved for development save bookkeeping.
++#define FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED 0x2A9 // Reserved for development save bookkeeping.
++#define FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED 0x2AA // Reserved for development save bookkeeping.
++#define FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED 0x2AB // Reserved for development save bookkeeping.
+ #define FLAG_MERIDIAN_SURVEY_LOG_RECEIVED 0x2AC
+ #define FLAG_MERIDIAN_VANE_BRIEFING_SEEN                    0x2AD
+ #define FLAG_MERIDIAN_DROWNED_GAUGE_REMNANT_CLEARED         0x2AE
+@@ -1379,8 +1379,8 @@
+ #define FLAG_DEFEATED_SOOTOPOLIS_GYM                                0x4F7
+ #define FLAG_DEFEATED_METEOR_FALLS_STEVEN                           0x4F8
+
+-#define FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED                       0x4F9
+-#define FLAG_MERIDIAN_VS_SEEKER_DOUBLES_MIGRATED                     0x4FA
++#define FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED                       0x4F9 // Reserved for development save bookkeeping.
++#define FLAG_MERIDIAN_VS_SEEKER_DOUBLES_MIGRATED                     0x4FA // Reserved for development save bookkeeping.
+
+ #define FLAG_DEFEATED_ELITE_4_SIDNEY                                0x4FB
+ #define FLAG_DEFEATED_ELITE_4_PHOEBE                                0x4FC
+@@ -1459,7 +1459,7 @@
+ #define FLAG_NURSE_UNION_ROOM_REMINDER              (SYSTEM_FLAGS + 0x20)
+
+ #define FLAG_MERIDIAN_FLY_RECEIVED                  (SYSTEM_FLAGS + 0x21) // HM02 from the rival at Wrackford
+-#define FLAG_MERIDIAN_FLY_MIGRATED                  (SYSTEM_FLAGS + 0x22) // One-time Fly destination migration on Continue
++#define FLAG_MERIDIAN_FLY_MIGRATED                  (SYSTEM_FLAGS + 0x22) // Reserved for development save bookkeeping.
+ #define FLAG_VISITED_MERIDIAN_LEAGUE                (SYSTEM_FLAGS + 0x23) // Fly destination: Pokémon League gate
+ #define FLAG_MERIDIAN_GIFT_STARTER_A                (SYSTEM_FLAGS + 0x24) // First unpicked starter from LARCH after Badge 4
+ #define FLAG_MERIDIAN_GIFT_STARTER_B                (SYSTEM_FLAGS + 0x25) // Second unpicked starter from LARCH after Badge 4
+diff --git a/include/constants/vars.h b/include/constants/vars.h
+index e176c2fb..6e68f91b 100644
+--- a/include/constants/vars.h
++++ b/include/constants/vars.h
+@@ -338,7 +338,7 @@
+ #define TESTING_VAR_UNUSED_7                (TESTING_VARS_START + 0x7)
+ #endif // TESTING
+
+-// VAR_MERIDIAN_STARTER_CHOICE values (zero is an unset legacy save).
++// VAR_MERIDIAN_STARTER_CHOICE values (zero means no starter chosen).
+ #define MERIDIAN_STARTER_TURTWIG  1
+ #define MERIDIAN_STARTER_FENNEKIN 2
+ #define MERIDIAN_STARTER_FROAKIE  3
+diff --git a/include/region_map.h b/include/region_map.h
+index d9c98d43..fa003201 100644
+--- a/include/region_map.h
++++ b/include/region_map.h
+@@ -141,7 +141,6 @@ enum RegionMapType GetRegionMapType(u32 mapSecId);
+ u32 FilterFlyDestination(struct RegionMap* regionMap);
+ void SetFlyDestination(struct RegionMap* regionMap);
+ void MeridianFly_MarkVisited(mapsec_u16_t mapSecId);
+-void MeridianFly_MigrateSave(void);
+
+ extern const struct RegionMapLocation gRegionMapEntries[];
+ extern const struct RegionMapInfo gRegionMapInfos[];
+diff --git a/include/vs_seeker.h b/include/vs_seeker.h
+index 2293ef1b..5245a11b 100644
+--- a/include/vs_seeker.h
++++ b/include/vs_seeker.h
+@@ -6,7 +6,6 @@
+ void Task_InitVsSeekerAndCheckForTrainersOnScreen(u8 taskId);
+ bool8 UpdateVsSeekerStepCounter(void);
+ void MapResetTrainerRematches(u16 mapGroup, u16 mapNum);
+-void InitMeridianVsSeekerOnContinue(void);
+ void ClearMeridianVsSeekerInvitation(u16 trainerId);
+ bool32 IsMeridianVsSeekerInvitationReady(u16 trainerId);
+ u16 GetRematchTrainerIdVSSeeker(u16 trainerId);
+diff --git a/src/credits.c b/src/credits.c
+index 50e45339..c3c17b28 100644
+--- a/src/credits.c
++++ b/src/credits.c
+@@ -1561,39 +1561,15 @@ static void SpriteCB_CreditsMonBg(struct Sprite *sprite)
+
+ static u16 GetMeridianCreditsStarter(void)
+ {
+-    static const u16 sStarterLines[][3] = {
+-        [MERIDIAN_STARTER_TURTWIG - 1]  = {SPECIES_TURTWIG, SPECIES_GROTLE, SPECIES_TORTERRA},
+-        [MERIDIAN_STARTER_FENNEKIN - 1] = {SPECIES_FENNEKIN, SPECIES_BRAIXEN, SPECIES_DELPHOX},
+-        [MERIDIAN_STARTER_FROAKIE - 1]  = {SPECIES_FROAKIE, SPECIES_FROGADIER, SPECIES_GRENINJA},
+-    };
+-    u16 choice = VarGet(VAR_MERIDIAN_STARTER_CHOICE);
+-    if (choice > 0 && choice <= ARRAY_COUNT(sStarterLines))
+-        return sStarterLines[choice - 1][0];
+-
+-    u16 uniqueStarter = SPECIES_NONE;
+-    for (u8 i = 0; i < ARRAY_COUNT(sStarterLines); i++)
++    switch (VarGet(VAR_MERIDIAN_STARTER_CHOICE))
+     {
+-        for (u8 j = 0; j < ARRAY_COUNT(sStarterLines[i]); j++)
+-        {
+-            if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(sStarterLines[i][j]), FLAG_GET_CAUGHT))
+-                continue;
+-            if (uniqueStarter != SPECIES_NONE)
+-                goto partyFallback;
+-            uniqueStarter = sStarterLines[i][0];
+-            break;
+-        }
+-    }
+-    if (uniqueStarter != SPECIES_NONE)
+-        return uniqueStarter;
+-
+-partyFallback:
+-    for (u8 i = 0; i < PARTY_SIZE; i++)
+-    {
+-        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+-        if (GetMonData(mon, MON_DATA_SANITY_HAS_SPECIES) && !GetMonData(mon, MON_DATA_SANITY_IS_EGG))
+-            return GetMonData(mon, MON_DATA_SPECIES);
++    case MERIDIAN_STARTER_FENNEKIN:
++        return SPECIES_FENNEKIN;
++    case MERIDIAN_STARTER_FROAKIE:
++        return SPECIES_FROAKIE;
++    default:
++        return SPECIES_TURTWIG;
+     }
+-    return SPECIES_TURTWIG;
+ }
+
+ static void DeterminePokemonToShow(void)
+@@ -1686,20 +1662,3 @@ static void DeterminePokemonToShow(void)
+ }
+
+ #endif // !IS_FRLG
+-
+-// Meridian (Phase 7 piece 7): saves made before VAR_MERIDIAN_STARTER_CHOICE existed
+-// get it settled from the Pokédex or party, so LARCH can hand over the other two starters.
+-void MeridianResolveStarterChoice(void)
+-{
+-    u16 species;
+-
+-    if (VarGet(VAR_MERIDIAN_STARTER_CHOICE) != 0)
+-        return;
+-    species = GetMeridianCreditsStarter();
+-    if (species == SPECIES_TURTWIG)
+-        VarSet(VAR_MERIDIAN_STARTER_CHOICE, MERIDIAN_STARTER_TURTWIG);
+-    else if (species == SPECIES_FENNEKIN)
+-        VarSet(VAR_MERIDIAN_STARTER_CHOICE, MERIDIAN_STARTER_FENNEKIN);
+-    else if (species == SPECIES_FROAKIE)
+-        VarSet(VAR_MERIDIAN_STARTER_CHOICE, MERIDIAN_STARTER_FROAKIE);
+-}
+diff --git a/src/new_game.c b/src/new_game.c
+index ba0c5a08..3780c5d9 100644
+--- a/src/new_game.c
++++ b/src/new_game.c
+@@ -185,12 +185,6 @@ void NewGameInitData(void)
+     PlayTimeCounter_Reset();
+     ClearPokedexFlags();
+     InitEventData();
+-    FlagSet(FLAG_MERIDIAN_VS_SEEKER_MIGRATED);
+-    FlagSet(FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED);
+-    FlagSet(FLAG_MERIDIAN_VS_SEEKER_DOUBLES_MIGRATED);
+-    FlagSet(FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED);
+-    FlagSet(FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED);
+-    FlagSet(FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED);
+     ClearTVShowData();
+     ResetGabbyAndTy();
+     ClearSecretBases();
+@@ -221,9 +215,6 @@ void NewGameInitData(void)
+     WarpToStartingMap();
+     if (!IS_FRLG)
+     {
+-        FlagSet(FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED);
+-        FlagSet(FLAG_MERIDIAN_CAUSEWAY_EXPANSION_MIGRATED);
+-        FlagSet(FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED);
+         SetLastHealLocationWarp(HEAL_LOCATION_MERIDIAN_HOME);
+         FlagSet(FLAG_SYS_B_DASH);
+         FlagSet(FLAG_MERIDIAN_EXP_SHARE);
+@@ -248,8 +239,6 @@ void NewGameInitData(void)
+     ResetContestLinkResults();
+     SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
+     ResetItemFlags();
+-    FlagSet(FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED);
+-    FlagSet(FLAG_MERIDIAN_GIFT_RECEIPTS_REPAIRED);
+     ResetDexNav();
+     ClearFollowerNPCData();
+ }
+@@ -266,7 +255,6 @@ static void ResetItemFlags(void)
+ {
+ #if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
+     memset(gSaveBlock3Ptr->itemFlags, 0, sizeof(gSaveBlock3Ptr->itemFlags));
+-    FlagSet(FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED);
+ #endif
+ }
+
+diff --git a/src/overworld.c b/src/overworld.c
+index c703bc23..db9379f9 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -52,8 +52,6 @@
+ #include "oras_dowse.h"
+ #include "palette.h"
+ #include "play_time.h"
+-#include "pokedex.h"
+-#include "pokemon_storage_system.h"
+ #include "random.h"
+ #include "roamer.h"
+ #include "rotating_gate.h"
+@@ -2152,274 +2150,6 @@ static void FieldCB_FadeTryShowMapPopup(void)
+     FieldCB_WarpExitFadeFromBlack();
+ }
+
+-enum
+-{
+-    MERIDIAN_ROUTE1_RESUME_X = 24,
+-    MERIDIAN_ROUTE1_RESUME_Y = 12,
+-    MERIDIAN_OLD_CAUSEWAY_WIDTH = 48,
+-    MERIDIAN_CAUSEWAY_SHIFT_X = 18,
+-    MERIDIAN_OLD_TIDETOP_EAST_X = 33,
+-    MERIDIAN_OLD_TIDETOP_WIDTH = 42,
+-    MERIDIAN_OLD_TIDETOP_REN_X = 35,
+-    MERIDIAN_TIDETOP_SHIFT_X = 20,
+-};
+-
+-static bool32 IsOldRoute1EastPosition(s16 x)
+-{
+-    return x >= 24 && x < 36;
+-}
+-
+-static void MigrateRoute1Warp(struct WarpData *warp)
+-{
+-    if (warp->mapGroup != MAP_GROUP(MAP_MERIDIAN_BRACKISH)
+-     || warp->mapNum != MAP_NUM(MAP_MERIDIAN_BRACKISH))
+-        return;
+-
+-    // Route 1's only old warp slot was the Center entrance.
+-    if (warp->warpId == 0)
+-        SetWarpData(warp, MAP_GROUP(MAP_MERIDIAN_LANTERN_TOWN),
+-                    MAP_NUM(MAP_MERIDIAN_LANTERN_TOWN), WARP_ID_NONE, 14, 7);
+-    else if (IsOldRoute1EastPosition(warp->x))
+-        SetWarpData(warp, warp->mapGroup, warp->mapNum, WARP_ID_NONE,
+-                    MERIDIAN_ROUTE1_RESUME_X, MERIDIAN_ROUTE1_RESUME_Y);
+-}
+-
+-// The existing Causeway terrain and events moved together by 18 columns.
+-static bool32 IsOldCausewayPosition(s8 group, u8 map, s16 x)
+-{
+-    return group == MAP_GROUP(MAP_MERIDIAN_CAUSEWAY)
+-        && map == MAP_NUM(MAP_MERIDIAN_CAUSEWAY)
+-        && x >= 0 && x < MERIDIAN_OLD_CAUSEWAY_WIDTH;
+-}
+-
+-static void ShiftCausewayPosition(s16 *x, s16 *y)
+-{
+-    *x += MERIDIAN_CAUSEWAY_SHIFT_X;
+-    // The sandbar Fisher stands on a tile that was empty on the old map.
+-    if (*x == 42 && *y == 6)
+-        *y = 7;
+-}
+-
+-static void MigrateCausewayWarp(struct WarpData *warp)
+-{
+-    if (warp->warpId == WARP_ID_NONE && IsOldCausewayPosition(warp->mapGroup, warp->mapNum, warp->x))
+-        ShiftCausewayPosition(&warp->x, &warp->y);
+-}
+-
+-static bool32 IsLegacyTidetopSave(const struct WarpData *location)
+-{
+-    if (location->mapGroup != MAP_GROUP(MAP_MERIDIAN_TIDETOP)
+-     || location->mapNum != MAP_NUM(MAP_MERIDIAN_TIDETOP))
+-        return FALSE;
+-
+-    // The original migration bit overlapped Exp. Share. The saved Ren
+-    // template identifies the old geometry independently of that option.
+-    const struct ObjectEventTemplate *ren = GetObjectEventTemplate(LOCALID_MERIDIAN_REN);
+-    return ren != NULL && ren->x == MERIDIAN_OLD_TIDETOP_REN_X;
+-}
+-
+-// The east strip moved intact. The cave warp and the west strip kept their coordinates.
+-static bool32 IsOldTidetopEastPosition(s8 group, u8 map, s16 x)
+-{
+-    return group == MAP_GROUP(MAP_MERIDIAN_TIDETOP)
+-        && map == MAP_NUM(MAP_MERIDIAN_TIDETOP)
+-        && x >= MERIDIAN_OLD_TIDETOP_EAST_X && x < MERIDIAN_OLD_TIDETOP_WIDTH;
+-}
+-
+-static void MigrateTidetopWarp(struct WarpData *warp)
+-{
+-    if (warp->warpId == WARP_ID_NONE && IsOldTidetopEastPosition(warp->mapGroup, warp->mapNum, warp->x))
+-        warp->x += MERIDIAN_TIDETOP_SHIFT_X;
+-}
+-
+-// The Pump House occupies the former sand spit in Reedbud's east pool.
+-static void MigrateReedbudSpitPosition(s8 group, u8 map, s16 *x, s16 *y)
+-{
+-    if (group == MAP_GROUP(MAP_MERIDIAN_REEDBUD)
+-     && map == MAP_NUM(MAP_MERIDIAN_REEDBUD)
+-     && *x >= 28 && *x <= 29 && *y >= 20 && *y <= 22)
+-    {
+-        *x = 30;
+-        *y = 25;
+-    }
+-}
+-
+-static void MigrateLanternTunnelMouthPosition(s8 group, u8 map, s16 *x, s16 *y)
+-{
+-    if (group != MAP_GROUP(MAP_MERIDIAN_LANTERN_TOWN))
+-        return;
+-
+-    if (map == MAP_NUM(MAP_MERIDIAN_LANTERN_TOWN) && *x == 25 && *y >= 2 && *y <= 5)
+-    {
+-        *y = 6;
+-    }
+-    else if (map == MAP_NUM(MAP_MERIDIAN_SALTWICK))
+-    {
+-        // The new hill and hedge occupy these formerly walkable cells.
+-        bool32 blocked = (*y == 1 && (*x == 7 || (*x >= 10 && *x <= 11)))
+-                      || (*y == 2 && (*x == 7 || (*x >= 10 && *x <= 13)))
+-                      || (*y == 3 && *x >= 7 && *x <= 20)
+-                      || (*y >= 4 && *y <= 5 && (*x == 13 || *x == 20));
+-        if (blocked)
+-        {
+-            *x = *x > 13 ? 12 : 11;
+-            *y = 6;
+-        }
+-    }
+-}
+-
+-// Trees now occupy these formerly walkable cells in the opening towns.
+-static void MigrateActOneTreePosition(s8 group, u8 map, s16 *x, s16 *y)
+-{
+-    static const struct {
+-        u8 map;
+-        u8 minX, maxX, minY, maxY;
+-        u8 resumeX, resumeY;
+-    } sBlockedAreas[] =
+-    {
+-        // Seabell west verge
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),    2,  3,  4,  4,  4, 10},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),    2,  2, 13, 14,  4, 10},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),    2,  3, 15, 15,  4, 10},
+-        // Seabell north edge
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   14, 17,  0,  0, 15,  2},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   14, 14,  1,  1, 15,  2},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   17, 17,  1,  1, 15,  2},
+-        // Seabell northeast forest
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   20, 27,  0,  0, 23,  6},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   20, 20,  1,  1, 23,  6},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   23, 24,  1,  1, 23,  6},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   27, 27,  1,  2, 23,  6},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   25, 27,  3,  3, 23,  6},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   26, 30,  4,  4, 23,  6},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   28, 28,  5,  6, 23,  6},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   26, 30,  7,  7, 23,  6},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   29, 29,  8,  9, 23,  6},
+-        // Lantern Town east lane
+-        {MAP_NUM(MAP_MERIDIAN_LANTERN_TOWN), 30, 30,  6,  7, 29,  7},
+-        // Saltbloom west lane and east grove
+-        {MAP_NUM(MAP_MERIDIAN_SALTWICK),      1,  1,  1,  7,  1,  8},
+-        {MAP_NUM(MAP_MERIDIAN_SALTWICK),      1,  1, 18, 20,  1, 17},
+-        {MAP_NUM(MAP_MERIDIAN_SALTWICK),     32, 32, 16, 16, 30, 17},
+-        {MAP_NUM(MAP_MERIDIAN_SALTWICK),     31, 32, 17, 21, 30, 17},
+-        {MAP_NUM(MAP_MERIDIAN_SALTWICK),     32, 32, 22, 23, 30, 17},
+-    };
+-
+-    if (group != MAP_GROUP(MAP_MERIDIAN_BREAKWATER))
+-        return;
+-
+-    for (u32 i = 0; i < ARRAY_COUNT(sBlockedAreas); i++)
+-    {
+-        if (map == sBlockedAreas[i].map
+-         && *x >= sBlockedAreas[i].minX && *x <= sBlockedAreas[i].maxX
+-         && *y >= sBlockedAreas[i].minY && *y <= sBlockedAreas[i].maxY)
+-        {
+-            *x = sBlockedAreas[i].resumeX;
+-            *y = sBlockedAreas[i].resumeY;
+-            return;
+-        }
+-    }
+-}
+-
+-// Continue from former waterways on the nearest bank of their open channel.
+-static struct Coords16 GetMeridianWeirResumePosition(u8 mapNum, struct Coords16 position)
+-{
+-    static const struct {
+-        u8 mapNum;
+-        u8 minX, maxX, minY, maxY;
+-        u8 bankX, bankY;
+-    } sWeirCells[] = {
+-        // Tidetop north river
+-        {MAP_NUM(MAP_MERIDIAN_TIDETOP), 18, 19,  0,  2, 16,  6},
+-        {MAP_NUM(MAP_MERIDIAN_TIDETOP), 20, 25,  0,  2, 26,  4},
+-        {MAP_NUM(MAP_MERIDIAN_TIDETOP), 21, 22,  3,  3, 26,  4},
+-        // Tidetop south river
+-        {MAP_NUM(MAP_MERIDIAN_TIDETOP), 18, 22, 29, 31, 17, 28},
+-        {MAP_NUM(MAP_MERIDIAN_TIDETOP), 23, 25, 29, 31, 26, 25},
+-        // Sedge Flats north river
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 18, 19,  0,  2, 16,  5},
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 20, 24,  0,  2, 25,  3},
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 20, 20,  3,  3, 25,  3},
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 21, 21,  3,  4, 25,  3},
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 20, 20,  4,  4, 16,  5},
+-        // Sedge Flats south river
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 20, 20, 19, 19, 17, 19},
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 20, 20, 20, 20, 17, 20},
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 21, 21, 19, 20, 24, 19},
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 18, 20, 21, 23, 17, 20},
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 21, 24, 21, 23, 24, 19},
+-        // Sedge Flats cove
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 39, 39, 22, 23, 39, 20},
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 40, 40, 22, 23, 40, 20},
+-        {MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS), 41, 41, 22, 23, 41, 20},
+-    };
+-
+-    if (mapNum != MAP_NUM(MAP_MERIDIAN_TIDETOP) && mapNum != MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS))
+-        return position;
+-
+-    for (u32 i = 0; i < ARRAY_COUNT(sWeirCells); i++)
+-    {
+-        if (mapNum == sWeirCells[i].mapNum
+-         && position.x >= sWeirCells[i].minX && position.x <= sWeirCells[i].maxX
+-         && position.y >= sWeirCells[i].minY && position.y <= sWeirCells[i].maxY)
+-            return (struct Coords16){sWeirCells[i].bankX, sWeirCells[i].bankY};
+-    }
+-
+-    return position;
+-}
+-
+-// Recover old positions on water tiles changed by Meridian's shore work.
+-static struct Coords16 GetMeridianShoreResumePosition(u8 mapNum, struct Coords16 position, struct Coords16 fallback)
+-{
+-    static const struct {
+-        u8 mapNum;
+-        u8 x, y;
+-        u8 bankX, bankY;
+-    } sShoreCells[] = {
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER), 12, 18, 12, 17},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER), 24, 18, 25, 18},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),  3, 19,  3, 18},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),  7, 19,  7, 18},
+-        {MAP_NUM(MAP_MERIDIAN_BREAKWATER), 28, 19, 28, 18},
+-        {MAP_NUM(MAP_MERIDIAN_BRACKISH),   24, 20, 24, 19},
+-        {MAP_NUM(MAP_MERIDIAN_CAUSEWAY),   40, 13, 40, 12},
+-        {MAP_NUM(MAP_MERIDIAN_LANTERN_TOWN), 27, 19, 27, 18},
+-    };
+-
+-    if (mapNum == MAP_NUM(MAP_MERIDIAN_CROWN_LANDING)
+-     && position.x >= 20 && position.x <= 30 && position.x != 24
+-     && position.y >= 43 && position.y <= 44)
+-        return (struct Coords16){position.x, 40};
+-
+-    if (mapNum == MAP_NUM(MAP_MERIDIAN_CAUSEWAY)
+-     && position.x >= 62 && position.x <= 65 && position.y >= 22 && position.y <= 29)
+-        return (struct Coords16){position.x, position.x <= 63 ? 18 : 17};
+-
+-    if (mapNum == MAP_NUM(MAP_MERIDIAN_BREAKWATER)
+-     && position.x >= 0 && position.x <= 1 && position.y >= 17 && position.y <= 18)
+-        return (struct Coords16){2, 17};
+-
+-    if (mapNum == MAP_NUM(MAP_MERIDIAN_REEDBUD)
+-     && position.x >= 28 && position.x <= 33 && position.y == 19)
+-        return (struct Coords16){28, 18};
+-
+-    if (mapNum == MAP_NUM(MAP_MERIDIAN_MOOR_ROAD)
+-     && position.x >= 28 && position.x <= 34 && position.y >= 30 && position.y <= 37)
+-        return (struct Coords16){position.x, position.y <= 33 ? 29 : 38};
+-
+-    if (mapNum == MAP_NUM(MAP_MERIDIAN_FOGWATCH)
+-     && position.x >= 6 && position.x <= 31 && position.y == 22)
+-        return (struct Coords16){position.x == 18 ? 17 : position.x, 21};
+-
+-    for (u32 i = 0; i < ARRAY_COUNT(sShoreCells); i++)
+-    {
+-        if (mapNum == sShoreCells[i].mapNum && position.x == sShoreCells[i].x && position.y == sShoreCells[i].y)
+-            return (struct Coords16){sShoreCells[i].bankX, sShoreCells[i].bankY};
+-    }
+-
+-    return fallback;
+-}
+-
+ static bool32 IsDrownedGaugeFloor(u8 mapNum)
+ {
+     return mapNum >= MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_1F)
+@@ -2553,54 +2283,6 @@ static bool32 SetContinueGameDestination(void)
+     u16 block;
+     bool32 pendingCoords = FALSE;
+
+-    if (!FlagGet(FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED))
+-    {
+-        MigrateRoute1Warp(&gSaveBlock1Ptr->continueGameWarp);
+-        MigrateRoute1Warp(&gSaveBlock1Ptr->dynamicWarp);
+-        MigrateRoute1Warp(&gSaveBlock1Ptr->escapeWarp);
+-        if (location->mapGroup == MAP_GROUP(MAP_MERIDIAN_BRACKISH)
+-         && location->mapNum == MAP_NUM(MAP_MERIDIAN_BRACKISH)
+-         && IsOldRoute1EastPosition(position.x))
+-        {
+-            position.x = MERIDIAN_ROUTE1_RESUME_X;
+-            position.y = MERIDIAN_ROUTE1_RESUME_Y;
+-        }
+-        FlagSet(FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED);
+-    }
+-
+-    if (!FlagGet(FLAG_MERIDIAN_CAUSEWAY_EXPANSION_MIGRATED))
+-    {
+-        MigrateCausewayWarp(&gSaveBlock1Ptr->continueGameWarp);
+-        MigrateCausewayWarp(&gSaveBlock1Ptr->dynamicWarp);
+-        MigrateCausewayWarp(&gSaveBlock1Ptr->escapeWarp);
+-        if (IsOldCausewayPosition(location->mapGroup, location->mapNum, position.x))
+-            ShiftCausewayPosition(&position.x, &position.y);
+-        FlagSet(FLAG_MERIDIAN_CAUSEWAY_EXPANSION_MIGRATED);
+-    }
+-
+-    if (!FlagGet(FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED))
+-    {
+-        if (IsLegacyTidetopSave(location))
+-        {
+-            MigrateTidetopWarp(&gSaveBlock1Ptr->continueGameWarp);
+-            MigrateTidetopWarp(&gSaveBlock1Ptr->dynamicWarp);
+-            MigrateTidetopWarp(&gSaveBlock1Ptr->escapeWarp);
+-            if (IsOldTidetopEastPosition(location->mapGroup, location->mapNum, position.x))
+-                position.x += MERIDIAN_TIDETOP_SHIFT_X;
+-        }
+-        FlagSet(FLAG_MERIDIAN_TIDETOP_EXPANSION_MIGRATED);
+-    }
+-
+-    MigrateReedbudSpitPosition(location->mapGroup, location->mapNum, &position.x, &position.y);
+-    MigrateLanternTunnelMouthPosition(location->mapGroup, location->mapNum, &position.x, &position.y);
+-    MigrateActOneTreePosition(location->mapGroup, location->mapNum, &position.x, &position.y);
+-    if (continueWarp->warpId == WARP_ID_NONE)
+-    {
+-        MigrateReedbudSpitPosition(continueWarp->mapGroup, continueWarp->mapNum, &continueWarp->x, &continueWarp->y);
+-        MigrateLanternTunnelMouthPosition(continueWarp->mapGroup, continueWarp->mapNum, &continueWarp->x, &continueWarp->y);
+-        MigrateActOneTreePosition(continueWarp->mapGroup, continueWarp->mapNum, &continueWarp->x, &continueWarp->y);
+-    }
+-
+     const struct WarpData *resume = UseContinueGameWarp() ? continueWarp : location;
+     // Safari supplies are transient and the Safari menu does not allow saving.
+     // An interrupted save or pending warp inside the reserve resumes at the desk.
+@@ -2674,15 +2356,14 @@ static bool32 SetContinueGameDestination(void)
+     if (location->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER))
+         return FALSE;
+
+-    // Meridian's fixed layouts can change between releases. Reload the map
+-    // instead of keeping the old viewport and its collision from the save.
++    // Fallback positions for invalid destinations on the current map.
+     static const struct Coords16 sResumePositions[] = {
+         [MAP_NUM(MAP_MERIDIAN_BREAKWATER)] = {17, 8},
+         [MAP_NUM(MAP_MERIDIAN_HOME)] = {5, 4},
+         [MAP_NUM(MAP_MERIDIAN_LAB)] = {7, 8},
+-        [MAP_NUM(MAP_MERIDIAN_BRACKISH)] = {MERIDIAN_ROUTE1_RESUME_X, MERIDIAN_ROUTE1_RESUME_Y},
++        [MAP_NUM(MAP_MERIDIAN_BRACKISH)] = {24, 12},
+         [MAP_NUM(MAP_MERIDIAN_CENTER)] = {7, 5},
+-        [MAP_NUM(MAP_MERIDIAN_CAUSEWAY)] = {23 + MERIDIAN_CAUSEWAY_SHIFT_X, 8},
++        [MAP_NUM(MAP_MERIDIAN_CAUSEWAY)] = {41, 8},
+         [MAP_NUM(MAP_MERIDIAN_SALTWICK)] = {17, 12},
+         [MAP_NUM(MAP_MERIDIAN_SALTWICK_MART)] = {6, 6},
+         [MAP_NUM(MAP_MERIDIAN_SALTWICK_CLINIC)] = {7, 5},
+@@ -2835,15 +2516,6 @@ static bool32 SetContinueGameDestination(void)
+         return pendingCoords;
+     }
+
+-    // Old Crown saves can put the player on or south of the patrol boat.
+-    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_CROWN_LANDING)
+-     && position.x == 24 && position.y >= 43 && position.y <= 44
+-     && !FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN))
+-    {
+-        position = FlagGet(FLAG_MERIDIAN_SURF_RECEIVED)
+-            ? (struct Coords16){24, 42} : (struct Coords16){32, 40};
+-    }
+-
+     if ((IsMeridianVictoryRoadMap(location->mapNum) || IsMeridianLeagueMap(location->mapGroup, location->mapNum))
+      && (!FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) || !FlagGet(FLAG_MERIDIAN_SURF_RECEIVED)))
+     {
+@@ -2912,7 +2584,7 @@ static bool32 SetContinueGameDestination(void)
+         }
+     }
+
+-    // A pending warp or an old save beyond the summit choke must still meet Finn.
++    // A pending warp beyond the summit choke must still meet Finn.
+     if (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE))
+     {
+         if ((position.x >= 11 || position.y < 32) && !FlagGet(FLAG_MERIDIAN_VR_FINN_DONE))
+@@ -2921,23 +2593,12 @@ static bool32 SetContinueGameDestination(void)
+             position = (struct Coords16){15, 26};
+     }
+
+-    position = GetMeridianWeirResumePosition(location->mapNum, position);
+     position = MeridianRegiContinuePosition(location->mapNum, position);
+     position = MeridianFarwaterContinuePosition(location->mapNum, position);
+     // Keep Continue clear of the unclaimed Coldrun Ice Stone.
+     if (location->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN) && position.x == 11 && position.y == 26
+      && !FlagGet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE))
+         position.x = 10;
+-    // The reserve sign occupies one former walkable Clayturn tile.
+-    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_CLAYTURN) && position.x == 43 && position.y == 9)
+-        position.x = 42;
+-    // Mack, Venn and Tess used to disappear after their respective badges.
+-    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_WRACKYARD)
+-     && ((position.x == 36 && position.y == 11) || (position.x == 9 && position.y == 26)))
+-        position.x--;
+-    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_CLOUDSTEP_PATH) && position.x == 14 && position.y == 15)
+-        position.x--;
+-
+     if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
+      || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY) && position.x == 1 && position.y == 7))
+     {
+@@ -2953,17 +2614,8 @@ static bool32 SetContinueGameDestination(void)
+         bool32 leagueGateDoor = location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_GATE)
+                               && position.x == 15 && position.y == 5 && MeridianHasAllBadges()
+                               && FlagGet(FLAG_MERIDIAN_VR_FINN_DONE);
+-        // The Gull's Rest seam rebuild enclosed former walkable positions.
+-        bool32 gullsRestHarborCove = location->mapNum == MAP_NUM(MAP_MERIDIAN_GULLS_REST_HARBOR)
+-                                 && position.x >= 42 && position.y <= 26
+-                                 && MetatileBehavior_IsSurfableWaterOrUnderwater(
+-                                     GetLayoutMetatileBehavior(layout, UNPACK_METATILE(block)));
+-        bool32 gullsRestHeightsLedge = location->mapNum == MAP_NUM(MAP_MERIDIAN_GULLS_REST_HEIGHTS)
+-                                    && (position.x == 9 || position.x == 10) && position.y == 28;
+-        if (gullsRestHarborCove || gullsRestHeightsLedge)
++        if (!openMoorGate && !leagueGateDoor && UNPACK_COLLISION(block) != 0)
+             position = sResumePositions[location->mapNum];
+-        else if (!openMoorGate && !leagueGateDoor && UNPACK_COLLISION(block) != 0)
+-            position = GetMeridianShoreResumePosition(location->mapNum, position, sResumePositions[location->mapNum]);
+         else if (location->mapNum == MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_1F)
+               && UNPACK_ELEVATION(block) == ELEVATION_MULTI_LEVEL)
+             position = GetMeridianVictoryRoadBridgeResumePosition(position, pendingCoords);
+@@ -2971,7 +2623,7 @@ static bool32 SetContinueGameDestination(void)
+         {
+             u16 behavior = GetLayoutMetatileBehavior(layout, UNPACK_METATILE(block));
+             if (!FlagGet(FLAG_MERIDIAN_SURF_RECEIVED) || !MetatileBehavior_IsSurfableWaterOrUnderwater(behavior))
+-                position = GetMeridianShoreResumePosition(location->mapNum, position, sResumePositions[location->mapNum]);
++                position = sResumePositions[location->mapNum];
+         }
+     }
+
+@@ -2979,245 +2631,6 @@ static bool32 SetContinueGameDestination(void)
+     return TRUE;
+ }
+
+-static void MigrateMeridianRivalTrainerFlags(void)
+-{
+-    static const u16 reclaimed[] =
+-    {
+-        TRAINER_MERIDIAN_MARIN_OPENING,
+-        TRAINER_MERIDIAN_MARIN_SEDGE,
+-        TRAINER_MERIDIAN_MARIN_CROWN,
+-        TRAINER_MERIDIAN_MARIN_SUMMIT,
+-        TRAINER_MERIDIAN_MARIN_ARENA,
+-        TRAINER_MERIDIAN_ROWAN_DOCK,
+-        TRAINER_MERIDIAN_MARIN_DOCK,
+-        TRAINER_MERIDIAN_ROWAN_GLACIER,
+-        TRAINER_MERIDIAN_MARIN_GLACIER,
+-        TRAINER_MERIDIAN_ROWAN_CHAMPION,
+-        TRAINER_MERIDIAN_MARIN_CHAMPION,
+-    };
+-
+-    if (FlagGet(FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED))
+-        return;
+-
+-    for (u32 i = 0; i < ARRAY_COUNT(reclaimed); i++)
+-        ClearTrainerFlag(reclaimed[i]);
+-    FlagSet(FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED);
+-}
+-
+-static void MigrateMeridianFerryTrainerFlags(void)
+-{
+-    static const u16 reclaimed[] =
+-    {
+-        TRAINER_MERIDIAN_FERRY_ADER,
+-        TRAINER_MERIDIAN_FERRY_LUMA,
+-        TRAINER_MERIDIAN_FERRY_NERIS,
+-        TRAINER_MERIDIAN_FERRY_BRANN,
+-    };
+-
+-    if (FlagGet(FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED))
+-        return;
+-
+-    for (u32 i = 0; i < ARRAY_COUNT(reclaimed); i++)
+-        ClearTrainerFlag(reclaimed[i]);
+-    FlagSet(FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED);
+-}
+-
+-static void MigrateMeridianHallTrainerFlags(void)
+-{
+-    static const u16 reclaimed[] =
+-    {
+-        TRAINER_MERIDIAN_HALL_GEMMA,
+-        TRAINER_MERIDIAN_HALL_ISLA,
+-        TRAINER_MERIDIAN_HALL_TILDA,
+-        TRAINER_MERIDIAN_HALL_ORRIN,
+-        TRAINER_MERIDIAN_HALL_RENN,
+-        TRAINER_MERIDIAN_HALL_HALDA,
+-        TRAINER_MERIDIAN_HALL_CORWIN,
+-        TRAINER_MERIDIAN_HALL_PETRA,
+-        TRAINER_MERIDIAN_HALL_RIVAL,
+-        TRAINER_MERIDIAN_HALL_MARIN,
+-    };
+-
+-    if (FlagGet(FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED))
+-        return;
+-
+-    for (u32 i = 0; i < ARRAY_COUNT(reclaimed); i++)
+-        ClearTrainerFlag(reclaimed[i]);
+-    FlagSet(FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED);
+-}
+-
+-static bool32 SavedMonMatchesMeridianGift(struct BoxPokemon *mon, enum Species species, u16 metSection)
+-{
+-    return GetBoxMonData(mon, MON_DATA_SPECIES_OR_EGG) == species
+-        && (metSection == MAPSEC_NONE || GetBoxMonData(mon, MON_DATA_MET_LOCATION) == metSection);
+-}
+-
+-static bool32 HasMeridianGiftInStorage(enum Species species, u16 metSection)
+-{
+-    for (u32 i = 0; i < PARTY_SIZE; i++)
+-    {
+-        if (SavedMonMatchesMeridianGift(&gPlayerParty[i].box, species, metSection))
+-            return TRUE;
+-    }
+-    for (u32 i = 0; i < DAYCARE_MON_COUNT; i++)
+-    {
+-        if (SavedMonMatchesMeridianGift(&gSaveBlock1Ptr->daycare.mons[i].mon, species, metSection))
+-            return TRUE;
+-    }
+-    for (u32 box = 0; box < TOTAL_BOXES_COUNT; box++)
+-    {
+-        for (u32 slot = 0; slot < IN_BOX_COUNT; slot++)
+-        {
+-            if (SavedMonMatchesMeridianGift(GetBoxedMonPtr(box, slot), species, metSection))
+-                return TRUE;
+-        }
+-    }
+-    return FALSE;
+-}
+-
+-static bool32 HasOwnedMeridianGiftSpecies(enum Species species, u16 metSection)
+-{
+-    return (metSection == MAPSEC_NONE
+-         && GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
+-        || HasMeridianGiftInStorage(species, metSection);
+-}
+-
+-static bool32 BoxMonHoldsItem(struct BoxPokemon *mon, enum Item item)
+-{
+-    enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES_OR_EGG);
+-    return species != SPECIES_NONE && species != SPECIES_EGG && GetBoxMonData(mon, MON_DATA_HELD_ITEM) == item;
+-}
+-
+-static bool32 HasMeridianItemInHeldStorage(enum Item item)
+-{
+-    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+-        if (BoxMonHoldsItem(&gParties[B_TRAINER_PLAYER][slot].box, item))
+-            return TRUE;
+-
+-    for (u32 slot = 0; slot < DAYCARE_MON_COUNT; slot++)
+-        if (BoxMonHoldsItem(&gSaveBlock1Ptr->daycare.mons[slot].mon, item))
+-            return TRUE;
+-
+-    for (u32 box = 0; box < TOTAL_BOXES_COUNT; box++)
+-        for (u32 slot = 0; slot < IN_BOX_COUNT; slot++)
+-            if (BoxMonHoldsItem(GetBoxedMonPtr(box, slot), item))
+-                return TRUE;
+-
+-    return FALSE;
+-}
+-
+-static void RecoverMeridianIceStoneAndDittoReceipts(void)
+-{
+-    if (!FlagGet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE)
+-     && (CheckBagHasItem(ITEM_ICE_STONE, 1) || CheckPCHasItem(ITEM_ICE_STONE, 1)
+-      || HasOwnedMeridianGiftSpecies(SPECIES_GLACEON, MAPSEC_NONE)
+-      || HasMeridianItemInHeldStorage(ITEM_ICE_STONE)))
+-        FlagSet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE);
+-
+-    if (!FlagGet(FLAG_MERIDIAN_GIFT_DITTO)
+-     && HasOwnedMeridianGiftSpecies(SPECIES_DITTO, MAPSEC_MERIDIAN_CLAYTURN))
+-        FlagSet(FLAG_MERIDIAN_GIFT_DITTO);
+-}
+-
+-#if !TESTING
+-static
+-#endif
+-void RepairMeridianGiftReceipts(void)
+-{
+-    if (FlagGet(FLAG_MERIDIAN_GIFT_RECEIPTS_REPAIRED))
+-        return;
+-
+-    RecoverMeridianIceStoneAndDittoReceipts();
+-    if (!FlagGet(FLAG_MERIDIAN_GIFT_MUDKIP)
+-     && (HasMeridianGiftInStorage(SPECIES_MUDKIP, MAPSEC_MERIDIAN_REEDCROSS)
+-      || HasMeridianGiftInStorage(SPECIES_MARSHTOMP, MAPSEC_MERIDIAN_REEDCROSS)
+-      || HasMeridianGiftInStorage(SPECIES_SWAMPERT, MAPSEC_MERIDIAN_REEDCROSS)))
+-        FlagSet(FLAG_MERIDIAN_GIFT_MUDKIP);
+-
+-    FlagSet(FLAG_MERIDIAN_GIFT_RECEIPTS_REPAIRED);
+-}
+-
+-#if !TESTING
+-static
+-#endif
+-void MigrateMeridianCollidingFlags(void)
+-{
+-    if (FlagGet(FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED))
+-        return;
+-
+-    // Older Meridian builds offered Mudkip at the Lab. Only Reedcross
+-    // origin establishes that its float maker's gift was received.
+-    static const struct
+-    {
+-        u16 flag;
+-        u16 metSection;
+-        enum Species family[3];
+-    } gifts[] = {
+-        {FLAG_MERIDIAN_GIFT_TREECKO, MAPSEC_NONE, {SPECIES_TREECKO, SPECIES_GROVYLE, SPECIES_SCEPTILE}},
+-        {FLAG_MERIDIAN_GIFT_TORCHIC, MAPSEC_NONE, {SPECIES_TORCHIC, SPECIES_COMBUSKEN, SPECIES_BLAZIKEN}},
+-        {FLAG_MERIDIAN_GIFT_MUDKIP, MAPSEC_MERIDIAN_REEDCROSS, {SPECIES_MUDKIP, SPECIES_MARSHTOMP, SPECIES_SWAMPERT}},
+-        {FLAG_MERIDIAN_GIFT_LILEEP, MAPSEC_NONE, {SPECIES_LILEEP, SPECIES_CRADILY}},
+-        {FLAG_MERIDIAN_GIFT_ANORITH, MAPSEC_NONE, {SPECIES_ANORITH, SPECIES_ARMALDO}},
+-    };
+-    for (u32 i = 0; i < ARRAY_COUNT(gifts); i++)
+-    {
+-        for (u32 j = 0; j < ARRAY_COUNT(gifts[i].family); j++)
+-        {
+-            enum Species species = gifts[i].family[j];
+-            if (species != SPECIES_NONE && HasOwnedMeridianGiftSpecies(species, gifts[i].metSection))
+-            {
+-                FlagSet(gifts[i].flag);
+-                break;
+-            }
+-        }
+-    }
+-    RecoverMeridianIceStoneAndDittoReceipts();
+-
+-    // The diploma has no independent receipt. Preserve the actual item history,
+-    // including an empty history, and let an eligible player view the diploma again.
+-    FlagSet(FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED);
+-
+-    const struct WarpData *location = &gSaveBlock1Ptr->location;
+-    bool32 inMeridian = location->mapGroup == MAP_GROUP(MAP_MERIDIAN_BREAKWATER);
+-    bool32 shutdown = FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN);
+-    // One old bit cannot distinguish a gift alone from both a gift and an
+-    // optional win. Reopen the original fight when the gift explains the bit.
+-    // Preserve plausible old wins when there is no gift evidence.
+-    bool32 reachedGauge = shutdown || FlagGet(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)
+-                       || (inMeridian && IsDrownedGaugeFloor(location->mapNum));
+-    if (!reachedGauge || FlagGet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE))
+-        ClearTrainerFlag(TRAINER_MERIDIAN_DROWNED_GAUGE_TARN);
+-    if (!reachedGauge || FlagGet(FLAG_MERIDIAN_GIFT_TREECKO))
+-        ClearTrainerFlag(TRAINER_MERIDIAN_DROWNED_GAUGE_PELLA);
+-    if (!reachedGauge || FlagGet(FLAG_MERIDIAN_GIFT_TORCHIC))
+-        ClearTrainerFlag(TRAINER_MERIDIAN_DROWNED_GAUGE_CARYS);
+-    if (!reachedGauge || FlagGet(FLAG_MERIDIAN_GIFT_MUDKIP))
+-        ClearTrainerFlag(TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN);
+-    if (!shutdown)
+-        ClearTrainerFlag(TRAINER_MERIDIAN_VANE);
+-
+-    bool32 reachedStrait = shutdown
+-        && (FlagGet(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN) || FlagGet(FLAG_VISITED_MERIDIAN_LEAGUE)
+-         || FlagGet(FLAG_IS_CHAMPION)
+-         || (inMeridian && IsMeridianVictoryRoadMap(location->mapNum)));
+-    if (!reachedStrait)
+-    {
+-        for (u32 id = TRAINER_MERIDIAN_STRAIT_EDA; id <= TRAINER_MERIDIAN_STRAIT_NAIA; id++)
+-            ClearTrainerFlag(id);
+-    }
+-
+-    // Chapter 5 can account for these old bits too. In that case the optional
+-    // Moor and Rig singles are available again while the tag-battle flag stays set.
+-    if (!FlagGet(FLAG_BADGE06_GET) || VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 5)
+-    {
+-        ClearTrainerFlag(TRAINER_MERIDIAN_MOOR_ROAN);
+-        ClearTrainerFlag(TRAINER_MERIDIAN_MOOR_MORAG);
+-        ClearTrainerFlag(TRAINER_MERIDIAN_MOOR_DUNCAN);
+-    }
+-
+-    FlagSet(FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED);
+-}
+-
+ void CB2_ContinueSavedGame(void)
+ {
+     u8 trainerHillMapId;
+@@ -3228,26 +2641,11 @@ void CB2_ContinueSavedGame(void)
+     if (gSaveFileStatus == SAVE_STATUS_ERROR)
+         ResetWinStreaks();
+
+-    MigrateMeridianCollidingFlags();
+-    RepairMeridianGiftReceipts();
+-
+-#if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
+-    if (!FlagGet(FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED))
+-    {
+-        // Old saves cannot tell us about items that were used, sold or traded.
+-        memset(gSaveBlock3Ptr->itemFlags, 0xFF, sizeof(gSaveBlock3Ptr->itemFlags));
+-        FlagSet(FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED);
+-    }
+-#endif
+     sLastSeamSource = MAP_UNDEFINED;
+-    InitMeridianVsSeekerOnContinue();
+-    MigrateMeridianRivalTrainerFlags();
+-    MigrateMeridianFerryTrainerFlags();
+-    MigrateMeridianHallTrainerFlags();
++    MapResetTrainerRematches(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+     if (!IS_FRLG && !FlagGet(FLAG_SYS_CLOCK_SET))
+         InitTimeBasedEvents();
+     LoadSaveblockMapHeader();
+-    MeridianFly_MigrateSave();
+     ClearDiveAndHoleWarps();
+     trainerHillMapId = GetCurrentTrainerHillMapId();
+     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
+@@ -3754,49 +3152,9 @@ static void InitObjectEventsLocal(void)
+     TryRunOnWarpIntoMapScript();
+ }
+
+-static void RestoreMeridianRematchObjects(void)
+-{
+-    const struct WarpData *location = &gSaveBlock1Ptr->location;
+-    u16 map = (location->mapGroup << 8) | location->mapNum;
+-    u16 oldHideFlag;
+-    switch (map)
+-    {
+-    case MAP_MERIDIAN_WRACKYARD:
+-        oldHideFlag = FLAG_BADGE06_GET;
+-        break;
+-    case MAP_MERIDIAN_CLOUDSTEP_PATH:
+-        oldHideFlag = FLAG_BADGE08_GET;
+-        break;
+-    default:
+-        return;
+-    }
+-
+-    // Old saves kept these hide flags in the map's saved object templates.
+-    const struct Coords16 *player = &gSaveBlock1Ptr->pos;
+-    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
+-    {
+-        const struct ObjectEventTemplate *current = &gMapHeader.events->objectEvents[i];
+-        struct ObjectEventTemplate *saved = &gSaveBlock1Ptr->objectEventTemplates[i];
+-        if (saved->localId != current->localId || saved->flagId != oldHideFlag || current->flagId != 0)
+-            continue;
+-
+-        saved->flagId = current->flagId;
+-        // A save can be standing where a hidden object used to be. The next
+-        // camera step will spawn that object once the player has moved away.
+-        if (FlagGet(oldHideFlag)
+-         && saved->x >= player->x - MAP_OFFSET - 2 && saved->x <= player->x + MAP_OFFSET_W - MAP_OFFSET + 2
+-         && saved->y >= player->y - MAP_OFFSET && saved->y <= player->y + MAP_OFFSET_H - MAP_OFFSET
+-         && (saved->x != player->x || saved->y != player->y))
+-        {
+-            TrySpawnObjectEventTemplate(saved, location->mapNum, location->mapGroup, 0, 0);
+-        }
+-    }
+-}
+-
+ static void InitObjectEventsReturnToField(void)
+ {
+     SpawnObjectEventsOnReturnToField(0, 0);
+-    RestoreMeridianRematchObjects();
+     RotatingGate_InitPuzzleAndGraphics();
+     RunOnReturnToFieldMapScript();
+ }
+diff --git a/src/pokemon.c b/src/pokemon.c
+index 7a6a2545..71054645 100644
+--- a/src/pokemon.c
++++ b/src/pokemon.c
+@@ -4610,7 +4610,7 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
+         return SPECIES_NONE;
+     }
+
+-    // Larch's gift uses these native origin fields, including on older saves.
++    // Larch's gift uses these native origin fields.
+     if (species == SPECIES_FROGADIER && targetSpecies == SPECIES_GRENINJA
+      && GetMonData(mon, MON_DATA_MET_LOCATION) == MAPSEC_MERIDIAN_BREAKWATER
+      && GetMonData(mon, MON_DATA_MET_LEVEL) == 5)
+diff --git a/src/region_map.c b/src/region_map.c
+index e3c67ec9..cdba80f9 100644
+--- a/src/region_map.c
++++ b/src/region_map.c
+@@ -201,62 +201,6 @@ void MeridianFly_MarkVisited(mapsec_u16_t mapSecId)
+     FlagSet(dest->flag);
+ }
+
+-static void MeridianFly_MarkVisitedMap(u8 mapGroup, u8 mapNum)
+-{
+-    if (mapGroup < MAP_GROUPS_COUNT)
+-        MeridianFly_MarkVisited(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
+-}
+-
+-// One-time Continue migration for saves from before Fly existed. A town is only marked from
+-// proof that the player stood there: the saved map, the last heal location, or a one-time
+-// flag that can only be set in that town or on the only road past it. Never from badge count.
+-void MeridianFly_MigrateSave(void)
+-{
+-    static const u16 sProof[][5] =
+-    {
+-        {FLAG_VISITED_MERIDIAN_SEABELL,       FLAG_SYS_POKEMON_GET},
+-        {FLAG_VISITED_MERIDIAN_LANTERN,       FLAG_MERIDIAN_KEEPER_HEARD, FLAG_MERIDIAN_WEST_GAUGE_READ, FLAG_MERIDIAN_EAST_GAUGE_READ, FLAG_BADGE01_GET},
+-        {FLAG_VISITED_MERIDIAN_SALTBLOOM,     FLAG_BADGE01_GET, FLAG_MERIDIAN_CAUSEWAY_REPORTED},
+-        {FLAG_VISITED_MERIDIAN_REEDCROSS,     FLAG_MERIDIAN_REEDCROSS_NET_BALL},
+-        {FLAG_VISITED_MERIDIAN_REEDBUD,       FLAG_BADGE02_GET, FLAG_MERIDIAN_REEDBUD_DRUM_READ},
+-        {FLAG_VISITED_MERIDIAN_CINDER_QUAY,   FLAG_BADGE03_GET, FLAG_MERIDIAN_CINDER_MANIFEST_READ},
+-        {FLAG_VISITED_MERIDIAN_CLAYTURN,      FLAG_BADGE04_GET, FLAG_MERIDIAN_PELL_RECORD_READ},
+-        {FLAG_VISITED_MERIDIAN_BELLMOUTH,     FLAG_BADGE04_GET, FLAG_MERIDIAN_PELL_RECORD_READ},
+-        {FLAG_VISITED_MERIDIAN_FOGWATCH,      FLAG_BADGE05_GET, FLAG_MERIDIAN_DOCK_LOGS},
+-        {FLAG_VISITED_MERIDIAN_WRACKFORD,     FLAG_BADGE05_GET, FLAG_MERIDIAN_DOCK_LOGS},
+-        {FLAG_VISITED_MERIDIAN_COPPERHOLD,    FLAG_BADGE06_GET, FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED},
+-        {FLAG_VISITED_MERIDIAN_WINDBREAK,     FLAG_BADGE07_GET, FLAG_MERIDIAN_HIGHMOOR_SIGNAL},
+-        {FLAG_VISITED_MERIDIAN_HIGHMOOR,      FLAG_BADGE07_GET, FLAG_MERIDIAN_HIGHMOOR_SIGNAL, FLAG_MERIDIAN_HIGHMOOR_SURVEY},
+-        {FLAG_VISITED_MERIDIAN_COLDRUN,       FLAG_BADGE08_GET, FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG},
+-        {FLAG_VISITED_MERIDIAN_CROWN_LANDING, FLAG_MERIDIAN_IONA_RETURN_SEEN, FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE, FLAG_MERIDIAN_SURF_RECEIVED, FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED},
+-        {FLAG_VISITED_MERIDIAN_GULLS_REST,    FLAG_SYS_FRONTIER_PASS, FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED, FLAG_MERIDIAN_FULL_MOON_SURVEY_STARTED, FLAG_MERIDIAN_IONA_REMATCH_UNLOCKED},
+-        {FLAG_VISITED_MERIDIAN_LEAGUE,        FLAG_MERIDIAN_VR_FINN_DONE},
+-    };
+-    u32 i, j;
+-
+-    MeridianFly_MarkVisited(gMapHeader.regionMapSectionId);
+-    if (FlagGet(FLAG_MERIDIAN_FLY_MIGRATED))
+-        return;
+-
+-    MeridianFly_MarkVisitedMap(gSaveBlock1Ptr->lastHealLocation.mapGroup, gSaveBlock1Ptr->lastHealLocation.mapNum);
+-    for (i = 0; i < ARRAY_COUNT(sProof); i++)
+-    {
+-        for (j = 1; j < ARRAY_COUNT(sProof[i]) && sProof[i][j] != 0; j++)
+-        {
+-            if (FlagGet(sProof[i][j]))
+-            {
+-                FlagSet(sProof[i][0]);
+-                break;
+-            }
+-        }
+-    }
+-    // Postgame chapter 4 is only set on Gull's Rest Heights.
+-    if (VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 4)
+-        FlagSet(FLAG_VISITED_MERIDIAN_GULLS_REST);
+-    FlagSet(FLAG_MERIDIAN_FLY_MIGRATED);
+-}
+-
+-
+ static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
+ {
+     {MAPSEC_UNDERWATER_105,             MAPSEC_ROUTE_105},
+diff --git a/src/vs_seeker.c b/src/vs_seeker.c
+index 3350bcbf..773afa06 100644
+--- a/src/vs_seeker.c
++++ b/src/vs_seeker.c
+@@ -162,8 +162,6 @@ static void Task_ResetObjectsRematchWantedState(u8 taskId)
+     .mapGroup = MAP_GROUP(MAP_MERIDIAN_FOGHORN_WALK), \
+     .mapNum = MAP_NUM(MAP_MERIDIAN_FOGHORN_WALK), \
+ }
+-// The prototype rows have their own migration stamp in released saves.
+-#define FOGHORN_REMATCH_ROWS 5
+
+ static const struct RematchTrainer sMeridianRematches[] =
+ {
+@@ -367,7 +365,6 @@ static const struct RematchTrainer sMeridianRematches[] =
+ };
+ #undef FOGHORN_REMATCH
+
+-#define PRE_DOUBLE_REMATCH_ROWS 89
+
+ // Causeway and Foghorn pairs share the final save byte. Each uses its own bit,
+ // and a map change clears invitations. Earlier roster entries keep their slots.
+@@ -398,40 +395,6 @@ static s32 FindMeridianVsSeekerRow(u16 trainerId)
+     return -1;
+ }
+
+-static void ClearRematchDefeatFlags(u32 firstRow, u32 endRow)
+-{
+-    for (u32 row = firstRow; row < endRow; row++)
+-    {
+-        for (u32 tier = 1; tier <= 3; tier++)
+-        {
+-            u16 trainerId = sMeridianRematches[row].trainerIds[tier];
+-            if (trainerId != TRAINER_NONE)
+-                ClearTrainerFlag(trainerId);
+-        }
+-    }
+-}
+-
+-void InitMeridianVsSeekerOnContinue(void)
+-{
+-    if (!FlagGet(FLAG_MERIDIAN_VS_SEEKER_MIGRATED))
+-    {
+-        ClearRematchDefeatFlags(0, FOGHORN_REMATCH_ROWS);
+-        VsSeekerResetInBagStepCounter();
+-        FlagSet(FLAG_MERIDIAN_VS_SEEKER_MIGRATED);
+-    }
+-    if (!FlagGet(FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED))
+-    {
+-        ClearRematchDefeatFlags(FOGHORN_REMATCH_ROWS, PRE_DOUBLE_REMATCH_ROWS);
+-        FlagSet(FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED);
+-    }
+-    if (!FlagGet(FLAG_MERIDIAN_VS_SEEKER_DOUBLES_MIGRATED))
+-    {
+-        ClearRematchDefeatFlags(PRE_DOUBLE_REMATCH_ROWS, ARRAY_COUNT(sMeridianRematches));
+-        FlagSet(FLAG_MERIDIAN_VS_SEEKER_DOUBLES_MIGRATED);
+-    }
+-    MapResetTrainerRematches(0, 0);
+-}
+-
+ bool8 UpdateVsSeekerStepCounter(void)
+ {
+ #if FREE_MATCH_CALL == FALSE

@@ -230,7 +230,6 @@ script(local) MeridianLab_RemnantReport {
 
 // Phase 7 piece 7: after Badge 4, LARCH gives the two starters the player didn't pick.
 script(local) MeridianLab_GiveStarters {
-    special(MeridianResolveStarterChoice)
     if (!flag(FLAG_MERIDIAN_GIFT_STARTER_A) && !flag(FLAG_MERIDIAN_GIFT_STARTER_B)) {
         msgbox(format("LARCH: {PLAYER}! Four BADGES! Word travels fast along the coast.\pThe two who stayed behind have been restless ever since you left. They watch the door every morning.\pI think they'd like to see the coast, too. Will you take them both?"))
     } else {
