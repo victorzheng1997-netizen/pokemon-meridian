@@ -51945,3 +51945,12 @@ diff --git a/src/overworld.c b/src/overworld.c
      SpawnObjectEventsOnReturnToField(0, 0);
 +    RestoreMeridianRematchObjects();
      RotatingGate_InitPuzzleAndGraphics();
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18983,4 +18983,4 @@
+
+-Roselia @ Oran Berry
++Roselia
+ Level: 19
+ - Magical Leaf
