@@ -55,7 +55,7 @@ These are the latest category scores per map, collected from every category tabl
 | Reedcross houses | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Reedbud Pump House | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Lantern Tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-3-lantern-tunnel-clayturn-nits-and-outdoor-drafts-2026-12-02) |
-| Old Quarry Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-piece-22-slice-3-lantern-tunnel-clayturn-nits-and-outdoor-drafts-2026-12-02) |
+| Old Quarry Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-old-quarry-road-cove-shoreline-2026-12-02) |
 | Fogwatch Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Fogwatch shop | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
 | Keeper's cottage | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
@@ -818,6 +818,15 @@ Piece 18 (Act 1 polish). Claude's layout-only pass on `MeridianTideCaves`. No ev
 - **Wall stubs:** lone wall pieces at (4, 11), (19, 7) and (20, 11) stood in open floor. They are now floor (`0x3211`), and each cell walks in mGBA. The west spur at row 10 stays as a ledge outcrop.
 - **Scores:** V 8 → 9, N 8 → 9 (the exit now reads as the only way out), G 8 → 9.
 - **Checks:** the validator passes 144 maps. Claude's mGBA frames at the exit, the west spur and the east pool match the render, on the private build of `f1821cbb` plus this layout (ROM SHA-1 `5cce7885c6f3dc9f01739a1face70148182492f8`). Frames in `.local/qa/claude-p7-act2/tc-frames.png`.
+
+## Claude review: Old Quarry Road cove shoreline (2026-12-02)
+
+Piece 18. Claude's layout-only pass on `MeridianOldQuarryRoad`. No events, warps or seams moved. The Cinder Quay seam at x 29+ is untouched.
+
+- **Before:** the cove under the cliff was a plain rectangle, with a straight `189` top edge and a straight `192` right edge.
+- **Shoreline:** it now uses the native rock-shore inner corners (`198` and `19A`), as on Route 103 and Route 131. A wooded point juts down from the cliff foot at x 10–13, and the east shore steps in at x 18–19. Both use 2 × 2 trees on the forest's word. The sea rock under the point moved to (10–11, 24–25).
+- **Score:** G 8 → 9.
+- **Checks:** the validator passes 144 maps. In mGBA from (15, 16), on the private build of `1e8b5b27` plus this layout (ROM SHA-1 `432f9e064406d2818c213fe105498979769fec66`), the point and the inlet match the render. Frame in `.local/qa/claude-p7-act2/oq-frames.png`.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
