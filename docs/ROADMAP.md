@@ -251,7 +251,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
        - **Watch items, decide after the break:**
          1. **Share-off money.** fennekin-off hit ₽0 before Tilda and again at Orrin, and benched Hariyama to keep starter parity. Check payouts and the price of healing items (piece 15 economy).
          2–3. **Pip and Walt vs. Fennekin: fixed in `ceefa9dc`** (ROM `9ce22a99…`). Pip's Surskit uses Thief, and Fennekin now wins 19/20. Walt is optional, and his Binacle is now Lv 7 with Pickpocket, so Fennekin wins 12/20. Rill is unchanged. Details are in `BALANCE_PLAN.md`.
-         4. **Turtwig at Isla and the Sedge rival.** turtwig-on passes Isla 17/20 and the rival 14/17, with all 3 stalls on Staravia. turtwig-off passes Isla 10/20 and the rival 5/10. Flying against Grass is the natural matchup, but Turtwig with the share off may be too hard here.
+         4. **Isla and the Sedge Flats rival are fixed.** Isla now uses Lv. 18 Roselia without an Oran Berry. Turtwig with Exp. Share on wins 17.0/20 and Froakie with it off wins 10.3/20 in the paired trials. Victor accepted Fennekin's harder battle against Lombre as a type matchup. The Sedge rival now uses Lv. 16 Staravia. See the [balance results](phase7/BALANCE_PLAN.md#islas-roselia).
        - **Still open:** Turtwig before Renn (needs a Stage 1c Turtwig save carried forward), then Stage 2 for the other lines, Stage 3 and the postgame.
 - **World polish to 9 (7):** 96 of the 116 rated maps still have at least one category at 8.
   17. **High priority:** Copperhold City, Wrackford Port's north lawn and the Gym tile-pair hits.

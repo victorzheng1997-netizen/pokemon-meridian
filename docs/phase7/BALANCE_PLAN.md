@@ -141,4 +141,15 @@ Final candidate ROM `9ce22a99fdcd31ea1b7838ecbc6f960227db1d0337ac54b4db71df72bce
 
 ### Isla's Roselia
 
-Victor approved removing the Oran Berry from Isla's Lv. 19 Roselia on 2026-12-02. In paired first-attempt trials on six earned parties per line, Froakie with Exp. Share off improved from 23/120 to 54/120 wins, and Turtwig with Exp. Share on improved from 59/120 to 87/120 (9.8 to 14.5 wins per 20). Both pools still fell below their target bands. Every trial met turn-one starter parity. [Earned-party trials](../../.local/qa/sol-p7-isla/REPORT.md)
+Victor approved removing Roselia's Oran Berry and lowering her from Lv. 19 to Lv. 18 on 2026-12-02. The level change reduces Isla's prize from ₽1,900 to ₽1,800. The table shows pooled first-attempt wins from 20 paired seeds per party across 34 earned parties. All replays met turn-one starter parity. [Earned-party trials](../../.local/qa/sol-p7-isla/REPORT.md#follow-up-on-roselia-at-lv-18-with-no-berry)
+
+| Starter and Exp. Share | Baseline | No berry, Lv. 19 | No berry, Lv. 18 |
+| --- | ---: | ---: | ---: |
+| Turtwig on | 59/120 (9.8/20) | 87/120 (14.5/20) | 102/120 (17.0/20) |
+| Turtwig off | 20/120 (3.3/20) | 29/120 (4.8/20) | 52/120 (8.7/20) |
+| Fennekin on | 64/120 (10.7/20) | 61/120 (10.2/20) | 70/120 (11.7/20) |
+| Fennekin off | 14/80 (3.5/20) | 16/80 (4.0/20) | 18/80 (4.5/20) |
+| Froakie on | 67/120 (11.2/20) | 80/120 (13.3/20) | 81/120 (13.5/20) |
+| Froakie off | 23/120 (3.8/20) | 54/120 (9.0/20) | 62/120 (10.3/20) |
+
+Turtwig with Exp. Share on and Froakie with it off reach their target bands. Victor accepted the Fennekin matchup against Lombre as part of Isla's difficulty. Lombre was the last active opponent in 39 of 50 Fennekin-on losses and 42 of 62 Fennekin-off losses at Lv. 18.
