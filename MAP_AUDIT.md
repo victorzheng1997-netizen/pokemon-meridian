@@ -639,6 +639,19 @@ These are Claude's own layout changes, on ROM `2083ddf9…c2de`. That ROM is Sol
 - **Tree-joint advisories:** these rose on the converted maps, Saltwick 72, Reedbud 38, Cinder 28, Sedge 15 and Old Quarry 16. I checked every newly flagged cell in a marked contact sheet (`work/clusters.png`). The doubled halves on Saltwick's south row and Reedbud's bottom row were real faults and are fixed. The rest are one-column forest edges, native small trees under caps (`1CE`/`1CF` over `1E4`), and rounded tips (`00E`/`00F`). All of them read correctly in mGBA. The validator's 2 × 2 tree model doesn't cover these pieces.
 - **mGBA:** frames from 14 positions match the renders. The Old Quarry fixture inside the forest was moved to the path by the existing Continue relocation, and the renders cover the clearings.
 
+## Claude review: Vs. Seeker rematch tuning (2026-12-02)
+
+Sol's `9cc05002` (Business thread, private ROM `348c654e…4b17`) is **accepted as built**. No layouts changed. [Report](.local/qa/sol-p7-rematch-fixes/REPORT.md)
+
+- **Easier doubles step:** Bea & Bex at Dock open at Lv. 27/29, and Pelipper's Tailwind is now Wide Guard. Glacier gains June & Joe as a Lv. 39/41 pair.
+- **Distinct replay teams:** 20 move changes give the duplicate and plateau teams their own plans, with no level changes. Kitto gets Air Cutter, Energy Ball and Quiver Dance. Noam gets X-Scissor and Rill gets Ice Punch. Garran stays within Lv. 51.
+- **Champion stretch band:** Ivo 60, Ida & Edie 61, Nia & Nils 60. The other 98 Champion parties still peak at 58.
+- **Checks:**
+  - The legality checker reports 0 problems across 987 Pokémon, and the validator passes 144 maps.
+  - The Seeker table and save layout are unchanged byte for byte.
+  - In mGBA, Sol won against Bea & Bex and Ivo, and both wins survived two Save/Continue cycles.
+- **Not exercised:** the AI's use of Wide Guard and the other 23 changed fights.
+
 ## Claude review: Neon piece 15 clinic Mart counters (2026-12-02)
 
 Neon's `6a0e8d43`, private ROM `30633089…2ebf4`, is **accepted as built**. Frames are in `.local/qa/neon-p7-clinics/frames/`.
