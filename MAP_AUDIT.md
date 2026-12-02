@@ -98,7 +98,7 @@ These are the latest category scores per map, collected from every category tabl
 | Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Drowned Gauge Station B2F | 8 | 8 | 8 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Victory Strait | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Victory Road 1F | 8 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Victory Road 1F | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-victory-road-1f-rock-piles-2026-12-02) |
 | Headland Ledge | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Victory Road Upper | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | League Gate | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -852,6 +852,25 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: piece 20, Victory Road 1F rock piles (2026-12-02)
+
+Emerald's Victory Road sets its small rocks (`3602`/`3603`) beside a tall spire (`061F` over `0627`), against a wall. Victory Road 1F had five of these small rocks standing alone on open floor.
+
+- **Change:** I moved the five lone rocks at (19,28), (8,29), (27,29), (6,21) and (24,16) into three native wall piles:
+  - a spire with a rock at the gallery's west end, (3–4, 27–28), against the x 2 wall;
+  - the same at the east end, (32–33, 27–28), against the x 34 wall;
+  - a rock beside the pool hall's existing spire, at (6,18).
+- **What's left:** the walkable floor flecks (`3202`/`3203`) stay as floor variety. No event, path or sight line changed.
+- **Checks:**
+  - The validator passes 144 maps on a clean worktree of `09457c58` plus this layout. The shared tree currently fails only on Business Sol's in-progress Coldrun resize.
+  - Private ROM SHA-256 `f343558b…`.
+  - The mGBA frames at both gallery ends, the pool hall and the channel match the render (`.local/qa/claude-p20/vr1f-ingame.png`).
+- **Scores:**
+  - V 8 → 9: the gallery now has an anchor at each end.
+  - G 8 → 9: the rocks follow Emerald's pile rule.
+  - T 8: the plain stepped corners in the channel and at the hall's west end are still open.
+  - N 8: the long gallery still has no sign pointing the way on.
 
 ## Claude review: piece 21, Sol's rewards and interior drafts (2026-12-02)
 
