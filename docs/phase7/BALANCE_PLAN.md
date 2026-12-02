@@ -205,3 +205,15 @@ The paired projection uses 600 draws per scenario and the scaled EXP formula fro
 ### Wrackyard pond
 
 The fishable pond at (22–26, 30–32) uses the same rod tables by day and night. The Old Rod rolls Wooper or Marill at Lv. 24–26. The Good Rod rolls Barboach, Buizel or Tympole at Lv. 25–28. The Super Rod rolls Quagsire, Floatzel, Palpitoad, Whiscash or Azumarill at Lv. 30–32. The pond uses native per-rod encounter rates, keeps each species' existing earliest availability, and does not alter the land tables. Fishing is an optional source of EXP and Water coverage before Halda.
+
+### Optional treasure and Amulet Coin
+
+Neon's approved placements add 20 one-time pickups, 15 hidden and five visible. The treasure has a total sale value of ₽61,250 at current Mart prices. The total outside the optional Clay Ridges Reserve is ₽58,750. The reserve visit costs ₽500. All locations use distinct saved bits, reusing dormant Emerald item flags without changing the save layout, map IDs or warp slots. [Placements, sale values and flag IDs](../../.local/qa/sol-p7-balance-1202/treasure/install-map.json)
+
+| Act | New pickups | Added sale value |
+| --- | ---: | ---: |
+| 1 | 5 | ₽5,250 |
+| 2 | 7 | ₽23,500 |
+| 3 | 8 | ₽32,500 |
+
+The piece 2 required-route budget was ₽58,664 short of the ₽92,000 League kit. Selling every new pickup outside the reserve can cover that modeled shortfall, before extra spending. Actual income depends on which finds the player makes. Len in Bellmouth gives the Amulet Coin after the Signal Badge. Its holder must participate in a prize-paying battle to double the payout. The gift can be retried if the Bag is full and can be claimed once.

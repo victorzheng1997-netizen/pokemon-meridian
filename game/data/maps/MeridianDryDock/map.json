@@ -48,6 +48,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianDryDock_TM_DrainPunch",
       "flag": "FLAG_MERIDIAN_TM_16"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_DRY_DOCK_NUGGET",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 11,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianDryDock_TreasureNugget",
+      "flag": "FLAG_ITEM_MERIDIAN_DRY_DOCK_NUGGET"
     }
   ],
   "warp_events": [

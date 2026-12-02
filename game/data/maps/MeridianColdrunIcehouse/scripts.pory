@@ -79,3 +79,7 @@ script MeridianColdrunIcehouse_Merrin {
 text MeridianColdrunIcehouse_MerrinLost {
     format("I can't even feel my toes…")
 }
+
+script MeridianColdrunIcehouse_TreasureStarPiece {
+    finditem(ITEM_STAR_PIECE)
+}

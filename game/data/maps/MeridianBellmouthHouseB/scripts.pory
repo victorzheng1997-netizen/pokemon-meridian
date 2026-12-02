@@ -7,7 +7,18 @@ script MeridianBellmouthHouseB_Len {
         msgbox(format("The figures are all lined up till a boat's late. Then you write very small to fit the reason in."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("A bell used to mean one more line in the book. Nowadays it means I'm late for lunch."))
+            if (!flag(FLAG_MERIDIAN_AMULET_COIN)) {
+                msgbox(format("Four BADGES and still balancing your own travel ledger? Take my old AMULET COIN. Let a Pokémon hold it in battle and your prize money doubles."))
+                giveitem(ITEM_AMULET_COIN)
+                if (var(VAR_RESULT)) {
+                    setflag(FLAG_MERIDIAN_AMULET_COIN)
+                } else {
+                    msgbox(format("Your Bag's full. Clear a slot and come back for it."))
+                }
+            } else {
+                msgbox(format("Keep that AMULET COIN on a Pokémon that sees the field. Good bookkeeping pays for a lot of medicine."))
+                msgbox(format("A bell used to mean one more line in the book. Nowadays it means I'm late for lunch."))
+            }
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("Carbon paper gets blue on your hands. PELL never could get it all off."))

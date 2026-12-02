@@ -176,6 +176,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianCinderQuay_TownHouseSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 39,
+      "y": 20,
+      "elevation": 3,
+      "item": "ITEM_PEARL",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_CINDER_QUAY_PEARL"
     }
   ]
 }

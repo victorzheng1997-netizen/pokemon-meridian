@@ -151,6 +151,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianSedgeFlats_QuaySign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 38,
+      "y": 21,
+      "elevation": 3,
+      "item": "ITEM_PEARL",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_SEDGE_FLATS_PEARL"
     }
   ]
 }

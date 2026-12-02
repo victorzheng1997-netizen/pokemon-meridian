@@ -131,6 +131,14 @@
       "elevation": 3,
       "item": "ITEM_ANTIDOTE",
       "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_ROUTE1_ANTIDOTE"
+    },
+    {
+      "type": "hidden_item",
+      "x": 6,
+      "y": 2,
+      "elevation": 3,
+      "item": "ITEM_TINY_MUSHROOM",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_BRACKISH_TINY_MUSHROOM"
     }
   ]
 }

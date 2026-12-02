@@ -406,6 +406,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianCrownLanding_FerryNotice"
+    },
+    {
+      "type": "hidden_item",
+      "x": 4,
+      "y": 40,
+      "elevation": 3,
+      "item": "ITEM_BIG_PEARL",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_CROWN_LANDING_BIG_PEARL"
     }
   ]
 }

@@ -62,3 +62,7 @@ text MeridianVictoryRoad1F_MarlRematchIntro {
 script MeridianVictoryRoad1F_TM_Earthquake {
     finditem(ITEM_TM_EARTHQUAKE)
 }
+
+script MeridianVictoryRoad1F_TreasureStarPiece {
+    finditem(ITEM_STAR_PIECE)
+}

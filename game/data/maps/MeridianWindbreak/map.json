@@ -179,6 +179,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianWindbreak_LookoutSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 17,
+      "elevation": 3,
+      "item": "ITEM_BIG_MUSHROOM",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_WINDBREAK_BIG_MUSHROOM"
     }
   ]
 }

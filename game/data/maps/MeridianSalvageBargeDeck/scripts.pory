@@ -33,3 +33,7 @@ text MeridianSalvageBargeDeck_HobLost {
 script MeridianSalvageBargeDeck_TM_IronHead {
     finditem(ITEM_TM_IRON_HEAD)
 }
+
+script MeridianSalvageBargeDeck_TreasureNugget {
+    finditem(ITEM_NUGGET)
+}

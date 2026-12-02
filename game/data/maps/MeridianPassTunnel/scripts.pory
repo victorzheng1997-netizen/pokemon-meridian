@@ -39,3 +39,7 @@ text MeridianPassTunnel_CasperRematchIntro {
 text MeridianPassTunnel_KirstyRematchIntro {
     format("I could hear your steps from the far end. Up for another battle?")
 }
+
+script MeridianPassTunnel_TreasureNugget {
+    finditem(ITEM_NUGGET)
+}

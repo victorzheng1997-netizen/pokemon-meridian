@@ -405,6 +405,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianCopperhold_CommonsSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 50,
+      "y": 19,
+      "elevation": 3,
+      "item": "ITEM_NUGGET",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_COPPERHOLD_NUGGET"
     }
   ]
 }

@@ -38,3 +38,7 @@ script MeridianDryDock_WarehouseDoor {
 script MeridianDryDock_TM_DrainPunch {
     finditem(ITEM_TM_DRAIN_PUNCH)
 }
+
+script MeridianDryDock_TreasureNugget {
+    finditem(ITEM_NUGGET)
+}
