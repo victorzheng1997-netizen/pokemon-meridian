@@ -16811,27 +16811,167 @@ diff --git a/src/overworld.c b/src/overworld.c
              position = GetMeridianShoreResumePosition(location->mapNum, position, sResumePositions[location->mapNum]);
          else if (location->mapNum == MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_1F)
                && UNPACK_ELEVATION(block) == ELEVATION_MULTI_LEVEL)
+diff --git a/graphics/frontier_pass/map_screen.png b/graphics/frontier_pass/map_screen.png
+index 64061d45a9649733f8d14f73c874f3f0aab120a1..359bb7f268314301c689b62a190cc0d6cf75cc75 100644
+GIT binary patch
+delta 2355
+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
+Z{{=edP)?^F-Y)<E002ovPDHLkV1izYHxU2;
+
+delta 3259
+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
+
 diff --git a/src/frontier_pass.c b/src/frontier_pass.c
+index 7916e345..973207f7 100644
 --- a/src/frontier_pass.c
 +++ b/src/frontier_pass.c
-@@ -868,6 +868,9 @@
-             if (i >= CURSOR_AREA_SYMBOL - 1 && sPassData->facilitySymbols[i - CURSOR_AREA_SYMBOL + 1] == 0)
-                 break;
+@@ -535,22 +535,30 @@ static const u8 *const sPassAreaDescriptions[CURSOR_AREA_COUNT + 1] =
+     [CURSOR_AREA_COUNT]          = gText_EmptyString7,
+ };
 
-+            if (i + 1 == CURSOR_AREA_MAP)
-+                return CURSOR_AREA_NOTHING;
+-struct
++static const u8 sGullsRestTowerDesc[] = _("See how many battles you can win\nin a row!");
++static const u8 sGullsRestDomeDesc[] = _("Enter a tournament. Pick two\nPokémon for each match.");
++static const u8 sGullsRestPalaceDesc[] = _("Your Pokémon choose their\nown moves.");
++static const u8 sGullsRestArenaDesc[] = _("If both Pokémon last three\nturns, the judges decide.");
++static const u8 sGullsRestFactoryDesc[] = _("Battle with rental Pokémon.");
++static const u8 sGullsRestPikeDesc[] = _("Choose a path and see what\nwaits inside.");
++static const u8 sGullsRestPyramidDesc[] = _("Explore and find your way\nto the top.");
 +
-             return i + 1;
-         }
-     }
-@@ -958,7 +961,6 @@
-         DestroyTask(taskId);
-         SetMainCallback2(CB2_ShowFrontierPassFeature);
-         break;
--    case CURSOR_AREA_MAP:
-     case CURSOR_AREA_CARD:
-         sPassData->areaToShow = cursorArea;
-         gTasks[taskId].func = Task_PassAreaZoom;
++static const struct
+ {
+     const u8 *name;
+     const u8 *description;
+     s16 x;
+     s16 y;
+     u8 animNum;
+-} static const sMapLandmarks[NUM_FRONTIER_FACILITIES] =
+-{
+-    [FRONTIER_FACILITY_TOWER]   = {gText_BattleTower3,   gText_BattleTowerDesc,    89,  40, MAP_INDICATOR_SQUARE},
+-    [FRONTIER_FACILITY_DOME]    = {gText_BattleDome2,    gText_BattleDomeDesc,     33,  42, MAP_INDICATOR_SQUARE},
+-    [FRONTIER_FACILITY_PALACE]  = {gText_BattlePalace2,  gText_BattlePalaceDesc,  120,  86, MAP_INDICATOR_RECTANGLE},
+-    [FRONTIER_FACILITY_ARENA]   = {gText_BattleArena2,   gText_BattleArenaDesc,   114,  59, MAP_INDICATOR_RECTANGLE},
+-    [FRONTIER_FACILITY_FACTORY] = {gText_BattleFactory2, gText_BattleFactoryDesc,  25,  67, MAP_INDICATOR_RECTANGLE},
+-    [FRONTIER_FACILITY_PIKE]    = {gText_BattlePike2,    gText_BattlePikeDesc,     57,  57, MAP_INDICATOR_SQUARE},
+-    [FRONTIER_FACILITY_PYRAMID] = {gText_BattlePyramid2, gText_BattlePyramidDesc, 134,  41, MAP_INDICATOR_SQUARE},
++} sMapLandmarks[NUM_FRONTIER_FACILITIES] =
++{
++    [FRONTIER_FACILITY_TOWER]   = {gText_BattleTower3,   sGullsRestTowerDesc,   106,  50, MAP_INDICATOR_SQUARE},
++    [FRONTIER_FACILITY_DOME]    = {gText_BattleDome2,    sGullsRestDomeDesc,     46,  50, MAP_INDICATOR_SQUARE},
++    [FRONTIER_FACILITY_PALACE]  = {gText_BattlePalace2,  sGullsRestPalaceDesc,   90,  52, MAP_INDICATOR_SQUARE},
++    [FRONTIER_FACILITY_ARENA]   = {gText_BattleArena2,   sGullsRestArenaDesc,   128,  77, MAP_INDICATOR_RECTANGLE},
++    [FRONTIER_FACILITY_FACTORY] = {gText_BattleFactory2, sGullsRestFactoryDesc,  32,  67, MAP_INDICATOR_SQUARE},
++    [FRONTIER_FACILITY_PIKE]    = {gText_BattlePike2,    sGullsRestPikeDesc,     64,  56, MAP_INDICATOR_SQUARE},
++    [FRONTIER_FACILITY_PYRAMID] = {gText_BattlePyramid2, sGullsRestPyramidDesc, 127,  53, MAP_INDICATOR_SQUARE},
+ };
+
+ static void ResetGpuRegsAndBgs(void)
 diff --git a/include/config/battle.h b/include/config/battle.h
 --- a/include/config/battle.h
 +++ b/include/config/battle.h
