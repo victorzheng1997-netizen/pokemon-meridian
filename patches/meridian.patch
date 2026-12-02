@@ -54590,3 +54590,86 @@ index 3350bcbf..773afa06 100644
  bool8 UpdateVsSeekerStepCounter(void)
  {
  #if FREE_MATCH_CALL == FALSE
+diff --git a/src/strings.c b/src/strings.c
+--- a/src/strings.c
++++ b/src/strings.c
+@@ -43,7 +43,7 @@
+ ALIGNED(4) const u8 gText_AButtonExit[] = _("{A_BUTTON}EXIT");
+ const u8 gText_Boy[] = _("BOY");
+ const u8 gText_Girl[] = _("GIRL");
+-const u8 gText_ThisIsAPokemon[] = _("This is what we call a “POKéMON.”{PAUSE 96}\p");
++const u8 gText_ThisIsAPokemon[] = _("Lotad is a good survey partner.{PAUSE 96}\p");
+ const u8 gText_5MarksPokemon[] = _("????? POKéMON");
+ const u8 gText_CryOf[] = _("CRY OF");
+ const u8 gText_SizeComparedTo[] = _("SIZE COMPARED TO ");
+@@ -101,7 +101,7 @@
+ const u8 gText_TossHowManyVar1s[] = _("Toss out how many\n{STR_VAR_1}?");
+ const u8 gText_ThrewAwayVar2Var1s[] = _("Threw away {STR_VAR_2}\n{STR_VAR_1}.");
+ const u8 gText_ConfirmTossItems[] = _("Is it okay to\nthrow away {STR_VAR_2}\n{STR_VAR_1}?");
+-const u8 gText_DadsAdvice[] = _("DAD's advice…\n{PLAYER}, there's a time and place for\leverything!{PAUSE_UNTIL_PRESS}");
++const u8 gText_DadsAdvice[] = _("AUNT JUNE's advice…\n{PLAYER}, there's a time and place for\leverything!{PAUSE_UNTIL_PRESS}");
+ const u8 gText_PlayerUsedVar2[] = _("{PLAYER} used the\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}");
+ const u8 gText_RepelEffectsLingered[] = _("But the effects of a REPEL\nlingered from earlier.{PAUSE_UNTIL_PRESS}");
+ const u8 gText_LureEffectsLingered[] = _("But the effects of a Lure\nlingered from earlier.{PAUSE_UNTIL_PRESS}");
+@@ -724,7 +724,7 @@
+ const u8 gText_BattlePoints[] = _("Battle Points");
+ const u8 gText_UnusedCancel[] = _("CANCEL"); // Unused
+ const u8 gText_EmptyString7[] = _("");
+-const u8 gText_CheckFrontierMap[] = _("Check BATTLE FRONTIER MAP.");
++const u8 gText_CheckFrontierMap[] = _("Check the GULL'S REST map.");
+ const u8 gText_CheckTrainerCard[] = _("Check TRAINER CARD.");
+ const u8 gText_ViewRecordedBattle[] = _("View recorded battle.");
+ const u8 gText_PutAwayFrontierPass[] = _("Put away the FRONTIER PASS.");
+diff --git a/src/data/script_menu.h b/src/data/script_menu.h
+--- a/src/data/script_menu.h
++++ b/src/data/script_menu.h
+@@ -722,7 +722,7 @@
+ 
+ static const struct MenuAction MultichoiceList_BattlePikeRules[] =
+ {
+-    {COMPOUND_STRING("POKéNAV AND BAG")},
++    {COMPOUND_STRING("BAG")},
+     {COMPOUND_STRING("HELD ITEMS")},
+     {COMPOUND_STRING("POKéMON ORDER")},
+     {gText_Exit},
+diff --git a/data/maps/BattleFrontier_BattlePikeLobby/scripts.inc b/data/maps/BattleFrontier_BattlePikeLobby/scripts.inc
+--- a/data/maps/BattleFrontier_BattlePikeLobby/scripts.inc
++++ b/data/maps/BattleFrontier_BattlePikeLobby/scripts.inc
+@@ -420,7 +420,7 @@
+ 	.string "Which heading do you want to read?$"
+ 
+ BattleFrontier_BattlePikeLobby_Text_ExplainPokenavBagRules:
+-	.string "The BAG and POKéNAV may not be used\n"
++	.string "The BAG cannot be used\n"
+ 	.string "during a Battle Choice challenge.$"
+ 
+ BattleFrontier_BattlePikeLobby_Text_ExplainHeldItemRules:
+diff --git a/data/maps/BattleFrontier_RankingHall/scripts.inc b/data/maps/BattleFrontier_RankingHall/scripts.inc
+--- a/data/maps/BattleFrontier_RankingHall/scripts.inc
++++ b/data/maps/BattleFrontier_RankingHall/scripts.inc
+@@ -104,7 +104,7 @@
+ 	.string "This is the RANKING HALL.\p"
+ 	.string "This is where we recognize the immortal\n"
+ 	.string "TRAINERS who left great records in\l"
+-	.string "BATTLE FRONTIER events.$"
++	.string "GAUNTLET events.$"
+ 
+ BattleFrontier_RankingHall_Text_DomePikeFactoryRecords:
+ 	.string "BATTLE DOME, BATTLE PIKE,\n"
+diff --git a/src/tv.c b/src/tv.c
+--- a/src/tv.c
++++ b/src/tv.c
+@@ -3169,6 +3169,13 @@
+ 
+ void GetMomOrDadStringForTVMessage(void)
+ {
++    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_HOME)
++     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_HOME))
++    {
++        StringCopy(gStringVar1, COMPOUND_STRING("AUNT JUNE"));
++        return;
++    }
++
+     // If the player is checking the TV in their house it will only refer to their Mom.
+     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
+     {
