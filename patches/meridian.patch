@@ -51446,3 +51446,26 @@ diff --git a/src/overworld.c b/src/overworld.c
      }
 
      const struct WarpData *resume = UseContinueGameWarp() ? continueWarp : location;
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18760,5 +18760,6 @@
+ Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+-- Bug Bite
++- Infestation
++- Sticky Web
+
+ Wingull
+@@ -18871,8 +18872,8 @@
+ - Withdraw
+
+-Rockruff @ Oran Berry
+-Level: 15
++Rockruff
++Level: 14
+ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+-- Rock Tomb
++- Rock Throw
+ - Tackle
+ - Leer

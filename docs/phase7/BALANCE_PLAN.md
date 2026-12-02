@@ -106,3 +106,10 @@ Finish and review pieces 13–15 one slice at a time, with a single shared-engin
 **Size.** Large QA pass on the frozen shared ROM. Use its matching ELF for logging. Rebuild only for fixes that change the candidate.
 
 **Piece 14 follow-ups for Neon.** Run Petra's ace+2 comparison with Froakie and Turtwig, falling back to ace+4 if required. The existing Petra checkpoint covers Fennekin only. The inherited Fennekin earned bands gave 0/20 at both Gemma (starter / party max 12 / 12) and Orrin (21 / 21). Record those as early pacing observations and apply the ace+2 and ace+4 guide gates separately. Produce earned pre-Renn checkpoints for Froakie and Turtwig as part of the New Game progression, then test Renn on those parties.
+
+### Act 1 tuning after Stage 1b
+
+- Lio's Lv. 5 Dewpider replaces Bug Bite with Infestation and Sticky Web. Infestation reduces the direct damage against Turtwig, and Sticky Web gives Dewpider a turn it can spend setting a hazard. Infestation alone won only 3 of 20 trials for Turtwig. Pairing it with Water Gun made the same fight unwinnable for Fennekin in the sample. The final moves are legal by Gen 9 level-up and breeding, respectively.
+- Gemma's Rockruff drops its Oran Berry and uses Rock Throw. The Lv. 15 candidates won 2 of 20 for Fennekin with the item change alone and 9 of 20 after the move change, both below the 10-win target. Moving Rockruff to Lv. 14 brought Fennekin to 14 wins and Froakie to 20 at their earned Lv. 13 checkpoints. Rock Throw is legal from Lv. 12, and Gemma still awards the Rock Tomb TM.
+
+The comparisons used 20 paired frame delays and checked the actual RNG values, with turn-one starter parity in every trial. The targeted checks use earned parties and do not replace the campaign reruns. [Paired results and ROM hashes](../../.local/qa/sol-p7-stage1-balance/REPORT.md)
