@@ -10,7 +10,7 @@ These are the latest category scores per map, collected from every category tabl
 | --- | -: | -: | -: | -: | -: | -: | -: | -: | --- |
 | Seabell Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Player's Home | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
-| Larch's Lab | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Larch's Lab | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [re-review](#claude-re-review-larchs-lab-furniture-2026-12-02) |
 | Route 1 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
 | Lantern Center | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Route 2 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
@@ -1190,3 +1190,26 @@ Phase 7 piece 8 by Sol (`1eb4f1a`, `d0ce102`), with Claude's dialogue edits in t
   - `validate-content.py` passes 144 maps, and the trainer legality check reports 0 problems.
 - **Left for piece 5:** the diploma screen still says HOENN, and the Meridian giver isn't set yet.
 - **Not tested:** a live capture-RNG trial, and a full 181-entry collection run.
+
+## Claude re-review: Larch's Lab furniture (2026-12-02)
+
+Victor flagged the lab's tables and the floating Poké Balls. The earlier 9 was too generous. The furniture was built from fragments.
+
+- **What was wrong:**
+  - The starter "table" was five one-tile desk bottoms (`24B`/`24D`), so the balls sat on a white ring cut into the tile tops.
+  - The wall desk held only the bottom half of Birch's round machine (`21C`–`21E`, without `214`–`216`).
+  - Both side desks lacked their top pieces, and each had two different chairs stacked.
+  - The Log desk ended in a vertical-desk piece.
+  - Stray desk legs (`222`) stood at the wall base.
+  - Cabinet tops under both bookshelves had no body.
+- **What changed (layout only, same 15×11 size, no event moved):**
+  - The starter table is Emerald's postgame starter table from Birch's lab (`LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_WITH_TABLE`): top `293 294 295`, walkable legs `29B 29C 29D`, widened to five tiles with middle pieces under the balls at (5,6), (7,6) and (9,6).
+  - The wall desk is Birch's computer desk and book table.
+  - The Log desk at (2–4,4–5) is a book table.
+  - The west and east desks use Birch's 3-tile desks, each with one chair.
+  - The full round machine and printer stand at (11–13,6–7).
+  - The cabinets under the shelves are finished with `228`/`204`.
+  - Floor uses elevation 3, and furniture uses elevation 0 with collision, as in Birch's lab.
+- **mGBA, private build `18cae560…`:** played a new game into the lab. The balls rest on the table. Chose Fennekin through the Yes/No prompt and received the 3 Potions. Read the Log from (5,4), talked to Larch from (8,5), and walked to both side desks. `validate-content.py` passes 153 maps. [Frame](.local/qa/claude-p25-lab/ingame-before-after-choice.png) · [layout](.local/qa/claude-p25-lab/lab-new.png)
+- **Score:** 9 in every category, re-earned on this layout. Not tested: the postgame starter gifts at the table. That script doesn't touch the tiles.
+
