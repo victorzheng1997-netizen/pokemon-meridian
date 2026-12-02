@@ -9,7 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[1]
 EVIDENCE = ROOT / ".local/qa/sol-p7-gates-b"
 CASES = {

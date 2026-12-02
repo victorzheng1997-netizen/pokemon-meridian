@@ -34,8 +34,7 @@ DROP_BEHAVIORS = {
 }
 BATTLE_OPS = {"trainerbattle", "dotrainerbattle", "setwildbattle", "dowildbattle",
               "settagbattle", "dotagbattle", "setmultitrainerbattle", "multi_do_fixed"}
-SCENE_SPECIALS = {"MeridianPlayRayquazaDescent", "MeridianResolveStarterChoice",
-                  "StartGroudonKyogreBattle", "ChooseStarter"}
+SCENE_SPECIALS = {"MeridianPlayRayquazaDescent", "StartGroudonKyogreBattle", "ChooseStarter"}
 TRAVEL_OPS = gates.WARP | {"setwarp", "setdynamicwarp", "setescape", "setrespawn", "setmaplayoutindex"}
 
 

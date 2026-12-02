@@ -35,7 +35,7 @@ POSITION = {"setobjectxy", "setobjectxyperm", "copyobjectxytoperm", "removeobjec
 PASSIVE_SPECIALS = {
     "HealPlayerParty", "SetUnlockedPokedexFlags", "WaitWeather", "ShakeCamera",
     "SpawnCameraObject", "RemoveCameraObject",
-    "MeridianPlayRayquazaDescent", "MeridianResolveStarterChoice", "DrawWholeMapView",
+    "MeridianPlayRayquazaDescent", "DrawWholeMapView",
     "MeridianSurveyFormatLog", "MeridianSurveyStageMoonlight", "MeridianSurveyEndMoonlight",
     "MeridianSurveyMarkWildFateful",
     "SavePlayerParty", "LoadPlayerParty", "ReducePlayerPartyToSelectedMons", "CallFrontierUtilFunc",
