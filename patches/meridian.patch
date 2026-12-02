@@ -51955,3 +51955,421 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +Roselia
 +Level: 18
  - Magical Leaf
+diff --git a/include/battle.h b/include/battle.h
+--- a/include/battle.h
++++ b/include/battle.h
+@@ -478,14 +478,21 @@
+     bool8 activated[MAX_BATTLERS_COUNT][GIMMICKS_COUNT]; // stores whether a trainer has used gimmick
+ };
+
++enum HeldItemOrigin
++{
++    ITEM_ORIGIN_NONE,
++    ITEM_ORIGIN_PLAYER, // ITEM_ORIGIN_PLAYER + original party slot
++    ITEM_ORIGIN_NPC = ITEM_ORIGIN_PLAYER + PARTY_SIZE,
++};
++
+ struct LostItem
+ {
+     enum Item originalItem;
+     u16 stolen:1;
+     u16 restoreAfterBattle:1;
+     u16 wildItemPending:1;
+-    u16 heldTrainerItem:1;
+-    u16 usedTrainerItem:1;
++    u16 heldItemOrigin:4;
++    u16 usedItemOrigin:4;
+ };
+
+ struct BattleVideo {
+@@ -683,6 +690,7 @@
+     struct Illusion illusion[MAX_BATTLERS_COUNT];
+     enum BattlerId soulheartBattlerId;
+     struct LostItem itemLost[MAX_BATTLE_TRAINERS][PARTY_SIZE];
++    bool8 trainerBattlePlayerItemsRestored;
+     u8 blunderPolicy:1; // should blunder policy activate
+     u8 redCardActivated :1;
+     u8 snatchedMoveIsUsed:1;
+diff --git a/include/battle_util.h b/include/battle_util.h
+--- a/include/battle_util.h
++++ b/include/battle_util.h
+@@ -185,6 +185,7 @@
+ bool32 IsSheerForceAffected(enum Move move, enum Ability ability);
+ void SetItemsToRestoreAfterBattle(enum BattleTrainer trainer, u32 partySlot);
+ void TryRestoreHeldItems(void);
++void RestoreTrainerBattlePlayerItems(void);
+ void RestoreCaughtWildMonHeldItem(struct Pokemon *mon, enum BattlerId battler);
+ struct LostItem *GetLostItemState(enum BattleTrainer trainer, u32 slot);
+ struct LostItem *GetBattlerLostItemState(enum BattlerId battler);
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -399,7 +399,7 @@
+ #define FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED                    0x149
+ #define FLAG_MERIDIAN_CINDER_SUPPLIES_RECEIVED                    0x14A
+ #define FLAG_MERIDIAN_BELLMOUTH_SUPPLIES_RECEIVED                 0x14B
+-#define FLAG_WONDER_CARD_UNUSED_16           0x14C
++#define FLAG_MERIDIAN_GIFT_RECEIPTS_REPAIRED                     0x14C
+ #define FLAG_WONDER_CARD_UNUSED_17           0x14D
+ #define NUM_WONDER_CARD_FLAGS                (1 + FLAG_WONDER_CARD_UNUSED_17 - FLAG_RECEIVED_AURORA_TICKET)
+
+diff --git a/src/battle_move_resolution.c b/src/battle_move_resolution.c
+--- a/src/battle_move_resolution.c
++++ b/src/battle_move_resolution.c
+@@ -4262,7 +4262,7 @@
+
+                 gLastUsedItem = gBattleMons[battlerDef].item;
+                 gBattleMons[battlerDef].item = ITEM_NONE;
+-                GetBattlerLostItemState(battlerDef)->heldTrainerItem = FALSE;
++                GetBattlerLostItemState(battlerDef)->heldItemOrigin = ITEM_ORIGIN_NONE;
+                 if (gBattleMons[battlerDef].ability != ABILITY_GORILLA_TACTICS)
+                     gBattleStruct->choicedMove[battlerDef] = MOVE_NONE;
+                 CheckSetUnburden(battlerDef);
+@@ -4897,8 +4897,8 @@
+                     {
+                         StealTargetItem(battlerDef, cv->battlerAtk, itemToSteal, FALSE); // Don't change cv->battlerAtk's item
+                         struct LostItem *source = GetLostItemState(GetBattlerTrainer(cv->battlerAtk), originalAttackerPartyId);
+-                        GetBattlerLostItemState(battlerDef)->heldTrainerItem = source->heldTrainerItem;
+-                        source->heldTrainerItem = FALSE;
++                        GetBattlerLostItemState(battlerDef)->heldItemOrigin = source->heldItemOrigin;
++                        source->heldItemOrigin = ITEM_ORIGIN_NONE;
+
+                         PREPARE_MON_NICK_WITH_PREFIX_LOWER_BUFFER(gBattleTextBuff2, cv->battlerAtk, originalAttackerPartyId);
+
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -4413,7 +4413,7 @@
+      && GetMoveEffect(gCurrentMove) != EFFECT_CORROSIVE_GAS)
+         RecordUsedHeldItem(battler, itemId);
+     else
+-        GetBattlerLostItemState(battler)->heldTrainerItem = FALSE;
++        GetBattlerLostItemState(battler)->heldItemOrigin = ITEM_ORIGIN_NONE;
+
+     if (GetItemPocket(itemId) == POCKET_BERRIES && GetBattlerAbility(battler) == ABILITY_CUD_CHEW)
+     {
+@@ -7093,9 +7093,9 @@
+
+             struct LostItem *attacker = GetBattlerLostItemState(gBattlerAttacker);
+             struct LostItem *target = GetBattlerLostItemState(gBattlerTarget);
+-            bool32 attackerItemFromTrainer = attacker->heldTrainerItem;
+-            attacker->heldTrainerItem = target->heldTrainerItem;
+-            target->heldTrainerItem = attackerItemFromTrainer;
++            enum HeldItemOrigin attackerItemOrigin = attacker->heldItemOrigin;
++            attacker->heldItemOrigin = target->heldItemOrigin;
++            target->heldItemOrigin = attackerItemOrigin;
+
+             gBattleMons[gBattlerAttacker].item = oldItemDef;
+             gBattleMons[gBattlerTarget].item = oldItemAtk;
+@@ -7558,6 +7558,9 @@
+     enum Item heldItem;
+     u8 lvlDivBy10;
+     enum Ability ability;
++
++    // Pickup uses the items the party will keep after leaving the battle.
++    RestoreTrainerBattlePlayerItems();
+
+     if (!InBattlePike()) // No items in Battle Pike.
+     {
+@@ -7744,8 +7747,8 @@
+         gLastUsedItem = *usedHeldItem;
+         *usedHeldItem = ITEM_NONE;
+         struct LostItem *sourceItem = GetBattlerLostItemState(source);
+-        GetBattlerLostItemState(gBattlerAttacker)->heldTrainerItem = sourceItem->usedTrainerItem;
+-        sourceItem->usedTrainerItem = FALSE;
++        GetBattlerLostItemState(gBattlerAttacker)->heldItemOrigin = sourceItem->usedItemOrigin;
++        sourceItem->usedItemOrigin = ITEM_ORIGIN_NONE;
+         gBattleMons[gBattlerAttacker].item = gLastUsedItem;
+         gBattleMons[gBattlerAttacker].volatiles.unburdenActive = FALSE;
+
+@@ -10307,8 +10310,8 @@
+         gLastUsedItem = *usedHeldItem;
+         *usedHeldItem = ITEM_NONE;
+         struct LostItem *lostItem = GetBattlerLostItemState(gBattlerTarget);
+-        lostItem->heldTrainerItem = lostItem->usedTrainerItem;
+-        lostItem->usedTrainerItem = FALSE;
++        lostItem->heldItemOrigin = lostItem->usedItemOrigin;
++        lostItem->usedItemOrigin = ITEM_ORIGIN_NONE;
+         gBattleMons[gBattlerTarget].item = gLastUsedItem;
+         gBattleMons[gBattlerTarget].volatiles.unburdenActive = FALSE;
+
+diff --git a/src/battle_set_effect.c b/src/battle_set_effect.c
+--- a/src/battle_set_effect.c
++++ b/src/battle_set_effect.c
+@@ -457,7 +457,7 @@
+     {
+         gLastUsedItem = gBattleMons[se->effectBattler].item;
+         gBattleMons[se->effectBattler].item = ITEM_NONE;
+-        GetBattlerLostItemState(se->effectBattler)->heldTrainerItem = FALSE;
++        GetBattlerLostItemState(se->effectBattler)->heldItemOrigin = ITEM_ORIGIN_NONE;
+         CheckSetUnburden(se->effectBattler);
+
+         BtlController_EmitSetMonData(se->effectBattler, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[se->effectBattler].item), &gBattleMons[se->effectBattler].item);
+@@ -480,7 +480,7 @@
+         // target loses their berry
+         gLastUsedItem = gBattleMons[se->effectBattler].item;
+         gBattleMons[se->effectBattler].item = ITEM_NONE;
+-        GetBattlerLostItemState(se->effectBattler)->heldTrainerItem = FALSE;
++        GetBattlerLostItemState(se->effectBattler)->heldItemOrigin = ITEM_ORIGIN_NONE;
+         CheckSetUnburden(se->effectBattler);
+
+         BtlController_EmitSetMonData(se->effectBattler, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[se->effectBattler].item), &gBattleMons[se->effectBattler].item);
+diff --git a/src/battle_util.c b/src/battle_util.c
+--- a/src/battle_util.c
++++ b/src/battle_util.c
+@@ -3805,7 +3805,7 @@
+                     gBattleScripting.battler = battler;
+                     gLastUsedItem = GetBattlerPartyState(battler)->usedHeldItem;
+                     GetBattlerPartyState(battler)->usedHeldItem = ITEM_NONE;
+-                    GetBattlerLostItemState(battler)->usedTrainerItem = FALSE;
++                    GetBattlerLostItemState(battler)->usedItemOrigin = ITEM_ORIGIN_NONE;
+                     BattleScriptCall(BattleScript_CudChewActivates);
+                     effect++;
+                 }
+@@ -9322,16 +9322,23 @@
+ void TransferHeldItemOrigin(enum BattlerId from, enum BattlerId to)
+ {
+     struct LostItem *source = GetBattlerLostItemState(from);
+-    GetBattlerLostItemState(to)->heldTrainerItem = source->heldTrainerItem;
+-    source->heldTrainerItem = FALSE;
++    GetBattlerLostItemState(to)->heldItemOrigin = source->heldItemOrigin;
++    source->heldItemOrigin = ITEM_ORIGIN_NONE;
+ }
+
+ void RecordUsedHeldItem(enum BattlerId battler, enum Item item)
+ {
+     struct LostItem *lostItem = GetBattlerLostItemState(battler);
+     GetBattlerPartyState(battler)->usedHeldItem = item;
+-    lostItem->usedTrainerItem = lostItem->heldTrainerItem;
+-    lostItem->heldTrainerItem = FALSE;
++    lostItem->usedItemOrigin = lostItem->heldItemOrigin;
++    lostItem->heldItemOrigin = ITEM_ORIGIN_NONE;
++}
++
++static bool32 TracksTrainerBattleItems(void)
++{
++    return B_RETURN_STOLEN_NPC_ITEMS >= GEN_5
++        && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
++        && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK));
+ }
+
+ void SetItemsToRestoreAfterBattle(enum BattleTrainer trainer, u32 partySlot)
+@@ -9341,18 +9348,55 @@
+     struct LostItem *lostItem = GetLostItemState(trainer, partySlot);
+     lostItem->originalItem = GetMonData(&gParties[trainer][partySlot], MON_DATA_HELD_ITEM);
+     lostItem->restoreAfterBattle = B_RESTORE_HELD_BATTLE_ITEMS >= GEN_9 || B_TRAINERS_KNOCK_OFF_ITEMS;
+-    lostItem->heldTrainerItem = B_RETURN_STOLEN_NPC_ITEMS >= GEN_5
+-                             && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+-                             && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
+-                             && (trainer == B_TRAINER_OPPONENT_A || trainer == B_TRAINER_OPPONENT_B)
+-                             && lostItem->originalItem != ITEM_NONE;
+-    lostItem->usedTrainerItem = FALSE;
++    lostItem->heldItemOrigin = ITEM_ORIGIN_NONE;
++    if (lostItem->originalItem != ITEM_NONE && TracksTrainerBattleItems())
++        lostItem->heldItemOrigin = trainer == B_TRAINER_PLAYER ? ITEM_ORIGIN_PLAYER + partySlot : ITEM_ORIGIN_NPC;
++    lostItem->usedItemOrigin = ITEM_ORIGIN_NONE;
++}
++
++void RestoreTrainerBattlePlayerItems(void)
++{
++    if (!TracksTrainerBattleItems() || gBattleStruct->trainerBattlePlayerItemsRestored)
++        return;
++    gBattleStruct->trainerBattlePlayerItemsRestored = TRUE;
++
++    // Resolve every instance before writing back to the player party. A Berry
++    // counts only if a battler still holds it, including after Recycle.
++    bool8 intact[PARTY_SIZE] = { FALSE };
++    for (enum BattleTrainer trainer = B_TRAINER_PLAYER; trainer < MAX_BATTLE_TRAINERS; trainer++)
++    {
++        for (u32 slot = 0; slot < PARTY_SIZE; slot++)
++        {
++            enum HeldItemOrigin origin = GetLostItemState(trainer, slot)->heldItemOrigin;
++            if (origin >= ITEM_ORIGIN_PLAYER && origin < ITEM_ORIGIN_NPC)
++            {
++                u32 owner = origin - ITEM_ORIGIN_PLAYER;
++                enum Item item = GetMonData(&gParties[trainer][slot], MON_DATA_HELD_ITEM);
++                if (item == GetLostItemState(B_TRAINER_PLAYER, owner)->originalItem)
++                    intact[owner] = TRUE;
++            }
++        }
++    }
++
++    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
++    {
++        const struct LostItem *state = GetLostItemState(B_TRAINER_PLAYER, slot);
++        enum Item item = ITEM_NONE;
++        if (intact[slot] || ((state->restoreAfterBattle || state->stolen)
++                          && GetItemPocket(state->originalItem) != POCKET_BERRIES))
++            item = state->originalItem;
++        if (item != ITEM_NONE || state->heldItemOrigin != ITEM_ORIGIN_NONE)
++            SetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_HELD_ITEM, &item);
++    }
+ }
+
+ void TryRestoreHeldItems(void)
+ {
++    RestoreTrainerBattlePlayerItems();
+     for (enum BattleTrainer trainer = 0; trainer < gBattlersCount; trainer++)
+     {
++        if (trainer == B_TRAINER_PLAYER && TracksTrainerBattleItems())
++            continue;
+         for (u32 partySlot = 0; partySlot < PARTY_SIZE; partySlot++)
+         {
+             struct LostItem *lostItem = GetLostItemState(trainer, partySlot);
+@@ -9361,16 +9405,6 @@
+             if (lostItem->wildItemPending)
+             {
+                 AddBagItem(originaItem, 1);
+-                continue;
+-            }
+-
+-            if (trainer == B_TRAINER_PLAYER && lostItem->heldTrainerItem)
+-            {
+-                // Discard the borrowed item even if there is no original item to restore.
+-                enum Item item = ITEM_NONE;
+-                if (lostItem->restoreAfterBattle && GetItemPocket(originaItem) != POCKET_BERRIES)
+-                    item = originaItem;
+-                SetMonData(&gParties[trainer][partySlot], MON_DATA_HELD_ITEM, &item);
+                 continue;
+             }
+
+diff --git a/src/mystery_gift.c b/src/mystery_gift.c
+--- a/src/mystery_gift.c
++++ b/src/mystery_gift.c
+@@ -318,11 +318,12 @@
+ #ifdef FLAG_MERIDIAN_CINDER_SUPPLIES_RECEIVED
+     0,
+     0,
++    0,
+ #else
+     FLAG_WONDER_CARD_UNUSED_14,
+     FLAG_WONDER_CARD_UNUSED_15,
++    FLAG_WONDER_CARD_UNUSED_16,
+ #endif
+-    FLAG_WONDER_CARD_UNUSED_16,
+     FLAG_WONDER_CARD_UNUSED_17,
+ };
+
+diff --git a/src/new_game.c b/src/new_game.c
+--- a/src/new_game.c
++++ b/src/new_game.c
+@@ -249,6 +249,7 @@
+     SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
+     ResetItemFlags();
+     FlagSet(FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED);
++    FlagSet(FLAG_MERIDIAN_GIFT_RECEIPTS_REPAIRED);
+     ResetDexNav();
+     ClearFollowerNPCData();
+ }
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2922,6 +2922,12 @@
+     // The reserve sign occupies one former walkable Clayturn tile.
+     if (location->mapNum == MAP_NUM(MAP_MERIDIAN_CLAYTURN) && position.x == 43 && position.y == 9)
+         position.x = 42;
++    // Mack, Venn and Tess used to disappear after their respective badges.
++    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_WRACKYARD)
++     && ((position.x == 36 && position.y == 11) || (position.x == 9 && position.y == 26)))
++        position.x--;
++    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_CLOUDSTEP_PATH) && position.x == 14 && position.y == 15)
++        position.x--;
+
+     if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
+      || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY) && position.x == 1 && position.y == 7))
+@@ -3067,6 +3073,61 @@
+         || HasMeridianGiftInStorage(species, metSection);
+ }
+
++static bool32 BoxMonHoldsItem(struct BoxPokemon *mon, enum Item item)
++{
++    enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES_OR_EGG);
++    return species != SPECIES_NONE && species != SPECIES_EGG && GetBoxMonData(mon, MON_DATA_HELD_ITEM) == item;
++}
++
++static bool32 HasMeridianItemInHeldStorage(enum Item item)
++{
++    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
++        if (BoxMonHoldsItem(&gParties[B_TRAINER_PLAYER][slot].box, item))
++            return TRUE;
++
++    for (u32 slot = 0; slot < DAYCARE_MON_COUNT; slot++)
++        if (BoxMonHoldsItem(&gSaveBlock1Ptr->daycare.mons[slot].mon, item))
++            return TRUE;
++
++    for (u32 box = 0; box < TOTAL_BOXES_COUNT; box++)
++        for (u32 slot = 0; slot < IN_BOX_COUNT; slot++)
++            if (BoxMonHoldsItem(GetBoxedMonPtr(box, slot), item))
++                return TRUE;
++
++    return FALSE;
++}
++
++static void RecoverMeridianIceStoneAndDittoReceipts(void)
++{
++    if (!FlagGet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE)
++     && (CheckBagHasItem(ITEM_ICE_STONE, 1) || CheckPCHasItem(ITEM_ICE_STONE, 1)
++      || HasOwnedMeridianGiftSpecies(SPECIES_GLACEON, MAPSEC_NONE)
++      || HasMeridianItemInHeldStorage(ITEM_ICE_STONE)))
++        FlagSet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE);
++
++    if (!FlagGet(FLAG_MERIDIAN_GIFT_DITTO)
++     && HasOwnedMeridianGiftSpecies(SPECIES_DITTO, MAPSEC_MERIDIAN_CLAYTURN))
++        FlagSet(FLAG_MERIDIAN_GIFT_DITTO);
++}
++
++#if !TESTING
++static
++#endif
++void RepairMeridianGiftReceipts(void)
++{
++    if (FlagGet(FLAG_MERIDIAN_GIFT_RECEIPTS_REPAIRED))
++        return;
++
++    RecoverMeridianIceStoneAndDittoReceipts();
++    if (!FlagGet(FLAG_MERIDIAN_GIFT_MUDKIP)
++     && (HasMeridianGiftInStorage(SPECIES_MUDKIP, MAPSEC_MERIDIAN_REEDCROSS)
++      || HasMeridianGiftInStorage(SPECIES_MARSHTOMP, MAPSEC_MERIDIAN_REEDCROSS)
++      || HasMeridianGiftInStorage(SPECIES_SWAMPERT, MAPSEC_MERIDIAN_REEDCROSS)))
++        FlagSet(FLAG_MERIDIAN_GIFT_MUDKIP);
++
++    FlagSet(FLAG_MERIDIAN_GIFT_RECEIPTS_REPAIRED);
++}
++
+ #if !TESTING
+ static
+ #endif
+@@ -3101,11 +3162,7 @@
+             }
+         }
+     }
+-    if (CheckBagHasItem(ITEM_ICE_STONE, 1) || CheckPCHasItem(ITEM_ICE_STONE, 1)
+-     || HasOwnedMeridianGiftSpecies(SPECIES_GLACEON, MAPSEC_NONE))
+-        FlagSet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE);
+-    if (HasOwnedMeridianGiftSpecies(SPECIES_DITTO, MAPSEC_MERIDIAN_CLAYTURN))
+-        FlagSet(FLAG_MERIDIAN_GIFT_DITTO);
++    RecoverMeridianIceStoneAndDittoReceipts();
+
+     // The diploma has no independent receipt. Preserve the actual item history,
+     // including an empty history, and let an eligible player view the diploma again.
+@@ -3114,9 +3171,9 @@
+     const struct WarpData *location = &gSaveBlock1Ptr->location;
+     bool32 inMeridian = location->mapGroup == MAP_GROUP(MAP_MERIDIAN_BREAKWATER);
+     bool32 shutdown = FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN);
+-    // Reaching the station does not show which optional crews were fought.
+-    // When we can account for a shared bit with a gift, let the trainer be
+-    // fought again. With no gift evidence, preserve plausible legacy wins.
++    // One old bit cannot distinguish a gift alone from both a gift and an
++    // optional win. Reopen the original fight when the gift explains the bit.
++    // Preserve plausible old wins when there is no gift evidence.
+     bool32 reachedGauge = shutdown || FlagGet(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)
+                        || (inMeridian && IsDrownedGaugeFloor(location->mapNum));
+     if (!reachedGauge || FlagGet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE))
+@@ -3163,6 +3220,7 @@
+         ResetWinStreaks();
+
+     MigrateMeridianCollidingFlags();
++    RepairMeridianGiftReceipts();
+
+ #if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
+     if (!FlagGet(FLAG_MERIDIAN_ITEM_HISTORY_INITIALIZED))

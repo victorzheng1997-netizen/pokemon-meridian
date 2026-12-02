@@ -14,9 +14,9 @@ Victor picked the eight gifts in [ROADMAP decision 3](../ROADMAP.md#phase-7-chec
 | Riolu Egg | The host, Hearth House, WINDBREAK VILLAGE | On reaching Windbreak (Badges 6–7) | Egg | `FLAG_MERIDIAN_GIFT_RIOLU_EGG` (`0x88F`) |
 | Beldum | IONA, GULL'S REST HEIGHTS | After the League, at her debrief | 5 | `FLAG_MERIDIAN_GIFT_BELDUM` (alias of `0x71`) |
 | Lapras | Ferry office, CROWN LANDING | Unchanged | 35 | `FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED` |
-| The two unpicked Hoenn starters | The float maker, Mender's house, REEDCROSS VILLAGE | After the Hall of Fame and the first Hoenn starter gift | 10 each | `FLAG_MERIDIAN_GIFT_TREECKO` / `_TORCHIC` / `_MUDKIP` (`0x4E1`–`0x4E3`) |
-| The unpicked fossil | UMI, BELLMOUTH MUSEUM | After the Hall of Fame and the first revival | 20 | `FLAG_MERIDIAN_GIFT_LILEEP` / `_ANORITH` (`0x4E4`–`0x4E5`) |
-| Ditto | Outside keeper, CLAYTURN DAY CARE | After the Hall of Fame. A waiting Egg takes priority. | 25 | `FLAG_MERIDIAN_GIFT_DITTO` (`0x4E6`) |
+| The two unpicked Hoenn starters | The float maker, Mender's house, REEDCROSS VILLAGE | After the Hall of Fame and the first Hoenn starter gift | 10 each | `FLAG_MERIDIAN_GIFT_TREECKO` / `_TORCHIC` / `_MUDKIP` (`0x13E`–`0x140`) |
+| The unpicked fossil | UMI, BELLMOUTH MUSEUM | After the Hall of Fame and the first revival | 20 | `FLAG_MERIDIAN_GIFT_LILEEP` / `_ANORITH` (`0x141`–`0x142`) |
+| Ditto | Outside keeper, CLAYTURN DAY CARE | After the Hall of Fame. A waiting Egg takes priority. | 25 | `FLAG_MERIDIAN_GIFT_DITTO` (`0x143`) |
 
 **Curve.** Every gift before the League sits below the next Gym's juniors and well below the starter, so the [starter parity rule](../standards/MECHANICS.md) holds. The base-form starters at 15 are one level short of Fennekin's and Froakie's evolution. Beldum is level 5, as Steven's is in Emerald (Victor, 2026-11-30). Gifts use the engine's default level-up moves. The starter abilities follow the rules below.
 
@@ -29,9 +29,15 @@ Victor picked the eight gifts in [ROADMAP decision 3](../ROADMAP.md#phase-7-chec
 - **Pokémon** go to the party, or to the PC when the party is full. If both are full, the giver keeps the offer open.
 - **Eggs** need a party slot, as with Emerald's Lavaridge Egg. If the party is full, the giver asks the player to make room.
 - **LARCH's two starters** use one flag each, so a full PC between them can't duplicate the first. Saves made before `VAR_MERIDIAN_STARTER_CHOICE` existed get it settled by the new special `MeridianResolveStarterChoice` (in `credits.c`), using the same Pokédex and party test as the credits.
-- **Reedcross and Museum choices** record each individual claim, including the original choice. When a returning Champion has only the old choice flag, the giver restores the first choice from the caught record. Treecko and Torchic were exclusive to the gift, so if neither was caught, the first gift was Mudkip. A wild Mudkip catch does not consume the Mudkip gift. Lileep and Anorith were exclusive to the Museum.
+- **Reedcross and Museum choices** record each individual claim, including the original choice. Continue recovers receipts from the caught record for Treecko, Torchic, Lileep and Anorith, which were exclusive to their gifts. The Mudkip line needs Reedcross origin because Meridian also offered Mudkip from other sources.
 - **Peta's Eevee** remains a one-time gift. Bring it or an Eeveelution to the Clayturn Day Care with Ditto to hatch more Eevee for the other evolutions.
 - **Flags.** These were unused Emerald system flags outside every range define. The trainer-flag bank starts at `0x8E5` and the Match Call registrations at `0x15C`, so both were avoided. `0x71` is Ruby and Sapphire's Cave of Origin flag: Emerald never sets it, and only unreachable Hoenn maps read it.
+
+## Legacy gift receipts
+
+Continue runs the original flag migration under stamp `0x149`. For Tarn, Pella, Carys and Iven, an old shared bit can represent a gift alone or both the gift and a trainer win. When gift evidence explains that bit, the original migration reopens the optional trainer battle. A save with plausible trainer progress and no gift evidence keeps its recorded win.
+
+The separate receipt repair uses stamp `0x14C`. It checks the Coldrun Ice Stone in the Bag, item PC and on Pokémon in the party, boxes or Day Care. Glaceon's caught record also counts. A Clayturn Ditto or a Reedcross Mudkip, Marshtomp or Swampert in any of those Pokémon storage locations counts for its gift. The repair only sets gift receipt flags and its own stamp. Previously migrated saves keep all trainer defeats and item history. New games start with both stamps set.
 
 ## Starter abilities in piece 13
 
