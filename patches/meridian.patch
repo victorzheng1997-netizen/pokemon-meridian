@@ -51373,60 +51373,67 @@ diff --git a/src/credits.c b/src/credits.c
 diff --git a/src/overworld.c b/src/overworld.c
 --- a/src/overworld.c
 +++ b/src/overworld.c
-@@ -2268,6 +2268,52 @@
+@@ -2268,6 +2268,59 @@
      }
  }
 
 +// Trees now occupy these formerly walkable cells in the opening towns.
 +static void MigrateActOneTreePosition(s8 group, u8 map, s16 *x, s16 *y)
 +{
++    static const struct {
++        u8 map;
++        u8 minX, maxX, minY, maxY;
++        u8 resumeX, resumeY;
++    } sBlockedAreas[] =
++    {
++        // Seabell west verge
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),    2,  3,  4,  4,  4, 10},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),    2,  2, 13, 14,  4, 10},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),    2,  3, 15, 15,  4, 10},
++        // Seabell north edge
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   14, 17,  0,  0, 15,  2},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   14, 14,  1,  1, 15,  2},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   17, 17,  1,  1, 15,  2},
++        // Seabell northeast forest
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   20, 27,  0,  0, 23,  6},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   20, 20,  1,  1, 23,  6},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   23, 24,  1,  1, 23,  6},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   27, 27,  1,  2, 23,  6},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   25, 27,  3,  3, 23,  6},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   26, 30,  4,  4, 23,  6},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   28, 28,  5,  6, 23,  6},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   26, 30,  7,  7, 23,  6},
++        {MAP_NUM(MAP_MERIDIAN_BREAKWATER),   29, 29,  8,  9, 23,  6},
++        // Lantern Town east lane
++        {MAP_NUM(MAP_MERIDIAN_LANTERN_TOWN), 30, 30,  6,  7, 29,  7},
++        // Saltbloom west lane and east grove
++        {MAP_NUM(MAP_MERIDIAN_SALTWICK),      1,  1,  1,  7,  1,  8},
++        {MAP_NUM(MAP_MERIDIAN_SALTWICK),      1,  1, 18, 20,  1, 17},
++        {MAP_NUM(MAP_MERIDIAN_SALTWICK),     32, 32, 16, 16, 30, 17},
++        {MAP_NUM(MAP_MERIDIAN_SALTWICK),     31, 32, 17, 21, 30, 17},
++        {MAP_NUM(MAP_MERIDIAN_SALTWICK),     32, 32, 22, 23, 30, 17},
++    };
++
 +    if (group != MAP_GROUP(MAP_MERIDIAN_BREAKWATER))
 +        return;
 +
-+    if (map == MAP_NUM(MAP_MERIDIAN_BREAKWATER))
++    for (u32 i = 0; i < ARRAY_COUNT(sBlockedAreas); i++)
 +    {
-+        static const struct Coords16 sSeabellBlockedCells[] =
++        if (map == sBlockedAreas[i].map
++         && *x >= sBlockedAreas[i].minX && *x <= sBlockedAreas[i].maxX
++         && *y >= sBlockedAreas[i].minY && *y <= sBlockedAreas[i].maxY)
 +        {
-+            {20, 0}, {21, 0}, {22, 0}, {23, 0}, {24, 0}, {25, 0}, {26, 0}, {27, 0},
-+            {20, 1}, {23, 1}, {24, 1}, {27, 1},
-+            {27, 2},
-+            {25, 3}, {26, 3}, {27, 3},
-+            {26, 4}, {27, 4}, {28, 4}, {29, 4}, {30, 4},
-+            {28, 5},
-+            {28, 6},
-+            {26, 7}, {27, 7}, {28, 7}, {29, 7}, {30, 7},
-+            {29, 8},
-+            {29, 9},
-+        };
-+
-+        for (u32 i = 0; i < ARRAY_COUNT(sSeabellBlockedCells); i++)
-+        {
-+            if (*x == sSeabellBlockedCells[i].x && *y == sSeabellBlockedCells[i].y)
-+            {
-+                *x = 23;
-+                *y = 6;
-+                return;
-+            }
++            *x = sBlockedAreas[i].resumeX;
++            *y = sBlockedAreas[i].resumeY;
++            return;
 +        }
-+    }
-+    else if (map == MAP_NUM(MAP_MERIDIAN_LANTERN_TOWN) && *x == 30 && (*y == 6 || *y == 7))
-+    {
-+        *x = 29;
-+        *y = 7;
-+    }
-+    else if (map == MAP_NUM(MAP_MERIDIAN_SALTWICK) && *x == 1)
-+    {
-+        if (*y >= 1 && *y <= 7)
-+            *y = 8;
-+        else if (*y >= 18 && *y <= 20)
-+            *y = 17;
 +    }
 +}
 +
  // Continue from former waterways on the nearest bank of their open channel.
  static struct Coords16 GetMeridianWeirResumePosition(u8 mapNum, struct Coords16 position)
  {
-@@ -2540,10 +2586,12 @@
+@@ -2540,10 +2593,12 @@
 
      MigrateReedbudSpitPosition(location->mapGroup, location->mapNum, &position.x, &position.y);
      MigrateLanternTunnelMouthPosition(location->mapGroup, location->mapNum, &position.x, &position.y);
