@@ -31,7 +31,8 @@ Victor asked for 12 paired-trainer double battles across the route maps, plus a 
 - **Defeat flags.** Both Meridian trainer-flag banks are full, and default IDs above 1028 would land inside bank 1. So `GetTrainerDefeatFlag` maps each pair explicitly, as it already does for the Farwater and rig trainers. The flags are 12 Emerald story flags that a scan showed only unreachable Hoenn maps set: `0x8C`, `0x8D`, `0x9E`, `0x9F`, `0xA0`–`0xA4` and `0xAA`–`0xAC`, aliased as `FLAG_MERIDIAN_DOUBLE_*`.
 - **Vs. Seeker rematches.** Sol built them on 2026-11-30 (`9850bf0`, ROM `dc9070fb`). There are 31 rematch parties, IDs 1041–1071 in tier order. The first seven pairs get three tiers and the last five get two, since those routes come later. Defeat flags are `0x3E8`–`0x406`, and the new Continue stamp is `0x4FA`. Causeway and Foghorn share save slot 99 using separate bits, so the save layout stays at 100 bytes. A visible pair makes one response roll between them. Sol also fixed the pinned `trainerbattle_rematch_double` macro, which skipped the two-usable-Pokémon check.
   - **Tested in mGBA:** wins at Causeway (Dock), Copperline (Glacier) and Foghorn (Champion), with the starter tied for the highest level. Also the one-usable-Pokémon refusal and 18 legacy save cases, including pending warps and repeat Continue.
-  - **Checked by reading the code only:** the other nine pairs.
+  - **Hush Trench follow-up:** on ROM `9ce22a99`, both swimmers started their Glacier-tier double rematch while the player was Surfing. Both wins paid ₽1,080 and survived two native Continues. A forced whiteout to Nils returned the player to Crown Landing Clinic at (7, 5), healed the party, cleared the invitation and preserved the original win without granting a rematch win. Save and two Continues passed after the loss. The scripted checks used a disposable eight-badge save and are in `.local/qa/sol-p7-balance-b/rematch-check.py`.
+  - **Checked by reading the code only:** the other eight pairs' rematches.
 
 ## Tested in mGBA
 
@@ -57,4 +58,4 @@ Victor asked for 12 paired-trainer double battles across the route maps, plus a 
 ## Left open
 
 - **Two-trainer sight lines.** Emerald starts a double whenever two single trainers spot the player at once. Hush Trench already has one such pair (KERR and MARRIS). Adding more means moving existing trainers, so it goes to the map polish (pieces 17–23), where each route gets re-scored anyway. Victor approved this on 2026-11-30.
-- **Vs. Seeker rematches for the pairs.** Done (see above). Not yet tested: whiteouts, a full pacing run and an in-game Hush Trench rematch.
+- **Vs. Seeker rematches for the pairs.** A full pacing run and the Hush Trench Champion tier are still open.
