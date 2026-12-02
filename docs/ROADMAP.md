@@ -242,7 +242,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
          - The validator passes. In mGBA, every pickup and gift was received, its flag set, and it survived a save, a Continue and re-entering the map. Both counters sold.
          - Not checked: the full-Bag branch, and teaching every TM.
          - Follow-up for Sol: TM51–70 all cost ₽3,000 in the engine. Play Rough, Dragon Pulse, Nasty Plot and Dragon Dance should probably match the Crown counter's ₽5,500.
-  16. **Full pacing matrix.** Every starter in both Exp. Share modes from the start to the Hall of Fame, with starter parity at every target battle. It includes the Renn and Froakie hint and the postgame level bands.
+  16. **Full pacing matrix.** *(Exp. Share now defaults to on for new games. Victor approved it on 2026-12-01, and Sol sets the flag at New Game when work resumes. See [Expansion plan item 2](EXPANSION_PLAN.md).)* Every starter in both Exp. Share modes from the start to the Hall of Fame, with starter parity at every target battle. It includes the Renn and Froakie hint and the postgame level bands.
 - **World polish to 9 (7):** 96 of the 116 rated maps still have at least one category at 8.
   17. **High priority:** Copperhold City, Wrackford Port's north lawn and the Gym tile-pair hits.
   - **Pieces 18–21:** Neon drafts fixes from the deferred list, and Claude finishes, installs and scores them (Victor, 2026-12-01).
@@ -343,6 +343,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
          - Item descriptions joined from wrapped lines leave a stray space ("snow-and- wind" for Blizzard).
          - The Froakie line's page should note the starter-only Battle Bond exception.
          - The charts page filters and phone widths haven't been clicked through yet.
+         - The walkthrough opens with a short **Exp. Share** section (Victor, 2026-12-01): on by default, what it does, how to switch it in Options, and that off is the harder mode with Leaders tuned to need preparation. Claude writes it with the walkthrough.
        - The piece stays open until the guide is regenerated on the final ROM.
   35. **Release package:** a private zip with the game, mGBA, the player's guide and a START HERE guide for one M1 Pro Mac. **Build it in release mode** (`RELEASE=1`). Dev builds turn on the engine's debug menus (R + Start in the field, Select in battle), which can set any flag and break a save. Confirm in mGBA that both menus are gone. After release, back up `.local/` (about 14 GB) to Google Drive and trim the Mac copy.
 
