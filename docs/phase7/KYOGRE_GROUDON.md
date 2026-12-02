@@ -1,6 +1,6 @@
 # Phase 7 piece 36: Kyogre and Groudon
 
-**Status:** zoning packet by Claude, 2026-12-03. Victor asked for it ("we might as well") after keeping Emerald's opening movie, which shows Groudon, Kyogre and Rayquaza, in the art audit ([piece 25](ART_AUDIT.md)). **Planning only. Nothing is built until Victor approves.**
+**Status: approved by Victor 2026-12-03** with all three §7 recommendations: Hush Trench and Old Quarry Road, Lv. 70, and regional Pokédex #182–183. Zoning packet by Claude, 2026-12-03. Victor asked for it ("we might as well") after keeping Emerald's opening movie, which shows Groudon, Kyogre and Rayquaza, in the art audit ([piece 25](ART_AUDIT.md)). 
 
 ## 1. The idea
 
