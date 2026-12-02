@@ -11,6 +11,11 @@ mapscripts MeridianLab_MapScripts {
 script MeridianLab_Sedge {
     lock
     faceplayer
+    if (flag(FLAG_IS_CHAMPION) && !flag(FLAG_MERIDIAN_SURVEY_LOG_RECEIVED)) {
+        call(MeridianLab_Survey)
+        release
+        end
+    }
     if (flag(FLAG_BADGE04_GET) && (!flag(FLAG_MERIDIAN_GIFT_STARTER_A) || !flag(FLAG_MERIDIAN_GIFT_STARTER_B))) {
         call(MeridianLab_GiveStarters)
         release
