@@ -1435,7 +1435,7 @@ def validate_save_flag_banks(engine, game):
     print("TM pickup flags: 50 contiguous bits checked, 50 dormant Emerald aliases verified.")
 
 
-def validate(warning_limit=12):
+def validate(warning_limit=12, *, on_story_state=None):
     validate_save_flag_banks(ENGINE, GAME)
     groups = read_json(ENGINE / "data/maps/map_groups.json")
     require("gMapGroup_Meridian" in groups["group_order"], "Meridian map group is unregistered")
@@ -1544,9 +1544,15 @@ def validate(warning_limit=12):
             checkpoints[heal["id"]] = map_id, x, y
     start = checkpoints["HEAL_LOCATION_MERIDIAN_HOME"]
 
-    before = walk(maps, start, set())
+    def sample(label, flags, moved=None, blocked=()):
+        seen = walk(maps, start, flags, moved, blocked)
+        if on_story_state is not None:
+            on_story_state(label, maps, start, checkpoints, flags, moved or {}, blocked, seen)
+        return seen
+
+    before = sample("before", set())
     opening_flags = {TERN, "FLAG_SYS_POKEMON_GET"}
-    after = walk(maps, start, opening_flags)
+    after = sample("after", opening_flags)
     caves = maps["MAP_MERIDIAN_TIDE_CAVES"]
     require(all(word & 0x3FF != 0x287 for word in caves.border),
             "Tidepool Cave: the 0x287 border repeats blue patterned fill outside the cave")
@@ -1560,7 +1566,7 @@ def validate(warning_limit=12):
     moved = moved_object(caves, "LOCALID_MERIDIAN_CAVE_WARDEN")
     pump_crew_gone = "FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE"
     drum_flags = opening_flags | {FIRST_BADGE, "FLAG_MERIDIAN_REEDBUD_DRUM_READ", pump_crew_gone}
-    after_badge = walk(maps, start, opening_flags | {FIRST_BADGE}, moved, plank_tiles)
+    after_badge = sample("after_badge", opening_flags | {FIRST_BADGE}, moved, plank_tiles)
     tunnel = maps["MAP_MERIDIAN_LANTERN_TUNNEL"]
     require(not any(map_id == tunnel.id for map_id, _, _ in after),
             "Lantern Tunnel: both town mouths must require the Shoal Badge")
@@ -1573,8 +1579,8 @@ def validate(warning_limit=12):
                 f"Lantern Tunnel: {script} must be reachable on foot")
     require(all((tunnel.id, 36, y) in after_badge for y in range(6, 9)),
             "Lantern Tunnel: the east shelf cut must be open on foot")
-    after_sluice = walk(maps, start, opening_flags | {FIRST_BADGE}, moved)
-    after_drum = walk(maps, start, drum_flags, moved)
+    after_sluice = sample("after_sluice", opening_flags | {FIRST_BADGE}, moved)
+    after_drum = sample("after_drum", drum_flags, moved)
     sedge = maps["MAP_MERIDIAN_SEDGE_FLATS"]
     cinder = maps["MAP_MERIDIAN_CINDER_QUAY"]
     kiln_gate = {(cinder.id, int(x), int(y)) for x, y in re.findall(
@@ -1594,7 +1600,7 @@ def validate(warning_limit=12):
     upper_shutter = {tile for tile in shutter_tiles if tile[2] == shutter_rows[0]}
     moved |= moved_object(reedbud, "LOCALID_MERIDIAN_REEDBUD_GATE")
     reed_flags = drum_flags | {REED_BADGE}
-    after_reed = walk(maps, start, reed_flags, moved, kiln_gate)
+    after_reed = sample("after_reed", reed_flags, moved, kiln_gate)
     loop = maps["MAP_MERIDIAN_REEDWATER_LOOP"]
     closed_loop = {(x, y) for map_id, x, y in after_drum if map_id == loop.id}
     mouth_lanes = {(x, y) for x in (4, 5, 72, 73) for y in range(4)}
@@ -1611,12 +1617,12 @@ def validate(warning_limit=12):
     require(finn["elevation"] == sedge.elevation(finn["x"], finn["y"]) == sedge.elevation(*finn_lookout[sedge.id, finn_id]),
             "Sedge Flats: Finn must share the bridge and lookout elevation")
     moved |= finn_lookout
-    after_rematch = walk(maps, start, reed_flags, moved, kiln_gate)
+    after_rematch = sample("after_rematch", reed_flags, moved, kiln_gate)
     moved |= moved_object(cinder, "LOCALID_MERIDIAN_CINDER_FOREMAN")
     moved |= moved_object(shed, "LOCALID_MERIDIAN_RUSK")
-    after_manifest = walk(maps, start, reed_flags, moved, shutter_tiles | kiln_gate)
-    after_lower_vent = walk(maps, start, reed_flags, moved, upper_shutter | kiln_gate)
-    after_upper_vent = walk(maps, start, reed_flags, moved, kiln_gate)
+    after_manifest = sample("after_manifest", reed_flags, moved, shutter_tiles | kiln_gate)
+    after_lower_vent = sample("after_lower_vent", reed_flags, moved, upper_shutter | kiln_gate)
+    after_upper_vent = sample("after_upper_vent", reed_flags, moved, kiln_gate)
     kiln_flags = reed_flags | {KILN_BADGE}
     quarry = maps[QUARRY_PORTAL[0]]
     closed_tiles = {(quarry.id, x, y) for x in (44, 45) for y in range(23, 27)}
@@ -1631,7 +1637,7 @@ def validate(warning_limit=12):
     require(tunnel.warps[2]["dest_warp_id"] == "0" and quarry.warps[0]["dest_warp_id"] == "2",
             "Old Quarry Road: the new doors must connect quarry slot 0 and tunnel slot 2")
     moved |= moved_object(quarry, "LOCALID_MERIDIAN_QUARRY_FOREMAN")
-    from_cinder = walk(maps, start, kiln_flags, moved)
+    from_cinder = sample("from_cinder", kiln_flags, moved)
     require(QUARRY_PORTAL in from_cinder, "Old Quarry Road: the haul tunnel must be reachable from Cinder before unlatching")
     tunnel_approach = (tunnel.id, latch_x, latch_y + 1)
     cinder_mouth = {(cinder.id, x, 0) for x in (15, 16)}
@@ -1714,8 +1720,8 @@ def validate(warning_limit=12):
     sluice_2f = maps["MAP_MERIDIAN_BELLMOUTH_SLUICE_2F"]
     before_jory_moved = moved
     moved = moved | moved_object(sluice_1f, "LOCALID_MERIDIAN_SLUICE_JORY")
-    before_call = walk(maps, start, kiln_flags, moved, signal_gate | foghorn_gate)
-    after_kiln = walk(maps, start, kiln_flags, moved, foghorn_gate)
+    before_call = sample("before_call", kiln_flags, moved, signal_gate | foghorn_gate)
+    after_kiln = sample("after_kiln", kiln_flags, moved, foghorn_gate)
     quarry_trainer_lanes = set().union(*(trainer_sight_tiles(quarry, f"MeridianOldQuarryRoad_{name}", "0")
                                         for name in ("Lorne", "Dene", "Pia", "Soren", "Marn")))
     require(quarry_trainer_lanes <= after_kiln, "Old Quarry Road: a trainer sight lane is unreachable")
@@ -1730,10 +1736,10 @@ def validate(warning_limit=12):
     )}
     require(len(vault_gate) == 1 and all(sluice_2f.walkable(x, y) for _, x, y in vault_gate),
             "Sluice vault gate needs an open base tile")
-    before_jory = walk(maps, start, kiln_flags, before_jory_moved, foghorn_gate | jory_sight)
+    before_jory = sample("before_jory", kiln_flags, before_jory_moved, foghorn_gate | jory_sight)
     require(not any(map_id == sluice_2f.id for map_id, _, _ in before_jory),
             "Jory must guard every path to the Sluice stairs")
-    before_arden = walk(maps, start, kiln_flags, moved, foghorn_gate | vault_gate | arden_sight)
+    before_arden = sample("before_arden", kiln_flags, moved, foghorn_gate | vault_gate | arden_sight)
     copy = "MeridianBellmouthSluice2F_CarbonCopy"
     require(not interaction_reachable(sluice_2f, copy, before_arden)
             and interaction_reachable(sluice_2f, copy, after_kiln),
@@ -1741,11 +1747,11 @@ def validate(warning_limit=12):
     signal_flags = kiln_flags | {SIGNAL_BADGE, "FLAG_MERIDIAN_PELL_RECORD_READ"}
     kiln_road = maps["MAP_MERIDIAN_KILN_ROAD"]
     ivo_sight = trainer_sight_tiles(kiln_road, "MeridianKilnRoad_Ivo", "0")
-    before_ivo = walk(maps, start, kiln_flags, moved, foghorn_gate | ivo_sight)
+    before_ivo = sample("before_ivo", kiln_flags, moved, foghorn_gate | ivo_sight)
     require(not any(map_id == "MAP_MERIDIAN_CLAYTURN" for map_id, _, _ in before_ivo),
             "Ivo must guard every route to Clayturn")
     beck_sight = trainer_sight_tiles(kiln_road, "MeridianKilnRoad_Beck", "0")
-    before_beck = walk(maps, start, kiln_flags, moved, foghorn_gate | beck_sight)
+    before_beck = sample("before_beck", kiln_flags, moved, foghorn_gate | beck_sight)
     require(beck_sight <= after_kiln and not any(map_id == "MAP_MERIDIAN_CLAYTURN" for map_id, _, _ in before_beck)
             and any(map_id == "MAP_MERIDIAN_CLAYTURN" for map_id, _, _ in after_kiln),
             "Beck must guard every route to Clayturn, with a reachable road after the fight")
@@ -1754,27 +1760,27 @@ def validate(warning_limit=12):
     barge_gate = {(hold.id, x, y) for x in (4, 5) for y in (9, 10)}
     require(all(hold.walkable(x, y) for _, x, y in barge_gate),
             "Salvage Barge: the crate gate must default to walkable grate")
-    before_breck = walk(maps, start, signal_flags, moved, dock_bridge | yard_gate | barge_gate)
-    before_bridge = walk(maps, start, signal_flags, moved, dock_bridge | yard_gate)
+    before_breck = sample("before_breck", signal_flags, moved, dock_bridge | yard_gate | barge_gate)
+    before_bridge = sample("before_bridge", signal_flags, moved, dock_bridge | yard_gate)
     report_flags = signal_flags | {DOCK_LOGS}
-    after_bridge = walk(maps, start, report_flags, moved, yard_gate)
+    after_bridge = sample("after_bridge", report_flags, moved, yard_gate)
     dock_flags = report_flags | {DOCK_BADGE}
-    before_tram = walk(maps, start, dock_flags, moved, tram_gate | test_bay | copperline_gate)
-    after_tram = walk(maps, start, dock_flags, moved, test_bay | copperline_gate)
-    after_test = walk(maps, start, dock_flags, moved, copperline_gate)
+    before_tram = sample("before_tram", dock_flags, moved, tram_gate | test_bay | copperline_gate)
+    after_tram = sample("after_tram", dock_flags, moved, test_bay | copperline_gate)
+    after_test = sample("after_test", dock_flags, moved, copperline_gate)
     copper_flags = dock_flags | {COPPER_BADGE}
     rescue_flags = copper_flags | {"FLAG_MERIDIAN_COPPERLINE_RESCUE"}
-    before_rescue = walk(maps, start, copper_flags, moved, storm_gap | decks | cloudstep_closed)
-    after_rescue = walk(maps, start, rescue_flags, moved, decks | cloudstep_closed)
-    after_west_deck = walk(maps, start, rescue_flags, moved, east_deck | cloudstep_closed)
-    after_east_deck = walk(maps, start, rescue_flags, moved, cloudstep_closed)
+    before_rescue = sample("before_rescue", copper_flags, moved, storm_gap | decks | cloudstep_closed)
+    after_rescue = sample("after_rescue", rescue_flags, moved, decks | cloudstep_closed)
+    after_west_deck = sample("after_west_deck", rescue_flags, moved, east_deck | cloudstep_closed)
+    after_east_deck = sample("after_east_deck", rescue_flags, moved, cloudstep_closed)
     summit_flags = rescue_flags | {SUMMIT_BADGE}
-    after_summit = walk(maps, start, summit_flags, moved, cloudstep_closed)
+    after_summit = sample("after_summit", summit_flags, moved, cloudstep_closed)
     survey_flags = summit_flags | {HIGHMOOR_SURVEY}
-    after_survey = walk(maps, start, survey_flags, moved, ice_crossing)
-    after_intake = walk(maps, start, survey_flags | {COLDRUN_PRESSURE_LOG}, moved)
+    after_survey = sample("after_survey", survey_flags, moved, ice_crossing)
+    after_intake = sample("after_intake", survey_flags | {COLDRUN_PRESSURE_LOG}, moved)
     glacier_flags = survey_flags | {COLDRUN_PRESSURE_LOG, GLACIER_BADGE}
-    after_glacier = walk(maps, start, glacier_flags, moved)
+    after_glacier = sample("after_glacier", glacier_flags, moved)
     require(SAFARI_DESK in after_kiln and not any(tile[0] in SAFARI_INSIDE for tile in after_kiln),
             "Clay Ridges Reserve: only the desk may be reached before the Signal Badge")
     require(set(SAFARI_INSIDE) <= {tile[0] for tile in before_bridge},

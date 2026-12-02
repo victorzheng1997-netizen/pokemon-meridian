@@ -2,11 +2,10 @@
 """Inventory Meridian softlock test sites and audit directed exits."""
 
 from argparse import ArgumentParser
-from collections import Counter
+from collections import Counter, defaultdict
 import importlib.util
 import json
 from pathlib import Path
-import re
 import sys
 
 
@@ -34,7 +33,7 @@ DROP_BEHAVIORS = {
     0xD2: "cracked floor",
 }
 BATTLE_OPS = {"trainerbattle", "dotrainerbattle", "setwildbattle", "dowildbattle",
-              "settagbattle", "dotagbattle", "special Start_WildBattle"}
+              "settagbattle", "dotagbattle", "setmultitrainerbattle", "multi_do_fixed"}
 SCENE_SPECIALS = {"MeridianPlayRayquazaDescent", "MeridianResolveStarterChoice",
                   "StartGroudonKyogreBattle", "ChooseStarter"}
 TRAVEL_OPS = gates.WARP | {"setwarp", "setdynamicwarp", "setescape", "setrespawn", "setmaplayoutindex"}
@@ -46,7 +45,6 @@ def inventory(audit, engine):
     reports = {}
     for area in audit.original.values():
         events = area.data
-        drop_tiles = {}
         drops_by_layout = {}
         area_layout = events["layout"]
         declared_layouts = {op.args[0] for op in program.instructions_by_source[area.name]
@@ -107,9 +105,255 @@ def inventory_totals(report):
         for key in ("warps", "connections", "objects", "coord_events", "hooks"):
             total[key] += len(area[key])
         total.update(site["kind"] for site in area["script_sites"])
-        total["maps_with_forced_tiles"] += any(area["drop_tiles"].values())
+        total["maps_with_directed_tiles"] += any(area["drop_tiles"].values())
         total["trainer_objects"] += sum(obj["trainer_type"] != "TRAINER_TYPE_NONE" for obj in area["objects"])
     return dict(total)
+
+
+ARROW_WARPS = {0x62: (1, 0), 0x63: (-1, 0), 0x64: (0, -1),
+               0x65: (0, 1), 0x6D: (0, 1)}
+STEP_WARPS = {0x0F, 0x1B, 0x60, 0x61, 0x67, 0x68, 0x6A, 0x6B, 0x6C}
+ICE = {0x20}
+DIRECTED = {
+    0x40: (1, 0), 0x41: (-1, 0), 0x42: (0, -1), 0x43: (0, 1),
+    0x44: (1, 0), 0x45: (-1, 0), 0x46: (0, -1), 0x47: (0, 1),
+    0x54: (1, 0), 0x55: (-1, 0), 0x56: (0, -1), 0x57: (0, 1),
+}
+OPPOSED = {0x30: {(1, 0)}, 0x31: {(-1, 0)}, 0x32: {(0, -1)}, 0x33: {(0, 1)},
+           0x34: {(1, 0), (0, -1)}, 0x35: {(-1, 0), (0, -1)},
+           0x36: {(1, 0), (0, 1)}, 0x37: {(-1, 0), (0, 1)},
+           0xC0: {(0, -1), (0, 1)}, 0xC1: {(-1, 0), (1, 0)}}
+
+
+class EscapeGraph:
+    """Fixed-state player-input graph with momentum on forced floors.
+
+    Nodes carry a map ID, coordinates, current elevation and ice direction.
+    A map transition loads its destination's layout and tile elevation.
+    Interactive changes to the state belong in separate snapshots.
+    """
+
+    def __init__(self, validator, maps, flags, moved, blocked, *, surf=False, included=None, opened=()):
+        self.v, self.maps = validator, maps
+        self.surf = surf
+        self.included = set(maps) if included is None else included
+        self.blocked = set(blocked)
+        self.opened = set(opened)
+        for area in maps.values():
+            self.blocked.update(
+                (area.id, *moved.get((area.id, obj["local_id"]), (obj["x"], obj["y"])))
+                for obj in area.objects
+                if obj["flag"] not in flags
+            )
+            self.blocked.update(
+                (area.id, event["x"], event["y"])
+                for event in area.data["coord_events"]
+                if (guard := validator.GATE_TRIGGERS.get(event["script"])) and guard not in flags
+            )
+
+    def geometry(self, tile):
+        area = self.maps[tile[0]]
+        x, y = tile[1:]
+        if not area.in_bounds(x, y):
+            return None
+        if tile in self.opened:
+            behavior = self.v.ANIMATED_DOOR if tile[1:] in area.warp_tiles else 0
+            return (behavior, False, 3)
+        block = area.blocks[y * area.width + x]
+        return area.behavior(x, y), bool(block & 0xC00), block >> 12
+
+    def move(self, tile, heading, elevation):
+        if tile[0] not in self.included or tile in self.blocked:
+            return None
+        geometry = self.geometry(tile)
+        if not geometry:
+            return None
+        behavior, solid, target_z = geometry
+        if solid:
+            return None
+        water = self.v.ocean_surfable(self.maps[tile[0]], *tile[1:])
+        if target_z == 1 and not (water and self.surf):
+            return None
+        if water and not self.surf:
+            return None
+        if target_z == 15 and elevation is not None:
+            target_z = elevation
+        if elevation is not None and not self.v.compatible_elevations(elevation, target_z):
+            if not self.surf or {elevation, target_z} != {1, 3}:
+                return None
+        return (*tile, target_z, heading if behavior in ICE else None)
+
+    def warp(self, event, elevation):
+        if event["dest_map"] not in self.included or int(event["elevation"]) not in (0, elevation):
+            return None
+        return self.move(self.v.warp_landing(self.maps, event), None, None)
+
+    def directed_step(self, node, direction, behavior):
+        aid, x, y, elevation, _ = node
+        dx, dy = direction
+        area = self.maps[aid]
+        source_warp = area.warp_tiles.get((x, y))
+        if source_warp and ARROW_WARPS.get(behavior) == direction:
+            return self.warp(source_warp, elevation)
+        nx, ny = x + dx, y + dy
+        if not area.in_bounds(nx, ny):
+            for link in area.connections:
+                if link["map"] not in self.included:
+                    continue
+                target = self.maps[link["map"]]
+                landing = self.v.crossing(area, target, link, nx, ny)
+                if landing is not None and (seam := self.move((target.id, *landing), direction, elevation)):
+                    return seam
+            return None
+        tile = aid, nx, ny
+        target_behavior, solid, target_z = self.geometry(tile)
+        opposite = -dx, -dy
+        if direction in OPPOSED.get(behavior, ()) or opposite in OPPOSED.get(target_behavior, ()):
+            return None
+        jump = self.v.LEDGE_JUMPS.get(target_behavior)
+        if jump == direction:
+            return self.move((aid, nx + dx, ny + dy), direction, elevation)
+        if tile in self.blocked:
+            return None
+        event = area.warp_tiles.get((nx, ny))
+        if event and target_behavior == self.v.ANIMATED_DOOR:
+            return self.warp(event, elevation) if direction == (0, -1) else None
+        if event and not solid and target_behavior in STEP_WARPS:
+            if self.move(tile, direction, elevation):
+                return self.warp(event, elevation if target_z in (0, 15) else target_z)
+            return None
+        return self.move(tile, direction, elevation)
+
+    def neighbors(self, node):
+        behavior, _, _ = self.geometry(node[:3])
+        forced = self.v.SURF_CURRENTS.get(behavior) or DIRECTED.get(behavior) or node[4]
+        if forced:
+            if target := self.directed_step(node, forced, behavior):
+                yield target
+                return
+        for direction in self.v.DIRECTIONS.values():
+            if target := self.directed_step(node, direction, behavior):
+                yield target
+
+    def escape(self, starts, exits):
+        seeds = {node for xy in starts if (node := self.move(xy, None, None))}
+        if not seeds:
+            raise ValueError(f"No passable start in the directed graph: {sorted(starts)}")
+        edges_back = defaultdict(list)
+        reached = set(seeds)
+        pending = list(seeds)
+        for node in pending:
+            for target in self.neighbors(node):
+                edges_back[target].append(node)
+                if target not in reached:
+                    reached.add(target)
+                    pending.append(target)
+        safe = self.v.flood({node for node in reached if node[:3] in exits}, edges_back.__getitem__)
+        bad = defaultdict(set)
+        for aid, x, y, _, _ in reached - safe:
+            bad[self.maps[aid].name].add((x, y))
+        return {"starts": sorted(starts), "reachable_nodes": len(reached), "exit_reachable_nodes": len(safe),
+                "reached_maps": sorted({aid for aid, *_ in reached}),
+                "suspect_cells": {area: sorted(cells) for area, cells in sorted(bad.items())}}
+
+
+def check_story(audit):
+    v = audit.v
+    results = {}
+    requirements = {}
+    # Program-specific geometry uses independent checks. Do not use these
+    # areas as safe destinations for the regional proof.
+    excluded = {*v.SAFARI_INSIDE, "MAP_MERIDIAN_REEDBUD_GYM",
+                *v.GULLS_REST_MAPS, *v.POSTGAME_MAPS, *v.DROWNED_GAUGE_FLOORS,
+                *v.VICTORY_ROAD_MAPS, *v.LEAGUE_MAPS, v.VICTORY_STRAIT,
+                "MAP_MERIDIAN_HUSH_TRENCH"}
+
+    def check(label, maps, start, heals, flags, moved, blocked, validator_reach):
+        included = set(maps) - excluded
+        options = {"opened": {v.QUARRY_LATCH} if v.QUARRY_LATCH_FLAG in flags else set()}
+        # A clinic only counts after this same snapshot's New Game start
+        # can reach it. Escape Rope and Fly are optional and excluded.
+        graph = EscapeGraph(v, maps, flags, moved, blocked, included=included, **options)
+        result = graph.escape({start}, {*heals.values()})
+        result["flags"] = sorted(flags)
+        result["validator_only_maps"] = sorted({tile[0] for tile in validator_reach} & included
+                                               - set(result["reached_maps"]))
+        result["reason"] = "Reachable input state has no directed path to a heal point in this snapshot."
+        results[label] = result
+        print(f"{label}: {result['reachable_nodes']} reached, {result['exit_reachable_nodes']} can escape, "
+              f"{sum(map(len, result['suspect_cells'].values()))} suspect cells", flush=True)
+        requirements[label] = (maps, start, heals, flags, moved, blocked)
+
+    v.validate(on_story_state=check)
+    maps, start, heals, flags, moved, blocked = requirements["after_glacier"]
+    # The surf receipt and transmitter state require separate checkpoints.
+    crown = "MAP_MERIDIAN_CROWN_LANDING"
+    trench = "MAP_MERIDIAN_HUSH_TRENCH"
+    stage_maps = {crown, trench, v.VICTORY_STRAIT, *v.DROWNED_GAUGE_FLOORS}
+    for label, stage_flags, drained in (
+        ("surf_receipt", set(), False),
+        ("wells_drained", set(), True),
+        ("transmitter_shutdown", {"FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+                                   "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN", "FLAG_TEMP_1"}, True),
+    ):
+        shutdown = "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN" in stage_flags
+        allowed = stage_maps | set(v.VICTORY_ROAD_MAPS) if shutdown else stage_maps - {v.VICTORY_STRAIT}
+        current = maps.copy()
+        if drained:
+            area = maps[v.DROWNED_GAUGE_B1F]
+            current[area.id] = v.Map(gates.MAPS / area.name / "map.json", audit.layouts,
+                                     "LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F_DRAINED")
+        opened = {v.QUARRY_LATCH, v.TRENCH_STATION_DOOR}
+        if "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN" in stage_flags:
+            opened |= {(aid, x + dx, y + dy) for aid, x, y in
+                       ((v.DROWNED_GAUGE_1F, 15, 10), (v.DROWNED_GAUGE_B2F, 19, 12))
+                       for dx in (0, 1) for dy in (0, 1)}
+        # The pump can change layouts while standing in either 1F hall.
+        # A dry east-hall arrival remains reachable even though the new
+        # configuration has partitioned the B1F water crossing.
+        starts = {start}
+        if drained:
+            starts.add((v.DROWNED_GAUGE_1F, 23, 2))
+        graph = EscapeGraph(v, current, flags | stage_flags, moved, blocked,
+                            surf=True, included=(set(current) - excluded) | allowed, opened=opened)
+        exits = {*heals.values()}
+        if drained:
+            # Only count a pump interaction that goes to a matching flooded
+            # state with a proved path to a heal point.
+            flooded = EscapeGraph(v, maps, flags | stage_flags, moved, blocked,
+                                   surf=True, included=graph.included, opened=opened)
+            pump_front = {(v.DROWNED_GAUGE_1F, 23, 2)}
+            pump_return = flooded.escape(pump_front, exits)
+            if pump_return["reachable_nodes"] and not pump_return["suspect_cells"]:
+                exits |= pump_front
+        result = graph.escape(starts, exits)
+        result["flags"] = sorted(flags | stage_flags | {"FLAG_MERIDIAN_SURF_RECEIVED"})
+        result["reason"] = "No directed path to a heal point without changing the pump or transmitter state."
+        results[label] = result
+    # The ferry's scripted arrival is a legal start after entering the Hall
+    # of Fame. No credit is given for taking a scripted ferry back.
+    harbor, heights, clinic, rematch, ferry = v.GULLS_REST_MAPS
+    for label, unlocked, stage_flags, blocked_tiles in (
+        ("ferry_after_hall_of_fame", set(), set(),
+         {(ferry, x, 54) for x in range(9, 17)}),
+        ("newmoon_after_feather", {v.NEWMOON_ISLET}, {"FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED"}, set()),
+        ("farwater_chapter_four", {v.NEWMOON_ISLET, v.FARWATER_SHOALS},
+         {"FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED"}, set()),
+        ("rig_chapter_five", {v.NEWMOON_ISLET, v.FARWATER_SHOALS, v.SALVAGE_RIG},
+         {"FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED"}, set()),
+    ):
+        stage_flags |= flags | {"FLAG_IS_CHAMPION", "FLAG_MERIDIAN_SURF_RECEIVED"}
+        graph = EscapeGraph(v, maps, stage_flags, moved, blocked_tiles, surf=True,
+                            included={crown, harbor, heights, clinic, rematch, ferry,
+                                      "MAP_MERIDIAN_CROWN_LANDING_CLINIC", *unlocked})
+        result = graph.escape({(harbor, 26, 44), heals["HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC"]},
+                              {*heals.values()})
+        result["flags"] = sorted(stage_flags)
+        result["reason"] = "No directed path to the island or mainland clinic in this chapter."
+        results[label] = result
+    return results, sorted(excluded - {*v.VICTORY_ROAD_MAPS, *v.GULLS_REST_MAPS,
+                                       v.FARWATER_SHOALS, v.NEWMOON_ISLET, v.SALVAGE_RIG,
+                                       v.VICTORY_STRAIT, trench, *v.DROWNED_GAUGE_FLOORS})
 
 
 def main():
@@ -117,13 +361,19 @@ def main():
     cli.add_argument("--engine", type=Path, default=ROOT / ".local/engine")
     cli.add_argument("--poryscript", type=Path, default=gates.PORYSCRIPT)
     cli.add_argument("--inventory", required=True, type=Path, help="write the machine-readable sweep inventory")
+    cli.add_argument("--escape", type=Path, help="also run directed escape checks and write the results")
     args = cli.parse_args()
     engine = args.engine.resolve()
     audit = gates.Audit(gates.Program(args.poryscript.resolve(), engine), engine)
     report = inventory(audit, engine)
     args.inventory.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(inventory_totals(report), indent=2))
+    if args.escape:
+        results, excluded = check_story(audit)
+        args.escape.write_text(json.dumps({"states": results, "specialized_maps": excluded}, indent=2) + "\n")
+        return int(any(result["suspect_cells"] for result in results.values()))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
