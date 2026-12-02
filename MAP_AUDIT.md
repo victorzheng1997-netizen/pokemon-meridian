@@ -1213,3 +1213,11 @@ Victor flagged the lab's tables and the floating Poké Balls. The earlier 9 was 
 - **mGBA, private build `18cae560…`:** played a new game into the lab. The balls rest on the table. Chose Fennekin through the Yes/No prompt and received the 3 Potions. Read the Log from (5,4), talked to Larch from (8,5), and walked to both side desks. `validate-content.py` passes 153 maps. [Frame](.local/qa/claude-p25-lab/ingame-before-after-choice.png) · [layout](.local/qa/claude-p25-lab/lab-new.png)
 - **Score:** 9 in every category, re-earned on this layout. Not tested: the postgame starter gifts at the table. That script doesn't touch the tiles.
 
+## Claude review: piece 25 art audit closeout (2026-12-03)
+
+The full record is in [ART_AUDIT.md](docs/phase7/ART_AUDIT.md#closeout-claude-2026-12-03).
+
+- **Map change:** Larch's Lab furniture was rebuilt (`88a6b934`, [re-review](#claude-re-review-larchs-lab-furniture-2026-12-02)). Larch now uses Birch's field sprite, matching the intro (`fe6ce61c`). The lab stays at 9 in every category.
+- **Art scores:** 9 in each of the five areas (title and intro, characters, Pokémon sprites, menus and maps, and visible text).
+- **Verified** in mGBA on Business Sol's ROM `0e1d6d23…`.
+

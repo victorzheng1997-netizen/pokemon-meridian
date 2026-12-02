@@ -117,3 +117,41 @@ Business Sol installs points 1 and 3. Sol's text sweep (`fbaa30e0`) covered T2, 
 - The credits and Hall of Fame on this build. Neither graphic has changed since Sol's piece 27 frames.
 - Contest and Battle Frontier facility screens beyond the Pass map.
 - A sprite-by-sprite sweep of item icons and Pokémon sprites. They are unmodified engine assets.
+
+## Closeout (Claude, 2026-12-03)
+
+**Installed:**
+- Sol `fbaa30e0`: the text sweep, covering T2, X1 and X2.
+- Business Sol `fe6ce61c`: seven trainer pictures, two Frontier Brain field sprites, eight Meridian objects and Petra's Pyramid summit object. It also reverts Ash-Greninja to the native back sprite and removes the community sprite. Validator: 153 maps. save_lock and legality: 0 problems.
+
+**Verified by Claude in mGBA** on Sol's private ROM `0e1d6d23…` (`.local/qa/sol-p25-portraits/engine`):
+
+| Character | Field | Battle |
+| --- | --- | --- |
+| Isla | Greta | Greta |
+| Iona (Champion room) | Winona | Winona |
+| Liss (from the pre-Liss save) | Lucy | Lucy |
+| Larch (in the rebuilt lab) | Birch | — |
+| Petra (Pyramid summit) | Glacia | — |
+
+The intro now reads "Lotad is a good survey partner." with no leftover text. Sol's Battle Bond KO frame shows the native Ash-Greninja back sprite. [Field and battle](../../.local/qa/claude-p25/key-verify-sol-rom.png) · [Summit and Greninja](../../.local/qa/claude-p25/key-pyramid-greninja.png)
+
+**Not exercised in mGBA:**
+- the Tower and Palace Brain battles;
+- Iona's Crown Landing, Gull's Rest and Hall of Fame appearances;
+- the Pyramid summit battle;
+- the shiny Ash-Greninja.
+
+All of these use the same graphic IDs that were verified above, and Sol checked them in the data.
+
+**Scores:**
+
+| Area | Score | Notes |
+| --- | --- | --- |
+| Title and intro | 9 | Native art throughout. The Rayquaza backdrop and opening movie are Emerald's, kept by Victor's decision 2. |
+| Characters | 9 | Every named character's field sprite and portrait show the same person, with no duplicates. Leaders reuse native character art, by decision 1. |
+| Pokémon sprites | 9 | All engine-native. |
+| Menus, maps and documents | 9 | Meridian Town Map, Fly and AREA art, the Gull's Rest Pass map, and Meridian-named diploma and PC menus. |
+| Visible text in graphics and system menus | 9 | No reachable Hoenn, Emerald, Dad or Birch text. |
+
+**Piece 25 is closed.** The private engines (`.local/qa/claude-p25/engine` and `.local/qa/sol-p25-portraits/engine`) can be deleted once the shared engine absorbs `fe6ce61c`. The kept evidence is the `key-*.png` frames and the reports.
