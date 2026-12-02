@@ -15,15 +15,15 @@ These are the latest category scores per map, collected from every category tabl
 | Lantern Center | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Route 2 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
 | Saltbloom Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
-| Saltbloom Mart | 9 | 9 | 9 | 9 | — | 9 | 8 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Saltbloom Mart | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-act-1-shops-and-copperhold-f-2026-12-02) |
 | Saltbloom Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Saltbloom Gym | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Tidepool Cave | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-tidepool-cave-exit-and-wall-stubs-2026-12-02) |
 | Tidetop Trail | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Reedbud Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Reedwater Loop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedwater-loop-pools-and-grass-2026-12-02) |
-| Reedbud Clinic | 9 | 9 | 9 | 9 | — | 9 | 8 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
-| Reedbud Supply | 9 | 9 | 9 | 9 | — | 9 | 8 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Reedbud Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-act-1-shops-and-copperhold-f-2026-12-02) |
+| Reedbud Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-act-1-shops-and-copperhold-f-2026-12-02) |
 | Reedbud Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedbud-gates-and-cinder-walls-2026-12-02) |
 | Sedge Flats | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Cinder Quay | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
@@ -67,7 +67,7 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
 | Highmoor Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
 | Coldrun Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
-| Copperhold City | 9 | 9 | 9 | 9 | 9 | 9 | 8 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
+| Copperhold City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-act-1-shops-and-copperhold-f-2026-12-02) |
 | Copperhold Bike Shop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23) |
 | Copperhold Trainer School | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperhold Move Tutor House | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
@@ -851,6 +851,14 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: Act 1 shops and Copperhold F (2026-12-02)
+
+- **F 8 → 9 for Saltbloom Mart, Reedbud Supply and Reedbud Clinic.** I checked them in mGBA on my private engine (`.local/claude-engine-act2`, slice 3 layouts) with a scripted input pass (`.local/qa/claude-p18-f/shopheal.py`).
+  - **Saltbloom Mart and Reedbud Supply:** talking across the counter opens BUY, and a Poké Ball goes through. Money drops from ₽34,292 to ₽34,092, the bag count shows, and the clerk's "Here you go!" plays (`marts2.png`).
+  - **Reedbud Clinic and Saltbloom Clinic:** with the lead's HP set to 1, the nurse's heal brings it back to 168/168.
+- **Copperhold City F 8 → 9.** Its F was waiting on piece 16's earned pacing. Three lines reached Copperhold on earned saves (`06-copper.sav`), and piece 16 is accepted (21b8144b).
+- **Still at 8 in piece 18:** Seabell Town R and Saltbloom Gym R. Both need a reward event, which is Sol's lane, so they're queued for Sol.
 
 ## Claude review: Reedbud gates and Cinder walls (2026-12-02)
 
