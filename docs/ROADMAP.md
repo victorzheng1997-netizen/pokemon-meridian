@@ -242,11 +242,11 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
          - The validator passes. In mGBA, every pickup and gift was received, its flag set, and it survived a save, a Continue and re-entering the map. Both counters sold.
          - Not checked: the full-Bag branch, and teaching every TM.
          - Follow-up for Sol: TM51–70 all cost ₽3,000 in the engine. Play Rough, Dragon Pulse, Nasty Plot and Dragon Dance should probably match the Crown counter's ₽5,500.
-  16. **Full pacing matrix.** *(Exp. Share now defaults to on for new games. Victor approved it on 2026-12-01, and Sol sets the flag at New Game when work resumes. See [Expansion plan item 2](EXPANSION_PLAN.md).)* Every starter in both Exp. Share modes from the start to the Hall of Fame, with starter parity at every target battle. It includes the Renn and Froakie hint and the postgame level bands.
+  16. **Full pacing matrix.** *(Exp. Share now defaults to on for new games. Victor approved it on 2026-12-01. Sol's d500b337 sets the flag in `NewGameInitData`, and Claude accepted it. Old saves keep their setting. See [Expansion plan item 2](EXPANSION_PLAN.md).)* Every starter in both Exp. Share modes from the start to the Hall of Fame, with starter parity at every target battle. It includes the Renn and Froakie hint and the postgame level bands.
 - **World polish to 9 (7):** 96 of the 116 rated maps still have at least one category at 8.
   17. **High priority:** Copperhold City, Wrackford Port's north lawn and the Gym tile-pair hits.
   - **Pieces 18–21:** Neon drafts fixes from the deferred list, and Claude finishes, installs and scores them (Victor, 2026-12-01).
-  18. **Act 1 maps**, Seabell through Badge 3.
+  18. **Act 1 maps**, Seabell through Badge 3. *In progress (Claude).* Slice 1 is 329999cf, covering Seabell, Route 1, Lantern, Route 2 and Saltbloom ([review](../MAP_AUDIT.md#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01)). Sol is adding the Continue relocation for cells that are now blocked.
   19. **Act 2 maps**, Badges 4–6.
   20. **Act 3 maps**, Badges 7–8, Victory Road and the League.
   21. **Gull's Rest and the postgame maps.**
