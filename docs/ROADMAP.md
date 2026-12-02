@@ -285,6 +285,17 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
        - **Kept:**
          - a mixed two-trainer double uses opponent A's battle theme, the engine's rule;
          - League Iona's and the E4's scripted cues stay unless the audio check finds a flash.
+       - **Installed and accepted (Claude, 2026-12-01).** Sol's commit 68e94cf5, ROM `9367b176…`. Every check below played the expected tracks in mGBA, with each track change recorded from the first line of dialogue to the battle. Evidence: `.local/qa/claude-p7-music/battle-music.log`.
+         - **Leaders, no jingle:** Renn (no won pointer) and Isla (won pointer) go from the Gym track to the Gym Leader battle. Gemma's Gull's Rest rematch goes from the Hall track to the Gym Leader battle.
+         - **Jingles by type:** Picnicker Girl, two Fishermen Hiker, Cooltrainer Cool and Expert Intense, each followed by the trainer battle.
+         - **Sluice crew:** a Sluice grunt plays the Aqua jingle, then the Aqua/Magma battle. The Rig multi-battle with Marin as partner plays the Aqua/Magma battle.
+         - **Vane:** his first approach and his retry both play the Aqua jingle, then the Aqua/Magma leader battle.
+         - **Darkrai** plays Deoxys's battle theme.
+         - **Older saves:** they continue normally, including two saves from before the migration, and a save from after the shutdown loads a silent B2F.
+         - **Not seen in play:**
+           - the map music returning after Vane's battle ends (the scripted player couldn't finish the fight; the jingle is played without being saved, so the map's own track should come back);
+           - the Rig with Rowan as partner, and a double with two separate trainers (Sol checked both in its no-screen run);
+           - cutting the power (that code didn't change).
        - **mGBA sign-off covers:**
          - a rematch;
          - a double with two separate trainers;
