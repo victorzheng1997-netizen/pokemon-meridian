@@ -1,0 +1,9 @@
+mapscripts MeridianColdrunHouse4_MapScripts {}
+
+script MeridianColdrunHouse4_Keeper {
+    if (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
+        msgbox(format("She gave you a copy? Good. PETRA's been asking after that gauge all morning."), MSGBOX_NPC)
+    } else {
+        msgbox(format("MINA used to mark the gauge with chalk. It washed off every spring. That's why she keeps a book now."), MSGBOX_NPC)
+    }
+}

@@ -1,0 +1,11 @@
+mapscripts MeridianColdrunMart_MapScripts {}
+
+script MeridianColdrunMart_Clerk {
+    lock
+    faceplayer
+    message(format("Welcome in. What can I get you for the pass?"))
+    waitmessage
+    pokemart(MeridianColdrunSupplyStock)
+    msgbox(format("Keep warm out there."))
+    release
+}

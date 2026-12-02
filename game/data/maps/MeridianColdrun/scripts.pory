@@ -5,11 +5,11 @@ script MeridianColdrun_IceStone {
 }
 
 script MeridianColdrun_Arrival {
-    msgbox(format("COLDRUN VILLAGE\pClinic by the road. ICEHOUSE and GYM above the reservoir."), MSGBOX_SIGN)
+    msgbox(format("COLDRUN VILLAGE\pCLINIC by the west road. MART on the main street. ICEHOUSE and GYM up the terraces."), MSGBOX_SIGN)
 }
 
 script MeridianColdrun_Icehouse {
-    msgbox(format("ICEHOUSE\pFollow the upper court to the slate roof. Ask MINA for the pressure log."), MSGBOX_SIGN)
+    msgbox(format("ICEHOUSE\pMINA keeps the pressure log here."), MSGBOX_SIGN)
 }
 
 script MeridianColdrun_Gym {
@@ -39,5 +39,5 @@ script MeridianColdrun_Finn {
 }
 
 script MeridianColdrun_Tender {
-    msgbox(format("I check the little basin after every thaw. Too quiet means a frozen pipe. Too loud means I'm getting wet."), MSGBOX_NPC)
+    msgbox(format("I check this bank every thaw. If the water reaches my boots, it's time to open the spillway."), MSGBOX_NPC)
 }

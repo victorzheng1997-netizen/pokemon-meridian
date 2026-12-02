@@ -16,12 +16,12 @@
   "connections": [
     {
       "map": "MAP_MERIDIAN_CLOUDSTEP_PATH",
-      "offset": 4,
+      "offset": 14,
       "direction": "left"
     },
     {
       "map": "MAP_MERIDIAN_COLDRUN_PASS",
-      "offset": 0,
+      "offset": 10,
       "direction": "right"
     }
   ],
@@ -30,7 +30,7 @@
       "local_id": "LOCALID_MERIDIAN_COLDRUN_FINN",
       "graphics_id": "OBJ_EVENT_GFX_MERIDIAN_RIVAL",
       "x": 13,
-      "y": 17,
+      "y": 27,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -44,7 +44,7 @@
       "local_id": "LOCALID_MERIDIAN_COLDRUN_TENDER",
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
       "x": 33,
-      "y": 21,
+      "y": 31,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -58,7 +58,7 @@
       "local_id": "LOCALID_MERIDIAN_COLDRUN_ICE_STONE",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 11,
-      "y": 16,
+      "y": 26,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -72,24 +72,87 @@
   "warp_events": [
     {
       "x": 9,
-      "y": 15,
+      "y": 25,
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_COLDRUN_CLINIC",
       "dest_warp_id": "1"
     },
     {
-      "x": 18,
-      "y": 8,
+      "x": 31,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_COLDRUN_ICEHOUSE",
       "dest_warp_id": "0"
     },
     {
-      "x": 29,
-      "y": 11,
+      "x": 37,
+      "y": 19,
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_COLDRUN_GYM",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 18,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COLDRUN_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 43,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COLDRUN_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COLDRUN_HOUSE3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 47,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COLDRUN_HOUSE4",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COLDRUN_HOUSE5",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 46,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COLDRUN_HOUSE6",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COLDRUN_HOUSE7",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 27,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COLDRUN_HOUSE8",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 28,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_COLDRUN_MART",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -97,39 +160,39 @@
     {
       "type": "sign",
       "x": 7,
-      "y": 17,
+      "y": 27,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianColdrun_Arrival"
     },
     {
       "type": "sign",
-      "x": 14,
-      "y": 13,
+      "x": 28,
+      "y": 11,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianColdrun_Icehouse"
     },
     {
       "type": "sign",
-      "x": 29,
-      "y": 13,
+      "x": 35,
+      "y": 22,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianColdrun_Gym"
     },
     {
       "type": "sign",
-      "x": 35,
-      "y": 16,
+      "x": 51,
+      "y": 26,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianColdrun_Pass"
     },
     {
       "type": "sign",
-      "x": 15,
-      "y": 17,
+      "x": 22,
+      "y": 29,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MeridianColdrun_Reservoir"
@@ -137,7 +200,7 @@
     {
       "type": "hidden_item",
       "x": 2,
-      "y": 21,
+      "y": 31,
       "elevation": 3,
       "item": "ITEM_STARDUST",
       "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_COLDRUN_STARDUST"

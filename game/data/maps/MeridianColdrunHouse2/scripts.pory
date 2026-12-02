@@ -1,0 +1,5 @@
+mapscripts MeridianColdrunHouse2_MapScripts {}
+
+script MeridianColdrunHouse2_GymRegular {
+    msgbox(format("I brought a Fighting type for PETRA. Then she sent out Froslass! Better bring a second plan."), MSGBOX_NPC)
+}

@@ -1,0 +1,9 @@
+mapscripts MeridianColdrunHouse3_MapScripts {}
+
+script MeridianColdrunHouse3_PassWorker {
+    if (flag(FLAG_BADGE08_GET)) {
+        msgbox(format("The pass is open! Follow the east road and you'll come out at CROWN LANDING."), MSGBOX_NPC)
+    } else {
+        msgbox(format("My brother's clearing the pass. PETRA says nobody crosses until it's safe."), MSGBOX_NPC)
+    }
+}

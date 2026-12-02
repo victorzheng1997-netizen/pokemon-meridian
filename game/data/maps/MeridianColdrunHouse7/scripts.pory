@@ -1,0 +1,18 @@
+mapscripts MeridianColdrunHouse7_MapScripts {}
+
+script MeridianColdrunHouse7_Supplies {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_COLDRUN_ICE_HEALS_RECEIVED)) {
+        msgbox(format("PETRA's Pokémon can freeze you solid. Keep those handy."))
+    } else {
+        msgbox(format("I bought too many Ice Heals again. Here, take two!"))
+        giveitem(ITEM_ICE_HEAL, 2)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_COLDRUN_ICE_HEALS_RECEIVED)
+        } else {
+            msgbox(format("I'll put them by the door. Come back when you've got room."))
+        }
+    }
+    release
+}

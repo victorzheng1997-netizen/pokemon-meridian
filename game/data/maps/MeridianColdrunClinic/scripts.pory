@@ -22,12 +22,12 @@ script MeridianColdrunClinic_Mart {
     faceplayer
     message(format("Last supply counter before the pass. Stocking up?"))
     waitmessage
-    pokemart(MeridianColdrunClinic_Stock)
+    pokemart(MeridianColdrunSupplyStock)
     msgbox(format("Travel safe through the snow."))
     release
 }
 
-mart MeridianColdrunClinic_Stock {
+mart(global) MeridianColdrunSupplyStock {
     ITEM_GREAT_BALL
     ITEM_ULTRA_BALL
     ITEM_DUSK_BALL

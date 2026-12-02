@@ -16,7 +16,7 @@
   "connections": [
     {
       "map": "MAP_MERIDIAN_COLDRUN",
-      "offset": 0,
+      "offset": -10,
       "direction": "left"
     }
   ],

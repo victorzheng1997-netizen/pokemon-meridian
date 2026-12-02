@@ -1,0 +1,5 @@
+mapscripts MeridianColdrunHouse6_MapScripts {}
+
+script MeridianColdrunHouse6_IceCutter {
+    msgbox(format("My gran cut ice before the reservoir had pipes. She said the deep ice would hum if you stood still long enough."), MSGBOX_NPC)
+}

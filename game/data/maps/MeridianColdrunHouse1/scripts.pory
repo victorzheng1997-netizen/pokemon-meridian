@@ -1,0 +1,5 @@
+mapscripts MeridianColdrunHouse1_MapScripts {}
+
+script MeridianColdrunHouse1_Angler {
+    msgbox(format("See where the sand meets the water? That's my spot. Give it a try if you've got a rod."), MSGBOX_NPC)
+}

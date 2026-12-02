@@ -617,8 +617,8 @@ index 2b25587a..597918b5 100644
 +    {
 +      "id": "LAYOUT_MERIDIAN_COLDRUN",
 +      "name": "MeridianColdrun_Layout",
-+      "width": 40,
-+      "height": 27,
++      "width": 56,
++      "height": 44,
 +      "primary_tileset": "gTileset_General",
 +      "secondary_tileset": "gTileset_Sootopolis",
 +      "border_filepath": "data/layouts/MeridianColdrun/border.bin",
@@ -6128,7 +6128,7 @@ index 4d01b45e..b445470d 100644
 +        [MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER)] = {7, 9},
 +        [MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM)] = {9, 16},
 +        [MAP_NUM(MAP_MERIDIAN_CLOUDSTEP_PATH)] = {4, 11},
-+        [MAP_NUM(MAP_MERIDIAN_COLDRUN)] = {5, 18},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN)] = {5, 28},
 +        [MAP_NUM(MAP_MERIDIAN_COLDRUN_CLINIC)] = {7, 5},
 +        [MAP_NUM(MAP_MERIDIAN_COLDRUN_ICEHOUSE)] = {10, 17},
 +        [MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM)] = {10, 16},
@@ -42662,7 +42662,7 @@ diff --git a/src/region_map.c b/src/region_map.c
 +    MERIDIAN_FLY(COPPERHOLD,    COPPERHOLD,       11, 19, FLAG_VISITED_MERIDIAN_COPPERHOLD),
 +    MERIDIAN_FLY(WINDBREAK,     WINDBREAK,        25,  8, FLAG_VISITED_MERIDIAN_WINDBREAK),
 +    MERIDIAN_FLY(HIGHMOOR,      HIGHMOOR,         10, 12, FLAG_VISITED_MERIDIAN_HIGHMOOR),
-+    MERIDIAN_FLY(COLDRUN,       COLDRUN,           9, 16, FLAG_VISITED_MERIDIAN_COLDRUN),
++    MERIDIAN_FLY(COLDRUN,       COLDRUN,           9, 26, FLAG_VISITED_MERIDIAN_COLDRUN),
 +    MERIDIAN_FLY(CROWN_LANDING, CROWN_LANDING,    53,  8, FLAG_VISITED_MERIDIAN_CROWN_LANDING),
 +    MERIDIAN_FLY(GULLS_REST,    GULLS_REST_HARBOR, 19, 30, FLAG_VISITED_MERIDIAN_GULLS_REST),
 +    MERIDIAN_FLY(LEAGUE_GATE,   LEAGUE_GATE,      15,  6, FLAG_VISITED_MERIDIAN_LEAGUE),
@@ -46534,8 +46534,8 @@ diff --git a/src/overworld.c b/src/overworld.c
      position = GetMeridianWeirResumePosition(location->mapNum, position);
      position = MeridianRegiContinuePosition(location->mapNum, position);
      position = MeridianFarwaterContinuePosition(location->mapNum, position);
-+    // The unclaimed Ice Stone occupies one former walkable Coldrun tile.
-+    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN) && position.x == 11 && position.y == 16
++    // Keep Continue clear of the unclaimed Coldrun Ice Stone.
++    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN) && position.x == 11 && position.y == 26
 +     && !FlagGet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE))
 +        position.x = 10;
      // The reserve sign occupies one former walkable Clayturn tile.
@@ -53149,3 +53149,182 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
  #define FLAG_ITEM_ROUTE_109_POTION                                  0x474
  #define FLAG_ITEM_ROUTE_110_ELIXIR                                  0x475
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1306,6 +1306,15 @@
+     "MeridianClayRidgesPitPonds",
+     "MeridianClayRidgesRidgeScrub",
+     "MeridianClayRidgesKilnRuins",
+-    "MeridianClayRidgesRestHut"
++    "MeridianClayRidgesRestHut",
++    "MeridianColdrunHouse1",
++    "MeridianColdrunHouse2",
++    "MeridianColdrunHouse3",
++    "MeridianColdrunHouse4",
++    "MeridianColdrunHouse5",
++    "MeridianColdrunHouse6",
++    "MeridianColdrunHouse7",
++    "MeridianColdrunHouse8",
++    "MeridianColdrunMart"
+   ]
+ }
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10693,6 +10693,105 @@
+       "border_filepath": "data/layouts/MeridianClayRidgesKilnRuins/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianClayRidgesKilnRuins/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COLDRUN_HOUSE1",
++      "name": "MeridianColdrunHouse1_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianReedcrossEastHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianReedcrossEastHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COLDRUN_HOUSE2",
++      "name": "MeridianColdrunHouse2_Layout",
++      "width": 10,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianCrownLandingHouseA/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCrownLandingHouseA/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COLDRUN_HOUSE3",
++      "name": "MeridianColdrunHouse3_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianReedcrossWestHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianReedcrossWestHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COLDRUN_HOUSE4",
++      "name": "MeridianColdrunHouse4_Layout",
++      "width": 10,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianWindbreakWatchHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianWindbreakWatchHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COLDRUN_HOUSE5",
++      "name": "MeridianColdrunHouse5_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianLanternEastHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianLanternEastHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COLDRUN_HOUSE6",
++      "name": "MeridianColdrunHouse6_Layout",
++      "width": 12,
++      "height": 10,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_BrendansMaysHouse",
++      "border_filepath": "data/layouts/MeridianSaltwickBrineHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSaltwickBrineHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COLDRUN_HOUSE7",
++      "name": "MeridianColdrunHouse7_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianBellmouthHouseD/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianClayturnOsaHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COLDRUN_HOUSE8",
++      "name": "MeridianColdrunHouse8_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianLanternWestHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianLanternWestHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COLDRUN_MART",
++      "name": "MeridianColdrunMart_Layout",
++      "width": 13,
++      "height": 10,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_Shop",
++      "border_filepath": "data/layouts/MeridianCinderMart/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCinderMart/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -274,6 +274,15 @@
+ 	.include "data/maps/MeridianClayRidgesRidgeScrub/scripts.inc"
+ 	.include "data/maps/MeridianClayRidgesKilnRuins/scripts.inc"
+ 	.include "data/maps/MeridianClayRidgesRestHut/scripts.inc"
++	.include "data/maps/MeridianColdrunHouse1/scripts.inc"
++	.include "data/maps/MeridianColdrunHouse2/scripts.inc"
++	.include "data/maps/MeridianColdrunHouse3/scripts.inc"
++	.include "data/maps/MeridianColdrunHouse4/scripts.inc"
++	.include "data/maps/MeridianColdrunHouse5/scripts.inc"
++	.include "data/maps/MeridianColdrunHouse6/scripts.inc"
++	.include "data/maps/MeridianColdrunHouse7/scripts.inc"
++	.include "data/maps/MeridianColdrunHouse8/scripts.inc"
++	.include "data/maps/MeridianColdrunMart/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2817,6 +2817,15 @@
+         [MAP_NUM(MAP_MERIDIAN_NEWMOON_ISLET)] = {35, 1},
+         [MAP_NUM(MAP_MERIDIAN_SALVAGE_RIG)] = {16, 1},
+         [MAP_NUM(MAP_MERIDIAN_CLAY_RIDGES_GATE)] = {14, 12},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE1)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE2)] = {4, 7},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE3)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE4)] = {4, 7},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE5)] = {4, 6},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE6)] = {6, 8},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE7)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE8)] = {5, 6},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_MART)] = {6, 6},
+     };
+ 
+     if (location->mapNum >= ARRAY_COUNT(sResumePositions))
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -504,7 +504,7 @@
+ #define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
+ #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
+ 
+-#define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
++#define FLAG_MERIDIAN_COLDRUN_ICE_HEALS_RECEIVED                 0x1AA
+ #define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
+ 
+ #define FLAG_DEFEATED_DEOXYS                 0x1AC

@@ -1,0 +1,5 @@
+mapscripts MeridianColdrunHouse8_MapScripts {}
+
+script MeridianColdrunHouse8_Hiker {
+    msgbox(format("I always pack a Repel for the pass. The wild Pokémon up there never let you rest."), MSGBOX_NPC)
+}
