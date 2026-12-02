@@ -25,16 +25,16 @@ These are the latest category scores per map, collected from every category tabl
 | Reedbud Clinic | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Reedbud Supply | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Reedbud Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Sedge Flats | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
+| Sedge Flats | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Cinder Quay | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Cinder Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Quay Supply | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Kiln Shed | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
 | Cinder Gym | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Wrackford Port | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
+| Wrackford Port | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Dry Dock | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
-| Bellmouth City | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#moor-road-with-the-highmoor-and-bellmouth-mouths-2026-11-24) |
-| Kiln Road | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
+| Bellmouth City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
+| Kiln Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Clayturn Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Clay Ridges Reserve Gate (native Safari entrance) | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
 | Clay Ridges Pit Ponds | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
@@ -46,7 +46,7 @@ These are the latest category scores per map, collected from every category tabl
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Sluice field office 1F/2F | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
 | Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
-| Bellmouth Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
+| Bellmouth Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Lantern Town | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-surf-s1-maps-2026-11-26) |
 | Lantern houses | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#lantern-town-and-route-1-badges-13-stretch-first-slice-2026-11-20) |
 | Route 2 / LANTERN BRIDGE | — | — | — | — | — | — | — | — | Superseded by the Route 2 row |
@@ -56,18 +56,18 @@ These are the latest category scores per map, collected from every category tabl
 | Reedbud Pump House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#reedbud-pump-house-and-revised-reedbud-2026-11-20) |
 | Lantern Tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#old-quarry-road-cinder-quay-and-lantern-tunnel-2026-11-20) |
 | Old Quarry Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
-| Fogwatch Village | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
+| Fogwatch Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Fogwatch shop | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
 | Keeper's cottage | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#fogwatch-village-its-shop-and-cottage-and-both-seam-neighbors-2026-11-21) |
-| Salvage barge deck | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
+| Salvage barge deck | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Salvage barge hold | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
-| Wrackford Gym | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#salvage-barge-dry-dock-gangway-and-wrackford-gym-juniors-2026-11-21) |
+| Wrackford Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Wrackyard | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Wrackford Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
 | Copperhold Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
 | Highmoor Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
 | Coldrun Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
-| Copperhold City | 9 | 9 | 9 | 9 | 8 | 9 | 8 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
+| Copperhold City | 9 | 9 | 9 | 9 | 9 | 9 | 8 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Copperhold Bike Shop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23) |
 | Copperhold Trainer School | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperhold Move Tutor House | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
@@ -691,6 +691,38 @@ These are Claude's own layout changes, on private ROM `8cf4381e…9a53`. That RO
   - the Foghorn grove flowers are walkable;
   - the Clayturn gatehouse door warps into the Reserve Gate and back to (46, 9).
 - **Not exercised:** legacy Continue on these maps. Victor approved a clean save break before his playthrough, so development saves need no relocation. Trainer battles and fishing in the new pond were not exercised either.
+
+## Claude review: piece 19 slice 2, Act 2 Gyms and R re-scores (2026-12-02)
+
+These are Claude's own layout changes, on private ROM `227403bf…ffcb`. That ROM is the shared engine at `a13174ed` plus these two Gym layouts, and nothing else. Evidence is in `.local/qa/claude-p7-act2/`: `bgym.py`, `wgym.py`, `walkgym.py`, `gym-sheet.png`, `gym-zoom.png` and `pickups.png`.
+
+- **Bellmouth Gym (V 8 → 9, R 8 → 9).** The upper floor no longer stands empty beside the mat.
+  - Four native Petalburg windows (`228`/`229` over `230`/`231`) line the back wall, two on each side of the plaque.
+  - A statue on a 3 × 3 yellow pad flanks each side of the mat, at (1, 4–5) and (14, 4–5). This repeats the lower floor's motif.
+  - Columns 0, 2–3 and 11–15 stay open, so Rue's and Nico's sight lines across the mat and both wall bypasses are unchanged.
+  - **R:** the Gym has three juniors, the same reasoning that raised Wrackford Gym's R.
+- **Wrackford Gym (T, V and G 8 → 9).** The lower floor now uses Sootopolis Gym's complete native assemblies:
+  - Both statues have their lamp tops (`217`) at (5, 13) and (12, 13). The lamp words carry the floor's elevation 3 so that the validator's sight check matches the game. The player walks behind them, as in Sootopolis.
+  - Row 11 is the native wall-shadow row (`246`/`247`). Column 4 is the shaded floor (`23F`) along the west wall.
+  - The left end of row 10 is now `255`, the mirror of the right end's `250`, which replaces the outer-edge piece `256`.
+  - The four waterfalls stay. Sootopolis also pairs them by tier.
+- **R re-scores after Sol's pickups (`fa8793bf`, `3d995add`).**
+  - **Raised to 9:** each of these now has a find at a purposeful spot.
+    - Kiln Road: Exp. Candy in the grove pocket at (27, 30).
+    - Sedge Flats: Exp. Candy at (28, 13) past the bridge, and a Pearl in the tree nook at (38, 21).
+    - Fogwatch: Pearl at the market stall, (11, 16).
+    - Wrackford Port: Big Pearl at the pier tip, (29, 24).
+    - Bellmouth City: Pearl at the breakwater tip, (11, 4).
+    - Copperhold City: Nugget in the corner between building and fence, (50, 19).
+    - Salvage barge deck: a visible Nugget at (16, 10). Its earlier note was "no find".
+  - **Still at 8:** Windbreak, Highmoor, Coldrun and Victory Road 1F. Their new finds sit on open lawn or along a plain wall, not at a landmark or a spur end, so R stays where it was.
+  - Sol's mGBA pickup and Continue checks cover the items. I didn't re-walk them.
+
+**Checks.** No event, warp or sign moved.
+- **Collision:** on Bellmouth, the only newly blocked cells are the two statues, and the pads are walkable. On Wrackford, none: the lamp tops and shadow floor are walkable.
+- **Validator:** passes 144 maps. The first draft's elevation-0 lamp failed Iva's sight check, which is how the elevation fix above came about.
+- **mGBA:** walks from the door to the mat gap (8, 8) and up to (8, 7). Both statues block from (1, 3) and (14, 3). The pads are walkable to (0, 6) and (15, 6). In Wrackford, both lamp cells (5, 13) and (12, 13) are walkable, and the statue stand below blocks.
+- **Not exercised:** the trainer battles (the postgame save has them beaten).
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
