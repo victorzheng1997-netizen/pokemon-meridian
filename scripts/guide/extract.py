@@ -996,6 +996,8 @@ def extract_all(
             pretty = "Victory Road 1F"
         elif mname == "MeridianVictoryRoadUpper":
             pretty = "Victory Road Upper"
+        elif mname == "MeridianLeagueLobby":
+            pretty = "Meridian League Lobby"
         elif mname == "MeridianGullsRestHarbor":
             pretty = "Gull's Rest Harbor"
         elif mname == "MeridianGullsRestHeights":
@@ -1054,7 +1056,7 @@ def extract_all(
         prog_idx, badge, act, is_spoiler = PROG_META.get(parent, (999, 8, "Other", False))
 
         # 1) Marts / Shops — discover mart symbols in map scripts, read compiled stock directly from ROM!
-        for mm in re.finditer(r"mart\s+(\w+)\s*\{([^}]+)\}", txt, re.S):
+        for mm in re.finditer(r"mart(?:\s*\(\s*\w+\s*\))?\s+(\w+)\s*\{([^}]+)\}", txt, re.S):
             mart_sym = mm.group(1)
             raw_item_ids = rom.read_mart(mart_sym)
             stock = []
@@ -1084,11 +1086,12 @@ def extract_all(
                 suffix = " (TM Counter)"
             elif mart_sym.endswith("2"):
                 suffix = " (Counter 2)"
+            shop_name = "Coldrun Mart & Clinic" if mart_sym == "MeridianColdrunSupplyStock" else (map_display_names.get(mname, mname) + suffix)
             shops.append({
                 "id": mart_sym,
                 "map": mname,
                 "parent_map": parent,
-                "name": map_display_names.get(mname, mname) + suffix,
+                "name": shop_name,
                 "badge": badge,
                 "act": act,
                 "prog_idx": prog_idx,
@@ -1156,10 +1159,12 @@ def extract_all(
                         "min_level": 0, "max_level": 0, "rate": 100,
                     })
 
-        # 6) Trainers in this map
+        # 6) Trainers in this map (including both foes of setmultitrainerbattle)
         seen_t = set()
-        for tm in re.finditer(r"trainerbattle(?:_single|_double|_no_intro|_rematch|_rematch_double|_earlyrival)?\s*\(\s*(TRAINER_\w+)", txt):
-            tid = tm.group(1)
+        found_tids = [tm.group(1) for tm in re.finditer(r"trainerbattle(?:_single|_double|_no_intro|_rematch|_rematch_double|_earlyrival)?\s*\(\s*(TRAINER_\w+)", txt)]
+        for mm in re.finditer(r"setmultitrainerbattle\s*\(\s*(TRAINER_\w+)\s*,\s*[^,]+\s*,\s*(TRAINER_\w+)", txt):
+            found_tids.extend([mm.group(1), mm.group(2)])
+        for tid in found_tids:
             if tid in seen_t or tid not in trainers:
                 continue
             seen_t.add(tid)
@@ -1172,16 +1177,22 @@ def extract_all(
             map_trainers[parent].append(tinfo)
             trainer_to_map[tid] = parent
 
-        # 7) Daily events
-        for dm in re.findall(r"\b(FLAG_MERIDIAN_DAILY_\w+)\b", txt):
+        # 7) Daily events (Meridian-specific and standard daily flags like the Lottery)
+        for dm in re.findall(r"\b(FLAG_(?:MERIDIAN_)?DAILY_\w+)\b", txt):
             if not any(de["flag"] == dm for de in daily_events):
+                title = {
+                    "FLAG_MERIDIAN_DAILY_NURSERY_BERRY": "Nursery Berry",
+                    "FLAG_MERIDIAN_DAILY_OUTBREAK_REPORTED": "Mass Outbreak Forecast",
+                    "FLAG_DAILY_PICKED_LOTO_TICKET": "Daily Pokémon Lottery",
+                }.get(dm, title_from_const(dm, "FLAG_MERIDIAN_DAILY_"))
                 desc = {
                     "FLAG_MERIDIAN_DAILY_NURSERY_BERRY": "Receive a free daily Berry from the South Bank Nursery Keeper.",
                     "FLAG_MERIDIAN_DAILY_OUTBREAK_REPORTED": "Check the daily wild Pokémon mass outbreak forecast.",
-                }.get(dm, f"Daily event ({title_from_const(dm, 'FLAG_MERIDIAN_DAILY_')}).")
+                    "FLAG_DAILY_PICKED_LOTO_TICKET": "Draw a free daily Trainer ID Lottery ticket at the Crown Landing Market counter.",
+                }.get(dm, f"Daily event ({title}).")
                 daily_events.append({
                     "flag": dm,
-                    "title": title_from_const(dm, "FLAG_MERIDIAN_DAILY_"),
+                    "title": title,
                     "map": parent,
                     "map_name": map_display_names.get(mname, mname),
                     "badge": badge,
@@ -1424,17 +1435,17 @@ def extract_all(
             rival_bosses.append(entry)
     rival_bosses.sort(key=lambda x: (x["ace_level"], x["id"]))
 
-    # Story Bosses (Rusk, Vane, Merrit, Sluice/Relay leaders)
+    # Story Bosses (Rusk, Chief, Vane, Merrit, Sluice/Relay/Remnant leaders)
     story_bosses = []
     for tid, t in trainers.items():
-        if any(k in tid for k in ("_VANE", "_RUSK", "PUMP_MERRIT", "BARGE_", "SLUICE_", "RELAY_HQ_RUSK", "REMNANT_")) and tid not in {r["id"] for r in rival_bosses}:
+        if any(k in tid for k in ("_VANE", "_RUSK", "_RIG_CHIEF", "PUMP_MERRIT", "BARGE_", "SLUICE_", "RELAY_HQ_RUSK", "REMNANT_")) and tid not in {r["id"] for r in rival_bosses}:
             m = trainer_to_map.get(tid, "")
             if not m:
                 continue
             entry = dict(t)
             entry["map"] = m
             entry["map_name"] = map_display_names.get(m, m)
-            entry["spoiler"] = ("VANE" in tid or "REMNANT" in tid)
+            entry["spoiler"] = ("VANE" in tid or "REMNANT" in tid or "_RIG_" in tid)
             story_bosses.append(entry)
     story_bosses.sort(key=lambda x: (x["ace_level"], x["id"]))
 
@@ -1524,7 +1535,7 @@ def extract_all(
     for gb in gym_bosses:
         level_curve.append({"label": gb["name"], "category": "Gym Leader", "level": gb["ace_level"], "spoiler": False})
     for rb in rival_bosses:
-        if any(k in rb["id"] for k in ("SEDGE", "CROWN", "SUMMIT")):
+        if any(k in rb["id"] for k in ("TERN", "REMATCH", "CROWN", "SUMMIT")):
             level_curve.append({"label": f"Rival ({rb['map_name']})", "category": "Rival", "level": rb["ace_level"], "spoiler": rb["spoiler"]})
     for sb in story_bosses:
         if "VANE" in sb["id"] or "RELAY_HQ_RUSK" in sb["id"]:

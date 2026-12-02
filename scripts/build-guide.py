@@ -10,11 +10,24 @@ map layouts, event scripts, availability data, and walkthrough prose.
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
+import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+
+
+def _ensure_arm_toolchain_on_path() -> None:
+    if shutil.which("arm-none-eabi-gcc"):
+        return
+    tools_dir = ROOT / ".local/tools"
+    if tools_dir.is_dir():
+        for bin_dir in sorted(tools_dir.glob("arm-gnu-toolchain*/bin")):
+            if (bin_dir / "arm-none-eabi-gcc").is_file():
+                os.environ["PATH"] = f"{bin_dir}:{os.environ.get('PATH', '')}"
+                return
 
 from guide.extract import VARIABLE_POWER_EFFECTS, extract_all
 from guide.maps import render_guide_maps
@@ -145,7 +158,13 @@ def verify_integrity(
         errors.append("BellmouthStore2F_TMStock should have 8 TMs")
     if len(shops_by_id.get("MeridianCrownLandingMarket_TMStock", {}).get("stock", [])) != 9:
         errors.append("MeridianCrownLandingMarket_TMStock should have 9 TMs")
-    checks.append("Economy & TM counters: Hyper Potion ₽1,500, Revive ₽2,000, Fire Blast ₽5,500, Bellmouth TM Counter (8), Crown TM Counter (9)")
+    if "MeridianColdrunSupplyStock" not in shops_by_id:
+        errors.append("MeridianColdrunSupplyStock (Coldrun Mart & Clinic) missing from shops")
+    if not any(b["id"] == "TRAINER_MERIDIAN_RIG_CHIEF" for b in data["bosses"]["story"]):
+        errors.append("TRAINER_MERIDIAN_RIG_CHIEF missing from bosses['story']")
+    if not any(d["flag"] == "FLAG_DAILY_PICKED_LOTO_TICKET" for d in data["daily_events"]):
+        errors.append("FLAG_DAILY_PICKED_LOTO_TICKET missing from daily_events")
+    checks.append("Economy & TM counters: Hyper Potion ₽1,500, Revive ₽2,000, Fire Blast ₽5,500, Bellmouth TM Counter (8), Crown TM Counter (9), Coldrun Mart & Clinic, Rig Chief, Daily Lottery")
 
     if check_maps:
         for loc in data["locations"]:
@@ -244,6 +263,7 @@ def main() -> int:
     parser.add_argument("--skip-maps", action="store_true", help="Skip rendering map PNGs")
     parser.add_argument("--skip-sprites", action="store_true", help="Skip exporting Pokémon sprite PNGs")
     args = parser.parse_args()
+    _ensure_arm_toolchain_on_path()
 
     out_dir = args.out.resolve()
     engine = args.engine.resolve()
