@@ -14,6 +14,12 @@ Use this protocol for automated campaign pacing and battle-balance runs. Start f
 - Before each Gym Leader attempt, including every retry, visit the nearest Mart reachable with the progress already earned. Buy the strongest HP medicine it sells with earned money, topping up that item to five in the bag. Keep medicine already carried. If clear circumstances warrant buying more, record the reason and quantity. Record the Mart, money and bag before and after, including visits without a purchase.
 - Lead preparation battles with the starter or its evolution. If a teammate is likely to pass the starter, give the starter the next available one-time preparation battles or bench the teammate through the PC. Check party levels after preparation and maintain starter parity at turn one of the target battle. Record the preparation battles and any change in party.
 
+## TMs (Claude, 2026-12-01, after the TM expansion)
+
+- Pick up every free TM that is reachable with the progress already earned and that sits on a map the natural route crosses. This includes NPC gifts in buildings in the towns the route passes through. Skip optional side routes (Reedwater Loop, Old Quarry Road, the Lantern Tunnel quarry alcove and similar), and log each TM skipped. Runs that include the side-route TMs are a separate variant, reported apart from the main evidence.
+- Don't buy TMs from the counters. Earned money goes to the medicine rule above.
+- Teach a TM when the expected-damage rule shows the new move is strictly better than the move it replaces against the next target. Also teach one when it gives the party STAB or super-effective coverage that the party lacks against the next Gym Leader. Never replace the party's only answer to that Leader. Log each TM taught, the move forgotten and the reason.
+
 ## Battle decisions
 
 - Choose attacks by expected damage using the known matchup, power, accuracy, STAB, type effectiveness and relevant battle effects. Keep viable coverage in reserve for opponents who need it. Use stronger alternatives where they preserve that coverage.
