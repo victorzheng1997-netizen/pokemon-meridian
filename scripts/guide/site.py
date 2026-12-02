@@ -384,7 +384,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
   }
 
   document.getElementById("footer-meta").textContent =
-    `Generated from Pokémon Meridian source (${G.meta.git_sha}) · ${G.meta.regional_dex_count} Regional Pokémon · ${G.meta.total_maps} Maps · ${G.meta.total_trainers} Trainers`;
+    `Generated from Pokémon Meridian ROM (${G.meta.rom_sha256_short || G.meta.git_sha}) · ${G.meta.regional_dex_count} Regional Pokémon · ${G.meta.total_maps} Maps · ${G.meta.total_trainers} Trainers`;
 
   spoilerCb.addEventListener("change", () => {
     showSpoilers = spoilerCb.checked;
@@ -462,6 +462,19 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
     }
     searchDrop.classList.remove("hidden");
   });
+  searchDrop.addEventListener("click", (e) => {
+    if (e.target.closest("a.search-item")) {
+      searchDrop.classList.add("hidden");
+      searchInput.blur();
+    }
+  });
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      searchDrop.classList.add("hidden");
+      searchInput.blur();
+    }
+  });
+  window.addEventListener("hashchange", () => searchDrop.classList.add("hidden"));
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".search-wrap")) searchDrop.classList.add("hidden");
   });

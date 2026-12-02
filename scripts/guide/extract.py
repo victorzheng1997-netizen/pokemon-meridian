@@ -1,9 +1,11 @@
-"""Extract all Meridian player's guide data directly from game and engine sources.
+"""Extract all Meridian player's guide data from the compiled ROM + ELF and repo metadata.
 
-Zero hand-typed game numbers: every stat, move, ability, type multiplier,
-encounter rate, trainer party, prize payout, shop price, item pickup, gift,
-trade, TM, and level-curve point is parsed directly from the repo and pinned
-pokeemerald-expansion checkout (read-only).
+All compiled numeric, battle, species, learnset, item, shop, trainer, and
+Frontier Brain tables are read directly from `pokeemerald.gba` using symbol
+addresses from `pokeemerald.elf` (`guide.rom.CompiledROM`). Source files are
+used only for non-compiled inputs: walkthrough/story prose, map/script event
+locations (`map.json`, `scripts.pory`), `availability.py`, sprite PNG paths,
+region map coordinates, and wild encounter JSON cross-references.
 """
 
 from __future__ import annotations
@@ -11,63 +13,48 @@ from __future__ import annotations
 from collections import defaultdict
 import importlib.util
 import json
-import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 
 from PIL import Image
+
+from guide.rom import CompiledROM
 
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 # ---------------------------------------------------------------------------
-# Helpers: compiler preprocessing & C text decoding
+# Helpers: string formatting & availability import
 # ---------------------------------------------------------------------------
-
-def find_arm_gcc(engine: Path) -> str:
-    toolchain = os.environ.get("TOOLCHAIN") or os.environ.get("DEVKITARM")
-    if toolchain:
-        c = Path(toolchain) / "bin" / "arm-none-eabi-gcc"
-        if c.exists():
-            return str(c)
-    local = sorted((ROOT / ".local/tools").glob("arm-gnu-toolchain-*/bin/arm-none-eabi-gcc"))
-    if local:
-        return str(local[0])
-    found = shutil.which("arm-none-eabi-gcc")
-    if found:
-        return found
-    raise RuntimeError("arm-none-eabi-gcc not found; run scripts/setup-macos or set TOOLCHAIN")
-
-
-def preprocess(engine: Path, compiler: str, source_rel: str, *, directives_only: bool = True) -> str:
-    cmd = [compiler, "-E", "-P"]
-    if directives_only:
-        cmd.append("-fdirectives-only")
-    cmd += ["-DMODERN=1", "-DTESTING=0", "-DEMERALD", "-I", "include", source_rel]
-    res = subprocess.run(cmd, cwd=engine, text=True, capture_output=True)
-    if res.returncode != 0:
-        raise RuntimeError(f"Failed preprocessing {source_rel}:\n{res.stderr[:800]}")
-    return res.stdout
-
-
-def clean_c_string(raw: str) -> str:
-    """Join adjacent C string literals and clean Gen 3 control sequences."""
-    parts = re.findall(r'"((?:[^"\\]|\\.)*)"', raw)
-    text = "".join(parts)
-    text = text.replace("\\n", " ").replace("\\p", " ").replace("\\l", " ")
-    text = text.replace("{PLAY_SE}", "").replace("{PLAYER}", "Player").replace("{RIVAL}", "Rival")
-    text = re.sub(r"\s+", " ", text).strip()
-    return text
-
 
 def title_from_const(name: str, prefix: str = "") -> str:
     if prefix and name.startswith(prefix):
         name = name[len(prefix):]
     return " ".join(w.capitalize() for w in name.split("_") if w)
+
+
+def pretty_gba_name(s: str) -> str:
+    """Title-case all-caps GBA trainer/class names while preserving PkMn and mixed case."""
+    if not s:
+        return s
+    test = s.replace("PkMn", "")
+    if not any(c.isalpha() for c in test) or any(c.islower() for c in test):
+        return s
+    words = []
+    for w in s.split():
+        if w == "PkMn":
+            words.append("PkMn")
+        elif "-" in w:
+            words.append("-".join(p.capitalize() for p in w.split("-")))
+        elif "'" in w:
+            parts = w.split("'")
+            words.append(parts[0].capitalize() + "'" + "'".join(p.lower() if len(p) <= 1 else p.capitalize() for p in parts[1:]))
+        else:
+            words.append(w.capitalize())
+    return " ".join(words)
 
 
 def load_availability_module():
@@ -79,7 +66,7 @@ def load_availability_module():
 
 
 # ---------------------------------------------------------------------------
-# 1. Type chart (from src/data/types_info.h)
+# 1. Type chart (directly from compiled gTypeEffectivenessTable in ROM)
 # ---------------------------------------------------------------------------
 
 STANDARD_TYPES = [
@@ -90,236 +77,122 @@ STANDARD_TYPES = [
 
 TYPE_CONST_TO_NAME = {f"TYPE_{t.upper()}": t for t in STANDARD_TYPES}
 
+VARIABLE_POWER_EFFECTS = {
+    "EFFECT_OHKO",
+    "EFFECT_FIXED_HP_DAMAGE",
+    "EFFECT_LOW_KICK",
+    "EFFECT_REFLECT_DAMAGE",
+    "EFFECT_LEVEL_DAMAGE",
+    "EFFECT_BIDE",
+    "EFFECT_PSYWAVE",
+    "EFFECT_FIXED_PERCENT_DAMAGE",
+    "EFFECT_FLAIL",
+    "EFFECT_RETURN",
+    "EFFECT_PRESENT",
+    "EFFECT_FRUSTRATION",
+    "EFFECT_MAGNITUDE",
+    "EFFECT_BEAT_UP",
+    "EFFECT_SPIT_UP",
+    "EFFECT_ENDEAVOR",
+    "EFFECT_GYRO_BALL",
+    "EFFECT_NATURAL_GIFT",
+    "EFFECT_FLING",
+    "EFFECT_TRUMP_CARD",
+    "EFFECT_HEAT_CRASH",
+    "EFFECT_ELECTRO_BALL",
+    "EFFECT_FINAL_GAMBIT",
+    "EFFECT_MAX_MOVE",
+}
 
-def extract_type_chart(engine: Path, compiler: str) -> dict:
-    # Preprocess a tiny wrapper including types_info.h so macros (X(2.0), BUG_RS, etc.) resolve!
-    wrapper = '#include "global.h"\n#include "battle.h"\n#include "constants/battle.h"\n#include "data/types_info.h"\n'
-    res = subprocess.run(
-        [compiler, "-E", "-P", "-DMODERN=1", "-DTESTING=0", "-DEMERALD", "-I", "include", "-I", "src", "-x", "c", "-"],
-        cwd=engine, input=wrapper, text=True, capture_output=True,
-    )
-    if res.returncode != 0:
-        raise RuntimeError(f"Failed preprocessing types_info.h:\n{res.stderr[:800]}")
-    out = res.stdout
-    # Also parse the raw types_info.h column order from enum Type in include/constants/pokemon.h
-    poke_h = (engine / "include/constants/pokemon.h").read_text()
-    type_enum_m = re.search(r"enum\s+Type\s*\{(.*?)\};", poke_h, re.S)
-    col_types = []
-    if type_enum_m:
-        for line in type_enum_m.group(1).splitlines():
-            m = re.match(r"\s*(TYPE_\w+)\s*[,=]", line)
-            if m and m.group(1) != "NUMBER_OF_MON_TYPES":
-                col_types.append(m.group(1))
-    # Fallback order matches types_info.h header comment
-    if not col_types:
-        col_types = [
-            "TYPE_NONE", "TYPE_NORMAL", "TYPE_FIGHTING", "TYPE_FLYING", "TYPE_POISON",
-            "TYPE_GROUND", "TYPE_ROCK", "TYPE_BUG", "TYPE_GHOST", "TYPE_STEEL",
-            "TYPE_MYSTERY", "TYPE_FIRE", "TYPE_WATER", "TYPE_GRASS", "TYPE_ELECTRIC",
-            "TYPE_PSYCHIC", "TYPE_ICE", "TYPE_DRAGON", "TYPE_DARK", "TYPE_FAIRY", "TYPE_STELLAR",
-        ]
 
-    # Parse gTypeEffectivenessTable rows from preprocessed output
-    tbl_m = re.search(r"gTypeEffectivenessTable\s*\[.*?\]\s*\[.*?\]\s*=\s*\{(.*?)\n\};", out, re.S)
-    if not tbl_m:
-        raise RuntimeError("Could not find gTypeEffectivenessTable in preprocessed types_info.h")
-
-    def eval_mult(expr: str) -> float:
-        expr = expr.strip()
-        if not expr or expr == "0":
-            return 1.0  # UQ_4_12(1.0) or ______ (0 means neutral in pokeemerald-expansion!)
-        # Match ((uq4_12_t)((x) * 4096)) or Q_4_12(x) or numeric constant
-        m = re.search(r"([0-9]+\.?[0-9]*)\s*\*\s*4096", expr)
-        if m:
-            return round(float(m.group(1)), 2)
-        # Try evaluating simple integer expression
-        cleaned = re.sub(r"\(\s*\w+\s*\)", "", expr).strip()
-        try:
-            val = eval(cleaned, {"__builtins__": {}}, {})
-            if val == 0:
-                return 1.0
-            # TYPE_MUL_NO_EFFECT = 0? Wait: check raw UQ_4_12(0.0) vs ______!
-            return round(val / 4096.0, 2)
-        except Exception:
-            return 1.0
-
-    # Better: check what ______ and X(val) expand to in types_info.h directly!
-    raw_types_h = (engine / "src/data/types_info.h").read_text()
-    # In types_info.h, ______ is 0 (which means 1.0 neutral), while X(0.0) is UQ_4_12(0.0)?
-    # Wait: let's inspect how UQ_4_12(0.0) vs ______ differ by checking the raw macros!
-    macro_defs = raw_types_h[:raw_types_h.index("gTypeEffectivenessTable")]
-    # Evaluate conditional macros using preprocessed output: every cell is either 0 (______),
-    # TYPE_MUL_NO_EFFECT / 0, or UQ_4_12(v). Let's read exact row text from preprocessed output!
-    # Wait: in pokeemerald-expansion, ______ = UQ_4_12(1.0) (4096), X(0.0) = 0, X(0.5) = 2048, X(2.0) = 8192!
-    # Let's verify by checking TYPE_NORMAL vs TYPE_GHOST!
+def extract_type_chart(rom: CompiledROM) -> dict:
+    raw_chart = rom.read_type_chart()
+    type_enum = rom.enums.get("Type", {})
     matrix: dict[str, dict[str, float]] = {}
-    for row_m in re.finditer(r"\[(TYPE_\w+)\]\s*=\s*\{([^}]+)\}", tbl_m.group(1)):
-        atk_c = row_m.group(1)
+    for atk_id, row_raw in raw_chart.items():
+        atk_c = type_enum.get(atk_id, "")
         if atk_c not in TYPE_CONST_TO_NAME:
             continue
-        atk = TYPE_CONST_TO_NAME[atk_c]
-        cells = [c.strip() for c in row_m.group(2).split(",")]
+        atk_name = TYPE_CONST_TO_NAME[atk_c]
         row = {}
-        for idx, def_c in enumerate(col_types):
-            if def_c not in TYPE_CONST_TO_NAME or idx >= len(cells):
-                continue
-            cell = cells[idx]
-            # Parse exact Q4.12 multiplier from ((uq4_12_t)((X) * 4096 + 0.5))
-            m_num = re.search(r"\(\s*([0-9]+(?:\.[0-9]+)?)\s*\)\s*\*\s*4096", cell)
-            if m_num:
-                mult = round(float(m_num.group(1)), 2)
-            else:
-                expr = re.sub(r"\(\s*(?:uq4_12_t|u16|u32|s32|int)\s*\)", "", cell)
-                expr = re.sub(r"\b(\d+)[uUlL]+\b", r"\1", expr)
-                try:
-                    v = int(eval(expr, {"__builtins__": {}}, {}))
-                    mult = round(v / 4096.0, 2)
-                except Exception:
-                    mult = 1.0
-            row[TYPE_CONST_TO_NAME[def_c]] = mult
-        matrix[atk] = row
+        for def_id, mult in row_raw.items():
+            def_c = type_enum.get(def_id, "")
+            if def_c in TYPE_CONST_TO_NAME:
+                row[TYPE_CONST_TO_NAME[def_c]] = mult
+        matrix[atk_name] = row
 
-    # Sanity check Normal -> Ghost == 0.0 and Fighting -> Normal == 2.0
-    assert matrix["Normal"]["Ghost"] == 0.0, ("Type chart parse error (Normal->Ghost)", matrix["Normal"]["Ghost"])
-    assert matrix["Fighting"]["Normal"] == 2.0, ("Type chart parse error (Fighting->Normal)", matrix["Fighting"]["Normal"])
-    assert matrix["Normal"]["Normal"] == 1.0, ("Type chart parse error (Normal->Normal)", matrix["Normal"]["Normal"])
+    assert matrix["Normal"]["Ghost"] == 0.0, ("Type chart error (Normal->Ghost)", matrix["Normal"]["Ghost"])
+    assert matrix["Fighting"]["Normal"] == 2.0, ("Type chart error (Fighting->Normal)", matrix["Fighting"]["Normal"])
+    assert matrix["Normal"]["Normal"] == 1.0, ("Type chart error (Normal->Normal)", matrix["Normal"]["Normal"])
     return {"types": STANDARD_TYPES, "matrix": matrix}
 
 
 # ---------------------------------------------------------------------------
-# 2. Abilities & Moves & Items
+# 2. Abilities, Moves & Items (directly from compiled ROM tables)
 # ---------------------------------------------------------------------------
 
-def extract_abilities(engine: Path) -> dict[str, dict]:
-    text = (engine / "src/data/abilities.h").read_text()
-    abilities = {}
-    parts = re.split(r"(?m)^\s*\[(ABILITY_\w+)\]\s*=", text)
-    for key, block in zip(parts[1::2], parts[2::2]):
-        if key == "ABILITY_NONE":
-            continue
-        nm = re.search(r"\.name\s*=\s*_\(([^)]+)\)", block)
-        dm = re.search(r"\.description\s*=\s*(?:COMPOUND_STRING|_\s*)\((.*?)\)\s*,", block, re.S)
-        abilities[key] = {
-            "id": key,
-            "name": clean_c_string(nm.group(1)) if nm else title_from_const(key, "ABILITY_"),
-            "description": clean_c_string(dm.group(1)) if dm else "",
+def extract_abilities(rom: CompiledROM) -> tuple[dict[str, dict], dict[int, dict]]:
+    raw = rom.read_abilities()
+    by_const: dict[str, dict] = {}
+    by_idx: dict[int, dict] = {}
+    for idx, entry in raw.items():
+        obj = {
+            "id": entry["id"],
+            "name": entry["name"] or title_from_const(entry["id"], "ABILITY_"),
+            "description": entry["description"],
         }
-    return abilities
+        by_const[entry["id"]] = obj
+        by_idx[idx] = obj
+    return by_const, by_idx
 
 
-def extract_moves(engine: Path, compiler: str) -> dict[str, dict]:
-    # Preprocess moves_info.h with directives-only=False to resolve Gen 9 B_UPDATED_MOVE_DATA
-    wrapper = (
-        '#include "global.h"\n#include "battle.h"\n#include "constants/moves.h"\n'
-        '#include "constants/battle_move_effects.h"\n#include "constants/pokemon.h"\n'
-        '#include "data/moves_info.h"\n'
-    )
-    res = subprocess.run(
-        [compiler, "-E", "-P", "-fdirectives-only", "-DMODERN=1", "-DTESTING=0", "-DEMERALD",
-         "-I", "include", "-I", "src", "-x", "c", "-"],
-        cwd=engine, input=wrapper, text=True, capture_output=True,
-    )
-    text = res.stdout if res.returncode == 0 else (engine / "src/data/moves_info.h").read_text()
-    table = text.split("const struct MoveInfo gMovesInfo", 1)[-1]
-    moves = {}
-    cat_map = {
-        "DAMAGE_CATEGORY_PHYSICAL": "Physical",
-        "DAMAGE_CATEGORY_SPECIAL": "Special",
-        "DAMAGE_CATEGORY_STATUS": "Status",
-    }
-    parts = re.split(r"(?m)^\s*\[(MOVE_\w+)\]\s*=", table)
-    for key, block in zip(parts[1::2], parts[2::2]):
-        if key == "MOVE_NONE":
-            continue
-        block = block.split("\n    },", 1)[0]
-        nm = re.search(r"\.name\s*=\s*COMPOUND_STRING\((.*?)\)", block, re.S)
-        if not nm:
-            nm = re.search(r"\.name\s*=\s*_\((.*?)\)", block, re.S)
-        tm = re.search(r"\.type\s*=\s*(TYPE_\w+)", block)
-        cm = re.search(r"\.category\s*=\s*(DAMAGE_CATEGORY_\w+)", block)
-        pm = re.search(r"\.power\s*=\s*(\d+)", block)
-        am = re.search(r"\.accuracy\s*=\s*(\d+)", block)
-        ppm = re.search(r"\.pp\s*=\s*(\d+)", block)
-        pri = re.search(r"\.priority\s*=\s*(-?\d+)", block)
-        dm = re.search(r"\.description\s*=\s*COMPOUND_STRING\((.*?)\)\s*,", block, re.S)
-        moves[key] = {
-            "id": key,
-            "name": clean_c_string(nm.group(1)) if nm else title_from_const(key, "MOVE_"),
-            "type": TYPE_CONST_TO_NAME.get(tm.group(1), "Normal") if tm else "Normal",
-            "category": cat_map.get(cm.group(1), "Status") if cm else "Status",
-            "power": int(pm.group(1)) if pm else 0,
-            "accuracy": int(am.group(1)) if am else 0,
-            "pp": int(ppm.group(1)) if ppm else 0,
-            "priority": int(pri.group(1)) if pri else 0,
-            "description": clean_c_string(dm.group(1)) if dm else "",
+def extract_moves(rom: CompiledROM) -> tuple[dict[str, dict], dict[int, dict]]:
+    raw = rom.read_moves()
+    by_const: dict[str, dict] = {}
+    by_idx: dict[int, dict] = {}
+    for idx, entry in raw.items():
+        cat = entry["category"]
+        raw_pwr = entry["power"]
+        eff = entry["effect"]
+        is_var = (cat != "Status" and raw_pwr <= 1 and (eff in VARIABLE_POWER_EFFECTS or idx >= 848))
+        # Display variable-power damaging moves as None (rendered "—") rather than 1
+        disp_pwr = None if (cat == "Status" or is_var) else raw_pwr
+        obj = {
+            "id": entry["id"],
+            "index": idx,
+            "name": entry["name"] or title_from_const(entry["id"], "MOVE_"),
+            "type": TYPE_CONST_TO_NAME.get(entry["type_const"], "Normal"),
+            "category": cat,
+            "effect": eff,
+            "raw_power": raw_pwr,
+            "power": disp_pwr,
+            "variable_power": is_var,
+            "accuracy": entry["accuracy"],
+            "pp": entry["pp"],
+            "priority": entry["priority"],
+            "description": entry["description"],
         }
-    return moves
+        by_const[entry["id"]] = obj
+        by_idx[idx] = obj
+    return by_const, by_idx
 
 
-def eval_c_price(expr: str, i_price_gen: int) -> int:
-    """Evaluate C price expressions from items.h (including compound ternaries)."""
-    s = expr.strip()
-    s = re.sub(r"\bGEN_LATEST\b", "9", s)
-    s = re.sub(r"\bI_PRICE\b", str(i_price_gen), s)
-    for g in range(1, 10):
-        s = re.sub(rf"\bGEN_{g}\b", str(g), s)
-    s = s.replace("&&", " and ").replace("||", " or ")
-    # Convert C ternary `cond ? a : b` recursively (handles nested ternaries)
-    while "?" in s and ":" in s:
-        m = re.search(r"([^?:]+)\?([^?:]+):([^?:]+)", s)
-        if not m:
-            break
-        cond, a, b = m.group(1).strip(), m.group(2).strip(), m.group(3).strip()
-        try:
-            val = a if eval(cond, {"__builtins__": {}}, {}) else b
-        except Exception:
-            break
-        s = s[:m.start()] + f"({val})" + s[m.end():]
-    try:
-        return int(eval(s, {"__builtins__": {}}, {}))
-    except Exception:
-        m_int = re.search(r"\b(\d+)\b", expr)
-        return int(m_int.group(1)) if m_int else 0
-
-
-def extract_items(engine: Path, compiler: str) -> dict[str, dict]:
-    # Preprocess items.h with directives-only so #if blocks (I_PRICE / I_KEY_ESCAPE_ROPE / Gen 9) resolve!
-    wrapper = (
-        '#include "global.h"\n#include "item.h"\n#include "constants/items.h"\n'
-        '#include "constants/item.h"\n#include "data/items.h"\n'
-    )
-    res = subprocess.run(
-        [compiler, "-E", "-P", "-fdirectives-only", "-DMODERN=1", "-DTESTING=0", "-DEMERALD",
-         "-I", "include", "-I", "src", "-x", "c", "-"],
-        cwd=engine, input=wrapper, text=True, capture_output=True,
-    )
-    text = res.stdout if res.returncode == 0 else (engine / "src/data/items.h").read_text()
-    table = text.split("const struct Item gItemsInfo", 1)[-1]
-    items = {}
-    cfg = (engine / "include/config/item.h").read_text()
-    i_price_gen = 9 if re.search(r"#define\s+I_PRICE\s+GEN_LATEST", cfg) else 3
-    i_key_rope = bool(re.search(r"#define\s+I_KEY_ESCAPE_ROPE\s+GEN_LATEST", cfg))
-
-    parts = re.split(r"(?m)^\s*\[(ITEM_\w+)\]\s*=", table)
-    for key, block in zip(parts[1::2], parts[2::2]):
-        if key == "ITEM_NONE":
-            continue
-        block = block.split("\n    },", 1)[0]
-        nm = re.search(r"\.name\s*=\s*(?:ITEM_NAME|COMPOUND_STRING|_)\((.*?)\)", block, re.S)
-        dm = re.search(r"\.description\s*=\s*(?:COMPOUND_STRING|_)\((.*?)\)\s*,", block, re.S)
-        pkm = re.search(r"\.pocket\s*=\s*(POCKET_\w+)", block)
-        prm = re.search(r"\.price\s*=\s*([^,\n]+)", block)
-        price = eval_c_price(prm.group(1), i_price_gen) if prm else 0
-        if key == "ITEM_ESCAPE_ROPE" and i_key_rope:
-            price = 0
-        items[key] = {
-            "id": key,
-            "name": clean_c_string(nm.group(1)) if nm else title_from_const(key, "ITEM_"),
-            "price": price,
-            "pocket": pkm.group(1) if pkm else "POCKET_ITEMS",
-            "description": clean_c_string(dm.group(1)) if dm else "",
+def extract_items(rom: CompiledROM) -> tuple[dict[str, dict], dict[int, dict]]:
+    raw = rom.read_items()
+    by_const: dict[str, dict] = {}
+    by_idx: dict[int, dict] = {}
+    for idx, entry in raw.items():
+        obj = {
+            "id": entry["id"],
+            "index": idx,
+            "name": entry["name"] or title_from_const(entry["id"], "ITEM_"),
+            "price": entry["price"],
+            "pocket": entry["pocket"],
+            "description": entry["description"],
         }
-    return items
+        by_const[entry["id"]] = obj
+        by_idx[idx] = obj
+    return by_const, by_idx
 
 
 # ---------------------------------------------------------------------------
@@ -336,28 +209,6 @@ def extract_meridian_dex_order(engine: Path) -> list[str]:
         if m:
             return re.findall(r"F\((\w+)\)", m.group(1))
     raise RuntimeError("FOREACH_SPECIES_IN_MERIDIAN_DEX_ORDER not found in meridian_dex.h or pokedex.h")
-
-
-def parse_level_up_learnsets(engine: Path) -> dict[str, list[tuple[int, str]]]:
-    learnsets: dict[str, list[tuple[int, str]]] = {}
-    lu_dir = engine / "src/data/pokemon/level_up_learnsets"
-    for p in sorted(lu_dir.glob("*.h")):
-        txt = p.read_text()
-        for m in re.finditer(r"static const struct LevelUpMove (\w+)\[\]\s*=\s*\{(.*?)\};", txt, re.S):
-            sym = m.group(1)
-            entries = [(int(lv), mv) for lv, mv in re.findall(r"LEVEL_UP_MOVE\(\s*(\d+)\s*,\s*(MOVE_\w+)\s*\)", m.group(2))]
-            learnsets[sym] = entries
-    return learnsets
-
-
-def parse_teachable_learnsets(engine: Path) -> dict[str, list[str]]:
-    txt = (engine / "src/data/pokemon/teachable_learnsets.h").read_text()
-    teach: dict[str, list[str]] = {}
-    for m in re.finditer(r"static const u16 (\w+)\[\]\s*=\s*\{(.*?)\};", txt, re.S):
-        sym = m.group(1)
-        moves = [mv for mv in re.findall(r"\b(MOVE_\w+)\b", m.group(2)) if mv != "MOVE_UNAVAILABLE"]
-        teach[sym] = moves
-    return teach
 
 
 def parse_front_pic_paths(engine: Path) -> tuple[dict[str, str], dict[str, str]]:
@@ -393,11 +244,9 @@ def export_species_sprite(engine: Path, species_key: str, front_pic_path: str | 
     out_dir.mkdir(parents=True, exist_ok=True)
     dest = out_dir / f"{slug}.png"
     with Image.open(src) as im:
-        # Take first 64x64 frame if animated vertical sheet (64x128)
         w, h = im.size
         if h > w and w == 64:
             im = im.crop((0, 0, 64, 64))
-        # Apply normal.pal if available and image is indexed (P mode)
         pal_path = src.parent / "normal.pal"
         if im.mode == "P":
             if pal_path.exists():
@@ -410,7 +259,6 @@ def export_species_sprite(engine: Path, species_key: str, front_pic_path: str | 
                 if len(rgb) >= 48:
                     im.putpalette(rgb + [0] * (768 - len(rgb)))
             rgba = im.convert("RGBA")
-            # Palette index 0 is transparent background in GBA sprites
             idx_data = list(im.getdata())
             rgba_data = list(rgba.getdata())
             fixed = [(r, g, b, 0) if idx == 0 else (r, g, b, 255) for idx, (r, g, b, a) in zip(idx_data, rgba_data)]
@@ -418,7 +266,6 @@ def export_species_sprite(engine: Path, species_key: str, front_pic_path: str | 
             out_im.putdata(fixed)
         else:
             out_im = im.convert("RGBA")
-            # Make top-left corner background color transparent if opaque
             bg = out_im.getpixel((0, 0))
             if bg[3] == 255:
                 out_im.putdata([(r, g, b, 0) if (r, g, b) == bg[:3] else (r, g, b, a) for (r, g, b, a) in out_im.getdata()])
@@ -426,39 +273,31 @@ def export_species_sprite(engine: Path, species_key: str, front_pic_path: str | 
     return f"assets/sprites/{slug}.png"
 
 
-def parse_shared_dex_text(engine: Path) -> dict[str, str]:
-    p = engine / "src/data/pokemon/species_info/shared_dex_text.h"
-    if not p.exists():
-        return {}
-    txt = p.read_text()
-    res = {}
-    for m in re.finditer(r"const u8 (\w+)\[\]\s*=\s*_\((.*?)\);", txt, re.S):
-        res[m.group(1)] = clean_c_string(m.group(2))
-    return res
-
-
-def extract_species(engine: Path, compiler: str, avail_mod, abilities: dict, moves: dict,
+def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx: dict[int, dict],
+                    moves_by_idx: dict[int, dict], items: dict[str, dict],
                     out_sprites_dir: Path | None) -> tuple[list[dict], dict[str, dict]]:
     dex_order = extract_meridian_dex_order(engine)
     dex_num = {sp: i + 1 for i, sp in enumerate(dex_order)}
-    # Include notable Meridian forms alongside the 181 regional dex entries
     extra_forms = ["LYCANROC_MIDNIGHT", "LYCANROC_DUSK", "ROCKRUFF_OWN_TEMPO", "GRENINJA_BATTLE_BOND"]
     wanted = list(dex_order) + [f for f in extra_forms if f not in dex_num]
 
+    # Source blocks only for evolution descriptions (availability.py) and frontPic PNG path lookup
     blocks, aliases = avail_mod.engine_species(engine)
-    level_up = parse_level_up_learnsets(engine)
-    teachable = parse_teachable_learnsets(engine)
     pic_paths, _ = parse_front_pic_paths(engine)
-    shared_dex = parse_shared_dex_text(engine)
 
-    # Map TM/HM moves to TM numbers from items.h
-    items_txt = (engine / "src/data/items.h").read_text()
-    move_to_tm = {}
-    for m in re.finditer(r"\[(ITEM_(?:TM|HM)_(\w+))\]\s*=\s*\{(.*?)\n    \},", items_txt, re.S):
-        item_c, mv_suffix, blk = m.group(1), m.group(2), m.group(3)
-        nm = re.search(r'\.name\s*=\s*ITEM_NAME\("([^"]+)"\)', blk)
-        if nm:
-            move_to_tm[f"MOVE_{mv_suffix}"] = (nm.group(1), item_c)
+    sp_const_to_id = rom.enum_values.get("Species", {})
+    growth_enum = rom.enums.get("GrowthRate", {})
+    egg_enum = rom.enums.get("EggGroup", {})
+
+    # Map move index -> (TM/HM code, item_const) from compiled gItemsInfo (resolving aliases via enum_values)
+    move_const_to_idx = rom.enum_values.get("Move", {})
+    move_idx_to_tm: dict[int, tuple[str, str]] = {}
+    for ic, it in items.items():
+        if ic.startswith(("ITEM_TM_", "ITEM_HM_")):
+            mv_c = "MOVE_" + ic.removeprefix("ITEM_TM_").removeprefix("ITEM_HM_")
+            mv_idx = move_const_to_idx.get(mv_c)
+            if mv_idx is not None:
+                move_idx_to_tm[mv_idx] = (it["name"], ic)
 
     species_list = []
     species_by_key = {}
@@ -472,15 +311,13 @@ def extract_species(engine: Path, compiler: str, avail_mod, abilities: dict, mov
         return blocks.get(k, "")
 
     for key in wanted:
+        sp_id = sp_const_to_id.get(f"SPECIES_{key}")
+        if sp_id is None:
+            raise KeyError(f"SPECIES_{key} not found in compiled enum Species")
+        comp = rom.read_species_entry(sp_id)
         block = resolve_block(key)
-        if not block:
-            continue
-        def get_int(field: str, default: int = 0) -> int:
-            m = re.search(rf"\.{field}\s*=\s*(\d+)", block)
-            return int(m.group(1)) if m else default
 
-        nm = re.search(r'\.speciesName\s*=\s*_\("([^"]+)"\)', block)
-        name = nm.group(1) if nm else title_from_const(key)
+        name = comp["name"] or title_from_const(key)
         if key == "LYCANROC_MIDNIGHT":
             name = "Lycanroc (Midnight)"
         elif key == "LYCANROC_DUSK":
@@ -490,109 +327,95 @@ def extract_species(engine: Path, compiler: str, avail_mod, abilities: dict, mov
         elif key == "GRENINJA_BATTLE_BOND":
             name = "Greninja (Battle Bond)"
 
-        types_m = re.search(r"\.types\s*=\s*MON_TYPES\(([^)]+)\)", block)
-        raw_types = [t.strip() for t in types_m.group(1).split(",")] if types_m else ["TYPE_NORMAL"]
         types = []
-        for t in raw_types:
+        for t in comp["types"]:
             tn = TYPE_CONST_TO_NAME.get(t)
             if tn and tn not in types:
                 types.append(tn)
 
-        ab_m = re.search(r"\.abilities\s*=\s*\{([^}]+)\}", block)
-        raw_abs = [a.strip() for a in ab_m.group(1).split(",")] if ab_m else []
         ab_entries = []
-        for idx, ac in enumerate(raw_abs):
-            if ac and ac != "ABILITY_NONE":
+        seen_ab_ids = set()
+        for idx, ab_idx in enumerate(comp["abilities"]):
+            if ab_idx and ab_idx in abilities_by_idx:
+                ab = abilities_by_idx[ab_idx]
+                if idx < 2 and ab["id"] in seen_ab_ids:
+                    continue
+                seen_ab_ids.add(ab["id"])
                 ab_entries.append({
-                    "id": ac,
-                    "name": abilities.get(ac, {}).get("name", title_from_const(ac, "ABILITY_")),
+                    "id": ab["id"],
+                    "name": ab["name"],
                     "hidden": idx == 2,
                 })
 
-        stats = {
-            "hp": get_int("baseHP"),
-            "atk": get_int("baseAttack"),
-            "def": get_int("baseDefense"),
-            "spa": get_int("baseSpAttack"),
-            "spd": get_int("baseSpDefense"),
-            "spe": get_int("baseSpeed"),
-        }
+        stats = comp["stats"]
         bst = sum(stats.values())
 
-        cat_m = re.search(r'\.categoryName\s*=\s*_\("([^"]+)"\)', block)
-        desc_m = re.search(r"\.description\s*=\s*COMPOUND_STRING\((.*?)\)\s*,", block, re.S)
-        desc_text = clean_c_string(desc_m.group(1)) if desc_m else ""
-        if not desc_text:
-            sym_m = re.search(r"\.description\s*=\s*(\w+)\s*,", block)
-            if sym_m and sym_m.group(1) in shared_dex:
-                desc_text = shared_dex[sym_m.group(1)]
-        gr_m = re.search(r"\.growthRate\s*=\s*(GROWTH_\w+)", block)
-        egg_m = re.search(r"\.eggGroups\s*=\s*MON_EGG_GROUPS\(([^)]+)\)", block)
+        gr_const = growth_enum.get(comp["growth_rate_id"], "")
         egg_groups = []
-        if egg_m:
-            for eg in [x.strip() for x in egg_m.group(1).split(",")]:
-                egn = title_from_const(eg, "EGG_GROUP_")
-                if egn and egn not in egg_groups:
-                    egg_groups.append(egn)
+        for eg_id in comp["egg_group_ids"]:
+            eg_const = egg_enum.get(eg_id, "")
+            egn = title_from_const(eg_const, "EGG_GROUP_") if eg_const and eg_const != "EGG_GROUP_NONE" else ""
+            if egn and egn not in egg_groups:
+                egg_groups.append(egn)
 
-        # Evolutions straight from availability.py parser
+        # Evolutions straight from availability.py parser (human-readable condition prose)
         evos = []
-        for method, param, target, conds in avail_mod.evolution_steps(block):
-            if method == "EVO_NONE" or target == "NONE":
-                continue
-            try:
-                step = avail_mod.describe_evolution(key, method, param, conds, "")
-                evos.append({
-                    "to": target,
-                    "method": step.description,
-                    "item": step.item,
-                    "supported": step.supported,
-                })
-            except ValueError:
-                evos.append({
-                    "to": target,
-                    "method": title_from_const(method, "EVO_") + (f" ({param})" if param and param != "0" else ""),
-                    "item": param if param.startswith("ITEM_") else None,
-                    "supported": True,
-                })
+        if block:
+            for method, param, target, conds in avail_mod.evolution_steps(block):
+                if method == "EVO_NONE" or target == "NONE":
+                    continue
+                try:
+                    step = avail_mod.describe_evolution(key, method, param, conds, "")
+                    evos.append({
+                        "to": target,
+                        "method": step.description,
+                        "item": step.item,
+                        "supported": step.supported,
+                    })
+                except ValueError:
+                    evos.append({
+                        "to": target,
+                        "method": title_from_const(method, "EVO_") + (f" ({param})" if param and param != "0" else ""),
+                        "item": param if param.startswith("ITEM_") else None,
+                        "supported": True,
+                    })
 
-        # Learnsets
-        lu_m = re.search(r"\.levelUpLearnset\s*=\s*(\w+)", block)
+        # Compiled level-up learnset from ROM pointer
         lu_list = []
-        if lu_m and lu_m.group(1) in level_up:
-            for lv, mv in level_up[lu_m.group(1)]:
-                mi = moves.get(mv, {})
-                lu_list.append({
-                    "level": lv,
-                    "move": mv,
-                    "name": mi.get("name", title_from_const(mv, "MOVE_")),
+        for lv, mv_idx in comp["level_up"]:
+            mi = moves_by_idx.get(mv_idx, {})
+            lu_list.append({
+                "level": lv,
+                "move": mi.get("id", f"MOVE_{mv_idx}"),
+                "name": mi.get("name", f"Move {mv_idx}"),
+                "type": mi.get("type", "Normal"),
+                "category": mi.get("category", "Status"),
+                "power": mi.get("power"),
+                "accuracy": mi.get("accuracy", 0),
+                "pp": mi.get("pp", 0),
+            })
+
+        # Compiled teachable learnset from ROM pointer
+        tm_list = []
+        seen_tm_mv = set()
+        for mv_idx in comp["teachable"]:
+            if mv_idx in move_idx_to_tm and mv_idx not in seen_tm_mv:
+                seen_tm_mv.add(mv_idx)
+                tm_code, item_c = move_idx_to_tm[mv_idx]
+                mi = moves_by_idx.get(mv_idx, {})
+                tm_list.append({
+                    "code": tm_code,
+                    "item": item_c,
+                    "move": mi.get("id", f"MOVE_{mv_idx}"),
+                    "name": mi.get("name", f"Move {mv_idx}"),
                     "type": mi.get("type", "Normal"),
                     "category": mi.get("category", "Status"),
-                    "power": mi.get("power", 0),
-                    "accuracy": mi.get("accuracy", 0),
-                    "pp": mi.get("pp", 0),
+                    "power": mi.get("power"),
                 })
+        tm_list.sort(key=lambda x: x["code"])
 
-        tl_m = re.search(r"\.teachableLearnset\s*=\s*(\w+)", block)
-        tm_list = []
-        if tl_m and tl_m.group(1) in teachable:
-            for mv in teachable[tl_m.group(1)]:
-                if mv in move_to_tm:
-                    tm_code, item_c = move_to_tm[mv]
-                    mi = moves.get(mv, {})
-                    tm_list.append({
-                        "code": tm_code,
-                        "item": item_c,
-                        "move": mv,
-                        "name": mi.get("name", title_from_const(mv, "MOVE_")),
-                        "type": mi.get("type", "Normal"),
-                        "category": mi.get("category", "Status"),
-                        "power": mi.get("power", 0),
-                    })
-            tm_list.sort(key=lambda x: x["code"])
-
-        # Front sprite
-        fp_m = re.search(r"\.frontPic\s*=\s*(gMonFrontPic_\w+)", block)
+        # Front sprite PNG export
+        fp_m = re.search(r"\.frontPic\s*=\s*(gMonFrontPic_\w+)", block) if block else None
         pic_rel = pic_paths.get(fp_m.group(1)) if fp_m else None
         sprite_url = export_species_sprite(engine, key, pic_rel, out_sprites_dir) if out_sprites_dir else None
 
@@ -605,12 +428,12 @@ def extract_species(engine: Path, compiler: str, avail_mod, abilities: dict, mov
             "abilities": ab_entries,
             "stats": stats,
             "bst": bst,
-            "catch_rate": get_int("catchRate"),
-            "exp_yield": get_int("expYield"),
-            "growth_rate": title_from_const(gr_m.group(1), "GROWTH_") if gr_m else "",
+            "catch_rate": comp["catch_rate"],
+            "exp_yield": comp["exp_yield"],
+            "growth_rate": title_from_const(gr_const, "GROWTH_") if gr_const else "",
             "egg_groups": egg_groups,
-            "category": cat_m.group(1) if cat_m else "",
-            "description": desc_text,
+            "category": comp["category"],
+            "description": comp["description"],
             "evolutions": evos,
             "evolves_from": [],
             "level_up": lu_list,
@@ -754,132 +577,100 @@ PROG_META = {m: (idx, badge, act, spoiler) for idx, (m, badge, act, spoiler) in 
 
 
 # ---------------------------------------------------------------------------
-# 5. Trainers & Prize Money & Frontier Brains
+# 5. Trainers, Prize Money & Frontier Brains (directly from compiled ROM)
 # ---------------------------------------------------------------------------
 
-def extract_trainer_class_money(engine: Path) -> dict[str, int]:
-    """Read gTrainerClassesInfo payout base values straight from src/battle_main.c."""
-    txt = (engine / "src/battle_main.c").read_text()
-    money = {}
-    for m in re.finditer(r"\[(TRAINER_CLASS_\w+)\]\s*=\s*\{[^}]*?_\(\"[^\"]*\"\)\s*(?:,\s*(\d+))?", txt):
-        cls_c = m.group(1)
-        val = int(m.group(2)) if m.group(2) else 5
-        money[cls_c] = val
-    # Also parse class display names
-    names = {}
-    for m in re.finditer(r"\[(TRAINER_CLASS_\w+)\]\s*=\s*\{[^}]*?_\(\"([^\"]*)\"\)", txt):
-        names[m.group(1)] = m.group(2)
-    return money, names
+def format_ivs(ivs: tuple[int, int, int, int, int, int]) -> str | None:
+    if all(v == 0 for v in ivs):
+        return None
+    if all(v == ivs[0] for v in ivs):
+        return f"{ivs[0]} all"
+    labels = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"]
+    return " / ".join(f"{v} {l}" for v, l in zip(ivs, labels))
 
 
-def parse_trainers_party(engine: Path, moves_info: dict, items_info: dict, abilities_info: dict, species_by_key: dict) -> dict[str, dict]:
-    """Parse Showdown-syntax src/data/trainers.party cleanly."""
-    class_money, class_names = extract_trainer_class_money(engine)
-    # Build case-insensitive name lookup for moves, items, abilities, species
-    move_by_name = {v["name"].lower(): k for k, v in moves_info.items()}
-    item_by_name = {v["name"].lower(): k for k, v in items_info.items()}
-    sp_by_name = {v["name"].lower(): k for k, v in species_by_key.items()}
-    cls_by_name = {v.lower(): k for k, v in class_names.items()}
-    cls_by_slug = {k.removeprefix("TRAINER_CLASS_").replace("_", " ").lower(): k for k in class_money}
+def format_evs(evs: list[int] | None) -> str | None:
+    if not evs or all(v == 0 for v in evs):
+        return None
+    labels = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"]
+    return " / ".join(f"{v} {l}" for v, l in zip(evs, labels) if v > 0)
 
-    txt = (engine / "src/data/trainers.party").read_text()
-    # Strip C comments
-    txt = re.sub(r"/\*.*?\*/", "", txt, flags=re.S)
-    blocks = re.split(r"(?m)^===\s*(TRAINER_\w+)\s*===\s*$", txt)
-    trainers = {}
-    for tid, body in zip(blocks[1::2], blocks[2::2]):
-        sections = [s.strip() for s in re.split(r"\n\s*\n", body.strip()) if s.strip()]
-        if not sections:
+
+def extract_trainers_from_rom(
+    rom: CompiledROM,
+    moves_by_idx: dict[int, dict],
+    items_by_idx: dict[int, dict],
+    abilities_by_idx: dict[int, dict],
+    species_by_key: dict[str, dict],
+) -> dict[str, dict]:
+    """Read all compiled trainers from gTrainers[DIFFICULTY_NORMAL] and gTrainerClasses."""
+    tmap = rom.load_trainer_id_map()
+    tclasses = rom.read_trainer_classes()
+    natures = rom.read_natures()
+    sp_enum = rom.enums.get("Species", {})
+    sp_vals = rom.enum_values.get("Species", {})
+    sp_id_to_guide_key = {sp_vals[f"SPECIES_{k}"]: k for k in species_by_key if f"SPECIES_{k}" in sp_vals}
+
+    trainers: dict[str, dict] = {}
+    for tid, tid_num in tmap.items():
+        if tid in ("TRAINER_NONE", "TRAINERS_COUNT", "MAX_TRAINERS_COUNT") or tid_num <= 0:
             continue
-        header_lines = sections[0].splitlines()
-        meta = {}
-        for line in header_lines:
-            if ":" in line:
-                k, v = line.split(":", 1)
-                meta[k.strip().lower()] = v.strip()
-
-        cls_raw = meta.get("class", "PkMn Trainer")
-        cls_const = cls_by_name.get(cls_raw.lower()) or cls_by_slug.get(cls_raw.lower()) or "TRAINER_CLASS_PKMN_TRAINER_1"
-        battle_type = meta.get("battle type", "Singles")
-        is_double = "double" in battle_type.lower()
-        ai_flags = [x.strip() for x in meta.get("ai", "").split("/") if x.strip()]
-        bag_items = [x.strip() for x in meta.get("items", "").split("/") if x.strip()]
+        raw = rom.read_trainer(tid_num)
+        if not raw or not raw["party"]:
+            continue
+        tc = tclasses.get(raw["class_id"], {"name": "PkMn Trainer", "money": 5})
+        cls_name = pretty_gba_name(tc["name"])
+        base_rate = tc["money"] if tc["money"] > 0 else 5
 
         party = []
-        for mon_sec in sections[1:]:
-            lines = [l.strip() for l in mon_sec.splitlines() if l.strip()]
-            if not lines:
-                continue
-            first = lines[0]
-            held = None
-            if "@" in first:
-                left, right = first.split("@", 1)
-                first = left.strip()
-                held = right.strip()
-                if held.startswith("ITEM_"):
-                    held = items_info.get(held, {}).get("name", title_from_const(held, "ITEM_"))
-            # Remove gender (M)/(F)
-            first = re.sub(r"\s*\([MF]\)\s*$", "", first).strip()
-            # Handle Nickname (Species)
-            m_nick = re.search(r"\(([^)]+)\)\s*$", first)
-            sp_raw = m_nick.group(1).strip() if m_nick else first
-            if sp_raw.startswith("SPECIES_"):
-                sp_key = sp_raw.removeprefix("SPECIES_")
-            else:
-                sp_key = sp_by_name.get(sp_raw.lower(), sp_raw.upper().replace(" ", "_").replace("-", "_").replace(".", "").replace("'", ""))
-            sp_name = species_by_key.get(sp_key, {}).get("name", sp_raw if not sp_raw.startswith("SPECIES_") else title_from_const(sp_key))
+        for pm in raw["party"]:
+            sp_c = sp_enum.get(pm["species_id"], "")
+            sp_key = sp_c.removeprefix("SPECIES_") if sp_c else f"SPECIES_{pm['species_id']}"
+            sp_key = sp_id_to_guide_key.get(pm["species_id"], sp_key)
+            sp_name = species_by_key.get(sp_key, {}).get("name")
+            if not sp_name:
+                # Non-regional species: read compiled speciesName straight from ROM
+                sp_name = rom.read_species_entry(pm["species_id"])["name"] or title_from_const(sp_key)
 
-            mon = {
+            held = items_by_idx[pm["held_item_id"]]["name"] if pm["held_item_id"] in items_by_idx else None
+            ab_name = abilities_by_idx[pm["ability_id"]]["name"] if pm["ability_id"] in abilities_by_idx else None
+            nat_name = natures.get(pm["nature_id"]) if pm["nature_id"] > 0 else None
+
+            mvs = []
+            for mv_id in pm["move_ids"]:
+                mi = moves_by_idx.get(mv_id, {})
+                mvs.append({
+                    "id": mi.get("id", f"MOVE_{mv_id}"),
+                    "name": mi.get("name", f"Move {mv_id}"),
+                    "type": mi.get("type", "Normal"),
+                    "category": mi.get("category", "Status"),
+                    "power": mi.get("power"),
+                })
+
+            party.append({
                 "species_key": sp_key,
                 "species": sp_name,
-                "level": 50,
+                "level": pm["level"],
                 "held_item": held,
-                "ability": None,
-                "nature": None,
-                "ivs": None,
-                "evs": None,
-                "moves": [],
-            }
-            for ln in lines[1:]:
-                if ln.startswith("-"):
-                    mv_raw = ln[1:].strip()
-                    if mv_raw.startswith("MOVE_"):
-                        mv_id = mv_raw
-                    else:
-                        mv_id = move_by_name.get(mv_raw.lower(), "MOVE_" + re.sub(r"[^A-Z0-9]+", "_", mv_raw.upper()).strip("_"))
-                    mi = moves_info.get(mv_id, {})
-                    mon["moves"].append({
-                        "id": mv_id,
-                        "name": mi.get("name", mv_raw),
-                        "type": mi.get("type", "Normal"),
-                        "category": mi.get("category", "Status"),
-                        "power": mi.get("power", 0),
-                    })
-                elif ln.lower().startswith("level:"):
-                    mon["level"] = int(ln.split(":", 1)[1].strip())
-                elif ln.lower().startswith("ability:"):
-                    ab_raw = ln.split(":", 1)[1].strip()
-                    mon["ability"] = abilities_info.get(ab_raw, {}).get("name", ab_raw)
-                elif ln.lower().endswith("nature"):
-                    mon["nature"] = ln.split()[0]
-                elif ln.lower().startswith("ivs:"):
-                    mon["ivs"] = ln.split(":", 1)[1].strip()
-                elif ln.lower().startswith("evs:"):
-                    mon["evs"] = ln.split(":", 1)[1].strip()
-            party.append(mon)
+                "ability": ab_name,
+                "nature": nat_name,
+                "ivs": format_ivs(pm["ivs"]),
+                "evs": format_evs(pm["evs"]),
+                "moves": mvs,
+            })
 
         last_lv = party[-1]["level"] if party else 0
         ace_lv = max((m["level"] for m in party), default=0)
-        base_rate = class_money.get(cls_const, 5)
-        prize = 4 * base_rate * last_lv * (2 if is_double else 1)
+        prize = 4 * base_rate * last_lv * (2 if raw["is_double"] else 1)
+        bag_items = [items_by_idx[i]["name"] for i in raw["item_ids"] if i in items_by_idx]
 
         trainers[tid] = {
             "id": tid,
-            "name": meta.get("name", title_from_const(tid, "TRAINER_")),
-            "class": cls_raw,
-            "is_double": is_double,
+            "name": pretty_gba_name(raw["name"]) or title_from_const(tid, "TRAINER_"),
+            "class": cls_name,
+            "is_double": raw["is_double"],
             "items": bag_items,
-            "ai": ai_flags,
+            "ai": [],
             "party": party,
             "ace_level": ace_lv,
             "prize_money": prize,
@@ -887,101 +678,86 @@ def parse_trainers_party(engine: Path, moves_info: dict, items_info: dict, abili
     return trainers
 
 
-def extract_frontier_brains(engine: Path, moves_info: dict, items_info: dict, species_by_key: dict) -> list[dict]:
-    """Extract all 7 Gauntlet Frontier Brains (Silver & Gold teams) from src/frontier_util.c."""
-    txt = (engine / "src/frontier_util.c").read_text()
-    # Facility display info
-    fac_info = [
-        ("FRONTIER_FACILITY_TOWER", "Battle Tower", "Salon Maiden", "Anabel"),
-        ("FRONTIER_FACILITY_DOME", "Battle Dome", "Dome Ace", "Tucker"),
-        ("FRONTIER_FACILITY_PALACE", "Battle Palace", "Palace Maven", "Spenser"),
-        ("FRONTIER_FACILITY_ARENA", "Battle Arena", "Arena Tycoon", "Greta"),
-        ("FRONTIER_FACILITY_FACTORY", "Battle Factory", "Factory Head", "Noland"),
-        ("FRONTIER_FACILITY_PIKE", "Battle Pike", "Pike Queen", "Lucy"),
-        ("FRONTIER_FACILITY_PYRAMID", "Battle Pyramid", "Pyramid King", "Brandon"),
+def extract_frontier_brains_from_rom(
+    rom: CompiledROM,
+    moves_by_idx: dict[int, dict],
+    items_by_idx: dict[int, dict],
+    species_by_key: dict[str, dict],
+) -> list[dict]:
+    """Read all 7 Gauntlet Frontier Brains (Silver & Gold teams) directly from ROM."""
+    fac_meta = [
+        ("FRONTIER_FACILITY_TOWER", "Battle Tower"),
+        ("FRONTIER_FACILITY_DOME", "Battle Dome"),
+        ("FRONTIER_FACILITY_PALACE", "Battle Palace"),
+        ("FRONTIER_FACILITY_ARENA", "Battle Arena"),
+        ("FRONTIER_FACILITY_FACTORY", "Battle Factory"),
+        ("FRONTIER_FACILITY_PIKE", "Battle Pike"),
+        ("FRONTIER_FACILITY_PYRAMID", "Battle Pyramid"),
     ]
-    # Also check trainer IDs and names from gFrontierBrainInfo[] + trainers.party
-    t_party_txt = (engine / "src/data/trainers.party").read_text()
-    brains_meta_m = re.search(r"struct FrontierBrain\s+\w+\[[^\]]*\]\s*=\s*\{(.*?)\n\};", txt, re.S)
-    brain_tid_by_fac = {}
-    if brains_meta_m:
-        for fm in re.finditer(r"\[(FRONTIER_FACILITY_\w+)\]\s*=\s*\{(.*?)\n    \},", brains_meta_m.group(1), re.S):
-            tm = re.search(r"\.trainerId\s*=\s*(TRAINER_\w+)", fm.group(2))
-            if tm:
-                brain_tid_by_fac[fm.group(1)] = tm.group(1)
+    tmap = rom.load_trainer_id_map()
+    id_to_tid = {v: k for k, v in tmap.items() if k.startswith("TRAINER_")}
+    tclasses = rom.read_trainer_classes()
+    natures = rom.read_natures()
+    sp_enum = rom.enums.get("Species", {})
+    sp_vals = rom.enum_values.get("Species", {})
+    sp_id_to_guide_key = {sp_vals[f"SPECIES_{k}"]: k for k in species_by_key if f"SPECIES_{k}" in sp_vals}
 
-    mons_m = re.search(r"sFrontierBrainsMons\[\]\[2\]\[FRONTIER_PARTY_SIZE\]\s*=\s*\{(.*?)\n\};", txt, re.S)
-    if not mons_m:
-        return []
-    mons_body = mons_m.group(1)
+    fb_tids = rom.read_frontier_brain_info()
+    fb_mons = rom.read_frontier_brains_mons()
+
+    def build_team(raw_team: list[dict]) -> list[dict]:
+        out = []
+        for pm in raw_team:
+            if pm["species_id"] == 0:
+                continue
+            sp_c = sp_enum.get(pm["species_id"], "")
+            sp_key = sp_c.removeprefix("SPECIES_") if sp_c else f"SPECIES_{pm['species_id']}"
+            sp_key = sp_id_to_guide_key.get(pm["species_id"], sp_key)
+            sp_name = species_by_key.get(sp_key, {}).get("name")
+            if not sp_name:
+                sp_name = rom.read_species_entry(pm["species_id"])["name"] or title_from_const(sp_key)
+                if sp_key == "NINETALES_ALOLA":
+                    sp_name = "Ninetales (Alolan)"
+            held = items_by_idx[pm["held_item_id"]]["name"] if pm["held_item_id"] in items_by_idx else None
+            mvs = []
+            for mv_id in pm["move_ids"]:
+                mi = moves_by_idx.get(mv_id, {})
+                mvs.append({
+                    "id": mi.get("id", f"MOVE_{mv_id}"),
+                    "name": mi.get("name", f"Move {mv_id}"),
+                    "type": mi.get("type", "Normal"),
+                    "category": mi.get("category", "Status"),
+                    "power": mi.get("power"),
+                })
+            out.append({
+                "species_key": sp_key,
+                "species": sp_name,
+                "level": 50,
+                "held_item": held,
+                "nature": natures.get(pm["nature_id"]),
+                "ivs": f"{pm['fixed_iv']} all",
+                "evs": format_evs(pm["evs"]),
+                "moves": mvs,
+            })
+        return out
 
     brains = []
-    for fac_const, fac_name, default_title, default_name in fac_info:
-        tid = brain_tid_by_fac.get(fac_const)
-        name = default_name
-        title = default_title
-        if tid:
-            tm = re.search(rf"===\s*{tid}\s*===(.*?)(?:\n===|\Z)", t_party_txt, re.S)
-            if tm:
-                nm = re.search(r"^Name:\s*(.+)$", tm.group(1), re.M)
-                cm = re.search(r"^Class:\s*(.+)$", tm.group(1), re.M)
-                if nm:
-                    name = nm.group(1).strip()
-                if cm:
-                    title = cm.group(1).strip()
-
-        # Extract Silver & Gold party blocks for this facility
-        fm = re.search(rf"\[{fac_const}\]\s*=\s*\{{(.*?)\n    \}},", mons_body, re.S)
-        silver, gold = [], []
-        if fm:
-            # Parse all individual mon structs in order: first 3 = Silver, next 3 = Gold
-            mon_structs = re.findall(r"\{\s*\.species\s*=\s*SPECIES_(\w+)(.*?)\}", fm.group(1), re.S)
-            parsed = []
-            for sp_k, body in mon_structs:
-                it_m = re.search(r"\.heldItem\s*=\s*(ITEM_\w+)", body)
-                nat_m = re.search(r"\.nature\s*=\s*NATURE_(\w+)", body)
-                iv_m = re.search(r"\.fixedIV\s*=\s*(\w+)", body)
-                ev_m = re.search(r"\.evs\s*=\s*\{([^}]+)\}", body)
-                mv_m = re.search(r"\.moves\s*=\s*\{([^}]+)\}", body)
-                item_c = it_m.group(1) if it_m else "ITEM_NONE"
-                mvs = []
-                if mv_m:
-                    for mv_c in [x.strip() for x in mv_m.group(1).split(",") if x.strip()]:
-                        mi = moves_info.get(mv_c, {})
-                        mvs.append({
-                            "id": mv_c,
-                            "name": mi.get("name", title_from_const(mv_c, "MOVE_")),
-                            "type": mi.get("type", "Normal"),
-                            "category": mi.get("category", "Status"),
-                            "power": mi.get("power", 0),
-                        })
-                iv_val = "31" if (iv_m and iv_m.group(1) == "MAX_PER_STAT_IVS") else (iv_m.group(1) if iv_m else "31")
-                ev_str = ""
-                if ev_m:
-                    ev_nums = [int(x.strip()) for x in ev_m.group(1).split(",") if x.strip()]
-                    labels = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"]
-                    ev_str = " / ".join(f"{n} {l}" for n, l in zip(ev_nums, labels) if n > 0)
-                parsed.append({
-                    "species_key": sp_k,
-                    "species": species_by_key.get(sp_k, {}).get("name", title_from_const(sp_k)),
-                    "level": 50,
-                    "held_item": items_info.get(item_c, {}).get("name") if item_c != "ITEM_NONE" else None,
-                    "nature": nat_m.group(1).capitalize() if nat_m else None,
-                    "ivs": f"{iv_val} all",
-                    "evs": ev_str or None,
-                    "moves": mvs,
-                })
-            silver = parsed[:3]
-            gold = parsed[3:6]
+    for idx, (fac_const, fac_name) in enumerate(fac_meta):
+        tid_num = fb_tids[idx]
+        tr = rom.read_trainer(tid_num)
+        tc = tclasses.get(tr["class_id"], {"name": ""}) if tr else {"name": ""}
+        silver_raw, gold_raw = fb_mons[idx]
+        silver = build_team(silver_raw)
+        gold = build_team(gold_raw)
         brains.append({
             "facility": fac_name,
             "facility_id": fac_const,
-            "title": title,
-            "name": name,
-            "trainer_id": tid,
+            "title": pretty_gba_name(tc["name"]),
+            "name": pretty_gba_name(tr["name"]) if tr else "",
+            "trainer_id": id_to_tid.get(tid_num, f"TRAINER_{tid_num}"),
             "silver": silver,
             "gold": gold,
-            "note": "Battle Factory uses rental drafts." if fac_const == "FRONTIER_FACILITY_FACTORY" and not silver else "",
+            "note": "",
         })
     return brains
 
@@ -1099,20 +875,34 @@ def extract_wild_encounters(engine: Path, species_by_key: dict, map_display_name
 #    Gifts, Trades, Daily Events, Walkthrough, Level Curve, Availability)
 # ---------------------------------------------------------------------------
 
-def extract_all(engine: Path, out_sprites_dir: Path | None = None) -> dict:
+def extract_all(
+    engine: Path,
+    rom_path: Path | None = None,
+    elf_path: Path | None = None,
+    out_sprites_dir: Path | None = None,
+) -> tuple[dict, dict]:
     engine = engine.resolve()
-    compiler = find_arm_gcc(engine)
+    rom_file = (rom_path or (engine / "pokeemerald.gba")).resolve()
+    elf_file = (elf_path or (engine / "pokeemerald.elf")).resolve()
+    if not rom_file.exists():
+        raise FileNotFoundError(f"Built ROM not found: {rom_file}")
+    if not elf_file.exists():
+        raise FileNotFoundError(f"Built ELF not found: {elf_file}")
+
+    rom = CompiledROM(engine, rom_file, elf_file)
     avail_mod = load_availability_module()
 
-    type_chart = extract_type_chart(engine, compiler)
-    abilities = extract_abilities(engine)
-    moves = extract_moves(engine, compiler)
-    items = extract_items(engine, compiler)
-    species_list, species_by_key = extract_species(engine, compiler, avail_mod, abilities, moves, out_sprites_dir)
+    type_chart = extract_type_chart(rom)
+    abilities, abilities_by_idx = extract_abilities(rom)
+    moves, moves_by_idx = extract_moves(rom)
+    items, items_by_idx = extract_items(rom)
+    species_list, species_by_key = extract_species(
+        engine, rom, avail_mod, abilities_by_idx, moves_by_idx, items, out_sprites_dir
+    )
     mapsec_names = extract_mapsec_names(engine)
     trades_data = extract_trades(engine, items)
-    trainers = parse_trainers_party(engine, moves, items, abilities, species_by_key)
-    brains = extract_frontier_brains(engine, moves, items, species_by_key)
+    trainers = extract_trainers_from_rom(rom, moves_by_idx, items_by_idx, abilities_by_idx, species_by_key)
+    brains = extract_frontier_brains_from_rom(rom, moves_by_idx, items_by_idx, species_by_key)
 
     # Read all 144 Meridian maps
     raw_maps = {}
@@ -1228,29 +1018,42 @@ def extract_all(engine: Path, out_sprites_dir: Path | None = None) -> dict:
         parent = mname if mname in PROG_META else interior_parent.get(mname, mname)
         prog_idx, badge, act, is_spoiler = PROG_META.get(parent, (999, 8, "Other", False))
 
-        # 1) Marts / Shops
+        # 1) Marts / Shops — discover mart symbols in map scripts, read compiled stock directly from ROM!
         for mm in re.finditer(r"mart\s+(\w+)\s*\{([^}]+)\}", txt, re.S):
-            mart_sym, body = mm.group(1), mm.group(2)
-            stock_ids = re.findall(r"\b(ITEM_\w+)\b", body)
+            mart_sym = mm.group(1)
+            raw_item_ids = rom.read_mart(mart_sym)
             stock = []
-            for ic in stock_ids:
-                it = items.get(ic, {})
-                stock.append({
-                    "id": ic,
-                    "name": it.get("name", title_from_const(ic, "ITEM_")),
-                    "price": it.get("price", 0),
-                    "description": it.get("description", ""),
-                })
-                if ic.startswith("ITEM_TM_") or ic.startswith("ITEM_HM_"):
+            for iid in raw_item_ids:
+                it = items_by_idx.get(iid)
+                if not it:
+                    continue
+                ic = it["id"]
+                disp_name = it["name"]
+                if ic.startswith(("ITEM_TM_", "ITEM_HM_")):
+                    mv_id = "MOVE_" + ic.removeprefix("ITEM_TM_").removeprefix("ITEM_HM_")
+                    mv_nm = moves.get(mv_id, {}).get("name")
+                    if mv_nm:
+                        disp_name = f"{it['name']} {mv_nm}"
                     tm_sources[ic] = {
                         "map": parent, "map_name": map_display_names.get(mname, mname),
-                        "method": f"Shop (₽{it.get('price', 0):,})", "badge": badge,
+                        "method": f"Shop (₽{it['price']:,})", "badge": badge,
                     }
+                stock.append({
+                    "id": ic,
+                    "name": disp_name,
+                    "price": it["price"],
+                    "description": it["description"],
+                })
+            suffix = ""
+            if mart_sym.endswith("TMStock"):
+                suffix = " (TM Counter)"
+            elif mart_sym.endswith("2"):
+                suffix = " (Counter 2)"
             shops.append({
                 "id": mart_sym,
                 "map": mname,
                 "parent_map": parent,
-                "name": map_display_names.get(mname, mname) + (" (Counter 2)" if mart_sym.endswith("2") else ""),
+                "name": map_display_names.get(mname, mname) + suffix,
                 "badge": badge,
                 "act": act,
                 "prog_idx": prog_idx,
@@ -1396,9 +1199,14 @@ def extract_all(engine: Path, out_sprites_dir: Path | None = None) -> dict:
                 if url:
                     extra_sprites[sp_k] = url
 
-    # Also extract TMs list with full move stats & compatible regional species count
+    # Filter each species' displayed TM list to TMs/HMs actually placed in Meridian,
+    # and build the full placed TMs & HMs table with compiled move stats & teachable compatibility.
+    placed_tm_items = set(tm_sources.keys())
+    for s in species_list:
+        s["tms"] = [t for t in s["tms"] if t["item"] in placed_tm_items]
+
     tms_list = []
-    for ic, src in sorted(tm_sources.items(), key=lambda x: items.get(x[0], {}).get("name", x[0])):
+    for ic, src in sorted(tm_sources.items(), key=lambda x: (0 if x[0].startswith("ITEM_TM_") else 1, items.get(x[0], {}).get("name", x[0]))):
         mv_id = "MOVE_" + ic.removeprefix("ITEM_TM_").removeprefix("ITEM_HM_")
         mi = moves.get(mv_id, {})
         compat = [s["key"] for s in species_list if not s["is_form"] and any(t["move"] == mv_id for t in s["tms"])]
@@ -1409,7 +1217,7 @@ def extract_all(engine: Path, out_sprites_dir: Path | None = None) -> dict:
             "move_name": mi.get("name", title_from_const(mv_id, "MOVE_")),
             "type": mi.get("type", "Normal"),
             "category": mi.get("category", "Status"),
-            "power": mi.get("power", 0),
+            "power": mi.get("power"),
             "accuracy": mi.get("accuracy", 0),
             "pp": mi.get("pp", 0),
             "description": mi.get("description", ""),
@@ -1675,16 +1483,21 @@ def extract_all(engine: Path, out_sprites_dir: Path | None = None) -> dict:
     # Git commit SHA of repo (read-only metadata)
     git_sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, capture_output=True).stdout.strip()
 
-    return {
+    data = {
         "meta": {
             "title": "Pokémon Meridian — Player's Guide",
             "git_sha": git_sha,
+            "rom_sha256": rom.rom_sha256,
+            "rom_sha256_short": rom.rom_sha256[:12],
+            "elf_sha256": rom.elf_sha256,
             "regional_dex_count": sum(1 for s in species_list if not s["is_form"]),
             "total_maps": len(raw_maps),
             "guide_locations": len(locations),
             "total_trainers": sum(len(v) for v in map_trainers.values()),
             "total_shops": len(shops),
             "total_tms": len(tms_list),
+            "placed_tms": sum(1 for t in tms_list if t["item"].startswith("ITEM_TM_")),
+            "placed_hms": sum(1 for t in tms_list if t["item"].startswith("ITEM_HM_")),
             "total_hidden_items": sum(1 for i in all_items_found if i["kind"] == "Hidden Item"),
         },
         "type_chart": type_chart,
@@ -1709,3 +1522,9 @@ def extract_all(engine: Path, out_sprites_dir: Path | None = None) -> dict:
         "level_curve": level_curve,
         "walkthrough": walkthrough_sections,
     }
+    audit = {
+        "moves": moves,
+        "items": items,
+        "abilities": abilities,
+    }
+    return data, audit
