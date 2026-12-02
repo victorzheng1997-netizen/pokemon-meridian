@@ -286,13 +286,30 @@ ROM SHA-256 for each snapshot.
 
 The Bellmouth Gym Guide already points players to Makuhita and Force Palm. All 1,160 valid new scripted battles met starter parity. The preparation was selected on the same seeds used to measure it. Captures and training for the prepared reserves were modeled. [Trial report](../../.local/qa/sol-p7-balance-d/REPORT.md) · [Exact preparations and private trainer drafts](../../.local/qa/sol-p7-balance-d/DRAFT.md) · [Arm ledger](../../.local/qa/sol-p7-balance-d/ledger.json)
 
-#### Piece 16 follow-up
+#### Piece 16 whole-party ace +4
 
-Repeat four Share-off ace +4 diagnostics with the whole party at ace +4, using the same target saves, rosters, seeds and medicine. Record turn-one levels, starter parity, wins and the last active opponent in losses. Compare against the starter-only results.
+On frozen candidate `95e57a3e`, Neon replayed the four Share-off comparisons with the entire party at ace +4. Each row used the same source save, roster, medicine and 20 recorded RNG states as the starter-only comparison. All 80 trials held starter parity. [Paired trial records](../../.local/qa/sol-p16/reused/neon-ace4/)
 
-| Leader | Starter | Starter-only ace +4 wins |
-| --- | --- | --- |
-| Tilda | Turtwig | 8/20 |
-| Tilda | Fennekin | 6/20 |
-| Orrin | Froakie | 9/20 |
-| Corwin | Froakie | 8/20 |
+| Leader | Starter | Starter only | Whole party | Whole-party turn-one levels |
+| --- | --- | ---: | ---: | --- |
+| Tilda | Turtwig | 8/20 | 20/20 | Grotle, Breloom, Graveler and Staravia all Lv. 28 |
+| Tilda | Fennekin | 6/20 | 20/20 | Braixen, Pelipper, Quagsire and Graveler all Lv. 28 |
+| Orrin | Froakie | 9/20 | 20/20 | Frogadier, Pelipper, Breloom, Graveler and Staravia all Lv. 33 |
+| Corwin | Froakie | 8/20 | 20/20 | Greninja, Pelipper, Breloom, Graveler and Staraptor all Lv. 46 |
+
+These are level-band diagnostics. On the earned routes, reserves can reach a Leader several levels behind the starter with Exp. Share off. The comparison measures how much full-team preparation changes the result with the same opponent.
+
+### Piece 16 frozen-ROM continuation
+
+The pacing takeover reused candidate `95e57a3e` with ROM SHA-256 `0bb58d53c21180b1b5948902cae9b2fbefe0fcdad3302110fe999bd66701c750` and matching ELF. The accepted Act 1 evidence predates the final Gym-layout pass. The late-game runs used native saves at the recorded checkpoints. [Pacing report](../../.local/qa/sol-p16/REPORT.md) · [Six starter and Share tables](../../.local/qa/sol-p16/MATRIX.md) · [Postgame matrix](../../.local/qa/sol-p16/POSTGAME.md)
+
+- Turtwig with Share on beat Renn 20/20 at earned Lv. 32 and again at guide Lv. 33. Both batches held starter parity.
+- Turtwig with Share on beat Orrin 0/20 without Makuhita and 1/20 with it at earned levels. Those parties won 9/20 and 18/20 at ace +2. The earlier Lv. 27 Rock and Fighting preparation went 17/20. Verify that players can find and use that preparation on the normal route before revisiting Noctowl's party.
+- Liss put pressure on the carryover kit. Froakie with Share on won 1/20 at earned levels, 5/20 at ace +2, and 18/20 at ace +4. Turtwig with Share on won 4/20 at earned levels and 15/20 at ace +2. Sable had already used an average of 16.1 items on Froakie's line and 21.4 on Turtwig's.
+- Froakie and Turtwig reached the Hall of Fame from earned-level wins. Froakie beat Iona 14/20 at earned levels and 19/20 at ace +2. Turtwig's highest-HP earned Liss win led to 3/20 at earned levels against Iona and 16/20 at ace +2. The lower-HP Liss continuation gave 1/20, 4/20 and 14/20 across earned, ace +2 and ace +4.
+- The earlier Fennekin Share-off run reached ₽0 before Tilda's retry and after Orrin's second whiteout. The frozen Fennekin checkpoints paid for medicine and kept ₽920 after Tilda's restock and ₽6,384 and ₽5,520 at the two Orrin attempts. A continuation from an earlier earned Orrin win cleared Halda with a turn-one wallet of ₽172 and four Hyper Potions. Keep the affordability check open for the release playthrough.
+- For League review, test an obtainable Steel or Poison answer and compare medicine remaining after Sable before proposing a Liss party change. The Iona trials show why the remaining team HP and kit need to stay attached to each result.
+- **Petra, Share off.** Turtwig went 0/20 at Lv. 45, 0/20 at ace +2 and 5/20 at ace +4 with the reserves at Lv. 46. Leading with its own Breloom at ace +4 gave 4/20. Walrein finished 12 of the 15 standard ace +4 losses. The prior Hariyama and Magneton preparation passed. Recheck how an earned team can acquire and bring both answers before proposing a party or item edit. Fennekin's separate earned party went 8/20, 1/20 and 20/20 at the same three bands.
+- **Fennekin with Share on.** At Corwin, the inherited Lv. 41 Fennekin party won 4/20 at earned levels and 19/20 at Lv. 44. That branch's starter had missed evolution earlier and the party went 0/20 at Vane in each band. A separate earlier earned Delphox checkpoint reached Vane at Lv. 53 and won 19/20, then won 20/20 at Liss and 15/20 at Iona and reached the Hall of Fame. The two parties had different teammates and checkpoint histories.
+- **Share-off reach.** Froakie's earned checkpoint stopped at Renn (0/20 earned and at ace +2, 20/20 at ace +4). Turtwig cleared Corwin but stopped at Petra. Fennekin cleared all eight badges and Crown Finn, then stopped at Hush Trench before Vane. Share-off League and postgame coverage remains open for this candidate.
+- **Postgame probes.** The three Share-on Hall of Fame parties ran ten targets each, covering Lv. 63–70 ordinary aces in the Lv. 60–75 band, the Lv. 60 trio and Regi sample, and the Lv. 65 Survey sample. Twenty-nine of 30 cleared the guide gate at ace +2. Fennekin's Hall Iona went 0/20 at earned Lv. 63 and 2/20 at ace +2, then 16/20 at ace +4 with the four reserves at Lv. 70. Froakie and Turtwig both went 0/20 at earned levels against Hall Iona and passed at ace +2. These are standalone battle probes from native Hall of Fame parties. Treat Hall Iona as a prepared late-postgame rematch.
