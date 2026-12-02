@@ -2,6 +2,14 @@
 
 The route through the current build, from Seabell Town to the Glacier Badge. Save from the Start menu. Keep a copy of your .sav before trying a development build. The [content tracker](CONTENT_TRACKER.md) lists the maps, trainers, and rewards behind each step.
 
+## Exp. Share
+
+Exp. Share is on when you start a new game. Every Pokémon in your party earns Exp. Points from each win, even if it never left its Poké Ball, so your whole team keeps pace with your starter. The Gyms and trainers are balanced for playing with it on.
+
+To switch it off or back on, open the Start menu, choose OPTION and change EXP. SHARE. The row appears only when you open OPTION from the Start menu, not from the title screen. In Bellmouth City, Ina at the maritime museum also gives you an Exp. Share key item. Use it from your Bag to switch it on the spot.
+
+Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, so your team levels more slowly, and Gym Leaders will often need some extra training or a better plan first.
+
 ## Shoal Badge
 
 Pick Turtwig, Fennekin, or Froakie in Larch's lab and meet your rival at the east gate. Rowan faces a girl player and Marin faces a boy player. Froakie starts with Protean and a Naive nature, then gains Battle Bond when it evolves into Greninja at Lv. 36. Follow Route 1 past Lantern Center, check both gauges on Route 2, and bring the readings to Nora in Saltbloom Town. Heal and resupply in Saltbloom Town, then train in Tidepool Cave and challenge Gemma in the gym. The Shoal Badge opens the cave's inspection shelf.

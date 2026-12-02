@@ -343,7 +343,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
          - Item descriptions joined from wrapped lines leave a stray space ("snow-and- wind" for Blizzard).
          - The Froakie line's page should note the starter-only Battle Bond exception.
          - The charts page filters and phone widths haven't been clicked through yet.
-         - The walkthrough opens with a short **Exp. Share** section (Victor, 2026-12-01): on by default, what it does, how to switch it in Options, and that off is the harder mode with Leaders tuned to need preparation. Claude writes it with the walkthrough.
+         - The walkthrough opens with a short **Exp. Share** section (Victor, 2026-12-01): on by default, what it does, how to switch it in Options, and that off is the harder mode with Leaders tuned to need preparation. **Written 2026-12-01** at the top of `docs/WALKTHROUGH.md`.
        - The piece stays open until the guide is regenerated on the final ROM.
   35. **Release package:** a private zip with the game, mGBA, the player's guide and a START HERE guide for one M1 Pro Mac. **Build it in release mode** (`RELEASE=1`). Dev builds turn on the engine's debug menus (R + Start in the field, Select in battle), which can set any flag and break a save. Confirm in mGBA that both menus are gone. After release, back up `.local/` (about 14 GB) to Google Drive and trim the Mac copy.
 
