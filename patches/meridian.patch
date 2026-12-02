@@ -52624,3 +52624,146 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  Ability: Keen Eye
  - Air Slash
  - Water Pulse
+
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19025,13 +19025,13 @@
+ Music: Male
+
+ Buizel
+-Level: 18
++Level: 20
+ - Water Gun
+ - Quick Attack
+ - Tackle
+
+ Marill
+-Level: 18
++Level: 20
+ Ability: Thick Fat
+ - Water Gun
+ - Rollout
+@@ -19093,17 +19093,24 @@
+ Music: Girl
+
+ Whismur
+-Level: 17
++Level: 22
+ - Echoed Voice
+ - Astonish
+ - Howl
+ - Pound
+
+-Whismur
+-Level: 17
++Loudred
++Level: 23
+ Ability: Soundproof
+ - Echoed Voice
+ - Astonish
++
++Hoothoot
++Level: 22
++Ability: Keen Eye
++- Echoed Voice
++- Confusion
++- Peck
+
+ === TRAINER_MERIDIAN_ORRIN ===
+ Name: ORRIN
+@@ -19551,15 +19558,22 @@
+ Music: Intense
+
+ Taillow
+-Level: 17
++Level: 22
+ Ability: Guts
+ - Quick Attack
+ - Wing Attack
+
+ Zigzagoon
+-Level: 17
++Level: 22
+ Ability: Pickup
+ - Headbutt
++- Sand Attack
++
++Pidgeotto
++Level: 23
++Ability: Keen Eye
++- Gust
++- Quick Attack
+ - Sand Attack
+
+ === TRAINER_MERIDIAN_GYM_NICO ===
+@@ -19570,16 +19584,23 @@
+ Music: Male
+
+ Rookidee
+-Level: 17
++Level: 22
+ Ability: Keen Eye
+ - Peck
+ - Hone Claws
+
+ Zigzagoon
+-Level: 17
++Level: 23
+ Ability: Pickup
+ - Headbutt
+ - Sand Attack
++
++Furret
++Level: 24
++Ability: Keen Eye
++- Quick Attack
++- Fury Swipes
++- Defense Curl
+
+ === TRAINER_MERIDIAN_SLUICE_MOSS ===
+ Name: MOSS
+@@ -22608,10 +22629,10 @@
+ Double Battle: Yes
+
+ Mudbray
+-Level: 18
++Level: 20
+
+ Wooper
+-Level: 17
++Level: 19
+
+ === TRAINER_MERIDIAN_DOUBLE_QUARRY ===
+ Name: DOT & DASH
+
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -37726,9 +37726,9 @@
+                 "species": "SPECIES_NUMEL"
+               },
+               {
+-                "min_level": 17,
+-                "max_level": 19,
+-                "species": "SPECIES_ROLYCOLY"
++                "min_level": 21,
++                "max_level": 23,
++                "species": "SPECIES_MAKUHITA"
+               },
+               {
+                 "min_level": 20,
+
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1297,6 +1297,9 @@
+ #define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
+ #define FLAG_ITEM_MERIDIAN_TIDETOP_TIDEPOOL 0x470
+ #define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
++// Meridian pacing pickups use two dormant Route 103 item flags.
++#define FLAG_ITEM_MERIDIAN_SEDGE_EXP_CANDY          FLAG_ITEM_ROUTE_103_GUARD_SPEC
++#define FLAG_ITEM_MERIDIAN_KILN_EXP_CANDY           FLAG_ITEM_ROUTE_103_PP_UP
+ #define FLAG_ITEM_MERIDIAN_PUMP_ETHER 0x472
+ #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
+ #define FLAG_ITEM_ROUTE_109_POTION                                  0x474

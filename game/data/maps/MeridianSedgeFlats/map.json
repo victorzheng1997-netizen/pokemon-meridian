@@ -109,6 +109,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianSedgeFlats_TM_Toxic",
       "flag": "FLAG_MERIDIAN_TM_06"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_SEDGE_EXP_CANDY",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 28,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianSedgeFlats_ExpCandy",
+      "flag": "FLAG_ITEM_MERIDIAN_SEDGE_EXP_CANDY"
     }
   ],
   "warp_events": [],

@@ -9,7 +9,7 @@ mapscripts MeridianKilnRoad_MapScripts {
 }
 
 script MeridianKilnRoad_South {
-    msgbox("KILN ROAD\nCINDER QUAY to the south", MSGBOX_SIGN)
+    msgbox("KILN ROAD\nCINDER QUAY to the south\pWatch for wild Makuhita\nin the tall grass.", MSGBOX_SIGN)
 }
 
 script MeridianKilnRoad_Yard {
@@ -237,4 +237,8 @@ text MeridianKilnRoad_DoubleKilnRematchIntroB {
 
 script MeridianKilnRoad_TM_GigaDrain {
     finditem(ITEM_TM_GIGA_DRAIN)
+}
+
+script MeridianKilnRoad_ExpCandy {
+    finditem(ITEM_EXP_CANDY_S)
 }

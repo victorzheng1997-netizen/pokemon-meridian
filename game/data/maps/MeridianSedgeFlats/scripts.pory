@@ -154,3 +154,7 @@ text MeridianSedgeFlats_DoubleSedgeRematchIntroB {
 script MeridianSedgeFlats_TM_Toxic {
     finditem(ITEM_TM_TOXIC)
 }
+
+script MeridianSedgeFlats_ExpCandy {
+    finditem(ITEM_EXP_CANDY_S)
+}

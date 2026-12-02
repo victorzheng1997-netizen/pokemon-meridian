@@ -187,3 +187,17 @@ The only changed field in the disposable ROM was trainer 885's Walrein held item
 Turtwig on still falls below 12/20 at ace +2. The driver's opening spends Magneton's HP on Abomasnow. In the seven ace +2 losses that ended on Walrein, Magneton then switched directly to Hariyama on Walrein's first turn in all seven. Hariyama entered on Surf, and a slower, weakened Magneton later fainted before it could fire Thunderbolt. The driver recognizes the type answers, but its opening and hard switch leave both vulnerable to the same sequence. In seed 18, Hariyama switched out at 49 HP with Walrein at 19 HP. Pelipper took the entry hit and fainted before using Shock Wave, then Magneton, Torterra and Hariyama also fell before delivering a hit. In the other three losses Walrein fell and the rest of Petra's team finished the fight.
 
 Removing the berry materially helps Turtwig off at ace +4 and improves both Turtwig lines at ace +2. It leaves the two type-favored lines strong at ace +2. Recommend keeping the berry decision open for a replay with a different scripted opening that preserves one of Magneton or Hariyama at full HP for Walrein. The changes are measurement only. [Paired battle and decision logs](../../.local/qa/sol-p7-balance-1202/petra/parties/)
+
+### Route experience before Tilda, Orrin and Corwin
+
+- Sedge Flats' Linn now has two Lv. 20 Pokémon. Oda and Ella's pair is Lv. 20 and Lv. 19. A visible Exp. Candy S sits just off the main bridge approach at (28, 13). Cinder's Gym juniors keep their existing levels.
+- Bellmouth's Mara (Whismur 22, Loudred 23, Hoothoot 22), Rue (Taillow 22, Zigzagoon 22, Pidgeotto 23) and Nico (Rookidee 22, Zigzagoon 23, Furret 24) each have three legal Pokémon. Kiln Road has an Exp. Candy S at (27, 30) and a 10% grass slot for Lv. 21–23 Makuhita, mentioned on the south route sign. Rolycoly retains its other 4% slot. Both candies award 800 EXP.
+- Wren moves from (56, 17) facing west to (62, 18) facing north. The three-tile sight line catches the eastbound player at (62, 17) before Lis. Her team and levels are unchanged. Both approach directions were checked in scripted mGBA, and Claude approved the position. [West and east approach frames](../../.local/qa/sol-p7-balance-1202/copperline/proposed/froakie-on/frames/)
+
+| Target and ace | All main-route fights, Share on | All main-route fights, Share off | Direct route, Share on | Direct route, Share off |
+| --- | ---: | ---: | ---: | ---: |
+| Tilda 24 | 22 → 23 | 22 → 22 | 18 → 19 | 17 → 18 |
+| Orrin 29 | 27 → 29 | 27 → 28 | 23 → 24 | 22 → 23 |
+| Corwin 42 | 43 → 43 | 42 → 42 | 33 → 34 | 32 → 33 |
+
+The paired projection uses 600 draws per scenario and the scaled EXP formula from the tracked model. It uses the route audit's encounter counts and 80% starter participation, with a second participant in doubles. It carries forward EXP from earlier legs. Holding the post-Halda saves fixed, Wren adds about 2,650–3,200 starter EXP on the direct route. This is a level for each of the three Share-on starters in the model. Her move adds zero EXP to the full-route schedule, which already counted her. The direct and full routes assume earlier battle wins. [Projection and model code](../../.local/qa/sol-p7-balance-1202/route/projection.json)
