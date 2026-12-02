@@ -53070,3 +53070,64 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  #define FLAG_ITEM_MERIDIAN_PUMP_ETHER 0x472
  #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
  #define FLAG_ITEM_ROUTE_109_POTION                                  0x474
+diff --git a/src/rotating_gate.c b/src/rotating_gate.c
+--- a/src/rotating_gate.c
++++ b/src/rotating_gate.c
+@@ -178,6 +178,7 @@
+     PUZZLE_NONE,
+     PUZZLE_FORTREE_CITY_GYM,
+     PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6,
++    PUZZLE_MERIDIAN_REEDBUD_GYM,
+ };
+ 
+ struct RotatingGatePuzzle
+@@ -217,14 +218,23 @@
+     {10, 19, GATE_SHAPE_L3, GATE_ORIENTATION_180},
+ };
+ 
+-#define MAX_GATES max(ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig), \
+-                      ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig))
++// Reedbud Gym
++static const struct RotatingGatePuzzle sRotatingGate_ReedbudPuzzleConfig[] =
++{
++    { 9, 12, GATE_SHAPE_T1, GATE_ORIENTATION_90},
++    {13,  7, GATE_SHAPE_L1, GATE_ORIENTATION_180},
++};
++
++#define MAX_GATES max(ARRAY_COUNT(sRotatingGate_ReedbudPuzzleConfig), \
++                      max(ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig), \
++                          ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig)))
+ 
+ // Rotating gate puzzles use the temp vars as a byte array to track the orientation of each gate.
+ // The assert below makes sure the existing puzzles don't have too many gates, and aren't quietly
+ // using vars outside the temp vars. Aside from potentially reading/writing vars being used for
+ // something else, using vars that persist when exiting the map could softlock the puzzle.
+ STATIC_ASSERT(MAX_GATES <= (2 * NUM_TEMP_VARS), TooManyRotatingGates)
++STATIC_ASSERT(MAX_GATES < ROTATING_GATE_PUZZLE_MAX, TooManyRotatingGateSprites)
+ 
+ static const u8 sRotatingGateTiles_1[] = INCGFX_U8("graphics/rotating_gates/l1.png", ".4bpp");
+ static const u8 sRotatingGateTiles_2[] = INCGFX_U8("graphics/rotating_gates/l2.png", ".4bpp");
+@@ -634,6 +644,12 @@
+         return PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6;
+     }
+ 
++    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_REEDBUD_GYM) &&
++        gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_REEDBUD_GYM))
++    {
++        return PUZZLE_MERIDIAN_REEDBUD_GYM;
++    }
++
+     return PUZZLE_NONE;
+ }
+ 
+@@ -689,6 +705,10 @@
+     case PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6:
+         sRotatingGate_PuzzleConfig = sRotatingGate_TrickHousePuzzleConfig;
+         sRotatingGate_PuzzleCount = ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig);
++        break;
++    case PUZZLE_MERIDIAN_REEDBUD_GYM:
++        sRotatingGate_PuzzleConfig = sRotatingGate_ReedbudPuzzleConfig;
++        sRotatingGate_PuzzleCount = ARRAY_COUNT(sRotatingGate_ReedbudPuzzleConfig);
+         break;
+     case PUZZLE_NONE:
+     default:

@@ -1,4 +1,16 @@
-mapscripts MeridianReedbudGym_MapScripts {}
+mapscripts MeridianReedbudGym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        special(RotatingGate_InitPuzzle)
+        setflag(FLAG_TEMP_HIDE_FOLLOWER)
+    }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_0, VAR_TEMP_0: MeridianReedbudGym_InitRotatingGateGraphics
+    ]
+}
+
+script MeridianReedbudGym_InitRotatingGateGraphics {
+    special(RotatingGate_InitPuzzleAndGraphics)
+}
 
 script MeridianReedbudGym_Isla {
     trainerbattle_single(TRAINER_MERIDIAN_ISLA, MeridianReedbudGym_IslaIntro, MeridianReedbudGym_IslaLost, MeridianReedbudGym_IslaWon, NO_MUSIC)
