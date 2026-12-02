@@ -419,6 +419,40 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
         pic_rel = pic_paths.get(fp_m.group(1)) if fp_m else None
         sprite_url = export_species_sprite(engine, key, pic_rel, out_sprites_dir) if out_sprites_dir else None
 
+        # Meridian starter-only Battle Bond notes on the Froakie line (patches/meridian.patch)
+        ability_note = None
+        if key == "FROAKIE":
+            ability_note = (
+                "Starter-only Battle Bond: A Froakie chosen from Prof. Larch in Seabell Town (Lv. 5) "
+                "evolves from Frogadier into Battle Bond Greninja at Lv. 36 (Gen 7 Ash-Greninja "
+                "transformation in battle). Bred or non-starter Froakie evolve into standard Greninja "
+                "(Torrent / Hidden Ability Protean)."
+            )
+        elif key == "FROGADIER":
+            ability_note = (
+                "Starter-only Battle Bond: If this Frogadier evolved from Prof. Larch's Lv. 5 starter "
+                "Froakie (met in Seabell Town), it evolves into Battle Bond Greninja at Lv. 36 instead "
+                "of standard Greninja."
+            )
+            if not any(e["to"] == "GRENINJA_BATTLE_BOND" for e in evos):
+                evos.append({
+                    "to": "GRENINJA_BATTLE_BOND",
+                    "method": "Level 36 (Prof. Larch's Lv. 5 starter Froakie)",
+                    "item": None,
+                    "supported": True,
+                })
+        elif key == "GRENINJA":
+            ability_note = (
+                "Standard Greninja (Torrent / Hidden Ability Protean) evolves from any non-starter "
+                "Frogadier. Prof. Larch's Lv. 5 starter Froakie evolves into Battle Bond Greninja instead."
+            )
+        elif key == "GRENINJA_BATTLE_BOND":
+            ability_note = (
+                "Starter-only form: Obtained exclusively by evolving Prof. Larch's Lv. 5 starter Froakie "
+                "(met in Seabell Town) at Lv. 36. Meridian uses Gen 7 Battle Bond (transforms into "
+                "Ash-Greninja after knocking out an opponent in battle)."
+            )
+
         entry = {
             "key": key,
             "dex": dex_num.get(key),
@@ -426,6 +460,7 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
             "name": name,
             "types": types,
             "abilities": ab_entries,
+            "ability_note": ability_note,
             "stats": stats,
             "bst": bst,
             "catch_rate": comp["catch_rate"],

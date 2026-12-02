@@ -83,6 +83,7 @@ STYLE_CSS = """/* Pokémon Meridian Player's Guide — Offline Bulbapedia-inspir
 }
 
 * { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -241,7 +242,7 @@ th { background: var(--surface-alt); color: var(--primary-dark); font-weight: 70
 th.sortable { cursor: pointer; user-select: none; }
 th.sortable:hover { background: #e8f1f5; }
 tr:hover td { background: #f5fafc; }
-.table-wrap { overflow-x: auto; }
+.table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 .sprite {
   width: 48px; height: 48px; image-rendering: pixelated; object-fit: contain; vertical-align: middle;
@@ -292,6 +293,7 @@ tr:hover td { background: #f5fafc; }
 
 /* Pokédex entry layout */
 .dex-grid { display: grid; grid-template-columns: 300px 1fr; gap: 18px; }
+.dex-grid > *, .grid-2 > *, .card { min-width: 0; max-width: 100%; }
 @media (max-width: 820px) { .dex-grid { grid-template-columns: 1fr; } }
 .infobox {
   background: var(--surface-alt); border: 1px solid var(--border);
@@ -309,7 +311,7 @@ tr:hover td { background: #f5fafc; }
 .evo-arrow { font-size: 0.82rem; color: var(--muted); text-align: center; padding: 0 4px; }
 
 /* Boss party cards */
-.party-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
+.party-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 12px; margin-top: 10px; }
 .mon-card {
   background: var(--surface-alt); border: 1px solid var(--border);
   border-radius: 8px; padding: 10px 12px;
@@ -341,20 +343,36 @@ tr:hover td { background: #f5fafc; }
   padding: 22px; text-align: center; margin-bottom: 16px;
 }
 
-/* Type chart */
+/* Type chart & level curve */
 .tc-table th, .tc-table td { text-align: center; padding: 5px 4px; font-size: 0.75rem; min-width: 34px; }
+.tc-table th:first-child { position: sticky; left: 0; z-index: 2; background: var(--surface-alt); }
+.tc-table thead th:first-child { z-index: 3; }
+.tc-table .tc-dim { opacity: 0.16; }
+.tc-table .tc-hi { box-shadow: inset 0 0 0 2px var(--accent); }
 .eff-0   { background: #334155; color: #f8fafc; font-weight: 700; }
 .eff-025 { background: #fca5a5; color: #7f1d1d; font-weight: 700; }
 .eff-05  { background: #fee2e2; color: #991b1b; font-weight: 700; }
 .eff-2   { background: #dcfce7; color: #166534; font-weight: 700; }
 .eff-4   { background: #86efac; color: #14532d; font-weight: 800; }
 
+.chart-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.chart-svg { width: 100%; min-width: 620px; max-width: 900px; display: block; margin: 0 auto; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.note-box {
+  margin-top: 10px; padding: 10px 12px; border-radius: 7px;
+  background: #eef8fb; border: 1px solid #bae0ec; border-left: 4px solid var(--accent);
+  font-size: 0.85rem; color: var(--primary-dark);
+}
+
 /* Progress bar */
 .progress-bar { height: 14px; background: #dfe8ed; border-radius: 8px; overflow: hidden; }
 .progress-fill { height: 100%; background: linear-gradient(90deg, #1d7f94, #10b981); transition: width 0.25s; }
 
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-.loc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+.loc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; }
 .loc-card {
   display: block; background: var(--surface); border: 1px solid var(--border);
   border-radius: 8px; padding: 12px; color: var(--text);
@@ -362,6 +380,35 @@ tr:hover td { background: #f5fafc; }
 .loc-card:hover { border-color: var(--accent); text-decoration: none; box-shadow: var(--shadow); }
 .footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: 32px; color: var(--muted); font-size: 0.82rem; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* Phone-width responsiveness */
+@media (max-width: 640px) {
+  .topbar-inner { padding: 8px 12px; gap: 8px; }
+  .brand-badge { width: 32px; height: 32px; font-size: 1.05rem; }
+  .brand-text strong { font-size: 0.94rem; }
+  .brand-text small { font-size: 0.72rem; }
+  .search-wrap { order: 3; flex: 1 1 100%; min-width: 0; max-width: none; }
+  .spoiler-toggle { margin-left: auto; font-size: 0.78rem; padding: 5px 9px; }
+  .main-nav { padding: 0 8px; -webkit-overflow-scrolling: touch; }
+  .main-nav a { padding: 8px 10px; font-size: 0.82rem; }
+  .container { padding: 12px 10px; }
+  .card { padding: 14px 12px; margin-bottom: 14px; }
+  .page-header { margin-bottom: 12px; gap: 8px; }
+  .page-header h1 { font-size: 1.28rem; }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stat-tile { padding: 10px 8px; }
+  .stat-tile .num { font-size: 1.32rem; }
+  .controls { gap: 8px; }
+  .controls input, .controls select { flex: 1 1 140px; min-width: 0; max-width: 100%; font-size: 0.85rem; }
+  .controls label { display: flex; align-items: center; gap: 6px; flex: 1 1 140px; font-size: 0.84rem; }
+  .controls label select { flex: 1; }
+  .subtabs { gap: 5px; }
+  .subtab { padding: 6px 10px; font-size: 0.8rem; }
+  th, td { padding: 6px 7px; font-size: 0.83rem; }
+  .evo-chain { gap: 6px; }
+  .evo-node { padding: 6px 8px; font-size: 0.84rem; }
+  .mon-moves { grid-template-columns: 1fr; }
+}
 """
 
 APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
@@ -716,6 +763,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
               const desc = (G.abilities[a.id] && G.abilities[a.id].description) || "";
               return `<div style="margin-bottom:8px"><strong>${esc(a.name)}</strong> ${a.hidden ? '<span class="badge-chip">Hidden Ability</span>' : ""} — <span style="color:var(--muted)">${esc(desc)}</span></div>`;
             }).join("")}
+            ${s.ability_note ? `<div class="note-box">${esc(s.ability_note)}</div>` : ""}
           </div>
 
           <div class="card">
@@ -1221,44 +1269,47 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
   }
 
   // Type Chart + Level Curve Graph
+  let chartFilter = { curveCat: "all", atk: "", def: "", eff: "" };
   function renderCharts() {
     const types = G.type_chart.types;
-    const curve = G.level_curve.filter(c => showSpoilers || !c.spoiler);
-    const maxLv = Math.max(60, ...curve.map(c => c.level)) + 4;
-    const W = 860, H = 310, padL = 46, padR = 24, padT = 20, padB = 78;
-    const plotW = W - padL - padR, plotH = H - padT - padB;
-    const pts = curve.map((c, i) => {
-      const x = padL + (curve.length > 1 ? (i / (curve.length - 1)) * plotW : plotW / 2);
-      const y = padT + plotH - (c.level / maxLv) * plotH;
-      return { ...c, x, y };
-    });
-    const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-    const catColor = { "Gym Leader":"#1d7f94", "Rival":"#d97706", "Story Boss":"#9333ea", "Postgame":"#db2777" };
+    const allCurve = G.level_curve.filter(c => showSpoilers || !c.spoiler);
+    const normCat = c => (c === "Gym Leader" || c === "Rival" || c === "Story Boss" || c === "Postgame") ? c : "League";
+    const presentCats = new Set(allCurve.map(c => normCat(c.category)));
+    const allCurveCats = [
+      ["all", "All Milestones"],
+      ["Gym Leader", "Gym Leaders"],
+      ["Rival", "Rival"],
+      ["Story Boss", "Story Bosses"],
+      ["League", "League"],
+      ["Postgame", "Postgame"],
+    ];
+    const curveCats = allCurveCats.filter(([k]) => k === "all" || presentCats.has(k));
+    if (chartFilter.curveCat !== "all" && !presentCats.has(chartFilter.curveCat)) {
+      chartFilter.curveCat = "all";
+    }
+    const catColor = {
+      "Gym Leader": "#1d7f94",
+      "Rival": "#d97706",
+      "Story Boss": "#9333ea",
+      "League": "#b91c1c",
+      "Postgame": "#db2777",
+    };
 
     app.innerHTML = `
       <div class="page-header"><h1>Type Chart &amp; Level Curve</h1></div>
 
       <div class="card">
         <h2>Meridian Level Curve (Ace Levels)</h2>
-        <p style="color:var(--muted)">Plotted directly from trainer parties in <code>src/data/trainers.party</code>.${!showSpoilers ? " Toggle <strong>Spoilers</strong> to include the Elite Four, Champion, and Postgame rematches." : ""}</p>
-        <div style="overflow-x:auto">
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:900px;display:block;margin:0 auto">
-            ${[10,20,30,40,50,60,70].filter(v => v <= maxLv).map(v => {
-              const y = padT + plotH - (v / maxLv) * plotH;
-              return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e2e8f0" />
-                      <text x="${padL-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">Lv.${v}</text>`;
-            }).join("")}
-            <polyline fill="none" stroke="#14495c" stroke-width="2.5" points="${poly}" />
-            ${pts.map(p => {
-              const col = catColor[p.category] || "#b91c1c";
-              return `<g>
-                <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="${col}" stroke="#fff" stroke-width="1.5"><title>${esc(p.label)} (${esc(p.category)}): Lv. ${p.level}</title></circle>
-                <text x="${p.x}" y="${p.y-9}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#182730">${p.level}</text>
-                <text x="${p.x}" y="${H-padB+14}" text-anchor="end" font-size="10" fill="#475569" transform="rotate(-38 ${p.x} ${H-padB+14})">${esc(p.label)}</text>
-              </g>`;
-            }).join("")}
-          </svg>
+        <p style="color:var(--muted)">Plotted directly from compiled trainer data in the Meridian ROM.${!showSpoilers ? " Toggle <strong>Spoilers</strong> to include the Elite Four, Champion, and Postgame rematches." : ""}</p>
+        <div class="subtabs" id="curve-filters">
+          ${curveCats.map(([k, lbl]) => `<button type="button" class="subtab ${chartFilter.curveCat===k?"active":""}" data-cat="${esc(k)}">${esc(lbl)}</button>`).join("")}
         </div>
+        <div class="chart-legend">
+          ${Object.entries(catColor).filter(([k]) => presentCats.has(k)).map(([k, col]) =>
+            `<span class="legend-item"><span class="legend-dot" style="background:${col}"></span>${esc(k)}</span>`
+          ).join("")}
+        </div>
+        <div class="chart-scroll" id="curve-wrap"></div>
       </div>
 
       <div class="card">
@@ -1272,26 +1323,107 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
 
       <div class="card">
         <h2>Gen 9 Type Effectiveness Chart (Attacking Row → Defending Column)</h2>
-        <div class="table-wrap">
-          <table class="tc-table">
-            <thead>
-              <tr><th>Atk \\ Def</th>${types.map(t => `<th><span class="type-pill type-${t}" style="padding:2px 4px;font-size:0.65rem">${t.slice(0,3)}</span></th>`).join("")}</tr>
-            </thead>
-            <tbody>
-              ${types.map(atk => `<tr>
-                <th>${typePill(atk)}</th>
-                ${types.map(def => {
-                  const m = G.type_chart.matrix[atk][def];
-                  const cls = m === 0 ? "eff-0" : m === 0.5 ? "eff-05" : m === 2 ? "eff-2" : "";
-                  const lbl = m === 0 ? "0" : m === 0.5 ? "½" : m === 2 ? "2" : "";
-                  return `<td class="${cls}">${lbl}</td>`;
-                }).join("")}
-              </tr>`).join("")}
-            </tbody>
-          </table>
+        <div class="controls">
+          <label>Attacking:
+            <select id="tc-atk">
+              <option value="">All Types</option>
+              ${types.map(t => `<option value="${t}" ${chartFilter.atk===t?"selected":""}>${t}</option>`).join("")}
+            </select>
+          </label>
+          <label>Defending:
+            <select id="tc-def">
+              <option value="">All Types</option>
+              ${types.map(t => `<option value="${t}" ${chartFilter.def===t?"selected":""}>${t}</option>`).join("")}
+            </select>
+          </label>
+          <label>Matchup:
+            <select id="tc-eff">
+              <option value="" ${chartFilter.eff===""?"selected":""}>All</option>
+              <option value="2" ${chartFilter.eff==="2"?"selected":""}>Super Effective (2×)</option>
+              <option value="0.5" ${chartFilter.eff==="0.5"?"selected":""}>Not Very Effective (½×)</option>
+              <option value="0" ${chartFilter.eff==="0"?"selected":""}>No Effect (0×)</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-secondary" id="tc-reset">Reset</button>
         </div>
+        <div class="table-wrap" id="tc-wrap"></div>
       </div>
     `;
+
+    const drawCurve = () => {
+      const cat = chartFilter.curveCat;
+      const curve = allCurve.filter(c => {
+        if (cat === "all") return true;
+        if (cat === "League") return c.category !== "Gym Leader" && c.category !== "Rival" && c.category !== "Story Boss" && c.category !== "Postgame";
+        return c.category === cat;
+      });
+      if (!curve.length) {
+        document.getElementById("curve-wrap").innerHTML = `<p style="color:var(--muted)">No milestones in this filter.</p>`;
+        return;
+      }
+      const maxLv = Math.max(60, ...curve.map(c => c.level)) + 4;
+      const W = Math.max(640, Math.min(900, curve.length * 46 + 90));
+      const H = 310, padL = 46, padR = 24, padT = 20, padB = 82;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const pts = curve.map((c, i) => {
+        const x = padL + (curve.length > 1 ? (i / (curve.length - 1)) * plotW : plotW / 2);
+        const y = padT + plotH - (c.level / maxLv) * plotH;
+        return { ...c, x, y };
+      });
+      const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      document.getElementById("curve-wrap").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="chart-svg">
+          ${[10,20,30,40,50,60,70].filter(v => v <= maxLv).map(v => {
+            const y = padT + plotH - (v / maxLv) * plotH;
+            return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e2e8f0" />
+                    <text x="${padL-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">Lv.${v}</text>`;
+          }).join("")}
+          <polyline fill="none" stroke="#14495c" stroke-width="2.5" points="${poly}" />
+          ${pts.map(p => {
+            const col = catColor[p.category] || catColor["League"];
+            return `<g>
+              <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="${col}" stroke="#fff" stroke-width="1.5"><title>${esc(p.label)} (${esc(p.category)}): Lv. ${p.level}</title></circle>
+              <text x="${p.x}" y="${p.y-9}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#182730">${p.level}</text>
+              <text x="${p.x}" y="${H-padB+14}" text-anchor="end" font-size="10" fill="#475569" transform="rotate(-38 ${p.x} ${H-padB+14})">${esc(p.label)}</text>
+            </g>`;
+          }).join("")}
+        </svg>
+      `;
+    };
+
+    const drawTypeTable = () => {
+      const atkRows = chartFilter.atk ? [chartFilter.atk] : types;
+      const defCols = chartFilter.def ? [chartFilter.def] : types;
+      const effWant = chartFilter.eff === "" ? null : Number(chartFilter.eff);
+      document.getElementById("tc-wrap").innerHTML = `
+        <table class="tc-table">
+          <thead>
+            <tr><th>Atk \\ Def</th>${defCols.map(t => `<th><span class="type-pill type-${t}" style="padding:2px 4px;font-size:0.65rem">${t.slice(0,3)}</span></th>`).join("")}</tr>
+          </thead>
+          <tbody>
+            ${atkRows.map(atk => `<tr>
+              <th>${typePill(atk)}</th>
+              ${defCols.map(def => {
+                const m = G.type_chart.matrix[atk][def];
+                const cls = m === 0 ? "eff-0" : m === 0.5 ? "eff-05" : m === 2 ? "eff-2" : "";
+                const lbl = m === 0 ? "0" : m === 0.5 ? "½" : m === 2 ? "2" : "";
+                const dim = effWant !== null && m !== effWant ? " tc-dim" : "";
+                const hi = (chartFilter.atk && chartFilter.def) || (effWant !== null && m === effWant) ? " tc-hi" : "";
+                return `<td class="${cls}${dim}${hi}">${lbl}</td>`;
+              }).join("")}
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+    };
+
+    document.querySelectorAll("#curve-filters .subtab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        chartFilter.curveCat = btn.dataset.cat;
+        document.querySelectorAll("#curve-filters .subtab").forEach(b => b.classList.toggle("active", b === btn));
+        drawCurve();
+      });
+    });
 
     const drawCalc = () => {
       const t1 = document.getElementById("calc-t1").value;
@@ -1311,7 +1443,19 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
     };
     document.getElementById("calc-t1").addEventListener("change", drawCalc);
     document.getElementById("calc-t2").addEventListener("change", drawCalc);
+    document.getElementById("tc-atk").addEventListener("change", e => { chartFilter.atk = e.target.value; drawTypeTable(); });
+    document.getElementById("tc-def").addEventListener("change", e => { chartFilter.def = e.target.value; drawTypeTable(); });
+    document.getElementById("tc-eff").addEventListener("change", e => { chartFilter.eff = e.target.value; drawTypeTable(); });
+    document.getElementById("tc-reset").addEventListener("click", () => {
+      chartFilter.atk = ""; chartFilter.def = ""; chartFilter.eff = "";
+      document.getElementById("tc-atk").value = "";
+      document.getElementById("tc-def").value = "";
+      document.getElementById("tc-eff").value = "";
+      drawTypeTable();
+    });
+    drawCurve();
     drawCalc();
+    drawTypeTable();
   }
 
   // Interactive Pokédex Checklist

@@ -46,9 +46,9 @@ def load_charmap(engine: Path) -> dict[int, str]:
         0x39: " ",   # NBSP
         0x53: "Pk",  # PK glyph (53 54 = PkMn)
         0x54: "Mn",  # MN glyph
-        0xFA: " ",   # scroll / paragraph
-        0xFB: " ",   # paragraph
-        0xFE: " ",   # newline
+        0xFA: "\n",  # scroll / paragraph
+        0xFB: "\n",  # paragraph
+        0xFE: "\n",  # newline
     }
     path = engine / "charmap.txt"
     if not path.exists():
@@ -385,7 +385,11 @@ class CompiledROM:
                     out.append({1: "Player", 6: "Rival"}.get(tok, ""))
                 continue
             out.append(self.charmap.get(b, ""))
-        return re.sub(r"\s+", " ", "".join(out)).strip()
+        raw = "".join(out)
+        # Rejoin hyphenated words wrapped across GBA line breaks (e.g. "snow-and-\nwind" -> "snow-and-wind")
+        # while preserving intentional suspended hyphens followed by spaces (e.g. "Water- and Bug-type").
+        raw = re.sub(r"(?<=\w)-\n+(?=\w)", "-", raw)
+        return re.sub(r"\s+", " ", raw).strip()
 
     def read_str_ptr(self, sname: str, base_off: int, fname: str) -> str:
         ptr = self.read_field(sname, base_off, fname)

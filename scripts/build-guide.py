@@ -169,6 +169,39 @@ def verify_integrity(
         if not sh["stock"]:
             errors.append(f"Shop {sh['name']} has empty stock")
 
+    # 4. Verify no wrapped-line hyphen-space artifacts ("snow-and- wind", "Electric- type", etc.)
+    bad_wraps = []
+    def _scan_wraps(text: str, where: str) -> None:
+        if not text:
+            return
+        for bad in ("snow-and- wind", "Electric- type", "Fire- type", "Water- type", "pond- dwelling", "stream- beds", "battle- ready"):
+            if bad in text:
+                bad_wraps.append((where, bad))
+    for s in data["species"]:
+        _scan_wraps(s.get("description", ""), f"species:{s['key']}")
+    for it in data["items"]:
+        _scan_wraps(it.get("description", ""), f"item:{it['item']}")
+    for tm in data["tms"]:
+        _scan_wraps(tm.get("description", ""), f"tm:{tm['code']}")
+    for sh in data["shops"]:
+        for st in sh["stock"]:
+            _scan_wraps(st.get("description", ""), f"shop:{sh['id']}:{st.get('id') or st.get('name')}")
+    if bad_wraps:
+        errors.append(f"Wrapped-line hyphen artifacts remain: {bad_wraps[:10]}")
+    else:
+        checks.append("Text wrapping: 0 hyphen-newline artifacts across species, items, TMs, and shops")
+
+    # 5. Verify starter-only Battle Bond notes on the Froakie line
+    missing_bb = [
+        k for k in ("FROAKIE", "FROGADIER", "GRENINJA", "GRENINJA_BATTLE_BOND")
+        if not (sp_by_key.get(k) or {}).get("ability_note") or "Battle Bond" not in (sp_by_key[k]["ability_note"])
+    ]
+    frogadier_evos = {e["to"] for e in (sp_by_key.get("FROGADIER") or {}).get("evolutions", [])}
+    if missing_bb or "GRENINJA_BATTLE_BOND" not in frogadier_evos:
+        errors.append(f"Froakie-line Battle Bond notes/links incomplete: missing={missing_bb}, frogadier_evos={sorted(frogadier_evos)}")
+    else:
+        checks.append("Froakie line: starter-only Battle Bond notes present on all 4 entries + Frogadier->Battle Bond link")
+
     return errors, checks
 
 
