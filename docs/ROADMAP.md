@@ -325,7 +325,7 @@ Phase 7 is the release. It turns the [polish notes](PHASE7_POLISH_NOTES.md) into
   30. **Unguided human playthrough** by Victor, on the fully built game, followed by a last fix pass for bugs and missed features.
   31. **Save compatibility:** old saves at each phase boundary, including pending warps and repeat Continue.
   32. **Softlock sweep:** every gate, scene, whiteout return and one-way drop.
-  33. **Patch round trip** on the exact named base.
+  33. **Patch round trip** on the exact named base. **Done, accepted by Claude 2026-12-01** (976f769f). From tag `expansion/1.17.2` (`79dd4369…`) in pristine clones, `meridian.patch` applies strictly (zero fuzz, five hunks at small offsets) and rebuilds ROM `92c13780…` and ELF `43b63480…`, byte for byte with the shared build. The patch now also records the two shared-engine inputs it lacked: Ash-Greninja's 56 × 56 back sprite and the inherited 17-byte Stern's Shipyard 2F border, which is kept verbatim so the link layout matches. Steps are in [Rebuild from scratch](TECHNICAL_ARCHITECTURE.md#rebuild-from-scratch). Re-run the round trip on the final ROM before release (piece 35).
   34. **The Meridian player's guide** (Victor, 2026-11-30; Neon owns it from 2026-12-01). A full, high-quality guide in the spirit of Bulbapedia, with interactive pages, charts and graphs. It's written on the frozen ROM, after the release checks, so every number matches the game.
      - **Data straight from the game.** A script reads the game's own data (species, learnsets, encounter tables, trainers and their parties, items, shops, TMs and maps) and generates the pages. No number is typed by hand, and the script is rerun if the ROM changes.
      - **Pages:**
