@@ -9,28 +9,28 @@ These are the latest category scores per map, collected from every category tabl
 | Map | T | V | W | N | R | C | F | G | Latest review |
 | --- | -: | -: | -: | -: | -: | -: | -: | -: | --- |
 | Seabell Town | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
-| Player's Home | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Larch's Lab | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
+| Player's Home | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Larch's Lab | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Route 1 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
-| Lantern Center | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
+| Lantern Center | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Route 2 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
 | Saltbloom Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
-| Saltbloom Mart | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Saltbloom Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Saltbloom Gym | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#saltbloom-gym-juniors-and-dais-2026-11-20) |
+| Saltbloom Mart | 9 | 9 | 9 | 9 | — | 9 | 8 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Saltbloom Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Saltbloom Gym | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Tidepool Cave | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-tidepool-cave-exit-and-wall-stubs-2026-12-02) |
 | Tidetop Trail | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Reedbud Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Reedwater Loop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedwater-loop-pools-and-grass-2026-12-02) |
-| Reedbud Clinic | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Reedbud Supply | 9 | 8 | 9 | 9 | — | 9 | 8 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Reedbud Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
+| Reedbud Clinic | 9 | 9 | 9 | 9 | — | 9 | 8 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Reedbud Supply | 9 | 9 | 9 | 9 | — | 9 | 8 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Reedbud Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Sedge Flats | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Cinder Quay | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
-| Cinder Clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Quay Supply | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Kiln Shed | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
-| Cinder Gym | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](MAP_AUDIT_ARCHIVE.md#evidence-based-ratings) |
+| Cinder Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Quay Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Kiln Shed | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Cinder Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Wrackford Port | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Dry Dock | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
@@ -836,6 +836,21 @@ Piece 18. Claude's layout-only pass on `MeridianLanternTown`. No events, warps o
 - **Lamp:** the lamp now stands in Slateport's own monument bed at (22–27, 12–16): the stone curb (`2DE`/`34C`/`2DD`, `345`/`343`, `2D6`/`33C`/`2D5`) around a grass plot, with every word copied from Slateport. The path now ends at x 21 with its native end caps, beside the lamp sign. The lawn above the bed gets one flower.
 - **Scores:** V 8 → 9, G 8 → 9.
 - **Checks:** the validator passes 144 maps. The two waterfront advisories at the jetty were already there. In mGBA, on the private build of `2ad64bb0` plus this layout (ROM SHA-1 `9a24c6b7e3f817c6e9f3e54841751e24e0692f57`), the player walks onto the curb at (24, 16), the lamp blocks, and A shows the lamp's warm-glass line. Frames in `.local/qa/claude-p7-act2/lt-frames.png` and `lt-c.png`.
+
+## Claude review: piece 18 slice 3, Act 1 Gyms and interiors (2026-12-02)
+
+Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every trainer, sign, warp and script coordinate is unchanged, so Sol has nothing to rewire. Before/after sheets: `.local/qa/claude-p7-act2/ba-*.png`.
+
+- **Saltbloom Gym (Rustboro set), redesigned.** Orphan ledge-shadow pieces had left faint "E" marks across the floor, and the ledges were three loose blocks. It is now a Rustboro-style ledge maze. The route runs from the door up Flint's hall, east past Nava, then west along Ellis's row to Mica. Every ledge and statue casts native shadows (`22F`/`216` on the right, `237`/`203`/`204` below), and two statues flank the door. Ellis is now forced; before, no trainer was. R stays 8 (rewards untouched).
+- **Reedbud Gym (Fortree set), redesigned.** The top wall was Winona's lavender dais stretched across the room, and Isla stood on bare floor. The railings were fence pieces over half-bushes. It now has Fortree's fence wall, bush side walls, and Winona's dais and fence under Isla. The hedge maze runs: door, centre hall past Taiga, row-7 side gaps, the side gardens, the row-6 gaps, then Sorrel's row to Isla. Native shading is applied (`3222` under bushes, `3205` beside them). Sorrel is now forced.
+- **Cinder Gym (Lavaridge set).** Two leader daises stood as side furniture while Tilda stood on floor. Two stray jump-south ledges (`225`/`226`) sat in open floor. One dais now sits under Tilda, and the ledges are gone. Lavaridge wall columns (`60C` ending in `60B`, with `3210`/`320A` below) split tier 2 into bays and run the shutter frames down tier 3. The floor uses Lavaridge's shading (`3202` under walls, `3209` beside them, `3208` elsewhere). The shutter rows keep the scripts' open-state word.
+- **Kiln Shed (Facility set).** The floors were patchwork. It now follows Stern's Shipyard 1F: a teal office behind Stern's white post wall (col 6, walkable gap at rows 9–10) and one green workshop floor. The office desk is complete with a stool, and Stern's crate stack fills the south-east corner.
+- **Clinics (all four).** These were native Center pieces on a flat floor with loose seats. They are now Emerald's Pokémon Center 1F, lengthened by two rows, with its wall and floor shading. The escalator is replaced by a second native table group, since there is no 2F.
+- **Marts (all three).** Added the native Mart floor shadows (wall, counter and shelf drops), the wall clock, and the leaf tops the two potted plants were missing.
+- **Player's Home.** Added Brendan's-house wall and left-wall shading, a shadow under the kitchen run, and the TV unit (`640`/`641`, TV `402` with `242`).
+- **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
+- **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
+- **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`), all 11 frames match the renders (`s3-ingame.png`). The Shed gap (5, 9) → (8, 9) and Reedbud's row-7 gap (7, 7) → (4, 7) both walk.
 
 ## Claude review: League balance and starter abilities (2026-12-01)
 
