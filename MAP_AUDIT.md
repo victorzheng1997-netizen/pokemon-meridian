@@ -77,21 +77,21 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperline | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-17-copperhold-wrackford-and-the-gym-tile-pairs-2026-12-01) |
 | Windbreak Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
-| Windbreak Watch House | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
-| Windbreak Hearth House | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
-| Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
+| Windbreak Watch House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Windbreak Hearth House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Clayturn Day Care | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
-| Highmoor Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
-| Signal Tower 1F | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
+| Highmoor Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Signal Tower 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
-| Signal Tower 3F | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-8-the-three-floor-signal-tower-2026-11-24) |
+| Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Coldrun Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-8-the-coldrun-gym-juniors-and-sols-calls-2026-11-24) |
-| Moor Road | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-surf-s1-maps-2026-11-26) |
-| Highmoor Town | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#moor-road-with-the-highmoor-and-bellmouth-mouths-2026-11-24) |
-| Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
-| Coldrun Pass tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
-| Crown Landing | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-hush-trench-h1-2026-11-27) |
+| Moor Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Coldrun Pass | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Coldrun Pass tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Crown Landing | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Hush Trench | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-hush-trench-edges-2026-12-02) |
 | Drowned Gauge Station 1F | 8 | 9 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-station-1f-hall-2026-12-02) |
 | Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-drowned-gauge-station-h2-2026-11-27) |
@@ -100,8 +100,8 @@ These are the latest category scores per map, collected from every category tabl
 | Victory Road 1F | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
 | Headland Ledge | 8 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-victory-road-2026-11-28) |
 | Victory Road Upper | 8 | 9 | 9 | 9 | 8 | 9 | 9 | 8 | [review](#claude-review-piece-20-victory-road-upper-summit-2026-12-02) |
-| League Gate | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-victory-road-2026-11-28) |
-| League Lobby (native Ever Grande League 1F) | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
+| League Gate | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| League Lobby (native Ever Grande League 1F) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
 | Gull's Rest Harbor | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-gulls-rest-g0-hub-2026-11-28) |
 | Gull's Rest Heights | 8 | 8 | 9 | 8 | 8 | 9 | 9 | 9 | [review](#claude-review-gulls-rest-g0-hub-2026-11-28) |
@@ -110,14 +110,14 @@ These are the latest category scores per map, collected from every category tabl
 | Newmoon Islet | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-3-2026-11-29) |
 | Salvage rig | 8 | 8 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-5-and-the-finale-2026-11-29) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
-| Crown Landing clinic | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
-| Crown Landing chart house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
+| Crown Landing clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Crown Landing chart house | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Coldrun Village | 8 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5a-coldrun-pass-the-pass-tunnel-and-crown-landing-2026-11-24) |
-| Crown Landing late market | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5b-crown-landings-hub-2026-11-24) |
-| Crown Landing tutor house | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5b-crown-landings-hub-2026-11-24) |
-| Crown Landing ferry office | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5b-crown-landings-hub-2026-11-24) |
-| Crown Landing battle hall | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5b-crown-landings-hub-2026-11-24) |
-| Crown Landing House A | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5b-crown-landings-hub-2026-11-24) |
+| Crown Landing late market | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Crown Landing tutor house | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Crown Landing ferry office | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Crown Landing battle hall | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Crown Landing House A | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing House B | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#slice-5b-crown-landings-hub-2026-11-24) |
 
 Some smaller interiors were scored as one overall number before category ratings existed, such as several clinics and houses. Every one of them is at 8 or above, according to the [8/10 gate review](MAP_AUDIT_ARCHIVE.md#shipping-records-and-the-810-gate-2026-11-20). Give each one a category row the next time it changes.
@@ -851,6 +851,38 @@ Piece 18. Claude's layout-only pass on the 13 Act 1 interiors still at 8. Every 
 - **Larch's Lab.** Row 1 was a strip of bookshelf caps (`610`) used as wall. It is now the plain Lab wall (`60A`), with caps only over the two shelves, plus the native wall and desk shadow rows.
 - **Scores:** every listed category is now 9, except Saltbloom Gym R and the F scores for Saltbloom Mart, Reedbud Clinic and Reedbud Supply. Those F 8s reflect untested buying and healing; the layouts don't affect them.
 - **Checks:** the validator passes 144 maps. The two new spur advisories (Shed (7, 2), Lab (10, 2)) are dead-end floor beside furniture. A static route check from each door confirms the Leader is reachable. In mGBA, on the private build of `00a0b4c8` plus these layouts (ROM SHA-1 `e33222c72f2bea465a9a0ae2f64a80fc11d6c116`; the Gym rework is on `b3a23cd5e6960c02fc938e30ed4026e1a12ed4bd`), every frame matches its render (`s3-ingame.png`, `v3-ingame.png`). The Shed gap (5, 9) → (8, 9), Reedbud's east gap (10, 8) → (13, 8) and its climb (12, 8) → (12, 4) all walk.
+
+## Claude review: piece 20, Sol's Act 3 interior and town drafts (2026-12-02)
+
+Business Sol drafted 17 layouts in Neon's draft lane (`.local/qa/sol-p20-drafts/`, with before/after PNGs and donor manifests) and committed the reward hints in `e3c42689`. I installed them after review. Private ROM `19a5f6b3…`; the validator passes all 144 maps. Sol's mGBA evidence covers 17 camera fixtures, seven dialogue cases and the D-pad paths in Highmoor Gym, Crown Market, the Ferry Office and Moor Road. My own frames recheck the Market, the Ferry Office, Moor Road's tarn and Highmoor Gym (`.local/qa/claude-p20/soldrafts-ingame.png`).
+
+- **Installed as drafted (15):**
+  - Hearth House: supper table and pantry shelving.
+  - Highmoor Gym: three Fortree hedge tufts.
+  - Highmoor: flowers along the tarn walk, the meadow and the forecourt.
+  - Signal Tower 1F: chart table and duty operator.
+  - Signal Tower 3F: work station and rota station.
+  - Cloudstep: two Sootopolis rock shoulders.
+  - Moor Road: the tarn stepped around a tree pair, and trailside planting.
+  - Coldrun Pass: low snowfield ridges.
+  - Pass tunnel: Victory Road rock shelf.
+  - Crown Landing: avenue and harbor greens, and a reef group.
+  - Crown Landing interiors:
+    - clinic: a waiting table;
+    - chart house: a ship model on a museum plinth;
+    - tutor house: a bookshelf and cabinet;
+    - battle hall: a bench alcove;
+    - House A: a work counter and sink.
+- **Installed in part (2):**
+  - **Ferry Office.** The manifest desk at (14–15, 12–14) is in. The ship model was set into the north wall band at (3–4, 1–2), where it reads as a model on top of the wall, so it's left out. That also keeps the wall band's backdrop count unchanged, the validator note Sol raised.
+  - **Crown Market.** The inherited "1F" sign is removed. The Safari planters at (7–10, 5) are left out, because they sat directly in front of the door and made every customer step sideways to reach the counter.
+- **Dialogue (`e3c42689`).** The hints are accepted. They point at rewards that already exist: the Cloudstep shelter, the Flamethrower gift, the Copperline Corvisquire before the trade, Highmoor's Stardust, and the League's nurse and shop. I warmed two lines:
+  - The Hearth guest now says "Take that Flamethrower up to COLDRUN with you. Ice Pokémon can't stand the heat!"
+  - The Lobby visitor now says "The nurse restores your Pokémon's PP, too. If you've saved an Ether, keep it for the battles ahead."
+- **Scores:**
+  - **V → 9:** Hearth House, Highmoor Gym, Highmoor Town, Signal Tower 1F and 3F, Moor Road, Coldrun Pass and its tunnel, Crown Landing and its seven interiors.
+  - **R → 9:** Watch House, Hearth House, Bunkhouse, Highmoor Town, League Gate and League Lobby.
+  - **Cloudstep Path V stays 8.** Sixteen cells of rock don't yet break up the long white fields. Its draft is installed as a start.
 
 ## Claude review: piece 20, Victory Strait edges (2026-12-02)
 

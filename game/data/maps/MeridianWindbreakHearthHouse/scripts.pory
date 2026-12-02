@@ -43,7 +43,7 @@ script MeridianWindbreakHearthHouse_Guest {
             msgbox(format("Your Bag's full. I'll hold it by the fire."))
         }
     } else {
-        msgbox(format("Mmm, this soup...\pKeep Flamethrower handy up at COLDRUN. Fire moves work well on Ice Pokémon.\pI came up for the view, but I'm staying for lunch."))
+        msgbox(format("Mmm, this soup...\pTake that Flamethrower up to COLDRUN with you. Ice Pokémon can't stand the heat!\pI came up for the view, but I'm staying for lunch."))
     }
     release
 }
