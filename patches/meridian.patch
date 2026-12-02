@@ -51484,3 +51484,379 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +Level: 7
 +Ability: Pickpocket
  - Scratch
+diff --git a/src/pokedex.c b/src/pokedex.c
+--- a/src/pokedex.c
++++ b/src/pokedex.c
+@@ -4489,6 +4489,9 @@
+     u32 index, bit, mask;
+     s8 retVal = 0;
+
++    if (nationalDexNo == 0 || nationalDexNo > NATIONAL_DEX_COUNT)
++        return 0;
++
+     nationalDexNo--;
+     index = nationalDexNo / 8;
+     bit = nationalDexNo % 8;
+diff --git a/src/dexnav.c b/src/dexnav.c
+--- a/src/dexnav.c
++++ b/src/dexnav.c
+@@ -2075,6 +2075,9 @@
+         return SPECIES_NONE;
+     }
+
++    if (species == SPECIES_NONE || species >= NUM_SPECIES)
++        return SPECIES_NONE;
++
+     if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN))
+         return SPECIES_NONE;
+
+@@ -2127,11 +2130,8 @@
+ static void PrintCurrentSpeciesInfo(void)
+ {
+     enum Species species = DexNavGetSpecies();
+-    enum NationalDexOrder dexNum = SpeciesToNationalPokedexNum(species);
+-    enum Type type1, type2;
+-
+-    if (!GetSetPokedexFlag(dexNum, FLAG_GET_SEEN))
+-        species = SPECIES_NONE;
++    enum Type type1 = TYPE_MYSTERY;
++    enum Type type2 = TYPE_MYSTERY;
+
+     // clear windows
+     FillWindowPixelBuffer(WINDOW_INFO, PIXEL_FILL(TEXT_COLOR_TRANSPARENT));
+@@ -2143,10 +2143,11 @@
+         AddTextPrinterParameterized3(WINDOW_INFO, FONT_SMALL, 0, SPECIES_INFO_Y, sFontColor_Black, 0, GetSpeciesName(species));
+
+     //type icon(s)
+-    type1 = GetSpeciesType(species, 0);
+-    type2 = GetSpeciesType(species, 1);
+-    if (species == SPECIES_NONE)
+-        type1 = type2 = TYPE_MYSTERY;
++    if (species != SPECIES_NONE)
++    {
++        type1 = GetSpeciesType(species, 0);
++        type2 = GetSpeciesType(species, 1);
++    }
+
+     if (type1 == type2)
+     {
+@@ -2175,7 +2176,7 @@
+     {
+         AddTextPrinterParameterized3(WINDOW_INFO, FONT_SMALL, 0, HA_INFO_Y, sFontColor_Black, 0, sText_DexNav_NoInfo);
+     }
+-    else if (GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT))
++    else if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
+     {
+         if (GetSpeciesAbility(species, 2) != ABILITY_NONE)
+             AddTextPrinterParameterized3(WINDOW_INFO, FONT_SMALL, 0, HA_INFO_Y, sFontColor_Black, 0, gAbilitiesInfo[GetSpeciesAbility(species, 2)].name);
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -3037,13 +3037,18 @@
+         && (metSection == MAPSEC_NONE || GetBoxMonData(mon, MON_DATA_MET_LOCATION) == metSection);
+ }
+
+-static bool32 HasMeridianGiftInPartyOrPC(enum Species species, u16 metSection)
++static bool32 HasMeridianGiftInStorage(enum Species species, u16 metSection)
+ {
+     for (u32 i = 0; i < PARTY_SIZE; i++)
+     {
+         if (SavedMonMatchesMeridianGift(&gPlayerParty[i].box, species, metSection))
+             return TRUE;
+     }
++    for (u32 i = 0; i < DAYCARE_MON_COUNT; i++)
++    {
++        if (SavedMonMatchesMeridianGift(&gSaveBlock1Ptr->daycare.mons[i].mon, species, metSection))
++            return TRUE;
++    }
+     for (u32 box = 0; box < TOTAL_BOXES_COUNT; box++)
+     {
+         for (u32 slot = 0; slot < IN_BOX_COUNT; slot++)
+@@ -3059,10 +3064,13 @@
+ {
+     return (metSection == MAPSEC_NONE
+          && GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
+-        || HasMeridianGiftInPartyOrPC(species, metSection);
+-}
+-
+-static void MigrateMeridianCollidingFlags(void)
++        || HasMeridianGiftInStorage(species, metSection);
++}
++
++#if !TESTING
++static
++#endif
++void MigrateMeridianCollidingFlags(void)
+ {
+     if (FlagGet(FLAG_MERIDIAN_FLAG_COLLISIONS_MIGRATED))
+         return;
+@@ -3093,7 +3101,8 @@
+             }
+         }
+     }
+-    if (CheckBagHasItem(ITEM_ICE_STONE, 1) || HasOwnedMeridianGiftSpecies(SPECIES_GLACEON, MAPSEC_NONE))
++    if (CheckBagHasItem(ITEM_ICE_STONE, 1) || CheckPCHasItem(ITEM_ICE_STONE, 1)
++     || HasOwnedMeridianGiftSpecies(SPECIES_GLACEON, MAPSEC_NONE))
+         FlagSet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE);
+     if (HasOwnedMeridianGiftSpecies(SPECIES_DITTO, MAPSEC_MERIDIAN_CLAYTURN))
+         FlagSet(FLAG_MERIDIAN_GIFT_DITTO);
+@@ -3105,12 +3114,19 @@
+     const struct WarpData *location = &gSaveBlock1Ptr->location;
+     bool32 inMeridian = location->mapGroup == MAP_GROUP(MAP_MERIDIAN_BREAKWATER);
+     bool32 shutdown = FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN);
+-    if (!shutdown && !FlagGet(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)
+-     && !(inMeridian && IsDrownedGaugeFloor(location->mapNum)))
+-    {
+-        for (u32 id = TRAINER_MERIDIAN_DROWNED_GAUGE_TARN; id <= TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN; id++)
+-            ClearTrainerFlag(id);
+-    }
++    // Reaching the station does not show which optional crews were fought.
++    // When we can account for a shared bit with a gift, let the trainer be
++    // fought again. With no gift evidence, preserve plausible legacy wins.
++    bool32 reachedGauge = shutdown || FlagGet(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)
++                       || (inMeridian && IsDrownedGaugeFloor(location->mapNum));
++    if (!reachedGauge || FlagGet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE))
++        ClearTrainerFlag(TRAINER_MERIDIAN_DROWNED_GAUGE_TARN);
++    if (!reachedGauge || FlagGet(FLAG_MERIDIAN_GIFT_TREECKO))
++        ClearTrainerFlag(TRAINER_MERIDIAN_DROWNED_GAUGE_PELLA);
++    if (!reachedGauge || FlagGet(FLAG_MERIDIAN_GIFT_TORCHIC))
++        ClearTrainerFlag(TRAINER_MERIDIAN_DROWNED_GAUGE_CARYS);
++    if (!reachedGauge || FlagGet(FLAG_MERIDIAN_GIFT_MUDKIP))
++        ClearTrainerFlag(TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN);
+     if (!shutdown)
+         ClearTrainerFlag(TRAINER_MERIDIAN_VANE);
+
+diff --git a/src/region_map.c b/src/region_map.c
+--- a/src/region_map.c
++++ b/src/region_map.c
+@@ -1425,6 +1425,10 @@
+         break;
+     }
+
++    // Gull's Rest hosts the Frontier facilities on Meridian's region map.
++    if (sRegionMap->mapSecId == MAPSEC_BATTLE_FRONTIER)
++        sRegionMap->mapSecId = MAPSEC_MERIDIAN_GULLS_REST;
++
+     xOnMap = x;
+
+     dimensionScale = mapWidth / gRegionMapEntries[sRegionMap->mapSecId].width;
+diff --git a/include/battle.h b/include/battle.h
+--- a/include/battle.h
++++ b/include/battle.h
+@@ -484,7 +484,8 @@
+     u16 stolen:1;
+     u16 restoreAfterBattle:1;
+     u16 wildItemPending:1;
+-    u16 receivedTrainerItem:1;
++    u16 heldTrainerItem:1;
++    u16 usedTrainerItem:1;
+ };
+
+ struct BattleVideo {
+diff --git a/include/battle_util.h b/include/battle_util.h
+--- a/include/battle_util.h
++++ b/include/battle_util.h
+@@ -187,6 +187,9 @@
+ void TryRestoreHeldItems(void);
+ void RestoreCaughtWildMonHeldItem(struct Pokemon *mon, enum BattlerId battler);
+ struct LostItem *GetLostItemState(enum BattleTrainer trainer, u32 slot);
++struct LostItem *GetBattlerLostItemState(enum BattlerId battler);
++void TransferHeldItemOrigin(enum BattlerId from, enum BattlerId to);
++void RecordUsedHeldItem(enum BattlerId battler, enum Item item);
+ bool32 CanStealItem(enum BattlerId battlerStealing, enum BattlerId battlerItem, enum Item item);
+ void TrySaveExchangedItem(enum BattlerId battler, enum Item stolenItem);
+ bool32 IsBattlerAffectedByHazards(enum BattlerId battler, enum HoldEffect holdEffect, bool32 toxicSpikes);
+diff --git a/src/battle_util.c b/src/battle_util.c
+--- a/src/battle_util.c
++++ b/src/battle_util.c
+@@ -3805,6 +3805,7 @@
+                     gBattleScripting.battler = battler;
+                     gLastUsedItem = GetBattlerPartyState(battler)->usedHeldItem;
+                     GetBattlerPartyState(battler)->usedHeldItem = ITEM_NONE;
++                    GetBattlerLostItemState(battler)->usedTrainerItem = FALSE;
+                     BattleScriptCall(BattleScript_CudChewActivates);
+                     effect++;
+                 }
+@@ -9313,6 +9314,26 @@
+     return &gBattleStruct->itemLost[trainer][slot];
+ }
+
++struct LostItem *GetBattlerLostItemState(enum BattlerId battler)
++{
++    return GetLostItemState(GetBattlerTrainer(battler), gBattlerPartyIndexes[battler]);
++}
++
++void TransferHeldItemOrigin(enum BattlerId from, enum BattlerId to)
++{
++    struct LostItem *source = GetBattlerLostItemState(from);
++    GetBattlerLostItemState(to)->heldTrainerItem = source->heldTrainerItem;
++    source->heldTrainerItem = FALSE;
++}
++
++void RecordUsedHeldItem(enum BattlerId battler, enum Item item)
++{
++    struct LostItem *lostItem = GetBattlerLostItemState(battler);
++    GetBattlerPartyState(battler)->usedHeldItem = item;
++    lostItem->usedTrainerItem = lostItem->heldTrainerItem;
++    lostItem->heldTrainerItem = FALSE;
++}
++
+ void SetItemsToRestoreAfterBattle(enum BattleTrainer trainer, u32 partySlot)
+ {
+     gBattleStruct->partyState[trainer][partySlot].usedHeldItem = ITEM_NONE;
+@@ -9320,6 +9341,12 @@
+     struct LostItem *lostItem = GetLostItemState(trainer, partySlot);
+     lostItem->originalItem = GetMonData(&gParties[trainer][partySlot], MON_DATA_HELD_ITEM);
+     lostItem->restoreAfterBattle = B_RESTORE_HELD_BATTLE_ITEMS >= GEN_9 || B_TRAINERS_KNOCK_OFF_ITEMS;
++    lostItem->heldTrainerItem = B_RETURN_STOLEN_NPC_ITEMS >= GEN_5
++                             && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
++                             && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
++                             && (trainer == B_TRAINER_OPPONENT_A || trainer == B_TRAINER_OPPONENT_B)
++                             && lostItem->originalItem != ITEM_NONE;
++    lostItem->usedTrainerItem = FALSE;
+ }
+
+ void TryRestoreHeldItems(void)
+@@ -9337,7 +9364,7 @@
+                 continue;
+             }
+
+-            if (lostItem->receivedTrainerItem)
++            if (trainer == B_TRAINER_PLAYER && lostItem->heldTrainerItem)
+             {
+                 // Discard the borrowed item even if there is no original item to restore.
+                 enum Item item = ITEM_NONE;
+@@ -10254,6 +10281,7 @@
+ void BestowItem(enum BattlerId battlerAtk, enum BattlerId battlerDef)
+ {
+     gLastUsedItem = gBattleMons[battlerAtk].item;
++    TransferHeldItemOrigin(battlerAtk, battlerDef);
+
+     gBattleMons[battlerAtk].item = ITEM_NONE;
+     BtlController_EmitSetMonData(battlerAtk, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[battlerAtk].item), &gBattleMons[battlerAtk].item);
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -1585,14 +1585,8 @@
+
+     if (!stealWildItem)
+     {
+-        if (B_RETURN_STOLEN_NPC_ITEMS >= GEN_5
+-         && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+-         && !(gBattleTypeFlags & BATTLE_TYPE_LINK)
+-         && GetBattlerTrainer(battlerStealer) == B_TRAINER_PLAYER
+-         && !IsOnPlayerSide(itemBattler))
+-        {
+-            GetLostItemState(B_TRAINER_PLAYER, gBattlerPartyIndexes[battlerStealer])->receivedTrainerItem = TRUE;
+-        }
++        if (!itemOverride)
++            TransferHeldItemOrigin(itemBattler, battlerStealer);
+
+         RecordItemEffectBattle(battlerStealer, GetItemHoldEffect(gLastUsedItem));
+         gBattleMons[battlerStealer].item = gLastUsedItem;
+@@ -4417,7 +4411,9 @@
+     // Corroded items cannot be restored either.
+     if (GetBattlerHoldEffect(battler) != HOLD_EFFECT_AIR_BALLOON
+      && GetMoveEffect(gCurrentMove) != EFFECT_CORROSIVE_GAS)
+-        GetBattlerPartyState(battler)->usedHeldItem = itemId; // Remember if switched out
++        RecordUsedHeldItem(battler, itemId);
++    else
++        GetBattlerLostItemState(battler)->heldTrainerItem = FALSE;
+
+     if (GetItemPocket(itemId) == POCKET_BERRIES && GetBattlerAbility(battler) == ABILITY_CUD_CHEW)
+     {
+@@ -7094,6 +7090,12 @@
+
+             oldItemAtk = gBattleMons[gBattlerAttacker].item;
+             oldItemDef = gBattleMons[gBattlerTarget].item;
++
++            struct LostItem *attacker = GetBattlerLostItemState(gBattlerAttacker);
++            struct LostItem *target = GetBattlerLostItemState(gBattlerTarget);
++            bool32 attackerItemFromTrainer = attacker->heldTrainerItem;
++            attacker->heldTrainerItem = target->heldTrainerItem;
++            target->heldTrainerItem = attackerItemFromTrainer;
+
+             gBattleMons[gBattlerAttacker].item = oldItemDef;
+             gBattleMons[gBattlerTarget].item = oldItemAtk;
+@@ -7734,16 +7736,16 @@
+ {
+     CMD_ARGS(const u8 *failInstr);
+
+-    enum Item *usedHeldItem;
+-
+-    if (gCurrentMove == MOVE_NONE && GetBattlerAbility(gBattlerAttacker) == ABILITY_PICKUP)
+-        usedHeldItem = &GetBattlerPartyState(gBattlerTarget)->usedHeldItem;
+-    else
+-        usedHeldItem = &GetBattlerPartyState(gBattlerAttacker)->usedHeldItem;
++    enum BattlerId source = gCurrentMove == MOVE_NONE && GetBattlerAbility(gBattlerAttacker) == ABILITY_PICKUP
++                         ? gBattlerTarget : gBattlerAttacker;
++    enum Item *usedHeldItem = &GetBattlerPartyState(source)->usedHeldItem;
+     if (*usedHeldItem != ITEM_NONE && gBattleMons[gBattlerAttacker].item == ITEM_NONE)
+     {
+         gLastUsedItem = *usedHeldItem;
+         *usedHeldItem = ITEM_NONE;
++        struct LostItem *sourceItem = GetBattlerLostItemState(source);
++        GetBattlerLostItemState(gBattlerAttacker)->heldTrainerItem = sourceItem->usedTrainerItem;
++        sourceItem->usedTrainerItem = FALSE;
+         gBattleMons[gBattlerAttacker].item = gLastUsedItem;
+         gBattleMons[gBattlerAttacker].volatiles.unburdenActive = FALSE;
+
+@@ -10304,6 +10306,9 @@
+     {
+         gLastUsedItem = *usedHeldItem;
+         *usedHeldItem = ITEM_NONE;
++        struct LostItem *lostItem = GetBattlerLostItemState(gBattlerTarget);
++        lostItem->heldTrainerItem = lostItem->usedTrainerItem;
++        lostItem->usedTrainerItem = FALSE;
+         gBattleMons[gBattlerTarget].item = gLastUsedItem;
+         gBattleMons[gBattlerTarget].volatiles.unburdenActive = FALSE;
+
+diff --git a/src/battle_move_resolution.c b/src/battle_move_resolution.c
+--- a/src/battle_move_resolution.c
++++ b/src/battle_move_resolution.c
+@@ -4262,6 +4262,7 @@
+
+                 gLastUsedItem = gBattleMons[battlerDef].item;
+                 gBattleMons[battlerDef].item = ITEM_NONE;
++                GetBattlerLostItemState(battlerDef)->heldTrainerItem = FALSE;
+                 if (gBattleMons[battlerDef].ability != ABILITY_GORILLA_TACTICS)
+                     gBattleStruct->choicedMove[battlerDef] = MOVE_NONE;
+                 CheckSetUnburden(battlerDef);
+@@ -4895,6 +4896,9 @@
+                     else
+                     {
+                         StealTargetItem(battlerDef, cv->battlerAtk, itemToSteal, FALSE); // Don't change cv->battlerAtk's item
++                        struct LostItem *source = GetLostItemState(GetBattlerTrainer(cv->battlerAtk), originalAttackerPartyId);
++                        GetBattlerLostItemState(battlerDef)->heldTrainerItem = source->heldTrainerItem;
++                        source->heldTrainerItem = FALSE;
+
+                         PREPARE_MON_NICK_WITH_PREFIX_LOWER_BUFFER(gBattleTextBuff2, cv->battlerAtk, originalAttackerPartyId);
+
+@@ -4991,7 +4995,7 @@
+             enum Item item = gBattleMons[cv->battlerAtk].item;
+             gBattleMons[gBattlerAttacker].item = ITEM_NONE;
+             gBattleStruct->battlerState[cv->battlerAtk].canPickupItem = TRUE;
+-            GetBattlerPartyState(cv->battlerAtk)->usedHeldItem = item;
++            RecordUsedHeldItem(cv->battlerAtk, item);
+             CheckSetUnburden(cv->battlerAtk);
+             BtlController_EmitSetMonData(
+                 cv->battlerAtk,
+diff --git a/src/battle_set_effect.c b/src/battle_set_effect.c
+--- a/src/battle_set_effect.c
++++ b/src/battle_set_effect.c
+@@ -457,6 +457,7 @@
+     {
+         gLastUsedItem = gBattleMons[se->effectBattler].item;
+         gBattleMons[se->effectBattler].item = ITEM_NONE;
++        GetBattlerLostItemState(se->effectBattler)->heldTrainerItem = FALSE;
+         CheckSetUnburden(se->effectBattler);
+
+         BtlController_EmitSetMonData(se->effectBattler, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[se->effectBattler].item), &gBattleMons[se->effectBattler].item);
+@@ -479,6 +480,7 @@
+         // target loses their berry
+         gLastUsedItem = gBattleMons[se->effectBattler].item;
+         gBattleMons[se->effectBattler].item = ITEM_NONE;
++        GetBattlerLostItemState(se->effectBattler)->heldTrainerItem = FALSE;
+         CheckSetUnburden(se->effectBattler);
+
+         BtlController_EmitSetMonData(se->effectBattler, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[se->effectBattler].item), &gBattleMons[se->effectBattler].item);
