@@ -82,7 +82,7 @@ These are the latest category scores per map, collected from every category tabl
 | Windbreak Hearth House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Clayturn Day Care | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
-| Highmoor Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-highmoor-gym-hedges-2026-12-03) |
+| Highmoor Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-highmoor-gym-hedge-columns-2026-12-03) |
 | Signal Tower 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-signal-tower-3f-transmitter-2026-12-03) |
@@ -1594,3 +1594,16 @@ Next up is the indoor rooms held at V 8.
     - The bridge lanes block without the log and open with the valve.
     - All eight pending cases on the blocked cells, across both bridge states, recover and can move.
   - **Rematch Hall:** only (11, 7) is blocked. (11, 6) stays walkable under the plant top, which matches the native plant. This corrects my note above.
+
+## Claude review: Highmoor Gym hedge columns (2026-12-03)
+
+This follows up the re-review note that Highmoor had too few hedges next to native Fortree Gym.
+- **Change.** I added five Fortree hedge columns, each a `209` top over a `211` body, with the `203`, `205` and `207` shadows below and to the right:
+  - (3, 3–4) and (15–16, 3–4), framing the leader band's corners;
+  - (15, 7–8), beside the east lever's computer;
+  - (2, 13–14), under the picnicker.
+
+  The gate cells (5–6, 11) and (13–14, 6) and their `setmetatile` scripts are untouched.
+- **Static check, with the gates open.** A flood fill from the door reaches the leader's front and an approach cell for every trainer, both lever computers and the guide. Every sight-line cell stays open: (5–7, 4), (3–4, 12), (15–16, 10) and (14–16, 16). I dropped a sixth column at (13, 15–16) because it cut off the trainer at (17, 16).
+- **Checks.** The pair scan adds only three joins of the kinds the Gym already has: shadow over fence, and fence over hedge top. The save lock was refreshed (8 rows). The validator and smoke pass on ROM `5c69e691`. mGBA from (9, 4), (13, 9) and (4, 13): `.local/qa/claude-trees/hg-ig2.png`.
+- **Scores.** V 8 → 9, pending Sol's blind check. G stays 8: the floor is still more open than Fortree's, and a full hedge maze would mean redesigning the puzzle.
