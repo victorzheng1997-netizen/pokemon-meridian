@@ -107,7 +107,7 @@ These are the latest category scores per map, collected from every category tabl
 | League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
 | Gull's Rest Harbor | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Gull's Rest Heights | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Gull's Rest Rematch Hall | 9 | 7 | 9 | 8 | 9 | — | — | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Gull's Rest Rematch Hall | 9 | 8 | 9 | 8 | 9 | — | — | 8 | [review](#claude-review-neon-jobs-c-and-d-2026-12-03) |
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
 | Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
 | Newmoon Islet | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-terrace-2026-12-03) |
@@ -1413,3 +1413,19 @@ Neon drafted all five maps that were blocking at V 7, in `.local/qa/neon-polish-
   - Shared ROM `a2c6e776…`. The validator passes 155 maps. The save lock is rewritten for the walkability and elevation changes only, and smoke passes.
   - mGBA, six frames: Moor Road centre and tarn, both Pass terraces, the tunnel entrance and the Icehouse door (`.local/qa/claude-rescore/jobB-ingame.png`).
 
+## Claude review: Neon jobs C and D (2026-12-03)
+
+Job C was the defect hunt for Kiln Shed-type breaks: half assemblies, cut trees, props on the wrong floor and tiles never used natively. Neon worked from the `scan-tile-pairs.py` report plus seven of Vic's screenshots, and drafted 43 maps in `.local/qa/neon-pairs/` (`SUMMARY.md`, `triage.md`). Job D installed the Rematch Hall.
+
+- **Job C: installed all 43 drafts in 42 files (Coldrun Mart shares Cinder Mart's block data).** Most are tree caps and bases restored, half desks and counters completed, and stray tiles swapped for their native pieces. Across all maps the scanner drops from 580 suspect cells in 275 pairings to 451 in 187. Most of the remaining cells are trees without caps under roads, cliffs and roofs, which are mine for the next session.
+- **The four new Marts (Cinder, Reedbud, Saltwick, Coldrun)** now use a full native counter. In mGBA, from the counter front, all four clerks answer: three give their greeting or gift line, and Coldrun opens BUY/SELL/QUIT.
+- **Cinder Quay fix (mine).** The draft turned tree bases at (32–35, 3) into grass, which opened a path around the freight gate to Kiln Road and beyond. The validator's gate check caught it as "unexpected reachability before the manifest". I extended the boulder through rows 2–3 (0x470–0x47A). It renders as one whole rock beside the road, and the validator passes again.
+- **Safety:**
+  - No event became unreachable, and no event cell or trainer sight cell changed collision.
+  - Every changed edge cell is blocked on the neighbour side, so no new seam crossings.
+  - Progression gates: 409 of 417 proved. The 4 unproved are the same pre-existing native handlers as before.
+- **Job D: Gull's Rest Rematch Hall, V 7 → 8.** It's a new layout, `LAYOUT_MERIDIAN_GULLS_REST_REMATCH_HALL` (13×8, appended at the end of the patch so no layout ID shifts). It's a Battle Tower lobby crop with arena doors, a reception counter, a PC, a sofa and a mat, and the host moved from (5, 3) to (6, 4) behind the counter. In mGBA the host is talkable from the counter front, and the room reads as a champions' venue rather than a plant-lined hallway.
+- **Checks:**
+  - Shared ROM `f334a844…`. The validator passes 155 maps. The save lock is rewritten (923 layout ids, walkability and elevation only), and smoke passes.
+  - mGBA frames: the four Mart counters, plus Cinder Quay, Causeway, Tidetop and Kiln Road (`.local/qa/claude-jobc/jobc-ingame.png`), and the hall (`hall2.png`).
+- **Next session:** add tree and pine completeness rules to the scanner (from Neon's `draft_wave4_trees.py`), then fix the remaining trees without caps.
