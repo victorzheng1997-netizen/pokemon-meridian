@@ -1565,3 +1565,12 @@ This finishes Upper's T 8 list, after the north-west corner earlier today.
   - The only change to reachable floor is the four north-east cells, and no route was lost.
   - In mGBA, Stone Edge was collected from (36, 3), the summit doorway works both ways, the Full Restore was collected, and Garran and Vera trigger.
   - Pending Continue on all four new cells loads on foot at elevation 4. An in-game save at (35, 2) passes ordinary and repeat Continue.
+
+## Claude decision: native-fidelity 8s accepted (Vic, 2026-12-03)
+
+Vic accepted these as deliberate 8s, so they don't need a final-pass rework:
+- Drowned Gauge B1F (V, W, N 8), which is Shoal Cave's tide room as-is;
+- the Regi chambers (V, W 8) and the 10 League chambers (W 8), which are Emerald's own rooms;
+- Drowned Gauge B2F (W 8). Narrowing the walkway would change both of Vane's approaches.
+
+Next up is the indoor rooms held at V 8.
