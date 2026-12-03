@@ -61,3 +61,96 @@ In Copperhold City, claim the Mach Bike at the Bike Shop, pick up TM Volt Switch
 Before the hillside tram can run, enter Relay HQ (1F and B1F). Unlock the blast door on 1F, fight down to B1F (grab TM24 Thunderbolt), defeat Rusk, and restore the power feed. Outside, reset the three tram relays beside the clinic, the tram station, and the east yard, then step through the red door at the lower depot to ride up (step through the upper station's red door under the green roof to ride back down).
 
 On the upper terrace, flip the test switch inside Copperhold Gym to challenge Halda Finch (see the Copperhold City page for her Electric team; Ground types shine here). Speak to her after winning for the Copper Badge and TM34 Shock Wave, opening the trail north into Copperline.
+
+## Summit Badge
+
+With the Copper Badge, follow the trail north from Copperhold City's upper terrace into Copperline. Speak with your rival at the damaged footbridge and turn the hand winch behind you to rescue the stranded Wingull and cross east.
+
+Continue east into Windbreak Village. Stop by Hearth House to receive a gift Riolu Egg (keep an open party slot) along with TM35 Flamethrower, and visit Bram in the Bunkhouse if you want to trade a Copperline Corvisquire for Machoke (which evolves into Machamp on arrival).
+
+Keep heading east into Highmoor Town. Heal at the clinic, then enter Highmoor Gym: flip the west lever followed by the east lever to open the deck gates and challenge Corwin (see the Highmoor Town page for his Flying team; Electric, Ice, and Rock moves work well). Speak to Corwin after winning for the Summit Badge and TM40 Aerial Ace.
+
+With the Summit Badge, enter Signal Tower east of the Gym. Climb through 2F (pick up TM Air Slash) to 3F, reset the receiver, and talk to Pell to claim his raw survey pointing toward Hush Trench. Both the Summit Badge and Pell's survey are required to leave east along Cloudstep Path.
+
+## Glacier Badge
+
+Take Cloudstep Path east from Highmoor Town. Battle Tess at the foot of the west stairs, grab TM29 Psychic, and continue east into Coldrun Village.
+
+Heal at the clinic, pick up the Ice Stone in town, and head into Coldrun Icehouse. Talk to Mina for her pressure log and pick up TM31 Brick Break and Never-Melt Ice while inside.
+
+Enter Coldrun Gym and use the winter intake to cross the reservoir footbridge to Petra (see the Coldrun Village page for her Ice team). Lead against Petra with a Fighting type and save an Electric type for Walrein. Speak to Petra afterward for the Glacier Badge and reusable TM13 Ice Beam. Earning the eighth badge opens Coldrun Pass east of town.
+
+## Crown Landing
+
+Head east from Coldrun Village through Coldrun Pass and Pass Tunnel (pick up the Dragon Fang inside) to arrive in Crown Landing.
+
+Battle your rival in town, then browse Crown Landing Market for Dusk Stones, Razor Claws, high-power TMs (including Fire Blast, Thunder, Blizzard, Solar Beam, Play Rough, Dragon Pulse, Nasty Plot, and Dragon Dance), and the daily Pokémon Lottery Corner. Visit Ansel in House A if you want to trade a Coldrun Icehouse Spheal for Graveler (which evolves into Golem on arrival), check the Tutor House, and stop by the Battle Hall for a preview of the postgame Gauntlet.
+
+Meet Iona inside the Chart House to match Mina's log to the storm over Hush Trench and receive HM03 Surf along with trench clearance. Once you have Surf, visit the Ferry Office to receive a gift Lapras.
+
+## Side routes
+
+Four optional side routes branch off the main journey (a fifth sea route opens in the postgame):
+
+- **Lantern Tunnel** (opens on reaching Lantern Town or Saltbloom Town): links Lantern Town to Saltbloom Town and holds TM Swords Dance and a Hard Stone. Its northern door to Old Quarry Road stays latched until opened from the quarry side.
+- **Reedwater Loop** (opens on reaching Tidetop Trail or Reedbud Town): loops along the southern water between Tidetop Trail and Reedbud Town, with wild marsh encounters and TM U-turn.
+- **Old Quarry Road** (opens north from Cinder Quay; foreman rewards unlock after the Kiln Badge): unlatches the back passage into Lantern Tunnel and holds TM Rock Slide and a Revive. After Badge 3, talk to the foreman for a Super Repel, then speak again with an open party slot for a Larvitar Egg.
+- **Moor Road** (opens south from Highmoor Town once you lift the drovers' gate latch on the moor side): forms a direct shortcut back to Bellmouth City and holds TM Energy Ball, a Sharp Beak, and a Star Piece.
+
+## Gifts, trades, and evolution stones
+
+For exact levels, stats, shop prices, and evolution details, see the Pokédex and Shops & Items pages.
+
+**Main-story gifts:**
+- **Seabell Town (Larch's Lab):** Choose Turtwig, Fennekin, or Froakie at the start (all with hidden abilities; Froakie gains Battle Bond as Greninja). Return after Badge 4 to receive the two unpicked starters.
+- **Reedcross Village (Mender's House):** Choose Treecko, Torchic, or Mudkip from the float maker, with your choice of standard or hidden ability (Unburden, Speed Boost, or Swift Swim).
+- **Clayturn Town (Drivers' Rest):** Gift Eevee from Peta.
+- **Old Quarry Road:** Larvitar Egg from the foreman after Badge 3 (requires an open party slot).
+- **Bellmouth City (Maritime Museum):** Choose Lileep (Root Fossil) or Anorith (Claw Fossil) from Umi after Badge 4.
+- **Windbreak Village (Hearth House):** Riolu Egg from the host (requires an open party slot).
+- **Crown Landing (Ferry Office):** Gift Lapras after receiving HM03 Surf from Iona.
+
+**In-game trades (all eight):**
+- **Lantern Town (east house):** Wren trades Machop for a Route 1 Zigzagoon.
+- **Reedcross Village (east house):** Maren trades East Sea Shellos for a Reedcross Lotad.
+- **Cinder Quay (Crew House):** Milo trades Chinchou for a Lantern Tunnel Rolycoly (after claiming his Burn Heals).
+- **Bellmouth City (House C, after Badge 4):** Merrit trades a male Kirlia holding a Dawn Stone for a Kiln Road Whismur.
+- **Fogwatch Village (cottage):** Odile trades Duskull holding a Reaper Cloth for a Foghorn Walk Electrike.
+- **Copperhold City (house):** Tess trades Horsea holding a Dragon Scale for a Wrackyard Magnemite.
+- **Windbreak Village (Bunkhouse):** Bram trades Machoke (evolves into Machamp) for a Copperline Corvisquire.
+- **Crown Landing (House A):** Ansel trades Graveler (evolves into Golem) for a Coldrun Icehouse Spheal.
+
+**Evolution stones and items:**
+- **Reedbud Supply:** Water Stone, Leaf Stone, Sun Stone, and Shiny Stone.
+- **Quay Supply (Cinder Quay):** Fire Stone, Thunder Stone, Linking Cord, and Razor Fang.
+- **Bellmouth Store 2F:** King's Rock.
+- **Coldrun Village:** Ice Stone pickup in town.
+- **Crown Landing Market:** Dusk Stone and Razor Claw.
+- **Held by traded Pokémon:** Dawn Stone (Kirlia), Reaper Cloth (Duskull), and Dragon Scale (Horsea). Evolution items can be used directly from the Bag.
+
+## Hush Trench and Drowned Gauge Station
+<!-- spoiler -->
+
+With HM03 Surf and Iona's trench clearance, Surf south from Crown Landing into Hush Trench and enter the Drowned Gauge Station.
+
+Inside 1F, toggle the wells switch to drain B1F, pick up TM Flash Cannon on the drained floor, and descend to B2F. Battle Vane in front of the transmitter (see the Bosses → Story Bosses page for his team), then pull the switch to shut down the pulse and let the piled-up storms clear.
+
+## Victory Strait, Victory Road, and Headland Ledge
+<!-- spoiler -->
+
+Return to Crown Landing and speak with Iona so the harbor patrol reopens Victory Strait south of town. Surf south down Victory Strait (grab TM02 Dragon Claw along the way) as Rayquaza crosses the sky, parts the storm clouds, and lands on Headland Ledge.
+
+Climb Victory Road 1F (grab TM26 Earthquake) and take the optional side path onto Headland Ledge if you want to challenge Rayquaza right away. Rayquaza is optional: if you skip it, flee, knock it out, or black out, it remains available (or re-arms after you enter the Hall of Fame) until caught.
+
+Continue through Victory Road Upper (grab TM Stone Edge) to League Gate, where your rival challenges you to one final match before the League (see the Bosses → Rivals page for their team).
+
+## The Pokémon League
+<!-- spoiler -->
+
+Heal and stock up in the League Lobby before taking on the Elite Four and Champion in sequence (see the Bosses → League page for full parties and movesets):
+
+- **Mira (Ghost):** Dark and Ghost moves hit her whole squad hard.
+- **Anvil (Steel):** Bring reliable Fire, Fighting, or Ground coverage.
+- **Sable (Dragon):** Ice, Fairy, and Dragon moves cut through his Dragons.
+- **Liss (Fairy):** Bring a Steel or Poison type — a Magnemite caught in Wrackyard is an easy Steel answer.
+- **Champion Iona:** Leads with a mixed rain team anchored by Pelipper and Metagross. Pack Electric or Grass answers for her rain attackers alongside Fire or Ground coverage for Metagross.
