@@ -94,9 +94,9 @@ These are the latest category scores per map, collected from every category tabl
 | Coldrun Pass tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Hush Trench | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-hush-trench-edges-2026-12-02) |
-| Drowned Gauge Station 1F | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Drowned Gauge Station 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-shutter-plaques-2026-12-03) |
 | Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Drowned Gauge Station B2F | 8 | 9 | 8 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-b2f-machine-room-2026-12-02) |
+| Drowned Gauge Station B2F | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-shutter-plaques-2026-12-03) |
 | Victory Strait | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
 | Victory Road 1F | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-victory-road-1f-rock-piles-2026-12-02) |
 | Headland Ledge | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
@@ -1268,4 +1268,17 @@ This is a layout-only pass over four Act 3 maps. No event, warp, flag, ID or con
   - Victory Road 1F and Upper T (plain corners);
   - Drowned Gauge Station's remaining 8s;
   - League chambers W.
+
+## Claude review: piece 20, Drowned Gauge shutter plaques (2026-12-03)
+
+- **What was wrong.** On 1F (15–16, 10–11) and B2F (19–20, 12–13), the shutter is a stretch of the partition drawn with the top-wall cap `0619` instead of the partition cap `06E0`, because the scripts swap those cells to floor when it opens. Closed, it read as a stray stepped corner in the wall (the T note). It also looked exactly like wall (the H2 note "a native panel beside each shutter would hint at it").
+- **Change.** The native wall plaque `0624`, the same one beside the 1F entry stairs and on B2F's north wall, now sits on the wall face next to each shutter: 1F (17, 11) and B2F (21, 13). It changes no collision. No event, warp or script cell changed, and the shutter cells are untouched.
+- **Checks.**
+  - Shared ROM `08bf3391…`. Smoke and the validator pass.
+  - In mGBA, from (16, 12) on 1F and (20, 14) on B2F, the plaque reads beside the doorway in the postgame fixture, where the shutter is open (`.local/qa/claude-p20b/gauge-plaques.png`).
+  - The closed state matches the layout render.
+- **Scores.**
+  - **1F:** T 8 → 9 and N 8 → 9. The notch now reads as a marked shutter, and the plaque points at the way down.
+  - **B2F:** T 8 → 9 and N 8 → 9 for the same reasons.
+  - **Unchanged:** B2F W stays 8; the walkway between the wells is held because it would change Vane's approaches. B1F stays at V, W and N 8: it is Shoal Cave's tide room as-is, and a station-themed rework there is a bigger change, held for Neon's blind assessment and Vic.
 
