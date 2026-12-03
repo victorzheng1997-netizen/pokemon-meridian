@@ -111,6 +111,8 @@ These are the latest category scores per map, collected from every category tabl
 | Newmoon Islet | 8 | 9 | 8 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Salvage rig | 8 | 8 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-5-and-the-finale-2026-11-29) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
+| Trench Hollow (Kyogre) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
+| Quarry Deep (Groudon) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
 | Crown Landing clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing chart house | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Coldrun Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
@@ -1221,3 +1223,22 @@ The full record is in [ART_AUDIT.md](docs/phase7/ART_AUDIT.md#closeout-claude-20
 - **Art scores:** 9 in each of the five areas (title and intro, characters, Pokémon sprites, menus and maps, and visible text).
 - **Verified** in mGBA on Business Sol's ROM `0e1d6d23…`.
 
+## Claude review: piece 36, Kyogre and Groudon (2026-12-03)
+
+- **Layouts (Claude, `a0775ef9`):**
+  - **Trench Hollow** builds around Marine Cave End's still pool, mirrored and widened, inside its native wall collar. Kyogre is at (9,8), the trigger at (9,12) and the exit mat at (13,16).
+  - **Quarry Deep** builds around Terra Cave End's lava pool. Groudon is at (9,8), the trigger at (9,12) and the exit mat at (3,16), with a rock outcrop in the quarry floor. Quarry Deep moved to General + Cave for the native lava.
+  - In both caves the walls, the shore hall and the floors are original.
+- **Entrances:**
+  - **Hush Trench:** the shelf islet's sealed recess at (27,22) opens to Granite Cave's mouth after chapter 6. The player surfs to the sand at (27,23).
+  - **Old Quarry Road:** a new mouth at (38,9) opens in the face above the middle dig pit, using Lantern Tunnel's two-tile mouth. The unsafe-ground sign is at (40,10).
+  - Before chapter 6 both stay solid. Neither shows a dead-end hole.
+- **Wiring (Sol, `7c4be15c`):** each entrance has warps in both directions, Iona's debrief sets the chapter 6 flags, both Lv. 70 encounters use the Rayquaza retry rules, and the Survey Log and Pokédex count them (183/183). Sol's controller pass covered:
+  - the closed and open states of both entrances;
+  - catch, KO, flee and whiteout, then retry on return;
+  - Save and Continue inside each cave;
+  - pending warps.
+
+  [Evidence](.local/qa/sol-piece36-wiring/frames/)
+- **Dialogue:** Claude edited Larch's briefing, the rival's closing line, the quarry sign's open text and Kyogre's retry line. Each was read in mGBA on shared ROM `a8c7e578…` ([frames](.local/qa/claude-p36/wire/frames/)).
+- **Scores:** both caves get 9 in every category. Hush Trench and Old Quarry Road keep their scores, since each only gains a closed-then-open mouth.

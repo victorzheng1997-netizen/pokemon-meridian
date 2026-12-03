@@ -37,7 +37,7 @@ script MeridianTrenchHollow_Kyogre {
         fadescreenswapbuffers(FADE_TO_BLACK)
         removeobject(LOCALID_MERIDIAN_KYOGRE)
         fadescreenswapbuffers(FADE_FROM_BLACK)
-        msgbox(format("The pool goes still."))
+        msgbox(format("The pool goes still again."))
     }
     releaseall
 }

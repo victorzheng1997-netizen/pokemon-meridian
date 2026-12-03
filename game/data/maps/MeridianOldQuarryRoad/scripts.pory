@@ -14,7 +14,7 @@ mapscripts MeridianOldQuarryRoad_MapScripts {
 
 script MeridianOldQuarryRoad_DeepSign {
     if (flag(FLAG_MERIDIAN_QUARRY_DEEP_OPEN)) {
-        msgbox(format("The old dig face has caved in. Warm air comes out of the gap."), MSGBOX_SIGN)
+        msgbox(format("The old dig face has caved in. Warm air breathes out of the gap."), MSGBOX_SIGN)
     } else {
         msgbox("OLD DIG FACE\nUnsafe ground. Work stopped.", MSGBOX_SIGN)
     }

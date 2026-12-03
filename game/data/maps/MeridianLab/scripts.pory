@@ -160,8 +160,10 @@ script(local) MeridianLab_Survey {
     } elif (var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 6) {
         if (flag(FLAG_MERIDIAN_OLD_PAIR_UNLOCKED)
             && (!flag(FLAG_MERIDIAN_KYOGRE_CAUGHT) || !flag(FLAG_MERIDIAN_GROUDON_CAUGHT))) {
-            msgbox(format("LARCH: Two odd readings came in after IONA got back. A swell at HUSH TRENCH, without a breath of wind!"))
-            msgbox(format("And the old dig face at OLD QUARRY ROAD is giving off heat. I've put both readings in your SURVEY LOG."))
+            msgbox(format("LARCH: Oh, good timing! Two odd readings came in right after IONA got back."))
+            msgbox(format("The sea is swelling at HUSH TRENCH, and there isn't a breath of wind!"))
+            msgbox(format("And the old dig face at OLD QUARRY ROAD is warm. Warm, down in the dark!"))
+            msgbox(format("RAYQUAZA calmed the sky... Maybe something under it is waking up. I've put both readings in your SURVEY LOG!"))
         } else {
             msgbox(format("LARCH: Thanks for coming back. The gauges still catch a little flutter now and then."))
             msgbox(format("Try the old sites again if something slipped away. I'll keep the log up to date."))
