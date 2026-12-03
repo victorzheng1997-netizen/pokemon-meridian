@@ -52,8 +52,7 @@ class Game(CARRY["Game"]):
         self.vars = contract["vars"]
         controllers = ("HandleInputChooseAction", "HandleInputChooseMove")
         self.controller_addrs = {
-            name: {address & ~1 for symbol, (address, _, _) in build.symbols.items()
-                   if symbol == name or symbol.startswith(name + ".lto_priv.")}
+            name: {address & ~1 for address, _, _ in build.matching_symbols(name)}
             for name in controllers
         }
 

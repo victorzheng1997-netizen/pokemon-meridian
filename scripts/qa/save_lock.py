@@ -2,7 +2,7 @@
 """Extract and check the save contract of a built Meridian engine."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
 import re
@@ -66,13 +66,15 @@ class Build:
         self.engine = engine.resolve()
         self.tools = find_toolchain_bin(engine)
         listing = self.tool("nm", "-S", self.elf, text=True)
-        self.symbols = {}
+        self.symbols = defaultdict(set)
         for line in listing.splitlines():
             parts = line.split()
             if len(parts) not in (3, 4):
                 continue
             address, *size, kind, name = parts
-            self.symbols[name] = (int(address, 16), int(size[0], 16) if size else 0, kind)
+            # File-local functions can share a name. Identical assembler aliases
+            # such as NULL can share the entire record.
+            self.symbols[name].add((int(address, 16), int(size[0], 16) if size else 0, kind))
         with TemporaryDirectory() as folder:
             binary = Path(folder) / "image.bin"
             self.tool("objcopy", "-O", "binary", self.elf, binary)
@@ -81,12 +83,15 @@ class Build:
     def tool(self, executable, *args, **kwargs):
         return subprocess.check_output([self.tools / f"arm-none-eabi-{executable}", *args], **kwargs)
 
+    def matching_symbols(self, name):
+        prefix = name + ".lto_priv."
+        return {row for key, rows in self.symbols.items() if key == name or key.startswith(prefix)
+                for row in rows}
+
     def symbol(self, name):
-        if name in self.symbols:
-            return self.symbols[name]
-        matches = [row for key, row in self.symbols.items() if key.startswith(name + ".lto_priv.")]
+        matches = self.symbols.get(name) or self.matching_symbols(name)
         if len(matches) == 1:
-            return matches[0]
+            return next(iter(matches))
         raise ValueError(f"Missing or ambiguous ELF symbol {name}")
 
     def address(self, name):
@@ -401,8 +406,9 @@ def compiled_layout_ids(build, values):
     for entry in source["layouts"]:
         index = values[entry["id"]]
         pointer = build.word(base + (index - 1) * 4)
-        symbol = build.symbols.get(entry["name"])
-        if pointer != (symbol[0] if symbol else 0):
+        name = entry["name"]
+        expected = build.address(name) if name in build.symbols else 0
+        if pointer != expected:
             raise ValueError(f'{entry["id"]} layout index disagrees with the ELF')
 
 
