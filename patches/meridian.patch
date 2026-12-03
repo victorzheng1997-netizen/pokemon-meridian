@@ -54805,7 +54805,7 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 +      "width": 20,
 +      "height": 18,
 +      "primary_tileset": "gTileset_General",
-+      "secondary_tileset": "gTileset_Lavaridge",
++      "secondary_tileset": "gTileset_Cave",
 +      "border_filepath": "data/layouts/MeridianQuarryDeep/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianQuarryDeep/map.bin",
 +      "layout_version": "emerald"
