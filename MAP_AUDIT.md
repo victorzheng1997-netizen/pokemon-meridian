@@ -111,7 +111,7 @@ These are the latest category scores per map, collected from every category tabl
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
 | Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
 | Newmoon Islet | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-rim-corners-2026-12-03) |
-| Salvage rig | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-salvage-rig-wash-landing-2026-12-03) |
+| Salvage rig | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-salvage-rig-wash-landing-2026-12-03) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Trench Hollow (Kyogre) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
 | Quarry Deep (Groudon) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
@@ -1519,3 +1519,4 @@ This deals with the rig's last V point, its square silhouette.
 - The validator and smoke pass on ROM `4aae388a`.
 
 **Scores.** G is back to 8 and T stays 8, pending Sol's recheck. Both are held by the rail joins that aren't native (`25E↓262`, `26A↓3C9`, `26A↓218`).
+- **Sol's recheck** (ROM `4aae388a`, addendum in [slice 4](.local/qa/sol-second-check/slice-4.md)): G 9. All four Surf launch, dismount and stair routes pass. All 20 pending Continue cases load in the right mode, including every former pad cell. The old pier save and fresh land and sea saves pass ordinary and repeat Continue. Claude accepts G 9: the landing is now fully native, and the rail joins are counted under T, which stays 8 with W.
