@@ -150,29 +150,36 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     images = {}
     for name, area in maps.items():
-        images[name] = render(args.engine, source, layouts[area["layout"]])
+        layout = layouts[area["layout"]]
+        layout_source = source if (source / layout["blockdata_filepath"]).exists() else args.engine
+        images[name] = render(args.engine, layout_source, layout)
         images[name].save(args.output / f"{name}.png")
     if not args.reference:
-        strips = [stitch(maps, images, start) for start in ("MeridianBreakwater", "MeridianTidetop")]
-        sides = [name for name, area in maps.items() if not area["connections"]]
-        width = max(strip.width for strip in strips)
-        columns = max(1, width // 180)
-        rows = (len(sides) + columns - 1) // columns
-        overview = Image.new("RGB", (width, sum(strip.height for strip in strips) + 56 + rows * 153), "#26343b")
-        draw = ImageDraw.Draw(overview)
-        overview.paste(strips[0], (0, 0))
-        y = strips[0].height + 8
-        draw.text((5, y), "Saltbloom cave entrance  >  Tidepool Cave & Shoal Badge gate  >  Tidetop Trail ladder", fill="white")
-        y += 26
-        overview.paste(strips[1], (0, y))
-        y += strips[1].height + 22
-        for index, name in enumerate(sides):
-            row, column = divmod(index, columns)
-            x, top = 5 + column * 180, y + row * 153
-            thumbnail = ImageOps.contain(images[name], (170, 120))
-            overview.paste(thumbnail, (x, top))
-            draw.text((x, top + 124), NAMES.get(name, name), fill="white")
-        overview.save(args.output / "world-overview.png")
+        try:
+            strips = [stitch(maps, images, start) for start in ("MeridianBreakwater", "MeridianTidetop")]
+        except ValueError as exc:
+            print(f"Skipping world-overview.png ({exc})")
+            strips = None
+        if strips:
+            sides = [name for name, area in maps.items() if not area["connections"]]
+            width = max(strip.width for strip in strips)
+            columns = max(1, width // 180)
+            rows = (len(sides) + columns - 1) // columns
+            overview = Image.new("RGB", (width, sum(strip.height for strip in strips) + 56 + rows * 153), "#26343b")
+            draw = ImageDraw.Draw(overview)
+            overview.paste(strips[0], (0, 0))
+            y = strips[0].height + 8
+            draw.text((5, y), "Saltbloom cave entrance  >  Tidepool Cave & Shoal Badge gate  >  Tidetop Trail ladder", fill="white")
+            y += 26
+            overview.paste(strips[1], (0, y))
+            y += strips[1].height + 22
+            for index, name in enumerate(sides):
+                row, column = divmod(index, columns)
+                x, top = 5 + column * 180, y + row * 153
+                thumbnail = ImageOps.contain(images[name], (170, 120))
+                overview.paste(thumbnail, (x, top))
+                draw.text((x, top + 124), NAMES.get(name, name), fill="white")
+            overview.save(args.output / "world-overview.png")
     print(f"Rendered {len(images)} layouts to {args.output}")
 
 
