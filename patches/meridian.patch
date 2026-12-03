@@ -54449,13 +54449,14 @@ diff --git a/src/pokemon.c b/src/pokemon.c
 index 7a6a2545..71054645 100644
 --- a/src/pokemon.c
 +++ b/src/pokemon.c
-@@ -4610,7 +4610,7 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
+@@ -4610,7 +4610,8 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
          return SPECIES_NONE;
      }
 
 -    // Larch's gift uses these native origin fields, including on older saves.
-+    // Larch's gift uses these native origin fields.
++    // Limit Battle Bond to Larch's original Protean starter.
      if (species == SPECIES_FROGADIER && targetSpecies == SPECIES_GRENINJA
++     && GetMonAbility(mon) == ABILITY_PROTEAN
       && GetMonData(mon, MON_DATA_MET_LOCATION) == MAPSEC_MERIDIAN_BREAKWATER
       && GetMonData(mon, MON_DATA_MET_LEVEL) == 5)
 diff --git a/src/region_map.c b/src/region_map.c

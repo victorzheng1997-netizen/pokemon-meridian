@@ -153,6 +153,9 @@ class Game(CARRY["Game"]):
         self.wait(lambda: self.task("Task_HandleMultichoiceInput"), "a", 100, 16)
         self.tap("up", 30)
         self.tap("a", 150)
+        self.wait(lambda: self.task("Task_HandleScrollingMultichoiceInput"), "a", 100, 24)
+        self.tap("down", 30)  # Protean preserves the opening battle path exercised here.
+        self.tap("a", 150)
         self.wait(self.idle, "a", 125, 28)
         check(self.flag("FLAG_SYS_POKEMON_GET") and
               self.var("VAR_MERIDIAN_STARTER_CHOICE") == self.fmt.const["MERIDIAN_STARTER_FROAKIE"],

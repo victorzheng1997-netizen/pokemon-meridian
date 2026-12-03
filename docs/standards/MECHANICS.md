@@ -41,7 +41,7 @@ Use Generation 9 battle mechanics by default wherever the pinned `pokeemerald-ex
 
 ### Approved starter ability exceptions
 
-- **Battle Bond.** Only the original Lv. 5 Froakie met at the Breakwater gets the Battle Bond Greninja form at evolution. Froakie and Frogadier use Protean before then. The form uses the Gen 7 Ash-Greninja transformation to reward the player's journey with that starter. Larch's later Froakie gift keeps Protean through Greninja.
+- **Battle Bond.** The original Lv. 5 Froakie met at the Breakwater can evolve into Battle Bond Greninja if it has Protean as Frogadier. The form uses the Gen 7 Ash-Greninja transformation. A Torrent starter keeps Torrent as Greninja. Larch's later Froakie gift keeps its chosen ability through Greninja.
 - **Mudkip line.** The hidden ability in slot 2 of Mudkip, Marshtomp and base Swampert is Swift Swim in place of Damp. Victor chose it to make the line's hidden ability a direct option on rain teams, using Mega Swampert's official ability and the engine's ordinary rain effect. Torrent remains the normal ability. The change applies wherever those species use slot 2, including gifts, evolution and DexNav. Saved Pokémon retain their slot, so an existing slot-2 Pokémon in this line resolves to Swift Swim.
 
 ### Trainer held-item theft
