@@ -453,6 +453,8 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
   };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  // Walkthrough prose: escape, then render **bold** and "- " bullets (two-space indent = sub-bullet).
+  const wtBody = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/^ {2,}- /gm, "\u2003◦ ").replace(/^- /gm, "• ");
   const typePill = (t) => `<span class="type-pill type-${esc(t)}">${esc(t)}</span>`;
   const catPill = (c) => `<span class="cat-pill cat-${esc(c)}">${esc(c)}</span>`;
   const spriteImg = (key, cls = "sprite") => {
@@ -563,7 +565,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
         ${wt.map(s => `
           <div style="padding:12px 0;border-top:1px solid #e7edf1">
             <h3 style="margin-bottom:6px">${esc(s.title)} ${s.spoiler ? `<span class="badge-chip spoiler-chip">${s.title.startsWith("Postgame") ? "Postgame" : "Spoiler"}</span>` : ""}</h3>
-            <p style="margin:0;white-space:pre-line">${esc(s.body)}</p>
+            <p style="margin:0;white-space:pre-line">${wtBody(s.body)}</p>
           </div>
         `).join("")}
         ${!showSpoilers && hiddenWt ? spoilerBanner(`${hiddenWt} late-game and postgame walkthrough chapters`) : ""}

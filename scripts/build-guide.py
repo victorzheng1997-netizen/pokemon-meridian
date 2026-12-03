@@ -46,8 +46,8 @@ def verify_integrity(
     checks: list[str] = []
 
     reg_count = data["meta"]["regional_dex_count"]
-    if reg_count != 181:
-        errors.append(f"Expected 181 regional Pokédex entries, got {reg_count}")
+    if reg_count != 183:
+        errors.append(f"Expected 183 regional Pokédex entries, got {reg_count}")
     if len(data["bosses"]["gyms"]) != 8:
         errors.append(f"Expected 8 Gym Leaders, got {len(data['bosses']['gyms'])}")
     if len(data["bosses"]["league"]) != 5:

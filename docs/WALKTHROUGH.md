@@ -1,6 +1,6 @@
 # Walkthrough
 
-A complete route through Pokémon Meridian, from Seabell Town to the Pokémon League and postgame. Save from the Start menu, and keep a copy of your `.sav` before updating builds. For exact levels, trainer teams, encounter rates, and shop prices, check the generated location, Bosses, Shops & Items, and Pokédex pages in the Player's Guide.
+The whole journey through Pokémon Meridian, from Seabell Town to the Pokémon League and on into the postgame. Save often from the Start menu. For exact levels, trainer teams, encounter rates and shop prices, check the location, Bosses, Shops & Items and Pokédex pages in this guide.
 
 ## Exp. Share
 
@@ -140,7 +140,7 @@ Inside 1F, toggle the wells switch to drain B1F, pick up TM Flash Cannon on the 
 
 Return to Crown Landing and speak with Iona so the harbor patrol reopens Victory Strait south of town. Surf south down Victory Strait (grab TM02 Dragon Claw along the way) as Rayquaza crosses the sky, parts the storm clouds, and lands on Headland Ledge.
 
-Climb Victory Road 1F (grab TM26 Earthquake) and take the optional side path onto Headland Ledge if you want to challenge Rayquaza right away. Rayquaza is optional: if you skip it, flee, knock it out, or black out, it remains available (or re-arms after you enter the Hall of Fame) until caught.
+Climb Victory Road 1F (grab TM26 Earthquake) and take the optional side path onto Headland Ledge if you want to challenge Rayquaza right away. Rayquaza is optional. If you walk past it, it waits on the ledge for you. If you flee, black out or knock it out, it returns after you enter the Hall of Fame. Once you catch it, it's gone for good.
 
 Continue through Victory Road Upper (grab TM Stone Edge) to League Gate, where your rival challenges you to one final match before the League (see the Bosses → Rivals page for their team).
 
