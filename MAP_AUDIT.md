@@ -85,7 +85,7 @@ These are the latest category scores per map, collected from every category tabl
 | Highmoor Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-highmoor-gym-hedges-2026-12-03) |
 | Signal Tower 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
-| Signal Tower 3F | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-signal-tower-3f-transmitter-2026-12-03) |
 | Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Coldrun Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Moor Road | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
@@ -1472,3 +1472,12 @@ Sol's slice 1 blind check scored Newmoon Islet and Lantern Town G 7. Both landin
 - **Scores:** my table's G for both maps stands. Sol's 7 was a prompt to re-review, and the roof lip it caught is now fixed. The scores hold pending Sol's blind check.
 - **Fix after Sol's blind check (F 7: Continue regression).** Sol found that a save standing on the raft lip (15/16/18, 33) continued as Surfing, because `229` is native ocean water and the initial transition picks Surf from behaviour. Row 33 is now land (`220/221/224`). The water-backed lip `228/229/22C` moved into row 34, which was already water (elevation 1). No collision or elevation changed. The raft is five rows, with no step tile.
   - mGBA, ROM `9bbf8db3…`: a pending Continue at (15–18, 33) loads on foot. Smoke passes.
+
+## Claude review: Signal Tower 3F transmitter (2026-12-03)
+
+Neon's blind pass (V 7, G 7) and my re-score (G 8) both noted that the tower's climax room had no focal transmitter.
+- **Change:** Aqua Hideout B2F's native generator (4×6, Facility tileset) now stands at (9–12, 0–5) in the back wall. Its base sits on the Reset console at (11, 5), so the "SIGNAL RESET" interaction happens at the machine. The right desk, its stool and the stool at (8, 3) went to make room. The generator's floor corners became Space Center floor.
+- **Walkability:** 10 floor cells under the machine are now blocked, (9–12, 2–3) and (10–11, 4). (9, 4), (12, 4), (9, 5), (12, 5) and (13, 5) are walkable. All events are unchanged and reachable. Reset is read from (11, 6) facing up.
+- **Save lock:** rewritten (`save_lock.py write`). The diff covers walkability only, for Signal Tower 3F plus the cells today's tree slice opened (Coldrun, Ferry Run, Newmoon, Gull's Rest Heights, Reedbud, Sedge Flats).
+- **Checks:** shared ROM `b4e970e4…`. The validator, save lock and smoke pass. In mGBA the room reads with the transmitter as its centrepiece, and Reset answers from the machine front (`.local/qa/claude-trees/ig-st3.png`).
+- **Score:** G 8 → 9 and V 8 → 9, pending Sol's blind check.
