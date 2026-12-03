@@ -39,8 +39,10 @@ bool32 MeridianTryStartRigLead(s16 x, s16 y)
 bool32 MeridianHasPostgameMapGate(u8 mapGroup, u8 mapNum)
 {
     return mapGroup == MAP_GROUP(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS)
-        && mapNum >= MAP_NUM(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS)
-        && mapNum <= MAP_NUM(MAP_MERIDIAN_SALVAGE_RIG);
+        && ((mapNum >= MAP_NUM(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS)
+             && mapNum <= MAP_NUM(MAP_MERIDIAN_SALVAGE_RIG))
+            || mapNum == MAP_NUM(MAP_MERIDIAN_TRENCH_HOLLOW)
+            || mapNum == MAP_NUM(MAP_MERIDIAN_QUARRY_DEEP));
 }
 
 bool32 MeridianCanEnterPostgameMap(u8 mapGroup, u8 mapNum)
@@ -67,6 +69,12 @@ bool32 MeridianCanEnterPostgameMap(u8 mapGroup, u8 mapNum)
         return FlagGet(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED);
     case MAP_NUM(MAP_MERIDIAN_SALVAGE_RIG):
         return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 5;
+    case MAP_NUM(MAP_MERIDIAN_TRENCH_HOLLOW):
+        return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 6
+            && FlagGet(FLAG_MERIDIAN_OLD_PAIR_UNLOCKED) && FlagGet(FLAG_MERIDIAN_TRENCH_HOLLOW_OPEN);
+    case MAP_NUM(MAP_MERIDIAN_QUARRY_DEEP):
+        return VarGet(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 6
+            && FlagGet(FLAG_MERIDIAN_OLD_PAIR_UNLOCKED) && FlagGet(FLAG_MERIDIAN_QUARRY_DEEP_OPEN);
     default:
         return FALSE;
     }

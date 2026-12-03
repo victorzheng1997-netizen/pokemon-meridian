@@ -24,6 +24,13 @@ script MeridianGullsRestHeights_IonaDebrief {
         msgbox(format("You and {RIVAL} brought that quiet back. Thank you, {PLAYER}."))
         setflag(FLAG_MERIDIAN_IONA_REMATCH_UNLOCKED)
         setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 6)
+        setflag(FLAG_MERIDIAN_OLD_PAIR_UNLOCKED)
+        setflag(FLAG_MERIDIAN_TRENCH_HOLLOW_OPEN)
+        setflag(FLAG_MERIDIAN_QUARRY_DEEP_OPEN)
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_GAUGE_HUSH_TRENCH)
+        special(MeridianSurveyRecordGauge)
+        setvar(VAR_0x8004, MERIDIAN_SURVEY_GAUGE_OLD_QUARRY)
+        special(MeridianSurveyRecordGauge)
         special(MeridianSurveyRearmEncounters)
         msgbox(format("I'll be at the REMATCH HALL when you feel like a battle. And if you want to keep looking, LARCH will always have time for your reports."))
     } else {

@@ -78,7 +78,13 @@ REGI_PARENT_DOORS = {
     ("MAP_MERIDIAN_WRACKYARD", 23, 7): (REGI_CHAMBER_MAPS[2], 0, "LAYOUT_ANCIENT_TOMB"),
 }
 POSTGAME_MAPS = (FARWATER_SHOALS, *REGI_CHAMBER_MAPS, NEWMOON_ISLET, SALVAGE_RIG)
-OLD_PAIR_MAPS = {"MAP_MERIDIAN_TRENCH_HOLLOW", "MAP_MERIDIAN_QUARRY_DEEP"}
+OLD_PAIR_ENTRANCES = {
+    ("MAP_MERIDIAN_HUSH_TRENCH", 27, 22): (
+        "MAP_MERIDIAN_TRENCH_HOLLOW", "FLAG_MERIDIAN_TRENCH_HOLLOW_OPEN", 0x064, 0x0A7),
+    ("MAP_MERIDIAN_OLD_QUARRY_ROAD", 38, 9): (
+        "MAP_MERIDIAN_QUARRY_DEEP", "FLAG_MERIDIAN_QUARRY_DEEP_OPEN", 0x347, 0x34F),
+}
+OLD_PAIR_MAPS = {door[0] for door in OLD_PAIR_ENTRANCES.values()}
 HALL_OF_FAME_STAGE = 9
 NATIVE_LAYOUT_MAPS = (*LEAGUE_MAPS, *GULLS_REST_MAPS[2:4], *REGI_CHAMBER_MAPS, SAFARI_GATE, SAFARI_HUT)
 GULLS_REST_NATIVE_ROOMS = (
@@ -226,6 +232,9 @@ class Map:
 
     def behavior(self, x, y):
         metatile = self.blocks[y * self.width + x] & 0x3FF
+        return self.metatile_behavior(metatile)
+
+    def metatile_behavior(self, metatile):
         tileset, index = divmod(metatile, 512)
         return self.behaviors[tileset][index]
 
@@ -264,6 +273,7 @@ def warp_access_position(area, x, y):
     # These doors return one tile south of the registered warp.
     if (blocked_door(area, x, y) or (area.id, x, y) in (QUARRY_PORTAL, QUARRY_LATCH, TRENCH_STATION_DOOR)
             or (area.id, x, y) in REGI_PARENT_DOORS
+            or (area.id, x, y) in OLD_PAIR_ENTRANCES
             or (area.id in LEAGUE_BATTLE_MAPS and (x, y) == (6, 2))
             or (area.id in (*VICTORY_ROAD_MAPS, VICTORY_STRAIT) and area.behavior(x, y) == 0x60)):
         return x, y + 1
@@ -621,7 +631,8 @@ def validate_hush_trench(crown, trench, glacier_reach):
     reached = flood(seam, neighbors)
     exits = {(x, y) for x, y in reached if x in (0, trench.width - 1) or y in (0, trench.height - 1)}
     require(exits == seam and [(event["x"], event["y"], event["dest_map"], event["dest_warp_id"])
-                              for event in trench.warps] == [(18, 72, DROWNED_GAUGE_1F, "0")],
+                              for event in trench.warps if event["dest_map"] not in OLD_PAIR_MAPS]
+            == [(18, 72, DROWNED_GAUGE_1F, "0")],
             "Hush Trench: unexpected edge or station warp")
     reverse = {tile: [] for tile in reached}
     for tile in reached:
@@ -635,6 +646,41 @@ def validate_hush_trench(crown, trench, glacier_reach):
                 f"Hush Trench: unreachable event {event.get('script', event.get('item'))}")
     print(f"Hush Trench after HM03: {len(reached)} reachable cells and {len(seam)} reciprocal Crown seam cells.")
     return reachable
+
+
+def validate_old_pair(maps, existing_reach):
+    reached = set()
+    for (parent_id, x, y), (cave_id, flag, top, door) in OLD_PAIR_ENTRANCES.items():
+        parent, cave = maps[parent_id], maps[cave_id]
+        require((parent_id, x, y + 1) in existing_reach and not parent.walkable(x, y)
+                and parent.behavior(x, y) not in WARP_BEHAVIORS
+                and parent.metatile_behavior(door) == 0x60 and parent.elevation(x, y) == 0,
+                f"{parent.name}: Old Pair mouth must be closed until its load overlay and have an accessible apron")
+        require(re.search(rf"MAP_SCRIPT_ON_LOAD\s*\{{\s*if \(flag\({flag}\)\)\s*\{{\s*"
+                          rf"setmetatile\({x}, {y - 1}, 0x{top:03X}, TRUE\)\s*"
+                          rf"setmetatile\({x}, {y}, 0x{door:03X}, FALSE\)",
+                          map_script(parent)),
+                f"{parent.name}: missing flag-guarded Old Pair entrance overlay")
+        entrance = parent.warp_tiles[(x, y)]
+        require(entrance["elevation"] == 0 and entrance["dest_map"] == cave_id and entrance["dest_warp_id"] == "0",
+                f"{parent.name}: wrong Old Pair entrance warp")
+        require(len(cave.warps) == 1 and not cave.connections, f"{cave.name}: expected one exit")
+        exit_warp = cave.warps[0]
+        require(cave.behavior(exit_warp["x"], exit_warp["y"]) == 0x65 and (
+                exit_warp["dest_map"], exit_warp["dest_warp_id"]) == (parent_id, str(parent.warps.index(entrance))),
+                f"{cave.name}: exit must be a reciprocal south-arrow warp")
+        obj, = cave.objects
+        trigger, = cave.data["coord_events"]
+        require((obj["x"], obj["y"], obj["elevation"]) == (9, 8, 1)
+                and (trigger["x"], trigger["y"], trigger["elevation"]) == (9, 12, 3)
+                and trigger["var"] == "VAR_TEMP_1" and trigger["var_value"] == "1"
+                and obj["script"] == trigger["script"],
+                f"{cave.name}: wrong stationary encounter or beach trigger")
+        cave_reach = walk(maps, warp_landing(maps, entrance), set(), external_maps={parent_id})
+        require((cave_id, 9, 12) in cave_reach, f"{cave.name}: encounter trigger is unreachable")
+        reached |= cave_reach
+    print("Old Pair: two closed approaches, reciprocal cave exits and reachable encounter triggers.")
+    return reached
 
 
 def validate_victory_strait(crown, trench, strait, groups, registry):
@@ -1503,7 +1549,8 @@ def validate(warning_limit=12, *, on_story_state=None):
             conditional = ((area.id, x, y) == TIDE_WELLS_DOOR
                            or (area.id in LEAGUE_BATTLE_MAPS and (x, y) == (6, 2))
                            or (area.id in LEAGUE_MAPS and warp["elevation"] == RESERVED_WARP_ELEVATION)
-                           or (area.id, x, y) in REGI_PARENT_DOORS)
+                           or (area.id, x, y) in REGI_PARENT_DOORS
+                           or (area.id, x, y) in OLD_PAIR_ENTRANCES)
             require(conditional or area.walkable(*warp_access_position(area, x, y)),
                     f"{area.name}: impassable warp tile: {warp}")
             require(conditional or area.behavior(x, y) in WARP_BEHAVIORS
@@ -1893,6 +1940,7 @@ def validate(warning_limit=12, *, on_story_state=None):
     ferry_reach = validate_ferry_run(crown, harbor, ferry, surf_ready)
     coast_reach = validate_postgame_coast(maps, groups["gMapGroup_Meridian"], registry["layouts"], crown, heights, ferry)
     regi_reach = validate_regi_chambers(maps, surf_ready)
+    old_pair_reach = validate_old_pair(maps, surf_ready)
     states = [
         (hq_after_green, dock_flags, moved),
         (before, set(), {}),
@@ -1923,7 +1971,7 @@ def validate(warning_limit=12, *, on_story_state=None):
         (after_glacier, glacier_flags, moved),
         (surf_ready, glacier_flags, moved),
         (island_reach, set(), {}),
-        (ferry_reach | coast_reach | regi_reach, set(), {}),
+        (ferry_reach | coast_reach | regi_reach | old_pair_reach, set(), {}),
     ]
     deep_map_warnings(source_maps, maps, states, warning_limit)
     opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
@@ -2194,7 +2242,7 @@ def validate(warning_limit=12, *, on_story_state=None):
         require(location in reached, f"Unreachable heal point: {checkpoint}")
     for area in source_maps:
         # The station's conditional warps are checked in both well and shutter states above.
-        if area.id in DROWNED_GAUGE_FLOORS or area.id in REGI_CHAMBER_MAPS:
+        if area.id in DROWNED_GAUGE_FLOORS or area.id in REGI_CHAMBER_MAPS or area.id in OLD_PAIR_MAPS:
             continue
         reachable = island_reach if area.id in GULLS_REST_MAPS else (
             surf_ready if area.id in post_surf_maps else after_glacier)

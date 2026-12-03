@@ -41843,18 +41843,20 @@ diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
 diff --git a/src/overworld.c b/src/overworld.c
 --- a/src/overworld.c
 +++ b/src/overworld.c
-@@ -2453,6 +2453,28 @@
+@@ -2453,6 +2453,30 @@
          || (VarGet(VAR_ELITE_4_STATE) == 5 && HasTrainerBeenFought(TRAINER_WALLACE));
  }
  
 +// A pending return to a chapter door should start in front of the entrance.
-+static bool32 ResolveMeridianRegiEntranceContinue(const struct WarpData *warp)
++static bool32 ResolveMeridianChapterEntranceContinue(const struct WarpData *warp)
 +{
 +    if (warp->mapGroup != MAP_GROUP(MAP_MERIDIAN_REGIROCK_CHAMBER) || warp->warpId < 0)
 +        return FALSE;
 +    if (warp->mapNum != MAP_NUM(MAP_MERIDIAN_TIDE_CAVES)
 +     && warp->mapNum != MAP_NUM(MAP_MERIDIAN_COLDRUN_ICEHOUSE)
-+     && warp->mapNum != MAP_NUM(MAP_MERIDIAN_WRACKYARD))
++     && warp->mapNum != MAP_NUM(MAP_MERIDIAN_WRACKYARD)
++     && warp->mapNum != MAP_NUM(MAP_MERIDIAN_HUSH_TRENCH)
++     && warp->mapNum != MAP_NUM(MAP_MERIDIAN_OLD_QUARRY_ROAD))
 +        return FALSE;
 +
 +    const struct MapEvents *events = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum)->events;
@@ -41862,7 +41864,7 @@ diff --git a/src/overworld.c b/src/overworld.c
 +        return FALSE;
 +
 +    const struct WarpEvent *entrance = &events->warps[warp->warpId];
-+    if (!MeridianIsRegiChamber(entrance->mapGroup, entrance->mapNum))
++    if (!MeridianHasPostgameMapGate(entrance->mapGroup, entrance->mapNum))
 +        return FALSE;
 +
 +    SetWarpDestination(warp->mapGroup, warp->mapNum, WARP_ID_NONE, entrance->x, entrance->y + 1);
@@ -41872,16 +41874,16 @@ diff --git a/src/overworld.c b/src/overworld.c
  static bool32 SetContinueGameDestination(void)
  {
      const struct WarpData *location = &gSaveBlock1Ptr->location;
-@@ -2532,6 +2554,8 @@
+@@ -2532,6 +2556,8 @@
      if (UseContinueGameWarp() == TRUE)
      {
          ClearContinueGameWarpStatus();
-+        if (ResolveMeridianRegiEntranceContinue(continueWarp))
++        if (ResolveMeridianChapterEntranceContinue(continueWarp))
 +            return TRUE;
          if (continueWarp->mapGroup != MAP_GROUP(MAP_MERIDIAN_BREAKWATER)
           || (continueWarp->warpId != WARP_ID_NONE && !IsDrownedGaugeFloor(continueWarp->mapNum)
               && !IsMeridianVictoryRoadMap(continueWarp->mapNum)
-@@ -2704,6 +2728,9 @@
+@@ -2704,6 +2730,9 @@
          [MAP_NUM(MAP_MERIDIAN_GULLS_REST_REMATCH_HALL)] = {1, 6},
          [MAP_NUM(MAP_MERIDIAN_ROUTE16_FERRY_RUN)] = {1, 1},
          [MAP_NUM(MAP_MERIDIAN_ROUTE17_FARWATER_SHOALS)] = {1, 1},
@@ -41891,7 +41893,7 @@ diff --git a/src/overworld.c b/src/overworld.c
          [MAP_NUM(MAP_MERIDIAN_NEWMOON_ISLET)] = {35, 1},
          [MAP_NUM(MAP_MERIDIAN_SALVAGE_RIG)] = {16, 1},
      };
-@@ -2802,6 +2829,7 @@
+@@ -2802,6 +2831,7 @@
      }
  
      position = GetMeridianWeirResumePosition(location->mapNum, position);
@@ -53294,7 +53296,7 @@ diff --git a/data/event_scripts.s b/data/event_scripts.s
 diff --git a/src/overworld.c b/src/overworld.c
 --- a/src/overworld.c
 +++ b/src/overworld.c
-@@ -2817,6 +2817,15 @@
+@@ -2817,6 +2817,17 @@
          [MAP_NUM(MAP_MERIDIAN_NEWMOON_ISLET)] = {35, 1},
          [MAP_NUM(MAP_MERIDIAN_SALVAGE_RIG)] = {16, 1},
          [MAP_NUM(MAP_MERIDIAN_CLAY_RIDGES_GATE)] = {14, 12},
@@ -53307,6 +53309,8 @@ diff --git a/src/overworld.c b/src/overworld.c
 +        [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE7)] = {5, 6},
 +        [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE8)] = {5, 6},
 +        [MAP_NUM(MAP_MERIDIAN_COLDRUN_MART)] = {6, 6},
++        [MAP_NUM(MAP_MERIDIAN_TRENCH_HOLLOW)] = {13, 15},
++        [MAP_NUM(MAP_MERIDIAN_QUARRY_DEEP)] = {3, 15},
      };
  
      if (location->mapNum >= ARRAY_COUNT(sResumePositions))

@@ -30,16 +30,19 @@ static const struct
     u16 gauge;
     const u8 *site;
     const u8 *reading;
+    u16 caughtFlag;
 } sGaugeReadings[] =
 {
-    {MERIDIAN_SURVEY_GAUGE_SEABELL,    COMPOUND_STRING("Seabell: "),    COMPOUND_STRING("Steady tide")},
-    {MERIDIAN_SURVEY_GAUGE_WEST,       COMPOUND_STRING("West bridge: "), COMPOUND_STRING("Slow swell")},
-    {MERIDIAN_SURVEY_GAUGE_EAST,       COMPOUND_STRING("East bridge: "), COMPOUND_STRING("Turning tide")},
-    {MERIDIAN_SURVEY_GAUGE_SEDGE,      COMPOUND_STRING("Sedge Flats: "), COMPOUND_STRING("Clear water")},
-    {MERIDIAN_SURVEY_GAUGE_KILN,       COMPOUND_STRING("Kiln Road: "),   COMPOUND_STRING("Heat shimmer")},
-    {MERIDIAN_SURVEY_GAUGE_FOGHORN,    COMPOUND_STRING("Foghorn Walk: "), COMPOUND_STRING("Lightning")},
-    {MERIDIAN_SURVEY_GAUGE_COPPERLINE, COMPOUND_STRING("Copperline: "), COMPOUND_STRING("Static storm")},
-    {MERIDIAN_SURVEY_GAUGE_COLDRUN,    COMPOUND_STRING("Coldrun Pass: "), COMPOUND_STRING("Sudden frost")},
+    {MERIDIAN_SURVEY_GAUGE_SEABELL,     COMPOUND_STRING("Seabell: "),         COMPOUND_STRING("Steady tide"), 0},
+    {MERIDIAN_SURVEY_GAUGE_WEST,        COMPOUND_STRING("West bridge: "),    COMPOUND_STRING("Slow swell"), 0},
+    {MERIDIAN_SURVEY_GAUGE_EAST,        COMPOUND_STRING("East bridge: "),    COMPOUND_STRING("Turning tide"), 0},
+    {MERIDIAN_SURVEY_GAUGE_SEDGE,       COMPOUND_STRING("Sedge Flats: "),     COMPOUND_STRING("Clear water"), 0},
+    {MERIDIAN_SURVEY_GAUGE_KILN,        COMPOUND_STRING("Kiln Road: "),       COMPOUND_STRING("Heat shimmer"), 0},
+    {MERIDIAN_SURVEY_GAUGE_FOGHORN,     COMPOUND_STRING("Foghorn Walk: "),    COMPOUND_STRING("Lightning"), 0},
+    {MERIDIAN_SURVEY_GAUGE_COPPERLINE,  COMPOUND_STRING("Copperline: "),     COMPOUND_STRING("Static storm"), 0},
+    {MERIDIAN_SURVEY_GAUGE_COLDRUN,     COMPOUND_STRING("Coldrun Pass: "),    COMPOUND_STRING("Sudden frost"), 0},
+    {MERIDIAN_SURVEY_GAUGE_HUSH_TRENCH, COMPOUND_STRING("Hush Trench: "),     COMPOUND_STRING("Deep swell"), FLAG_MERIDIAN_KYOGRE_CAUGHT},
+    {MERIDIAN_SURVEY_GAUGE_OLD_QUARRY,  COMPOUND_STRING("Old Quarry Road: "), COMPOUND_STRING("Ground heat"), FLAG_MERIDIAN_GROUDON_CAUGHT},
 };
 
 void MeridianSurveyRecordGauge(void)
@@ -50,15 +53,22 @@ void MeridianSurveyRecordGauge(void)
 void MeridianSurveyFormatLog(void)
 {
     static const u8 sUnread[] = _("Unread");
+    static const u8 sDone[] = _("Done");
+    bool32 oldPairUnlocked = FlagGet(FLAG_MERIDIAN_OLD_PAIR_UNLOCKED);
     u16 readings = VarGet(VAR_MERIDIAN_POSTGAME_GAUGES);
     u8 *line = gStringVar1;
 
     for (u32 i = 0; i < ARRAY_COUNT(sGaugeReadings); i++)
     {
+        if (sGaugeReadings[i].caughtFlag && !oldPairUnlocked)
+            break;
         if (i != 0)
             *line++ = i % 2 == 0 ? CHAR_PROMPT_CLEAR : CHAR_NEWLINE;
         line = StringCopy(line, sGaugeReadings[i].site);
-        line = StringCopy(line, (readings & sGaugeReadings[i].gauge) ? sGaugeReadings[i].reading : sUnread);
+        if (sGaugeReadings[i].caughtFlag && FlagGet(sGaugeReadings[i].caughtFlag))
+            line = StringCopy(line, sDone);
+        else
+            line = StringCopy(line, (readings & sGaugeReadings[i].gauge) ? sGaugeReadings[i].reading : sUnread);
     }
 }
 

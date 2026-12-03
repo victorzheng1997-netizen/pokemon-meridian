@@ -14,8 +14,41 @@
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
-  "warp_events": [],
-  "coord_events": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_GROUDON",
+      "graphics_id": "OBJ_EVENT_GFX_GROUDON_FRONT",
+      "x": 9,
+      "y": 8,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianQuarryDeep_Groudon",
+      "flag": "FLAG_MERIDIAN_SURVEY_HIDE_A"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 16,
+      "elevation": 3,
+      "dest_map": "MAP_MERIDIAN_OLD_QUARRY_ROAD",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "MeridianQuarryDeep_Groudon"
+    }
+  ],
   "bg_events": []
 }

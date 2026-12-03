@@ -31,6 +31,10 @@ SURVEY_SOURCES = {
     "MeridianVictoryStrait": ("Victory Strait", (("Latias", 65, "restoration, west of the sand ring"),)),
     "MeridianRoute16FerryRun": ("Ferry Run", (("Latios", 65, "restoration, beside the middle sandbar"),)),
 }
+OLD_PAIR_SOURCES = {
+    "MeridianTrenchHollow": ("Trench Hollow in Hush Trench", "Kyogre"),
+    "MeridianQuarryDeep": ("Quarry Deep on Old Quarry Road", "Groudon"),
+}
 FORMS = {
     "LYCANROC_MIDNIGHT": ("LYCANROC", "Midnight"),
     "LYCANROC_DUSK": ("LYCANROC", "Dusk"),
@@ -321,6 +325,19 @@ def script_sources(game, source_stages, item_requirements, starters, order):
                     raise ValueError(f"Could not verify the Survey encounter for {name}")
                 survey.append((name, level, site, clue))
             expected_static_battles = len(species)
+        if path.parent.name in OLD_PAIR_SOURCES:
+            site, name = OLD_PAIR_SOURCES[path.parent.name]
+            label = f"{path.parent.name}_{name}"
+            level = 70
+            clue = "after Iona's Gull's Rest debrief"
+            encounter = re.search(rf"(?m)^script {label} \{{\n([\s\S]*?)^\}}", script)
+            if (encounter is None or f"setwildbattle(SPECIES_{name.upper()}, {level})" not in encounter[1]
+                    or "special(BattleSetup_StartLegendaryBattle)" not in encounter[1]
+                    or not any(event["script"] == label for event in events["coord_events"])):
+                raise ValueError(f"Could not verify the Old Pair encounter for {name}")
+            survey.append((name, level, site, clue))
+            pokemon[name.upper()].append((HALL_OF_FAME_STAGE, f"{site} (Lv. {level}, {clue})"))
+            expected_static_battles = 1
         if path.parent.name == "MeridianHeadlandLedge":
             encounters = re.search(
                 r"if \(flag\(FLAG_IS_CHAMPION\)\) \{\s*setwildbattle\(SPECIES_RAYQUAZA, (\d+)\)"

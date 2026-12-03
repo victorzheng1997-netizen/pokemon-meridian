@@ -5242,6 +5242,7 @@
     "LOCALID_MERIDIAN_FOGWATCH_KEEPER": 1,
     "LOCALID_MERIDIAN_FOGWATCH_PORT_DIRECTIONS": 2,
     "LOCALID_MERIDIAN_FROAKIE": 4,
+    "LOCALID_MERIDIAN_GROUDON": 1,
     "LOCALID_MERIDIAN_GULLS_QUAY_SUPPLY": 3,
     "LOCALID_MERIDIAN_GULLS_REST_FERRY": 1,
     "LOCALID_MERIDIAN_GULLS_REST_MART_CLERK": 2,
@@ -5304,6 +5305,7 @@
     "LOCALID_MERIDIAN_KILN_SAL": 5,
     "LOCALID_MERIDIAN_KIT": 2,
     "LOCALID_MERIDIAN_KITTO": 4,
+    "LOCALID_MERIDIAN_KYOGRE": 1,
     "LOCALID_MERIDIAN_LAB_VANE": 5,
     "LOCALID_MERIDIAN_LEAGUE_ANVIL": 1,
     "LOCALID_MERIDIAN_LEAGUE_CLERK": 2,
@@ -15775,7 +15777,8 @@
         "########################################"
       ],
       "warps": [
-        [18, 72, 3, 0, 108, 75]
+        [18, 72, 3, 0, 108, 75],
+        [27, 22, 0, 0, 153, 75]
       ]
     },
     "MeridianKilnRoad": {
@@ -16613,7 +16616,8 @@
         "11111111111111111111########################33##########"
       ],
       "warps": [
-        [11, 9, 0, 2, 74, 75]
+        [11, 9, 0, 2, 74, 75],
+        [38, 9, 0, 0, 154, 75]
       ]
     },
     "MeridianPassTunnel": {
@@ -16651,7 +16655,9 @@
     "MeridianQuarryDeep": {
       "id": [75, 154],
       "layout": 922,
-      "objects": [],
+      "objects": [
+        [1, "LOCALID_MERIDIAN_GROUDON", "MeridianQuarryDeep_Groudon", 10]
+      ],
       "walkability": [
         "####################",
         "####################",
@@ -16672,7 +16678,9 @@
         "###3################",
         "####################"
       ],
-      "warps": []
+      "warps": [
+        [3, 16, 3, 1, 76, 75]
+      ]
     },
     "MeridianReedbud": {
       "id": [75, 12],
@@ -17778,7 +17786,9 @@
     "MeridianTrenchHollow": {
       "id": [75, 153],
       "layout": 921,
-      "objects": [],
+      "objects": [
+        [1, "LOCALID_MERIDIAN_KYOGRE", "MeridianTrenchHollow_Kyogre", 10]
+      ],
       "walkability": [
         "####################",
         "####################",
@@ -17799,7 +17809,9 @@
         "#############3######",
         "####################"
       ],
-      "warps": []
+      "warps": [
+        [13, 16, 3, 1, 107, 75]
+      ]
     },
     "MeridianVictoryRoad1F": {
       "id": [75, 112],

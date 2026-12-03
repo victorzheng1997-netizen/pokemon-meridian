@@ -211,6 +211,13 @@
       "elevation": 3,
       "dest_map": "MAP_MERIDIAN_DROWNED_GAUGE_1F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 27,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_TRENCH_HOLLOW",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -246,6 +253,14 @@
       "elevation": 3,
       "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_HUSH_TRENCH_BUOY_CAMP"
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianHushTrench_HollowMouth"
     }
   ]
 }

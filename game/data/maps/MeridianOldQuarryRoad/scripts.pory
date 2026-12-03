@@ -4,6 +4,20 @@ mapscripts MeridianOldQuarryRoad_MapScripts {
             setobjectxyperm(LOCALID_MERIDIAN_QUARRY_FOREMAN, 46, 22)
         }
     }
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_QUARRY_DEEP_OPEN)) {
+            setmetatile(38, 8, 0x347, TRUE)
+            setmetatile(38, 9, 0x34F, FALSE)
+        }
+    }
+}
+
+script MeridianOldQuarryRoad_DeepSign {
+    if (flag(FLAG_MERIDIAN_QUARRY_DEEP_OPEN)) {
+        msgbox(format("The old dig face has caved in. Warm air comes out of the gap."), MSGBOX_SIGN)
+    } else {
+        msgbox("OLD DIG FACE\nUnsafe ground. Work stopped.", MSGBOX_SIGN)
+    }
 }
 
 script MeridianOldQuarryRoad_GateSign {

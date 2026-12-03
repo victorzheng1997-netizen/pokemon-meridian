@@ -138,6 +138,8 @@ class EscapeGraph:
         self.included = set(maps) if included is None else included
         self.blocked = set(blocked)
         self.opened = set(opened)
+        self.old_pair_doors = {tile: door for tile, (_, flag, _, door) in validator.OLD_PAIR_ENTRANCES.items()
+                               if flag in flags}
         for area in maps.values():
             self.blocked.update(
                 (area.id, *moved.get((area.id, obj["local_id"]), (obj["x"], obj["y"])))
@@ -159,6 +161,8 @@ class EscapeGraph:
             behavior = self.v.ANIMATED_DOOR if tile[1:] in area.warp_tiles else 0
             return (behavior, False, 3)
         block = area.blocks[y * area.width + x]
+        if tile in self.old_pair_doors:
+            return area.metatile_behavior(self.old_pair_doors[tile]), False, block >> 12
         return area.behavior(x, y), bool(block & 0xC00), block >> 12
 
     def move(self, tile, heading, elevation):
@@ -263,7 +267,7 @@ def check_story(audit):
     # Program-specific geometry uses independent checks. Do not use these
     # areas as safe destinations for the regional proof.
     excluded = {*v.SAFARI_INSIDE, "MAP_MERIDIAN_REEDBUD_GYM",
-                *v.GULLS_REST_MAPS, *v.POSTGAME_MAPS, *v.DROWNED_GAUGE_FLOORS,
+                *v.GULLS_REST_MAPS, *v.POSTGAME_MAPS, *v.OLD_PAIR_MAPS, *v.DROWNED_GAUGE_FLOORS,
                 *v.VICTORY_ROAD_MAPS, *v.LEAGUE_MAPS, v.VICTORY_STRAIT,
                 "MAP_MERIDIAN_HUSH_TRENCH"}
 
@@ -350,9 +354,26 @@ def check_story(audit):
         result["flags"] = sorted(stage_flags)
         result["reason"] = "No directed path to the island or mainland clinic in this chapter."
         results[label] = result
+    old_pair_flags = {door[1] for door in v.OLD_PAIR_ENTRANCES.values()}
+    approaches = {(parent, x, y + 1) for parent, x, y in v.OLD_PAIR_ENTRANCES}
+    for open_ in (False, True):
+        stage_flags = flags | {"FLAG_IS_CHAMPION", "FLAG_MERIDIAN_SURF_RECEIVED"}
+        if open_:
+            stage_flags |= old_pair_flags | {"FLAG_MERIDIAN_OLD_PAIR_UNLOCKED"}
+        graph = EscapeGraph(v, maps, stage_flags, moved, blocked, surf=True,
+                            included=(set(maps) - excluded) | {trench, *v.OLD_PAIR_MAPS},
+                            opened={v.QUARRY_LATCH})
+        result = graph.escape(approaches, {*heals.values()})
+        actual = v.OLD_PAIR_MAPS.intersection(result["reached_maps"])
+        expected = v.OLD_PAIR_MAPS if open_ else set()
+        if actual != expected:
+            raise ValueError(f"Old Pair open={open_}: expected reachable caves {expected}, got {actual}")
+        result["flags"] = sorted(stage_flags)
+        result["reason"] = "No directed path from the Old Pair approaches or chambers to a mainland heal point."
+        results["old_pair_open" if open_ else "old_pair_closed"] = result
     return results, sorted(excluded - {*v.VICTORY_ROAD_MAPS, *v.GULLS_REST_MAPS,
                                        v.FARWATER_SHOALS, v.NEWMOON_ISLET, v.SALVAGE_RIG,
-                                       v.VICTORY_STRAIT, trench, *v.DROWNED_GAUGE_FLOORS})
+                                       v.VICTORY_STRAIT, trench, *v.DROWNED_GAUGE_FLOORS, *v.OLD_PAIR_MAPS})
 
 
 def main():

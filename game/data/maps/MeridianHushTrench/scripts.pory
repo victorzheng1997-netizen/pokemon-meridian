@@ -4,10 +4,24 @@ mapscripts MeridianHushTrench_MapScripts {
             setweather(WEATHER_SUNNY)
         }
     }
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_TRENCH_HOLLOW_OPEN)) {
+            setmetatile(27, 21, 0x064, TRUE)
+            setmetatile(27, 22, 0x0A7, FALSE)
+        }
+    }
     MAP_SCRIPT_ON_RESUME {
         if (defeated(TRAINER_MERIDIAN_HUSH_KERR) && defeated(TRAINER_MERIDIAN_HUSH_MARRIS)) {
             setmetatile(18, 72, 0x0A7, FALSE)
         }
+    }
+}
+
+script MeridianHushTrench_HollowMouth {
+    if (flag(FLAG_MERIDIAN_TRENCH_HOLLOW_OPEN)) {
+        msgbox(format("Cold air rolls out of the opening. The water inside barely stirs."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Rubble fills a narrow opening. Cold air seeps through the cracks."), MSGBOX_SIGN)
     }
 }
 

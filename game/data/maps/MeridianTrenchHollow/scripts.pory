@@ -1,1 +1,52 @@
-mapscripts MeridianTrenchHollow_MapScripts {}
+mapscripts MeridianTrenchHollow_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_TRENCH_HOLLOW_OPEN) && !flag(FLAG_MERIDIAN_KYOGRE_CAUGHT)) {
+            clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+            setvar(VAR_TEMP_1, 1)
+        } else {
+            setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
+        }
+    }
+
+    MAP_SCRIPT_ON_RESUME {
+        if (flag(FLAG_SYS_CTRL_OBJ_DELETE)) {
+            specialvar(VAR_RESULT, GetBattleOutcome)
+            if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+                setflag(FLAG_MERIDIAN_KYOGRE_CAUGHT)
+                removeobject(LOCALID_MERIDIAN_KYOGRE)
+            }
+        }
+    }
+}
+
+script MeridianTrenchHollow_Kyogre {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    applymovement(LOCALID_PLAYER, moves(face_up))
+    waitmovement(0)
+    applymovement(LOCALID_MERIDIAN_KYOGRE, MeridianTrenchHollow_Approach)
+    waitmovement(0)
+    playmoncry(SPECIES_KYOGRE, CRY_MODE_ENCOUNTER)
+    waitmoncry
+    setwildbattle(SPECIES_KYOGRE, 70)
+    setflag(FLAG_SYS_CTRL_OBJ_DELETE)
+    special(BattleSetup_StartLegendaryBattle)
+    clearflag(FLAG_SYS_CTRL_OBJ_DELETE)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) != B_OUTCOME_CAUGHT) {
+        fadescreenswapbuffers(FADE_TO_BLACK)
+        removeobject(LOCALID_MERIDIAN_KYOGRE)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
+        msgbox(format("The pool goes still."))
+    }
+    releaseall
+}
+
+movement(local) MeridianTrenchHollow_Approach {
+    init_affine_anim
+    walk_down_start_affine
+    delay_16 * 2
+    walk_down_affine
+    delay_16 * 2
+    walk_down_affine
+}
