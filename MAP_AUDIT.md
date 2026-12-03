@@ -82,7 +82,7 @@ These are the latest category scores per map, collected from every category tabl
 | Windbreak Hearth House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Clayturn Day Care | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
-| Highmoor Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Highmoor Gym | 9 | 7 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-blind-calibration-2026-12-03) |
 | Signal Tower 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -108,8 +108,8 @@ These are the latest category scores per map, collected from every category tabl
 | Gull's Rest Heights | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
 | Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
-| Newmoon Islet | 8 | 9 | 8 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Salvage rig | 8 | 8 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-survey-chapter-5-and-the-finale-2026-11-29) |
+| Newmoon Islet | 8 | 7 | 8 | 8 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-blind-calibration-2026-12-03) |
+| Salvage rig | 8 | 7 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-blind-calibration-2026-12-03) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Trench Hollow (Kyogre) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
 | Quarry Deep (Groudon) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
@@ -1281,4 +1281,14 @@ This is a layout-only pass over four Act 3 maps. No event, warp, flag, ID or con
   - **1F:** T 8 → 9 and N 8 → 9. The notch now reads as a marked shutter, and the plaque points at the way down.
   - **B2F:** T 8 → 9 and N 8 → 9 for the same reasons.
   - **Unchanged:** B2F W stays 8; the walkway between the wells is held because it would change Vane's approaches. B1F stays at V, W and N 8: it is Shoal Cave's tide room as-is, and a station-themed rework there is a bigger change, held for Neon's blind assessment and Vic.
+
+## Claude re-review: Neon's blind calibration (2026-12-03)
+
+Vic approved an independent blind assessment by Neon (advisory scores; Claude keeps the official ones; any gap of 2 or more points comes back for re-review). Neon's 10-map calibration is in `.local/qa/neon-map-review/` (`scores.md`, `proposals.md`). Seabell, Route 2 and the barge hold matched exactly. Saltbloom, Copperline, Lantern Tunnel and Coldrun were within one point; their proposals go into the final polish list. Three maps had a gap of 2 or more, and on re-review I agree with Neon:
+
+- **Highmoor Gym: V 9 → 7 and G 9 → 8.** Next to native Fortree Gym, where hedge columns divide the whole floor, Highmoor is mostly open yellow floor with a few hedge groups: (2–11, 4–5), (2–8, 7–10) and (2–7, 12–16). Its hedges are native, but there aren't enough of them. Any rework must keep the turnstile puzzle and the junior trainers' sight lines, so it needs Sol.
+- **Newmoon Islet: V 9 → 7.** The cliff ring is a symmetrical oval, and the tree fill inside is even. The Darkrai clearing is bare.
+- **Salvage rig: V 8 → 7.** It's a plain square deck on open sea, with sparse deck dressing and no waterline detail.
+
+All three are now below 8. They head the polish queue ahead of the remaining Act 3 corners, and they stay blocking until a re-review scores 8 or higher.
 
