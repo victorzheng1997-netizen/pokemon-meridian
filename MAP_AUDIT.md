@@ -1607,3 +1607,13 @@ This follows up the re-review note that Highmoor had too few hedges next to nati
 - **Static check, with the gates open.** A flood fill from the door reaches the leader's front and an approach cell for every trainer, both lever computers and the guide. Every sight-line cell stays open: (5–7, 4), (3–4, 12), (15–16, 10) and (14–16, 16). I dropped a sixth column at (13, 15–16) because it cut off the trainer at (17, 16).
 - **Checks.** The pair scan adds only three joins of the kinds the Gym already has: shadow over fence, and fence over hedge top. The save lock was refreshed (8 rows). The validator and smoke pass on ROM `5c69e691`. mGBA from (9, 4), (13, 9) and (4, 13): `.local/qa/claude-trees/hg-ig2.png`.
 - **Scores.** V 8 → 9, pending Sol's blind check. G stays 8: the floor is still more open than Fortree's, and a full hedge maze would mean redesigning the puzzle.
+- **Sol's slice 8 check found two faults** ([report](.local/qa/sol-second-check/slice-8.md); C 7 and F 6 on `5c69e691`):
+  - **(16, 7) became a sealed pocket** between the new (15, 7–8) column and the computer. A pending or in-game save there trapped the player.
+  - **My hedge writer dropped elevation 3 to 0** on the five shadow cells. Eider's tile (4, 4) went from `3202` to `0205`.
+
+  **Fix:**
+  - The (15, 7–8) column is gone, so (16, 7) is back to how it was.
+  - Every changed cell now keeps its original elevation 3.
+  - A static check found one more potential pocket, (16, 5), sealed by the top-right hedge, the pillar and the fence. The x 16 column is now 3 tall, (16, 3–5), so that tile is visibly blocked.
+
+  The flood fill now finds no walkable cell that can't be reached. The lock was refreshed, and the validator and smoke pass on ROM `0be50283`. The claim stays V 9, G 8.
