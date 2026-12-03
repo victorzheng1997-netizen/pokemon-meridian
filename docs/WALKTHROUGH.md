@@ -12,7 +12,7 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 
 ## Shoal Badge
 
-Start at home in Seabell Town and head to Professor Larch's lab to pick Turtwig, Fennekin, or Froakie. Every starter arrives with its hidden ability (Shell Armor, Magician, or Protean), and your original Froakie switches to Battle Bond when it evolves into Greninja. Meet your rival at the east gate — Rowan if you play as a girl, Marin if you play as a boy — for your first battle.
+Start at home in Seabell Town and head to Professor Larch's lab to pick Turtwig, Fennekin, or Froakie. Larch then lets you pick its ability: Overgrow or Shell Armor for Turtwig, Blaze or Magician for Fennekin, and Torrent or Protean for Froakie. He explains each one before you choose. A Protean Froakie becomes Battle Bond Greninja when it evolves. If you pick Magician, keep an eye on what Fennekin steals: a Pokémon holding an Everstone won't evolve, and wild Roggenrola often carry one. Meet your rival at the east gate — Rowan if you play as a girl, Marin if you play as a boy — for your first battle.
 
 Follow Route 1 east into Lantern Town. Heal at the Pokémon Center, pick up the Old Rod from the angler on Lantern Jetty, grab the Itemfinder in the Survey House, and visit Wren in the east house if you want to trade a Route 1 Zigzagoon for Machop. Continue east across Route 2 (Lantern Bridge), pick up the Wailmer Pail along the way, and inspect both tide gauges on the bridge: the west gauge logged crossings, while the east gauge went blank.
 
@@ -102,7 +102,7 @@ Four optional side routes branch off the main journey (a fifth sea route opens i
 For exact levels, stats, shop prices, and evolution details, see the Pokédex and Shops & Items pages.
 
 **Main-story gifts:**
-- **Seabell Town (Larch's Lab):** Choose Turtwig, Fennekin, or Froakie at the start (all with hidden abilities; Froakie gains Battle Bond as Greninja). Return after Badge 4 to receive the two unpicked starters.
+- **Seabell Town (Larch's Lab):** Choose Turtwig, Fennekin, or Froakie at the start, then choose its normal or hidden ability (a Protean Froakie becomes Battle Bond Greninja). Return after Badge 4 to receive the two unpicked starters, with the same ability choice (only your first Froakie can become Battle Bond Greninja).
 - **Reedcross Village (Mender's House):** Choose Treecko, Torchic, or Mudkip from the float maker, with your choice of standard or hidden ability (Unburden, Speed Boost, or Swift Swim).
 - **Clayturn Town (Drivers' Rest):** Gift Eevee from Peta.
 - **Old Quarry Road:** Larvitar Egg from the foreman after Badge 3 (requires an open party slot).

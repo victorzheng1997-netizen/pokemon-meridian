@@ -423,33 +423,32 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
         ability_note = None
         if key == "FROAKIE":
             ability_note = (
-                "Starter-only Battle Bond: A Froakie chosen from Prof. Larch in Seabell Town (Lv. 5) "
-                "evolves from Frogadier into Battle Bond Greninja at Lv. 36 (Gen 7 Ash-Greninja "
-                "transformation in battle). Bred or non-starter Froakie evolve into standard Greninja "
-                "(Torrent / Hidden Ability Protean)."
+                "Starter-only Battle Bond: Prof. Larch lets you choose your Lv. 5 starter Froakie's ability, "
+                "Torrent or Protean. A Protean starter evolves from Frogadier into Battle Bond Greninja at Lv. 36 "
+                "(Gen 7 Ash-Greninja transformation in battle). A Torrent starter, Larch's later Lv. 15 gift "
+                "Froakie, and any bred Froakie evolve into standard Greninja (Torrent / Hidden Ability Protean)."
             )
         elif key == "FROGADIER":
             ability_note = (
-                "Starter-only Battle Bond: If this Frogadier evolved from Prof. Larch's Lv. 5 starter "
-                "Froakie (met in Seabell Town), it evolves into Battle Bond Greninja at Lv. 36 instead "
-                "of standard Greninja."
+                "Starter-only Battle Bond: If this Frogadier is your Lv. 5 starter Froakie and you chose "
+                "Protean, it evolves into Battle Bond Greninja at Lv. 36 instead of standard Greninja."
             )
             if not any(e["to"] == "GRENINJA_BATTLE_BOND" for e in evos):
                 evos.append({
                     "to": "GRENINJA_BATTLE_BOND",
-                    "method": "Level 36 (Prof. Larch's Lv. 5 starter Froakie)",
+                    "method": "Level 36 (Lv. 5 starter Froakie with Protean)",
                     "item": None,
                     "supported": True,
                 })
         elif key == "GRENINJA":
             ability_note = (
-                "Standard Greninja (Torrent / Hidden Ability Protean) evolves from any non-starter "
-                "Frogadier. Prof. Larch's Lv. 5 starter Froakie evolves into Battle Bond Greninja instead."
+                "Standard Greninja (Torrent / Hidden Ability Protean) evolves from any Frogadier except "
+                "a Lv. 5 starter Froakie with Protean, which evolves into Battle Bond Greninja instead."
             )
         elif key == "GRENINJA_BATTLE_BOND":
             ability_note = (
-                "Starter-only form: Obtained exclusively by evolving Prof. Larch's Lv. 5 starter Froakie "
-                "(met in Seabell Town) at Lv. 36. Meridian uses Gen 7 Battle Bond (transforms into "
+                "Starter-only form: Obtained only by evolving your Lv. 5 starter Froakie with Protean "
+                "(chosen in Seabell Town) at Lv. 36. Meridian uses Gen 7 Battle Bond (transforms into "
                 "Ash-Greninja after knocking out an opponent in battle)."
             )
 
@@ -1277,9 +1276,9 @@ def extract_all(
 
     # Pokémon Gifts & Survey Legendaries (directly from scripts/availability.py metadata!)
     gifts_list = [
-        {"species_key": "TURTWIG", "method": "Starter choice in Larch's Lab (Lv. 5)", "map": "MeridianBreakwater", "map_name": "Seabell Town (Larch's Lab)", "badge": 0, "spoiler": False},
-        {"species_key": "FENNEKIN", "method": "Starter choice in Larch's Lab (Lv. 5)", "map": "MeridianBreakwater", "map_name": "Seabell Town (Larch's Lab)", "badge": 0, "spoiler": False},
-        {"species_key": "FROAKIE", "method": "Starter choice in Larch's Lab (Lv. 5; Protean -> Battle Bond Greninja)", "map": "MeridianBreakwater", "map_name": "Seabell Town (Larch's Lab)", "badge": 0, "spoiler": False},
+        {"species_key": "TURTWIG", "method": "Starter choice in Larch's Lab (Lv. 5; choose Overgrow or Shell Armor)", "map": "MeridianBreakwater", "map_name": "Seabell Town (Larch's Lab)", "badge": 0, "spoiler": False},
+        {"species_key": "FENNEKIN", "method": "Starter choice in Larch's Lab (Lv. 5; choose Blaze or Magician)", "map": "MeridianBreakwater", "map_name": "Seabell Town (Larch's Lab)", "badge": 0, "spoiler": False},
+        {"species_key": "FROAKIE", "method": "Starter choice in Larch's Lab (Lv. 5; choose Torrent or Protean; Protean -> Battle Bond Greninja)", "map": "MeridianBreakwater", "map_name": "Seabell Town (Larch's Lab)", "badge": 0, "spoiler": False},
         {"species_key": "LAPRAS", "method": "Gift at Crown Landing Ferry Office", "map": "MeridianCrownLanding", "map_name": "Crown Landing (Ferry Office)", "badge": 8, "spoiler": False},
         {"species_key": "DITTO", "method": "Gift from Clayturn Day Care Keeper", "map": "MeridianClayturn", "map_name": "Clayturn (Day Care)", "badge": 3, "spoiler": False},
     ]
