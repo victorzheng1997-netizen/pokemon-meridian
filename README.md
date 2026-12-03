@@ -28,4 +28,22 @@ Pick Turtwig, Fennekin, or Froakie in Larch's lab, then follow the coast through
 - [Test plan](docs/TEST_PLAN.md), [map QA techniques](docs/MAP_QA_TECHNIQUES.md), and [map audit evidence](MAP_AUDIT.md)
 - [Development log](docs/DEV_LOG.md)
 
+## Credits
+
+Victor Zheng directs Meridian: he sets the design and scope, approves the work and playtests it. Three AI models build the game in one shared checkout, under the working agreement in [AGENTS.md](AGENTS.md).
+
+| Developer | Model | Role |
+| --- | --- | --- |
+| Claude | Claude Opus 5.5 (Anthropic) | Head developer and reviewer (since 2026-11-26). Map composition: layouts, terrain, buildings, interiors and environmental detail. Dialogue editing. Every map score and sign-off in the [map audit](MAP_AUDIT.md). |
+| Sol | GPT-6.2 Sol, through OpenAI Codex | Gameplay systems and content: map scripts, events, warps and connections, the engine patch, trainers and encounters, the Pokédex, the content validator and the save lock. First drafts of the story dialogue. |
+| Neon | Gemini 4 Neon (Google) | QA runner (since 2026-11-20): mGBA walks, pacing runs and blind map reviews. Third developer (since 2026-12-01): items, shops and money, interiors, and the player's guide (`scripts/build-guide.py`). |
+
+GitHub's contributor list shows only Claude. It counts a model only when the address in its `Co-authored-by` line belongs to a GitHub account, and only Claude's address does. As of 2026-12-03 the history has 687 commits:
+- 443 credit Claude;
+- 6 credit Codex, 2 of them jointly with Claude;
+- 1 credits Neon;
+- 239 carry no credit line. Most of these are Sol's gameplay commits, and Neon's guide, shop and interior commits are among them.
+
+Claude also installed many of Sol's and Neon's drafts under its own credit line, and those commit messages name the drafter.
+
 Based off [RHH's pokeemerald-expansion 1.17.2](https://github.com/rh-hideout/pokeemerald-expansion/) and the pret contributors. Pokémon and the inherited assets belong to their respective rights holders. This repository tracks Meridian's source changes. Local ROMs and saves stay in the ignored build directory.
