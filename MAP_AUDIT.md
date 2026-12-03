@@ -111,7 +111,7 @@ These are the latest category scores per map, collected from every category tabl
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
 | Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
 | Newmoon Islet | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-rim-corners-2026-12-03) |
-| Salvage rig | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-salvage-rig-north-east-notch-2026-12-03) |
+| Salvage rig | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-salvage-rig-wash-landing-2026-12-03) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Trench Hollow (Kyogre) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
 | Quarry Deep (Groudon) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
@@ -1501,3 +1501,21 @@ This deals with the rig's last V point, its square silhouette.
 - **Fix.** The east walkway's top three rows, (23–25, 9–11), are now open sea, so the rig steps in at its north-east corner. The upper tier's rail turns down at (22, 9) (`25E`). The walkway gets its own top rail at row 12: an end cap `265`, then `269`, then the corner `25E`. The crate at (23, 10) and the buoy at (24, 12) went with the cut. No event moved: the Ability Capsule at (21, 11) is on the upper tier, and the east crew at (24, 14) still sees (24, 15–18).
 - **Checks.** The only new non-native join in the pair scan is the end cap against the tier rail, `262→265` at (22, 12). `25E↓262` was already there at the old corner. The save lock was rewritten for this map only, with 4 walkability rows. The validator and smoke pass on ROM `4033946c`. On `rig-pier.sav` in mGBA, the corner reads as a step from the upper tier (`.local/qa/claude-trees/rig-ig2.png`).
 - **Scores.** V 8 → 9, pending Sol's blind check. T, W and G stay 8: the rail joins that aren't native (`25E↓262`, `26A↓3C9`, `26A↓218`) and the pier's bottom lip.
+
+## Claude review: salvage rig wash landing (2026-12-03)
+
+**Sol's slice 4 blind check** (ROM `4033946c`, [report](.local/qa/sol-second-check/slice-4.md)):
+- **Newmoon Islet** passes at T 9 and W 9, with every category at 8 or higher.
+- **The rig's notch** passes at V 9. The east crew, the Ability Capsule, the Surf in the notch and pending Continue are all verified.
+- **Rig G 7.** Sol marked G down because the standalone landing at (13–18, 26–29) still used the Pokémon Center roof pieces (`1AA–1BC`), the same fault as the old docks.
+
+**The fix** follows Abandoned Ship, where the stairs lead straight down into the pale wash band.
+- The rig's two wash strips now run as one band, `19E` over the `1BE` edge, from x 7 to 24 on rows 26–27. The roof-tile pad is gone, and (13–18, 28–29) is open sea.
+- At the foot of the stairs, (14–17, 26) is walkable wash (`MB_SHALLOW_WATER`, elevation 3). The edge cells below it, (14–17, 27), are surfable (`MB_OCEAN_WATER`, elevation 1). The rest of the band stays blocked, as it is natively.
+
+**Checks.**
+- In mGBA on `rig-pier.sav`, Surf starts from the wash at (15, 26). Surfing back up from (15, 31) lands on foot and climbs the stairs to (15, 24).
+- The pair scan no longer flags any landing pairs. The save lock was rewritten for this map only, with 3 rows.
+- The validator and smoke pass on ROM `4aae388a`.
+
+**Scores.** G is back to 8 and T stays 8, pending Sol's recheck. Both are held by the rail joins that aren't native (`25E↓262`, `26A↓3C9`, `26A↓218`).
