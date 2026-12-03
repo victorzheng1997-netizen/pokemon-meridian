@@ -1,10 +1,4 @@
-mapscripts MeridianSignalTower3F_MapScripts {
-    MAP_SCRIPT_ON_LOAD {
-        if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
-            setmetatile(11, 5, 0x005, TRUE)
-        }
-    }
-}
+mapscripts MeridianSignalTower3F_MapScripts {}
 
 script MeridianSignalTower3F_Reset {
     lockall
@@ -15,9 +9,7 @@ script MeridianSignalTower3F_Reset {
     } else {
         setflag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)
         playse(SE_DING_DONG)
-        setmetatile(11, 5, 0x005, TRUE)
-        special(DrawWholeMapView)
-        msgbox(format("The receiver lights up. The signal is back!\pPELL: There it is. Now look at this survey."))
+        msgbox(format("The transmitter hums back to life. The signal is back!\pPELL: There it is. Now look at this survey."))
     }
     releaseall
 }
