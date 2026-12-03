@@ -29,7 +29,7 @@ These are the latest category scores per map, collected from every category tabl
 | Cinder Quay | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Cinder Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Quay Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
-| Kiln Shed | 8 | 7 | 8 | 8 | 9 | 9 | 9 | 7 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Kiln Shed | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-kiln-shed-rebuild-2026-12-03) |
 | Cinder Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedbud-gates-and-cinder-walls-2026-12-02) |
 | Wrackford Port | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Dry Dock | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
@@ -1358,4 +1358,19 @@ Neon blind-scored all 137 maps outside the held-back Act 3 set. Its notes are in
   - **Signal Tower 3F:** no focal transmitter for the climax. G 8.
   - **Clay Ridges Rest Hut:** a verbatim native Safari rest house, as sparse as the original. G 9 → 8.
 - **Neon's harsher calls I didn't adopt:** the ones above where I scored 8 against Neon's 7, plus the Regi chambers (native clones, already V 8) and the Ferry Run R (its item note goes to Sol's item pass).
+
+## Claude review: Kiln Shed rebuild (2026-12-03)
+
+**Accepted: Neon's `a4a82aa5` (events and Rusk's route) and `2f8475c9` (render-maps fallback).**
+
+- **Layout.** The committed `map.bin` is byte-identical to my native Stern's Shipyard 1F crop. It has the office desks and stools, the post wall with its gap at rows 9–10, the engine bay, the girders and the crate stacks. The stair to 2F is now plain wall, and the border is the native dark one. On the new `scan-tile-pairs.py` the old room gives 10 hits, including the half desk; this one gives 0.
+- **Events.**
+  - Rusk is at (15, 7), the manifest sign at (10, 6) (the paper bench), and the equipment sign at (16, 6) (the crate stack).
+  - After the manifest, Rusk walks around the engine and the girder to (11, 8). That puts him a step down and to the right of the player at the bench, facing them. Neon's frame shows it reading naturally (`.local/qa/neon-polish-b/shed-mgba/shed2/froakie-on/joba/frames/05-rusk-arrived.png`).
+  - Neon noted that (14, 7) is the engine edge, so you talk to Rusk from (15, 8) or (16, 7).
+- **Checks (Neon).**
+  - ROM `c92509d7…`, the validator passes 155 maps, the save lock is rewritten for (1, 2), and smoke passes.
+  - In mGBA: walked the office through the post gap, both signs, and Rusk before and after the manifest, including his live walk and the flag being set.
+  - Not re-tested: the TM pickup at (2, 2) and the door back to the Quay. Neither changed.
+- **Scores: all 9.**
 
