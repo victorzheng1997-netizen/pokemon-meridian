@@ -1561,3 +1561,7 @@ This finishes Upper's T 8 list, after the north-west corner earlier today.
   - mGBA from (34, 4), (19, 22), (33, 21), (35, 18), (10, 26), (27, 9) and (6, 26): `.local/qa/claude-trees/vru3-ig2.png`, `vru4-ig2.png` and `vru5-ig.png`.
 - **Victory Road 1F.** The same detector finds more doubled edges there, but they belong to wall spines, and removing one column leaves gaps. They stay as they are: Sol has already passed 1F at T 9.
 - **Scores.** T 8 → 9, pending Sol's blind check. G stays 8: the dais crystals (`359`) aren't used in Emerald.
+- **Sol's slice 6 blind check** (ROM `10e8f2b0`, [report](.local/qa/sol-second-check/slice-6.md)): T 9 and G 8 are confirmed.
+  - The only change to reachable floor is the four north-east cells, and no route was lost.
+  - In mGBA, Stone Edge was collected from (36, 3), the summit doorway works both ways, the Full Restore was collected, and Garran and Vera trigger.
+  - Pending Continue on all four new cells loads on foot at elevation 4. An in-game save at (35, 2) passes ordinary and repeat Continue.
