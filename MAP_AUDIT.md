@@ -101,7 +101,7 @@ These are the latest category scores per map, collected from every category tabl
 | Victory Strait | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
 | Victory Road 1F | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
 | Headland Ledge | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
-| Victory Road Upper | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Victory Road Upper | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-victory-road-upper-corners-2026-12-03) |
 | League Gate | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | League Lobby (native Ever Grande League 1F) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
@@ -1543,3 +1543,21 @@ Both maps were held at T 8 for plain wall corners and edge stubs.
   - Headland Ledge: T 8 → 9. G stays 8 for the sky-edge joins.
 - **Victory Road Upper, north-west corner** (same session). This had the same tiler artifacts as Victory Road 1F. The floating face stubs at (4–5, 9), (3, 10) and (2, 11) and the doubled edge at x 1 (rows 12–24) are now wall fill. That leaves the native step `21B 219 21A` at (2–4, 12) and a single `212` edge at x 2. Only wall cells changed, so the save lock passes without a rewrite and the pair scan finds 0. mGBA from (4, 14) and (4, 21): `.local/qa/claude-trees/vru-ig2.png`. **T stays 8:** the other lower-terrace corners, at (36–38, 2–7), (20–23, 20–22) and (33, 23–25), are still to do.
 - **Sol's slice 5 blind check** (ROM `94b4c5d9`, [report](.local/qa/sol-second-check/slice-5.md)): Victory Road 1F and Headland Ledge pass at T 9. Upper's north-west corner reads cleanly, and its T stays 8. Every event approach and reciprocal warp is reachable. In mGBA, Nell triggered from (7, 19), the Star Piece and Max Revive were collected, and the stair between 1F and Headland works both ways. All six newly blocked Headland cells resume on foot with a walkable exit, and repeat Continue works. Both pre-unlock cases return to Crown Landing. Upper's wall-only edits leave the reachable set unchanged.
+
+## Claude review: Victory Road Upper corners (2026-12-03)
+
+This finishes Upper's T 8 list, after the north-west corner earlier today.
+- **North-east room (33–37, 1–6).** The room is now a rectangle:
+  - The ragged east boundary at (35–37, 2–4) is raised floor (4 cells opened).
+  - The face row runs `219` along row 1 to x 37, with the `210` cap at (38, 1). The inner corner `222` is at (37, 2), and a single `210` edge runs down x 37.
+  - The doubled x 38 edge and the stub at (36, 6) are now fill and ledge.
+- **Middle block (20–23, 19–24).** The face stub at (22, 20) and the doubled x 23 edge are now fill.
+- **South-east (30–33, 18–25).** The doubled x 30 edge (rows 18–22) and the doubled (32, 24–25) are now fill.
+- **East wall.** The doubled x 38 edge (rows 11–25) and the floating faces at (36–37, 10) are now fill.
+- **Two short spines and the south-west stub.** These went at (12, 26–28), (29, 8–9), (3, 26) and (4, 27–28).
+- **Checks.**
+  - A detector for doubled `210`/`212` edges and floating `219` faces now finds only spine joins, which are intentional.
+  - The pair scan finds 0. The save lock was refreshed for this map (2 rows, the 4 opened cells). The validator and smoke pass on ROM `10e8f2b0`.
+  - mGBA from (34, 4), (19, 22), (33, 21), (35, 18), (10, 26), (27, 9) and (6, 26): `.local/qa/claude-trees/vru3-ig2.png`, `vru4-ig2.png` and `vru5-ig.png`.
+- **Victory Road 1F.** The same detector finds more doubled edges there, but they belong to wall spines, and removing one column leaves gaps. They stay as they are: Sol has already passed 1F at T 9.
+- **Scores.** T 8 → 9, pending Sol's blind check. G stays 8: the dais crystals (`359`) aren't used in Emerald.
