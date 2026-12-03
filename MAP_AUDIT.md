@@ -108,7 +108,7 @@ These are the latest category scores per map, collected from every category tabl
 | Gull's Rest Heights | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
 | Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
-| Newmoon Islet | 8 | 7 | 8 | 8 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-blind-calibration-2026-12-03) |
+| Newmoon Islet | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-terrace-2026-12-03) |
 | Salvage rig | 8 | 7 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-blind-calibration-2026-12-03) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Trench Hollow (Kyogre) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
@@ -1291,4 +1291,26 @@ Vic approved an independent blind assessment by Neon (advisory scores; Claude ke
 - **Salvage rig: V 8 → 7.** It's a plain square deck on open sea, with sparse deck dressing and no waterline detail.
 
 All three are now below 8. They head the polish queue ahead of the remaining Act 3 corners, and they stay blocking until a re-review scores 8 or higher.
+
+## Claude review: Newmoon Islet terrace (2026-12-03)
+
+This answers Neon's blind notes and my re-score: the cliff ring was a symmetrical oval, the tree fill was even, and the Darkrai clearing was bare. The generator is `.local/qa/claude-farwater/newmoon.v2.py`, and rows 0–8 (the Ferry Run band and channel) are unchanged.
+
+- **Coast.** The row-width mask is now asymmetric:
+  - a north lobe that leans west;
+  - a west headland on rows 18–22, around the item pocket;
+  - an east bay on rows 19–22, and a south-east shoulder.
+
+  The two-tile sea lane round the east side to the pier is kept. A seventh whitecap sits off the bay at (32, 22), and another moved to (0, 27).
+- **Terrace.** A native General rock band, the same pieces as Windbreak's lookout cliff (`0468`/`047C`/`046A` over `0478`/`0479`/`047A`), crosses the forest at (8–23, 17–18), with General steps at (18–19, 17–18). This lifts the clearing onto an upper tier, the way Southern Island's interior steps up. Path: pier → the south steps → a winding lower path past both lower items → the band steps → the clearing.
+- **Clearing.** It is wider and irregular, (11–22, 10–15), with nine flower cells spread off-axis. A lower east glade at (18–23, 22–23) breaks up the tree mass.
+- **Checks.**
+  - All five events are unmoved and reachable from the pier (a static flood fill finds 135 land cells): Darkrai at (16, 12), and the items at (20, 14), (8, 20), (12, 24) and (17, 24).
+  - The validator passes all 155 maps, and smoke passes. The save lock was refreshed for walkability, which is allowed before the release candidate. Shared ROM `ad60c3b3…`.
+  - mGBA, on Sol's `newmoon-pier.sav` fixture, under the fog: up the south steps (16, 29) → (16, 26), the west pocket, the band steps (18, 19) → (18, 15), and Darkrai in the clearing (`.local/qa/claude-p20b/nm-ingame.png`).
+- **Scores.**
+  - **V 7 → 9:** the outline, the tiers and the clearing all read differently now.
+  - **N 8 → 9:** the steps and the band make the route to Darkrai read.
+  - **G 8 → 9:** this is Southern Island's terraced grammar.
+  - **T and W stay 8.** The rim tiler still makes a few thick rock blobs at the south-west and south-east corners.
 
