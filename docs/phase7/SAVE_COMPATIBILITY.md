@@ -14,18 +14,23 @@ python3 scripts/qa/save_lock.py check --engine "$fix_engine" --elf "$fix_elf"
 
 `check` leaves the manifest untouched and exits nonzero on an incompatible change. `write` is the deliberate regeneration step. Before the freeze, review the generated diff before committing. After the freeze, keep using `check` against the frozen file unless both owners have approved its replacement. Bit-packed IDs and all existing field offsets and widths are pinned. A new entry can follow an existing table or use a supported unused tail, such as the suffix of the daily flag bank. An addition still has to satisfy the existing save sizes, sector geometry and ID width. A new warp or object may be appended to a map, and the order of all existing entries is checked.
 
+A numeric `FLAG_UNUSED_0x…` placeholder can be renamed at the same value if the value has one name in each build and is outside the temporary and arithmetic trainer flag banks. Bits referenced by saved map objects remain reserved.
+
 The extractor reads ROM data and symbol addresses from the linked ELF. The pinned ARM compiler evaluates the paired headers for constants and C layouts. The extractor checks the linked map, layout and script tables, object flags and warp records, compiled regional Dex order, TM/HM item mappings and rematch rows. The flash chunk table and linked SaveBlock3 symbol verify the structure sizes from the compiler probe. Object entries capture local-ID bindings to names, scripts, flags and clone targets where present. Flash budgets record payload and spare space per block. The manifest includes the engine IDs and inherited maps present in the build. [Save lock manifest](save_lock.json)
+
+Each map's `walkability` grid records its linked layout before scripted tile changes. Rows start at the upper left. A `#` denotes nonzero collision or the engine's undefined tile. A hex digit records the elevation of a collision-free cell, including Surf and bridge elevations. If a fix blocks or removes a previously collision-free cell, or changes its elevation, `check` reports the map and zero-based coordinate. Opening a blocked cell passes. Map scripts, directional metatile behavior and connections still need the regular seam and Continue checks.
 
 | Coverage | Count |
 | --- | ---: |
 | Flag / variable symbols | 2,352 / 502 |
 | Trainer symbols / Frontier IDs / trainer flag overrides | 1,789 / 300 / 25 |
 | Rematch symbols / compiled rematch rows | 80 / 78 |
-| Active map groups / maps / layout IDs | 35 / 671 / 920 |
+| Active map groups / maps / layout IDs | 35 / 673 / 922 |
+| Map cells covered by the collision and elevation check | 413,909 |
 | Warp slots / map object records / named local-ID constants | 1,661 / 3,492 / 1,251 |
 | Special slots / script opcodes / map script types | 643 / 231 / 7 |
 | Item / species / move symbols | 1,027 / 1,673 / 984 |
-| National Dex symbols / regional Dex positions / linked TM and HM mappings | 1,027 / 181 / 78 |
+| National Dex symbols / regional Dex positions / linked TM and HM mappings | 1,027 / 183 / 78 |
 | Stored structure layouts | 18 |
 
 The item symbols include Meridian's Survey Log and Lunar Feather. The regional Dex position is also the index for saved DexNav search levels. The special count includes the reserved former migration slot.
@@ -54,7 +59,13 @@ python3 scripts/qa/save_lock.py check --engine "$fix_engine" --elf "$fix_elf"
   --pending-coordinate MeridianFogwatch 10 9 --pending-slot MeridianFogwatchShop 0
 ```
 
-The harness checks the selected Continue action and flash generation, the live party and party count, decrypted bag quantities, persistent flags, map and player tile, and a play clock that resumes. It saves again on build B and repeats Continue twice. It checks persistent flags against flash and build A, allowing the engine's documented map-local resets and expected visit and clock-initialization flags. A fix build that changes a fixture's arrival state needs review. The emulator check covers battery saves.
+The harness checks the selected Continue action and flash generation, the live party and party count, decrypted bag quantities, persistent flags and vars, PC boxes, map and player tile, and a play clock that resumes. It saves again on build B and repeats Continue twice. The vars comparison covers the saved bank outside the temporary range. The PC comparison covers Pokémon in all 14 boxes, the selected box, names and wallpapers. The engine can reset map-local flags, set visit flags, and initialize `VAR_DAYS` from the RTC on the first Continue of an older seed. The harness checks those arrival changes and still compares the full persistent vars between builds. A fix build that changes a fixture's arrival state needs review. The emulator check covers battery saves.
+
+## Collision and carry-over follow-up
+
+The piece 36 reservation build at `d0b3cae3` supplied both test ROMs. The dev ROM was `2dea476f79cb9294022d82a3b468792ed29c21b62ab80d061832e9fc45e1d526` and the `RELEASE=1` ROM was `3e7f7bf951ec4d1b42b3e0b12b709b6f2fd9c6c2043eed33197432ec5373a843`. Both passed the updated save lock, and the release ROM passed smoke. Linked-map probes rejected blocking, removing and changing the elevation of a previously collision-free coordinate. They accepted opening a blocked cell and a metatile change with the same collision and elevation.
+
+The dev-to-release replay passed for two native saves at Brackish (5, 10) and Farwater Shoals (0, 1), and for pending coordinate and warp-slot saves arriving in Fogwatch and Fogwatch Shop. The Farwater save held seven boxed Pokémon. All four cases preserved story vars and PC data across the native re-save and two repeat Continues. Changing the expected postgame chapter or a boxed Pokémon in a replay made the comparison fail. [Carry-over log](../../.local/qa/sol-piece31-followups/carryover-final.log) · [Carry-over probes](../../.local/qa/sol-piece31-followups/carryover-negative.log) · [Smoke log](../../.local/qa/sol-piece31-followups/smoke-final.log) · [Save-lock probes](../../.local/qa/sol-piece31-followups/lock-regressions.log)
 
 ## Development evidence
 
@@ -80,7 +91,7 @@ Every case included native Save and two repeat Continues. The A-to-B postgame fi
 
 ### Exact development commands
 
-The deliberate negative-control command is expected to exit 1. Run the mGBA commands in order because the current-build matrix reads the coordinate fixture generated by the first run. Use a fresh output directory if repeating a run.
+These commands record the original development run at `16dbe587` with its corresponding engine and manifest. The deliberate negative-control command is expected to exit 1. Run the mGBA commands in order because the current-build matrix reads the coordinate fixture generated by the first run. Use a fresh output directory if repeating a run.
 
 ```sh
 qa=.local/qa/sol-p7-piece31
@@ -100,9 +111,9 @@ python3 "$qa/lock-regressions.py"
   --fixture .local/qa/sol-postgame-coast/fixtures/continue-133-True-True-marin.sav
 ```
 
-Pre-release migrations were outside this piece. The frozen candidate to fix-build replay and cartridge checks remain open. Runtime transfer coverage of Pokémon and inventory was limited to the party and bag.
+The frozen candidate to fix-build replay and cartridge checks remain open.
 
 ## Proposed roadmap wording
 
 - **Piece 31. Save-ID lock and carry-over harness.** Generated a save contract from the built game, rejected a rebuilt flag swap, and verified mGBA carry-over between two dev ROMs. Current-build coordinate-pending, warp-slot-pending, repeat and Farwater postgame Continue passed. Save stability starts with the release candidate. [Save compatibility report](SAVE_COMPATIBILITY.md)
-- **Piece 35. Frozen release-candidate save carry-over.** Freeze the save lock on the `RELEASE=1` candidate and archive its native saves and hashes. On each fix build, check the lock and replay the release candidate's native and pending saves in mGBA, including repeat Continue, party, bag, flags, player position and play clock. [Commands](SAVE_COMPATIBILITY.md#piece-35-release-candidate-carry-over)
+- **Piece 35. Frozen release-candidate save carry-over.** Freeze the save lock on the `RELEASE=1` candidate and archive its native saves and hashes. On each fix build, check the lock and replay the release candidate's native and pending saves in mGBA. Verify repeat Continue, party, bag, flags, story vars, PC boxes, player position and play clock. [Commands](SAVE_COMPATIBILITY.md#piece-35-release-candidate-carry-over)

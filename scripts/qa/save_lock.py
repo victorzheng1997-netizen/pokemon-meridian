@@ -16,6 +16,9 @@ from guide.rom import ROOT, ROM_BASE, find_toolchain_bin
 
 DEFAULT_ENGINE = ROOT / ".local/engine"
 DEFAULT_LOCK = ROOT / "docs/phase7/save_lock.json"
+SCHEMA_VERSION = 2
+BLOCKED = "#"
+UNUSED_FLAG = re.compile(r"FLAG_UNUSED_(0x[\dA-Fa-f]+)$")
 
 PREFIXES = {
     "flags": "FLAG_", "vars": "VAR_", "trainers": "TRAINER_",
@@ -40,14 +43,15 @@ CONTRACT_CONSTANTS = """
     SECTOR_ID_SAVEBLOCK1_START SECTOR_ID_SAVEBLOCK1_END SECTOR_ID_PKMN_STORAGE_START
     SECTOR_ID_PKMN_STORAGE_END SECTOR_ID_HOF_1 SECTOR_ID_HOF_2
     SECTOR_ID_TRAINER_HILL SECTOR_ID_RECORDED_BATTLE SPECIAL_SECTOR_SENTINEL
-    OBJECT_EVENTS_COUNT NUM_TASKS MAP_OFFSET TEMP_FLAGS_END
+    OBJECT_EVENTS_COUNT NUM_TASKS MAP_OFFSET TEMP_FLAGS_END TEMP_VARS_START TEMP_VARS_END
+    MAPGRID_COLLISION_MASK MAPGRID_ELEVATION_MASK MAPGRID_ELEVATION_SHIFT MAPGRID_UNDEFINED
 """.split()
 SAVED_STRUCTS = """
     SaveBlock1 SaveBlock2 SaveBlock3 PokemonStorage Bag ItemSlot Pokemon BoxPokemon
     PokemonSubstruct0 PokemonSubstruct1 PokemonSubstruct2 PokemonSubstruct3
     Pokedex Coords16 WarpData ObjectEvent ObjectEventTemplate SaveSector
 """.split()
-RUNTIME_STRUCTS = "MapHeader MapEvents WarpEvent Main PlayerAvatar Task RematchTrainer TmHmIndexKey".split()
+RUNTIME_STRUCTS = "MapHeader MapLayout MapEvents WarpEvent Main PlayerAvatar Task Time RematchTrainer TmHmIndexKey".split()
 PROBE_HEADERS = """
     global.h pokemon.h pokemon_storage_system.h save.h save_location.h task.h fieldmap.h item.h battle_setup.h
     constants/flags.h constants/vars.h constants/trainers.h constants/items.h
@@ -282,6 +286,8 @@ def read_maps(build, layouts, values):
         raise ValueError("Map group table bounds disagree with the ELF")
     maps = {}
     map_groups = {}
+    map_header = layouts["MapHeader"]["fields"]
+    grids = {}
     for index, name in enumerate(groups["group_order"]):
         group_address = build.word(table + index * 4)
         if not group_address and name not in build.symbols:
@@ -297,8 +303,28 @@ def read_maps(build, layouts, values):
             while "shared_events_map" in source:
                 source = json.loads((map_source / source["shared_events_map"] / "map.json").read_text())
             layout, objects, warps = read_map_events(build, address, layouts, source, values)
-            maps[name] = {"id": [index, number], "layout": layout, "objects": objects, "warps": warps}
+            grid = build.word(address + map_header["mapLayout"][0])
+            if grid not in grids:
+                grids[grid] = read_walkability(build, grid, layouts["MapLayout"]["fields"], values)
+            maps[name] = {"id": [index, number], "layout": layout, "objects": objects, "warps": warps,
+                          "walkability": grids[grid]}
     return map_groups, maps
+
+
+def read_walkability(build, address, fields, values):
+    width = build.word(address + fields["width"][0])
+    height = build.word(address + fields["height"][0])
+    if not width or not height or width * height > len(build.image) // 2:
+        raise ValueError(f"Invalid layout dimensions at {address:#x}: {width} × {height}")
+    data = build.word(address + fields["map"][0])
+    blocks = build.read(data, f"<{width * height}H")
+    collision = values["MAPGRID_COLLISION_MASK"]
+    elevation = values["MAPGRID_ELEVATION_MASK"]
+    shift = values["MAPGRID_ELEVATION_SHIFT"]
+    undefined = values["MAPGRID_UNDEFINED"]
+    cells = "".join(BLOCKED if block & collision or block == undefined else format((block & elevation) >> shift, "x")
+                    for block in blocks)
+    return [cells[offset:offset + width] for offset in range(0, len(cells), width)]
 
 
 def read_script_slots(build):
@@ -392,7 +418,7 @@ def extract(build):
     group_ids, maps = read_maps(build, layouts, values)
     specials, opcodes = read_script_slots(build)
     compiled_layout_ids(build, values)
-    contract = {"schema": 1, "constants": {name: values[name] for name in CONTRACT_CONSTANTS}}
+    contract = {"schema": SCHEMA_VERSION, "constants": {name: values[name] for name in CONTRACT_CONSTANTS}}
     for kind, names in categories.items():
         contract[kind] = {name: values[name] for name in names}
     contract.update(specials=specials, script_slots=opcodes, map_groups=group_ids, maps=maps,
@@ -410,8 +436,52 @@ def extract(build):
     return contract, layouts
 
 
+def walkability_change(old, new):
+    """Find the first previously occupiable cell that became unsafe."""
+    if old == new:
+        return None
+    for y, row in enumerate(old):
+        target = new[y] if y < len(new) else ""
+        for x, elevation in enumerate(row):
+            if elevation == BLOCKED:
+                continue
+            if x >= len(target):
+                return f"removed walkable cell ({x}, {y})"
+            if target[x] == BLOCKED:
+                return f"blocked formerly walkable cell ({x}, {y})"
+            if target[x] != elevation:
+                return f"changed elevation at ({x}, {y}) from {elevation} to {target[x]}"
+    return None
+
+
+def renamed_unused_flags(locked, new):
+    old = locked["flags"]
+    bounds = locked["constants"]
+    banks = ("TRAINER_FLAGS", "MERIDIAN_TRAINER_FLAGS", "MERIDIAN_TRAINER_FLAGS_2",
+             "MERIDIAN_DOUBLE_REMATCH_FLAGS")
+    object_flags = {obj[3] for row in locked["maps"].values() for obj in row["objects"]}
+    old_counts = Counter(old.values())
+    new_counts = Counter(new.values())
+    additions = {value: name for name, value in new.items() if name not in old}
+    renamed = {}
+    for name, value in old.items():
+        placeholder = UNUSED_FLAG.fullmatch(name)
+        replacement = additions.get(value)
+        if (name in new or not placeholder or value != int(placeholder[1], 16) or not replacement
+                or UNUSED_FLAG.fullmatch(replacement) or old_counts[value] != 1 or new_counts[value] != 1):
+            continue
+        # Some numeric placeholders are used by arithmetic trainer banks.
+        if (value <= bounds["TEMP_FLAGS_END"] or value in object_flags
+                or any(bounds[f"{bank}_START"] <= value <= bounds[f"{bank}_END"] for bank in banks)):
+            continue
+        renamed[name] = replacement
+    return renamed
+
+
 def changes(locked, current):
     """Compare existing entries and check additions against released ID tails."""
+    if locked.get("schema") != current.get("schema"):
+        return [f"schema: expected {locked.get('schema')!r}, got {current.get('schema')!r}"]
     errors = []
 
     def fixed(path, old, new):
@@ -447,6 +517,9 @@ def changes(locked, current):
                 continue
             for key in ("id", "layout"):
                 fixed(f"maps.{name}.{key}", row[key], new[name][key])
+            issue = walkability_change(row["walkability"], new[name]["walkability"])
+            if issue:
+                errors.append(f"maps.{name}.walkability: {issue}")
             prefix(f"maps.{name}.warps", row["warps"], new[name]["warps"], limit=128)
             prior = max((obj[0] for obj in row["objects"]), default=0)
             objects = new[name]["objects"]
@@ -481,16 +554,17 @@ def changes(locked, current):
         additions = {name: value for name, value in new.items() if name not in old} if isinstance(old, dict) else {}
         if key == "maps":
             map_tail(old, new)
-        elif key in {"flags", "vars"}:
-            # The persistent var bank is full. The daily flag bank has an explicit
-            # spare suffix; all its already allocated values still have to match.
+        elif key == "flags":
             bounds = locked["constants"]
-            reserved = re.compile(r"FLAG_UNUSED_0x[\dA-F]+$", re.I)
             daily = bounds["DAILY_FLAGS_START"]
             end = bounds["DAILY_FLAGS_END"]
-            used = {value for name, value in old.items() if daily <= value <= end and not reserved.fullmatch(name)}
-            allow = tail(dict(enumerate(used | {daily - 1})), additions, limit=end) if key == "flags" else None
+            used = {value for name, value in old.items() if daily <= value <= end and not UNUSED_FLAG.fullmatch(name)}
+            renamed = renamed_unused_flags(locked, new)
+            old = {renamed.get(name, name): value for name, value in old.items()}
+            allow = tail(dict(enumerate(used | {daily - 1})), additions, limit=end)
             mapping(key, old, new, allow)
+        elif key == "vars":
+            mapping(key, old, new)
         elif key in limits:
             index = (lambda row: row[0]) if key in {"specials", "script_slots"} else (lambda number: number)
             occupied = {name: value for name, value in old.items()
@@ -536,9 +610,9 @@ def counts(contract):
 
 
 def manifest_text(contract):
-    # Keep each short event tuple on one line while retaining a readable diff.
+    # Keep short event tuples on one line and preserve line-by-line map grids.
     text = json.dumps(contract, indent=2, sort_keys=True)
-    return re.sub(r"\[\n\s+([^\[\]{}\n]+(?:,\n\s+[^\[\]{}\n]+)*)\n\s*\]",
+    return re.sub(r'(?<!"walkability": )\[\n\s+([^\[\]{}\n]+(?:,\n\s+[^\[\]{}\n]+)*)\n\s*\]',
                   lambda match: "[" + " ".join(line.strip() for line in match[1].splitlines()) + "]", text) + "\n"
 
 

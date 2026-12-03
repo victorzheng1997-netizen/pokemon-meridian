@@ -13,6 +13,7 @@ from save_lock import Build, DEFAULT_ENGINE, DEFAULT_LOCK, ROOT, changes, extrac
 
 CAPTURE = run_path(str(ROOT / "scripts/qa/capture-maps.py"))
 KEYS = {"a": 1, "start": 8, "up": 64, "down": 128}
+CONTENTS = ("party", "bag", "PC boxes", "story vars")
 
 
 def require(condition, message):
@@ -31,6 +32,8 @@ class Format:
         self.layout = layouts
         self.const = contract["constants"]
         self.chunks = contract["flash"]["chunks"]
+        self.clock_flag = contract["flags"]["FLAG_SYS_CLOCK_SET"]
+        self.day_var = contract["vars"]["VAR_DAYS"]
         self.flag_names = {}
         for name, flag in contract["flags"].items():
             self.flag_names.setdefault(flag, []).append(name)
@@ -78,6 +81,11 @@ class Format:
         # Continue clears the map-local flag bank on entry.
         temporary_bytes = (self.const["TEMP_FLAGS_END"] + 1) // 8
         flags = flags[temporary_bytes:]
+        vars_bank = self.read(block1, "SaveBlock1", "vars")
+        story_vars = {
+            var: value for var, (value,) in enumerate(struct.iter_unpack("<H", vars_bank), self.const["VARS_START"])
+            if not self.const["TEMP_VARS_START"] <= var <= self.const["TEMP_VARS_END"]
+        }
         hours = self.number(block2, "SaveBlock2", "playTimeHours")
         minutes = self.number(block2, "SaveBlock2", "playTimeMinutes")
         seconds = self.number(block2, "SaveBlock2", "playTimeSeconds")
@@ -86,7 +94,22 @@ class Format:
         require(count <= len(saved_party) // width and len(party) == count * width,
                 f"Invalid saved party count {count}")
         require(all(quantity > 0 for _, quantity in slots), "Bag contains an occupied slot with zero quantity")
-        return {"party": party, "bag": slots, "flags": flags, "clock": time}
+        return {"party": party, "bag": slots, "flags": flags, "story vars": story_vars, "clock": time}
+
+    def pc_snapshot(self, storage):
+        return tuple(self.read(storage, "PokemonStorage", field)
+                     for field in ("currentBox", "boxes", "boxNames", "boxWallpapers"))
+
+    def flash_block(self, data, entries, start, end):
+        return b"".join(data[entries[i]:entries[i] + self.chunks[i][1]]
+                        for i in range(start, end + 1))
+
+    def flash_snapshot(self, data, entries, block1, block2):
+        result = self.snapshot(block1, block2)
+        storage = self.flash_block(data, entries, self.const["SECTOR_ID_PKMN_STORAGE_START"],
+                                   self.const["SECTOR_ID_PKMN_STORAGE_END"])
+        result["PC boxes"] = self.pc_snapshot(storage)
+        return result
 
     def flash(self, data):
         c = self.const
@@ -112,13 +135,9 @@ class Format:
         latest = 0 if set(valid) == {0, 0xffffffff} else max(valid)
         entries = valid[latest]
 
-        def block(start, end):
-            return b"".join(data[entries[i]:entries[i] + self.chunks[i][1]]
-                            for i in range(start, end + 1))
-
         return (latest, entries,
-                block(c["SECTOR_ID_SAVEBLOCK1_START"], c["SECTOR_ID_SAVEBLOCK1_END"]),
-                block(c["SECTOR_ID_SAVEBLOCK2"], c["SECTOR_ID_SAVEBLOCK2"]))
+                self.flash_block(data, entries, c["SECTOR_ID_SAVEBLOCK1_START"], c["SECTOR_ID_SAVEBLOCK1_END"]),
+                self.flash_block(data, entries, c["SECTOR_ID_SAVEBLOCK2"], c["SECTOR_ID_SAVEBLOCK2"]))
 
     def pending_fixture(self, source, map_name, slot, point):
         (group, number), row = next((ids, row) for ids, (name, row) in self.maps.items() if name == map_name)
@@ -211,6 +230,8 @@ class Game:
         require(self.emu.read(self.player_party_count, 1)[0] == count, "Live party count differs from SaveBlock1")
         party = self.emu.read(self.player_party, self.fmt.field("SaveBlock1", "playerParty")[1])
         result = self.fmt.snapshot(block1, block2, party)
+        storage = self.emu.read(self.number("gPokemonStoragePtr", 4), self.fmt.layout["PokemonStorage"]["size"])
+        result["PC boxes"] = self.fmt.pc_snapshot(storage)
         where, _, _ = self.fmt.warp(self.fmt.read(block1, "SaveBlock1", "location"))
         avatar = self.read("gPlayerAvatar", self.fmt.layout["PlayerAvatar"]["size"])
         player_object = self.fmt.number(avatar, "PlayerAvatar", "objectEventId")
@@ -240,17 +261,36 @@ class Game:
                   "a", 110, 28)
 
 
+def check_arrival_vars(game, saved, live):
+    fmt = game.fmt
+    byte, bit = divmod(fmt.clock_flag - (fmt.const["TEMP_FLAGS_END"] + 1), 8)
+    mask = 1 << bit
+    clock_initialized = not (saved["flags"][byte] & mask) and bool(live["flags"][byte] & mask)
+    for var, old in saved["story vars"].items():
+        new = live["story vars"][var]
+        if new == old:
+            continue
+        # Continue seeds VAR_DAYS from the RTC when an older fixture has no clock.
+        if var == fmt.day_var and clock_initialized:
+            rtc = game.read("gLocalTime", fmt.layout["Time"]["size"])
+            require(new == fmt.number(rtc, "Time", "days"), "VAR_DAYS did not initialize from the RTC")
+            continue
+        raise ValueError(f"Story var {var:#06x} changed on Continue: flash {old:#06x}, live {new:#06x}")
+
+
 def open_case(build, fmt, rom, runner, path, expected=None, resave=False, frame=None):
-    counter, _, block1, block2 = fmt.flash(path.read_bytes())
+    data = path.read_bytes()
+    counter, entries, block1, block2 = fmt.flash(data)
     mode, position = fmt.location(block1, block2)
-    saved = fmt.snapshot(block1, block2)
+    saved = fmt.flash_snapshot(data, entries, block1, block2)
     with CAPTURE["emulator"](runner, rom, path) as emulator:
         game = Game(emulator, build, fmt)
         game.continue_game(counter)
         live = game.snapshot()
         require(live["position"] == position, f"Expected {position}, landed at {live['position']}")
-        for field in ("party", "bag"):
+        for field in ("party", "bag", "PC boxes"):
             require(live[field] == saved[field], f"{field} differs from flash")
+        check_arrival_vars(game, saved, live)
         if live["flags"] != saved["flags"]:
             updates = []
             start = fmt.const["TEMP_FLAGS_END"] + 1
@@ -268,7 +308,7 @@ def open_case(build, fmt, rom, runner, path, expected=None, resave=False, frame=
                     updates.append(f"{flag:#x}")
             print(path.name, "expected arrival flag updates", ", ".join(updates), flush=True)
         if expected is not None:
-            for field in ("party", "bag", "flags", "position"):
+            for field in (*CONTENTS, "flags", "position"):
                 require(live[field] == expected[field], f"{field} differs from the build A Continue")
         # Menu/field loading can advance the running clock by a few seconds.
         require(saved["clock"] <= live["clock"] <= saved["clock"] + 360, "Loaded play clock differs from flash")
@@ -285,11 +325,12 @@ def open_case(build, fmt, rom, runner, path, expected=None, resave=False, frame=
         if resave:
             game.save(counter)
     if resave:
-        next_counter, _, block1, block2 = fmt.flash(path.read_bytes())
-        written = fmt.snapshot(block1, block2)
+        data = path.read_bytes()
+        next_counter, entries, block1, block2 = fmt.flash(data)
+        written = fmt.flash_snapshot(data, entries, block1, block2)
         require(next_counter == (counter + 1) & 0xffffffff, "Save did not persist a new generation to flash")
         require(fmt.location(block1, block2) == ("native", position), "Save did not persist the arrival tile")
-        for field in ("party", "bag", "flags"):
+        for field in (*CONTENTS, "flags"):
             require(written[field] == live[field], f"{field} changed during Save")
         require(written["clock"] >= advanced, "Save moved the play clock backwards")
     return mode, live
@@ -365,7 +406,7 @@ def main():
         party_count = len(actual["party"]) // fmt_b.layout["Pokemon"]["size"]
         bag_count = len(actual["bag"])
         print(f"PASS {label}: {mode} to {name} {point}; "
-              f"{party_count} party members, {bag_count} bag stacks, flags, and play clock verified; "
+              f"{party_count} party members, {bag_count} bag stacks, flags, story vars, PC boxes and play clock verified; "
               "native Save and two repeat Continues", flush=True)
     return 0
 
