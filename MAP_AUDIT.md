@@ -1541,3 +1541,4 @@ Both maps were held at T 8 for plain wall corners and edge stubs.
 - **Scores (pending Sol's blind check).**
   - Victory Road 1F: T 8 → 9. N stays 8 until the gallery gets a pointer sign, which is Sol's event.
   - Headland Ledge: T 8 → 9. G stays 8 for the sky-edge joins.
+- **Victory Road Upper, north-west corner** (same session). This had the same tiler artifacts as Victory Road 1F. The floating face stubs at (4–5, 9), (3, 10) and (2, 11) and the doubled edge at x 1 (rows 12–24) are now wall fill. That leaves the native step `21B 219 21A` at (2–4, 12) and a single `212` edge at x 2. Only wall cells changed, so the save lock passes without a rewrite and the pair scan finds 0. mGBA from (4, 14) and (4, 21): `.local/qa/claude-trees/vru-ig2.png`. **T stays 8:** the other lower-terrace corners, at (36–38, 2–7), (20–23, 20–22) and (33, 23–25), are still to do.
