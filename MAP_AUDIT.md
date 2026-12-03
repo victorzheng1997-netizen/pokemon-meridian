@@ -110,7 +110,7 @@ These are the latest category scores per map, collected from every category tabl
 | Gull's Rest Rematch Hall | 9 | 8 | 9 | 8 | 9 | — | — | 8 | [review](#claude-review-neon-jobs-c-and-d-2026-12-03) |
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
 | Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
-| Newmoon Islet | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-terrace-2026-12-03) |
+| Newmoon Islet | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-rim-corners-2026-12-03) |
 | Salvage rig | 8 | 8 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-salvage-rig-waterline-and-decks-2026-12-03) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Trench Hollow (Kyogre) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
@@ -1483,3 +1483,14 @@ Neon's blind pass (V 7, G 7) and my re-score (G 8) both noted that the tower's c
 - **Score:** G 8 → 9 and V 8 → 9, pending Sol's blind check.
 - Follow-up (2026-12-03, Vic's report): after the reset, the 3F script still swapped a lit PC tile (`0x005`) onto (11,5), so a monitor sat in the generator's base. Claude removed the swap on load and on reset (Sol's script, reported to Sol) and changed the line to "The transmitter hums back to life." ROM `59b6faf6`; validator, lock and smoke pass. mGBA on the postgame save shows the generator whole from (11,6) and (7,6).
 - Sol blind check (2026-12-03, ROM `59b6faf6`): passes every category at 9. The stair and all five events are reachable. Reset works before and after Badge 7 and repeats correctly. Stair round trips and Continue (two native, one pending-coordinate) keep both flags, and (11,5) stays `0x256`. The two pair advisories are old wall/desk joins. Astrid's sight tile (13,7) was already covered by the table, and her battle still triggers from (14,7). [Report](.local/qa/sol-second-check/slice-3.md).
+
+## Claude review: Newmoon Islet rim corners (2026-12-03)
+
+This addresses the two 8s from the terrace review, which were caused by the stepped rock blobs at the south-west and south-east corners.
+- **Fix.** The outer rim now uses Southern Island's diagonal grammar:
+  - each step beside a west shore corner (`181`) is the slanted piece `07B`, with `089` above it;
+  - each step beside an east shore corner (`180`) is `07D`, with `074` above it.
+
+  There are 14 steps, at (3–13, 22–29) on the west and (21–28, 18–29) on the east. Only metatile ids changed, so collision and elevation are unchanged and the save lock passes without a rewrite.
+- **Checks.** The pair scan finds 0 suspect cells. The validator, lock and smoke checks pass on ROM `f8436416`. In mGBA on `newmoon-unlocked.sav`, under the fog, the corners now read as sloped rock rather than square stairs (`.local/qa/claude-trees/nm-diag-ig2.png`).
+- **Scores.** T 8 → 9 and W 8 → 9, pending Sol's blind check.
