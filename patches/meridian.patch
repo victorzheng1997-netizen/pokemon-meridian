@@ -55023,3 +55023,268 @@ diff --git a/data/text/apprentice.inc b/data/text/apprentice.inc
 -	.string "I'm interested in the BATTLE FRONTIER.\p"
 +	.string "I'm interested in the GAUNTLET.\p"
  	.string "{PLAYER}{KUN}, you have a reputation as\n"
+diff --git a/data/scripts/safari_zone.inc b/data/scripts/safari_zone.inc
+index 8d04293d..2d92d73c 100644
+--- a/data/scripts/safari_zone.inc
++++ b/data/scripts/safari_zone.inc
+@@ -88,16 +88,16 @@ SafariZone_EventScript_PokeblockPresent::
+ 	end
+ 
+ SafariZone_Text_WouldYouLikeToExit:
+-	.string "Would you like to exit the SAFARI\n"
+-	.string "ZONE right now?$"
++	.string "Would you like to leave the\n"
++	.string "CLAY RIDGES RESERVE now?$"
+ 
+ SafariZone_Text_TimesUp:
+ 	.string "Ding-dong! Time's up!\n"
+-	.string "Your SAFARI Game is over.$"
++	.string "Your reserve visit is over.$"
+ 
+ SafariZone_Text_OutOfBalls:
+ 	.string "You've run out of SAFARI BALLS.\n"
+-	.string "Your SAFARI Game is over.$"
++	.string "Your reserve visit is over.$"
+ 
+ SafariZone_Text_PlacePokeblockOnFeeder:
+ 	.string "Would you like to place a {POKEBLOCK}\n"
+diff --git a/data/text/pc.inc b/data/text/pc.inc
+index ae963170..b94cf588 100644
+--- a/data/text/pc.inc
++++ b/data/text/pc.inc
+@@ -5,7 +5,7 @@ gText_WhichPCShouldBeAccessed::
+ 	.string "Which PC should be accessed?$"
+ 
+ gText_AccessedSomeonesPC::
+-	.string "Accessed SOMEONE'S PC.$"
++	.string "Accessed the STORAGE PC.$"
+ 
+ gText_StorageSystemOpened::
+ 	.string "POKéMON Storage System opened.$"
+diff --git a/data/text/pc_transfer.inc b/data/text/pc_transfer.inc
+index 541ca2aa..f6e5d86a 100644
+--- a/data/text/pc_transfer.inc
++++ b/data/text/pc_transfer.inc
+@@ -1,6 +1,6 @@
+ gText_PkmnTransferredSomeonesPC::
+ 	.string "{STR_VAR_2} was transferred to\n"
+-	.string "SOMEONE'S PC.\p"
++	.string "the STORAGE PC.\p"
+ 	.string "It was placed in \n"
+ 	.string "BOX “{STR_VAR_1}.”$"
+ 
+@@ -16,7 +16,7 @@ gText_PkmnTransferredLanettesPC::
+ 
+ gText_PkmnTransferredSomeonesPCBoxFull::
+ 	.string "BOX “{STR_VAR_3}” on\n"
+-	.string "SOMEONE'S PC was full.\p"
++	.string "the STORAGE PC was full.\p"
+ 	.string "{STR_VAR_2} was transferred to\n"
+ 	.string "BOX “{STR_VAR_1}.”$"
+ 
+diff --git a/include/config/contest.h b/include/config/contest.h
+index cd78b98a..4d1855c4 100644
+--- a/include/config/contest.h
++++ b/include/config/contest.h
+@@ -2,7 +2,7 @@
+ #define GUARD_CONFIG_CONTEST_H
+ 
+ // Contest data hiding
+-#define C_HIDE_CONTEST_DATA         FALSE      // If TRUE, hides contest data in summary screen and move relearner.
++#define C_HIDE_CONTEST_DATA         TRUE      // If TRUE, hides contest data in summary screen and move relearner.
+                                                // NOTE: This does not remove the contest data, it only hides it from the user! Enabling this config will not break save compatibility.
+ 
+ // Move data settings
+diff --git a/include/strings.h b/include/strings.h
+index 052d6856..18d5569c 100644
+--- a/include/strings.h
++++ b/include/strings.h
+@@ -618,7 +618,7 @@ extern const u8 gText_EggWillTakeSomeTime[];
+ extern const u8 gText_PeculiarEggNicePlace[];
+ extern const u8 gText_PeculiarEggTrade[];
+ extern const u8 gText_EggFromTraveler[];
+-extern const u8 gText_EggFromHotSprings[];
++extern const u8 gText_EggReceivedAsGift[];
+ extern const u8 gText_OddEggFoundByCouple[];
+ extern const u8 gText_None[];
+ extern const u8 gText_RibbonsVar1[];
+diff --git a/src/battle_dome.c b/src/battle_dome.c
+index c20a17a9..1c49daaa 100644
+--- a/src/battle_dome.c
++++ b/src/battle_dome.c
+@@ -874,7 +874,7 @@ static const u8 *const sBattleDomePotentialTexts[DOME_TOURNAMENT_TRAINERS_COUNT
+     COMPOUND_STRING("A team with very low potential."),
+     COMPOUND_STRING("A team unlikely to win the tournament."),
+     COMPOUND_STRING("The team most unlikely to win."), // Lowest potential
+-    COMPOUND_STRING("The perfect, invincible superstar!"), // Dome Ace Tucker
++    COMPOUND_STRING("The calm ace who never gives an inch!"), // Dome Ace Sable
+ };
+ 
+ // The second line of text on a trainers info card. It gives information about their battle style (dependent on their party's moves).
+diff --git a/src/battle_message.c b/src/battle_message.c
+index 680ea2d1..1082a56d 100644
+--- a/src/battle_message.c
++++ b/src/battle_message.c
+@@ -175,7 +175,7 @@ const u8 *const gPokeblockWasTooXStringTable[FLAVOR_COUNT] =
+     [FLAVOR_SOUR]   = COMPOUND_STRING("was too sour!"),
+ };
+ 
+-static const u8 sText_Someones[] = _("someone's");
++static const u8 sText_TheStorage[] = _("the STORAGE");
+ static const u8 sText_Lanettes[] = _("LANETTE's"); //no decapitalize until it is everywhere
+ static const u8 sText_Bills[] = _("BILL's");
+ static const u8 sText_EnigmaBerry[] = _("ENIGMA BERRY"); //no decapitalize until it is everywhere
+@@ -445,7 +445,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
+     [STRINGID_PKMNENTHRALLEDBYX]                    = COMPOUND_STRING("{B_OPPONENT_MON1_NAME} is enthralled by the {B_BUFF1}!"), //safari
+     [STRINGID_PKMNIGNOREDX]                         = COMPOUND_STRING("{B_OPPONENT_MON1_NAME} completely ignored the {B_BUFF1}!"), //safari
+     [STRINGID_THREWPOKEBLOCKATPKMN]                 = COMPOUND_STRING("{B_PLAYER_NAME} threw a {POKEBLOCK} at the {B_OPPONENT_MON1_NAME}!"), //safari
+-    [STRINGID_OUTOFSAFARIBALLS]                     = COMPOUND_STRING("{PLAY_SE SE_DING_DONG}ANNOUNCER: You're out of Safari Balls! Game over!\p"), //safari
++    [STRINGID_OUTOFSAFARIBALLS]                     = COMPOUND_STRING("{PLAY_SE SE_DING_DONG}ANNOUNCER: You're out of Safari Balls!\nYour reserve visit is over!\p"), //safari
+     [STRINGID_PKMNSITEMCUREDPARALYSIS]              = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its paralysis!"),
+     [STRINGID_PKMNSITEMCUREDPOISON]                 = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its poison!"),
+     [STRINGID_PKMNSITEMHEALEDBURN]                  = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its burn!"),
+@@ -3396,7 +3396,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
+                 if (FlagGet(FLAG_SYS_PC_LANETTE))
+                     toCpy = IS_FRLG ? sText_Bills : sText_Lanettes;
+                 else
+-                    toCpy = sText_Someones;
++                    toCpy = sText_TheStorage;
+                 break;
+             case B_TXT_ATK_PREFIX2:
+                 if (IsOnPlayerSide(gBattlerAttacker))
+diff --git a/src/data/battle_frontier/battle_frontier_trainers.h b/src/data/battle_frontier/battle_frontier_trainers.h
+index 1014ffaa..0a28f031 100644
+--- a/src/data/battle_frontier/battle_frontier_trainers.h
++++ b/src/data/battle_frontier/battle_frontier_trainers.h
+@@ -453,7 +453,7 @@ const struct BattleFrontierTrainer gBattleFrontierTrainers[FRONTIER_TRAINERS_COU
+         .facilityClass = FACILITY_CLASS_BUG_MANIAC,
+         .trainerName = _("CLAYTON"),
+         .speechBefore = {EC_WORD_HUH_QUES, EC_EMPTY_WORD, EC_EMPTY_WORD, EC_WORD_WHERE, EC_WORD_IS_IT_QUES, EC_EMPTY_WORD},
+-        .speechWin = {EC_WORD_WHERE, EC_WORD_IS_IT_QUES, EC_WORD_I_VE, EC_WORD_LOST, EC_WORD_MY, EC_WORD_POKENAV},
++        .speechWin = {EC_WORD_WHERE, EC_WORD_IS_IT_QUES, EC_WORD_I_VE, EC_WORD_LOST, EC_WORD_MY, EC_WORD_BAG},
+         .speechLose = {EC_WORD_WHERE, EC_WORD_IS_IT_QUES, EC_WORD_I_VE, EC_WORD_LOST, EC_WORD_MY, EC_WORD_SENSE},
+         .monSet = (const u16[]){FRONTIER_MONS_BUG_MANIAC_1}
+     },
+@@ -712,7 +712,7 @@ const struct BattleFrontierTrainer gBattleFrontierTrainers[FRONTIER_TRAINERS_COU
+         .trainerName = _("MARLON"),
+         .speechBefore = {EC_WORD_A, EC_WORD_POKEDEX, EC_WORD_IS, EC_WORD_A_LITTLE, EC_WORD_RADIO, EC_WORD_QUES},
+         .speechWin = {EC_WORD_A_LITTLE, EC_WORD_RADIO, EC_WORD_HUH_QUES, EC_WORD_THAT_S, EC_WORD_TOTALLY, EC_WORD_COOL},
+-        .speechLose = {EC_WORD_IT_S, EC_WORD_NOT, EC_WORD_QUES, EC_WORD_IS, EC_WORD_POKENAV, EC_WORD_QUES},
++        .speechLose = {EC_WORD_HUH_QUES, EC_WORD_IS, EC_WORD_THAT, EC_WORD_A, EC_WORD_RADIO, EC_WORD_QUES},
+         .monSet = (const u16[]){FRONTIER_MONS_KINDLER_1}
+     },
+     [FRONTIER_TRAINER_NASH] = {
+@@ -1630,7 +1630,7 @@ const struct BattleFrontierTrainer gBattleFrontierTrainers[FRONTIER_TRAINERS_COU
+     [FRONTIER_TRAINER_JOSIE] = {
+         .facilityClass = FACILITY_CLASS_LASS,
+         .trainerName = _("JOSIE"),
+-        .speechBefore = {EC_WORD_A, EC_WORD_POKEMON, EC_WORD_FASHION, EC_WORD_CONTEST, EC_WORD_IS, EC_WORD_PRETTY},
++        .speechBefore = {EC_WORD_YOUR, EC_WORD_POKEMON, EC_WORD_LOOKS, EC_WORD_VERY, EC_WORD_PRETTY, EC_WORD_EXCL},
+         .speechWin = {EC_WORD_I, EC_WORD_REALLY, EC_WORD_LIKE, EC_WORD_MODE, EC_WORD_FASHION, EC_WORD_THINGS},
+         .speechLose = {EC_WORD_YOU_RE, EC_WORD_TOTALLY, EC_WORD_LACKING, EC_WORD_IN, EC_WORD_FASHION, EC_WORD_SENSE},
+         .monSet = (const u16[]){FRONTIER_MONS_YOUNGSTER_LASS_3}
+diff --git a/src/data/easy_chat/easy_chat_group_events.h b/src/data/easy_chat/easy_chat_group_events.h
+index ebc18bc3..dab4e8cf 100755
+--- a/src/data/easy_chat/easy_chat_group_events.h
++++ b/src/data/easy_chat/easy_chat_group_events.h
+@@ -26,7 +26,7 @@ const u8 gEasyChatWord_Tower[] = _("TOWER");
+ const u8 gEasyChatWord_Union[] = _("UNION");
+ const u8 gEasyChatWord_Room[] = _("ROOM");
+ const u8 gEasyChatWord_Wireless[] = _("WIRELESS");
+-const u8 gEasyChatWord_Frontier[] = _("FRONTIER");
++const u8 gEasyChatWord_Frontier[] = _("GAUNTLET");
+ 
+ const struct EasyChatWordInfo gEasyChatGroup_Events[] = {
+     [EC_INDEX(EC_WORD_APPEAL)] =
+@@ -199,7 +199,7 @@ const struct EasyChatWordInfo gEasyChatGroup_Events[] = {
+     },
+     [EC_INDEX(EC_WORD_FRONTIER)] =
+     {
+-        .text = COMPOUND_STRING("FRONTIER"),
++        .text = COMPOUND_STRING("GAUNTLET"),
+         .alphabeticalOrder = EC_INDEX(EC_WORD_WIRELESS),
+         .enabled = TRUE,
+     },
+diff --git a/src/data/easy_chat/easy_chat_group_trainer.h b/src/data/easy_chat/easy_chat_group_trainer.h
+index 138e0d6a..f0384254 100755
+--- a/src/data/easy_chat/easy_chat_group_trainer.h
++++ b/src/data/easy_chat/easy_chat_group_trainer.h
+@@ -75,13 +75,13 @@ const struct EasyChatWordInfo gEasyChatGroup_Trainer[] = {
+     {
+         .text = COMPOUND_STRING("VERSION"),
+         .alphabeticalOrder = EC_INDEX(EC_WORD_LEAF),
+-        .enabled = TRUE,
++        .enabled = FALSE,
+     },
+     [EC_INDEX(EC_WORD_POKENAV)] =
+     {
+         .text = COMPOUND_STRING("POKéNAV"),
+         .alphabeticalOrder = EC_INDEX(EC_WORD_LEVEL),
+-        .enabled = TRUE,
++        .enabled = FALSE,
+     },
+     [EC_INDEX(EC_WORD_POKEMON)] =
+     {
+diff --git a/src/data/easy_chat/easy_chat_groups.h b/src/data/easy_chat/easy_chat_groups.h
+index c47b5d47..372de18b 100755
+--- a/src/data/easy_chat/easy_chat_groups.h
++++ b/src/data/easy_chat/easy_chat_groups.h
+@@ -36,7 +36,7 @@ const struct EasyChatGroup gEasyChatGroups[EC_NUM_GROUPS] = {
+         .name = COMPOUND_STRING("TRAINER"),
+         .wordData = {.words = gEasyChatGroup_Trainer},
+         .numWords = ARRAY_COUNT(gEasyChatGroup_Trainer),
+-        .numEnabledWords = ARRAY_COUNT(gEasyChatGroup_Trainer) - 6, // Excludes Red, Green, Flame, Gold, Leaf, and Silver
++        .numEnabledWords = ARRAY_COUNT(gEasyChatGroup_Trainer) - 8, // Six legacy words plus PokéNav and Version
+     },
+     [EC_GROUP_STATUS] =
+     {
+diff --git a/src/pokemon_summary_screen.c b/src/pokemon_summary_screen.c
+index 801dfe07..4cf2e605 100644
+--- a/src/pokemon_summary_screen.c
++++ b/src/pokemon_summary_screen.c
+@@ -3717,7 +3717,7 @@ static void PrintEggMemo(void)
+         else if (DidMonComeFromGBAGames() == FALSE || DoesMonOTMatchOwner() == FALSE)
+             text = gText_PeculiarEggTrade;
+         else if (sum->metLocation == METLOC_SPECIAL_EGG)
+-            text = (DidMonComeFromRSE() == TRUE) ? gText_EggFromHotSprings : gText_EggFromTraveler;
++            text = (DidMonComeFromRSE() == TRUE) ? gText_EggReceivedAsGift : gText_EggFromTraveler;
+         else
+             text = gText_OddEggFoundByCouple;
+     }
+diff --git a/src/region_map.c b/src/region_map.c
+index cdba80f9..360c30c5 100644
+--- a/src/region_map.c
++++ b/src/region_map.c
+@@ -1939,6 +1939,10 @@ u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
+     u8 *str;
+     u16 i;
+ 
++    // Native Gauntlet rooms keep their section ID in saves and met locations.
++    if (regionMapId == MAPSEC_BATTLE_FRONTIER)
++        regionMapId = MAPSEC_MERIDIAN_GULLS_REST;
++
+     if (regionMapId == MAPSEC_SECRET_BASE)
+     {
+         str = GetSecretBaseMapName(dest);
+diff --git a/src/strings.c b/src/strings.c
+index b27975d4..a93d36a5 100644
+--- a/src/strings.c
++++ b/src/strings.c
+@@ -344,7 +344,7 @@ const u8 gText_XNatureHatchedSomewhereAt[] = _("{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1
+ const u8 gText_OddEggFoundByCouple[] = _("An odd POKéMON EGG found\nby the DAY CARE couple.");
+ const u8 gText_PeculiarEggNicePlace[] = _("A peculiar POKéMON EGG\nobtained at the nice place.");
+ const u8 gText_PeculiarEggTrade[] = _("A peculiar POKéMON EGG\nobtained in a trade.");
+-const u8 gText_EggFromHotSprings[] = _("A POKéMON EGG obtained\nat the hot springs.");
++const u8 gText_EggReceivedAsGift[] = _("A POKéMON EGG received\nas a gift.");
+ const u8 gText_EggFromTraveler[] = _("An odd POKéMON EGG\nobtained from a traveler.");
+ const u8 gText_ApostropheSBase[] = _("'s BASE");
+ const u8 gText_OkayToDeleteFromRegistry[] = _("Is it okay to delete {STR_VAR_1}\nfrom the REGISTRY?");
+@@ -414,7 +414,7 @@ const u8 gText_Normal[] = _("NORMAL");
+ const u8 gText_Super[] = _("SUPER");
+ const u8 gText_Hyper[] = _("HYPER");
+ const u8 gText_Master[] = _("MASTER");
+-const u8 gText_SomeonesPC[] = _("SOMEONE'S PC");
++const u8 gText_SomeonesPC[] = _("STORAGE PC");
+ const u8 gText_LanettesPC[] = _("LANETTE'S PC");
+ const u8 gText_BillsPc[] = _("BILL'S PC");
+ const u8 gText_PlayersPC[] = _("{PLAYER}'s PC");

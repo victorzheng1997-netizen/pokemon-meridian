@@ -15,6 +15,16 @@ Audited source `78c330ed`. Counts are grouped findings, with one row per group. 
 
 The [earlier text sweep](EMERALD_TEXT_SWEEP.md) and rival-host follow-up are installed. Its fixed lines are omitted here. The title and opening movie, the approved Frontier Pass item name, the explicit Emerald credit line, reused native tilesets and character sprites, and Pokédex flavour for species outside the obtainable roster are outside this sweep.
 
+## Decisions (Vic, 2026-12-03)
+
+- Keep the 300 Gauntlet opponent names, all 16 apprentice names, the six inherited or adapted Brain titles, and the New Game fallback names. Keep the Trainer Card frame and badge art, diploma art, credits scenes, “Battle Frontier Data” credit and Mail.
+- Keep the dormant paths gated. Link Multi keeps its existing behavior and remains untested with a retail peer. Friend-release play is solo.
+- The follow-up maps Gauntlet Save and Summary location names to GULL'S REST and changes the gift Egg memo to “A POKéMON EGG received as a gift.” Stored locations and the gift Egg marker are preserved. Contest data is hidden in Summary and the Move Relearner.
+- Clay Ridges uses the reserve name when retiring or reaching a limit and keeps the Safari Ball name. Clinic menus, logins and transfers use STORAGE PC. Clayton, Marlon and Josie have revised lines, and Sable's Dome preview reads “The calm ace who never gives an inch!”
+- The Easy Chat pickers hide POKéNAV and VERSION and display GAUNTLET in FRONTIER's existing slot. RUBY, SAPPHIRE, EMERALD, Contest, Secret Base and Pokéblock stay. Word IDs and list order are preserved, and saved phrases still decode.
+
+The tables below record what players could see before the follow-up.
+
 ## Names, Easy Chat and TV
 
 | Where | Current text or art | Reach | Proposed fix | Owner | Triage |
