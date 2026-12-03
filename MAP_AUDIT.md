@@ -88,11 +88,11 @@ These are the latest category scores per map, collected from every category tabl
 | Signal Tower 3F | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Coldrun Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
-| Moor Road | 9 | 7 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Moor Road | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
-| Coldrun Pass | 9 | 7 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
-| Coldrun Icehouse | 9 | 7 | 9 | 8 | 9 | — | — | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
-| Coldrun Pass tunnel | 9 | 7 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
+| Coldrun Icehouse | 9 | 8 | 9 | 8 | 9 | — | — | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
+| Coldrun Pass tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
 | Crown Landing | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Hush Trench | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-hush-trench-edges-2026-12-02) |
 | Drowned Gauge Station 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-shutter-plaques-2026-12-03) |
@@ -1395,4 +1395,20 @@ Neon's blind note ("mostly open yellow floor … sparse Fortree partitioning") s
 - mGBA, five frames across all three bands (`.local/qa/claude-highmoor/gym-ingame.png`).
 
 **Scores: V 7 → 8,** which clears the gate. The Leader's hall (rows 3–5) is still wide and open, which is the remaining V point. For the final pass, it needs a flanking-hedge design that keeps the top junior's sight line (5–7, 4).
+
+## Claude review: Neon job B polish drafts (2026-12-03)
+
+Neon drafted all five maps that were blocking at V 7, in `.local/qa/neon-polish-b/` (with `SUMMARY.md` listing every walkability change). I installed four of them. On `scan-tile-pairs.py` they add 0 new hits and clear 5 existing ones; Neon's BFS (with ice physics on the Icehouse) found every event, warp, seam and sight line reachable.
+
+- **Moor Road: V 7 → 8.**
+  - The rock near-grid and the fenced square pond are gone. In their place are natural stepped tarns, tall-grass sweeps, wildflowers and capped tree clumps.
+  - Roads, the gate cells, the seams and every trainer's sight line are unchanged.
+  - The grass is a little busy in small patches; consolidating it is a final-pass item.
+- **Coldrun Pass: V 7 → 8.** Native Sootopolis terrace balustrades with stairways break up both slabs, and the floating ridge slivers are gone. The seam row (0–2, 17), the warp and the waterfall are unchanged.
+- **Coldrun Pass tunnel: V 7 → 8.** Granite Cave-style stepped walls, alcoves and buttresses replace the box. There is now a central rock spur, and the boulder column is broken up. Kirsty's full sight line is now open.
+- **Coldrun Icehouse: V 7 → 8.** Shoal Cave-style glacier walls, two raised ice plateaus and branching ice bays with boulder stoppers. The exit, the Regi door and its `setmetatile` cells are unchanged.
+- **Gull's Rest Rematch Hall: approved, not yet installed.** It's a Battle Tower lobby crop with arena doors, a reception counter and a mat. The map reuses the native `LAYOUT_BATTLE_FRONTIER_LOUNGE1`, so it needs a new Meridian layout appended in the patch, plus the host moved (5, 3) → (6, 4). That wiring is with Neon.
+- **Checks:**
+  - Shared ROM `a2c6e776…`. The validator passes 155 maps. The save lock is rewritten for the walkability and elevation changes only, and smoke passes.
+  - mGBA, six frames: Moor Road centre and tarn, both Pass terraces, the tunnel entrance and the Icehouse door (`.local/qa/claude-rescore/jobB-ingame.png`).
 
