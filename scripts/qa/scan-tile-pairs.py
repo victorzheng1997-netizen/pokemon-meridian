@@ -13,8 +13,9 @@ cut trees slip past the pair rule. For the General tileset's round trees and pin
 learns each tile's structural sides: a side where at least 97% of its native neighbours are
 from the same tree family (a body's cap above and base below, its other half beside it, a
 pine top's trunk below). A Meridian neighbour on a structural side that occurs fewer than
-twice natively is flagged: crowns cut flat by a road, cliff or roof, half trees, two left
-halves together, floating pine tops.
+twice natively is flagged: trunks with no crown, half trees, two left halves together,
+floating pine tops and pine trunks under a cliff. A round tree's top crown directly under a path,
+ledge, fence or roof is an accepted deviation (Vic, 2026-12-03) and isn't flagged.
 
 Every finding is a candidate to inspect in a render crop and in mGBA, not a failure.
 
@@ -43,6 +44,11 @@ PINE = {0x00E, 0x00F, 0x025, 0x0C6, 0x0C7, 0x0CE, 0x016, 0x017}
 TREE_FAMILIES = {"gTileset_General": (ROUND_TREE, PINE)}
 TREE_PURITY = 0.97  # share of native neighbours from the same family that makes a side structural
 TREE_MIN_PAIR = 2  # a neighbour on a structural side needs this many native occurrences
+# Sides checked whatever their purity: a trunk or body needs its crown above (pine stubs under cliffs).
+FORCED_SIDES = {0x016: ["up"], 0x017: ["up"], 0x0C6: ["up"], 0x0C7: ["up"], 0x1DC: ["up"], 0x1DD: ["up"]}
+# Accepted deviation (Vic, 2026-12-03): a round tree's top crown directly under a path, ledge, fence or
+# roof, with no tip row. Emerald has no tip tile for most of those edges and it reads as a whole tree.
+EXEMPT_SIDES = {(0x1D4, "up"), (0x1D5, "up"), (0x1D6, "up"), (0x1D7, "up")}
 
 
 def words(path):
@@ -146,7 +152,10 @@ def main():
         for (ts, t, side), c in list(tree_nb.items()):
             fam = next(f for f in TREE_FAMILIES[ts] if t in f)
             total = sum(c.values())
-            if uses[(ts, t)] >= a.min_uses and sum(v for u, v in c.items() if u in fam) >= TREE_PURITY * total:
+            if (t, side) in EXEMPT_SIDES:
+                continue
+            if side in FORCED_SIDES.get(t, ()) or (
+                    uses[(ts, t)] >= a.min_uses and sum(v for u, v in c.items() if u in fam) >= TREE_PURITY * total):
                 tree_sides[(ts, t)].append(side)
 
     lines = ["# Tile-pair scan", "", f"Assembly threshold: at most {a.strict} distinct native neighbours on a side.", ""]

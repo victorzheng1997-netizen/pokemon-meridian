@@ -1443,3 +1443,16 @@ The tree rules (`5e5488aa`) flagged 583 cells. About 155 were real breaks: pines
   - The scanner now has 0 real tree breaks. Total suspect cells drop from 1032 to 889, and 436 tip cells remain for slice 2. The only new pair hit is `26C↓270` at Harbor (12–13, 0) and (32, 0), the railing's corners, which read cleanly in mGBA.
   - mGBA frames are in `.local/qa/claude-trees/ig1.png`, `ig2.png` and `ig-nm.png`. Newmoon was captured with Sol's `newmoon-unlocked.sav`.
 - **Scores:** unchanged. These fixes lift no category over a threshold on their own. Sol's blind second check comes next.
+
+## Claude decision: clipped tree tips accepted (2026-12-03)
+
+Slice 2 was meant to cover the ~436 cells where a whole round tree's top crown sits straight under a sand path, snow ledge, fence, road or roof with no tip row.
+- **Why it can't be fixed natively.** A forced-tip re-tile solver (`.local/qa/claude-trees/tipfix.py`) found a native fix for only 2 trees. Emerald has no tip tile for those edges. The other solutions cut paths in two or deleted a road.
+- **How it reads.** In mGBA (`ig-tips.png`: Coldrun Pass, Old Quarry Road, Cloudstep, Brackish) the crowns read as normal round trees.
+- **Decision.** Vic accepted it as a documented deviation (`docs/standards/MAP_STANDARDS.md`).
+- **Installed: Crown Landing (51–55, 12).** The crowns under the cliff base get native tips set into the rock (`1F0/1F1`).
+- **Scanner:**
+  - It no longer flags a top crown's up side (`1D4–1D7`).
+  - It always checks a pine trunk or body for its crown above, and a round trunk for its crown. This is the Newmoon stub that slipped past: the old Newmoon now flags 25 cells.
+  - Current maps: 0 tree hits, and 452 suspect cells in all (non-tree pairs, as after job C).
+- **Checks:** shared ROM `41e722c4…`. The validator, save lock and smoke pass.
