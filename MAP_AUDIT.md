@@ -107,7 +107,7 @@ These are the latest category scores per map, collected from every category tabl
 | League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
 | Gull's Rest Harbor | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Gull's Rest Heights | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Gull's Rest Rematch Hall | 9 | 8 | 9 | 8 | 9 | — | — | 8 | [review](#claude-review-neon-jobs-c-and-d-2026-12-03) |
+| Gull's Rest Rematch Hall | 9 | 9 | 9 | 8 | 9 | — | — | 9 | [review](#claude-review-indoor-v-8-pass-2026-12-03) |
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
 | Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
 | Newmoon Islet | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-rim-corners-2026-12-03) |
@@ -1585,3 +1585,5 @@ Next up is the indoor rooms held at V 8.
   - The bridge cells at (10–11, 8–9) that the script swaps are untouched.
   - The pair scan's two remaining hits are the existing band corners. The save lock was refreshed (1 row). The validator and smoke pass on ROM `228fd7d1`. mGBA from (10, 6) and (10, 11): `.local/qa/claude-trees/cg-ig2.png`.
   - **V 8 → 9,** pending Sol's blind check.
+- **Gull's Rest Rematch Hall.** The right corner now has the Battle Tower lobby's twin plants (`25F` over `267` at (11–12, 6–7)), exactly as the native lobby pairs them at (23–24, 8–9). Two floor cells are now blocked, and the host at (6, 4) and the counter front are untouched. With that, the room is a faithful lobby crop. The lock was refreshed (1 row), and the validator and smoke pass on ROM `8397aead`. mGBA from (9, 6): `.local/qa/claude-trees/rh-ig.png`. **V 8 → 9 and G 8 → 9,** pending Sol's blind check. N stays 8.
+- **Coldrun Icehouse and Pass tunnel stay at V 8.** After today's job B rework, both read as native Shoal Cave and Granite Cave rooms. Neither has a clear native addition that would lift it to 9, so both are left for the final pass.
