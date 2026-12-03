@@ -154,3 +154,72 @@ Heal and stock up in the League Lobby before taking on the Elite Four and Champi
 - **Sable (Dragon):** Ice, Fairy, and Dragon moves cut through his Dragons.
 - **Liss (Fairy):** Bring a Steel or Poison type — a Magnemite caught in Wrackyard is an easy Steel answer.
 - **Champion Iona:** Leads with a mixed rain team anchored by Pelipper and Metagross. Pack Electric or Grass answers for her rain attackers alongside Fire or Ground coverage for Metagross.
+
+## Postgame — Survey Log and the five Legendary sites
+<!-- spoiler -->
+
+After entering the Hall of Fame, visit Professor Larch in Seabell Town's lab (the clerk at Crown Landing Clinic points you there) to receive the Survey Log.
+
+Check all eight tide gauges across the peninsula. Seabell Town and the two Route 2 bridge gauges provide comparison readings, while five sites hold optional Legendary encounters (see each location's page or Shops & Items → Gifts & Legendaries for details):
+
+- **Sedge Flats:** Suicune
+- **Kiln Road:** Entei and Moltres
+- **Foghorn Walk:** Raikou
+- **Copperline:** Zapdos
+- **Coldrun Pass:** Articuno
+
+Once all eight gauges are logged, report back to Larch in Seabell Town to open the next chapter.
+
+## Postgame — Vane and the Regi rooms
+<!-- spoiler -->
+
+Speak with Vane and Larch at Seabell Town's lab to learn that Rusk's remnant crews are tracking live pulses toward three sealed rooms. Clear all three crews in any order:
+
+- **Drowned Gauge Station B2F (Tera):** Unseals Regirock's Chamber inside Tidepool Cave.
+- **Coldrun Icehouse (Merrin):** Unseals Regice's Chamber inside Coldrun Icehouse.
+- **Wrackyard (Greer):** Unseals Registeel's Chamber in Wrackyard.
+
+Challenging Regirock, Regice, and Registeel is optional. Report back to Larch once all three remnant crews are cleared to advance to Gull's Rest.
+
+## Postgame — Gull's Rest nightmares
+<!-- spoiler -->
+
+Board the ferry from Crown Landing — or Surf west along Route 16 (Ferry Run) — to reach Gull's Rest Harbor. Speak with the pass clerk on the pier for the Frontier Pass.
+
+Head east up to Gull's Rest Heights and talk to your rival about the black-wave nightmares hitting the island. Encounter Cresselia on the Heights and collect the Lunar Feather, then Surf south from Ferry Run to Newmoon Islet (pick up the Dusk Ball there) to face Darkrai. Return to your rival on Gull's Rest Heights to lift the nightmares and open the next lead.
+
+## Postgame — Latias and Latios
+<!-- spoiler -->
+
+Following the nightmares debrief, Larch's notes place two optional encounters on the open sea: Latias on Victory Strait and Latios on Route 16 (Ferry Run). Both are optional, so you can track them down now or continue straight to Farwater Shoals.
+
+## Postgame — Farwater Shoals, Manaphy Egg, and the Salvage Rig
+<!-- spoiler -->
+
+Farwater Shoals (Route 17) opens east of Crown Landing and Gull's Rest Heights as the postgame side route, with Rare Candy, PP Up, Pearl String, and Max Ether along the reefs.
+
+Look for the Manaphy Egg washed up on the shoals (leave an open party slot; you can pick it up before or after visiting the rig). When ready, Surf out to the Salvage Rig to team up with your rival in a tag battle against Rusk and shut down the rig's signal (see the Bosses → Story Bosses page for the teams).
+
+## Postgame — Iona's debrief, Iona's rematch, and Kyogre and Groudon
+<!-- spoiler -->
+
+After shutting down the Salvage Rig, return to Iona on Gull's Rest Heights. Her debrief gives you a gift Beldum, unlocks Iona's rematch at the Gull's Rest Rematch Hall, and opens the final chapter, The Old Pair:
+
+- **Kyogre (Trench Hollow):** Surf to the newly unsealed cave mouth on Hush Trench.
+- **Groudon (Quarry Deep):** Enter the newly opened cavern on foot on Old Quarry Road.
+
+Both Kyogre and Groudon are optional stationary encounters; if you knock one out, flee, or black out, it re-arms on your next visit until caught.
+
+Iona's rematch at the Rematch Hall is a late postgame battle — train your whole party well before challenging her, and bring answers for both her rain core and Metagross (see the Bosses → Rematches page for her full team).
+
+**Post-Hall of Fame bonus gifts:** Once you enter the Hall of Fame, revisit Reedcross Village's Mender's House to claim the two unpicked Hoenn starters (each with your choice of ability), visit Umi at Bellmouth Museum to revive the unpicked fossil, and talk to the outside Day Care keeper in Clayturn Town (when no Egg is waiting) for a gift Ditto to breed extra Eevee or hatch Phione from Manaphy.
+
+## Postgame — Rematch Hall, Battle Hall, Battle Frontier, and daily events
+<!-- spoiler -->
+
+- **Gull's Rest Rematch Hall (Gull's Rest Harbor):** Rechallenge all eight Gym Leaders and your rival anytime after the Hall of Fame, plus Champion Iona once the Farwater Shoals rig chapter is cleared (see the Bosses → Rematches page).
+- **Battle Hall and the Battle Frontier:** Crown Landing's Battle Hall previews the Gauntlet, while all seven Battle Frontier facilities operate on Gull's Rest — Battle Dome, Battle Factory, and Battle Pike in Gull's Rest Harbor, and Battle Tower, Battle Arena, Battle Palace, Battle Pyramid, Ranking Hall, and the Exchange Service Corner (BP prizes) on Gull's Rest Heights (see Bosses → Frontier Brains and Shops & Items).
+- **Daily events (once per calendar day):**
+  - **Reedbud Town (South Bank Nursery):** Pick up a daily Berry from the nursery keeper.
+  - **Bellmouth City (Clinic):** Check inside for the daily Mass Outbreak report.
+  - **Crown Landing (Market):** Draw a daily Pokémon Lottery Corner ticket at the counter.
