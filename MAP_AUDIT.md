@@ -87,7 +87,7 @@ These are the latest category scores per map, collected from every category tabl
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-signal-tower-3f-transmitter-2026-12-03) |
 | Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
-| Coldrun Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Coldrun Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-indoor-v-8-pass-2026-12-03) |
 | Moor Road | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
@@ -1579,3 +1579,9 @@ Next up is the indoor rooms held at V 8.
 
 - **Bellmouth Name Rater.** The back wall was bare. It now has the native house window pair (`206` over `20E`, as in `HouseWithBed`) at (7, 0–1) and (9, 0–1), clear of the cabinet at x 5 and the fridge at x 10. Only wall cells changed, so collision is unchanged. mGBA from (8, 3): `.local/qa/claude-trees/nr-ig2z.png`. The ROM is `21784786`, and the validator, lock and smoke pass. **V 8 → 9,** pending Sol's blind check.
 - **Clay Ridges Reserve Gate and Rest Hut (Claude, on Vic's "up to your call", 2026-12-03).** Both are accepted 8s on the same native-fidelity grounds. They are verbatim copies of Emerald's Safari Zone entrance and rest house, and they are as sparse as the originals.
+- **Coldrun Gym (wide bare ice floors).**
+  - Sootopolis Gym's ice boulders (`203`) now sit on the blocked ice band at (4, 9), (7, 9), (13, 9) and (16, 9). They're on row 9 so that none of them sits directly under the band's wall edge. This changes no collision.
+  - The back wall gains a second pair of the Gym's own fountains at (4–5, 1–3) and (15–16, 1–3), copied from the centre pair. Four row-3 floor cells are now blocked. They are clear of every trainer's sight line: (3, 3) faces down and (15, 5) faces left.
+  - The bridge cells at (10–11, 8–9) that the script swaps are untouched.
+  - The pair scan's two remaining hits are the existing band corners. The save lock was refreshed (1 row). The validator and smoke pass on ROM `228fd7d1`. mGBA from (10, 6) and (10, 11): `.local/qa/claude-trees/cg-ig2.png`.
+  - **V 8 → 9,** pending Sol's blind check.
