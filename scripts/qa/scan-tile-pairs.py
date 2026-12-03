@@ -8,10 +8,18 @@ native tile is an assembly piece, meaning it has few distinct neighbours on that
 (a desk half, a canopy tile, a rock cap). That's what catches half desks, cut trees,
 props on the wrong floor colour and similar breaks that a whole-map score misses.
 
+Tree rules. Tree tiles have too many native neighbours to count as assembly pieces, so
+cut trees slip past the pair rule. For the General tileset's round trees and pines it also
+learns each tile's structural sides: a side where at least 97% of its native neighbours are
+from the same tree family (a body's cap above and base below, its other half beside it, a
+pine top's trunk below). A Meridian neighbour on a structural side that occurs fewer than
+twice natively is flagged: crowns cut flat by a road, cliff or roof, half trees, two left
+halves together, floating pine tops.
+
 Every finding is a candidate to inspect in a render crop and in mGBA, not a failure.
 
-  scripts/qa/scan-tile-pairs.py [--strict N] [--min-uses N] [--either] [--out report.md] [--only NAME ...]
-                                [--override LAYOUT_NAME=path/to/map.bin]
+  scripts/qa/scan-tile-pairs.py [--strict N] [--min-uses N] [--either] [--no-trees] [--out report.md]
+                                [--only NAME ...] [--override LAYOUT_NAME=path/to/map.bin]
 
 By default a pair is flagged only when both tiles are assembly pieces that occur at least
 5 times natively; on the old Kiln Shed that gives 10 hits including the half desk, and 0
@@ -28,6 +36,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ENGINE = ROOT / ".local/engine"
 DIRS = {"right": (1, 0), "down": (0, 1)}
+SIDES = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
+# Tree families by primary tileset. A tile's structural sides are learned, not listed.
+ROUND_TREE = {0x1C6, 0x1C7, 0x1CE, 0x1CF, *range(0x1D4, 0x1E0), *range(0x1E4, 0x1F6), 0x1FC, 0x1FD}
+PINE = {0x00E, 0x00F, 0x025, 0x0C6, 0x0C7, 0x0CE, 0x016, 0x017}
+TREE_FAMILIES = {"gTileset_General": (ROUND_TREE, PINE)}
+TREE_PURITY = 0.97  # share of native neighbours from the same family that makes a side structural
+TREE_MIN_PAIR = 2  # a neighbour on a structural side needs this many native occurrences
 
 
 def words(path):
@@ -51,11 +66,41 @@ def tkey(layout, w):
     return (layout["primary_tileset"] if t < 0x200 else layout["secondary_tileset"], t)
 
 
+def family(layout, t):
+    for fam in TREE_FAMILIES.get(layout["primary_tileset"], ()):
+        if t < 0x200 and t in fam:
+            return fam
+    return None
+
+
+def tree_hits(layout, d, W, H, tree_sides, tree_nb):
+    """Cells of a tree family with a neighbour on a structural side that native maps don't use."""
+    ts = layout["primary_tileset"]
+    hits = {}
+    for y in range(H):
+        for x in range(W):
+            t = d[y * W + x] & 0x3FF
+            for side in tree_sides.get((ts, t), ()):
+                dx, dy = SIDES[side]
+                X, Y = x + dx, y + dy
+                if not (0 <= X < W and 0 <= Y < H):
+                    continue
+                u = d[Y * W + X] & 0x3FF
+                if tree_nb[(ts, t, side)].get(u, 0) >= TREE_MIN_PAIR:
+                    continue
+                # written in reading order, like the pair findings
+                pair = {"up": f"{u:03X}↓{t:03X}", "down": f"{t:03X}↓{u:03X}",
+                        "left": f"{u:03X}→{t:03X}", "right": f"{t:03X}→{u:03X}"}[side]
+                hits.setdefault((x, y), []).append(f"tree {pair}")
+    return hits
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", type=int, default=4)
     ap.add_argument("--either", action="store_true", help="flag when either tile is an assembly piece (many more, noisier hits)")
     ap.add_argument("--min-uses", type=int, default=5, help="a tile's neighbour rule counts only if it occurs this often natively")
+    ap.add_argument("--no-trees", action="store_true", help="skip the tree and pine completeness rules")
     ap.add_argument("--out")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--override", nargs="*", default=[])
@@ -68,6 +113,7 @@ def main():
     rb = {d: defaultdict(set) for d in DIRS}
     seen = set()
     uses = defaultdict(int)
+    tree_nb = defaultdict(lambda: defaultdict(int))  # (tileset, tile, side) -> neighbour -> native count
     for l in layouts:
         if l["name"].startswith("Meridian"):
             continue
@@ -89,6 +135,19 @@ def main():
                         k2 = tkey(l, d[Y * W + X])
                         nb[dn][k].add(k2)
                         rb[dn][k2].add(k)
+                t = d[y * W + x] & 0x3FF
+                if family(l, t):
+                    for side, (dx, dy) in SIDES.items():
+                        X, Y = x + dx, y + dy
+                        if 0 <= X < W and 0 <= Y < H:
+                            tree_nb[(l["primary_tileset"], t, side)][d[Y * W + X] & 0x3FF] += 1
+    tree_sides = defaultdict(list)
+    if not a.no_trees:
+        for (ts, t, side), c in list(tree_nb.items()):
+            fam = next(f for f in TREE_FAMILIES[ts] if t in f)
+            total = sum(c.values())
+            if uses[(ts, t)] >= a.min_uses and sum(v for u, v in c.items() if u in fam) >= TREE_PURITY * total:
+                tree_sides[(ts, t)].append(side)
 
     lines = ["# Tile-pair scan", "", f"Assembly threshold: at most {a.strict} distinct native neighbours on a side.", ""]
     total = 0
@@ -121,6 +180,9 @@ def main():
                     c2 = len(rb[dn][k2]) <= a.strict and uses[k2] >= a.min_uses
                     if (c1 or c2) if a.either else (c1 and c2):
                         hits.setdefault((x, y), []).append(f"{k[1]:03X}{'→' if dn == 'right' else '↓'}{k2[1]:03X}")
+        if tree_sides:
+            for cell, why in tree_hits(l, d, W, H, tree_sides, tree_nb).items():
+                hits.setdefault(cell, []).extend(why)
         if not hits and not unseen:
             continue
         total += len(hits)

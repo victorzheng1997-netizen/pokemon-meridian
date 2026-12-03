@@ -46,6 +46,12 @@ Native facts confirmed this way:
 
 It took the outdoor maps from 368 candidates to 12. The remaining 12 are explained in the audit. A scanner finds the systematic defects quickly, but each remaining hit still needs a look. Single hedge columns used as forest filler, and hedge rows that continue across a seam, are intentional.
 
+Then run `.local/venv/bin/python3 scripts/qa/scan-tile-pairs.py --out <report>`. It learns from native Emerald which tiles sit beside each other, and catches what the fixed rules miss:
+- Assembly breaks: half desks and counters, props on the wrong floor, and tiles never used natively. These caught the old Kiln Shed.
+- Tree rules, for the General tileset's round trees and pines: crowns cut flat by a road, cliff, rock or roof; trunks out of phase over their bases; stacked mid rows; swapped or doubled halves; bottomless trees; and floating pine tops.
+
+On five maps before Neon's job C, the tree rules gave 180 tree pairings, and job C brought them down to 37. The findings are grouped by pairing, so a repeated seam is reviewed once. Use `--override LAYOUT_NAME=draft.bin` to scan a draft before installing it.
+
 Also run `python3 scripts/validate-content.py --all-advisories`. It checks warps, seams, reachability, events and dead-end spurs. New spurs often appear after replacing scenery with walkable ground. Close them with matching terrain or widen them into real space.
 
 ## 4. Check the frame edges and map borders
