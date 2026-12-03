@@ -1,7 +1,7 @@
 mapscripts MeridianCinderShed_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
-            setobjectxyperm(LOCALID_MERIDIAN_RUSK, 11, 5)
+            setobjectxyperm(LOCALID_MERIDIAN_RUSK, 11, 8)
             setobjectmovementtype(LOCALID_MERIDIAN_RUSK, MOVEMENT_TYPE_FACE_LEFT)
         }
     }
@@ -12,12 +12,12 @@ script MeridianCinderShed_Manifest {
     msgbox(format("RETURN MANIFEST\pREEDBUD TOWN and SEDGE FLATS. Both old drums tested and found working. Both replaced on order from SLUICE RECLAMATION."))
     if (!flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
         playse(SE_PIN)
-        applymovement(LOCALID_MERIDIAN_RUSK, moves(walk_left * 2, walk_down, face_left))
+        applymovement(LOCALID_MERIDIAN_RUSK, moves(walk_down, walk_left, walk_down * 2, walk_left * 3, walk_up * 2, face_left))
         waitmovement(0)
         msgbox(format("RUSK: Hey! Careful with that sheet. Let me see the stamp on your receipt."))
         msgbox(format("RUSK: Director VANE said the new heads would keep a steadier beat. So I put them in. All of them.\pThe old drums spun fine when I pulled them. I heard them myself."))
         msgbox(format("RUSK: Here. Take a copy to TILDA at the GYM if you want.\pI've got a crew waiting on that boat. I need to get back out there."))
-        setobjectxyperm(LOCALID_MERIDIAN_RUSK, 11, 5)
+        setobjectxyperm(LOCALID_MERIDIAN_RUSK, 11, 8)
         setflag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)
     }
     releaseall
