@@ -1429,3 +1429,17 @@ Job C was the defect hunt for Kiln Shed-type breaks: half assemblies, cut trees,
   - Shared ROM `f334a844…`. The validator passes 155 maps. The save lock is rewritten (923 layout ids, walkability and elevation only), and smoke passes.
   - mGBA frames: the four Mart counters, plus Cinder Quay, Causeway, Tidetop and Kiln Road (`.local/qa/claude-jobc/jobc-ingame.png`), and the hall (`hall2.png`).
 - **Next session:** add tree and pine completeness rules to the scanner (from Neon's `draft_wave4_trees.py`), then fix the remaining trees without caps.
+
+## Claude review: tree slice 1, real breaks (2026-12-03)
+
+The tree rules (`5e5488aa`) flagged 583 cells. About 155 were real breaks: pines with no top or no trunk, half trees, two right halves side by side, and trunks with no crown. The other ~428 are whole round trees whose tip row is clipped where the crown meets a path, cliff or fence. Those are slice 2.
+
+- **Pines (Gull's Rest Harbor and Heights, Newmoon, Ferry Run, Saltwick, Sedge Flats).** Every pine column now reads as top, body, trunk. The cliff-base hedges at Gull's Rest became real pines: a `0CE` top set into the cliff base and a `016/017` trunk below. Trunk stubs crowded by a cliff became grass. The tileset pine tops (Battle Frontier `3F8`, `01D`) are respected. Harbor's north edge faces the sea, so the plaza's top row is now the Battle Frontier railing (`26C/26D`) instead of floating pine tops.
+- **Newmoon upper grove (Vic's screenshot).** The trunk-only bases under the north cliff at (13,10), (19–20,10), (11–12,11) and (21–22,11) are gone. Every pine along the cliff fringe now has a top. The clearing approach and the pickups are unchanged.
+- **Coldrun east strip.** A column of right halves sat against the white rock. The rock edge moves one column east, so the strip is two columns of whole trees. (53,26) stays walkable for the save lock.
+- **Small sites:** Bellmouth, Causeway, Cloudstep, Kiln Road, Lantern Town, Reedbud, Reedwater Loop, Saltwick, Sedge Flats and Tidetop. Lone half tips became grass. Trunk-and-tip tiles under paths became grass tips. Duplicate half columns were removed.
+- **Checks:**
+  - Shared ROM `e7e9624a…`. The validator passes, the save lock passes, and smoke passes.
+  - The scanner now has 0 real tree breaks. Total suspect cells drop from 1032 to 889, and 436 tip cells remain for slice 2. The only new pair hit is `26C↓270` at Harbor (12–13, 0) and (32, 0), the railing's corners, which read cleanly in mGBA.
+  - mGBA frames are in `.local/qa/claude-trees/ig1.png`, `ig2.png` and `ig-nm.png`. Newmoon was captured with Sol's `newmoon-unlocked.sav`.
+- **Scores:** unchanged. These fixes lift no category over a threshold on their own. Sol's blind second check comes next.
