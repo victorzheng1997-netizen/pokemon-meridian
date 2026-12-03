@@ -1456,3 +1456,17 @@ Slice 2 was meant to cover the ~436 cells where a whole round tree's top crown s
   - It always checks a pine trunk or body for its crown above, and a round trunk for its crown. This is the Newmoon stub that slipped past: the old Newmoon now flags 25 cells.
   - Current maps: 0 tree hits, and 452 suspect cells in all (non-tree pairs, as after job C).
 - **Checks:** shared ROM `41e722c4…`. The validator, save lock and smoke pass.
+
+## Claude review: Newmoon and Lantern Town docks (2026-12-03)
+
+Sol's slice 1 blind check scored Newmoon Islet and Lantern Town G 7. Both landings were built from Pokémon Center roof tiles (`1AA–1BC`), which leave a roof lip over open water.
+- **Newmoon (14–19, 30–33): a Pacifidlog raft.** Native sides `218/21C`, floor `221`, bottom lip `228/229/22C` and the step `22A` at (17, 33). The raft's top row meets the cliff base below the stairs.
+  - mGBA: Surf launches from the step. Surfing back lands on the raft edge, as on the old dock.
+- **Lantern Town (8–11, 19–24): a Slateport stone pier.** Native rims `234/202/23C`, the `2FE/25D/2FF` end, a `189` water wall below, `192/190` side shading and `19A/198` corners. The only scanner hit is the shoreline-to-rim join at (7, 20).
+- **Collision and elevation are unchanged on every cell. Behaviour changes:**
+  - The raft lip `228/229/22C` is native ocean water. It still stands and surfs like the old dock.
+  - The pier tiles are Normal, like the roof tiles they replace.
+- **Checks:**
+  - Shared ROM `1dcc1e4d…`. The validator, save lock and smoke pass.
+  - Frames: `.local/qa/claude-trees/ig-dock.png` and `nm-walk.png`.
+- **Scores:** my table's G for both maps stands. Sol's 7 was a prompt to re-review, and the roof lip it caught is now fixed. The scores hold pending Sol's blind check.
