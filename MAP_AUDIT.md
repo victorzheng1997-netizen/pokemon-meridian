@@ -1587,3 +1587,10 @@ Next up is the indoor rooms held at V 8.
   - **V 8 → 9,** pending Sol's blind check.
 - **Gull's Rest Rematch Hall.** The right corner now has the Battle Tower lobby's twin plants (`25F` over `267` at (11–12, 6–7)), exactly as the native lobby pairs them at (23–24, 8–9). Two floor cells are now blocked, and the host at (6, 4) and the counter front are untouched. With that, the room is a faithful lobby crop. The lock was refreshed (1 row), and the validator and smoke pass on ROM `8397aead`. mGBA from (9, 6): `.local/qa/claude-trees/rh-ig.png`. **V 8 → 9 and G 8 → 9,** pending Sol's blind check. N stays 8.
 - **Coldrun Icehouse and Pass tunnel stay at V 8.** After today's job B rework, both read as native Shoal Cave and Granite Cave rooms. Neither has a clear native addition that would lift it to 9, so both are left for the final pass.
+- **Sol's slice 7 blind check** (ROM `8397aead`, [report](.local/qa/sol-second-check/slice-7.md)): all three rooms pass at V 9, and the Rematch Hall's G 9 is confirmed.
+  - **Name Rater:** the dialogue and the Champion rematch menu work.
+  - **Coldrun Gym:**
+    - All four juniors trigger from their farthest sight tile, and the leaders start by interaction.
+    - The bridge lanes block without the log and open with the valve.
+    - All eight pending cases on the blocked cells, across both bridge states, recover and can move.
+  - **Rematch Hall:** only (11, 7) is blocked. (11, 6) stays walkable under the plant top, which matches the native plant. This corrects my note above.
