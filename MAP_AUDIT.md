@@ -29,7 +29,7 @@ These are the latest category scores per map, collected from every category tabl
 | Cinder Quay | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Cinder Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Quay Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
-| Kiln Shed | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
+| Kiln Shed | 8 | 7 | 8 | 8 | 9 | 9 | 9 | 7 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Cinder Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedbud-gates-and-cinder-walls-2026-12-02) |
 | Wrackford Port | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Dry Dock | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
@@ -40,7 +40,7 @@ These are the latest category scores per map, collected from every category tabl
 | Clay Ridges Pit Ponds | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
 | Clay Ridges Ridge Scrub | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
 | Clay Ridges Kiln Ruins | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
-| Clay Ridges Rest Hut (native Safari rest house) | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-clay-ridges-reserve-2026-11-30) |
+| Clay Ridges Rest Hut (native Safari rest house) | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Clayturn interiors | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Bellmouth Store 1F/2F, Ferry, Houses A–D | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Bellmouth Name Rater | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
@@ -85,13 +85,14 @@ These are the latest category scores per map, collected from every category tabl
 | Highmoor Gym | 9 | 7 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-blind-calibration-2026-12-03) |
 | Signal Tower 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
-| Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
-| Cloudstep Path | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
-| Coldrun Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-8-the-coldrun-gym-juniors-and-sols-calls-2026-11-24) |
-| Moor Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Signal Tower 3F | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Coldrun Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Moor Road | 9 | 7 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
-| Coldrun Pass | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
-| Coldrun Pass tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Coldrun Pass | 9 | 7 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Coldrun Icehouse | 9 | 7 | 9 | 8 | 9 | — | — | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Coldrun Pass tunnel | 9 | 7 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Crown Landing | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Hush Trench | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-hush-trench-edges-2026-12-02) |
 | Drowned Gauge Station 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-shutter-plaques-2026-12-03) |
@@ -106,6 +107,7 @@ These are the latest category scores per map, collected from every category tabl
 | League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
 | Gull's Rest Harbor | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Gull's Rest Heights | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Gull's Rest Rematch Hall | 9 | 7 | 9 | 8 | 9 | — | — | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
 | Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
 | Newmoon Islet | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-terrace-2026-12-03) |
@@ -118,11 +120,11 @@ These are the latest category scores per map, collected from every category tabl
 | Coldrun Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Coldrun House 1 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
 | Coldrun House 2 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
-| Coldrun House 3 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
+| Coldrun House 3 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Coldrun House 4 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Coldrun House 5 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Coldrun House 6 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
-| Coldrun House 7 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
+| Coldrun House 7 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Coldrun House 8 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Coldrun Mart | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Crown Landing late market | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -1331,4 +1333,29 @@ This works through Neon's blind notes in order: no waterline, sparse decks, and 
   Each one clears all three trainers' sight lines: (7, 12–14), (24, 15–18) and (8–9, 20). The NPCs, the rival and both items are still reachable (153 land cells). An earlier draft cut off the item at (21, 11), and I caught and fixed that before installing.
 - **Checks.** Shared ROM `7322e06e…`. The validator passes 155 maps and smoke passes. The save lock was refreshed for walkability. mGBA, on Sol's `rig-pier.sav`: up the hull stairs from the pier, the lower deck, the upper platform's east nook, and the pier from the sea (`.local/qa/claude-p20b/rig-ingame.png`).
 - **Scores: V 7 → 8,** which clears the gate. The square silhouette is the remaining V point. It is listed for the final pass: a side gantry or a stepped corner, which would need native inward rail corners.
+
+## Claude re-review: Neon's full blind pass (2026-12-03)
+
+Neon blind-scored all 137 maps outside the held-back Act 3 set. Its notes are in `.local/qa/neon-map-review/` (`scores.md`, `proposals.md`). I re-reviewed every map where Neon was two or more points below me, using Neon's current renders. Those renders postdate `2a91ee19`. Neon was right on most of them: I had scored the alpine and moor stretch, and two Act 1 and 2 interiors, too generously. Vic flagged the Kiln Shed from a screenshot in the same hour.
+
+- **Kiln Shed: V 9 → 7, G 9 → 7, T and W 8.** The room had a half desk (`249/24A` at (11–13, 7) with no top row), stools on leftover teal squares on the green floor, and a large empty workshop floor.
+  - **Rebuild in progress:** it is now a crop of native Stern's Shipyard 1F, keeping the office desks, the engine bay, the girders and the crate stacks. The stair to Stern's 2F becomes plain wall, and the border is now the native dark border. The door is unchanged.
+  - **Waiting on Neon** (Vic moved the job from Sol, who is low on usage): the layout stays uncommitted until Neon moves Rusk to (15, 7), the manifest sign to (10, 6) and the equipment sign to (16, 6). The engine covers or boxes in all three old spots. I re-score when Neon's move lands.
+- **Coldrun Houses 3 and 7: V 9 → 7, then fixed to 9.**
+  - House 3's low table hugged the left wall, and both right halves were bare.
+  - House 3 now has the low table centred with a chair on each side, a dresser between the windows, and plants in both lower corners.
+  - House 7 has a second sitting group on its right and a corner plant.
+  - Checked in mGBA from the door and beside the NPC (`.local/qa/claude-rescore/rescore-ingame.png`).
+- **Blocking (V 7), to be fixed:**
+  - **Moor Road:** six rocks in a near-grid on a bare moor, and a square fenced pond. N 8, G 8.
+  - **Coldrun Pass:** bare white slabs with a few outcrops.
+  - **Pass tunnel:** a box cave with one rock column. G 8.
+  - **Coldrun Icehouse:** previously unscored. A square ice room with one ice sheet. G 8.
+  - **Gull's Rest Rematch Hall:** previously unscored. Eleven identical plants along the back wall, and nothing that reads as a champions' venue. G 8.
+- **Down a point (8), not blocking:**
+  - **Cloudstep:** the east mesa is still a box.
+  - **Coldrun Gym:** wide bare ice floors.
+  - **Signal Tower 3F:** no focal transmitter for the climax. G 8.
+  - **Clay Ridges Rest Hut:** a verbatim native Safari rest house, as sparse as the original. G 9 → 8.
+- **Neon's harsher calls I didn't adopt:** the ones above where I scored 8 against Neon's 7, plus the Regi chambers (native clones, already V 8) and the Ferry Run R (its item note goes to Sol's item pass).
 
