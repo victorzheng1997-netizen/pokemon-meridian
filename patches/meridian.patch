@@ -47202,7 +47202,7 @@ diff --git a/src/field_specials.c b/src/field_specials.c
 diff --git a/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc b/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc
 --- a/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc
 +++ b/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc
-@@ -200,9 +200,47 @@
+@@ -200,9 +200,48 @@
  	lock
  	faceplayer
  	setvar VAR_TEMP_2, EXCHANGE_CORNER_VITAMIN_CLERK
@@ -47237,7 +47237,8 @@ diff --git a/data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc b/data/m
 +	goto MeridianExchange_TrainingPrizes
 +
 +MeridianExchange_Text_TrainingGear:
-+	.string "Vitamins on one shelf, training gear on the other.\p"
++	.string "Vitamins on one shelf, training gear\n"
++	.string "on the other.\p"
 +	.string "Looking for the training gear today?$"
 +
 +MeridianExchange_Text_ConfirmPrize:
@@ -53178,8 +53179,8 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 +      "height": 8,
 +      "primary_tileset": "gTileset_Building",
 +      "secondary_tileset": "gTileset_GenericBuilding",
-+      "border_filepath": "data/layouts/MeridianReedcrossEastHouse/border.bin",
-+      "blockdata_filepath": "data/layouts/MeridianReedcrossEastHouse/map.bin",
++      "border_filepath": "data/layouts/MeridianColdrunHouse1/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianColdrunHouse1/map.bin",
 +      "layout_version": "emerald"
 +    },
 +    {
@@ -53200,8 +53201,8 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 +      "height": 8,
 +      "primary_tileset": "gTileset_Building",
 +      "secondary_tileset": "gTileset_GenericBuilding",
-+      "border_filepath": "data/layouts/MeridianReedcrossWestHouse/border.bin",
-+      "blockdata_filepath": "data/layouts/MeridianReedcrossWestHouse/map.bin",
++      "border_filepath": "data/layouts/MeridianColdrunHouse3/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianColdrunHouse3/map.bin",
 +      "layout_version": "emerald"
 +    },
 +    {
@@ -53244,8 +53245,8 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 +      "height": 8,
 +      "primary_tileset": "gTileset_Building",
 +      "secondary_tileset": "gTileset_GenericBuilding",
-+      "border_filepath": "data/layouts/MeridianBellmouthHouseD/border.bin",
-+      "blockdata_filepath": "data/layouts/MeridianClayturnOsaHouse/map.bin",
++      "border_filepath": "data/layouts/MeridianColdrunHouse7/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianColdrunHouse7/map.bin",
 +      "layout_version": "emerald"
 +    },
 +    {
@@ -55288,3 +55289,16 @@ index b27975d4..a93d36a5 100644
  const u8 gText_LanettesPC[] = _("LANETTE'S PC");
  const u8 gText_BillsPc[] = _("BILL'S PC");
  const u8 gText_PlayersPC[] = _("{PLAYER}'s PC");
+diff --git a/src/strings.c b/src/strings.c
+--- a/src/strings.c
++++ b/src/strings.c
+@@ -847,7 +847,7 @@
+ ALIGNED(4) const u8 gText_FrontierFacilityFloorsCleared[] = _("Floors cleared: {STR_VAR_2}");
+ ALIGNED(4) const u8 gText_123Dot[][3] = {_("1."), _("2."), _("3.")};
+-const u8 gText_FrontierFacilityTotalCaughtSpeciesBanned[] = _(" and {STR_VAR_2} of the POKéMON species\nyou caught are inelegible");
++const u8 gText_FrontierFacilityTotalCaughtSpeciesBanned[] = _(" and {STR_VAR_2} of the POKéMON species\nyou caught are ineligible");
+ const u8 gText_FrontierFacilityIncluding[] = _(".\pThese include ");
+-const u8 gText_FrontierFacilityAreInelegible[] = _(" are inelegible");
++const u8 gText_FrontierFacilityAreInelegible[] = _(" are ineligible");
+
+ const u8 gText_YesNo[] = _("YES\nNO");

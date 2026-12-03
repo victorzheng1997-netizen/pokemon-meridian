@@ -1,0 +1,206 @@
+# Meridian display vocabulary. Species, moves, items and abilities are also
+# loaded from the prepared engine, and trainer names from trainers.party.
+# Use "place:" or "person:" for terms with a canonical dialogue spelling.
+
+place: Bellmouth
+place: Bellmouth City
+place: Bellmouth Sluice
+place: Brackish Cut
+place: Cinder Quay
+place: Clay Ridges
+place: Clayturn
+place: Clayturn Town
+place: Cloudstep Path
+place: Coldrun
+place: Coldrun Icehouse
+place: Coldrun Pass
+place: Coldrun Village
+place: Copperhold
+place: Copperhold City
+place: Copperline
+place: Crown Landing
+place: Drowned Gauge Station
+place: Dry Dock
+place: Farwater Shoals
+place: Ferry Run
+place: Foghorn Walk
+place: Fogwatch
+place: Fogwatch Village
+place: Gull's Rest
+place: Gull's Rest Island
+place: Harbor Street
+place: Highmoor
+place: Highmoor Town
+place: Hush Trench
+place: Kiln Avenue
+place: Kiln Road
+place: Lantern Bridge
+place: Lantern Center
+place: Lantern Town
+place: Lantern Tunnel
+place: Meridian
+place: Moor Road
+place: Old Quarry Road
+place: Quarry Deep
+place: Reedbud
+place: Reedbud Town
+place: Reedcross
+place: Reedcross Village
+place: Reedwater Loop
+place: Saltbloom
+place: Saltbloom Town
+place: Seabell
+place: Seabell Town
+place: Sedge Flats
+place: Shell Cove
+place: Signal Tower
+place: Tidepool Cave
+place: Tidetop Trail
+place: Trench Hollow
+place: Victory Road
+place: Victory Strait
+place: Windbreak Village
+place: Wrackford
+place: Wrackford Port
+place: Wrackyard
+person: Bess
+person: Corwin
+person: Gemma
+person: Halda
+person: Iona
+person: Isla
+person: June
+person: Larch
+person: Liss
+person: Marin
+person: Mira
+person: Orrin
+person: Osa
+person: Pell
+person: Petra
+person: Renn
+person: Rowan
+person: Rusk
+person: Sable
+person: Tilda
+person: Vane
+
+# Engine and series vocabulary
+Aipom
+Bulbasaur
+Charmander
+Fennekin
+Froakie
+Jigglypuff
+Lotad
+Pikachu
+Pokéball
+Pokéblock
+Pokédex
+Pokémart
+Pokémon
+Pokénav
+Rayquaza
+Squirtle
+Turtwig
+Wingull
+Beedrill
+Berry
+Feraligatr
+Poké
+PP
+HP
+HM
+TM
+TMs
+EXP
+Exp
+EV
+EVs
+IV
+IVs
+Sp
+Atk
+Def
+DexNav
+Multi
+Pok
+Trainer
+Charm
+Everstone
+Eviolite
+Oran
+Sitrus
+Overgrow
+Chlorophyll
+Sturdy
+Frostbite
+Bagon
+Taillow
+Carbos
+Protein
+Shroomish
+
+# Common inflections, abbreviations and interjections missing from macOS web2
+anymore
+anytime
+artwork
+became
+began
+blew
+BP
+Capt
+hang
+has
+hadn't
+heard
+held
+heh
+hehe
+hmm
+hmmm
+huh
+III
+Lv
+mom
+Mt
+ohh
+okay
+ooh
+oops
+PC
+proud
+shh
+stat
+uh
+using
+yep
+yikes
+aww
+beep
+brr
+crosswind
+deckhand
+dex
+dockhand
+floorboard
+gonna
+gran
+info
+lunchtime
+matchup
+maven
+MC
+mmm
+oof
+OT
+owed
+paid
+paperwork
+reusable
+sandbar
+shortcut
+snowmelt
+tailspin
+takeoff
+woken

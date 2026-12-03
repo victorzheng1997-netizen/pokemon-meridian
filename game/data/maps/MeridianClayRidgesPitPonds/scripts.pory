@@ -13,5 +13,5 @@ script MeridianClayRidgesPitPonds_Exit {
 }
 
 script MeridianClayRidgesPitPonds_Lodge {
-    msgbox(format("PIT PONDS\pLodge and exit here.\nKILN RUINS to the north.\nRIDGE SCRUB to the east."), MSGBOX_SIGN)
+    msgbox(format("PIT PONDS\pLodge and exit here.\nKILN RUINS to the north.\pRIDGE SCRUB to the east."), MSGBOX_SIGN)
 }

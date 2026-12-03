@@ -73,7 +73,7 @@ script MeridianHushTrench_Dane {
 }
 
 text MeridianHushTrench_DaneIntro {
-    format("See that little light under my line? It hasn't moved in ages.pWant a battle while we wait?")
+    format("See that little light under my line? It hasn't moved in ages.\pWant a battle while we wait?")
 }
 
 text MeridianHushTrench_DaneLost {
@@ -87,7 +87,7 @@ script MeridianHushTrench_Mira {
 }
 
 text MeridianHushTrench_MiraIntro {
-    format("There you are! I saw you from the last stone.pLet's battle where the water's still.")
+    format("There you are! I saw you from the last stone.\pLet's battle where the water's still.")
 }
 
 text MeridianHushTrench_MiraLost {
@@ -141,7 +141,7 @@ script MeridianHushTrench_Marris {
 }
 
 text MeridianHushTrench_MarrisIntro {
-    format("KERR, there's someone on the beach!pCome on. Together, like we practiced.")
+    format("KERR, there's someone on the beach!\pCome on. Together, like we practiced.")
 }
 
 text MeridianHushTrench_MarrisLost {
