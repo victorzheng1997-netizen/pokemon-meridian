@@ -12,6 +12,10 @@
 #define MERIDIAN_SURVEY_GAUGE_COLDRUN     0x80
 #define MERIDIAN_SURVEY_ALL_GAUGES        0xFF
 
+// Chapter 6 log entries, outside the original gauge completion mask.
+#define MERIDIAN_SURVEY_GAUGE_HUSH_TRENCH 0x100 // Hush Trench, deep swell
+#define MERIDIAN_SURVEY_GAUGE_OLD_QUARRY  0x200 // Old Quarry Road, ground heat
+
 // VAR_MERIDIAN_POSTGAME_TRIED and VAR_MERIDIAN_POSTGAME_CAUGHT
 #define MERIDIAN_SURVEY_ARTICUNO          0x01
 #define MERIDIAN_SURVEY_ZAPDOS            0x02

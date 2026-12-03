@@ -53273,7 +53273,7 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 diff --git a/data/event_scripts.s b/data/event_scripts.s
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -274,6 +274,15 @@
+@@ -274,6 +274,17 @@
  	.include "data/maps/MeridianClayRidgesRidgeScrub/scripts.inc"
  	.include "data/maps/MeridianClayRidgesKilnRuins/scripts.inc"
  	.include "data/maps/MeridianClayRidgesRestHut/scripts.inc"
@@ -53286,6 +53286,8 @@ diff --git a/data/event_scripts.s b/data/event_scripts.s
 +	.include "data/maps/MeridianColdrunHouse7/scripts.inc"
 +	.include "data/maps/MeridianColdrunHouse8/scripts.inc"
 +	.include "data/maps/MeridianColdrunMart/scripts.inc"
++	.include "data/maps/MeridianTrenchHollow/scripts.inc"
++	.include "data/maps/MeridianQuarryDeep/scripts.inc"
  
  
  	.include "data/maps/PetalburgCity/scripts.inc"
@@ -54765,3 +54767,69 @@ index 6e98721b..4c901319 100644
          .isFemale = TRUE,
          .lostTexts = {
              COMPOUND_STRING("What a lovely way to lose."),
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1315,6 +1315,8 @@
+     "MeridianColdrunHouse6",
+     "MeridianColdrunHouse7",
+     "MeridianColdrunHouse8",
+-    "MeridianColdrunMart"
++    "MeridianColdrunMart",
++    "MeridianTrenchHollow",
++    "MeridianQuarryDeep"
+   ]
+ }
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10792,6 +10792,28 @@
+       "border_filepath": "data/layouts/MeridianCinderMart/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianCinderMart/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_TRENCH_HOLLOW",
++      "name": "MeridianTrenchHollow_Layout",
++      "width": 20,
++      "height": 18,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Cave",
++      "border_filepath": "data/layouts/MeridianTrenchHollow/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianTrenchHollow/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_QUARRY_DEEP",
++      "name": "MeridianQuarryDeep_Layout",
++      "width": 20,
++      "height": 18,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Lavaridge",
++      "border_filepath": "data/layouts/MeridianQuarryDeep/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianQuarryDeep/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -766,12 +766,12 @@
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_VR_TERRACE 0x2A3
+ #define FLAG_MERIDIAN_QA_AI_VS_AI 0x2A4
+ #define FLAG_MERIDIAN_VS_SEEKER_ACTIVE 0x2A5
+-#define FLAG_MERIDIAN_VS_SEEKER_MIGRATED 0x2A6 // Reserved for development save bookkeeping.
++#define FLAG_MERIDIAN_OLD_PAIR_UNLOCKED 0x2A6
+ #define FLAG_MERIDIAN_VS_SEEKER_CLAIMED 0x2A7
+-#define FLAG_MERIDIAN_VS_SEEKER_ROUTES_MIGRATED 0x2A8 // Reserved for development save bookkeeping.
+-#define FLAG_MERIDIAN_RIVAL_TRAINERS_MIGRATED 0x2A9 // Reserved for development save bookkeeping.
+-#define FLAG_MERIDIAN_FERRY_TRAINERS_MIGRATED 0x2AA // Reserved for development save bookkeeping.
+-#define FLAG_MERIDIAN_HALL_TRAINERS_MIGRATED 0x2AB // Reserved for development save bookkeeping.
++#define FLAG_MERIDIAN_KYOGRE_CAUGHT 0x2A8
++#define FLAG_MERIDIAN_GROUDON_CAUGHT 0x2A9
++#define FLAG_MERIDIAN_TRENCH_HOLLOW_OPEN 0x2AA
++#define FLAG_MERIDIAN_QUARRY_DEEP_OPEN 0x2AB
+ #define FLAG_MERIDIAN_SURVEY_LOG_RECEIVED 0x2AC
+ #define FLAG_MERIDIAN_VANE_BRIEFING_SEEN                    0x2AD
+ #define FLAG_MERIDIAN_DROWNED_GAUGE_REMNANT_CLEARED         0x2AE

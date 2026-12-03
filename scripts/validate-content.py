@@ -78,6 +78,7 @@ REGI_PARENT_DOORS = {
     ("MAP_MERIDIAN_WRACKYARD", 23, 7): (REGI_CHAMBER_MAPS[2], 0, "LAYOUT_ANCIENT_TOMB"),
 }
 POSTGAME_MAPS = (FARWATER_SHOALS, *REGI_CHAMBER_MAPS, NEWMOON_ISLET, SALVAGE_RIG)
+OLD_PAIR_MAPS = {"MAP_MERIDIAN_TRENCH_HOLLOW", "MAP_MERIDIAN_QUARRY_DEEP"}
 HALL_OF_FAME_STAGE = 9
 NATIVE_LAYOUT_MAPS = (*LEAGUE_MAPS, *GULLS_REST_MAPS[2:4], *REGI_CHAMBER_MAPS, SAFARI_GATE, SAFARI_HUT)
 GULLS_REST_NATIVE_ROOMS = (
@@ -100,6 +101,7 @@ NO_WILD_ENCOUNTERS = {
     *DROWNED_GAUGE_FLOORS,
     *LEAGUE_MAPS,
     *REGI_CHAMBER_MAPS,
+    *OLD_PAIR_MAPS,
     SAFARI_GATE,
     SAFARI_HUT,
 }
@@ -1952,7 +1954,7 @@ def validate(warning_limit=12, *, on_story_state=None):
     eighth_badge_maps = post_surf_maps | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_PASS_TUNNEL", "MAP_MERIDIAN_CROWN_LANDING"))
     }
-    mainland_maps = set(maps) - set(GULLS_REST_MAPS) - set(POSTGAME_MAPS)
+    mainland_maps = set(maps) - set(GULLS_REST_MAPS) - set(POSTGAME_MAPS) - OLD_PAIR_MAPS
     through_highmoor = mainland_maps - seventh_badge_maps - eighth_badge_maps
     through_copperhold = through_highmoor - sixth_badge_maps
     first_act = through_copperhold - third_badge_maps - fourth_badge_maps - fifth_badge_maps
