@@ -1617,3 +1617,8 @@ This follows up the re-review note that Highmoor had too few hedges next to nati
   - A static check found one more potential pocket, (16, 5), sealed by the top-right hedge, the pillar and the fence. The x 16 column is now 3 tall, (16, 3–5), so that tile is visibly blocked.
 
   The flood fill now finds no walkable cell that can't be reached. The lock was refreshed, and the validator and smoke pass on ROM `0be50283`. The claim stays V 9, G 8.
+- **Sol's recheck** (ROM `0be50283`, slice 8 addendum): C 9 and F 9. Highmoor Gym is now V 9 and G 8, with every other category at 9.
+  - Eider's elevation and sight helper pass, and all trainer triggers replay.
+  - Both levers and all four gate lanes work.
+  - All nine blocked cells, (16, 5) included, pass pending and repeat Continue in both gate states (18 cases).
+  - From (16, 7) the player can walk out with the east gate closed or open, and the earlier trapped save now recovers.
