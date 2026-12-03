@@ -77,7 +77,7 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold Relay HQ B1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Copperhold Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperline | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-copperline-saddle-mounds-and-band-2026-12-02) |
-| Windbreak Village | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-windbreak-shrubs-2026-12-02) |
+| Windbreak Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
 | Windbreak Watch House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Hearth House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -86,7 +86,7 @@ These are the latest category scores per map, collected from every category tabl
 | Signal Tower 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
-| Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
+| Cloudstep Path | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
 | Coldrun Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-8-the-coldrun-gym-juniors-and-sols-calls-2026-11-24) |
 | Moor Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -97,7 +97,7 @@ These are the latest category scores per map, collected from every category tabl
 | Drowned Gauge Station 1F | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Drowned Gauge Station B2F | 8 | 9 | 8 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-b2f-machine-room-2026-12-02) |
-| Victory Strait | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Victory Strait | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
 | Victory Road 1F | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-victory-road-1f-rock-piles-2026-12-02) |
 | Headland Ledge | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Victory Road Upper | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
@@ -116,13 +116,13 @@ These are the latest category scores per map, collected from every category tabl
 | Crown Landing clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing chart house | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Coldrun Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
-| Coldrun House 1 | 9 | 8 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun House 1 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
 | Coldrun House 2 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
-| Coldrun House 3 | 9 | 8 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun House 3 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
 | Coldrun House 4 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Coldrun House 5 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Coldrun House 6 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
-| Coldrun House 7 | 9 | 8 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
+| Coldrun House 7 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
 | Coldrun House 8 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Coldrun Mart | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Crown Landing late market | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -1242,3 +1242,30 @@ The full record is in [ART_AUDIT.md](docs/phase7/ART_AUDIT.md#closeout-claude-20
   [Evidence](.local/qa/sol-piece36-wiring/frames/)
 - **Dialogue:** Claude edited Larch's briefing, the rival's closing line, the quarry sign's open text and Kyogre's retry line. Each was read in mGBA on shared ROM `a8c7e578…` ([frames](.local/qa/claude-p36/wire/frames/)).
 - **Scores:** both caves get 9 in every category. Hush Trench and Old Quarry Road keep their scores, since each only gains a closed-then-open mouth.
+
+## Claude review: piece 20, Act 3 fields, houses and the strait beach (2026-12-03)
+
+This is a layout-only pass over four Act 3 maps. No event, warp, flag, ID or connection moved. Shared ROM SHA-256 `c6078c02…` (built on `b0bf659f` plus these layouts). The validator passes all 155 maps, and smoke passes. The save lock was refreshed for walkability, which is allowed before the release candidate. mGBA frames: `.local/qa/claude-p20b/p20b-ingame.png` (13 positions, walker `walk.py`).
+
+- **Cloudstep Path (V 8 → 9).** The plateau "shoulders" had their bottom corners swapped (`06E2` where `06E0` belongs), so they drew as pinched knots. Both fields now use Sootopolis City's own ridge pieces (┌ `2D3`, ┐ `2D4`, └ `2E0`, ┘ `2E2`, ─ `2E1`, │ `2DA`):
+  - **West field:** stepped terraces climb into both north corners, the way Sootopolis's contour lines do. A 3×2 boulder mass at (25–27, 6–7) sits beside Runa. The stair lane on row 8 stays open.
+  - **East field:** there are boulder masses at (65–68, 9–10), (71–74, 8–9) and (76–77, 9–10), plus a bay off the north ridge at (68–72, 5–6).
+  - **Cairn:** the cairn under its sign at (79, 5) is now a boulder instead of a faint rim stroke.
+  - **Checks:** a static check keeps every trainer's sight line clear (Yara, Siv, Maeve, Leif and Sonja). Runa, the Icy Rock and the cairn sign can all still be reached.
+  - **mGBA:** the walks run up both west stairs into the field, and up the east stair to (79, 9). (69, 8) stops at the bay, and (75, 7) walks down between the masses.
+- **Windbreak Village (V 8 → 9).** This was the deferred note "the lookout drops to treetops with no view". Under the lookout cliff, (4–13, 21–23) is now a tarn built from Route 102's native pond: the `0B0`–`0B2` bank, the `0B8`/`0BA` sides, `0A1` water and the `002` shore. A tree pair stands at each end. It can't be reached, so it reads as the view the sign promises. The rail still blocks at (8, 17), and the lawn walks from (4, 16) to (15, 16).
+- **Coldrun Houses 1, 3 and 7 (V and W 8 → 9).** They were borrowing Reedcross and Clayturn's tatami rooms. Each now has its own 11×8 room in `game/data/layouts/MeridianColdrunHouse{1,3,7}/`, built from Sootopolis City's house pieces: the stone floor, arched and round windows, and their furniture. This matches the village's Sootopolis look. Sol repointed the three layout paths in `b0bf659f`, and the size, tilesets, warps (4–5, 7) and NPC spots are unchanged.
+  - **House 1 (the angler):** a dresser, a bookshelf and a plant, and a four-chair table.
+  - **House 3 (the pass worker):** a fridge and sink counter, a sofa, and a low table with a chair.
+  - **House 7 (the supply keeper):** twin bookshelves, a poster, a dresser and a TV, and a side table with two chairs.
+- **Victory Strait (V 8 → 9).** This was the H1 note "the island's south skirt". Plain sand ran straight into the shallows on row 74, with no shore edge.
+  - **Fix:** the south beach is now autotiled with the native corner set (`1A5`/`1A6`/`1A7`, `18D`/`18E`, `19D`/`19F`; `18D` is confirmed against Route 133). Two sand lobes at (10–15, 75) and (22–27, 75) echo the north beach's steps.
+  - **Unchanged:** the Victory Road mouth (19, 73), its approach and the item at (9, 74).
+  - **mGBA:** the beach walks both ways, (9, 75) → (15, 75) and (30, 74) → (24, 74).
+  - **Still 8:** N and G. R is still Sol's second item.
+- **Still open in piece 20:**
+  - Headland Ledge T and G;
+  - Victory Road 1F and Upper T (plain corners);
+  - Drowned Gauge Station's remaining 8s;
+  - League chambers W.
+
