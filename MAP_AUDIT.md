@@ -1578,3 +1578,4 @@ Next up is the indoor rooms held at V 8.
 ## Claude review: indoor V 8 pass (2026-12-03)
 
 - **Bellmouth Name Rater.** The back wall was bare. It now has the native house window pair (`206` over `20E`, as in `HouseWithBed`) at (7, 0–1) and (9, 0–1), clear of the cabinet at x 5 and the fridge at x 10. Only wall cells changed, so collision is unchanged. mGBA from (8, 3): `.local/qa/claude-trees/nr-ig2z.png`. The ROM is `21784786`, and the validator, lock and smoke pass. **V 8 → 9,** pending Sol's blind check.
+- **Clay Ridges Reserve Gate and Rest Hut (Claude, on Vic's "up to your call", 2026-12-03).** Both are accepted 8s on the same native-fidelity grounds. They are verbatim copies of Emerald's Safari Zone entrance and rest house, and they are as sparse as the originals.
