@@ -82,7 +82,7 @@ These are the latest category scores per map, collected from every category tabl
 | Windbreak Hearth House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Clayturn Day Care | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
-| Highmoor Gym | 9 | 7 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-blind-calibration-2026-12-03) |
+| Highmoor Gym | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-highmoor-gym-hedges-2026-12-03) |
 | Signal Tower 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Signal Tower 3F | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
@@ -1373,4 +1373,26 @@ Neon blind-scored all 137 maps outside the held-back Act 3 set. Its notes are in
   - In mGBA: walked the office through the post gap, both signs, and Rusk before and after the manifest, including his live walk and the flag being set.
   - Not re-tested: the TM pickup at (2, 2) and the door back to the Quay. Neither changed.
 - **Scores: all 9.**
+
+## Claude review: Highmoor Gym hedges (2026-12-03)
+
+Neon's blind note ("mostly open yellow floor … sparse Fortree partitioning") stood at V 7. I added six hedge clumps in the room's own native column vocabulary: cap `609`, body `61A`, bottom `611`, with `3207`/`3205` shadows on the right and `3203` below.
+
+- **Lower band:**
+  - a west partition at (7–8, 12–14), which makes the west control a nook you reach round its foot;
+  - a centre clump at (10–12, 12–13) above the youngster;
+  - an entrance flank at (3–5, 16–17).
+- **Middle band:**
+  - a corner clump at (2–3, 7–8) by the guide;
+  - a partition at (6–7, 7–8) between the deck landing and the centre block;
+  - a clump at (17, 7–8) behind the east console.
+
+**Checks:**
+- The two deck gaps and the `setmetatile` cells are unchanged, and the route works: door → west control → middle band → east control → Leader.
+- All four trainers' sight cells are open floor, and the youngster and the guide can still be talked to.
+- The new `scan-tile-pairs.py` raises only one new pattern: hedge caps under the rail rows. The existing centre block already used it, and it renders cleanly.
+- Shared ROM `d8e2150c…`. The validator passes 155 maps, the save lock is rewritten for walkability, and smoke passes.
+- mGBA, five frames across all three bands (`.local/qa/claude-highmoor/gym-ingame.png`).
+
+**Scores: V 7 → 8,** which clears the gate. The Leader's hall (rows 3–5) is still wide and open, which is the remaining V point. For the final pass, it needs a flanking-hedge design that keeps the top junior's sight line (5–7, 4).
 
