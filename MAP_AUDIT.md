@@ -1470,3 +1470,5 @@ Sol's slice 1 blind check scored Newmoon Islet and Lantern Town G 7. Both landin
   - Shared ROM `1dcc1e4d…`. The validator, save lock and smoke pass.
   - Frames: `.local/qa/claude-trees/ig-dock.png` and `nm-walk.png`.
 - **Scores:** my table's G for both maps stands. Sol's 7 was a prompt to re-review, and the roof lip it caught is now fixed. The scores hold pending Sol's blind check.
+- **Fix after Sol's blind check (F 7: Continue regression).** Sol found that a save standing on the raft lip (15/16/18, 33) continued as Surfing, because `229` is native ocean water and the initial transition picks Surf from behaviour. Row 33 is now land (`220/221/224`). The water-backed lip `228/229/22C` moved into row 34, which was already water (elevation 1). No collision or elevation changed. The raft is five rows, with no step tile.
+  - mGBA, ROM `9bbf8db3…`: a pending Continue at (15–18, 33) loads on foot. Smoke passes.
