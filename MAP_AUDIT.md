@@ -109,7 +109,7 @@ These are the latest category scores per map, collected from every category tabl
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
 | Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
 | Newmoon Islet | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-terrace-2026-12-03) |
-| Salvage rig | 8 | 7 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-re-review-neons-blind-calibration-2026-12-03) |
+| Salvage rig | 8 | 8 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-salvage-rig-waterline-and-decks-2026-12-03) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Trench Hollow (Kyogre) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
 | Quarry Deep (Groudon) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
@@ -1313,4 +1313,22 @@ This answers Neon's blind notes and my re-score: the cliff ring was a symmetrica
   - **N 8 → 9:** the steps and the band make the route to Darkrai read.
   - **G 8 → 9:** this is Southern Island's terraced grammar.
   - **T and W stay 8.** The rim tiler still makes a few thick rock blobs at the south-west and south-east corners.
+
+## Claude review: salvage rig waterline and decks (2026-12-03)
+
+This works through Neon's blind notes in order: no waterline, sparse decks, and a rigid box.
+
+- **Waterline.** Abandoned Ship's deck sits in a band of pale wash with pillar shadows below its hull. The rig now has the same native band on both sides of the pier:
+  - the wash is `059E`, with the `05B5`/`05B7` sides and the `05BD`/`05BE`/`05BF` bottom edge, at (5–12, 26–27) and (19–26, 26–27);
+  - the shadow `0734` sits under the end pillars at (6, 26) and (25, 26).
+
+  The band is blocked, as it is natively, so the hull can't be surfed against. The surf approach from the Farwater seam to the pier is unchanged; a static flood fill reaches (15, 30).
+- **Decks.** I added deck dressing from the rig's own vocabulary:
+  - crates `0661` at (13, 15), (18, 14), (19, 21) and (20, 21);
+  - buoys `0735` at (21, 21) and (24, 12);
+  - deck damage `07C8` at (22, 20).
+
+  Each one clears all three trainers' sight lines: (7, 12–14), (24, 15–18) and (8–9, 20). The NPCs, the rival and both items are still reachable (153 land cells). An earlier draft cut off the item at (21, 11), and I caught and fixed that before installing.
+- **Checks.** Shared ROM `7322e06e…`. The validator passes 155 maps and smoke passes. The save lock was refreshed for walkability. mGBA, on Sol's `rig-pier.sav`: up the hull stairs from the pier, the lower deck, the upper platform's east nook, and the pier from the sea (`.local/qa/claude-p20b/rig-ingame.png`).
+- **Scores: V 7 → 8,** which clears the gate. The square silhouette is the remaining V point. It is listed for the final pass: a side gantry or a stepped corner, which would need native inward rail corners.
 
