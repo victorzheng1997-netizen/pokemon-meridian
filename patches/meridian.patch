@@ -54788,7 +54788,7 @@ diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
 diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 --- a/data/layouts/layouts.json
 +++ b/data/layouts/layouts.json
-@@ -10792,6 +10792,28 @@
+@@ -10792,6 +10792,39 @@
        "border_filepath": "data/layouts/MeridianCinderMart/border.bin",
        "blockdata_filepath": "data/layouts/MeridianCinderMart/map.bin",
        "layout_version": "emerald"
@@ -54813,6 +54813,17 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 +      "secondary_tileset": "gTileset_Cave",
 +      "border_filepath": "data/layouts/MeridianQuarryDeep/border.bin",
 +      "blockdata_filepath": "data/layouts/MeridianQuarryDeep/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_GULLS_REST_REMATCH_HALL",
++      "name": "MeridianGullsRestRematchHall_Layout",
++      "width": 13,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_BattleFrontier",
++      "border_filepath": "data/layouts/MeridianGullsRestRematchHall/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianGullsRestRematchHall/map.bin",
 +      "layout_version": "emerald"
      }
    ]

@@ -4117,6 +4117,7 @@
     "LAYOUT_MERIDIAN_FOGWATCH_SHOP": 864,
     "LAYOUT_MERIDIAN_GULLS_REST_HARBOR": 903,
     "LAYOUT_MERIDIAN_GULLS_REST_HEIGHTS": 904,
+    "LAYOUT_MERIDIAN_GULLS_REST_REMATCH_HALL": 923,
     "LAYOUT_MERIDIAN_HEADLAND_LEDGE": 900,
     "LAYOUT_MERIDIAN_HIGHMOOR": 826,
     "LAYOUT_MERIDIAN_HIGHMOOR_CLINIC": 827,
@@ -15472,18 +15473,18 @@
     },
     "MeridianGullsRestRematchHall": {
       "id": [75, 131],
-      "layout": 397,
+      "layout": 923,
       "objects": [
         [1, "LOCALID_MERIDIAN_GULLS_REST_REMATCH_HOST", "MeridianGullsRestRematchHall_Host", 0]
       ],
       "walkability": [
         "#############",
         "#############",
-        "3#####3#####3",
+        "3000#000#3333",
+        "3333#030#3333",
+        "3333##3##3333",
+        "3333300033333",
         "3333333333333",
-        "333333#333333",
-        "3333333333333",
-        "333333#333333",
         "#33333333333#"
       ],
       "warps": [
