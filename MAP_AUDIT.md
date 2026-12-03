@@ -99,8 +99,8 @@ These are the latest category scores per map, collected from every category tabl
 | Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Drowned Gauge Station B2F | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-shutter-plaques-2026-12-03) |
 | Victory Strait | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
-| Victory Road 1F | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-victory-road-1f-rock-piles-2026-12-02) |
-| Headland Ledge | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Victory Road 1F | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
+| Headland Ledge | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
 | Victory Road Upper | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | League Gate | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | League Lobby (native Ever Grande League 1F) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -1520,3 +1520,24 @@ This deals with the rig's last V point, its square silhouette.
 
 **Scores.** G is back to 8 and T stays 8, pending Sol's recheck. Both are held by the rail joins that aren't native (`25E↓262`, `26A↓3C9`, `26A↓218`).
 - **Sol's recheck** (ROM `4aae388a`, addendum in [slice 4](.local/qa/sol-second-check/slice-4.md)): G 9. All four Surf launch, dismount and stair routes pass. All 20 pending Continue cases load in the right mode, including every former pad cell. The old pier save and fresh land and sea saves pass ordinary and repeat Continue. Claude accepts G 9: the landing is now fully native, and the rail joins are counted under T, which stays 8 with W.
+
+## Claude review: Victory Road 1F and Headland Ledge edges (2026-12-03)
+
+Both maps were held at T 8 for plain wall corners and edge stubs.
+- **Victory Road 1F, the hall's west end.** The wall now steps from the x 5 edge to the x 2 edge in one native corner row at (2–5, 14): `21B`, `219`, `219`, `21A`, the same pieces Emerald's Victory Road 1F uses at (1–3, 12–13).
+  - The doubled edge column at x 1 (rows 15–30) is now wall fill, so the west wall is a single `212` edge, as it is natively.
+  - The stub at (4, 12) became fill, and (3–4, 15–16) became floor.
+  - The channel's corner at (27–29, 22–25) is left as it is: it is already Emerald's sawtooth (`21A` beside `21B`).
+- **Headland Ledge, tier-end stubs.** Where a grass tier poked one cell into the plateau, the plateau's face now runs straight down:
+  - east: (31, 12–13) and (31, 19–20) are the `072` face, with fill behind them at x 32;
+  - west: (5, 18–19) are the `070` face, with fill behind them at x 4.
+
+  No event or sight line is affected: Nell at (10, 19) sees x 7–9, and the item is at (30, 11). The south-east pocket's diagonal steps stay as they are; a mocked fix only moved the stagger.
+- **Checks.**
+  - The pair scan finds no new joins: Victory Road 1F has 0, and Headland only has its existing sky-edge pairs.
+  - The save lock was rewritten for these two maps (7 rows).
+  - The validator and smoke pass on ROM `4552b5be`.
+  - mGBA on the postgame save: Headland's east edge from (29, 12) and (29, 19) and its west edge from (6, 18), and Victory Road 1F's corner from (4, 17), all read cleanly (`.local/qa/claude-trees/fix-ig2.png`).
+- **Scores (pending Sol's blind check).**
+  - Victory Road 1F: T 8 → 9. N stays 8 until the gallery gets a pointer sign, which is Sol's event.
+  - Headland Ledge: T 8 → 9. G stays 8 for the sky-edge joins.
