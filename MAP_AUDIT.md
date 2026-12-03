@@ -111,7 +111,7 @@ These are the latest category scores per map, collected from every category tabl
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
 | Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
 | Newmoon Islet | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-rim-corners-2026-12-03) |
-| Salvage rig | 8 | 8 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-salvage-rig-waterline-and-decks-2026-12-03) |
+| Salvage rig | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-salvage-rig-north-east-notch-2026-12-03) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Trench Hollow (Kyogre) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
 | Quarry Deep (Groudon) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
@@ -1494,3 +1494,10 @@ This addresses the two 8s from the terrace review, which were caused by the step
   There are 14 steps, at (3–13, 22–29) on the west and (21–28, 18–29) on the east. Only metatile ids changed, so collision and elevation are unchanged and the save lock passes without a rewrite.
 - **Checks.** The pair scan finds 0 suspect cells. The validator, lock and smoke checks pass on ROM `f8436416`. In mGBA on `newmoon-unlocked.sav`, under the fog, the corners now read as sloped rock rather than square stairs (`.local/qa/claude-trees/nm-diag-ig2.png`).
 - **Scores.** T 8 → 9 and W 8 → 9, pending Sol's blind check.
+
+## Claude review: salvage rig north-east notch (2026-12-03)
+
+This deals with the rig's last V point, its square silhouette.
+- **Fix.** The east walkway's top three rows, (23–25, 9–11), are now open sea, so the rig steps in at its north-east corner. The upper tier's rail turns down at (22, 9) (`25E`). The walkway gets its own top rail at row 12: an end cap `265`, then `269`, then the corner `25E`. The crate at (23, 10) and the buoy at (24, 12) went with the cut. No event moved: the Ability Capsule at (21, 11) is on the upper tier, and the east crew at (24, 14) still sees (24, 15–18).
+- **Checks.** The only new non-native join in the pair scan is the end cap against the tier rail, `262→265` at (22, 12). `25E↓262` was already there at the old corner. The save lock was rewritten for this map only, with 4 walkability rows. The validator and smoke pass on ROM `4033946c`. On `rig-pier.sav` in mGBA, the corner reads as a step from the upper tier (`.local/qa/claude-trees/rig-ig2.png`).
+- **Scores.** V 8 → 9, pending Sol's blind check. T, W and G stay 8: the rail joins that aren't native (`25E↓262`, `26A↓3C9`, `26A↓218`) and the pier's bottom lip.
