@@ -43,7 +43,7 @@ These are the latest category scores per map, collected from every category tabl
 | Clay Ridges Rest Hut (native Safari rest house) | 9 | 8 | 9 | 9 | — | 9 | 9 | 8 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Clayturn interiors | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Bellmouth Store 1F/2F, Ferry, Houses A–D | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Bellmouth Name Rater | 9 | 8 | 9 | 9 | — | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#pilot-stretch-review-kiln-road-to-wrackford-2026-11-20) |
+| Bellmouth Name Rater | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-indoor-v-8-pass-2026-12-03) |
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
@@ -1574,3 +1574,7 @@ Vic accepted these as deliberate 8s, so they don't need a final-pass rework:
 - Drowned Gauge B2F (W 8). Narrowing the walkway would change both of Vane's approaches.
 
 Next up is the indoor rooms held at V 8.
+
+## Claude review: indoor V 8 pass (2026-12-03)
+
+- **Bellmouth Name Rater.** The back wall was bare. It now has the native house window pair (`206` over `20E`, as in `HouseWithBed`) at (7, 0–1) and (9, 0–1), clear of the cabinet at x 5 and the fridge at x 10. Only wall cells changed, so collision is unchanged. mGBA from (8, 3): `.local/qa/claude-trees/nr-ig2z.png`. The ROM is `21784786`, and the validator, lock and smoke pass. **V 8 → 9,** pending Sol's blind check.
