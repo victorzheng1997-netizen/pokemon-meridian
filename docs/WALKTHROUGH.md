@@ -1,6 +1,6 @@
 # Walkthrough
 
-The route through the current build, from Seabell Town to the Glacier Badge. Save from the Start menu. Keep a copy of your .sav before trying a development build. The [content tracker](CONTENT_TRACKER.md) lists the maps, trainers, and rewards behind each step.
+A complete route through Pokémon Meridian, from Seabell Town to the Pokémon League and postgame. Save from the Start menu, and keep a copy of your `.sav` before updating builds. For exact levels, trainer teams, encounter rates, and shop prices, check the generated location, Bosses, Shops & Items, and Pokédex pages in the Player's Guide.
 
 ## Exp. Share
 
@@ -12,48 +12,22 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 
 ## Shoal Badge
 
-Pick Turtwig, Fennekin, or Froakie in Larch's lab and meet your rival at the east gate. Rowan faces a girl player and Marin faces a boy player. Froakie starts with Protean and a Naive nature, then gains Battle Bond when it evolves into Greninja at Lv. 36. Follow Route 1 past Lantern Center, check both gauges on Route 2, and bring the readings to Nora in Saltbloom Town. Heal and resupply in Saltbloom Town, then train in Tidepool Cave and challenge Gemma in the gym. The Shoal Badge opens the cave's inspection shelf.
+Start at home in Seabell Town and head to Professor Larch's lab to pick Turtwig, Fennekin, or Froakie. Every starter arrives with its hidden ability (Shell Armor, Magician, or Protean), and your original Froakie switches to Battle Bond when it evolves into Greninja. Meet your rival at the east gate — Rowan if you play as a girl, Marin if you play as a boy — for your first battle.
+
+Follow Route 1 east into Lantern Town. Heal at the Pokémon Center, pick up the Old Rod from the angler on Lantern Jetty, grab the Itemfinder in the Survey House, and visit Wren in the east house if you want to trade a Route 1 Zigzagoon for Machop. Continue east across Route 2 (Lantern Bridge), pick up the Wailmer Pail along the way, and inspect both tide gauges on the bridge: the west gauge logged crossings, while the east gauge went blank.
+
+Bring both readings to Nora in Saltbloom Town. Heal at the clinic (pick up a free Escape Rope inside), stop by Brine House down the side lane for Oran Berries, and resupply at Saltbloom Mart. Train in Tidepool Cave northeast of town — a Water or Grass type such as Shellos or Lotad helps against Rock types — then challenge Gemma in Saltbloom Gym (see the Saltbloom Town page for her team). Winning earns the Shoal Badge and TM39 Rock Tomb, unlocks the DexNav from Nora in town, and opens the inspection shelf inside Tidepool Cave.
 
 ## Reed Badge
 
-Take the ladder beside the cave ledger to Tidetop Trail. The trail leads to Reedbud Town, where the old drum at the Sluice Works opens the way to Isla's gym.
+Return to Tidepool Cave, read the ledger on the inspection shelf, and climb the ladder beside it to Tidetop Trail. Grab TM28 Dig along the ridge and follow the trail east into Reedcross Village. Inside Mender's House, the float maker offers your choice of Treecko, Torchic, or Mudkip — and lets you pick between its standard or hidden ability (Unburden, Speed Boost, or Swift Swim). In the east house, Maren trades a Reedcross Lotad for an East Sea Shellos.
+
+Head east from Reedcross Village into Reedbud Town. Restock evolution stones at Reedbud Supply (Water, Leaf, Sun, and Shiny Stones) and check the Field House for supplies. Talk to Bess beside the sluice to lower the wooden plank, then enter the Reedbud Pump House and clear the three Sluice crew members holding the desk. Once the crew leaves, cross to the old drum and inspect its ribbon to uncover a Cinder Quay replacement receipt — this opens Reedbud Gym. Stop by the South Bank Nursery past the drum for Pecha Berries and a daily Berry.
+
+Bring Fire, Flying, Ice, or Bug coverage for Isla's Grass team in Reedbud Gym (see the Reedbud Town page for her party). Defeating Isla awards the Reed Badge and TM09 Bullet Seed, and clears Reedbud Town's east gate.
 
 ## Kiln Badge
 
-Use the Reed Badge to leave Reedbud Town's east gate for Sedge Flats. Battle your rival at the crossing, then follow the shipping records to Cinder Quay's kiln shed. Two valves open the practice floor at Tilda's gym.
+Leave Reedbud Town east onto Sedge Flats. Battle your rival at the crossing, pick up TM06 Toxic off the main path, and continue east into Cinder Quay. Visit Quay Supply for Fire Stones, Thunder Stones, Linking Cords, and Razor Fangs, and check the Crew House for Burn Heals (once claimed, Milo there will trade a Lantern Tunnel Rolycoly for Chinchou).
 
-## Signal Badge
-
-The Kiln Badge opens the freight gate beside Cinder Gym. Follow Kiln Road past the brickworks to Bellmouth City. Heal at the west turn and visit Pell at the shipping office. Next door, match the training call at Bellmouth Gym to challenge Orrin for the Signal Badge.
-
-## Dock Badge
-
-With the Signal Badge and Pell's berth number, leave Bellmouth City east along Foghorn Walk. In Wrackford Port, follow the quay to your rival at Dry Dock's berth three. Check the water beside the hull, then use the west winch at Wrackford Gym to reach Renn. Speak to Renn after defeating him to collect the Dock Badge and Water Pulse.
-
-Bring a Pokémon with Grass or Electric moves for Renn's Drednaw.
-
-## Copper Badge
-
-After claiming the Dock Badge, take Wrackford Port’s north road through Wrackyard and battle Mack near the eastern exit. Heal at Copperhold Clinic and reset the three relays beside the clinic, the tram station, and the east yard. Step through the red door at the lower depot to ride up. Step through the upper station's red door under the green roof to ride down. On the terrace, use the Gym's test switch to reach Halda Finch. Speak to her after the win for the Copper Badge and TM34 Shock Wave.
-
-## Summit Badge
-
-With the Copper Badge, follow the trail north from the upper terrace into Copperline. Speak to your rival at the damaged footbridge, then turn the hand winch behind you. Cross to Highmoor Town, heal at the clinic, and open the Gym gates with the west lever followed by the east lever. Speak to Corwin after winning for the Summit Badge and TM40 Aerial Ace. Reset the receiver in the signal tower east of the Gym, then talk to Pell for the raw survey.
-
-## Glacier Badge
-
-With the Summit Badge and survey, take Cloudstep Path east from Highmoor Town. Battle Tess at the foot of the west stairs. Heal at Coldrun Village's clinic, ask Mina for the pressure log at the Icehouse, then use the winter intake inside the Gym. Speak to Petra after the battle for the Glacier Badge and reusable TM13 Ice Beam. Coldrun Pass remains closed while the crews clear the upper road.
-
-Lead against Petra with a Fighting type and save an Electric type for Walrein.
-
-## League preparation
-
-Bring a Steel type for Liss. You can catch Magnemite in Wrackyard and evolve it into Magneton at Lv. 30.
-
-## Side trips
-
-Take the lane beside Saltbloom Town's market stall to visit Etta at Brine House. Reedbud Town's Field House has local bird sightings and trail supplies. Once the sluice plank is down, it leads past the old drum to the South Bank Nursery. The Crew House sits beside Cinder's loading quay.
-
-## Pokédex tips
-
-Look for Rockruff in Tidepool Cave, Pineco in Sedge Flats, Torkoal on Kiln Road, and Gligar on Foghorn Walk. Reedbud Supply sells Water and Shiny Stones. Quay Supply sells Fire and Thunder Stones, Linking Cords, and Razor Fangs. [Pokédex availability](AVAILABILITY.md)
+Head into the Kiln Shed beside the docks to find TM61 Will-O-Wisp and read Rusk's shipping manifest, which points to Sluice orders from Bellmouth City and opens Cinder Gym. Inside the Gym, turn both the lower and upper vents to open the practice floor and challenge Tilda (see the Cinder Quay page for her Fire team; Water, Ground, or Rock moves carry well here). Winning earns the Kiln Badge and TM50 Overheat, and opens the freight gate north onto Kiln Road.

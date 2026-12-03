@@ -1547,34 +1547,26 @@ def extract_all(
             level_curve.append({"label": f"{rh['name']} (Rematch)", "category": "Postgame", "level": rh["ace_level"], "spoiler": True})
     level_curve.sort(key=lambda x: x["level"])
 
-    # Walkthrough sections (parsed directly from docs/WALKTHROUGH.md & docs/STORY.md!)
+    # Walkthrough sections (parsed directly from docs/WALKTHROUGH.md; sections
+    # beginning with `<!-- spoiler -->` stay hidden until the spoiler toggle is on)
     walkthrough_sections = []
     wt_path = ROOT / "docs/WALKTHROUGH.md"
     if wt_path.exists():
         wt_txt = wt_path.read_text()
         parts = re.split(r"(?m)^##\s+(.+)$", wt_txt)
         for title, body in zip(parts[1::2], parts[2::2]):
-            clean_body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", body.strip())
+            stripped = body.lstrip()
+            is_spoiler = False
+            m_sp = re.match(r"^<!--\s*spoiler\s*-->\s*", stripped, flags=re.IGNORECASE)
+            if m_sp:
+                is_spoiler = True
+                stripped = stripped[m_sp.end():]
+            clean_body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", stripped.strip())
             walkthrough_sections.append({
                 "title": title.strip(),
                 "body": clean_body,
-                "spoiler": False,
+                "spoiler": is_spoiler,
             })
-    # Append postgame chapter headings from docs/STORY.md (spoiler-gated!)
-    story_path = ROOT / "docs/STORY.md"
-    if story_path.exists():
-        st_txt = story_path.read_text()
-        pg_idx = st_txt.find("## Postgame")
-        if pg_idx != -1:
-            pg_part = st_txt[pg_idx:]
-            parts = re.split(r"(?m)^###\s+(.+)$", pg_part)
-            for title, body in zip(parts[1::2], parts[2::2]):
-                clean_body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", body.strip())
-                walkthrough_sections.append({
-                    "title": f"Postgame — {title.strip()}",
-                    "body": clean_body,
-                    "spoiler": True,
-                })
 
     # Git commit SHA of repo (read-only metadata)
     git_sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, capture_output=True).stdout.strip()

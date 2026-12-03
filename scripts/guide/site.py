@@ -559,14 +559,14 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
 
       <div class="card">
         <h2>Story Walkthrough</h2>
-        <p style="color:var(--muted)">Main journey from Seabell Town through the eight Gyms${showSpoilers ? " and postgame chapters" : ""}. Toggle <strong>Spoilers</strong> in the top bar to reveal postgame chapters.</p>
+        <p style="color:var(--muted)">Main journey from Seabell Town through Crown Landing${showSpoilers ? ", the League, and all postgame chapters" : ""}. Toggle <strong>Spoilers</strong> in the top bar to reveal late-game and postgame chapters.</p>
         ${wt.map(s => `
           <div style="padding:12px 0;border-top:1px solid #e7edf1">
-            <h3 style="margin-bottom:6px">${esc(s.title)} ${s.spoiler ? '<span class="badge-chip spoiler-chip">Postgame</span>' : ""}</h3>
+            <h3 style="margin-bottom:6px">${esc(s.title)} ${s.spoiler ? `<span class="badge-chip spoiler-chip">${s.title.startsWith("Postgame") ? "Postgame" : "Spoiler"}</span>` : ""}</h3>
             <p style="margin:0;white-space:pre-line">${esc(s.body)}</p>
           </div>
         `).join("")}
-        ${!showSpoilers && hiddenWt ? spoilerBanner(`${hiddenWt} postgame walkthrough chapters`) : ""}
+        ${!showSpoilers && hiddenWt ? spoilerBanner(`${hiddenWt} late-game and postgame walkthrough chapters`) : ""}
       </div>
     `;
   }
