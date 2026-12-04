@@ -5,6 +5,7 @@ Pokémon Meridian is built on the Emerald engine (`pokeemerald-expansion`), so i
 ## A new region and story
 
 - **Original peninsula:** Hoenn is replaced by the **Meridian Peninsula**, with **16 settlements**, **8 original Gyms** (Rock, Grass, Fire, Normal, Water, Electric, Flying, and Ice — each with its own floor puzzle), and a new **Pokémon League** (Elite Four Mira, Anvil, Sable, and Liss, plus Champion Iona).
+- **A harbor company, not a villain team:** Sluice Reclamation is a harbor engineering firm run by Director Marlow Vane, who believes he's protecting the boats. Its crew reuse Emerald's Team Aqua uniforms (male and female), Rusk the foreman uses the Aqua Admin portrait, and Vane uses Archie's art. The game never calls them Team Aqua.
 - **A new mystery:** Instead of Team Aqua and Team Magma, Meridian follows a coast-wide anomaly — silent Wingull and blank storm-warning gauges — tracing swapped instruments from Saltbloom Town and Reedbud Town up through Bellmouth's Sluice office, Wrackford Port, Copperhold City, Highmoor's Signal Tower, and Crown Landing.
 - **Original rival:** Your rival uses the opposite protagonist art with a Meridian name (**Rowan** for a girl player, **Marin** for a boy player) and appears across the story and postgame.
 - **Optional side routes:** Five optional side routes (**Lantern Tunnel**, **Reedwater Loop**, **Old Quarry Road**, **Moor Road**, and a postgame sea route) branch off the main road with extra TMs, encounters, and shortcuts while keeping the main journey straightforward.
