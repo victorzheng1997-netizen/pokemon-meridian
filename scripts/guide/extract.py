@@ -1528,6 +1528,12 @@ def extract_all(
             nm_id = MAIN_PROGRESSION_ORDER[idx + 1][0]
             next_stop = {"map": nm_id, "name": map_display_names.get(nm_id, nm_id)}
 
+        prev_stop = None
+        prev_idx = next((j for j in range(idx - 1, -1, -1) if MAIN_PROGRESSION_ORDER[j][0] in raw_maps), None)
+        if prev_idx is not None:
+            pm_id = MAIN_PROGRESSION_ORDER[prev_idx][0]
+            prev_stop = {"map": pm_id, "name": map_display_names.get(pm_id, pm_id)}
+
         loc_items = [it for it in all_items_found if it["parent_map"] == mname]
         loc_shops = [sh for sh in shops if sh["parent_map"] == mname]
         loc_trades = [tr for tr in trade_entries if tr["parent_map"] == mname]
@@ -1547,6 +1553,7 @@ def extract_all(
             "region_y": sec_info.get("y"),
             "connections": conns + warp_links,
             "next_stop": next_stop,
+            "prev_stop": prev_stop,
             "encounters": encounters_by_map.get(mname, []),
             "trainers": loc_trainers,
             "shops": loc_shops,

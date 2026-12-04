@@ -298,6 +298,7 @@ img.sprite, img.sprite-sm, img.sprite-lg, img.sprite-xl { image-rendering: pixel
 .btn.small { padding: 5px 10px; font-size: 0.86rem; }
 .btn.caught { background: var(--kelp); border-color: var(--kelp); color: #fff; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.stop-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 
 .chip {
   display: inline-flex; align-items: center; gap: 6px;
@@ -1288,7 +1289,10 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
               <span class="chip sand">${l.badge === 0 ? "No badges needed" : l.badge === 1 ? "After 1 badge" : `After ${l.badge} badges`}</span>
             </div>
           </div>
-          ${l.next_stop ? `<a class="btn" href="#location/${l.next_stop.map}">Next stop: ${esc(l.next_stop.name)}</a>` : ""}
+          ${(l.prev_stop || l.next_stop) ? `<div class="stop-nav">
+            ${l.prev_stop ? `<a class="btn ghost" href="#location/${l.prev_stop.map}">‹ Previous: ${esc(l.prev_stop.name)}</a>` : ""}
+            ${l.next_stop ? `<a class="btn" href="#location/${l.next_stop.map}">Next stop: ${esc(l.next_stop.name)} ›</a>` : ""}
+          </div>` : ""}
         </div>
         ${l.connections.length ? `<div class="conn"><span class="lbl">Leads to</span>${l.connections.map(c => `<a class="chip" href="#location/${c.map}">${esc(c.direction === "warp" ? "" : c.direction[0].toUpperCase() + c.direction.slice(1) + ": ")}${esc(c.name)}</a>`).join("")}</div>` : ""}
       </section>
