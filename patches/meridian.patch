@@ -62756,3 +62756,816 @@ index de7db789..a7f36669 100644
  Level: 36
  
  === TRAINER_MERIDIAN_JUNIOR_CORWIN_KITE ===
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index a7f36669..845293d5 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -253,7 +253,7 @@ Ability: Intimidate
+ - Stun Spore
+ 
+ Staravia
+-Level: 31
++Level: 33
+ 
+ === TRAINER_MERIDIAN_PIP_GLACIER ===
+ Name: PIP
+@@ -272,7 +272,7 @@ Ability: Intimidate
+ - Stun Spore
+ 
+ Staraptor
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_PIP_CHAMPION ===
+ Name: PIP
+@@ -724,7 +724,7 @@ Ability: Intimidate
+ - Stun Spore
+ 
+ Araquanid
+-Level: 31
++Level: 33
+ 
+ === TRAINER_ROSE_2 ===
+ Name: ROSE
+@@ -840,7 +840,7 @@ Ability: Intimidate
+ - Stun Spore
+ 
+ Araquanid
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_KITTO_CHAMPION ===
+ Name: KITTO
+@@ -1068,8 +1068,8 @@ Ability: Sticky Hold
+ - Earthquake
+ - Harden
+ 
+-Goldeen
+-Level: 31
++Seaking
++Level: 33
+ 
+ === TRAINER_MERIDIAN_FISHER_BRAM_GLACIER ===
+ Name: BRAM
+@@ -1088,7 +1088,7 @@ Ability: Sticky Hold
+ - Harden
+ 
+ Seaking
+-Level: 45
++Level: 47
+ 
+ === TRAINER_LOLA_2 ===
+ Name: LOLA
+@@ -1628,7 +1628,7 @@ Ability: Effect Spore
+ - Stun Spore
+ 
+ Linoone
+-Level: 31
++Level: 33
+ 
+ === TRAINER_MARY ===
+ Name: MARY
+@@ -1696,7 +1696,7 @@ Ability: Effect Spore
+ - Stun Spore
+ 
+ Linoone
+-Level: 45
++Level: 47
+ 
+ === TRAINER_KEIRA ===
+ Name: KEIRA
+@@ -2535,7 +2535,7 @@ Ability: Swift Swim
+ - Leech Seed
+ 
+ Azumarill
+-Level: 31
++Level: 33
+ 
+ === TRAINER_GARRET ===
+ Name: GARRET
+@@ -2748,7 +2748,7 @@ Ability: Rain Dish
+ - Leech Seed
+ 
+ Azumarill
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_MARSH_LASS_CHAMPION ===
+ Name: FERN
+@@ -2782,7 +2782,7 @@ Ability: Damp
+ - Yawn
+ 
+ Palpitoad
+-Level: 31
++Level: 33
+ 
+ === TRAINER_MERIDIAN_INLET_FISHER_GLACIER ===
+ Name: RILL
+@@ -2801,7 +2801,7 @@ Ability: Damp
+ - Yawn
+ 
+ Seismitoad
+-Level: 45
++Level: 47
+ 
+ === TRAINER_TONY_1 ===
+ Name: TONY
+@@ -2847,8 +2847,8 @@ Ability: Tough Claws
+ - Water Pulse
+ - Rock Polish
+ 
+-Horsea
+-Level: 31
++Seadra
++Level: 33
+ 
+ === TRAINER_MERIDIAN_SANDBAR_FISHER_GLACIER ===
+ Name: WALT
+@@ -2867,7 +2867,7 @@ Ability: Tough Claws
+ - Rock Polish
+ 
+ Seadra
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_SANDBAR_FISHER_CHAMPION ===
+ Name: WALT
+@@ -3111,7 +3111,7 @@ Ability: Intimidate
+ - Quick Attack
+ 
+ Gligar
+-Level: 31
++Level: 33
+ 
+ === TRAINER_MERIDIAN_HOLLIS_GLACIER ===
+ Name: HOLLIS
+@@ -3130,7 +3130,7 @@ Ability: Intimidate
+ - Quick Attack
+ 
+ Gliscor
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_HOLLIS_CHAMPION ===
+ Name: HOLLIS
+@@ -3164,7 +3164,7 @@ Ability: Poison Point
+ - Screech
+ 
+ Forretress
+-Level: 31
++Level: 33
+ 
+ === TRAINER_MERIDIAN_REN_GLACIER ===
+ Name: REN
+@@ -3183,7 +3183,7 @@ Ability: Poison Point
+ - Screech
+ 
+ Forretress
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_REN_CHAMPION ===
+ Name: REN
+@@ -3290,7 +3290,7 @@ Ability: Rivalry
+ - Thunder Wave
+ 
+ Dedenne
+-Level: 31
++Level: 33
+ 
+ === TRAINER_MERIDIAN_TIDETOP_POSY_GLACIER ===
+ Name: POSY
+@@ -3309,7 +3309,7 @@ Ability: Rivalry
+ - Thunder Wave
+ 
+ Dedenne
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_TIDETOP_POSY_CHAMPION ===
+ Name: POSY
+@@ -3868,7 +3868,7 @@ Ability: Thick Fat
+ - Fake Out
+ 
+ Graveler
+-Level: 31
++Level: 33
+ 
+ === TRAINER_MERIDIAN_TIDETOP_OATES_GLACIER ===
+ Name: OATES
+@@ -3887,7 +3887,7 @@ Ability: Thick Fat
+ - Fake Out
+ 
+ Golem
+-Level: 45
++Level: 47
+ 
+ === TRAINER_JUSTIN ===
+ Name: JUSTIN
+@@ -4053,7 +4053,7 @@ Ability: Damp
+ - Yawn
+ 
+ Lanturn
+-Level: 31
++Level: 33
+ 
+ === TRAINER_MERIDIAN_TIDETOP_PERCY_GLACIER ===
+ Name: PERCY
+@@ -4072,7 +4072,7 @@ Ability: Damp
+ - Yawn
+ 
+ Lanturn
+-Level: 45
++Level: 47
+ 
+ === TRAINER_JEFFREY_1 ===
+ Name: JEFFREY
+@@ -7812,8 +7812,8 @@ Ability: Stamina
+ - Stomp
+ - Iron Defense
+ 
+-Numel
+-Level: 31
++Camerupt
++Level: 33
+ 
+ === TRAINER_EDWARDO ===
+ Name: EDWARDO
+@@ -7849,7 +7849,7 @@ Ability: Stamina
+ - Iron Defense
+ 
+ Camerupt
+-Level: 45
++Level: 47
+ 
+ === TRAINER_ROBERT_1 ===
+ Name: ROBERT
+@@ -8055,7 +8055,7 @@ Ability: Hyper Cutter
+ - Sand Attack
+ 
+ Krokorok
+-Level: 31
++Level: 33
+ 
+ === TRAINER_DIANNE ===
+ Name: DIANNE
+@@ -8139,7 +8139,7 @@ Ability: Levitate
+ - Screech
+ 
+ Krookodile
+-Level: 45
++Level: 47
+ 
+ === TRAINER_LAO_2 ===
+ Name: LAO
+@@ -8772,7 +8772,7 @@ Ability: Rain Dish
+ - Water Pulse
+ 
+ Shroomish
+-Level: 31
++Level: 33
+ 
+ === TRAINER_MERIDIAN_FOGHORN_ENO_GLACIER ===
+ Name: ENO
+@@ -8791,7 +8791,7 @@ Ability: Rain Dish
+ - Fake Out
+ 
+ Breloom
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_FOGHORN_ENO_CHAMPION ===
+ Name: ENO
+@@ -9474,7 +9474,7 @@ Ability: Cheek Pouch
+ - Charm
+ 
+ Swellow
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_WRACKYARD_NED_CHAMPION ===
+ Name: NED
+@@ -14687,7 +14687,7 @@ Ability: Strong Jaw
+ - Rock Polish
+ 
+ Walrein
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_HUSH_BREA_CHAMPION ===
+ Name: BREA
+@@ -14722,7 +14722,7 @@ Ability: Tough Claws
+ - X-Scissor
+ 
+ Floatzel
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_HUSH_NOAM_CHAMPION ===
+ Name: NOAM
+@@ -15164,7 +15164,7 @@ Ability: Intimidate
+ - Thunder Wave
+ 
+ Tentacruel
+-Level: 48
++Level: 50
+ 
+ === TRAINER_ANDRES_1 ===
+ Name: ANDRES
+@@ -19118,8 +19118,8 @@ Pic: Picnicker
+ Gender: Female
+ Music: Girl
+ 
+-Lotad
+-Level: 12
++Lombre
++Level: 15
+ 
+ Budew
+ Level: 15
+@@ -19219,8 +19219,8 @@ Pic: Hiker
+ Gender: Male
+ Music: Hiker
+ 
+-Geodude
+-Level: 20
++Graveler
++Level: 25
+ 
+ Carkol
+ Level: 25
+@@ -19363,7 +19363,7 @@ Ability: Sticky Hold
+ - Harden
+ 
+ Wooper
+-Level: 26
++Level: 28
+ 
+ === TRAINER_MERIDIAN_RENN ===
+ Name: RENN
+@@ -19548,7 +19548,7 @@ Ability: Keen Eye
+ - Taunt
+ 
+ Rookidee
+-Level: 36
++Level: 38
+ 
+ === TRAINER_MERIDIAN_CORWIN ===
+ Name: CORWIN
+@@ -19707,7 +19707,7 @@ Ability: Sturdy
+ - Screech
+ 
+ Drilbur
+-Level: 25
++Level: 27
+ 
+ Mudbray
+ Level: 29
+@@ -19731,7 +19731,7 @@ Ability: Guts
+ - Focus Energy
+ 
+ Corvisquire
+-Level: 40
++Level: 42
+ 
+ Piloswine
+ Level: 43
+@@ -19806,7 +19806,7 @@ Ability: Strong Jaw
+ - Bite
+ 
+ Grimer
+-Level: 25
++Level: 27
+ 
+ === TRAINER_MERIDIAN_SLUICE_JORY ===
+ Name: JORY
+@@ -19821,8 +19821,8 @@ Ability: Sturdy
+ - Thunder Shock
+ - Supersonic
+ 
+-Electrike
+-Level: 24
++Manectric
++Level: 26
+ 
+ Whismur
+ Level: 26
+@@ -19863,7 +19863,7 @@ Ability: Tough Claws
+ - Water Gun
+ 
+ Dewpider
+-Level: 26
++Level: 28
+ 
+ === TRAINER_MERIDIAN_SLUICE_ARDEN ===
+ Name: ARDEN
+@@ -19878,8 +19878,8 @@ Ability: Steam Engine
+ - Flame Charge
+ - Smack Down
+ 
+-Machop
+-Level: 27
++Machoke
++Level: 29
+ 
+ Electrike
+ Level: 29
+@@ -20059,7 +20059,7 @@ Ability: Rain Dish
+ - Astonish
+ 
+ Shroomish
+-Level: 25
++Level: 27
+ 
+ === TRAINER_MERIDIAN_FOGHORN_BESS ===
+ Name: BESS
+@@ -20218,7 +20218,7 @@ Music: Female
+ AI: Basic Trainer
+ 
+ Budew
+-Level: 12
++Level: 15
+ 
+ Lotad
+ Level: 15
+@@ -20234,8 +20234,8 @@ Gender: Male
+ Music: Male
+ AI: Basic Trainer
+ 
+-Lotad
+-Level: 12
++Lombre
++Level: 15
+ 
+ Shroomish
+ Level: 15
+@@ -20252,7 +20252,7 @@ Music: Intense
+ AI: Basic Trainer
+ 
+ Rolycoly
+-Level: 20
++Level: 25
+ 
+ Numel
+ Level: 25
+@@ -20296,7 +20296,7 @@ Ability: Guts
+ - Focus Energy
+ 
+ Wingull
+-Level: 12
++Level: 16
+ 
+ === TRAINER_MERIDIAN_PUMP_ETTA ===
+ Name: ETTA
+@@ -20314,10 +20314,10 @@ Ability: Hydration
+ - Mud Shot
+ 
+ Grimer
+-Level: 12
++Level: 16
+ 
+ Tentacool
+-Level: 13
++Level: 16
+ 
+ === TRAINER_MERIDIAN_PUMP_NIBS ===
+ Name: NIBS
+@@ -20486,8 +20486,8 @@ Gender: Male
+ Music: Male
+ AI: Basic Trainer
+ 
+-Rolycoly
+-Level: 17
++Carkol
++Level: 21
+ 
+ Mudbray
+ Level: 21
+@@ -20527,7 +20527,7 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Sandile
+-Level: 19
++Level: 24
+ 
+ Trapinch
+ Level: 24
+@@ -20575,7 +20575,7 @@ Ability: Soundproof
+ - Pound
+ 
+ Makuhita
+-Level: 27
++Level: 29
+ 
+ Binacle
+ Level: 30
+@@ -20600,8 +20600,8 @@ Ability: Sturdy
+ - Gyro Ball
+ - Tackle
+ 
+-Chinchou
+-Level: 25
++Lanturn
++Level: 27
+ 
+ === TRAINER_MERIDIAN_BARGE_HOB ===
+ Name: HOB
+@@ -20618,8 +20618,8 @@ Ability: Thick Fat
+ - Knock Off
+ - Arm Thrust
+ 
+-Machop
+-Level: 26
++Machoke
++Level: 28
+ 
+ === TRAINER_MERIDIAN_BARGE_GANN ===
+ Name: GANN
+@@ -20636,8 +20636,8 @@ Ability: Flame Body
+ - Smack Down
+ - Rapid Spin
+ 
+-Machop
+-Level: 27
++Machoke
++Level: 29
+ 
+ === TRAINER_MERIDIAN_WRACKFORD_JUNIOR_IVA ===
+ Name: IVA
+@@ -20655,7 +20655,7 @@ Ability: Swift Swim
+ - Echoed Voice
+ 
+ Surskit
+-Level: 26
++Level: 28
+ 
+ === TRAINER_MERIDIAN_WRACKFORD_JUNIOR_ORLA ===
+ Name: ORLA
+@@ -20673,7 +20673,7 @@ Ability: Thick Fat
+ - Charm
+ 
+ Chewtle
+-Level: 26
++Level: 28
+ 
+ === TRAINER_MERIDIAN_WRACKYARD_VENN ===
+ Name: VENN
+@@ -20691,7 +20691,7 @@ Ability: Intimidate
+ - Sand Tomb
+ 
+ Rolycoly
+-Level: 25
++Level: 27
+ 
+ Drilbur
+ Level: 27
+@@ -20738,7 +20738,7 @@ Ability: Cheek Pouch
+ - Tackle
+ 
+ Magnemite
+-Level: 26
++Level: 28
+ 
+ === TRAINER_MERIDIAN_WRACKYARD_GUS ===
+ Name: GUS
+@@ -20779,7 +20779,7 @@ Ability: Oblivious
+ - Amnesia
+ 
+ Machoke
+-Level: 30
++Level: 32
+ 
+ Magneton
+ Level: 33
+@@ -20805,10 +20805,10 @@ Ability: Lightning Rod
+ - Quick Attack
+ 
+ Electrike
+-Level: 27
++Level: 31
+ 
+-Magnemite
+-Level: 29
++Magneton
++Level: 31
+ 
+ === TRAINER_MERIDIAN_RELAY_HQ_WORKER_1 ===
+ Name: DREW
+@@ -20849,7 +20849,7 @@ Ability: Stamina
+ - Iron Defense
+ 
+ Machop
+-Level: 28
++Level: 30
+ 
+ === TRAINER_MERIDIAN_RELAY_HQ_WORKER_3 ===
+ Name: KENT
+@@ -20930,7 +20930,7 @@ Ability: Sturdy
+ - Thunder Wave
+ 
+ Flaaffy
+-Level: 30
++Level: 32
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_LIS ===
+ Name: LIS
+@@ -21111,7 +21111,7 @@ Ability: Guts
+ - Quick Attack
+ 
+ Taillow
+-Level: 36
++Level: 38
+ 
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_SHEAR ===
+ Name: SHEAR
+@@ -21127,8 +21127,8 @@ Ability: Flame Body
+ - Flame Charge
+ - Quick Attack
+ 
+-Corvisquire
+-Level: 36
++Corviknight
++Level: 38
+ 
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_KITE ===
+ Name: KITE
+@@ -21145,7 +21145,7 @@ Ability: Intimidate
+ - Quick Attack
+ 
+ Starly
+-Level: 36
++Level: 38
+ 
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_EIDER ===
+ Name: EIDER
+@@ -21162,7 +21162,7 @@ Ability: Keen Eye
+ - Wing Attack
+ 
+ Fletchinder
+-Level: 36
++Level: 38
+ 
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_HALE ===
+ Name: HALE
+@@ -21180,7 +21180,7 @@ Ability: Keen Eye
+ - Scary Face
+ 
+ Magnemite
+-Level: 37
++Level: 39
+ 
+ Electrike
+ Level: 40
+@@ -21205,7 +21205,7 @@ Ability: Sturdy
+ - Thunder Wave
+ 
+ Electrike
+-Level: 37
++Level: 39
+ 
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_LARK ===
+ Name: LARK
+@@ -21223,7 +21223,7 @@ Ability: Keen Eye
+ - Protect
+ 
+ Electrike
+-Level: 38
++Level: 40
+ 
+ Dedenne
+ Level: 41
+@@ -21313,7 +21313,7 @@ Ability: Snow Warning
+ - Razor Leaf
+ 
+ Swinub
+-Level: 39
++Level: 41
+ 
+ Corvisquire
+ Level: 41
+@@ -21504,7 +21504,7 @@ Ability: Thick Fat
+ - Body Slam
+ 
+ Spheal
+-Level: 40
++Level: 42
+ 
+ === TRAINER_MERIDIAN_MOOR_GARTH ===
+ Name: GARTH
+@@ -21675,7 +21675,7 @@ Ability: Intimidate
+ - Whirlwind
+ 
+ Piloswine
+-Level: 42
++Level: 44
+ 
+ Mudsdale
+ Level: 45
+@@ -22014,7 +22014,7 @@ Ability: Strong Jaw
+ - Razor Shell
+ 
+ Tentacool
+-Level: 44
++Level: 46
+ 
+ === TRAINER_MERIDIAN_HUSH_NOAM ===
+ Name: NOAM
+@@ -22032,7 +22032,7 @@ Ability: Tough Claws
+ - Slash
+ 
+ Binacle
+-Level: 44
++Level: 46
+ 
+ === TRAINER_MERIDIAN_HUSH_KERR ===
+ Name: KERR
+@@ -22050,7 +22050,7 @@ Ability: Swift Swim
+ - Aqua Jet
+ 
+ Tentacruel
+-Level: 44
++Level: 46
+ 
+ Barbaracle
+ Level: 47
+@@ -22075,7 +22075,7 @@ Ability: Volt Absorb
+ - Thunder Wave
+ 
+ Grimer
+-Level: 44
++Level: 46
+ 
+ Gastrodon
+ Level: 47
+@@ -22100,7 +22100,7 @@ Ability: Strong Jaw
+ - Jaw Lock
+ 
+ Machoke
+-Level: 45
++Level: 47
+ 
+ Lanturn
+ Level: 48
+@@ -22125,7 +22125,7 @@ Ability: Swift Swim
+ - Aqua Jet
+ 
+ Buizel
+-Level: 45
++Level: 47
+ 
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_TARN ===
+ Name: TARN
+@@ -22143,7 +22143,7 @@ Ability: Tough Claws
+ - Slash
+ 
+ Tentacool
+-Level: 46
++Level: 48
+ 
+ Gastrodon
+ Level: 48
+@@ -22190,7 +22190,7 @@ Ability: Natural Cure
+ - Recover
+ 
+ Grimer
+-Level: 46
++Level: 48
+ 
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN ===
+ Name: IVEN
+@@ -22268,7 +22268,7 @@ Ability: Clear Body
+ - Icy Wind
+ 
+ Seadra
+-Level: 46
++Level: 48
+ 
+ Pelipper
+ Level: 49
+@@ -22337,7 +22337,7 @@ Ability: Intimidate
+ - Crunch
+ 
+ Pelipper
+-Level: 48
++Level: 50
+ 
+ === TRAINER_MERIDIAN_VR_BRAM ===
+ Name: BRAM
+@@ -22355,7 +22355,7 @@ Ability: Inner Focus
+ - Venoshock
+ 
+ Roggenrola
+-Level: 48
++Level: 50
+ 
+ Golem
+ Level: 51
+@@ -22380,7 +22380,7 @@ Ability: Pure Power
+ - High Jump Kick
+ 
+ Duskull
+-Level: 49
++Level: 51
+ 
+ Sableye
+ Level: 52
