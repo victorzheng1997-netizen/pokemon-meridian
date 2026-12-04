@@ -55508,3 +55508,23 @@ diff --git a/src/field_effect.c b/src/field_effect.c
      return FALSE;
  }
  
+diff --git a/data/specials.inc b/data/specials.inc
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -664,3 +664,5 @@
+ 	def_special MeridianGetTrainingPrize
+ 	def_special MeridianHyperTrainingStatus
+ 	def_special MeridianHyperTrainForCap
++	def_special CountPartyNonEggMons
++	def_special MeridianTradeChartard
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -191,6 +191,7 @@
+ #define FLAG_DOCK_REJECTED_DEVON_GOODS       0x94
+ #define FLAG_DELIVERED_DEVON_GOODS           0x95
+ #define FLAG_RECEIVED_CONTEST_PASS           0x96 // Unused, leftover from R/S
++#define FLAG_MERIDIAN_TRADED_CHARTARD        FLAG_RECEIVED_CONTEST_PASS
+ #define FLAG_RECEIVED_CASTFORM               0x97
+ #define FLAG_RECEIVED_SUPER_ROD              0x98
+ #define FLAG_RUSTBORO_NPC_TRADE_COMPLETED    0x99

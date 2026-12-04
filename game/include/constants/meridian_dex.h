@@ -185,7 +185,10 @@
     F(METANG) \
     F(METAGROSS) \
     F(KYOGRE) \
-    F(GROUDON)
+    F(GROUDON) \
+    F(CHARMANDER) \
+    F(CHARMELEON) \
+    F(CHARIZARD)
 
 // Planning numbers stay outside the live dex until their entries are registered.
 #define MERIDIAN_DEX_RESERVED_DARKRAI 249

@@ -245,6 +245,15 @@ def script_sources(game, source_stages, item_requirements, starters, order):
             script = script.replace(f"finditem({item})", "")
 
         expected_gifts = 0
+        if path.parent.name == "MeridianBreakwater":
+            label = "MeridianBreakwater_ChartardTrade"
+            native = (game / "src/meridian_trade.c").read_text()
+            if (not any(obj["script"] == label for obj in events["object_events"])
+                    or "specialvar(VAR_RESULT, MeridianTradeChartard)" not in script
+                    or "SPECIES_CHARMANDER" not in native):
+                raise ValueError("Could not verify the Seabell Charmander trade")
+            pokemon["CHARMANDER"].append(
+                (0, "Seabell Town, one-time trade for a spare non-Egg Pokémon (shiny Chartard)"))
         if path.parent.name == "MeridianLab":
             gift = re.search(r"(?m)^script\(local\) MeridianLab_GiveStarters \{\n([\s\S]*?)^\}", script)
             gate = ("if (flag(FLAG_BADGE04_GET) && (!flag(FLAG_MERIDIAN_GIFT_STARTER_A) "

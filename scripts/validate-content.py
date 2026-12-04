@@ -996,6 +996,13 @@ def validate_dex(source_maps, badge_stages):
             periods[night] = entry["water_mons"]
 
     sources = {area.name: area for area in source_maps}
+    trader = sources["MeridianBreakwater"]
+    require(order[-3:] == ["CHARMANDER", "CHARMELEON", "CHARIZARD"],
+            "Chartard's evolutionary line must follow the released regional entries")
+    require(any(obj["script"] == "MeridianBreakwater_ChartardTrade" for obj in trader.objects)
+            and any(count == 0 and interaction_reachable(trader, "MeridianBreakwater_ChartardTrade", tiles)
+                    for count, tiles in badge_stages),
+            "The Chartard trade must be reachable before the Shoal Badge")
     for rod, (name, script, stage) in ROD_GIFTS.items():
         require(f"giveitem(ITEM_{rod.upper()})" in map_script(sources[name]),
                 f"{name}: missing {rod} gift")

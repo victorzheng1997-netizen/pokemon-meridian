@@ -46,8 +46,8 @@ def verify_integrity(
     checks: list[str] = []
 
     reg_count = data["meta"]["regional_dex_count"]
-    if reg_count != 183:
-        errors.append(f"Expected 183 regional Pokédex entries, got {reg_count}")
+    if reg_count != 186:
+        errors.append(f"Expected 186 regional Pokédex entries, got {reg_count}")
     if len(data["bosses"]["gyms"]) != 8:
         errors.append(f"Expected 8 Gym Leaders, got {len(data['bosses']['gyms'])}")
     if len(data["bosses"]["league"]) != 5:
@@ -56,7 +56,7 @@ def verify_integrity(
         errors.append(f"Expected 7 Frontier Brains, got {len(data['bosses']['brains'])}")
     if data["meta"]["placed_tms"] != 55:
         errors.append(f"Expected 55 placed TMs, got {data['meta']['placed_tms']}")
-    checks.append(f"Counts: 181 regional dex, 8 Gyms, 5 League, 7 Brains, {data['meta']['placed_tms']} TMs + {data['meta']['placed_hms']} HMs")
+    checks.append(f"Counts: {reg_count} regional dex, 8 Gyms, 5 League, 7 Brains, {data['meta']['placed_tms']} TMs + {data['meta']['placed_hms']} HMs")
 
     # 1. No species has any 0 base stat
     loc_ids = {l["id"] for l in data["locations"]}

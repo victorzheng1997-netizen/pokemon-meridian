@@ -87,3 +87,51 @@ script MeridianBreakwater_Gauge {
     }
     msgbox(format("A tag in LARCH's handwriting:\pLeave this running, please. I'll be here at first light, even if the gauge is the only thing awake.\p- LARCH"), MSGBOX_SIGN)
 }
+
+script MeridianBreakwater_ChartardTrade {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_TRADED_CHARTARD)) {
+        msgbox(format("How's Chartard? That little tail could light up the whole pier."))
+        release
+        end
+    }
+    specialvar(VAR_RESULT, CountPartyNonEggMons)
+    if (var(VAR_RESULT) < 2) {
+        msgbox(format("I've got a golden Charmander called Chartard. Want to trade someday? Bring a spare Pokémon when you come back."))
+        release
+        end
+    }
+    msgbox(format("See my golden Charmander? That's Chartard. I'd trade for any Pokémon you've got. Want to?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) != YES) {
+        release
+        end
+    }
+    closemessage
+    special(ChoosePartyMon)
+    if (var(VAR_0x8004) == PARTY_NOTHING_CHOSEN) {
+        release
+        end
+    }
+    specialvar(VAR_RESULT, ScriptGetPartyMonSpecies)
+    if (var(VAR_RESULT) == SPECIES_EGG) {
+        msgbox(format("Oh, an Egg! Keep it warm for me, will you?"))
+        release
+        end
+    }
+    bufferpartymonnick(STR_VAR_1, VAR_0x8004)
+    msgbox(format("Trade {STR_VAR_1} for Chartard? Anything it's holding comes with it."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        specialvar(VAR_RESULT, MeridianTradeChartard)
+        if (var(VAR_RESULT) == TRUE) {
+            callnative(UpdateFollowingPokemon)
+            playfanfare(MUS_OBTAIN_ITEM)
+            message(format("Chartard joined {PLAYER}'s party!"))
+            waitmessage
+            waitfanfare
+            waitbuttonpress
+            msgbox(format("Keep Chartard warm on the sea road. I'll take good care of your friend."))
+        }
+    }
+    release
+}
