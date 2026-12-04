@@ -88,8 +88,17 @@ These are the latest category scores per map, collected from every category tabl
 | Highmoor Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-highmoor-gym-hedge-columns-2026-12-03) |
 | Signal Tower 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
-| Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-signal-tower-3f-transmitter-2026-12-03) |
+| Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Signal Tower 4F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
+| Sleetfold Village | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Sleetfold Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Sleetfold House 1 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Sleetfold House 2 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Sleetfold Shepherd's House | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Storm Station 1F | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Storm Station 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Frostline Trail | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Coldrun Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-indoor-v-8-pass-2026-12-03) |
 | Moor Road | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -1652,3 +1661,20 @@ Checks on the built layouts:
 
 Still open: Sol's blind second check of these maps, batched with slice 3. All four maps clear 8, so slice 3 is unblocked.
 
+## Claude review: length pass slice 3, Sleetfold, Frostline and the Storm Station (2026-12-04)
+
+Personal Sol wired slice 3 in `18422039` (report `.local/qa/length/s3/REPORT.md`) on Claude's layouts from `e0bdaab4`. Claude's review fixes are in `cac16e6f`, and the reviewed ROM is `7042dccd` (shared engine, built from the working tree with Sol's pending egg change).
+
+Checks:
+- Sol's registered `scan-tile-pairs` run flagged 41 cells. Thirty-four were Frostline crag strokes stacked in ways the native maps never use. Claude regenerated the crag under native Sootopolis vertical and horizontal pair rules, gave the east wall above the gap the native end piece, and put the 3F shelf beside the 4F antenna machine. Six advisory flags remain, and all are accepted: Frostline (57,18) matches Cloudstep's corner, the 3F and 4F edge flags match the original 3F, and Sleetfold (15,11)/(16,12) is Route 119's own tree screen beside the Weather Institute. A Station 1F bookshelf move was reverted because it blocked (4,2), which the save lock caught.
+- The invisible-wall scan has no findings on any new map. `save_lock.py check` and `validate-content.py` pass on `7042dccd`.
+- Sol's native runs cover both old seam edges on FB15 saves, the Sleetfold–Frostline lanes, the sentries, Fly and whiteout, the Frostline met location, the Icehouse circuit with Continue, BRIGID and VANE.
+- Claude's own mGBA frames: `.local/qa/claude-length/s3/walk/sheet-*.png`.
+
+- **Sleetfold Village** (40×30, General + Fortree). The landmark is the native Route 119 Weather Institute set against a two-row rock wall, with its sand forecourt opening onto the arrival street. The clinic is the first building, and the Station is visible from the Cloudstep seam. Two sheep folds use Route 117's post fence, and the cairn is a Fortree boulder with a sign. The lane to Frostline rises past the Station's east side to the sentries. **R 8:** there's no pickup in the village. Held for the final pass, for example a hidden item in a fold.
+- **Clinic and houses.** The clinic is a byte copy of the standard Meridian clinic. The houses are native House1, House2 and Sootopolis House1, per Vic's slice 3 reuse rule.
+- **Storm Station 1F and 2F.** Both keep the Weather Institute's shell. 1F gets a three-console storm board, a moved bookshelf and re-placed desks, with four crew whose sight lines cover the lobby corridor and the desk lane. 2F alternates consoles and shelves along the top wall, and BRIGID's alcove is reached only through the pillar gap. **1F R 8:** the story rewards are on 2F, and 1F has none.
+- **Frostline Trail** (70×30, General + Sootopolis, snow). The route runs from the meadow up the snowfield stairs, along the lower terrace, over the ridge stairs and across the upper terrace into the Coldrun woods. The optional tarn basin holds a Coldrun-style still pool and a Big Pearl, and the way back is the same stairs. Grass pockets on both ends carry the snow-line table, and there are two side pickups. **V 8:** the plateau's outline is still rectangular, like Cloudstep's. Held for the final pass: a stepped rim or a broken bottom edge.
+- **Signal Tower 3F** keeps 9: the only change is the Space Center up-stair at (6–8,0–1). **4F** reuses the tower's machine as the antenna feed, with observation windows and a rail over HUSH TRENCH, chart tables and the bearing desk.
+
+Every new map and category clears 8. Sol's blind second check of the slice 2 and slice 3 maps is still open, as is the full campaign pacing (Task 17).
