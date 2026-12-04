@@ -23,3 +23,9 @@ The fix-pass queue from Vic's unguided RC1 run. RC1 is ROM `938508d4`. Each fix 
 | 15 | Screenshots: bad tile placement in the home (floating console, cut cabinet) and Saltbloom (plaza grass edge against sand) | Claude | bad tiles | fixed: home interior (and 3 cloned houses) `77c95009`; Saltbloom plaza edge `35ea6b38` |
 
 FB1 (`c1dbff0b`) and FB2 (`9127bb64`, story only) are installed on Vic's Desktop with his save carried over. Gym 2 (Isla 16/16/18) is unchanged until Vic reports on it.
+
+## Batch 2 (open)
+
+| # | Note | Owner | Class | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Reedbud: Vic couldn't tell how to lower the plank. Bess stands at (18,15), right in front of the sluice wheel (bg event at (18,14)), so the wheel reads as something on her head. Move Bess off the wheel's column and make the wheel read clearly | Sol (Bess's coordinates) + Claude (wheel tile) | should-fix | open |
