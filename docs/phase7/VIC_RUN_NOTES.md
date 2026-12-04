@@ -8,16 +8,18 @@ The fix-pass queue from Vic's unguided RC1 run. RC1 is ROM `938508d4`. Each fix 
 | --- | --- | --- | --- | --- |
 | 1 | Seabell: the lab looks like a normal house; make it read as a lab | Claude (map) | should-fix | layout done `77c95009`: Slateport museum block, door kept at (17,6) |
 | 2 | Seabell: give the rival a house; the town has only 2 buildings. Maybe add another building | Claude (map) + Sol (new interior, warps) | should-fix | layouts done `77c95009`: rival house (11,7) + cottage (23,7, Chartard trader); Sol wiring |
-| 3 | Backstory for the player and the rival | Vic picked A (harbor kids); Sol drafts, Claude edits | story | Sol drafting |
-| 4 | Rival's opening Rockruff Lv. 4 → Lv. 5 (`TRAINER_MERIDIAN_MARIN_OPENING`, `..._TERN`) | Sol | should-fix | open |
-| 5 | The rival vanishes after the first battle and the directions; make them walk out | Sol | should-fix | open |
-| 6 | Aunt June's heal at home gives no sign; add a fade, the heal jingle and a line | Sol | should-fix | open |
-| 7 | Prof. Larch needs a better reason to send the player out | Vic picked A; Sol drafts, Claude edits | story | Sol drafting |
+| 3 | Backstory for the player and the rival | Vic picked A (harbor kids); Sol drafts, Claude edits | story | FB2 `befcb5d1` (Desktop `9127bb64`) |
+| 4 | Rival's opening Rockruff Lv. 4 → Lv. 5 (`TRAINER_MERIDIAN_MARIN_OPENING`, `..._TERN`) | Sol | should-fix | FB1 |
+| 5 | The rival vanishes after the first battle and the directions; make them walk out | Sol | should-fix | FB1 |
+| 6 | Aunt June's heal at home gives no sign; add a fade, the heal jingle and a line | Sol | should-fix | FB1 |
+| 7 | Prof. Larch needs a better reason to send the player out | Vic picked A; Sol drafts, Claude edits | story | FB2 `befcb5d1` |
 | 8 | WASD + Q/E keys: already saved in Vic's mGBA config (`~/.config/mgba/config.ini`, `QT_K`); the friend's launcher should set the same keys when it has no config of its own | Claude (launcher) | release package | open |
-| 9 | Centers skip the nurse's Poké Ball machine animation. All 15 clinic nurse scripts are custom `HealPlayerParty` + fanfare | Sol (script) + Claude (machine metatile, if a layout needs one) | should-fix | open |
-| 10 | Friend's request: a first-town NPC trades a shiny Charmander nicknamed "Chartard" for any Pokémon, with no 1.5× traded-EXP bonus. Charmander isn't in the game yet, so the line goes into the dex | Sol | new content | Vic approved; Sol built `1e6b3d30` |
+| 9 | Centers skip the nurse's Poké Ball machine animation. All 15 clinic nurse scripts are custom `HealPlayerParty` + fanfare | Sol (script) + Claude (machine metatile, if a layout needs one) | should-fix | FB1 |
+| 10 | Friend's request: a first-town NPC trades a shiny Charmander nicknamed "Chartard" for any Pokémon, with no 1.5× traded-EXP bonus. Charmander isn't in the game yet, so the line goes into the dex | Sol | new content | Vic approved; FB1 `1e6b3d30` |
 | 11 | Invisible blocks: tiles that look walkable but aren't. Full collision scan | Claude | should-fix | early game done `35ea6b38` (scan in `.local/qa/claude-gate/fb1/`); rest of the game in later builds |
 | 12 | More towns and routes? | Vic | scope | shelved until after the run (Vic) |
-| 13 | No Poké Ball throw or send-out effect when a battle starts | Sol (investigate) | should-fix | open |
-| 14 | Gym 1 too easy: juniors Lv. 8–10, Gemma's ace Lv. 14 (Rockruff); Froakie Lv. 15 | Sol (balance, rerun the starter batches) | should-fix | open |
+| 13 | No Poké Ball throw or send-out effect when a battle starts | Sol (investigate) | should-fix | FB1 |
+| 14 | Gym 1 too easy: juniors Lv. 8–10, Gemma's ace Lv. 14 (Rockruff); Froakie Lv. 15 | Sol (balance, rerun the starter batches) | should-fix | FB1: Gemma 14/15/17, juniors 12–13 |
 | 15 | Screenshots: bad tile placement in the home (floating console, cut cabinet) and Saltbloom (plaza grass edge against sand) | Claude | bad tiles | fixed: home interior (and 3 cloned houses) `77c95009`; Saltbloom plaza edge `35ea6b38` |
+
+FB1 (`c1dbff0b`) and FB2 (`9127bb64`, story only) are installed on Vic's Desktop with his save carried over. Gym 2 (Isla 16/16/18) is unchanged until Vic reports on it.
