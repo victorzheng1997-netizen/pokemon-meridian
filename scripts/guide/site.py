@@ -1143,13 +1143,25 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     const caught = caughtSet.has(s.key);
     const statLabels = [["hp", "HP"], ["atk", "Atk"], ["def", "Def"], ["spa", "SpA"], ["spd", "SpD"], ["spe", "Spe"]];
 
-    const evoHtml = (s.evolves_from.length || s.evolutions.length) ? `
+    // Whole family: every root-to-last-stage path, so a first stage shows its final form too.
+    const evoPaths = (() => {
+      let root = s, guard = 0;
+      while (root.evolves_from.length && speciesByKey[root.evolves_from[0].from] && guard++ < 5) root = speciesByKey[root.evolves_from[0].from];
+      const paths = [];
+      const walk = (sp, path) => {
+        const kids = (sp.evolutions || []).filter(ev => speciesByKey[ev.to]);
+        if (!kids.length || path.length > 4) { paths.push(path); return; }
+        kids.forEach(ev => walk(speciesByKey[ev.to], [...path, { method: ev.method, key: ev.to }]));
+      };
+      walk(root, [{ key: root.key }]);
+      return paths.filter(p => p.length > 1);
+    })();
+    const evoNode = (k) => k === s.key
+      ? `<span class="evo-node current">${spriteImg(k, "sprite")}${esc(monName(k))}</span>`
+      : `<a class="evo-node" href="#pokemon/${k}">${spriteImg(k, "sprite")}${esc(monName(k))}</a>`;
+    const evoHtml = evoPaths.length ? `
       <section class="section"><h2>Evolution</h2>
-        <div class="evo">
-          ${s.evolves_from.map(ef => `<a class="evo-node" href="#pokemon/${ef.from}">${spriteImg(ef.from, "sprite")}${esc(monName(ef.from))}</a><span class="evo-step">${esc(ef.method)}</span>`).join("")}
-          <span class="evo-node current">${spriteImg(s.key, "sprite")}${esc(s.name)}</span>
-          ${s.evolutions.map(ev => `<span class="evo-step">${esc(ev.method)}</span><a class="evo-node" href="#pokemon/${ev.to}">${spriteImg(ev.to, "sprite")}${esc(monName(ev.to))}</a>`).join("")}
-        </div>
+        ${evoPaths.map(path => `<div class="evo">${path.map((st, i) => (i ? `<span class="evo-step">${esc(st.method)}</span>` : "") + evoNode(st.key)).join("")}</div>`).join("")}
       </section>` : "";
 
     const findHtml = s.locations.length ? `<div class="panel table-wrap"><table>
