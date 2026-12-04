@@ -40,7 +40,11 @@ script(local) MeridianBreakwater_TernMeet {
     setvar(VAR_TEMP_1, 1)
     msgbox(format("{RIVAL}: Phew! Everyone still in one piece? Good. Next time I'm not going easy on you!\pOh no, the gauges! I'm due by noon!\pSee that red roof up ROUTE 1? That's LANTERN CENTER. Last one there buys the Oran Berries!"))
     closemessage
+    hidefollower(0)
+    applymovement(LOCALID_MERIDIAN_TERN, moves(walk_right * 8))
+    waitmovement(0)
     removeobject(LOCALID_MERIDIAN_TERN)
+    callnative(UpdateFollowingPokemon)
     releaseall
     end
 }

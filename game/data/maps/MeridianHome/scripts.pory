@@ -4,7 +4,8 @@ script MeridianHome_Mara {
     lock
     faceplayer
     if (flag(FLAG_SYS_POKEMON_GET)) {
-        special(HealPlayerParty)
+        call(Common_EventScript_OutOfCenterPartyHeal)
+        incrementgamestat(GAME_STAT_RESTED_AT_HOME)
         if (flag(FLAG_BADGE01_GET)) {
             msgbox(format("AUNT JUNE: Look at that BADGE! Your partner looks proud enough to burst.\pCome in. You've both earned a rest."))
         } else {

@@ -55314,3 +55314,170 @@ diff --git a/src/strings.c b/src/strings.c
 +const u8 gText_FrontierFacilityAreInelegible[] = _(" are ineligible");
 
  const u8 gText_YesNo[] = _("YES\nNO");
+diff --git a/include/config/battle.h b/include/config/battle.h
+--- a/include/config/battle.h
++++ b/include/config/battle.h
+@@ -347,7 +347,7 @@
+ #define B_NEW_TERRAIN_BACKGROUNDS   FALSE      // If set to TRUE, uses new terrain backgrounds for Electric, Misty, Grassy and Psychic Terrain.
+ 
+ // Interface settings
+-#define B_FAST_INTRO_PKMN_TEXT              TRUE       // If set to TRUE, battle intro text prints at the same time as the animation of Pokémon, as opposing to waiting for the animation to end.
++#define B_FAST_INTRO_PKMN_TEXT              FALSE       // If set to TRUE, battle intro text prints at the same time as the animation of Pokémon, as opposing to waiting for the animation to end.
+ #define B_FAST_INTRO_NO_SLIDE               FALSE      // If set to TRUE, the slide animation that happens at the beginning of battles is skipped.
+ #define B_FAST_HP_DRAIN                     TRUE       // If set to TRUE, HP bars will move faster.
+ #define B_FAST_EXP_GROW                     TRUE       // If set to TRUE, EXP bars will move faster.
+diff --git a/src/battle_controllers.c b/src/battle_controllers.c
+--- a/src/battle_controllers.c
++++ b/src/battle_controllers.c
+@@ -1998,26 +1998,6 @@
+         HandleLowHpMusicChange(&party[gBattlerPartyIndexes[battler]], battler);
+ }
+ 
+-// In normal singles, if follower Pokémon exists, and the Pokémon following is being sent out, have it slide in instead of being thrown
+-static bool8 ShouldDoSlideInAnim(enum BattlerId battler)
+-{
+-    struct ObjectEvent *followerObj = GetFollowerObject();
+-    if (!followerObj || followerObj->invisible)
+-        return FALSE;
+-
+-    if (gBattleTypeFlags & (
+-        BATTLE_TYPE_LINK | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_FIRST_BATTLE |
+-        BATTLE_TYPE_SAFARI | BATTLE_TYPE_CATCH_TUTORIAL | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TWO_OPPONENTS |
+-        BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_RECORDED | BATTLE_TYPE_TRAINER_HILL)
+-    )
+-        return FALSE;
+-
+-    if (GetFirstLiveMon() != GetBattlerMon(battler))
+-        return FALSE;
+-
+-    return TRUE;
+-}
+-
+ void StartSendOutAnim(enum BattlerId battler, bool32 dontClearTransform, bool32 dontClearSubstituteBit, bool32 doSlideIn)
+ {
+     enum Species species;
+@@ -2898,7 +2878,7 @@
+     if (side == B_SIDE_PLAYER)
+     {
+         StoreSpriteCallbackInData6(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], SpriteCB_FreePlayerSpriteLoadMonSprite);
+-        StartSpriteAnim(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], ShouldDoSlideInAnim(battler) ? 2 : 1);
++        StartSpriteAnim(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], FALSE ? 2 : 1);
+     }
+     else
+     {
+@@ -2953,17 +2933,17 @@
+         if (TwoMonsAtSendOut(battler))
+         {
+             gBattleResources->bufferA[battler][1] = gBattlerPartyIndexes[battler];
+-            StartSendOutAnim(battler, FALSE, FALSE, ShouldDoSlideInAnim(battler));
++            StartSendOutAnim(battler, FALSE, FALSE, FALSE);
+ 
+             battlerPartner = battler ^ BIT_FLANK;
+             gBattleResources->bufferA[battlerPartner][1] = gBattlerPartyIndexes[battlerPartner];
+             BattleLoadMonSpriteGfx(GetBattlerMon(battlerPartner), battlerPartner);
+-            StartSendOutAnim(battlerPartner, FALSE, FALSE, ShouldDoSlideInAnim(battler));
++            StartSendOutAnim(battlerPartner, FALSE, FALSE, FALSE);
+         }
+         else
+         {
+             gBattleResources->bufferA[battler][1] = gBattlerPartyIndexes[battler];
+-            StartSendOutAnim(battler, FALSE, FALSE, ShouldDoSlideInAnim(battler));
++            StartSendOutAnim(battler, FALSE, FALSE, FALSE);
+         }
+         gBattlerControllerFuncs[battler] = (void*)(GetWordTaskArg(taskId, tControllerFunc_1));
+         DestroyTask(taskId);
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -10278,7 +10278,7 @@
+ Music: Rival Female
+ 
+ Rockruff
+-Level: 4
++Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Tackle
+ - Leer
+@@ -18732,7 +18732,7 @@
+ Music: Rival Male
+ 
+ Rockruff
+-Level: 4
++Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Tackle
+ - Leer
+@@ -18845,8 +18845,8 @@
+ AI: Basic Trainer
+ 
+ Geodude
+-Level: 10
+-- Rock Polish
++Level: 13
++- Rollout
+ - Defense Curl
+ - Tackle
+ 
+@@ -18859,24 +18859,24 @@
+ AI: Basic Trainer
+ 
+ Roggenrola
+-Level: 12
++Level: 14
+ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+ - Tackle
+-- Harden
++- Stealth Rock
+ 
+ Binacle
+-Level: 12
++Level: 15
+ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+ - Water Gun
+ - Scratch
+-- Withdraw
++- Fury Cutter
+ 
+ Rockruff
+-Level: 14
++Level: 17
+ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+ - Rock Throw
+ - Tackle
+-- Leer
++- Howl
+ 
+ === TRAINER_MERIDIAN_HOLLIS ===
+ Name: HOLLIS
+@@ -19973,13 +19973,13 @@
+ AI: Basic Trainer
+ 
+ Roggenrola
+-Level: 8
++Level: 12
+ Ability: Sturdy
+ - Tackle
+ - Harden
+ 
+ Rockruff
+-Level: 8
++Level: 13
+ Ability: Keen Eye
+ - Tackle
+ - Leer
+@@ -19993,13 +19993,13 @@
+ AI: Basic Trainer
+ 
+ Binacle
+-Level: 8
++Level: 13
+ Ability: Tough Claws
+ - Scratch
+ - Water Gun
+ 
+ Geodude
+-Level: 8
++Level: 12
+ Ability: Rock Head
+ - Tackle
+ - Defense Curl
