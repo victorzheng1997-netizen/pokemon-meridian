@@ -1,5 +1,24 @@
 mapscripts MeridianSleetfoldHouse3_MapScripts {}
 
 script MeridianSleetfoldHouse3_Keeper {
-    msgbox(format("The Wooloo always know when snow's coming. This morning they went into the folds without me."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_GIFT_RIOLU_EGG)) {
+        msgbox(format("The Wooloo always know when snow's coming. This morning they went into the folds without me."))
+    } else {
+        msgbox(format("A hiker left this Egg with me when the snow came in. His Lucario carried it down from the ridge.\pI've kept it in clean fleece. Would you take it along with you?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            setvar(VAR_0x8006, SPECIES_RIOLU)
+            call(MeridianGift_GiveEgg)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_MERIDIAN_GIFT_RIOLU_EGG)
+                msgbox(format("Keep the fleece. It gets cold once you're past the last fence."))
+            } else {
+                msgbox(format("Your party's full. I'll tuck it back in the fleece till you have room."))
+            }
+        } else {
+            msgbox(format("Of course. There's plenty of fleece here."))
+        }
+    }
+    release
 }

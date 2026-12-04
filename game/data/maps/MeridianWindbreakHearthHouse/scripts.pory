@@ -3,26 +3,6 @@ mapscripts MeridianWindbreakHearthHouse_MapScripts {}
 script MeridianWindbreakHearthHouse_Host {
     lock
     faceplayer
-    // Phase 7 piece 7: the Riolu Egg left by the stove.
-    if (!flag(FLAG_MERIDIAN_GIFT_RIOLU_EGG)) {
-        msgbox(format("Come in out of the wind! There's soup on the stove.\pA hiker left this Egg by the fire to keep it warm, then went over the pass without it.\pHis note says his Lucario guarded it the whole way up. It wants to travel, I think.\pWould you take it?"), MSGBOX_YESNO)
-        if (var(VAR_RESULT) == NO) {
-            msgbox(format("It's warm enough by the stove for now."))
-            release
-            end
-        }
-        setvar(VAR_0x8006, SPECIES_RIOLU)
-        call(MeridianGift_GiveEgg)
-        if (var(VAR_RESULT) == FALSE) {
-            msgbox(format("Your arms are full! Make room in your party and come back for it."))
-            release
-            end
-        }
-        setflag(FLAG_MERIDIAN_GIFT_RIOLU_EGG)
-        msgbox(format("Keep it close and keep walking. That's what the note said."))
-        release
-        end
-    }
     msgbox(format("Come in out of the wind! There's soup on the stove.\pHikers stop here all the time. I never know how many bowls to set out."))
     release
 }

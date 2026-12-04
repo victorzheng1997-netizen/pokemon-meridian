@@ -43976,8 +43976,8 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  
 -#define FLAG_UNUSED_0x88E                           (SYSTEM_FLAGS + 0x2E) // Unused Flag
 -#define FLAG_UNUSED_0x88F                           (SYSTEM_FLAGS + 0x2F) // Unused Flag
-+#define FLAG_MERIDIAN_GIFT_LARVITAR_EGG             (SYSTEM_FLAGS + 0x2E) // Larvitar Egg from the Old Quarry Road foreman
-+#define FLAG_MERIDIAN_GIFT_RIOLU_EGG                (SYSTEM_FLAGS + 0x2F) // Riolu Egg from the Windbreak Hearth House host
++#define FLAG_MERIDIAN_GIFT_LARVITAR_EGG             (SYSTEM_FLAGS + 0x2E) // One-time Larvitar Egg
++#define FLAG_MERIDIAN_GIFT_RIOLU_EGG                (SYSTEM_FLAGS + 0x2F) // One-time Riolu Egg
  
  #define FLAG_SYS_TV_HOME                            (SYSTEM_FLAGS + 0x30)
  #define FLAG_SYS_TV_WATCH                           (SYSTEM_FLAGS + 0x31)

@@ -19,7 +19,26 @@ script MeridianCopperholdBikeShop_Clerk {
 }
 
 script MeridianCopperholdBikeShop_Mechanic {
-    msgbox(format("I've put a new chain on this bike three times this week.\pThe hill roads chew right through them.\pWRACKYARD's gravel is even worse. Mind your tires out there!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_GIFT_LARVITAR_EGG)) {
+        msgbox(format("I've put a new chain on this bike three times this week.\pThe hill roads chew right through them.\pWRACKYARD's gravel is even worse. Mind your tires out there!"))
+    } else {
+        msgbox(format("This Egg came in a crate of ore from the old haul road. The foreman tucked it in his scarf.\pI can keep it warm here, but an Egg ought to travel. Would you take it?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            setvar(VAR_0x8006, SPECIES_LARVITAR)
+            call(MeridianGift_GiveEgg)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_MERIDIAN_GIFT_LARVITAR_EGG)
+                msgbox(format("There you go. Give it a few miles. The scarf can go back with the next crate."))
+            } else {
+                msgbox(format("Your party's full. I'll keep it warm in the scarf. Come back when you have room."))
+            }
+        } else {
+            msgbox(format("That's all right. It's warm enough here."))
+        }
+    }
+    release
 }
 
 script MeridianCopperholdBikeShop_Handbook {
