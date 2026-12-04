@@ -182,6 +182,8 @@ class Game(CARRY["Game"]):
             self.frame("04-wild-battle")
         self.tap("a", 18)
         check(controller("HandleInputChooseMove"), "Fight did not open manual move selection")
+        # The smoke test's Froakie knows Water Gun below Pound in the move menu.
+        self.tap("down", 18)
         self.tap("a", 100)
         check(not controller("HandleInputChooseMove"), "move input was not accepted")
         self.wait(self.idle, "a", 65, 150)
