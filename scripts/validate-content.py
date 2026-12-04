@@ -1640,7 +1640,7 @@ def validate(warning_limit=12, *, on_story_state=None):
     sedge = maps["MAP_MERIDIAN_SEDGE_FLATS"]
     cinder = maps["MAP_MERIDIAN_CINDER_QUAY"]
     kiln_gate = {(cinder.id, int(x), int(y)) for x, y in re.findall(
-        r"setmetatile\((\d+),\s*(\d+),\s*0x1C[89A],\s*TRUE\)", map_script(cinder)
+        r"setmetatile\((\d+),\s*(\d+),\s*0x1C[89C],\s*TRUE\)", map_script(cinder)
     )}
     require(len(kiln_gate) == 3 and all(cinder.walkable(x, y) for _, x, y in kiln_gate),
             "Cinder north cut must open three walkable freight gate tiles")

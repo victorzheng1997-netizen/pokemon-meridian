@@ -63569,3 +63569,102 @@ index a7f36669..845293d5 100644
  
  Sableye
  Level: 52
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+index 61d02002..7b97e45f 100644
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9404,8 +9404,8 @@
+     {
+       "id": "LAYOUT_MERIDIAN_SALTWICK_MART",
+       "name": "MeridianSaltwickMart_Layout",
+-      "width": 13,
+-      "height": 10,
++      "width": 11,
++      "height": 8,
+       "primary_tileset": "gTileset_Building",
+       "secondary_tileset": "gTileset_Shop",
+       "border_filepath": "data/layouts/MeridianSaltwickMart/border.bin",
+@@ -9481,8 +9481,8 @@
+     {
+       "id": "LAYOUT_MERIDIAN_REEDBUD_MART",
+       "name": "MeridianReedbudMart_Layout",
+-      "width": 13,
+-      "height": 10,
++      "width": 11,
++      "height": 8,
+       "primary_tileset": "gTileset_Building",
+       "secondary_tileset": "gTileset_Shop",
+       "border_filepath": "data/layouts/MeridianReedbudMart/border.bin",
+@@ -9536,8 +9536,8 @@
+     {
+       "id": "LAYOUT_MERIDIAN_CINDER_MART",
+       "name": "MeridianCinderMart_Layout",
+-      "width": 13,
+-      "height": 10,
++      "width": 11,
++      "height": 8,
+       "primary_tileset": "gTileset_Building",
+       "secondary_tileset": "gTileset_Shop",
+       "border_filepath": "data/layouts/MeridianCinderMart/border.bin",
+@@ -10785,8 +10785,8 @@
+     {
+       "id": "LAYOUT_MERIDIAN_COLDRUN_MART",
+       "name": "MeridianColdrunMart_Layout",
+-      "width": 13,
+-      "height": 10,
++      "width": 11,
++      "height": 8,
+       "primary_tileset": "gTileset_Building",
+       "secondary_tileset": "gTileset_Shop",
+       "border_filepath": "data/layouts/MeridianCinderMart/border.bin",
+diff --git a/src/overworld.c b/src/overworld.c
+index 4a0f785a..c627c6ba 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2367,19 +2367,19 @@ static bool32 SetContinueGameDestination(void)
+         [MAP_NUM(MAP_MERIDIAN_CENTER)] = {7, 5},
+         [MAP_NUM(MAP_MERIDIAN_CAUSEWAY)] = {41, 8},
+         [MAP_NUM(MAP_MERIDIAN_SALTWICK)] = {17, 12},
+-        [MAP_NUM(MAP_MERIDIAN_SALTWICK_MART)] = {6, 6},
++        [MAP_NUM(MAP_MERIDIAN_SALTWICK_MART)] = {4, 6},
+         [MAP_NUM(MAP_MERIDIAN_SALTWICK_CLINIC)] = {7, 5},
+         [MAP_NUM(MAP_MERIDIAN_SALTWICK_GYM)] = {7, 14},
+         [MAP_NUM(MAP_MERIDIAN_TIDE_CAVES)] = {14, 19},
+         [MAP_NUM(MAP_MERIDIAN_TIDETOP)] = {7, 6},
+         [MAP_NUM(MAP_MERIDIAN_REEDBUD)] = {7, 12},
+         [MAP_NUM(MAP_MERIDIAN_REEDBUD_CLINIC)] = {7, 5},
+-        [MAP_NUM(MAP_MERIDIAN_REEDBUD_MART)] = {6, 6},
++        [MAP_NUM(MAP_MERIDIAN_REEDBUD_MART)] = {4, 6},
+         [MAP_NUM(MAP_MERIDIAN_REEDBUD_GYM)] = {8, 14},
+         [MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS)] = {28, 12},
+         [MAP_NUM(MAP_MERIDIAN_CINDER_QUAY)] = {21, 12},
+         [MAP_NUM(MAP_MERIDIAN_CINDER_CLINIC)] = {7, 5},
+-        [MAP_NUM(MAP_MERIDIAN_CINDER_MART)] = {6, 6},
++        [MAP_NUM(MAP_MERIDIAN_CINDER_MART)] = {4, 6},
+         [MAP_NUM(MAP_MERIDIAN_CINDER_SHED)] = {9, 11},
+         [MAP_NUM(MAP_MERIDIAN_CINDER_GYM)] = {9, 16},
+         [MAP_NUM(MAP_MERIDIAN_SALTWICK_BRINE_HOUSE)] = {7, 8},
+@@ -2508,7 +2508,7 @@ static bool32 SetContinueGameDestination(void)
+         [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE6)] = {6, 8},
+         [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE7)] = {5, 6},
+         [MAP_NUM(MAP_MERIDIAN_COLDRUN_HOUSE8)] = {5, 6},
+-        [MAP_NUM(MAP_MERIDIAN_COLDRUN_MART)] = {6, 6},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_MART)] = {4, 6},
+         [MAP_NUM(MAP_MERIDIAN_TRENCH_HOLLOW)] = {13, 15},
+         [MAP_NUM(MAP_MERIDIAN_QUARRY_DEEP)] = {3, 15},
+     };
+@@ -2603,7 +2603,14 @@ static bool32 SetContinueGameDestination(void)
+     if (location->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN) && position.x == 11 && position.y == 26
+      && !FlagGet(FLAG_ITEM_MERIDIAN_COLDRUN_ICE_STONE))
+         position.x = 10;
++    // Old Mart layouts allowed saving on the west side of the new counter.
++    bool32 behindMartCounter = position.x < 2 && position.y < 4
++                            && (location->mapNum == MAP_NUM(MAP_MERIDIAN_CINDER_MART)
++                             || location->mapNum == MAP_NUM(MAP_MERIDIAN_REEDBUD_MART)
++                             || location->mapNum == MAP_NUM(MAP_MERIDIAN_SALTWICK_MART)
++                             || location->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN_MART));
+     if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
++     || behindMartCounter
+      || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY) && position.x == 1 && position.y == 7))
+     {
+         position = sResumePositions[location->mapNum];
