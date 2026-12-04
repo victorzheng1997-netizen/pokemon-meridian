@@ -28,4 +28,4 @@ FB1 (`c1dbff0b`) and FB2 (`9127bb64`, story only) are installed on Vic's Desktop
 
 | # | Note | Owner | Class | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Reedbud: Vic couldn't tell how to lower the plank. Bess stands at (18,15), right in front of the sluice wheel (bg event at (18,14)), so the wheel reads as something on her head. Move Bess off the wheel's column and make the wheel read clearly | Sol (Bess's coordinates) + Claude (wheel tile) | should-fix | open |
+| 1 | Reedbud: Vic couldn't tell how to lower the plank. Bess stands at (18,15), right in front of the sluice wheel (bg event at (18,14)), so the wheel reads as something on her head. Move Bess off the wheel's column and make the wheel read clearly. Vic also wants a sound effect when the wheel turns and the plank drops | Sol (Bess's coordinates) + Claude (wheel tile) | should-fix | open |
