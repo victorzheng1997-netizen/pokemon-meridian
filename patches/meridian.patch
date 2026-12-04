@@ -56528,3 +56528,5749 @@ index 9119e720..8976b038 100644
  - Leer
  
  Staravia
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 8976b038..de7db789 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -246,12 +246,15 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Masquerain
+-Level: 31
++Level: 33
+ Ability: Intimidate
+ - Bubble Beam
+ - Icy Wind
+ - Stun Spore
+ 
++Wingull
++Level: 31
++
+ === TRAINER_MERIDIAN_PIP_GLACIER ===
+ Name: PIP
+ Class: Youngster
+@@ -261,13 +264,16 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Masquerain
+-Level: 45
++Level: 47
+ Ability: Intimidate
+ - Air Slash
+ - Bug Buzz
+ - Shadow Ball
+ - Stun Spore
+ 
++Wingull
++Level: 45
++
+ === TRAINER_MERIDIAN_PIP_CHAMPION ===
+ Name: PIP
+ Class: Youngster
+@@ -306,14 +312,14 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Araquanid
+-Level: 29
++Level: 31
+ Ability: Water Bubble
+ - Bug Bite
+ - Bubble Beam
+ - Reflect
+ 
+ Pelipper
+-Level: 31
++Level: 33
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -521,7 +527,7 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Araquanid
+-Level: 43
++Level: 45
+ Ability: Water Bubble
+ - Lunge
+ - Waterfall
+@@ -529,7 +535,7 @@ Ability: Water Bubble
+ - Reflect
+ 
+ Pelipper
+-Level: 45
++Level: 47
+ Ability: Keen Eye
+ - Air Slash
+ - Water Pulse
+@@ -711,12 +717,15 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Masquerain
+-Level: 31
++Level: 33
+ Ability: Intimidate
+ - Air Cutter
+ - Icy Wind
+ - Stun Spore
+ 
++Wingull
++Level: 31
++
+ === TRAINER_ROSE_2 ===
+ Name: ROSE
+ Class: Aroma Lady
+@@ -823,13 +832,16 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Masquerain
+-Level: 45
++Level: 47
+ Ability: Intimidate
+ - Air Slash
+ - Bug Buzz
+ - Energy Ball
+ - Stun Spore
+ 
++Wingull
++Level: 45
++
+ === TRAINER_MERIDIAN_KITTO_CHAMPION ===
+ Name: KITTO
+ Class: Bug Catcher
+@@ -1050,12 +1062,15 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gastrodon
+-Level: 31
++Level: 33
+ Ability: Sticky Hold
+ - Water Pulse
+ - Earthquake
+ - Harden
+ 
++Wingull
++Level: 31
++
+ === TRAINER_MERIDIAN_FISHER_BRAM_GLACIER ===
+ Name: BRAM
+ Class: Fisherman
+@@ -1065,13 +1080,16 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gastrodon
+-Level: 45
++Level: 47
+ Ability: Sticky Hold
+ - Waterfall
+ - Earth Power
+ - Strength
+ - Harden
+ 
++Wingull
++Level: 45
++
+ === TRAINER_LOLA_2 ===
+ Name: LOLA
+ Class: Tuber F
+@@ -1603,12 +1621,15 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Breloom
+-Level: 31
++Level: 33
+ Ability: Effect Spore
+ - Force Palm
+ - Mega Drain
+ - Stun Spore
+ 
++Wingull
++Level: 31
++
+ === TRAINER_MARY ===
+ Name: MARY
+ Class: Cooltrainer
+@@ -1667,13 +1688,16 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Breloom
+-Level: 45
++Level: 47
+ Ability: Effect Spore
+ - Seed Bomb
+ - Brick Break
+ - Strength
+ - Stun Spore
+ 
++Wingull
++Level: 45
++
+ === TRAINER_KEIRA ===
+ Name: KEIRA
+ Class: Cooltrainer
+@@ -1934,14 +1958,14 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Palpitoad
+-Level: 29
++Level: 31
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mud Shot
+ - Round
+ 
+ Azumarill
+-Level: 31
++Level: 33
+ Ability: Huge Power
+ - Bubble Beam
+ - Play Rough
+@@ -1956,7 +1980,7 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Seismitoad
+-Level: 43
++Level: 45
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mud Shot
+@@ -1964,7 +1988,7 @@ Ability: Swift Swim
+ - Ice Punch
+ 
+ Azumarill
+-Level: 45
++Level: 47
+ Ability: Huge Power
+ - Waterfall
+ - Play Rough
+@@ -2504,12 +2528,15 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lombre
+-Level: 31
++Level: 33
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mega Drain
+ - Leech Seed
+ 
++Wingull
++Level: 31
++
+ === TRAINER_GARRET ===
+ Name: GARRET
+ Class: Rich Boy
+@@ -2713,13 +2740,16 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Ludicolo
+-Level: 45
++Level: 47
+ Ability: Rain Dish
+ - Waterfall
+ - Mega Drain
+ - Zen Headbutt
+ - Leech Seed
+ 
++Wingull
++Level: 45
++
+ === TRAINER_MERIDIAN_MARSH_LASS_CHAMPION ===
+ Name: FERN
+ Class: Lass
+@@ -2745,12 +2775,15 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+-Level: 31
++Level: 33
+ Ability: Damp
+ - Water Pulse
+ - Mud Shot
+ - Yawn
+ 
++Wingull
++Level: 31
++
+ === TRAINER_MERIDIAN_INLET_FISHER_GLACIER ===
+ Name: RILL
+ Class: Fisherman
+@@ -2760,13 +2793,16 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+-Level: 45
++Level: 47
+ Ability: Damp
+ - Waterfall
+ - Earthquake
+ - Strength
+ - Yawn
+ 
++Wingull
++Level: 45
++
+ === TRAINER_TONY_1 ===
+ Name: TONY
+ Class: Swimmer M
+@@ -2805,12 +2841,15 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Binacle
+-Level: 31
++Level: 33
+ Ability: Tough Claws
+ - Ancient Power
+ - Water Pulse
+ - Rock Polish
+ 
++Wingull
++Level: 31
++
+ === TRAINER_MERIDIAN_SANDBAR_FISHER_GLACIER ===
+ Name: WALT
+ Class: Fisherman
+@@ -2820,13 +2859,16 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Barbaracle
+-Level: 45
++Level: 47
+ Ability: Tough Claws
+ - Razor Shell
+ - Rock Slide
+ - Strength
+ - Rock Polish
+ 
++Wingull
++Level: 45
++
+ === TRAINER_MERIDIAN_SANDBAR_FISHER_CHAMPION ===
+ Name: WALT
+ Class: Fisherman
+@@ -2852,14 +2894,14 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Graveler
+-Level: 29
++Level: 31
+ Ability: Rock Head
+ - Bulldoze
+ - Smack Down
+ - Rock Polish
+ 
+ Boldore
+-Level: 31
++Level: 33
+ Ability: Sturdy
+ - Smack Down
+ - Headbutt
+@@ -2874,7 +2916,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Graveler
+-Level: 43
++Level: 45
+ Ability: Rock Head
+ - Rock Slide
+ - Bulldoze
+@@ -2882,7 +2924,7 @@ Ability: Rock Head
+ - Rock Polish
+ 
+ Gigalith
+-Level: 45
++Level: 47
+ Ability: Sturdy
+ - Rock Slide
+ - Strength
+@@ -2922,14 +2964,14 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+-Level: 29
++Level: 31
+ Ability: Inner Focus
+ - Cross Poison
+ - Secret Power
+ - Tailwind
+ 
+ Gastrodon
+-Level: 31
++Level: 33
+ Ability: Sticky Hold
+ - Water Pulse
+ - Earthquake
+@@ -2944,7 +2986,7 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+-Level: 43
++Level: 45
+ Ability: Inner Focus
+ - Cross Poison
+ - Shadow Ball
+@@ -2952,7 +2994,7 @@ Ability: Inner Focus
+ - Tailwind
+ 
+ Gastrodon
+-Level: 45
++Level: 47
+ Ability: Sticky Hold
+ - Waterfall
+ - Earth Power
+@@ -2992,14 +3034,14 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Graveler
+-Level: 29
++Level: 31
+ Ability: Rock Head
+ - Bulldoze
+ - Smack Down
+ - Rock Polish
+ 
+ Carkol
+-Level: 31
++Level: 33
+ Ability: Steam Engine
+ - Ancient Power
+ - Flame Charge
+@@ -3014,7 +3056,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Graveler
+-Level: 43
++Level: 45
+ Ability: Rock Head
+ - Rock Slide
+ - Bulldoze
+@@ -3022,7 +3064,7 @@ Ability: Rock Head
+ - Rock Polish
+ 
+ Coalossal
+-Level: 45
++Level: 47
+ Ability: Flame Body
+ - Fire Punch
+ - Rock Slide
+@@ -3062,12 +3104,15 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Staravia
+-Level: 31
++Level: 33
+ Ability: Intimidate
+ - Secret Power
+ - Steel Wing
+ - Quick Attack
+ 
++Wingull
++Level: 31
++
+ === TRAINER_MERIDIAN_HOLLIS_GLACIER ===
+ Name: HOLLIS
+ Class: Camper
+@@ -3077,13 +3122,16 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Staraptor
+-Level: 45
++Level: 47
+ Ability: Intimidate
+ - Secret Power
+ - Brave Bird
+ - Steel Wing
+ - Quick Attack
+ 
++Wingull
++Level: 45
++
+ === TRAINER_MERIDIAN_HOLLIS_CHAMPION ===
+ Name: HOLLIS
+ Class: Camper
+@@ -3109,12 +3157,15 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Scolipede
+-Level: 31
++Level: 33
+ Ability: Poison Point
+ - Bug Bite
+ - Poison Tail
+ - Screech
+ 
++Wingull
++Level: 31
++
+ === TRAINER_MERIDIAN_REN_GLACIER ===
+ Name: REN
+ Class: Bug Catcher
+@@ -3124,13 +3175,16 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Scolipede
+-Level: 45
++Level: 47
+ Ability: Poison Point
+ - Bug Bite
+ - Poison Tail
+ - Strength
+ - Screech
+ 
++Wingull
++Level: 45
++
+ === TRAINER_MERIDIAN_REN_CHAMPION ===
+ Name: REN
+ Class: Bug Catcher
+@@ -3229,12 +3283,15 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Luxray
+-Level: 31
++Level: 33
+ Ability: Rivalry
+ - Spark
+ - Secret Power
+ - Thunder Wave
+ 
++Wingull
++Level: 31
++
+ === TRAINER_MERIDIAN_TIDETOP_POSY_GLACIER ===
+ Name: POSY
+ Class: Lass
+@@ -3244,13 +3301,16 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Luxray
+-Level: 45
++Level: 47
+ Ability: Rivalry
+ - Discharge
+ - Crunch
+ - Strength
+ - Thunder Wave
+ 
++Wingull
++Level: 45
++
+ === TRAINER_MERIDIAN_TIDETOP_POSY_CHAMPION ===
+ Name: POSY
+ Class: Lass
+@@ -3801,12 +3861,15 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Hariyama
+-Level: 31
++Level: 33
+ Ability: Thick Fat
+ - Force Palm
+ - Secret Power
+ - Fake Out
+ 
++Wingull
++Level: 31
++
+ === TRAINER_MERIDIAN_TIDETOP_OATES_GLACIER ===
+ Name: OATES
+ Class: Hiker
+@@ -3816,13 +3879,16 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Hariyama
+-Level: 45
++Level: 47
+ Ability: Thick Fat
+ - Brick Break
+ - Strength
+ - Thunder Punch
+ - Fake Out
+ 
++Wingull
++Level: 45
++
+ === TRAINER_JUSTIN ===
+ Name: JUSTIN
+ Class: Camper
+@@ -3980,12 +4046,15 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+-Level: 31
++Level: 33
+ Ability: Damp
+ - Mud Shot
+ - Water Pulse
+ - Yawn
+ 
++Wingull
++Level: 31
++
+ === TRAINER_MERIDIAN_TIDETOP_PERCY_GLACIER ===
+ Name: PERCY
+ Class: Fisherman
+@@ -3995,13 +4064,16 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+-Level: 45
++Level: 47
+ Ability: Damp
+ - Waterfall
+ - Mud Shot
+ - Strength
+ - Yawn
+ 
++Wingull
++Level: 45
++
+ === TRAINER_JEFFREY_1 ===
+ Name: JEFFREY
+ Class: Bug Maniac
+@@ -4144,14 +4216,14 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+-Level: 29
++Level: 31
+ Ability: Damp
+ - Mud Shot
+ - Water Pulse
+ - Yawn
+ 
+ Palpitoad
+-Level: 31
++Level: 33
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mud Shot
+@@ -4324,7 +4396,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Quagsire
+-Level: 43
++Level: 45
+ Ability: Damp
+ - Waterfall
+ - Mud Shot
+@@ -4332,7 +4404,7 @@ Ability: Damp
+ - Yawn
+ 
+ Seismitoad
+-Level: 45
++Level: 47
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mud Shot
+@@ -4649,35 +4721,35 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Magneton
+-Level: 51
++Level: 54
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+ - Thunder Wave
+ 
+ Skarmory
+-Level: 50
++Level: 53
+ Ability: Sturdy
+ - Steel Wing
+ - Drill Peck
+ - Spikes
+ 
+ Aggron
+-Level: 52
++Level: 55
+ Ability: Rock Head
+ - Iron Head
+ - Rock Slide
+ - Earthquake
+ 
+ Bronzong
+-Level: 52
++Level: 55
+ Ability: Levitate
+ - Gyro Ball
+ - Extrasensory
+ - Iron Defense
+ 
+-Excadrill
+-Level: 53
++Excadrill @ Persim Berry
++Level: 56
+ Ability: Mold Breaker
+ - Earthquake
+ - Metal Claw
+@@ -4694,7 +4766,7 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Sableye
+-Level: 49
++Level: 52
+ Ability: Keen Eye
+ - Fake Out
+ - Foul Play
+@@ -4702,28 +4774,28 @@ Ability: Keen Eye
+ - Recover
+ 
+ Banette
+-Level: 49
++Level: 52
+ Ability: Insomnia
+ - Shadow Ball
+ - Sucker Punch
+ - Will-O-Wisp
+ 
+ Dusclops
+-Level: 50
++Level: 53
+ Ability: Pressure
+ - Night Shade
+ - Will-O-Wisp
+ - Shadow Sneak
+ 
+ Mismagius
+-Level: 50
++Level: 53
+ Ability: Levitate
+ - Shadow Ball
+ - Power Gem
+ - Mystical Fire
+ 
+ Dusknoir
+-Level: 51
++Level: 54
+ Ability: Pressure
+ - Shadow Punch
+ - Ice Punch
+@@ -4740,35 +4812,35 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mawile
+-Level: 54
++Level: 57
+ Ability: Intimidate
+ - Play Rough
+ - Iron Head
+ - Crunch
+ 
+ Azumarill
+-Level: 55
++Level: 58
+ Ability: Huge Power
+ - Play Rough
+ - Aqua Tail
+ - Superpower
+ 
+ Clefable
+-Level: 55
++Level: 58
+ Ability: Magic Guard
+ - Moonblast
+ - Moonlight
+-- Stored Power
++- Psychic
+ 
+ Gardevoir
+-Level: 56
++Level: 59
+ Ability: Trace
+ - Moonblast
+ - Psychic
+ - Calm Mind
+ 
+ Sylveon
+-Level: 57
++Level: 60
+ Ability: Cute Charm
+ - Moonblast
+ - Light Screen
+@@ -4784,35 +4856,35 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Altaria
+-Level: 52
++Level: 55
+ Ability: Natural Cure
+ - Dragon Pulse
+ - Moonblast
+ - Cotton Guard
+ 
+ Flygon
+-Level: 53
++Level: 56
+ Ability: Levitate
+ - Dragon Claw
+ - Earthquake
+ - Crunch
+ 
+ Haxorus
+-Level: 54
++Level: 57
+ Ability: Mold Breaker
+ - Dragon Claw
+ - Crunch
+ - Scary Face
+ 
+ Dragonite
+-Level: 55
++Level: 58
+ Ability: Inner Focus
+ - Dragon Rush
+ - Hurricane
+ - Aqua Tail
+ 
+ Salamence
+-Level: 55
++Level: 58
+ Ability: Intimidate
+ - Dragon Claw
+ - Headbutt
+@@ -5676,14 +5748,14 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Shellos
+-Level: 29
++Level: 31
+ Ability: Sticky Hold
+ - Water Pulse
+ - Ancient Power
+ - Harden
+ 
+ Floatzel
+-Level: 31
++Level: 33
+ Ability: Swift Swim
+ - Water Pulse
+ - Ice Fang
+@@ -6000,7 +6072,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gastrodon
+-Level: 43
++Level: 45
+ Ability: Sticky Hold
+ - Waterfall
+ - Earth Power
+@@ -6008,7 +6080,7 @@ Ability: Sticky Hold
+ - Harden
+ 
+ Floatzel
+-Level: 45
++Level: 47
+ Ability: Swift Swim
+ - Waterfall
+ - Crunch
+@@ -6156,14 +6228,14 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lombre
+-Level: 29
++Level: 31
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mega Drain
+ - Leech Seed
+ 
+ Roselia
+-Level: 31
++Level: 33
+ Ability: Natural Cure
+ - Mega Drain
+ - Sludge Bomb
+@@ -6178,7 +6250,7 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lombre
+-Level: 43
++Level: 45
+ Ability: Swift Swim
+ - Waterfall
+ - Mega Drain
+@@ -6186,7 +6258,7 @@ Ability: Swift Swim
+ - Leech Seed
+ 
+ Roserade
+-Level: 45
++Level: 47
+ Ability: Natural Cure
+ - Sludge Bomb
+ - Petal Blizzard
+@@ -6315,14 +6387,14 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Masquerain
+-Level: 29
++Level: 31
+ Ability: Intimidate
+ - Bubble Beam
+ - Icy Wind
+ - Quick Attack
+ 
+ Scolipede
+-Level: 31
++Level: 33
+ Ability: Poison Point
+ - Bug Bite
+ - Poison Tail
+@@ -6338,7 +6410,7 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 55
++Level: 58
+ Ability: Drizzle
+ - Air Slash
+ - Water Pulse
+@@ -6346,35 +6418,35 @@ Ability: Drizzle
+ - Protect
+ 
+ Lanturn
+-Level: 55
++Level: 58
+ Ability: Volt Absorb
+ - Discharge
+ - Surf
+ - Confuse Ray
+ 
+ Drednaw
+-Level: 56
++Level: 59
+ Ability: Swift Swim
+ - Liquidation
+ - Rock Slide
+ - Crunch
+ 
+ Kingdra
+-Level: 56
++Level: 59
+ Ability: Sniper
+ - Dragon Pulse
+ - Surf
+ - Ice Beam
+ 
+ Lapras
+-Level: 57
++Level: 60
+ Ability: Water Absorb
+ - Ice Beam
+ - Surf
+ - Body Slam
+ 
+ Metagross
+-Level: 59
++Level: 62
+ Ability: Clear Body
+ - Meteor Mash
+ - Zen Headbutt
+@@ -6390,7 +6462,7 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Masquerain
+-Level: 43
++Level: 45
+ Ability: Intimidate
+ - Air Slash
+ - Shadow Ball
+@@ -6398,7 +6470,7 @@ Ability: Intimidate
+ - Quick Attack
+ 
+ Scolipede
+-Level: 45
++Level: 47
+ Ability: Poison Point
+ - Bug Bite
+ - Poison Tail
+@@ -6438,14 +6510,14 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Floatzel
+-Level: 29
++Level: 31
+ Ability: Swift Swim
+ - Water Pulse
+ - Ice Fang
+ - Quick Attack
+ 
+ Azumarill
+-Level: 31
++Level: 33
+ Ability: Huge Power
+ - Bubble Beam
+ - Play Rough
+@@ -6481,7 +6553,7 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Floatzel
+-Level: 43
++Level: 45
+ Ability: Swift Swim
+ - Waterfall
+ - Crunch
+@@ -6489,7 +6561,7 @@ Ability: Swift Swim
+ - Quick Attack
+ 
+ Azumarill
+-Level: 45
++Level: 47
+ Ability: Huge Power
+ - Waterfall
+ - Play Rough
+@@ -6529,28 +6601,28 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Carkol
+-Level: 25
++Level: 27
+ Ability: Steam Engine
+ - Ancient Power
+ - Flame Charge
+ - Rock Polish
+ 
+ Numel
+-Level: 27
++Level: 29
+ Ability: Simple
+ - Bulldoze
+ - Ember
+ - Secret Power
+ 
+ Mudbray
+-Level: 29
++Level: 31
+ Ability: Stamina
+ - Bulldoze
+ - Stomp
+ - Iron Defense
+ 
+ Carkol
+-Level: 31
++Level: 33
+ Ability: Steam Engine
+ - Ancient Power
+ - Flame Charge
+@@ -6565,7 +6637,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Coalossal
+-Level: 39
++Level: 41
+ Ability: Flame Body
+ - Fire Punch
+ - Rock Slide
+@@ -6573,7 +6645,7 @@ Ability: Flame Body
+ - Rock Polish
+ 
+ Camerupt
+-Level: 41
++Level: 43
+ Ability: Magma Armor
+ - Lava Plume
+ - Earth Power
+@@ -6581,7 +6653,7 @@ Ability: Magma Armor
+ - Yawn
+ 
+ Mudsdale
+-Level: 43
++Level: 45
+ Ability: Stamina
+ - Bulldoze
+ - Strength
+@@ -6589,7 +6661,7 @@ Ability: Stamina
+ - Iron Defense
+ 
+ Coalossal
+-Level: 45
++Level: 47
+ Ability: Flame Body
+ - Fire Punch
+ - Rock Slide
+@@ -6645,21 +6717,21 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Growlithe
+-Level: 27
++Level: 29
+ Ability: Intimidate
+ - Flame Wheel
+ - Secret Power
+ - Agility
+ 
+ Mudbray
+-Level: 29
++Level: 31
+ Ability: Stamina
+ - Bulldoze
+ - Stomp
+ - Iron Defense
+ 
+ Carkol
+-Level: 31
++Level: 33
+ Ability: Steam Engine
+ - Ancient Power
+ - Flame Charge
+@@ -6770,7 +6842,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Growlithe
+-Level: 41
++Level: 43
+ Ability: Intimidate
+ - Fire Fang
+ - Crunch
+@@ -6778,7 +6850,7 @@ Ability: Intimidate
+ - Agility
+ 
+ Mudsdale
+-Level: 43
++Level: 45
+ Ability: Stamina
+ - Bulldoze
+ - Strength
+@@ -6786,7 +6858,7 @@ Ability: Stamina
+ - Iron Defense
+ 
+ Coalossal
+-Level: 45
++Level: 47
+ Ability: Flame Body
+ - Fire Punch
+ - Rock Slide
+@@ -6834,21 +6906,21 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Loudred
+-Level: 27
++Level: 29
+ Ability: Soundproof
+ - Stomp
+ - Water Pulse
+ - Secret Power
+ 
+ Boldore
+-Level: 29
++Level: 31
+ Ability: Sturdy
+ - Smack Down
+ - Headbutt
+ - Sand Attack
+ 
+ Loudred
+-Level: 31
++Level: 33
+ Ability: Soundproof
+ - Stomp
+ - Water Pulse
+@@ -6941,7 +7013,7 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Exploud
+-Level: 41
++Level: 43
+ Ability: Soundproof
+ - Strength
+ - Crunch
+@@ -6949,7 +7021,7 @@ Ability: Soundproof
+ - Screech
+ 
+ Boldore
+-Level: 43
++Level: 45
+ Ability: Sturdy
+ - Rock Slide
+ - Strength
+@@ -6957,7 +7029,7 @@ Ability: Sturdy
+ - Sand Attack
+ 
+ Exploud
+-Level: 45
++Level: 47
+ Ability: Soundproof
+ - Strength
+ - Crunch
+@@ -7234,21 +7306,21 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Sandile
+-Level: 27
++Level: 29
+ Ability: Moxie
+ - Crunch
+ - Earthquake
+ - Sand Attack
+ 
+ Mudbray
+-Level: 29
++Level: 31
+ Ability: Stamina
+ - Bulldoze
+ - Stomp
+ - Iron Defense
+ 
+ Carkol
+-Level: 31
++Level: 33
+ Ability: Steam Engine
+ - Ancient Power
+ - Flame Charge
+@@ -7315,7 +7387,7 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Krookodile
+-Level: 41
++Level: 43
+ Ability: Moxie
+ - Crunch
+ - Earthquake
+@@ -7323,7 +7395,7 @@ Ability: Moxie
+ - Sand Attack
+ 
+ Mudsdale
+-Level: 43
++Level: 45
+ Ability: Stamina
+ - Bulldoze
+ - Strength
+@@ -7331,7 +7403,7 @@ Ability: Stamina
+ - Iron Defense
+ 
+ Coalossal
+-Level: 45
++Level: 47
+ Ability: Flame Body
+ - Fire Punch
+ - Rock Slide
+@@ -7379,21 +7451,21 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Torkoal
+-Level: 27
++Level: 29
+ Ability: White Smoke
+ - Flame Wheel
+ - Secret Power
+ - Facade
+ 
+ Numel
+-Level: 29
++Level: 31
+ Ability: Simple
+ - Bulldoze
+ - Ember
+ - Secret Power
+ 
+ Growlithe
+-Level: 31
++Level: 33
+ Ability: Intimidate
+ - Flame Wheel
+ - Retaliate
+@@ -7421,7 +7493,7 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Torkoal
+-Level: 41
++Level: 43
+ Ability: White Smoke
+ - Lava Plume
+ - Strength
+@@ -7429,7 +7501,7 @@ Ability: White Smoke
+ - Iron Defense
+ 
+ Camerupt
+-Level: 43
++Level: 45
+ Ability: Magma Armor
+ - Lava Plume
+ - Earth Power
+@@ -7437,7 +7509,7 @@ Ability: Magma Armor
+ - Yawn
+ 
+ Arcanine
+-Level: 45
++Level: 47
+ Ability: Intimidate
+ - Flame Wheel
+ - Extreme Speed
+@@ -7630,14 +7702,14 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Graveler
+-Level: 29
++Level: 31
+ Ability: Rock Head
+ - Bulldoze
+ - Smack Down
+ - Rock Polish
+ 
+ Boldore
+-Level: 31
++Level: 33
+ Ability: Sturdy
+ - Smack Down
+ - Headbutt
+@@ -7652,7 +7724,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Graveler
+-Level: 43
++Level: 45
+ Ability: Rock Head
+ - Rock Slide
+ - Bulldoze
+@@ -7660,7 +7732,7 @@ Ability: Rock Head
+ - Rock Polish
+ 
+ Gigalith
+-Level: 45
++Level: 47
+ Ability: Sturdy
+ - Rock Slide
+ - Strength
+@@ -7734,12 +7806,15 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mudsdale
+-Level: 31
++Level: 33
+ Ability: Stamina
+ - Bulldoze
+ - Stomp
+ - Iron Defense
+ 
++Wingull
++Level: 31
++
+ === TRAINER_EDWARDO ===
+ Name: EDWARDO
+ Class: Bird Keeper
+@@ -7766,13 +7841,16 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mudsdale
+-Level: 45
++Level: 47
+ Ability: Stamina
+ - Bulldoze
+ - Strength
+ - Rock Slide
+ - Iron Defense
+ 
++Wingull
++Level: 45
++
+ === TRAINER_ROBERT_1 ===
+ Name: ROBERT
+ Class: Bird Keeper
+@@ -7900,14 +7978,14 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lycanroc
+-Level: 29
++Level: 31
+ Ability: Keen Eye
+ - Rock Slide
+ - Secret Power
+ - Sand Attack
+ 
+ Numel
+-Level: 31
++Level: 33
+ Ability: Oblivious
+ - Bulldoze
+ - Lava Plume
+@@ -7922,7 +8000,7 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lycanroc
+-Level: 43
++Level: 45
+ Ability: Keen Eye
+ - Rock Slide
+ - Crunch
+@@ -7930,7 +8008,7 @@ Ability: Keen Eye
+ - Sand Attack
+ 
+ Camerupt
+-Level: 45
++Level: 47
+ Ability: Magma Armor
+ - Lava Plume
+ - Earth Power
+@@ -7970,12 +8048,15 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Trapinch
+-Level: 31
++Level: 33
+ Ability: Hyper Cutter
+ - Bulldoze
+ - Secret Power
+ - Sand Attack
+ 
++Wingull
++Level: 31
++
+ === TRAINER_DIANNE ===
+ Name: DIANNE
+ Class: Cooltrainer
+@@ -8050,13 +8131,16 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Flygon
+-Level: 45
++Level: 47
+ Ability: Levitate
+ - Dragon Claw
+ - Bulldoze
+ - Crunch
+ - Screech
+ 
++Wingull
++Level: 45
++
+ === TRAINER_LAO_2 ===
+ Name: LAO
+ Class: Ninja Boy
+@@ -8382,14 +8466,14 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Carkol
+-Level: 29
++Level: 31
+ Ability: Flame Body
+ - Ancient Power
+ - Flame Charge
+ - Rock Polish
+ 
+ Krokorok
+-Level: 31
++Level: 33
+ Ability: Intimidate
+ - Crunch
+ - Earthquake
+@@ -8488,7 +8572,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Coalossal
+-Level: 43
++Level: 45
+ Ability: Flame Body
+ - Fire Punch
+ - Rock Slide
+@@ -8496,7 +8580,7 @@ Ability: Flame Body
+ - Rock Polish
+ 
+ Krookodile
+-Level: 45
++Level: 47
+ Ability: Intimidate
+ - Crunch
+ - Earthquake
+@@ -8864,7 +8948,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Excadrill
+-Level: 41
++Level: 43
+ Ability: Sand Rush
+ - Drill Run
+ - Metal Claw
+@@ -8872,7 +8956,7 @@ Ability: Sand Rush
+ - Swords Dance
+ 
+ Krookodile
+-Level: 43
++Level: 45
+ Ability: Intimidate
+ - Crunch
+ - Earthquake
+@@ -8880,7 +8964,7 @@ Ability: Intimidate
+ - Sand Attack
+ 
+ Mudsdale
+-Level: 45
++Level: 47
+ Ability: Stamina
+ - Bulldoze
+ - Strength
+@@ -8928,7 +9012,7 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Magnezone
+-Level: 43
++Level: 45
+ Ability: Sturdy
+ - Flash Cannon
+ - Discharge
+@@ -8936,7 +9020,7 @@ Ability: Sturdy
+ - Screech
+ 
+ Mudsdale
+-Level: 45
++Level: 47
+ Ability: Stamina
+ - Bulldoze
+ - Strength
+@@ -8976,7 +9060,7 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Krookodile
+-Level: 43
++Level: 45
+ Ability: Intimidate
+ - Crunch
+ - Earthquake
+@@ -8984,7 +9068,7 @@ Ability: Intimidate
+ - Hone Claws
+ 
+ Excadrill
+-Level: 45
++Level: 47
+ Ability: Sand Rush
+ - Drill Run
+ - Metal Claw
+@@ -9138,7 +9222,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mudsdale
+-Level: 43
++Level: 45
+ Ability: Stamina
+ - Bulldoze
+ - Strength
+@@ -9146,7 +9230,7 @@ Ability: Stamina
+ - Iron Defense
+ 
+ Magnezone
+-Level: 45
++Level: 47
+ Ability: Magnet Pull
+ - Flash Cannon
+ - Discharge
+@@ -9376,13 +9460,16 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Dedenne
+-Level: 45
++Level: 47
+ Ability: Cheek Pouch
+ - Discharge
+ - Play Rough
+ - Secret Power
+ - Charm
+ 
++Wingull
++Level: 45
++
+ === TRAINER_MERIDIAN_WRACKYARD_NED_CHAMPION ===
+ Name: NED
+ Class: Camper
+@@ -9408,7 +9495,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Coalossal
+-Level: 43
++Level: 45
+ Ability: Flame Body
+ - Fire Punch
+ - Rock Slide
+@@ -9416,7 +9503,7 @@ Ability: Flame Body
+ - Rock Polish
+ 
+ Magnezone
+-Level: 45
++Level: 47
+ Ability: Sturdy
+ - Flash Cannon
+ - Discharge
+@@ -9523,7 +9610,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Boldore
+-Level: 41
++Level: 43
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+@@ -9531,7 +9618,7 @@ Ability: Sturdy
+ - Iron Defense
+ 
+ Krookodile
+-Level: 43
++Level: 45
+ Ability: Intimidate
+ - Crunch
+ - Earthquake
+@@ -9539,7 +9626,7 @@ Ability: Intimidate
+ - Sand Attack
+ 
+ Gigalith
+-Level: 45
++Level: 47
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+@@ -9802,7 +9889,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Manectric
+-Level: 41
++Level: 43
+ Ability: Lightning Rod
+ - Discharge
+ - Strength
+@@ -9810,7 +9897,7 @@ Ability: Lightning Rod
+ - Thunder Wave
+ 
+ Corviknight
+-Level: 43
++Level: 45
+ Ability: Pressure
+ - Drill Peck
+ - Steel Wing
+@@ -9818,7 +9905,7 @@ Ability: Pressure
+ - Screech
+ 
+ Swellow
+-Level: 45
++Level: 47
+ Ability: Guts
+ - Air Slash
+ - Secret Power
+@@ -9866,7 +9953,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Boldore
+-Level: 41
++Level: 43
+ Ability: Sturdy
+ - Rock Slide
+ - Strength
+@@ -9874,7 +9961,7 @@ Ability: Sturdy
+ - Iron Defense
+ 
+ Swellow
+-Level: 43
++Level: 45
+ Ability: Guts
+ - Air Slash
+ - Secret Power
+@@ -9882,7 +9969,7 @@ Ability: Guts
+ - Quick Attack
+ 
+ Gigalith
+-Level: 45
++Level: 47
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+@@ -9930,7 +10017,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Boldore
+-Level: 41
++Level: 43
+ Ability: Sturdy
+ - Rock Slide
+ - Strength
+@@ -9938,7 +10025,7 @@ Ability: Sturdy
+ - Sand Attack
+ 
+ Corviknight
+-Level: 43
++Level: 45
+ Ability: Pressure
+ - Drill Peck
+ - Steel Wing
+@@ -9946,7 +10033,7 @@ Ability: Pressure
+ - Screech
+ 
+ Swellow
+-Level: 45
++Level: 47
+ Ability: Guts
+ - Air Slash
+ - Secret Power
+@@ -9994,7 +10081,7 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Manectric
+-Level: 41
++Level: 43
+ Ability: Lightning Rod
+ - Discharge
+ - Strength
+@@ -10002,7 +10089,7 @@ Ability: Lightning Rod
+ - Thunder Wave
+ 
+ Corviknight
+-Level: 43
++Level: 45
+ Ability: Pressure
+ - Drill Peck
+ - Steel Wing
+@@ -10010,7 +10097,7 @@ Ability: Pressure
+ - Screech
+ 
+ Staraptor
+-Level: 45
++Level: 47
+ Ability: Intimidate
+ - Secret Power
+ - Brave Bird
+@@ -10058,7 +10145,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Swellow
+-Level: 41
++Level: 43
+ Ability: Guts
+ - Air Slash
+ - Secret Power
+@@ -10066,7 +10153,7 @@ Ability: Guts
+ - Quick Attack
+ 
+ Boldore
+-Level: 43
++Level: 45
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+@@ -10074,7 +10161,7 @@ Ability: Sturdy
+ - Sand Attack
+ 
+ Manectric
+-Level: 45
++Level: 47
+ Ability: Lightning Rod
+ - Discharge
+ - Strength
+@@ -10292,7 +10379,7 @@ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 27
++Level: 30
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -10300,14 +10387,21 @@ Ability: Keen Eye
+ - Roost
+ 
+ Staravia
+-Level: 29
++Level: 32
+ Ability: Intimidate
+ - Wing Attack
+ - Quick Attack
+ - Roost
+ 
++Gardevoir
++Level: 30
++- Psybeam
++- Draining Kiss
++- Hypnosis
++- Disarming Voice
++
+ Lycanroc @ Sitrus Berry
+-Level: 31
++Level: 34
+ Ability: Keen Eye
+ - Rock Slide
+ - Accelerock
+@@ -10380,7 +10474,7 @@ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 27
++Level: 30
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -10388,14 +10482,21 @@ Ability: Keen Eye
+ - Roost
+ 
+ Staravia
+-Level: 29
++Level: 32
+ Ability: Intimidate
+ - Wing Attack
+ - Quick Attack
+ - Roost
+ 
++Gardevoir
++Level: 30
++- Psybeam
++- Draining Kiss
++- Hypnosis
++- Disarming Voice
++
+ Lycanroc @ Sitrus Berry
+-Level: 31
++Level: 34
+ Ability: Keen Eye
+ - Rock Slide
+ - Accelerock
+@@ -10432,7 +10533,7 @@ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 44
++Level: 47
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -10440,7 +10541,7 @@ Ability: Keen Eye
+ - Protect
+ 
+ Magnezone
+-Level: 45
++Level: 48
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -10448,15 +10549,22 @@ Ability: Sturdy
+ - Thunder Wave
+ 
+ Roserade
+-Level: 45
++Level: 48
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+ - Shadow Ball
+ - Synthesis
+ 
+-Lycanroc @ Sitrus Berry
++Gardevoir
+ Level: 47
++- Psychic
++- Dazzling Gleam
++- Calm Mind
++- Draining Kiss
++
++Lycanroc @ Sitrus Berry
++Level: 50
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Slide
+@@ -10472,7 +10580,7 @@ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 41
++Level: 44
+ Ability: Keen Eye
+ - Surf
+ - Air Slash
+@@ -10480,15 +10588,22 @@ Ability: Keen Eye
+ - Protect
+ 
+ Staraptor
+-Level: 43
++Level: 46
+ Ability: Intimidate
+ - Brave Bird
+ - Close Combat
+ - Quick Attack
+ - Double Edge
+ 
++Gardevoir
++Level: 44
++- Psychic
++- Dazzling Gleam
++- Calm Mind
++- Draining Kiss
++
+ Lycanroc @ Sitrus Berry
+-Level: 45
++Level: 48
+ Ability: Keen Eye
+ - Rock Slide
+ - Accelerock
+@@ -10525,7 +10640,7 @@ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 47
++Level: 50
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -10533,7 +10648,7 @@ Ability: Keen Eye
+ - Protect
+ 
+ Magnezone
+-Level: 48
++Level: 51
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -10541,15 +10656,22 @@ Ability: Sturdy
+ - Thunder Wave
+ 
+ Roserade
+-Level: 49
++Level: 52
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+ - Shadow Ball
+ - Synthesis
+ 
+-Lycanroc @ Sitrus Berry
++Gardevoir
+ Level: 50
++- Psychic
++- Moonblast
++- Calm Mind
++- Draining Kiss
++
++Lycanroc @ Sitrus Berry
++Level: 53
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Slide
+@@ -10565,7 +10687,7 @@ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 41
++Level: 44
+ Ability: Keen Eye
+ - Surf
+ - Air Slash
+@@ -10573,15 +10695,22 @@ Ability: Keen Eye
+ - Protect
+ 
+ Staraptor
+-Level: 43
++Level: 46
+ Ability: Intimidate
+ - Brave Bird
+ - Close Combat
+ - Quick Attack
+ - Double Edge
+ 
++Gardevoir
++Level: 44
++- Psychic
++- Dazzling Gleam
++- Calm Mind
++- Draining Kiss
++
+ Lycanroc @ Sitrus Berry
+-Level: 45
++Level: 48
+ Ability: Keen Eye
+ - Rock Slide
+ - Accelerock
+@@ -10631,7 +10760,7 @@ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 54
++Level: 57
+ Ability: Keen Eye
+ - Surf
+ - Hurricane
+@@ -10639,17 +10768,24 @@ Ability: Keen Eye
+ - Roost
+ 
+ Staraptor
+-Level: 56
++Level: 59
+ Ability: Intimidate
+ - Brave Bird
+ - Close Combat
+ - Double Edge
+ - Quick Attack
+ 
+-Lycanroc @ Sitrus Berry
++Gardevoir
+ Level: 58
+-Ability: Keen Eye
+-- Stone Edge
++- Psychic
++- Moonblast
++- Calm Mind
++- Draining Kiss
++
++Lycanroc @ Sitrus Berry
++Level: 61
++Ability: Keen Eye
++- Stone Edge
+ - Accelerock
+ - Crunch
+ - Brick Break
+@@ -10697,7 +10833,7 @@ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 54
++Level: 57
+ Ability: Keen Eye
+ - Surf
+ - Hurricane
+@@ -10705,15 +10841,22 @@ Ability: Keen Eye
+ - Roost
+ 
+ Staraptor
+-Level: 56
++Level: 59
+ Ability: Intimidate
+ - Brave Bird
+ - Close Combat
+ - Double Edge
+ - Quick Attack
+ 
+-Lycanroc @ Sitrus Berry
++Gardevoir
+ Level: 58
++- Psychic
++- Moonblast
++- Calm Mind
++- Draining Kiss
++
++Lycanroc @ Sitrus Berry
++Level: 61
+ Ability: Keen Eye
+ - Stone Edge
+ - Accelerock
+@@ -10783,7 +10926,7 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Corviknight
+-Level: 41
++Level: 43
+ Ability: Pressure
+ - Drill Peck
+ - Steel Wing
+@@ -10791,7 +10934,7 @@ Ability: Pressure
+ - Screech
+ 
+ Magnezone
+-Level: 43
++Level: 45
+ Ability: Magnet Pull
+ - Flash Cannon
+ - Discharge
+@@ -10799,7 +10942,7 @@ Ability: Magnet Pull
+ - Thunder Wave
+ 
+ Magnezone
+-Level: 45
++Level: 47
+ Ability: Sturdy
+ - Flash Cannon
+ - Discharge
+@@ -11306,7 +11449,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gliscor
+-Level: 41
++Level: 43
+ Ability: Hyper Cutter
+ - Acrobatics
+ - Earthquake
+@@ -11314,7 +11457,7 @@ Ability: Hyper Cutter
+ - Screech
+ 
+ Swellow
+-Level: 43
++Level: 45
+ Ability: Guts
+ - Air Slash
+ - Secret Power
+@@ -11322,7 +11465,7 @@ Ability: Guts
+ - Quick Attack
+ 
+ Swellow
+-Level: 45
++Level: 47
+ Ability: Guts
+ - Air Slash
+ - Secret Power
+@@ -11593,7 +11736,7 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lycanroc
+-Level: 43
++Level: 45
+ Ability: Keen Eye
+ - Rock Slide
+ - Crunch
+@@ -11601,7 +11744,7 @@ Ability: Keen Eye
+ - Sand Attack
+ 
+ Mudsdale
+-Level: 45
++Level: 47
+ Ability: Stamina
+ - High Horsepower
+ - Strength
+@@ -11641,7 +11784,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Boldore
+-Level: 43
++Level: 45
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+@@ -11649,7 +11792,7 @@ Ability: Sturdy
+ - Iron Defense
+ 
+ Gliscor
+-Level: 45
++Level: 47
+ Ability: Hyper Cutter
+ - Acrobatics
+ - Earthquake
+@@ -11702,7 +11845,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Corviknight
+-Level: 43
++Level: 45
+ Ability: Pressure
+ - Drill Peck
+ - Steel Wing
+@@ -11710,7 +11853,7 @@ Ability: Pressure
+ - Hone Claws
+ 
+ Staraptor
+-Level: 45
++Level: 47
+ Ability: Intimidate
+ - Take Down
+ - Brave Bird
+@@ -11918,7 +12061,7 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gastrodon
+-Level: 43
++Level: 45
+ Ability: Storm Drain
+ - Waterfall
+ - Earth Power
+@@ -11926,7 +12069,7 @@ Ability: Storm Drain
+ - Harden
+ 
+ Roserade
+-Level: 45
++Level: 47
+ Ability: Natural Cure
+ - Sludge Bomb
+ - Petal Blizzard
+@@ -12086,7 +12229,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Forretress
+-Level: 43
++Level: 45
+ Ability: Sturdy
+ - Bug Bite
+ - Strength
+@@ -12094,7 +12237,7 @@ Ability: Sturdy
+ - Iron Defense
+ 
+ Excadrill
+-Level: 45
++Level: 47
+ Ability: Sand Force
+ - Drill Run
+ - Metal Claw
+@@ -12308,7 +12451,7 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gliscor
+-Level: 41
++Level: 43
+ Ability: Hyper Cutter
+ - Acrobatics
+ - Earthquake
+@@ -12316,7 +12459,7 @@ Ability: Hyper Cutter
+ - Screech
+ 
+ Scolipede
+-Level: 43
++Level: 45
+ Ability: Poison Point
+ - Bug Bite
+ - Poison Tail
+@@ -12324,7 +12467,7 @@ Ability: Poison Point
+ - Iron Defense
+ 
+ Corviknight
+-Level: 45
++Level: 47
+ Ability: Pressure
+ - Drill Peck
+ - Steel Wing
+@@ -12397,7 +12540,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Boldore
+-Level: 41
++Level: 43
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+@@ -12405,7 +12548,7 @@ Ability: Sturdy
+ - Iron Defense
+ 
+ Vanillish
+-Level: 43
++Level: 45
+ Ability: Ice Body
+ - Icy Wind
+ - Secret Power
+@@ -12413,7 +12556,7 @@ Ability: Ice Body
+ - Harden
+ 
+ Corviknight
+-Level: 45
++Level: 47
+ Ability: Pressure
+ - Drill Peck
+ - Steel Wing
+@@ -12461,7 +12604,7 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Swellow
+-Level: 43
++Level: 45
+ Ability: Guts
+ - Air Slash
+ - Secret Power
+@@ -12469,7 +12612,7 @@ Ability: Guts
+ - Quick Attack
+ 
+ Mamoswine
+-Level: 45
++Level: 47
+ Ability: Thick Fat
+ - Ice Fang
+ - Earthquake
+@@ -12623,7 +12766,7 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Abomasnow
+-Level: 43
++Level: 45
+ Ability: Snow Warning
+ - Ice Punch
+ - Razor Leaf
+@@ -12631,7 +12774,7 @@ Ability: Snow Warning
+ - Ice Shard
+ 
+ Corviknight
+-Level: 45
++Level: 47
+ Ability: Pressure
+ - Drill Peck
+ - Steel Wing
+@@ -12692,7 +12835,7 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mamoswine
+-Level: 43
++Level: 45
+ Ability: Thick Fat
+ - Ice Fang
+ - Earthquake
+@@ -12700,7 +12843,7 @@ Ability: Thick Fat
+ - Ice Shard
+ 
+ Walrein
+-Level: 45
++Level: 47
+ Ability: Thick Fat
+ - Aurora Beam
+ - Waterfall
+@@ -12757,7 +12900,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Abomasnow
+-Level: 43
++Level: 45
+ Ability: Snow Warning
+ - Ice Punch
+ - Razor Leaf
+@@ -12765,7 +12908,7 @@ Ability: Snow Warning
+ - Ice Shard
+ 
+ Mamoswine
+-Level: 45
++Level: 47
+ Ability: Thick Fat
+ - Ice Fang
+ - Earthquake
+@@ -13118,7 +13261,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Vanillish
+-Level: 43
++Level: 45
+ Ability: Ice Body
+ - Icy Wind
+ - Secret Power
+@@ -13126,7 +13269,7 @@ Ability: Ice Body
+ - Harden
+ 
+ Corviknight
+-Level: 45
++Level: 47
+ Ability: Pressure
+ - Drill Peck
+ - Steel Wing
+@@ -13567,7 +13710,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gliscor
+-Level: 43
++Level: 45
+ Ability: Hyper Cutter
+ - Acrobatics
+ - Earthquake
+@@ -13575,7 +13718,7 @@ Ability: Hyper Cutter
+ - Screech
+ 
+ Vanillish
+-Level: 45
++Level: 47
+ Ability: Ice Body
+ - Avalanche
+ - Secret Power
+@@ -13615,7 +13758,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Abomasnow
+-Level: 43
++Level: 45
+ Ability: Snow Warning
+ - Ice Punch
+ - Razor Leaf
+@@ -13623,7 +13766,7 @@ Ability: Snow Warning
+ - Ice Shard
+ 
+ Staraptor
+-Level: 45
++Level: 47
+ Ability: Intimidate
+ - Take Down
+ - Brave Bird
+@@ -13663,7 +13806,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Staraptor
+-Level: 43
++Level: 45
+ Ability: Intimidate
+ - Take Down
+ - Brave Bird
+@@ -13671,7 +13814,7 @@ Ability: Intimidate
+ - Quick Attack
+ 
+ Mudsdale
+-Level: 45
++Level: 47
+ Ability: Stamina
+ - High Horsepower
+ - Strength
+@@ -13724,7 +13867,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mamoswine
+-Level: 43
++Level: 45
+ Ability: Thick Fat
+ - Ice Fang
+ - Earthquake
+@@ -13732,7 +13875,7 @@ Ability: Thick Fat
+ - Ice Shard
+ 
+ Gigalith
+-Level: 45
++Level: 47
+ Ability: Sturdy
+ - Rock Slide
+ - Strength
+@@ -13772,7 +13915,7 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gastrodon
+-Level: 43
++Level: 45
+ Ability: Storm Drain
+ - Earth Power
+ - Waterfall
+@@ -13780,7 +13923,7 @@ Ability: Storm Drain
+ - Harden
+ 
+ Floatzel
+-Level: 45
++Level: 47
+ Ability: Swift Swim
+ - Liquidation
+ - Crunch
+@@ -13820,7 +13963,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Swellow
+-Level: 44
++Level: 46
+ Ability: Guts
+ - Air Slash
+ - U-turn
+@@ -13828,7 +13971,7 @@ Ability: Guts
+ - Quick Attack
+ 
+ Talonflame
+-Level: 44
++Level: 46
+ Ability: Flame Body
+ - Acrobatics
+ - Flame Charge
+@@ -13836,7 +13979,7 @@ Ability: Flame Body
+ - Tailwind
+ 
+ Corviknight
+-Level: 45
++Level: 47
+ Ability: Pressure
+ - Drill Peck
+ - Steel Wing
+@@ -13884,7 +14027,7 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Breloom
+-Level: 45
++Level: 47
+ Ability: Effect Spore
+ - Seed Bomb
+ - Brick Break
+@@ -13892,7 +14035,7 @@ Ability: Effect Spore
+ - Mach Punch
+ 
+ Hariyama
+-Level: 45
++Level: 47
+ Ability: Thick Fat
+ - Brick Break
+ - Rock Slide
+@@ -14142,7 +14285,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gliscor
+-Level: 45
++Level: 47
+ Ability: Hyper Cutter
+ - Acrobatics
+ - Earthquake
+@@ -14150,7 +14293,7 @@ Ability: Hyper Cutter
+ - Screech
+ 
+ Abomasnow
+-Level: 45
++Level: 47
+ Ability: Snow Warning
+ - Ice Punch
+ - Razor Leaf
+@@ -14158,7 +14301,7 @@ Ability: Snow Warning
+ - Ice Shard
+ 
+ Mamoswine
+-Level: 46
++Level: 48
+ Ability: Oblivious
+ - Ice Fang
+ - Earthquake
+@@ -14206,7 +14349,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Coalossal
+-Level: 44
++Level: 46
+ Ability: Flame Body
+ - Rock Slide
+ - Fire Punch
+@@ -14214,7 +14357,7 @@ Ability: Flame Body
+ - Rock Polish
+ 
+ Camerupt
+-Level: 44
++Level: 46
+ Ability: Solid Rock
+ - Lava Plume
+ - Earth Power
+@@ -14222,7 +14365,7 @@ Ability: Solid Rock
+ - Sandstorm
+ 
+ Excadrill
+-Level: 45
++Level: 47
+ Ability: Sand Force
+ - Drill Run
+ - Metal Claw
+@@ -14270,7 +14413,7 @@ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+-Level: 45
++Level: 47
+ Ability: Inner Focus
+ - Cross Poison
+ - Shadow Ball
+@@ -14278,7 +14421,7 @@ Ability: Inner Focus
+ - Tailwind
+ 
+ Exploud
+-Level: 45
++Level: 47
+ Ability: Soundproof
+ - Echoed Voice
+ - Shadow Ball
+@@ -14286,7 +14429,7 @@ Ability: Soundproof
+ - Screech
+ 
+ Krookodile
+-Level: 46
++Level: 48
+ Ability: Intimidate
+ - Crunch
+ - Earthquake
+@@ -14334,7 +14477,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 43
++Level: 45
+ Ability: Keen Eye
+ - Air Slash
+ - Water Pulse
+@@ -14342,7 +14485,7 @@ Ability: Keen Eye
+ - Tailwind
+ 
+ Walrein
+-Level: 45
++Level: 47
+ Ability: Thick Fat
+ - Aurora Beam
+ - Waterfall
+@@ -14382,7 +14525,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lanturn
+-Level: 43
++Level: 45
+ Ability: Volt Absorb
+ - Discharge
+ - Waterfall
+@@ -14390,7 +14533,7 @@ Ability: Volt Absorb
+ - Confuse Ray
+ 
+ Gastrodon
+-Level: 45
++Level: 47
+ Ability: Storm Drain
+ - Earth Power
+ - Waterfall
+@@ -14430,7 +14573,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Floatzel
+-Level: 43
++Level: 45
+ Ability: Swift Swim
+ - Waterfall
+ - Crunch
+@@ -14438,7 +14581,7 @@ Ability: Swift Swim
+ - Aqua Jet
+ 
+ Pelipper
+-Level: 45
++Level: 47
+ Ability: Keen Eye
+ - Air Slash
+ - Water Pulse
+@@ -14530,13 +14673,16 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+-Level: 45
++Level: 47
+ Ability: Strong Jaw
+ - Razor Shell
+ - Rock Slide
+ - Jaw Lock
+ - Rock Polish
+ 
++Wingull
++Level: 45
++
+ === TRAINER_MERIDIAN_HUSH_BREA_CHAMPION ===
+ Name: BREA
+ Class: Swimmer F
+@@ -14562,13 +14708,16 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Barbaracle
+-Level: 45
++Level: 47
+ Ability: Tough Claws
+ - Razor Shell
+ - Rock Slide
+ - Strength
+ - X-Scissor
+ 
++Wingull
++Level: 45
++
+ === TRAINER_MERIDIAN_HUSH_NOAM_CHAMPION ===
+ Name: NOAM
+ Class: Swimmer M
+@@ -14594,7 +14743,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Tentacruel
+-Level: 46
++Level: 48
+ Ability: Clear Body
+ - Poison Jab
+ - Waterfall
+@@ -14602,7 +14751,7 @@ Ability: Clear Body
+ - Screech
+ 
+ Pelipper
+-Level: 47
++Level: 49
+ Ability: Keen Eye
+ - Air Slash
+ - Water Pulse
+@@ -14642,7 +14791,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lanturn
+-Level: 45
++Level: 47
+ Ability: Volt Absorb
+ - Discharge
+ - Bubble Beam
+@@ -14650,7 +14799,7 @@ Ability: Volt Absorb
+ - Thunder Wave
+ 
+ Kingdra
+-Level: 47
++Level: 49
+ Ability: Sniper
+ - Waterfall
+ - Dragon Breath
+@@ -14931,7 +15080,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+-Level: 48
++Level: 50
+ Ability: Strong Jaw
+ - Razor Shell
+ - Rock Slide
+@@ -14939,7 +15088,7 @@ Ability: Strong Jaw
+ - Poison Jab
+ 
+ Lanturn
+-Level: 49
++Level: 51
+ Ability: Volt Absorb
+ - Discharge
+ - Waterfall
+@@ -15001,13 +15150,16 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gyarados
+-Level: 48
++Level: 50
+ Ability: Intimidate
+ - Waterfall
+ - Crunch
+ - Iron Head
+ - Thunder Wave
+ 
++Wingull
++Level: 48
++
+ === TRAINER_ANDRES_1 ===
+ Name: ANDRES
+ Class: Ruin Maniac
+@@ -15050,7 +15202,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+-Level: 48
++Level: 50
+ Ability: Inner Focus
+ - Cross Poison
+ - Shadow Ball
+@@ -15058,7 +15210,7 @@ Ability: Inner Focus
+ - Tailwind
+ 
+ Golem
+-Level: 49
++Level: 51
+ Ability: Sturdy
+ - Rock Slide
+ - Bulldoze
+@@ -15119,7 +15271,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Medicham
+-Level: 49
++Level: 51
+ Ability: Pure Power
+ - Zen Headbutt
+ - Drain Punch
+@@ -15127,7 +15279,7 @@ Ability: Pure Power
+ - Work Up
+ 
+ Sableye
+-Level: 50
++Level: 52
+ Ability: Keen Eye
+ - Shadow Claw
+ - Foul Play
+@@ -15218,7 +15370,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Whiscash
+-Level: 48
++Level: 50
+ Ability: Oblivious
+ - Muddy Water
+ - Earthquake
+@@ -15226,7 +15378,7 @@ Ability: Oblivious
+ - Strength
+ 
+ Lanturn
+-Level: 48
++Level: 50
+ Ability: Volt Absorb
+ - Discharge
+ - Waterfall
+@@ -15266,7 +15418,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 48
++Level: 50
+ Ability: Keen Eye
+ - Air Slash
+ - Water Pulse
+@@ -15274,7 +15426,7 @@ Ability: Keen Eye
+ - Tailwind
+ 
+ Altaria
+-Level: 49
++Level: 51
+ Ability: Natural Cure
+ - Dragon Claw
+ - Pluck
+@@ -15314,7 +15466,7 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Machamp
+-Level: 50
++Level: 52
+ Ability: No Guard
+ - Brick Break
+ - Bullet Punch
+@@ -15322,7 +15474,7 @@ Ability: No Guard
+ - Bulk Up
+ 
+ Aggron
+-Level: 51
++Level: 53
+ Ability: Rock Head
+ - Iron Head
+ - Rock Slide
+@@ -15330,7 +15482,7 @@ Ability: Rock Head
+ - Iron Defense
+ 
+ Dusknoir
+-Level: 51
++Level: 53
+ Ability: Pressure
+ - Shadow Ball
+ - Thunder Punch
+@@ -15378,7 +15530,7 @@ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Banette
+-Level: 49
++Level: 51
+ Ability: Insomnia
+ - Hex
+ - Body Slam
+@@ -15386,7 +15538,7 @@ Ability: Insomnia
+ - Will-O-Wisp
+ 
+ Dusknoir
+-Level: 50
++Level: 52
+ Ability: Pressure
+ - Shadow Ball
+ - Ice Punch
+@@ -19113,20 +19265,20 @@ Gender: Female
+ Music: Girl
+ 
+ Whismur
+-Level: 22
++Level: 24
+ - Echoed Voice
+ - Astonish
+ - Howl
+ - Pound
+ 
+ Loudred
+-Level: 23
++Level: 25
+ Ability: Soundproof
+ - Echoed Voice
+ - Astonish
+ 
+ Hoothoot
+-Level: 22
++Level: 24
+ Ability: Keen Eye
+ - Echoed Voice
+ - Confusion
+@@ -19141,14 +19293,14 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Staravia
+-Level: 24
++Level: 27
+ Ability: Intimidate
+ - Wing Attack
+ - Quick Attack
+ - Endeavor
+ 
+ Linoone
+-Level: 24
++Level: 27
+ Ability: Pickup
+ - Headbutt
+ - Covet
+@@ -19156,16 +19308,16 @@ Ability: Pickup
+ - Tail Whip
+ 
+ Noctowl
+-Level: 26
++Level: 29
+ Ability: Insomnia
+ - Peck
+ - Echoed Voice
+ - Reflect
+ 
+-Loudred
+-Level: 29
++Loudred @ Oran Berry
++Level: 32
+ Ability: Soundproof
+-- Pound
++- Echoed Voice
+ - Bite
+ - Stomp
+ 
+@@ -19177,14 +19329,14 @@ Gender: Male
+ Music: Hiker
+ 
+ Chewtle
+-Level: 24
++Level: 26
+ Ability: Strong Jaw
+ - Water Gun
+ - Bite
+ - Headbutt
+ 
+ Wingull
+-Level: 24
++Level: 26
+ Ability: Keen Eye
+ - Water Pulse
+ - Wing Attack
+@@ -19198,12 +19350,15 @@ Gender: Female
+ Music: Swimmer
+ 
+ Shellos
+-Level: 26
++Level: 28
+ Ability: Sticky Hold
+ - Water Pulse
+ - Mud-Slap
+ - Harden
+ 
++Wooper
++Level: 26
++
+ === TRAINER_MERIDIAN_RENN ===
+ Name: RENN
+ Class: Leader
+@@ -19213,15 +19368,15 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 27
++Level: 30
+ Ability: Keen Eye
+-- Water Gun
++- Water Pulse
+ - Wing Attack
+ - Protect
+ - Quick Attack
+ 
+ Lombre
+-Level: 27
++Level: 30
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mega Drain
+@@ -19229,14 +19384,14 @@ Ability: Swift Swim
+ - Astonish
+ 
+ Palpitoad
+-Level: 29
++Level: 32
+ Ability: Hydration
+ - Bubble Beam
+ - Mud Shot
+ - Supersonic
+ 
+ Drednaw
+-Level: 31
++Level: 34
+ Ability: Strong Jaw
+ - Water Pulse
+ - Rock Tomb
+@@ -19251,21 +19406,21 @@ Gender: Male
+ Music: Hiker
+ 
+ Drilbur
+-Level: 25
++Level: 27
+ Ability: Sand Rush
+ - Crush Claw
+ - Metal Claw
+ - Sandstorm
+ 
+ Sandile
+-Level: 26
++Level: 28
+ Ability: Intimidate
+ - Dig
+ - Bite
+ - Sand Tomb
+ 
+ Mudbray
+-Level: 27
++Level: 29
+ Ability: Own Tempo
+ - Bulldoze
+ - Stomp
+@@ -19279,21 +19434,21 @@ Gender: Female
+ Music: Cool
+ 
+ Magnemite
+-Level: 27
++Level: 29
+ Ability: Sturdy
+ - Spark
+ - Gyro Ball
+ - Thunder Wave
+ 
+ Electrike
+-Level: 27
++Level: 29
+ Ability: Static
+ - Thunder Fang
+ - Bite
+ - Quick Attack
+ 
+ Flaaffy
+-Level: 27
++Level: 29
+ Ability: Static
+ - Thunder Shock
+ - Cotton Spore
+@@ -19307,21 +19462,21 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Flaaffy
+-Level: 29
++Level: 32
+ Ability: Static
+-- Thunder Shock
++- Electro Ball
+ - Cotton Spore
+ - Charge
+ 
+ Chinchou
+-Level: 29
++Level: 32
+ Ability: Volt Absorb
+ - Bubble Beam
+ - Spark
+ - Supersonic
+ 
+ Magneton
+-Level: 30
++Level: 33
+ Ability: Sturdy
+ - Spark
+ - Electro Ball
+@@ -19329,7 +19484,7 @@ Ability: Sturdy
+ - Gyro Ball
+ 
+ Dedenne
+-Level: 31
++Level: 34
+ Ability: Cheek Pouch
+ - Nuzzle
+ - Parabolic Charge
+@@ -19337,7 +19492,7 @@ Ability: Cheek Pouch
+ - Tackle
+ 
+ Manectric
+-Level: 33
++Level: 36
+ Ability: Lightning Rod
+ - Shock Wave
+ - Thunder Fang
+@@ -19352,21 +19507,21 @@ Gender: Male
+ Music: Hiker
+ 
+ Boldore
+-Level: 36
++Level: 38
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+ - Iron Defense
+ 
+ Krokorok
+-Level: 36
++Level: 38
+ Ability: Intimidate
+ - Dig
+ - Bite
+ - Sand Tomb
+ 
+ Gigalith
+-Level: 36
++Level: 38
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+@@ -19380,12 +19535,15 @@ Gender: Female
+ Music: Cool
+ 
+ Corvisquire
+-Level: 36
++Level: 38
+ Ability: Keen Eye
+ - Drill Peck
+ - Pluck
+ - Taunt
+ 
++Rookidee
++Level: 36
++
+ === TRAINER_MERIDIAN_CORWIN ===
+ Name: CORWIN
+ Class: Leader
+@@ -19395,7 +19553,7 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 41
++Level: 44
+ Ability: Keen Eye
+ - Wing Attack
+ - Water Pulse
+@@ -19403,7 +19561,7 @@ Ability: Keen Eye
+ - Tailwind
+ 
+ Corvisquire
+-Level: 41
++Level: 44
+ Ability: Keen Eye
+ - Drill Peck
+ - Pluck
+@@ -19411,15 +19569,15 @@ Ability: Keen Eye
+ - Scary Face
+ 
+ Swellow
+-Level: 42
++Level: 45
+ Ability: Guts
+ - Aerial Ace
+ - Quick Attack
+-- Focus Energy
++- Facade
+ - Agility
+ 
+ Staraptor
+-Level: 42
++Level: 45
+ Ability: Intimidate
+ - Aerial Ace
+ - Close Combat
+@@ -19434,21 +19592,21 @@ Gender: Female
+ Music: Hiker
+ 
+ Boldore
+-Level: 39
++Level: 41
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+ - Iron Defense
+ 
+ Vanillish
+-Level: 40
++Level: 42
+ Ability: Ice Body
+ - Icy Wind
+ - Ice Beam
+ - Uproar
+ 
+ Corvisquire
+-Level: 40
++Level: 42
+ Ability: Keen Eye
+ - Pluck
+ - Taunt
+@@ -19462,21 +19620,21 @@ Gender: Female
+ Music: Girl
+ 
+ Snover
+-Level: 35
++Level: 37
+ Ability: Snow Warning
+ - Ice Shard
+ - Razor Leaf
+ - Icy Wind
+ 
+ Sealeo
+-Level: 37
++Level: 39
+ Ability: Ice Body
+ - Aurora Beam
+ - Water Pulse
+ - Body Slam
+ 
+ Vanillish
+-Level: 39
++Level: 41
+ Ability: Ice Body
+ - Icy Wind
+ - Icicle Spear
+@@ -19491,7 +19649,7 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
+ 
+ Abomasnow
+-Level: 41
++Level: 44
+ Ability: Snow Warning
+ - Ice Shard
+ - Giga Drain
+@@ -19499,7 +19657,7 @@ Ability: Snow Warning
+ - Protect
+ 
+ Piloswine
+-Level: 41
++Level: 44
+ Ability: Thick Fat
+ - Ice Fang
+ - Earthquake
+@@ -19507,21 +19665,21 @@ Ability: Thick Fat
+ - Ice Shard
+ 
+ Vanillish
+-Level: 43
++Level: 46
+ Ability: Ice Body
+ - Ice Beam
+ - Mirror Coat
+ - Acid Armor
+ 
+ Froslass
+-Level: 43
++Level: 46
+ Ability: Snow Cloak
+ - Icy Wind
+ - Hex
+-- Confuse Ray
++- Will-O-Wisp
+ 
+ Walrein @ Sitrus Berry
+-Level: 46
++Level: 49
+ Ability: Thick Fat
+ - Ice Beam
+ - Surf
+@@ -19536,14 +19694,17 @@ Gender: Male
+ Music: Male
+ 
+ Magnemite
+-Level: 25
++Level: 27
+ Ability: Sturdy
+ - Spark
+ - Gyro Ball
+ - Screech
+ 
++Drilbur
++Level: 25
++
+ Mudbray
+-Level: 27
++Level: 29
+ Ability: Own Tempo
+ - Bulldoze
+ - Stomp
+@@ -19557,14 +19718,17 @@ Gender: Female
+ Music: Girl
+ 
+ Swellow
+-Level: 40
++Level: 42
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
+ - Focus Energy
+ 
++Corvisquire
++Level: 40
++
+ Piloswine
+-Level: 41
++Level: 43
+ Ability: Thick Fat
+ - Ice Fang
+ - Ice Shard
+@@ -19578,19 +19742,19 @@ Gender: Female
+ Music: Intense
+ 
+ Taillow
+-Level: 22
++Level: 24
+ Ability: Guts
+ - Quick Attack
+ - Wing Attack
+ 
+ Zigzagoon
+-Level: 22
++Level: 24
+ Ability: Pickup
+ - Headbutt
+ - Sand Attack
+ 
+ Pidgeotto
+-Level: 23
++Level: 25
+ Ability: Keen Eye
+ - Gust
+ - Quick Attack
+@@ -19604,19 +19768,19 @@ Gender: Male
+ Music: Male
+ 
+ Rookidee
+-Level: 22
++Level: 24
+ Ability: Keen Eye
+ - Peck
+ - Hone Claws
+ 
+ Zigzagoon
+-Level: 23
++Level: 25
+ Ability: Pickup
+ - Headbutt
+ - Sand Attack
+ 
+ Furret
+-Level: 24
++Level: 26
+ Ability: Keen Eye
+ - Quick Attack
+ - Fury Swipes
+@@ -19630,11 +19794,14 @@ Gender: Male
+ Music: Aqua
+ 
+ Chewtle
+-Level: 24
++Level: 27
+ Ability: Strong Jaw
+ - Water Gun
+ - Bite
+ 
++Grimer
++Level: 25
++
+ === TRAINER_MERIDIAN_SLUICE_JORY ===
+ Name: JORY
+ Class: Sluice Worker
+@@ -19643,13 +19810,16 @@ Gender: Male
+ Music: Aqua
+ 
+ Magnemite
+-Level: 25
++Level: 27
+ Ability: Sturdy
+ - Thunder Shock
+ - Supersonic
+ 
+-Whismur
++Electrike
+ Level: 24
++
++Whismur
++Level: 26
+ Ability: Soundproof
+ - Echoed Voice
+ - Astonish
+@@ -19662,13 +19832,13 @@ Gender: Female
+ Music: Aqua
+ 
+ Shellos
+-Level: 24
++Level: 26
+ Ability: Sticky Hold
+ - Water Pulse
+ - Mud-Slap
+ 
+ Dewpider
+-Level: 25
++Level: 27
+ Ability: Water Bubble
+ - Bubble Beam
+ - Bug Bite
+@@ -19681,11 +19851,14 @@ Gender: Male
+ Music: Aqua
+ 
+ Binacle
+-Level: 25
++Level: 28
+ Ability: Tough Claws
+ - Fury Cutter
+ - Water Gun
+ 
++Dewpider
++Level: 26
++
+ === TRAINER_MERIDIAN_SLUICE_ARDEN ===
+ Name: ARDEN
+ Class: Sluice Worker
+@@ -19694,13 +19867,16 @@ Gender: Female
+ Music: Aqua
+ 
+ Carkol
+-Level: 26
++Level: 29
+ Ability: Steam Engine
+ - Flame Charge
+ - Smack Down
+ 
++Machop
++Level: 27
++
+ Electrike
+-Level: 26
++Level: 29
+ Ability: Lightning Rod
+ - Shock Wave
+ - Quick Attack
+@@ -19713,26 +19889,26 @@ Gender: Male
+ Music: Hiker
+ 
+ Rolycoly
+-Level: 21
++Level: 23
+ Ability: Heatproof
+ - Smack Down
+ - Rapid Spin
+ 
+ Numel
+-Level: 21
++Level: 23
+ Ability: Simple
+ - Ember
+ - Bulldoze
+ 
+ Mudbray
+-Level: 21
++Level: 23
+ Ability: Stamina
+ - Bulldoze
+ - Double Kick
+ - Stomp
+ 
+ Carkol
+-Level: 22
++Level: 24
+ Ability: Steam Engine
+ - Smack Down
+ - Flame Charge
+@@ -19746,20 +19922,20 @@ Gender: Male
+ Music: Hiker
+ 
+ Growlithe
+-Level: 22
++Level: 24
+ Ability: Intimidate
+ - Ember
+ - Bite
+ 
+ Mudbray
+-Level: 22
++Level: 24
+ Ability: Stamina
+ - Bulldoze
+ - Double Kick
+ - Stomp
+ 
+ Carkol
+-Level: 23
++Level: 25
+ Ability: Steam Engine
+ - Smack Down
+ - Flame Charge
+@@ -19773,19 +19949,19 @@ Gender: Female
+ Music: Girl
+ 
+ Whismur
+-Level: 21
++Level: 23
+ Ability: Soundproof
+ - Echoed Voice
+ - Astonish
+ 
+ Roggenrola
+-Level: 22
++Level: 24
+ Ability: Sturdy
+ - Smack Down
+ - Mud-Slap
+ 
+ Loudred
+-Level: 22
++Level: 24
+ Ability: Soundproof
+ - Echoed Voice
+ - Bite
+@@ -19799,19 +19975,19 @@ Gender: Male
+ Music: Male
+ 
+ Sandile
+-Level: 22
++Level: 24
+ Ability: Moxie
+ - Sand Tomb
+ - Bite
+ 
+ Mudbray
+-Level: 23
++Level: 25
+ Ability: Stamina
+ - Mud-Slap
+ - Bulldoze
+ 
+ Carkol
+-Level: 23
++Level: 25
+ Ability: Steam Engine
+ - Smack Down
+ - Flame Charge
+@@ -19825,20 +20001,20 @@ Gender: Female
+ Music: Intense
+ 
+ Torkoal
+-Level: 24
++Level: 26
+ Ability: White Smoke
+ - Ember
+ - Clear Smog
+ 
+ Numel
+-Level: 23
++Level: 25
+ Ability: Simple
+ - Ember
+ - Bulldoze
+ - Focus Energy
+ 
+ Growlithe
+-Level: 24
++Level: 26
+ Ability: Intimidate
+ - Flame Wheel
+ - Bite
+@@ -19852,13 +20028,13 @@ Gender: Female
+ Music: Swimmer
+ 
+ Wingull
+-Level: 24
++Level: 26
+ Ability: Keen Eye
+ - Water Pulse
+ - Wing Attack
+ 
+ Buizel
+-Level: 25
++Level: 27
+ Ability: Swift Swim
+ - Water Gun
+ - Quick Attack
+@@ -19871,11 +20047,14 @@ Gender: Male
+ Music: Hiker
+ 
+ Lombre
+-Level: 25
++Level: 27
+ Ability: Rain Dish
+ - Mega Drain
+ - Astonish
+ 
++Shroomish
++Level: 25
++
+ === TRAINER_MERIDIAN_FOGHORN_BESS ===
+ Name: BESS
+ Class: Picnicker
+@@ -19884,13 +20063,13 @@ Gender: Female
+ Music: Girl
+ 
+ Shroomish
+-Level: 26
++Level: 28
+ Ability: Effect Spore
+ - Mega Drain
+ - Stun Spore
+ 
+ Taillow
+-Level: 26
++Level: 28
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
+@@ -19903,13 +20082,13 @@ Gender: Male
+ Music: Male
+ 
+ Gligar
+-Level: 26
++Level: 28
+ Ability: Hyper Cutter
+ - Quick Attack
+ - Acrobatics
+ 
+ Drednaw
+-Level: 26
++Level: 28
+ Ability: Strong Jaw
+ - Razor Shell
+ - Bite
+@@ -20382,15 +20561,18 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Loudred
+-Level: 26
++Level: 29
+ Ability: Soundproof
+ - Echoed Voice
+ - Bite
+ - Howl
+ - Pound
+ 
+-Binacle
++Makuhita
+ Level: 27
++
++Binacle
++Level: 30
+ Ability: Tough Claws
+ - Water Gun
+ - Ancient Power
+@@ -20406,12 +20588,15 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Magnemite
+-Level: 24
++Level: 27
+ Ability: Sturdy
+ - Spark
+ - Gyro Ball
+ - Tackle
+ 
++Chinchou
++Level: 25
++
+ === TRAINER_MERIDIAN_BARGE_HOB ===
+ Name: HOB
+ Class: Sluice Worker
+@@ -20421,12 +20606,15 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Makuhita
+-Level: 25
++Level: 28
+ Ability: Thick Fat
+ - Force Palm
+ - Knock Off
+ - Arm Thrust
+ 
++Wingull
++Level: 26
++
+ === TRAINER_MERIDIAN_BARGE_GANN ===
+ Name: GANN
+ Class: Sluice Worker
+@@ -20436,12 +20624,15 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Carkol
+-Level: 27
++Level: 29
+ Ability: Flame Body
+ - Flame Charge
+ - Smack Down
+ - Rapid Spin
+ 
++Machop
++Level: 27
++
+ === TRAINER_MERIDIAN_WRACKFORD_JUNIOR_IVA ===
+ Name: IVA
+ Class: Swimmer F
+@@ -20451,12 +20642,15 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Tympole
+-Level: 26
++Level: 28
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mud Shot
+ - Echoed Voice
+ 
++Surskit
++Level: 26
++
+ === TRAINER_MERIDIAN_WRACKFORD_JUNIOR_ORLA ===
+ Name: ORLA
+ Class: Swimmer F
+@@ -20466,12 +20660,15 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Marill
+-Level: 26
++Level: 28
+ Ability: Thick Fat
+ - Aqua Tail
+ - Slam
+ - Charm
+ 
++Chewtle
++Level: 26
++
+ === TRAINER_MERIDIAN_WRACKYARD_VENN ===
+ Name: VENN
+ Class: Sailor
+@@ -20481,14 +20678,17 @@ Music: Male
+ AI: Basic Trainer
+ 
+ Sandile
+-Level: 25
++Level: 27
+ Ability: Intimidate
+ - Bite
+ - Hone Claws
+ - Sand Tomb
+ 
+-Drilbur
++Rolycoly
+ Level: 25
++
++Drilbur
++Level: 27
+ Ability: Sand Rush
+ - Dig
+ - Metal Claw
+@@ -20503,14 +20703,14 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Mudbray
+-Level: 26
++Level: 28
+ Ability: Stamina
+ - Bulldoze
+ - Stomp
+ - Double Kick
+ 
+ Magnemite
+-Level: 26
++Level: 28
+ Ability: Magnet Pull
+ - Spark
+ - Thunder Wave
+@@ -20525,12 +20725,15 @@ Music: Male
+ AI: Basic Trainer
+ 
+ Dedenne
+-Level: 26
++Level: 28
+ Ability: Cheek Pouch
+ - Nuzzle
+ - Parabolic Charge
+ - Tackle
+ 
++Magnemite
++Level: 26
++
+ === TRAINER_MERIDIAN_WRACKYARD_GUS ===
+ Name: GUS
+ Class: Hiker
+@@ -20540,14 +20743,14 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Carkol
+-Level: 27
++Level: 29
+ Ability: Flame Body
+ - Flame Charge
+ - Smack Down
+ - Rapid Spin
+ 
+ Magnemite
+-Level: 27
++Level: 29
+ Ability: Sturdy
+ - Spark
+ - Gyro Ball
+@@ -20562,17 +20765,20 @@ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Numel
+-Level: 29
++Level: 32
+ Ability: Oblivious
+ - Lava Plume
+ - Earth Power
+ - Bulldoze
+ - Amnesia
+ 
+-Magneton
++Machoke
+ Level: 30
++
++Magneton
++Level: 33
+ Ability: Sturdy
+-- Spark
++- Flash Cannon
+ - Gyro Ball
+ - Thunder Wave
+ 
+@@ -20585,13 +20791,19 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Manectric
+-Level: 28
++Level: 31
+ Ability: Lightning Rod
+ - Thunder Fang
+ - Shock Wave
+ - Bite
+ - Quick Attack
+ 
++Electrike
++Level: 27
++
++Magnemite
++Level: 29
++
+ === TRAINER_MERIDIAN_RELAY_HQ_WORKER_1 ===
+ Name: DREW
+ Class: Sluice Worker
+@@ -20601,14 +20813,14 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Magnemite
+-Level: 26
++Level: 29
+ Ability: Sturdy
+ - Spark
+ - Gyro Ball
+ - Supersonic
+ 
+ Electrike
+-Level: 26
++Level: 29
+ Ability: Lightning Rod
+ - Shock Wave
+ - Bite
+@@ -20623,13 +20835,16 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Mudbray
+-Level: 27
++Level: 30
+ Ability: Stamina
+ - Bulldoze
+ - Strength
+ - Double Kick
+ - Iron Defense
+ 
++Machop
++Level: 28
++
+ === TRAINER_MERIDIAN_RELAY_HQ_WORKER_3 ===
+ Name: KENT
+ Class: Sluice Worker
+@@ -20639,7 +20854,7 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Drilbur
+-Level: 27
++Level: 30
+ Ability: Sand Force
+ - Dig
+ - Crush Claw
+@@ -20647,7 +20862,7 @@ Ability: Sand Force
+ - Hone Claws
+ 
+ Carkol
+-Level: 27
++Level: 30
+ Ability: Steam Engine
+ - Flame Charge
+ - Ancient Power
+@@ -20663,13 +20878,13 @@ Music: Intense
+ AI: Basic Trainer
+ 
+ Magnemite
+-Level: 29
++Level: 31
+ Ability: Sturdy
+ - Supersonic
+ - Thunder Shock
+ 
+ Manectric
+-Level: 29
++Level: 31
+ Ability: Lightning Rod
+ - Shock Wave
+ - Thunder Fang
+@@ -20683,13 +20898,13 @@ Music: Female
+ AI: Basic Trainer
+ 
+ Dedenne
+-Level: 29
++Level: 31
+ Ability: Cheek Pouch
+ - Nuzzle
+ - Parabolic Charge
+ 
+ Manectric
+-Level: 29
++Level: 31
+ Ability: Static
+ - Shock Wave
+ - Quick Attack
+@@ -20703,11 +20918,14 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Magneton
+-Level: 30
++Level: 32
+ Ability: Sturdy
+ - Electro Ball
+ - Thunder Wave
+ 
++Flaaffy
++Level: 30
++
+ === TRAINER_MERIDIAN_COPPERLINE_LIS ===
+ Name: LIS
+ Class: Cooltrainer
+@@ -20717,20 +20935,20 @@ Music: Cool
+ AI: Check Bad Move
+ 
+ Electrike
+-Level: 34
++Level: 36
+ Ability: Lightning Rod
+ - Shock Wave
+ - Bite
+ - Thunder Wave
+ 
+ Corvisquire
+-Level: 35
++Level: 37
+ Ability: Keen Eye
+ - Pluck
+ - Taunt
+ 
+ Swellow
+-Level: 35
++Level: 37
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
+@@ -20745,19 +20963,19 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Boldore
+-Level: 36
++Level: 38
+ Ability: Sturdy
+ - Rock Slide
+ - Iron Defense
+ 
+ Swellow
+-Level: 37
++Level: 39
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
+ 
+ Boldore
+-Level: 36
++Level: 38
+ Ability: Sturdy
+ - Rock Slide
+ - Smack Down
+@@ -20772,13 +20990,13 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Boldore
+-Level: 33
++Level: 35
+ 
+ Rookidee
+-Level: 33
++Level: 35
+ 
+ Swellow
+-Level: 34
++Level: 36
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
+@@ -20793,13 +21011,13 @@ Music: Girl
+ AI: Basic Trainer
+ 
+ Manectric
+-Level: 34
++Level: 36
+ 
+ Corvisquire
+-Level: 35
++Level: 37
+ 
+ Staraptor
+-Level: 35
++Level: 37
+ Ability: Intimidate
+ - Aerial Ace
+ - Quick Attack
+@@ -20814,17 +21032,17 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Swellow
+-Level: 35
++Level: 37
+ 
+ Boldore
+-Level: 35
++Level: 37
+ Ability: Sturdy
+ - Rock Slide
+ - Smack Down
+ - Headbutt
+ 
+ Manectric
+-Level: 36
++Level: 38
+ Ability: Static
+ - Shock Wave
+ - Bite
+@@ -20839,13 +21057,13 @@ Music: Male
+ AI: Basic Trainer
+ 
+ Corvisquire
+-Level: 35
++Level: 37
+ 
+ Magnemite
+-Level: 35
++Level: 37
+ 
+ Magneton
+-Level: 35
++Level: 37
+ Ability: Sturdy
+ - Spark
+ - Thunder Wave
+@@ -20860,13 +21078,13 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Gligar
+-Level: 36
++Level: 38
+ 
+ Swellow
+-Level: 37
++Level: 39
+ 
+ Swellow
+-Level: 37
++Level: 39
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
+@@ -20881,11 +21099,14 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Swellow
+-Level: 36
++Level: 38
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
+ 
++Taillow
++Level: 36
++
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_SHEAR ===
+ Name: SHEAR
+ Class: Picnicker
+@@ -20895,11 +21116,14 @@ Music: Girl
+ AI: Basic Trainer
+ 
+ Fletchinder
+-Level: 36
++Level: 38
+ Ability: Flame Body
+ - Flame Charge
+ - Quick Attack
+ 
++Wingull
++Level: 36
++
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_KITE ===
+ Name: KITE
+ Class: Camper
+@@ -20909,11 +21133,14 @@ Music: Male
+ AI: Basic Trainer
+ 
+ Staravia
+-Level: 36
++Level: 38
+ Ability: Intimidate
+ - Wing Attack
+ - Quick Attack
+ 
++Starly
++Level: 36
++
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_EIDER ===
+ Name: EIDER
+ Class: Bird Keeper
+@@ -20923,11 +21150,14 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Pelipper
+-Level: 36
++Level: 38
+ Ability: Keen Eye
+ - Water Pulse
+ - Wing Attack
+ 
++Fletchinder
++Level: 36
++
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_HALE ===
+ Name: HALE
+ Class: Expert
+@@ -20937,14 +21167,17 @@ Music: Intense
+ AI: Check Bad Move
+ 
+ Corvisquire
+-Level: 37
++Level: 39
+ Ability: Keen Eye
+ - Pluck
+ - Taunt
+ - Scary Face
+ 
++Magnemite
++Level: 37
++
+ Electrike
+-Level: 38
++Level: 40
+ Ability: Lightning Rod
+ - Shock Wave
+ - Bite
+@@ -20959,12 +21192,15 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Magneton
+-Level: 37
++Level: 39
+ Ability: Sturdy
+ - Spark
+ - Tri Attack
+ - Thunder Wave
+ 
++Electrike
++Level: 37
++
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_LARK ===
+ Name: LARK
+ Class: Bird Keeper
+@@ -20974,14 +21210,17 @@ Music: Cool
+ AI: Check Bad Move
+ 
+ Pelipper
+-Level: 38
++Level: 40
+ Ability: Keen Eye
+ - Water Pulse
+ - Wing Attack
+ - Protect
+ 
++Electrike
++Level: 38
++
+ Dedenne
+-Level: 39
++Level: 41
+ Ability: Cheek Pouch
+ - Parabolic Charge
+ - Nuzzle
+@@ -20996,14 +21235,14 @@ Music: Intense
+ AI: Basic Trainer
+ 
+ Manectric
+-Level: 39
++Level: 41
+ Ability: Static
+ - Thunder Fang
+ - Bite
+ - Fire Fang
+ 
+ Binacle
+-Level: 39
++Level: 41
+ Ability: Tough Claws
+ - Rock Tomb
+ - Slash
+@@ -21018,14 +21257,14 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Carkol
+-Level: 40
++Level: 42
+ Ability: Flame Body
+ - Incinerate
+ - Ancient Power
+ - Flame Charge
+ 
+ Swellow
+-Level: 40
++Level: 42
+ Ability: Guts
+ - Aerial Ace
+ - Quick Attack
+@@ -21040,14 +21279,14 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Magneton
+-Level: 40
++Level: 42
+ Ability: Sturdy
+ - Flash Cannon
+ - Spark
+ - Light Screen
+ 
+ Corvisquire
+-Level: 40
++Level: 42
+ Ability: Unnerve
+ - Drill Peck
+ - Hone Claws
+@@ -21062,13 +21301,16 @@ Music: Intense
+ AI: Check Bad Move
+ 
+ Snover
+-Level: 39
++Level: 41
+ Ability: Snow Warning
+ - Ice Shard
+ - Razor Leaf
+ 
+-Corvisquire
++Swinub
+ Level: 39
++
++Corvisquire
++Level: 41
+ Ability: Keen Eye
+ - Drill Peck
+ - Taunt
+@@ -21082,13 +21324,13 @@ Music: Female
+ AI: Basic Trainer
+ 
+ Piloswine
+-Level: 42
++Level: 44
+ Ability: Thick Fat
+ - Ice Shard
+ - Ice Fang
+ 
+ Sealeo
+-Level: 40
++Level: 42
+ Ability: Thick Fat
+ - Aurora Beam
+ - Water Pulse
+@@ -21102,14 +21344,14 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Snover
+-Level: 38
++Level: 40
+ Ability: Snow Warning
+ - Razor Leaf
+ - Icy Wind
+ - Ice Shard
+ 
+ Swinub
+-Level: 38
++Level: 40
+ Ability: Thick Fat
+ - Ice Shard
+ - Rock Tomb
+@@ -21124,14 +21366,14 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Vanillite
+-Level: 39
++Level: 41
+ Ability: Ice Body
+ - Icy Wind
+ - Icicle Spear
+ - Acid Armor
+ 
+ Corvisquire
+-Level: 39
++Level: 41
+ Ability: Keen Eye
+ - Drill Peck
+ - Pluck
+@@ -21146,14 +21388,14 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Gligar
+-Level: 40
++Level: 42
+ Ability: Hyper Cutter
+ - Aerial Ace
+ - Poison Tail
+ - Slash
+ 
+ Vanillish
+-Level: 40
++Level: 42
+ Ability: Ice Body
+ - Avalanche
+ - Icy Wind
+@@ -21168,14 +21410,14 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Snover
+-Level: 41
++Level: 43
+ Ability: Snow Warning
+ - Razor Leaf
+ - Icy Wind
+ - Ingrain
+ 
+ Staraptor
+-Level: 42
++Level: 44
+ Ability: Intimidate
+ - Aerial Ace
+ - Take Down
+@@ -21190,13 +21432,13 @@ Music: Female
+ AI: Basic Trainer
+ 
+ Piloswine
+-Level: 39
++Level: 41
+ Ability: Oblivious
+ - Ice Shard
+ - Mud-Slap
+ 
+ Snover
+-Level: 39
++Level: 41
+ Ability: Snow Warning
+ - Razor Leaf
+ - Icy Wind
+@@ -21210,13 +21452,13 @@ Music: Female
+ AI: Basic Trainer
+ 
+ Sealeo
+-Level: 39
++Level: 41
+ Ability: Thick Fat
+ - Aurora Beam
+ - Water Pulse
+ 
+ Vanillish
+-Level: 39
++Level: 41
+ Ability: Ice Body
+ - Icy Wind
+ - Mist
+@@ -21230,13 +21472,13 @@ Music: Twins
+ AI: Basic Trainer
+ 
+ Piloswine
+-Level: 39
++Level: 41
+ Ability: Snow Cloak
+ - Ice Shard
+ - Powder Snow
+ 
+ Vanillish
+-Level: 39
++Level: 41
+ Ability: Ice Body
+ - Icy Wind
+ - Avalanche
+@@ -21250,11 +21492,14 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Sealeo
+-Level: 40
++Level: 42
+ Ability: Thick Fat
+ - Aurora Beam
+ - Body Slam
+ 
++Spheal
++Level: 40
++
+ === TRAINER_MERIDIAN_MOOR_GARTH ===
+ Name: GARTH
+ Class: Pkmn Breeder
+@@ -21264,7 +21509,7 @@ Music: Male
+ AI: Basic Trainer
+ 
+ Lycanroc
+-Level: 35
++Level: 37
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Tomb
+@@ -21272,7 +21517,7 @@ Ability: Keen Eye
+ - Howl
+ 
+ Mudsdale
+-Level: 35
++Level: 37
+ Ability: Stamina
+ - High Horsepower
+ - Heavy Slam
+@@ -21288,7 +21533,7 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Boldore
+-Level: 36
++Level: 38
+ Ability: Sturdy
+ - Rock Slide
+ - Headbutt
+@@ -21296,7 +21541,7 @@ Ability: Sturdy
+ - Stealth Rock
+ 
+ Gligar
+-Level: 36
++Level: 38
+ Ability: Hyper Cutter
+ - Acrobatics
+ - Poison Tail
+@@ -21312,7 +21557,7 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Corvisquire
+-Level: 36
++Level: 38
+ Ability: Keen Eye
+ - Drill Peck
+ - Pluck
+@@ -21320,7 +21565,7 @@ Ability: Keen Eye
+ - Taunt
+ 
+ Staraptor
+-Level: 36
++Level: 38
+ Ability: Intimidate
+ - Aerial Ace
+ - Take Down
+@@ -21336,7 +21581,7 @@ Music: Female
+ AI: Basic Trainer
+ 
+ Gastrodon
+-Level: 37
++Level: 39
+ Ability: Storm Drain
+ - Muddy Water
+ - Body Slam
+@@ -21344,7 +21589,7 @@ Ability: Storm Drain
+ - Recover
+ 
+ Roselia
+-Level: 37
++Level: 39
+ Ability: Natural Cure
+ - Giga Drain
+ - Leech Seed
+@@ -21360,7 +21605,7 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Forretress
+-Level: 37
++Level: 39
+ Ability: Sturdy
+ - Heavy Slam
+ - Bug Bite
+@@ -21368,7 +21613,7 @@ Ability: Sturdy
+ - Spikes
+ 
+ Excadrill
+-Level: 37
++Level: 39
+ Ability: Sand Force
+ - Dig
+ - Rock Slide
+@@ -21384,7 +21629,7 @@ Music: Female
+ AI: Basic Trainer
+ 
+ Gligar
+-Level: 37
++Level: 39
+ Ability: Hyper Cutter
+ - Acrobatics
+ - Slash
+@@ -21392,7 +21637,7 @@ Ability: Hyper Cutter
+ - Screech
+ 
+ Scolipede
+-Level: 37
++Level: 39
+ Ability: Poison Point
+ - Poison Tail
+ - Bug Bite
+@@ -21400,7 +21645,7 @@ Ability: Poison Point
+ - Iron Defense
+ 
+ Corviknight
+-Level: 38
++Level: 40
+ Ability: Unnerve
+ - Drill Peck
+ - Steel Wing
+@@ -21416,15 +21661,18 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Staraptor
+-Level: 42
++Level: 44
+ Ability: Intimidate
+ - Aerial Ace
+ - Take Down
+ - Quick Attack
+ - Whirlwind
+ 
++Piloswine
++Level: 42
++
+ Mudsdale
+-Level: 43
++Level: 45
+ Ability: Stamina
+ - High Horsepower
+ - Heavy Slam
+@@ -21440,7 +21688,7 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Piloswine
+-Level: 43
++Level: 45
+ Ability: Thick Fat
+ - Ice Shard
+ - Ancient Power
+@@ -21448,7 +21696,7 @@ Ability: Thick Fat
+ - Amnesia
+ 
+ Gigalith
+-Level: 43
++Level: 45
+ Ability: Sturdy
+ - Rock Slide
+ - Stealth Rock
+@@ -21464,7 +21712,7 @@ Music: Intense
+ AI: Basic Trainer
+ 
+ Gastrodon
+-Level: 43
++Level: 45
+ Ability: Storm Drain
+ - Muddy Water
+ - Earth Power
+@@ -21472,7 +21720,7 @@ Ability: Storm Drain
+ - Recover
+ 
+ Floatzel
+-Level: 44
++Level: 46
+ Ability: Swift Swim
+ - Liquidation
+ - Ice Fang
+@@ -21488,7 +21736,7 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Swellow
+-Level: 44
++Level: 46
+ Ability: Guts
+ - Air Slash
+ - Aerial Ace
+@@ -21496,7 +21744,7 @@ Ability: Guts
+ - Agility
+ 
+ Talonflame
+-Level: 44
++Level: 46
+ Ability: Flame Body
+ - Acrobatics
+ - Flame Charge
+@@ -21504,7 +21752,7 @@ Ability: Flame Body
+ - Flare Blitz
+ 
+ Corviknight
+-Level: 45
++Level: 47
+ Ability: Mirror Armor
+ - Drill Peck
+ - Steel Wing
+@@ -21520,7 +21768,7 @@ Music: Intense
+ AI: Basic Trainer
+ 
+ Breloom
+-Level: 45
++Level: 47
+ Ability: Effect Spore
+ - Seed Bomb
+ - Brick Break
+@@ -21528,7 +21776,7 @@ Ability: Effect Spore
+ - Leech Seed
+ 
+ Hariyama
+-Level: 45
++Level: 47
+ Ability: Thick Fat
+ - Force Palm
+ - Knock Off
+@@ -21544,7 +21792,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint
+ 
+ Gliscor
+-Level: 45
++Level: 47
+ Ability: Hyper Cutter
+ - X-Scissor
+ - Night Slash
+@@ -21552,7 +21800,7 @@ Ability: Hyper Cutter
+ - Acrobatics
+ 
+ Abomasnow
+-Level: 45
++Level: 47
+ Ability: Snow Warning
+ - Wood Hammer
+ - Ice Shard
+@@ -21560,7 +21808,7 @@ Ability: Snow Warning
+ - Aurora Veil
+ 
+ Mamoswine
+-Level: 46
++Level: 48
+ Ability: Oblivious
+ - Ice Fang
+ - Ice Shard
+@@ -21576,7 +21824,7 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Coalossal
+-Level: 44
++Level: 46
+ Ability: Flame Body
+ - Rock Slide
+ - Flamethrower
+@@ -21584,7 +21832,7 @@ Ability: Flame Body
+ - Rapid Spin
+ 
+ Camerupt
+-Level: 44
++Level: 46
+ Ability: Solid Rock
+ - Earth Power
+ - Lava Plume
+@@ -21592,7 +21840,7 @@ Ability: Solid Rock
+ - Yawn
+ 
+ Excadrill
+-Level: 45
++Level: 47
+ Ability: Sand Force
+ - Rock Slide
+ - Dig
+@@ -21608,7 +21856,7 @@ Music: Suspicious
+ AI: Basic Trainer
+ 
+ Crobat
+-Level: 45
++Level: 47
+ Ability: Inner Focus
+ - Cross Poison
+ - Air Cutter
+@@ -21616,7 +21864,7 @@ Ability: Inner Focus
+ - Haze
+ 
+ Exploud
+-Level: 45
++Level: 47
+ Ability: Soundproof
+ - Uproar
+ - Stomp
+@@ -21624,7 +21872,7 @@ Ability: Soundproof
+ - Rock Slide
+ 
+ Krookodile
+-Level: 46
++Level: 48
+ Ability: Intimidate
+ - Earthquake
+ - Crunch
+@@ -21640,7 +21888,7 @@ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 44
++Level: 47
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -21648,7 +21896,7 @@ Ability: Keen Eye
+ - Protect
+ 
+ Magnezone
+-Level: 45
++Level: 48
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -21656,15 +21904,22 @@ Ability: Sturdy
+ - Thunder Wave
+ 
+ Roserade
+-Level: 45
++Level: 48
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+ - Shadow Ball
+ - Synthesis
+ 
+-Lycanroc @ Sitrus Berry
++Gardevoir
+ Level: 47
++- Psychic
++- Dazzling Gleam
++- Calm Mind
++- Draining Kiss
++
++Lycanroc @ Sitrus Berry
++Level: 50
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Slide
+@@ -21680,14 +21935,14 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Pelipper
+-Level: 42
++Level: 44
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+ - Protect
+ 
+ Sealeo
+-Level: 43
++Level: 45
+ Ability: Thick Fat
+ - Aurora Beam
+ - Water Pulse
+@@ -21702,14 +21957,14 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Lanturn
+-Level: 43
++Level: 45
+ Ability: Volt Absorb
+ - Water Pulse
+ - Discharge
+ - Confuse Ray
+ 
+ Gastrodon
+-Level: 43
++Level: 45
+ Ability: Storm Drain
+ - Muddy Water
+ - Earth Power
+@@ -21724,14 +21979,14 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Floatzel
+-Level: 43
++Level: 45
+ Ability: Swift Swim
+ - Aqua Jet
+ - Bite
+ - Ice Fang
+ 
+ Pelipper
+-Level: 44
++Level: 46
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -21746,12 +22001,15 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Drednaw
+-Level: 44
++Level: 46
+ Ability: Strong Jaw
+ - Rock Tomb
+ - Jaw Lock
+ - Razor Shell
+ 
++Tentacool
++Level: 44
++
+ === TRAINER_MERIDIAN_HUSH_NOAM ===
+ Name: NOAM
+ Class: Swimmer M
+@@ -21761,12 +22019,15 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Barbaracle
+-Level: 44
++Level: 46
+ Ability: Tough Claws
+ - Ancient Power
+ - Razor Shell
+ - Slash
+ 
++Binacle
++Level: 44
++
+ === TRAINER_MERIDIAN_HUSH_KERR ===
+ Name: KERR
+ Class: Sluice Worker
+@@ -21776,14 +22037,17 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Floatzel
+-Level: 44
++Level: 46
+ Ability: Swift Swim
+ - Waterfall
+ - Ice Fang
+ - Aqua Jet
+ 
++Tentacruel
++Level: 44
++
+ Barbaracle
+-Level: 45
++Level: 47
+ Ability: Tough Claws
+ - Razor Shell
+ - Ancient Power
+@@ -21798,14 +22062,17 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Lanturn
+-Level: 44
++Level: 46
+ Ability: Volt Absorb
+ - Water Pulse
+ - Discharge
+ - Thunder Wave
+ 
++Grimer
++Level: 44
++
+ Gastrodon
+-Level: 45
++Level: 47
+ Ability: Storm Drain
+ - Muddy Water
+ - Earth Power
+@@ -21820,14 +22087,17 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Drednaw
+-Level: 45
++Level: 47
+ Ability: Strong Jaw
+ - Razor Shell
+ - Rock Tomb
+ - Jaw Lock
+ 
++Machoke
++Level: 45
++
+ Lanturn
+-Level: 46
++Level: 48
+ Ability: Volt Absorb
+ - Discharge
+ - Water Pulse
+@@ -21842,12 +22112,15 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Floatzel
+-Level: 45
++Level: 47
+ Ability: Swift Swim
+ - Waterfall
+ - Ice Fang
+ - Aqua Jet
+ 
++Buizel
++Level: 45
++
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_TARN ===
+ Name: TARN
+ Class: Sluice Worker
+@@ -21857,14 +22130,17 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Barbaracle
+-Level: 46
++Level: 48
+ Ability: Tough Claws
+ - Razor Shell
+ - Ancient Power
+ - Slash
+ 
+-Gastrodon
++Tentacool
+ Level: 46
++
++Gastrodon
++Level: 48
+ Ability: Storm Drain
+ - Muddy Water
+ - Earth Power
+@@ -21879,14 +22155,14 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Pelipper
+-Level: 45
++Level: 47
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+ - Protect
+ 
+ Sealeo
+-Level: 45
++Level: 47
+ Ability: Thick Fat
+ - Aurora Beam
+ - Water Pulse
+@@ -21901,12 +22177,15 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Starmie
+-Level: 46
++Level: 48
+ Ability: Natural Cure
+ - Surf
+ - Psychic
+ - Recover
+ 
++Grimer
++Level: 46
++
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN ===
+ Name: IVEN
+ Class: Sluice Worker
+@@ -21916,14 +22195,14 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Lanturn
+-Level: 46
++Level: 48
+ Ability: Volt Absorb
+ - Discharge
+ - Water Pulse
+ - Confuse Ray
+ 
+ Magneton
+-Level: 46
++Level: 48
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -21938,14 +22217,14 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 46
++Level: 49
+ Ability: Drizzle
+ - Surf
+ - Air Slash
+ - Protect
+ 
+ Floatzel
+-Level: 47
++Level: 50
+ Ability: Swift Swim
+ - Liquidation
+ - Ice Fang
+@@ -21953,14 +22232,14 @@ Ability: Swift Swim
+ - Crunch
+ 
+ Ludicolo
+-Level: 47
++Level: 50
+ Ability: Swift Swim
+ - Giga Drain
+ - Surf
+ - Ice Beam
+ 
+ Kingdra
+-Level: 48
++Level: 51
+ Ability: Swift Swim
+ - Dragon Pulse
+ - Surf
+@@ -21976,14 +22255,17 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Tentacruel
+-Level: 46
++Level: 48
+ Ability: Clear Body
+ - Surf
+ - Sludge Bomb
+ - Icy Wind
+ 
++Seadra
++Level: 46
++
+ Pelipper
+-Level: 47
++Level: 49
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -21998,14 +22280,14 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Chinchou
+-Level: 45
++Level: 47
+ Ability: Volt Absorb
+ - Bubble Beam
+ - Discharge
+ - Thunder Wave
+ 
+ Seadra
+-Level: 47
++Level: 49
+ Ability: Sniper
+ - Surf
+ - Dragon Pulse
+@@ -22020,14 +22302,14 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+-Level: 48
++Level: 50
+ Ability: Strong Jaw
+ - Razor Shell
+ - Jaw Lock
+ - Rock Tomb
+ 
+ Lanturn
+-Level: 49
++Level: 51
+ Ability: Volt Absorb
+ - Surf
+ - Discharge
+@@ -22042,12 +22324,15 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Gyarados
+-Level: 48
++Level: 50
+ Ability: Intimidate
+ - Waterfall
+ - Ice Fang
+ - Crunch
+ 
++Pelipper
++Level: 48
++
+ === TRAINER_MERIDIAN_VR_BRAM ===
+ Name: BRAM
+ Class: Ruin Maniac
+@@ -22057,14 +22342,17 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Golbat
+-Level: 48
++Level: 50
+ Ability: Inner Focus
+ - Air Cutter
+ - Bite
+ - Venoshock
+ 
++Roggenrola
++Level: 48
++
+ Golem
+-Level: 49
++Level: 51
+ Ability: Sturdy
+ - Rock Slide
+ - Earthquake
+@@ -22079,14 +22367,17 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Medicham
+-Level: 49
++Level: 51
+ Ability: Pure Power
+ - Ice Punch
+ - Zen Headbutt
+ - High Jump Kick
+ 
++Duskull
++Level: 49
++
+ Sableye
+-Level: 50
++Level: 52
+ Ability: Keen Eye
+ - Shadow Claw
+ - Foul Play
+@@ -22101,14 +22392,14 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Whiscash
+-Level: 48
++Level: 50
+ Ability: Oblivious
+ - Earthquake
+ - Water Pulse
+ - Amnesia
+ 
+ Lanturn
+-Level: 48
++Level: 50
+ Ability: Volt Absorb
+ - Discharge
+ - Surf
+@@ -22123,14 +22414,14 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 48
++Level: 50
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+ - Tailwind
+ 
+ Altaria
+-Level: 49
++Level: 51
+ Ability: Natural Cure
+ - Dragon Pulse
+ - Moonblast
+@@ -22145,21 +22436,21 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Machoke
+-Level: 50
++Level: 52
+ Ability: No Guard
+ - Dynamic Punch
+ - Rock Slide
+ - Knock Off
+ 
+ Aggron
+-Level: 51
++Level: 53
+ Ability: Rock Head
+ - Iron Head
+ - Rock Slide
+ - Earthquake
+ 
+ Dusclops
+-Level: 51
++Level: 53
+ Ability: Pressure
+ - Shadow Punch
+ - Will-O-Wisp
+@@ -22174,14 +22465,14 @@ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Banette
+-Level: 49
++Level: 51
+ Ability: Insomnia
+ - Shadow Ball
+ - Sucker Punch
+ - Will-O-Wisp
+ 
+ Dusknoir
+-Level: 50
++Level: 52
+ Ability: Pressure
+ - Shadow Punch
+ - Ice Punch
+@@ -22196,7 +22487,7 @@ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 47
++Level: 50
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -22204,7 +22495,7 @@ Ability: Keen Eye
+ - Protect
+ 
+ Magnezone
+-Level: 48
++Level: 51
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -22212,15 +22503,22 @@ Ability: Sturdy
+ - Thunder Wave
+ 
+ Roserade
+-Level: 49
++Level: 52
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+ - Shadow Ball
+ - Synthesis
+ 
+-Lycanroc @ Sitrus Berry
++Gardevoir
+ Level: 50
++- Psychic
++- Moonblast
++- Calm Mind
++- Draining Kiss
++
++Lycanroc @ Sitrus Berry
++Level: 53
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Slide
+@@ -22701,10 +22999,10 @@ Music: Intense
+ Double Battle: Yes
+ 
+ Numel
+-Level: 23
++Level: 25
+ 
+ Growlithe
+-Level: 23
++Level: 25
+ 
+ === TRAINER_MERIDIAN_DOUBLE_FOGHORN ===
+ Name: CORA & JED
+@@ -22716,13 +23014,13 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Electrike
+-Level: 25
++Level: 27
+ 
+ Linoone
+-Level: 25
++Level: 27
+ 
+ Pelipper
+-Level: 26
++Level: 28
+ 
+ === TRAINER_MERIDIAN_DOUBLE_COPPERLINE ===
+ Name: GWEN & GUS
+@@ -22734,13 +23032,13 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Boldore
+-Level: 34
++Level: 36
+ 
+ Manectric
+-Level: 35
++Level: 37
+ 
+ Corvisquire
+-Level: 35
++Level: 37
+ 
+ === TRAINER_MERIDIAN_DOUBLE_MOOR ===
+ Name: HUGH & MAE
+@@ -22752,13 +23050,13 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gligar
+-Level: 36
++Level: 38
+ 
+ Loudred
+-Level: 36
++Level: 38
+ 
+ Swellow
+-Level: 37
++Level: 39
+ 
+ === TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP ===
+ Name: IDA & EDIE
+@@ -22770,16 +23068,16 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Vanillish
+-Level: 39
++Level: 41
+ 
+ Piloswine
+-Level: 40
++Level: 42
+ 
+ Staraptor
+-Level: 40
++Level: 42
+ 
+ Talonflame
+-Level: 40
++Level: 42
+ 
+ === TRAINER_MERIDIAN_DOUBLE_COLDRUN ===
+ Name: SIF & SUNA
+@@ -22791,16 +23089,16 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Vanillish
+-Level: 43
++Level: 45
+ 
+ Sealeo
+-Level: 43
++Level: 45
+ 
+ Abomasnow
+-Level: 44
++Level: 46
+ 
+ Piloswine
+-Level: 44
++Level: 46
+ 
+ === TRAINER_MERIDIAN_DOUBLE_HUSH ===
+ Name: NIA & NILS
+@@ -22812,16 +23110,16 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Sealeo
+-Level: 43
++Level: 45
+ 
+ Lanturn
+-Level: 44
++Level: 46
+ 
+ Floatzel
+-Level: 44
++Level: 46
+ 
+ Pelipper
+-Level: 44
++Level: 46
+ 
+ === TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_DOCK ===
+ Name: BEA & BEX
+@@ -22833,14 +23131,14 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Azumarill
+-Level: 27
++Level: 29
+ Ability: Huge Power
+ - Bubble Beam
+ - Play Rough
+ - Charm
+ 
+ Pelipper
+-Level: 29
++Level: 31
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -22856,7 +23154,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Azumarill
+-Level: 43
++Level: 45
+ Ability: Huge Power
+ - Waterfall
+ - Play Rough
+@@ -22864,7 +23162,7 @@ Ability: Huge Power
+ - Charm
+ 
+ Pelipper
+-Level: 45
++Level: 47
+ Ability: Keen Eye
+ - Air Slash
+ - Water Pulse
+@@ -22906,14 +23204,14 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Swellow
+-Level: 29
++Level: 31
+ Ability: Guts
+ - Pluck
+ - Secret Power
+ - Quick Attack
+ 
+ Lombre
+-Level: 31
++Level: 33
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mega Drain
+@@ -22929,7 +23227,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Swellow
+-Level: 39
++Level: 41
+ Ability: Guts
+ - Air Slash
+ - Secret Power
+@@ -22937,7 +23235,7 @@ Ability: Guts
+ - Quick Attack
+ 
+ Ludicolo
+-Level: 41
++Level: 43
+ Ability: Rain Dish
+ - Waterfall
+ - Mega Drain
+@@ -22979,14 +23277,14 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lombre
+-Level: 29
++Level: 31
+ Ability: Swift Swim
+ - Bubble Beam
+ - Mega Drain
+ - Leech Seed
+ 
+ Masquerain
+-Level: 31
++Level: 33
+ Ability: Intimidate
+ - Bubble Beam
+ - Icy Wind
+@@ -23002,7 +23300,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lombre
+-Level: 43
++Level: 45
+ Ability: Swift Swim
+ - Waterfall
+ - Mega Drain
+@@ -23010,7 +23308,7 @@ Ability: Swift Swim
+ - Leech Seed
+ 
+ Masquerain
+-Level: 45
++Level: 47
+ Ability: Intimidate
+ - Air Slash
+ - Bug Buzz
+@@ -23052,14 +23350,14 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mudbray
+-Level: 29
++Level: 31
+ Ability: Own Tempo
+ - Bulldoze
+ - Stomp
+ - Iron Defense
+ 
+ Quagsire
+-Level: 31
++Level: 33
+ Ability: Damp
+ - Water Pulse
+ - Mud Shot
+@@ -23075,7 +23373,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mudsdale
+-Level: 43
++Level: 45
+ Ability: Stamina
+ - Bulldoze
+ - Strength
+@@ -23083,7 +23381,7 @@ Ability: Stamina
+ - Iron Defense
+ 
+ Quagsire
+-Level: 45
++Level: 47
+ Ability: Damp
+ - Waterfall
+ - Earthquake
+@@ -23125,14 +23423,14 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Boldore
+-Level: 29
++Level: 31
+ Ability: Sturdy
+ - Smack Down
+ - Headbutt
+ - Sand Attack
+ 
+ Carkol
+-Level: 31
++Level: 33
+ Ability: Steam Engine
+ - Ancient Power
+ - Flame Charge
+@@ -23148,7 +23446,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Boldore
+-Level: 43
++Level: 45
+ Ability: Sturdy
+ - Rock Slide
+ - Strength
+@@ -23156,7 +23454,7 @@ Ability: Sturdy
+ - Sand Attack
+ 
+ Coalossal
+-Level: 45
++Level: 47
+ Ability: Flame Body
+ - Fire Punch
+ - Rock Slide
+@@ -23198,14 +23496,14 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Numel
+-Level: 29
++Level: 31
+ Ability: Oblivious
+ - Bulldoze
+ - Lava Plume
+ - Secret Power
+ 
+ Growlithe
+-Level: 31
++Level: 33
+ Ability: Intimidate
+ - Flame Wheel
+ - Retaliate
+@@ -23221,7 +23519,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Camerupt
+-Level: 43
++Level: 45
+ Ability: Magma Armor
+ - Lava Plume
+ - Earth Power
+@@ -23229,7 +23527,7 @@ Ability: Magma Armor
+ - Yawn
+ 
+ Arcanine
+-Level: 45
++Level: 47
+ Ability: Intimidate
+ - Fire Fang
+ - Extreme Speed
+@@ -23271,21 +23569,21 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Manectric
+-Level: 27
++Level: 29
+ Ability: Lightning Rod
+ - Thunder Fang
+ - Fire Fang
+ - Thunder Wave
+ 
+ Linoone
+-Level: 29
++Level: 31
+ Ability: Pickup
+ - Headbutt
+ - Water Pulse
+ - Sand Attack
+ 
+ Pelipper
+-Level: 31
++Level: 33
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -23301,7 +23599,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Manectric
+-Level: 41
++Level: 43
+ Ability: Lightning Rod
+ - Discharge
+ - Strength
+@@ -23309,7 +23607,7 @@ Ability: Lightning Rod
+ - Thunder Wave
+ 
+ Linoone
+-Level: 43
++Level: 45
+ Ability: Pickup
+ - Strength
+ - Shadow Ball
+@@ -23317,7 +23615,7 @@ Ability: Pickup
+ - Sand Attack
+ 
+ Pelipper
+-Level: 45
++Level: 47
+ Ability: Keen Eye
+ - Air Slash
+ - Water Pulse
+@@ -23367,7 +23665,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Boldore
+-Level: 41
++Level: 43
+ Ability: Sturdy
+ - Rock Slide
+ - Strength
+@@ -23375,7 +23673,7 @@ Ability: Sturdy
+ - Sand Attack
+ 
+ Manectric
+-Level: 43
++Level: 45
+ Ability: Lightning Rod
+ - Discharge
+ - Strength
+@@ -23383,7 +23681,7 @@ Ability: Lightning Rod
+ - Thunder Wave
+ 
+ Corviknight
+-Level: 45
++Level: 47
+ Ability: Pressure
+ - Drill Peck
+ - Steel Wing
+@@ -23433,7 +23731,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gliscor
+-Level: 41
++Level: 43
+ Ability: Hyper Cutter
+ - Acrobatics
+ - Earthquake
+@@ -23441,7 +23739,7 @@ Ability: Hyper Cutter
+ - Screech
+ 
+ Exploud
+-Level: 43
++Level: 45
+ Ability: Soundproof
+ - Strength
+ - Crunch
+@@ -23449,7 +23747,7 @@ Ability: Soundproof
+ - Screech
+ 
+ Swellow
+-Level: 45
++Level: 47
+ Ability: Guts
+ - Air Slash
+ - Secret Power
+@@ -23499,7 +23797,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Vanillish
+-Level: 39
++Level: 41
+ Ability: Ice Body
+ - Avalanche
+ - Secret Power
+@@ -23507,7 +23805,7 @@ Ability: Ice Body
+ - Harden
+ 
+ Mamoswine
+-Level: 41
++Level: 43
+ Ability: Oblivious
+ - Ice Fang
+ - Earthquake
+@@ -23515,7 +23813,7 @@ Ability: Oblivious
+ - Ice Shard
+ 
+ Staraptor
+-Level: 43
++Level: 45
+ Ability: Intimidate
+ - Secret Power
+ - Brave Bird
+@@ -23523,7 +23821,7 @@ Ability: Intimidate
+ - Quick Attack
+ 
+ Talonflame
+-Level: 45
++Level: 47
+ Ability: Flame Body
+ - Acrobatics
+ - Flame Charge
+@@ -23581,7 +23879,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Vanillish
+-Level: 43
++Level: 45
+ Ability: Ice Body
+ - Avalanche
+ - Secret Power
+@@ -23589,7 +23887,7 @@ Ability: Ice Body
+ - Harden
+ 
+ Sealeo
+-Level: 43
++Level: 45
+ Ability: Thick Fat
+ - Waterfall
+ - Aurora Beam
+@@ -23597,7 +23895,7 @@ Ability: Thick Fat
+ - Body Slam
+ 
+ Abomasnow
+-Level: 44
++Level: 46
+ Ability: Snow Warning
+ - Ice Punch
+ - Razor Leaf
+@@ -23605,7 +23903,7 @@ Ability: Snow Warning
+ - Ice Shard
+ 
+ Mamoswine
+-Level: 45
++Level: 47
+ Ability: Oblivious
+ - Ice Fang
+ - Earthquake
+@@ -23663,7 +23961,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Sealeo
+-Level: 43
++Level: 45
+ Ability: Thick Fat
+ - Waterfall
+ - Aurora Beam
+@@ -23671,7 +23969,7 @@ Ability: Thick Fat
+ - Body Slam
+ 
+ Lanturn
+-Level: 44
++Level: 46
+ Ability: Volt Absorb
+ - Discharge
+ - Waterfall
+@@ -23679,7 +23977,7 @@ Ability: Volt Absorb
+ - Thunder Wave
+ 
+ Floatzel
+-Level: 44
++Level: 46
+ Ability: Swift Swim
+ - Waterfall
+ - Crunch
+@@ -23687,7 +23985,7 @@ Ability: Swift Swim
+ - Quick Attack
+ 
+ Pelipper
+-Level: 45
++Level: 47
+ Ability: Keen Eye
+ - Air Slash
+ - Water Pulse
