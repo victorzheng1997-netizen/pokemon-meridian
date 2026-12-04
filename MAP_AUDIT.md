@@ -1622,3 +1622,12 @@ This follows up the re-review note that Highmoor had too few hedges next to nati
   - Both levers and all four gate lanes work.
   - All nine blocked cells, (16, 5) included, pass pending and repeat Continue in both gate states (18 cases).
   - From (16, 7) the player can walk out with the east gate closed or open, and the earlier trapped save now recovers.
+
+## Claude review: length pass slice 1, Copperhold and Relay HQ (2026-12-04)
+
+Sol's slice 1 (`da2c43b6`, ROM `a85ea958`) changes events and scripts only. No layout changed, so every score holds at 9.
+
+- **Copperhold Gym.** Two new talk-to-battle juniors stand on floor cells: Ada at (4,4) beside the dais, Leni at (15,12) by the east statue. The x 8–9 lane and both barrier rows stay clear, and Halda can be reached with both juniors undefeated.
+- **Relay HQ B1F.** The two-step feed job uses the existing console and floor button. The pressed-button state shows on the floor, a mid-job Continue resets safely, and the job doesn't replay after Halda.
+- **Bellmouth and Signal Tower 1F.** The new pointer lines are Claude's edited copy, gated on Badges 4 and 7.
+

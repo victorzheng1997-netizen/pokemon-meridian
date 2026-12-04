@@ -71,3 +71,12 @@ Open for the next build: prize money uses the last party slot's level, so the lo
 Vic's save, at Kiln Road, carried FB11→FB12. Five more species from passed areas were marked seen: Pikachu, Pichu, Mudkip, Wurmple and Seedot. The guide was rebuilt against the FB12 engine and shows 254 entries.
 
 **FB13 (ROM ce7e684c, layout-only on top of FB12) installed 12-04.** Bellmouth and Crown Landing clinics were rebuilt on the standard clinic layout. Both had lost their side walls and lower corners. The top-left wall corner was broken, the floor emblem had no bottom row, and a bookshelf floated over the table. The other nine centers were checked and are fine. Gull's Rest still uses the stock Emerald center, and its staircase leads nowhere. Only the save lock's walkability for those two maps changed. Vic's save, outside in Bellmouth, carried FB12→FB13 through a native Save and two repeat Continues.
+
+**FB14, length pass slice 1 (ROM a85ea958, source da2c43b6), installed 12-04.**
+- The Relay HQ job has two steps: power the room so the trapped worker can leave, then send the feed to the street and read the log.
+- Copperhold Gym has two new juniors, Ada and Leni, at Lv. 36–37.
+- New hint lines: the Bellmouth Dock Watch after Badge 4, and Hale after Badge 7.
+- Approved boss levels: Halda 38, Corwin 47, Petra 56, Crown rival 58, VANE 61, summit rival 64, and the League at Mira 65, Anvil 66, Sable 67, Liss 68, Iona 69. Renn is unchanged.
+
+Vic's Desktop save (b619cf16, Bellmouth, Badge 4) carried over FB13→FB14, and the guide was rebuilt from FB14. Backups of the FB13 ROM, the save and the guide are in `.local/qa/length/s1/install/`. Vic can play through Badge 6, and holds after Halda until slice 2.
+

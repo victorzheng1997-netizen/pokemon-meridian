@@ -58,7 +58,7 @@ With the Dock Badge, take Wrackford Port's north road through Wrackyard. Grab TM
 
 In Copperhold City, claim the Mach Bike at the Bike Shop, pick up TM Volt Switch and an Air Balloon at the School, and visit Tess's house if you want to trade a Wrackyard Magnemite for Horsea holding a Dragon Scale.
 
-Before the hillside tram can run, enter Relay HQ (1F and B1F). Unlock the blast door on 1F, fight down to B1F (grab TM24 Thunderbolt), defeat Rusk, and restore the power feed. Outside, reset the three tram relays beside the clinic, the tram station, and the east yard, then step through the red door at the lower depot to ride up (step through the upper station's red door under the green roof to ride back down).
+Before the hillside tram can run, enter Relay HQ (1F and B1F). Unlock the blast door on 1F, fight down to B1F (grab TM24 Thunderbolt), defeat Rusk, and work the B1F console in two steps: first put the room back on its own feed so the trapped worker can leave, then send the power through the feed panel to the street and read the printed log. Outside, reset the three tram relays beside the clinic, the tram station, and the east yard, then step through the red door at the lower depot to ride up (step through the upper station's red door under the green roof to ride back down).
 
 On the upper terrace, flip the test switch inside Copperhold Gym to challenge Halda Finch (see the Copperhold City page for her Electric team; Ground types shine here). Speak to her after winning for the Copper Badge and TM34 Shock Wave, opening the trail north into Copperline.
 
