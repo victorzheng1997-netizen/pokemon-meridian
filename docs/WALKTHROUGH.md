@@ -56,7 +56,7 @@ Back outside in Wrackford Port, your rival hands over HM02 Fly (and reminds you 
 
 With the Dock Badge, take Wrackford Port's north road through Wrackyard. Grab TM36 Sludge Bomb, Rocky Helmet, and Soft Sand as you go, and battle Mack near the eastern exit to reach Copperhold City.
 
-In Copperhold City, claim the Mach Bike at the Bike Shop, pick up TM Volt Switch and an Air Balloon at the School, and visit Tess's house if you want to trade a Wrackyard Magnemite for Horsea holding a Dragon Scale.
+In Copperhold City, claim the Mach Bike at the Bike Shop (the mechanic there also has a Larvitar Egg for you, so keep an open party slot), pick up TM Volt Switch and an Air Balloon at the School, and visit Tess's house if you want to trade a Wrackyard Magnemite for Horsea holding a Dragon Scale.
 
 Before the hillside tram can run, enter Relay HQ (1F and B1F). Unlock the blast door on 1F, fight down to B1F (grab TM24 Thunderbolt), defeat Rusk, and work the B1F console in two steps: first put the room back on its own feed so the trapped worker can leave, then send the power through the feed panel to the street and read the printed log. Outside, reset the three tram relays beside the clinic, the tram station, and the east yard, then step through the red door at the lower depot to ride up (step through the upper station's red door under the green roof to ride back down).
 
@@ -66,21 +66,25 @@ On the upper terrace, flip the test switch inside Copperhold Gym to challenge Ha
 
 With the Copper Badge, follow the trail north from Copperhold City's upper terrace into Copperline. Speak with your rival at the damaged footbridge: a Wingull came down in the storm. Follow the wet feather and the torn net toward the river, then choose which side of the windbreak to brace (the east side holds; the wrong side just lets you try again). Your rival takes the winch while you walk out to the last good plank and bring the Wingull in, and then you can cross east.
 
-Continue east into Windbreak Village. Stop by Hearth House to receive a gift Riolu Egg (keep an open party slot) along with TM35 Flamethrower, and visit Bram in the Bunkhouse if you want to trade a Copperline Corvisquire for Machoke (which evolves into Machamp on arrival).
+Continue east into Windbreak Village. Stop by Hearth House to receive TM35 Flamethrower, and visit Bram in the Bunkhouse if you want to trade a Copperline Corvisquire for Machoke (which evolves into Machamp on arrival).
 
 Talk to the lookout in Windbreak's Watch House: he saw a light on the ridge when the storm turned. Take the new path north out of Windbreak to the Windbreak Mast, where SLUICE runs two relay towers inside a fenced yard. The supply shed by the west fence is locked, but a Damp Rock sits on the path outside it. Three crew guard the yard. Enter the control shed to reach the Cable Gallery. Its three rooms are joined by cable runs that block the way: step on a green floor button to open the green run and a blue one for the blue run (each room has a button, so you can always open the way back). Four crew work the gallery, and an Ether is hidden by the crates in the far room. Power the lift at the generator, then ride it up to the Mast Deck. Pass Ivo at the way down and Dara by the chart tables to reach BRIGID, who keeps the ridge relays running (Lv. 43–45). After the battle she shuts the mast down, gives you a Heat Rock and heads up the line; read VANE's note on the chart table before you go.
 
 Keep heading east into Highmoor Town. Highmoor Gym stays closed until the Mast is done, because Corwin is up on the ridge with the watch. Heal at the clinic, then enter Highmoor Gym: flip the west lever followed by the east lever to open the deck gates and challenge Corwin (see the Highmoor Town page for his Flying team; Electric, Ice, and Rock moves work well). Speak to Corwin after winning for the Summit Badge and TM40 Aerial Ace.
 
-With the Summit Badge, enter Signal Tower east of the Gym. Climb through 2F (pick up TM Air Slash) to 3F, reset the receiver, and talk to Pell to claim his raw survey pointing toward Hush Trench. Both the Summit Badge and Pell's survey are required to leave east along Cloudstep Path.
+With the Summit Badge, enter Signal Tower east of the Gym. Climb through 2F (pick up TM Air Slash) to 3F, reset the receiver, and talk to Pell to claim his raw survey pointing toward Hush Trench. Then take the new stairs on 3F up to the antenna room on 4F: three watch trainers (Lv. 42–43) stand between you and the bearing desk, where the storm reading gives Pell's survey its heading. A Max Elixir sits in the far corner. Both the Summit Badge and Pell's survey are required to leave east along Cloudstep Path.
 
 ## Glacier Badge
 
-Take Cloudstep Path east from Highmoor Town. Battle Tess at the foot of the west stairs, grab TM29 Psychic, and continue east into Coldrun Village.
+Take Cloudstep Path east from Highmoor Town. Battle Tess at the foot of the west stairs, grab TM29 Psychic, and continue east into Sleetfold Village.
 
-Heal at the clinic, pick up the Ice Stone in town, and head into Coldrun Icehouse. Talk to Mina for her pressure log and pick up TM31 Brick Break and Never-Melt Ice while inside.
+Sleetfold is the last village below the snow line, and a new Fly point. Heal and shop at the clinic by the arrival street, and visit the keeper in the shepherd's house by the folds for a Riolu Egg (keep an open party slot). SLUICE's crew is holding the trail east, so enter the Storm Station at the top of the village. Four crew (Lv. 42–44) watch the forecast floor and its storm board, and three more (Lv. 43–45) guard the instrument loft upstairs. BRIGID waits in the loft's west alcove (Lv. 51–53). After the battle she stands the station down and gives you an Icy Rock and a Smooth Rock, and VANE has a word with her before you go.
 
-Enter Coldrun Gym and use the winter intake to cross the reservoir footbridge to Petra (see the Coldrun Village page for her Ice team). Lead against Petra with a Fighting type and save an Electric type for Walrein. Speak to Petra afterward for the Glacier Badge and reusable TM13 Ice Beam. Earning the eighth badge opens Coldrun Pass east of town.
+With the Station done, the crew lets you onto Frostline Trail. Climb the stairs onto the snowfield, cross the lower terrace and take the ridge stairs to the upper terrace. Eight trainers (Lv. 43–45) line the way. The optional tarn up the stairs above the upper terrace holds a Big Pearl, the meadow below the snowfield hides a Max Repel, and the wood near the east end has a Full Heal. The trail drops through the woods into Coldrun Village.
+
+Heal at the clinic, pick up the Ice Stone in town, and head into Coldrun Icehouse. Talk to Mina to start her pressure test: take the upstream reading at the gauge on the north shelf and the downstream reading at the gauge near the lower exit, then bring both back so she can sign the log. The slide to the Never-Melt Ice shelf is on a signed side branch, and TM31 Brick Break is inside too.
+
+Enter Coldrun Gym (a new junior, Nessa, is on the way in) and use the winter intake to cross the reservoir footbridge to Petra (see the Coldrun Village page for her Ice team). Lead against Petra with a Fighting type and save an Electric type for Walrein. Speak to Petra afterward for the Glacier Badge and reusable TM13 Ice Beam. Earning the eighth badge opens Coldrun Pass east of town.
 
 ## Crown Landing
 
@@ -96,7 +100,7 @@ Four optional side routes branch off the main journey (a fifth sea route opens i
 
 - **Lantern Tunnel** (opens on reaching Lantern Town or Saltbloom Town): links Lantern Town to Saltbloom Town and holds TM Swords Dance and a Hard Stone. Its northern door to Old Quarry Road stays latched until opened from the quarry side.
 - **Reedwater Loop** (opens on reaching Tidetop Trail or Reedbud Town): loops along the southern water between Tidetop Trail and Reedbud Town, with wild marsh encounters and TM U-turn.
-- **Old Quarry Road** (opens north from Cinder Quay; foreman rewards unlock after the Kiln Badge): unlatches the back passage into Lantern Tunnel and holds TM Rock Slide and a Revive. After Badge 3, talk to the foreman for a Super Repel, then speak again with an open party slot for a Larvitar Egg.
+- **Old Quarry Road** (opens north from Cinder Quay; foreman rewards unlock after the Kiln Badge): unlatches the back passage into Lantern Tunnel and holds TM Rock Slide and a Revive. After Badge 3, talk to the foreman for a Super Repel and directions through the tunnel.
 - **Moor Road** (opens south from Highmoor Town once you lift the drovers' gate latch on the moor side): forms a direct shortcut back to Bellmouth City and holds TM Energy Ball, a Sharp Beak, and a Star Piece.
 
 ## Gifts, trades, and evolution stones
@@ -107,9 +111,9 @@ For exact levels, stats, shop prices, and evolution details, see the Pokédex an
 - **Seabell Town (Larch's Lab):** Choose Turtwig, Fennekin, or Froakie at the start, then choose its normal or hidden ability (a Protean Froakie becomes Battle Bond Greninja). Return after Badge 4 to receive the two unpicked starters, with the same ability choice (only your first Froakie can become Battle Bond Greninja).
 - **Reedcross Village (Mender's House):** Choose Treecko, Torchic, or Mudkip from the float maker, with your choice of standard or hidden ability (Unburden, Speed Boost, or Swift Swim).
 - **Clayturn Town (Drivers' Rest):** Gift Eevee from Peta.
-- **Old Quarry Road:** Larvitar Egg from the foreman after Badge 3 (requires an open party slot).
 - **Bellmouth City (Maritime Museum):** Choose Lileep (Root Fossil) or Anorith (Claw Fossil) from Umi after Badge 4.
-- **Windbreak Village (Hearth House):** Riolu Egg from the host (requires an open party slot).
+- **Copperhold City (Bike Shop):** Larvitar Egg from the mechanic (requires an open party slot).
+- **Sleetfold Village (shepherd's house):** Riolu Egg from the keeper (requires an open party slot).
 - **Crown Landing (Ferry Office):** Gift Lapras after receiving HM03 Surf from Iona.
 
 **In-game trades (all nine):**
