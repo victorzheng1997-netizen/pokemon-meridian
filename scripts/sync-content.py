@@ -3,11 +3,20 @@
 from hashlib import sha256
 from pathlib import Path
 import json
+import subprocess
 import sys
 
 
 def file_hash(path):
     return sha256(path.read_bytes()).hexdigest()
+
+
+def matches_engine_head(engine, relative, digest):
+    result = subprocess.run(
+        ["git", "-C", str(engine), "show", f"HEAD:{relative}"],
+        capture_output=True,
+    )
+    return result.returncode == 0 and sha256(result.stdout).hexdigest() == digest
 
 
 def main():
@@ -28,7 +37,12 @@ def main():
             dest_hash = file_hash(dest)
             if dest_hash == source_hash:
                 continue
-            if dest_hash != previous.get(relative):
+            known_hash = previous.get(relative)
+            # The first overlay of a tracked engine file can replace its pristine
+            # version. Once mirrored, only the last synced version is safe.
+            if dest_hash != known_hash and (
+                known_hash is not None or not matches_engine_head(engine, relative, dest_hash)
+            ):
                 sys.exit(f"Unmerged editor changes in {dest}. Copy those changes into {source} before building.")
         copies.append((source, dest))
 
