@@ -56392,3 +56392,35 @@ index bd26860c..5b6df944 100644
  - Magical Leaf
  - Poison Sting
  - Mega Drain
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+index 12721bf5..6896e918 100644
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1111,6 +1111,13 @@
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
+ #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD
+ #endif
+-#define TRAINER_PARTNER(partner)           (MAX_TRAINERS_COUNT + partner)
++// Recorded Emerald battles store the partner trainer ID. Keep the original
++// base while ordinary trainer IDs grow. The base itself represents PARTNER_NONE.
++#if IS_FRLG
++#define PARTNER_TRAINER_ID_BASE            MAX_TRAINERS_COUNT
++#else
++#define PARTNER_TRAINER_ID_BASE            1072
++#endif
++#define TRAINER_PARTNER(partner)           (PARTNER_TRAINER_ID_BASE + (partner))
+ 
+ #endif  // GUARD_CONSTANTS_OPPONENTS_H
+diff --git a/src/debug.c b/src/debug.c
+index 5323e65d..4ebbc242 100644
+--- a/src/debug.c
++++ b/src/debug.c
+@@ -2241,7 +2241,7 @@ static void ParseObjectEventScript(const u8 *script)
+     sDebugMenuListData->data[0] = TRAINER_BATTLE_PARAM.opponentA;
+     sDebugMenuListData->data[2] = TRAINER_BATTLE_PARAM.opponentB;
+     if (gPartnerTrainerId)
+-        sDebugMenuListData->data[4] = gPartnerTrainerId - MAX_TRAINERS_COUNT;
++        sDebugMenuListData->data[4] = gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE);
+     InitTrainerBattleParameter();
+     gPartnerTrainerId = 0;
+ }
