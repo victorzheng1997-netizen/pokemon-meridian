@@ -228,7 +228,7 @@ Both seam lanes passed in both directions, including Continue at the Windbreak e
 
 ### Task 16: Slice 3 build, review and install
 
-- [ ] Repeat Task 7's steps 1–4 for slice 3, and add the seam checks at Cloudstep ↔ Sleetfold ↔ Frostline ↔ Coldrun.
+- [x] Repeat Task 7's steps 1–4 for slice 3, and add the seam checks at Cloudstep ↔ Sleetfold ↔ Frostline ↔ Coldrun. Done 12-04: FB16 (ROM 7042dccd) installed.
 
 ## Slice 4: The curve
 
