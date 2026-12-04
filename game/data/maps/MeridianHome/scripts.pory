@@ -6,13 +6,15 @@ script MeridianHome_Mara {
     if (flag(FLAG_SYS_POKEMON_GET)) {
         call(Common_EventScript_OutOfCenterPartyHeal)
         incrementgamestat(GAME_STAT_RESTED_AT_HOME)
-        if (flag(FLAG_BADGE01_GET)) {
+        if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+            msgbox(format("AUNT JUNE: Your mom's boat came in safe last night. I watched her tie up from the quay.\pShe's been asking all about you!"))
+        } elif (flag(FLAG_BADGE01_GET)) {
             msgbox(format("AUNT JUNE: Look at that BADGE! Your partner looks proud enough to burst.\pCome in. You've both earned a rest."))
         } else {
             msgbox(format("AUNT JUNE: There! You two look much better. Come home whenever you need a rest."))
         }
     } else {
-        msgbox(format("AUNT JUNE: Oh! You're up! Good, because PROF. LARCH was knocking before I'd even put the kettle on.\pHe looked like he'd seen a ghost Pokémon! His lab's just north of the beacon square.\pGo on, before he wears a hole in the floor!"))
+        msgbox(format("AUNT JUNE: Morning, sleepyhead! Your mom's boat is due home this week. A long cargo run, that one.\pOh, and PROF. LARCH came knocking before I'd even put the kettle on! His lab's just north of the beacon square. Go see what's got him up so early."))
     }
     release
 }

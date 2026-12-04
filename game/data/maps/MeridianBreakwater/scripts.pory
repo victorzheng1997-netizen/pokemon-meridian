@@ -33,12 +33,12 @@ script(local) MeridianBreakwater_TernMeet {
         end
     }
     call(Meridian_PlayRivalEncounterMusic)
-    msgbox(format("{RIVAL}: Ooh, look at you two! You already look like a team!\pRockruff, remember what we practiced? …The part where we don't trip over our own feet?\pI'm not due at the gauges till noon. Plenty of time to see who's quicker!"))
+    msgbox(format("{RIVAL}: Remember counting boats from this wall? You always stayed for one more.\pHey, your partner looks ready. Shall we see who's quicker?"))
     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
     special(HealPlayerParty)
     setflag(FLAG_MERIDIAN_RIVAL_RESOLVED)
     setvar(VAR_TEMP_1, 1)
-    msgbox(format("{RIVAL}: Phew! Everyone still in one piece? Good. Next time I'm not going easy on you!\pOh no, the gauges! I'm due by noon!\pSee that red roof up ROUTE 1? That's LANTERN CENTER. Last one there buys the Oran Berries!"))
+    msgbox(format("{RIVAL}: Ha! Not bad for our first real battle! …Oh, the gauges! I'm due by noon!\pSee that red roof up ROUTE 1? That's LANTERN CENTER. Last one there buys the Oran Berries!"))
     closemessage
     hidefollower(0)
     applymovement(LOCALID_MERIDIAN_TERN, moves(walk_right * 8))

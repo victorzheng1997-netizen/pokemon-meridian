@@ -61,13 +61,21 @@ script MeridianLab_Sedge {
         msgbox(format("LARCH: {RIVAL}'s waiting by the east gate. Say hello on your way out!"))
         msgbox(format("LARCH: Every knack has its uses. It's how you use it that counts."))
     } else {
-        msgbox(format("LARCH: {PLAYER}! Thank goodness. Listen… do you hear that?\pNothing! Not one Wingull on the roof. Twenty years they've woken me up, and today… nothing.\pAnd the tide gauges! Blank ribbons, every one. Gauges don't just stop!\pThe keeper at LANTERN CENTER hears every cry on that road. Could you ask what they heard last night?\pOh, but not alone! Take a partner. See that one leaning out? It's been doing that since you walked in!"))
+        call(MeridianLab_OpeningBrief)
     }
     release
 }
 
+script(local) MeridianLab_OpeningBrief {
+    if (var(VAR_TEMP_1) == 0) {
+        msgbox(format("LARCH: Ah, {PLAYER}! The Wingull have gone quiet… and every storm gauge on the coast has gone blank.\pWith your mom's boat due this week, I don't like it one bit.\pI can't leave the receiver. Will you walk the coast and read the gauges for me? Start at LANTERN CENTER. Ask the keeper what they heard last night.\pYou'll want a partner for the road. Go on, meet all three!"))
+        setvar(VAR_TEMP_1, 1)
+    }
+}
+
 script MeridianLab_Turtwig {
     lock
+    call(MeridianLab_OpeningBrief)
     msgbox(format("Turtwig, the Grass type! Its shell is made of soil, and it hardens when it drinks water. Sturdy little thing!\pTake your time. You can meet all three!"))
     message(format("Choose Turtwig as your partner?"))
     waitmessage
@@ -84,6 +92,7 @@ script MeridianLab_Turtwig {
 
 script MeridianLab_Fennekin {
     lock
+    call(MeridianLab_OpeningBrief)
     msgbox(format("Fennekin, the Fire type! It snacks on twigs to keep its little flame going.\pTake your time. You can meet all three!"))
     message(format("Choose Fennekin as your partner?"))
     waitmessage
@@ -100,6 +109,7 @@ script MeridianLab_Fennekin {
 
 script MeridianLab_Froakie {
     lock
+    call(MeridianLab_OpeningBrief)
     msgbox(format("Froakie, the Water type! It wraps itself in springy bubbles to stay safe, and it's quick on its feet.\pTake your time. You can meet all three!"))
     message(format("Choose Froakie as your partner?"))
     waitmessage

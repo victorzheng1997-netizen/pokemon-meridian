@@ -22,9 +22,10 @@ Rewritten 2026-11-30 from the built ROM and the approved [story review](phase7/S
 
 | Character | Role |
 | --- | --- |
-| PROF. LARCH | A patient field researcher who checks every claim against the coast itself. He runs the postgame survey. |
-| AUNT JUNE | Looks after the player at home. A warm place to come back to. |
-| ROWAN / MARIN (rival) | A tide-gauge volunteer with a Rockruff, who trusts schedules and sheets. Proud of their own station, wrong in writing once, then learns to listen. See [Rival](#rival-rowan-and-marin-victor-2026-11-29). |
+| PROF. LARCH | A field researcher who asks the player to read the storm gauges while he stays by the lab receiver. He runs the postgame survey. |
+| The player's mother | Captains a cargo boat on the long coastal run. Her boat is due home the week the gauges go blank. |
+| AUNT JUNE | The player lives with her in Seabell while their mother is at sea. |
+| ROWAN / MARIN (rival) | Grew up next door to the player. They spent their evenings on the quay counting boats. Now a tide-gauge volunteer with a Rockruff, the rival trusts schedules and sheets and learns to listen. See [Rival](#rival-rowan-and-marin-victor-2026-11-29). |
 | LANTERN CENTER keeper | Hears every cry on the road. Gives the first independent observation, and keeps the lamp lit. |
 | NORA | SALTBLOOM's survey lead. Collects the bridge readings for LARCH. |
 | BESS | Has oiled the REEDBUD SLUICE WORKS drum since she was a child, and can hear that it still works. |
@@ -38,8 +39,10 @@ Rewritten 2026-11-30 from the built ROM and the approved [story review](phase7/S
 ## Story beats
 
 1. **The quiet coast.**
-   - AUNT JUNE sends the player to LARCH: the Wingull are silent and the gauges are blank.
+   - AUNT JUNE says the player's mother is due home from a long cargo run. PROF. LARCH was at the door before the kettle went on.
+   - The Wingull are silent and the storm gauges are blank. LARCH stays by the receiver and asks the player to read the gauges, starting with a visit to the LANTERN CENTER keeper. He offers a partner for the road.
    - The player chooses Turtwig, Fennekin or Froakie, then battles the rival and Rockruff on the Seabell breakwater.
+   - The rival remembers how the two of them used to stay on the quay to count one more boat.
    - The LANTERN CENTER keeper heard nothing last night.
    - On LANTERN BRIDGE, the west gauge logged seven crossings before 05:40. The east gauge, on a drum that still turns, logged nothing.
    - NORA sends both readings to LARCH.
@@ -66,6 +69,7 @@ Rewritten 2026-11-30 from the built ROM and the approved [story review](phase7/S
    - In the Drowned Gauge Station, RUSK has sent most of the crew home and helps with the pumps.
    - VANE defends the transmitter, loses, and lets the player pull the switch. A Wingull calls down the shaft.
    - The console and VANE both state the missing-hour mechanism plainly, and say the piled-up storms will now blow themselves out. *(piece 24)*
+   - On a visit home after the shutdown, AUNT JUNE tells the player their mother's boat came in safe.
 6. **Rayquaza and the League.**
    - The patrol reopens VICTORY STRAIT. Rayquaza crosses the sky, the weather changes, and it lands on the headland ledge (an optional battle).
    - The CROWN LANDING walker and NELL react to the split clouds. The rival or the chart-house clerk recognizes Rayquaza once the arrival flag is set. *(piece 24)*
