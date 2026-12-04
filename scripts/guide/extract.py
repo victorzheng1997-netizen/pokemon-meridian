@@ -482,6 +482,30 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
         species_list.append(entry)
         species_by_key[key] = entry
 
+    # One row per evolution target: drop methods Meridian can't do (plain trade,
+    # New Mauville) when a working one exists, and join any remaining alternatives.
+    for entry in species_list:
+        merged = {}
+        for ev in entry["evolutions"]:
+            merged.setdefault(ev["to"], []).append(ev)
+        rows = []
+        for to, evs in merged.items():
+            usable = [e for e in evs if e["supported"]] or evs
+            row = dict(usable[0])
+            if len(usable) > 1:
+                methods = [e["method"] for e in usable]
+                row["method"] = methods[0] + "".join(f", or {m}" for m in methods[1:])
+            rows.append(row)
+        entry["evolutions"] = rows
+
+    # Own Tempo Rockruff is a form of Rockruff: show Dusk Lycanroc in the family.
+    if "ROCKRUFF" in species_by_key and "LYCANROC_DUSK" in species_by_key:
+        if not any(e["to"] == "LYCANROC_DUSK" for e in species_by_key["ROCKRUFF"]["evolutions"]):
+            species_by_key["ROCKRUFF"]["evolutions"].append({
+                "to": "LYCANROC_DUSK", "method": "Lv. 25 in the evening (Own Tempo Rockruff only)",
+                "item": None, "supported": True,
+            })
+
     # Wire reverse evolves_from links
     for entry in species_list:
         for ev in entry["evolutions"]:
