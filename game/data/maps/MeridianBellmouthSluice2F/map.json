@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_MERIDIAN_SLUICE_ARDEN",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
       "x": 4,
       "y": 11,
       "elevation": 3,
@@ -31,7 +31,7 @@
     },
     {
       "local_id": "LOCALID_MERIDIAN_SLUICE_TAMSIN",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
       "x": 16,
       "y": 11,
       "elevation": 3,
@@ -45,7 +45,7 @@
     },
     {
       "local_id": "LOCALID_MERIDIAN_SLUICE_WICK",
-      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
       "x": 1,
       "y": 5,
       "elevation": 3,
@@ -59,7 +59,7 @@
     },
     {
       "local_id": "LOCALID_MERIDIAN_SLUICE_VANE",
-      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "graphics_id": "OBJ_EVENT_GFX_ARCHIE",
       "x": 5,
       "y": 6,
       "elevation": 3,
@@ -73,7 +73,7 @@
     },
     {
       "local_id": "LOCALID_MERIDIAN_SLUICE_RUSK",
-      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
       "x": 7,
       "y": 7,
       "elevation": 3,

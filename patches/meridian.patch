@@ -55584,3 +55584,213 @@ diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
 +    "MeridianBreakwaterCottage"
    ]
  }
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19605,7 +19605,7 @@
+ === TRAINER_MERIDIAN_SLUICE_MOSS ===
+ Name: MOSS
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ 
+@@ -19618,7 +19618,7 @@
+ === TRAINER_MERIDIAN_SLUICE_JORY ===
+ Name: JORY
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ 
+@@ -19637,7 +19637,7 @@
+ === TRAINER_MERIDIAN_SLUICE_TAMSIN ===
+ Name: TAMSIN
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt F
+ Gender: Female
+ Music: Aqua
+ 
+@@ -19656,7 +19656,7 @@
+ === TRAINER_MERIDIAN_SLUICE_WICK ===
+ Name: WICK
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ 
+@@ -19669,7 +19669,7 @@
+ === TRAINER_MERIDIAN_SLUICE_ARDEN ===
+ Name: ARDEN
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt F
+ Gender: Female
+ Music: Aqua
+ 
+@@ -20069,7 +20069,7 @@
+ === TRAINER_MERIDIAN_PUMP_NOLL ===
+ Name: NOLL
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -20084,7 +20084,7 @@
+ === TRAINER_MERIDIAN_PUMP_ETTA ===
+ Name: ETTA
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt F
+ Gender: Female
+ Music: Aqua
+ AI: Basic Trainer
+@@ -20099,7 +20099,7 @@
+ === TRAINER_MERIDIAN_PUMP_NIBS ===
+ Name: NIBS
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -20332,7 +20332,7 @@
+ === TRAINER_MERIDIAN_BARGE_BRECK ===
+ Name: BRECK
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -20356,7 +20356,7 @@
+ === TRAINER_MERIDIAN_BARGE_TOVE ===
+ Name: TOVE
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt F
+ Gender: Female
+ Music: Aqua
+ AI: Basic Trainer
+@@ -20371,7 +20371,7 @@
+ === TRAINER_MERIDIAN_BARGE_HOB ===
+ Name: HOB
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -20386,7 +20386,7 @@
+ === TRAINER_MERIDIAN_BARGE_GANN ===
+ Name: GANN
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -20512,7 +20512,7 @@
+ === TRAINER_MERIDIAN_RELAY_HQ_RUSK ===
+ Name: RUSK
+ Class: Sluice Worker
+-Pic: Hiker
++Pic: Aqua Admin M
+ Gender: Male
+ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+@@ -20535,7 +20535,7 @@
+ === TRAINER_MERIDIAN_RELAY_HQ_GUARD ===
+ Name: VERN
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -20551,7 +20551,7 @@
+ === TRAINER_MERIDIAN_RELAY_HQ_WORKER_1 ===
+ Name: DREW
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -20573,7 +20573,7 @@
+ === TRAINER_MERIDIAN_RELAY_HQ_WORKER_2 ===
+ Name: CORA
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt F
+ Gender: Female
+ Music: Aqua
+ AI: Basic Trainer
+@@ -20589,7 +20589,7 @@
+ === TRAINER_MERIDIAN_RELAY_HQ_WORKER_3 ===
+ Name: KENT
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -21726,7 +21726,7 @@
+ === TRAINER_MERIDIAN_HUSH_KERR ===
+ Name: KERR
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -21748,7 +21748,7 @@
+ === TRAINER_MERIDIAN_HUSH_MARRIS ===
+ Name: MARRIS
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -21770,7 +21770,7 @@
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_LENN ===
+ Name: LENN
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -21807,7 +21807,7 @@
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_TARN ===
+ Name: TARN
+ Class: Sluice Worker
+-Pic: Sailor
++Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+@@ -21888,7 +21888,7 @@
+ === TRAINER_MERIDIAN_VANE ===
+ Name: VANE
+ Class: Gentleman
+-Pic: Gentleman
++Pic: Aqua Leader Archie
+ Gender: Male
+ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+@@ -22460,7 +22460,7 @@
+ === TRAINER_MERIDIAN_RIG_RUSK ===
+ Name: RUSK
+ Class: Sluice Worker
+-Pic: Hiker
++Pic: Aqua Admin M
+ Gender: Male
+ Music: Aqua
+ Multi Party: Half

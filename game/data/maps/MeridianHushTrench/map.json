@@ -93,7 +93,7 @@
     },
     {
       "local_id": "LOCALID_MERIDIAN_HUSH_KERR",
-      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
       "x": 17,
       "y": 73,
       "elevation": 3,
@@ -107,7 +107,7 @@
     },
     {
       "local_id": "LOCALID_MERIDIAN_HUSH_MARRIS",
-      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
       "x": 19,
       "y": 73,
       "elevation": 3,
