@@ -37,6 +37,10 @@ script MeridianWindbreakMastYard_Board {
     msgbox(format("WINDBREAK MAST\pControl shed: northeast of the gate.\pPower down before you service the cables."), MSGBOX_SIGN)
 }
 
+script MeridianWindbreakMastYard_SupplyShed {
+    msgbox(format("The supply shed is locked.\pThe crate label says DAMP ROCK. It's for the yard crew."), MSGBOX_SIGN)
+}
+
 script MeridianWindbreakMastYard_DampRock {
     finditem(ITEM_DAMP_ROCK)
 }
