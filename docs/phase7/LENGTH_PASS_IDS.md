@@ -92,7 +92,7 @@ The two replacement sections appear only in the pinned section table and map-pop
 
 ## Task 2 initial level bands
 
-The [FB13-anchored Task 2b proposal](LENGTH_PASS_CURVE.md) now contains the requested level table through Iona for Victor's decision.
+The [bosses-only proposal](LENGTH_PASS_CURVE.md) gives the level table through Iona for Victor's decision.
 
 These are trainer level bands. Use the low end for single-purpose through fights and the upper end for boss teams or optional lieutenants. Gym leader parties stay at their current values pending Victor's call and a native pacing run.
 
