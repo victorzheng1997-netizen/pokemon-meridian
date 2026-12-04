@@ -90,7 +90,9 @@ Town Map path is Highmoor (14, 4) → Cloudstep (13, 3) → Sleetfold (13, 2) �
 
 The two replacement sections appear only in the pinned section table and map-popup theme arrays. No current map header uses either. This preserves the active region and the reserved met-location codes `0xFD–0xFF`. Share the neighboring settlement sections for the Mast, the Tower and the Station where appropriate. Teach the Town Map generator and the Pokédex area filter the two reused values, and check a caught Frostline Pokémon's Summary. [Save compatibility rules](SAVE_COMPATIBILITY.md)
 
-## Task 2 level bands for Victor's approval
+## Task 2 initial level bands
+
+The [FB13-anchored Task 2b proposal](LENGTH_PASS_CURVE.md) now contains the requested level table through Iona for Victor's decision.
 
 These are trainer level bands. Use the low end for single-purpose through fights and the upper end for boss teams or optional lieutenants. Gym leader parties stay at their current values pending Victor's call and a native pacing run.
 
