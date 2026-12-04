@@ -62274,3 +62274,485 @@ index 8976b038..de7db789 100644
  Ability: Keen Eye
  - Air Slash
  - Water Pulse
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index de7db789..a7f36669 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -252,7 +252,7 @@ Ability: Intimidate
+ - Icy Wind
+ - Stun Spore
+ 
+-Wingull
++Staravia
+ Level: 31
+ 
+ === TRAINER_MERIDIAN_PIP_GLACIER ===
+@@ -271,7 +271,7 @@ Ability: Intimidate
+ - Shadow Ball
+ - Stun Spore
+ 
+-Wingull
++Staraptor
+ Level: 45
+ 
+ === TRAINER_MERIDIAN_PIP_CHAMPION ===
+@@ -723,7 +723,7 @@ Ability: Intimidate
+ - Icy Wind
+ - Stun Spore
+ 
+-Wingull
++Araquanid
+ Level: 31
+ 
+ === TRAINER_ROSE_2 ===
+@@ -839,7 +839,7 @@ Ability: Intimidate
+ - Energy Ball
+ - Stun Spore
+ 
+-Wingull
++Araquanid
+ Level: 45
+ 
+ === TRAINER_MERIDIAN_KITTO_CHAMPION ===
+@@ -1068,7 +1068,7 @@ Ability: Sticky Hold
+ - Earthquake
+ - Harden
+ 
+-Wingull
++Goldeen
+ Level: 31
+ 
+ === TRAINER_MERIDIAN_FISHER_BRAM_GLACIER ===
+@@ -1087,7 +1087,7 @@ Ability: Sticky Hold
+ - Strength
+ - Harden
+ 
+-Wingull
++Seaking
+ Level: 45
+ 
+ === TRAINER_LOLA_2 ===
+@@ -1627,7 +1627,7 @@ Ability: Effect Spore
+ - Mega Drain
+ - Stun Spore
+ 
+-Wingull
++Linoone
+ Level: 31
+ 
+ === TRAINER_MARY ===
+@@ -1695,7 +1695,7 @@ Ability: Effect Spore
+ - Strength
+ - Stun Spore
+ 
+-Wingull
++Linoone
+ Level: 45
+ 
+ === TRAINER_KEIRA ===
+@@ -2534,7 +2534,7 @@ Ability: Swift Swim
+ - Mega Drain
+ - Leech Seed
+ 
+-Wingull
++Azumarill
+ Level: 31
+ 
+ === TRAINER_GARRET ===
+@@ -2747,7 +2747,7 @@ Ability: Rain Dish
+ - Zen Headbutt
+ - Leech Seed
+ 
+-Wingull
++Azumarill
+ Level: 45
+ 
+ === TRAINER_MERIDIAN_MARSH_LASS_CHAMPION ===
+@@ -2781,7 +2781,7 @@ Ability: Damp
+ - Mud Shot
+ - Yawn
+ 
+-Wingull
++Palpitoad
+ Level: 31
+ 
+ === TRAINER_MERIDIAN_INLET_FISHER_GLACIER ===
+@@ -2800,7 +2800,7 @@ Ability: Damp
+ - Strength
+ - Yawn
+ 
+-Wingull
++Seismitoad
+ Level: 45
+ 
+ === TRAINER_TONY_1 ===
+@@ -2847,7 +2847,7 @@ Ability: Tough Claws
+ - Water Pulse
+ - Rock Polish
+ 
+-Wingull
++Horsea
+ Level: 31
+ 
+ === TRAINER_MERIDIAN_SANDBAR_FISHER_GLACIER ===
+@@ -2866,7 +2866,7 @@ Ability: Tough Claws
+ - Strength
+ - Rock Polish
+ 
+-Wingull
++Seadra
+ Level: 45
+ 
+ === TRAINER_MERIDIAN_SANDBAR_FISHER_CHAMPION ===
+@@ -3110,7 +3110,7 @@ Ability: Intimidate
+ - Steel Wing
+ - Quick Attack
+ 
+-Wingull
++Gligar
+ Level: 31
+ 
+ === TRAINER_MERIDIAN_HOLLIS_GLACIER ===
+@@ -3129,7 +3129,7 @@ Ability: Intimidate
+ - Steel Wing
+ - Quick Attack
+ 
+-Wingull
++Gliscor
+ Level: 45
+ 
+ === TRAINER_MERIDIAN_HOLLIS_CHAMPION ===
+@@ -3163,7 +3163,7 @@ Ability: Poison Point
+ - Poison Tail
+ - Screech
+ 
+-Wingull
++Forretress
+ Level: 31
+ 
+ === TRAINER_MERIDIAN_REN_GLACIER ===
+@@ -3182,7 +3182,7 @@ Ability: Poison Point
+ - Strength
+ - Screech
+ 
+-Wingull
++Forretress
+ Level: 45
+ 
+ === TRAINER_MERIDIAN_REN_CHAMPION ===
+@@ -3289,7 +3289,7 @@ Ability: Rivalry
+ - Secret Power
+ - Thunder Wave
+ 
+-Wingull
++Dedenne
+ Level: 31
+ 
+ === TRAINER_MERIDIAN_TIDETOP_POSY_GLACIER ===
+@@ -3308,7 +3308,7 @@ Ability: Rivalry
+ - Strength
+ - Thunder Wave
+ 
+-Wingull
++Dedenne
+ Level: 45
+ 
+ === TRAINER_MERIDIAN_TIDETOP_POSY_CHAMPION ===
+@@ -3867,7 +3867,7 @@ Ability: Thick Fat
+ - Secret Power
+ - Fake Out
+ 
+-Wingull
++Graveler
+ Level: 31
+ 
+ === TRAINER_MERIDIAN_TIDETOP_OATES_GLACIER ===
+@@ -3886,7 +3886,7 @@ Ability: Thick Fat
+ - Thunder Punch
+ - Fake Out
+ 
+-Wingull
++Golem
+ Level: 45
+ 
+ === TRAINER_JUSTIN ===
+@@ -4052,7 +4052,7 @@ Ability: Damp
+ - Water Pulse
+ - Yawn
+ 
+-Wingull
++Lanturn
+ Level: 31
+ 
+ === TRAINER_MERIDIAN_TIDETOP_PERCY_GLACIER ===
+@@ -4071,7 +4071,7 @@ Ability: Damp
+ - Strength
+ - Yawn
+ 
+-Wingull
++Lanturn
+ Level: 45
+ 
+ === TRAINER_JEFFREY_1 ===
+@@ -7812,7 +7812,7 @@ Ability: Stamina
+ - Stomp
+ - Iron Defense
+ 
+-Wingull
++Numel
+ Level: 31
+ 
+ === TRAINER_EDWARDO ===
+@@ -7848,7 +7848,7 @@ Ability: Stamina
+ - Rock Slide
+ - Iron Defense
+ 
+-Wingull
++Camerupt
+ Level: 45
+ 
+ === TRAINER_ROBERT_1 ===
+@@ -8054,7 +8054,7 @@ Ability: Hyper Cutter
+ - Secret Power
+ - Sand Attack
+ 
+-Wingull
++Krokorok
+ Level: 31
+ 
+ === TRAINER_DIANNE ===
+@@ -8138,7 +8138,7 @@ Ability: Levitate
+ - Crunch
+ - Screech
+ 
+-Wingull
++Krookodile
+ Level: 45
+ 
+ === TRAINER_LAO_2 ===
+@@ -8620,14 +8620,14 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+-Level: 29
++Level: 31
+ Ability: Strong Jaw
+ - Razor Shell
+ - Bite
+ - Rock Tomb
+ 
+ Pelipper
+-Level: 31
++Level: 33
+ Ability: Drizzle
+ - Water Pulse
+ - Wing Attack
+@@ -8642,14 +8642,14 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+-Level: 43
++Level: 45
+ Ability: Strong Jaw
+ - Razor Shell
+ - Bite
+ - Rock Tomb
+ 
+ Pelipper
+-Level: 45
++Level: 47
+ Ability: Drizzle
+ - Surf
+ - Air Slash
+@@ -8686,14 +8686,14 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 29
++Level: 31
+ Ability: Drizzle
+ - Water Pulse
+ - Wing Attack
+ - Protect
+ 
+ Floatzel
+-Level: 31
++Level: 33
+ Ability: Swift Swim
+ - Aqua Jet
+ - Swift
+@@ -8708,14 +8708,14 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 43
++Level: 45
+ Ability: Drizzle
+ - Surf
+ - Air Slash
+ - Protect
+ 
+ Floatzel
+-Level: 45
++Level: 47
+ Ability: Swift Swim
+ - Liquidation
+ - Ice Fang
+@@ -8765,12 +8765,15 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lombre
+-Level: 31
++Level: 33
+ Ability: Rain Dish
+ - Mega Drain
+ - Fake Out
+ - Water Pulse
+ 
++Shroomish
++Level: 31
++
+ === TRAINER_MERIDIAN_FOGHORN_ENO_GLACIER ===
+ Name: ENO
+ Class: Fisherman
+@@ -8780,13 +8783,16 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Ludicolo
+-Level: 45
++Level: 47
+ Ability: Rain Dish
+ - Giga Drain
+ - Surf
+ - Ice Beam
+ - Fake Out
+ 
++Breloom
++Level: 45
++
+ === TRAINER_MERIDIAN_FOGHORN_ENO_CHAMPION ===
+ Name: ENO
+ Class: Fisherman
+@@ -8812,14 +8818,14 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Breloom
+-Level: 29
++Level: 31
+ Ability: Effect Spore
+ - Mach Punch
+ - Mega Drain
+ - Stun Spore
+ 
+ Swellow
+-Level: 31
++Level: 33
+ Ability: Guts
+ - Wing Attack
+ - Quick Attack
+@@ -8834,7 +8840,7 @@ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Breloom
+-Level: 43
++Level: 45
+ Ability: Effect Spore
+ - Mach Punch
+ - Mega Drain
+@@ -8842,7 +8848,7 @@ Ability: Effect Spore
+ - Stun Spore
+ 
+ Swellow
+-Level: 45
++Level: 47
+ Ability: Guts
+ - Aerial Ace
+ - Facade
+@@ -8882,14 +8888,14 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gligar
+-Level: 29
++Level: 31
+ Ability: Hyper Cutter
+ - Acrobatics
+ - Quick Attack
+ - Sand Attack
+ 
+ Drednaw
+-Level: 31
++Level: 33
+ Ability: Strong Jaw
+ - Razor Shell
+ - Bite
+@@ -8904,14 +8910,14 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gliscor
+-Level: 43
++Level: 45
+ Ability: Hyper Cutter
+ - Acrobatics
+ - Earthquake
+ - U-turn
+ 
+ Drednaw
+-Level: 45
++Level: 47
+ Ability: Strong Jaw
+ - Razor Shell
+ - Crunch
+@@ -9467,7 +9473,7 @@ Ability: Cheek Pouch
+ - Secret Power
+ - Charm
+ 
+-Wingull
++Swellow
+ Level: 45
+ 
+ === TRAINER_MERIDIAN_WRACKYARD_NED_CHAMPION ===
+@@ -14680,7 +14686,7 @@ Ability: Strong Jaw
+ - Jaw Lock
+ - Rock Polish
+ 
+-Wingull
++Walrein
+ Level: 45
+ 
+ === TRAINER_MERIDIAN_HUSH_BREA_CHAMPION ===
+@@ -14715,7 +14721,7 @@ Ability: Tough Claws
+ - Strength
+ - X-Scissor
+ 
+-Wingull
++Floatzel
+ Level: 45
+ 
+ === TRAINER_MERIDIAN_HUSH_NOAM_CHAMPION ===
+@@ -15157,7 +15163,7 @@ Ability: Intimidate
+ - Iron Head
+ - Thunder Wave
+ 
+-Wingull
++Tentacruel
+ Level: 48
+ 
+ === TRAINER_ANDRES_1 ===
+@@ -20612,7 +20618,7 @@ Ability: Thick Fat
+ - Knock Off
+ - Arm Thrust
+ 
+-Wingull
++Machop
+ Level: 26
+ 
+ === TRAINER_MERIDIAN_BARGE_GANN ===
+@@ -21121,7 +21127,7 @@ Ability: Flame Body
+ - Flame Charge
+ - Quick Attack
+ 
+-Wingull
++Corvisquire
+ Level: 36
+ 
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_KITE ===
