@@ -65,3 +65,5 @@ Open for the next build: prize money uses the last party slot's level, so the lo
 - Prize money now uses the party's highest level, so add-ons no longer lower payouts. For example, Oda & Ella ₽806 → ₽844 and Lorne ₽960 → ₽1,008. This deviation is documented in MECHANICS.md.
 
 Vic's save, at Kiln Road, carried FB11→FB12. Five more species from passed areas were marked seen: Pikachu, Pichu, Mudkip, Wurmple and Seedot. The guide was rebuilt against the FB12 engine and shows 254 entries.
+
+**FB13 (ROM ce7e684c, layout-only on top of FB12) installed 12-04.** Bellmouth and Crown Landing clinics were rebuilt on the standard clinic layout. Both had lost their side walls and lower corners. The top-left wall corner was broken, the floor emblem had no bottom row, and a bookshelf floated over the table. The other nine centers were checked and are fine. Gull's Rest still uses the stock Emerald center, and its staircase leads nowhere. Only the save lock's walkability for those two maps changed. Vic's save, outside in Bellmouth, carried FB12→FB13 through a native Save and two repeat Continues.
