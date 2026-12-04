@@ -77,7 +77,10 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold Relay HQ B1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Copperhold Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperline | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-copperline-saddle-mounds-and-band-2026-12-02) |
-| Windbreak Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
+| Windbreak Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
+| Windbreak Mast Yard | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
+| Windbreak Mast Cable Gallery | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
+| Windbreak Mast Deck | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
 | Windbreak Watch House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Hearth House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -1630,4 +1633,22 @@ Sol's slice 1 (`da2c43b6`, ROM `a85ea958`) changes events and scripts only. No l
 - **Copperhold Gym.** Two new talk-to-battle juniors stand on floor cells: Ada at (4,4) beside the dais, Leni at (15,12) by the east statue. The x 8–9 lane and both barrier rows stay clear, and Halda can be reached with both juniors undefeated.
 - **Relay HQ B1F.** The two-step feed job uses the existing console and floor button. The pressed-button state shows on the floor, a mid-job Continue resets safely, and the job doesn't replay after Halda.
 - **Bellmouth and Signal Tower 1F.** The new pointer lines are Claude's edited copy, gated on Badges 4 and 7.
+
+## Claude review: length pass slice 2, Windbreak Mast (2026-12-04)
+
+Personal Sol's final slice 2 build (`8fea5954`, ROM `87de20fb`, report `.local/qa/length/s2-final/REPORT.md`) carries Claude's three Mast layouts, the Windbreak north path, and Sol's events and scripts. From Vic's decision on 2026-12-04, Claude designs every new map. The gallery and deck are Claude's own layouts, replacing Sol's drafts.
+
+Checks on the built layouts:
+- `scan-tile-pairs` is clean on all four maps.
+- `scan-assemblies` is clean on the yard and Windbreak. It needs a vanilla-layout fallback to run, because the script reads a Route 121 layout from `game/`.
+- The collision check against native usage is clean. Its only flags are the four tower-leg cells on the yard row 9, which are solid on purpose (native water base).
+- A flood fill reaches every deck floor cell from the lift.
+- Sol's native run covered both seam lanes, the gallery barriers with Continue, the lift round trip, and the deck route Ivo → Dara → BRIGID.
+
+- **Windbreak Village** holds at 9. The new path at x 8–9 reads as the village's north exit, with matching path corners at (7,1) and (10,1).
+- **Mast Yard.** Mossdeep's lattice towers, rebuilt with a grass base, are the landmark. The fence, the gate road and two Mossdeep sheds frame them: the control shed, with its door to the gallery, and the supply shed, which is locked with a sign. **V 8:** the south lawn is plain, two tall-grass bands and tree clumps. **R 8:** the yard holds one Damp Rock and three crew. Both are held for the final polish pass, along with the ledges the zoning packet suggested.
+- **Mast Cable Gallery** (32×20). Three furnished New Mauville rooms are joined by native barrier passages. Room A has a split wall, B has the lab machine, and C has the generator and lift. Four floor buttons let every barrier be reopened from either side, and the state is reset safely on Continue. It holds a hidden Ether and four crew.
+- **Mast Deck** (16×12). The Space Center 2F shell has a console bank, windows and the lift door. An upper walkway is divided by a rail from the lower chart floor, and the way down by the lift is held by Ivo. Dara covers the approach, and BRIGID stands at the chart tables. The storm board is on the console and VANE's note is on a chart table.
+
+Still open: Sol's blind second check of these maps, batched with slice 3. All four maps clear 8, so slice 3 is unblocked.
 
