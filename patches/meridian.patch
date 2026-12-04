@@ -56363,3 +56363,32 @@ index abfe6802..bd26860c 100644
  - Flame Wheel
  - Clear Smog
  - Ember
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index bd26860c..5b6df944 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18971,21 +18971,21 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Shroomish
+-Level: 19
++Level: 17
+ Ability: Poison Heal
+ - Stun Spore
+ - Absorb
+ - Leech Seed
+ 
+ Lombre
+-Level: 19
++Level: 16
+ - Water Gun
+ - Mega Drain
+ - Fake Out
+ - Astonish
+ 
+ Roselia
+-Level: 21
++Level: 19
+ - Magical Leaf
+ - Poison Sting
+ - Mega Drain
