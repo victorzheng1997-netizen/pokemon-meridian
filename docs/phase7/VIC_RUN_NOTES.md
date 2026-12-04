@@ -44,3 +44,13 @@ Also in FB8 (`8eff366d`): a new invisible-wall scanner compares each tile with h
 **FB9 (ROM 894e4489, source 5e0fe603) installed 12-03 late.** Vic's request: every wild slot +2 levels (826 slots), except Route 1, which Vic asked to keep at FB8 levels. Trainer prize money +20% (the opening rival pays ₽300 → ₽360). Gifts, statics, trades and eggs unchanged. Also in it: the Salvage Rig door painted as wall (`adb75311`) and the Kiln Ruins "bricked up from inside" sign. Vic's save 2de8e9fa, at Sedge Flats, carried FB8→FB9. The guide was rebuilt from FB9. Open for Vic: the first wild Geodude, Mudkip and Zubat in Tidepool Cave can now roll above the no-badge Lv. 10 obedience limit (six more species have some above-limit rolls; list in `.local/qa/sol-fb9/REPORT.md`). This doesn't affect his run, but it matters for a new player.
 
 **FB10 (ROM eba4566b, source 37e2fc7d) installed 12-03 late.** Per Vic, the pre-Gym-1 areas are back to their FB8 wild levels: Seabell Town, Route 1, Lantern Town and the Jetty, Route 2 and Lantern Bridge, Saltbloom Town and all of Tidepool Cave. Route 2 is Lv. 4–8 again and Tidepool Cave Lv. 7–11. Every other area keeps +2, and trainer prize money stays at +20%. The nine obedience warnings from FB9 are cleared; FB8's own table still allows an occasional Lv. 11 Geodude, Zubat or Shellos before the first badge, as before. Vic's save 2de8e9fa, at Sedge Flats, carried FB9→FB10. The guide was rebuilt from FB10.
+
+**FB11 (ROM f74c0ab0, source 317d5522) installed 12-04.** Build 1 of the variety pass:
+- The regional Pokédex goes from 186 to 229 (43 new entries, Kingambit included).
+- Encounter rates are flatter. The top species share is now 22% on land (was 50%), 25% on Surf (was 60%), 25% on the Super Rod (was 80%), 50% on the Old Rod and 40% on the Good Rod.
+- 324 trainer parties changed. Each trainer has at most one local wild species, and no species appears on more than six teams.
+- Every double battle from Badge 1 on now fields four Pokémon.
+
+Vic's save, at Kiln Road (13,22), carried FB10→FB11. 18 species from areas and trainers he had already passed were marked seen in his Pokédex, as he asked (`.local/qa/claude-gate/fb11/mark_seen.py`). The guide was rebuilt against the FB11 engine.
+
+Open for the next build: prize money uses the last party slot's level, so the lower-level reserves added to doubles slightly lower their payout.
