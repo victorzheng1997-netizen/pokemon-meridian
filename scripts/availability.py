@@ -120,6 +120,22 @@ def engine_species(engine):
     parts = re.split(r"(?m)^\s*\[SPECIES_(\w+)\]\s*=", table)
     blocks = {key: block.split("\n    },", 1)[0] for key, block in zip(parts[1::2], parts[2::2])}
     aliases = dict(re.findall(r"\bSPECIES_(\w+)\s*=\s*SPECIES_(\w+)\s*,", result.stdout))
+    # Expand the flower form initializers while leaving the evolution and text
+    # macros symbolic. Other species already expose these fields directly.
+    flower_macros = re.findall(
+        r"(?m)^#define (?:FLABEBE_MISC_INFO|FLOETTE_(?:MISC|NORMAL)_INFO|FLORGES_MISC_INFO)\([^\n]+",
+        result.stdout,
+    )
+    for form in ("FLABEBE_RED", "FLOETTE_RED", "FLORGES_RED"):
+        if form not in blocks:
+            continue
+        expanded = subprocess.run(
+            [compiler, "-E", "-P", "-x", "c", "-"], cwd=engine, text=True,
+            input="\n".join([*flower_macros, blocks[form]]), capture_output=True, check=True,
+        ).stdout
+        # The preprocessor emits the initializer on one line. Leave the end
+        # of the evolution field visible to evolution_steps.
+        blocks[form] = re.sub(r"(EVOLUTION\(.*?\),)(?=\s*\.\w+\s*=)", r"\1\n", expanded)
     return blocks, aliases
 
 
@@ -160,6 +176,9 @@ def describe_evolution(parent, method, parameter, conditions, form):
                 return rule(f"relearn {move} from the Summary screen, then level up")
             if condition == "{IF_TIME,TIME_NIGHT},{IF_HOLD_ITEM,ITEM_RAZOR_FANG}":
                 return rule("level up at night holding a Razor Fang", item="ITEM_RAZOR_FANG")
+            if condition == "{IF_DEFEAT_X_WITH_ITEMS,SPECIES_BISHARP,ITEM_LEADERS_CREST,3}":
+                return rule("use this Bisharp to defeat 3 Bisharp still holding a Leader's Crest, then level up",
+                            item="ITEM_LEADERS_CREST")
         suffix = {
             "": "",
             "{IF_NOT_TIME,TIME_NIGHT}": " outside of night",
@@ -168,6 +187,8 @@ def describe_evolution(parent, method, parameter, conditions, form):
         }
         if condition in suffix and parameter.isdecimal() and int(parameter) > 0:
             return rule(f"Lv. {parameter}{suffix[condition]}")
+        if condition == "{IF_GENDER,MON_FEMALE}" and parameter.isdecimal():
+            return rule(f"Lv. {parameter} (female)")
     if method == "EVO_TRADE":
         if not conditions:
             return rule("trade", supported=False)
@@ -182,6 +203,8 @@ def describe_evolution(parent, method, parameter, conditions, form):
             return rule(f"use {article} {name}", item=parameter)
         if re.sub(r"\s+", "", conditions) == "{IF_GENDER,MON_MALE}":
             return rule(f"use {article} {name} on a male {parent.title()}", item=parameter)
+        if re.sub(r"\s+", "", conditions) == "{IF_GENDER,MON_FEMALE}":
+            return rule(f"use {article} {name} on a female {parent.title()}", item=parameter)
         if re.sub(r"\s+", "", conditions) == "{IF_TIME,TIME_NIGHT}":
             return rule(f"use {article} {name} at night", item=parameter)
     raise ValueError(f"Availability needs a rule for {method}, {parameter}, {conditions}")
@@ -484,6 +507,9 @@ def render(engine, game, order, starters, tables, source_stages):
     reachable = {species: min(stages[species] for stages in by_choice.values() if species in stages)
                  for species in set().union(*by_choice.values())}
     unrestricted = len(set.intersection(*(set(stages) for stages in by_choice.values())))
+    if unrestricted != len(order):
+        missing = set(order) - set.intersection(*(set(stages) for stages in by_choice.values()))
+        raise ValueError(f"Regional Pokédex entries without a source on every fresh save: {', '.join(sorted(missing))}")
     fresh_totals = sorted({len(stages) for stages in by_choice.values()})
     per_save = str(fresh_totals[0]) if len(fresh_totals) == 1 else f"{fresh_totals[0]}–{fresh_totals[-1]}"
     lines = [

@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 
@@ -46,8 +47,12 @@ def verify_integrity(
     checks: list[str] = []
 
     reg_count = data["meta"]["regional_dex_count"]
-    if reg_count != 186:
-        errors.append(f"Expected 186 regional Pokédex entries, got {reg_count}")
+    dex_header = (ROOT / "game/include/constants/meridian_dex.h").read_text()
+    expected = re.search(r"(?m)^#define MERIDIAN_DEX_EXPECTED_COUNT (\d+)$", dex_header)
+    if expected is None:
+        errors.append("Regional Pokédex header is missing the expected count")
+    elif reg_count != int(expected[1]):
+        errors.append(f"Expected {expected[1]} regional Pokédex entries, got {reg_count}")
     if len(data["bosses"]["gyms"]) != 8:
         errors.append(f"Expected 8 Gym Leaders, got {len(data['bosses']['gyms'])}")
     if len(data["bosses"]["league"]) != 5:

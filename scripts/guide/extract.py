@@ -302,6 +302,7 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
 
     species_list = []
     species_by_key = {}
+    regional_aliases = {aliases.get(key, key): key for key in dex_order}
 
     def resolve_block(key: str) -> str:
         k = key
@@ -368,14 +369,14 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
                 try:
                     step = avail_mod.describe_evolution(key, method, param, conds, "")
                     evos.append({
-                        "to": target,
+                        "to": regional_aliases.get(target, target),
                         "method": step.description,
                         "item": step.item,
                         "supported": step.supported,
                     })
                 except ValueError:
                     evos.append({
-                        "to": target,
+                        "to": regional_aliases.get(target, target),
                         "method": title_from_const(method, "EVO_") + (f" ({param})" if param and param != "0" else ""),
                         "item": param if param.startswith("ITEM_") else None,
                         "supported": True,
@@ -882,6 +883,11 @@ def extract_wild_encounters(engine: Path, species_by_key: dict, map_display_name
                 sub_rates = [all_rates[i] for i in idxs if i < len(all_rates)]
                 if not sub_mons:
                     continue
+                if mid == "MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS" and rod_key == "good_rod":
+                    # Mirrors the native Pit Ponds Good Rod roll in wild_encounter.c.
+                    sub_rates[-1] -= 5
+                    sub_mons.append(all_mons[fishing_groups["super_rod"][-1]])
+                    sub_rates.append(5)
                 rows = consolidate(sub_mons, sub_rates)
                 per_map[mname].append({"method": rod_label, "time": tod, "rows": rows})
                 for r in rows:

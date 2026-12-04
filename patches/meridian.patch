@@ -69178,3 +69178,6618 @@ index 83d972fd..ccbeb3bd 100644
  };
 
  void UpdateMeridianDailyOutbreak(void)
+diff --git a/include/battle_controllers.h b/include/battle_controllers.h
+index 253584b9..8dd18354 100644
+--- a/include/battle_controllers.h
++++ b/include/battle_controllers.h
+@@ -505,6 +505,7 @@ enum BattleTrainer GetBattlerTrainer(enum BattlerId battler);
+ enum BattleTrainer GetTrainerFromBattlePosition(enum BattlerPosition position);
+ bool32 BattleSideHasTwoTrainers(enum BattleSide side);
+ bool32 BattlersShareParty(enum BattlerId battler1, enum BattlerId battler2);
++bool32 CanBattlerUsePartySlot(enum BattlerId battler, u32 partySlot);
+ bool32 TrainerHasParty(enum BattleTrainer trainer);
+ void SetFinalChosenTarget(enum BattlerId battler, bool32 checkPartner);
+
+diff --git a/include/config/dexnav.h b/include/config/dexnav.h
+index 9a3a1630..5a77af8d 100644
+--- a/include/config/dexnav.h
++++ b/include/config/dexnav.h
+@@ -3,7 +3,7 @@
+
+ #define DEXNAV_ENABLED                TRUE
+ #define USE_DEXNAV_SEARCH_LEVELS      TRUE
+-#define DEXNAV_SEARCH_LEVEL_CAPACITY  201 // Regional entries, with 20 slots reserved for additions.
++#define DEXNAV_SEARCH_LEVEL_CAPACITY  255 // Append-only regional Pokédex search levels.
+
+ // Flag/var defines
+ #define DN_FLAG_SEARCHING             FLAG_MERIDIAN_DEXNAV_SEARCHING
+diff --git a/src/battle_ai_switch.c b/src/battle_ai_switch.c
+index 355ab359..15a01b18 100644
+--- a/src/battle_ai_switch.c
++++ b/src/battle_ai_switch.c
+@@ -2669,7 +2669,7 @@ u32 AI_SelectRevivalBlessingMon(enum BattlerId battler)
+
+     for (u32 monIndex = 0; monIndex < lastId; monIndex++)
+     {
+-        if (GetMonData(&party[monIndex], MON_DATA_HP) != 0)
++        if (!CanBattlerUsePartySlot(battler, monIndex) || GetMonData(&party[monIndex], MON_DATA_HP) != 0)
+             continue; // Only consider fainted mons
+
+         bool32 isAceMon = IsAceMon(battler, monIndex);
+diff --git a/src/battle_ai_util.c b/src/battle_ai_util.c
+index 86b6ead9..c6bdf55b 100644
+--- a/src/battle_ai_util.c
++++ b/src/battle_ai_util.c
+@@ -6260,6 +6260,8 @@ u32 GetActiveBattlerIds(enum BattlerId battler, enum BattlerId *battlerIn1, enum
+
+ bool32 IsPartyMonOnFieldOrChosenToSwitch(enum BattlerId battler, u32 partyIndex, enum BattlerId battlerIn1, enum BattlerId battlerIn2)
+ {
++    if (!CanBattlerUsePartySlot(battler, partyIndex))
++        return TRUE;
+     if ((partyIndex == gBattlerPartyIndexes[battlerIn1] && BattlersShareParty(battler, battlerIn1))
+             || (partyIndex == gBattlerPartyIndexes[battlerIn2] && BattlersShareParty(battler, battlerIn2)))
+         return TRUE;
+diff --git a/src/battle_controllers.c b/src/battle_controllers.c
+index d10e5761..5619b266 100644
+--- a/src/battle_controllers.c
++++ b/src/battle_controllers.c
+@@ -32,6 +32,7 @@
+ #include "wild_encounter.h"
+ #include "constants/abilities.h"
+ #include "constants/item_effects.h"
++#include "constants/opponents.h"
+ #include "constants/songs.h"
+ #include "test/battle.h"
+ #include "test/test.h"
+@@ -3343,6 +3344,27 @@ bool32 BattlersShareParty(enum BattlerId battler1, enum BattlerId battler2)
+     return (GetBattlerParty(battler1) == GetBattlerParty(battler2));
+ }
+
++bool32 CanBattlerUsePartySlot(enum BattlerId battler, u32 partySlot)
++{
++    u16 trainer = TRAINER_BATTLE_PARAM.opponentA;
++
++    if (IsOnPlayerSide(battler) || !IsDoubleBattle()
++     || !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
++     || (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TWO_OPPONENTS)))
++        return TRUE;
++
++    if ((trainer >= TRAINER_MERIDIAN_DOUBLE_TIDETOP && trainer <= TRAINER_MERIDIAN_DOUBLE_HUSH)
++     || (trainer >= TRAINER_MERIDIAN_DOUBLE_TIDETOP_DOCK && trainer <= TRAINER_MERIDIAN_DOUBLE_SLUICE_CINDER))
++    {
++        // The route pairs share one scripted trainer ID. Keep the first two
++        // entries as their leads and assign each the matching reserve.
++        bool32 isRight = (GetBattlerPosition(battler) & BIT_FLANK) != B_FLANK_LEFT;
++        return partySlot < 4 && (partySlot % 2) == isRight;
++    }
++
++    return TRUE;
++}
++
+ bool32 TrainerHasParty(enum BattleTrainer trainer)
+ {
+     return (trainer < B_TRAINER_PARTNER || BattleSideHasTwoTrainers((enum BattleSide)(trainer & BIT_SIDE)));
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+index 5130fe8f..13b28a9a 100644
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -3323,7 +3323,8 @@ bool32 CanBattlerSwitch(enum BattlerId battler)
+
+     for (u32 mon = 0; mon < lastMonId; mon++)
+     {
+-        if (GetMonData(&party[mon], MON_DATA_HP) == 0
++        if (!CanBattlerUsePartySlot(battler, mon)
++         || GetMonData(&party[mon], MON_DATA_HP) == 0
+          || GetMonData(&party[mon], MON_DATA_SPECIES) == SPECIES_NONE
+          || GetMonData(&party[mon], MON_DATA_IS_EGG)
+          || (mon == gBattlerPartyIndexes[battlerIn1] && BattlersShareParty(battler, battlerIn1))
+@@ -5596,7 +5597,8 @@ static void Cmd_forcerandomswitch(void)
+
+         for (u32 i = firstMonId; i < lastMonId; i++)
+         {
+-            if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE
++            if (CanBattlerUsePartySlot(gBattlerTarget, i)
++             && GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE
+              && !GetMonData(&party[i], MON_DATA_IS_EGG)
+              && GetMonData(&party[i], MON_DATA_HP) != 0
+              && i != battler1PartyId
+@@ -9278,7 +9280,8 @@ u8 GetFirstFaintedPartyIndex(enum BattlerId battler)
+     for (i = start; i < end; ++i)
+     {
+         enum Species species = GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG);
+-        if (species != SPECIES_NONE
++        if (CanBattlerUsePartySlot(battler, i)
++            && species != SPECIES_NONE
+             && species != SPECIES_EGG
+             && GetMonData(&party[i], MON_DATA_HP) == 0)
+         {
+diff --git a/src/battle_util.c b/src/battle_util.c
+index cf95694d..da7a9473 100644
+--- a/src/battle_util.c
++++ b/src/battle_util.c
+@@ -2040,7 +2040,8 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, u8 partyIdBattlerOn1, u8 partyI
+
+         for (i = 0; i < lastId; i++)
+         {
+-            if (IsValidForBattle(&party[i])
++            if (CanBattlerUsePartySlot(battler, i)
++             && IsValidForBattle(&party[i])
+              && i != partyIdBattlerOn1 && i != partyIdBattlerOn2
+              && i != gBattleStruct->monToSwitchIntoId[flankId] && i != playerId[gBattleStruct->monToSwitchIntoId])
+                 break;
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 845293d5..641398a1 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -318,12 +318,8 @@ Ability: Water Bubble
+ - Bubble Beam
+ - Reflect
+
+-Pelipper
++Golbat
+ Level: 33
+-Ability: Keen Eye
+-- Water Pulse
+-- Air Slash
+-- Quick Attack
+
+ === TRAINER_GRUNT_RUSTURF_TUNNEL ===
+ Name: GRUNT
+@@ -534,13 +530,8 @@ Ability: Water Bubble
+ - Crunch
+ - Reflect
+
+-Pelipper
++Golbat
+ Level: 47
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Quick Attack
+
+ === TRAINER_MATT ===
+ Name: MATT
+@@ -658,13 +649,8 @@ Ability: Water Bubble
+ - Crunch
+ - Reflect
+
+-Pelipper
++Golbat
+ Level: 58
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Quick Attack
+
+ === TRAINER_ROSE_1 ===
+ Name: ROSE
+@@ -723,7 +709,7 @@ Ability: Intimidate
+ - Icy Wind
+ - Stun Spore
+
+-Araquanid
++Pineco
+ Level: 33
+
+ === TRAINER_ROSE_2 ===
+@@ -839,7 +825,7 @@ Ability: Intimidate
+ - Energy Ball
+ - Stun Spore
+
+-Araquanid
++Forretress
+ Level: 47
+
+ === TRAINER_MERIDIAN_KITTO_CHAMPION ===
+@@ -1061,12 +1047,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gastrodon
++Palpitoad
+ Level: 33
+-Ability: Sticky Hold
+-- Water Pulse
+-- Earthquake
+-- Harden
+
+ Seaking
+ Level: 33
+@@ -1079,13 +1061,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gastrodon
++Seismitoad
+ Level: 47
+-Ability: Sticky Hold
+-- Waterfall
+-- Earth Power
+-- Strength
+-- Harden
+
+ Seaking
+ Level: 47
+@@ -1348,13 +1325,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gastrodon
++Seismitoad
+ Level: 58
+-Ability: Sticky Hold
+-- Earth Power
+-- Waterfall
+-- Sludge Bomb
+-- Harden
+
+ === TRAINER_VINCENT ===
+ Name: VINCENT
+@@ -2534,7 +2506,7 @@ Ability: Swift Swim
+ - Mega Drain
+ - Leech Seed
+
+-Azumarill
++Sylveon
+ Level: 33
+
+ === TRAINER_GARRET ===
+@@ -2747,7 +2719,7 @@ Ability: Rain Dish
+ - Zen Headbutt
+ - Leech Seed
+
+-Azumarill
++Sylveon
+ Level: 47
+
+ === TRAINER_MERIDIAN_MARSH_LASS_CHAMPION ===
+@@ -2781,7 +2753,7 @@ Ability: Damp
+ - Mud Shot
+ - Yawn
+
+-Palpitoad
++Horsea
+ Level: 33
+
+ === TRAINER_MERIDIAN_INLET_FISHER_GLACIER ===
+@@ -2800,7 +2772,7 @@ Ability: Damp
+ - Strength
+ - Yawn
+
+-Seismitoad
++Kingdra
+ Level: 47
+
+ === TRAINER_TONY_1 ===
+@@ -2900,12 +2872,9 @@ Ability: Rock Head
+ - Smack Down
+ - Rock Polish
+
+-Boldore
++Nosepass
+ Level: 33
+ Ability: Sturdy
+-- Smack Down
+-- Headbutt
+-- Sand Attack
+
+ === TRAINER_MERIDIAN_REEVE_GLACIER ===
+ Name: HANK
+@@ -2923,13 +2892,9 @@ Ability: Rock Head
+ - Strength
+ - Rock Polish
+
+-Gigalith
++Probopass
+ Level: 47
+ Ability: Sturdy
+-- Rock Slide
+-- Strength
+-- Earthquake
+-- Sand Attack
+
+ === TRAINER_MERIDIAN_REEVE_CHAMPION ===
+ Name: HANK
+@@ -2947,13 +2912,9 @@ Ability: Rock Head
+ - Body Slam
+ - Rock Polish
+
+-Gigalith
++Probopass
+ Level: 58
+ Ability: Sturdy
+-- Stone Edge
+-- Earthquake
+-- Strength
+-- Sand Attack
+
+ === TRAINER_MERIDIAN_INLET_DOCK ===
+ Name: IZZY
+@@ -2970,12 +2931,8 @@ Ability: Inner Focus
+ - Secret Power
+ - Tailwind
+
+-Gastrodon
++Araquanid
+ Level: 33
+-Ability: Sticky Hold
+-- Water Pulse
+-- Earthquake
+-- Harden
+
+ === TRAINER_MERIDIAN_INLET_GLACIER ===
+ Name: IZZY
+@@ -2993,13 +2950,8 @@ Ability: Inner Focus
+ - Secret Power
+ - Tailwind
+
+-Gastrodon
++Araquanid
+ Level: 47
+-Ability: Sticky Hold
+-- Waterfall
+-- Earth Power
+-- Strength
+-- Harden
+
+ === TRAINER_MERIDIAN_INLET_CHAMPION ===
+ Name: IZZY
+@@ -3017,13 +2969,8 @@ Ability: Inner Focus
+ - Shadow Ball
+ - Tailwind
+
+-Gastrodon
++Araquanid
+ Level: 58
+-Ability: Sticky Hold
+-- Earth Power
+-- Waterfall
+-- Sludge Bomb
+-- Harden
+
+ === TRAINER_MERIDIAN_TUNNEL_ORLO_DOCK ===
+ Name: ORLO
+@@ -3040,12 +2987,8 @@ Ability: Rock Head
+ - Smack Down
+ - Rock Polish
+
+-Carkol
++Nosepass
+ Level: 33
+-Ability: Steam Engine
+-- Ancient Power
+-- Flame Charge
+-- Rock Polish
+
+ === TRAINER_MERIDIAN_TUNNEL_ORLO_GLACIER ===
+ Name: ORLO
+@@ -3063,13 +3006,8 @@ Ability: Rock Head
+ - Strength
+ - Rock Polish
+
+-Coalossal
++Probopass
+ Level: 47
+-Ability: Flame Body
+-- Fire Punch
+-- Rock Slide
+-- Mega Punch
+-- Rock Polish
+
+ === TRAINER_MERIDIAN_TUNNEL_ORLO_CHAMPION ===
+ Name: ORLO
+@@ -3087,13 +3025,8 @@ Ability: Rock Head
+ - Body Slam
+ - Rock Polish
+
+-Coalossal
++Probopass
+ Level: 58
+-Ability: Flame Body
+-- Stone Edge
+-- Fire Punch
+-- Body Slam
+-- Rock Polish
+
+ === TRAINER_MERIDIAN_HOLLIS_DOCK ===
+ Name: HOLLIS
+@@ -3867,7 +3800,7 @@ Ability: Thick Fat
+ - Secret Power
+ - Fake Out
+
+-Graveler
++Baltoy
+ Level: 33
+
+ === TRAINER_MERIDIAN_TIDETOP_OATES_GLACIER ===
+@@ -3886,7 +3819,7 @@ Ability: Thick Fat
+ - Thunder Punch
+ - Fake Out
+
+-Golem
++Claydol
+ Level: 47
+
+ === TRAINER_JUSTIN ===
+@@ -4215,12 +4148,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Quagsire
++Binacle
+ Level: 31
+-Ability: Damp
+-- Mud Shot
+-- Water Pulse
+-- Yawn
+
+ Palpitoad
+ Level: 33
+@@ -4395,13 +4324,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Quagsire
++Barbaracle
+ Level: 45
+-Ability: Damp
+-- Waterfall
+-- Mud Shot
+-- Strength
+-- Yawn
+
+ Seismitoad
+ Level: 47
+@@ -5451,13 +5375,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Quagsire
++Barbaracle
+ Level: 56
+-Ability: Damp
+-- Aqua Tail
+-- Earthquake
+-- Body Slam
+-- Yawn
+
+ Seismitoad
+ Level: 58
+@@ -6071,13 +5990,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gastrodon
++Shellos
+ Level: 45
+-Ability: Sticky Hold
+-- Waterfall
+-- Earth Power
+-- Strength
+-- Harden
+
+ Floatzel
+ Level: 47
+@@ -6126,13 +6040,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gastrodon
++Shellos
+ Level: 56
+-Ability: Sticky Hold
+-- Earth Power
+-- Waterfall
+-- Sludge Bomb
+-- Harden
+
+ Floatzel
+ Level: 58
+@@ -6386,12 +6295,8 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Masquerain
++Ninjask
+ Level: 31
+-Ability: Intimidate
+-- Bubble Beam
+-- Icy Wind
+-- Quick Attack
+
+ Scolipede
+ Level: 33
+@@ -6461,13 +6366,8 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Masquerain
++Ninjask
+ Level: 45
+-Ability: Intimidate
+-- Air Slash
+-- Shadow Ball
+-- Bubble Beam
+-- Quick Attack
+
+ Scolipede
+ Level: 47
+@@ -6485,13 +6385,8 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Masquerain
++Ninjask
+ Level: 56
+-Ability: Intimidate
+-- Bug Buzz
+-- Air Slash
+-- Shadow Ball
+-- Quick Attack
+
+ Scolipede
+ Level: 58
+@@ -6516,12 +6411,9 @@ Ability: Swift Swim
+ - Ice Fang
+ - Quick Attack
+
+-Azumarill
++Azurill
+ Level: 33
+ Ability: Huge Power
+-- Bubble Beam
+-- Play Rough
+-- Charm
+
+ === TRAINER_ELLIOT_1 ===
+ Name: ELLIOT
+@@ -6560,13 +6452,9 @@ Ability: Swift Swim
+ - Strength
+ - Quick Attack
+
+-Azumarill
++Azurill
+ Level: 47
+ Ability: Huge Power
+-- Waterfall
+-- Play Rough
+-- Strength
+-- Charm
+
+ === TRAINER_MERIDIAN_LINN_CHAMPION ===
+ Name: LINN
+@@ -6584,13 +6472,9 @@ Ability: Swift Swim
+ - Body Slam
+ - Quick Attack
+
+-Azumarill
++Azurill
+ Level: 58
+ Ability: Huge Power
+-- Play Rough
+-- Aqua Tail
+-- Bounce
+-- Charm
+
+ === TRAINER_MERIDIAN_KILN_IVO_DOCK ===
+ Name: IVO
+@@ -6607,12 +6491,8 @@ Ability: Steam Engine
+ - Flame Charge
+ - Rock Polish
+
+-Numel
++Croagunk
+ Level: 29
+-Ability: Simple
+-- Bulldoze
+-- Ember
+-- Secret Power
+
+ Mudbray
+ Level: 31
+@@ -6621,12 +6501,8 @@ Ability: Stamina
+ - Stomp
+ - Iron Defense
+
+-Carkol
++Pupitar
+ Level: 33
+-Ability: Steam Engine
+-- Ancient Power
+-- Flame Charge
+-- Rock Polish
+
+ === TRAINER_MERIDIAN_KILN_IVO_GLACIER ===
+ Name: IVO
+@@ -6644,13 +6520,8 @@ Ability: Flame Body
+ - Mega Punch
+ - Rock Polish
+
+-Camerupt
++Toxicroak
+ Level: 43
+-Ability: Magma Armor
+-- Lava Plume
+-- Earth Power
+-- Strength
+-- Yawn
+
+ Mudsdale
+ Level: 45
+@@ -6660,13 +6531,8 @@ Ability: Stamina
+ - Rock Slide
+ - Iron Defense
+
+-Coalossal
++Pupitar
+ Level: 47
+-Ability: Flame Body
+-- Fire Punch
+-- Rock Slide
+-- Mega Punch
+-- Rock Polish
+
+ === TRAINER_MERIDIAN_KILN_IVO_CHAMPION ===
+ Name: IVO
+@@ -6684,13 +6550,8 @@ Ability: Flame Body
+ - Body Slam
+ - Rock Polish
+
+-Camerupt
++Toxicroak
+ Level: 54
+-Ability: Magma Armor
+-- Earth Power
+-- Lava Plume
+-- Take Down
+-- Yawn
+
+ Mudsdale
+ Level: 56
+@@ -6700,13 +6561,8 @@ Ability: Stamina
+ - Rock Slide
+ - Iron Defense
+
+-Coalossal
++Tyranitar
+ Level: 60
+-Ability: Flame Body
+-- Stone Edge
+-- Fire Punch
+-- Body Slam
+-- Rock Polish
+
+ === TRAINER_MERIDIAN_KILN_BECK_DOCK ===
+ Name: BECK
+@@ -6723,12 +6579,8 @@ Ability: Intimidate
+ - Secret Power
+ - Agility
+
+-Mudbray
++Croagunk
+ Level: 31
+-Ability: Stamina
+-- Bulldoze
+-- Stomp
+-- Iron Defense
+
+ Carkol
+ Level: 33
+@@ -6849,13 +6701,8 @@ Ability: Intimidate
+ - Strength
+ - Agility
+
+-Mudsdale
++Toxicroak
+ Level: 45
+-Ability: Stamina
+-- Bulldoze
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ Coalossal
+ Level: 47
+@@ -6873,7 +6720,7 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Arcanine
++Growlithe
+ Level: 54
+ Ability: Intimidate
+ - Fire Fang
+@@ -6881,13 +6728,8 @@ Ability: Intimidate
+ - Take Down
+ - Agility
+
+-Mudsdale
++Toxicroak
+ Level: 56
+-Ability: Stamina
+-- High Horsepower
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ Coalossal
+ Level: 58
+@@ -6905,12 +6747,8 @@ Gender: Female
+ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Loudred
++Skwovet
+ Level: 29
+-Ability: Soundproof
+-- Stomp
+-- Water Pulse
+-- Secret Power
+
+ Boldore
+ Level: 31
+@@ -7012,13 +6850,8 @@ Gender: Female
+ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Exploud
++Greedent
+ Level: 43
+-Ability: Soundproof
+-- Strength
+-- Crunch
+-- Shadow Ball
+-- Screech
+
+ Boldore
+ Level: 45
+@@ -7226,13 +7059,8 @@ Gender: Female
+ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Exploud
++Greedent
+ Level: 54
+-Ability: Soundproof
+-- Hyper Voice
+-- Crunch
+-- Earthquake
+-- Screech
+
+ Gigalith
+ Level: 56
+@@ -7312,19 +7140,11 @@ Ability: Moxie
+ - Earthquake
+ - Sand Attack
+
+-Mudbray
++Larvitar
+ Level: 31
+-Ability: Stamina
+-- Bulldoze
+-- Stomp
+-- Iron Defense
+
+-Carkol
++Flareon
+ Level: 33
+-Ability: Steam Engine
+-- Ancient Power
+-- Flame Charge
+-- Rock Polish
+
+ === TRAINER_ISAIAH_2 ===
+ Name: ISAIAH
+@@ -7386,7 +7206,7 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Krookodile
++Krokorok
+ Level: 43
+ Ability: Moxie
+ - Crunch
+@@ -7394,21 +7214,11 @@ Ability: Moxie
+ - Strength
+ - Sand Attack
+
+-Mudsdale
++Pupitar
+ Level: 45
+-Ability: Stamina
+-- Bulldoze
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+-Coalossal
++Flareon
+ Level: 47
+-Ability: Flame Body
+-- Fire Punch
+-- Rock Slide
+-- Mega Punch
+-- Rock Polish
+
+ === TRAINER_MERIDIAN_KILN_SAL_CHAMPION ===
+ Name: SAL
+@@ -7426,21 +7236,11 @@ Ability: Moxie
+ - Body Slam
+ - Sand Attack
+
+-Mudsdale
++Tyranitar
+ Level: 56
+-Ability: Stamina
+-- High Horsepower
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+-Coalossal
++Flareon
+ Level: 58
+-Ability: Flame Body
+-- Stone Edge
+-- Fire Punch
+-- Body Slam
+-- Rock Polish
+
+ === TRAINER_MERIDIAN_KILN_EDDA_DOCK ===
+ Name: EDDA
+@@ -7457,14 +7257,10 @@ Ability: White Smoke
+ - Secret Power
+ - Facade
+
+-Numel
++Trubbish
+ Level: 31
+-Ability: Simple
+-- Bulldoze
+-- Ember
+-- Secret Power
+
+-Growlithe
++Arcanine
+ Level: 33
+ Ability: Intimidate
+ - Flame Wheel
+@@ -7500,13 +7296,8 @@ Ability: White Smoke
+ - Rock Slide
+ - Iron Defense
+
+-Camerupt
++Garbodor
+ Level: 45
+-Ability: Magma Armor
+-- Lava Plume
+-- Earth Power
+-- Strength
+-- Yawn
+
+ Arcanine
+ Level: 47
+@@ -7677,13 +7468,8 @@ Ability: White Smoke
+ - Body Slam
+ - Iron Defense
+
+-Camerupt
++Garbodor
+ Level: 56
+-Ability: Magma Armor
+-- Earth Power
+-- Lava Plume
+-- Take Down
+-- Yawn
+
+ Arcanine
+ Level: 58
+@@ -7708,12 +7494,8 @@ Ability: Rock Head
+ - Smack Down
+ - Rock Polish
+
+-Boldore
++Pupitar
+ Level: 33
+-Ability: Sturdy
+-- Smack Down
+-- Headbutt
+-- Harden
+
+ === TRAINER_MERIDIAN_QUARRY_LORNE_GLACIER ===
+ Name: LORNE
+@@ -7731,13 +7513,8 @@ Ability: Rock Head
+ - Strength
+ - Rock Polish
+
+-Gigalith
++Pupitar
+ Level: 47
+-Ability: Sturdy
+-- Rock Slide
+-- Strength
+-- Earthquake
+-- Harden
+
+ === TRAINER_MERIDIAN_QUARRY_LORNE_CHAMPION ===
+ Name: LORNE
+@@ -7755,13 +7532,8 @@ Ability: Rock Head
+ - Body Slam
+ - Rock Polish
+
+-Gigalith
++Tyranitar
+ Level: 58
+-Ability: Sturdy
+-- Stone Edge
+-- Earthquake
+-- Strength
+-- Harden
+
+ === TRAINER_JARED ===
+ Name: JARED
+@@ -7805,14 +7577,10 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Mudsdale
++Salazzle
+ Level: 33
+-Ability: Stamina
+-- Bulldoze
+-- Stomp
+-- Iron Defense
+
+-Camerupt
++Numel
+ Level: 33
+
+ === TRAINER_EDWARDO ===
+@@ -7840,13 +7608,8 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Mudsdale
++Salazzle
+ Level: 47
+-Ability: Stamina
+-- Bulldoze
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ Camerupt
+ Level: 47
+@@ -7893,13 +7656,8 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Mudsdale
++Salazzle
+ Level: 58
+-Ability: Stamina
+-- High Horsepower
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ === TRAINER_ROBERT_2 ===
+ Name: ROBERT
+@@ -8054,7 +7812,7 @@ Ability: Hyper Cutter
+ - Secret Power
+ - Sand Attack
+
+-Krokorok
++Baltoy
+ Level: 33
+
+ === TRAINER_DIANNE ===
+@@ -8138,7 +7896,7 @@ Ability: Levitate
+ - Crunch
+ - Screech
+
+-Krookodile
++Claydol
+ Level: 47
+
+ === TRAINER_LAO_2 ===
+@@ -8472,12 +8230,8 @@ Ability: Flame Body
+ - Flame Charge
+ - Rock Polish
+
+-Krokorok
++Larvitar
+ Level: 33
+-Ability: Intimidate
+-- Crunch
+-- Earthquake
+-- Sand Attack
+
+ === TRAINER_MADELINE_2 ===
+ Name: MADELINE
+@@ -8579,13 +8333,8 @@ Ability: Flame Body
+ - Mega Punch
+ - Rock Polish
+
+-Krookodile
++Pupitar
+ Level: 47
+-Ability: Intimidate
+-- Crunch
+-- Earthquake
+-- Strength
+-- Sand Attack
+
+ === TRAINER_MERIDIAN_QUARRY_MARN_CHAMPION ===
+ Name: MARN
+@@ -8603,13 +8352,8 @@ Ability: Flame Body
+ - Body Slam
+ - Rock Polish
+
+-Krookodile
++Tyranitar
+ Level: 58
+-Ability: Intimidate
+-- Foul Play
+-- Earthquake
+-- Body Slam
+-- Sand Attack
+
+ === TRAINER_MERIDIAN_OLIN_DOCK ===
+ Name: OLIN
+@@ -8619,12 +8363,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Drednaw
++Horsea
+ Level: 31
+-Ability: Strong Jaw
+-- Razor Shell
+-- Bite
+-- Rock Tomb
+
+ Pelipper
+ Level: 33
+@@ -8641,12 +8381,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Drednaw
++Kingdra
+ Level: 45
+-Ability: Strong Jaw
+-- Razor Shell
+-- Bite
+-- Rock Tomb
+
+ Pelipper
+ Level: 47
+@@ -8663,12 +8399,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Drednaw
++Kingdra
+ Level: 56
+-Ability: Strong Jaw
+-- Razor Shell
+-- Bite
+-- Rock Tomb
+
+ Pelipper
+ Level: 58
+@@ -8692,12 +8424,9 @@ Ability: Drizzle
+ - Wing Attack
+ - Protect
+
+-Floatzel
++Goldeen
+ Level: 33
+ Ability: Swift Swim
+-- Aqua Jet
+-- Swift
+-- Bite
+
+ === TRAINER_MERIDIAN_FOGHORN_ALBA_GLACIER ===
+ Name: ALBA
+@@ -8714,12 +8443,9 @@ Ability: Drizzle
+ - Air Slash
+ - Protect
+
+-Floatzel
++Seaking
+ Level: 47
+ Ability: Swift Swim
+-- Liquidation
+-- Ice Fang
+-- Aqua Jet
+
+ === TRAINER_MERIDIAN_FOGHORN_ALBA_CHAMPION ===
+ Name: ALBA
+@@ -8736,12 +8462,9 @@ Ability: Drizzle
+ - Air Slash
+ - Protect
+
+-Floatzel
++Seaking
+ Level: 58
+ Ability: Swift Swim
+-- Liquidation
+-- Ice Fang
+-- Aqua Jet
+
+ === TRAINER_JENNY_1 ===
+ Name: JENNY
+@@ -8764,14 +8487,10 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Lombre
++Goldeen
+ Level: 33
+-Ability: Rain Dish
+-- Mega Drain
+-- Fake Out
+-- Water Pulse
+
+-Shroomish
++Barboach
+ Level: 33
+
+ === TRAINER_MERIDIAN_FOGHORN_ENO_GLACIER ===
+@@ -8782,15 +8501,10 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Ludicolo
++Seaking
+ Level: 47
+-Ability: Rain Dish
+-- Giga Drain
+-- Surf
+-- Ice Beam
+-- Fake Out
+
+-Breloom
++Whiscash
+ Level: 47
+
+ === TRAINER_MERIDIAN_FOGHORN_ENO_CHAMPION ===
+@@ -8801,13 +8515,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Ludicolo
++Seaking
+ Level: 58
+-Ability: Rain Dish
+-- Giga Drain
+-- Surf
+-- Ice Beam
+-- Fake Out
+
+ === TRAINER_MERIDIAN_FOGHORN_BESS_DOCK ===
+ Name: BESS
+@@ -8824,12 +8533,8 @@ Ability: Effect Spore
+ - Mega Drain
+ - Stun Spore
+
+-Swellow
++Loudred
+ Level: 33
+-Ability: Guts
+-- Wing Attack
+-- Quick Attack
+-- Protect
+
+ === TRAINER_MERIDIAN_FOGHORN_BESS_GLACIER ===
+ Name: BESS
+@@ -8847,13 +8552,8 @@ Ability: Effect Spore
+ - Rock Tomb
+ - Stun Spore
+
+-Swellow
++Exploud
+ Level: 47
+-Ability: Guts
+-- Aerial Ace
+-- Facade
+-- Quick Attack
+-- Protect
+
+ === TRAINER_MERIDIAN_FOGHORN_BESS_CHAMPION ===
+ Name: BESS
+@@ -8871,13 +8571,8 @@ Ability: Effect Spore
+ - Rock Tomb
+ - Stun Spore
+
+-Swellow
++Exploud
+ Level: 58
+-Ability: Guts
+-- Aerial Ace
+-- Facade
+-- Quick Attack
+-- Protect
+
+ === TRAINER_MERIDIAN_FOGHORN_KELL_DOCK ===
+ Name: KELL
+@@ -8887,19 +8582,11 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gligar
++Barboach
+ Level: 31
+-Ability: Hyper Cutter
+-- Acrobatics
+-- Quick Attack
+-- Sand Attack
+
+-Drednaw
++Gallade
+ Level: 33
+-Ability: Strong Jaw
+-- Razor Shell
+-- Bite
+-- Rock Tomb
+
+ === TRAINER_MERIDIAN_FOGHORN_KELL_GLACIER ===
+ Name: KELL
+@@ -8909,19 +8596,11 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gliscor
++Whiscash
+ Level: 45
+-Ability: Hyper Cutter
+-- Acrobatics
+-- Earthquake
+-- U-turn
+
+-Drednaw
++Gallade
+ Level: 47
+-Ability: Strong Jaw
+-- Razor Shell
+-- Crunch
+-- Rock Slide
+
+ === TRAINER_MERIDIAN_FOGHORN_KELL_CHAMPION ===
+ Name: KELL
+@@ -8931,19 +8610,11 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gliscor
++Whiscash
+ Level: 56
+-Ability: Hyper Cutter
+-- Acrobatics
+-- Earthquake
+-- U-turn
+
+-Drednaw
++Gallade
+ Level: 58
+-Ability: Strong Jaw
+-- Liquidation
+-- Crunch
+-- Rock Slide
+
+ === TRAINER_MERIDIAN_DAX_GLACIER ===
+ Name: DAX
+@@ -8953,21 +8624,11 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Excadrill
++Claydol
+ Level: 43
+-Ability: Sand Rush
+-- Drill Run
+-- Metal Claw
+-- Crush Claw
+-- Swords Dance
+
+-Krookodile
++Gabite
+ Level: 45
+-Ability: Intimidate
+-- Crunch
+-- Earthquake
+-- Strength
+-- Sand Attack
+
+ Mudsdale
+ Level: 47
+@@ -8985,21 +8646,11 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Excadrill
++Claydol
+ Level: 54
+-Ability: Sand Rush
+-- Earthquake
+-- Metal Claw
+-- Body Slam
+-- Swords Dance
+
+-Krookodile
++Garchomp
+ Level: 56
+-Ability: Intimidate
+-- Foul Play
+-- Earthquake
+-- Body Slam
+-- Sand Attack
+
+ Mudsdale
+ Level: 58
+@@ -9025,13 +8676,8 @@ Ability: Sturdy
+ - Tri Attack
+ - Screech
+
+-Mudsdale
++Toxicroak
+ Level: 47
+-Ability: Stamina
+-- Bulldoze
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ === TRAINER_MERIDIAN_MACK_CHAMPION ===
+ Name: MACK
+@@ -9049,13 +8695,8 @@ Ability: Sturdy
+ - Tri Attack
+ - Screech
+
+-Mudsdale
++Toxicroak
+ Level: 58
+-Ability: Stamina
+-- High Horsepower
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ === TRAINER_MERIDIAN_WRACKYARD_VENN_GLACIER ===
+ Name: VENN
+@@ -9065,21 +8706,11 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Krookodile
++Klang
+ Level: 45
+-Ability: Intimidate
+-- Crunch
+-- Earthquake
+-- Strength
+-- Hone Claws
+
+-Excadrill
++Aggron
+ Level: 47
+-Ability: Sand Rush
+-- Drill Run
+-- Metal Claw
+-- Crush Claw
+-- Swords Dance
+
+ === TRAINER_MERIDIAN_WRACKYARD_VENN_CHAMPION ===
+ Name: VENN
+@@ -9089,21 +8720,11 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Krookodile
++Klinklang
+ Level: 56
+-Ability: Intimidate
+-- Foul Play
+-- Earthquake
+-- Body Slam
+-- Hone Claws
+
+-Excadrill
++Aggron
+ Level: 58
+-Ability: Sand Rush
+-- Earthquake
+-- Metal Claw
+-- Body Slam
+-- Swords Dance
+
+ === TRAINER_JENNY_2 ===
+ Name: JENNY
+@@ -9227,13 +8848,8 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Mudsdale
++Gabite
+ Level: 45
+-Ability: Stamina
+-- Bulldoze
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ Magnezone
+ Level: 47
+@@ -9251,13 +8867,8 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Mudsdale
++Garchomp
+ Level: 56
+-Ability: Stamina
+-- High Horsepower
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ Magnezone
+ Level: 58
+@@ -9473,7 +9084,7 @@ Ability: Cheek Pouch
+ - Secret Power
+ - Charm
+
+-Swellow
++Drifblim
+ Level: 47
+
+ === TRAINER_MERIDIAN_WRACKYARD_NED_CHAMPION ===
+@@ -9500,13 +9111,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Coalossal
++Cradily
+ Level: 45
+-Ability: Flame Body
+-- Fire Punch
+-- Rock Slide
+-- Mega Punch
+-- Rock Polish
+
+ Magnezone
+ Level: 47
+@@ -9524,13 +9130,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Coalossal
++Cradily
+ Level: 56
+-Ability: Flame Body
+-- Stone Edge
+-- Fire Punch
+-- Body Slam
+-- Rock Polish
+
+ Magnezone
+ Level: 58
+@@ -9615,13 +9216,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Boldore
++Lileep
+ Level: 43
+-Ability: Sturdy
+-- Rock Slide
+-- Headbutt
+-- Earthquake
+-- Iron Defense
+
+ Krookodile
+ Level: 45
+@@ -9647,13 +9243,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gigalith
++Cradily
+ Level: 54
+-Ability: Sturdy
+-- Rock Slide
+-- Earthquake
+-- Headbutt
+-- Iron Defense
+
+ Krookodile
+ Level: 56
+@@ -9894,29 +9485,15 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Manectric
++Garbodor
+ Level: 43
+-Ability: Lightning Rod
+-- Discharge
+-- Strength
+-- Fire Fang
+-- Thunder Wave
+
+-Corviknight
++Pawniard
+ Level: 45
+ Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Screech
+
+-Swellow
++Dusclops
+ Level: 47
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_COPPERLINE_LIS_CHAMPION ===
+ Name: LIS
+@@ -9926,29 +9503,15 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Manectric
++Garbodor
+ Level: 54
+-Ability: Lightning Rod
+-- Discharge
+-- Body Slam
+-- Fire Fang
+-- Thunder Wave
+
+-Corviknight
++Bisharp
+ Level: 56
+ Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Screech
+
+-Swellow
++Dusclops
+ Level: 58
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_COPPERLINE_RHO_GLACIER ===
+ Name: RHO
+@@ -9958,29 +9521,14 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Boldore
++Anorith
+ Level: 43
+-Ability: Sturdy
+-- Rock Slide
+-- Strength
+-- Earthquake
+-- Iron Defense
+
+-Swellow
++Klang
+ Level: 45
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+-Gigalith
++Cradily
+ Level: 47
+-Ability: Sturdy
+-- Rock Slide
+-- Headbutt
+-- Earthquake
+-- Sand Attack
+
+ === TRAINER_MERIDIAN_COPPERLINE_RHO_CHAMPION ===
+ Name: RHO
+@@ -9990,29 +9538,18 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gigalith
++Armaldo
+ Level: 54
+-Ability: Sturdy
+ - Rock Slide
+ - Earthquake
+ - Strength
+ - Iron Defense
+
+-Swellow
++Klinklang
+ Level: 56
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+-Gigalith
++Cradily
+ Level: 58
+-Ability: Sturdy
+-- Rock Slide
+-- Earthquake
+-- Headbutt
+-- Sand Attack
+
+ === TRAINER_MERIDIAN_COPPERLINE_THANE_GLACIER ===
+ Name: THANE
+@@ -10022,29 +9559,14 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Boldore
++Lileep
+ Level: 43
+-Ability: Sturdy
+-- Rock Slide
+-- Strength
+-- Earthquake
+-- Sand Attack
+
+-Corviknight
++Klang
+ Level: 45
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Screech
+
+-Swellow
++Pawniard
+ Level: 47
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_COPPERLINE_THANE_CHAMPION ===
+ Name: THANE
+@@ -10054,29 +9576,14 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gigalith
++Cradily
+ Level: 54
+-Ability: Sturdy
+-- Stone Edge
+-- Earthquake
+-- Strength
+-- Sand Attack
+
+-Corviknight
++Klinklang
+ Level: 56
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Screech
+
+-Swellow
++Bisharp
+ Level: 58
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_COPPERLINE_WREN_GLACIER ===
+ Name: WREN
+@@ -10086,13 +9593,8 @@ Gender: Female
+ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Manectric
++Sylveon
+ Level: 43
+-Ability: Lightning Rod
+-- Discharge
+-- Strength
+-- Fire Fang
+-- Thunder Wave
+
+ Corviknight
+ Level: 45
+@@ -10102,13 +9604,8 @@ Ability: Pressure
+ - Body Slam
+ - Screech
+
+-Staraptor
++Yanmega
+ Level: 47
+-Ability: Intimidate
+-- Secret Power
+-- Brave Bird
+-- Steel Wing
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_COPPERLINE_WREN_CHAMPION ===
+ Name: WREN
+@@ -10118,13 +9615,8 @@ Gender: Female
+ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Manectric
++Sylveon
+ Level: 54
+-Ability: Lightning Rod
+-- Discharge
+-- Body Slam
+-- Fire Fang
+-- Thunder Wave
+
+ Corviknight
+ Level: 56
+@@ -10134,13 +9626,8 @@ Ability: Pressure
+ - Body Slam
+ - Screech
+
+-Staraptor
++Yanmega
+ Level: 58
+-Ability: Intimidate
+-- Take Down
+-- Brave Bird
+-- Close Combat
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_COPPERLINE_AVERY_GLACIER ===
+ Name: AVERY
+@@ -10150,21 +9637,11 @@ Gender: Male
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Swellow
++Gligar
+ Level: 43
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+-Boldore
++Yanma
+ Level: 45
+-Ability: Sturdy
+-- Rock Slide
+-- Headbutt
+-- Earthquake
+-- Sand Attack
+
+ Manectric
+ Level: 47
+@@ -10199,21 +9676,11 @@ Gender: Male
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Swellow
++Gligar
+ Level: 54
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+-Gigalith
++Yanmega
+ Level: 56
+-Ability: Sturdy
+-- Rock Slide
+-- Earthquake
+-- Headbutt
+-- Sand Attack
+
+ Manectric
+ Level: 58
+@@ -10931,29 +10398,14 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Corviknight
++Corvisquire
+ Level: 43
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Screech
+
+-Magnezone
++Chandelure
+ Level: 45
+-Ability: Magnet Pull
+-- Flash Cannon
+-- Discharge
+-- Tri Attack
+-- Thunder Wave
+
+-Magnezone
++Leafeon
+ Level: 47
+-Ability: Sturdy
+-- Flash Cannon
+-- Discharge
+-- Tri Attack
+-- Thunder Wave
+
+ === TRAINER_MITCHELL ===
+ Name: MITCHELL
+@@ -11338,21 +10790,11 @@ Ability: Pressure
+ - Body Slam
+ - Screech
+
+-Magnezone
++Chandelure
+ Level: 56
+-Ability: Magnet Pull
+-- Flash Cannon
+-- Discharge
+-- Tri Attack
+-- Thunder Wave
+
+-Magnezone
++Leafeon
+ Level: 58
+-Ability: Sturdy
+-- Flash Cannon
+-- Discharge
+-- Tri Attack
+-- Thunder Wave
+
+ === TRAINER_SEBASTIAN ===
+ Name: SEBASTIAN
+@@ -11462,17 +10904,11 @@ Ability: Hyper Cutter
+ - X-Scissor
+ - Screech
+
+-Swellow
++Drifblim
+ Level: 45
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+-
+-Swellow
+-Level: 47
+-Ability: Guts
++
++Yanma
++Level: 47
+ - Air Slash
+ - Secret Power
+ - Steel Wing
+@@ -11614,17 +11050,11 @@ Ability: Hyper Cutter
+ - X-Scissor
+ - Swords Dance
+
+-Swellow
++Drifblim
+ Level: 56
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+-Swellow
++Yanmega
+ Level: 58
+-Ability: Guts
+ - Air Slash
+ - Secret Power
+ - Steel Wing
+@@ -11749,13 +11179,8 @@ Ability: Keen Eye
+ - Brick Break
+ - Sand Attack
+
+-Mudsdale
++Gogoat
+ Level: 47
+-Ability: Stamina
+-- High Horsepower
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ === TRAINER_MERIDIAN_MOOR_GARTH_CHAMPION ===
+ Name: GARTH
+@@ -11773,13 +11198,8 @@ Ability: Keen Eye
+ - Body Slam
+ - Sand Attack
+
+-Mudsdale
++Gogoat
+ Level: 58
+-Ability: Stamina
+-- High Horsepower
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ === TRAINER_MERIDIAN_MOOR_CALLUM_GLACIER ===
+ Name: CALLUM
+@@ -11789,21 +11209,11 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Boldore
++Anorith
+ Level: 45
+-Ability: Sturdy
+-- Rock Slide
+-- Headbutt
+-- Earthquake
+-- Iron Defense
+
+-Gliscor
++Flygon
+ Level: 47
+-Ability: Hyper Cutter
+-- Acrobatics
+-- Earthquake
+-- X-Scissor
+-- Screech
+
+ === TRAINER_GRUNT_MT_CHIMNEY_2 ===
+ Name: GRUNT
+@@ -11826,21 +11236,11 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gigalith
++Armaldo
+ Level: 56
+-Ability: Sturdy
+-- Rock Slide
+-- Earthquake
+-- Headbutt
+-- Iron Defense
+
+-Gliscor
++Flygon
+ Level: 58
+-Ability: Hyper Cutter
+-- Earthquake
+-- Acrobatics
+-- X-Scissor
+-- Swords Dance
+
+ === TRAINER_MERIDIAN_MOOR_ROAN_GLACIER ===
+ Name: ROAN
+@@ -12456,29 +11856,14 @@ Gender: Female
+ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gliscor
++Gabite
+ Level: 43
+-Ability: Hyper Cutter
+-- Acrobatics
+-- Earthquake
+-- X-Scissor
+-- Screech
+
+-Scolipede
++Muk
+ Level: 45
+-Ability: Poison Point
+-- Bug Bite
+-- Poison Tail
+-- Strength
+-- Iron Defense
+
+-Corviknight
++Bronzong
+ Level: 47
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Hone Claws
+
+ === TRAINER_LYLE ===
+ Name: LYLE
+@@ -12513,29 +11898,14 @@ Gender: Female
+ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gliscor
++Garchomp
+ Level: 54
+-Ability: Hyper Cutter
+-- Earthquake
+-- Acrobatics
+-- X-Scissor
+-- Screech
+
+-Scolipede
++Muk
+ Level: 56
+-Ability: Poison Point
+-- Sludge Bomb
+-- Bug Bite
+-- Take Down
+-- Iron Defense
+
+-Corviknight
++Bronzong
+ Level: 58
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Hone Claws
+
+ === TRAINER_MERIDIAN_RUNA_GLACIER ===
+ Name: RUNA
+@@ -12545,29 +11915,14 @@ Gender: Female
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Boldore
++Anorith
+ Level: 43
+-Ability: Sturdy
+-- Rock Slide
+-- Headbutt
+-- Earthquake
+-- Iron Defense
+
+-Vanillish
++Mawile
+ Level: 45
+-Ability: Ice Body
+-- Icy Wind
+-- Secret Power
+-- Water Pulse
+-- Harden
+
+-Corviknight
++Klang
+ Level: 47
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Hone Claws
+
+ === TRAINER_MERIDIAN_RUNA_CHAMPION ===
+ Name: RUNA
+@@ -12577,29 +11932,14 @@ Gender: Female
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gigalith
++Armaldo
+ Level: 54
+-Ability: Sturdy
+-- Rock Slide
+-- Earthquake
+-- Headbutt
+-- Iron Defense
+
+-Vanilluxe
++Mawile
+ Level: 56
+-Ability: Ice Body
+-- Icicle Crash
+-- Secret Power
+-- Water Pulse
+-- Harden
+
+-Corviknight
++Klinklang
+ Level: 58
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Hone Claws
+
+ === TRAINER_MERIDIAN_TESS_GLACIER ===
+ Name: TESS
+@@ -12609,21 +11949,11 @@ Gender: Female
+ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Swellow
++Floette
+ Level: 45
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+-Mamoswine
++Beartic
+ Level: 47
+-Ability: Thick Fat
+-- Ice Fang
+-- Earthquake
+-- Strength
+-- Ice Shard
+
+ === TRAINER_JAMES_1 ===
+ Name: JAMES
+@@ -12726,21 +12056,11 @@ Gender: Female
+ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Swellow
++Floette
+ Level: 56
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+-Mamoswine
++Beartic
+ Level: 58
+-Ability: Thick Fat
+-- Earthquake
+-- Ice Fang
+-- Take Down
+-- Ice Shard
+
+ === TRAINER_TRENT_1 ===
+ Name: TRENT
+@@ -12779,13 +12099,8 @@ Ability: Snow Warning
+ - Strength
+ - Ice Shard
+
+-Corviknight
++Klang
+ Level: 47
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Screech
+
+ === TRAINER_MERIDIAN_CLOUDSTEP_SIV_CHAMPION ===
+ Name: SIV
+@@ -12803,13 +12118,8 @@ Ability: Snow Warning
+ - Body Slam
+ - Ice Shard
+
+-Corviknight
++Klinklang
+ Level: 58
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Screech
+
+ === TRAINER_ALAN ===
+ Name: ALAN
+@@ -12913,13 +12223,8 @@ Ability: Snow Warning
+ - Strength
+ - Ice Shard
+
+-Mamoswine
++Flygon
+ Level: 47
+-Ability: Thick Fat
+-- Ice Fang
+-- Earthquake
+-- Strength
+-- Ice Shard
+
+ === TRAINER_MIKE_2 ===
+ Name: MIKE
+@@ -13250,13 +12555,8 @@ Ability: Snow Warning
+ - Body Slam
+ - Ice Shard
+
+-Mamoswine
++Flygon
+ Level: 58
+-Ability: Thick Fat
+-- Earthquake
+-- Ice Fang
+-- Take Down
+-- Ice Shard
+
+ === TRAINER_MERIDIAN_CLOUDSTEP_MAEVE_GLACIER ===
+ Name: MAEVE
+@@ -13266,21 +12566,11 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Vanillish
++Beartic
+ Level: 45
+-Ability: Ice Body
+-- Icy Wind
+-- Secret Power
+-- Water Pulse
+-- Harden
+
+-Corviknight
++Mawile
+ Level: 47
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Screech
+
+ === TRAINER_MERIDIAN_CLOUDSTEP_MAEVE_CHAMPION ===
+ Name: MAEVE
+@@ -13290,21 +12580,11 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Vanilluxe
++Beartic
+ Level: 56
+-Ability: Ice Body
+-- Icicle Crash
+-- Secret Power
+-- Water Pulse
+-- Harden
+
+-Corviknight
++Mawile
+ Level: 58
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Screech
+
+ === TRAINER_FLINT ===
+ Name: FLINT
+@@ -13715,13 +12995,8 @@ Gender: Male
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gliscor
++Gabite
+ Level: 45
+-Ability: Hyper Cutter
+-- Acrobatics
+-- Earthquake
+-- X-Scissor
+-- Screech
+
+ Vanillish
+ Level: 47
+@@ -13739,13 +13014,8 @@ Gender: Male
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gliscor
++Garchomp
+ Level: 56
+-Ability: Hyper Cutter
+-- Earthquake
+-- Acrobatics
+-- X-Scissor
+-- Swords Dance
+
+ Vanilluxe
+ Level: 58
+@@ -13771,13 +13041,8 @@ Ability: Snow Warning
+ - Strength
+ - Ice Shard
+
+-Staraptor
++Misdreavus
+ Level: 47
+-Ability: Intimidate
+-- Take Down
+-- Brave Bird
+-- Steel Wing
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_CLOUDSTEP_SONJA_CHAMPION ===
+ Name: SONJA
+@@ -13795,13 +13060,8 @@ Ability: Snow Warning
+ - Body Slam
+ - Ice Shard
+
+-Staraptor
++Mismagius
+ Level: 58
+-Ability: Intimidate
+-- Take Down
+-- Brave Bird
+-- Steel Wing
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_SANDER_GLACIER ===
+ Name: SANDER
+@@ -13811,21 +13071,11 @@ Gender: Male
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Staraptor
++Absol
+ Level: 45
+-Ability: Intimidate
+-- Take Down
+-- Brave Bird
+-- Steel Wing
+-- Quick Attack
+
+-Mudsdale
++Froslass
+ Level: 47
+-Ability: Stamina
+-- High Horsepower
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ === TRAINER_KOJI_1 ===
+ Name: KOJI
+@@ -13848,21 +13098,11 @@ Gender: Male
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Staraptor
++Absol
+ Level: 56
+-Ability: Intimidate
+-- Take Down
+-- Brave Bird
+-- Steel Wing
+-- Quick Attack
+
+-Mudsdale
++Froslass
+ Level: 58
+-Ability: Stamina
+-- High Horsepower
+-- Strength
+-- Rock Slide
+-- Iron Defense
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_BJORN_GLACIER ===
+ Name: BJORN
+@@ -13880,9 +13120,8 @@ Ability: Thick Fat
+ - Rock Slide
+ - Ice Shard
+
+-Gigalith
++Armaldo
+ Level: 47
+-Ability: Sturdy
+ - Rock Slide
+ - Strength
+ - Earthquake
+@@ -13904,9 +13143,8 @@ Ability: Thick Fat
+ - Take Down
+ - Ice Shard
+
+-Gigalith
++Armaldo
+ Level: 58
+-Ability: Sturdy
+ - Rock Slide
+ - Earthquake
+ - Strength
+@@ -13920,21 +13158,11 @@ Gender: Female
+ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gastrodon
++Absol
+ Level: 45
+-Ability: Storm Drain
+-- Earth Power
+-- Waterfall
+-- Strength
+-- Harden
+
+-Floatzel
++Mismagius
+ Level: 47
+-Ability: Swift Swim
+-- Liquidation
+-- Crunch
+-- Strength
+-- Aqua Jet
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID_CHAMPION ===
+ Name: SIGRID
+@@ -13944,21 +13172,11 @@ Gender: Female
+ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gastrodon
++Absol
+ Level: 56
+-Ability: Storm Drain
+-- Earth Power
+-- Waterfall
+-- Sludge Bomb
+-- Harden
+
+-Floatzel
++Mismagius
+ Level: 58
+-Ability: Swift Swim
+-- Liquidation
+-- Crunch
+-- Body Slam
+-- Aqua Jet
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS_GLACIER ===
+ Name: MAGNUS
+@@ -13984,13 +13202,8 @@ Ability: Flame Body
+ - Steel Wing
+ - Tailwind
+
+-Corviknight
++Altaria
+ Level: 47
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Hone Claws
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS_CHAMPION ===
+ Name: MAGNUS
+@@ -14016,13 +13229,8 @@ Ability: Flame Body
+ - Steel Wing
+ - Tailwind
+
+-Corviknight
++Altaria
+ Level: 58
+-Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Hone Claws
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_FREYA_GLACIER ===
+ Name: FREYA
+@@ -14032,13 +13240,8 @@ Gender: Female
+ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Breloom
++Lucario
+ Level: 47
+-Ability: Effect Spore
+-- Seed Bomb
+-- Brick Break
+-- Rock Tomb
+-- Mach Punch
+
+ Hariyama
+ Level: 47
+@@ -14181,13 +13384,8 @@ Gender: Female
+ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Breloom
++Lucario
+ Level: 56
+-Ability: Effect Spore
+-- Seed Bomb
+-- Brick Break
+-- Body Slam
+-- Mach Punch
+
+ Hariyama
+ Level: 58
+@@ -14290,29 +13488,14 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gliscor
++Florges
+ Level: 47
+-Ability: Hyper Cutter
+-- Acrobatics
+-- Earthquake
+-- X-Scissor
+-- Screech
+
+-Abomasnow
++Froslass
+ Level: 47
+-Ability: Snow Warning
+-- Ice Punch
+-- Razor Leaf
+-- Blizzard
+-- Ice Shard
+
+-Mamoswine
++Vanilluxe
+ Level: 48
+-Ability: Oblivious
+-- Ice Fang
+-- Earthquake
+-- Rock Slide
+-- Ice Shard
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_INGRID_CHAMPION ===
+ Name: INGRID
+@@ -14322,29 +13505,14 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Gliscor
++Florges
+ Level: 54
+-Ability: Hyper Cutter
+-- Earthquake
+-- Acrobatics
+-- X-Scissor
+-- Swords Dance
+
+-Abomasnow
++Froslass
+ Level: 56
+-Ability: Snow Warning
+-- Ice Punch
+-- Wood Hammer
+-- Body Slam
+-- Ice Shard
+
+-Mamoswine
++Vanilluxe
+ Level: 58
+-Ability: Oblivious
+-- Earthquake
+-- Ice Fang
+-- Take Down
+-- Ice Shard
+
+ === TRAINER_MERIDIAN_PASS_TUNNEL_CASPER_GLACIER ===
+ Name: CASPER
+@@ -14354,13 +13522,9 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Coalossal
++Chandelure
+ Level: 46
+ Ability: Flame Body
+-- Rock Slide
+-- Fire Punch
+-- Mega Punch
+-- Rock Polish
+
+ Camerupt
+ Level: 46
+@@ -14386,13 +13550,9 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Coalossal
++Chandelure
+ Level: 54
+ Ability: Flame Body
+-- Rock Slide
+-- Fire Punch
+-- Body Slam
+-- Rock Polish
+
+ Camerupt
+ Level: 56
+@@ -14418,21 +13578,11 @@ Gender: Female
+ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Crobat
++Mismagius
+ Level: 47
+-Ability: Inner Focus
+-- Cross Poison
+-- Shadow Ball
+-- Secret Power
+-- Tailwind
+
+-Exploud
++Lampent
+ Level: 47
+-Ability: Soundproof
+-- Echoed Voice
+-- Shadow Ball
+-- Crunch
+-- Screech
+
+ Krookodile
+ Level: 48
+@@ -14450,21 +13600,11 @@ Gender: Female
+ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Crobat
++Mismagius
+ Level: 54
+-Ability: Inner Focus
+-- Sludge Bomb
+-- Air Slash
+-- Shadow Ball
+-- Tailwind
+
+-Exploud
++Chandelure
+ Level: 56
+-Ability: Soundproof
+-- Hyper Voice
+-- Shadow Ball
+-- Crunch
+-- Screech
+
+ Krookodile
+ Level: 58
+@@ -14482,13 +13622,8 @@ Gender: Male
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Pelipper
++Staryu
+ Level: 45
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
+
+ Walrein
+ Level: 47
+@@ -14506,13 +13641,8 @@ Gender: Male
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Pelipper
++Staryu
+ Level: 56
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
+
+ Walrein
+ Level: 58
+@@ -14530,13 +13660,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Lanturn
++Tentacruel
+ Level: 45
+-Ability: Volt Absorb
+-- Discharge
+-- Waterfall
+-- Secret Power
+-- Confuse Ray
+
+ Gastrodon
+ Level: 47
+@@ -14554,13 +13679,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Lanturn
++Tentacruel
+ Level: 56
+-Ability: Volt Absorb
+-- Discharge
+-- Waterfall
+-- Take Down
+-- Confuse Ray
+
+ Gastrodon
+ Level: 58
+@@ -14578,21 +13698,11 @@ Gender: Female
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Floatzel
++Gyarados
+ Level: 45
+-Ability: Swift Swim
+-- Waterfall
+-- Crunch
+-- Strength
+-- Aqua Jet
+
+-Pelipper
++Seadra
+ Level: 47
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
+
+ === TRAINER_MERIDIAN_HUSH_MIRA_CHAMPION ===
+ Name: MIRA
+@@ -14602,21 +13712,11 @@ Gender: Female
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Floatzel
++Gyarados
+ Level: 56
+-Ability: Swift Swim
+-- Aqua Tail
+-- Crunch
+-- Body Slam
+-- Aqua Jet
+
+-Pelipper
++Seadra
+ Level: 58
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
+
+ === TRAINER_TYRON ===
+ Name: TYRON
+@@ -14686,7 +13786,7 @@ Ability: Strong Jaw
+ - Jaw Lock
+ - Rock Polish
+
+-Walrein
++Starmie
+ Level: 47
+
+ === TRAINER_MERIDIAN_HUSH_BREA_CHAMPION ===
+@@ -14713,15 +13813,10 @@ Gender: Male
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Barbaracle
++Lapras
+ Level: 47
+-Ability: Tough Claws
+-- Razor Shell
+-- Rock Slide
+-- Strength
+-- X-Scissor
+
+-Floatzel
++Starmie
+ Level: 47
+
+ === TRAINER_MERIDIAN_HUSH_NOAM_CHAMPION ===
+@@ -14732,13 +13827,8 @@ Gender: Male
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Barbaracle
++Lapras
+ Level: 58
+-Ability: Tough Claws
+-- Razor Shell
+-- Stone Edge
+-- Cross Chop
+-- Rock Polish
+
+ === TRAINER_MERIDIAN_STRAIT_EDA_GLACIER ===
+ Name: EDA
+@@ -14756,13 +13846,8 @@ Ability: Clear Body
+ - Acid Armor
+ - Screech
+
+-Pelipper
++Vaporeon
+ Level: 49
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_STRAIT_EDA_CHAMPION ===
+ Name: EDA
+@@ -14780,13 +13865,8 @@ Ability: Clear Body
+ - Secret Power
+ - Screech
+
+-Pelipper
++Vaporeon
+ Level: 58
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_STRAIT_TAVIS_GLACIER ===
+ Name: TAVIS
+@@ -14796,13 +13876,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Lanturn
++Lapras
+ Level: 47
+-Ability: Volt Absorb
+-- Discharge
+-- Bubble Beam
+-- Secret Power
+-- Thunder Wave
+
+ Kingdra
+ Level: 49
+@@ -14820,13 +13895,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Lanturn
++Lapras
+ Level: 56
+-Ability: Volt Absorb
+-- Discharge
+-- Bubble Beam
+-- Take Down
+-- Thunder Wave
+
+ Kingdra
+ Level: 58
+@@ -15093,13 +14163,8 @@ Ability: Strong Jaw
+ - Jaw Lock
+ - Poison Jab
+
+-Lanturn
++Vaporeon
+ Level: 51
+-Ability: Volt Absorb
+-- Discharge
+-- Waterfall
+-- Secret Power
+-- Thunder Wave
+
+ === TRAINER_MAXIE_MOSSDEEP ===
+ Name: MAXIE
+@@ -15139,13 +14204,8 @@ Ability: Strong Jaw
+ - Jaw Lock
+ - Rock Polish
+
+-Lanturn
++Vaporeon
+ Level: 58
+-Ability: Volt Absorb
+-- Discharge
+-- Waterfall
+-- Take Down
+-- Thunder Wave
+
+ === TRAINER_MERIDIAN_STRAIT_NAIA_GLACIER ===
+ Name: NAIA
+@@ -15163,7 +14223,7 @@ Ability: Intimidate
+ - Iron Head
+ - Thunder Wave
+
+-Tentacruel
++Starmie
+ Level: 50
+
+ === TRAINER_ANDRES_1 ===
+@@ -15423,13 +14483,8 @@ Gender: Male
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Pelipper
++Salamence
+ Level: 50
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
+
+ Altaria
+ Level: 51
+@@ -15447,13 +14502,8 @@ Gender: Male
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Pelipper
++Salamence
+ Level: 56
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
+
+ Altaria
+ Level: 58
+@@ -15479,13 +14529,8 @@ Ability: No Guard
+ - Rock Slide
+ - Bulk Up
+
+-Aggron
++Lucario
+ Level: 53
+-Ability: Rock Head
+-- Iron Head
+-- Rock Slide
+-- Strength
+-- Iron Defense
+
+ Dusknoir
+ Level: 53
+@@ -15511,13 +14556,8 @@ Ability: No Guard
+ - Earthquake
+ - Bulk Up
+
+-Aggron
++Lucario
+ Level: 56
+-Ability: Rock Head
+-- Iron Head
+-- Rock Slide
+-- Take Down
+-- Iron Defense
+
+ Dusknoir
+ Level: 58
+@@ -16015,12 +15055,8 @@ Gender: Male
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Floatzel
++Jellicent
+ Level: 56
+-Ability: Swift Swim
+-- Aqua Jet
+-- Liquidation
+-- Ice Fang
+
+ Clawitzer
+ Level: 58
+@@ -16037,12 +15073,8 @@ Gender: Female
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Lanturn
++Starmie
+ Level: 57
+-Ability: Volt Absorb
+-- Discharge
+-- Surf
+-- Thunder Wave
+
+ Jellicent
+ Level: 59
+@@ -16059,12 +15091,8 @@ Gender: Female
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Drednaw
++Jellicent
+ Level: 58
+-Ability: Strong Jaw
+-- Liquidation
+-- Crunch
+-- Rock Slide
+
+ Kingdra
+ Level: 59
+@@ -16147,12 +15175,8 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Pelipper
++Bisharp
+ Level: 57
+-Ability: Keen Eye
+-- Surf
+-- Air Slash
+-- Tailwind
+
+ Sharpedo
+ Level: 58
+@@ -16161,7 +15185,7 @@ Ability: Rough Skin
+ - Aqua Jet
+ - Ice Fang
+
+-Hariyama
++Machamp
+ Level: 60
+ Ability: Guts
+ - Close Combat
+@@ -18927,11 +17951,9 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Infestation
+ - Sticky Web
+
+-Wingull
++Zubat
+ Level: 6
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+-- Growl
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_SOL ===
+ Name: OLLIE
+@@ -18959,11 +17981,9 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Echoed Voice
+ - Growl
+
+-Marill
++Azurill
+ Level: 9
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+-- Tackle
+-- Defense Curl
+
+ === TRAINER_MERIDIAN_REEVE ===
+ Name: HANK
+@@ -18978,10 +17998,8 @@ Level: 9
+ - Tackle
+ - Defense Curl
+
+-Roggenrola
++Nosepass
+ Level: 9
+-- Tackle
+-- Sand Attack
+
+ === TRAINER_MERIDIAN_INLET ===
+ Name: IZZY
+@@ -18996,10 +18014,8 @@ Level: 9
+ - Absorb
+ - Astonish
+
+-Shellos
++Dewpider
+ Level: 10
+-- Water Gun
+-- Mud Slap
+
+ === TRAINER_MERIDIAN_FLINT ===
+ Name: COLE
+@@ -19118,7 +18134,7 @@ Pic: Picnicker
+ Gender: Female
+ Music: Girl
+
+-Lombre
++Petilil
+ Level: 15
+
+ Budew
+@@ -19205,7 +18221,7 @@ Level: 22
+ - Quick Attack
+ - Tackle
+
+-Marill
++Azurill
+ Level: 22
+ Ability: Thick Fat
+ - Water Gun
+@@ -19219,14 +18235,11 @@ Pic: Hiker
+ Gender: Male
+ Music: Hiker
+
+-Graveler
++Fletchinder
+ Level: 25
+
+-Carkol
++Charmeleon
+ Level: 25
+-- Smack Down
+-- Rapid Spin
+-- Smokescreen
+
+ === TRAINER_MERIDIAN_TILDA ===
+ Name: TILDA
+@@ -19277,11 +18290,8 @@ Level: 24
+ - Howl
+ - Pound
+
+-Loudred
++Skwovet
+ Level: 25
+-Ability: Soundproof
+-- Echoed Voice
+-- Astonish
+
+ Hoothoot
+ Level: 24
+@@ -19334,12 +18344,8 @@ Pic: Fisherman
+ Gender: Male
+ Music: Hiker
+
+-Chewtle
++Horsea
+ Level: 26
+-Ability: Strong Jaw
+-- Water Gun
+-- Bite
+-- Headbutt
+
+ Wingull
+ Level: 26
+@@ -19362,7 +18368,7 @@ Ability: Sticky Hold
+ - Mud-Slap
+ - Harden
+
+-Wooper
++Chinchou
+ Level: 28
+
+ === TRAINER_MERIDIAN_RENN ===
+@@ -19411,16 +18417,11 @@ Pic: Hiker
+ Gender: Male
+ Music: Hiker
+
+-Drilbur
++Baltoy
+ Level: 27
+-Ability: Sand Rush
+-- Crush Claw
+-- Metal Claw
+-- Sandstorm
+
+-Sandile
++Gible
+ Level: 28
+-Ability: Intimidate
+ - Dig
+ - Bite
+ - Sand Tomb
+@@ -19439,12 +18440,8 @@ Pic: Cooltrainer F
+ Gender: Female
+ Music: Cool
+
+-Magnemite
++Voltorb
+ Level: 29
+-Ability: Sturdy
+-- Spark
+-- Gyro Ball
+-- Thunder Wave
+
+ Electrike
+ Level: 29
+@@ -19453,11 +18450,9 @@ Ability: Static
+ - Bite
+ - Quick Attack
+
+-Flaaffy
++Pichu
+ Level: 29
+ Ability: Static
+-- Thunder Shock
+-- Cotton Spore
+
+ === TRAINER_MERIDIAN_HALDA ===
+ Name: HALDA
+@@ -19512,12 +18507,8 @@ Pic: Hiker
+ Gender: Male
+ Music: Hiker
+
+-Boldore
++Lileep
+ Level: 38
+-Ability: Sturdy
+-- Rock Slide
+-- Headbutt
+-- Iron Defense
+
+ Krokorok
+ Level: 38
+@@ -19540,14 +18531,10 @@ Pic: Cooltrainer F
+ Gender: Female
+ Music: Cool
+
+-Corvisquire
++Yanmega
+ Level: 38
+-Ability: Keen Eye
+-- Drill Peck
+-- Pluck
+-- Taunt
+
+-Rookidee
++Swablu
+ Level: 38
+
+ === TRAINER_MERIDIAN_CORWIN ===
+@@ -19597,26 +18584,14 @@ Pic: Hiker
+ Gender: Female
+ Music: Hiker
+
+-Boldore
++Anorith
+ Level: 41
+-Ability: Sturdy
+-- Rock Slide
+-- Headbutt
+-- Iron Defense
+
+-Vanillish
++Mawile
+ Level: 42
+-Ability: Ice Body
+-- Icy Wind
+-- Ice Beam
+-- Uproar
+
+-Corvisquire
++Klink
+ Level: 42
+-Ability: Keen Eye
+-- Pluck
+-- Taunt
+-- Hone Claws
+
+ === TRAINER_MERIDIAN_SKYE ===
+ Name: SKYE
+@@ -19639,12 +18614,9 @@ Ability: Ice Body
+ - Water Pulse
+ - Body Slam
+
+-Vanillish
++Snorunt
+ Level: 41
+ Ability: Ice Body
+-- Icy Wind
+-- Icicle Spear
+-- Mirror Coat
+
+ === TRAINER_MERIDIAN_PETRA ===
+ Name: PETRA
+@@ -19706,15 +18678,11 @@ Ability: Sturdy
+ - Gyro Ball
+ - Screech
+
+-Drilbur
++Croagunk
+ Level: 27
+
+-Mudbray
++Chinchou
+ Level: 29
+-Ability: Own Tempo
+-- Bulldoze
+-- Stomp
+-- Iron Defense
+
+ === TRAINER_MERIDIAN_TESS ===
+ Name: TESS
+@@ -19723,14 +18691,10 @@ Pic: Picnicker
+ Gender: Female
+ Music: Girl
+
+-Swellow
++Floette
+ Level: 42
+-Ability: Guts
+-- Wing Attack
+-- Quick Attack
+-- Focus Energy
+
+-Corvisquire
++Cubchoo
+ Level: 42
+
+ Piloswine
+@@ -19773,11 +18737,8 @@ Pic: Sailor
+ Gender: Male
+ Music: Male
+
+-Rookidee
++Azurill
+ Level: 24
+-Ability: Keen Eye
+-- Peck
+-- Hone Claws
+
+ Zigzagoon
+ Level: 25
+@@ -19821,14 +18782,11 @@ Ability: Sturdy
+ - Thunder Shock
+ - Supersonic
+
+-Manectric
++Jolteon
+ Level: 26
+
+-Whismur
++Makuhita
+ Level: 26
+-Ability: Soundproof
+-- Echoed Voice
+-- Astonish
+
+ === TRAINER_MERIDIAN_SLUICE_TAMSIN ===
+ Name: TAMSIN
+@@ -19856,13 +18814,10 @@ Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+
+-Binacle
++Geodude
+ Level: 28
+-Ability: Tough Claws
+-- Fury Cutter
+-- Water Gun
+
+-Dewpider
++Wingull
+ Level: 28
+
+ === TRAINER_MERIDIAN_SLUICE_ARDEN ===
+@@ -19900,11 +18855,8 @@ Ability: Heatproof
+ - Smack Down
+ - Rapid Spin
+
+-Numel
++Croagunk
+ Level: 23
+-Ability: Simple
+-- Ember
+-- Bulldoze
+
+ Mudbray
+ Level: 23
+@@ -19913,12 +18865,8 @@ Ability: Stamina
+ - Double Kick
+ - Stomp
+
+-Carkol
++Larvitar
+ Level: 24
+-Ability: Steam Engine
+-- Smack Down
+-- Flame Charge
+-- Rapid Spin
+
+ === TRAINER_MERIDIAN_KILN_BECK ===
+ Name: BECK
+@@ -19933,12 +18881,8 @@ Ability: Intimidate
+ - Ember
+ - Bite
+
+-Mudbray
++Croagunk
+ Level: 24
+-Ability: Stamina
+-- Bulldoze
+-- Double Kick
+-- Stomp
+
+ Carkol
+ Level: 25
+@@ -19954,11 +18898,8 @@ Pic: Picnicker
+ Gender: Female
+ Music: Girl
+
+-Whismur
++Skwovet
+ Level: 23
+-Ability: Soundproof
+-- Echoed Voice
+-- Astonish
+
+ Roggenrola
+ Level: 24
+@@ -19986,18 +18927,11 @@ Ability: Moxie
+ - Sand Tomb
+ - Bite
+
+-Mudbray
++Larvitar
+ Level: 25
+-Ability: Stamina
+-- Mud-Slap
+-- Bulldoze
+
+-Carkol
++Flareon
+ Level: 25
+-Ability: Steam Engine
+-- Smack Down
+-- Flame Charge
+-- Rapid Spin
+
+ === TRAINER_MERIDIAN_KILN_EDDA ===
+ Name: EDDA
+@@ -20012,14 +18946,10 @@ Ability: White Smoke
+ - Ember
+ - Clear Smog
+
+-Numel
++Trubbish
+ Level: 25
+-Ability: Simple
+-- Ember
+-- Bulldoze
+-- Focus Energy
+
+-Growlithe
++Arcanine
+ Level: 26
+ Ability: Intimidate
+ - Flame Wheel
+@@ -20039,11 +18969,9 @@ Ability: Keen Eye
+ - Water Pulse
+ - Wing Attack
+
+-Buizel
++Goldeen
+ Level: 27
+ Ability: Swift Swim
+-- Water Gun
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_FOGHORN_ENO ===
+ Name: ENO
+@@ -20052,13 +18980,10 @@ Pic: Fisherman
+ Gender: Male
+ Music: Hiker
+
+-Lombre
++Goldeen
+ Level: 27
+-Ability: Rain Dish
+-- Mega Drain
+-- Astonish
+
+-Shroomish
++Barboach
+ Level: 27
+
+ === TRAINER_MERIDIAN_FOGHORN_BESS ===
+@@ -20074,11 +18999,8 @@ Ability: Effect Spore
+ - Mega Drain
+ - Stun Spore
+
+-Taillow
++Loudred
+ Level: 28
+-Ability: Guts
+-- Wing Attack
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_FOGHORN_KELL ===
+ Name: KELL
+@@ -20087,17 +19009,11 @@ Pic: Sailor
+ Gender: Male
+ Music: Male
+
+-Gligar
++Barboach
+ Level: 28
+-Ability: Hyper Cutter
+-- Quick Attack
+-- Acrobatics
+
+-Drednaw
++Gallade
+ Level: 28
+-Ability: Strong Jaw
+-- Razor Shell
+-- Bite
+
+ === TRAINER_MERIDIAN_KITTO ===
+ Name: KITTO
+@@ -20120,12 +19036,8 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Shellos
++Tympole
+ Level: 6
+-Ability: Sticky Hold
+-- Mud-Slap
+-- Water Gun
+-- Harden
+
+ === TRAINER_MERIDIAN_MARSH_LASS ===
+ Name: FERN
+@@ -20177,17 +19089,12 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Roggenrola
++Aron
+ Level: 12
+ Ability: Sturdy
+-- Tackle
+-- Harden
+
+-Rockruff
++Nosepass
+ Level: 13
+-Ability: Keen Eye
+-- Tackle
+-- Leer
+
+ === TRAINER_MERIDIAN_GYM_NAVA ===
+ Name: NAVA
+@@ -20197,11 +19104,8 @@ Gender: Female
+ Music: Girl
+ AI: Basic Trainer
+
+-Binacle
++Probopass
+ Level: 13
+-Ability: Tough Claws
+-- Scratch
+-- Water Gun
+
+ Geodude
+ Level: 12
+@@ -20234,14 +19138,11 @@ Gender: Male
+ Music: Male
+ AI: Basic Trainer
+
+-Lombre
++Nuzleaf
+ Level: 15
+
+-Shroomish
++Petilil
+ Level: 15
+-Ability: Effect Spore
+-- Absorb
+-- Stun Spore
+
+ === TRAINER_MERIDIAN_GYM_PYRA ===
+ Name: PYRA
+@@ -20251,14 +19152,11 @@ Gender: Female
+ Music: Intense
+ AI: Basic Trainer
+
+-Rolycoly
++Litwick
+ Level: 25
+
+-Numel
++Combusken
+ Level: 25
+-Ability: Simple
+-- Incinerate
+-- Bulldoze
+
+ === TRAINER_MERIDIAN_GYM_CLAY ===
+ Name: CLAY
+@@ -20268,17 +19166,11 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Growlithe
++Salandit
+ Level: 24
+-Ability: Intimidate
+-- Ember
+-- Bite
+
+-Torkoal
++Charmeleon
+ Level: 24
+-Ability: White Smoke
+-- Ember
+-- Clear Smog
+
+ === TRAINER_MERIDIAN_PUMP_NOLL ===
+ Name: NOLL
+@@ -20362,12 +19254,8 @@ Level: 10
+ - Defense Curl
+ - Rock Polish
+
+-Rolycoly
++Nosepass
+ Level: 11
+-Ability: Steam Engine
+-- Tackle
+-- Rapid Spin
+-- Smack Down
+
+ === TRAINER_MERIDIAN_REEDWATER_MOSS ===
+ Name: MOSS
+@@ -20377,12 +19265,8 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Wooper
++Binacle
+ Level: 16
+-Ability: Damp
+-- Water Gun
+-- Mud Shot
+-- Tail Whip
+
+ Tympole
+ Level: 17
+@@ -20428,7 +19312,7 @@ Ability: Swift Swim
+ - Astonish
+ - Growl
+
+-Budew
++Roselia
+ Level: 18
+ Ability: Natural Cure
+ - Absorb
+@@ -20443,11 +19327,8 @@ Gender: Male
+ Music: Male
+ AI: Basic Trainer
+
+-Surskit
++Nincada
+ Level: 16
+-Ability: Swift Swim
+-- Water Gun
+-- Quick Attack
+
+ Venipede
+ Level: 18
+@@ -20471,12 +19352,8 @@ Ability: Rock Head
+ - Bulldoze
+ - Defense Curl
+
+-Roggenrola
++Larvitar
+ Level: 20
+-Ability: Sturdy
+-- Smack Down
+-- Mud-Slap
+-- Harden
+
+ === TRAINER_MERIDIAN_QUARRY_DENE ===
+ Name: DENE
+@@ -20486,15 +19363,11 @@ Gender: Male
+ Music: Male
+ AI: Basic Trainer
+
+-Carkol
++Salandit
+ Level: 21
+
+-Mudbray
++Numel
+ Level: 21
+-Ability: Stamina
+-- Bulldoze
+-- Stomp
+-- Double Kick
+
+ === TRAINER_MERIDIAN_QUARRY_PIA ===
+ Name: PIA
+@@ -20526,15 +19399,11 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Sandile
++Trapinch
+ Level: 24
+
+-Trapinch
++Baltoy
+ Level: 24
+-Ability: Hyper Cutter
+-- Bite
+-- Bulldoze
+-- Sand Tomb
+
+ === TRAINER_MERIDIAN_QUARRY_MARN ===
+ Name: MARN
+@@ -20551,9 +19420,8 @@ Ability: Flame Body
+ - Smack Down
+ - Rapid Spin
+
+-Sandile
++Larvitar
+ Level: 25
+-Ability: Intimidate
+ - Bite
+ - Dig
+ - Leer
+@@ -20600,7 +19468,7 @@ Ability: Sturdy
+ - Gyro Ball
+ - Tackle
+
+-Lanturn
++Palpitoad
+ Level: 27
+
+ === TRAINER_MERIDIAN_BARGE_HOB ===
+@@ -20654,7 +19522,7 @@ Ability: Swift Swim
+ - Mud Shot
+ - Echoed Voice
+
+-Surskit
++Wingull
+ Level: 28
+
+ === TRAINER_MERIDIAN_WRACKFORD_JUNIOR_ORLA ===
+@@ -20665,14 +19533,10 @@ Gender: Female
+ Music: Swimmer
+ AI: Basic Trainer
+
+-Marill
++Horsea
+ Level: 28
+-Ability: Thick Fat
+-- Aqua Tail
+-- Slam
+-- Charm
+
+-Chewtle
++Barboach
+ Level: 28
+
+ === TRAINER_MERIDIAN_WRACKYARD_VENN ===
+@@ -20683,22 +19547,14 @@ Gender: Male
+ Music: Male
+ AI: Basic Trainer
+
+-Sandile
++Klink
+ Level: 27
+-Ability: Intimidate
+-- Bite
+-- Hone Claws
+-- Sand Tomb
+
+-Rolycoly
++Aron
+ Level: 27
+
+-Drilbur
++Wingull
+ Level: 27
+-Ability: Sand Rush
+-- Dig
+-- Metal Claw
+-- Rapid Spin
+
+ === TRAINER_MERIDIAN_WRACKYARD_BRYN ===
+ Name: BRYN
+@@ -20708,12 +19564,8 @@ Gender: Female
+ Music: Cool
+ AI: Basic Trainer
+
+-Mudbray
++Gible
+ Level: 28
+-Ability: Stamina
+-- Bulldoze
+-- Stomp
+-- Double Kick
+
+ Magnemite
+ Level: 28
+@@ -20737,7 +19589,7 @@ Ability: Cheek Pouch
+ - Parabolic Charge
+ - Tackle
+
+-Magnemite
++Drifloon
+ Level: 28
+
+ === TRAINER_MERIDIAN_WRACKYARD_GUS ===
+@@ -20748,12 +19600,8 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Carkol
++Lileep
+ Level: 29
+-Ability: Flame Body
+-- Flame Charge
+-- Smack Down
+-- Rapid Spin
+
+ Magnemite
+ Level: 29
+@@ -20796,13 +19644,8 @@ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+
+-Manectric
++Electrode
+ Level: 31
+-Ability: Lightning Rod
+-- Thunder Fang
+-- Shock Wave
+-- Bite
+-- Quick Attack
+
+ Electrike
+ Level: 31
+@@ -20818,19 +19661,11 @@ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+
+-Magnemite
++Klink
+ Level: 29
+-Ability: Sturdy
+-- Spark
+-- Gyro Ball
+-- Supersonic
+
+-Electrike
++Voltorb
+ Level: 29
+-Ability: Lightning Rod
+-- Shock Wave
+-- Bite
+-- Howl
+
+ === TRAINER_MERIDIAN_RELAY_HQ_WORKER_2 ===
+ Name: CORA
+@@ -20889,11 +19724,8 @@ Ability: Sturdy
+ - Supersonic
+ - Thunder Shock
+
+-Manectric
++Electrode
+ Level: 31
+-Ability: Lightning Rod
+-- Shock Wave
+-- Thunder Fang
+
+ === TRAINER_MERIDIAN_JUNIOR_HALDA_MICA ===
+ Name: MICA
+@@ -20903,17 +19735,11 @@ Gender: Female
+ Music: Female
+ AI: Basic Trainer
+
+-Dedenne
++Voltorb
+ Level: 31
+-Ability: Cheek Pouch
+-- Nuzzle
+-- Parabolic Charge
+
+-Manectric
++Lanturn
+ Level: 31
+-Ability: Static
+-- Shock Wave
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_JUNIOR_HALDA_OHM ===
+ Name: OHM
+@@ -20923,13 +19749,10 @@ Gender: Male
+ Music: Cool
+ AI: Basic Trainer
+
+-Magneton
++Jolteon
+ Level: 32
+-Ability: Sturdy
+-- Electro Ball
+-- Thunder Wave
+
+-Flaaffy
++Raichu
+ Level: 32
+
+ === TRAINER_MERIDIAN_COPPERLINE_LIS ===
+@@ -20940,25 +19763,14 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move
+
+-Electrike
++Trubbish
+ Level: 36
+-Ability: Lightning Rod
+-- Shock Wave
+-- Bite
+-- Thunder Wave
+
+-Corvisquire
++Pawniard
+ Level: 37
+-Ability: Keen Eye
+-- Pluck
+-- Taunt
+
+-Swellow
++Dusclops
+ Level: 37
+-Ability: Guts
+-- Wing Attack
+-- Quick Attack
+-- Focus Energy
+
+ === TRAINER_MERIDIAN_COPPERLINE_RHO ===
+ Name: RHO
+@@ -20968,24 +19780,14 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Boldore
++Anorith
+ Level: 38
+-Ability: Sturdy
+-- Rock Slide
+-- Iron Defense
+
+-Swellow
++Klang
+ Level: 39
+-Ability: Guts
+-- Wing Attack
+-- Quick Attack
+
+-Boldore
++Lileep
+ Level: 38
+-Ability: Sturdy
+-- Rock Slide
+-- Smack Down
+-- Headbutt
+
+ === TRAINER_MERIDIAN_COPPERLINE_THANE ===
+ Name: THANE
+@@ -20995,18 +19797,14 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Boldore
++Lileep
+ Level: 35
+
+-Rookidee
++Klink
+ Level: 35
+
+-Swellow
++Pawniard
+ Level: 36
+-Ability: Guts
+-- Wing Attack
+-- Quick Attack
+-- Focus Energy
+
+ === TRAINER_MERIDIAN_COPPERLINE_WREN ===
+ Name: WREN
+@@ -21016,18 +19814,14 @@ Gender: Female
+ Music: Girl
+ AI: Basic Trainer
+
+-Manectric
++Sylveon
+ Level: 36
+
+ Corvisquire
+ Level: 37
+
+-Staraptor
++Yanmega
+ Level: 37
+-Ability: Intimidate
+-- Aerial Ace
+-- Quick Attack
+-- Close Combat
+
+ === TRAINER_MERIDIAN_COPPERLINE_AVERY ===
+ Name: AVERY
+@@ -21037,15 +19831,11 @@ Gender: Male
+ Music: Cool
+ AI: Basic Trainer
+
+-Swellow
++Gligar
+ Level: 37
+
+-Boldore
++Yanma
+ Level: 37
+-Ability: Sturdy
+-- Rock Slide
+-- Smack Down
+-- Headbutt
+
+ Manectric
+ Level: 38
+@@ -21065,15 +19855,11 @@ AI: Basic Trainer
+ Corvisquire
+ Level: 37
+
+-Magnemite
++Litwick
+ Level: 37
+
+-Magneton
++Leafeon
+ Level: 37
+-Ability: Sturdy
+-- Spark
+-- Thunder Wave
+-- Magnet Rise
+
+ === TRAINER_MERIDIAN_COPPERLINE_PERRIN ===
+ Name: PERRIN
+@@ -21086,15 +19872,11 @@ AI: Basic Trainer
+ Gligar
+ Level: 38
+
+-Swellow
++Drifblim
+ Level: 39
+
+-Swellow
++Yanma
+ Level: 39
+-Ability: Guts
+-- Wing Attack
+-- Quick Attack
+-- Focus Energy
+
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_FINCH ===
+ Name: FINCH
+@@ -21104,13 +19886,10 @@ Gender: Male
+ Music: Cool
+ AI: Basic Trainer
+
+-Swellow
++Beautifly
+ Level: 38
+-Ability: Guts
+-- Wing Attack
+-- Quick Attack
+
+-Taillow
++Yanma
+ Level: 38
+
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_SHEAR ===
+@@ -21144,7 +19923,7 @@ Ability: Intimidate
+ - Wing Attack
+ - Quick Attack
+
+-Starly
++Swablu
+ Level: 38
+
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_EIDER ===
+@@ -21155,11 +19934,8 @@ Gender: Male
+ Music: Cool
+ AI: Basic Trainer
+
+-Pelipper
++Gliscor
+ Level: 38
+-Ability: Keen Eye
+-- Water Pulse
+-- Wing Attack
+
+ Fletchinder
+ Level: 38
+@@ -21179,15 +19955,11 @@ Ability: Keen Eye
+ - Taunt
+ - Scary Face
+
+-Magnemite
++Grimer
+ Level: 39
+
+-Electrike
++Klink
+ Level: 40
+-Ability: Lightning Rod
+-- Shock Wave
+-- Bite
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_VERA ===
+ Name: VERA
+@@ -21204,7 +19976,7 @@ Ability: Sturdy
+ - Tri Attack
+ - Thunder Wave
+
+-Electrike
++Croagunk
+ Level: 39
+
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_LARK ===
+@@ -21215,14 +19987,10 @@ Gender: Male
+ Music: Cool
+ AI: Check Bad Move
+
+-Pelipper
++Drifblim
+ Level: 40
+-Ability: Keen Eye
+-- Water Pulse
+-- Wing Attack
+-- Protect
+
+-Electrike
++Fletchinder
+ Level: 40
+
+ Dedenne
+@@ -21240,12 +20008,9 @@ Gender: Male
+ Music: Intense
+ AI: Basic Trainer
+
+-Manectric
++Electrode
+ Level: 41
+ Ability: Static
+-- Thunder Fang
+-- Bite
+-- Fire Fang
+
+ Binacle
+ Level: 41
+@@ -21262,19 +20027,11 @@ Gender: Male
+ Music: Cool
+ AI: Basic Trainer
+
+-Carkol
++Yanma
+ Level: 42
+-Ability: Flame Body
+-- Incinerate
+-- Ancient Power
+-- Flame Charge
+
+-Swellow
++Drifblim
+ Level: 42
+-Ability: Guts
+-- Aerial Ace
+-- Quick Attack
+-- Agility
+
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_ASTRID ===
+ Name: ASTRID
+@@ -21312,14 +20069,11 @@ Ability: Snow Warning
+ - Ice Shard
+ - Razor Leaf
+
+-Swinub
++Klink
+ Level: 41
+
+-Corvisquire
++Floette
+ Level: 41
+-Ability: Keen Eye
+-- Drill Peck
+-- Taunt
+
+ === TRAINER_MERIDIAN_CLOUDSTEP_YARA ===
+ Name: YARA
+@@ -21356,12 +20110,8 @@ Ability: Snow Warning
+ - Icy Wind
+ - Ice Shard
+
+-Swinub
++Trapinch
+ Level: 40
+-Ability: Thick Fat
+-- Ice Shard
+-- Rock Tomb
+-- Mud-Slap
+
+ === TRAINER_MERIDIAN_CLOUDSTEP_MAEVE ===
+ Name: MAEVE
+@@ -21371,19 +20121,11 @@ Gender: Female
+ Music: Cool
+ AI: Basic Trainer
+
+-Vanillite
++Cubchoo
+ Level: 41
+-Ability: Ice Body
+-- Icy Wind
+-- Icicle Spear
+-- Acid Armor
+
+-Corvisquire
++Mawile
+ Level: 41
+-Ability: Keen Eye
+-- Drill Peck
+-- Pluck
+-- Scary Face
+
+ === TRAINER_MERIDIAN_CLOUDSTEP_LEIF ===
+ Name: LEIF
+@@ -21393,12 +20135,8 @@ Gender: Male
+ Music: Cool
+ AI: Basic Trainer
+
+-Gligar
++Gabite
+ Level: 42
+-Ability: Hyper Cutter
+-- Aerial Ace
+-- Poison Tail
+-- Slash
+
+ Vanillish
+ Level: 42
+@@ -21422,12 +20160,8 @@ Ability: Snow Warning
+ - Icy Wind
+ - Ingrain
+
+-Staraptor
++Misdreavus
+ Level: 44
+-Ability: Intimidate
+-- Aerial Ace
+-- Take Down
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE ===
+ Name: ELSIE
+@@ -21437,11 +20171,8 @@ Gender: Female
+ Music: Female
+ AI: Basic Trainer
+
+-Piloswine
++Glaceon
+ Level: 41
+-Ability: Oblivious
+-- Ice Shard
+-- Mud-Slap
+
+ Snover
+ Level: 41
+@@ -21463,11 +20194,8 @@ Ability: Thick Fat
+ - Aurora Beam
+ - Water Pulse
+
+-Vanillish
++Cubchoo
+ Level: 41
+-Ability: Ice Body
+-- Icy Wind
+-- Mist
+
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS ===
+ Name: ROSS
+@@ -21477,17 +20205,11 @@ Gender: Male
+ Music: Twins
+ AI: Basic Trainer
+
+-Piloswine
++Snorunt
+ Level: 41
+-Ability: Snow Cloak
+-- Ice Shard
+-- Powder Snow
+
+-Vanillish
++Beartic
+ Level: 41
+-Ability: Ice Body
+-- Icy Wind
+-- Avalanche
+
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL ===
+ Name: VAIL
+@@ -21497,13 +20219,10 @@ Gender: Female
+ Music: Cool
+ AI: Basic Trainer
+
+-Sealeo
++Glalie
+ Level: 42
+-Ability: Thick Fat
+-- Aurora Beam
+-- Body Slam
+
+-Spheal
++Cubchoo
+ Level: 42
+
+ === TRAINER_MERIDIAN_MOOR_GARTH ===
+@@ -21522,13 +20241,8 @@ Ability: Keen Eye
+ - Bite
+ - Howl
+
+-Mudsdale
++Gogoat
+ Level: 37
+-Ability: Stamina
+-- High Horsepower
+-- Heavy Slam
+-- Double Kick
+-- Iron Defense
+
+ === TRAINER_MERIDIAN_MOOR_CALLUM ===
+ Name: CALLUM
+@@ -21538,21 +20252,11 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Boldore
++Anorith
+ Level: 38
+-Ability: Sturdy
+-- Rock Slide
+-- Headbutt
+-- Iron Defense
+-- Stealth Rock
+
+-Gligar
++Vibrava
+ Level: 38
+-Ability: Hyper Cutter
+-- Acrobatics
+-- Poison Tail
+-- Knock Off
+-- U-turn
+
+ === TRAINER_MERIDIAN_MOOR_ROAN ===
+ Name: ROAN
+@@ -21634,29 +20338,14 @@ Gender: Female
+ Music: Female
+ AI: Basic Trainer
+
+-Gligar
++Gabite
+ Level: 39
+-Ability: Hyper Cutter
+-- Acrobatics
+-- Slash
+-- U-turn
+-- Screech
+
+-Scolipede
++Muk
+ Level: 39
+-Ability: Poison Point
+-- Poison Tail
+-- Bug Bite
+-- Venoshock
+-- Iron Defense
+
+-Corviknight
++Bronzong
+ Level: 40
+-Ability: Unnerve
+-- Drill Peck
+-- Steel Wing
+-- Hone Claws
+-- Taunt
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_SANDER ===
+ Name: SANDER
+@@ -21666,24 +20355,14 @@ Gender: Male
+ Music: Cool
+ AI: Basic Trainer
+
+-Staraptor
++Absol
+ Level: 44
+-Ability: Intimidate
+-- Aerial Ace
+-- Take Down
+-- Quick Attack
+-- Whirlwind
+
+-Piloswine
++Froslass
+ Level: 44
+
+-Mudsdale
++Beartic
+ Level: 45
+-Ability: Stamina
+-- High Horsepower
+-- Heavy Slam
+-- Rock Slide
+-- Iron Defense
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_BJORN ===
+ Name: BJORN
+@@ -21701,13 +20380,8 @@ Ability: Thick Fat
+ - Rock Slide
+ - Amnesia
+
+-Gigalith
++Armaldo
+ Level: 45
+-Ability: Sturdy
+-- Rock Slide
+-- Stealth Rock
+-- Iron Defense
+-- Sandstorm
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID ===
+ Name: SIGRID
+@@ -21717,21 +20391,11 @@ Gender: Female
+ Music: Intense
+ AI: Basic Trainer
+
+-Gastrodon
++Absol
+ Level: 45
+-Ability: Storm Drain
+-- Muddy Water
+-- Earth Power
+-- Ancient Power
+-- Recover
+
+-Floatzel
++Mismagius
+ Level: 46
+-Ability: Swift Swim
+-- Liquidation
+-- Ice Fang
+-- Aqua Jet
+-- Crunch
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS ===
+ Name: MAGNUS
+@@ -21757,13 +20421,8 @@ Ability: Flame Body
+ - Aerial Ace
+ - Flare Blitz
+
+-Corviknight
++Altaria
+ Level: 47
+-Ability: Mirror Armor
+-- Drill Peck
+-- Steel Wing
+-- Hone Claws
+-- Taunt
+
+ === TRAINER_MERIDIAN_COLDRUN_PASS_FREYA ===
+ Name: FREYA
+@@ -21773,13 +20432,8 @@ Gender: Female
+ Music: Intense
+ AI: Basic Trainer
+
+-Breloom
++Lucario
+ Level: 47
+-Ability: Effect Spore
+-- Seed Bomb
+-- Brick Break
+-- Mach Punch
+-- Leech Seed
+
+ Hariyama
+ Level: 47
+@@ -21797,29 +20451,14 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint
+
+-Gliscor
++Florges
+ Level: 47
+-Ability: Hyper Cutter
+-- X-Scissor
+-- Night Slash
+-- U-turn
+-- Acrobatics
+
+-Abomasnow
++Froslass
+ Level: 47
+-Ability: Snow Warning
+-- Wood Hammer
+-- Ice Shard
+-- Icy Wind
+-- Aurora Veil
+
+-Mamoswine
++Vanilluxe
+ Level: 48
+-Ability: Oblivious
+-- Ice Fang
+-- Ice Shard
+-- Earthquake
+-- Rock Slide
+
+ === TRAINER_MERIDIAN_PASS_TUNNEL_CASPER ===
+ Name: CASPER
+@@ -21829,13 +20468,9 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Coalossal
++Chandelure
+ Level: 46
+ Ability: Flame Body
+-- Rock Slide
+-- Flamethrower
+-- Stealth Rock
+-- Rapid Spin
+
+ Camerupt
+ Level: 46
+@@ -21861,21 +20496,11 @@ Gender: Female
+ Music: Suspicious
+ AI: Basic Trainer
+
+-Crobat
++Misdreavus
+ Level: 47
+-Ability: Inner Focus
+-- Cross Poison
+-- Air Cutter
+-- Bite
+-- Haze
+
+-Exploud
++Lampent
+ Level: 47
+-Ability: Soundproof
+-- Uproar
+-- Stomp
+-- Shadow Ball
+-- Rock Slide
+
+ Krookodile
+ Level: 48
+@@ -21940,12 +20565,8 @@ Gender: Male
+ Music: Swimmer
+ AI: Basic Trainer
+
+-Pelipper
++Staryu
+ Level: 44
+-Ability: Keen Eye
+-- Water Pulse
+-- Air Slash
+-- Protect
+
+ Sealeo
+ Level: 45
+@@ -21962,12 +20583,8 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Lanturn
++Tentacruel
+ Level: 45
+-Ability: Volt Absorb
+-- Water Pulse
+-- Discharge
+-- Confuse Ray
+
+ Gastrodon
+ Level: 45
+@@ -21984,19 +20601,11 @@ Gender: Female
+ Music: Swimmer
+ AI: Basic Trainer
+
+-Floatzel
++Gyarados
+ Level: 45
+-Ability: Swift Swim
+-- Aqua Jet
+-- Bite
+-- Ice Fang
+
+-Pelipper
++Seadra
+ Level: 46
+-Ability: Keen Eye
+-- Water Pulse
+-- Air Slash
+-- Protect
+
+ === TRAINER_MERIDIAN_HUSH_BREA ===
+ Name: BREA
+@@ -22013,7 +20622,7 @@ Ability: Strong Jaw
+ - Jaw Lock
+ - Razor Shell
+
+-Tentacool
++Staryu
+ Level: 46
+
+ === TRAINER_MERIDIAN_HUSH_NOAM ===
+@@ -22024,14 +20633,10 @@ Gender: Male
+ Music: Swimmer
+ AI: Basic Trainer
+
+-Barbaracle
++Lapras
+ Level: 46
+-Ability: Tough Claws
+-- Ancient Power
+-- Razor Shell
+-- Slash
+
+-Binacle
++Staryu
+ Level: 46
+
+ === TRAINER_MERIDIAN_HUSH_KERR ===
+@@ -22042,14 +20647,10 @@ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+
+-Floatzel
++Bronzong
+ Level: 46
+-Ability: Swift Swim
+-- Waterfall
+-- Ice Fang
+-- Aqua Jet
+
+-Tentacruel
++Muk
+ Level: 46
+
+ Barbaracle
+@@ -22067,22 +20668,14 @@ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+
+-Lanturn
++Magneton
+ Level: 46
+-Ability: Volt Absorb
+-- Water Pulse
+-- Discharge
+-- Thunder Wave
+
+-Grimer
++Budew
+ Level: 46
+
+-Gastrodon
++Piloswine
+ Level: 47
+-Ability: Storm Drain
+-- Muddy Water
+-- Earth Power
+-- Recover
+
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_LENN ===
+ Name: LENN
+@@ -22092,22 +20685,14 @@ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+
+-Drednaw
++Bronzong
+ Level: 47
+-Ability: Strong Jaw
+-- Razor Shell
+-- Rock Tomb
+-- Jaw Lock
+
+ Machoke
+ Level: 47
+
+-Lanturn
++Magneton
+ Level: 48
+-Ability: Volt Absorb
+-- Discharge
+-- Water Pulse
+-- Thunder Wave
+
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_NERA ===
+ Name: NERA
+@@ -22117,14 +20702,10 @@ Gender: Female
+ Music: Aqua
+ AI: Basic Trainer
+
+-Floatzel
++Bronzong
+ Level: 47
+-Ability: Swift Swim
+-- Waterfall
+-- Ice Fang
+-- Aqua Jet
+
+-Buizel
++Vibrava
+ Level: 47
+
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_TARN ===
+@@ -22142,15 +20723,11 @@ Ability: Tough Claws
+ - Ancient Power
+ - Slash
+
+-Tentacool
++Staryu
+ Level: 48
+
+-Gastrodon
++Garchomp
+ Level: 48
+-Ability: Storm Drain
+-- Muddy Water
+-- Earth Power
+-- Recover
+
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_PELLA ===
+ Name: PELLA
+@@ -22160,19 +20737,12 @@ Gender: Female
+ Music: Aqua
+ AI: Basic Trainer
+
+-Pelipper
++Salazzle
+ Level: 47
+-Ability: Keen Eye
+-- Water Pulse
+-- Air Slash
+-- Protect
+
+-Sealeo
++Piloswine
+ Level: 47
+ Ability: Thick Fat
+-- Aurora Beam
+-- Water Pulse
+-- Body Slam
+
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_CARYS ===
+ Name: CARYS
+@@ -22189,7 +20759,7 @@ Ability: Natural Cure
+ - Psychic
+ - Recover
+
+-Grimer
++Vibrava
+ Level: 48
+
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN ===
+@@ -22200,12 +20770,9 @@ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+
+-Lanturn
++Jolteon
+ Level: 48
+ Ability: Volt Absorb
+-- Discharge
+-- Water Pulse
+-- Confuse Ray
+
+ Magneton
+ Level: 48
+@@ -22267,15 +20834,11 @@ Ability: Clear Body
+ - Sludge Bomb
+ - Icy Wind
+
+-Seadra
++Vaporeon
+ Level: 48
+
+-Pelipper
++Walrein
+ Level: 49
+-Ability: Keen Eye
+-- Water Pulse
+-- Air Slash
+-- Quick Attack
+
+ === TRAINER_MERIDIAN_STRAIT_TAVIS ===
+ Name: TAVIS
+@@ -22285,12 +20848,8 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+
+-Chinchou
++Lapras
+ Level: 47
+-Ability: Volt Absorb
+-- Bubble Beam
+-- Discharge
+-- Thunder Wave
+
+ Seadra
+ Level: 49
+@@ -22314,12 +20873,8 @@ Ability: Strong Jaw
+ - Jaw Lock
+ - Rock Tomb
+
+-Lanturn
++Vaporeon
+ Level: 51
+-Ability: Volt Absorb
+-- Surf
+-- Discharge
+-- Ice Beam
+
+ === TRAINER_MERIDIAN_STRAIT_NAIA ===
+ Name: NAIA
+@@ -22336,7 +20891,7 @@ Ability: Intimidate
+ - Ice Fang
+ - Crunch
+
+-Pelipper
++Starmie
+ Level: 50
+
+ === TRAINER_MERIDIAN_VR_BRAM ===
+@@ -22354,15 +20909,11 @@ Ability: Inner Focus
+ - Bite
+ - Venoshock
+
+-Roggenrola
++Golem
+ Level: 50
+
+-Golem
++Klinklang
+ Level: 51
+-Ability: Sturdy
+-- Rock Slide
+-- Earthquake
+-- Stealth Rock
+
+ === TRAINER_MERIDIAN_VR_IRIS ===
+ Name: IRIS
+@@ -22379,15 +20930,11 @@ Ability: Pure Power
+ - Zen Headbutt
+ - High Jump Kick
+
+-Duskull
++Sableye
+ Level: 51
+
+-Sableye
++Bisharp
+ Level: 52
+-Ability: Keen Eye
+-- Shadow Claw
+-- Foul Play
+-- Fake Out
+
+ === TRAINER_MERIDIAN_VR_MARL ===
+ Name: MARL
+@@ -22419,12 +20966,8 @@ Gender: Male
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Pelipper
++Salamence
+ Level: 50
+-Ability: Keen Eye
+-- Water Pulse
+-- Air Slash
+-- Tailwind
+
+ Altaria
+ Level: 51
+@@ -22448,14 +20991,10 @@ Ability: No Guard
+ - Rock Slide
+ - Knock Off
+
+-Aggron
++Lucario
+ Level: 53
+-Ability: Rock Head
+-- Iron Head
+-- Rock Slide
+-- Earthquake
+
+-Dusclops
++Dusknoir
+ Level: 53
+ Ability: Pressure
+ - Shadow Punch
+@@ -22659,12 +21198,8 @@ Gender: Male
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Floatzel
++Jellicent
+ Level: 60
+-Ability: Swift Swim
+-- Liquidation
+-- Ice Fang
+-- Aqua Jet
+
+ Barraskewda
+ Level: 61
+@@ -22688,12 +21223,8 @@ Ability: Water Absorb
+ - Air Slash
+ - Roost
+
+-Quagsire
++Sharpedo
+ Level: 62
+-Ability: Unaware
+-- Earthquake
+-- Aqua Tail
+-- Recover
+
+ === TRAINER_MERIDIAN_FARWATER_RILL ===
+ Name: RILL
+@@ -22703,12 +21234,8 @@ Gender: Male
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Lanturn
++Sharpedo
+ Level: 61
+-Ability: Volt Absorb
+-- Discharge
+-- Surf
+-- Confuse Ray
+
+ Clawitzer
+ Level: 63
+@@ -22725,16 +21252,11 @@ Gender: Female
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Pelipper
++Sharpedo
+ Level: 62
+-Ability: Drizzle
+-- Surf
+-- Hurricane
+-- Tailwind
+
+-Ludicolo
++Jellicent
+ Level: 64
+-Ability: Swift Swim
+ - Giga Drain
+ - Surf
+ - Ice Beam
+@@ -22747,12 +21269,8 @@ Gender: Male
+ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Floatzel
++Jellicent
+ Level: 62
+-Ability: Swift Swim
+-- Liquidation
+-- Ice Fang
+-- Aqua Jet
+
+ Copperajah
+ Level: 63
+@@ -22769,12 +21287,8 @@ Gender: Female
+ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Lanturn
++Sharpedo
+ Level: 62
+-Ability: Volt Absorb
+-- Discharge
+-- Surf
+-- Confuse Ray
+
+ Clawitzer
+ Level: 63
+@@ -22937,7 +21451,7 @@ Double Battle: Yes
+ Marill
+ Level: 8
+
+-Wingull
++Zubat
+ Level: 8
+
+ === TRAINER_MERIDIAN_DOUBLE_TIDETOP ===
+@@ -22948,12 +21462,18 @@ Gender: Female
+ Music: Swimmer
+ Double Battle: Yes
+
+-Taillow
++Skwovet
+ Level: 13
+
+ Lotad
+ Level: 13
+
++Machop
++Level: 13
++
++Poochyena
++Level: 13
++
+ === TRAINER_MERIDIAN_DOUBLE_REEDWATER ===
+ Name: LEO & LARA
+ Class: Young Couple
+@@ -22962,10 +21482,16 @@ Gender: Male
+ Music: Girl
+ Double Battle: Yes
+
+-Lombre
++Lotad
+ Level: 17
+
+-Surskit
++Nincada
++Level: 17
++
++Ralts
++Level: 17
++
++Roselia
+ Level: 17
+
+ === TRAINER_MERIDIAN_DOUBLE_SEDGE ===
+@@ -22979,7 +21505,13 @@ Double Battle: Yes
+ Mudbray
+ Level: 22
+
+-Wooper
++Machop
++Level: 21
++
++Ralts
++Level: 21
++
++Budew
+ Level: 21
+
+ === TRAINER_MERIDIAN_DOUBLE_QUARRY ===
+@@ -22993,7 +21525,13 @@ Double Battle: Yes
+ Roggenrola
+ Level: 23
+
+-Carkol
++Salandit
++Level: 23
++
++Baltoy
++Level: 23
++
++Litwick
+ Level: 23
+
+ === TRAINER_MERIDIAN_DOUBLE_KILN ===
+@@ -23004,12 +21542,18 @@ Gender: Male
+ Music: Intense
+ Double Battle: Yes
+
+-Numel
++Kirlia
+ Level: 25
+
+ Growlithe
+ Level: 25
+
++Trubbish
++Level: 25
++
++Grimer
++Level: 25
++
+ === TRAINER_MERIDIAN_DOUBLE_FOGHORN ===
+ Name: CORA & JED
+ Class: Young Couple
+@@ -23025,9 +21569,12 @@ Level: 27
+ Linoone
+ Level: 27
+
+-Pelipper
++Dratini
+ Level: 28
+
++Litwick
++Level: 27
++
+ === TRAINER_MERIDIAN_DOUBLE_COPPERLINE ===
+ Name: GWEN & GUS
+ Class: Sis And Bro
+@@ -23040,12 +21587,15 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Boldore
+ Level: 36
+
+-Manectric
++Electrode
+ Level: 37
+
+-Corvisquire
++Pawniard
+ Level: 37
+
++Dragonair
++Level: 36
++
+ === TRAINER_MERIDIAN_DOUBLE_MOOR ===
+ Name: HUGH & MAE
+ Class: Old Couple
+@@ -23064,6 +21614,9 @@ Level: 38
+ Swellow
+ Level: 39
+
++Florges
++Level: 38
++
+ === TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP ===
+ Name: IDA & EDIE
+ Class: Sr And Jr
+@@ -23079,7 +21632,7 @@ Level: 41
+ Piloswine
+ Level: 42
+
+-Staraptor
++Dusclops
+ Level: 42
+
+ Talonflame
+@@ -23097,13 +21650,13 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Vanillish
+ Level: 45
+
+-Sealeo
++Snorunt
+ Level: 45
+
+-Abomasnow
++Gogoat
+ Level: 46
+
+-Piloswine
++Glaceon
+ Level: 46
+
+ === TRAINER_MERIDIAN_DOUBLE_HUSH ===
+@@ -23118,13 +21671,13 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Sealeo
+ Level: 45
+
+-Lanturn
++Jolteon
+ Level: 46
+
+-Floatzel
++Glalie
+ Level: 46
+
+-Pelipper
++Misdreavus
+ Level: 46
+
+ === TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_DOCK ===
+@@ -23143,12 +21696,8 @@ Ability: Huge Power
+ - Play Rough
+ - Charm
+
+-Pelipper
++Golbat
+ Level: 31
+-Ability: Keen Eye
+-- Water Pulse
+-- Air Slash
+-- Wide Guard
+
+ === TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_GLACIER ===
+ Name: BEA & BEX
+@@ -23167,13 +21716,8 @@ Ability: Huge Power
+ - Strength
+ - Charm
+
+-Pelipper
++Golbat
+ Level: 47
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
+
+ === TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_CHAMPION ===
+ Name: BEA & BEX
+@@ -23192,13 +21736,8 @@ Ability: Huge Power
+ - Bounce
+ - Charm
+
+-Pelipper
++Crobat
+ Level: 58
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
+
+ === TRAINER_MERIDIAN_DOUBLE_TIDETOP_DOCK ===
+ Name: JUNE & JOE
+@@ -23209,12 +21748,8 @@ Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Swellow
++Greedent
+ Level: 31
+-Ability: Guts
+-- Pluck
+-- Secret Power
+-- Quick Attack
+
+ Lombre
+ Level: 33
+@@ -23223,6 +21758,12 @@ Ability: Swift Swim
+ - Mega Drain
+ - Leech Seed
+
++Machoke
++Level: 31
++
++Mightyena
++Level: 31
++
+ === TRAINER_MERIDIAN_DOUBLE_TIDETOP_GLACIER ===
+ Name: JUNE & JOE
+ Class: Sis And Bro
+@@ -23232,13 +21773,8 @@ Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Swellow
++Greedent
+ Level: 41
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+ Ludicolo
+ Level: 43
+@@ -23248,6 +21784,12 @@ Ability: Rain Dish
+ - Zen Headbutt
+ - Leech Seed
+
++Machoke
++Level: 41
++
++Mightyena
++Level: 41
++
+ === TRAINER_MERIDIAN_DOUBLE_TIDETOP_CHAMPION ===
+ Name: JUNE & JOE
+ Class: Sis And Bro
+@@ -23257,13 +21799,8 @@ Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Swellow
++Greedent
+ Level: 56
+-Ability: Guts
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+
+ Ludicolo
+ Level: 58
+@@ -23273,6 +21810,12 @@ Ability: Rain Dish
+ - Body Slam
+ - Leech Seed
+
++Machoke
++Level: 56
++
++Mightyena
++Level: 56
++
+ === TRAINER_MERIDIAN_DOUBLE_REEDWATER_DOCK ===
+ Name: LEO & LARA
+ Class: Young Couple
+@@ -23289,12 +21832,14 @@ Ability: Swift Swim
+ - Mega Drain
+ - Leech Seed
+
+-Masquerain
++Ninjask
+ Level: 33
+-Ability: Intimidate
+-- Bubble Beam
+-- Icy Wind
+-- Stun Spore
++
++Gardevoir
++Level: 31
++
++Roselia
++Level: 31
+
+ === TRAINER_MERIDIAN_DOUBLE_REEDWATER_GLACIER ===
+ Name: LEO & LARA
+@@ -23313,13 +21858,14 @@ Ability: Swift Swim
+ - Zen Headbutt
+ - Leech Seed
+
+-Masquerain
++Ninjask
+ Level: 47
+-Ability: Intimidate
+-- Air Slash
+-- Bug Buzz
+-- Shadow Ball
+-- Stun Spore
++
++Gardevoir
++Level: 45
++
++Roserade
++Level: 45
+
+ === TRAINER_MERIDIAN_DOUBLE_REEDWATER_CHAMPION ===
+ Name: LEO & LARA
+@@ -23338,13 +21884,14 @@ Ability: Rain Dish
+ - Body Slam
+ - Leech Seed
+
+-Masquerain
++Ninjask
+ Level: 58
+-Ability: Intimidate
+-- Bug Buzz
+-- Air Slash
+-- Shadow Ball
+-- Stun Spore
++
++Gardevoir
++Level: 56
++
++Roserade
++Level: 56
+
+ === TRAINER_MERIDIAN_DOUBLE_SEDGE_DOCK ===
+ Name: ODA & ELLA
+@@ -23362,12 +21909,14 @@ Ability: Own Tempo
+ - Stomp
+ - Iron Defense
+
+-Quagsire
++Machamp
+ Level: 33
+-Ability: Damp
+-- Water Pulse
+-- Mud Shot
+-- Yawn
++
++Gardevoir
++Level: 31
++
++Budew
++Level: 31
+
+ === TRAINER_MERIDIAN_DOUBLE_SEDGE_GLACIER ===
+ Name: ODA & ELLA
+@@ -23386,13 +21935,14 @@ Ability: Stamina
+ - Rock Slide
+ - Iron Defense
+
+-Quagsire
++Machamp
+ Level: 47
+-Ability: Damp
+-- Waterfall
+-- Earthquake
+-- Strength
+-- Yawn
++
++Gardevoir
++Level: 45
++
++Budew
++Level: 45
+
+ === TRAINER_MERIDIAN_DOUBLE_SEDGE_CHAMPION ===
+ Name: ODA & ELLA
+@@ -23411,13 +21961,14 @@ Ability: Stamina
+ - Rock Slide
+ - Iron Defense
+
+-Quagsire
++Machamp
+ Level: 58
+-Ability: Damp
+-- Aqua Tail
+-- Earthquake
+-- Body Slam
+-- Yawn
++
++Gardevoir
++Level: 56
++
++Roselia
++Level: 56
+
+ === TRAINER_MERIDIAN_DOUBLE_QUARRY_DOCK ===
+ Name: DOT & DASH
+@@ -23435,12 +21986,14 @@ Ability: Sturdy
+ - Headbutt
+ - Sand Attack
+
+-Carkol
++Salandit
+ Level: 33
+-Ability: Steam Engine
+-- Ancient Power
+-- Flame Charge
+-- Rock Polish
++
++Baltoy
++Level: 31
++
++Litwick
++Level: 31
+
+ === TRAINER_MERIDIAN_DOUBLE_QUARRY_GLACIER ===
+ Name: DOT & DASH
+@@ -23459,13 +22012,14 @@ Ability: Sturdy
+ - Earthquake
+ - Sand Attack
+
+-Coalossal
++Salazzle
+ Level: 47
+-Ability: Flame Body
+-- Fire Punch
+-- Rock Slide
+-- Mega Punch
+-- Rock Polish
++
++Claydol
++Level: 45
++
++Lampent
++Level: 45
+
+ === TRAINER_MERIDIAN_DOUBLE_QUARRY_CHAMPION ===
+ Name: DOT & DASH
+@@ -23484,13 +22038,14 @@ Ability: Sturdy
+ - Strength
+ - Sand Attack
+
+-Coalossal
++Salazzle
+ Level: 58
+-Ability: Flame Body
+-- Stone Edge
+-- Fire Punch
+-- Body Slam
+-- Rock Polish
++
++Claydol
++Level: 56
++
++Lampent
++Level: 56
+
+ === TRAINER_MERIDIAN_DOUBLE_KILN_DOCK ===
+ Name: ABE & ROSE
+@@ -23501,12 +22056,8 @@ Music: Intense
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Numel
++Kirlia
+ Level: 31
+-Ability: Oblivious
+-- Bulldoze
+-- Lava Plume
+-- Secret Power
+
+ Growlithe
+ Level: 33
+@@ -23515,6 +22066,12 @@ Ability: Intimidate
+ - Retaliate
+ - Agility
+
++Trubbish
++Level: 31
++
++Grimer
++Level: 31
++
+ === TRAINER_MERIDIAN_DOUBLE_KILN_GLACIER ===
+ Name: ABE & ROSE
+ Class: Old Couple
+@@ -23524,13 +22081,8 @@ Music: Intense
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Camerupt
++Gallade
+ Level: 45
+-Ability: Magma Armor
+-- Lava Plume
+-- Earth Power
+-- Strength
+-- Yawn
+
+ Arcanine
+ Level: 47
+@@ -23540,6 +22092,12 @@ Ability: Intimidate
+ - Crunch
+ - Agility
+
++Garbodor
++Level: 45
++
++Muk
++Level: 45
++
+ === TRAINER_MERIDIAN_DOUBLE_KILN_CHAMPION ===
+ Name: ABE & ROSE
+ Class: Old Couple
+@@ -23549,13 +22107,8 @@ Music: Intense
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Camerupt
++Gallade
+ Level: 56
+-Ability: Magma Armor
+-- Earth Power
+-- Lava Plume
+-- Take Down
+-- Yawn
+
+ Arcanine
+ Level: 58
+@@ -23565,6 +22118,12 @@ Ability: Intimidate
+ - Take Down
+ - Agility
+
++Garbodor
++Level: 56
++
++Muk
++Level: 56
++
+ === TRAINER_MERIDIAN_DOUBLE_FOGHORN_DOCK ===
+ Name: CORA & JED
+ Class: Young Couple
+@@ -23588,12 +22147,11 @@ Ability: Pickup
+ - Water Pulse
+ - Sand Attack
+
+-Pelipper
++Dragonair
+ Level: 33
+-Ability: Keen Eye
+-- Water Pulse
+-- Air Slash
+-- Tailwind
++
++Litwick
++Level: 29
+
+ === TRAINER_MERIDIAN_DOUBLE_FOGHORN_GLACIER ===
+ Name: CORA & JED
+@@ -23620,13 +22178,11 @@ Ability: Pickup
+ - Water Pulse
+ - Sand Attack
+
+-Pelipper
++Dragonair
+ Level: 47
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
++
++Lampent
++Level: 43
+
+ === TRAINER_MERIDIAN_DOUBLE_FOGHORN_CHAMPION ===
+ Name: CORA & JED
+@@ -23653,13 +22209,11 @@ Ability: Pickup
+ - Water Pulse
+ - Sand Attack
+
+-Pelipper
++Dragonite
+ Level: 58
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
++
++Lampent
++Level: 54
+
+ === TRAINER_MERIDIAN_DOUBLE_COPPERLINE_GLACIER ===
+ Name: GWEN & GUS
+@@ -23678,21 +22232,15 @@ Ability: Sturdy
+ - Earthquake
+ - Sand Attack
+
+-Manectric
++Electrode
+ Level: 45
+-Ability: Lightning Rod
+-- Discharge
+-- Strength
+-- Fire Fang
+-- Thunder Wave
+
+-Corviknight
++Pawniard
+ Level: 47
+ Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Screech
++
++Dragonair
++Level: 43
+
+ === TRAINER_MERIDIAN_DOUBLE_COPPERLINE_CHAMPION ===
+ Name: GWEN & GUS
+@@ -23711,21 +22259,15 @@ Ability: Sturdy
+ - Strength
+ - Sand Attack
+
+-Manectric
++Electrode
+ Level: 56
+-Ability: Lightning Rod
+-- Discharge
+-- Body Slam
+-- Fire Fang
+-- Thunder Wave
+
+-Corviknight
++Bisharp
+ Level: 58
+ Ability: Pressure
+-- Drill Peck
+-- Steel Wing
+-- Body Slam
+-- Screech
++
++Dragonair
++Level: 54
+
+ === TRAINER_MERIDIAN_DOUBLE_MOOR_GLACIER ===
+ Name: HUGH & MAE
+@@ -23760,6 +22302,9 @@ Ability: Guts
+ - Steel Wing
+ - Quick Attack
+
++Florges
++Level: 43
++
+ === TRAINER_MERIDIAN_DOUBLE_MOOR_CHAMPION ===
+ Name: HUGH & MAE
+ Class: Old Couple
+@@ -23793,6 +22338,9 @@ Ability: Guts
+ - Steel Wing
+ - Quick Attack
+
++Florges
++Level: 54
++
+ === TRAINER_MERIDIAN_DOUBLE_CLOUDSTEP_GLACIER ===
+ Name: IDA & EDIE
+ Class: Sr And Jr
+@@ -23818,13 +22366,8 @@ Ability: Oblivious
+ - Strength
+ - Ice Shard
+
+-Staraptor
++Dusclops
+ Level: 45
+-Ability: Intimidate
+-- Secret Power
+-- Brave Bird
+-- Steel Wing
+-- Quick Attack
+
+ Talonflame
+ Level: 47
+@@ -23859,13 +22402,8 @@ Ability: Oblivious
+ - Take Down
+ - Ice Shard
+
+-Staraptor
++Dusclops
+ Level: 56
+-Ability: Intimidate
+-- Take Down
+-- Brave Bird
+-- Steel Wing
+-- Quick Attack
+
+ Talonflame
+ Level: 61
+@@ -23892,29 +22430,14 @@ Ability: Ice Body
+ - Water Pulse
+ - Harden
+
+-Sealeo
++Glalie
+ Level: 45
+-Ability: Thick Fat
+-- Waterfall
+-- Aurora Beam
+-- Strength
+-- Body Slam
+
+-Abomasnow
++Gogoat
+ Level: 46
+-Ability: Snow Warning
+-- Ice Punch
+-- Razor Leaf
+-- Strength
+-- Ice Shard
+
+-Mamoswine
++Glaceon
+ Level: 47
+-Ability: Oblivious
+-- Ice Fang
+-- Earthquake
+-- Strength
+-- Ice Shard
+
+ === TRAINER_MERIDIAN_DOUBLE_COLDRUN_CHAMPION ===
+ Name: SIF & SUNA
+@@ -23933,29 +22456,14 @@ Ability: Ice Body
+ - Water Pulse
+ - Harden
+
+-Walrein
++Glalie
+ Level: 54
+-Ability: Thick Fat
+-- Waterfall
+-- Aurora Beam
+-- Body Slam
+-- Swords Dance
+
+-Abomasnow
++Gogoat
+ Level: 56
+-Ability: Snow Warning
+-- Ice Punch
+-- Wood Hammer
+-- Body Slam
+-- Ice Shard
+
+-Mamoswine
++Glaceon
+ Level: 58
+-Ability: Oblivious
+-- Earthquake
+-- Ice Fang
+-- Take Down
+-- Ice Shard
+
+ === TRAINER_MERIDIAN_DOUBLE_HUSH_GLACIER ===
+ Name: NIA & NILS
+@@ -23974,29 +22482,15 @@ Ability: Thick Fat
+ - Strength
+ - Body Slam
+
+-Lanturn
++Jolteon
+ Level: 46
+ Ability: Volt Absorb
+-- Discharge
+-- Waterfall
+-- Secret Power
+-- Thunder Wave
+
+-Floatzel
++Glalie
+ Level: 46
+-Ability: Swift Swim
+-- Waterfall
+-- Crunch
+-- Strength
+-- Quick Attack
+
+-Pelipper
++Misdreavus
+ Level: 47
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
+
+ === TRAINER_MERIDIAN_DOUBLE_HUSH_CHAMPION ===
+ Name: NIA & NILS
+@@ -24015,29 +22509,15 @@ Ability: Thick Fat
+ - Body Slam
+ - Swords Dance
+
+-Lanturn
++Jolteon
+ Level: 54
+ Ability: Volt Absorb
+-- Discharge
+-- Waterfall
+-- Take Down
+-- Thunder Wave
+
+-Floatzel
++Glalie
+ Level: 56
+-Ability: Swift Swim
+-- Aqua Tail
+-- Crunch
+-- Body Slam
+-- Quick Attack
+
+-Pelipper
++Misdreavus
+ Level: 60
+-Ability: Keen Eye
+-- Air Slash
+-- Water Pulse
+-- Body Slam
+-- Tailwind
+
+ === TRAINER_MERIDIAN_DOUBLE_SLUICE_CINDER ===
+ Name: BEA & LEN
+@@ -24054,7 +22534,7 @@ Level: 22
+ Grimer
+ Level: 22
+
+-Wingull
++Surskit
+ Level: 19
+
+ Tentacool
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+index cf5d489d..ade92369 100644
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -7,53 +7,53 @@
+         {
+           "type": "land_mons",
+           "encounter_rates": [
+-            20,
+-            20,
+             10,
+             10,
+             10,
+             10,
+-            5,
+-            5,
+-            4,
+-            4,
+-            1,
+-            1
++            10,
++            10,
++            9,
++            9,
++            9,
++            9,
++            2,
++            2
+           ]
+         },
+         {
+           "type": "water_mons",
+           "encounter_rates": [
+-            60,
+-            30,
+-            5,
+-            4,
+-            1
++            25,
++            25,
++            25,
++            20,
++            5
+           ]
+         },
+         {
+           "type": "rock_smash_mons",
+           "encounter_rates": [
+-            60,
+-            30,
+-            5,
+-            4,
+-            1
++            25,
++            25,
++            25,
++            20,
++            5
+           ]
+         },
+         {
+           "type": "fishing_mons",
+           "encounter_rates": [
+-            70,
+-            30,
+-            60,
+-            20,
+-            20,
++            50,
++            50,
+             40,
+-            40,
+-            15,
+-            4,
+-            1
++            35,
++            25,
++            25,
++            25,
++            25,
++            20,
++            5
+           ],
+           "groups": {
+             "old_rod": [
+@@ -36846,7 +36846,7 @@
+               {
+                 "min_level": 24,
+                 "max_level": 27,
+-                "species": "SPECIES_BINACLE"
++                "species": "SPECIES_WINGULL"
+               },
+               {
+                 "min_level": 33,
+@@ -36999,22 +36999,22 @@
+               {
+                 "min_level": 11,
+                 "max_level": 13,
+-                "species": "SPECIES_ZUBAT"
++                "species": "SPECIES_MAKUHITA"
+               },
+               {
+                 "min_level": 10,
+                 "max_level": 11,
+-                "species": "SPECIES_MAKUHITA"
++                "species": "SPECIES_ROGGENROLA"
+               },
+               {
+                 "min_level": 11,
+                 "max_level": 13,
+-                "species": "SPECIES_MAKUHITA"
++                "species": "SPECIES_BINACLE"
+               },
+               {
+                 "min_level": 13,
+                 "max_level": 13,
+-                "species": "SPECIES_MAKUHITA"
++                "species": "SPECIES_ROLYCOLY"
+               },
+               {
+                 "min_level": 13,
+@@ -37043,7 +37043,7 @@
+               {
+                 "min_level": 13,
+                 "max_level": 15,
+-                "species": "SPECIES_STARLY"
++                "species": "SPECIES_TAILLOW"
+               },
+               {
+                 "min_level": 13,
+@@ -37128,7 +37128,7 @@
+               {
+                 "min_level": 29,
+                 "max_level": 32,
+-                "species": "SPECIES_QUAGSIRE"
++                "species": "SPECIES_ARAQUANID"
+               },
+               {
+                 "min_level": 29,
+@@ -37217,7 +37217,7 @@
+               {
+                 "min_level": 13,
+                 "max_level": 15,
+-                "species": "SPECIES_LOTAD"
++                "species": "SPECIES_SURSKIT"
+               },
+               {
+                 "min_level": 12,
+@@ -37232,7 +37232,7 @@
+               {
+                 "min_level": 11,
+                 "max_level": 13,
+-                "species": "SPECIES_BUDEW"
++                "species": "SPECIES_DEWPIDER"
+               },
+               {
+                 "min_level": 14,
+@@ -37515,7 +37515,7 @@
+               {
+                 "min_level": 15,
+                 "max_level": 17,
+-                "species": "SPECIES_WOOPER"
++                "species": "SPECIES_CROAGUNK"
+               },
+               {
+                 "min_level": 15,
+@@ -37535,7 +37535,7 @@
+               {
+                 "min_level": 18,
+                 "max_level": 20,
+-                "species": "SPECIES_BUIZEL"
++                "species": "SPECIES_YANMA"
+               },
+               {
+                 "min_level": 15,
+@@ -37679,7 +37679,7 @@
+               {
+                 "min_level": 20,
+                 "max_level": 22,
+-                "species": "SPECIES_GEODUDE"
++                "species": "SPECIES_TRUBBISH"
+               },
+               {
+                 "min_level": 20,
+@@ -37694,7 +37694,7 @@
+               {
+                 "min_level": 20,
+                 "max_level": 22,
+-                "species": "SPECIES_MUDBRAY"
++                "species": "SPECIES_GRIMER"
+               },
+               {
+                 "min_level": 21,
+@@ -37723,7 +37723,7 @@
+               {
+                 "min_level": 22,
+                 "max_level": 25,
+-                "species": "SPECIES_NUMEL"
++                "species": "SPECIES_LITWICK"
+               },
+               {
+                 "min_level": 23,
+@@ -37743,7 +37743,7 @@
+               {
+                 "min_level": 22,
+                 "max_level": 25,
+-                "species": "SPECIES_MUDBRAY"
++                "species": "SPECIES_BALTOY"
+               },
+               {
+                 "min_level": 20,
+@@ -37758,7 +37758,7 @@
+               {
+                 "min_level": 19,
+                 "max_level": 21,
+-                "species": "SPECIES_ROLYCOLY"
++                "species": "SPECIES_SALANDIT"
+               },
+               {
+                 "min_level": 20,
+@@ -37807,7 +37807,7 @@
+               {
+                 "min_level": 25,
+                 "max_level": 28,
+-                "species": "SPECIES_ELECTRIKE"
++                "species": "SPECIES_MISDREAVUS"
+               },
+               {
+                 "min_level": 25,
+@@ -37822,7 +37822,7 @@
+               {
+                 "min_level": 24,
+                 "max_level": 26,
+-                "species": "SPECIES_CHEWTLE"
++                "species": "SPECIES_DRIFLOON"
+               },
+               {
+                 "min_level": 24,
+@@ -37832,7 +37832,7 @@
+               {
+                 "min_level": 25,
+                 "max_level": 27,
+-                "species": "SPECIES_SHROOMISH"
++                "species": "SPECIES_DUSKULL"
+               },
+               {
+                 "min_level": 25,
+@@ -37961,12 +37961,12 @@
+               {
+                 "min_level": 30,
+                 "max_level": 31,
+-                "species": "SPECIES_MUDBRAY"
++                "species": "SPECIES_KLINK"
+               },
+               {
+                 "min_level": 30,
+                 "max_level": 31,
+-                "species": "SPECIES_SANDILE"
++                "species": "SPECIES_VOLTORB"
+               },
+               {
+                 "min_level": 29,
+@@ -37976,7 +37976,7 @@
+               {
+                 "min_level": 28,
+                 "max_level": 29,
+-                "species": "SPECIES_MAGNEMITE"
++                "species": "SPECIES_PAWNIARD"
+               },
+               {
+                 "min_level": 27,
+@@ -37984,9 +37984,9 @@
+                 "species": "SPECIES_DEDENNE"
+               },
+               {
+-                "min_level": 29,
++                "min_level": 30,
+                 "max_level": 31,
+-                "species": "SPECIES_SANDILE"
++                "species": "SPECIES_ELECTRODE"
+               },
+               {
+                 "min_level": 28,
+@@ -38085,12 +38085,12 @@
+               {
+                 "min_level": 30,
+                 "max_level": 31,
+-                "species": "SPECIES_MUDBRAY"
++                "species": "SPECIES_KLINK"
+               },
+               {
+                 "min_level": 30,
+                 "max_level": 31,
+-                "species": "SPECIES_SANDILE"
++                "species": "SPECIES_VOLTORB"
+               },
+               {
+                 "min_level": 29,
+@@ -38100,7 +38100,7 @@
+               {
+                 "min_level": 28,
+                 "max_level": 29,
+-                "species": "SPECIES_MAGNEMITE"
++                "species": "SPECIES_PAWNIARD"
+               },
+               {
+                 "min_level": 27,
+@@ -38108,9 +38108,9 @@
+                 "species": "SPECIES_DEDENNE"
+               },
+               {
+-                "min_level": 29,
++                "min_level": 30,
+                 "max_level": 31,
+-                "species": "SPECIES_SANDILE"
++                "species": "SPECIES_ELECTRODE"
+               },
+               {
+                 "min_level": 28,
+@@ -38298,12 +38298,12 @@
+               {
+                 "min_level": 34,
+                 "max_level": 38,
+-                "species": "SPECIES_BOLDORE"
++                "species": "SPECIES_BRONZOR"
+               },
+               {
+                 "min_level": 35,
+                 "max_level": 38,
+-                "species": "SPECIES_MANECTRIC"
++                "species": "SPECIES_BRONZONG"
+               },
+               {
+                 "min_level": 34,
+@@ -38323,7 +38323,7 @@
+               {
+                 "min_level": 34,
+                 "max_level": 38,
+-                "species": "SPECIES_CORVISQUIRE"
++                "species": "SPECIES_MAWILE"
+               },
+               {
+                 "min_level": 31,
+@@ -38447,7 +38447,7 @@
+               {
+                 "min_level": 37,
+                 "max_level": 42,
+-                "species": "SPECIES_SNOVER"
++                "species": "SPECIES_SNORUNT"
+               },
+               {
+                 "min_level": 37,
+@@ -38465,9 +38465,9 @@
+                 "species": "SPECIES_VANILLISH"
+               },
+               {
+-                "min_level": 37,
++                "min_level": 42,
+                 "max_level": 42,
+-                "species": "SPECIES_SNOVER"
++                "species": "SPECIES_GLALIE"
+               },
+               {
+                 "min_level": 37,
+@@ -38477,7 +38477,7 @@
+               {
+                 "min_level": 37,
+                 "max_level": 38,
+-                "species": "SPECIES_VANILLISH"
++                "species": "SPECIES_FROSLASS"
+               },
+               {
+                 "min_level": 37,
+@@ -38516,12 +38516,12 @@
+               {
+                 "min_level": 37,
+                 "max_level": 39,
+-                "species": "SPECIES_STARAVIA"
++                "species": "SPECIES_SKIDDO"
+               },
+               {
+                 "min_level": 37,
+                 "max_level": 39,
+-                "species": "SPECIES_MUDBRAY"
++                "species": "SPECIES_GOGOAT"
+               },
+               {
+                 "min_level": 37,
+@@ -38531,12 +38531,12 @@
+               {
+                 "min_level": 37,
+                 "max_level": 39,
+-                "species": "SPECIES_CORVISQUIRE"
++                "species": "SPECIES_SWABLU"
+               },
+               {
+                 "min_level": 37,
+                 "max_level": 39,
+-                "species": "SPECIES_GLIGAR"
++                "species": "SPECIES_ALTARIA"
+               },
+               {
+                 "min_level": 38,
+@@ -38546,12 +38546,12 @@
+               {
+                 "min_level": 38,
+                 "max_level": 39,
+-                "species": "SPECIES_STARAPTOR"
++                "species": "SPECIES_FLABEBE"
+               },
+               {
+                 "min_level": 38,
+                 "max_level": 39,
+-                "species": "SPECIES_BOLDORE"
++                "species": "SPECIES_FLOETTE"
+               },
+               {
+                 "min_level": 38,
+@@ -38685,7 +38685,7 @@
+               {
+                 "min_level": 45,
+                 "max_level": 47,
+-                "species": "SPECIES_BOLDORE"
++                "species": "SPECIES_BRONZONG"
+               },
+               {
+                 "min_level": 45,
+@@ -38695,17 +38695,17 @@
+               {
+                 "min_level": 45,
+                 "max_level": 47,
+-                "species": "SPECIES_GOLBAT"
++                "species": "SPECIES_CLAYDOL"
+               },
+               {
+                 "min_level": 46,
+                 "max_level": 47,
+-                "species": "SPECIES_GRAVELER"
++                "species": "SPECIES_BOLDORE"
+               },
+               {
+                 "min_level": 46,
+                 "max_level": 47,
+-                "species": "SPECIES_BOLDORE"
++                "species": "SPECIES_GRAVELER"
+               },
+               {
+                 "min_level": 43,
+@@ -38739,7 +38739,7 @@
+               {
+                 "min_level": 38,
+                 "max_level": 43,
+-                "species": "SPECIES_SPHEAL"
++                "species": "SPECIES_CUBCHOO"
+               },
+               {
+                 "min_level": 39,
+@@ -38759,7 +38759,7 @@
+               {
+                 "min_level": 38,
+                 "max_level": 43,
+-                "species": "SPECIES_SEALEO"
++                "species": "SPECIES_BEARTIC"
+               },
+               {
+                 "min_level": 38,
+@@ -38833,7 +38833,7 @@
+               {
+                 "min_level": 23,
+                 "max_level": 26,
+-                "species": "SPECIES_BINACLE"
++                "species": "SPECIES_SHELLOS"
+               },
+               {
+                 "min_level": 33,
+@@ -38922,7 +38922,7 @@
+               {
+                 "min_level": 23,
+                 "max_level": 26,
+-                "species": "SPECIES_BINACLE"
++                "species": "SPECIES_SHELLOS"
+               },
+               {
+                 "min_level": 33,
+@@ -39011,7 +39011,7 @@
+               {
+                 "min_level": 23,
+                 "max_level": 26,
+-                "species": "SPECIES_BINACLE"
++                "species": "SPECIES_SHELLOS"
+               },
+               {
+                 "min_level": 33,
+@@ -39159,7 +39159,7 @@
+               {
+                 "min_level": 29,
+                 "max_level": 32,
+-                "species": "SPECIES_PALPITOAD"
++                "species": "SPECIES_MASQUERAIN"
+               },
+               {
+                 "min_level": 35,
+@@ -39278,7 +39278,7 @@
+               {
+                 "min_level": 33,
+                 "max_level": 36,
+-                "species": "SPECIES_GASTRODON"
++                "species": "SPECIES_GRIMER"
+               },
+               {
+                 "min_level": 41,
+@@ -39411,7 +39411,7 @@
+               {
+                 "min_level": 32,
+                 "max_level": 35,
+-                "species": "SPECIES_ARAQUANID"
++                "species": "SPECIES_FLOATZEL"
+               },
+               {
+                 "min_level": 35,
+@@ -39999,7 +39999,7 @@
+               {
+                 "min_level": 47,
+                 "max_level": 48,
+-                "species": "SPECIES_LANTURN"
++                "species": "SPECIES_GASTRODON"
+               }
+             ]
+           },
+@@ -40049,12 +40049,12 @@
+               {
+                 "min_level": 47,
+                 "max_level": 49,
+-                "species": "SPECIES_LANTURN"
++                "species": "SPECIES_PELIPPER"
+               },
+               {
+                 "min_level": 47,
+                 "max_level": 49,
+-                "species": "SPECIES_BARBARACLE"
++                "species": "SPECIES_FLOATZEL"
+               }
+             ]
+           }
+@@ -40118,7 +40118,7 @@
+               {
+                 "min_level": 43,
+                 "max_level": 46,
+-                "species": "SPECIES_HORSEA"
++                "species": "SPECIES_TENTACOOL"
+               },
+               {
+                 "min_level": 47,
+@@ -40133,12 +40133,12 @@
+               {
+                 "min_level": 48,
+                 "max_level": 51,
+-                "species": "SPECIES_SEADRA"
++                "species": "SPECIES_TENTACRUEL"
+               },
+               {
+                 "min_level": 47,
+                 "max_level": 50,
+-                "species": "SPECIES_DRATINI"
++                "species": "SPECIES_LANTURN"
+               },
+               {
+                 "min_level": 49,
+@@ -40266,7 +40266,7 @@
+               {
+                 "min_level": 56,
+                 "max_level": 59,
+-                "species": "SPECIES_SHARPEDO"
++                "species": "SPECIES_TENTACRUEL"
+               }
+             ]
+           }
+@@ -40295,7 +40295,7 @@
+               {
+                 "min_level": 48,
+                 "max_level": 50,
+-                "species": "SPECIES_GOLBAT"
++                "species": "SPECIES_ABSOL"
+               },
+               {
+                 "min_level": 48,
+@@ -40365,7 +40365,7 @@
+               {
+                 "min_level": 49,
+                 "max_level": 50,
+-                "species": "SPECIES_WHISCASH"
++                "species": "SPECIES_SEAKING"
+               }
+             ]
+           },
+@@ -40410,7 +40410,7 @@
+               {
+                 "min_level": 48,
+                 "max_level": 50,
+-                "species": "SPECIES_WHISCASH"
++                "species": "SPECIES_MARSHTOMP"
+               },
+               {
+                 "min_level": 48,
+@@ -40420,7 +40420,7 @@
+               {
+                 "min_level": 49,
+                 "max_level": 51,
+-                "species": "SPECIES_SEAKING"
++                "species": "SPECIES_PELIPPER"
+               }
+             ]
+           }
+@@ -40449,7 +40449,7 @@
+               {
+                 "min_level": 50,
+                 "max_level": 52,
+-                "species": "SPECIES_GOLBAT"
++                "species": "SPECIES_ABSOL"
+               },
+               {
+                 "min_level": 50,
+@@ -40467,9 +40467,9 @@
+                 "species": "SPECIES_SABLEYE"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 51,
+-                "species": "SPECIES_DUSCLOPS"
++                "min_level": 52,
++                "max_level": 52,
++                "species": "SPECIES_BISHARP"
+               },
+               {
+                 "min_level": 50,
+@@ -40523,22 +40523,22 @@
+               {
+                 "min_level": 24,
+                 "max_level": 29,
+-                "species": "SPECIES_LOTAD"
++                "species": "SPECIES_LOMBRE"
+               },
+               {
+                 "min_level": 25,
+                 "max_level": 30,
+-                "species": "SPECIES_WOOPER"
++                "species": "SPECIES_BARBOACH"
+               },
+               {
+                 "min_level": 26,
+                 "max_level": 28,
+-                "species": "SPECIES_SURSKIT"
++                "species": "SPECIES_DEWPIDER"
+               },
+               {
+                 "min_level": 27,
+                 "max_level": 29,
+-                "species": "SPECIES_TYMPOLE"
++                "species": "SPECIES_PALPITOAD"
+               },
+               {
+                 "min_level": 24,
+@@ -40608,7 +40608,7 @@
+               {
+                 "min_level": 24,
+                 "max_level": 30,
+-                "species": "SPECIES_DRATINI"
++                "species": "SPECIES_WHISCASH"
+               },
+               {
+                 "min_level": 25,
+@@ -40657,7 +40657,7 @@
+               {
+                 "min_level": 26,
+                 "max_level": 28,
+-                "species": "SPECIES_GIBLE"
++                "species": "SPECIES_BALTOY"
+               },
+               {
+                 "min_level": 27,
+@@ -40680,9 +40680,9 @@
+                 "species": "SPECIES_GLIGAR"
+               },
+               {
+-                "min_level": 27,
+-                "max_level": 30,
+-                "species": "SPECIES_DRILBUR"
++                "min_level": 26,
++                "max_level": 28,
++                "species": "SPECIES_GIBLE"
+               }
+             ]
+           }
+@@ -40706,12 +40706,12 @@
+               {
+                 "min_level": 26,
+                 "max_level": 30,
+-                "species": "SPECIES_NUMEL"
++                "species": "SPECIES_LITWICK"
+               },
+               {
+                 "min_level": 27,
+                 "max_level": 28,
+-                "species": "SPECIES_GROWLITHE"
++                "species": "SPECIES_SALANDIT"
+               },
+               {
+                 "min_level": 24,
+@@ -40741,7 +40741,7 @@
+               {
+                 "min_level": 25,
+                 "max_level": 28,
+-                "species": "SPECIES_DRILBUR"
++                "species": "SPECIES_BALTOY"
+               },
+               {
+                 "min_level": 26,

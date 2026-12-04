@@ -959,6 +959,8 @@ def validate_dex(source_maps, badge_stages):
     header = (GAME / "include/constants/meridian_dex.h").read_text()
     order = re.findall(r"^\s+F\(([A-Z0-9_]+)\)", header, re.MULTILINE)
     require(order and len(order) == len(set(order)), "Regional Pokédex is empty or contains duplicates")
+    expected = re.search(r"(?m)^#define MERIDIAN_DEX_EXPECTED_COUNT (\d+)$", header)
+    require(expected is not None and len(order) == int(expected[1]), "Unexpected regional Pokédex size")
     roster = set(order)
 
     lab = (GAME / "data/maps/MeridianLab/scripts.pory").read_text()
@@ -972,8 +974,12 @@ def validate_dex(source_maps, badge_stages):
     weights = fields["land_mons"]["encounter_rates"]
     fishing = fields["fishing_mons"]
     surf_weights = fields["water_mons"]["encounter_rates"]
-    require(sum(weights) == 100, "Land encounter weights must sum to 100")
-    require(surf_weights == [60, 30, 5, 4, 1], "Unexpected native Surf encounter weights")
+    five_slots = [25, 25, 25, 20, 5]
+    require(weights == [10] * 6 + [9] * 4 + [2] * 2, "Unexpected land encounter weights")
+    require(surf_weights == fields["rock_smash_mons"]["encounter_rates"] == five_slots,
+            "Unexpected Surf or Rock Smash encounter weights")
+    require(fishing["encounter_rates"] == [50, 50, 40, 35, 25] + five_slots,
+            "Unexpected fishing encounter weights")
     meridian_ids = {area.id for area in source_maps}
     tables = {}
     fishing_tables = {}
@@ -997,8 +1003,8 @@ def validate_dex(source_maps, badge_stages):
 
     sources = {area.name: area for area in source_maps}
     trader = sources["MeridianBreakwaterCottage"]
-    require(order[-3:] == ["CHARMANDER", "CHARMELEON", "CHARIZARD"],
-            "Chartard's evolutionary line must follow the released regional entries")
+    require(order[183:186] == ["CHARMANDER", "CHARMELEON", "CHARIZARD"],
+            "Chartard's evolutionary line must retain regional numbers 184–186")
     require(any(obj["script"] == "MeridianBreakwaterCottage_ChartardTrade" for obj in trader.objects)
             and any(count == 0 and interaction_reachable(trader, "MeridianBreakwaterCottage_ChartardTrade", tiles)
                     for count, tiles in badge_stages),
@@ -1039,10 +1045,11 @@ def validate_dex(source_maps, badge_stages):
                 require(species in roster, f"{area.name}: {species} absent from regional Pokédex")
                 require(1 <= slot["min_level"] <= slot["max_level"] <= 100, f"{area.name}: invalid encounter level")
                 rates[species] += weight
+            require(max(rates.values()) <= 25, f"{area.name}: land species exceeds 25%")
             period = ("night" if night else "day") if len(periods) > 1 else ""
             method = "Pass Tunnel" if area.id == "MAP_MERIDIAN_PASS_TUNNEL" else SAFARI_HABITATS.get(area.id, period)
             if area.id == SAFARI_SCRUB:
-                require(rates["GIBLE"] == 5, "Ridge Scrub: Gible must occupy 5% of land encounters")
+                require(rates["GIBLE"] == 2, "Ridge Scrub: Gible must occupy one rare land slot")
             reachable_tables.append((area.data["region_map_section"], first_badge_count, slots, weights, method))
             levels = f"Lv. {min(slot['min_level'] for slot in slots)}–{max(slot['max_level'] for slot in slots)}"
             summary = ", ".join(f"{species} {rate}%" for species, rate in rates.most_common())
@@ -1087,10 +1094,13 @@ def validate_dex(source_maps, badge_stages):
             slots = table["mons"]
             require(table["encounter_rate"] == 4 and len(slots) == len(surf_weights),
                     f"{area.name}: invalid Surf table")
-            for slot in slots:
+            rates = Counter()
+            for slot, weight in zip(slots, surf_weights):
                 require(slot["species"].removeprefix("SPECIES_") in roster
                         and 1 <= slot["min_level"] <= slot["max_level"] <= 100,
                         f"{area.name}: invalid Surf slot {slot}")
+                rates[slot["species"]] += weight
+            require(max(rates.values()) <= 25, f"{area.name}: Surf species exceeds 25%")
             label = "Surf, night" if night else "Surf, day" if True in periods else "Surf"
             reachable_tables.append((area.data["region_map_section"], stage, slots, surf_weights, label))
     if surf_tables:
@@ -1133,6 +1143,11 @@ def validate_dex(source_maps, badge_stages):
                     dratini = sum(rate for i, rate in zip(indices, rates) if slots[i]["species"] == "SPECIES_DRATINI")
                     require(dratini == (0 if rod == "old_rod" else 5), f"Pit Ponds: wrong {rod} Dratini rate")
                 require(sum(rates) == 100, f"{rod}: encounter weights must sum to 100")
+                species_rates = Counter()
+                for i, rate in zip(indices, rates):
+                    species_rates[slots[i]["species"]] += rate
+                cap = {"old_rod": 50, "good_rod": 40, "super_rod": 25}[rod]
+                require(max(species_rates.values()) <= cap, f"{area.name}: {rod} species exceeds {cap}%")
                 stage = max(shore_stage, ROD_GIFTS[rod][2])
                 label = rod.replace("_", " ").title()
                 if True in period_tables:

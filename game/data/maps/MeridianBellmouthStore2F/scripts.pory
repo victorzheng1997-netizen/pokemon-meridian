@@ -9,6 +9,8 @@ mart BellmouthStore2F_Stock {
     ITEM_REVIVE
     ITEM_SUPER_REPEL
     ITEM_KINGS_ROCK
+    ITEM_DUSK_STONE
+    ITEM_DAWN_STONE
 }
 
 script MeridianBellmouthStore2F_Idra {

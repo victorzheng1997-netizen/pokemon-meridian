@@ -188,9 +188,52 @@
     F(GROUDON) \
     F(CHARMANDER) \
     F(CHARMELEON) \
-    F(CHARIZARD)
+    F(CHARIZARD) \
+    F(CROAGUNK) \
+    F(TOXICROAK) \
+    F(YANMA) \
+    F(YANMEGA) \
+    F(TRUBBISH) \
+    F(GARBODOR) \
+    F(GRIMER) \
+    F(MUK) \
+    F(LITWICK) \
+    F(LAMPENT) \
+    F(CHANDELURE) \
+    F(SALANDIT) \
+    F(SALAZZLE) \
+    F(BALTOY) \
+    F(CLAYDOL) \
+    F(MISDREAVUS) \
+    F(MISMAGIUS) \
+    F(DRIFLOON) \
+    F(DRIFBLIM) \
+    F(KLINK) \
+    F(KLANG) \
+    F(KLINKLANG) \
+    F(VOLTORB) \
+    F(ELECTRODE) \
+    F(PAWNIARD) \
+    F(BISHARP) \
+    F(KINGAMBIT) \
+    F(BRONZOR) \
+    F(BRONZONG) \
+    F(MAWILE) \
+    F(SNORUNT) \
+    F(GLALIE) \
+    F(FROSLASS) \
+    F(SKIDDO) \
+    F(GOGOAT) \
+    F(SWABLU) \
+    F(ALTARIA) \
+    F(FLABEBE) \
+    F(FLOETTE) \
+    F(FLORGES) \
+    F(CUBCHOO) \
+    F(BEARTIC) \
+    F(ABSOL)
 
 // Planning numbers stay outside the live dex until their entries are registered.
-#define MERIDIAN_DEX_RESERVED_DARKRAI 249
+#define MERIDIAN_DEX_EXPECTED_COUNT 229
 
 #endif
