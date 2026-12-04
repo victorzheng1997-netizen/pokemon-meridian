@@ -423,6 +423,18 @@ Meridian uses only a few hundred of those species, counting the regional Pokéde
 - **Saves:** a 1.0 save continues straight into the expansion. The existing save rule (stable IDs, legacy Continue) already covers this.
 - **Process:** the same way as Phases 4–6: a region plan and north-star map first, Victor's approval, then built stretch by stretch to the 8/10 gate.
 
+### Unused entrances (future hooks)
+
+The 2026-12-03 invisible-wall scan found three entrance-shaped spots that lead nowhere. They're closed off for now, with flavour text where it fits. Any of them could open later into a side area, a postgame room or an expansion link. Opening one needs a warp and a destination map (Sol), plus the art and collision change below (Claude).
+
+| Map | Cells | What it is now | To reopen |
+| --- | --- | --- | --- |
+| Kiln Road | (6,45) | Brick kiln firebox. Solid, no warp. Sign `MeridianKilnRoad_Kiln`: "The dial keeps climbing, though the kilns are cold…" | Add a warp on the firebox cell. The art already reads as an opening, and the cold-kiln line is a ready story hook. |
+| Clay Ridges Kiln Ruins | (20,9) | Kiln mouth. Solid, no warp. The sign at (18,10) says the old kiln was sealed. A "bricked up from inside" line on the mouth is queued for the next fix build. | Add a warp on the mouth. "Sealed from inside" sets up a reveal. |
+| Salvage Rig | (11–13, 17–18) | A facility door frame under the deck building, painted as wall in `adb75311` (now `07c9` ×3 over `075d` ×3). | Restore the door words `06c3 06c4 06c5` / `06cb 06cc 06cd` (Facility secondary) and add a warp. Collision was never changed. |
+
+These two are real entrances, so they aren't free to reuse: the Hush Trench shutter at (18,72) opens to the Drowned Gauge after Kerr and Marris, and the Hush Trench hollow mouth at (27,21–22) leads into Trench Hollow.
+
 ## Notes for the final polish pass (Phase 7)
 
 Moved to [Phase 7 polish notes](PHASE7_POLISH_NOTES.md). Add new deferred items there.
