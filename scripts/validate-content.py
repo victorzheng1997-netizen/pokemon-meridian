@@ -1981,8 +1981,9 @@ def validate(warning_limit=12, *, on_story_state=None):
         (ferry_reach | coast_reach | regi_reach | old_pair_reach, set(), {}),
     ]
     deep_map_warnings(source_maps, maps, states, warning_limit)
-    opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB"}
-    require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before Finn")
+    opening = {"MAP_MERIDIAN_HOME", "MAP_MERIDIAN_BREAKWATER", "MAP_MERIDIAN_LAB",
+               "MAP_MERIDIAN_BREAKWATER_RIVAL_HOUSE", "MAP_MERIDIAN_BREAKWATER_COTTAGE"}
+    require({map_id for map_id, _, _ in before} == opening, "Unexpected reachability before the opening rival")
     second_badge_maps = {sedge.id, quarry.id} | {name for name in maps if name.startswith("MAP_MERIDIAN_CINDER")}
     first_badge_maps = {"MAP_MERIDIAN_TIDETOP", tunnel.id, loop.id} | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_REEDBUD", "MAP_MERIDIAN_REEDCROSS"))
