@@ -77730,7 +77730,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +Level: 43
 +
 +=== TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_03 ===
-+Name: ORLA
++Name: LINET
 +Class: Cooltrainer
 +Pic: Cooltrainer F
 +Gender: Female
@@ -77800,7 +77800,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +Level: 44
 +
 +=== TRAINER_MERIDIAN_LENGTH_STATION_CREW_05 ===
-+Name: JORY
++Name: PERRAN
 +Class: Sluice Worker
 +Pic: Aqua Grunt M
 +Gender: Male
@@ -77954,7 +77954,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +Level: 45
 +
 +=== TRAINER_MERIDIAN_LENGTH_COLDRUN_JUNIOR_1 ===
-+Name: NESSA
++Name: HEDDA
 +Class: Picnicker
 +Pic: Picnicker
 +Gender: Female

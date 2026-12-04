@@ -62,7 +62,7 @@ PHASE7_GIFTS = {
     "MeridianClayturnDriversRest": (3, "Clayturn drivers' rest (one-time Lv. 15 gift)", ("EEVEE",)),
     "MeridianBellmouthMuseum": (4, "Bellmouth Museum (one-time Lv. 20 fossil choice)", ("LILEEP", "ANORITH")),
     "MeridianCopperholdBikeShop": (5, "Copperhold Bike Shop mechanic (one-time Egg)", ("LARVITAR",)),
-    "MeridianSleetfoldHouse3": (7, "Sleetfold House 3 keeper (one-time Egg)", ("RIOLU",)),
+    "MeridianSleetfoldHouse3": (7, "Sleetfold shepherd's house keeper (one-time Egg)", ("RIOLU",)),
     "MeridianGullsRestHeights": (HALL_OF_FAME_STAGE, "Iona's debrief (one-time Lv. 5 gift)", ("BELDUM",)),
 }
 TRADE_SITES = {
