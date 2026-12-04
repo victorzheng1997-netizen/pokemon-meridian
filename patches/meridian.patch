@@ -75793,3 +75793,573 @@ index cf5d489d..ade92369 100644
                },
                {
                  "min_level": 26,
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+index 13b28a9a..b78f4806 100644
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -4015,28 +4015,36 @@ static void Cmd_hitanimation(void)
+
+ static u32 GetTrainerMoneyToGive(u16 trainerId)
+ {
+-    u32 lastMonLevel = 0;
++    u32 highestLevel = 0;
+     u32 moneyReward;
+-    u8 trainerMoney = 0;
+
+     if (trainerId == TRAINER_SECRET_BASE)
+     {
+-        moneyReward = 20 * gBattleResources->secretBase->party.levels[0] * gBattleStruct->moneyMultiplier;
++        const struct SecretBaseParty *party = &gBattleResources->secretBase->party;
++        for (u32 i = 0; i < PARTY_SIZE; i++)
++        {
++            if (party->species[i] != SPECIES_NONE && party->levels[i] > highestLevel)
++                highestLevel = party->levels[i];
++        }
++        moneyReward = 20 * highestLevel * gBattleStruct->moneyMultiplier;
+     }
+     else
+     {
+         const struct TrainerMon *party = GetTrainerPartyFromId(trainerId);
+-        if (party == NULL)
++        u32 partySize = GetTrainerPartySizeFromId(trainerId);
++        if (party == NULL || partySize == 0)
+             return 20;
+-        lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
+-        trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
+
+-        if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
+-            moneyReward = 4 * lastMonLevel * gBattleStruct->moneyMultiplier * trainerMoney;
+-        else if (IsDoubleBattle())
+-            moneyReward = 4 * lastMonLevel * gBattleStruct->moneyMultiplier * 2 * trainerMoney;
+-        else
+-            moneyReward = 4 * lastMonLevel * gBattleStruct->moneyMultiplier * trainerMoney;
++        for (u32 i = 0; i < partySize; i++)
++        {
++            if (party[i].lvl > highestLevel)
++                highestLevel = party[i].lvl;
++        }
++
++        u32 trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
++        moneyReward = 4 * highestLevel * gBattleStruct->moneyMultiplier * trainerMoney;
++        if (!(gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS) && IsDoubleBattle())
++            moneyReward *= 2;
+     }
+
+     return moneyReward;
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 641398a1..2469c769 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -2865,12 +2865,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Graveler
++Mightyena
+ Level: 31
+-Ability: Rock Head
+-- Bulldoze
+-- Smack Down
+-- Rock Polish
+
+ Nosepass
+ Level: 33
+@@ -2884,13 +2880,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Graveler
++Mightyena
+ Level: 45
+-Ability: Rock Head
+-- Rock Slide
+-- Bulldoze
+-- Strength
+-- Rock Polish
+
+ Probopass
+ Level: 47
+@@ -2904,13 +2895,8 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Golem
++Mightyena
+ Level: 56
+-Ability: Rock Head
+-- Earthquake
+-- Stone Edge
+-- Body Slam
+-- Rock Polish
+
+ Probopass
+ Level: 58
+@@ -3215,12 +3201,8 @@ Gender: Female
+ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Luxray
++Raichu
+ Level: 33
+-Ability: Rivalry
+-- Spark
+-- Secret Power
+-- Thunder Wave
+
+ Dedenne
+ Level: 33
+@@ -3233,13 +3215,8 @@ Gender: Female
+ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Luxray
++Raichu
+ Level: 47
+-Ability: Rivalry
+-- Discharge
+-- Crunch
+-- Strength
+-- Thunder Wave
+
+ Dedenne
+ Level: 47
+@@ -3252,13 +3229,8 @@ Gender: Female
+ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Luxray
++Raichu
+ Level: 58
+-Ability: Rivalry
+-- Wild Charge
+-- Crunch
+-- Body Slam
+-- Thunder Wave
+
+ === TRAINER_NOB_1 ===
+ Name: NOB
+@@ -14336,13 +14308,8 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Medicham
++Espeon
+ Level: 51
+-Ability: Pure Power
+-- Zen Headbutt
+-- Drain Punch
+-- Ice Punch
+-- Work Up
+
+ Sableye
+ Level: 52
+@@ -14411,13 +14378,8 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Medicham
++Espeon
+ Level: 56
+-Ability: Pure Power
+-- Psychic
+-- Brick Break
+-- Ice Punch
+-- Work Up
+
+ Sableye
+ Level: 58
+@@ -14575,13 +14537,8 @@ Gender: Female
+ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Banette
++Shiftry
+ Level: 51
+-Ability: Insomnia
+-- Hex
+-- Body Slam
+-- Psychic
+-- Will-O-Wisp
+
+ Dusknoir
+ Level: 52
+@@ -14599,13 +14556,8 @@ Gender: Female
+ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Banette
++Shiftry
+ Level: 56
+-Ability: Insomnia
+-- Phantom Force
+-- Body Slam
+-- Psychic
+-- Will-O-Wisp
+
+ Dusknoir
+ Level: 58
+@@ -15058,12 +15010,11 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Jellicent
+ Level: 56
+
+-Clawitzer
++Swampert
+ Level: 58
+-Ability: Mega Launcher
+-- Water Pulse
+-- Dark Pulse
+-- Aura Sphere
++- Muddy Water
++- Ice Punch
++- Earthquake
+
+ === TRAINER_MERIDIAN_FERRY_LUMA ===
+ Name: LUMA
+@@ -17993,10 +17944,10 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move
+
+-Geodude
++Poochyena
+ Level: 9
+ - Tackle
+-- Defense Curl
++- Howl
+
+ Nosepass
+ Level: 9
+@@ -18092,12 +18043,11 @@ Pic: Lass
+ Gender: Female
+ Music: Female
+
+-Shinx
++Pikachu
+ Level: 13
+-Ability: Rivalry
+ - Thunder Shock
+-- Tackle
+-- Charge
++- Quick Attack
++- Tail Whip
+
+ === TRAINER_MERIDIAN_TIDETOP_OATES ===
+ Name: OATES
+@@ -18293,12 +18243,11 @@ Level: 24
+ Skwovet
+ Level: 25
+
+-Hoothoot
++Taillow
+ Level: 24
+-Ability: Keen Eye
+-- Echoed Voice
+-- Confusion
++- Quick Attack
+ - Peck
++- Focus Energy
+
+ === TRAINER_MERIDIAN_ORRIN ===
+ Name: ORRIN
+@@ -18723,12 +18672,11 @@ Ability: Pickup
+ - Headbutt
+ - Sand Attack
+
+-Pidgeotto
++Greedent
+ Level: 25
+-Ability: Keen Eye
+-- Gust
+-- Quick Attack
+-- Sand Attack
++- Covet
++- Bullet Seed
++- Rest
+
+ === TRAINER_MERIDIAN_GYM_NICO ===
+ Name: NICO
+@@ -18746,12 +18694,11 @@ Ability: Pickup
+ - Headbutt
+ - Sand Attack
+
+-Furret
++Eevee
+ Level: 26
+-Ability: Keen Eye
+ - Quick Attack
+-- Fury Swipes
+-- Defense Curl
++- Bite
++- Sand Attack
+
+ === TRAINER_MERIDIAN_SLUICE_MOSS ===
+ Name: MOSS
+@@ -20923,12 +20870,11 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Medicham
++Espeon
+ Level: 51
+-Ability: Pure Power
+-- Ice Punch
+-- Zen Headbutt
+-- High Jump Kick
++- Psychic
++- Shadow Ball
++- Reflect
+
+ Sableye
+ Level: 51
+@@ -21009,12 +20955,11 @@ Gender: Female
+ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Banette
++Shiftry
+ Level: 51
+-Ability: Insomnia
+-- Shadow Ball
+ - Sucker Punch
+-- Will-O-Wisp
++- Leaf Blade
++- Hurricane
+
+ Dusknoir
+ Level: 52
+@@ -21201,9 +21146,8 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Jellicent
+ Level: 60
+
+-Barraskewda
++Sharpedo
+ Level: 61
+-Ability: Swift Swim
+ - Liquidation
+ - Crunch
+ - Double-Edge
+@@ -21216,12 +21160,11 @@ Gender: Female
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Mantine
++Greninja
+ Level: 61
+-Ability: Water Absorb
+ - Surf
+-- Air Slash
+-- Roost
++- Dark Pulse
++- Ice Beam
+
+ Sharpedo
+ Level: 62
+@@ -21237,12 +21180,11 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Sharpedo
+ Level: 61
+
+-Clawitzer
++Swampert
+ Level: 63
+-Ability: Mega Launcher
+-- Water Pulse
+-- Dark Pulse
+-- Aura Sphere
++- Waterfall
++- Earthquake
++- Ice Punch
+
+ === TRAINER_MERIDIAN_FARWATER_NELLE ===
+ Name: NELLE
+@@ -21272,12 +21214,11 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Jellicent
+ Level: 62
+
+-Copperajah
++Aggron
+ Level: 63
+-Ability: Sheer Force
+ - Heavy Slam
+-- High Horsepower
+-- Play Rough
++- Earthquake
++- Rock Slide
+
+ === TRAINER_MERIDIAN_RIG_EAST ===
+ Name: LOA
+@@ -21290,12 +21231,11 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Sharpedo
+ Level: 62
+
+-Clawitzer
++Probopass
+ Level: 63
+-Ability: Mega Launcher
+-- Water Pulse
+-- Dark Pulse
+-- Aura Sphere
++- Power Gem
++- Flash Cannon
++- Earth Power
+
+ === TRAINER_MERIDIAN_RIG_DECK ===
+ Name: KELL
+@@ -21305,19 +21245,17 @@ Gender: Male
+ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Carracosta
++Swampert
+ Level: 63
+-Ability: Solid Rock
+-- Aqua Jet
++- Waterfall
+ - Rock Slide
+-- Liquidation
++- Earthquake
+
+-Drapion
++Shiftry
+ Level: 64
+-Ability: Battle Armor
+-- Cross Poison
+-- Night Slash
+-- Toxic Spikes
++- Leaf Blade
++- Sucker Punch
++- Fake Out
+
+ === TRAINER_MERIDIAN_RIG_RUSK ===
+ Name: RUSK
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+index ade92369..66d81478 100644
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -36602,12 +36602,12 @@
+               {
+                 "min_level": 3,
+                 "max_level": 5,
+-                "species": "SPECIES_WINGULL"
++                "species": "SPECIES_WURMPLE"
+               },
+               {
+                 "min_level": 4,
+                 "max_level": 6,
+-                "species": "SPECIES_ZIGZAGOON"
++                "species": "SPECIES_POOCHYENA"
+               },
+               {
+                 "min_level": 3,
+@@ -36617,7 +36617,7 @@
+               {
+                 "min_level": 3,
+                 "max_level": 5,
+-                "species": "SPECIES_SURSKIT"
++                "species": "SPECIES_SKWOVET"
+               },
+               {
+                 "min_level": 3,
+@@ -36627,17 +36627,17 @@
+               {
+                 "min_level": 3,
+                 "max_level": 4,
+-                "species": "SPECIES_DEWPIDER"
++                "species": "SPECIES_NINCADA"
+               },
+               {
+                 "min_level": 3,
+                 "max_level": 4,
+-                "species": "SPECIES_WOOPER"
++                "species": "SPECIES_LOTAD"
+               },
+               {
+                 "min_level": 3,
+                 "max_level": 4,
+-                "species": "SPECIES_LOTAD"
++                "species": "SPECIES_PICHU"
+               },
+               {
+                 "min_level": 4,
+@@ -36771,27 +36771,27 @@
+               {
+                 "min_level": 6,
+                 "max_level": 8,
+-                "species": "SPECIES_TYMPOLE"
++                "species": "SPECIES_WURMPLE"
+               },
+               {
+                 "min_level": 6,
+                 "max_level": 8,
+-                "species": "SPECIES_MARILL"
++                "species": "SPECIES_POOCHYENA"
+               },
+               {
+                 "min_level": 5,
+                 "max_level": 6,
+-                "species": "SPECIES_SHROOMISH"
++                "species": "SPECIES_NINCADA"
+               },
+               {
+                 "min_level": 5,
+                 "max_level": 7,
+-                "species": "SPECIES_TAILLOW"
++                "species": "SPECIES_SKWOVET"
+               },
+               {
+                 "min_level": 6,
+                 "max_level": 6,
+-                "species": "SPECIES_WOOPER"
++                "species": "SPECIES_PIKACHU"
+               },
+               {
+                 "min_level": 6,
+@@ -36925,12 +36925,12 @@
+               {
+                 "min_level": 9,
+                 "max_level": 11,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_ARON"
+               },
+               {
+                 "min_level": 9,
+                 "max_level": 11,
+-                "species": "SPECIES_GEODUDE"
++                "species": "SPECIES_NOSEPASS"
+               },
+               {
+                 "min_level": 8,
+@@ -37038,7 +37038,7 @@
+               {
+                 "min_level": 13,
+                 "max_level": 15,
+-                "species": "SPECIES_STARLY"
++                "species": "SPECIES_SEEDOT"
+               },
+               {
+                 "min_level": 13,
+@@ -37063,7 +37063,7 @@
+               {
+                 "min_level": 11,
+                 "max_level": 13,
+-                "species": "SPECIES_BUDEW"
++                "species": "SPECIES_PETILIL"
+               },
+               {
+                 "min_level": 12,
+@@ -37197,7 +37197,7 @@
+               {
+                 "min_level": 13,
+                 "max_level": 15,
+-                "species": "SPECIES_LOTAD"
++                "species": "SPECIES_SEEDOT"
+               },
+               {
+                 "min_level": 11,
+@@ -37227,7 +37227,7 @@
+               {
+                 "min_level": 11,
+                 "max_level": 13,
+-                "species": "SPECIES_BUDEW"
++                "species": "SPECIES_PETILIL"
+               },
+               {
+                 "min_level": 11,

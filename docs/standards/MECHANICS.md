@@ -47,3 +47,7 @@ Use Generation 9 battle mechanics by default wherever the pinned `pokeemerald-ex
 ### Trainer held-item theft
 
 The pinned engine sets `B_RETURN_STOLEN_NPC_ITEMS` to `GEN_LATEST` (Gen 9). Meridian tracks each original player item and the NPC origin of borrowed items through exchanges, theft, consumption and Recycle in trainer battles. Borrowed items work during battle and leave the player's party at battle end. The original holders recover their non-Berry items and any intact original Berries. A Berry still consumed when the battle ends stays consumed. Wild item handling follows the engine's existing rules.
+
+### Trainer prize money
+
+Meridian bases prize money on the highest level in each opposing trainer's party. Vic's party add-ons must not lower prize money. A two-opponent battle uses each trainer's maximum and adds their payouts before applying Meridian's existing 20% increase. Trainer class and battle multipliers still apply.

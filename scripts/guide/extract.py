@@ -363,7 +363,7 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
         # Evolutions straight from availability.py parser (human-readable condition prose)
         evos = []
         if block:
-            for method, param, target, conds in avail_mod.evolution_steps(block):
+            for method, param, target, conds in avail_mod.meridian_evolution_steps(block):
                 if method == "EVO_NONE" or target == "NONE":
                     continue
                 try:
@@ -698,9 +698,9 @@ def extract_trainers_from_rom(
                 "moves": mvs,
             })
 
-        last_lv = party[-1]["level"] if party else 0
         ace_lv = max((m["level"] for m in party), default=0)
-        prize = 4 * base_rate * last_lv * (2 if raw["is_double"] else 1)
+        prize = 4 * base_rate * ace_lv * (2 if raw["is_double"] else 1)
+        prize = prize * 6 // 5
         bag_items = [items_by_idx[i]["name"] for i in raw["item_ids"] if i in items_by_idx]
 
         trainers[tid] = {

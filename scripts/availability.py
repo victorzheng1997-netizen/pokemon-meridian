@@ -41,6 +41,7 @@ FORMS = {
 }
 OTHER_EVOLUTION_PARENTS = {"ROCKRUFF_OWN_TEMPO": "Own Tempo Rockruff"}
 EVOLUTION_SHOPS = {
+    "MeridianSaltwickMart": ("Saltbloom Mart", "MeridianSaltwickMart_Stock", "MeridianSaltwickMart_Clerk"),
     "MeridianReedbudMart": ("Reedbud Supply", "MeridianReedbudMart_Stock", "MeridianReedbudMart_Clerk"),
     "MeridianCinderMart": ("Quay Supply", "MeridianCinderMart_Stock", "MeridianCinderMart_Clerk"),
     "MeridianBellmouthStore2F": ("Bellmouth Store 2F", "BellmouthStore2F_Stock", "MeridianBellmouthStore2F_Idra"),
@@ -151,6 +152,17 @@ def evolution_steps(block):
     return EVOLUTION.findall(rules)
 
 
+def meridian_evolution_steps(block):
+    # Meridian map sections resolve to Hoenn in the engine's region lookup.
+    for method, parameter, target, conditions in evolution_steps(block):
+        region = re.fullmatch(r"\s*\{(IF_REGION|IF_NOT_REGION),\s*(REGION_\w+)\}\s*", conditions)
+        if region:
+            if (region[2] == "REGION_HOENN") != (region[1] == "IF_REGION"):
+                continue
+            conditions = ""
+        yield method, parameter, target, conditions
+
+
 def describe_evolution(parent, method, parameter, conditions, form):
     def rule(description, *, supported=True, item=None):
         return Evolution(parent, description, form, supported, item)
@@ -189,6 +201,14 @@ def describe_evolution(parent, method, parameter, conditions, form):
             return rule(f"Lv. {parameter}{suffix[condition]}")
         if condition == "{IF_GENDER,MON_FEMALE}" and parameter.isdecimal():
             return rule(f"Lv. {parameter} (female)")
+        if parent == "WURMPLE" and parameter.isdecimal() and condition in {
+            "{IF_PID_UPPER_MODULO_10_GT,4}", "{IF_PID_UPPER_MODULO_10_LT,5}",
+        }:
+            return rule(f"Lv. {parameter} (personality split, fixed on capture)")
+    if (method, parameter, re.sub(r"\s+", "", conditions)) == (
+        "EVO_SPLIT_FROM_EVO", "SPECIES_NINJASK", "{IF_BAG_ITEM_COUNT,ITEM_POKE_BALL,1}",
+    ):
+        return rule("evolve into Ninjask with a free party slot and a spare Poké Ball", item="ITEM_POKE_BALL")
     if method == "EVO_TRADE":
         if not conditions:
             return rule("trade", supported=False)
@@ -278,6 +298,12 @@ def script_sources(game, source_stages, item_requirements, starters, order):
             pokemon["CHARMANDER"].append(
                 (0, "Seabell Town, one-time trade for a spare non-Egg Pokémon (shiny Chartard)"))
         if path.parent.name == "MeridianLab":
+            if "ITEM_POKE_BALL" in item_requirements:
+                starter_balls = "giveitem(ITEM_POKE_BALL, 10)"
+                finish = re.search(r"(?m)^script\(local\) MeridianLab_FinishChoice \{\n([\s\S]*?)^\}", script)
+                if finish is None or starter_balls not in finish[1]:
+                    raise ValueError("Could not verify Larch's starter Poké Balls")
+                items["ITEM_POKE_BALL"] = 0, "Larch's starter kit"
             gift = re.search(r"(?m)^script\(local\) MeridianLab_GiveStarters \{\n([\s\S]*?)^\}", script)
             gate = ("if (flag(FLAG_BADGE04_GET) && (!flag(FLAG_MERIDIAN_GIFT_STARTER_A) "
                     "|| !flag(FLAG_MERIDIAN_GIFT_STARTER_B))) {\n        call(MeridianLab_GiveStarters)")
@@ -389,7 +415,8 @@ def script_sources(game, source_stages, item_requirements, starters, order):
         source_special = re.search(
             r"\bspecial(?:var)?\([^\n]*(?:\b(?!SetDaycareCompatibilityString\b)\w*Daycare|InGameTrade)",
             script, re.I)
-        if (item_requirements & tokens or len(gifts) != expected_gifts
+        # The starter gift and Saltbloom shop cover the common consumable.
+        if ((item_requirements - {"ITEM_POKE_BALL"}) & tokens or len(gifts) != expected_gifts
                 or len(wild_or_trade) != expected_static_battles or new_daycare_source or source_special):
             raise ValueError(f"Model the new availability source in {path.parent.name}")
     return items, pokemon, choices, survey
@@ -452,7 +479,7 @@ def render(engine, game, order, starters, tables, source_stages):
     for source, species in {**species_ids, **{form: form for form in OTHER_EVOLUTION_PARENTS}}.items():
         block = blocks[source]
         names[species] = OTHER_EVOLUTION_PARENTS.get(species) or SPECIES_NAME.search(block)[1]
-        for method, parameter, target, conditions in evolution_steps(block):
+        for method, parameter, target, conditions in meridian_evolution_steps(block):
             if method == "EVO_NONE":
                 continue
             if method == "EVO_ITEM" and parameter == "ITEM_RAZOR_FANG" and held_item_mode[1] == "FALSE":

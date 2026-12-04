@@ -231,9 +231,34 @@
     F(FLORGES) \
     F(CUBCHOO) \
     F(BEARTIC) \
-    F(ABSOL)
+    F(ABSOL) \
+    F(WURMPLE) \
+    F(SILCOON) \
+    F(BEAUTIFLY) \
+    F(CASCOON) \
+    F(DUSTOX) \
+    F(POOCHYENA) \
+    F(MIGHTYENA) \
+    F(SKWOVET) \
+    F(GREEDENT) \
+    F(PICHU) \
+    F(PIKACHU) \
+    F(RAICHU) \
+    F(NINCADA) \
+    F(NINJASK) \
+    F(SHEDINJA) \
+    F(ARON) \
+    F(LAIRON) \
+    F(AGGRON) \
+    F(NOSEPASS) \
+    F(PROBOPASS) \
+    F(SEEDOT) \
+    F(NUZLEAF) \
+    F(SHIFTRY) \
+    F(PETILIL) \
+    F(LILLIGANT)
 
 // Planning numbers stay outside the live dex until their entries are registered.
-#define MERIDIAN_DEX_EXPECTED_COUNT 229
+#define MERIDIAN_DEX_EXPECTED_COUNT 254
 
 #endif

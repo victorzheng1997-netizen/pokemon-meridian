@@ -310,6 +310,131 @@ static const u8 *GetMeridianPokedexDescription(enum Species species)
             "It watches the weather\n"
             "from an upper ledge on\n"
             "the road to the League.");
+    case SPECIES_WURMPLE:
+        return COMPOUND_STRING(
+            "Look for tiny holes in\n"
+            "leaves near the ground\n"
+            "along BRACKISH PATH.");
+    case SPECIES_SILCOON:
+        return COMPOUND_STRING(
+            "Silk keeps it on a twig\n"
+            "even when a sea breeze\n"
+            "shakes the whole branch.");
+    case SPECIES_BEAUTIFLY:
+        return COMPOUND_STRING(
+            "It feeds on flowers\n"
+            "behind the low stone walls\n"
+            "where the wind is gentler.");
+    case SPECIES_CASCOON:
+        return COMPOUND_STRING(
+            "It waits under a branch\n"
+            "where the rain runs past\n"
+            "without touching its shell.");
+    case SPECIES_DUSTOX:
+        return COMPOUND_STRING(
+            "Before dawn it circles\n"
+            "the last lit window\n"
+            "on the road into town.");
+    case SPECIES_POOCHYENA:
+        return COMPOUND_STRING(
+            "It follows a trail with\n"
+            "its nose almost brushing\n"
+            "the sand.");
+    case SPECIES_MIGHTYENA:
+        return COMPOUND_STRING(
+            "The pack pauses at bends\n"
+            "where it can hear walkers\n"
+            "coming from either way.");
+    case SPECIES_SKWOVET:
+        return COMPOUND_STRING(
+            "It stashes BERRIES under\n"
+            "fence posts and comes\n"
+            "back for them at dusk.");
+    case SPECIES_GREEDENT:
+        return COMPOUND_STRING(
+            "It drops a trail of seeds\n"
+            "when it runs. In spring,\n"
+            "some of them take root.");
+    case SPECIES_PICHU:
+        return COMPOUND_STRING(
+            "A tiny spark can give it\n"
+            "away when it hides\n"
+            "in damp coastal grass.");
+    case SPECIES_PIKACHU:
+        return COMPOUND_STRING(
+            "It shakes the dew off\n"
+            "its tail before it runs\n"
+            "across the causeway.");
+    case SPECIES_RAICHU:
+        return COMPOUND_STRING(
+            "It sets its tail on wet\n"
+            "sand to let spare charge\n"
+            "drain into the ground.");
+    case SPECIES_NINCADA:
+        return COMPOUND_STRING(
+            "It tunnels along the roots\n"
+            "under sandy banks where\n"
+            "your footsteps sound hollow.");
+    case SPECIES_NINJASK:
+        return COMPOUND_STRING(
+            "Its wings buzz close by.\n"
+            "By the time you turn,\n"
+            "the sound has moved on.");
+    case SPECIES_SHEDINJA:
+        return COMPOUND_STRING(
+            "It hangs in still air\n"
+            "where you might expect\n"
+            "an empty shell to fall.");
+    case SPECIES_ARON:
+        return COMPOUND_STRING(
+            "Its teeth leave little\n"
+            "grooves in iron-rich rock\n"
+            "above the cave pools.");
+    case SPECIES_LAIRON:
+        return COMPOUND_STRING(
+            "It drinks from pools\n"
+            "that have seeped through\n"
+            "the seams of iron ore.");
+    case SPECIES_AGGRON:
+        return COMPOUND_STRING(
+            "It clears loose stone\n"
+            "from the mouth of a spring\n"
+            "inside its territory.");
+    case SPECIES_NOSEPASS:
+        return COMPOUND_STRING(
+            "Cave walkers once used\n"
+            "its nose to check which\n"
+            "way was north.");
+    case SPECIES_PROBOPASS:
+        return COMPOUND_STRING(
+            "Its smaller noses slip\n"
+            "between cave rocks and\n"
+            "come back coated in grit.");
+    case SPECIES_SEEDOT:
+        return COMPOUND_STRING(
+            "It clings to twigs over\n"
+            "the trail. A drop of rain\n"
+            "can make it look like a nut.");
+    case SPECIES_NUZLEAF:
+        return COMPOUND_STRING(
+            "A leaf whistle carries\n"
+            "across the reed beds\n"
+            "when the path is quiet.");
+    case SPECIES_SHIFTRY:
+        return COMPOUND_STRING(
+            "The reeds bend all at once\n"
+            "when it fans its leaves\n"
+            "from the edge of the marsh.");
+    case SPECIES_PETILIL:
+        return COMPOUND_STRING(
+            "It puts down roots in\n"
+            "the muddy soil at the\n"
+            "edge of a reed bed.");
+    case SPECIES_LILLIGANT:
+        return COMPOUND_STRING(
+            "Walkers smell its flower\n"
+            "on the marsh path before\n"
+            "they can see it.");
     default:
         return NULL;
     }
