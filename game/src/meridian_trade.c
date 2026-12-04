@@ -7,11 +7,12 @@
 #include "overworld.h"
 #include "random.h"
 #include "constants/flags.h"
+#include "constants/game_stat.h"
 #include "constants/species.h"
 
 bool32 MeridianTradeChartard(void)
 {
-    static const u8 sNickname[] = _("Chartard");
+    static const u8 sNickname[POKEMON_NAME_LENGTH + 1] = _("Chartard");
     const bool32 shiny = TRUE;
     u16 slot = gSpecialVar_0x8004;
 
