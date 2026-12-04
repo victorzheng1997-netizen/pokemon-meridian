@@ -55794,3 +55794,469 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  Gender: Male
  Music: Aqua
  Multi Party: Half
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 5e49b5a9..130c04f2 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -10344,25 +10344,25 @@ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Wingull
+-Level: 17
++Level: 20
+ - Water Gun
+ - Wing Attack
+ - Quick Attack
+ - Supersonic
+ 
+ Rockruff @ Oran Berry
+-Level: 18
++Level: 21
+ - Rock Throw
+ - Howl
+-- Tackle
++- Bite
+ - Leer
+ 
+ Staravia
+-Level: 16
++Level: 19
+ Ability: Intimidate
+ - Wing Attack
+ - Quick Attack
+-- Double Team
++- Growl
+ 
+ === TRAINER_MERIDIAN_MARIN_DOCK ===
+ Name: MARIN
+@@ -18953,8 +18953,11 @@ Pic: Picnicker
+ Gender: Female
+ Music: Girl
+ 
++Lotad
++Level: 12
++
+ Budew
+-Level: 13
++Level: 15
+ - Absorb
+ - Stun Spore
+ - Growth
+@@ -18968,21 +18971,21 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Shroomish
+-Level: 16
++Level: 19
+ Ability: Poison Heal
+ - Stun Spore
+ - Absorb
+-- Tackle
++- Leech Seed
+ 
+ Lombre
+-Level: 16
++Level: 19
+ - Water Gun
+ - Mega Drain
+ - Fake Out
+ - Astonish
+ 
+ Roselia
+-Level: 18
++Level: 21
+ - Magical Leaf
+ - Poison Sting
+ - Mega Drain
+@@ -18997,25 +19000,25 @@ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Wingull
+-Level: 17
++Level: 20
+ - Water Gun
+ - Wing Attack
+ - Quick Attack
+ - Supersonic
+ 
+ Rockruff @ Oran Berry
+-Level: 18
++Level: 21
+ - Rock Throw
+ - Howl
+-- Tackle
++- Bite
+ - Leer
+ 
+ Staravia
+-Level: 16
++Level: 19
+ Ability: Intimidate
+ - Wing Attack
+ - Quick Attack
+-- Double Team
++- Growl
+ 
+ === TRAINER_MERIDIAN_LINN ===
+ Name: LINN
+@@ -19025,13 +19028,13 @@ Gender: Male
+ Music: Male
+ 
+ Buizel
+-Level: 20
++Level: 22
+ - Water Gun
+ - Quick Attack
+ - Tackle
+ 
+ Marill
+-Level: 20
++Level: 22
+ Ability: Thick Fat
+ - Water Gun
+ - Rollout
+@@ -19044,8 +19047,11 @@ Pic: Hiker
+ Gender: Male
+ Music: Hiker
+ 
++Geodude
++Level: 20
++
+ Carkol
+-Level: 23
++Level: 25
+ - Smack Down
+ - Rapid Spin
+ - Smokescreen
+@@ -19059,27 +19065,27 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Growlithe
+-Level: 20
++Level: 23
+ - Flame Wheel
+ - Bite
+ - Ember
+ - Howl
+ 
+ Numel
+-Level: 20
++Level: 23
+ - Incinerate
+ - Bulldoze
+ - Focus Energy
+ 
+ Carkol
+-Level: 22
++Level: 25
+ Ability: Steam Engine
+ - Flame Charge
+ - Smack Down
+ - Rapid Spin
+ 
+ Torkoal
+-Level: 24
++Level: 27
+ - Flame Wheel
+ - Clear Smog
+ - Ember
+@@ -20012,8 +20018,11 @@ Gender: Female
+ Music: Female
+ AI: Basic Trainer
+ 
++Budew
++Level: 12
++
+ Lotad
+-Level: 13
++Level: 15
+ Ability: Swift Swim
+ - Absorb
+ - Growl
+@@ -20026,8 +20035,11 @@ Gender: Male
+ Music: Male
+ AI: Basic Trainer
+ 
++Lotad
++Level: 12
++
+ Shroomish
+-Level: 13
++Level: 15
+ Ability: Effect Spore
+ - Absorb
+ - Stun Spore
+@@ -20040,8 +20052,11 @@ Gender: Female
+ Music: Intense
+ AI: Basic Trainer
+ 
++Rolycoly
++Level: 20
++
+ Numel
+-Level: 23
++Level: 25
+ Ability: Simple
+ - Incinerate
+ - Bulldoze
+@@ -20055,13 +20070,13 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Growlithe
+-Level: 22
++Level: 24
+ Ability: Intimidate
+ - Ember
+ - Bite
+ 
+ Torkoal
+-Level: 22
++Level: 24
+ Ability: White Smoke
+ - Ember
+ - Clear Smog
+@@ -20075,12 +20090,15 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Machop
+-Level: 13
++Level: 16
+ Ability: Guts
+ - Low Kick
+ - Leer
+ - Focus Energy
+ 
++Wingull
++Level: 12
++
+ === TRAINER_MERIDIAN_PUMP_ETTA ===
+ Name: ETTA
+ Class: Sluice Worker
+@@ -20090,12 +20108,18 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Tympole
+-Level: 14
++Level: 16
+ Ability: Hydration
+ - Echoed Voice
+ - Acid
+ - Mud Shot
+ 
++Grimer
++Level: 12
++
++Tentacool
++Level: 13
++
+ === TRAINER_MERIDIAN_PUMP_NIBS ===
+ Name: NIBS
+ Class: Sluice Worker
+@@ -20105,21 +20129,21 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Rolycoly
+-Level: 14
++Level: 16
+ Ability: Heatproof
+ - Smack Down
+ - Rapid Spin
+ - Tackle
+ 
+ Chewtle
+-Level: 13
++Level: 15
+ Ability: Strong Jaw
+ - Water Gun
+ - Bite
+ - Tackle
+ 
+ Whismur
+-Level: 14
++Level: 16
+ Ability: Soundproof
+ - Pound
+ - Echoed Voice
+@@ -20155,14 +20179,14 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Wooper
+-Level: 14
++Level: 16
+ Ability: Damp
+ - Water Gun
+ - Mud Shot
+ - Tail Whip
+ 
+ Tympole
+-Level: 15
++Level: 17
+ Ability: Swift Swim
+ - Echoed Voice
+ - Mud Shot
+@@ -20177,14 +20201,14 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Shellos
+-Level: 15
++Level: 17
+ Ability: Sticky Hold
+ - Water Gun
+ - Mud-Slap
+ - Harden
+ 
+ Buizel
+-Level: 16
++Level: 18
+ Ability: Swift Swim
+ - Water Gun
+ - Quick Attack
+@@ -20199,14 +20223,14 @@ Music: Girl
+ AI: Basic Trainer
+ 
+ Lotad
+-Level: 15
++Level: 17
+ Ability: Swift Swim
+ - Absorb
+ - Astonish
+ - Growl
+ 
+ Budew
+-Level: 16
++Level: 18
+ Ability: Natural Cure
+ - Absorb
+ - Stun Spore
+@@ -20221,13 +20245,13 @@ Music: Male
+ AI: Basic Trainer
+ 
+ Surskit
+-Level: 14
++Level: 16
+ Ability: Swift Swim
+ - Water Gun
+ - Quick Attack
+ 
+ Venipede
+-Level: 16
++Level: 18
+ Ability: Poison Point
+ - Poison Sting
+ - Rollout
+@@ -20242,14 +20266,14 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Geodude
+-Level: 19
++Level: 21
+ Ability: Rock Head
+ - Rock Throw
+ - Bulldoze
+ - Defense Curl
+ 
+ Roggenrola
+-Level: 18
++Level: 20
+ Ability: Sturdy
+ - Smack Down
+ - Mud-Slap
+@@ -20263,8 +20287,11 @@ Gender: Male
+ Music: Male
+ AI: Basic Trainer
+ 
++Rolycoly
++Level: 17
++
+ Mudbray
+-Level: 19
++Level: 21
+ Ability: Stamina
+ - Bulldoze
+ - Stomp
+@@ -20279,14 +20306,14 @@ Music: Girl
+ AI: Basic Trainer
+ 
+ Rockruff
+-Level: 18
++Level: 20
+ Ability: Keen Eye
+ - Rock Throw
+ - Howl
+ - Tackle
+ 
+ Numel
+-Level: 19
++Level: 21
+ Ability: Oblivious
+ - Incinerate
+ - Bulldoze
+@@ -20300,8 +20327,11 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+ 
++Sandile
++Level: 19
++
+ Trapinch
+-Level: 22
++Level: 24
+ Ability: Hyper Cutter
+ - Bite
+ - Bulldoze
+@@ -20316,14 +20346,14 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Carkol
+-Level: 22
++Level: 24
+ Ability: Flame Body
+ - Flame Charge
+ - Smack Down
+ - Rapid Spin
+ 
+ Sandile
+-Level: 23
++Level: 25
+ Ability: Intimidate
+ - Bite
+ - Dig
+@@ -22615,10 +22645,10 @@ Music: Girl
+ Double Battle: Yes
+ 
+ Lombre
+-Level: 15
++Level: 17
+ 
+ Surskit
+-Level: 15
++Level: 17
+ 
+ === TRAINER_MERIDIAN_DOUBLE_SEDGE ===
+ Name: ODA & ELLA
+@@ -22629,10 +22659,10 @@ Music: Twins
+ Double Battle: Yes
+ 
+ Mudbray
+-Level: 20
++Level: 22
+ 
+ Wooper
+-Level: 19
++Level: 21
+ 
+ === TRAINER_MERIDIAN_DOUBLE_QUARRY ===
+ Name: DOT & DASH
+@@ -22643,10 +22673,10 @@ Music: Twins
+ Double Battle: Yes
+ 
+ Roggenrola
+-Level: 21
++Level: 23
+ 
+ Carkol
+-Level: 21
++Level: 23
+ 
+ === TRAINER_MERIDIAN_DOUBLE_KILN ===
+ Name: ABE & ROSE
