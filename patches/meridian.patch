@@ -56260,3 +56260,88 @@ index 5e49b5a9..130c04f2 100644
  
  === TRAINER_MERIDIAN_DOUBLE_KILN ===
  Name: ABE & ROSE
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+index 3d12ca2d..12721bf5 100644
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1099,8 +1099,10 @@
+ #define TRAINER_MERIDIAN_DOUBLE_HUSH_GLACIER                      1070
+ #define TRAINER_MERIDIAN_DOUBLE_HUSH_CHAMPION                     1071
+ 
+-#define TRAINERS_COUNT_EMERALD     1072
+-#define MAX_TRAINERS_COUNT_EMERALD 1072
++#define TRAINER_MERIDIAN_DOUBLE_SLUICE_CINDER                   1072
++
++#define TRAINERS_COUNT_EMERALD     1073
++#define MAX_TRAINERS_COUNT_EMERALD 1073
+ 
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index 656b3d7e..07a90798 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -561,7 +561,7 @@
+ #define FLAG_DEFEATED_HO_OH                  0x1DC
+ #define FLAG_DEFEATED_LUGIA                  0x1DD
+ 
+-#define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
++#define FLAG_MERIDIAN_DOUBLE_SLUICE_CINDER  0x1DE
+ #define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
+ #define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
+ #define FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED 0x1E1 // Reserved for development save bookkeeping.
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+index 817e5536..e3dd7cc6 100644
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1117,6 +1117,8 @@ u16 GetTrainerDefeatFlag(u16 trainerId)
+         return FLAG_MERIDIAN_DOUBLE_COLDRUN;
+     case TRAINER_MERIDIAN_DOUBLE_HUSH:
+         return FLAG_MERIDIAN_DOUBLE_HUSH;
++    case TRAINER_MERIDIAN_DOUBLE_SLUICE_CINDER:
++        return FLAG_MERIDIAN_DOUBLE_SLUICE_CINDER;
+     }
+ 
+     STATIC_ASSERT(MERIDIAN_DOUBLE_REMATCH_FLAGS_END - MERIDIAN_DOUBLE_REMATCH_FLAGS_START
+diff --git a/include/constants/map_event_ids.h b/include/constants/map_event_ids.h
+index 8d58b8a0..498ee519 100644
+--- a/include/constants/map_event_ids.h
++++ b/include/constants/map_event_ids.h
+@@ -679,6 +679,8 @@
+ #define LOCALID_MERIDIAN_CINDER_FOREMAN 1
+ #define LOCALID_MERIDIAN_CINDER_DOCKHAND 2
+ #define LOCALID_MERIDIAN_CREW_MATE 3
++#define LOCALID_MERIDIAN_CINDER_BEA 4
++#define LOCALID_MERIDIAN_CINDER_LEN 5
+ 
+ // MAP_MERIDIAN_CINDER_SHED
+ #define LOCALID_MERIDIAN_RUSK 1
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 130c04f2..abfe6802 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -23720,3 +23720,24 @@ Ability: Keen Eye
+ - Water Pulse
+ - Body Slam
+ - Tailwind
++
++=== TRAINER_MERIDIAN_DOUBLE_SLUICE_CINDER ===
++Name: BEA & LEN
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Aqua
++AI: Basic Trainer
++Double Battle: Yes
++
++Machop
++Level: 22
++
++Grimer
++Level: 22
++
++Wingull
++Level: 19
++
++Tentacool
++Level: 19

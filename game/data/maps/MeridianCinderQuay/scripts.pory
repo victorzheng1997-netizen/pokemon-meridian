@@ -85,3 +85,33 @@ script MeridianCinderQuay_CrewMate {
         msgbox(format("The pier crew eats here between loads. Set your lunch down and a Buizel'll eat it before you hear the splash."), MSGBOX_NPC)
     }
 }
+
+script MeridianCinderQuay_SluiceBea {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_SLUICE_CINDER, MeridianCinderQuay_SluiceBeaIntro, MeridianCinderQuay_SluicePairLost, MeridianCinderQuay_SluicePairNotEnough)
+    goto(MeridianCinderQuay_SluicePairDone)
+}
+
+script MeridianCinderQuay_SluiceLen {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_SLUICE_CINDER, MeridianCinderQuay_SluiceLenIntro, MeridianCinderQuay_SluicePairLost, MeridianCinderQuay_SluicePairNotEnough)
+    goto(MeridianCinderQuay_SluicePairDone)
+}
+
+script(local) MeridianCinderQuay_SluicePairDone {
+    msgbox(format("Good hands, both of you. Right, LEN. Back to the drains."), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianCinderQuay_SluiceBeaIntro {
+    format("SLUICE works us in pairs on this quay. I haul the crates, LEN minds the drains. Want to see how we work together?")
+}
+
+text MeridianCinderQuay_SluiceLenIntro {
+    format("BEA calls the lifts, I keep the deck clear. Got two Pokémon ready?")
+}
+
+text MeridianCinderQuay_SluicePairNotEnough {
+    format("Two on each side, fair's fair. Come back when you've got two ready!")
+}
+
+text MeridianCinderQuay_SluicePairLost {
+    format("Well! That went smoother than unloading the barge.")
+}
