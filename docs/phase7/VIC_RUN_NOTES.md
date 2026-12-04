@@ -54,3 +54,14 @@ Also in FB8 (`8eff366d`): a new invisible-wall scanner compares each tile with h
 Vic's save, at Kiln Road (13,22), carried FB10→FB11. 18 species from areas and trainers he had already passed were marked seen in his Pokédex, as he asked (`.local/qa/claude-gate/fb11/mark_seen.py`). The guide was rebuilt against the FB11 engine.
 
 Open for the next build: prize money uses the last party slot's level, so the lower-level reserves added to doubles slightly lower their payout.
+
+**FB12 (ROM 4a3e300e, source 52d699b8) installed 12-04.** Build 2:
+- The regional Pokédex goes from 229 to 254. The new early-game families:
+  - Routes 1 and 2: Wurmple (both lines), Poochyena, Skwovet, Pichu/Pikachu (2% slots), Nincada.
+  - Tidepool Cave: Aron, Nosepass.
+  - Tidetop Trail and Reedcross: Seedot, Petilil.
+- All early level bounds still match FB8.
+- 24 trainer parties changed, clearing 21 leftover off-dex slots.
+- Prize money now uses the party's highest level, so add-ons no longer lower payouts. For example, Oda & Ella ₽806 → ₽844 and Lorne ₽960 → ₽1,008. This deviation is documented in MECHANICS.md.
+
+Vic's save, at Kiln Road, carried FB11→FB12. Five more species from passed areas were marked seen: Pikachu, Pichu, Mudkip, Wurmple and Seedot. The guide was rebuilt against the FB12 engine and shows 254 entries.
