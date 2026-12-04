@@ -113,5 +113,5 @@ text MeridianFrostlineTrail_KjellIntro {
 }
 
 text MeridianFrostlineTrail_KjellLost {
-    format("Coldrun's just through the wood.")
+    format("COLDRUN's just through the wood.")
 }

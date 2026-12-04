@@ -606,6 +606,7 @@ MAIN_PROGRESSION_ORDER = [
     ("MeridianWindbreakMastGallery", 6, "Act 3", False),
     ("MeridianWindbreakMastDeck", 6, "Act 3", False),
     ("MeridianHighmoor", 6, "Act 3", False),
+    ("MeridianMoorRoad", 6, "Act 3", False),
     ("MeridianSignalTower", 7, "Act 3", False),
     ("MeridianSignalTower2F", 7, "Act 3", False),
     ("MeridianSignalTower3F", 7, "Act 3", False),
@@ -615,7 +616,6 @@ MAIN_PROGRESSION_ORDER = [
     ("MeridianStormStation1F", 7, "Act 3", False),
     ("MeridianStormStation2F", 7, "Act 3", False),
     ("MeridianFrostlineTrail", 7, "Act 3", False),
-    ("MeridianMoorRoad", 7, "Act 3", False),
     ("MeridianColdrun", 7, "Act 3", False),
     ("MeridianColdrunIcehouse", 7, "Act 3", False),
     ("MeridianColdrunPass", 8, "Act 3", False),
@@ -1029,6 +1029,20 @@ def extract_all(
             pretty = "Highmoor Signal Tower 2F"
         elif mname == "MeridianSignalTower3F":
             pretty = "Highmoor Signal Tower 3F"
+        elif mname == "MeridianSignalTower4F":
+            pretty = "Highmoor Signal Tower 4F"
+        elif mname == "MeridianWindbreakMastYard":
+            pretty = "Windbreak Mast Yard"
+        elif mname == "MeridianWindbreakMastGallery":
+            pretty = "Windbreak Mast Cable Gallery"
+        elif mname == "MeridianWindbreakMastDeck":
+            pretty = "Windbreak Mast Deck"
+        elif mname == "MeridianStormStation1F":
+            pretty = "Sleetfold Storm Station 1F"
+        elif mname == "MeridianStormStation2F":
+            pretty = "Sleetfold Storm Station 2F"
+        elif mname == "MeridianSleetfoldHouse3":
+            pretty = "Sleetfold Shepherd's House"
         elif mname == "MeridianSalvageBargeDeck":
             pretty = "Salvage Barge Deck"
         elif mname == "MeridianSalvageBargeHold":
@@ -1247,7 +1261,8 @@ def extract_all(
             tinfo["parent_map"] = parent
             tinfo["map_name"] = map_display_names.get(mname, mname)
             tinfo["badge"] = badge
-            tinfo["spoiler"] = is_spoiler or mname.startswith("MeridianLeague") or mname == "MeridianGullsRestRematchHall"
+            tinfo["spoiler"] = (is_spoiler or mname.startswith("MeridianLeague") or mname == "MeridianGullsRestRematchHall"
+                                or "_REMNANT_" in tid)
             map_trainers[parent].append(tinfo)
             trainer_to_map[tid] = parent
 
@@ -1516,7 +1531,7 @@ def extract_all(
     # Story Bosses (Rusk, Chief, Vane, Merrit, Sluice/Relay/Remnant leaders)
     story_bosses = []
     for tid, t in trainers.items():
-        if any(k in tid for k in ("_VANE", "_RUSK", "_RIG_CHIEF", "PUMP_MERRIT", "BARGE_", "SLUICE_", "RELAY_HQ_RUSK", "REMNANT_")) and tid not in {r["id"] for r in rival_bosses}:
+        if any(k in tid for k in ("_VANE", "_RUSK", "_RIG_CHIEF", "PUMP_MERRIT", "BARGE_", "SLUICE_", "RELAY_HQ_RUSK", "REMNANT_", "_BRIGID_")) and tid not in {r["id"] for r in rival_bosses}:
             m = trainer_to_map.get(tid, "")
             if not m:
                 continue
@@ -1641,8 +1656,8 @@ def extract_all(
         if any(k in rb["id"] for k in ("TERN", "REMATCH", "CROWN", "SUMMIT")):
             level_curve.append({"label": f"Rival ({rb['map_name']})", "category": "Rival", "level": rb["ace_level"], "spoiler": rb["spoiler"]})
     for sb in story_bosses:
-        if "VANE" in sb["id"] or "RELAY_HQ_RUSK" in sb["id"]:
-            level_curve.append({"label": sb["name"], "category": "Story Boss", "level": sb["ace_level"], "spoiler": sb["spoiler"]})
+        if "VANE" in sb["id"] or "RELAY_HQ_RUSK" in sb["id"] or "_BRIGID_" in sb["id"]:
+            level_curve.append({"label": f"{sb['name']} ({sb['map_name']})" if "_BRIGID_" in sb["id"] else sb["name"], "category": "Story Boss", "level": sb["ace_level"], "spoiler": sb["spoiler"]})
     for lb in league_bosses:
         level_curve.append({"label": lb["name"], "category": lb["role"], "level": lb["ace_level"], "spoiler": True})
     for rh in rematch_bosses:

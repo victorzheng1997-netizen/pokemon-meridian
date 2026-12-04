@@ -72,7 +72,7 @@ Talk to the lookout in Windbreak's Watch House: he saw a light on the ridge when
 
 Keep heading east into Highmoor Town. Highmoor Gym stays closed until the Mast is done, because Corwin is up on the ridge with the watch. Heal at the clinic, then enter Highmoor Gym: flip the west lever followed by the east lever to open the deck gates and challenge Corwin (see the Highmoor Town page for his Flying team; Electric, Ice, and Rock moves work well). Speak to Corwin after winning for the Summit Badge and TM40 Aerial Ace.
 
-With the Summit Badge, enter Signal Tower east of the Gym. Climb through 2F (pick up TM Air Slash) to 3F, reset the receiver, and talk to Pell to claim his raw survey pointing toward Hush Trench. Then take the new stairs on 3F up to the antenna room on 4F: three watch trainers (Lv. 42–43) stand between you and the bearing desk, where the storm reading gives Pell's survey its heading. A Max Elixir sits in the far corner. Both the Summit Badge and Pell's survey are required to leave east along Cloudstep Path.
+With the Summit Badge, enter Signal Tower east of the Gym. Climb through 2F (pick up TM Air Slash) to 3F and reset the receiver. Pell then sends you up the new stairs on 3F to the antenna room on 4F: three watch trainers (Lv. 42–43) stand between you and the bearing desk, where you note the storm bearing. A Max Elixir sits in the far corner. Bring the bearing back down to Pell to claim his raw survey pointing toward Hush Trench. Both the Summit Badge and Pell's survey are required to leave east along Cloudstep Path.
 
 ## Glacier Badge
 
@@ -80,11 +80,11 @@ Take Cloudstep Path east from Highmoor Town. Battle Tess at the foot of the west
 
 Sleetfold is the last village below the snow line, and a new Fly point. Heal and shop at the clinic by the arrival street, and visit the keeper in the shepherd's house by the folds for a Riolu Egg (keep an open party slot). SLUICE's crew is holding the trail east, so enter the Storm Station at the top of the village. Four crew (Lv. 42–44) watch the forecast floor and its storm board, and three more (Lv. 43–45) guard the instrument loft upstairs. BRIGID waits in the loft's west alcove (Lv. 51–53). After the battle she stands the station down and gives you an Icy Rock and a Smooth Rock, and VANE has a word with her before you go.
 
-With the Station done, the crew lets you onto Frostline Trail. Climb the stairs onto the snowfield, cross the lower terrace and take the ridge stairs to the upper terrace. Eight trainers (Lv. 43–45) line the way. The optional tarn up the stairs above the upper terrace holds a Big Pearl, the meadow below the snowfield hides a Max Repel, and the wood near the east end has a Full Heal. The trail drops through the woods into Coldrun Village.
+With the Station done, the crew lets you onto Frostline Trail. Climb the stairs onto the snowfield, cross the lower terrace and take the ridge stairs to the upper terrace. Eight trainers (Lv. 43–45) line the way. The optional tarn up the stairs above the upper terrace holds a Big Pearl, the meadow below the snowfield has a Max Repel, and the wood near the east end has a Full Heal. The trail drops through the woods into Coldrun Village.
 
 Heal at the clinic, pick up the Ice Stone in town, and head into Coldrun Icehouse. Talk to Mina to start her pressure test: take the upstream reading at the gauge on the north shelf and the downstream reading at the gauge near the lower exit, then bring both back so she can sign the log. The slide to the Never-Melt Ice shelf is on a signed side branch, and TM31 Brick Break is inside too.
 
-Enter Coldrun Gym (a new junior, Nessa, is on the way in) and use the winter intake to cross the reservoir footbridge to Petra (see the Coldrun Village page for her Ice team). Lead against Petra with a Fighting type and save an Electric type for Walrein. Speak to Petra afterward for the Glacier Badge and reusable TM13 Ice Beam. Earning the eighth badge opens Coldrun Pass east of town.
+Enter Coldrun Gym (junior Nessa waits in the entry hall) and use the winter intake to cross the reservoir footbridge to Petra (see the Coldrun Village page for her Ice team). Lead against Petra with a Fighting type and save an Electric type for Walrein. Speak to Petra afterward for the Glacier Badge and reusable TM13 Ice Beam. Earning the eighth badge opens Coldrun Pass east of town.
 
 ## Crown Landing
 
