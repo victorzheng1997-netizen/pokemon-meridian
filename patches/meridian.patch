@@ -56437,3 +56437,34 @@ index 5b6df944..d8767694 100644
  - Flame Wheel
  - Clear Smog
  - Ember
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index d8767694..e0982709 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18975,7 +18975,7 @@ Level: 17
+ Ability: Poison Heal
+ - Stun Spore
+ - Absorb
+-- Leech Seed
++- Tackle
+ 
+ Lombre
+ Level: 16
+@@ -18985,7 +18985,7 @@ Level: 16
+ - Astonish
+ 
+ Roselia
+-Level: 19
++Level: 20
+ - Magical Leaf
+ - Poison Sting
+ - Mega Drain
+@@ -19085,7 +19085,7 @@ Ability: Steam Engine
+ - Rapid Spin
+ 
+ Torkoal
+-Level: 27
++Level: 26
+ - Flame Wheel
+ - Clear Smog
+ - Ember
