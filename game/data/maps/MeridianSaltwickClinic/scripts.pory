@@ -9,9 +9,9 @@ script MeridianSaltwickClinic_Nurse {
     faceplayer
     msgbox(format("Welcome to SALTBLOOM TOWN. Would your Pokémon like a rest?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
-        playfanfare(MUS_HEAL)
-        special(HealPlayerParty)
-        waitfanfare
+        closemessage
+        incrementgamestat(GAME_STAT_USED_POKECENTER)
+        call(EventScript_PkmnCenterNurse_TakeAndHealPkmn)
         msgbox(format("There you go! The storage PC is by the map, if you need it."))
     }
     release

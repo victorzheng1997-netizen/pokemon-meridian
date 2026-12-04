@@ -9,9 +9,9 @@ script MeridianWrackfordClinic_Nurse {
     faceplayer
     msgbox(format("You can leave your boots by the door. Shall I rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
-        playfanfare(MUS_HEAL)
-        special(HealPlayerParty)
-        waitfanfare
+        closemessage
+        incrementgamestat(GAME_STAT_USED_POKECENTER)
+        call(EventScript_PkmnCenterNurse_TakeAndHealPkmn)
         msgbox(format("All rested. DRY DOCK is along the quay."))
     }
     release

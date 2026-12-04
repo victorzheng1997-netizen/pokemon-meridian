@@ -24,9 +24,9 @@ script MeridianBellmouthClinic_Nurse {
         msgbox(format("Come in out of the fog. Shall I rest your Pokémon?"), MSGBOX_YESNO)
     }
     if (var(VAR_RESULT) == YES) {
-        playfanfare(MUS_HEAL)
-        special(HealPlayerParty)
-        waitfanfare
+        closemessage
+        incrementgamestat(GAME_STAT_USED_POKECENTER)
+        call(EventScript_PkmnCenterNurse_TakeAndHealPkmn)
         msgbox(format("There you go. The harbor is just up the street."))
     }
     release

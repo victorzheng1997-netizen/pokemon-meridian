@@ -13,9 +13,9 @@ script MeridianGullsRestClinic_Nurse {
     faceplayer
     msgbox(format("Welcome to GULL'S REST. Shall I rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
-        playfanfare(MUS_HEAL)
-        special(HealPlayerParty)
-        waitfanfare
+        closemessage
+        incrementgamestat(GAME_STAT_USED_POKECENTER)
+        call(EventScript_PkmnCenterNurse_TakeAndHealPkmn)
         msgbox(format("All rested. Take care on the hill!"))
     }
     release

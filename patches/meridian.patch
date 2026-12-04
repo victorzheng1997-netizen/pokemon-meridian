@@ -55481,3 +55481,30 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  Ability: Rock Head
  - Tackle
  - Defense Curl
+diff --git a/src/field_effect.c b/src/field_effect.c
+--- a/src/field_effect.c
++++ b/src/field_effect.c
+@@ -1136,6 +1136,23 @@
+     task->tFirstBallY = 36;
+     task->tMonitorX = 124;
+     task->tMonitorY = 24;
++    // The original anchors assume the player is standing one tile below
++    // the nurse. Keep the effect on the counter when approached from the side.
++    if (!IS_FRLG)
++    {
++        u8 nurseId = GetObjectEventIdByLocalId(gSpecialVar_LastTalked);
++        if (nurseId < OBJECT_EVENTS_COUNT && gObjectEvents[nurseId].graphicsId == OBJ_EVENT_GFX_NURSE)
++        {
++            const struct Coords16 *nurse = &gObjectEvents[nurseId].currentCoords;
++            const struct Coords16 *player = &gObjectEvents[gPlayerAvatar.objectEventId].currentCoords;
++            s16 xOffset = (nurse->x - player->x) * 16;
++            s16 yOffset = (nurse->y + 1 - player->y) * 16;
++            task->tFirstBallX += xOffset;
++            task->tFirstBallY += yOffset;
++            task->tMonitorX += xOffset;
++            task->tMonitorY += yOffset;
++        }
++    }
+     return FALSE;
+ }
+ 

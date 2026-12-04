@@ -16,9 +16,9 @@ script MeridianLeagueLobby_Nurse {
     faceplayer
     msgbox(format("Welcome. Shall I rest your Pokémon before the climb's last stretch?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
-        playfanfare(MUS_HEAL)
-        special(HealPlayerParty)
-        waitfanfare
+        closemessage
+        incrementgamestat(GAME_STAT_USED_POKECENTER)
+        call(EventScript_PkmnCenterNurse_TakeAndHealPkmn)
         msgbox(format("All rested. Take a breath before you go in."))
     }
     release

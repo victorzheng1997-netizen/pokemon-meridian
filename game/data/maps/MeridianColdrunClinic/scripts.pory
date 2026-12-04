@@ -9,9 +9,9 @@ script MeridianColdrunClinic_Nurse {
     faceplayer
     msgbox(format("Come in out of the cold. Shall I rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
-        playfanfare(MUS_HEAL)
-        special(HealPlayerParty)
-        waitfanfare
+        closemessage
+        incrementgamestat(GAME_STAT_USED_POKECENTER)
+        call(EventScript_PkmnCenterNurse_TakeAndHealPkmn)
         msgbox(format("All rested. Watch your footing outside."))
     }
     release

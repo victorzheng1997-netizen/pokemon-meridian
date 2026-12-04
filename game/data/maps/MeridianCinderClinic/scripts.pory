@@ -9,9 +9,9 @@ script MeridianCinderClinic_Nurse {
     faceplayer
     msgbox(format("Welcome to CINDER QUAY. Shall I rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
-        playfanfare(MUS_HEAL)
-        special(HealPlayerParty)
-        waitfanfare
+        closemessage
+        incrementgamestat(GAME_STAT_USED_POKECENTER)
+        call(EventScript_PkmnCenterNurse_TakeAndHealPkmn)
         msgbox(format("All rested. The kilns are just up the road!"))
     }
     release
