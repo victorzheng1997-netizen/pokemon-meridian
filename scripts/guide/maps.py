@@ -32,6 +32,10 @@ def render_guide_maps(engine: Path, map_ids: list[str], out_maps_dir: Path, asse
     svg_src = ROOT / "docs/maps/meridian-region-plan.svg"
     if svg_src.exists():
         shutil.copy2(svg_src, assets_dir / "meridian-region-plan.svg")
+    # The in-game Town Map (scripts/townmap.py preview, 240x160 at 3x) backs the clickable region map.
+    town_map = ROOT / "docs/maps/meridian-town-map.png"
+    if town_map.exists():
+        shutil.copy2(town_map, assets_dir / "meridian-town-map.png")
 
     renderer = _load_renderer()
     registry = json.loads((engine / "data/layouts/layouts.json").read_text())

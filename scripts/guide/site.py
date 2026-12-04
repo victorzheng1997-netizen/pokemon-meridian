@@ -873,27 +873,36 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
       if (!pinMap.has(key)) pinMap.set(key, l);
     }
     const pins = [...pinMap.values()];
-    const cell = 28, pad = 28, W = 28 * cell + pad * 2, H = 16 * cell + pad * 2;
+    // Pins sit on the in-game Town Map: 240x160 screen, cell (x, y) starts at ((x + 1) * 8, (y + 2) * 8).
+    const W = 240, H = 160;
+    const px = (l) => (l.region_x + 1) * 8 + 4, py = (l) => (l.region_y + 2) * 8 + 4;
     const pinColor = (mt) => mt === "MAP_TYPE_TOWN" || mt === "MAP_TYPE_CITY" ? "#f59e0b" : mt === "MAP_TYPE_UNDERGROUND" ? "#a855f7" : mt === "MAP_TYPE_OCEAN_ROUTE" ? "#38bdf8" : "#22c55e";
+    const isTown = (l) => l.map_type === "MAP_TYPE_TOWN" || l.map_type === "MAP_TYPE_CITY";
+    const short = (n) => n.replace(" Town","").replace(" City","").replace(" Village","").replace(" Port","");
+    // Town labels go above the pin; a town with a labelled neighbour within 3 cells on the same row goes below.
+    const towns = pins.filter(isTown).sort((a, b) => a.region_x - b.region_x);
+    const below = new Set();
+    towns.forEach((t, i) => { const prev = towns.slice(0, i).reverse().find(o => o.region_y === t.region_y && !below.has(o.id));
+      if (prev && t.region_x - prev.region_x <= 3) below.add(t.id); });
+    // A town with another town in the row just above it also labels below, so the label never sits on that pin.
+    towns.forEach(t => { if (towns.some(o => o.region_y === t.region_y - 1 && Math.abs(o.region_x - t.region_x) <= 1)) below.add(t.id); });
 
     app.innerHTML = `
       <div class="page-header"><h1>World &amp; Locations</h1></div>
       <div class="card">
         <h2>Interactive Meridian Region Map</h2>
-        <p style="color:var(--muted);margin-top:0">Click any town (amber), route (green), ocean route (blue), or cave/dungeon (purple) pin to open its full encounter, trainer, item, and map page. Coordinates come directly from <code>region_map_entries.h</code>.</p>
+        <p style="color:var(--muted);margin-top:0">Click any town (amber), route (green), ocean route (blue), or cave/dungeon (purple) pin to open its full encounter, trainer, item, and map page. Pins sit on the in-game Town Map. Hover a pin for its name.</p>
         <div style="overflow-x:auto">
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:920px;display:block;margin:0 auto;background:linear-gradient(180deg,#0f3547,#164e63);border-radius:10px;border:1px solid var(--border)">
-            ${Array.from({length:29}, (_,i) => `<line x1="${pad+i*cell}" y1="${pad}" x2="${pad+i*cell}" y2="${H-pad}" stroke="rgba(255,255,255,0.06)" />`).join("")}
-            ${Array.from({length:17}, (_,i) => `<line x1="${pad}" y1="${pad+i*cell}" x2="${W-pad}" y2="${pad+i*cell}" stroke="rgba(255,255,255,0.06)" />`).join("")}
-            ${pins.map(l => {
-              const cx = pad + l.region_x * cell + cell / 2;
-              const cy = pad + l.region_y * cell + cell / 2;
-              const isTown = l.map_type === "MAP_TYPE_TOWN" || l.map_type === "MAP_TYPE_CITY";
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:960px;display:block;margin:0 auto;border-radius:10px;border:1px solid var(--border)">
+            <image href="assets/meridian-town-map.png" x="0" y="0" width="${W}" height="${H}" style="image-rendering:pixelated" />
+            ${pins.filter(l => !isTown(l)).concat(pins.filter(isTown)).map(l => {
+              const cx = px(l), cy = py(l), town = isTown(l);
+              const ly = below.has(l.id) ? cy + 8 : cy - 4.8;
               return `<a href="#location/${l.id}">
-                <circle cx="${cx}" cy="${cy}" r="${isTown ? 9 : 6.5}" fill="${pinColor(l.map_type)}" stroke="#fff" stroke-width="1.8" style="cursor:pointer">
+                <circle cx="${cx}" cy="${cy}" r="${town ? 3.4 : 2.4}" fill="${pinColor(l.map_type)}" stroke="#fff" stroke-width="0.8" style="cursor:pointer">
                   <title>${esc(l.name)} (${esc(l.act)} · Badge ${l.badge}+)</title>
                 </circle>
-                ${isTown ? `<text x="${cx}" y="${cy - 12}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f8fafc" style="pointer-events:none;text-shadow:0 1px 2px #000">${esc(l.name.replace(" Town","").replace(" City","").replace(" Village",""))}</text>` : ""}
+                ${town ? `<text x="${cx}" y="${ly}" text-anchor="middle" font-size="4.4" font-weight="700" fill="#fff" stroke="#0f172a" stroke-width="1.3" paint-order="stroke" style="pointer-events:none">${esc(short(l.name))}</text>` : ""}
               </a>`;
             }).join("")}
           </svg>
