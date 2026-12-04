@@ -71,7 +71,7 @@ Opening the Windbreak trees adds walkable cells. It doesn't remove any, so it pa
   - The **Storm Station** stands at the upper end, using Route 119's Weather Institute exterior, which is on the Fortree tileset.
   - The Frostline gate is on the east edge.
 - **Snow:** Sleetfold sits *below* the snow line on purpose, because Fortree can't share a map with the Sootopolis snow. The snow starts on Frostline Trail, the way Cloudstep's white cliffs already lead into Coldrun.
-- **Interiors:** the clinic uses the standard clinic layout. The 3 houses use the standard small house. Sol drafts and Claude finishes.
+- **Interiors:** the clinic uses the standard clinic layout. The 3 houses use the standard small house. Claude designs them (Vic, 2026-12-04: Claude designs every new map).
 - **Fly:** the landing is in front of the clinic, using the map-section cell from Sol's Town Map trial.
 
 **Storm Station** (2 new maps, the Weather Institute interiors at about 20×13 and 20×11, Building + Lab)

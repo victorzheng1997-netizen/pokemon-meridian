@@ -133,7 +133,7 @@ Under [Working pace](../standards/WORKING_PACE.md), Vic approves one zoning pack
 **Files:**
 - Create: the `map.bin` and `border.bin` for the three Mast layouts under `game/data/layouts/`, using the reserved names from Task 1.
 - Modify: `game/data/layouts/MeridianWindbreak/map.bin` for the north gate. Send the changed cells to Sol.
-- Interiors: Neon drafts them if Vic frees its budget, otherwise Sol. Claude finishes them.
+- Interiors: Claude designs every new map, interiors included (Vic, 2026-12-04). Sol wires events and scripts from Claude's anchor coordinates.
 
 **Content:**
 - **Yard:** fenced paths, a guard-hut gate and a supply shed.

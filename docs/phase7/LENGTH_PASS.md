@@ -182,7 +182,7 @@ Vic's projection before the pass is 12–16 hours. After it, about **16–21 hou
 - **Ownership:**
   - Claude: outdoor layouts and map composition, and the region plan;
   - Sol: map registration, events, warps, connections, flags, trainers, wild tables, Fly and Town Map wiring, and the dialogue drafts;
-  - Neon, if Vic frees its budget, or else Sol: interior drafts for the Mast, Station and Sleetfold houses, which Claude finishes.
+  - Claude: every new layout, interiors included (Vic, 2026-12-04). Sol wires their events.
 - Trainer names, classes and parties within each level band (Sol proposes, Vic approves the numbers).
 - The cable-gallery switch puzzle and the Icehouse circuit details (Claude lays them out, Sol scripts them).
 - Item placement and rewards.
