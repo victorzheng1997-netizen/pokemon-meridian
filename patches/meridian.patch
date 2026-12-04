@@ -56500,3 +56500,31 @@ index e0982709..9119e720 100644
  === TRAINER_MERIDIAN_LINN ===
  Name: LINN
  Class: Camper
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 9119e720..8976b038 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -10352,9 +10352,9 @@ Level: 20
+ 
+ Rockruff @ Oran Berry
+ Level: 21
+-- Rock Throw
+-- Howl
++- Rock Tomb
+ - Bite
++- Howl
+ - Leer
+ 
+ Staravia
+@@ -19015,9 +19015,9 @@ Level: 20
+ 
+ Rockruff @ Oran Berry
+ Level: 21
+-- Rock Throw
+-- Howl
++- Rock Tomb
+ - Bite
++- Howl
+ - Leer
+ 
+ Staravia
