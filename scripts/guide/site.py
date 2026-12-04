@@ -589,7 +589,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
             <p style="margin:0;white-space:pre-line">${wtBody(s.body)}</p>
           </div>
         `).join("")}
-        ${!showSpoilers && hidden ? spoilerBanner(`${hidden} postgame &amp; Legendary section`) : ""}
+        ${!showSpoilers && hidden ? spoilerBanner(`${hidden} postgame & Legendary section`) : ""}
       </div>
     `;
   }
