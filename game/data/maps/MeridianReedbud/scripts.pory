@@ -121,11 +121,11 @@ script MeridianReedbud_Lever {
 }
 
 script(local) MeridianReedbud_SpinWheel {
-    setmetatile(18, 14, 0x397, TRUE)
+    setmetatileinrange(18, 14, 18, 14, 0x797)
     special(DrawWholeMapView)
     playse(SE_CLICK)
     delay(8)
-    setmetatile(18, 14, 0x396, TRUE)
+    setmetatileinrange(18, 14, 18, 14, 0x796)
     special(DrawWholeMapView)
     playse(SE_CLICK)
     delay(8)
