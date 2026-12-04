@@ -1346,7 +1346,9 @@ def extract_all(
                 "method": g["method"], "time": "Any",
                 "min_level": 0, "max_level": 0, "rate": 100,
             })
-            if g["spoiler"] and not any(l["method"] in ("Grass / Cave", "Surf", "Old Rod", "Good Rod", "Super Rod") for l in species_by_key[sp_k]["locations"]):
+            # A postgame copy of a gift (e.g. the Reedcross leftovers) doesn't hide a species the story already offers.
+            pre_postgame_gift = any(not other["spoiler"] for other in gifts_list if other["species_key"] == sp_k)
+            if g["spoiler"] and not pre_postgame_gift and not any(l["method"] in ("Grass / Cave", "Surf", "Old Rod", "Good Rod", "Super Rod") for l in species_by_key[sp_k]["locations"]):
                 species_by_key[sp_k]["spoiler"] = True
 
     # Run scripts/validate-content.py --availability to attach exact earliest badge/stage to all 181 regional Pokémon
@@ -1365,7 +1367,9 @@ def extract_all(
                 sp_e = next((s for s in species_list if s["dex"] == dnum), None)
                 if sp_e:
                     sp_e["availability"] = {"stage": earliest, "how": how}
-                    if "Hall of Fame" in earliest or "Postgame" in earliest:
+                    # Judge only the earliest route: "1 badge · Choose Torchic · Hall of Fame otherwise" is not a spoiler.
+                    first_route = earliest.split("\u00b7")[0]
+                    if "Hall of Fame" in first_route or "Postgame" in first_route:
                         sp_e["spoiler"] = True
     except Exception as exc:
         print(f"Warning: availability report integration skipped: {exc}", file=sys.stderr)
