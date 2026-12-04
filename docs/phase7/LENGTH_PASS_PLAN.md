@@ -191,8 +191,8 @@ Both seam lanes passed in both directions, including Continue at the Windbreak e
 - **Frostline Trail:** it climbs across the snow line, with an optional frozen-tarn pocket and a clear return.
 - **Tower 4F:** the antenna deck, entered by a new warp on 3F after the down stair.
 
-- [ ] **Step 1:** compose, render and scan every map, as in Task 8 step 1. **Expected:** no broken assemblies or invisible walls.
-- [ ] **Step 2:** send Sol the warps, events and seam offsets on both sides of each seam.
+- [x] **Step 1:** compose, render and scan every map, as in Task 8 step 1. **Expected:** no broken assemblies or invisible walls.
+- [x] **Step 2:** send Sol the warps, events and seam offsets on both sides of each seam.
 
 ### Task 14: Slice 3 wiring and story (Sol)
 
@@ -223,8 +223,8 @@ Both seam lanes passed in both directions, including Continue at the Windbreak e
 
 **Files:** `docs/REGION_PLAN.md` (the main journey, the settlements table as 17, and a section for Sleetfold and Frostline) and `docs/maps/meridian-region-plan.svg`.
 
-- [ ] **Step 1:** update both to match the built layout and the Town Map cells, then commit by path.
-- [ ] **Step 2:** ask Vic to change "sixteen-settlement plan" in AGENTS.md. Only Vic edits AGENTS.md.
+- [x] **Step 1:** update both to match the built layout and the Town Map cells, then commit by path.
+- [x] **Step 2:** ask Vic to change "sixteen-settlement plan" in AGENTS.md. Only Vic edits AGENTS.md.
 
 ### Task 16: Slice 3 build, review and install
 
