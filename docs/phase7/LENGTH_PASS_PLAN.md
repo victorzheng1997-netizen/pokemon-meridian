@@ -18,6 +18,7 @@
 - New map sections reuse audited dormant Hoenn sections. No section ID at or above `0xFD`.
 - Gen 9 legality, no stat inflation, and starter parity at Corwin, BRIGID ×2 and Petra. Vic owns every level and party.
 - Every new or changed map scores 8 or more in every category before the next slice starts.
+- Map checks on every new or changed layout (Vic, 2026-12-04): **no invisible walls, no broken tree trunks or tips, and no misaligned tiles.** Run the invisible-wall scanner (`.local/qa/claude-gate/walls2/scan.py`), `scripts/qa/scan-tile-pairs.py` with the tree rules, and `scripts/qa/scan-assemblies.py`. Then look at a full render and the walk frames by eye before scoring.
 - Dialogue: Sol drafts, Claude edits. It must be short, warm and Gen 3 in spirit. VANE doesn't battle before the trench.
 - No HM-style field blockers. The cable-gallery and Icehouse puzzles have a visible state and reset safely on Continue.
 - Both seam directions, pre-unlock bypass checks, pending-warp Continue and repeat Continue on the current build.
