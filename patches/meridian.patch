@@ -56332,3 +56332,34 @@ index 130c04f2..abfe6802 100644
 +
 +Tentacool
 +Level: 19
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index 07a90798..355a1cf1 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -561,10 +561,11 @@
+ #define FLAG_DEFEATED_HO_OH                  0x1DC
+ #define FLAG_DEFEATED_LUGIA                  0x1DD
+ 
+-#define FLAG_MERIDIAN_DOUBLE_SLUICE_CINDER  0x1DE
++#define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
+ #define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
+ #define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
+-#define FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED 0x1E1 // Reserved for development save bookkeeping.
++#define FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED 0x1E1 // Legacy development migration retired before RC1.
++#define FLAG_MERIDIAN_DOUBLE_SLUICE_CINDER   FLAG_MERIDIAN_ROUTE1_EXPANSION_MIGRATED
+ #define FLAG_MERIDIAN_CAUSEWAY_EXPANSION_MIGRATED 0x1E2 // Reserved for development save bookkeeping.
+ #define FLAG_MERIDIAN_CAUSEWAY_BERRIES_PLANTED 0x1E3
+ 
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index abfe6802..bd26860c 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19085,7 +19085,7 @@ Ability: Steam Engine
+ - Rapid Spin
+ 
+ Torkoal
+-Level: 27
++Level: 26
+ - Flame Wheel
+ - Clear Smog
+ - Ember
