@@ -1,6 +1,6 @@
 # Length pass zoning packet
 
-**Claude, 2026-12-04. Waiting for Vic's approval.** This is the one packet for the whole [length pass](LENGTH_PASS.md), as [Working pace](../standards/WORKING_PACE.md) asks. For each site it lists the entrances, the unlock, the rewards, the footprint and any existing walkable cell that changes. Sol's level bands come with it as a separate table. The asset check was done against native renders in `.local/qa/claude-length/ref/`.
+**Claude, 2026-12-04. Approved by Vic the same day.** Vic also asked that Emerald assets be reused wherever they make sense, indoors and outdoors: native buildings, set pieces and tilesets on the new outdoor maps, and native Emerald room layouts for interiors when one fits, such as the Weather Institute floors for the Storm Station or the standard clinic and houses. This is the one packet for the whole [length pass](LENGTH_PASS.md), as [Working pace](../standards/WORKING_PACE.md) asks. For each site it lists the entrances, the unlock, the rewards, the footprint and any existing walkable cell that changes. Sol's level bands come with it as a separate table. The asset check was done against native renders in `.local/qa/claude-length/ref/`.
 
 ## Summary of changes to existing maps
 
