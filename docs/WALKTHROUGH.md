@@ -84,7 +84,7 @@ Enter Coldrun Gym and use the winter intake to cross the reservoir footbridge to
 
 Head east from Coldrun Village through Coldrun Pass and Pass Tunnel (pick up the Dragon Fang inside) to arrive in Crown Landing.
 
-Battle your rival in town, then browse Crown Landing Market for Dusk Stones, Razor Claws, high-power TMs (including Fire Blast, Thunder, Blizzard, Solar Beam, Play Rough, Dragon Pulse, Nasty Plot, and Dragon Dance), and the daily Pokémon Lottery Corner. Visit Ansel in House A if you want to trade a Coldrun Icehouse Spheal for Graveler (which evolves into Golem on arrival), check the Tutor House, and stop by the Battle Hall for a preview of the postgame Gauntlet.
+Battle your rival in town. Their Kirlia has evolved into Gardevoir, so bring Poison, Steel or Ghost moves again. Then browse Crown Landing Market for Dusk Stones, Razor Claws, high-power TMs (including Fire Blast, Thunder, Blizzard, Solar Beam, Play Rough, Dragon Pulse, Nasty Plot, and Dragon Dance), and the daily Pokémon Lottery Corner. Visit Ansel in House A if you want to trade a Coldrun Icehouse Spheal for Graveler (which evolves into Golem on arrival), check the Tutor House, and stop by the Battle Hall for a preview of the postgame Gauntlet.
 
 Meet Iona inside the Chart House to match Mina's log to the storm over Hush Trench and receive HM03 Surf along with trench clearance. Once you have Surf, visit the Ferry Office to receive a gift Lapras.
 
