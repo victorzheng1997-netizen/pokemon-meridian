@@ -6,6 +6,7 @@
 #include "pokemon_storage_system.h"
 #include "overworld.h"
 #include "random.h"
+#include "constants/battle.h"
 #include "constants/flags.h"
 #include "constants/game_stat.h"
 #include "constants/species.h"
@@ -21,7 +22,7 @@ bool32 MeridianTradeChartard(void)
      || CountPartyNonEggMons() < 2)
         return FALSE;
 
-    struct Pokemon *mon = &gPlayerParty[slot];
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
     if (GetMonData(mon, MON_DATA_IS_EGG) || GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
         return FALSE;
 

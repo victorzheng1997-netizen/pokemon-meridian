@@ -55511,11 +55511,10 @@ diff --git a/src/field_effect.c b/src/field_effect.c
 diff --git a/data/specials.inc b/data/specials.inc
 --- a/data/specials.inc
 +++ b/data/specials.inc
-@@ -664,3 +664,5 @@
+@@ -664,3 +664,4 @@
  	def_special MeridianGetTrainingPrize
  	def_special MeridianHyperTrainingStatus
  	def_special MeridianHyperTrainForCap
-+	def_special CountPartyNonEggMons
 +	def_special MeridianTradeChartard
 diff --git a/include/constants/flags.h b/include/constants/flags.h
 --- a/include/constants/flags.h
