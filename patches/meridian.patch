@@ -56424,3 +56424,16 @@ index 5323e65d..4ebbc242 100644
      InitTrainerBattleParameter();
      gPartnerTrainerId = 0;
  }
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 5b6df944..d8767694 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19085,7 +19085,7 @@ Ability: Steam Engine
+ - Rapid Spin
+ 
+ Torkoal
+-Level: 26
++Level: 27
+ - Flame Wheel
+ - Clear Smog
+ - Ember
