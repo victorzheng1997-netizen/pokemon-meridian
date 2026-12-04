@@ -56303,19 +56303,6 @@ index 817e5536..e3dd7cc6 100644
      }
  
      STATIC_ASSERT(MERIDIAN_DOUBLE_REMATCH_FLAGS_END - MERIDIAN_DOUBLE_REMATCH_FLAGS_START
-diff --git a/include/constants/map_event_ids.h b/include/constants/map_event_ids.h
-index 8d58b8a0..498ee519 100644
---- a/include/constants/map_event_ids.h
-+++ b/include/constants/map_event_ids.h
-@@ -679,6 +679,8 @@
- #define LOCALID_MERIDIAN_CINDER_FOREMAN 1
- #define LOCALID_MERIDIAN_CINDER_DOCKHAND 2
- #define LOCALID_MERIDIAN_CREW_MATE 3
-+#define LOCALID_MERIDIAN_CINDER_BEA 4
-+#define LOCALID_MERIDIAN_CINDER_LEN 5
- 
- // MAP_MERIDIAN_CINDER_SHED
- #define LOCALID_MERIDIAN_RUSK 1
 diff --git a/src/data/trainers.party b/src/data/trainers.party
 index 130c04f2..abfe6802 100644
 --- a/src/data/trainers.party
