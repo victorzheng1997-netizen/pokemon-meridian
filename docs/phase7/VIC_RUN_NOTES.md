@@ -28,6 +28,8 @@ FB1 (`c1dbff0b`) and FB2 (`9127bb64`, story only) are installed on Vic's Desktop
 
 Clock: Badge 4 at 5h30m (12-04, Trainer Card). Badge 1 was 2h15m, so Badges 2–4 took about 65 minutes each.
 
+Length pass (Vic, 12-04): Vic plays at normal speed and fights every optional trainer. Sol's audit (`.local/qa/sol-playtime/REPORT.md`) found Badges 5–8 thinnest, Badge 6 → 7 most of all. Vic picked: detour signposting, the Copperline storm-watch job, the Icehouse pressure test, a second Relay HQ job, and a new Sluice story dungeon in the Badge 6 → 7 leg. Not picked: the puzzle house and habitat jobs. Estimate +1.5–2.5h for Vic. Not started.
+
 | # | Note | Owner | Class | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Reedbud: Vic couldn't tell how to lower the plank. Bess stands at (18,15), right in front of the sluice wheel (bg event at (18,14)), so the wheel reads as something on her head. Move Bess off the wheel's column and make the wheel read clearly. Vic also wants a sound effect when the wheel turns and the plank drops | Sol (Bess's coordinates, spin, sound) + Claude (wheel tile) | should-fix | Vic said go. Wheel tile done `c6559d4a`, Sol finishes it in FB3 |
