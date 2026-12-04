@@ -9,7 +9,7 @@ Vic reached Badge 4 at 5h30m on the Trainer Card. He plays at normal speed and f
 Sol's audit found the problem after Badge 5. Meridian has as many required fights as Emerald in that stretch, but much less to do between them:
 
 - From Badge 6 to Badge 8, Emerald runs the player through about 37 story-dungeon maps. Meridian has four.
-- **Badge 6 → 7 is the thinnest leg.** It has one route, two required fights and a bridge rescue. Yet Halda's ace is Lv. 33 and Corwin's is Lv. 42, a 9-level jump. The leg's content is too thin to earn those levels.
+- **Badge 6 → 7 is the thinnest leg.** It has one route, two required fights and a bridge rescue. Yet Halda's ace is Lv. 36 and Corwin's is Lv. 45 (FB13), a 9-level jump. The leg's content is too thin to earn those levels.
 - **Badge 7 → 8 has the largest gap against Emerald.** It is a single route, Cloudstep Path, into Coldrun.
 
 Vic wants **a few more hours, mostly in the main story**: more journey, not more grinding.
@@ -86,7 +86,7 @@ This leg gets the biggest change and becomes its own small act: **the storm that
 
 **VANE.** He is not at the mast. Instead, the rival finds a note in his hand on the deck: "Hold the ridge. No boat on the water tonight." It shows he knew the storm would go somewhere.
 
-**Level band.** The trainers sit between Halda (33) and Corwin (42), climbing from the yard to the deck. BRIGID's ace is about Lv. 40. Vic sets the final numbers.
+**Level band.** The trainers sit between Halda (36) and Corwin (45), climbing from the yard to the deck. BRIGID's ace is about Lv. 40. Vic sets the final numbers.
 
 ### Badge 7 → 8: Highmoor → Cloudstep Path → **Sleetfold** → **Frostline Trail** → Coldrun (Petra)
 
@@ -113,7 +113,7 @@ This is the new stretch of main road. It is the **17th settlement**.
 
 **Gate.** The Station is required. Its crew blocks the Frostline Trail gate until BRIGID stands down. Saves that already have Badge 8, or are already in Coldrun, skip the gate. Sol picks the exact exemption flags.
 
-**Level band.** The trainers sit between Corwin (42) and Petra (46). BRIGID's second ace is about Lv. 45. Petra may need +1 or +2 if the new EXP puts the player too far ahead. Vic decides.
+**Level band.** The trainers sit between Corwin (45) and Petra (49). BRIGID's second ace is about Lv. 45. **Vic's decision (2026-12-04): raise the bosses only.** Leaders from Halda on, BRIGID ×2, the rivals, VANE, the Elite Four and Iona sit 1–2 levels below the modelled Exp. Share-on starter. Ordinary trainers keep their levels. See [LENGTH_PASS_CURVE.md](LENGTH_PASS_CURVE.md).
 
 #### Coldrun connection
 
