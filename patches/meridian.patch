@@ -76363,3 +76363,126 @@ index ade92369..66d81478 100644
                },
                {
                  "min_level": 11,
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index 355a1cf1..79a7576a 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1723,6 +1723,20 @@
+
+ #define FLAGS_COUNT (DAILY_FLAGS_END + 1)
+
++// Permanent length-pass flags are stored in the appended SaveBlock3 bank.
++#define MERIDIAN_LENGTH_FLAGS_START 0x960
++#define MERIDIAN_LENGTH_FLAGS_END 0x99F
++#define MERIDIAN_LENGTH_FLAGS_BYTES ((MERIDIAN_LENGTH_FLAGS_END - MERIDIAN_LENGTH_FLAGS_START + 1) / 8)
++#define MERIDIAN_LENGTH_TRAINER_FIRST 1073
++#define MERIDIAN_LENGTH_TRAINER_LAST 1107
++#define FLAG_MERIDIAN_LENGTH_MAST_DONE                    0x983
++#define FLAG_MERIDIAN_LENGTH_STATION_DONE                 0x984
++#define FLAG_MERIDIAN_LENGTH_VANE_STATION_SEEN            0x985
++#define FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION            0x986
++#define FLAG_VISITED_MERIDIAN_SLEETFOLD                   0x987
++#define FLAG_ITEM_MERIDIAN_LENGTH_MAST_SHED               0x988
++#define FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_TARN          0x989
++
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+ #define FLAG_HIDE_MAP_NAME_POPUP                (SPECIAL_FLAGS_START + 0x0)
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+index 6896e918..33c7d2b3 100644
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1101,8 +1101,44 @@
+
+ #define TRAINER_MERIDIAN_DOUBLE_SLUICE_CINDER                   1072
+
+-#define TRAINERS_COUNT_EMERALD     1073
+-#define MAX_TRAINERS_COUNT_EMERALD 1073
++#define TRAINER_MERIDIAN_LENGTH_COPPERHOLD_JUNIOR_1              1073
++#define TRAINER_MERIDIAN_LENGTH_COPPERHOLD_JUNIOR_2              1074
++#define TRAINER_MERIDIAN_LENGTH_MAST_CREW_01                     1075
++#define TRAINER_MERIDIAN_LENGTH_MAST_CREW_02                     1076
++#define TRAINER_MERIDIAN_LENGTH_MAST_CREW_03                     1077
++#define TRAINER_MERIDIAN_LENGTH_MAST_CREW_04                     1078
++#define TRAINER_MERIDIAN_LENGTH_MAST_CREW_05                     1079
++#define TRAINER_MERIDIAN_LENGTH_MAST_CREW_06                     1080
++#define TRAINER_MERIDIAN_LENGTH_MAST_CREW_07                     1081
++#define TRAINER_MERIDIAN_LENGTH_MAST_CREW_08                     1082
++#define TRAINER_MERIDIAN_LENGTH_MAST_CREW_09                     1083
++#define TRAINER_MERIDIAN_LENGTH_MAST_CREW_10                     1084
++#define TRAINER_MERIDIAN_BRIGID_MAST                             1085
++#define TRAINER_MERIDIAN_LENGTH_HIGHMOOR_JUNIOR_1                1086
++#define TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_01                1087
++#define TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_02                1088
++#define TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_03                1089
++#define TRAINER_MERIDIAN_LENGTH_STATION_CREW_01                  1090
++#define TRAINER_MERIDIAN_LENGTH_STATION_CREW_02                  1091
++#define TRAINER_MERIDIAN_LENGTH_STATION_CREW_03                  1092
++#define TRAINER_MERIDIAN_LENGTH_STATION_CREW_04                  1093
++#define TRAINER_MERIDIAN_LENGTH_STATION_CREW_05                  1094
++#define TRAINER_MERIDIAN_LENGTH_STATION_CREW_06                  1095
++#define TRAINER_MERIDIAN_LENGTH_STATION_CREW_07                  1096
++#define TRAINER_MERIDIAN_LENGTH_STATION_CREW_08                  1097
++#define TRAINER_MERIDIAN_BRIGID_STATION                          1098
++#define TRAINER_MERIDIAN_LENGTH_FROSTLINE_01                     1099
++#define TRAINER_MERIDIAN_LENGTH_FROSTLINE_02                     1100
++#define TRAINER_MERIDIAN_LENGTH_FROSTLINE_03                     1101
++#define TRAINER_MERIDIAN_LENGTH_FROSTLINE_04                     1102
++#define TRAINER_MERIDIAN_LENGTH_FROSTLINE_05                     1103
++#define TRAINER_MERIDIAN_LENGTH_FROSTLINE_06                     1104
++#define TRAINER_MERIDIAN_LENGTH_FROSTLINE_07                     1105
++#define TRAINER_MERIDIAN_LENGTH_FROSTLINE_08                     1106
++#define TRAINER_MERIDIAN_LENGTH_COLDRUN_JUNIOR_1                 1107
++
++#define TRAINERS_COUNT_EMERALD     1108
++#define MAX_TRAINERS_COUNT_EMERALD 1108
+
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/include/global.h b/include/global.h
+index 0cb4dd03..2405b5b6 100644
+--- a/include/global.h
++++ b/include/global.h
+@@ -273,6 +273,7 @@ struct SaveBlock3
+ #if USE_DEXNAV_SEARCH_LEVELS == TRUE
+     u8 dexNavSearchLevels[DEXNAV_SEARCH_LEVEL_CAPACITY]; // Index is regional Dex number minus one.
+ #endif
++    u8 meridianLengthFlags[MERIDIAN_LENGTH_FLAGS_BYTES] ALIGNED(4);
+ }; /* max size 1624 bytes */
+
+ extern struct SaveBlock3 *gSaveBlock3Ptr;
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+index e3dd7cc6..ff210b86 100644
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1128,6 +1128,12 @@ u16 GetTrainerDefeatFlag(u16 trainerId)
+
+     STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_2_END < TRAINER_FLAGS_START, MeridianTrainerBankTwoBeforeLegacy);
+     STATIC_ASSERT(MERIDIAN_TRAINER_FLAGS_END < DAILY_FLAGS_START, MeridianTrainerBankOneBeforeDaily);
++    STATIC_ASSERT(MERIDIAN_LENGTH_FLAGS_START % 8 == 0, MeridianLengthFlagByteAligned);
++    STATIC_ASSERT(MERIDIAN_LENGTH_FLAGS_START >= FLAGS_COUNT, MeridianLengthBankAfterDaily);
++    STATIC_ASSERT(MERIDIAN_LENGTH_FLAGS_START + MERIDIAN_LENGTH_TRAINER_LAST - MERIDIAN_LENGTH_TRAINER_FIRST
++                  < FLAG_MERIDIAN_LENGTH_MAST_DONE, MeridianLengthTrainerFlagsBeforeStory);
++    if (trainerId >= MERIDIAN_LENGTH_TRAINER_FIRST && trainerId <= MERIDIAN_LENGTH_TRAINER_LAST)
++        return MERIDIAN_LENGTH_FLAGS_START + trainerId - MERIDIAN_LENGTH_TRAINER_FIRST;
+     if (trainerId >= MERIDIAN_TRAINER_BANK_2_FIRST_ID && trainerId < TRAINER_MERIDIAN_REMNANT_TERA)
+         return MERIDIAN_TRAINER_FLAGS_2_START + trainerId - MERIDIAN_TRAINER_BANK_2_FIRST_ID;
+     if (trainerId >= LEGACY_TRAINER_FLAGS_COUNT_EMERALD && trainerId < MERIDIAN_TRAINER_BANK_2_FIRST_ID)
+diff --git a/src/event_data.c b/src/event_data.c
+index c90ef5de..6b802d2b 100644
+--- a/src/event_data.c
++++ b/src/event_data.c
+@@ -208,8 +208,12 @@ u8 *GetFlagPointer(u16 id)
+ {
+     if (id == 0)
+         return NULL;
+-    else if (id < SPECIAL_FLAGS_START)
++    else if (id < FLAGS_COUNT)
+         return &gSaveBlock1Ptr->flags[id / 8];
++    else if (id >= MERIDIAN_LENGTH_FLAGS_START && id <= MERIDIAN_LENGTH_FLAGS_END)
++        return &gSaveBlock3Ptr->meridianLengthFlags[(id - MERIDIAN_LENGTH_FLAGS_START) / 8];
++    else if (id < SPECIAL_FLAGS_START)
++        return NULL;
+ #if TESTING
+     else if (id >= TESTING_FLAGS_START)
+         return &sTestFlags[(id - TESTING_FLAGS_START) / 8];

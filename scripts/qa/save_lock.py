@@ -46,6 +46,15 @@ CONTRACT_CONSTANTS = """
     OBJECT_EVENTS_COUNT NUM_TASKS MAP_OFFSET TEMP_FLAGS_END TEMP_VARS_START TEMP_VARS_END
     MAPGRID_COLLISION_MASK MAPGRID_ELEVATION_MASK MAPGRID_ELEVATION_SHIFT MAPGRID_UNDEFINED
 """.split()
+# The length pass adds one permanent bank without expanding SaveBlock1's flag
+# array. These constants are absent from the paired RC1 and FB13 headers.
+LENGTH_BANK_CONSTANTS = {
+    "MERIDIAN_LENGTH_FLAGS_START": 0x960,
+    "MERIDIAN_LENGTH_FLAGS_END": 0x99F,
+    "MERIDIAN_LENGTH_TRAINER_FIRST": 1073,
+    "MERIDIAN_LENGTH_TRAINER_LAST": 1107,
+}
+LENGTH_BANK_FIELD = "meridianLengthFlags"
 SAVED_STRUCTS = """
     SaveBlock1 SaveBlock2 SaveBlock3 PokemonStorage Bag ItemSlot Pokemon BoxPokemon
     PokemonSubstruct0 PokemonSubstruct1 PokemonSubstruct2 PokemonSubstruct3
@@ -138,7 +147,8 @@ def probe(build):
                            and not name.startswith(("ITEM_USE_", "ITEM_TYPE_"))]
     categories["rematch_ids"] = [name for name in categories["rematch_ids"]
                                   if name not in {"REMATCH_TABLE_ENTRIES", "REMATCHES_COUNT"}]
-    constants = sorted(set(CONTRACT_CONSTANTS) | {name for group in categories.values() for name in group})
+    constants = sorted(set(CONTRACT_CONSTANTS) | (LENGTH_BANK_CONSTANTS.keys() & names)
+                       | {name for group in categories.values() for name in group})
     map_header = (build.engine / "include/constants/map_groups.h").read_text()
     constants = sorted(set(constants) | set(re.findall(r"(?m)^\s*(MAP_\w+)\s*=", map_header)))
     source = headers + "\nconst unsigned save_probe[] = {\n"
@@ -424,7 +434,8 @@ def extract(build):
     group_ids, maps = read_maps(build, layouts, values)
     specials, opcodes = read_script_slots(build)
     compiled_layout_ids(build, values)
-    contract = {"schema": SCHEMA_VERSION, "constants": {name: values[name] for name in CONTRACT_CONSTANTS}}
+    constant_names = set(CONTRACT_CONSTANTS) | (values.keys() & LENGTH_BANK_CONSTANTS.keys())
+    contract = {"schema": SCHEMA_VERSION, "constants": {name: values[name] for name in constant_names}}
     for kind, names in categories.items():
         contract[kind] = {name: values[name] for name in names}
     contract.update(specials=specials, script_slots=opcodes, map_groups=group_ids, maps=maps,
@@ -484,11 +495,47 @@ def renamed_unused_flags(locked, new):
     return renamed
 
 
+def with_length_bank(locked):
+    """Expected one-time growth of the FB13 contract. All other fields stay pinned."""
+    constants = locked["constants"]
+    first = LENGTH_BANK_CONSTANTS["MERIDIAN_LENGTH_TRAINER_FIRST"]
+    last = LENGTH_BANK_CONSTANTS["MERIDIAN_LENGTH_TRAINER_LAST"]
+    start = LENGTH_BANK_CONSTANTS["MERIDIAN_LENGTH_FLAGS_START"]
+    end = LENGTH_BANK_CONSTANTS["MERIDIAN_LENGTH_FLAGS_END"]
+    if (constants["TRAINERS_COUNT_EMERALD"] != first or constants["FLAGS_COUNT"] != start
+            or constants["DAILY_FLAGS_END"] != start - 1):
+        raise ValueError("Length bank expects the original Trainer count and a free range above the daily bank")
+    block = locked["structures"]["SaveBlock3"]
+    width = (end - start + 1) // 8
+    used, limit, spare = locked["flash"]["budgets"]["SaveBlock3"]
+    if block["size"] != 0x170 or used != block["size"] or width > spare:
+        raise ValueError("Length bank expects the FB13 SaveBlock3 prefix and eight spare bytes")
+    structures = locked["structures"] | {
+        "SaveBlock3": {
+            "size": used + width,
+            "fields": block["fields"] | {LENGTH_BANK_FIELD: [used, width]},
+        },
+    }
+    flash = locked["flash"] | {"budgets": locked["flash"]["budgets"] | {
+        "SaveBlock3": [used + width, limit, spare - width],
+    }}
+    return locked | {
+        "constants": constants | LENGTH_BANK_CONSTANTS | {"TRAINERS_COUNT_EMERALD": last + 1},
+        "structures": structures,
+        "flash": flash,
+    }
+
+
 def changes(locked, current):
     """Compare existing entries and check additions against released ID tails."""
     if locked.get("schema") != current.get("schema"):
         return [f"schema: expected {locked.get('schema')!r}, got {current.get('schema')!r}"]
     errors = []
+    expanding = bool(LENGTH_BANK_CONSTANTS.keys() & current["constants"].keys()
+                     and not LENGTH_BANK_CONSTANTS.keys() & locked["constants"].keys())
+    if expanding:
+        locked = with_length_bank(locked)
+    has_length_bank = LENGTH_BANK_CONSTANTS.keys() <= locked["constants"].keys()
 
     def fixed(path, old, new):
         if old != new:
@@ -568,7 +615,17 @@ def changes(locked, current):
             renamed = renamed_unused_flags(locked, new)
             old = {renamed.get(name, name): value for name, value in old.items()}
             allow = tail(dict(enumerate(used | {daily - 1})), additions, limit=end)
-            mapping(key, old, new, allow)
+            if has_length_bank:
+                bank_start = bounds["MERIDIAN_LENGTH_FLAGS_START"]
+                bank_end = bounds["MERIDIAN_LENGTH_FLAGS_END"]
+                trainer_bits = bounds["MERIDIAN_LENGTH_TRAINER_LAST"] - bounds["MERIDIAN_LENGTH_TRAINER_FIRST"] + 1
+                first_story_flag = bank_start + trainer_bits
+                occupied = {name: value for name, value in old.items() if first_story_flag <= value <= bank_end}
+                append_story = tail(occupied, additions, limit=bank_end)
+                mapping(key, old, new, lambda name, value: allow(name, value)
+                        or first_story_flag <= value and append_story(name, value))
+            else:
+                mapping(key, old, new, allow)
         elif key == "vars":
             mapping(key, old, new)
         elif key in limits:
@@ -578,7 +635,14 @@ def changes(locked, current):
             # Existing sentinels still prohibit assigning a new ID on top of them.
             taken = {index(value) for value in old.values()}
             at_end = tail(occupied, additions, index, limits[key])
-            mapping(key, old, new, lambda name, value: index(value) not in taken and at_end(name, value))
+            if key == "trainers" and has_length_bank:
+                first = locked["constants"]["MERIDIAN_LENGTH_TRAINER_FIRST"]
+                last = locked["constants"]["MERIDIAN_LENGTH_TRAINER_LAST"]
+                mapping(key, old, new, lambda name, value: first <= value <= last and at_end(name, value))
+                if expanding and set(additions.values()) != set(range(first, last + 1)):
+                    errors.append("trainers: the length bank must reserve every Trainer ID in its range")
+            else:
+                mapping(key, old, new, lambda name, value: index(value) not in taken and at_end(name, value))
         elif key in {"regional_dex", "tmhm_items"}:
             limit = (locked["structures"]["SaveBlock3"]["fields"]["dexNavSearchLevels"][1]
                      if key == "regional_dex" else None)

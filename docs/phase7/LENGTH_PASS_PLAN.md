@@ -55,18 +55,18 @@ These are the failure modes most likely to bite a real player that no single tas
 
 It also covers about 32 trainers, the story flags for each site (Mast done, Station done, the storm-watch steps, the Relay HQ steps, the Icehouse test, BRIGID ×2 and VANE's scene), Sleetfold's visited flag, its heal location and the two dormant map sections.
 
-- [ ] **Step 1:** write the reservation table, listing each ID with its value, owner task and purpose. Send it to Claude for review.
-- [ ] **Step 2:** extend the lock checker. Add a check proving that an appended flag passes, that changing an existing flag fails, and that a trainer added at the next ID gets a defeat flag outside the daily bank.
-- [ ] **Step 3:** run `python3 scripts/qa/save_lock.py check` on the unchanged FB13 build. **Expected:** PASS.
-- [ ] **Step 4:** add the flag bank and trainer range to the patch, build once in a private engine copy, and run `save_lock.py check`. **Expected:** PASS, with only appended entries reported.
-- [ ] **Step 5:** run `python3 scripts/qa/save-carryover.py --a-rom <FB13> --b-rom <new>` on Vic's FB13 save and the RC fixtures in `.local/rc1/saves/`. **Expected:** every save loads with the same position, party, badges and flags.
-- [ ] **Step 6:** Claude reviews the lock diff. Run `save_lock.py write` and commit by path.
+- [x] **Step 1:** write the reservation table, listing each ID with its value, owner task and purpose. Send it to Claude for review.
+- [x] **Step 2:** extend the lock checker. Add a check proving that an appended flag passes, that changing an existing flag fails, and that a trainer added at the next ID gets a defeat flag outside the daily bank.
+- [x] **Step 3:** run `python3 scripts/qa/save_lock.py check` on the unchanged FB13 build. **Expected:** PASS.
+- [x] **Step 4:** add the flag bank and trainer range to the patch, build once in a private engine copy, and run `save_lock.py check`. **Expected:** PASS, with only appended entries reported.
+- [x] **Step 5:** run `python3 scripts/qa/save-carryover.py --a-rom <FB13> --b-rom <new>` on Vic's FB13 save and the RC fixtures in `.local/rc1/saves/`. **Expected:** every save loads with the same position, party, badges and flags.
+- [x] **Step 6:** Claude reviews the lock diff. Run `save_lock.py write` and commit by path.
 
 ### Task 2: Level bands (Sol proposes, Vic decides)
 
 **Files:** a new section in `docs/phase7/LENGTH_PASS_IDS.md`.
 
-- [ ] **Step 1:** model the new trainers using `python3 scripts/level-curve.py --expansion` for both Exp. Share settings. Propose a band for each site:
+- [x] **Step 1:** model the new trainers using `python3 scripts/level-curve.py --expansion` for both Exp. Share settings. Propose a band for each site:
   - Mast: 34–40, with BRIGID's ace about 40;
   - Signal Tower 4F: 42–43;
   - Storm Station: 42–45, with BRIGID's ace about 45;

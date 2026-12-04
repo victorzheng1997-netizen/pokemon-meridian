@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Regression checks for the append-only length-pass save bank."""
+
+from copy import deepcopy
+import unittest
+
+from save_lock import changes, with_length_bank
+
+
+class LengthBankTest(unittest.TestCase):
+    def setUp(self):
+        self.frozen = {
+            "schema": 2,
+            "maps": {},
+            "map_groups": {},
+            "constants": {
+                "TRAINERS_COUNT_EMERALD": 1073,
+                "FLAGS_COUNT": 2400,
+                "DAILY_FLAGS_START": 2336,
+                "DAILY_FLAGS_END": 2399,
+                "TRAINER_FLAGS_START": 1280,
+            },
+            "structures": {"SaveBlock3": {"size": 368, "fields": {"dexNavChain": [0, 1]}}},
+            "flash": {"budgets": {"SaveBlock3": [368, 1624, 1256]}, "chunks": [[0, 100]]},
+            "flags": {"FLAG_EXISTING": 0x288},
+            "trainers": {"TRAINER_EXISTING": 1072},
+        }
+        self.candidate = deepcopy(with_length_bank(self.frozen))
+        self.candidate["trainers"].update({f"TRAINER_NEW_{i}": 1073 + i for i in range(35)})
+        self.candidate["flags"]["FLAG_MERIDIAN_LENGTH_MAST_DONE"] = 0x983
+
+    def test_accepts_frozen_and_appended_bank(self):
+        self.assertEqual(changes(self.frozen, self.frozen), [])
+        self.assertEqual(changes(self.frozen, self.candidate), [])
+        later = deepcopy(self.candidate)
+        later["flags"]["FLAG_LENGTH_NEXT_REWARD"] = 0x984
+        self.assertEqual(changes(self.candidate, later), [])
+
+    def test_rejects_moved_existing_flag(self):
+        self.candidate["flags"]["FLAG_EXISTING"] += 1
+        self.assertTrue(any(error.startswith("flags.FLAG_EXISTING:")
+                            for error in changes(self.frozen, self.candidate)))
+
+    def test_rejects_unreserved_trainer_or_overlapping_flag(self):
+        del self.candidate["trainers"]["TRAINER_NEW_0"]
+        self.candidate["trainers"]["TRAINER_OUTSIDE"] = 1108
+        self.candidate["flags"]["FLAG_COLLIDES_WITH_DEFEAT"] = 0x960
+        errors = changes(self.frozen, self.candidate)
+        for prefix in ("trainers:", "trainers.TRAINER_OUTSIDE:", "flags.FLAG_COLLIDES_WITH_DEFEAT:"):
+            self.assertTrue(any(error.startswith(prefix) for error in errors), errors)
+
+    def test_first_trainer_defeat_bit_is_permanent(self):
+        constants = self.candidate["constants"]
+        self.assertTrue(constants["DAILY_FLAGS_START"] <= 1280 + 1073 <= constants["DAILY_FLAGS_END"])
+        self.assertEqual(constants["MERIDIAN_LENGTH_FLAGS_START"], 0x960)
+        self.assertEqual(constants["MERIDIAN_LENGTH_TRAINER_FIRST"], self.candidate["trainers"]["TRAINER_NEW_0"])
+        self.assertGreater(constants["MERIDIAN_LENGTH_FLAGS_START"], constants["DAILY_FLAGS_END"])
+        self.candidate["constants"]["MERIDIAN_LENGTH_FLAGS_START"] = constants["DAILY_FLAGS_START"]
+        self.assertTrue(any(error.startswith("constants.MERIDIAN_LENGTH_FLAGS_START:")
+                            for error in changes(self.frozen, self.candidate)))
+
+    def test_rejects_shifted_fields_and_flash_geometry(self):
+        self.candidate["structures"]["SaveBlock3"]["fields"]["dexNavChain"] = [8, 1]
+        self.candidate["flash"]["chunks"][0][1] += 4
+        errors = changes(self.frozen, self.candidate)
+        self.assertTrue(any(error.startswith("structures.SaveBlock3.fields.dexNavChain:") for error in errors))
+        self.assertTrue(any(error.startswith("flash:") for error in errors))
+
+    def test_pins_new_contract_after_freeze(self):
+        later = deepcopy(self.candidate)
+        later["constants"]["TRAINERS_COUNT_EMERALD"] += 1
+        self.assertTrue(any(error.startswith("constants.TRAINERS_COUNT_EMERALD:")
+                            for error in changes(self.candidate, later)))
+
+
+if __name__ == "__main__":
+    unittest.main()
