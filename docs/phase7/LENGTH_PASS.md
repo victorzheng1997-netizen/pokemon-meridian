@@ -1,6 +1,6 @@
 # Length pass: Badges 5–8 (design draft)
 
-**Status: draft for Vic's approval, 2026-12-04.** Nothing is built. Claude wrote this design after Sol's [pacing audit](../../.local/qa/sol-playtime/REPORT.md) and Vic's choices in chat. Working names are marked *(working name)*, and Vic can rename them.
+**Status: approved by Vic, 2026-12-04** (scope, names and the append-only save-lock extension). Nothing is built yet. Claude wrote this design after Sol's [pacing audit](../../.local/qa/sol-playtime/REPORT.md) and Vic's choices in chat. Working names are marked *(working name)*, and Vic can rename them.
 
 ## Why
 
