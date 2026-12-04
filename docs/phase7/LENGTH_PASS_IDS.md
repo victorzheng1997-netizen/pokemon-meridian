@@ -70,6 +70,8 @@ Prefixed names below use `TRAINER_MERIDIAN_`. Site counts reserve ten Mast, thre
 | `LENGTH_FROSTLINE_08` | 1106 | `0x981` | 14 | Frostline trainer 8 |
 | `LENGTH_COLDRUN_JUNIOR_1` | 1107 | `0x982` | 14 | Coldrun junior |
 
+The live partner IDs now start at `MAX_TRAINERS_COUNT` (1108), which gives the length-pass trainer IDs their own range. The recorded-battle `partnerId` field still stores 1072–1075. The engine converts that field when writing or playing a recording.
+
 ## Story, travel and items
 
 | Reservation | Value | Plan task | Purpose |
@@ -81,7 +83,8 @@ Prefixed names below use `TRAINER_MERIDIAN_`. Site counts reserve ten Mast, thre
 | `FLAG_VISITED_MERIDIAN_SLEETFOLD` | `0x987` | 14 | Unlocks Sleetfold Fly. |
 | `FLAG_ITEM_MERIDIAN_LENGTH_MAST_SHED` | `0x988` | 9 | One-time supply reward. |
 | `FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_TARN` | `0x989` | 14 | One-time tarn reward. |
-| Remaining bank tail | `0x98A–0x99F` | 9, 14 | 22 reserved bits for finalized site events and one-time rewards. Assign by appending named flags. |
+| `FLAG_ITEM_MERIDIAN_LENGTH_RELAY_WORKER` | `0x98A` | 4 | Super Potion from the rescued Relay HQ worker. |
+| Remaining bank tail | `0x98B–0x99F` | 9, 14 | 21 reserved bits for finalized site events and one-time rewards. Assign by appending named flags. |
 | `HEAL_LOCATION_MERIDIAN_SLEETFOLD_CLINIC` | 56 | 14 | Append after Gull's Rest (55). Saves retain heal destinations as warp data. |
 | `MAPSEC_MERIDIAN_SLEETFOLD` | `0x4B` | 14 | Reuse the dormant `MAPSEC_FIERY_PATH2` entry and assign Town Map cell (13, 2). |
 | `MAPSEC_MERIDIAN_FROSTLINE_TRAIL` | `0x4D` | 14 | Reuse the dormant `MAPSEC_JAGGED_PASS2` entry and assign cell (12, 2). |

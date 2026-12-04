@@ -43,9 +43,9 @@ script MeridianCopperhold_Tramkeeper {
     } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
         msgbox(format("Hear that hum? That's the tram. Walk through the red door to board."), MSGBOX_NPC)
     } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
-        msgbox(format("The tram's dead. The whole line lost power last night.\pThe feed comes from the substation at the east end of the street.\pSomebody there ought to know what happened."), MSGBOX_NPC)
+        msgbox(format("The tram's dead. Try the substation at the east end of the street.\pGet their room power back first. Then they can put the street on."), MSGBOX_NPC)
     } else {
-        msgbox(format("The power's back! Now would you reset the three relays?\pOne by the clinic, one by the tram, and one just past the lower station."), MSGBOX_NPC)
+        msgbox(format("Hear that hum? The feed's back! Reset the relay by the clinic, the one by the tram and the one past the lower station.\pThen try the red door."), MSGBOX_NPC)
     }
 }
 

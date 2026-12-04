@@ -57,7 +57,7 @@ script MeridianBellmouth_DockWatch {
         msgbox(format("Fog's swallowed the harbor mouth again. Hold still a second.\pThree rings and you know there's a boat coming, even if you can't see the bow."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("If the signal's clear, you can turn a boat before you see the rocks."))
+            msgbox(format("Heading on to WRACKFORD?\nTake a day first!\pThe CLAY RIDGES reserve is just\nsouth, at the east end of CLAYTURN.\pFolks say a DRATINI swims there!\pAnd our museum can bring an old\nfossil back to life."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("WRACKFORD PORT? Put that manifest somewhere dry. Last time I went down there, the crew didn't even look up when the water hit their knees."))

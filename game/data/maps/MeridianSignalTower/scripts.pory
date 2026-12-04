@@ -35,7 +35,7 @@ script MeridianSignalTower_Hale {
     lock
     faceplayer
     if (defeated(TRAINER_MERIDIAN_SIGNAL_TOWER_HALE)) {
-        msgbox(format("HALE: Go on up. Mind the shaft on the next floor. The wind comes straight up it."))
+        call(MeridianSignalTower_HaleDirections)
     } elif (!flag(FLAG_BADGE07_GET)) {
         msgbox(format("HALE: CORWIN's orders. Nobody goes up in this storm.\pIf you want the stairs, take it up with him at the GYM."))
     } else {
@@ -54,7 +54,14 @@ script(local) MeridianSignalTower_HaleBattle {
     msgbox(format("HALE: A SUMMIT BADGE, eh? Then CORWIN's cleared you.\pBut I've stood watch here thirty years, and I test everyone who climbs. Show me your footing!"))
     trainerbattle_no_intro(TRAINER_MERIDIAN_SIGNAL_TOWER_HALE, MeridianSignalTower_HaleLost)
     setvar(VAR_TEMP_1, 1)
+    call(MeridianSignalTower_HaleDirections)
+}
+
+script(local) MeridianSignalTower_HaleDirections {
     msgbox(format("HALE: Go on up. Mind the shaft on the next floor. The wind comes straight up it."))
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("Got time before the snow?\nMOOR ROAD runs down to BELLMOUTH.\pThere's something by the tarn\nstones, and a latch gate at the end.\pAnd if you reach COLDRUN, the\nICEHOUSE keeps NEVER-MELT ICE\lon its far shelf."))
+    }
 }
 
 text MeridianSignalTower_HaleLost {

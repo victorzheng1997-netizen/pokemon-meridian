@@ -78,7 +78,7 @@ STUCK_STEPS = {
         {"title": "Getting the tram running", "steps": [
             "Enter Relay HQ. On 1F, press the big LOBBY SHORTCUT switch to open the blast door.",
             "Go down to B1F. Step on the green button: the green barriers drop and the blue one rises. TM24 Thunderbolt is on the switch floor.",
-            "Beat Vern, then Rusk by the generator. Read the power log on the console behind him; the feed comes back on.",
+            "Beat Vern, then Rusk. Use the console behind him to put the room power on and let the worker leave. Use the console again to restore the street feed and print the power log.",
             "Outside, reset the three tram relays: beside the clinic, beside the tram station and in the east yard.",
             "Step through the red door at the lower depot to ride up. The red door under the green roof up top rides back down.",
         ]},

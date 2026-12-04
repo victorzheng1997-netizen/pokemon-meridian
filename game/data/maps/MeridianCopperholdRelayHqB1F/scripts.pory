@@ -1,4 +1,10 @@
 mapscripts MeridianCopperholdRelayHqB1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || flag(FLAG_BADGE06_GET)) {
+            setflag(FLAG_TEMP_3)
+        }
+    }
+
     MAP_SCRIPT_ON_LOAD {
         if (flag(FLAG_MERIDIAN_RELAY_HQ_GREEN_PRESSED) || flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
             call(MeridianCopperholdRelayHqB1F_GreenDown)
@@ -91,7 +97,7 @@ script MeridianCopperholdRelayHqB1F_Rusk {
     if (!defeated(TRAINER_MERIDIAN_RELAY_HQ_RUSK)) {
         call(MeridianCopperholdRelayHqB1F_RuskBattle)
     } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
-        msgbox(format("RUSK: The log's on the console behind me. Go on. Read it."))
+        msgbox(format("RUSK: Use the console behind me. Give the crew room to get out first."))
     } else {
         msgbox(format("RUSK: The feed's back on. Your tram will run.\pI've got a call to make about Cal's shift. Go on, now."))
     }
@@ -101,7 +107,7 @@ script MeridianCopperholdRelayHqB1F_Rusk {
 script(local) MeridianCopperholdRelayHqB1F_RuskBattle {
     msgbox(format("RUSK: {PLAYER}. I should've known it'd be you.\pI got orders to keep this room shut until the inspectors come.\pFeed off, log locked.\pI don't like it. But my crew still needs paying. So let's get this over with."))
     trainerbattle_no_intro(TRAINER_MERIDIAN_RELAY_HQ_RUSK, MeridianCopperholdRelayHqB1F_RuskLost)
-    msgbox(format("RUSK: ...All right. The power log's on that console. Go ahead, read it.\pI already know what it says."))
+    msgbox(format("RUSK: All right. The console runs the room and the street feed. Put the room back on first.\pI want my crew out before you touch the log."))
     return
 }
 
@@ -111,26 +117,59 @@ text MeridianCopperholdRelayHqB1F_RuskLost {
 
 script MeridianCopperholdRelayHqB1F_PowerLog {
     lockall
-    if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+    if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || flag(FLAG_BADGE06_GET)) {
         msgbox(format("SUBSTATION POWER LOG\pOne line is blank. The next entry is an hour later."), MSGBOX_SIGN)
+        call(MeridianCopperholdRelayHqB1F_WorkerThanks)
     } elif (!defeated(TRAINER_MERIDIAN_RELAY_HQ_RUSK)) {
         applymovement(LOCALID_MERIDIAN_RELAY_HQ_RUSK, moves(face_right))
         waitmovement(0)
         msgbox(format("RUSK: Hey! Hands off that console."))
         call(MeridianCopperholdRelayHqB1F_RuskBattle)
+    } elif (var(VAR_TEMP_3) == 0) {
+        call(MeridianCopperholdRelayHqB1F_RestoreRoomPower)
     } else {
-        msgbox(format("SUBSTATION POWER LOG\pFEED NORMAL. FEED NORMAL. FEED NORMAL...\pOne line is blank.\pThe next entry is an hour later. FEED NORMAL, like nothing happened."))
-        msgbox(format("RUSK: Same as the berth records. A whole hour, gone.\pI checked those gauges myself. They were working when I left."))
-        msgbox(format("RUSK: Well. There's no reason to keep this feed off now."))
-        closemessage
-        playse(SE_PIN)
-        call(MeridianCopperholdRelayHqB1F_GeneratorOn)
-        special(DrawWholeMapView)
-        setflag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)
-        msgbox(format("RUSK flipped the red switch. The generator hummed back to life!"))
-        msgbox(format("RUSK: There. The street relays will hold now. Go and get your tram running."))
+        call(MeridianCopperholdRelayHqB1F_RestoreStreetFeed)
     }
     releaseall
+}
+
+script MeridianCopperholdRelayHqB1F_Worker {
+    msgbox(format("The room's on its own feed. Could you put some power through that panel? I'd like to get out of here."), MSGBOX_NPC)
+}
+
+script(local) MeridianCopperholdRelayHqB1F_RestoreRoomPower {
+    msgbox(format("FEED PANEL\pROOM SUPPLY: OFF.\pYou turned the room supply on."))
+    closemessage
+    playse(SE_PIN)
+    msgbox(format("WORKER: That's it! I'll get clear. Here, for the walk back."))
+    call(MeridianCopperholdRelayHqB1F_WorkerThanks)
+    closemessage
+    applymovement(LOCALID_MERIDIAN_RELAY_HQ_ROOM_WORKER, moves(walk_up, walk_left * 9))
+    waitmovement(0)
+    removeobject(LOCALID_MERIDIAN_RELAY_HQ_ROOM_WORKER)
+    setflag(FLAG_TEMP_3)
+    setvar(VAR_TEMP_3, 1)
+    msgbox(format("RUSK: He's clear. Use that same panel to send the power to the street. The printer should come on with it."))
+}
+
+script(local) MeridianCopperholdRelayHqB1F_RestoreStreetFeed {
+    msgbox(format("FEED PANEL\pROOM SUPPLY: ON.\pYou sent the power through to the street feed."))
+    closemessage
+    playse(SE_PIN)
+    call(MeridianCopperholdRelayHqB1F_GeneratorOn)
+    special(DrawWholeMapView)
+    setflag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)
+    msgbox(format("SUBSTATION POWER LOG\pFEED NORMAL. FEED NORMAL.\pOne line is blank. The next entry is an hour later."))
+    msgbox(format("RUSK: Same as the berth records. A whole hour, gone.\pWell, at least the street relays will hold now. Go get your tram running."))
+}
+
+script(local) MeridianCopperholdRelayHqB1F_WorkerThanks {
+    if (!flag(FLAG_ITEM_MERIDIAN_LENGTH_RELAY_WORKER)) {
+        giveitem(ITEM_SUPER_POTION)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_ITEM_MERIDIAN_LENGTH_RELAY_WORKER)
+        }
+    }
 }
 
 script MeridianCopperholdRelayHqB1F_Cora {

@@ -103,26 +103,26 @@ Under [Working pace](../standards/WORKING_PACE.md), Vic approves one zoning pack
 - The existing Relay HQ completion flag still marks the job done for older saves.
 - The intermediate steps use temporary state that resets safely on Continue.
 
-- [ ] **Step 1:** run `python3 scripts/qa/check-progression-gates.py` and `python3 scripts/qa/check-softlocks.py --inventory .local/qa/length/s1-softlocks.json`. **Expected:** PASS. A save past Halda isn't asked to redo the job.
-- [ ] **Step 2:** in mGBA, play the job from Vic's FB13 save once he holds at Badge 5. Save mid-job and Continue twice. **Expected:** the job resumes or resets, and the exit is reachable (Review focus 3).
+- [ ] **Step 1:** run `python3 scripts/qa/check-progression-gates.py` and `python3 scripts/qa/check-softlocks.py --inventory .local/qa/length/s1-softlocks.json`. **Expected:** PASS. The softlock inventory ran. The gate checker reached 5 of 157 maps and left 421 gates unproved, compared with 419 on FB13. In mGBA, the panel required Rusk's fight and a save past Halda could read the log without replaying the job.
+- [ ] **Step 2:** in mGBA, play the job from Vic's FB13 save once he holds at Badge 5. Save mid-job and Continue twice. **Expected:** the job resumes or resets, and the exit is reachable (Review focus 3). A disposable Relay HQ save passed this check with both native and pending-coordinate Continue. Vic's supplied FB13 copy was at Badge 4 and passed carry-over.
 
 ### Task 5: Copperhold Gym juniors (Sol, with Claude placing them)
 
 **Files:** `game/data/maps/MeridianCopperholdGym/map.json` and `scripts.pory`, the party data in `patches/meridian.patch`, and the Gym layout if a sight line needs a tile (Claude).
 
-- [ ] **Step 1:** add 2 juniors, for 6 non-leaders including Luce, at Task 2's levels. Run `python3 scripts/qa/check-trainer-legality.py` and `python3 scripts/validate-content.py`. **Expected:** PASS.
-- [ ] **Step 2:** exercise each fight once in mGBA. **Expected:** both start and finish, and the Gym's route to Halda stays open.
+- [x] **Step 1:** add 2 juniors, for 6 non-leaders including Luce, at Task 2's levels. Trainer legality and content validation passed.
+- [x] **Step 2:** won both fights in mGBA and verified their defeat flags after Continue. Walked from the entrance through the test-bay switch to Halda with both juniors undefeated.
 
 ### Task 6: Detour pointers (Sol drafts, Claude edits)
 
 **Files:** the Bellmouth east contact NPC script and the Highmoor watch keeper NPC script, both under `game/data/maps/`.
 
-- [ ] **Step 1:** add one line each, naming the detour, its reward and the way back. Gate them on the existing Badge 4 and Badge 7 flags. Run `python3 scripts/qa/check-text.py --report .local/qa/length/s1-text.md`. **Expected:** no errors.
+- [x] **Step 1:** added the approved lines at Bellmouth Dock Watch and Hale. Verified both sides of the badge gates in mGBA, including Hale's dialogue with his defeat flag set. Text validation found zero hard errors.
 
 ### Task 7: Slice 1 build, review and install (Sol builds, Claude reviews)
 
-- [ ] **Step 1:** announce the build, run `scripts/build-rom`, and record the ROM hash.
-- [ ] **Step 2:** run `save_lock.py check`, `python3 scripts/qa/smoke.py` and `save-carryover.py` against FB13 and the RC fixtures. **Expected:** all PASS.
+- [x] **Step 1:** announced and ran the shared build. ROM SHA-256 is `a85ea958fd2800e02b3fec6d62c86bf9f0d28b9fe681ce6b86e3c780e2570cf1`.
+- [x] **Step 2:** save lock and smoke passed. Vic's FB13 copy and all four RC fixtures passed carry-over, native Save and two repeat Continues. Live Salvage Rig battles loaded both partners after the runtime ID fix. Recorded battle playback remains unverified.
 - [ ] **Step 3:** Claude scores every changed map in `MAP_AUDIT.md`. **Expected:** 8 or more in every category.
 - [ ] **Step 4:** install on Vic's Desktop with his save carried over, rebuild the guide, and log the hash in the run notes. Commit by path. **Vic can now play to Badge 6.**
 

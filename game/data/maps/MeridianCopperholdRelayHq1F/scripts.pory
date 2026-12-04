@@ -33,7 +33,11 @@ script MeridianCopperholdRelayHq1F_DoorConsole {
 
 script MeridianCopperholdRelayHq1F_Drew {
     trainerbattle_single(TRAINER_MERIDIAN_RELAY_HQ_WORKER_1, MeridianCopperholdRelayHq1F_DrewIntro, MeridianCopperholdRelayHq1F_DrewLost)
-    msgbox(format("The turbines are fine. It's the feed downstairs that's off. Not my call, kid."), MSGBOX_NPC)
+    if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || flag(FLAG_BADGE06_GET)) {
+        msgbox(format("I can hear the tram from here again. That's a good sound."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Take the stairs. There's a worker waiting on room power. The same panel runs the street feed."), MSGBOX_NPC)
+    }
 }
 
 text MeridianCopperholdRelayHq1F_DrewIntro {

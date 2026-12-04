@@ -50,6 +50,9 @@ class Game(CARRY["Game"]):
         self.maps = contract["maps"]
         self.flags = contract["flags"]
         self.vars = contract["vars"]
+        self.species = contract["species"]
+        battle_mons, array_size, _ = build.symbol("gBattleMons")
+        self.enemy_species = battle_mons + array_size // 4
         controllers = ("HandleInputChooseAction", "HandleInputChooseMove")
         self.controller_addrs = {
             name: {address & ~1 for address, _, _ in build.matching_symbols(name)}
@@ -182,8 +185,13 @@ class Game(CARRY["Game"]):
             self.frame("04-wild-battle")
         self.tap("a", 18)
         check(controller("HandleInputChooseMove"), "Fight did not open manual move selection")
-        # The smoke test's Froakie knows Water Gun below Pound in the move menu.
-        self.tap("down", 18)
+        # The wild seed can land on a Water type or a Water Absorb Wooper.
+        # Use Pound on those Route 1 slots and Water Gun on the others.
+        enemy = int.from_bytes(self.emu.read(self.enemy_species, 2), "little")
+        pound_targets = {self.species[f"SPECIES_{name}"]
+                         for name in ("WINGULL", "DEWPIDER", "SURSKIT", "WOOPER", "LOTAD")}
+        if trainer or enemy not in pound_targets:
+            self.tap("down", 18)
         self.tap("a", 100)
         check(not controller("HandleInputChooseMove"), "move input was not accepted")
         self.wait(self.idle, "a", 65, 150)

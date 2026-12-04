@@ -123,3 +123,29 @@ text MeridianCopperholdGym_OhmIntro {
 text MeridianCopperholdGym_OhmLost {
     format("Hm. Lower than I expected. Mine, I mean.")
 }
+
+script MeridianCopperholdGym_Ada {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_COPPERHOLD_JUNIOR_1, MeridianCopperholdGym_AdaIntro, MeridianCopperholdGym_AdaLost)
+    msgbox(format("So that's how you get past a little static. I'll remember!"), MSGBOX_NPC)
+}
+
+text MeridianCopperholdGym_AdaIntro {
+    format("I help test the spare relays. Want to see what I've picked up?")
+}
+
+text MeridianCopperholdGym_AdaLost {
+    format("It worked fine on the bench!")
+}
+
+script MeridianCopperholdGym_Leni {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_COPPERHOLD_JUNIOR_2, MeridianCopperholdGym_LeniIntro, MeridianCopperholdGym_LeniLost)
+    msgbox(format("Go see HALDA if you're ready. I'll keep practicing over here."), MSGBOX_NPC)
+}
+
+text MeridianCopperholdGym_LeniIntro {
+    format("I can hear the tram from this corner. That's how I know it's time for practice!")
+}
+
+text MeridianCopperholdGym_LeniLost {
+    format("I lost track of the rhythm!")
+}

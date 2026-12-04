@@ -76486,3 +76486,690 @@ index c90ef5de..6b802d2b 100644
  #if TESTING
      else if (id >= TESTING_FLAGS_START)
          return &sTestFlags[(id - TESTING_FLAGS_START) / 8];
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1736,6 +1736,7 @@
+ #define FLAG_VISITED_MERIDIAN_SLEETFOLD                   0x987
+ #define FLAG_ITEM_MERIDIAN_LENGTH_MAST_SHED               0x988
+ #define FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_TARN          0x989
++#define FLAG_ITEM_MERIDIAN_LENGTH_RELAY_WORKER            0x98A
+
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -4617,35 +4617,35 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Magneton
+-Level: 54
++Level: 64
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+ - Thunder Wave
+
+ Skarmory
+-Level: 53
++Level: 63
+ Ability: Sturdy
+ - Steel Wing
+ - Drill Peck
+ - Spikes
+
+ Aggron
+-Level: 55
++Level: 65
+ Ability: Rock Head
+ - Iron Head
+ - Rock Slide
+ - Earthquake
+
+ Bronzong
+-Level: 55
++Level: 65
+ Ability: Levitate
+ - Gyro Ball
+ - Extrasensory
+ - Iron Defense
+
+ Excadrill @ Persim Berry
+-Level: 56
++Level: 66
+ Ability: Mold Breaker
+ - Earthquake
+ - Metal Claw
+@@ -4662,7 +4662,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Sableye
+-Level: 52
++Level: 63
+ Ability: Keen Eye
+ - Fake Out
+ - Foul Play
+@@ -4670,28 +4670,28 @@
+ - Recover
+
+ Banette
+-Level: 52
++Level: 63
+ Ability: Insomnia
+ - Shadow Ball
+ - Sucker Punch
+ - Will-O-Wisp
+
+ Dusclops
+-Level: 53
++Level: 64
+ Ability: Pressure
+ - Night Shade
+ - Will-O-Wisp
+ - Shadow Sneak
+
+ Mismagius
+-Level: 53
++Level: 64
+ Ability: Levitate
+ - Shadow Ball
+ - Power Gem
+ - Mystical Fire
+
+ Dusknoir
+-Level: 54
++Level: 65
+ Ability: Pressure
+ - Shadow Punch
+ - Ice Punch
+@@ -4708,35 +4708,35 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Mawile
+-Level: 57
++Level: 65
+ Ability: Intimidate
+ - Play Rough
+ - Iron Head
+ - Crunch
+
+ Azumarill
+-Level: 58
++Level: 66
+ Ability: Huge Power
+ - Play Rough
+ - Aqua Tail
+ - Superpower
+
+ Clefable
+-Level: 58
++Level: 66
+ Ability: Magic Guard
+ - Moonblast
+ - Moonlight
+ - Psychic
+
+ Gardevoir
+-Level: 59
++Level: 67
+ Ability: Trace
+ - Moonblast
+ - Psychic
+ - Calm Mind
+
+ Sylveon
+-Level: 60
++Level: 68
+ Ability: Cute Charm
+ - Moonblast
+ - Light Screen
+@@ -4752,35 +4752,35 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Altaria
+-Level: 55
++Level: 64
+ Ability: Natural Cure
+ - Dragon Pulse
+ - Moonblast
+ - Cotton Guard
+
+ Flygon
+-Level: 56
++Level: 65
+ Ability: Levitate
+ - Dragon Claw
+ - Earthquake
+ - Crunch
+
+ Haxorus
+-Level: 57
++Level: 66
+ Ability: Mold Breaker
+ - Dragon Claw
+ - Crunch
+ - Scary Face
+
+ Dragonite
+-Level: 58
++Level: 67
+ Ability: Inner Focus
+ - Dragon Rush
+ - Hurricane
+ - Aqua Tail
+
+ Salamence
+-Level: 58
++Level: 67
+ Ability: Intimidate
+ - Dragon Claw
+ - Headbutt
+@@ -6287,7 +6287,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+-Level: 58
++Level: 65
+ Ability: Drizzle
+ - Air Slash
+ - Water Pulse
+@@ -6295,35 +6295,35 @@
+ - Protect
+
+ Lanturn
+-Level: 58
++Level: 65
+ Ability: Volt Absorb
+ - Discharge
+ - Surf
+ - Confuse Ray
+
+ Drednaw
+-Level: 59
++Level: 66
+ Ability: Swift Swim
+ - Liquidation
+ - Rock Slide
+ - Crunch
+
+ Kingdra
+-Level: 59
++Level: 66
+ Ability: Sniper
+ - Dragon Pulse
+ - Surf
+ - Ice Beam
+
+ Lapras
+-Level: 60
++Level: 67
+ Ability: Water Absorb
+ - Ice Beam
+ - Surf
+ - Body Slam
+
+ Metagross
+-Level: 62
++Level: 69
+ Ability: Clear Body
+ - Meteor Mash
+ - Zen Headbutt
+@@ -18412,21 +18412,21 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Flaaffy
+-Level: 32
++Level: 34
+ Ability: Static
+ - Electro Ball
+ - Cotton Spore
+ - Charge
+
+ Chinchou
+-Level: 32
++Level: 34
+ Ability: Volt Absorb
+ - Bubble Beam
+ - Spark
+ - Supersonic
+
+ Magneton
+-Level: 33
++Level: 35
+ Ability: Sturdy
+ - Spark
+ - Electro Ball
+@@ -18434,7 +18434,7 @@
+ - Gyro Ball
+
+ Dedenne
+-Level: 34
++Level: 36
+ Ability: Cheek Pouch
+ - Nuzzle
+ - Parabolic Charge
+@@ -18442,7 +18442,7 @@
+ - Tackle
+
+ Manectric
+-Level: 36
++Level: 38
+ Ability: Lightning Rod
+ - Shock Wave
+ - Thunder Fang
+@@ -18495,7 +18495,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+-Level: 44
++Level: 46
+ Ability: Keen Eye
+ - Wing Attack
+ - Water Pulse
+@@ -18503,7 +18503,7 @@
+ - Tailwind
+
+ Corvisquire
+-Level: 44
++Level: 46
+ Ability: Keen Eye
+ - Drill Peck
+ - Pluck
+@@ -18511,7 +18511,7 @@
+ - Scary Face
+
+ Swellow
+-Level: 45
++Level: 47
+ Ability: Guts
+ - Aerial Ace
+ - Quick Attack
+@@ -18519,7 +18519,7 @@
+ - Agility
+
+ Staraptor
+-Level: 45
++Level: 47
+ Ability: Intimidate
+ - Aerial Ace
+ - Close Combat
+@@ -18576,7 +18576,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
+
+ Abomasnow
+-Level: 44
++Level: 51
+ Ability: Snow Warning
+ - Ice Shard
+ - Giga Drain
+@@ -18584,7 +18584,7 @@
+ - Protect
+
+ Piloswine
+-Level: 44
++Level: 51
+ Ability: Thick Fat
+ - Ice Fang
+ - Earthquake
+@@ -18592,21 +18592,21 @@
+ - Ice Shard
+
+ Vanillish
+-Level: 46
++Level: 53
+ Ability: Ice Body
+ - Ice Beam
+ - Mirror Coat
+ - Acid Armor
+
+ Froslass
+-Level: 46
++Level: 53
+ Ability: Snow Cloak
+ - Icy Wind
+ - Hex
+ - Will-O-Wisp
+
+ Walrein @ Sitrus Berry
+-Level: 49
++Level: 56
+ Ability: Thick Fat
+ - Ice Beam
+ - Surf
+@@ -19702,6 +19702,50 @@
+ Raichu
+ Level: 32
+
++=== TRAINER_MERIDIAN_LENGTH_COPPERHOLD_JUNIOR_1 ===
++Name: ADA
++Class: Lass
++Pic: Lass
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Emolga
++Level: 36
++Ability: Static
++- Nuzzle
++- Acrobatics
++- Quick Attack
++
++Lanturn
++Level: 37
++Ability: Volt Absorb
++- Spark
++- Bubble Beam
++- Aqua Ring
++
++=== TRAINER_MERIDIAN_LENGTH_COPPERHOLD_JUNIOR_2 ===
++Name: LENI
++Class: Cooltrainer
++Pic: Cooltrainer M
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Galvantula
++Level: 36
++Ability: Compound Eyes
++- Electroweb
++- Bug Bite
++- Agility
++
++Ampharos
++Level: 37
++Ability: Static
++- Thunder Punch
++- Power Gem
++- Thunder Wave
++
+ === TRAINER_MERIDIAN_COPPERLINE_LIS ===
+ Name: LIS
+ Class: Cooltrainer
+@@ -20466,7 +20510,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+-Level: 47
++Level: 55
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -20474,7 +20518,7 @@
+ - Protect
+
+ Magnezone
+-Level: 48
++Level: 56
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -20482,7 +20526,7 @@
+ - Thunder Wave
+
+ Roserade
+-Level: 48
++Level: 56
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -20490,14 +20534,14 @@
+ - Synthesis
+
+ Gardevoir
+-Level: 47
++Level: 55
+ - Psychic
+ - Dazzling Gleam
+ - Calm Mind
+ - Draining Kiss
+
+ Lycanroc @ Sitrus Berry
+-Level: 50
++Level: 58
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Slide
+@@ -20737,14 +20781,14 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+-Level: 49
++Level: 59
+ Ability: Drizzle
+ - Surf
+ - Air Slash
+ - Protect
+
+ Floatzel
+-Level: 50
++Level: 60
+ Ability: Swift Swim
+ - Liquidation
+ - Ice Fang
+@@ -20752,14 +20796,14 @@
+ - Crunch
+
+ Ludicolo
+-Level: 50
++Level: 60
+ Ability: Swift Swim
+ - Giga Drain
+ - Surf
+ - Ice Beam
+
+ Kingdra
+-Level: 51
++Level: 61
+ Ability: Swift Swim
+ - Dragon Pulse
+ - Surf
+@@ -20977,7 +21021,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+-Level: 50
++Level: 61
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -20985,7 +21029,7 @@
+ - Protect
+
+ Magnezone
+-Level: 51
++Level: 62
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -20993,7 +21037,7 @@
+ - Thunder Wave
+
+ Roserade
+-Level: 52
++Level: 63
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -21001,14 +21045,14 @@
+ - Synthesis
+
+ Gardevoir
+-Level: 50
++Level: 61
+ - Psychic
+ - Moonblast
+ - Calm Mind
+ - Draining Kiss
+
+ Lycanroc @ Sitrus Berry
+-Level: 53
++Level: 64
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Slide
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1147,13 +1147,8 @@
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
+ #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD
+ #endif
+-// Recorded Emerald battles store the partner trainer ID. Keep the original
+-// base while ordinary trainer IDs grow. The base itself represents PARTNER_NONE.
+-#if IS_FRLG
++// Runtime partner IDs follow the ordinary trainer table.
+ #define PARTNER_TRAINER_ID_BASE            MAX_TRAINERS_COUNT
+-#else
+-#define PARTNER_TRAINER_ID_BASE            1072
+-#endif
+ #define TRAINER_PARTNER(partner)           (PARTNER_TRAINER_ID_BASE + (partner))
+
+ #endif  // GUARD_CONSTANTS_OPPONENTS_H
+diff --git a/src/recorded_battle.c b/src/recorded_battle.c
+--- a/src/recorded_battle.c
++++ b/src/recorded_battle.c
+@@ -2,6 +2,7 @@
+ #include "battle.h"
+ #include "battle_anim.h"
+ #include "battle_controllers.h"
++#include "data.h"
+ #include "recorded_battle.h"
+ #include "main.h"
+ #include "pokemon.h"
+@@ -20,6 +21,15 @@
+ #include "frontier_util.h"
+ #include "constants/trainers.h"
+ #include "constants/rgb.h"
++
++// Recorded Emerald battles store the original partner IDs in a separate field.
++// Convert that field at the save boundary so new ordinary trainer IDs can use
++// the same numbers without colliding with runtime partner IDs.
++#if IS_FRLG
++#define RECORDED_PARTNER_TRAINER_ID_BASE PARTNER_TRAINER_ID_BASE
++#else
++#define RECORDED_PARTNER_TRAINER_ID_BASE 1072
++#endif
+
+ struct PlayerInfo
+ {
+@@ -344,6 +354,8 @@
+     battleSave->opponentA = TRAINER_BATTLE_PARAM.opponentA;
+     battleSave->opponentB = TRAINER_BATTLE_PARAM.opponentB;
+     battleSave->partnerId = gPartnerTrainerId;
++    if (gPartnerTrainerId == TRAINER_PARTNER(PARTNER_NONE) || IsPartnerTrainerId(gPartnerTrainerId))
++        battleSave->partnerId = RECORDED_PARTNER_TRAINER_ID_BASE + gPartnerTrainerId - PARTNER_TRAINER_ID_BASE;
+     battleSave->multiplayerId = gRecordedBattleMultiplayerId;
+     battleSave->lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
+     battleSave->frontierFacility = sFrontierFacility;
+@@ -410,7 +422,7 @@
+             battleSave->easyChatSpeech[i] = gSaveBlock2Ptr->apprentices[TRAINER_BATTLE_PARAM.opponentB - TRAINER_RECORD_MIXING_APPRENTICE].speechWon[i];
+         battleSave->apprenticeLanguage = gSaveBlock2Ptr->apprentices[TRAINER_BATTLE_PARAM.opponentB - TRAINER_RECORD_MIXING_APPRENTICE].language;
+     }
+-    else if (gPartnerTrainerId >= TRAINER_RECORD_MIXING_APPRENTICE)
++    else if (gPartnerTrainerId >= TRAINER_RECORD_MIXING_APPRENTICE && gPartnerTrainerId < TRAINER_EREADER)
+     {
+         battleSave->apprenticeId = gSaveBlock2Ptr->apprentices[gPartnerTrainerId - TRAINER_RECORD_MIXING_APPRENTICE].id;
+
+@@ -522,6 +534,8 @@
+     TRAINER_BATTLE_PARAM.opponentA = src->opponentA;
+     TRAINER_BATTLE_PARAM.opponentB = src->opponentB;
+     gPartnerTrainerId = src->partnerId;
++    if (src->partnerId >= RECORDED_PARTNER_TRAINER_ID_BASE && src->partnerId < RECORDED_PARTNER_TRAINER_ID_BASE + PARTNER_COUNT)
++        gPartnerTrainerId = TRAINER_PARTNER(src->partnerId - RECORDED_PARTNER_TRAINER_ID_BASE);
+     gRecordedBattleMultiplayerId = src->multiplayerId;
+     sLvlMode = gSaveBlock2Ptr->frontier.lvlMode;
+     sFrontierFacility = src->frontierFacility;
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -9978,7 +9978,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+-Level: 47
++Level: 55
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -9986,7 +9986,7 @@
+ - Protect
+
+ Magnezone
+-Level: 48
++Level: 56
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -9994,7 +9994,7 @@
+ - Thunder Wave
+
+ Roserade
+-Level: 48
++Level: 56
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -10002,14 +10002,14 @@
+ - Synthesis
+
+ Gardevoir
+-Level: 47
++Level: 55
+ - Psychic
+ - Dazzling Gleam
+ - Calm Mind
+ - Draining Kiss
+
+ Lycanroc @ Sitrus Berry
+-Level: 50
++Level: 58
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Slide
+@@ -10085,7 +10085,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+-Level: 50
++Level: 61
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -10093,7 +10093,7 @@
+ - Protect
+
+ Magnezone
+-Level: 51
++Level: 62
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -10101,7 +10101,7 @@
+ - Thunder Wave
+
+ Roserade
+-Level: 52
++Level: 63
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -10109,14 +10109,14 @@
+ - Synthesis
+
+ Gardevoir
+-Level: 50
++Level: 61
+ - Psychic
+ - Moonblast
+ - Calm Mind
+ - Draining Kiss
+
+ Lycanroc @ Sitrus Berry
+-Level: 53
++Level: 64
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Slide
