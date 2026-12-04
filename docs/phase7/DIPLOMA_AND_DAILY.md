@@ -6,7 +6,7 @@ New Game and Continue use the native time-event initialization from `7ed5ace1`. 
 
 ## Pokédex diploma
 
-Professor Larch awards the diploma in the Seabell lab when the regional Pokédex has all 181 qualifying species caught. The native regional completion check excludes Mythicals. Ditto, Manaphy and Phione are outside the roster. Larch's unpicked-starter gifts retain priority. After the award he acknowledges it and resumes his usual story or survey dialogue. [Regional roster](GIFTS.md#regional-pokédex-in-piece-8)
+Professor Larch awards the diploma in the Seabell lab when the regional Pokédex has all 186 qualifying species caught. The native regional completion check excludes Mythicals. Ditto, Manaphy and Phione are outside the roster. Larch's unpicked-starter gifts retain priority. After the award he acknowledges it and resumes his usual story or survey dialogue. [Regional roster](GIFTS.md#regional-pokédex-in-piece-8)
 
 The existing diploma screen reads **MERIDIAN POKéDEX** and carries Larch's signature. The region name is rendered as text. The screen always uses the regional presentation, so the National diploma variant cannot appear.
 

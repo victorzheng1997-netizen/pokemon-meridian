@@ -55527,3 +55527,60 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  #define FLAG_RECEIVED_CASTFORM               0x97
  #define FLAG_RECEIVED_SUPER_ROD              0x98
  #define FLAG_RUSTBORO_NPC_TRADE_COMPLETED    0x99
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -285,6 +285,8 @@
+ 	.include "data/maps/MeridianColdrunMart/scripts.inc"
+ 	.include "data/maps/MeridianTrenchHollow/scripts.inc"
+ 	.include "data/maps/MeridianQuarryDeep/scripts.inc"
++	.include "data/maps/MeridianBreakwaterRivalHouse/scripts.inc"
++	.include "data/maps/MeridianBreakwaterCottage/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10825,6 +10825,28 @@
+       "border_filepath": "data/layouts/MeridianGullsRestRematchHall/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianGullsRestRematchHall/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_BREAKWATER_RIVAL_HOUSE",
++      "name": "MeridianBreakwaterRivalHouse_Layout",
++      "width": 12,
++      "height": 10,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_BrendansMaysHouse",
++      "border_filepath": "data/layouts/MeridianBreakwaterRivalHouse/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBreakwaterRivalHouse/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_BREAKWATER_COTTAGE",
++      "name": "MeridianBreakwaterCottage_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianBreakwaterCottage/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianBreakwaterCottage/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1317,6 +1317,8 @@
+     "MeridianColdrunHouse8",
+     "MeridianColdrunMart",
+     "MeridianTrenchHollow",
+-    "MeridianQuarryDeep"
++    "MeridianQuarryDeep",
++    "MeridianBreakwaterRivalHouse",
++    "MeridianBreakwaterCottage"
+   ]
+ }

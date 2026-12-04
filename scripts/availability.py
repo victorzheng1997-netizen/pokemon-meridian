@@ -245,8 +245,8 @@ def script_sources(game, source_stages, item_requirements, starters, order):
             script = script.replace(f"finditem({item})", "")
 
         expected_gifts = 0
-        if path.parent.name == "MeridianBreakwater":
-            label = "MeridianBreakwater_ChartardTrade"
+        if path.parent.name == "MeridianBreakwaterCottage":
+            label = "MeridianBreakwaterCottage_ChartardTrade"
             native = (game / "src/meridian_trade.c").read_text()
             if (not any(obj["script"] == label for obj in events["object_events"])
                     or "specialvar(VAR_RESULT, MeridianTradeChartard)" not in script

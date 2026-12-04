@@ -1,0 +1,9 @@
+mapscripts MeridianBreakwaterRivalHouse_MapScripts {}
+
+script MeridianBreakwaterRivalHouse_Parent {
+    if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
+        msgbox(format("There you are, {PLAYER}! {RIVAL} was halfway out the door before breakfast. Wouldn't even stop to tie both shoes."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Morning, {PLAYER}! {RIVAL}'s down by the east road. Rockruff heard you were up and hasn't sat still since."), MSGBOX_NPC)
+    }
+}
