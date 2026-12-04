@@ -8,7 +8,7 @@ Only two existing walkable or solid cells change in the whole pass. Everything e
 
 | Map | Change | Why |
 | --- | --- | --- |
-| Windbreak Village | Trees at (22–23, 0–1) become a path north. Windbreak gains an **up** connection to the Mast yard. | Entrance to the Windbreak Mast |
+| Windbreak Village | Trees at (8–9, 0–1) become a path north, which runs down the open lane at x 8–9 to the road (row 11). Windbreak gains an **up** connection to the Mast yard at offset −6, so Windbreak x 8–9 meets yard x 14–15. *(Moved from (22–23) at composition, because hedges at (23, 5–7) narrowed that lane to one tile.)* | Entrance to the Windbreak Mast |
 | Signal Tower 3F | One free floor cell on the north wall becomes an up-stair. Its warp is appended after the down stair (slot 0). | Entrance to 4F |
 | Cloudstep Path | No cells change. The **right** connection moves from Coldrun to Sleetfold. | New road |
 | Coldrun Village | No cells change. The **left** connection moves from Cloudstep to Frostline Trail. | New road |
@@ -45,7 +45,7 @@ Opening the Windbreak trees adds walkable cells. It doesn't remove any, so it pa
 | Cable Gallery (B1) | about 30×24 | General + BikeShop | New Mauville's floor switches and the barriers they toggle | The cable runs are New Mauville's switch barriers, with 3 switches whose states show on the floor. 4 trainers. The lift to the deck is at the far end. |
 | Mast Deck | about 16×12 | General + Facility | Mossdeep Space Center 2F consoles | The storm board and consoles. BRIGID and 2 crew. |
 
-- **Entrance:** the new path north from Windbreak at (22–23, 0–1).
+- **Entrance:** the new path north from Windbreak at (8–9, 0–1).
 - **Unlock:** after the Copperline rescue. Before that, a SLUICE guard stands in the path ("Restricted while the weather's up").
 - **Gate:** the Highmoor Gym stays locked until the Mast is done. The door shows "Corwin is up on the ridge with the watch." Saves with Badge 7 skip the gate, and for them the Mast is still there as optional content.
 - **Rewards:** the supply shed has a **Damp Rock**. BRIGID gives a **Heat Rock** after the battle ("I won't be needing these"). The gallery has one hidden item. VANE's note is on the deck.
