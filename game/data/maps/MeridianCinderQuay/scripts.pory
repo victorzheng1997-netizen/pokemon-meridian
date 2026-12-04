@@ -10,7 +10,7 @@ mapscripts MeridianCinderQuay_MapScripts {
         if (!flag(FLAG_BADGE03_GET)) {
             setmetatile(36, 6, 0x1C8, TRUE)
             setmetatile(37, 6, 0x1C9, TRUE)
-            setmetatile(38, 6, 0x1CA, TRUE)
+            setmetatile(38, 6, 0x1CC, TRUE)
         }
     }
 }
