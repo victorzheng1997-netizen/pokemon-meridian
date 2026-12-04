@@ -1,6 +1,6 @@
 # Walkthrough
 
-The whole journey through Pokémon Meridian, from Seabell Town to the Pokémon League and on into the postgame. Save often from the Start menu. For exact levels, trainer teams, encounter rates and shop prices, check the location, Bosses, Shops & Items and Pokédex pages in this guide.
+The whole journey through Pokémon Meridian, from Seabell Town to the Pokémon League and on into the postgame. Save often from the Start menu. For exact levels, trainer teams, encounter rates and shop prices, check the Places, Battles, Items & TMs and Pokédex pages in this guide.
 
 ## Exp. Share
 
@@ -28,7 +28,7 @@ Bring Fire, Flying, Ice, or Bug coverage for Isla's Grass team in Reedbud Gym (s
 
 ## Kiln Badge
 
-Leave Reedbud Town east onto Sedge Flats. Battle your rival at the crossing, pick up TM06 Toxic off the main path, and continue east into Cinder Quay. Visit Quay Supply for Fire Stones, Thunder Stones, Linking Cords, and Razor Fangs, and check the Crew House for Burn Heals (once claimed, Milo there will trade a Lantern Tunnel Rolycoly for Chinchou).
+Leave Reedbud Town east onto Sedge Flats. Battle your rival at the crossing. Their team includes a Kirlia that knows Hypnosis. You can't buy Awakenings yet, so keep a strong backup ready in case your lead falls asleep. Poison, Steel and Ghost moves hit Kirlia hard. Pick up TM06 Toxic off the main path, and continue east into Cinder Quay. Visit Quay Supply for Fire Stones, Thunder Stones, Linking Cords, and Razor Fangs, and check the Crew House for Burn Heals (once claimed, Milo there will trade a Lantern Tunnel Rolycoly for Chinchou). Two Sluice loaders, Bea and Len, stand together on the quay and offer an optional double battle.
 
 Head into the Kiln Shed beside the docks to find TM61 Will-O-Wisp and read Rusk's shipping manifest, which points to Sluice orders from Bellmouth City and opens Cinder Gym. Inside the Gym, turn both the lower and upper vents to open the practice floor and challenge Tilda (see the Cinder Quay page for her Fire team; Water, Ground, or Rock moves carry well here). Winning earns the Kiln Badge and TM50 Overheat, and opens the freight gate north onto Kiln Road.
 
