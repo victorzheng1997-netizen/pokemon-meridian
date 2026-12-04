@@ -55319,7 +55319,7 @@ diff --git a/include/config/battle.h b/include/config/battle.h
 +++ b/include/config/battle.h
 @@ -347,7 +347,7 @@
  #define B_NEW_TERRAIN_BACKGROUNDS   FALSE      // If set to TRUE, uses new terrain backgrounds for Electric, Misty, Grassy and Psychic Terrain.
- 
+
  // Interface settings
 -#define B_FAST_INTRO_PKMN_TEXT              TRUE       // If set to TRUE, battle intro text prints at the same time as the animation of Pokémon, as opposing to waiting for the animation to end.
 +#define B_FAST_INTRO_PKMN_TEXT              FALSE       // If set to TRUE, battle intro text prints at the same time as the animation of Pokémon, as opposing to waiting for the animation to end.
@@ -55332,7 +55332,7 @@ diff --git a/src/battle_controllers.c b/src/battle_controllers.c
 @@ -1998,26 +1998,6 @@
          HandleLowHpMusicChange(&party[gBattlerPartyIndexes[battler]], battler);
  }
- 
+
 -// In normal singles, if follower Pokémon exists, and the Pokémon following is being sent out, have it slide in instead of being thrown
 -static bool8 ShouldDoSlideInAnim(enum BattlerId battler)
 -{
@@ -55371,7 +55371,7 @@ diff --git a/src/battle_controllers.c b/src/battle_controllers.c
              gBattleResources->bufferA[battler][1] = gBattlerPartyIndexes[battler];
 -            StartSendOutAnim(battler, FALSE, FALSE, ShouldDoSlideInAnim(battler));
 +            StartSendOutAnim(battler, FALSE, FALSE, FALSE);
- 
+
              battlerPartner = battler ^ BIT_FLANK;
              gBattleResources->bufferA[battlerPartner][1] = gBattlerPartyIndexes[battlerPartner];
              BattleLoadMonSpriteGfx(GetBattlerMon(battlerPartner), battlerPartner);
@@ -55391,7 +55391,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +++ b/src/data/trainers.party
 @@ -10278,7 +10278,7 @@
  Music: Rival Female
- 
+
  Rockruff
 -Level: 4
 +Level: 5
@@ -55400,7 +55400,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  - Leer
 @@ -18732,7 +18732,7 @@
  Music: Rival Male
- 
+
  Rockruff
 -Level: 4
 +Level: 5
@@ -55409,7 +55409,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  - Leer
 @@ -18845,8 +18845,8 @@
  AI: Basic Trainer
- 
+
  Geodude
 -Level: 10
 -- Rock Polish
@@ -55417,10 +55417,10 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Rollout
  - Defense Curl
  - Tackle
- 
+
 @@ -18859,24 +18859,24 @@
  AI: Basic Trainer
- 
+
  Roggenrola
 -Level: 12
 +Level: 14
@@ -55428,7 +55428,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  - Tackle
 -- Harden
 +- Stealth Rock
- 
+
  Binacle
 -Level: 12
 +Level: 15
@@ -55437,7 +55437,7 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  - Scratch
 -- Withdraw
 +- Fury Cutter
- 
+
  Rockruff
 -Level: 14
 +Level: 17
@@ -55446,19 +55446,19 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  - Tackle
 -- Leer
 +- Howl
- 
+
  === TRAINER_MERIDIAN_HOLLIS ===
  Name: HOLLIS
 @@ -19973,13 +19973,13 @@
  AI: Basic Trainer
- 
+
  Roggenrola
 -Level: 8
 +Level: 12
  Ability: Sturdy
  - Tackle
  - Harden
- 
+
  Rockruff
 -Level: 8
 +Level: 13
@@ -55467,14 +55467,14 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  - Leer
 @@ -19993,13 +19993,13 @@
  AI: Basic Trainer
- 
+
  Binacle
 -Level: 8
 +Level: 13
  Ability: Tough Claws
  - Scratch
  - Water Gun
- 
+
  Geodude
 -Level: 8
 +Level: 12
@@ -55488,7 +55488,7 @@ diff --git a/src/field_effect.c b/src/field_effect.c
      task->tFirstBallY = 36;
      task->tMonitorX = 124;
      task->tMonitorY = 24;
-+    // The original anchors assume the player is standing one tile below
++    // The original anchors assume the player is standing across the counter below
 +    // the nurse. Keep the effect on the counter when approached from the side.
 +    if (!IS_FRLG)
 +    {
@@ -55498,7 +55498,7 @@ diff --git a/src/field_effect.c b/src/field_effect.c
 +            const struct Coords16 *nurse = &gObjectEvents[nurseId].currentCoords;
 +            const struct Coords16 *player = &gObjectEvents[gPlayerAvatar.objectEventId].currentCoords;
 +            s16 xOffset = (nurse->x - player->x) * 16;
-+            s16 yOffset = (nurse->y + 1 - player->y) * 16;
++            s16 yOffset = (nurse->y + 2 - player->y) * 16;
 +            task->tFirstBallX += xOffset;
 +            task->tFirstBallY += yOffset;
 +            task->tMonitorX += xOffset;
@@ -55507,7 +55507,7 @@ diff --git a/src/field_effect.c b/src/field_effect.c
 +    }
      return FALSE;
  }
- 
+
 diff --git a/data/specials.inc b/data/specials.inc
 --- a/data/specials.inc
 +++ b/data/specials.inc
