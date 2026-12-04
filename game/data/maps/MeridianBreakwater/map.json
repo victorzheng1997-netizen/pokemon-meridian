@@ -123,6 +123,33 @@
       "var": "VAR_TEMP_1",
       "var_value": "0",
       "script": "MeridianBreakwater_TernTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianBreakwater_TernTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianBreakwater_TernTrigger"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MeridianBreakwater_TernTrigger"
     }
   ],
   "bg_events": [
