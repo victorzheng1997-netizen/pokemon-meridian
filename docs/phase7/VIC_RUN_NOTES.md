@@ -90,3 +90,13 @@ Vic's Desktop save (b619cf16, Bellmouth, Badge 4) carried over FB13→FB14, and 
 
 Vic's save (b619cf16) carried over in Sol's checks and is unchanged on the Desktop. The guide was rebuilt from FB15. Backups of the FB14 ROM, the save and the guide are in `.local/qa/claude-length/desktop-backup-s2/`. Vic can now play through Badge 7, and holds after Corwin until slice 3.
 
+**FB16, length pass slice 3 (ROM 7042dccd, source a2f8ecfc + Claude's review layouts cac16e6f), installed 12-04.**
+- Cloudstep Path now leads to **Sleetfold Village**, the new 17th settlement and a Fly point. It has a clinic with a shop clerk, two houses, the shepherd's house (where the keeper has a **Riolu Egg**), sheep folds, the weather cairn, and SLUICE's **Storm Station** (the Weather Institute) against the north rock wall.
+- **Storm Station:** 4 crew on the forecast floor, 3 in the instrument loft, then BRIGID (Lv. 51–53), who gives an Icy Rock and a Smooth Rock. VANE's scene follows.
+- **Frostline Trail** (opens after the Station): a meadow, two snow terraces and an optional tarn with a Big Pearl, 8 trainers (Lv. 43–45) and a snow-line encounter table, then into Coldrun.
+- **Signal Tower 4F:** the antenna room above 3F, with 3 watch trainers (Lv. 42–43), the storm bearing for Pell's survey and a Max Elixir.
+- **Icehouse:** Mina's pressure test now sends you to two gauges. **Coldrun Gym:** a new junior, Nessa (Lv. 41).
+- **Larvitar's Egg** moved from the Old Quarry Road foreman to the Copperhold Bike Shop mechanic. Vic's save already has it claimed. **Riolu's Egg** moved from Windbreak's Hearth House to Sleetfold.
+
+Vic's save (b619cf16) carried over in Sol's checks and is unchanged on the Desktop. The guide was rebuilt from FB16 (73 maps). Backups of the FB15 ROM and the save are in `.local/qa/claude-length/desktop-backup-s3/`; the old guide backup stopped on an iCloud-evicted sprite and was skipped, because the guide regenerates. Vic can now play through Badge 8.
+
