@@ -23,6 +23,11 @@
       "map": "MAP_MERIDIAN_HIGHMOOR",
       "offset": -2,
       "direction": "right"
+    },
+    {
+      "map": "MAP_MERIDIAN_WINDBREAK_MAST_YARD",
+      "offset": -6,
+      "direction": "up"
     }
   ],
   "object_events": [

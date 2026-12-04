@@ -27,40 +27,83 @@ script MeridianCopperline_Finn {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_COPPERLINE_BRACE)) {
-        msgbox(format("I've got the brace. Turn the winch slowly!"))
+        msgbox(format("I've got the winch! Get as close as the good planks let you."))
+    } elif (var(VAR_TEMP_1) == 0) {
+        msgbox(format("A WINGULL came down in the storm! I lost sight of it by the bridge.\pHelp me look for feathers in the grass?"))
+    } elif (var(VAR_TEMP_1) == 1) {
+        msgbox(format("A feather? Try the bank by the winch. Something's caught down there!"))
     } else {
-        msgbox(format("{PLAYER}! The middle of the bridge came loose.\pThat Wingull's hurt. It won't come any closer.\pI'll hold the brace. Can you turn the winch?"))
-        setflag(FLAG_MERIDIAN_COPPERLINE_BRACE)
-        applymovement(LOCALID_MERIDIAN_COPPERLINE_FINN, moves(face_right))
-        waitmovement(LOCALID_MERIDIAN_COPPERLINE_FINN)
+        msgbox(format("The wind's coming hard off the ridge. Which side should we brace?"))
+        dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, MeridianCopperline_EastBrace, MeridianCopperline_WestBrace, MeridianCopperline_Wait)
+        if (var(VAR_RESULT) == 0) {
+            setflag(FLAG_MERIDIAN_COPPERLINE_BRACE)
+            playse(SE_PIN)
+            msgbox(format("That's holding! I'll take the winch.\pWalk out as far as the good planks go, and call it over!"))
+            applymovement(LOCALID_MERIDIAN_COPPERLINE_FINN, moves(face_right))
+            waitmovement(LOCALID_MERIDIAN_COPPERLINE_FINN)
+        } elif (var(VAR_RESULT) == 1) {
+            msgbox(format("Whoa! Feel that? The gust's hitting the other side!"))
+        }
     }
     release
 }
 
+text MeridianCopperline_EastBrace { "East side" }
+text MeridianCopperline_WestBrace { "West side" }
+text MeridianCopperline_Wait { "Wait" }
+
+script MeridianCopperline_Feather {
+    if (!flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
+        if (var(VAR_TEMP_1) == 0) {
+            setvar(VAR_TEMP_1, 1)
+        }
+        msgbox(format("There's a wet feather caught in the grass. It points toward the river."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianCopperline_TornNet {
+    if (!flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
+        if (var(VAR_TEMP_1) == 1) {
+            setvar(VAR_TEMP_1, 2)
+        }
+        msgbox(format("A scrap of net is snagged here, pulled tight toward the bridge."), MSGBOX_SIGN)
+    }
+}
+
 script MeridianCopperline_Winch {
-    lockall
     if (flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
-        msgbox(format("FOOTBRIDGE WINCH\pThe cable is holding tight."))
-    } elif (!flag(FLAG_MERIDIAN_COPPERLINE_BRACE)) {
-        msgbox(format("A tag hangs from the handle.\pHold the brace before turning."))
+        msgbox(format("FOOTBRIDGE WINCH\pThe cable is holding tight."), MSGBOX_SIGN)
+    } elif (flag(FLAG_MERIDIAN_COPPERLINE_BRACE)) {
+        msgbox(format("{RIVAL} has the handle. The last sound plank's just ahead."), MSGBOX_SIGN)
     } else {
+        msgbox(format("FOOTBRIDGE WINCH\pThe handle rattles in the wind."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianCopperline_Recovery {
+    if (flag(FLAG_MERIDIAN_COPPERLINE_BRACE) && !flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
+        lockall
+        msgbox(format("{RIVAL}: Ready? I'm taking up the slack."))
+        closemessage
         playse(SE_SWITCH)
         setmetatile(20, 12, 0x297, FALSE)
         setmetatile(21, 12, 0x297, FALSE)
         setmetatile(20, 13, 0x29F, FALSE)
         setmetatile(21, 13, 0x29F, FALSE)
         special(DrawWholeMapView)
-        msgbox(format("The cable draws tight. The bridge steadies."))
-        applymovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL, moves(jump_in_place_left))
+        applymovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL, moves(jump_in_place_left, walk_left * 4))
         waitmovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL)
-        msgbox(format("{RIVAL}: Easy, little one. We've got you.\pI'll take it to the clinic. See you in HIGHMOOR TOWN!"))
+        msgbox(format("The cable draws tight. WINGULL hops onto the firm planks."))
+        msgbox(format("{RIVAL}: Easy, little one. We've got you.\pI'll run it to the clinic. See you in HIGHMOOR!"))
         setflag(FLAG_MERIDIAN_COPPERLINE_RESCUE)
         removeobject(LOCALID_MERIDIAN_COPPERLINE_WINGULL)
         removeobject(LOCALID_MERIDIAN_COPPERLINE_FINN)
+        removeobject(LOCALID_MERIDIAN_COPPERLINE_FEATHER)
+        removeobject(LOCALID_MERIDIAN_COPPERLINE_TORN_NET)
         setweather(WEATHER_SUNNY)
         doweather
+        releaseall
     }
-    releaseall
 }
 
 script MeridianCopperline_Bram {

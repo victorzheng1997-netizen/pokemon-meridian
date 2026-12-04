@@ -102,8 +102,9 @@ NO_WILD_ENCOUNTERS = {
     "MAP_MERIDIAN_SALVAGE_BARGE_HOLD",
     # The native Mauville bike shop floor (BikeShop 0x23F) is an indoor-encounter tile with no table.
     "MAP_MERIDIAN_COPPERHOLD_BIKE_SHOP",
-    # The relay HQ switch floor uses the same BikeShop/New Mauville floors.
+    # The relay HQ and Mast Gallery reuse BikeShop floors without land tables.
     "MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F",
+    "MAP_MERIDIAN_WINDBREAK_MAST_GALLERY",
     *DROWNED_GAUGE_FLOORS,
     *LEAGUE_MAPS,
     *REGI_CHAMBER_MAPS,
@@ -1775,6 +1776,19 @@ def validate(warning_limit=12, *, on_story_state=None):
             "Highmoor Gym must open two complete two-tile gates")
     east_deck = {cell for cell in decks if cell[2] == deck_rows[0]}
     highmoor = maps["MAP_MERIDIAN_HIGHMOOR"]
+    mast_yard = maps["MAP_MERIDIAN_WINDBREAK_MAST_YARD"]
+    mast_gallery = maps["MAP_MERIDIAN_WINDBREAK_MAST_GALLERY"]
+    mast_deck = maps["MAP_MERIDIAN_WINDBREAK_MAST_DECK"]
+    mast_gate = {(mast_yard.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x04E,\s*TRUE\)", map_script(mast_yard)
+    )}
+    require(len(mast_gate) == 2 and all(mast_yard.walkable(x, y) for _, x, y in mast_gate),
+            "Windbreak Mast must open both lanes of the yard gate")
+    mast_gym_door = {(highmoor.id, int(x), int(y)) for x, y in re.findall(
+        r"setmetatile\((\d+),\s*(\d+),\s*0x1CB,\s*TRUE\)", map_script(highmoor)
+    )}
+    require(len(mast_gym_door) == 1 and all(highmoor.warp_tiles[x, y]["dest_map"] == highmoor_gym.id
+            for _, x, y in mast_gym_door), "The Mast gate must close the Highmoor Gym door")
     cloudstep_gate = {(highmoor.id, int(x), int(y)) for x, y in re.findall(
         r"setmetatile\((\d+),\s*(\d+),\s*0x234,\s*TRUE\)", map_script(highmoor)
     )}
@@ -1840,12 +1854,21 @@ def validate(warning_limit=12, *, on_story_state=None):
     after_tram = sample("after_tram", dock_flags, moved, test_bay | copperline_gate)
     after_test = sample("after_test", dock_flags, moved, copperline_gate)
     copper_flags = dock_flags | {COPPER_BADGE}
-    rescue_flags = copper_flags | {"FLAG_MERIDIAN_COPPERLINE_RESCUE"}
+    # The yard transition hides both entry guards after the rescue.
+    rescue_flags = copper_flags | {"FLAG_MERIDIAN_COPPERLINE_RESCUE", "FLAG_TEMP_4"}
     before_rescue = sample("before_rescue", copper_flags, moved, storm_gap | decks | cloudstep_closed)
-    after_rescue = sample("after_rescue", rescue_flags, moved, decks | cloudstep_closed)
-    after_west_deck = sample("after_west_deck", rescue_flags, moved, east_deck | cloudstep_closed)
-    after_east_deck = sample("after_east_deck", rescue_flags, moved, cloudstep_closed)
-    summit_flags = rescue_flags | {SUMMIT_BADGE}
+    after_rescue = sample("after_rescue", rescue_flags, moved, decks | cloudstep_closed | mast_gate | mast_gym_door)
+    after_mast_gate = sample("after_mast_gate", rescue_flags, moved, decks | cloudstep_closed | mast_gym_door)
+    legacy_summit = sample("legacy_summit", rescue_flags | {SUMMIT_BADGE}, moved, cloudstep_closed | mast_gate)
+    require(any(map_id == mast_gallery.id for map_id, _, _ in after_mast_gate)
+            and not any(map_id == highmoor_gym.id for map_id, _, _ in after_mast_gate)
+            and any(map_id == highmoor_gym.id for map_id, _, _ in legacy_summit),
+            "The yard gate must open the gallery without opening Highmoor Gym, and Badge 7 saves must keep Gym access")
+    mast_flags = rescue_flags | {"FLAG_MERIDIAN_LENGTH_MAST_DONE"}
+    after_mast = sample("after_mast", mast_flags, moved, decks | cloudstep_closed)
+    after_west_deck = sample("after_west_deck", mast_flags, moved, east_deck | cloudstep_closed)
+    after_east_deck = sample("after_east_deck", mast_flags, moved, cloudstep_closed)
+    summit_flags = mast_flags | {SUMMIT_BADGE}
     after_summit = sample("after_summit", summit_flags, moved, cloudstep_closed)
     survey_flags = summit_flags | {HIGHMOOR_SURVEY}
     after_survey = sample("after_survey", survey_flags, moved, ice_crossing)
@@ -1985,8 +2008,10 @@ def validate(warning_limit=12, *, on_story_state=None):
         (after_test, dock_flags, moved),
         (before_rescue, copper_flags, moved),
         (after_rescue, rescue_flags, moved),
-        (after_west_deck, rescue_flags, moved),
-        (after_east_deck, rescue_flags, moved),
+        (after_mast_gate, rescue_flags, moved),
+        (after_mast, mast_flags, moved),
+        (after_west_deck, mast_flags, moved),
+        (after_east_deck, mast_flags, moved),
         (after_summit, summit_flags, moved),
         (after_survey, survey_flags, moved),
         (after_intake, survey_flags | {COLDRUN_PRESSURE_LOG}, moved),
@@ -2052,13 +2077,17 @@ def validate(warning_limit=12, *, on_story_state=None):
             and {map_id for map_id, _, _ in after_tram} == through_copperhold,
             "The repaired tram must open the route to Copperhold Gym")
     tower_upper = {"MAP_MERIDIAN_SIGNAL_TOWER_2F", "MAP_MERIDIAN_SIGNAL_TOWER_3F"}
+    # The gallery lift is a scripted warp, outside the ordinary door graph.
+    scripted_mast = {mast_deck.id}
     require({map_id for map_id, _, _ in before_rescue} == through_copperhold | {copperline.id}
-            and {map_id for map_id, _, _ in after_rescue} == through_highmoor - tower_upper,
-            "The Copper Badge must open Copperline and the repaired bridge must open Highmoor")
-    require({map_id for map_id, _, _ in after_summit} == through_highmoor
-            and {map_id for map_id, _, _ in after_survey} == mainland_maps - eighth_badge_maps
-            and {map_id for map_id, _, _ in after_intake} == mainland_maps - eighth_badge_maps
-            and {map_id for map_id, _, _ in after_glacier} == mainland_maps - post_surf_maps,
+            and {map_id for map_id, _, _ in after_rescue}
+            == through_highmoor - tower_upper - scripted_mast - {highmoor_gym.id, mast_gallery.id}
+            and {map_id for map_id, _, _ in after_mast} == through_highmoor - tower_upper - scripted_mast,
+            "The repaired bridge must open Highmoor and the yard, and the Mast must open Highmoor Gym")
+    require({map_id for map_id, _, _ in after_summit} == through_highmoor - scripted_mast
+            and {map_id for map_id, _, _ in after_survey} == mainland_maps - eighth_badge_maps - scripted_mast
+            and {map_id for map_id, _, _ in after_intake} == mainland_maps - eighth_badge_maps - scripted_mast
+            and {map_id for map_id, _, _ in after_glacier} == mainland_maps - post_surf_maps - scripted_mast,
             "The Summit Badge and Pell's survey must gate Cloudstep Path and Coldrun, and the Glacier Badge Crown Landing")
     for bell in ("ShortBell", "LongBell"):
         require(interaction_reachable(bellmouth_gym, "MeridianBellmouthGym_" + bell, before_call),
@@ -2132,8 +2161,8 @@ def validate(warning_limit=12, *, on_story_state=None):
                 f"Copperline {event} unreachable before the footbridge repair")
     east_control = "MeridianHighmoorGym_EastControl"
     corwin = "MeridianHighmoorGym_Corwin"
-    require(interaction_reachable(highmoor_gym, "MeridianHighmoorGym_WestControl", after_rescue)
-            and not interaction_reachable(highmoor_gym, east_control, after_rescue)
+    require(interaction_reachable(highmoor_gym, "MeridianHighmoorGym_WestControl", after_mast)
+            and not interaction_reachable(highmoor_gym, east_control, after_mast)
             and interaction_reachable(highmoor_gym, east_control, after_west_deck)
             and not interaction_reachable(highmoor_gym, corwin, after_west_deck)
             and interaction_reachable(highmoor_gym, corwin, after_east_deck),

@@ -41,7 +41,11 @@ script MeridianWindbreak_Elder {
 }
 
 script MeridianWindbreak_RouteBoard {
-    msgbox(format("WINDBREAK VILLAGE\pWest: COPPERLINE and the footbridge\nEast: HIGHMOOR TOWN and its clinic"), MSGBOX_SIGN)
+    if (flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
+        msgbox(format("WINDBREAK VILLAGE\pWest: COPPERLINE and the footbridge\nEast: HIGHMOOR TOWN and its clinic\pNorth: WINDBREAK MAST."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("WINDBREAK VILLAGE\pWest: COPPERLINE and the footbridge\nEast: HIGHMOOR TOWN and its clinic"), MSGBOX_SIGN)
+    }
 }
 
 script MeridianWindbreak_LookoutSign {

@@ -15,6 +15,14 @@ script MeridianHighmoorGym_Guide {
     if (flag(FLAG_BADGE07_GET)) {
         msgbox(format("CORWIN will want to hear that tower chime again. The station's east of here."), MSGBOX_NPC)
     } else {
+        call(MeridianHighmoor_CheckMast)
+        if (var(VAR_RESULT) == FALSE) {
+            call(MeridianHighmoor_MastLead)
+            end
+        }
+        if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
+            msgbox(format("The watch has your bearing. PELL will want to see it when the tower's back up."), MSGBOX_NPC)
+        }
         msgbox(format("Two gates, two levers. Start on the west side.\pElectric and Rock moves can give Flying Pokémon trouble."), MSGBOX_NPC)
     }
 }
@@ -63,6 +71,11 @@ text MeridianHighmoorGym_NilaLost {
 }
 
 script MeridianHighmoorGym_Corwin {
+    call(MeridianHighmoor_CheckMast)
+    if (var(VAR_RESULT) == FALSE) {
+        call(MeridianHighmoor_MastLead)
+        end
+    }
     trainerbattle_single(TRAINER_MERIDIAN_CORWIN, MeridianHighmoorGym_CorwinIntro, MeridianHighmoorGym_CorwinLost, NULL, NO_MUSIC)
     lock
     faceplayer
@@ -152,4 +165,17 @@ text MeridianHighmoorGym_EiderIntro {
 
 text MeridianHighmoorGym_EiderLost {
     format("The wind changed its mind...")
+}
+
+script MeridianHighmoorGym_Sidra {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_HIGHMOOR_JUNIOR_1, MeridianHighmoorGym_SidraIntro, MeridianHighmoorGym_SidraLost)
+    msgbox(format("CORWIN reads the wind by watching the clouds at the ridge."), MSGBOX_NPC)
+}
+
+text MeridianHighmoorGym_SidraIntro {
+    format("I practice over the low ridge. Want to see how my team handles a crosswind?")
+}
+
+text MeridianHighmoorGym_SidraLost {
+    format("You held your line!")
 }

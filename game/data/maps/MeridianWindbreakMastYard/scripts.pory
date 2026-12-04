@@ -1,0 +1,78 @@
+mapscripts MeridianWindbreakMastYard_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
+            setflag(FLAG_TEMP_4)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_MERIDIAN_LENGTH_MAST_GATE_OPEN)) {
+            setmetatile(14, 13, 0x04E, TRUE)
+            setmetatile(15, 13, 0x04E, TRUE)
+        }
+    }
+}
+
+script MeridianWindbreakMastYard_Guard {
+    msgbox(format("Sorry! Nobody goes up while the weather's this bad.\pThe bridge crew need the road clear."), MSGBOX_NPC)
+}
+
+script MeridianWindbreakMastYard_Gate {
+    lockall
+    if (!flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
+        call(MeridianWindbreakMastYard_Guard)
+    } elif (flag(FLAG_MERIDIAN_LENGTH_MAST_GATE_OPEN)) {
+        msgbox(format("GATE RELEASE\pThe compound gate is open."))
+    } else {
+        setflag(FLAG_MERIDIAN_LENGTH_MAST_GATE_OPEN)
+        playse(SE_SWITCH)
+        setmetatile(14, 13, 0x120, FALSE)
+        setmetatile(15, 13, 0x122, FALSE)
+        special(DrawWholeMapView)
+        msgbox(format("GATE RELEASE\pThe compound gate slides open."))
+    }
+    releaseall
+}
+
+script MeridianWindbreakMastYard_Board {
+    msgbox(format("WINDBREAK MAST\pControl shed: northeast of the gate.\pPower down before you service the cables."), MSGBOX_SIGN)
+}
+
+script MeridianWindbreakMastYard_DampRock {
+    finditem(ITEM_DAMP_ROCK)
+}
+
+script MeridianWindbreakMastYard_Joss {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_01, MeridianWindbreakMastYard_JossIntro, MeridianWindbreakMastYard_JossLost)
+}
+
+text MeridianWindbreakMastYard_JossIntro {
+    format("Watching the gate. That's my whole shift.")
+}
+
+text MeridianWindbreakMastYard_JossLost {
+    format("Well... I watched it.")
+}
+
+script MeridianWindbreakMastYard_Neve {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_02, MeridianWindbreakMastYard_NeveIntro, MeridianWindbreakMastYard_NeveLost)
+}
+
+text MeridianWindbreakMastYard_NeveIntro {
+    format("You come up from the bridge? We felt that gust, too.")
+}
+
+text MeridianWindbreakMastYard_NeveLost {
+    format("That one had a kick.")
+}
+
+script MeridianWindbreakMastYard_Tamsin {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_03, MeridianWindbreakMastYard_TamsinIntro, MeridianWindbreakMastYard_TamsinLost)
+}
+
+text MeridianWindbreakMastYard_TamsinIntro {
+    format("I was told to keep the shed clear.")
+}
+
+text MeridianWindbreakMastYard_TamsinLost {
+    format("I can go check the fence.")
+}

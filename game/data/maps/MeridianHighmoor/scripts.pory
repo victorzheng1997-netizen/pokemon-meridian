@@ -1,10 +1,33 @@
 mapscripts MeridianHighmoor_MapScripts {
     MAP_SCRIPT_ON_LOAD {
+        call(MeridianHighmoor_CheckMast)
+        if (var(VAR_RESULT) == FALSE) {
+            setmetatile(20, 8, 0x1CB, TRUE)
+        }
         if (!flag(FLAG_BADGE07_GET) || !flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
             setmetatile(40, 14, 0x234, TRUE)
             setmetatile(40, 15, 0x234, TRUE)
         }
     }
+}
+
+script MeridianHighmoor_CheckMast {
+    if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE) || flag(FLAG_BADGE07_GET) || defeated(TRAINER_MERIDIAN_CORWIN) || flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL) || flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY) || flag(FLAG_BADGE08_GET) || flag(FLAG_SYS_GAME_CLEAR)) {
+        setvar(VAR_RESULT, TRUE)
+    } else {
+        setvar(VAR_RESULT, FALSE)
+    }
+}
+
+script MeridianHighmoor_GymDoor {
+    call(MeridianHighmoor_CheckMast)
+    if (var(VAR_RESULT) == FALSE) {
+        call(MeridianHighmoor_MastLead)
+    }
+}
+
+script MeridianHighmoor_MastLead {
+    msgbox(format("CORWIN's up on the ridge with the watch.\pTry the mast north of WINDBREAK."), MSGBOX_SIGN)
 }
 
 script MeridianHighmoor_Welcome {

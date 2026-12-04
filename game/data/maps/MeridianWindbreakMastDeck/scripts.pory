@@ -1,0 +1,102 @@
+mapscripts MeridianWindbreakMastDeck_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
+            setflag(FLAG_TEMP_1)
+        }
+    }
+}
+
+// The lift is scripted in both directions. The return landing is ordinary
+// floor and cannot re-enter the deck without the gallery control.
+script MeridianWindbreakMastDeck_Descend {
+    warp(MAP_MERIDIAN_WINDBREAK_MAST_GALLERY, 24, 3)
+    waitstate
+}
+
+script MeridianWindbreakMastDeck_Brigid {
+    lock
+    faceplayer
+    if (!defeated(TRAINER_MERIDIAN_BRIGID_MAST)) {
+        msgbox(format("I'm BRIGID. I keep the ridge relays running.\pWe were told the turn would spare the harbors...\pSo who sent you up here?"))
+        trainerbattle_no_intro(TRAINER_MERIDIAN_BRIGID_MAST, MeridianWindbreakMastDeck_BrigidLost)
+    }
+    if (!flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
+        msgbox(format("Look at this. One long pulse at 05:40.\pIt came in from the sea, and we passed it on.\pWe turned that storm inland. I never thought it'd reach the bridge."))
+        playse(SE_SWITCH)
+        msgbox(format("BRIGID opened the cutoff. The mast fell quiet."))
+        closemessage
+        playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+        waitmoncry
+        msgbox(format("Hear that? A WINGULL! I haven't heard one up here in days.\pHere, take this. I won't need it where I'm going."))
+        call(MeridianWindbreakMastDeck_HeatRock)
+        if (!flag(FLAG_ITEM_MERIDIAN_LENGTH_MAST_HEAT_ROCK)) {
+            msgbox(format("Your Bag's full. I'll leave it by the board."))
+        }
+        msgbox(format("I'm heading to the station up the line. Someone there must know what that pulse was.\pTake this bearing to the watch in HIGHMOOR."))
+        setflag(FLAG_MERIDIAN_LENGTH_MAST_DONE)
+        setflag(FLAG_TEMP_1)
+        removeobject(LOCALID_MERIDIAN_WINDBREAK_MAST_DECK_BRIGID)
+    }
+    release
+}
+
+text MeridianWindbreakMastDeck_BrigidLost {
+    format("...All right. You've made your point.")
+}
+
+script MeridianWindbreakMastDeck_Board {
+    lockall
+    if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
+        msgbox(format("STORM BOARD\p05:40, one long pulse. Bearing: out to sea. Mast stood down."))
+        call(MeridianWindbreakMastDeck_HeatRock)
+    } else {
+        msgbox(format("STORM BOARD\pThe line from the sea is still pulsing."))
+    }
+    releaseall
+}
+
+script(local) MeridianWindbreakMastDeck_HeatRock {
+    if (!flag(FLAG_ITEM_MERIDIAN_LENGTH_MAST_HEAT_ROCK)) {
+        giveitem(ITEM_HEAT_ROCK)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_ITEM_MERIDIAN_LENGTH_MAST_HEAT_ROCK)
+        }
+    }
+}
+
+script MeridianWindbreakMastDeck_Note {
+    lockall
+    if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
+        if (flag(FLAG_MERIDIAN_LENGTH_MAST_NOTE_READ)) {
+            msgbox(format("Hold the ridge. No boat on the water tonight.\pVANE."))
+        } else {
+            msgbox(format("{RIVAL}: I know this hand. It's VANE's.\pHold the ridge. No boat on the water tonight.\p{RIVAL}: He knew the storm had to go somewhere."))
+            setflag(FLAG_MERIDIAN_LENGTH_MAST_NOTE_READ)
+        }
+    }
+    releaseall
+}
+
+script MeridianWindbreakMastDeck_Dara {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_08, MeridianWindbreakMastDeck_DaraIntro, MeridianWindbreakMastDeck_DaraLost)
+}
+
+text MeridianWindbreakMastDeck_DaraIntro {
+    format("We're supposed to keep an eye on the whole ridge.")
+}
+
+text MeridianWindbreakMastDeck_DaraLost {
+    format("I should've looked closer.")
+}
+
+script MeridianWindbreakMastDeck_Ivo {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_09, MeridianWindbreakMastDeck_IvoIntro, MeridianWindbreakMastDeck_IvoLost)
+}
+
+text MeridianWindbreakMastDeck_IvoIntro {
+    format("That board's been ticking since dawn. Ready?")
+}
+
+text MeridianWindbreakMastDeck_IvoLost {
+    format("That's one way to stop it.")
+}

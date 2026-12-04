@@ -150,12 +150,12 @@ Under [Working pace](../standards/WORKING_PACE.md), Vic approves one zoning pack
 **Behavior:**
 - The order is the spec's five steps.
 - The Highmoor Gym stays shut until the "Mast done" flag is set. Saves with Badge 7 or later progress are exempt.
-- The gallery switches use temporary state that resets on Continue.
+- Four floor buttons toggle the two cable runs. The generator powers the lift. Continue resets both temporary states, with the green crossing held open if the player saved on it.
 - VANE's note sits on the deck.
 
-- [ ] **Step 1:** run `check-progression-gates.py` and `check-softlocks.py`. **Expected:** PASS. There is no path to the Highmoor Gym without the Mast or an exemption (Review focus 5).
-- [ ] **Step 2:** check an RC fixture or test save that has Badge 7, or stands in Highmoor before the Mast exists. **Expected:** the Gym and the onward route behave as they do now (Review focus 1).
-- [ ] **Step 3:** in mGBA, save mid-gallery, then Continue and repeat Continue. Whiteout on the deck. **Expected:** a safe reset, the lift is reachable, and the player respawns at the last clinic (Review focus 3).
+- [ ] **Step 1:** the softlock inventory completed, and content validation and mGBA verified the closed Gym door, the Mast unlock and the Badge 7 exemption. The campaign gate checker still stops modeling the early game and leaves later gates unproved.
+- [x] **Step 2:** an earned pre-Petra save with Badge 7 entered Highmoor Gym without the new Mast flag.
+- [x] **Step 3:** mid-gallery Continue and repeat Continue reset the controls and allowed backtracking. A save on the green crossing could step off both ways. The lift worked in both directions, and a deck whiteout returned the party to the last clinic.
 
 ### Task 10: Copperline storm-watch (Sol, with Claude reviewing the scene)
 
@@ -166,15 +166,17 @@ Under [Working pace](../standards/WORKING_PACE.md), Vic approves one zoning pack
 - The existing rescue-complete flag still opens the bridge for older saves.
 - No new event goes on an occupied crossing cell.
 
-- [ ] **Step 1:** run the gate and softlock checks, then play the job from a save before the rescue and from a save after it. **Expected:** both paths work, and the bridge is open whenever the rescue flag is set.
+- [x] **Step 1:** ran the gate and softlock checks. In mGBA, the west brace choice allowed a retry and the east choice led to the recovery. An older save with the rescue flag crossed without replaying the job.
 
 ### Task 11: Highmoor Gym junior (Sol)
 
-- [ ] **Step 1:** add 1 junior, for 6 non-leaders including Nila, at Task 2's levels. Run `check-trainer-legality.py` and fight once in mGBA. **Expected:** PASS.
+- [x] **Step 1:** added Sidra at Lv. 38. Gen 9 legality passed, and a native win and Continue preserved her defeat flag.
 
 ### Task 12: Slice 2 build, review and install
 
 - [ ] Repeat Task 7's steps 1–4 for slice 2, and add a seam check of Windbreak in both directions.
+
+Both seam lanes passed in both directions, including Continue at the Windbreak edge and inside the yard. The shared ROM SHA-256 is `34e6caf045a1c9ca6765a6eca113e4a342343cb18ee0a1bd18f0a82953c2a1fc`. Map review and installation are pending.
 
 ## Slice 3: Badge 7 → 8
 

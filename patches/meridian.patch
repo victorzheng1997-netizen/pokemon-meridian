@@ -55530,12 +55530,15 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
 diff --git a/data/event_scripts.s b/data/event_scripts.s
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -285,6 +285,8 @@
+@@ -285,6 +285,11 @@
  	.include "data/maps/MeridianColdrunMart/scripts.inc"
  	.include "data/maps/MeridianTrenchHollow/scripts.inc"
  	.include "data/maps/MeridianQuarryDeep/scripts.inc"
 +	.include "data/maps/MeridianBreakwaterRivalHouse/scripts.inc"
 +	.include "data/maps/MeridianBreakwaterCottage/scripts.inc"
++	.include "data/maps/MeridianWindbreakMastYard/scripts.inc"
++	.include "data/maps/MeridianWindbreakMastGallery/scripts.inc"
++	.include "data/maps/MeridianWindbreakMastDeck/scripts.inc"
  
  
  	.include "data/maps/PetalburgCity/scripts.inc"
@@ -77173,3 +77176,352 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  Ability: Keen Eye
  - Accelerock
  - Rock Slide
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1319,6 +1319,9 @@
+     "MeridianTrenchHollow",
+     "MeridianQuarryDeep",
+     "MeridianBreakwaterRivalHouse",
+-    "MeridianBreakwaterCottage"
++    "MeridianBreakwaterCottage",
++    "MeridianWindbreakMastYard",
++    "MeridianWindbreakMastGallery",
++    "MeridianWindbreakMastDeck"
+   ]
+ }
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10847,6 +10847,39 @@
+       "border_filepath": "data/layouts/MeridianBreakwaterCottage/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianBreakwaterCottage/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_WINDBREAK_MAST_YARD",
++      "name": "MeridianWindbreakMastYard_Layout",
++      "width": 30,
++      "height": 24,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Mossdeep",
++      "border_filepath": "data/layouts/MeridianWindbreakMastYard/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianWindbreakMastYard/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_WINDBREAK_MAST_GALLERY",
++      "name": "MeridianWindbreakMastGallery_Layout",
++      "width": 32,
++      "height": 20,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_BikeShop",
++      "border_filepath": "data/layouts/MeridianWindbreakMastGallery/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianWindbreakMastGallery/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_WINDBREAK_MAST_DECK",
++      "name": "MeridianWindbreakMastDeck_Layout",
++      "width": 16,
++      "height": 12,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Facility",
++      "border_filepath": "data/layouts/MeridianWindbreakMastDeck/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianWindbreakMastDeck/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1737,6 +1737,10 @@
+ #define FLAG_ITEM_MERIDIAN_LENGTH_MAST_SHED               0x988
+ #define FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_TARN          0x989
+ #define FLAG_ITEM_MERIDIAN_LENGTH_RELAY_WORKER            0x98A
++#define FLAG_MERIDIAN_LENGTH_MAST_GATE_OPEN               0x98B
++#define FLAG_ITEM_MERIDIAN_LENGTH_MAST_HEAT_ROCK          0x98C
++#define FLAG_HIDDEN_ITEM_MERIDIAN_LENGTH_GALLERY_ETHER    0x98D
++#define FLAG_MERIDIAN_LENGTH_MAST_NOTE_READ               0x98E
+
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19746,6 +19746,178 @@
+ - Power Gem
+ - Thunder Wave
+
++=== TRAINER_MERIDIAN_LENGTH_MAST_CREW_01 ===
++Name: JOSS
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Aqua
++AI: Basic Trainer
++
++Nosepass
++Level: 34
++
++Flaaffy
++Level: 35
++
++=== TRAINER_MERIDIAN_LENGTH_MAST_CREW_02 ===
++Name: NEVE
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Aqua
++AI: Basic Trainer
++
++Swablu
++Level: 35
++
++Golbat
++Level: 35
++
++=== TRAINER_MERIDIAN_LENGTH_MAST_CREW_03 ===
++Name: TAMSIN
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Aqua
++AI: Basic Trainer
++
++Gligar
++Level: 35
++
++Marshtomp
++Level: 36
++
++=== TRAINER_MERIDIAN_LENGTH_MAST_CREW_04 ===
++Name: HOB
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Aqua
++AI: Basic Trainer
++
++Klink
++Level: 35
++
++Dedenne
++Level: 36
++
++=== TRAINER_MERIDIAN_LENGTH_MAST_CREW_05 ===
++Name: AILSA
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Aqua
++AI: Basic Trainer
++
++Bronzor
++Level: 36
++
++Roselia
++Level: 37
++
++=== TRAINER_MERIDIAN_LENGTH_MAST_CREW_06 ===
++Name: TOVE
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Aqua
++AI: Basic Trainer
++
++Drifblim
++Level: 36
++
++Lombre
++Level: 37
++
++=== TRAINER_MERIDIAN_LENGTH_MAST_CREW_07 ===
++Name: MERRIT
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Aqua
++AI: Basic Trainer
++
++Manectric
++Level: 37
++
++Forretress
++Level: 38
++
++=== TRAINER_MERIDIAN_LENGTH_MAST_CREW_08 ===
++Name: DARA
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Aqua
++AI: Basic Trainer
++
++Mienfoo
++Level: 38
++
++Skarmory
++Level: 38
++
++=== TRAINER_MERIDIAN_LENGTH_MAST_CREW_09 ===
++Name: IVO
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Aqua
++AI: Basic Trainer
++
++Eelektrik
++Level: 39
++
++Altaria
++Level: 39
++
++=== TRAINER_MERIDIAN_LENGTH_HIGHMOOR_JUNIOR_1 ===
++Name: SIDRA
++Class: Bird Keeper
++Pic: Picnicker
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Noctowl
++Level: 38
++
++Swellow
++Level: 38
++
++=== TRAINER_MERIDIAN_BRIGID_MAST ===
++Name: BRIGID
++Class: Sluice Worker
++Pic: Aqua Admin F
++Gender: Female
++Music: Aqua
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Castform
++Level: 43
++Ability: Forecast
++- Rain Dance
++- Weather Ball
++- Thunder
++- Ice Beam
++
++Lanturn
++Level: 44
++Ability: Volt Absorb
++- Surf
++- Discharge
++- Confuse Ray
++- Aqua Ring
++
++Pelipper @ Sitrus Berry
++Level: 45
++Ability: Drizzle
++- Surf
++- Air Slash
++- Roost
++- Tailwind
++
+ === TRAINER_MERIDIAN_COPPERLINE_LIS ===
+ Name: LIS
+ Class: Cooltrainer
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -38270,6 +38270,75 @@
+           }
+         },
+         {
++          "map": "MAP_MERIDIAN_WINDBREAK_MAST_YARD",
++          "base_label": "gMeridianWindbreakMastYard",
++          "land_mons": {
++            "encounter_rate": 8,
++            "mons": [
++              {
++                "min_level": 34,
++                "max_level": 35,
++                "species": "SPECIES_SWABLU"
++              },
++              {
++                "min_level": 32,
++                "max_level": 34,
++                "species": "SPECIES_ROOKIDEE"
++              },
++              {
++                "min_level": 34,
++                "max_level": 36,
++                "species": "SPECIES_NOSEPASS"
++              },
++              {
++                "min_level": 34,
++                "max_level": 36,
++                "species": "SPECIES_MAGNEMITE"
++              },
++              {
++                "min_level": 35,
++                "max_level": 36,
++                "species": "SPECIES_CORVISQUIRE"
++              },
++              {
++                "min_level": 34,
++                "max_level": 36,
++                "species": "SPECIES_BRONZOR"
++              },
++              {
++                "min_level": 34,
++                "max_level": 36,
++                "species": "SPECIES_NOSEPASS"
++              },
++              {
++                "min_level": 34,
++                "max_level": 36,
++                "species": "SPECIES_MAGNEMITE"
++              },
++              {
++                "min_level": 35,
++                "max_level": 36,
++                "species": "SPECIES_CORVISQUIRE"
++              },
++              {
++                "min_level": 34,
++                "max_level": 36,
++                "species": "SPECIES_BRONZOR"
++              },
++              {
++                "min_level": 36,
++                "max_level": 37,
++                "species": "SPECIES_BOLDORE"
++              },
++              {
++                "min_level": 35,
++                "max_level": 36,
++                "species": "SPECIES_GLIGAR"
++              }
++            ]
++          }
++        },
++        {
+           "map": "MAP_MERIDIAN_COPPERLINE",
+           "base_label": "gMeridianCopperline",
+           "land_mons": {
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2653,6 +2653,13 @@
+         ResetWinStreaks();
+
+     sLastSeamSource = MAP_UNDEFINED;
++    // Continue resumes this room without its normal map-transition script.
++    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_WINDBREAK_MAST_GALLERY)
++     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_WINDBREAK_MAST_GALLERY))
++    {
++        VarSet(VAR_TEMP_1, 0);
++        VarSet(VAR_TEMP_2, 0);
++    }
+     MapResetTrainerRematches(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+     if (!IS_FRLG && !FlagGet(FLAG_SYS_CLOCK_SET))
+         InitTimeBasedEvents();

@@ -1,0 +1,169 @@
+// TEMP_1 selects the active cable run. TEMP_2 powers the lift independently,
+// so a player returning from the deck can switch the passage without its feed.
+mapscripts MeridianWindbreakMastGallery_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_TEMP_1, 0)
+        setvar(VAR_TEMP_2, 0)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        // Keep the green crossing walkable beneath a player saved on it.
+        getplayerxy(VAR_TEMP_3, VAR_TEMP_4)
+        if (var(VAR_TEMP_3) == 11 && var(VAR_TEMP_4) >= 13 && var(VAR_TEMP_4) <= 14) {
+            setvar(VAR_TEMP_1, 1)
+        }
+        call(MeridianWindbreakMastGallery_DrawCircuits)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        call(MeridianWindbreakMastGallery_DrawCircuits)
+    }
+}
+
+script MeridianWindbreakMastGallery_Board {
+    msgbox(format("CABLE GALLERY\pGreen feeds the first run. Blue feeds the second.\pUse the north panel to power the lift."), MSGBOX_SIGN)
+}
+
+script MeridianWindbreakMastGallery_Green {
+    if (var(VAR_TEMP_1) == 0) {
+        setvar(VAR_TEMP_1, 1)
+        call(MeridianWindbreakMastGallery_Switch)
+    }
+}
+
+script MeridianWindbreakMastGallery_Blue {
+    if (var(VAR_TEMP_1) == 1) {
+        setvar(VAR_TEMP_1, 0)
+        call(MeridianWindbreakMastGallery_Switch)
+    }
+}
+
+script MeridianWindbreakMastGallery_LiftFeed {
+    lockall
+    if (var(VAR_TEMP_2) == 0) {
+        setvar(VAR_TEMP_2, 1)
+        call(MeridianWindbreakMastGallery_Switch)
+    }
+    msgbox(format("Lift feed live."))
+    releaseall
+}
+
+script(local) MeridianWindbreakMastGallery_Switch {
+    playse(SE_PIN)
+    call(MeridianWindbreakMastGallery_DrawCircuits)
+    special(DrawWholeMapView)
+}
+
+script(local) MeridianWindbreakMastGallery_DrawCircuits {
+    if (var(VAR_TEMP_1) == 1) {
+        setmetatile(11, 11, METATILE_BikeShop_Barrier_Hidden_Top, TRUE)
+        setmetatile(11, 12, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE)
+        setmetatile(11, 13, METATILE_BikeShop_Floor_Shadow_Top, FALSE)
+        setmetatile(11, 14, METATILE_BikeShop_Wall_Edge_Top, FALSE)
+        setmetatile(21, 5, METATILE_BikeShop_Barrier_Blue_Top, TRUE)
+        setmetatile(21, 6, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE)
+        setmetatile(21, 7, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE)
+        setmetatile(21, 8, METATILE_BikeShop_Barrier_Blue_Bottom, TRUE)
+        setmetatile(6, 15, METATILE_BikeShop_Button_Pressed, FALSE)
+        setmetatile(14, 13, METATILE_BikeShop_Button_Pressed, FALSE)
+        setmetatile(15, 9, METATILE_BikeShop_Button_Blue, FALSE)
+        setmetatile(24, 9, METATILE_BikeShop_Button_Blue, FALSE)
+    } else {
+        setmetatile(11, 11, METATILE_BikeShop_Barrier_Green_Top, TRUE)
+        setmetatile(11, 12, METATILE_BikeShop_Barrier_Green_TopMid, TRUE)
+        setmetatile(11, 13, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE)
+        setmetatile(11, 14, METATILE_BikeShop_Barrier_Green_Bottom, TRUE)
+        setmetatile(21, 5, METATILE_BikeShop_Barrier_Hidden_Top, TRUE)
+        setmetatile(21, 6, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE)
+        setmetatile(21, 7, METATILE_BikeShop_Floor_Shadow_Top, FALSE)
+        setmetatile(21, 8, METATILE_BikeShop_Wall_Edge_Top, FALSE)
+        setmetatile(6, 15, METATILE_BikeShop_Button_Green, FALSE)
+        setmetatile(14, 13, METATILE_BikeShop_Button_Green, FALSE)
+        setmetatile(15, 9, METATILE_BikeShop_Button_Pressed, FALSE)
+        setmetatile(24, 9, METATILE_BikeShop_Button_Pressed, FALSE)
+    }
+    call(MeridianWindbreakMastGallery_DrawGenerator)
+}
+
+script(local) MeridianWindbreakMastGallery_DrawGenerator {
+    if (var(VAR_TEMP_2) == 1) {
+        setmetatile(26, 2, 0x2D0, TRUE)
+        setmetatile(27, 2, 0x2D1, TRUE)
+        setmetatile(28, 2, 0x2D2, TRUE)
+        setmetatile(29, 2, 0x2D3, TRUE)
+        setmetatile(26, 3, 0x2D8, TRUE)
+        setmetatile(27, 3, 0x2D9, TRUE)
+        setmetatile(28, 3, 0x2DA, TRUE)
+        setmetatile(29, 3, 0x2DB, TRUE)
+    } else {
+        setmetatile(26, 2, METATILE_BikeShop_Generator_Off_Tile0, TRUE)
+        setmetatile(27, 2, METATILE_BikeShop_Generator_Off_Tile1, TRUE)
+        setmetatile(28, 2, METATILE_BikeShop_Generator_Off_Tile2, TRUE)
+        setmetatile(29, 2, METATILE_BikeShop_Generator_Off_Tile3, TRUE)
+        setmetatile(26, 3, METATILE_BikeShop_Generator_Off_Tile4, TRUE)
+        setmetatile(27, 3, METATILE_BikeShop_Generator_Off_Tile5, TRUE)
+        setmetatile(28, 3, METATILE_BikeShop_Generator_Off_Tile6, TRUE)
+        setmetatile(29, 3, METATILE_BikeShop_Generator_Off_Tile7, TRUE)
+    }
+}
+
+script MeridianWindbreakMastGallery_Lift {
+    lockall
+    if (var(VAR_TEMP_2) == 0) {
+        msgbox(format("MAST LIFT\pNo power. Try the generator in this bay."))
+    } else {
+        msgbox(format("MAST LIFT\pPower is on. Ride up?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warp(MAP_MERIDIAN_WINDBREAK_MAST_DECK, 12, 3)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script MeridianWindbreakMastGallery_Hob {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_04, MeridianWindbreakMastGallery_HobIntro, MeridianWindbreakMastGallery_HobLost)
+}
+
+text MeridianWindbreakMastGallery_HobIntro {
+    format("The first run's live! Think your team can keep up?")
+}
+
+text MeridianWindbreakMastGallery_HobLost {
+    format("Blew a fuse!")
+}
+
+script MeridianWindbreakMastGallery_Ailsa {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_05, MeridianWindbreakMastGallery_AilsaIntro, MeridianWindbreakMastGallery_AilsaLost)
+}
+
+text MeridianWindbreakMastGallery_AilsaIntro {
+    format("I drew the short straw. I've got cable duty.")
+}
+
+text MeridianWindbreakMastGallery_AilsaLost {
+    format("Back to the cables, then.")
+}
+
+script MeridianWindbreakMastGallery_Tove {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_06, MeridianWindbreakMastGallery_ToveIntro, MeridianWindbreakMastGallery_ToveLost)
+}
+
+text MeridianWindbreakMastGallery_ToveIntro {
+    format("When the lift works, you can hear it from here.")
+}
+
+text MeridianWindbreakMastGallery_ToveLost {
+    format("Quiet down here now.")
+}
+
+script MeridianWindbreakMastGallery_Merrit {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_07, MeridianWindbreakMastGallery_MerritIntro, MeridianWindbreakMastGallery_MerritLost)
+}
+
+text MeridianWindbreakMastGallery_MerritIntro {
+    format("Hands off the lift feed. I've just got it steady.")
+}
+
+text MeridianWindbreakMastGallery_MerritLost {
+    format("It's yours to try.")
+}
