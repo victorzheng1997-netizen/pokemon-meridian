@@ -80,3 +80,13 @@ Vic's save, at Kiln Road, carried FB11→FB12. Five more species from passed are
 
 Vic's Desktop save (b619cf16, Bellmouth, Badge 4) carried over FB13→FB14, and the guide was rebuilt from FB14. Backups of the FB13 ROM, the save and the guide are in `.local/qa/length/s1/install/`. Vic can play through Badge 6, and holds after Halda until slice 2.
 
+**FB15, length pass slice 2 (ROM 87de20fb, source 8fea5954), installed 12-04.**
+- Copperline storm-watch: follow the feather and net trail, brace the east side of the windbreak, and your rival works the winch while you bring the Wingull in.
+- Windbreak's Watch House lookout points north to the new **Windbreak Mast**, which has three maps, all designed by Claude:
+  - the yard: two lattice towers, a control shed, a locked supply shed with a Damp Rock, and 3 crew;
+  - the Cable Gallery: three rooms with green and blue floor buttons that open the cable runs, a lift powered by the generator, 4 crew and a hidden Ether;
+  - the Mast Deck: Ivo, Dara, and BRIGID at Lv. 43–45, who gives a Heat Rock. VANE's note is on the chart table.
+- Highmoor Gym stays closed until the Mast is done. It has a new junior, Sidra, at Lv. 38.
+
+Vic's save (b619cf16) carried over in Sol's checks and is unchanged on the Desktop. The guide was rebuilt from FB15. Backups of the FB14 ROM, the save and the guide are in `.local/qa/claude-length/desktop-backup-s2/`. Vic can now play through Badge 7, and holds after Corwin until slice 3.
+
