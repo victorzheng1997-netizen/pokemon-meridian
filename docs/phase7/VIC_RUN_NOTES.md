@@ -95,8 +95,18 @@ Vic's save (b619cf16) carried over in Sol's checks and is unchanged on the Deskt
 - **Storm Station:** 4 crew on the forecast floor, 3 in the instrument loft, then BRIGID (Lv. 51–53), who gives an Icy Rock and a Smooth Rock. VANE's scene follows.
 - **Frostline Trail** (opens after the Station): a meadow, two snow terraces and an optional tarn with a Big Pearl, 8 trainers (Lv. 43–45) and a snow-line encounter table, then into Coldrun.
 - **Signal Tower 4F:** the antenna room above 3F, with 3 watch trainers (Lv. 42–43), the storm bearing for Pell's survey and a Max Elixir.
-- **Icehouse:** Mina's pressure test now sends you to two gauges. **Coldrun Gym:** a new junior, Nessa (Lv. 41).
+- **Icehouse:** Mina's pressure test now sends you to two gauges. **Coldrun Gym:** a new junior, Hedda (Lv. 41; named Nessa until FB17).
 - **Larvitar's Egg** moved from the Old Quarry Road foreman to the Copperhold Bike Shop mechanic. Vic's save already has it claimed. **Riolu's Egg** moved from Windbreak's Hearth House to Sleetfold.
 
 Vic's save (b619cf16) carried over in Sol's checks and is unchanged on the Desktop. The guide was rebuilt from FB16 (73 maps). Backups of the FB15 ROM and the save are in `.local/qa/claude-length/desktop-backup-s3/`; the old guide backup stopped on an iCloud-evicted sprite and was skipped, because the guide regenerates. Vic can now play through Badge 8.
+
+**FB17, slice 3 review fixes (ROM 825d3251, source 9c13abc0), installed 12-04.**
+- BRIGID has a line when you talk to her again after the Station.
+- The Storm Station boards and instruments read from the desk's front row as well as one step back, across both columns of each board.
+- The Icehouse shelf sign moved off the Regice ladder spot to the rock at the foot of the west slide.
+- The Old Quarry foreman mentions the Bike Shop Egg only until it's claimed.
+- Renames: Coldrun Gym junior Nessa → Hedda, Station crew Jory → Perran, Tower 4F Orla → Linet (trainer IDs unchanged).
+- Guide: map names for the Storm Station, Tower 4F and Mast maps, Moor Road next to Highmoor, BRIGID on the story bosses and level curve, postgame Remnant trainers behind spoilers, the walkthrough's Pell/4F order, and a Town Map redrawn with Sleetfold and Frostline.
+
+Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's checks and is unchanged on the Desktop. Backups of the FB16 ROM and the save are in `.local/qa/claude-length/desktop-backup-s3fix/`. The guide was rebuilt from FB17.
 
