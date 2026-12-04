@@ -64,11 +64,13 @@ On the upper terrace, flip the test switch inside Copperhold Gym to challenge Ha
 
 ## Summit Badge
 
-With the Copper Badge, follow the trail north from Copperhold City's upper terrace into Copperline. Speak with your rival at the damaged footbridge and turn the hand winch behind you to rescue the stranded Wingull and cross east.
+With the Copper Badge, follow the trail north from Copperhold City's upper terrace into Copperline. Speak with your rival at the damaged footbridge: a Wingull came down in the storm. Follow the wet feather and the torn net toward the river, then choose which side of the windbreak to brace (the east side holds; the wrong side just lets you try again). Your rival takes the winch while you walk out to the last good plank and bring the Wingull in, and then you can cross east.
 
 Continue east into Windbreak Village. Stop by Hearth House to receive a gift Riolu Egg (keep an open party slot) along with TM35 Flamethrower, and visit Bram in the Bunkhouse if you want to trade a Copperline Corvisquire for Machoke (which evolves into Machamp on arrival).
 
-Keep heading east into Highmoor Town. Heal at the clinic, then enter Highmoor Gym: flip the west lever followed by the east lever to open the deck gates and challenge Corwin (see the Highmoor Town page for his Flying team; Electric, Ice, and Rock moves work well). Speak to Corwin after winning for the Summit Badge and TM40 Aerial Ace.
+Talk to the lookout in Windbreak's Watch House: he saw a light on the ridge when the storm turned. Take the new path north out of Windbreak to the Windbreak Mast, where SLUICE runs two relay towers inside a fenced yard. The supply shed by the west fence is locked, but a Damp Rock sits on the path outside it. Three crew guard the yard. Enter the control shed to reach the Cable Gallery. Its three rooms are joined by cable runs that block the way: step on a green floor button to open the green run and a blue one for the blue run (each room has a button, so you can always open the way back). Four crew work the gallery, and an Ether is hidden by the crates in the far room. Power the lift at the generator, then ride it up to the Mast Deck. Pass Ivo at the way down and Dara by the chart tables to reach BRIGID, who keeps the ridge relays running (Lv. 43–45). After the battle she shuts the mast down, gives you a Heat Rock and heads up the line; read VANE's note on the chart table before you go.
+
+Keep heading east into Highmoor Town. Highmoor Gym stays closed until the Mast is done, because Corwin is up on the ridge with the watch. Heal at the clinic, then enter Highmoor Gym: flip the west lever followed by the east lever to open the deck gates and challenge Corwin (see the Highmoor Town page for his Flying team; Electric, Ice, and Rock moves work well). Speak to Corwin after winning for the Summit Badge and TM40 Aerial Ace.
 
 With the Summit Badge, enter Signal Tower east of the Gym. Climb through 2F (pick up TM Air Slash) to 3F, reset the receiver, and talk to Pell to claim his raw survey pointing toward Hush Trench. Both the Summit Badge and Pell's survey are required to leave east along Cloudstep Path.
 
