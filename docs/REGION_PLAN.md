@@ -6,14 +6,14 @@ Use this map as the geographic reference for Meridian. Seabell Town sits on the 
 
 ![Meridian's peninsula and offshore destinations, with eight numbered Gyms, eight Gym-free settlements, and the current route scope](maps/meridian-region-plan.svg)
 
-The [map](maps/meridian-region-plan.svg) marks the full sixteen-settlement plan, including the future towns. The existing ROM follows the playable routes through Coldrun Village. Where the plan places a new through-town, the current build still connects its neighboring areas directly.
+The [map](maps/meridian-region-plan.svg) marks the full seventeen-settlement plan, including the future towns. The existing ROM follows the playable routes through Coldrun Village. Where the plan places a new through-town, the current build still connects its neighboring areas directly.
 
 ### Main journey
 
 1. Seabell Town → Route 1 → Lantern Town → Route 2 → Saltbloom Town (Gym 1).
 2. Saltbloom Town → Tidepool Cave → Tidetop Trail → Reedcross Village → Reedbud Town (Gym 2) → Sedge Flats → Cinder Quay (Gym 3).
 3. Cinder Quay → Kiln Road → Clayturn Town → Bellmouth City (Gym 4) → Foghorn Walk → Fogwatch Village → Wrackford Port (Gym 5). Dry Dock branches out and returns to Wrackford Port.
-4. Wrackford Port → Wrackyard → Copperhold City (Gym 6) → Copperline → Windbreak Village → Highmoor Town (Gym 7) → Cloudstep Path → Coldrun Village (Gym 8).
+4. Wrackford Port → Wrackyard → Copperhold City (Gym 6) → Copperline → Windbreak Village → Highmoor Town (Gym 7) → Cloudstep Path → Sleetfold Village → Frostline Trail → Coldrun Village (Gym 8).
 5. Coldrun Village → Coldrun Pass → Crown Landing. From Crown Landing, reach Sluice's transmitter through Hush Trench. Its shutdown opens the crossing via Victory Strait to the headland on Victory Road, where Rayquaza descends before the League climb. The postgame Ferry Run reaches Gull's Rest Island and returns to Crown Landing. [Campaign progression](STORY.md)
 
 ### Route scope
@@ -22,7 +22,7 @@ The [map](maps/meridian-region-plan.svg) marks the full sixteen-settlement plan,
 
 ## Settlements
 
-The full region targets sixteen settlements, with eight Gyms and eight settlements without Gyms. Reedcross Village, Clayturn Town, Fogwatch Village, and Windbreak Village are main-route towns between Gyms. Lantern Town, Crown Landing, and Gull's Rest Island have distinct opening, League, and postgame roles. [Settlement designs](GYM_FREE_SETTLEMENTS.md) · [Implementation plan](SETTLEMENT_IMPLEMENTATION_PLAN.md)
+The full region targets seventeen settlements, with eight Gyms and nine settlements without Gyms. Reedcross Village, Clayturn Town, Fogwatch Village, Windbreak Village, and Sleetfold Village are main-route towns between Gyms. Sleetfold was added by the [length pass](phase7/LENGTH_PASS.md) (Vic, 2026-12-04). Lantern Town, Crown Landing, and Gull's Rest Island have distinct opening, League, and postgame roles. [Settlement designs](GYM_FREE_SETTLEMENTS.md) · [Implementation plan](SETTLEMENT_IMPLEMENTATION_PLAN.md)
 
 | # | Settlement | Identity and progression | Status |
 | --- | --- | --- | --- |
@@ -42,6 +42,7 @@ The full region targets sixteen settlements, with eight Gyms and eight settlemen
 | 14 | Clayturn Town | Freight village and covered cart scale on the way to Bellmouth City | Planned |
 | 15 | Fogwatch Village | Sheltered market village on the way to Wrackford Port | Planned |
 | 16 | Windbreak Village | Ridge shelter between the repaired Copperline footbridge and Highmoor Town | Planned |
+| 17 | Sleetfold Village | Sheep-fold village below the snow line, with a clinic and shop counter and SLUICE's Storm Station | Length pass slice 3 |
 
 Place Centers on the player's line of travel and Marts near town entry or the gym. Small ports can share a clinic and supply counter. Saltbloom Town's first shop and clinic are reachable from the main plaza.
 
@@ -57,13 +58,14 @@ Place Centers on the player's line of travel and Marts near town entry or the gy
 | 8 | Foghorn Walk | Bellmouth City ↔ Wrackford Port | Fog coast, navigation signal, and Electric and Grass encounters. Requires the Signal Badge and Pell's lead. Fogwatch Village is planned before Wrackford Port. |
 | 10 | Wrackyard | Wrackford Port ↔ Copperhold City | Crane turnout, a stripped hull, Ground-type encounters, and a Soft Sand pickup. Requires the Dock Badge. |
 | 11 | Copperline | Copperhold City ↔ Highmoor Town | Copper Badge cut, damaged footbridge, Wingull rescue, and upland habitat. Windbreak Village is planned beyond the repaired bridge. |
-| 12 | Cloudstep Path | Highmoor Town ↔ Coldrun Village | Windbreaks, alpine woods, and snow line. Opens after the Summit Badge and Pell's survey handoff. |
+| 12 | Cloudstep Path | Highmoor Town ↔ Sleetfold Village | Windbreaks, alpine woods, and snow line. Opens after the Summit Badge and Pell's survey handoff. |
+| 12a | Frostline Trail | Sleetfold Village ↔ Coldrun Village | Meadow, two snow terraces, and an optional tarn basin. Opens after the Storm Station. |
 | 13 | Coldrun Pass | Coldrun Village ↔ Crown Landing | Lake outlet and a short rock tunnel |
 | 14 | Victory Strait | Crown Landing ↔ Victory Road | Late Surf route below the headland |
 | 16 | Ferry Run | Crown Landing ↔ Gull's Rest Island | Postgame ferry channel and island landing |
 | 18 | Hush Trench | Crown Landing ↔ Drowned Gauge Station | Sluice's last transmitter and a postgame return to the deep-water habitat |
 
-The thirteen named routes in this table are in current scope. Coldrun Pass, Victory Strait, Ferry Run, and Hush Trench are planned. Interiors, Gyms, and dungeons are additional maps. Add a return path when unlocking one-way travel, and test the coast again when Surf becomes available.
+The fourteen named routes in this table are in current scope. Coldrun Pass, Victory Strait, Ferry Run, and Hush Trench are planned. Interiors, Gyms, and dungeons are additional maps. Add a return path when unlocking one-way travel, and test the coast again when Surf becomes available.
 
 ## Side routes
 
@@ -101,9 +103,11 @@ These former shortcut concepts are approved as optional side routes. Build each 
 - **Highmoor Town.** The clinic faces the arrival street. The Gym sits at the central uphill turn. A beacon and receiver room mark the east end. The signed Cloudstep gate is the last street destination.
 - **Flying Gym.** The west and east levers open the lower and upper decks in order. Nila offers a practice battle. Corwin awards the Summit Badge and TM40, then clears the receiver reset. Pell supplies the raw survey after the signal returns.
 
-## Cloudstep Path and Coldrun Village
+## Cloudstep Path, Sleetfold Village, Frostline Trail and Coldrun Village
 
 - **Cloudstep Path.** A signed gravel trail bends around rock shoulders and patches of grass above the snow line. The lower turnout has a railed wind shelter. Runa offers a battle near the ridge.
+- **Sleetfold Village.** A sheltered hollow below the snow line. The clinic faces the arrival street from Cloudstep. SLUICE's Storm Station stands against the north rock wall, with the weather cairn on the green below it and two sheep folds to the south. The lane to Frostline Trail climbs past the Station's east side, and the crew blocks it until the Station stands down.
+- **Frostline Trail.** From a grassy meadow, stairs climb onto a lower snow terrace, then over a rock ridge to the upper terrace, and the trail drops through woods into Coldrun. An optional tarn basin above the upper terrace holds a still pool and an item, and you return by the same stairs.
 - **Coldrun Village.** The clinic faces the west arrival lane. The upper court serves the Icehouse and Gym and overlooks the reservoir. Follow the east bank to the spillway or the closed Coldrun Pass sign.
 - **Icehouse.** Mina keeps the winter pressure log near the entrance. Rough ice and boulders border a sliding sheet. The far shelf holds Never-Melt Ice, with an unobstructed slide back to the lower floor.
 - **Ice Gym.** Use the winter intake after reading Mina's log to lower the footbridge. Skye offers a practice battle. Petra awards the Glacier Badge and TM13 Ice Beam.

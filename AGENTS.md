@@ -11,7 +11,7 @@ Every agent loads this file every session, so it holds only the everyday rules. 
 
 ## World map north star
 
-Use the [region plan](docs/REGION_PLAN.md#world-map-north-star) and the [peninsula map](docs/maps/meridian-region-plan.svg) for all regional map work. Preserve the coastline, the Gym order and the sixteen-settlement plan. The four new towns sit on the main route between Gyms. The five former shortcut concepts are approved as optional [side routes](docs/REGION_PLAN.md#side-routes), and the main journey stays the only required path. Follow the [expansion plan](docs/EXPANSION_PLAN.md) for route length, trainer density, hub cities, story dungeons and the order of work. Use the [Gym-free settlement designs](docs/GYM_FREE_SETTLEMENTS.md) for town briefs and the [settlement implementation plan](docs/SETTLEMENT_IMPLEMENTATION_PLAN.md) for connections, progression, save compatibility and mGBA acceptance checks.
+Use the [region plan](docs/REGION_PLAN.md#world-map-north-star) and the [peninsula map](docs/maps/meridian-region-plan.svg) for all regional map work. Preserve the coastline, the Gym order and the seventeen-settlement plan. The five new towns sit on the main route between Gyms. The five former shortcut concepts are approved as optional [side routes](docs/REGION_PLAN.md#side-routes), and the main journey stays the only required path. Follow the [expansion plan](docs/EXPANSION_PLAN.md) for route length, trainer density, hub cities, story dungeons and the order of work. Use the [Gym-free settlement designs](docs/GYM_FREE_SETTLEMENTS.md) for town briefs and the [settlement implementation plan](docs/SETTLEMENT_IMPLEMENTATION_PLAN.md) for connections, progression, save compatibility and mGBA acceptance checks.
 
 ## Visual standard
 

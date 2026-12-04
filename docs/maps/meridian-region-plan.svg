@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 811" width="690" height="811" role="img" aria-labelledby="meridian-sketch-title meridian-sketch-desc">
     <title id="meridian-sketch-title">Meridian Coast regional design reference</title>
-    <desc id="meridian-sketch-desc">North is up. The main route passes Seabell Town, Lantern Town, Saltbloom Town, Tidepool Cave, Reedcross Village, Reedbud Town, Cinder Quay, Clayturn Town, Bellmouth City, Fogwatch Village, Wrackford Port, Copperhold City, Windbreak Village, Highmoor Town, and Coldrun Village. Crown Landing connects to the planned League approach and Gull’s Rest Island, with Farwater Shoals as the eastern sea route. Circles number the Gyms in badge order. Squares mark the eight Gym-free settlements; filled squares are playable. Thinner lines mark the optional side routes: Reedwater Loop south of Reedcross Village, Old Quarry Road from Cinder Quay to Lantern Tunnel near Saltbloom Town, and Moor Road from Highmoor Town down to Bellmouth City.</desc>
+    <desc id="meridian-sketch-desc">North is up. The main route passes Seabell Town, Lantern Town, Saltbloom Town, Tidepool Cave, Reedcross Village, Reedbud Town, Cinder Quay, Clayturn Town, Bellmouth City, Fogwatch Village, Wrackford Port, Copperhold City, Windbreak Village, Highmoor Town, Sleetfold Village, and Coldrun Village. Crown Landing connects to the planned League approach and Gull’s Rest Island, with Farwater Shoals as the eastern sea route. Circles number the Gyms in badge order. Squares mark the nine Gym-free settlements; filled squares are playable. Thinner lines mark the optional side routes: Reedwater Loop south of Reedcross Village, Old Quarry Road from Cinder Quay to Lantern Tunnel near Saltbloom Town, and Moor Road from Highmoor Town down to Bellmouth City.</desc>
   <style>
     .shore { fill: #3b4d3b; stroke: #7dac9f; stroke-width: 2; stroke-linejoin: round; }
     .shoreline { fill: none; stroke: #7dac9f; stroke-width: 1.5; opacity: .32; }
@@ -134,6 +134,7 @@
       <text class="on-land minor" x="466" y="233" text-anchor="middle">Copperline</text>
       <text class="on-land" x="314" y="180" text-anchor="end">Cloudstep Path</text>
       <text class="on-land minor" x="218" y="155" text-anchor="middle">Coldrun Pass</text>
+      <text class="on-land minor" x="306" y="140" text-anchor="end">Frostline Trail</text>
       <text class="sea-text on-water" x="119" y="237" text-anchor="end">Victory Strait</text>
       <text class="sea-text on-water minor" x="30" y="367" transform="rotate(-90 30 367)">Ferry Run</text>
 
@@ -178,12 +179,16 @@
       <text class="poi on-water" x="642" y="420" text-anchor="end">Dry Dock</text>
       <circle class="gym-existing" cx="511" cy="275" r="10"/><text class="badge" x="511" y="275">6</text>
       <text class="on-land" x="520" y="305" text-anchor="middle">Copperhold City</text>
-      <g class="gym-free planned" data-town="Windbreak Village" role="img" aria-label="Windbreak Village, planned settlement without a Gym">
+      <g class="gym-free playable" data-town="Windbreak Village" role="img" aria-label="Windbreak Village, playable settlement without a Gym">
         <rect class="town-pin" x="433.5" y="251.2" width="13" height="13" rx="1.8"/>
         <text class="on-land" x="422" y="280" text-anchor="middle">Windbreak Village</text>
       </g>
       <circle class="gym-existing" cx="376" cy="243" r="10"/><text class="badge" x="376" y="243">7</text>
       <text class="on-land" x="360" y="247" text-anchor="end">Highmoor Town</text>
+      <g class="gym-free planned" data-town="Sleetfold Village" role="img" aria-label="Sleetfold Village, planned settlement without a Gym">
+        <rect class="town-pin" x="329.5" y="139.5" width="13" height="13" rx="1.8"/>
+        <text class="on-land" x="350" y="152" text-anchor="start">Sleetfold Village</text>
+      </g>
       <circle class="gym-existing" cx="296" cy="111" r="10"/><text class="badge" x="296" y="111">8</text>
       <text class="on-land" x="313" y="116">Coldrun Village</text>
       <g class="gym-free planned" data-town="Crown Landing" role="img" aria-label="Crown Landing, planned settlement without a Gym">
