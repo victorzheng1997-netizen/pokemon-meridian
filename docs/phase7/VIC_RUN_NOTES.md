@@ -1,0 +1,23 @@
+# Vic's playthrough notes (piece 30)
+
+The fix-pass queue from Vic's unguided RC1 run. RC1 is ROM `938508d4`. Each fix build must replay the RC1 fixtures in `.local/rc1/saves/` and Vic's own save.
+
+## Batch 1: 2h15m, up to Gym 1 (Froakie, Lv. 15 at Gemma)
+
+| # | Note | Owner | Class | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Seabell: the lab looks like a normal house; make it read as a lab | Claude (map) | should-fix | open |
+| 2 | Seabell: give the rival a house; the town has only 2 buildings. Maybe add another building | Claude (map) + Sol (new interior, warps) | should-fix | open |
+| 3 | Backstory for the player and the rival | Vic picks a direction; Sol drafts, Claude edits | story | needs Vic |
+| 4 | Rival's opening Rockruff Lv. 4 → Lv. 5 (`TRAINER_MERIDIAN_MARIN_OPENING`, `..._TERN`) | Sol | should-fix | open |
+| 5 | The rival vanishes after the first battle and the directions; make them walk out | Sol | should-fix | open |
+| 6 | Aunt June's heal at home gives no sign; add a fade, the heal jingle and a line | Sol | should-fix | open |
+| 7 | Prof. Larch needs a better reason to send the player out | Vic picks; Sol drafts, Claude edits | story | needs Vic |
+| 8 | WASD + Q/E keys: already saved in Vic's mGBA config (`~/.config/mgba/config.ini`, `QT_K`); the friend's launcher should set the same keys when it has no config of its own | Claude (launcher) | release package | open |
+| 9 | Centers skip the nurse's Poké Ball machine animation. All 15 clinic nurse scripts are custom `HealPlayerParty` + fanfare | Sol (script) + Claude (machine metatile, if a layout needs one) | should-fix | open |
+| 10 | Friend's request: a first-town NPC trades a shiny Charmander nicknamed "Chartard" for any Pokémon, with no 1.5× traded-EXP bonus. Charmander isn't in the game yet, so the line goes into the dex | Sol | new content | needs Vic go |
+| 11 | Invisible blocks: tiles that look walkable but aren't. Full collision scan | Claude | should-fix | open |
+| 12 | More towns and routes? | Vic | scope | needs Vic |
+| 13 | No Poké Ball throw or send-out effect when a battle starts | Sol (investigate) | should-fix | open |
+| 14 | Gym 1 too easy: juniors Lv. 8–10, Gemma's ace Lv. 14 (Rockruff); Froakie Lv. 15 | Sol (balance, rerun the starter batches) | should-fix | open |
+| 15 | Screenshots: the following Pokémon drawn on the player's tile (house and Seabell-area path) | Claude to confirm with Vic | ? | needs Vic |
