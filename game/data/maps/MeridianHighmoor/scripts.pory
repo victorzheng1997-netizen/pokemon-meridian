@@ -52,7 +52,7 @@ script MeridianHighmoor_Cloudstep {
     } elif (!flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
         msgbox(format("CLOUDSTEP PATH\pCheck in with PELL at the SIGNAL TOWER before crossing."), MSGBOX_SIGN)
     } else {
-        msgbox(format("CLOUDSTEP PATH\pEast to COLDRUN VILLAGE. Stay on the trail above the snow line."), MSGBOX_SIGN)
+        msgbox(format("CLOUDSTEP PATH\pEast to SLEETFOLD VILLAGE. Follow FROSTLINE TRAIL from there to COLDRUN."), MSGBOX_SIGN)
     }
 }
 

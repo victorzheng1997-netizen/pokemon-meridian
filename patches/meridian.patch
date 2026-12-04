@@ -55530,7 +55530,7 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
 diff --git a/data/event_scripts.s b/data/event_scripts.s
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -285,6 +285,11 @@
+@@ -285,6 +285,20 @@
  	.include "data/maps/MeridianColdrunMart/scripts.inc"
  	.include "data/maps/MeridianTrenchHollow/scripts.inc"
  	.include "data/maps/MeridianQuarryDeep/scripts.inc"
@@ -55539,6 +55539,15 @@ diff --git a/data/event_scripts.s b/data/event_scripts.s
 +	.include "data/maps/MeridianWindbreakMastYard/scripts.inc"
 +	.include "data/maps/MeridianWindbreakMastGallery/scripts.inc"
 +	.include "data/maps/MeridianWindbreakMastDeck/scripts.inc"
++	.include "data/maps/MeridianSignalTower4F/scripts.inc"
++	.include "data/maps/MeridianSleetfold/scripts.inc"
++	.include "data/maps/MeridianSleetfoldClinic/scripts.inc"
++	.include "data/maps/MeridianSleetfoldHouse1/scripts.inc"
++	.include "data/maps/MeridianSleetfoldHouse2/scripts.inc"
++	.include "data/maps/MeridianSleetfoldHouse3/scripts.inc"
++	.include "data/maps/MeridianStormStation1F/scripts.inc"
++	.include "data/maps/MeridianStormStation2F/scripts.inc"
++	.include "data/maps/MeridianFrostlineTrail/scripts.inc"
  
  
  	.include "data/maps/PetalburgCity/scripts.inc"
@@ -77525,3 +77534,865 @@ diff --git a/src/overworld.c b/src/overworld.c
      MapResetTrainerRematches(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
      if (!IS_FRLG && !FlagGet(FLAG_SYS_CLOCK_SET))
          InitTimeBasedEvents();
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1322,6 +1322,15 @@
+     "MeridianBreakwaterCottage",
+     "MeridianWindbreakMastYard",
+     "MeridianWindbreakMastGallery",
+-    "MeridianWindbreakMastDeck"
++    "MeridianWindbreakMastDeck",
++    "MeridianSignalTower4F",
++    "MeridianSleetfold",
++    "MeridianSleetfoldClinic",
++    "MeridianSleetfoldHouse1",
++    "MeridianSleetfoldHouse2",
++    "MeridianSleetfoldHouse3",
++    "MeridianStormStation1F",
++    "MeridianStormStation2F",
++    "MeridianFrostlineTrail"
+   ]
+ }
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10880,6 +10880,105 @@
+       "border_filepath": "data/layouts/MeridianWindbreakMastDeck/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianWindbreakMastDeck/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SIGNAL_TOWER_4F",
++      "name": "MeridianSignalTower4F_Layout",
++      "width": 16,
++      "height": 12,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_Facility",
++      "border_filepath": "data/layouts/MeridianSignalTower4F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSignalTower4F/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SLEETFOLD",
++      "name": "MeridianSleetfold_Layout",
++      "width": 40,
++      "height": 30,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Fortree",
++      "border_filepath": "data/layouts/MeridianSleetfold/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSleetfold/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SLEETFOLD_CLINIC",
++      "name": "MeridianSleetfoldClinic_Layout",
++      "width": 14,
++      "height": 11,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_PokemonCenter",
++      "border_filepath": "data/layouts/MeridianSleetfoldClinic/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSleetfoldClinic/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SLEETFOLD_HOUSE1",
++      "name": "MeridianSleetfoldHouse1_Layout",
++      "width": 10,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianSleetfoldHouse1/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSleetfoldHouse1/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SLEETFOLD_HOUSE2",
++      "name": "MeridianSleetfoldHouse2_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianSleetfoldHouse2/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSleetfoldHouse2/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SLEETFOLD_HOUSE3",
++      "name": "MeridianSleetfoldHouse3_Layout",
++      "width": 8,
++      "height": 7,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianSleetfoldHouse3/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSleetfoldHouse3/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_STORM_STATION_1F",
++      "name": "MeridianStormStation1F_Layout",
++      "width": 20,
++      "height": 13,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_Lab",
++      "border_filepath": "data/layouts/MeridianStormStation1F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianStormStation1F/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_STORM_STATION_2F",
++      "name": "MeridianStormStation2F_Layout",
++      "width": 20,
++      "height": 11,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_Lab",
++      "border_filepath": "data/layouts/MeridianStormStation2F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianStormStation2F/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_FROSTLINE_TRAIL",
++      "name": "MeridianFrostlineTrail_Layout",
++      "width": 70,
++      "height": 30,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Sootopolis",
++      "border_filepath": "data/layouts/MeridianFrostlineTrail/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianFrostlineTrail/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/src/data/heal_locations.json b/src/data/heal_locations.json
+--- a/src/data/heal_locations.json
++++ b/src/data/heal_locations.json
+@@ -427,6 +427,12 @@
+       "map": "MAP_MERIDIAN_GULLS_REST_CLINIC",
+       "x": 7,
+       "y": 4
++    },
++    {
++      "id": "HEAL_LOCATION_MERIDIAN_SLEETFOLD_CLINIC",
++      "map": "MAP_MERIDIAN_SLEETFOLD_CLINIC",
++      "x": 7,
++      "y": 5
+     }
+   ]
+ }
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1741,6 +1741,11 @@
+ #define FLAG_ITEM_MERIDIAN_LENGTH_MAST_HEAT_ROCK          0x98C
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_LENGTH_GALLERY_ETHER    0x98D
+ #define FLAG_MERIDIAN_LENGTH_MAST_NOTE_READ               0x98E
++#define FLAG_ITEM_MERIDIAN_LENGTH_STATION_ICY_ROCK              0x98F
++#define FLAG_ITEM_MERIDIAN_LENGTH_STATION_SMOOTH_ROCK           0x990
++#define FLAG_ITEM_MERIDIAN_LENGTH_TOWER_ELIXIR                  0x991
++#define FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_MEADOW              0x992
++#define FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_WOOD                0x993
+
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -19918,6 +19918,313 @@
+ - Roost
+ - Tailwind
+
++=== TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_01 ===
++Name: RAFE
++Class: Camper
++Pic: Camper
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Klang
++Level: 42
++
++Pelipper
++Level: 43
++
++=== TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_02 ===
++Name: ANWEN
++Class: Bird Keeper
++Pic: Picnicker
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Swellow
++Level: 42
++
++Emolga
++Level: 43
++
++=== TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_03 ===
++Name: ORLA
++Class: Cooltrainer
++Pic: Cooltrainer F
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Noctowl
++Level: 42
++
++Manectric
++Level: 43
++
++=== TRAINER_MERIDIAN_LENGTH_STATION_CREW_01 ===
++Name: BRYNNA
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Aqua
++AI: Basic Trainer
++
++Flaaffy
++Level: 42
++
++Vanillish
++Level: 43
++
++=== TRAINER_MERIDIAN_LENGTH_STATION_CREW_02 ===
++Name: OREN
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Aqua
++AI: Basic Trainer
++
++Lanturn
++Level: 43
++
++Golbat
++Level: 43
++
++=== TRAINER_MERIDIAN_LENGTH_STATION_CREW_03 ===
++Name: EIRA
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Aqua
++AI: Basic Trainer
++
++Sealeo
++Level: 43
++
++Magneton
++Level: 44
++
++=== TRAINER_MERIDIAN_LENGTH_STATION_CREW_04 ===
++Name: FENWICK
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Aqua
++AI: Basic Trainer
++
++Lairon
++Level: 43
++
++Klang
++Level: 44
++
++=== TRAINER_MERIDIAN_LENGTH_STATION_CREW_05 ===
++Name: JORY
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Aqua
++AI: Basic Trainer
++
++Carkol
++Level: 43
++
++Sealeo
++Level: 44
++
++=== TRAINER_MERIDIAN_LENGTH_STATION_CREW_06 ===
++Name: RHEA
++Class: Sluice Worker
++Pic: Aqua Grunt F
++Gender: Female
++Music: Aqua
++AI: Basic Trainer
++
++Vanillish
++Level: 44
++
++Abomasnow
++Level: 45
++
++=== TRAINER_MERIDIAN_LENGTH_STATION_CREW_07 ===
++Name: STEN
++Class: Sluice Worker
++Pic: Aqua Grunt M
++Gender: Male
++Music: Aqua
++AI: Basic Trainer
++
++Magneton
++Level: 44
++
++Lanturn
++Level: 45
++
++=== TRAINER_MERIDIAN_LENGTH_FROSTLINE_01 ===
++Name: HANNE
++Class: Picnicker
++Pic: Picnicker
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Piloswine
++Level: 43
++
++Furret
++Level: 44
++
++=== TRAINER_MERIDIAN_LENGTH_FROSTLINE_02 ===
++Name: IVAR
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Sneasel
++Level: 43
++
++Lairon
++Level: 44
++
++=== TRAINER_MERIDIAN_LENGTH_FROSTLINE_03 ===
++Name: SIGNE
++Class: Cooltrainer
++Pic: Cooltrainer F
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Vanillish
++Level: 44
++
++Glalie
++Level: 44
++
++=== TRAINER_MERIDIAN_LENGTH_FROSTLINE_04 ===
++Name: NILS
++Class: Camper
++Pic: Camper
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Sealeo
++Level: 44
++
++Piloswine
++Level: 45
++
++=== TRAINER_MERIDIAN_LENGTH_FROSTLINE_05 ===
++Name: ASTA
++Class: Picnicker
++Pic: Picnicker
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Roselia
++Level: 44
++
++Sneasel
++Level: 45
++
++=== TRAINER_MERIDIAN_LENGTH_FROSTLINE_06 ===
++Name: TORBEN
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Lairon
++Level: 44
++
++Piloswine
++Level: 45
++
++=== TRAINER_MERIDIAN_LENGTH_FROSTLINE_07 ===
++Name: LINNEA
++Class: Cooltrainer
++Pic: Cooltrainer F
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Sealeo
++Level: 44
++
++Glalie
++Level: 45
++
++=== TRAINER_MERIDIAN_LENGTH_FROSTLINE_08 ===
++Name: KJELL
++Class: Cooltrainer
++Pic: Cooltrainer M
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Sneasel
++Level: 44
++
++Vanillish
++Level: 45
++
++=== TRAINER_MERIDIAN_LENGTH_COLDRUN_JUNIOR_1 ===
++Name: NESSA
++Class: Picnicker
++Pic: Picnicker
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Vanillish
++Level: 41
++
++Sealeo
++Level: 42
++
++=== TRAINER_MERIDIAN_BRIGID_STATION ===
++Name: BRIGID
++Class: Sluice Worker
++Pic: Aqua Admin F
++Gender: Female
++Music: Aqua
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Vanillish
++Level: 51
++Ability: Ice Body
++- Icy Wind
++- Ice Beam
++- Mirror Coat
++- Light Screen
++
++Magneton
++Level: 52
++Ability: Sturdy
++- Thunderbolt
++- Flash Cannon
++- Volt Switch
++- Thunder Wave
++
++Abomasnow
++Level: 52
++Ability: Snow Warning
++- Blizzard
++- Giga Drain
++- Ice Shard
++- Aurora Veil
++
++Pelipper @ Sitrus Berry
++Level: 53
++Ability: Drizzle
++- Surf
++- Hurricane
++- Roost
++- Tailwind
++
++
+ === TRAINER_MERIDIAN_COPPERLINE_LIS ===
+ Name: LIS
+ Class: Cooltrainer
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -39595,6 +39595,160 @@
+           }
+         },
+         {
++          "map": "MAP_MERIDIAN_FROSTLINE_TRAIL",
++          "base_label": "gMeridianFrostlineTrail",
++          "land_mons": {
++            "encounter_rate": 12,
++            "mons": [
++              {
++                "min_level": 39,
++                "max_level": 41,
++                "species": "SPECIES_SWINUB"
++              },
++              {
++                "min_level": 39,
++                "max_level": 41,
++                "species": "SPECIES_SNOVER"
++              },
++              {
++                "min_level": 39,
++                "max_level": 41,
++                "species": "SPECIES_VANILLITE"
++              },
++              {
++                "min_level": 39,
++                "max_level": 41,
++                "species": "SPECIES_SNORUNT"
++              },
++              {
++                "min_level": 40,
++                "max_level": 42,
++                "species": "SPECIES_SWINUB"
++              },
++              {
++                "min_level": 40,
++                "max_level": 42,
++                "species": "SPECIES_SNOVER"
++              },
++              {
++                "min_level": 40,
++                "max_level": 42,
++                "species": "SPECIES_SNORUNT"
++              },
++              {
++                "min_level": 41,
++                "max_level": 43,
++                "species": "SPECIES_VANILLISH"
++              },
++              {
++                "min_level": 41,
++                "max_level": 43,
++                "species": "SPECIES_PILOSWINE"
++              },
++              {
++                "min_level": 40,
++                "max_level": 42,
++                "species": "SPECIES_SPHEAL"
++              },
++              {
++                "min_level": 42,
++                "max_level": 44,
++                "species": "SPECIES_SEALEO"
++              },
++              {
++                "min_level": 42,
++                "max_level": 44,
++                "species": "SPECIES_GLALIE"
++              }
++            ]
++          },
++          "water_mons": {
++            "encounter_rate": 4,
++            "mons": [
++              {
++                "min_level": 39,
++                "max_level": 42,
++                "species": "SPECIES_SPHEAL"
++              },
++              {
++                "min_level": 39,
++                "max_level": 42,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 40,
++                "max_level": 43,
++                "species": "SPECIES_SEALEO"
++              },
++              {
++                "min_level": 41,
++                "max_level": 43,
++                "species": "SPECIES_GOLDEEN"
++              },
++              {
++                "min_level": 42,
++                "max_level": 44,
++                "species": "SPECIES_LAPRAS"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 30,
++            "mons": [
++              {
++                "min_level": 29,
++                "max_level": 32,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 29,
++                "max_level": 32,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 34,
++                "max_level": 37,
++                "species": "SPECIES_MARILL"
++              },
++              {
++                "min_level": 34,
++                "max_level": 37,
++                "species": "SPECIES_SPHEAL"
++              },
++              {
++                "min_level": 34,
++                "max_level": 37,
++                "species": "SPECIES_CHEWTLE"
++              },
++              {
++                "min_level": 43,
++                "max_level": 46,
++                "species": "SPECIES_SEALEO"
++              },
++              {
++                "min_level": 43,
++                "max_level": 46,
++                "species": "SPECIES_AZUMARILL"
++              },
++              {
++                "min_level": 43,
++                "max_level": 46,
++                "species": "SPECIES_QUAGSIRE"
++              },
++              {
++                "min_level": 43,
++                "max_level": 46,
++                "species": "SPECIES_SPHEAL"
++              },
++              {
++                "min_level": 43,
++                "max_level": 46,
++                "species": "SPECIES_LAPRAS"
++              }
++            ]
++          }
++        },
++        {
+           "map": "MAP_MERIDIAN_COLDRUN",
+           "base_label": "gMeridianColdrun",
+           "fishing_mons": {
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -601,10 +601,10 @@
+       "height": 1
+     },
+     {
+-      "id": "MAPSEC_FIERY_PATH2",
+-      "name": "FIERY PATH",
+-      "x": 7,
+-      "y": 3,
++      "id": "MAPSEC_MERIDIAN_SLEETFOLD",
++      "name": "SLEETFOLD VILLAGE",
++      "x": 13,
++      "y": 2,
+       "width": 1,
+       "height": 1
+     },
+@@ -617,9 +617,9 @@
+       "height": 1
+     },
+     {
+-      "id": "MAPSEC_JAGGED_PASS2",
+-      "name": "JAGGED PASS",
+-      "x": 7,
++      "id": "MAPSEC_MERIDIAN_FROSTLINE_TRAIL",
++      "name": "FROSTLINE TRAIL",
++      "x": 12,
+       "y": 2,
+       "width": 1,
+       "height": 1
+@@ -1779,7 +1779,7 @@
+       "id": "MAPSEC_MERIDIAN_CLOUDSTEP_PATH",
+       "name": "CLOUDSTEP PATH",
+       "x": 13,
+-      "y": 2,
++      "y": 3,
+       "width": 1,
+       "height": 1
+     },
+diff --git a/src/data/region_map/region_map_layout.h b/src/data/region_map/region_map_layout.h
+--- a/src/data/region_map/region_map_layout.h
++++ b/src/data/region_map/region_map_layout.h
+@@ -1,7 +1,7 @@
+ static const mapsec_u8_t sRegionMap_MapSectionLayout[MAP_HEIGHT][MAP_WIDTH] = {
+     {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+     {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_COLDRUN_PASS, MAPSEC_MERIDIAN_COLDRUN_PASS, MAPSEC_MERIDIAN_COLDRUN, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+-    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_MERIDIAN_CROWN_LANDING, MAPSEC_MERIDIAN_COLDRUN_PASS, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_CLOUDSTEP_PATH, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
++    {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_MERIDIAN_CROWN_LANDING, MAPSEC_MERIDIAN_COLDRUN_PASS, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FROSTLINE_TRAIL, MAPSEC_MERIDIAN_SLEETFOLD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+     {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_NONE, MAPSEC_MERIDIAN_VICTORY_STRAIT, MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS, MAPSEC_MERIDIAN_HUSH_TRENCH, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_CLOUDSTEP_PATH, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+     {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_NONE, MAPSEC_MERIDIAN_VICTORY_STRAIT, MAPSEC_NONE, MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS, MAPSEC_NONE, MAPSEC_MERIDIAN_HUSH_TRENCH, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_HIGHMOOR, MAPSEC_MERIDIAN_WINDBREAK, MAPSEC_MERIDIAN_COPPERLINE, MAPSEC_MERIDIAN_COPPERLINE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+     {MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_FERRY_RUN, MAPSEC_NONE, MAPSEC_MERIDIAN_LEAGUE_GATE, MAPSEC_NONE, MAPSEC_MERIDIAN_ROUTE17_FARWATER_SHOALS, MAPSEC_NONE, MAPSEC_MERIDIAN_DROWNED_GAUGE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_MOOR_ROAD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_MERIDIAN_COPPERHOLD, MAPSEC_MERIDIAN_WRACKYARD, MAPSEC_MERIDIAN_WRACKYARD, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE, MAPSEC_NONE},
+diff --git a/src/pokedex_area_screen.c b/src/pokedex_area_screen.c
+--- a/src/pokedex_area_screen.c
++++ b/src/pokedex_area_screen.c
+@@ -344,6 +344,7 @@
+         // Meridian: only Meridian sections have cells on the Town Map. Emerald's leftover tables
+         // would only fill the highlight slots, so they're skipped.
+         if (headerSectionId != MAPSEC_MERIDIAN_CLAY_RIDGES
++         && headerSectionId != MAPSEC_MERIDIAN_FROSTLINE_TRAIL
+          && (headerSectionId < MAPSEC_MERIDIAN_BREAKWATER || headerSectionId >= MAPSEC_NONE))
+             continue;
+         // Meridian: mirror the in-game time-of-day fallback (GetTimeOfDayForEncounters), so a
+diff --git a/src/map_name_popup.c b/src/map_name_popup.c
+--- a/src/map_name_popup.c
++++ b/src/map_name_popup.c
+@@ -163,9 +163,9 @@
+     [MAPSEC_CAVE_OF_ORIGIN] = MAPPOPUP_THEME_STONE,
+     [MAPSEC_SOUTHERN_ISLAND] = MAPPOPUP_THEME_WOOD,
+     [MAPSEC_FIERY_PATH] = MAPPOPUP_THEME_STONE,
+-    [MAPSEC_FIERY_PATH2] = MAPPOPUP_THEME_STONE,
++    [MAPSEC_MERIDIAN_SLEETFOLD] = MAPPOPUP_THEME_STONE,
+     [MAPSEC_JAGGED_PASS] = MAPPOPUP_THEME_WOOD,
+-    [MAPSEC_JAGGED_PASS2] = MAPPOPUP_THEME_WOOD,
++    [MAPSEC_MERIDIAN_FROSTLINE_TRAIL] = MAPPOPUP_THEME_WOOD,
+     [MAPSEC_SEALED_CHAMBER] = MAPPOPUP_THEME_STONE,
+     [MAPSEC_UNDERWATER_SEALED_CHAMBER] = MAPPOPUP_THEME_STONE2,
+     [MAPSEC_SCORCHED_SLAB] = MAPPOPUP_THEME_STONE,
+@@ -284,9 +284,9 @@
+     [MAPSEC_CAVE_OF_ORIGIN] = MAPPOPUP_THEME_BW_DEFAULT,
+     [MAPSEC_SOUTHERN_ISLAND] = MAPPOPUP_THEME_BW_DEFAULT,
+     [MAPSEC_FIERY_PATH] = MAPPOPUP_THEME_BW_DEFAULT,
+-    [MAPSEC_FIERY_PATH2] = MAPPOPUP_THEME_BW_DEFAULT,
++    [MAPSEC_MERIDIAN_SLEETFOLD] = MAPPOPUP_THEME_BW_DEFAULT,
+     [MAPSEC_JAGGED_PASS] = MAPPOPUP_THEME_BW_DEFAULT,
+-    [MAPSEC_JAGGED_PASS2] = MAPPOPUP_THEME_BW_DEFAULT,
++    [MAPSEC_MERIDIAN_FROSTLINE_TRAIL] = MAPPOPUP_THEME_BW_DEFAULT,
+     [MAPSEC_SEALED_CHAMBER] = MAPPOPUP_THEME_BW_DEFAULT,
+     [MAPSEC_UNDERWATER_SEALED_CHAMBER] = MAPPOPUP_THEME_BW_DEFAULT,
+     [MAPSEC_SCORCHED_SLAB] = MAPPOPUP_THEME_BW_DEFAULT,
+diff --git a/src/region_map.c b/src/region_map.c
+--- a/src/region_map.c
++++ b/src/region_map.c
+@@ -121,7 +121,7 @@
+ static const u32 sRegionMapCursorSmallGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_small.png", ".4bpp.smol");
+ static const u32 sRegionMapCursorLargeGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_large.png", ".4bpp.smol");
+ static const u16 sRegionMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/meridian_map.pal", ".gbapal");
+-static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/meridian_map.png", ".8bpp.smol", "-num_tiles 225 -Wnum_tiles");
++static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/meridian_map.png", ".8bpp.smol", "-num_tiles 224 -Wnum_tiles");
+ static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/meridian_map.bin", ".smolTM");
+ static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/brendan_icon.png", ".gbapal");
+ static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCGFX_U8("graphics/pokenav/region_map/brendan_icon.png", ".4bpp");
+@@ -168,6 +168,7 @@
+     MERIDIAN_FLY(COPPERHOLD,    COPPERHOLD,       11, 19, FLAG_VISITED_MERIDIAN_COPPERHOLD),
+     MERIDIAN_FLY(WINDBREAK,     WINDBREAK,        25,  8, FLAG_VISITED_MERIDIAN_WINDBREAK),
+     MERIDIAN_FLY(HIGHMOOR,      HIGHMOOR,         10, 12, FLAG_VISITED_MERIDIAN_HIGHMOOR),
++    MERIDIAN_FLY(SLEETFOLD,      SLEETFOLD,          5, 14, FLAG_VISITED_MERIDIAN_SLEETFOLD),
+     MERIDIAN_FLY(COLDRUN,       COLDRUN,           9, 26, FLAG_VISITED_MERIDIAN_COLDRUN),
+     MERIDIAN_FLY(CROWN_LANDING, CROWN_LANDING,    53,  8, FLAG_VISITED_MERIDIAN_CROWN_LANDING),
+     MERIDIAN_FLY(GULLS_REST,    GULLS_REST_HARBOR, 19, 30, FLAG_VISITED_MERIDIAN_GULLS_REST),
+@@ -356,7 +357,7 @@
+ static const u32 sFlyTargetIcons_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/fly_target_icons.png", ".4bpp.smol");
+
+ static const u16 ALIGNED(4) sPokedexAreaMap_Pal[] = INCGFX_U16("graphics/pokedex/meridian_region_map.pal", ".gbapal");
+-static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/meridian_region_map.png", ".8bpp.smol", "-num_tiles 225 -Wnum_tiles");
++static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/meridian_region_map.png", ".8bpp.smol", "-num_tiles 224 -Wnum_tiles");
+ static const u32 sPokedexAreaMap_Tilemap[] = INCGFX_U32("graphics/pokedex/meridian_region_map.bin", ".smolTM");
+
+ static const u16 ALIGNED(4) sPokedexAreaMapKanto_Pal[] = INCGFX_U16("graphics/pokedex/region_map_kanto.pal", ".gbapal");
+@@ -2136,7 +2137,10 @@
+     bool32 namePrinted;
+     const u8 *name;
+
+-    if (sFlyMap->regionMap.mapSecType > MAPSECTYPE_NONE && sFlyMap->regionMap.mapSecType < NUM_MAPSEC_TYPES)
++    bool32 hiddenSleetfold = sFlyMap->regionMap.mapSecId == MAPSEC_MERIDIAN_SLEETFOLD
++                         && !FlagGet(FLAG_VISITED_MERIDIAN_SLEETFOLD);
++    if (!hiddenSleetfold && sFlyMap->regionMap.mapSecType > MAPSECTYPE_NONE
++     && sFlyMap->regionMap.mapSecType < NUM_MAPSEC_TYPES)
+     {
+         namePrinted = FALSE;
+         for (i = 0; i < ARRAY_COUNT(sMultiNameFlyDestinations); i++)
+@@ -2417,6 +2421,10 @@
+         // Meridian replaces the Hoenn map: draw only its own destinations.
+         for (i = 0; i < ARRAY_COUNT(sMeridianFlyDestinations); i++)
+         {
++            if (sMeridianFlyDestinations[i].mapsec == MAPSEC_MERIDIAN_SLEETFOLD
++             && !FlagGet(FLAG_VISITED_MERIDIAN_SLEETFOLD))
++                continue;
++
+             GetMapSecDimensions(sMeridianFlyDestinations[i].mapsec, &x, &y, &width, &height);
+             x = (x + MAPCURSOR_X_MIN) * 8 + 4;
+             y = (y + MAPCURSOR_Y_MIN) * 8 + 4;
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2276,6 +2276,14 @@
+     return TRUE;
+ }
+
++static bool32 IsFrostlineOpen(void)
++{
++    return FlagGet(FLAG_MERIDIAN_LENGTH_STATION_DONE)
++        || FlagGet(FLAG_VISITED_MERIDIAN_COLDRUN)
++        || FlagGet(FLAG_BADGE08_GET)
++        || FlagGet(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG);
++}
++
+ static bool32 SetContinueGameDestination(void)
+ {
+     const struct WarpData *location = &gSaveBlock1Ptr->location;
+@@ -2306,6 +2314,15 @@
+         ClearContinueGameWarpStatus();
+         SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING_FERRY_OFFICE),
+                            MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_FERRY_OFFICE), WARP_ID_NONE, 8, 11);
++        return TRUE;
++    }
++
++    if (resume->mapGroup == MAP_GROUP(MAP_MERIDIAN_FROSTLINE_TRAIL)
++     && resume->mapNum == MAP_NUM(MAP_MERIDIAN_FROSTLINE_TRAIL) && !IsFrostlineOpen())
++    {
++        ClearContinueGameWarpStatus();
++        SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_SLEETFOLD), MAP_NUM(MAP_MERIDIAN_SLEETFOLD),
++                           WARP_ID_NONE, 36, 9);
+         return TRUE;
+     }
+
+@@ -2511,9 +2528,20 @@
+         [MAP_NUM(MAP_MERIDIAN_COLDRUN_MART)] = {4, 6},
+         [MAP_NUM(MAP_MERIDIAN_TRENCH_HOLLOW)] = {13, 15},
+         [MAP_NUM(MAP_MERIDIAN_QUARRY_DEEP)] = {3, 15},
++        [MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER_4F)] = {7, 2},
++        [MAP_NUM(MAP_MERIDIAN_SLEETFOLD)] = {5, 14},
++        [MAP_NUM(MAP_MERIDIAN_SLEETFOLD_CLINIC)] = {7, 5},
++        [MAP_NUM(MAP_MERIDIAN_SLEETFOLD_HOUSE1)] = {4, 7},
++        [MAP_NUM(MAP_MERIDIAN_SLEETFOLD_HOUSE2)] = {3, 6},
++        [MAP_NUM(MAP_MERIDIAN_SLEETFOLD_HOUSE3)] = {4, 5},
++        [MAP_NUM(MAP_MERIDIAN_STORM_STATION_1F)] = {10, 11},
++        [MAP_NUM(MAP_MERIDIAN_STORM_STATION_2F)] = {17, 2},
++        [MAP_NUM(MAP_MERIDIAN_FROSTLINE_TRAIL)] = {1, 22},
+     };
+
+-    if (location->mapNum >= ARRAY_COUNT(sResumePositions))
++    if (location->mapNum >= ARRAY_COUNT(sResumePositions)
++     || (location->mapNum > MAP_NUM(MAP_MERIDIAN_QUARRY_DEEP)
++      && location->mapNum < MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER_4F)))
+     {
+         if (pendingCoords)
+             SetWarpDestinationToContinueGameWarp();
+@@ -2596,6 +2624,11 @@
+         else if (position.y <= 25 && !MeridianHasAllBadges())
+             position = (struct Coords16){15, 26};
+     }
++
++    // Pending coordinates beyond the sentries cannot open the trail.
++    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_SLEETFOLD) && position.x >= 37
++     && (position.y == 8 || position.y == 9) && !IsFrostlineOpen())
++        position.x = 36;
+
+     position = MeridianRegiContinuePosition(location->mapNum, position);
+     position = MeridianFarwaterContinuePosition(location->mapNum, position);
+@@ -2651,6 +2684,10 @@
+     ResetSafariZoneFlag_();
+     if (gSaveFileStatus == SAVE_STATUS_ERROR)
+         ResetWinStreaks();
++
++    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_COLDRUN_ICEHOUSE)
++     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN_ICEHOUSE))
++        VarSet(VAR_TEMP_1, 0);
+
+     sLastSeamSource = MAP_UNDEFINED;
+     // Continue resumes this room without its normal map-transition script.

@@ -1,0 +1,5 @@
+mapscripts MeridianSleetfoldHouse2_MapScripts {}
+
+script MeridianSleetfoldHouse2_Ewan {
+    msgbox(format("That vane used to tell me when to bring the washing in. Now it points uphill even when the air's still."), MSGBOX_NPC)
+}

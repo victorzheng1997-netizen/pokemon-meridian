@@ -65,6 +65,13 @@
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_SIGNAL_TOWER_2F",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_SIGNAL_TOWER_4F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

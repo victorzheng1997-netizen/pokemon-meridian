@@ -88,7 +88,12 @@ The live partner IDs now start at `MAX_TRAINERS_COUNT` (1108), which gives the l
 | `FLAG_ITEM_MERIDIAN_LENGTH_MAST_HEAT_ROCK` | `0x98C` | 9 | Brigid's Heat Rock, also claimable at the storm board if the Bag was full. |
 | `FLAG_HIDDEN_ITEM_MERIDIAN_LENGTH_GALLERY_ETHER` | `0x98D` | 9 | Hidden Ether by the gallery crates. |
 | `FLAG_MERIDIAN_LENGTH_MAST_NOTE_READ` | `0x98E` | 9 | The rival has read Vane's note. |
-| Remaining bank tail | `0x98F–0x99F` | 14 | 17 reserved bits for finalized site events and one-time rewards. Assign by appending named flags. |
+| `FLAG_ITEM_MERIDIAN_LENGTH_STATION_ICY_ROCK` | `0x98F` | 14 | Brigid's one-time Icy Rock. |
+| `FLAG_ITEM_MERIDIAN_LENGTH_STATION_SMOOTH_ROCK` | `0x990` | 14 | Brigid's one-time Smooth Rock. |
+| `FLAG_ITEM_MERIDIAN_LENGTH_TOWER_ELIXIR` | `0x991` | 14 | Max Elixir on the antenna deck. |
+| `FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_MEADOW` | `0x992` | 14 | Max Repel in the southeast meadow. |
+| `FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_WOOD` | `0x993` | 14 | Full Heal in the east wood pocket. |
+| Remaining bank tail | `0x994–0x99F` | 14 | 12 unassigned bits. Assign by appending named flags. |
 | `HEAL_LOCATION_MERIDIAN_SLEETFOLD_CLINIC` | 56 | 14 | Append after Gull's Rest (55). Saves retain heal destinations as warp data. |
 | `MAPSEC_MERIDIAN_SLEETFOLD` | `0x4B` | 14 | Reuse the dormant `MAPSEC_FIERY_PATH2` entry and assign Town Map cell (13, 2). |
 | `MAPSEC_MERIDIAN_FROSTLINE_TRAIL` | `0x4D` | 14 | Reuse the dormant `MAPSEC_JAGGED_PASS2` entry and assign cell (12, 2). |

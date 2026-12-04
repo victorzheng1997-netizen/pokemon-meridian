@@ -1,0 +1,97 @@
+mapscripts MeridianStormStation2F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_5)
+    }
+}
+
+script MeridianStormStation2F_InstrumentWest {
+    msgbox(format("RELAY RETURN\pHUSH TRENCH. Same bearing on every channel."), MSGBOX_SIGN)
+}
+
+script MeridianStormStation2F_InstrumentEast {
+    msgbox(format("INSTRUMENT LOG\pEvery relay is quiet. The pressure over HUSH TRENCH hasn't risen."), MSGBOX_SIGN)
+}
+
+script MeridianStormStation2F_Brigid {
+    lock
+    faceplayer
+    if (!defeated(TRAINER_MERIDIAN_BRIGID_STATION)) {
+        msgbox(format("BRIGID: You saw the board downstairs? I keep waiting for one of those marks to go out.\pGive me a battle. I need to think about one thing at a time."))
+        trainerbattle_no_intro(TRAINER_MERIDIAN_BRIGID_STATION, MeridianStormStation2F_BrigidLost)
+    }
+    if (!flag(FLAG_MERIDIAN_LENGTH_STATION_DONE)) {
+        msgbox(format("BRIGID: We kept each harbor clear. I thought that was the whole job.\pThat board scares me. Every storm we sent out is still there."))
+        if (!flag(FLAG_MERIDIAN_LENGTH_VANE_STATION_SEEN)) {
+            playse(SE_DOOR)
+            clearflag(FLAG_TEMP_5)
+            addobject(LOCALID_MERIDIAN_STORM_STATION_2F_VANE)
+            msgbox(format("VANE: BRIGID.\pI counted the boats. I never counted these."))
+            msgbox(format("VANE: Go home, BRIGID. I'll go down to the trench."))
+            setflag(FLAG_MERIDIAN_LENGTH_VANE_STATION_SEEN)
+            setflag(FLAG_TEMP_5)
+            removeobject(LOCALID_MERIDIAN_STORM_STATION_2F_VANE)
+        }
+        msgbox(format("BRIGID: I'll tell the crew to open the trail. Take my log to whoever charts the currents. They'll know where to look."))
+        setflag(FLAG_MERIDIAN_LENGTH_STATION_DONE)
+    }
+    call(MeridianStormStation2F_WeatherRocks)
+    release
+}
+
+script(local) MeridianStormStation2F_WeatherRocks {
+    if (!flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_ICY_ROCK)) {
+        giveitem(ITEM_ICY_ROCK)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_ICY_ROCK)
+        }
+    }
+    if (!flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_SMOOTH_ROCK)) {
+        giveitem(ITEM_SMOOTH_ROCK)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_SMOOTH_ROCK)
+        }
+    }
+    if (!flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_ICY_ROCK) || !flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_SMOOTH_ROCK)) {
+        msgbox(format("BRIGID: I'll hold on to whatever won't fit. You can come back for it."))
+    }
+}
+
+text MeridianStormStation2F_BrigidLost {
+    format("That'll do. I know what I have to say now.")
+}
+
+script MeridianStormStation2F_Jory {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_05, MeridianStormStation2F_JoryIntro, MeridianStormStation2F_JoryLost)
+}
+
+text MeridianStormStation2F_JoryIntro {
+    format("BRIGID's been at the charts for hours. Let her have a minute.")
+}
+
+text MeridianStormStation2F_JoryLost {
+    format("She'll see you now.")
+}
+
+script MeridianStormStation2F_Rhea {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_06, MeridianStormStation2F_RheaIntro, MeridianStormStation2F_RheaLost)
+}
+
+text MeridianStormStation2F_RheaIntro {
+    format("Put your ear here. The meter ticks even when the relays stop.")
+}
+
+text MeridianStormStation2F_RheaLost {
+    format("Still ticking.")
+}
+
+script MeridianStormStation2F_Sten {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_07, MeridianStormStation2F_StenIntro, MeridianStormStation2F_StenLost)
+}
+
+text MeridianStormStation2F_StenIntro {
+    format("I used to know what a normal day looked like on these meters.")
+}
+
+text MeridianStormStation2F_StenLost {
+    format("Maybe tomorrow will look different.")
+}

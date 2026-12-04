@@ -1,0 +1,61 @@
+mapscripts MeridianStormStation1F_MapScripts {}
+
+script MeridianStormStation1F_ForecastWest {
+    msgbox(format("COASTAL FORECAST\pHarbor stations all report clear water."), MSGBOX_SIGN)
+}
+
+script MeridianStormStation1F_ForecastCenter {
+    msgbox(format("STORM TRACKS\pEach line bends seaward before landfall. The lines all stop over HUSH TRENCH."), MSGBOX_SIGN)
+}
+
+script MeridianStormStation1F_ForecastEast {
+    msgbox(format("PRESSURE HISTORY\pPressure over HUSH TRENCH is still falling. The oldest storm on the board is still there."), MSGBOX_SIGN)
+}
+
+script MeridianStormStation1F_Brynna {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_01, MeridianStormStation1F_BrynnaIntro, MeridianStormStation1F_BrynnaLost)
+}
+
+text MeridianStormStation1F_BrynnaIntro {
+    format("Quiet on the stairs. Some of us have been here since yesterday.")
+}
+
+text MeridianStormStation1F_BrynnaLost {
+    format("I could use a chair.")
+}
+
+script MeridianStormStation1F_Oren {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_02, MeridianStormStation1F_OrenIntro, MeridianStormStation1F_OrenLost)
+}
+
+text MeridianStormStation1F_OrenIntro {
+    format("My sister fishes out of SEABELL. She got two extra days on the water this week. That's what this board means to me.")
+}
+
+text MeridianStormStation1F_OrenLost {
+    format("I still want her boat to come home.")
+}
+
+script MeridianStormStation1F_Eira {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_03, MeridianStormStation1F_EiraIntro, MeridianStormStation1F_EiraLost)
+}
+
+text MeridianStormStation1F_EiraIntro {
+    format("I took over at midnight. The marks were already bunching up. I couldn't get anyone to look.")
+}
+
+text MeridianStormStation1F_EiraLost {
+    format("Maybe you'll have better luck.")
+}
+
+script MeridianStormStation1F_Fenwick {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_04, MeridianStormStation1F_FenwickIntro, MeridianStormStation1F_FenwickLost)
+}
+
+text MeridianStormStation1F_FenwickIntro {
+    format("I keep the desks running. No one tells me what to do when the chart itself looks wrong.")
+}
+
+text MeridianStormStation1F_FenwickLost {
+    format("I'll leave the board on.")
+}

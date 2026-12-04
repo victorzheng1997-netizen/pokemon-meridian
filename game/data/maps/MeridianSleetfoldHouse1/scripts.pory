@@ -1,0 +1,5 @@
+mapscripts MeridianSleetfoldHouse1_MapScripts {}
+
+script MeridianSleetfoldHouse1_Ionae {
+    msgbox(format("The station lights were on when I put the kettle on. They were still on when I milked the Mareep."), MSGBOX_NPC)
+}

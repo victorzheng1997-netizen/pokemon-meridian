@@ -20,8 +20,8 @@
       "direction": "left"
     },
     {
-      "map": "MAP_MERIDIAN_COLDRUN",
-      "offset": -14,
+      "map": "MAP_MERIDIAN_SLEETFOLD",
+      "offset": 0,
       "direction": "right"
     }
   ],

@@ -1,0 +1,64 @@
+mapscripts MeridianSignalTower4F_MapScripts {}
+
+script MeridianSignalTower4F_Windows {
+    msgbox(format("On a clear day you can see the water over HUSH TRENCH from here."), MSGBOX_SIGN)
+}
+
+script MeridianSignalTower4F_Feed {
+    if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+        msgbox(format("ANTENNA FEED\pReceiver link steady."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("ANTENNA FEED\pNo receiver link. Reset the console downstairs."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianSignalTower4F_Bearing {
+    if (!flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+        msgbox(format("STORM BEARING\pNo reading. Reset the receiver downstairs first."), MSGBOX_SIGN)
+    } elif (flag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION)) {
+        msgbox(format("STORM BEARING\pSignal holds over HUSH TRENCH."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("The needle swings past the harbor and holds over HUSH TRENCH.\p{PLAYER} wrote down the bearing for PELL."), MSGBOX_SIGN)
+        setflag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION)
+    }
+}
+
+script MeridianSignalTower4F_Elixir {
+    finditem(ITEM_MAX_ELIXIR)
+}
+
+script MeridianSignalTower4F_Rafe {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_01, MeridianSignalTower4F_RafeIntro, MeridianSignalTower4F_RafeLost)
+}
+
+text MeridianSignalTower4F_RafeIntro {
+    format("Wind's picking up again. Give me something to do while the needle settles?")
+}
+
+text MeridianSignalTower4F_RafeLost {
+    format("Steady enough now.")
+}
+
+script MeridianSignalTower4F_Anwen {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_02, MeridianSignalTower4F_AnwenIntro, MeridianSignalTower4F_AnwenLost)
+}
+
+text MeridianSignalTower4F_AnwenIntro {
+    format("My Swellow can hold its place in a gale. I want to see how you do.")
+}
+
+text MeridianSignalTower4F_AnwenLost {
+    format("You ride the gusts well.")
+}
+
+script MeridianSignalTower4F_Orla {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_03, MeridianSignalTower4F_OrlaIntro, MeridianSignalTower4F_OrlaLost)
+}
+
+text MeridianSignalTower4F_OrlaIntro {
+    format("I can hear the windows rattling from here. Fancy making a little more noise?")
+}
+
+text MeridianSignalTower4F_OrlaLost {
+    format("All right. Back to the watch.")
+}

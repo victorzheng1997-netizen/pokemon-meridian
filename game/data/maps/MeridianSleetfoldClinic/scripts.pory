@@ -1,0 +1,37 @@
+mapscripts MeridianSleetfoldClinic_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_MERIDIAN_SLEETFOLD_CLINIC)
+    }
+}
+
+script MeridianSleetfoldClinic_Nurse {
+    lock
+    faceplayer
+    msgbox(format("Welcome to SLEETFOLD VILLAGE. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        closemessage
+        incrementgamestat(GAME_STAT_USED_POKECENTER)
+        call(EventScript_PkmnCenterNurse_TakeAndHealPkmn)
+        msgbox(format("All rested. Take your time up on the ridge!"))
+    }
+    release
+}
+
+mart MeridianSleetfoldClinic_Stock {
+    ITEM_GREAT_BALL
+    ITEM_ULTRA_BALL
+    ITEM_HYPER_POTION
+    ITEM_REVIVE
+    ITEM_FULL_HEAL
+    ITEM_SUPER_REPEL
+    ITEM_ESCAPE_ROPE
+}
+
+script MeridianSleetfoldClinic_Clerk {
+    lock
+    faceplayer
+    message(format("Heading up past the snow line? I have supplies for the walk."))
+    waitmessage
+    pokemart(MeridianSleetfoldClinic_Stock)
+    release
+}

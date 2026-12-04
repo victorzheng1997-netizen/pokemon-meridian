@@ -19,8 +19,10 @@ script MeridianSignalTower3F_Pell {
     faceplayer
     if (flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
         msgbox(format("Take CLOUDSTEP PATH east. The icehouse keeps its own records. Ask if they've seen a blank like that."))
+    } elif (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL) && !flag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION)) {
+        msgbox(format("The receiver's back. Get me the bearing from the top floor, would you? The stairs are by the north wall."))
     } elif (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
-        msgbox(format("I kept the raw survey. No corrections this time.\pSee the blank over HUSH TRENCH?\nA green shape crossed just then."))
+        msgbox(format("I kept the raw survey. No corrections this time.\pYour bearing puts the blank right over HUSH TRENCH.\pA green shape crossed just then."))
         setflag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)
         msgbox(format("{PLAYER} took a copy of the raw survey."))
         msgbox(format("PELL: The east gate's cleared. Try the icehouse in COLDRUN VILLAGE. They keep their own records."))

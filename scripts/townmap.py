@@ -139,7 +139,8 @@ TOWNS = {  # section: (cell, marker)
     'REEDCROSS': ((17, 12), 'free'), 'REEDBUD': ((18, 12), 'gym'), 'CINDER_QUAY': ((21, 12), 'gym'),
     'CLAYTURN': ((17, 8), 'free'), 'BELLMOUTH': ((17, 7), 'gym'), 'FOGWATCH': ((20, 7), 'free'),
     'WRACKFORD': ((21, 7), 'gym'), 'COPPERHOLD': ((18, 5), 'gym'), 'WINDBREAK': ((15, 4), 'free'),
-    'HIGHMOOR': ((14, 4), 'gym'), 'COLDRUN': ((12, 1), 'gym'), 'CROWN_LANDING': ((8, 2), 'free'),
+    'HIGHMOOR': ((14, 4), 'gym'), 'SLEETFOLD': ((13, 2), 'free'), 'COLDRUN': ((12, 1), 'gym'),
+    'CROWN_LANDING': ((8, 2), 'free'),
     'GULLS_REST': ((6, 9), 'free'), 'LEAGUE_GATE': ((6, 5), 'league'),
 }
 POIS = {  # section: (cell, marker)
@@ -158,7 +159,8 @@ ROUTES = {  # section: (polyline from end to end, the section's own cells, 'land
     'FOGHORN_WALK': ([(17, 7), (18, 7), (19, 7), (20, 7)], 'land'),
     'WRACKYARD': ([(21, 7), (21, 6), (20, 5), (19, 5), (18, 5)], 'land'),
     'COPPERLINE': ([(18, 5), (17, 4), (16, 4), (15, 4)], 'land'),
-    'CLOUDSTEP_PATH': ([(14, 4), (13, 3), (13, 2), (12, 1)], 'land'),
+    'CLOUDSTEP_PATH': ([(14, 4), (13, 3), (13, 2)], 'land'),
+    'FROSTLINE_TRAIL': ([(13, 2), (12, 2), (12, 1)], 'land'),
     'COLDRUN_PASS': ([(12, 1), (11, 1), (10, 1), (9, 2), (8, 2)], 'land'),
     'MOOR_ROAD': ([(14, 4), (13, 5), (13, 6), (14, 7), (15, 7), (16, 7), (17, 7)], 'land'),
     'VICTORY_STRAIT': ([(8, 2), (7, 3), (6, 4), (6, 5)], 'sea'),

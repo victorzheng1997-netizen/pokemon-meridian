@@ -1,0 +1,5 @@
+mapscripts MeridianSleetfoldHouse3_MapScripts {}
+
+script MeridianSleetfoldHouse3_Keeper {
+    msgbox(format("The Wooloo always know when snow's coming. This morning they went into the folds without me."), MSGBOX_NPC)
+}

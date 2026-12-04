@@ -1,0 +1,43 @@
+mapscripts MeridianSleetfold_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE) || flag(FLAG_VISITED_MERIDIAN_COLDRUN) || flag(FLAG_BADGE08_GET) || flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
+            setflag(FLAG_TEMP_9)
+        }
+    }
+}
+
+script MeridianSleetfold_Guard {
+    msgbox(format("BRIGID has us holding the trail while the instruments are running. She's upstairs at the station."), MSGBOX_NPC)
+}
+
+script MeridianSleetfold_Welcome {
+    msgbox(format("SLEETFOLD VILLAGE\pClinic just ahead. STORM STATION up the hill."), MSGBOX_SIGN)
+}
+
+script MeridianSleetfold_Station {
+    msgbox(format("STORM STATION\pForecast floor below. Instruments upstairs."), MSGBOX_SIGN)
+}
+
+script MeridianSleetfold_Cairn {
+    msgbox(format("WEATHER CAIRN\pWatch the vane. When the sheep turn their backs to it, bring them in."), MSGBOX_SIGN)
+}
+
+script MeridianSleetfold_Frostline {
+    msgbox(format("FROSTLINE TRAIL\pEast to COLDRUN VILLAGE. Keep to the cut steps beyond the snow line."), MSGBOX_SIGN)
+}
+
+script MeridianSleetfold_MareepWest {
+    msgbox(format("Maa!"), MSGBOX_NPC)
+}
+
+script MeridianSleetfold_WoolooWest {
+    msgbox(format("Baa!"), MSGBOX_NPC)
+}
+
+script MeridianSleetfold_WoolooEast {
+    msgbox(format("Baa!"), MSGBOX_NPC)
+}
+
+script MeridianSleetfold_MareepEast {
+    msgbox(format("Maa!"), MSGBOX_NPC)
+}

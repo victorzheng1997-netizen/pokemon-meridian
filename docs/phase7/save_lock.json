@@ -1329,10 +1329,15 @@
     "FLAG_ITEM_MERIDIAN_HUSH_TRENCH_SHELF": 654,
     "FLAG_ITEM_MERIDIAN_ICEHOUSE_STAR_PIECE": 1093,
     "FLAG_ITEM_MERIDIAN_KILN_EXP_CANDY": 1137,
+    "FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_MEADOW": 2450,
     "FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_TARN": 2441,
+    "FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_WOOD": 2451,
     "FLAG_ITEM_MERIDIAN_LENGTH_MAST_HEAT_ROCK": 2444,
     "FLAG_ITEM_MERIDIAN_LENGTH_MAST_SHED": 2440,
     "FLAG_ITEM_MERIDIAN_LENGTH_RELAY_WORKER": 2442,
+    "FLAG_ITEM_MERIDIAN_LENGTH_STATION_ICY_ROCK": 2447,
+    "FLAG_ITEM_MERIDIAN_LENGTH_STATION_SMOOTH_ROCK": 2448,
+    "FLAG_ITEM_MERIDIAN_LENGTH_TOWER_ELIXIR": 2449,
     "FLAG_ITEM_MERIDIAN_MOOR_ROAD_SHARP_BEAK": 641,
     "FLAG_ITEM_MERIDIAN_MOOR_ROAD_STAR_PIECE": 640,
     "FLAG_ITEM_MERIDIAN_NEWMOON_LANDING_SUPPLY": 1144,
@@ -4135,6 +4140,7 @@
     "LAYOUT_MERIDIAN_FOGWATCH": 863,
     "LAYOUT_MERIDIAN_FOGWATCH_COTTAGE": 865,
     "LAYOUT_MERIDIAN_FOGWATCH_SHOP": 864,
+    "LAYOUT_MERIDIAN_FROSTLINE_TRAIL": 937,
     "LAYOUT_MERIDIAN_GULLS_REST_HARBOR": 903,
     "LAYOUT_MERIDIAN_GULLS_REST_HEIGHTS": 904,
     "LAYOUT_MERIDIAN_GULLS_REST_REMATCH_HALL": 923,
@@ -4182,6 +4188,14 @@
     "LAYOUT_MERIDIAN_SIGNAL_TOWER": 828,
     "LAYOUT_MERIDIAN_SIGNAL_TOWER_2F": 879,
     "LAYOUT_MERIDIAN_SIGNAL_TOWER_3F": 880,
+    "LAYOUT_MERIDIAN_SIGNAL_TOWER_4F": 929,
+    "LAYOUT_MERIDIAN_SLEETFOLD": 930,
+    "LAYOUT_MERIDIAN_SLEETFOLD_CLINIC": 931,
+    "LAYOUT_MERIDIAN_SLEETFOLD_HOUSE1": 932,
+    "LAYOUT_MERIDIAN_SLEETFOLD_HOUSE2": 933,
+    "LAYOUT_MERIDIAN_SLEETFOLD_HOUSE3": 934,
+    "LAYOUT_MERIDIAN_STORM_STATION_1F": 935,
+    "LAYOUT_MERIDIAN_STORM_STATION_2F": 936,
     "LAYOUT_MERIDIAN_TIDETOP": 797,
     "LAYOUT_MERIDIAN_TIDE_CAVES": 796,
     "LAYOUT_MERIDIAN_TRENCH_HOLLOW": 921,
@@ -5116,6 +5130,7 @@
     "LOCALID_MERIDIAN_COLDRUN_GROVE_KEEPER": 6,
     "LOCALID_MERIDIAN_COLDRUN_GUIDE": 3,
     "LOCALID_MERIDIAN_COLDRUN_GYM_KID": 5,
+    "LOCALID_MERIDIAN_COLDRUN_GYM_NESSA": 8,
     "LOCALID_MERIDIAN_COLDRUN_HOUSE1_ANGLER": 1,
     "LOCALID_MERIDIAN_COLDRUN_HOUSE2_GYMREGULAR": 1,
     "LOCALID_MERIDIAN_COLDRUN_HOUSE3_PASSWORKER": 1,
@@ -5273,6 +5288,17 @@
     "LOCALID_MERIDIAN_FOGWATCH_KEEPER": 1,
     "LOCALID_MERIDIAN_FOGWATCH_PORT_DIRECTIONS": 2,
     "LOCALID_MERIDIAN_FROAKIE": 4,
+    "LOCALID_MERIDIAN_FROSTLINE_TRAIL_ASTA": 8,
+    "LOCALID_MERIDIAN_FROSTLINE_TRAIL_HANNE": 4,
+    "LOCALID_MERIDIAN_FROSTLINE_TRAIL_IVAR": 5,
+    "LOCALID_MERIDIAN_FROSTLINE_TRAIL_KJELL": 11,
+    "LOCALID_MERIDIAN_FROSTLINE_TRAIL_LINNEA": 10,
+    "LOCALID_MERIDIAN_FROSTLINE_TRAIL_MEADOW": 2,
+    "LOCALID_MERIDIAN_FROSTLINE_TRAIL_NILS": 7,
+    "LOCALID_MERIDIAN_FROSTLINE_TRAIL_SIGNE": 6,
+    "LOCALID_MERIDIAN_FROSTLINE_TRAIL_TARN": 1,
+    "LOCALID_MERIDIAN_FROSTLINE_TRAIL_TORBEN": 9,
+    "LOCALID_MERIDIAN_FROSTLINE_TRAIL_WOOD": 3,
     "LOCALID_MERIDIAN_GROUDON": 1,
     "LOCALID_MERIDIAN_GULLS_QUAY_SUPPLY": 3,
     "LOCALID_MERIDIAN_GULLS_REST_FERRY": 1,
@@ -5446,6 +5472,10 @@
     "LOCALID_MERIDIAN_SEDGEFLATS_DOUBLE_A": 4,
     "LOCALID_MERIDIAN_SEDGEFLATS_DOUBLE_B": 5,
     "LOCALID_MERIDIAN_SEDGE_EXP_CANDY": 7,
+    "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ANWEN": 3,
+    "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ELIXIR": 1,
+    "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ORLA": 4,
+    "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_RAFE": 2,
     "LOCALID_MERIDIAN_SIGNAL_TOWER_ASTRID": 3,
     "LOCALID_MERIDIAN_SIGNAL_TOWER_BRANT": 2,
     "LOCALID_MERIDIAN_SIGNAL_TOWER_HALE": 1,
@@ -5454,6 +5484,17 @@
     "LOCALID_MERIDIAN_SIGNAL_TOWER_OTTO": 2,
     "LOCALID_MERIDIAN_SIGNAL_TOWER_PELL": 1,
     "LOCALID_MERIDIAN_SIGNAL_TOWER_VERA": 2,
+    "LOCALID_MERIDIAN_SLEETFOLD_CLINIC_CLERK": 2,
+    "LOCALID_MERIDIAN_SLEETFOLD_CLINIC_NURSE": 1,
+    "LOCALID_MERIDIAN_SLEETFOLD_GATENORTH": 1,
+    "LOCALID_MERIDIAN_SLEETFOLD_GATESOUTH": 2,
+    "LOCALID_MERIDIAN_SLEETFOLD_HOUSE1_IONAE": 1,
+    "LOCALID_MERIDIAN_SLEETFOLD_HOUSE2_EWAN": 1,
+    "LOCALID_MERIDIAN_SLEETFOLD_HOUSE3_KEEPER": 1,
+    "LOCALID_MERIDIAN_SLEETFOLD_MAREEPEAST": 6,
+    "LOCALID_MERIDIAN_SLEETFOLD_MAREEPWEST": 3,
+    "LOCALID_MERIDIAN_SLEETFOLD_WOOLOOEAST": 5,
+    "LOCALID_MERIDIAN_SLEETFOLD_WOOLOOWEST": 4,
     "LOCALID_MERIDIAN_SLUICE_ARDEN": 1,
     "LOCALID_MERIDIAN_SLUICE_DESK_POTION": 3,
     "LOCALID_MERIDIAN_SLUICE_JORY": 2,
@@ -5463,6 +5504,15 @@
     "LOCALID_MERIDIAN_SLUICE_VANE": 4,
     "LOCALID_MERIDIAN_SLUICE_WICK": 3,
     "LOCALID_MERIDIAN_SOL": 1,
+    "LOCALID_MERIDIAN_STORM_STATION_1F_BRYNNA": 1,
+    "LOCALID_MERIDIAN_STORM_STATION_1F_EIRA": 3,
+    "LOCALID_MERIDIAN_STORM_STATION_1F_FENWICK": 4,
+    "LOCALID_MERIDIAN_STORM_STATION_1F_OREN": 2,
+    "LOCALID_MERIDIAN_STORM_STATION_2F_BRIGID": 1,
+    "LOCALID_MERIDIAN_STORM_STATION_2F_JORY": 3,
+    "LOCALID_MERIDIAN_STORM_STATION_2F_RHEA": 4,
+    "LOCALID_MERIDIAN_STORM_STATION_2F_STEN": 5,
+    "LOCALID_MERIDIAN_STORM_STATION_2F_VANE": 2,
     "LOCALID_MERIDIAN_STRAIT_ATOLL_ITEM": 5,
     "LOCALID_MERIDIAN_STRAIT_CLIFF_SUPPLY": 9,
     "LOCALID_MERIDIAN_STRAIT_EDA": 1,
@@ -14182,7 +14232,8 @@
         [4, "LOCALID_MERIDIAN_COLDRUN_ELSIE", "MeridianColdrunGym_Elsie", 0],
         [5, "LOCALID_MERIDIAN_COLDRUN_NEVE", "MeridianColdrunGym_Neve", 0],
         [6, "LOCALID_MERIDIAN_COLDRUN_ROSS", "MeridianColdrunGym_Ross", 0],
-        [7, "LOCALID_MERIDIAN_COLDRUN_VAIL", "MeridianColdrunGym_Vail", 0]
+        [7, "LOCALID_MERIDIAN_COLDRUN_VAIL", "MeridianColdrunGym_Vail", 0],
+        [8, "LOCALID_MERIDIAN_COLDRUN_GYM_NESSA", "MeridianColdrunGym_Nessa", 0]
       ],
       "walkability": [
         "#####################",
@@ -15405,6 +15456,56 @@
         [3, 7, 0, 0, 77, 75],
         [4, 7, 0, 0, 77, 75]
       ]
+    },
+    "MeridianFrostlineTrail": {
+      "id": [75, 168],
+      "layout": 937,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_FROSTLINE_TRAIL_TARN", "MeridianFrostlineTrail_Tarn", 2441],
+        [2, "LOCALID_MERIDIAN_FROSTLINE_TRAIL_MEADOW", "MeridianFrostlineTrail_Meadow", 2450],
+        [3, "LOCALID_MERIDIAN_FROSTLINE_TRAIL_WOOD", "MeridianFrostlineTrail_Wood", 2451],
+        [4, "LOCALID_MERIDIAN_FROSTLINE_TRAIL_HANNE", "MeridianFrostlineTrail_Hanne", 0],
+        [5, "LOCALID_MERIDIAN_FROSTLINE_TRAIL_IVAR", "MeridianFrostlineTrail_Ivar", 0],
+        [6, "LOCALID_MERIDIAN_FROSTLINE_TRAIL_SIGNE", "MeridianFrostlineTrail_Signe", 0],
+        [7, "LOCALID_MERIDIAN_FROSTLINE_TRAIL_NILS", "MeridianFrostlineTrail_Nils", 0],
+        [8, "LOCALID_MERIDIAN_FROSTLINE_TRAIL_ASTA", "MeridianFrostlineTrail_Asta", 0],
+        [9, "LOCALID_MERIDIAN_FROSTLINE_TRAIL_TORBEN", "MeridianFrostlineTrail_Torben", 0],
+        [10, "LOCALID_MERIDIAN_FROSTLINE_TRAIL_LINNEA", "MeridianFrostlineTrail_Linnea", 0],
+        [11, "LOCALID_MERIDIAN_FROSTLINE_TRAIL_KJELL", "MeridianFrostlineTrail_Kjell", 0]
+      ],
+      "walkability": [
+        "######################################################################",
+        "######################################################################",
+        "#################################3333333333333########################",
+        "#################################3311111111133########################",
+        "#################################3311111111133########################",
+        "#################################3311111111133########################",
+        "#################################33#########33##############3333######",
+        "#################################3333333333333##############3333######",
+        "#######################################33###################3333######",
+        "########################333333333333333333333333333333######3333######",
+        "########333333##########3333###33333333333333###333333####3333333333##",
+        "########333333#######3333333###33333333333333###333333333#33333333#3##",
+        "########333333#######3333333333333333333333333333333333333333333333333",
+        "########333333#######333333333333######3333333333333333333333333333333",
+        "##333333333333333333##############################33######3333333333##",
+        "##333333333333333333#333333333333333333333333333333333333#3333333333##",
+        "##333333333333333333#333333###3333333333333###33333333333#####3333####",
+        "##333333333333333333#333333###3333333333333###33333333333#####3333####",
+        "##333333333333333333#333333333333333333333333333333333333#####3333####",
+        "##333333333333333333####33####################################3333####",
+        "##3333333333333333333333333333333333##333333333333333333##############",
+        "###333333333333333333333333333333333##333333333333333333##############",
+        "33333333333333333333333333333333333333333333333333333333##############",
+        "33333333333333333333333333333333333333333333333333333333##############",
+        "##########333333####3333333333########################################",
+        "##########333333####3333333333########################################",
+        "##########333333####3333333333########################################",
+        "##########333333####3333333333########################################",
+        "######################################################################",
+        "######################################################################"
+      ],
+      "warps": []
     },
     "MeridianGullsRestClinic": {
       "id": [75, 130],
@@ -17766,7 +17867,7 @@
       ],
       "walkability": [
         "################",
-        "###0############",
+        "###0###0########",
         "333333333####333",
         "333333333####333",
         "3##3333333##3333",
@@ -17777,7 +17878,231 @@
         "3333333333333333"
       ],
       "warps": [
-        [3, 1, 0, 1, 93, 75]
+        [3, 1, 0, 1, 93, 75],
+        [7, 1, 0, 0, 160, 75]
+      ]
+    },
+    "MeridianSignalTower4F": {
+      "id": [75, 160],
+      "layout": 929,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ELIXIR", "MeridianSignalTower4F_Elixir", 2449],
+        [2, "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_RAFE", "MeridianSignalTower4F_Rafe", 0],
+        [3, "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ANWEN", "MeridianSignalTower4F_Anwen", 0],
+        [4, "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ORLA", "MeridianSignalTower4F_Orla", 0]
+      ],
+      "walkability": [
+        "################",
+        "#######0########",
+        "3####33333333333",
+        "3####33333333333",
+        "33##3333#######3",
+        "30##033333333333",
+        "3333333333333333",
+        "33##333333333333",
+        "33##333333333333",
+        "333333##333##333",
+        "333333##33333333",
+        "3333333333333333"
+      ],
+      "warps": [
+        [7, 1, 0, 1, 94, 75]
+      ]
+    },
+    "MeridianSleetfold": {
+      "id": [75, 161],
+      "layout": 930,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_SLEETFOLD_GATENORTH", "MeridianSleetfold_Guard", 9],
+        [2, "LOCALID_MERIDIAN_SLEETFOLD_GATESOUTH", "MeridianSleetfold_Guard", 9],
+        [3, "LOCALID_MERIDIAN_SLEETFOLD_MAREEPWEST", "MeridianSleetfold_MareepWest", 0],
+        [4, "LOCALID_MERIDIAN_SLEETFOLD_WOOLOOWEST", "MeridianSleetfold_WoolooWest", 0],
+        [5, "LOCALID_MERIDIAN_SLEETFOLD_WOOLOOEAST", "MeridianSleetfold_WoolooEast", 0],
+        [6, "LOCALID_MERIDIAN_SLEETFOLD_MAREEPEAST", "MeridianSleetfold_MareepEast", 0]
+      ],
+      "walkability": [
+        "########################################",
+        "########################################",
+        "##333333333333333333333333333333333333##",
+        "########################################",
+        "########################################",
+        "####3333####333###########3#############",
+        "####3333####333###########33############",
+        "####33333333333###########33############",
+        "####33333333333###########333#3333333333",
+        "####33333333333###########33333333333333",
+        "##33####3####3############333333########",
+        "##33####3####3######0###44333333########",
+        "##33####3####3###440304#44333333########",
+        "##3##3##3#3##3###333333333333333#3######",
+        "33333333333333333333333333333333333333##",
+        "33333333333333333333333333333333333333##",
+        "##333333333333333333##3333333333333333##",
+        "##3####3333333333333###333333333333333##",
+        "##3####333333333333333333333333333######",
+        "##3####3333#####33##3333###33###########",
+        "##3#3##3333#3333333#3333#33333333#######",
+        "##333333333#3333333#3333#33333333#######",
+        "########333#3333333######33333333#######",
+        "########333#3333333######33333333#######",
+        "########333#############################",
+        "########333333333333####3333333333######",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################"
+      ],
+      "warps": [
+        [5, 13, 0, 1, 162, 75],
+        [10, 13, 0, 1, 163, 75],
+        [33, 13, 0, 0, 164, 75],
+        [4, 20, 0, 1, 165, 75],
+        [20, 11, 0, 1, 166, 75]
+      ]
+    },
+    "MeridianSleetfoldClinic": {
+      "id": [75, 162],
+      "layout": 931,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_SLEETFOLD_CLINIC_NURSE", "MeridianSleetfoldClinic_Nurse", 0],
+        [2, "LOCALID_MERIDIAN_SLEETFOLD_CLINIC_CLERK", "MeridianSleetfoldClinic_Clerk", 0]
+      ],
+      "walkability": [
+        "##############",
+        "##############",
+        "3333###3##3333",
+        "3333######3333",
+        "33333333333333",
+        "33##3333333333",
+        "33##3333333333",
+        "33333333333333",
+        "33333333333##3",
+        "33333333333##3",
+        "#333333333333#"
+      ],
+      "warps": [
+        [6, 10, 0, 0, 161, 75],
+        [7, 10, 0, 0, 161, 75]
+      ]
+    },
+    "MeridianSleetfoldHouse1": {
+      "id": [75, 163],
+      "layout": 932,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_SLEETFOLD_HOUSE1_IONAE", "MeridianSleetfoldHouse1_Ionae", 0]
+      ],
+      "walkability": [
+        "##########",
+        "########33",
+        "33333333##",
+        "3333333333",
+        "30##333333",
+        "30##333333",
+        "3333333333",
+        "3333333333",
+        "333003333#"
+      ],
+      "warps": [
+        [3, 8, 0, 1, 161, 75],
+        [4, 8, 0, 1, 161, 75]
+      ]
+    },
+    "MeridianSleetfoldHouse2": {
+      "id": [75, 164],
+      "layout": 933,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_SLEETFOLD_HOUSE2_EWAN", "MeridianSleetfoldHouse2_Ewan", 0]
+      ],
+      "walkability": [
+        "###########",
+        "###########",
+        "33333333333",
+        "33333333333",
+        "33333##3333",
+        "33333##3333",
+        "33333333333",
+        "#330033333#"
+      ],
+      "warps": [
+        [3, 7, 0, 2, 161, 75],
+        [4, 7, 0, 2, 161, 75]
+      ]
+    },
+    "MeridianSleetfoldHouse3": {
+      "id": [75, 165],
+      "layout": 934,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_SLEETFOLD_HOUSE3_KEEPER", "MeridianSleetfoldHouse3_Keeper", 0]
+      ],
+      "walkability": [
+        "########",
+        "########",
+        "33333333",
+        "333##333",
+        "333##333",
+        "33333333",
+        "33300333"
+      ],
+      "warps": [
+        [3, 6, 0, 3, 161, 75],
+        [4, 6, 0, 3, 161, 75]
+      ]
+    },
+    "MeridianStormStation1F": {
+      "id": [75, 166],
+      "layout": 935,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_STORM_STATION_1F_BRYNNA", "MeridianStormStation1F_Brynna", 0],
+        [2, "LOCALID_MERIDIAN_STORM_STATION_1F_OREN", "MeridianStormStation1F_Oren", 0],
+        [3, "LOCALID_MERIDIAN_STORM_STATION_1F_EIRA", "MeridianStormStation1F_Eira", 0],
+        [4, "LOCALID_MERIDIAN_STORM_STATION_1F_FENWICK", "MeridianStormStation1F_Fenwick", 0]
+      ],
+      "walkability": [
+        "####################",
+        "#################0##",
+        "##3#3###33333333333#",
+        "##3#333#333333333333",
+        "333#333#33##3333##33",
+        "333#333#33##3333##33",
+        "3333333333##3333##33",
+        "3#33333333333333333#",
+        "####333#############",
+        "####333#############",
+        "33333333333333333333",
+        "33333333333333333333",
+        "33333333#00#33333333"
+      ],
+      "warps": [
+        [9, 12, 0, 4, 161, 75],
+        [10, 12, 0, 4, 161, 75],
+        [17, 1, 0, 0, 167, 75]
+      ]
+    },
+    "MeridianStormStation2F": {
+      "id": [75, 167],
+      "layout": 936,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_STORM_STATION_2F_BRIGID", "MeridianStormStation2F_Brigid", 0],
+        [2, "LOCALID_MERIDIAN_STORM_STATION_2F_VANE", "0", 5],
+        [3, "LOCALID_MERIDIAN_STORM_STATION_2F_JORY", "MeridianStormStation2F_Jory", 0],
+        [4, "LOCALID_MERIDIAN_STORM_STATION_2F_RHEA", "MeridianStormStation2F_Rhea", 0],
+        [5, "LOCALID_MERIDIAN_STORM_STATION_2F_STEN", "MeridianStormStation2F_Sten", 0]
+      ],
+      "walkability": [
+        "####################",
+        "#################0##",
+        "3333###33##33##33333",
+        "3#33#333##333##33333",
+        "3#33#333##333##33333",
+        "3#33#333##333##33333",
+        "33333333333333333333",
+        "3333#333##333##33333",
+        "3#33#333##333##33333",
+        "3#33#333##333##33333",
+        "3#33#333333333333333"
+      ],
+      "warps": [
+        [17, 1, 0, 2, 166, 75]
       ]
     },
     "MeridianTideCaves": {

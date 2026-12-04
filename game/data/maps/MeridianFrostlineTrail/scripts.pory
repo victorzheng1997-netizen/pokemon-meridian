@@ -1,0 +1,117 @@
+mapscripts MeridianFrostlineTrail_MapScripts {}
+
+script MeridianFrostlineTrail_West {
+    msgbox(format("FROSTLINE TRAIL\pSLEETFOLD VILLAGE west. The trail climbs two sets of steps to COLDRUN."), MSGBOX_SIGN)
+}
+
+script MeridianFrostlineTrail_East {
+    msgbox(format("FROSTLINE TRAIL\pCOLDRUN VILLAGE east. Tarn steps on the upper terrace."), MSGBOX_SIGN)
+}
+
+script MeridianFrostlineTrail_Tarn {
+    finditem(ITEM_BIG_PEARL)
+}
+
+script MeridianFrostlineTrail_Meadow {
+    finditem(ITEM_MAX_REPEL)
+}
+
+script MeridianFrostlineTrail_Wood {
+    finditem(ITEM_FULL_HEAL)
+}
+
+script MeridianFrostlineTrail_Hanne {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_01, MeridianFrostlineTrail_HanneIntro, MeridianFrostlineTrail_HanneLost)
+}
+
+text MeridianFrostlineTrail_HanneIntro {
+    format("We followed the river up until the grass ran out. Fancy a match before the climb?")
+}
+
+text MeridianFrostlineTrail_HanneLost {
+    format("Better keep moving.")
+}
+
+script MeridianFrostlineTrail_Ivar {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_02, MeridianFrostlineTrail_IvarIntro, MeridianFrostlineTrail_IvarLost)
+}
+
+text MeridianFrostlineTrail_IvarIntro {
+    format("See the cut steps in the white bank? Race you there after a battle.")
+}
+
+text MeridianFrostlineTrail_IvarLost {
+    format("I'll take them slowly.")
+}
+
+script MeridianFrostlineTrail_Signe {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_03, MeridianFrostlineTrail_SigneIntro, MeridianFrostlineTrail_SigneLost)
+}
+
+text MeridianFrostlineTrail_SigneIntro {
+    format("I stop here to knock the snow off my boots. Let's make it a real break.")
+}
+
+text MeridianFrostlineTrail_SigneLost {
+    format("My toes are warm again.")
+}
+
+script MeridianFrostlineTrail_Nils {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_04, MeridianFrostlineTrail_NilsIntro, MeridianFrostlineTrail_NilsLost)
+}
+
+text MeridianFrostlineTrail_NilsIntro {
+    format("This shelf catches all the wind. We'll have to call the moves loud.")
+}
+
+text MeridianFrostlineTrail_NilsLost {
+    format("I heard you fine.")
+}
+
+script MeridianFrostlineTrail_Asta {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_05, MeridianFrostlineTrail_AstaIntro, MeridianFrostlineTrail_AstaLost)
+}
+
+text MeridianFrostlineTrail_AstaIntro {
+    format("I brought gloves for myself. I forgot my Roselia has two hands, too.")
+}
+
+text MeridianFrostlineTrail_AstaLost {
+    format("Time to go home.")
+}
+
+script MeridianFrostlineTrail_Torben {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_06, MeridianFrostlineTrail_TorbenIntro, MeridianFrostlineTrail_TorbenLost)
+}
+
+text MeridianFrostlineTrail_TorbenIntro {
+    format("The lower trail hugs the white bank. Keep to the cut stair when you climb.")
+}
+
+text MeridianFrostlineTrail_TorbenLost {
+    format("I can see you've got good footing.")
+}
+
+script MeridianFrostlineTrail_Linnea {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_07, MeridianFrostlineTrail_LinneaIntro, MeridianFrostlineTrail_LinneaLost)
+}
+
+text MeridianFrostlineTrail_LinneaIntro {
+    format("The tarn is up those steps. I wait here until the wind dies down.")
+}
+
+text MeridianFrostlineTrail_LinneaLost {
+    format("It's quieter already.")
+}
+
+script MeridianFrostlineTrail_Kjell {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_08, MeridianFrostlineTrail_KjellIntro, MeridianFrostlineTrail_KjellLost)
+}
+
+text MeridianFrostlineTrail_KjellIntro {
+    format("The trees are close enough to get out of the wind. Stay for a battle?")
+}
+
+text MeridianFrostlineTrail_KjellLost {
+    format("Coldrun's just through the wood.")
+}

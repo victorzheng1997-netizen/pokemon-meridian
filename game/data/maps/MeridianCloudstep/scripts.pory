@@ -9,7 +9,7 @@ script MeridianCloudstep_Overlook {
 }
 
 script MeridianCloudstep_East {
-    msgbox(format("COLDRUN VILLAGE AHEAD\pClinic at the foot of the reservoir road."), MSGBOX_SIGN)
+    msgbox(format("SLEETFOLD VILLAGE AHEAD\pClinic at the village entrance. COLDRUN lies east beyond FROSTLINE TRAIL."), MSGBOX_SIGN)
 }
 
 script MeridianCloudstep_Runa {

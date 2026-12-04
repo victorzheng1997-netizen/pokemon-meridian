@@ -22,17 +22,50 @@ script MeridianColdrunIcehouse_Chart {
 script MeridianColdrunIcehouse_Mina {
     lock
     faceplayer
-    if (!flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
-        msgbox(format("That blank on PELL's survey? My gauge showed a steady flow that whole hour. I wrote it down myself.\pTake a copy. PETRA can read it. Tell her the reservoir's on winter intake."))
+    if (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
+        if (!flag(FLAG_MERIDIAN_COLDRUN_BRICK_BREAK)) {
+            call(MeridianColdrunIcehouse_BrickBreak)
+        } else {
+            msgbox(format("Winter intake for the GYM. And don't lose the log. Paper doesn't grow back like ice does."))
+        }
+    } elif (var(VAR_TEMP_1) == 3) {
+        msgbox(format("Steady at both gauges. Same as the hour that went blank on PELL's survey.\pI'll sign this for PETRA. Tell her the reservoir's on winter intake."))
         setflag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)
         msgbox(format("{PLAYER} took a copy of MINA's pressure log."))
         call(MeridianColdrunIcehouse_BrickBreak)
-    } elif (!flag(FLAG_MERIDIAN_COLDRUN_BRICK_BREAK)) {
-        call(MeridianColdrunIcehouse_BrickBreak)
+    } elif (var(VAR_TEMP_1) == 2) {
+        msgbox(format("Now check the downstream gauge by the exit. Then bring me both readings."))
     } else {
-        msgbox(format("Winter intake for the GYM. And don't lose the log. Paper doesn't grow back like ice does."))
+        setvar(VAR_TEMP_1, 1)
+        msgbox(format("PELL's missing an hour? My gauge held steady all morning. Let's put two fresh readings beside it.\pCheck the upstream gauge on the north wall first. Then take the downstream reading by the exit."))
     }
     release
+}
+
+script MeridianColdrunIcehouse_Upstream {
+    if (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG) || var(VAR_TEMP_1) >= 2) {
+        msgbox(format("UPSTREAM GAUGE\pSteady flow at the upper intake."), MSGBOX_SIGN)
+    } elif (var(VAR_TEMP_1) == 1) {
+        setvar(VAR_TEMP_1, 2)
+        msgbox(format("The upstream needle holds steady. {PLAYER} wrote down the reading."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("UPSTREAM GAUGE\pAsk MINA about taking a pressure reading."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianColdrunIcehouse_Downstream {
+    if (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG) || var(VAR_TEMP_1) == 3) {
+        msgbox(format("DOWNSTREAM GAUGE\pSteady flow at the lower intake."), MSGBOX_SIGN)
+    } elif (var(VAR_TEMP_1) == 2) {
+        setvar(VAR_TEMP_1, 3)
+        msgbox(format("The downstream reading matches. Bring both readings back to MINA."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("DOWNSTREAM GAUGE\pTake the upstream reading first. Its gauge is on the north wall."), MSGBOX_SIGN)
+    }
+}
+
+script MeridianColdrunIcehouse_ShelfSign {
+    msgbox(format("ICE SHELF\pSide branch with a long slide. Check the rock stops before crossing."), MSGBOX_SIGN)
 }
 
 script(local) MeridianColdrunIcehouse_BrickBreak {

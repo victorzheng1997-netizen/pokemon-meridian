@@ -143,3 +143,15 @@ text MeridianColdrunGym_VailLost {
     format("You're ready. Go on, she's watching.")
 }
 
+
+script MeridianColdrunGym_Nessa {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_COLDRUN_JUNIOR_1, MeridianColdrunGym_NessaIntro, MeridianColdrunGym_NessaLost)
+}
+
+text MeridianColdrunGym_NessaIntro {
+    format("I chip the ice off the valves before practice. Let's see if my hands are warm enough.")
+}
+
+text MeridianColdrunGym_NessaLost {
+    format("Warm enough to open a valve, anyway.")
+}
