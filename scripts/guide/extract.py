@@ -21,6 +21,7 @@ import sys
 from PIL import Image
 
 from guide.rom import CompiledROM
+from guide.stuck_steps import STUCK_STEPS
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -607,6 +608,9 @@ MAIN_PROGRESSION_ORDER = [
     ("MeridianRegiceChamber", 9, "Postgame", True),
     ("MeridianRegisteelChamber", 9, "Postgame", True),
 ]
+REMATCH_TIERS = (("_DOCK", "Rematch after the Dock Badge", 5),
+                 ("_GLACIER", "Rematch after the Glacier Badge", 8),
+                 ("_CHAMPION", "Rematch after becoming Champion", 9))
 PROG_META = {m: (idx, badge, act, spoiler) for idx, (m, badge, act, spoiler) in enumerate(MAIN_PROGRESSION_ORDER)}
 
 
@@ -936,6 +940,10 @@ def extract_all(
     mapsec_names = extract_mapsec_names(engine)
     trades_data = extract_trades(engine, items)
     trainers = extract_trainers_from_rom(rom, moves_by_idx, items_by_idx, abilities_by_idx, species_by_key)
+    # VS Seeker rematch rows: base trainer -> _DOCK / _GLACIER / _CHAMPION tiers (src/vs_seeker.c).
+    vs_txt = (engine / "src/vs_seeker.c").read_text()
+    rematch_bases = set(re.findall(r"FOGHORN_REMATCH\(\s*(TRAINER_\w+)\s*\)", vs_txt))
+    rematch_bases |= set(re.findall(r"\{\s*\{\s*(TRAINER_MERIDIAN_\w+?)\s*,\s*\1_DOCK\b", vs_txt))
     brains = extract_frontier_brains_from_rom(rom, moves_by_idx, items_by_idx, species_by_key)
 
     # Read all 144 Meridian maps
@@ -1191,6 +1199,12 @@ def extract_all(
                 continue
             seen_t.add(tid)
             tinfo = dict(trainers[tid])
+            if tid in rematch_bases:
+                tinfo["rematches"] = [
+                    {"label": label, "badge": tier_badge, "spoiler": tier_badge >= 9,
+                     "party": trainers[tid + suffix]["party"], "ace_level": trainers[tid + suffix]["ace_level"]}
+                    for suffix, label, tier_badge in REMATCH_TIERS if tid + suffix in trainers
+                ]
             tinfo["map"] = mname
             tinfo["parent_map"] = parent
             tinfo["map_name"] = map_display_names.get(mname, mname)
@@ -1503,6 +1517,22 @@ def extract_all(
             entry.update({"map": "MeridianGullsRestHarbor", "map_name": "Gull's Rest Rematch Hall", "spoiler": True})
             rematch_bosses.append(entry)
 
+    # Pin item balls to their map tiles so the guide can mark them on the map picture.
+    for mname, raw in raw_maps.items():
+        for obj in raw["json"].get("object_events", []) or []:
+            if obj.get("graphics_id") != "OBJ_EVENT_GFX_ITEM_BALL" or not obj.get("script"):
+                continue
+            blk = re.search(r"script\s+" + re.escape(obj["script"]) + r"\s*\{(.*?)\n\}", raw["script"], re.S)
+            im = blk and re.search(r"\b(?:finditem|giveitem)\s*\(\s*(ITEM_\w+)", blk.group(1))
+            if not im:
+                continue
+            entry = next((it for it in all_items_found if it["map"] == mname and it["item"] == im.group(1)
+                          and "coords" not in it and it["kind"] in ("Visible Pickup", "NPC Gift / Reward")), None)
+            if entry:
+                entry["coords"] = [obj["x"], obj["y"]]
+                entry["kind"] = "Visible Pickup"
+    layout_sizes = {l["id"]: (l["width"], l["height"]) for l in json.loads((engine / "data/layouts/layouts.json").read_text())["layouts"] if "width" in l}
+
     # Build Locations list (all 65 progression stops, with connected routes & next-stop link!)
     locations = []
     for idx, (mname, badge, act, is_spoiler) in enumerate(MAIN_PROGRESSION_ORDER):
@@ -1554,6 +1584,8 @@ def extract_all(
             "connections": conns + warp_links,
             "next_stop": next_stop,
             "prev_stop": prev_stop,
+            "map_size": layout_sizes.get(d.get("layout")),
+            "stuck": [{"title": h["title"], "steps": h["steps"], "spoiler": bool(h.get("spoiler"))} for h in STUCK_STEPS.get(mname, [])],
             "encounters": encounters_by_map.get(mname, []),
             "trainers": loc_trainers,
             "shops": loc_shops,

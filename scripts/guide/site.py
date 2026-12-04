@@ -45,6 +45,21 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="track"><span class="knob"></span></span>
         <span>Show spoilers</span>
       </label>
+      <label class="progress-pick" title="Hide everything past where you are in the game">I'm at
+        <select id="progress-select">
+          <option value="">Show all</option>
+          <option value="0">The start</option>
+          <option value="1">1 badge</option>
+          <option value="2">2 badges</option>
+          <option value="3">3 badges</option>
+          <option value="4">4 badges</option>
+          <option value="5">5 badges</option>
+          <option value="6">6 badges</option>
+          <option value="7">7 badges</option>
+          <option value="8">8 badges</option>
+          <option value="9">Champion</option>
+        </select>
+      </label>
       <p class="rail-meta" id="footer-meta"></p>
     </aside>
     <div class="scrim hidden" id="scrim"></div>
@@ -298,6 +313,27 @@ img.sprite, img.sprite-sm, img.sprite-lg, img.sprite-xl { image-rendering: pixel
 .btn.small { padding: 5px 10px; font-size: 0.86rem; }
 .btn.caught { background: var(--kelp); border-color: var(--kelp); color: #fff; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.progress-pick { display: flex; align-items: center; gap: 10px; margin: 12px 0 0 10px; font-size: 0.92rem; color: inherit; white-space: nowrap; }
+.progress-pick select { min-width: 0; max-width: 132px; padding: 4px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.35); background: #22325f; color: #fff; font: inherit; }
+.map-pins-wrap .map-frame { position: relative; display: inline-block; }
+.map-pin { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #F2C14E; border: 2px solid #18294F; box-shadow: 0 0 0 2px rgba(255,255,255,0.6); pointer-events: auto; }
+.map-pin.hid { background: #E0607E; }
+.team-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.team-slot { display: flex; align-items: center; gap: 8px; }
+.team-slot select { flex: 1; min-width: 0; }
+.team-empty { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 2px dashed var(--line); border-radius: 8px; color: var(--muted); flex: none; }
+.team-table tr.warn td { background: rgba(224, 96, 126, 0.15); }
+.stuck-task { border: 2px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; background: var(--paper-2); }
+.stuck-task summary { cursor: pointer; font-weight: 700; }
+.stuck-task ol { margin: 10px 0; padding-left: 22px; }
+.stuck-task li { margin: 6px 0; }
+.stuck-task li.hidden { display: none; }
+.rematch { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.rematch summary { cursor: pointer; font-weight: 700; color: var(--sea); }
+.rematch h4 { margin: 12px 0 6px; }
+.nature-table td, .nature-table th { text-align: center; padding: 6px 8px; }
+.nature-table td.neutral { color: var(--muted); }
+.nature-table th.row { text-align: right; }
 .stop-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 
 .chip {
@@ -363,7 +399,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .rate i { display: inline-block; height: 6px; border-radius: 3px; background: var(--sea); }
 
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
-.filters input, .filters select, .field select {
+.filters input, .filters select, .field select, .team-slot select {
   font: inherit; font-size: 0.95rem; color: var(--text);
   padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper);
   min-height: 40px;
@@ -639,6 +675,29 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
 
   let showSpoilers = store.get("meridian_spoilers", "0") === "1";
   spoilerCb.checked = showSpoilers;
+  // "I'm at" progress: hide anything that needs more badges than the player has. "" = no limit.
+  const progressSel = document.getElementById("progress-select");
+  let progress = store.get("meridian_progress", "");
+  progressSel.value = progress;
+  (G.bosses.gyms || []).forEach((g, i) => { if (typeof g.badge !== "number") g.badge = i; });
+  const locByPrefix = (m) => G.locations.filter(l => m && m.startsWith(l.id)).sort((a, b) => b.id.length - a.id.length)[0];
+  function badgeOf(x) {
+    if (typeof x.badge === "number") return x.badge;
+    if (x.availability && x.availability.stage) {
+      const st = x.availability.stage;
+      const m = st.match(/^(\d+) badge/);
+      if (m) return Number(m[1]);
+      if (/^(Hall of Fame|Postgame)/.test(st)) return 9;
+    }
+    const loc = locById[x.parent_map] || locById[x.map] || locByPrefix(x.map);
+    return loc ? loc.badge : 0;
+  }
+  const hidden = (x) => !!x && ((x.spoiler && !showSpoilers) || (progress !== "" && badgeOf(x) > Number(progress)));
+  progressSel.addEventListener("change", () => {
+    progress = progressSel.value;
+    store.set("meridian_progress", progress);
+    renderRoute(false);
+  });
   let caughtSet;
   try { caughtSet = new Set(JSON.parse(store.get("meridian_caught", "[]"))); } catch (e) { caughtSet = new Set(); }
   const saveCaught = () => store.set("meridian_caught", JSON.stringify([...caughtSet]));
@@ -657,6 +716,14 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     store.set("meridian_spoilers", "1");
     renderRoute(false);
   };
+  app.addEventListener("click", (e) => {
+    const btn = e.target.closest(".stuck-task button[data-act]");
+    if (!btn) return;
+    const task = btn.closest(".stuck-task");
+    const hiddenSteps = [...task.querySelectorAll("li.hidden")];
+    (btn.dataset.act === "all" ? hiddenSteps : hiddenSteps.slice(0, 1)).forEach(li => li.classList.remove("hidden"));
+    if (!task.querySelector("li.hidden")) task.querySelector(".btn-row").remove();
+  });
   window.zoomMap = (src) => {
     document.getElementById("lightbox-img").src = src;
     document.getElementById("lightbox").classList.remove("hidden");
@@ -745,13 +812,13 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     const hits = [];
     const has = (s) => String(s || "").toLowerCase().includes(q);
     for (const s of G.species) {
-      if (s.spoiler && !showSpoilers) continue;
+      if (hidden(s)) continue;
       if (has(s.name) || String(s.dex || "") === q.replace(/^#?0*/, "")) {
         hits.push({ icon: spriteImg(s.key, "sprite-sm"), label: s.name, sub: s.types.join(" / "), cat: dexNo(s), href: `#pokemon/${s.key}`, rank: s.name.toLowerCase().startsWith(q) ? 0 : 1 });
       }
     }
     for (const l of G.locations) {
-      if (l.spoiler && !showSpoilers) continue;
+      if (hidden(l)) continue;
       if (has(l.name)) hits.push({ label: l.name, sub: `${kindOf(l.map_type)}, ${l.act}`, cat: "Place", href: `#location/${l.id}`, rank: l.name.toLowerCase().startsWith(q) ? 0 : 2 });
     }
     const seen = new Set();
@@ -765,7 +832,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
       }
     }
     for (const l of G.locations) {
-      if (l.spoiler && !showSpoilers) continue;
+      if (hidden(l)) continue;
       for (const t of l.trainers) {
         if (seen.has(t.id) || !has(t.name)) continue;
         seen.add(t.id);
@@ -776,8 +843,8 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
       if (has(tm.code) || has(tm.move_name)) hits.push({ label: `${tm.code} ${tm.move_name}`, sub: tm.map_name, cat: "TM", href: `#items/tms?q=${encodeURIComponent(tm.move_name)}`, rank: 2 });
     }
     const itemNames = new Set();
-    for (const i of G.items) if (!(i.spoiler && !showSpoilers)) itemNames.add(i.name);
-    for (const sh of G.shops) if (!(sh.spoiler && !showSpoilers)) for (const st of sh.stock) itemNames.add(st.name);
+    for (const i of G.items) if (!hidden(i)) itemNames.add(i.name);
+    for (const sh of G.shops) if (!hidden(sh)) for (const st of sh.stock) itemNames.add(st.name);
     for (const n of itemNames) {
       if (has(n) && !/^(TM|HM)\d/.test(n)) hits.push({ label: n, sub: "Where to find or buy it", cat: "Item", href: `#items/find?q=${encodeURIComponent(n)}`, rank: n.toLowerCase().startsWith(q) ? 2 : 4 });
     }
@@ -831,9 +898,10 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   function renderHome() {
     setTitle("");
     const all = G.walkthrough.map((w, i) => ({ ...w, i }));
+    // Chapters ignore the "I'm at" setting, so the next step is always readable.
     const wt = all.filter(w => showSpoilers || !w.spoiler);
-    const hidden = all.length - wt.length;
-    const badges = Number(store.get("meridian_badges", "-1"));
+    const hiddenCh = all.length - wt.length;
+    const badges = progress === "" ? -1 : Math.min(8, Number(progress));
     const hereIdx = badges >= 0 ? badges + 1 : -1;
     const isBadge = (w) => / Badge$/.test(w.title);
 
@@ -848,7 +916,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
             <a class="btn ghost" href="#locations">Browse places</a>
           </div>
           <div class="where">
-            <label class="field" for="badge-sel">Badges you have</label>
+            <label class="field" for="badge-sel">Badges you have <small class="muted">(also hides later places and Pokémon)</small></label>
             <div class="filters" style="margin:0">
               <select id="badge-sel">
                 <option value="-1" ${badges < 0 ? "selected" : ""}>Choose to mark your place</option>
@@ -875,13 +943,15 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
               <h2>${esc(w.title)}</h2>
               <div class="prose">${prose(w.body)}</div>
             </article>`).join("")}
-          ${hidden ? spoilerBanner(`${hidden} late-game and postgame chapters`) : ""}
+          ${hiddenCh ? spoilerBanner(`${hiddenCh} late-game and postgame chapters`) : ""}
         </div>
       </div>
     `;
     app.querySelectorAll(".route button").forEach(b => b.addEventListener("click", () => scrollToEl(document.getElementById("ch-" + b.dataset.ch))));
     document.getElementById("badge-sel").addEventListener("change", (e) => {
-      store.set("meridian_badges", e.target.value);
+      progress = e.target.value === "-1" ? "" : e.target.value;
+      progressSel.value = progress;
+      store.set("meridian_progress", progress);
       renderHome();
       const here = app.querySelector(".chapter.here");
       if (here) scrollToEl(here);
@@ -891,7 +961,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   function renderDifferences() {
     setTitle("New in Meridian");
     const all = G.emerald_differences || [];
-    const vis = all.filter(s => showSpoilers || !s.spoiler);
+    const vis = all.filter(s => !hidden(s));
     app.innerHTML = `
       <header class="page-head frame">
         <h1>New in Meridian</h1>
@@ -910,7 +980,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     setTitle("Pokédex");
     const stages = [...new Set(G.species.filter(s => s.availability).map(s => s.availability.stage))];
     const methodCats = ["Grass / Cave", "Surf", "Old Rod", "Good Rod", "Super Rod", "In-Game Trade", "Gift / Starter", "Postgame Survey", "Evolution / Breeding"];
-    const routeOpts = G.locations.filter(l => (showSpoilers || !l.spoiler) && (l.encounters.length || l.gifts.length || l.trades.length));
+    const routeOpts = G.locations.filter(l => (!hidden(l)) && (l.encounters.length || l.gifts.length || l.trades.length));
     const statCols = [["hp", "HP"], ["atk", "Atk"], ["def", "Def"], ["spa", "SpA"], ["spd", "SpD"], ["spe", "Spe"], ["bst", "Total"]];
     app.innerHTML = `
       <header class="page-head frame">
@@ -956,7 +1026,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     function draw() {
       const q = dexState.q.trim().toLowerCase();
       let rows = G.species.filter(s => {
-        if (s.spoiler && !showSpoilers) return false;
+        if (hidden(s)) return false;
         if (dexState.type && !s.types.includes(dexState.type)) return false;
         if (dexState.stage && (!s.availability || s.availability.stage !== dexState.stage)) return false;
         if (!matchesMethod(s, dexState.method)) return false;
@@ -1036,13 +1106,37 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     return `<dl class="matchups">${rows.map(([lbl, ts]) => `<dt>${lbl}</dt><dd>${ts.map(typePill).join("")}</dd>`).join("")}</dl>`;
   }
 
+  // Natures in game order: index = raised * 5 + lowered (Atk, Def, Spe, SpA, SpD); equal = neutral.
+  const NATURE_NAMES = ["Hardy","Lonely","Brave","Adamant","Naughty","Bold","Docile","Relaxed","Impish","Lax","Timid","Hasty","Serious","Jolly","Naive","Modest","Mild","Quiet","Bashful","Rash","Calm","Gentle","Sassy","Careful","Quirky"];
+  const NATURE_STATS = [["atk", "Attack"], ["def", "Defense"], ["spe", "Speed"], ["spa", "Sp. Atk"], ["spd", "Sp. Def"]];
+  const natureName = (up, down) => NATURE_NAMES[up * 5 + down];
+  function suggestNature(st) {
+    // Raise the main attacking stat (or Speed for fast attackers); lower the attack stat it doesn't use.
+    const phys = st.atk >= st.spa;
+    const main = phys ? 0 : 3, unused = phys ? 3 : 0;
+    const gap = Math.abs(st.atk - st.spa);
+    if (gap < 15 && Math.max(st.atk, st.spa) < Math.max(st.def, st.spd)) {
+      const up = st.def >= st.spd ? 1 : 4;          // defensive: raise the better defence
+      return { name: natureName(up, unused), why: `raises ${NATURE_STATS[up][1]}, lowers ${NATURE_STATS[unused][1]}`, note: "Its attacks are modest, so this leans on its bulk." };
+    }
+    const fast = st.spe >= 90 && st.spe >= Math.max(st.atk, st.spa) - 10;
+    const up = fast ? 2 : main;
+    return { name: natureName(up, unused), why: `raises ${NATURE_STATS[up][1]}, lowers ${NATURE_STATS[unused][1]}`,
+             note: fast ? "It's fast, so extra Speed lets it move first." : `It hits with ${phys ? "physical" : "special"} moves, so it doesn't need ${NATURE_STATS[unused][1]}.` };
+  }
+  function natureTable() {
+    return `<div class="table-wrap"><table class="nature-table"><thead><tr><th></th>${NATURE_STATS.map(([, l]) => `<th>−${l}</th>`).join("")}</tr></thead>
+      <tbody>${NATURE_STATS.map(([, up], i) => `<tr><th class="row">+${up}</th>${NATURE_STATS.map((_, j) => `<td class="${i === j ? "neutral" : ""}">${NATURE_NAMES[i * 5 + j]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      <p class="muted" style="margin-top:8px">Find the stat you want raised on the left and the one you can spare along the top. Grey natures change nothing. A raised stat gets 10% more, a lowered one 10% less.</p>`;
+  }
+
   function renderPokemon(key) {
     const s = speciesByKey[key];
     if (!s) { app.innerHTML = `<p class="empty">That Pokémon isn't in this guide. <a href="#pokedex">Back to the Pokédex</a></p>`; return; }
     setTitle(s.name);
-    if (s.spoiler && !showSpoilers) { app.innerHTML = `<a class="back" href="#pokedex">‹ Pokédex</a>` + spoilerBanner(`This Pokémon's entry`); return; }
+    if (hidden(s)) { app.innerHTML = `<a class="back" href="#pokedex">‹ Pokédex</a>` + spoilerBanner(`This Pokémon's entry`); return; }
 
-    const visible = dexOrder.filter(x => showSpoilers || !x.spoiler);
+    const visible = dexOrder.filter(x => !hidden(x));
     const pos = visible.findIndex(x => x.key === s.key);
     const prev = pos > 0 ? visible[pos - 1] : null;
     const next = pos >= 0 && pos < visible.length - 1 ? visible[pos + 1] : null;
@@ -1106,6 +1200,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
             return `<div class="stat-row"><b>${lbl}</b><span>${v}</span><div class="stat-bar"><div class="stat-fill" style="width:${Math.min(100, Math.round(v / 180 * 100))}%;background:${statColor(v)}"></div></div></div>`;
           }).join("")}
           <div class="stat-total">Total ${s.bst}</div>
+          ${(() => { const n = suggestNature(s.stats); return `<div class="note"><b>Suggested nature: ${esc(n.name)}</b> (${esc(n.why)}). ${esc(n.note)} <a href="#charts">All natures</a></div>`; })()}
         </section>
         <section class="section"><h2>Abilities</h2>
           ${s.abilities.map(a => `<div class="ability"><b>${esc(a.name)}</b>${a.hidden ? '<span class="chip">Hidden ability</span>' : ""}<div class="muted">${esc((G.abilities[a.id] && G.abilities[a.id].description) || "")}</div></div>`).join("")}
@@ -1152,7 +1247,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   function townMapSvg() {
     const pinMap = new Map();
     for (const l of G.locations) {
-      if (l.spoiler && !showSpoilers) continue;
+      if (hidden(l)) continue;
       if (l.region_x == null || l.region_y == null) continue;
       const k = `${l.region_x},${l.region_y}`;
       if (!pinMap.has(k)) pinMap.set(k, l);
@@ -1207,8 +1302,8 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     const acts = ["Act 1", "Act 2", "Act 3", "Postgame"];
     function draw() {
       const q = locFilter.q.trim().toLowerCase();
-      const vis = G.locations.filter(l => (showSpoilers || !l.spoiler) && (!q || l.name.toLowerCase().includes(q)));
-      const hidden = G.locations.filter(l => l.spoiler && !showSpoilers).length;
+      const vis = G.locations.filter(l => (!hidden(l)) && (!q || l.name.toLowerCase().includes(q)));
+      const hiddenCount = G.locations.filter(l => hidden(l)).length;
       const groups = acts.map(a => [a, vis.filter(l => l.act === a)]).filter(([, ls]) => ls.length);
       const other = vis.filter(l => !acts.includes(l.act));
       if (other.length) groups.push(["Other", other]);
@@ -1223,7 +1318,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
           return `<a class="place" href="#location/${l.id}"><i class="dot" style="background:${pinColor(l.map_type)}"></i>
             <span class="pl-main"><strong>${esc(l.name)}</strong><small class="muted">${esc(kindOf(l.map_type))}${bits.length ? ", " + bits.join(", ") : ""}</small></span></a>`;
         }).join("")}</div>`).join("") : `<p class="empty">No place matches “${esc(locFilter.q)}”.</p>`)
-        + (hidden && !q ? spoilerBanner(`${hidden} late-game and postgame places`) : "");
+        + (hiddenCount && !q ? spoilerBanner(`${hiddenCount} late-game and postgame places`) : "");
     }
     document.getElementById("loc-q").addEventListener("input", e => { locFilter.q = e.target.value; draw(); });
     draw();
@@ -1260,6 +1355,11 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         ${t.reward ? `<span>Reward <b>${esc(t.reward)}</b></span>` : ""}
       </div>
       <div class="party">${t.party.map(monSlot).join("")}</div>
+      ${t.rematches && t.rematches.length ? `<details class="rematch"><summary>VS Seeker rematches (${t.rematches.length})</summary>
+        ${t.rematches.map(r => hidden(r) ? `<p class="muted">${esc(r.label)}: hidden until spoilers are on.</p>` : `
+          <h4>${esc(r.label)} <small class="muted">strongest Lv. ${r.ace_level}</small></h4>
+          <div class="party">${r.party.map(monSlot).join("")}</div>`).join("")}
+      </details>` : ""}
       ${t.prep_tip ? `<div class="note"><b>How to prepare.</b> ${esc(t.prep_tip)}</div>` : ""}
     </article>`;
   }
@@ -1268,8 +1368,8 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     const l = locById[id];
     if (!l) { app.innerHTML = `<p class="empty">That place isn't in this guide. <a href="#locations">Back to places</a></p>`; return; }
     setTitle(l.name);
-    if (l.spoiler && !showSpoilers) { app.innerHTML = `<a class="back" href="#locations">‹ Places</a>` + spoilerBanner(`This place`); return; }
-    const gifts = l.gifts.filter(g => showSpoilers || !g.spoiler);
+    if (hidden(l)) { app.innerHTML = `<a class="back" href="#locations">‹ Places</a>` + spoilerBanner(`This place`); return; }
+    const gifts = l.gifts.filter(g => !hidden(g));
     const secs = [];
     if (l.encounters.length) secs.push(["sec-wild", "Wild Pokémon"]);
     if (l.trainers.length) secs.push(["sec-trainers", `Trainers (${l.trainers.length})`]);
@@ -1297,10 +1397,25 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         ${l.connections.length ? `<div class="conn"><span class="lbl">Leads to</span>${l.connections.map(c => `<a class="chip" href="#location/${c.map}">${esc(c.direction === "warp" ? "" : c.direction[0].toUpperCase() + c.direction.slice(1) + ": ")}${esc(c.name)}</a>`).join("")}</div>` : ""}
       </section>
 
+      ${l.stuck && l.stuck.length ? `<section class="section stuck"><h2>Stuck? <small>step-by-step help, one step at a time</small></h2>
+        ${l.stuck.map((h, hi) => (h.spoiler && !showSpoilers) ? `<p class="muted">${esc(h.title)}: hidden until spoilers are on.</p>` : `
+          <details class="stuck-task" data-task="${hi}"><summary>${esc(h.title)}</summary>
+            <ol>${h.steps.map((st, si) => `<li class="${si ? "hidden" : ""}">${esc(st)}</li>`).join("")}</ol>
+            ${h.steps.length > 1 ? `<div class="btn-row"><button type="button" class="btn small" data-act="next">Show next step</button><button type="button" class="btn ghost small" data-act="all">Show all</button></div>` : ""}
+          </details>`).join("")}
+      </section>` : ""}
+
       ${secs.length > 1 ? `<nav class="jump" aria-label="On this page">${secs.map(([sid, lbl]) => `<button type="button" data-to="${sid}">${esc(lbl)}</button>`).join("")}</nav>` : ""}
 
       <div class="section" style="margin-top:20px">
-        <a class="map-frame" onclick="zoomMap('${l.map_image}')"><img src="${l.map_image}" alt="Map of ${esc(l.name)}" onerror="this.parentElement.style.display='none'" /></a>
+        ${(() => {
+          const pins = l.map_size ? l.items.filter(i => i.coords && i.map === l.id && !hidden(i)) : [];
+          const [mw, mh] = l.map_size || [1, 1];
+          return `<div class="map-pins-wrap">
+            <a class="map-frame" onclick="zoomMap('${l.map_image}')"><img src="${l.map_image}" alt="Map of ${esc(l.name)}" onerror="this.closest('.map-pins-wrap').style.display='none'" />
+            ${pins.map(i => `<span class="map-pin ${i.kind === "Hidden Item" ? "hid" : ""}" style="left:${((i.coords[0] + 0.5) / mw * 100).toFixed(2)}%;top:${((i.coords[1] + 0.5) / mh * 100).toFixed(2)}%" title="${esc(i.name)}${i.kind === "Hidden Item" ? " (hidden)" : ""}"></span>`).join("")}</a>
+            ${pins.length ? `<div class="map-key" style="margin-top:6px"><span><i class="dot" style="background:#F2C14E"></i>Item ball</span><span><i class="dot" style="background:#E0607E"></i>Hidden item</span></div>` : ""}
+          </div>`; })()}
       </div>
 
       ${l.encounters.length ? `<section class="section" id="sec-wild"><h2>Wild Pokémon</h2>
@@ -1363,7 +1478,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         + G.bosses.gyms.map(t => trainerCard(t, true)).join("");
     } else if (sub === "rivals" || sub === "story") {
       const all = G.bosses[sub];
-      const list = all.filter(r => showSpoilers || !r.spoiler);
+      const list = all.filter(r => !hidden(r));
       body = list.map(t => trainerCard(t, true)).join("") + (list.length < all.length ? spoilerBanner(sub === "rivals" ? "Later rival battles" : "Later story bosses") : "");
     } else if (sub === "league" || sub === "rematches") {
       body = showSpoilers ? G.bosses[sub].map(t => trainerCard(t, true)).join("") : spoilerBanner(sub === "league" ? "The Elite Four and Champion teams" : "The rematch teams");
@@ -1410,10 +1525,10 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
           if (!q) { out.innerHTML = `<p class="empty">Type an item name to see every shop that sells it and every place you can pick it up.</p>`; return; }
           const exact = (n) => n.toLowerCase() === q;
           const match = (n) => n.toLowerCase().includes(q);
-          const pick = G.items.filter(i => (showSpoilers || !i.spoiler) && match(i.name));
+          const pick = G.items.filter(i => (!hidden(i)) && match(i.name));
           const sells = [];
           for (const sh of G.shops) {
-            if (sh.spoiler && !showSpoilers) continue;
+            if (hidden(sh)) continue;
             for (const st of sh.stock) if (match(st.name)) sells.push({ sh, st });
           }
           const tm = G.tms.filter(t => match(t.move_name) || match(t.code));
@@ -1438,7 +1553,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         if (!q0) document.getElementById("find-q").focus();
       };
     } else if (sub === "shops") {
-      const list = G.shops.filter(sh => showSpoilers || !sh.spoiler);
+      const list = G.shops.filter(sh => !hidden(sh));
       body = `<div class="shops">${list.map(sh => shopBlock(sh)).join("")}</div>` + (list.length < G.shops.length ? spoilerBanner("Late-game shops") : "");
     } else if (sub === "tms") {
       body = `<div class="filters"><input id="tm-q" type="search" placeholder="TM number, move or type" value="${esc(q0)}" aria-label="Filter TMs" /></div>
@@ -1485,7 +1600,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         const draw = () => {
           const q = document.getElementById("it-q").value.trim().toLowerCase();
           const kind = document.getElementById("it-kind").value;
-          const rows = G.items.filter(i => (showSpoilers || !i.spoiler) && (!kind || i.kind === kind) && (!q || i.name.toLowerCase().includes(q) || i.map_name.toLowerCase().includes(q)));
+          const rows = G.items.filter(i => (!hidden(i)) && (!kind || i.kind === kind) && (!q || i.name.toLowerCase().includes(q) || i.map_name.toLowerCase().includes(q)));
           document.getElementById("it-count").textContent = `${rows.length} shown`;
           document.getElementById("it-body").innerHTML = rows.map(i => `<tr>
             <td><b>${esc(i.name)}</b></td><td class="num">${i.qty}</td>
@@ -1498,7 +1613,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         draw();
       };
     } else if (sub === "gifts") {
-      const gf = G.gifts.filter(g => showSpoilers || !g.spoiler);
+      const gf = G.gifts.filter(g => !hidden(g));
       body = `
         <section class="section" style="margin-top:0"><h2>Gift Pokémon</h2>
           <div class="panel table-wrap"><table>
@@ -1542,7 +1657,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   function renderCharts() {
     setTitle("Types and levels");
     const types = G.type_chart.types;
-    const allCurve = G.level_curve.filter(c => showSpoilers || !c.spoiler);
+    const allCurve = G.level_curve.filter(c => !hidden(c));
     const normCat = c => (c === "Gym Leader" || c === "Rival" || c === "Story Boss" || c === "Postgame") ? c : "League";
     const present = new Set(allCurve.map(c => normCat(c.category)));
     const catColor = { "Gym Leader": "#2D69B0", "Rival": "#C9861A", "Story Boss": "#7B4FB8", "League": "#B8402F", "Postgame": "#C2457F" };
@@ -1556,7 +1671,12 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         <p class="lede">Check what hits a Pokémon hard, read the full Gen 9 type chart, and see how strong each big battle is.</p>
       </header>
 
-      <section class="section" style="margin-top:0"><h2>Matchup checker</h2>
+      <section class="section" style="margin-top:0"><h2>Team planner <small>pick up to six Pokémon</small></h2>
+        <div class="team-picks" id="team-picks"></div>
+        <div id="team-out"></div>
+      </section>
+
+      <section class="section"><h2>Matchup checker</h2>
         <div class="calc">
           <div class="panel">
             <label class="field">First type <select id="calc-t1">${types.map(t => opt(chartFilter.t1, t, t)).join("")}</select></label>
@@ -1579,6 +1699,8 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         <div class="table-wrap" id="tc-wrap"></div>
       </section>
 
+      <section class="section"><h2>Natures <small>which stat each nature raises and lowers</small></h2>${natureTable()}</section>
+
       <section class="section"><h2>Level curve <small>strongest Pokémon in each big battle</small></h2>
         <div class="tabs" id="curve-filters">${curveCats.map(([k, lbl]) => `<button type="button" class="tab ${chartFilter.curveCat === k ? "active" : ""}" data-cat="${esc(k)}">${esc(lbl)}</button>`).join("")}</div>
         <div class="chart-legend">${Object.entries(catColor).filter(([k]) => present.has(k)).map(([k, c]) => `<span class="legend-item"><i class="dot" style="background:${c}"></i> ${esc(k)}</span>`).join("")}</div>
@@ -1586,6 +1708,42 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         ${!showSpoilers ? `<p class="muted" style="margin-top:10px">Turn on spoilers to add the League and postgame.</p>` : ""}
       </section>
     `;
+
+    // Team planner: shared weaknesses and resistances, plus types the team's own types can't hit hard.
+    let team;
+    try { team = JSON.parse(store.get("meridian_team", "[]")); } catch (e) { team = []; }
+    team = Array.from({ length: 6 }, (_, i) => team[i] || "");
+    const pickable = G.species.filter(x => !hidden(x)).sort((a, b) => a.name.localeCompare(b.name));
+    document.getElementById("team-picks").innerHTML = team.map((k, i) => `<div class="team-slot">
+        ${k && speciesByKey[k] ? spriteImg(k, "sprite-sm") : `<span class="team-empty">${i + 1}</span>`}
+        <select data-slot="${i}" aria-label="Team slot ${i + 1}">
+          <option value="">Empty</option>${pickable.map(x => `<option value="${x.key}" ${x.key === k ? "selected" : ""}>${esc(x.name)}</option>`).join("")}
+        </select></div>`).join("");
+    const drawTeam = () => {
+      const mons = team.filter(k => speciesByKey[k]).map(k => speciesByKey[k]);
+      const out = document.getElementById("team-out");
+      if (!mons.length) { out.innerHTML = `<p class="muted">Choose Pokémon above to see where your team is weak.</p>`; return; }
+      const defs = mons.map(m => computeDefenses(m.types));
+      const rows = types.map(t => {
+        const weak = defs.filter(d => d[t] > 1).length, resist = defs.filter(d => d[t] < 1 && d[t] > 0).length, immune = defs.filter(d => d[t] === 0).length;
+        return { t, weak, resist, immune, bad: weak >= 2 && weak > resist + immune };
+      });
+      const stab = [...new Set(mons.flatMap(m => m.types))];
+      const unhit = types.filter(def => !stab.some(atk => G.type_chart.matrix[atk][def] > 1));
+      out.innerHTML = `<div class="table-wrap"><table class="team-table"><thead><tr><th>Attacking type</th><th class="num">Weak</th><th class="num">Resist</th><th class="num">Immune</th></tr></thead>
+        <tbody>${rows.map(r => `<tr class="${r.bad ? "warn" : ""}"><td>${typePill(r.t)}</td><td class="num">${r.weak || ""}</td><td class="num">${r.resist || ""}</td><td class="num">${r.immune || ""}</td></tr>`).join("")}</tbody></table></div>
+        ${rows.some(r => r.bad) ? `<p class="note"><b>Watch out:</b> highlighted rows hit two or more of your Pokémon hard, and not enough of the team stands up to them.</p>` : `<p class="note">No attacking type hits two or more of your team hard without something to switch into.</p>`}
+        <p><b>Types your team's own types can't hit hard:</b> ${unhit.length ? unhit.map(typePill).join("") : "none, nice coverage."}</p>
+        <p class="muted" style="font-size:0.88rem">This uses each Pokémon's types. Moves of other types can fill the gaps.</p>`;
+    };
+    document.getElementById("team-picks").addEventListener("change", (e) => {
+      const sel = e.target.closest("select[data-slot]");
+      if (!sel) return;
+      team[Number(sel.dataset.slot)] = sel.value;
+      store.set("meridian_team", JSON.stringify(team));
+      renderCharts();
+    });
+    drawTeam();
 
     const drawCalc = () => {
       const t1 = chartFilter.t1, t2 = chartFilter.t2;
@@ -1656,7 +1814,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   let ckFilter = { status: "", q: "" };
   function renderChecklist() {
     setTitle("Dex checklist");
-    const regional = G.species.filter(s => s.dex && (showSpoilers || !s.spoiler)).sort((a, b) => a.dex - b.dex);
+    const regional = G.species.filter(s => s.dex && (!hidden(s))).sort((a, b) => a.dex - b.dex);
     app.innerHTML = `
       <header class="page-head frame">
         <h1>Dex checklist</h1>
