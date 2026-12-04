@@ -1546,13 +1546,12 @@ def extract_all(
             level_curve.append({"label": f"{rh['name']} (Rematch)", "category": "Postgame", "level": rh["ace_level"], "spoiler": True})
     level_curve.sort(key=lambda x: x["level"])
 
-    # Walkthrough sections (parsed directly from docs/WALKTHROUGH.md; sections
-    # beginning with `<!-- spoiler -->` stay hidden until the spoiler toggle is on)
-    walkthrough_sections = []
-    wt_path = ROOT / "docs/WALKTHROUGH.md"
-    if wt_path.exists():
-        wt_txt = wt_path.read_text()
-        parts = re.split(r"(?m)^##\s+(.+)$", wt_txt)
+    def parse_markdown_sections(md_path: Path) -> list[dict]:
+        sections = []
+        if not md_path.exists():
+            return sections
+        txt = md_path.read_text()
+        parts = re.split(r"(?m)^##\s+(.+)$", txt)
         for title, body in zip(parts[1::2], parts[2::2]):
             stripped = body.lstrip()
             is_spoiler = False
@@ -1561,11 +1560,17 @@ def extract_all(
                 is_spoiler = True
                 stripped = stripped[m_sp.end():]
             clean_body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", stripped.strip())
-            walkthrough_sections.append({
+            sections.append({
                 "title": title.strip(),
                 "body": clean_body,
                 "spoiler": is_spoiler,
             })
+        return sections
+
+    # Walkthrough & Meridian-vs-Emerald sections (parsed from docs/*.md; sections
+    # beginning with `<!-- spoiler -->` stay hidden until the spoiler toggle is on)
+    walkthrough_sections = parse_markdown_sections(ROOT / "docs/WALKTHROUGH.md")
+    emerald_differences_sections = parse_markdown_sections(ROOT / "docs/EMERALD_DIFFERENCES.md")
 
     # Git commit SHA of repo (read-only metadata)
     git_sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, capture_output=True).stdout.strip()
@@ -1608,6 +1613,7 @@ def extract_all(
         "daily_events": daily_events,
         "level_curve": level_curve,
         "walkthrough": walkthrough_sections,
+        "emerald_differences": emerald_differences_sections,
     }
     audit = {
         "moves": moves,

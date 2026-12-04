@@ -35,6 +35,7 @@ INDEX_HTML = """<!DOCTYPE html>
     </div>
     <nav class="main-nav" id="main-nav">
       <a href="#home" data-tab="home">Overview &amp; Walkthrough</a>
+      <a href="#differences" data-tab="differences">Meridian vs. Emerald</a>
       <a href="#pokedex" data-tab="pokedex">Pokédex</a>
       <a href="#locations" data-tab="locations">World &amp; Maps</a>
       <a href="#bosses" data-tab="bosses">Bosses &amp; Brains</a>
@@ -553,6 +554,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
         </div>
         <div class="controls" style="justify-content:center;margin-top:10px">
           <a class="btn" href="#pokedex">Browse Pokédex</a>
+          <a class="btn btn-secondary" href="#differences">Meridian vs. Emerald</a>
           <a class="btn btn-secondary" href="#locations">Explore Locations</a>
           <a class="btn btn-secondary" href="#bosses">Gym Leaders &amp; Bosses</a>
           <a class="btn btn-secondary" href="#checklist">Completion Checklist</a>
@@ -569,6 +571,25 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
           </div>
         `).join("")}
         ${!showSpoilers && hiddenWt ? spoilerBanner(`${hiddenWt} late-game and postgame walkthrough chapters`) : ""}
+      </div>
+    `;
+  }
+
+  function renderDifferences() {
+    const all = G.emerald_differences || [];
+    const vis = all.filter(s => showSpoilers || !s.spoiler);
+    const hidden = all.filter(s => s.spoiler).length;
+    app.innerHTML = `
+      <div class="card">
+        <h2>Meridian vs. Emerald</h2>
+        <p style="color:var(--muted)">What's new and what stays familiar if you already know Pokémon Emerald.${showSpoilers ? " Postgame and Legendary spoilers are shown." : " Toggle <strong>Spoilers</strong> in the top bar to reveal postgame and Legendary details."}</p>
+        ${vis.map(s => `
+          <div style="padding:12px 0;border-top:1px solid #e7edf1">
+            <h3 style="margin-bottom:6px">${esc(s.title)} ${s.spoiler ? '<span class="badge-chip spoiler-chip">Postgame</span>' : ""}</h3>
+            <p style="margin:0;white-space:pre-line">${wtBody(s.body)}</p>
+          </div>
+        `).join("")}
+        ${!showSpoilers && hidden ? spoilerBanner(`${hidden} postgame &amp; Legendary section`) : ""}
       </div>
     `;
   }
@@ -1561,7 +1582,8 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
       a.classList.toggle("active", active);
     });
     window.scrollTo(0, 0);
-    if (route === "pokedex") renderPokedex();
+    if (route === "differences") renderDifferences();
+    else if (route === "pokedex") renderPokedex();
     else if (route === "pokemon") renderPokemon(param);
     else if (route === "locations") renderLocations();
     else if (route === "location") renderLocation(param);
