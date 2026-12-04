@@ -56468,3 +56468,35 @@ index d8767694..e0982709 100644
  - Flame Wheel
  - Clear Smog
  - Ember
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index e0982709..9119e720 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -10364,6 +10364,13 @@ Ability: Intimidate
+ - Quick Attack
+ - Growl
+ 
++Kirlia
++Level: 21
++- Psybeam
++- Draining Kiss
++- Hypnosis
++- Disarming Voice
++
+ === TRAINER_MERIDIAN_MARIN_DOCK ===
+ Name: MARIN
+ Class: Rival
+@@ -19020,6 +19027,13 @@ Ability: Intimidate
+ - Quick Attack
+ - Growl
+ 
++Kirlia
++Level: 21
++- Psybeam
++- Draining Kiss
++- Hypnosis
++- Disarming Voice
++
+ === TRAINER_MERIDIAN_LINN ===
+ Name: LINN
+ Class: Camper
