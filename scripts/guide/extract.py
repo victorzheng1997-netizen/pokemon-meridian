@@ -1157,6 +1157,29 @@ def extract_all(
                         "method": f"In-Game Trade (for {tr['request_name']})", "time": "Any",
                         "min_level": 0, "max_level": 0, "rate": 100,
                     })
+        if "MeridianTradeChartard" in txt:
+            ch_tr = {
+                "id": "MERIDIAN_TRADE_CHARTARD",
+                "nickname": "Chartard",
+                "receive_species": "CHARMANDER",
+                "receive_name": "Shiny Charmander",
+                "request_species": "",
+                "request_name": "Any Pokémon",
+                "ot_name": "Cottage Trainer",
+                "held_item": "ITEM_NONE",
+                "held_item_name": "",
+                "map": mname,
+                "parent_map": parent,
+                "map_name": map_display_names.get(mname, mname),
+                "badge": badge,
+            }
+            trade_entries.append(ch_tr)
+            if "CHARMANDER" in species_by_key:
+                species_by_key["CHARMANDER"]["locations"].append({
+                    "map": parent, "map_name": map_display_names.get(mname, mname),
+                    "method": "In-Game Trade (shiny Chartard, for any Pokémon)", "time": "Any",
+                    "min_level": 5, "max_level": 0, "rate": 100,
+                })
 
         # 6) Trainers in this map (including both foes of setmultitrainerbattle)
         seen_t = set()

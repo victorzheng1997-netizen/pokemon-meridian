@@ -1082,7 +1082,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
             `<div style="margin:4px 0"><span class="badge-chip">Pokémon Gift</span> <a href="#pokemon/${g.species_key}"><strong>${esc(g.species)}</strong></a> — ${esc(g.method)}</div>`
           ).join("")}</div>` : ""}
           ${l.trades.length ? `<div style="margin-bottom:10px">${l.trades.map(tr =>
-            `<div style="margin:4px 0"><span class="badge-chip">In-Game Trade</span> Trade <a href="#pokemon/${tr.request_species}"><strong>${esc(tr.request_name)}</strong></a> → Receive <a href="#pokemon/${tr.receive_species}"><strong>${esc(tr.receive_name)}</strong></a>${tr.held_item_name ? ` (holding <strong>${esc(tr.held_item_name)}</strong>)` : ""} from ${esc(tr.ot_name)}</div>`
+            `<div style="margin:4px 0"><span class="badge-chip">In-Game Trade</span> Trade ${tr.request_species ? `<a href="#pokemon/${tr.request_species}"><strong>${esc(tr.request_name)}</strong></a>` : `<strong>${esc(tr.request_name)}</strong>`} → Receive <a href="#pokemon/${tr.receive_species}"><strong>${esc(tr.receive_name)}</strong></a>${tr.nickname ? ` (${esc(tr.nickname)})` : ""}${tr.held_item_name ? ` (holding <strong>${esc(tr.held_item_name)}</strong>)` : ""} from ${esc(tr.ot_name)}</div>`
           ).join("")}</div>` : ""}
           ${l.items.length ? `<div class="table-wrap"><table>
             <thead><tr><th>Item</th><th>Qty</th><th>Source</th><th>Description</th></tr></thead>
@@ -1236,7 +1236,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide — Interactive offline SPA */
             <tbody>${G.trades.map(tr => `<tr>
               <td><a href="#location/${tr.parent_map}">${esc(tr.map_name)}</a></td>
               <td>${esc(tr.ot_name)}</td>
-              <td><a href="#pokemon/${tr.request_species}">${spriteImg(tr.request_species,"sprite-sm")} ${esc(tr.request_name)}</a></td>
+              <td>${tr.request_species ? `<a href="#pokemon/${tr.request_species}">${spriteImg(tr.request_species,"sprite-sm")} ${esc(tr.request_name)}</a>` : esc(tr.request_name)}</td>
               <td><a href="#pokemon/${tr.receive_species}">${spriteImg(tr.receive_species,"sprite-sm")} <strong>${esc(tr.receive_name)}</strong></a> <small>(${esc(tr.nickname)})</small></td>
               <td>${tr.held_item_name ? `<strong>${esc(tr.held_item_name)}</strong>` : "—"}</td>
             </tr>`).join("")}</tbody>

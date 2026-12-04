@@ -10,6 +10,7 @@ compiler-exact struct/bitfield layouts from DWARF info.
 
 from __future__ import annotations
 
+from collections import defaultdict
 from hashlib import sha256
 import os
 from pathlib import Path
@@ -313,15 +314,27 @@ class CompiledROM:
         nm = str(self.bin_dir / "arm-none-eabi-nm")
         res = subprocess.run([nm, "-S", str(self.elf_path)], text=True, capture_output=True, check=True)
         syms: dict[str, tuple[int, int]] = {}
+        lto_candidates: dict[str, set[tuple[int, int]]] = defaultdict(set)
         for line in res.stdout.splitlines():
             parts = line.split()
             if len(parts) == 4:
                 addr, size, _, name = parts
-                syms[name] = (int(addr, 16), int(size, 16))
+                val = (int(addr, 16), int(size, 16))
+                syms[name] = val
             elif len(parts) == 3:
                 addr, _, name = parts
+                val = (int(addr, 16), 0)
                 if name not in syms:
-                    syms[name] = (int(addr, 16), 0)
+                    syms[name] = val
+            else:
+                continue
+            m_lto = re.fullmatch(r"(.+)\.lto_priv\.\d+", name)
+            if m_lto:
+                lto_candidates[m_lto.group(1)].add(syms[name])
+        # Release builds with LTO emit static tables under `name.lto_priv.N`.
+        for base_name, vals in lto_candidates.items():
+            if base_name not in syms and len(vals) == 1:
+                syms[base_name] = next(iter(vals))
         return syms
 
     def sym_off(self, name: str) -> tuple[int, int]:

@@ -12,11 +12,11 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 
 ## Shoal Badge
 
-Start at home in Seabell Town and head to Professor Larch's lab to pick Turtwig, Fennekin, or Froakie. Larch then lets you pick its ability: Overgrow or Shell Armor for Turtwig, Blaze or Magician for Fennekin, and Torrent or Protean for Froakie. He explains each one before you choose. A Protean Froakie becomes Battle Bond Greninja when it evolves. If you pick Magician, keep an eye on what Fennekin steals: a Pokémon holding an Everstone won't evolve, and wild Roggenrola often carry one. Meet your rival at the east gate — Rowan if you play as a girl, Marin if you play as a boy — for your first battle.
+Start at home in Seabell Town — your rival's house sits right next door — and head to Professor Larch's large research lab to pick Turtwig, Fennekin, or Froakie. Larch then lets you pick its ability: Overgrow or Shell Armor for Turtwig, Blaze or Magician for Fennekin, and Torrent or Protean for Froakie. He explains each one before you choose. A Protean Froakie becomes Battle Bond Greninja when it evolves. If you pick Magician, keep an eye on what Fennekin steals: a Pokémon holding an Everstone won't evolve, and wild Roggenrola often carry one. Meet your rival at the east gate — Rowan if you play as a girl, Marin if you play as a boy — for your first battle against their Rockruff (see the Bosses → Rivals page). Once you have a spare Pokémon in your party, visit the cottage on the east side of Seabell Town for a one-time trade: a shiny Charmander nicknamed Chartard for any non-Egg Pokémon (its level matches the Pokémon you trade, with a minimum of 5).
 
 Follow Route 1 east into Lantern Town. Heal at the Pokémon Center, pick up the Old Rod from the angler on Lantern Jetty, grab the Itemfinder in the Survey House, and visit Wren in the east house if you want to trade a Route 1 Zigzagoon for Machop. Continue east across Route 2 (Lantern Bridge), pick up the Wailmer Pail along the way, and inspect both tide gauges on the bridge: the west gauge logged crossings, while the east gauge went blank.
 
-Bring both readings to Nora in Saltbloom Town. Heal at the clinic (pick up a free Escape Rope inside), stop by Brine House down the side lane for Oran Berries, and resupply at Saltbloom Mart. Train in Tidepool Cave northeast of town — a Water or Grass type such as Shellos or Lotad helps against Rock types — then challenge Gemma in Saltbloom Gym (see the Saltbloom Town page for her team). Winning earns the Shoal Badge and TM39 Rock Tomb, unlocks the DexNav from Nora in town, and opens the inspection shelf inside Tidepool Cave.
+Bring both readings to Nora in Saltbloom Town. Heal at the clinic (pick up a free Escape Rope inside), stop by Brine House down the side lane for Oran Berries, and resupply at Saltbloom Mart. Train thoroughly in Tidepool Cave northeast of town — Gemma's Rock team and the Gym juniors are a noticeable step up from Route 1 and 2 (see the Saltbloom Town page for exact teams; a Water or Grass type such as Shellos or Lotad helps against Rock types) — then challenge Gemma in Saltbloom Gym. Winning earns the Shoal Badge and TM39 Rock Tomb, unlocks the DexNav from Nora in town, and opens the inspection shelf inside Tidepool Cave.
 
 ## Reed Badge
 
@@ -110,7 +110,8 @@ For exact levels, stats, shop prices, and evolution details, see the Pokédex an
 - **Windbreak Village (Hearth House):** Riolu Egg from the host (requires an open party slot).
 - **Crown Landing (Ferry Office):** Gift Lapras after receiving HM03 Surf from Iona.
 
-**In-game trades (all eight):**
+**In-game trades (all nine):**
+- **Seabell Town (east cottage):** One-time trade for a shiny Charmander nicknamed Chartard in exchange for any non-Egg Pokémon (bring a spare Pokémon; its level matches the one you trade, minimum 5).
 - **Lantern Town (east house):** Wren trades Machop for a Route 1 Zigzagoon.
 - **Reedcross Village (east house):** Maren trades East Sea Shellos for a Reedcross Lotad.
 - **Cinder Quay (Crew House):** Milo trades Chinchou for a Lantern Tunnel Rolycoly (after claiming his Burn Heals).
