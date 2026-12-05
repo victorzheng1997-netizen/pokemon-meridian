@@ -15,11 +15,11 @@ mapscripts MeridianCinderGymB1F_MapScripts {
 
 script MeridianCinderGym_Clay {
     trainerbattle_single(TRAINER_MERIDIAN_GYM_CLAY, MeridianCinderGym_ClayIntro, MeridianCinderGym_ClayLost)
-    msgbox(format("Torkoal's shell can take quite a pounding. I've had better luck with special moves like Water Gun."), MSGBOX_NPC)
+    msgbox(format("Salandit's part Poison. A Ground move hits it twice as hard as the rest of us!"), MSGBOX_NPC)
 }
 
 text MeridianCinderGym_ClayIntro {
-    format("CLAY: My Growlithe barks when the kiln's too hot. Torkoal sits there like it owns the place!\pLet's see which one makes you sweat.")
+    format("CLAY: Salandit loves it down here in the warm sand. Charmeleon just wants to get back to the kiln!\pLet's see which one makes you sweat.")
 }
 
 text MeridianCinderGym_ClayLost {

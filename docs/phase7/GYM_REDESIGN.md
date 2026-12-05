@@ -204,6 +204,7 @@ Vic approved the design on 2026-12-05. It uses Lavaridge's native mechanic. Hole
 - **Juniors.** +2 new at Lv. 24–25, 5 in total, and a run fights 3. All have sight 1.
 - **Maps.** 1F is 20×23 (was 20×19), plus a new 20×23 B1F, both Building + LavaridgeGym. The two-valve puzzle is removed. The composer is `.local/qa/claude-cindergym/compose.py`, and the picture is `design.png`.
 - **Anchors.** [GYM_CINDER_ANCHORS.md](GYM_CINDER_ANCHORS.md) went to Sol for FB28.
+- **Built.** FB28 (ROM `113f00be`, wiring `00fcb3e0`), installed 12-05. The new juniors are Picnicker ASHA and Hiker DUNE. The vent's east hop is scoped out for this Gym. Scores: 1F 9 across, B1F V 8.
 
 ## Bellmouth Gym: Orrin's Fog Wharf
 

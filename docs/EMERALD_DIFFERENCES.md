@@ -4,7 +4,7 @@ Pokémon Meridian is built on the Emerald engine (`pokeemerald-expansion`), so i
 
 ## A new region and story
 
-- **Original peninsula:** Hoenn is replaced by the **Meridian Peninsula**, with **17 settlements**, **8 original Gyms** (Rock, Grass, Fire, Normal, Water, Electric, Flying, and Ice — each with its own floor puzzle), and a new **Pokémon League** (Elite Four Mira, Anvil, Sable, and Liss, plus Champion Iona).
+- **Original peninsula:** Hoenn is replaced by the **Meridian Peninsula**, with **17 settlements**, **8 original Gyms** (Rock, Grass, Fire, Normal, Water, Electric, Flying, and Ice — each built around a native Emerald Gym mechanic, such as Lavaridge's sand holes, Sootopolis's cracked ice and Dewford's darkness), and a new **Pokémon League** (Elite Four Mira, Anvil, Sable, and Liss, plus Champion Iona).
 - **A harbor company, not a villain team:** Sluice Reclamation is a harbor engineering firm run by Director Marlow Vane, who believes he's protecting the boats. Its crew reuse Emerald's Team Aqua uniforms (male and female), Rusk the foreman uses the Aqua Admin portrait, and Vane uses Archie's art. The game never calls them Team Aqua.
 - **A new mystery:** Instead of Team Aqua and Team Magma, Meridian follows a coast-wide anomaly — silent Wingull and blank storm-warning gauges — tracing swapped instruments from Saltbloom Town and Reedbud Town up through Bellmouth's Sluice office, Wrackford Port, Copperhold City, Highmoor's Signal Tower, and Crown Landing.
 - **Original rival:** Your rival uses the opposite protagonist art with a Meridian name (**Rowan** for a girl player, **Marin** for a boy player) and appears across the story and postgame.
@@ -26,6 +26,7 @@ Meridian uses **Generation 9 battle rules by default** inside the classic GBA pr
 - **Battle Bond Greninja:** Only your original Seabell Froakie evolves into **Battle Bond Greninja** (when it has Protean as Frogadier), using the **Gen 7 Ash-Greninja transformation** rather than Gen 9's stat boost.
 - **Mudkip-line Swift Swim:** Mudkip, Marshtomp, and base Swampert use **Swift Swim** as their hidden ability in place of Damp, bringing Mega Swampert's rain ability to the whole line.
 - **Repeat League clears** skip the credits roll.
+- **Cinder Gym vents:** a vent launches you straight up onto the spot above it. Lavaridge's vents also hop you one tile east after landing, which in Cinder's layout would put you inside a wall. Lavaridge itself is unchanged.
 
 ## Quality of life
 

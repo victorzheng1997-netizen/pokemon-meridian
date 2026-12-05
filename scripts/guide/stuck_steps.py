@@ -40,10 +40,12 @@ STUCK_STEPS = {
             "Go into the Kiln Shed beside the docks. TM61 Will-O-Wisp is inside.",
             "Read Rusk's shipping manifest in the shed. It points to Sluice orders from Bellmouth City and opens Cinder Gym.",
         ]},
-        {"title": "The Cinder Gym vents", "steps": [
-            "Turn the valve on your left first, the lower vent. Air rushes in and the first shutter lifts.",
-            "Walk through, then turn the valve on your right, the upper vent. Heat rolls out and the last shutter lifts.",
-            "The practice floor is open. Tilda uses Fire types: Water, Ground and Rock moves work well.",
+        {"title": "The Cinder Gym sand pits", "steps": [
+            "Step into a sand pit to drop to the flues below. A vent down there blows you back up to the same spot.",
+            "Drop through either pit in the hall. In the flues, cross under the pillar past the buried junior and ride the vent up.",
+            "In the side room, get past Kit or Pyra and drop through the pit at the end of the corridor.",
+            "Clay is buried by the gap in the upper flues. The vent behind him blows you into Tilda's court.",
+            "Tilda uses Fire types: Water, Ground and Rock moves work well. Afterwards, hop down the ledge to leave.",
             "The Kiln Badge opens the freight gate north of the Gym onto Kiln Road.",
         ]},
     ],

@@ -30,7 +30,8 @@ These are the latest category scores per map, collected from every category tabl
 | Cinder Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Quay Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Kiln Shed | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-kiln-shed-rebuild-2026-12-03) |
-| Cinder Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedbud-gates-and-cinder-walls-2026-12-02) |
+| Cinder Gym (Tilda's Ash Pits) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb28-cinder-gym-tildas-ash-pits-2026-12-05) |
+| Cinder Gym B1F (flues) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb28-cinder-gym-tildas-ash-pits-2026-12-05) |
 | Wrackford Port | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Dry Dock | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
@@ -1915,3 +1916,23 @@ Neon blind-scored 14 maps ([report](.local/qa/neon-second-check/fb26.md)). Thirt
   - the Net Loft's interior fit;
   - the Wrackford capstan's backing tile (23,51);
   - the joins where Saltbloom Gym's blocks touch, and its right wall end at (14,20).
+
+## Claude review: FB28 Cinder Gym, Tilda's Ash Pits (2026-12-05)
+
+Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_CINDER_ANCHORS.md` (`392948c5`). Claude's layouts are 1F `67770216…` and B1F `bb413742…` (composer `.local/qa/claude-cindergym/compose.py`), and Sol's wiring is `00fcb3e0`. Reviewed on FB28: RELEASE=1 ROM `113f00be…0272`. Both layouts match the committed bytes.
+
+- **Layout.** Both floors are 20×23, Building + LavaridgeGym, every tile native to Lavaridge:
+  - 1F: brick bands and columns, Flannery's dais, statues and court ledges;
+  - B1F: pink flues.
+- **Mechanic.** Vanilla Lavaridge holes and vents with 9 warp pairs. Sol scoped out Lavaridge's one-tile east hop after a vent launch for this map only, because it would put the player inside a wall at both C pairs. The launch, ash puff and fall are unchanged. It is recorded as an intentional difference in `docs/EMERALD_DIFFERENCES.md`, and vanilla Lavaridge still hops.
+- **Sol's native QA.**
+  - All 18 hole and vent directions.
+  - Both branches, in 48 inputs each.
+  - All three buried juniors popping out.
+  - The court ledge, both item rooms, the signs, and the manifest gate before and after.
+  - The fixtures at (8,10) and (9,3) recover to the mat. B1F Continues reset to the mat. Vic's FB27 save carries over.
+  - The directed escape covered 561–563 nodes in all four item states.
+- **Native look.** It reads as Lavaridge. The hall lane shows Tilda behind the ledge, a clear landmark, and the buried juniors' ash puffs read well.
+- **Dialogue.** Clay's lines named Growlithe and Torkoal, but his party is Salandit and Charmeleon (Sol's catch). His intro and after-battle tip are rewritten, and ship in the next fix build. Asha's and Dune's lines are fine.
+- **Scores.** 1F is 9 in every category. B1F is 9 except V 8: the centre flue room (x 6–13, rows 13–22) is large and plain, with only two vents. Held for the final polish pass.
+- **Not done.** Campaign pacing and Share-off. In Sol's runs, Frogadier at 24 beat Tilda by both branches, while Braixen at 21 and Grotle at 22 lost replays before the Gym. Balance is Vic's call.
