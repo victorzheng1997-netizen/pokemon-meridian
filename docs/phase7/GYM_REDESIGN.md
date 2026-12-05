@@ -18,7 +18,7 @@ Junior counts grow from 3 to 12 across Emerald's Gyms. Ours sit at 2–5 in wide
 | --- | --- | --- | --- |
 | Saltbloom | Rock | Rustboro-style wall maze, no gimmick, as Gemma's Salt Cuts | +0 (3 total; a run fights 2) |
 | Reedbud | Grass | Fortree one-way ledges, as Isla's Terraced Marsh (Vic chose it over Mossdeep warp pads and hidden-in-the-reeds, 12-05). Done in FB27 | +1 (4 total; a run fights 3) |
-| Cinder | Fire | Lavaridge sand holes, with juniors hidden in the sand | tbd |
+| Cinder | Fire | Lavaridge sand holes and vents, with juniors buried in the sand, as Tilda's Ash Pits (approved 12-05) | +2 (5 total; a run fights 3) |
 | Bellmouth | Normal | Dewford darkness: the light grows with each junior you beat (fog harbour) | tbd |
 | Wrackford | Water | Petalburg room doors, as the compartments of a beached ship (look: ship hull, Vic 12-05) | +5 (7 total; a run fights 3) |
 | Copperhold | Electric | Mauville barrier switches, as Halda's Relay Hall | +2 (7 total; a run fights 4, against 0 forced before) |
@@ -186,3 +186,21 @@ Vic approved the design on 2026-12-05. It uses Fortree's native one-way ledges (
 - **Map.** 20×26 (was 18×16), Building + FortreeGym, with the same door. The draft composer is `.local/qa/claude-reedbudgym/compose.py`, with `map.bin` and `anchors.json`.
 - **Anchors.** [GYM_REEDBUD_ANCHORS.md](GYM_REEDBUD_ANCHORS.md) went to Sol for FB27. The new junior is BASIL. The statues moved up a row so their signs read from below, and the pockets hold a Paralyze Heal and a Super Potion (suggested). The town's "slick boards" line is about the town boardwalk, not the Gym, so it stays.
 - **Built.** FB27 (ROM `10107493`, wiring `c4eccda0`), installed 12-05. Basil is a Camper with a Lv. 15 Seedot. Review and scores in `MAP_AUDIT.md` (V 8, the rest 9).
+
+## Cinder Gym: Tilda's Ash Pits
+
+Vic approved the design on 2026-12-05. It uses Lavaridge's native mechanic. Holes in the 1F sand drop the player to a new basement at the same x,y, and B1F vents blow the player back up. Juniors are buried in the sand, as in Lavaridge.
+
+- **Flow.**
+  - **Hall:** drop through either hole. The centre lane shows Tilda, but it ends at her court's one-way ledge, which is the exit after the Badge.
+  - **Basement centre:** cross under a column end, past a buried new junior (N1 west or N2 east). A vent leads up into a 1F side room.
+  - **Side room:** Kit (west) or Pyra (east) guards the corridor to the next hole.
+  - **Flue hall:** Clay is buried at the gap into his alcove. Its vent launches the player into Tilda's court.
+  - **Optional:** two nook vents lead up to small item rooms beside the court.
+- **Checked.**
+  - The route is 47 steps.
+  - Clay can't be avoided, and neither can both N1 and N2, or both Kit and Pyra.
+  - All 561 reachable states can get back to the door, and no floor is unreachable.
+- **Juniors.** +2 new at Lv. 24–25, 5 in total, and a run fights 3. All have sight 1.
+- **Maps.** 1F is 20×23 (was 20×19), plus a new 20×23 B1F, both Building + LavaridgeGym. The two-valve puzzle is removed. The composer is `.local/qa/claude-cindergym/compose.py`, and the picture is `design.png`.
+- **Anchors.** [GYM_CINDER_ANCHORS.md](GYM_CINDER_ANCHORS.md) went to Sol for FB28.
