@@ -106,6 +106,13 @@ Vic's save (b619cf16) carried over in Sol's checks and is unchanged on the Deskt
 
 Vic's save (b619cf16) carried over in Sol's checks and is unchanged on the Desktop. The guide was rebuilt from FB16 (73 maps). Backups of the FB15 ROM and the save are in `.local/qa/claude-length/desktop-backup-s3/`; the old guide backup stopped on an iCloud-evicted sprite and was skipped, because the guide regenerates. Vic can now play through Badge 8.
 
+**FB19, small polish (ROM 6443ec4c, source 4701c79d), installed 12-05.**
+- Icehouse: the two gauges Mina sends you to are now visible instrument stands, one on the north wall and one by the exit.
+- Sleetfold clinic: the clerk has a separate shop counter, like the other late-game clinics.
+- Salvage Barge cabin: a second life ring and a corner bin.
+- BRIGID hands you her storm log after the Storm Station. Take it to the Crown Landing Chart House for a one-time scene and a Max Repel.
+- Guide rebuilt from FB19.
+
 **FB18, run notes 8, 10, 11, 12 and the clipping list (ROM 5ed38c56, source 0af63c24), installed 12-05.**
 - Heads draw over crates, pots, fence posts, pool rims, the Windbreak masts, the Wrackford boat and other solid objects again (about 20 tiles).
 - Fogwatch's east stall has its proper corner.

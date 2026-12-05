@@ -92,7 +92,7 @@ These are the latest category scores per map, collected from every category tabl
 | Signal Tower 4F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Sleetfold Village | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
-| Sleetfold Clinic (clerk at the main counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Sleetfold Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-fb19-icehouse-gauges-sleetfold-counter-and-cabin-props-2026-12-05) |
 | Sleetfold House 1 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Sleetfold House 2 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Sleetfold Shepherd's House | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
@@ -103,7 +103,7 @@ These are the latest category scores per map, collected from every category tabl
 | Moor Road | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
-| Coldrun Icehouse | 9 | 8 | 9 | 8 | 9 | — | — | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
+| Coldrun Icehouse | 9 | 9 | 9 | 9 | 9 | — | — | 8 | [review](#claude-review-fb19-icehouse-gauges-sleetfold-counter-and-cabin-props-2026-12-05) |
 | Coldrun Pass tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
 | Crown Landing | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Hush Trench | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-hush-trench-edges-2026-12-02) |
@@ -145,7 +145,7 @@ These are the latest category scores per map, collected from every category tabl
 | Crown Landing battle hall | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing House A | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing House B | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Salvage Barge Cabin | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-fb18-salvage-barge-cabin-2026-12-05) |
+| Salvage Barge Cabin | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-fb19-icehouse-gauges-sleetfold-counter-and-cabin-props-2026-12-05) |
 
 Some smaller interiors were scored as one overall number before category ratings existed, such as several clinics and houses. Every one of them is at 8 or above, according to the [8/10 gate review](MAP_AUDIT_ARCHIVE.md#shipping-records-and-the-810-gate-2026-11-20). Give each one a category row the next time it changes.
 
@@ -1693,4 +1693,13 @@ New 14×9 crew bunk room behind the barge deck cabin's two doors (run note 11). 
 - **G 9:** Emerald cabin assembly and arrow-warp mats.
 
 Also checked in mGBA on FB18 (`.local/qa/claude-fb18/`): heads draw over the Wrackford crates (salvager at 30,14 and the player) and over the Coldrun pool rim. Fogwatch (21,14) is now the stall corner 0x227, walkable like the west stall and Slateport's.
+
+## Claude review: FB19 Icehouse gauges, Sleetfold counter and cabin props (2026-12-05)
+
+Layouts `f35dba4b` (Claude), wiring `4701c79d` (Business Sol), ROM FB19 `6443ec4c`. Checked from Sol's mGBA frames in `.local/qa/fb19/native/`.
+
+- **Coldrun Icehouse V 8→9, N 8→9:** both gauges are now visible gray instrument stands (0x003, the same as Mina's chart): upstream against the north wall at (9,3), downstream by the exit at (13,17). Mina's directions point at real objects, and both readings work in order. G stays 8 (the General stand on cave ice is a small tileset mix).
+- **Sleetfold Clinic:** the clerk now stands behind Coldrun's separate Mart counter at (1,2), like the other Act 3 clinics, and sells across it. Scores unchanged at 9.
+- **Salvage Barge Cabin V 8→9:** a second life ring on the wall and a bin in the far corner fill the empty right half.
+- **Story:** BRIGID now hands over her storm log, and IONA (or the chart keeper after the shutdown) reads it once at the Crown Landing Chart House, points to HUSH TRENCH and gives a Max Repel. The lines fit the existing lamp-and-stones directions.
 
