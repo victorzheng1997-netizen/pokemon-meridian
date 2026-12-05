@@ -84,7 +84,7 @@ With the Station done, the crew lets you onto Frostline Trail. Climb the stairs 
 
 Heal at the clinic, pick up the Ice Stone in town, and head into Coldrun Icehouse. Talk to Mina to start her pressure test: take the upstream reading at the gauge on the north shelf and the downstream reading at the gauge near the lower exit, then bring both back so she can sign the log. The slide to the Never-Melt Ice shelf is on a signed side branch, and TM31 Brick Break is inside too.
 
-Enter Coldrun Gym (junior Hedda waits in the entry hall) and use the winter intake to cross the reservoir footbridge to Petra (see the Coldrun Village page for her Ice team). Lead against Petra with a Fighting type and save an Electric type for Walrein. Speak to Petra afterward for the Glacier Badge and reusable TM13 Ice Beam. Earning the eighth badge opens Coldrun Pass east of town.
+Enter Coldrun Gym, Petra's frozen intake. With Mina's pressure log, read the winter intake sign beside the stairs to thaw them. Each of the three ice floors cracks under your feet and gives way on a second step; crack every tile and the next stairs open. On the middle floor, clear the west loop before the east side; on the top floor, tap the two one-tile notches in the rocky shore first, then go in on the right for the long sweep. Two juniors wait on each landing. If you fall, the cellar's three juniors watch the way out, and a ladder takes you back to the entrance. Then challenge Petra (see the Coldrun Village page for her Ice team). Rock and Steel moves work well, but Fighting moves can't touch her Froslass; save an Electric type for Walrein. Speak to Petra afterward for the Glacier Badge and reusable TM13 Ice Beam. Earning the eighth badge opens Coldrun Pass east of town.
 
 ## Crown Landing
 

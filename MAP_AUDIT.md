@@ -104,7 +104,8 @@ These are the latest category scores per map, collected from every category tabl
 | Storm Station 1F | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Storm Station 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Frostline Trail | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
-| Coldrun Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-indoor-v-8-pass-2026-12-03) |
+| Coldrun Gym (Petra's Frozen Intake) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb25-coldrun-gym-petras-frozen-intake-2026-12-05) |
+| Coldrun Gym cellar | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb25-coldrun-gym-petras-frozen-intake-2026-12-05) |
 | Moor Road | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
@@ -1832,3 +1833,25 @@ Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_HIGHMOOR_ANCHORS.md` (r
   - A live win against Corwin. One live attempt with the post-junior Lv. 41 party lost to his Staraptor; a seeded win covered the Badge.
   - The optional Eider and Nila bouts.
   - Campaign pacing, which goes to the EXP pass.
+
+## Claude review: FB25 Coldrun Gym, Petra's Frozen Intake (2026-12-05)
+
+Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_COLDRUN_ANCHORS.md` (`46ec2054`, with the Hedda fix in `cf51442b`). Claude's layout is 1F `d38a13b3…` and the cellar `117e9500…` (the native B1F). The composer and solvers are in `.local/qa/claude-coldrungym/`. Sol's wiring is `ae163e26`. Reviewed on FB25: RELEASE=1 ROM `ac273b02…6429`.
+
+- **Layout.** The 1F is the native Sootopolis Gym frame at 17×26, with three ice fields, two floor landings and rocky shores. The cellar is the native B1F, an appended map at (75,175).
+- **Mechanic.**
+  - Vanilla cracked ice, with stair thresholds 8, 22 and 49. Claude's exact solver gives 1, 6 and 2 solutions; vanilla's top field has 4.
+  - The juniors' walk-up is simulated, and every solution fights the four landing juniors.
+  - The story gate ices over the entrance stairs until Mina's log is in hand.
+- **Sol's native QA.**
+  - All three stages cleared, plus a deliberate fall from each, the cellar route out, and the ladder both ways.
+  - The gate before and after the log.
+  - All seven junior battles and Skye at parity.
+  - The ice and stairs restore after battles and on repeat Continue.
+  - Vic's FB24 save and the old (10,8) fixture carried over.
+  - The directed audit covered 105,016 states, with an escape from all 46 fall cells.
+- **Native look.** Clean. The iced and thawed entrance stairs, the cracked ice, the opened stairs and the landings all read clearly, and the cellar is pure native.
+- **Dialogue.** Sol's lines are good: the guide's rule and type tip, the intake sign, Tern and Oona, and the cellar lines. No edits.
+- **Juniors.** +2 new (Tern and Oona, Lv. 41–42, legal), 7 in total. A clean run fights 4.
+- **Scores.** 9 in every category for both maps.
+- **Not done.** A live Petra win: two live Lv. 46 Delphox attempts whited out, and a seeded win covered the Badge, Ice Beam and persistence. Campaign pacing goes to the EXP pass.
