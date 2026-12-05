@@ -2611,8 +2611,12 @@ def validate(warning_limit=12, *, on_story_state=None):
     validate_salt_cuts(maps["MAP_MERIDIAN_SALTWICK_GYM"])
     for map_id, script, stage in (
         ("MAP_MERIDIAN_SALTWICK_BRINE_HOUSE", "MeridianSaltwickBrineHouse_Etta", after),
+        (reed_gym, "MeridianReedbudGym_Isla", after_drum),
+        (reed_gym, "MeridianReedbudGym_Basil", after_drum),
         (reed_gym, "MeridianReedbudGym_Sorrel", after_drum),
         (reed_gym, "MeridianReedbudGym_Mallow", after_drum),
+        (reed_gym, "MeridianReedbudGym_ParalyzeHeal", after_drum),
+        (reed_gym, "MeridianReedbudGym_SuperPotion", after_drum),
         ("MAP_MERIDIAN_REEDBUD_FIELD_HOUSE", "MeridianReedbudFieldHouse_Wren", after_badge),
         ("MAP_MERIDIAN_CINDER_CREW_HOUSE", "MeridianCinderCrewHouse_Milo", after_rematch),
         ("MAP_MERIDIAN_KILN_ROAD", "MeridianKilnRoad_Brickmaker", after_kiln),

@@ -1,15 +1,8 @@
 mapscripts MeridianReedbudGym_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        special(RotatingGate_InitPuzzle)
         setflag(FLAG_TEMP_HIDE_FOLLOWER)
+        setflag(FLAG_VISITED_MERIDIAN_TERRACED_MARSH)
     }
-    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
-        VAR_TEMP_0, VAR_TEMP_0: MeridianReedbudGym_InitRotatingGateGraphics
-    ]
-}
-
-script MeridianReedbudGym_InitRotatingGateGraphics {
-    special(RotatingGate_InitPuzzleAndGraphics)
 }
 
 script MeridianReedbudGym_Isla {
@@ -97,6 +90,35 @@ script MeridianReedbudGym_Guide {
     if (flag(FLAG_BADGE02_GET)) {
         msgbox(format("That's the REED BADGE! Come practice any time."), MSGBOX_NPC)
     } else {
-        msgbox(format("TAIGA, SORREL and MALLOW run warm-up matches. ISLA's up front if you're ready.\pTry the grass on TIDETOP TRAIL. Starly's Wing Attack hits every one of ISLA's Pokémon hard.\pBrought a Fletchling? Try Peck on Lombre. I'd carry a Paralyze Heal, too."), MSGBOX_NPC)
+        msgbox(format("The marsh climbs in three terraces. Take a side ramp and you'll hop back down a ledge!\pSORREL and MALLOW guard the middle terrace. Get past either one.\pTry the grass on TIDETOP TRAIL. Starly's Wing Attack hits every one of ISLA's Pokémon hard. I'd carry a Paralyze Heal, too."), MSGBOX_NPC)
+    }
+}
+
+script MeridianReedbudGym_Basil {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_ISLA_BASIL, MeridianReedbudGym_BasilIntro, MeridianReedbudGym_BasilLost)
+    msgbox(format("Ledges only go one way. Hop down and you've got the long walk back up!"), MSGBOX_NPC)
+}
+
+text MeridianReedbudGym_BasilIntro {
+    format("BASIL: I planted this whole bottom row myself! Want to see what came up?")
+}
+
+text MeridianReedbudGym_BasilLost {
+    "Pulled up by the roots!"
+}
+
+script MeridianReedbudGym_ParalyzeHeal {
+    finditem(ITEM_PARALYZE_HEAL)
+}
+
+script MeridianReedbudGym_SuperPotion {
+    finditem(ITEM_SUPER_POTION)
+}
+
+script MeridianReedbudGym_Statue {
+    if (flag(FLAG_BADGE02_GET)) {
+        msgbox(format("REEDBUD TOWN POKéMON GYM\nLEADER: ISLA\pCERTIFIED TRAINER:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("REEDBUD TOWN POKéMON GYM\nLEADER: ISLA"), MSGBOX_SIGN)
     }
 }

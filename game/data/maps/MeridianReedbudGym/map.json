@@ -19,7 +19,7 @@
       "local_id": "LOCALID_MERIDIAN_ISLA",
       "graphics_id": "OBJ_EVENT_GFX_GRETA",
       "x": 9,
-      "y": 3,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -32,24 +32,24 @@
     {
       "local_id": "LOCALID_MERIDIAN_TAIGA",
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
-      "x": 9,
-      "y": 8,
+      "x": 10,
+      "y": 6,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "2",
+      "trainer_sight_or_berry_tree_id": "1",
       "script": "MeridianReedbudGym_Taiga",
       "flag": "0"
     },
     {
       "local_id": "LOCALID_MERIDIAN_REEDBUD_GYM_GUIDE",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 5,
-      "y": 13,
+      "x": 15,
+      "y": 24,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -60,14 +60,14 @@
     {
       "local_id": "LOCALID_MERIDIAN_GYM_SORREL",
       "graphics_id": "OBJ_EVENT_GFX_LASS",
-      "x": 6,
-      "y": 5,
+      "x": 8,
+      "y": 9,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
+      "trainer_sight_or_berry_tree_id": "1",
       "script": "MeridianReedbudGym_Sorrel",
       "flag": "0"
     },
@@ -75,33 +75,92 @@
       "local_id": "LOCALID_MERIDIAN_GYM_MALLOW",
       "graphics_id": "OBJ_EVENT_GFX_CAMPER",
       "x": 11,
-      "y": 14,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "MeridianReedbudGym_Mallow",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_REEDBUD_GYM_BASIL",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 10,
+      "y": 16,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "2",
-      "script": "MeridianReedbudGym_Mallow",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "MeridianReedbudGym_Basil",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_REEDBUD_GYM_PARALYZE_HEAL",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 4,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianReedbudGym_ParalyzeHeal",
+      "flag": "FLAG_ITEM_MERIDIAN_REEDBUD_GYM_PARALYZE_HEAL"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_REEDBUD_GYM_SUPER_POTION",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 15,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianReedbudGym_SuperPotion",
+      "flag": "FLAG_ITEM_MERIDIAN_REEDBUD_GYM_SUPER_POTION"
     }
   ],
   "warp_events": [
     {
-      "x": 8,
-      "y": 15,
+      "x": 9,
+      "y": 25,
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_REEDBUD",
       "dest_warp_id": "2"
     },
     {
-      "x": 9,
-      "y": 15,
+      "x": 10,
+      "y": 25,
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_REEDBUD",
       "dest_warp_id": "2"
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianReedbudGym_Statue"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianReedbudGym_Statue"
+    }
+  ]
 }

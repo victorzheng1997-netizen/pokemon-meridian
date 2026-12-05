@@ -520,13 +520,71 @@ def check_coldrun_intake(v, maps):
             "reached_maps": [floor.id, cellar.id], "stages": stages, "suspect_cells": {}}
 
 
+def check_reedbud_terraces(v, maps):
+    area = maps["MAP_MERIDIAN_REEDBUD_GYM"]
+    local = {area.id: area}
+    mats = {(area.id, warp["x"], warp["y"]) for warp in area.warps}
+    sights = {name: v.trainer_sight_tiles(area, f"{area.name}_{name}", "0")
+              for name in ("Basil", "Sorrel", "Mallow", "Taiga")}
+    if any(len(line) != 1 for line in sights.values()):
+        raise ValueError("Reedbud Gym: the juniors must stay out of the ramps after battles")
+    middle = sights["Sorrel"] | sights["Mallow"]
+    goal = (area.id, 9, 3)
+    ledges = [(x, y) for y in range(area.height) for x in range(area.width)
+              if v.LEDGE_JUMPS.get(area.behavior(x, y)) == (0, 1)]
+    if {y for _, y in ledges} != {8, 15}:
+        raise ValueError("Reedbud Gym: expected ledges from terrace three and out of the pockets")
+
+    def tiles(graph):
+        starts = {graph.move(mat, None, None) for mat in mats}
+        return {node[:3] for node in v.flood(starts, graph.neighbors)}
+
+    for blocked, beyond in (
+        (sights["Basil"], middle | sights["Taiga"] | {goal}),
+        (middle, sights["Taiga"] | {goal}),
+        (sights["Taiga"], {goal}),
+    ):
+        if beyond & tiles(EscapeGraph(v, local, (), {}, blocked)):
+            raise ValueError("Reedbud Gym: a route bypasses a required terrace battle")
+    for side in ("Sorrel", "Mallow"):
+        if goal not in tiles(EscapeGraph(v, local, (), {}, sights[side])):
+            raise ValueError(f"Reedbud Gym: no route around {side}'s ramp")
+
+    items = sorted(obj["flag"] for obj in area.objects if obj["graphics_id"] == "OBJ_EVENT_GFX_ITEM_BALL")
+    if len(items) != 2 or len(set(items)) != 2:
+        raise ValueError("Reedbud Gym: pocket items need separate pickup flags")
+    results = {}
+    for count in range(3):
+        for picked in combinations(items, count):
+            graph = EscapeGraph(v, local, picked, {}, ())
+            reached = tiles(graph)
+            floor = {(area.id, x, y) for y in range(area.height) for x in range(area.width)
+                     if area.walkable(x, y) and (area.id, x, y) not in graph.blocked}
+            if reached != floor:
+                raise ValueError(f"Reedbud Gym: unreachable floor with pickups {picked}: {sorted(floor - reached)}")
+            for x, y in ledges:
+                top = graph.move((area.id, x, y - 1), None, None)
+                bottom = graph.move((area.id, x, y + 1), None, None)
+                if (top is None or bottom is None or bottom not in graph.neighbors(top)
+                    or graph.directed_step(bottom, (0, -1), area.behavior(x, y + 1)) is not None):
+                    raise ValueError(f"Reedbud Gym: ledge {(x, y)} cannot be used only going south")
+            result = graph.escape(mats, mats)
+            result["pickup_flags"] = list(picked)
+            result["ledges"] = ledges
+            tag = "_".join(flag.rsplit("_GYM_", 1)[-1].lower() for flag in picked) or "unclaimed"
+            results["reedbud_terraces_" + tag] = result
+    print(f"Reedbud Gym: {len(ledges)} directed ledges, both ramps, and returns in four pickup states.",
+          flush=True)
+    return results
+
+
 def check_story(audit):
     v = audit.v
     results = {}
     requirements = {}
     # Program-specific geometry uses independent checks. Do not use these
     # areas as safe destinations for the regional proof.
-    excluded = {*v.SAFARI_INSIDE, "MAP_MERIDIAN_REEDBUD_GYM",
+    excluded = {*v.SAFARI_INSIDE,
                 *v.GULLS_REST_MAPS, *v.POSTGAME_MAPS, *v.OLD_PAIR_MAPS, *v.DROWNED_GAUGE_FLOORS,
                 *v.VICTORY_ROAD_MAPS, *v.LEAGUE_MAPS, v.VICTORY_STRAIT,
                 "MAP_MERIDIAN_HUSH_TRENCH", "MAP_MERIDIAN_COLDRUN_GYM_B1F"}
@@ -635,6 +693,7 @@ def check_story(audit):
     results.update(check_copperhold_relay_hall(v, maps))
     results["highmoor_weather_vanes"] = check_highmoor_vanes(v, maps)
     results["coldrun_frozen_intake"] = check_coldrun_intake(v, maps)
+    results.update(check_reedbud_terraces(v, maps))
     return results, sorted(excluded - {*v.VICTORY_ROAD_MAPS, *v.GULLS_REST_MAPS,
                                        v.FARWATER_SHOALS, v.NEWMOON_ISLET, v.SALVAGE_RIG,
                                        v.VICTORY_STRAIT, trench, *v.DROWNED_GAUGE_FLOORS, *v.OLD_PAIR_MAPS})

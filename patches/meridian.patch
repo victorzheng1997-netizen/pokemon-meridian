@@ -79789,3 +79789,160 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  
  // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
  #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9492,8 +9492,8 @@
+     {
+       "id": "LAYOUT_MERIDIAN_REEDBUD_GYM",
+       "name": "MeridianReedbudGym_Layout",
+-      "width": 18,
+-      "height": 16,
++      "width": 20,
++      "height": 26,
+       "primary_tileset": "gTileset_Building",
+       "secondary_tileset": "gTileset_FortreeGym",
+       "border_filepath": "data/layouts/MeridianReedbudGym/border.bin",
+diff --git a/src/rotating_gate.c b/src/rotating_gate.c
+--- a/src/rotating_gate.c
++++ b/src/rotating_gate.c
+@@ -178,7 +178,6 @@
+     PUZZLE_NONE,
+     PUZZLE_FORTREE_CITY_GYM,
+     PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6,
+-    PUZZLE_MERIDIAN_REEDBUD_GYM,
+     PUZZLE_MERIDIAN_HIGHMOOR_GYM,
+ };
+ 
+@@ -219,13 +218,6 @@
+     {10, 19, GATE_SHAPE_L3, GATE_ORIENTATION_180},
+ };
+ 
+-// Reedbud Gym
+-static const struct RotatingGatePuzzle sRotatingGate_ReedbudPuzzleConfig[] =
+-{
+-    { 9, 12, GATE_SHAPE_T1, GATE_ORIENTATION_90},
+-    {13,  7, GATE_SHAPE_L1, GATE_ORIENTATION_180},
+-};
+-
+ // Highmoor Gym
+ static const struct RotatingGatePuzzle sRotatingGate_HighmoorPuzzleConfig[] =
+ {
+@@ -236,7 +228,7 @@
+     {13, 16, GATE_SHAPE_T1, GATE_ORIENTATION_0},
+ };
+ 
+-#define MAX_GATES max(max(ARRAY_COUNT(sRotatingGate_ReedbudPuzzleConfig), ARRAY_COUNT(sRotatingGate_HighmoorPuzzleConfig)), \
++#define MAX_GATES max(ARRAY_COUNT(sRotatingGate_HighmoorPuzzleConfig), \
+                       max(ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig), ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig)))
+ 
+ // Rotating gate puzzles use the temp vars as a byte array to track the orientation of each gate.
+@@ -654,12 +646,6 @@
+         return PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6;
+     }
+ 
+-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_REEDBUD_GYM) &&
+-        gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_REEDBUD_GYM))
+-    {
+-        return PUZZLE_MERIDIAN_REEDBUD_GYM;
+-    }
+-
+     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_HIGHMOOR_GYM) &&
+         gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM))
+     {
+@@ -721,10 +707,6 @@
+     case PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6:
+         sRotatingGate_PuzzleConfig = sRotatingGate_TrickHousePuzzleConfig;
+         sRotatingGate_PuzzleCount = ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig);
+-        break;
+-    case PUZZLE_MERIDIAN_REEDBUD_GYM:
+-        sRotatingGate_PuzzleConfig = sRotatingGate_ReedbudPuzzleConfig;
+-        sRotatingGate_PuzzleCount = ARRAY_COUNT(sRotatingGate_ReedbudPuzzleConfig);
+         break;
+     case PUZZLE_MERIDIAN_HIGHMOOR_GYM:
+         sRotatingGate_PuzzleConfig = sRotatingGate_HighmoorPuzzleConfig;
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2343,6 +2343,8 @@
+         visitFlag = FLAG_VISITED_MERIDIAN_FROZEN_INTAKE;
+     else if (entrance == MAP_NUM(MAP_MERIDIAN_SALTWICK_GYM))
+         visitFlag = FLAG_VISITED_MERIDIAN_SALT_CUTS;
++    else if (entrance == MAP_NUM(MAP_MERIDIAN_REEDBUD_GYM))
++        visitFlag = FLAG_VISITED_MERIDIAN_TERRACED_MARSH;
+     bool32 doorSlot = pending && resume->warpId >= 0 && resume->warpId <= 1;
+     bool32 legacyGym = visitFlag && !FlagGet(visitFlag) && !doorSlot;
+     bool32 pendingVaneRoom = pending && !doorSlot && entrance == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM);
+@@ -2487,7 +2489,7 @@
+         [MAP_NUM(MAP_MERIDIAN_REEDBUD)] = {7, 12},
+         [MAP_NUM(MAP_MERIDIAN_REEDBUD_CLINIC)] = {7, 5},
+         [MAP_NUM(MAP_MERIDIAN_REEDBUD_MART)] = {4, 6},
+-        [MAP_NUM(MAP_MERIDIAN_REEDBUD_GYM)] = {8, 14},
++        [MAP_NUM(MAP_MERIDIAN_REEDBUD_GYM)] = {9, 25},
+         [MAP_NUM(MAP_MERIDIAN_SEDGE_FLATS)] = {28, 12},
+         [MAP_NUM(MAP_MERIDIAN_CINDER_QUAY)] = {21, 12},
+         [MAP_NUM(MAP_MERIDIAN_CINDER_CLINIC)] = {7, 5},
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1766,6 +1766,10 @@
+ #define FLAG_MERIDIAN_COLDRUN_OONA_DEFEATED                       0x9A5
+ #define FLAG_VISITED_MERIDIAN_FROZEN_INTAKE                     0x9A6
+ #define FLAG_VISITED_MERIDIAN_SALT_CUTS                         0x9A7
++#define FLAG_MERIDIAN_REEDBUD_BASIL_DEFEATED                      0x9A8
++#define FLAG_ITEM_MERIDIAN_REEDBUD_GYM_PARALYZE_HEAL               0x9A9
++#define FLAG_ITEM_MERIDIAN_REEDBUD_GYM_SUPER_POTION                0x9AA
++#define FLAG_VISITED_MERIDIAN_TERRACED_MARSH                       0x9AB
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1149,8 +1149,10 @@
+ #define TRAINER_MERIDIAN_JUNIOR_PETRA_TERN                        1115
+ #define TRAINER_MERIDIAN_JUNIOR_PETRA_OONA                        1116
+ 
+-#define TRAINERS_COUNT_EMERALD     1117
+-#define MAX_TRAINERS_COUNT_EMERALD 1117
++#define TRAINER_MERIDIAN_JUNIOR_ISLA_BASIL                        1117
++
++#define TRAINERS_COUNT_EMERALD     1118
++#define MAX_TRAINERS_COUNT_EMERALD 1118
+ 
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1138,6 +1138,8 @@
+         return FLAG_MERIDIAN_COLDRUN_TERN_DEFEATED;
+     case TRAINER_MERIDIAN_JUNIOR_PETRA_OONA:
+         return FLAG_MERIDIAN_COLDRUN_OONA_DEFEATED;
++    case TRAINER_MERIDIAN_JUNIOR_ISLA_BASIL:
++        return FLAG_MERIDIAN_REEDBUD_BASIL_DEFEATED;
+     }
+ 
+     STATIC_ASSERT(MERIDIAN_DOUBLE_REMATCH_FLAGS_END - MERIDIAN_DOUBLE_REMATCH_FLAGS_START
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -23200,3 +23200,18 @@
+ - Aurora Beam
+ - Bug Buzz
+ - Mist
++
++=== TRAINER_MERIDIAN_JUNIOR_ISLA_BASIL ===
++Name: BASIL
++Class: Camper
++Pic: Camper
++Gender: Male
++Music: Male
++AI: Basic Trainer
++
++Seedot
++Level: 15
++- Mega Drain
++- Growth
++- Astonish
++- Harden
