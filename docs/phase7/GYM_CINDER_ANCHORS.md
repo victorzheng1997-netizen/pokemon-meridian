@@ -38,7 +38,7 @@ Claude's handoff to Sol.
 
 ## Mechanic: Lavaridge holes and vents
 
-Run it exactly as in vanilla Lavaridge Gym. The metatile behaviors (`MB_LAVARIDGE_GYM_1F_WARP` on 1F holes, `MB_LAVARIDGE_GYM_B1F_WARP` on B1F vents) are already in `map.bin`. Each hole and vent pair needs a pair of warp events at the same x,y on both floors, pointing at each other.
+Use the Lavaridge Gym fall and launch effects. The metatile behaviors (`MB_LAVARIDGE_GYM_1F_WARP` on 1F holes, `MB_LAVARIDGE_GYM_B1F_WARP` on B1F vents) are already in `map.bin`. Each hole and vent pair needs a pair of warp events at the same x,y on both floors, pointing at each other.
 
 | Pair | Cell | 1F (hole) | B1F (vent) |
 | --- | --- | --- | --- |
@@ -53,7 +53,8 @@ Run it exactly as in vanilla Lavaridge Gym. The metatile behaviors (`MB_LAVARIDG
 | x east | (17,4) | east item room | flue hall, east nook |
 
 - **Warp slots.** Keep 1F slots 0 and 1 for the mat. Number the 9 pairs after them in the order above, and use the same order on B1F.
-- **Landing.** A player who arrives on a hole or vent stands on it without falling again, as in vanilla, and stepping off and back on uses it again. Every pair is therefore a two-way link, and no area can trap the player.
+- **Landing.** Each pair deposits the player at the registered coordinates on the other floor. Stepping off and back on activates the return trip.
+- **Intentional deviation in FB28.** Cinder's vent exits play the ash-puff jump in place. The ordinary eastward step would send the two C exits into solid cells (8,9) and (13,9). The change is scoped to the Cinder Gym 1F arrival effect.
 
 ## Route
 

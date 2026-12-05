@@ -50,3 +50,11 @@ text MeridianWrackfordGym_RennIntro {
 text MeridianWrackfordGym_RennLost {
     "You read that current well.\pCome see me for your badge."
 }
+
+script MeridianWrackfordGymArena_Statue {
+    if (flag(FLAG_BADGE05_GET)) {
+        msgbox(format("WRACKFORD PORT POKéMON GYM\nLEADER: RENN\pCERTIFIED TRAINER:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("WRACKFORD PORT POKéMON GYM\nLEADER: RENN"), MSGBOX_SIGN)
+    }
+}

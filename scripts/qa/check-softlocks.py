@@ -180,7 +180,7 @@ class EscapeGraph:
         if solid:
             return None
         water = self.v.ocean_surfable(self.maps[tile[0]], *tile[1:])
-        if target_z == 1 and not (water and self.surf):
+        if target_z == 1 and not (self.maps[tile[0]].walkable(*tile[1:]) or (water and self.surf)):
             return None
         if water and not self.surf:
             return None
@@ -670,6 +670,85 @@ def check_cinder_ash_pits(v, maps):
     return results
 
 
+def check_bellmouth_fog_wharf(v, maps):
+    area = maps["MAP_MERIDIAN_BELLMOUTH_GYM"]
+    local = {area.id: area}
+    mats = {(area.id, warp["x"], warp["y"]) for warp in area.warps}
+    names = ("Mara", "Rue", "Nico", "Fia", "Bramley")
+    juniors = [next(obj for obj in area.objects if obj["script"] == f"{area.name}_{name}") for name in names]
+    anchors = tuple((obj["x"], obj["y"]) for obj in juniors)
+    facing = [v.DIRECTIONS[obj["movement_type"].removeprefix("MOVEMENT_TYPE_FACE_").lower()] for obj in juniors]
+    sight = [v.trainer_sight_tiles(area, obj["script"], "0") for obj in juniors]
+    leader = next(obj for obj in area.objects if obj["script"] == f"{area.name}_Orrin")
+    platforms = {(area.id, leader["x"] + dx, leader["y"] + dy) for dx, dy in v.DIRECTIONS.values()
+                 if area.walkable(leader["x"] + dx, leader["y"] + dy)}
+    items = sorted(obj["flag"] for obj in area.objects if obj["graphics_id"] == "OBJ_EVENT_GFX_ITEM_BALL")
+    if len(items) != 3 or len(set(items)) != 3 or "0" in items:
+        raise ValueError(f"{area.name}: three items must have separate pickup flags")
+    required = (1 << 3) - 1  # Mara, Rue and Nico
+    results = {}
+
+    for count in range(len(items) + 1):
+        for picked in combinations(items, count):
+            graph = EscapeGraph(v, local, picked, {}, ())
+            graph.blocked.difference_update((area.id, *anchor) for anchor in anchors)
+            starts = {(graph.move(mat, None, None), 0, anchors) for mat in mats}
+            back = defaultdict(set)
+            moved_to = [set() for _ in juniors]
+
+            def neighbors(state):
+                node, defeated, positions = state
+                for dst in graph.neighbors(node):
+                    _, x, y = dst[:3]
+                    if (x, y) in positions:
+                        continue
+                    for slot, line in enumerate(sight):
+                        if not defeated & (1 << slot) and dst[:3] in line:
+                            dx, dy = facing[slot]
+                            stop = (x - dx, y - dy)
+                            moved_to[slot].add(stop)
+                            yield (dst, defeated | (1 << slot), (*positions[:slot], stop, *positions[slot + 1:]))
+                            break
+                    else:
+                        yield dst, defeated, positions
+                # A direct challenge from beside an unfought trainer leaves them in place.
+                for slot, (x, y) in enumerate(positions):
+                    if not defeated & (1 << slot) and abs(x - node[1]) + abs(y - node[2]) == 1:
+                        yield node, defeated | (1 << slot), positions
+
+            reached = set(starts)
+            queue = deque(starts)
+            while queue:
+                state = queue.popleft()
+                for target in neighbors(state):
+                    back[target].add(state)
+                    if target not in reached:
+                        reached.add(target)
+                        queue.append(target)
+            exits = {state for state in reached if state[0][:3] in mats}
+            safe = v.flood(exits, back.__getitem__)
+            goals = {defeated for node, defeated, _ in reached if node[:3] in platforms}
+            floor = {(area.id, x, y) for y in range(area.height) for x in range(area.width)
+                     if area.walkable(x, y) and (area.id, x, y) not in graph.blocked}
+            hidden_stubs = floor - {node[:3] for node, _, _ in reached}
+            trainer_tiles = set().union(*sight, {(area.id, x, y) for x, y in anchors})
+            if safe != reached or not all(moved_to) or hidden_stubs - trainer_tiles:
+                raise ValueError(f"{area.name}: trapped state, unreachable floor or missing walk-up with {picked}")
+            if required not in goals or any(mask & required != required for mask in goals):
+                raise ValueError(f"{area.name}: juniors on the main route cannot be skipped or trap the player")
+            tag = "_".join(flag.split("_GYM_", 1)[1].lower() for flag in picked) or "unclaimed"
+            results["bellmouth_fog_wharf_" + tag] = {
+                "reachable_nodes": len(reached), "exit_reachable_nodes": len(safe),
+                "reached_maps": [area.id], "suspect_cells": {}, "pickup_flags": list(picked),
+                "walk_up_stops": dict(zip(names, map(sorted, moved_to), strict=True)),
+                "blocked_trainer_stubs": sorted(hidden_stubs),
+                "junior_masks_at_orrin": sorted(goals),
+            }
+    print("Bellmouth Gym: all junior walk-ups and escape with every item combination; three mandatory battles.",
+          flush=True)
+    return results
+
+
 def check_story(audit):
     v = audit.v
     results = {}
@@ -787,6 +866,7 @@ def check_story(audit):
     results["coldrun_frozen_intake"] = check_coldrun_intake(v, maps)
     results.update(check_reedbud_terraces(v, maps))
     results.update(check_cinder_ash_pits(v, maps))
+    results.update(check_bellmouth_fog_wharf(v, maps))
     return results, sorted(excluded - {*v.VICTORY_ROAD_MAPS, *v.GULLS_REST_MAPS,
                                        v.FARWATER_SHOALS, v.NEWMOON_ISLET, v.SALVAGE_RIG,
                                        v.VICTORY_STRAIT, trench, *v.DROWNED_GAUGE_FLOORS, *v.OLD_PAIR_MAPS})

@@ -1,53 +1,67 @@
 mapscripts MeridianBellmouthGym_MapScripts {
-    MAP_SCRIPT_ON_LOAD {
-        if (!flag(FLAG_MERIDIAN_SIGNAL_GATE)) {
-            setmetatile(7, 8, 0x231, TRUE)
-            setmetatile(8, 8, 0x231, TRUE)
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_HIDE_FOLLOWER)
+        setflag(FLAG_VISITED_MERIDIAN_FOG_WHARF)
+        call(MeridianBellmouthGym_GetFlashLevel)
+        setflashlevel(VAR_0x8000)
+    }
+}
+
+script(local) MeridianBellmouthGym_GetFlashLevel {
+    if (flag(FLAG_BADGE04_GET)) {
+        setvar(VAR_0x8000, 0)
+    } else {
+        setvar(VAR_0x8000, 7)
+        if (defeated(TRAINER_MERIDIAN_MARA)) {
+            subvar(VAR_0x8000, 1)
+        }
+        if (defeated(TRAINER_MERIDIAN_GYM_RUE)) {
+            subvar(VAR_0x8000, 1)
+        }
+        if (defeated(TRAINER_MERIDIAN_GYM_NICO)) {
+            subvar(VAR_0x8000, 1)
+        }
+        if (defeated(TRAINER_MERIDIAN_JUNIOR_ORRIN_FIA)) {
+            subvar(VAR_0x8000, 1)
+        }
+        if (defeated(TRAINER_MERIDIAN_JUNIOR_ORRIN_BRAMLEY)) {
+            subvar(VAR_0x8000, 1)
         }
     }
+    return
+}
+
+script(local) MeridianBellmouthGym_Brighten {
+    if (!flag(FLAG_BADGE04_GET)) {
+        call(MeridianBellmouthGym_GetFlashLevel)
+        playse(SE_SWITCH)
+        switch (var(VAR_0x8000)) {
+            case 6:
+                animateflash(6)
+            case 5:
+                animateflash(5)
+            case 4:
+                animateflash(4)
+            case 3:
+                animateflash(3)
+            case 2:
+                animateflash(2)
+        }
+        setflashlevel(VAR_0x8000)
+    }
+    release
 }
 
 script MeridianBellmouthGym_Guide {
     if (flag(FLAG_BADGE04_GET)) {
-        msgbox(format("The next time a boat comes in, you'll know the call by ear."), MSGBOX_NPC)
-    } elif (flag(FLAG_MERIDIAN_SIGNAL_GATE)) {
-        msgbox(format("That's a clean call. ORRIN heard it. Save your Fighting moves for the two on the ground. His Staravia can catch you with Wing Attack."), MSGBOX_NPC)
+        msgbox(format("Fog's all gone! The next time a boat comes in, you'll know the way by heart."), MSGBOX_NPC)
     } else {
-        msgbox(format("Listen. Short, then long. That's how a boat calls in. Short bell on your left, long bell on your right.\pMARA's at the right station if you want a warm-up. A Makuhita from TIDEPOOL CAVE can learn Force Palm."), MSGBOX_NPC)
-    }
-}
-
-script MeridianBellmouthGym_ShortBell {
-    if (flag(FLAG_MERIDIAN_SHORT_BELL)) {
-        msgbox(format("SHORT BELL\pThe first note is already recorded."), MSGBOX_SIGN)
-    } else {
-        lock
-        playse(SE_PIN)
-        setflag(FLAG_MERIDIAN_SHORT_BELL)
-        msgbox(format("A short note. The long bell is ready."))
-        release
-    }
-}
-
-script MeridianBellmouthGym_LongBell {
-    if (flag(FLAG_MERIDIAN_SIGNAL_GATE)) {
-        msgbox(format("LONG BELL\pThe signal gate is open."), MSGBOX_SIGN)
-    } elif (!flag(FLAG_MERIDIAN_SHORT_BELL)) {
-        msgbox(format("LONG BELL\pStart the practice call at the short bell on the west side."), MSGBOX_SIGN)
-    } else {
-        lock
-        playse(SE_DING_DONG)
-        setflag(FLAG_MERIDIAN_SIGNAL_GATE)
-        setmetatile(7, 8, 0x201, FALSE)
-        setmetatile(8, 8, 0x201, FALSE)
-        special(DrawWholeMapView)
-        msgbox(format("The long note carries across the hall. The center rail opens."))
-        release
+        msgbox(format("It's foggy in here, isn't it? Every trainer you beat clears the air a little.\pORRIN's at the top of the wharf. Stick to the walls and you'll find him.\pA Makuhita from TIDEPOOL CAVE can learn Force Palm. Rock moves ground his birds, too."), MSGBOX_NPC)
     }
 }
 
 script MeridianBellmouthGym_Mara {
-    trainerbattle_single(TRAINER_MERIDIAN_MARA, MeridianBellmouthGym_MaraIntro, MeridianBellmouthGym_MaraLost)
+    trainerbattle_single(TRAINER_MERIDIAN_MARA, MeridianBellmouthGym_MaraIntro, MeridianBellmouthGym_MaraLost, MeridianBellmouthGym_Brighten)
     msgbox(format("My Whismur starts off squeaking like a loose floorboard. Wait till she gets going. The whole hall hears it!"), MSGBOX_NPC)
 }
 
@@ -60,12 +74,12 @@ text MeridianBellmouthGym_MaraLost {
 }
 
 script MeridianBellmouthGym_Rue {
-    trainerbattle_single(TRAINER_MERIDIAN_GYM_RUE, MeridianBellmouthGym_RueIntro, MeridianBellmouthGym_RueLost)
+    trainerbattle_single(TRAINER_MERIDIAN_GYM_RUE, MeridianBellmouthGym_RueIntro, MeridianBellmouthGym_RueLost, MeridianBellmouthGym_Brighten)
     msgbox(format("My Taillow gets out fast. If you're bringing Fighting moves for ORRIN, keep an answer for his Staravia."), MSGBOX_NPC)
 }
 
 text MeridianBellmouthGym_RueIntro {
-    format("RUE: I call the short bell. I only get one note, so it had better carry!\pTaillow, let's hear yours!")
+    format("RUE: My Taillow knows these turns by heart. Even in pea soup, she never clips a wing!")
 }
 
 text MeridianBellmouthGym_RueLost {
@@ -73,12 +87,12 @@ text MeridianBellmouthGym_RueLost {
 }
 
 script MeridianBellmouthGym_Nico {
-    trainerbattle_single(TRAINER_MERIDIAN_GYM_NICO, MeridianBellmouthGym_NicoIntro, MeridianBellmouthGym_NicoLost)
-    msgbox(format("My Rookidee likes to take a turn to sharpen its claws. Give it a free turn and see what happens."), MSGBOX_NPC)
+    trainerbattle_single(TRAINER_MERIDIAN_GYM_NICO, MeridianBellmouthGym_NicoIntro, MeridianBellmouthGym_NicoLost, MeridianBellmouthGym_Brighten)
+    msgbox(format("I write down what worked after every battle. Today? I ought to take more notes."), MSGBOX_NPC)
 }
 
 text MeridianBellmouthGym_NicoIntro {
-    format("NICO: I keep the long-bell log. Some nights there's one mark on the whole page.\pRookidee, give me something to write down!")
+    format("NICO: I log every boat that makes it in. Tonight I'll put our battle down too!")
 }
 
 text MeridianBellmouthGym_NicoLost {
@@ -99,6 +113,9 @@ script MeridianBellmouthGym_Orrin {
 
 script MeridianBellmouthGym_OrrinWon {
     setflag(FLAG_BADGE04_GET)
+    playse(SE_SWITCH)
+    animateflash(0)
+    setflashlevel(0)
     message("{PLAYER} received the\nSIGNAL BADGE from ORRIN!")
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
@@ -135,4 +152,50 @@ text MeridianBellmouthGym_OrrinIntro {
 
 text MeridianBellmouthGym_OrrinLost {
     "Loud and clear."
+}
+
+script MeridianBellmouthGym_Fia {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_ORRIN_FIA, MeridianBellmouthGym_FiaIntro, MeridianBellmouthGym_FiaLost, MeridianBellmouthGym_Brighten)
+    msgbox(format("Swablu shakes the fog off my hat. I think she likes the work."), MSGBOX_NPC)
+}
+
+text MeridianBellmouthGym_FiaIntro {
+    format("FIA: Is that you, BRAMLEY? Oh! A challenger! Swablu, over here!")
+}
+
+text MeridianBellmouthGym_FiaLost {
+    "Well, now I can see your face!"
+}
+
+script MeridianBellmouthGym_Bramley {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_ORRIN_BRAMLEY, MeridianBellmouthGym_BramleyIntro, MeridianBellmouthGym_BramleyLost, MeridianBellmouthGym_Brighten)
+    msgbox(format("My Meowth waits on the wharf when I fish. I always know who's eaten the bait."), MSGBOX_NPC)
+}
+
+text MeridianBellmouthGym_BramleyIntro {
+    format("BRAMLEY: I've tied knots since I was knee-high. Let's see if I can untangle this battle.")
+}
+
+text MeridianBellmouthGym_BramleyLost {
+    "That was a knot I couldn't pick."
+}
+
+script MeridianBellmouthGym_EscapeRope {
+    finditem(ITEM_ESCAPE_ROPE)
+}
+
+script MeridianBellmouthGym_SuperPotion {
+    finditem(ITEM_SUPER_POTION)
+}
+
+script MeridianBellmouthGym_Awakening {
+    finditem(ITEM_AWAKENING)
+}
+
+script MeridianBellmouthGym_Statue {
+    if (flag(FLAG_BADGE04_GET)) {
+        msgbox(format("BELLMOUTH CITY POKéMON GYM\nLEADER: ORRIN\pCERTIFIED TRAINER:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("BELLMOUTH CITY POKéMON GYM\nLEADER: ORRIN"), MSGBOX_SIGN)
+    }
 }

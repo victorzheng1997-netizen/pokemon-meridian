@@ -235,7 +235,10 @@ class Map:
         block = self.blocks[y * self.width + x]
         collision = (block >> 10) & 3
         elevation = block >> 12
-        return collision == 0 and elevation in (0, 3, 4, 7, 15)
+        # Dewford's dry maze floors use elevation 1 as well as transition tiles.
+        dry_dewford_floor = (elevation == 1 and self.secondary_tileset == "gTileset_DewfordGym"
+                             and not ocean_surfable(self, x, y))
+        return collision == 0 and (elevation in (0, 3, 4, 7, 15) or dry_dewford_floor)
 
     def elevation(self, x, y):
         return self.blocks[y * self.width + x] >> 12
@@ -392,7 +395,7 @@ def trainer_sight_tiles(area, script, flag, *, surf=False, optional_after=None):
     require(length > 0 and passable(x, y) and trainer["elevation"] == area.elevation(x, y),
             f"{area.name}: invalid placement for {script}")
     sight = {(x + dx * step, y + dy * step) for step in range(1, length + 1)}
-    require(all(passable(px, py) and area.elevation(px, py) == trainer["elevation"]
+    require(all(passable(px, py) and compatible_elevations(area.elevation(px, py), trainer["elevation"])
                 for px, py in sight)
             and not sight.intersection((obj["x"], obj["y"]) for obj in area.objects),
             f"{area.name}: an obstacle blocks {script}'s sight")
@@ -2001,11 +2004,6 @@ def validate(warning_limit=12, *, on_story_state=None):
     require((quarry.id, 11, 10) in from_tunnel,
             "Lantern Tunnel: the released latch must allow the return to Old Quarry Road")
     bellmouth_gym = maps["MAP_MERIDIAN_BELLMOUTH_GYM"]
-    signal_gate = {(bellmouth_gym.id, int(x), int(y)) for x, y in re.findall(
-        r"setmetatile\((\d+),\s*(\d+),\s*0x231,\s*TRUE\)", map_script(bellmouth_gym)
-    )}
-    require(len(signal_gate) == 2 and all(bellmouth_gym.walkable(x, y) for _, x, y in signal_gate),
-            "Bellmouth's signal gate must open two walkable rail tiles")
     bellmouth = maps["MAP_MERIDIAN_BELLMOUTH"]
     foghorn_gate = {(bellmouth.id, int(x), int(y)) for x, y in re.findall(
         r"setmetatile\((\d+),\s*(\d+),\s*0x33[EF],\s*TRUE\)", map_script(bellmouth)
@@ -2073,7 +2071,6 @@ def validate(warning_limit=12, *, on_story_state=None):
     sluice_2f = maps["MAP_MERIDIAN_BELLMOUTH_SLUICE_2F"]
     before_jory_moved = moved
     moved = moved | moved_object(sluice_1f, "LOCALID_MERIDIAN_SLUICE_JORY")
-    before_call = sample("before_call", kiln_flags, moved, signal_gate | foghorn_gate)
     after_kiln = sample("after_kiln", kiln_flags, moved, foghorn_gate)
     quarry_trainer_lanes = set().union(*(trainer_sight_tiles(quarry, f"MeridianOldQuarryRoad_{name}", "0")
                                         for name in ("Lorne", "Dene", "Pia", "Soren", "Marn")))
@@ -2277,7 +2274,6 @@ def validate(warning_limit=12, *, on_story_state=None):
         (after_reed, reed_flags, moved_object(caves, "LOCALID_MERIDIAN_CAVE_WARDEN") | moved_object(reedbud, "LOCALID_MERIDIAN_REEDBUD_GATE")),
         (after_rematch, reed_flags, {k: v for k, v in moved.items() if k[0] not in (cinder.id, shed.id)}),
         (after_manifest, reed_flags, moved),
-        (before_call, kiln_flags, moved),
         (after_kiln, kiln_flags, moved),
         (before_breck, signal_flags, moved),
         (before_bridge, signal_flags, moved),
@@ -2370,13 +2366,9 @@ def validate(warning_limit=12, *, on_story_state=None):
             and {map_id for map_id, _, _ in after_intake} == mainland_maps - eighth_badge_maps - scripted_mast
             and {map_id for map_id, _, _ in after_glacier} == mainland_maps - post_surf_maps - scripted_mast,
             "Pell's survey must gate Cloudstep, the Station must gate Frostline and Coldrun, and the Glacier Badge must gate Crown Landing")
-    for bell in ("ShortBell", "LongBell"):
-        require(interaction_reachable(bellmouth_gym, "MeridianBellmouthGym_" + bell, before_call),
-                f"Bellmouth's {bell} is unreachable before the practice call")
-    orrin = "MeridianBellmouthGym_Orrin"
-    require(not interaction_reachable(bellmouth_gym, orrin, before_call)
-            and interaction_reachable(bellmouth_gym, orrin, after_kiln),
-            "Bellmouth's practice call must gate Orrin")
+    for name in ("Guide", "Orrin", "Mara", "Rue", "Nico", "Fia", "Bramley", "EscapeRope", "SuperPotion", "Awakening"):
+        require(interaction_reachable(bellmouth_gym, "MeridianBellmouthGym_" + name, after_kiln),
+                f"Bellmouth Gym: {name} must be reachable after the Kiln Badge")
     dry_dock = maps["MAP_MERIDIAN_DRY_DOCK"]
     foghorn = maps["MAP_MERIDIAN_FOGHORN_WALK"]
     fogwatch = maps["MAP_MERIDIAN_FOGWATCH"]

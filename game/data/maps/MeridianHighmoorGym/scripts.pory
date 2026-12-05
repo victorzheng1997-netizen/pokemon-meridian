@@ -151,3 +151,11 @@ text MeridianHighmoorGym_SidraIntro {
 text MeridianHighmoorGym_SidraLost {
     format("You held your line!")
 }
+
+script MeridianHighmoorGym_Statue {
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("HIGHMOOR TOWN POKéMON GYM\nLEADER: CORWIN\pCERTIFIED TRAINER:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("HIGHMOOR TOWN POKéMON GYM\nLEADER: CORWIN"), MSGBOX_SIGN)
+    }
+}

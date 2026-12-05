@@ -51,3 +51,7 @@ The pinned engine sets `B_RETURN_STOLEN_NPC_ITEMS` to `GEN_LATEST` (Gen 9). Meri
 ### Trainer prize money
 
 Meridian bases prize money on the highest level in each opposing trainer's party. Vic's party add-ons must not lower prize money. A two-opponent battle uses each trainer's maximum and adds their payouts before applying Meridian's existing 20% increase. Trainer class and battle multipliers still apply.
+
+### Cinder Gym vent landings
+
+FB28 gives the Cinder Gym 1F vent arrival a stationary ash-puff jump. This keeps the player on the mapped pit tile at the two flue exits where the standard Lavaridge eastward landing would cross the lane wall. The launch and drop still use the Generation 3 field effects. [Cinder Gym anchors](../phase7/GYM_CINDER_ANCHORS.md#mechanic-lavaridge-holes-and-vents)
