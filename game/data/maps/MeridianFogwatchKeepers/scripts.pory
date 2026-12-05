@@ -4,9 +4,9 @@ script MeridianFogwatchKeepers_HeadKeeper {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_FOGWATCH_KEEPER_GIFT)) {
-        msgbox(format("Give that Mystic Water to a Pokémon. It'll give its Water moves a little extra strength."))
+        msgbox(format("Let a Pokémon hold that Mystic Water. Its Water moves will hit a little harder."))
     } else {
-        msgbox(format("You came through the fog, did you? Here, take a bit of the coast with you."))
+        msgbox(format("Came in through the fog, did you? Good to see a steady pair of feet.\pHere. A keeper's gift for anyone headed out to sea."))
         giveitem(ITEM_MYSTIC_WATER)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_FOGWATCH_KEEPER_GIFT)

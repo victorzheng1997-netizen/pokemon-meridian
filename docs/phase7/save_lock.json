@@ -414,6 +414,8 @@
     "FLAG_HIDDEN_ITEM_MERIDIAN_COPPERLINE_REVIVE": 633,
     "FLAG_HIDDEN_ITEM_MERIDIAN_CROWN_LANDING_BIG_PEARL": 516,
     "FLAG_HIDDEN_ITEM_MERIDIAN_DROWNED_GAUGE": 662,
+    "FLAG_HIDDEN_ITEM_MERIDIAN_FOGWATCH_LURE_BALL": 2456,
+    "FLAG_HIDDEN_ITEM_MERIDIAN_FOGWATCH_PASSHO_BERRY": 2455,
     "FLAG_HIDDEN_ITEM_MERIDIAN_FOGWATCH_PEARL": 508,
     "FLAG_HIDDEN_ITEM_MERIDIAN_HIGHMOOR_STARDUST": 512,
     "FLAG_HIDDEN_ITEM_MERIDIAN_HUSH_TRENCH_BUOY_CAMP": 658,
@@ -1610,6 +1612,7 @@
     "FLAG_MERIDIAN_FLY_MIGRATED": 2178,
     "FLAG_MERIDIAN_FLY_RECEIVED": 2177,
     "FLAG_MERIDIAN_FOGHORN_MAGNET": 63,
+    "FLAG_MERIDIAN_FOGWATCH_KEEPER_GIFT": 2454,
     "FLAG_MERIDIAN_FULL_MOON_SURVEY_STARTED": 695,
     "FLAG_MERIDIAN_GIFT_ANORITH": 322,
     "FLAG_MERIDIAN_GIFT_BELDUM": 113,
@@ -4141,6 +4144,10 @@
     "LAYOUT_MERIDIAN_FOGHORN_WALK": 816,
     "LAYOUT_MERIDIAN_FOGWATCH": 863,
     "LAYOUT_MERIDIAN_FOGWATCH_COTTAGE": 865,
+    "LAYOUT_MERIDIAN_FOGWATCH_HOME_EAST": 941,
+    "LAYOUT_MERIDIAN_FOGWATCH_HOME_WEST": 940,
+    "LAYOUT_MERIDIAN_FOGWATCH_KEEPERS": 939,
+    "LAYOUT_MERIDIAN_FOGWATCH_NET_LOFT": 942,
     "LAYOUT_MERIDIAN_FOGWATCH_SHOP": 864,
     "LAYOUT_MERIDIAN_FROSTLINE_TRAIL": 937,
     "LAYOUT_MERIDIAN_GULLS_REST_HARBOR": 903,
@@ -5285,11 +5292,25 @@
     "LOCALID_MERIDIAN_FOGHORN_KELL": 6,
     "LOCALID_MERIDIAN_FOGHORN_MAGNET": 2,
     "LOCALID_MERIDIAN_FOGHORN_OLIN": 1,
+    "LOCALID_MERIDIAN_FOGWATCH_BEACH_CHILD": 8,
     "LOCALID_MERIDIAN_FOGWATCH_BEACH_RESIDENT": 3,
     "LOCALID_MERIDIAN_FOGWATCH_CLERK": 1,
     "LOCALID_MERIDIAN_FOGWATCH_CRATE_TENDER": 1,
+    "LOCALID_MERIDIAN_FOGWATCH_FISHER": 6,
+    "LOCALID_MERIDIAN_FOGWATCH_GARDENER": 9,
+    "LOCALID_MERIDIAN_FOGWATCH_GATE_VILLAGER": 10,
+    "LOCALID_MERIDIAN_FOGWATCH_HOME_EAST_ELDER": 1,
+    "LOCALID_MERIDIAN_FOGWATCH_HOME_EAST_LAMP_TENDER": 2,
+    "LOCALID_MERIDIAN_FOGWATCH_HOME_WEST_CHILD": 2,
+    "LOCALID_MERIDIAN_FOGWATCH_HOME_WEST_PARENT": 1,
     "LOCALID_MERIDIAN_FOGWATCH_KEEPER": 1,
+    "LOCALID_MERIDIAN_FOGWATCH_KEEPERS_HEAD_KEEPER": 1,
+    "LOCALID_MERIDIAN_FOGWATCH_KEEPERS_WATCH_KEEPER": 2,
+    "LOCALID_MERIDIAN_FOGWATCH_NET_LOFT_APPRENTICE": 2,
+    "LOCALID_MERIDIAN_FOGWATCH_NET_LOFT_ROPE_MAKER": 1,
+    "LOCALID_MERIDIAN_FOGWATCH_NET_MENDER": 7,
     "LOCALID_MERIDIAN_FOGWATCH_PORT_DIRECTIONS": 2,
+    "LOCALID_MERIDIAN_FOGWATCH_SIGNAL_KEEPER": 5,
     "LOCALID_MERIDIAN_FROAKIE": 4,
     "LOCALID_MERIDIAN_FROSTLINE_TRAIL_ASTA": 8,
     "LOCALID_MERIDIAN_FROSTLINE_TRAIL_HANNE": 4,
@@ -15381,41 +15402,56 @@
         [1, "LOCALID_MERIDIAN_FOGWATCH_CRATE_TENDER", "MeridianFogwatch_CrateTender", 0],
         [2, "LOCALID_MERIDIAN_FOGWATCH_PORT_DIRECTIONS", "MeridianFogwatch_PortDirections", 0],
         [3, "LOCALID_MERIDIAN_FOGWATCH_BEACH_RESIDENT", "MeridianFogwatch_BeachResident", 0],
-        [4, "LOCALID_MERIDIANFOGWATCH_TM_SHADOWBALL", "MeridianFogwatch_TM_ShadowBall", 1048]
+        [4, "LOCALID_MERIDIANFOGWATCH_TM_SHADOWBALL", "MeridianFogwatch_TM_ShadowBall", 1048],
+        [5, "LOCALID_MERIDIAN_FOGWATCH_SIGNAL_KEEPER", "MeridianFogwatch_SignalKeeper", 0],
+        [6, "LOCALID_MERIDIAN_FOGWATCH_FISHER", "MeridianFogwatch_Fisher", 0],
+        [7, "LOCALID_MERIDIAN_FOGWATCH_NET_MENDER", "MeridianFogwatch_NetMender", 0],
+        [8, "LOCALID_MERIDIAN_FOGWATCH_BEACH_CHILD", "MeridianFogwatch_BeachChild", 0],
+        [9, "LOCALID_MERIDIAN_FOGWATCH_GARDENER", "MeridianFogwatch_Gardener", 0],
+        [10, "LOCALID_MERIDIAN_FOGWATCH_GATE_VILLAGER", "MeridianFogwatch_GateVillager", 0]
       ],
       "walkability": [
-        "####################################",
-        "####################################",
-        "####################################",
-        "####################################",
-        "########333333333333333333##########",
-        "########3333333##########3##########",
-        "########3####33##########3##########",
-        "########3####33##########3##########",
-        "########3#3##33#3########3##########",
-        "333333333333333333333333333333######",
-        "33333333333333333333333333333333####",
-        "##3333333333#333#3333333#33##333##33",
-        "##333333333##333#3333333333333333333",
-        "##333333#####333######33333333333333",
-        "######333###333333###33333333333####",
-        "######333###333333###33333333333####",
-        "######33###3#3333###3#33333#########",
-        "######333##3333333##3333333#########",
-        "###########3##3#######33333#########",
-        "###########3##3#######3333333333####",
-        "###########3333#######3333333333####",
-        "######33333333333333333333333333####",
-        "######11111111111111111111111111####",
-        "######1111111111111111111##11111####",
-        "######1111##1111111111111##11111####",
-        "######1111##11111111111111111111####",
-        "######11111111111111111111111111####",
-        "######11111111111111111111111111####"
+        "####################################################",
+        "####################################################",
+        "####################################################",
+        "####################################################",
+        "########3333333333333333333333333333333333333333####",
+        "########3333333##########333####3333333333333333####",
+        "########3####33##########333####3333333333333333####",
+        "########3####33##########333####3333##3333#####3####",
+        "########3#3##33#3########333####3333##3333#####3####",
+        "333333333333333333333333333333##3333333333#####3####",
+        "333333333333333333333333333333333333333333##0##3####",
+        "##3333333333#333#3333333#33##33333333333333#3333####",
+        "##333333333##333#33333333333333333333333333333333333",
+        "##333333#####333######333333333333333333333333333333",
+        "######333###333333###33333333333##333333333333333333",
+        "######333###333333###33333333333##3333333########3##",
+        "######33###3#3333###3#3333333333333333333########3##",
+        "######333##3333333##333333333333333333333########3##",
+        "######33333333333333333333333333333333333########3##",
+        "######33333333333333333333333333##3333333########3##",
+        "######33333333333333333333333333##3033333########3##",
+        "######3333333333333333333333333333#4#3333##0#####3##",
+        "######1111111111111111111111111111#4#1#33333333333##",
+        "######1111111111111111111##1111111#0#113333333##33##",
+        "######1111##1111111111111##1111111#3#113333333##33##",
+        "######1111##1111111111111111111111#3#1133333333333##",
+        "######11111111111111111111111111111111133333333##3##",
+        "######11111111111111111111111111111111133333333##3##",
+        "######33333333333333333333333333333333333333333333##",
+        "######33333333333333333333333333333333333333333333##",
+        "######33333333333333333333333333333333333333333333##",
+        "####################################################",
+        "####################################################"
       ],
       "warps": [
         [10, 8, 0, 0, 78, 75],
-        [16, 8, 0, 0, 79, 75]
+        [16, 8, 0, 0, 79, 75],
+        [44, 10, 0, 0, 170, 75],
+        [3, 8, 0, 0, 171, 75],
+        [29, 8, 0, 0, 172, 75],
+        [43, 21, 0, 0, 173, 75]
       ]
     },
     "MeridianFogwatchCottage": {
@@ -15438,6 +15474,99 @@
       "warps": [
         [3, 8, 0, 1, 77, 75],
         [4, 8, 0, 1, 77, 75]
+      ]
+    },
+    "MeridianFogwatchHomeEast": {
+      "id": [75, 172],
+      "layout": 941,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_FOGWATCH_HOME_EAST_ELDER", "MeridianFogwatchHomeEast_Elder", 0],
+        [2, "LOCALID_MERIDIAN_FOGWATCH_HOME_EAST_LAMP_TENDER", "MeridianFogwatchHomeEast_LampTender", 0]
+      ],
+      "walkability": [
+        "###########",
+        "###########",
+        "33333333333",
+        "33333333333",
+        "33333##3333",
+        "33333##3333",
+        "33333333333",
+        "#330033333#"
+      ],
+      "warps": [
+        [3, 7, 0, 4, 77, 75],
+        [4, 7, 0, 4, 77, 75]
+      ]
+    },
+    "MeridianFogwatchHomeWest": {
+      "id": [75, 171],
+      "layout": 940,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_FOGWATCH_HOME_WEST_PARENT", "MeridianFogwatchHomeWest_Parent", 0],
+        [2, "LOCALID_MERIDIAN_FOGWATCH_HOME_WEST_CHILD", "MeridianFogwatchHomeWest_Child", 0]
+      ],
+      "walkability": [
+        "##########",
+        "########33",
+        "33333333##",
+        "3333333333",
+        "30##333333",
+        "30##333333",
+        "3333333333",
+        "3333333333",
+        "333003333#"
+      ],
+      "warps": [
+        [3, 8, 0, 3, 77, 75],
+        [4, 8, 0, 3, 77, 75]
+      ]
+    },
+    "MeridianFogwatchKeepers": {
+      "id": [75, 170],
+      "layout": 939,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_FOGWATCH_KEEPERS_HEAD_KEEPER", "MeridianFogwatchKeepers_HeadKeeper", 0],
+        [2, "LOCALID_MERIDIAN_FOGWATCH_KEEPERS_WATCH_KEEPER", "MeridianFogwatchKeepers_WatchKeeper", 0]
+      ],
+      "walkability": [
+        "##############",
+        "##############",
+        "####333333####",
+        "33333333333333",
+        "33333333333333",
+        "33300444400333",
+        "33340####04333",
+        "33340####04333",
+        "33303333330333",
+        "33333333333333",
+        "#333330033333#"
+      ],
+      "warps": [
+        [6, 10, 0, 2, 77, 75],
+        [7, 10, 0, 2, 77, 75]
+      ]
+    },
+    "MeridianFogwatchNetLoft": {
+      "id": [75, 173],
+      "layout": 942,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_FOGWATCH_NET_LOFT_ROPE_MAKER", "MeridianFogwatchNetLoft_RopeMaker", 0],
+        [2, "LOCALID_MERIDIAN_FOGWATCH_NET_LOFT_APPRENTICE", "MeridianFogwatchNetLoft_Apprentice", 0]
+      ],
+      "walkability": [
+        "##########",
+        "##########",
+        "33333#3333",
+        "3333333333",
+        "3333##3333",
+        "#333##3333",
+        "3333333333",
+        "#333333333",
+        "#33300333#"
+      ],
+      "warps": [
+        [4, 8, 0, 5, 77, 75],
+        [5, 8, 0, 5, 77, 75]
       ]
     },
     "MeridianFogwatchShop": {
