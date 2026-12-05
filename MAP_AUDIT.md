@@ -90,7 +90,7 @@ These are the latest category scores per map, collected from every category tabl
 | Windbreak Hearth House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Clayturn Day Care | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
-| Highmoor Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-highmoor-gym-hedge-columns-2026-12-03) |
+| Highmoor Gym (Corwin's Weather Vanes) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb24-highmoor-gym-corwins-weather-vanes-2026-12-05) |
 | Signal Tower 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
@@ -1806,3 +1806,29 @@ Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_COPPERHOLD_ANCHORS.md`.
   - The guide's rule line teaches the one-press rule.
 - **Scores.** V is 8, everything else 9. The two void blocks read as the native wall construction, but they're large, and the landing row is plain. Final polish: relay consoles (the native `21C`/`21E` panels) set into the block faces.
 - **Not done.** Full battle runs of the other three route combinations, and campaign pacing (+4 junior battles per run; this goes to the EXP pass).
+
+## Claude review: FB24 Highmoor Gym, Corwin's Weather Vanes (2026-12-05)
+
+Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_HIGHMOOR_ANCHORS.md` (revision 2, `97c95345`). Claude's layout is the vane maze `fbfbabc0…` (composer and checker in `.local/qa/claude-highmoorgym/run_m8/`), and Sol's wiring is `29ff8c60`. Reviewed on FB24: RELEASE=1 ROM `ff20a034…a0cd`.
+
+- **Layout.** 24×30, Building + FortreeGym. A braided maze of native Fortree planters, with Fortree floor shadows, the railing, the dais under the emblem and statues at the door. Five native rotating gates stand on the decision points. The first draft had two vanes that never turned (Sol's catch), so revision 2 requires every vane to swing and to matter.
+- **Mechanic.** Claude's port of `rotating_gate.c` gives these results:
+  - no trapped state;
+  - the shortest route is 110 steps with 7 pushes, against 38 with no vanes;
+  - removing any vane shortens the route.
+
+  Claude's approach check covers all 72 combinations of where the sight juniors stop after walking up to the player. With each of them, every reachable state can still reach Corwin and the door. Sol's directed audit of the final binaries found 7,160 states, every one able to reach town and Corwin.
+- **Juniors.** +0 new, 5 in total. Every run fights 4: Finch, Shear, Kite and Sidra. Eider guards a west dead end and is optional.
+- **Native look.** Claude toured the maze with a model-planned walk (`.local/qa/claude-fb24/tour/`). The planters, shadows and vane sprites draw cleanly, and the vanes read clearly against the floor.
+- **Sol's native QA.**
+  - The teaching vane both ways, all five vanes, and wrong-way recovery.
+  - The full route from both mats (109/110 steps).
+  - The live junior run at turn-one starter parity.
+  - The mast gate, the guide, the statues, the Badge and Aerial Ace.
+  - Vic's FB23 save and the old (2,9) fixture carried over. Saves made among the vanes kept their angles.
+- **Dialogue.** The guide's vane line is good. Claude added the type tip that the old guide line had ("CORWIN's birds hate Electric, Ice and Rock moves!"). It goes into the next fix build.
+- **Scores.** V is 8, everything else 9. The maze is native and readable, but it is uniform: the same planter pillars and floor all the way to the summit court, with no landmark inside the maze. Final polish: one feature in the maze's open centre (for example a native Fortree mat or a planter ring), and fewer single pillars in the west decoy area.
+- **Not done.**
+  - A live win against Corwin. One live attempt with the post-junior Lv. 41 party lost to his Staraptor; a seeded win covered the Badge.
+  - The optional Eider and Nila bouts.
+  - Campaign pacing, which goes to the EXP pass.

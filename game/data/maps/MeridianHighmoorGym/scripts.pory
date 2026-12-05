@@ -25,7 +25,7 @@ script MeridianHighmoorGym_Guide {
         if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
             msgbox(format("The watch has your bearing. PELL will want to see it when the tower's back up."), MSGBOX_NPC)
         }
-        msgbox(format("These are weather vanes. Push an arm and the whole vane swings, as long as nothing's in the way.\pTurn the wrong one and you may have to go around."), MSGBOX_NPC)
+        msgbox(format("These are weather vanes. Push an arm and the whole vane swings, as long as nothing's in the way.\pTurn the wrong one and you may have to go around.\pAnd CORWIN's birds hate Electric, Ice and Rock moves!"), MSGBOX_NPC)
     }
 }
 
