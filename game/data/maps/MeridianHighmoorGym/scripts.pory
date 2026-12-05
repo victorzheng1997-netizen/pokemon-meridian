@@ -1,14 +1,16 @@
 mapscripts MeridianHighmoorGym_MapScripts {
-    MAP_SCRIPT_ON_LOAD {
-        if (!flag(FLAG_MERIDIAN_HIGHMOOR_WEST_DECK)) {
-            setmetatile(5, 11, 0x20D, TRUE)
-            setmetatile(6, 11, 0x20D, TRUE)
-        }
-        if (!flag(FLAG_MERIDIAN_HIGHMOOR_EAST_DECK)) {
-            setmetatile(13, 6, 0x20D, TRUE)
-            setmetatile(14, 6, 0x20D, TRUE)
-        }
+    MAP_SCRIPT_ON_TRANSITION {
+        special(RotatingGate_InitPuzzle)
+        setflag(FLAG_TEMP_HIDE_FOLLOWER)
+        setflag(FLAG_VISITED_MERIDIAN_WEATHER_VANES)
     }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_0, VAR_TEMP_0: MeridianHighmoorGym_InitVaneGraphics
+    ]
+}
+
+script MeridianHighmoorGym_InitVaneGraphics {
+    special(RotatingGate_InitPuzzleAndGraphics)
 }
 
 script MeridianHighmoorGym_Guide {
@@ -23,38 +25,8 @@ script MeridianHighmoorGym_Guide {
         if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
             msgbox(format("The watch has your bearing. PELL will want to see it when the tower's back up."), MSGBOX_NPC)
         }
-        msgbox(format("Two gates, two levers. Start on the west side.\pElectric and Rock moves can give Flying Pokémon trouble."), MSGBOX_NPC)
+        msgbox(format("These are weather vanes. Push an arm and the whole vane swings, as long as nothing's in the way.\pTurn the wrong one and you may have to go around."), MSGBOX_NPC)
     }
-}
-
-script MeridianHighmoorGym_WestControl {
-    lockall
-    if (!flag(FLAG_MERIDIAN_HIGHMOOR_WEST_DECK)) {
-        setflag(FLAG_MERIDIAN_HIGHMOOR_WEST_DECK)
-        playse(SE_SWITCH)
-        setmetatile(5, 11, 0x202, FALSE)
-        setmetatile(6, 11, 0x202, FALSE)
-        special(DrawWholeMapView)
-        msgbox(format("The west gate slides open."))
-    } else {
-        msgbox(format("WEST LEVER\pThe lower passage is open."))
-    }
-    releaseall
-}
-
-script MeridianHighmoorGym_EastControl {
-    lockall
-    if (!flag(FLAG_MERIDIAN_HIGHMOOR_EAST_DECK)) {
-        setflag(FLAG_MERIDIAN_HIGHMOOR_EAST_DECK)
-        playse(SE_SWITCH)
-        setmetatile(13, 6, 0x202, FALSE)
-        setmetatile(14, 6, 0x202, FALSE)
-        special(DrawWholeMapView)
-        msgbox(format("The east gate slides open."))
-    } else {
-        msgbox(format("EAST LEVER\pThe upper passage is open."))
-    }
-    releaseall
 }
 
 script MeridianHighmoorGym_Nila {

@@ -79394,3 +79394,148 @@ diff --git a/src/overworld.c b/src/overworld.c
          // ON_LOAD restores the opened Moor Road gate after Continue.
          bool32 openMoorGate = location->mapNum == MAP_NUM(MAP_MERIDIAN_MOOR_ROAD)
                             && position.x == 33 && (position.y == 72 || position.y == 73)
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9800,8 +9800,8 @@
+     {
+       "id": "LAYOUT_MERIDIAN_HIGHMOOR_GYM",
+       "name": "MeridianHighmoorGym_Layout",
+-      "width": 20,
+-      "height": 19,
++      "width": 24,
++      "height": 30,
+       "primary_tileset": "gTileset_Building",
+       "secondary_tileset": "gTileset_FortreeGym",
+       "border_filepath": "data/layouts/MeridianHighmoorGym/border.bin",
+diff --git a/src/rotating_gate.c b/src/rotating_gate.c
+--- a/src/rotating_gate.c
++++ b/src/rotating_gate.c
+@@ -179,6 +179,7 @@
+     PUZZLE_FORTREE_CITY_GYM,
+     PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6,
+     PUZZLE_MERIDIAN_REEDBUD_GYM,
++    PUZZLE_MERIDIAN_HIGHMOOR_GYM,
+ };
+ 
+ struct RotatingGatePuzzle
+@@ -225,9 +226,18 @@
+     {13,  7, GATE_SHAPE_L1, GATE_ORIENTATION_180},
+ };
+ 
+-#define MAX_GATES max(ARRAY_COUNT(sRotatingGate_ReedbudPuzzleConfig), \
+-                      max(ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig), \
+-                          ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig)))
++// Highmoor Gym
++static const struct RotatingGatePuzzle sRotatingGate_HighmoorPuzzleConfig[] =
++{
++    {12, 22, GATE_SHAPE_T1, GATE_ORIENTATION_90},
++    {18,  8, GATE_SHAPE_T3, GATE_ORIENTATION_180},
++    {18, 11, GATE_SHAPE_T1, GATE_ORIENTATION_270},
++    { 9,  9, GATE_SHAPE_L2, GATE_ORIENTATION_270},
++    {13, 16, GATE_SHAPE_T1, GATE_ORIENTATION_0},
++};
++
++#define MAX_GATES max(max(ARRAY_COUNT(sRotatingGate_ReedbudPuzzleConfig), ARRAY_COUNT(sRotatingGate_HighmoorPuzzleConfig)), \
++                      max(ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig), ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig)))
+ 
+ // Rotating gate puzzles use the temp vars as a byte array to track the orientation of each gate.
+ // The assert below makes sure the existing puzzles don't have too many gates, and aren't quietly
+@@ -650,6 +660,12 @@
+         return PUZZLE_MERIDIAN_REEDBUD_GYM;
+     }
+ 
++    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_HIGHMOOR_GYM) &&
++        gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM))
++    {
++        return PUZZLE_MERIDIAN_HIGHMOOR_GYM;
++    }
++
+     return PUZZLE_NONE;
+ }
+ 
+@@ -710,6 +726,10 @@
+         sRotatingGate_PuzzleConfig = sRotatingGate_ReedbudPuzzleConfig;
+         sRotatingGate_PuzzleCount = ARRAY_COUNT(sRotatingGate_ReedbudPuzzleConfig);
+         break;
++    case PUZZLE_MERIDIAN_HIGHMOOR_GYM:
++        sRotatingGate_PuzzleConfig = sRotatingGate_HighmoorPuzzleConfig;
++        sRotatingGate_PuzzleCount = ARRAY_COUNT(sRotatingGate_HighmoorPuzzleConfig);
++        break;
+     case PUZZLE_NONE:
+     default:
+         return;
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2325,18 +2325,24 @@
+                                          header->events->warps[resume->warpId].y};
+     }
+ 
+-    // Old Hull coordinates can coincide with playable rooms beyond the
+-    // gangway. Re-enter once to load the new map and its relocated crew.
++    // Re-enter redesigned Gyms once. An old coordinate can coincide with a
++    // downstream room and skip the new puzzle. The original two door slots
++    // remain valid when a pending warp names them explicitly.
++    u16 visitFlag = 0;
++    bool32 relayHall = entrance == MAP_NUM(MAP_MERIDIAN_COPPERHOLD_GYM);
+     bool32 wrackford = entrance == MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM);
+-    bool32 legacyHull = wrackford && resume->mapNum == entrance
+-                     && !FlagGet(FLAG_VISITED_MERIDIAN_WRACKFORD_HULL)
+-                     && (!pending || resume->warpId < 0 || resume->warpId > 1);
++    if (resume->mapNum == MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM))
++        visitFlag = FLAG_VISITED_MERIDIAN_WRACKFORD_HULL;
++    else if (relayHall)
++        visitFlag = FLAG_VISITED_MERIDIAN_RELAY_HALL;
++    else if (entrance == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM))
++        visitFlag = FLAG_VISITED_MERIDIAN_WEATHER_VANES;
++    bool32 doorSlot = pending && resume->warpId >= 0 && resume->warpId <= 1;
++    bool32 legacyGym = visitFlag && !FlagGet(visitFlag) && !doorSlot;
++    bool32 pendingVaneRoom = pending && !doorSlot && entrance == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM);
+     bool32 beyondGangway = wrackford && !FlagGet(FLAG_MERIDIAN_DOCK_BRIDGE)
+                          && (resume->mapNum != entrance || position.y < 48);
+-    bool32 relayHall = entrance == MAP_NUM(MAP_MERIDIAN_COPPERHOLD_GYM);
+-    bool32 legacyRelayHall = relayHall && !FlagGet(FLAG_VISITED_MERIDIAN_RELAY_HALL)
+-                           && (!pending || resume->warpId < 0 || resume->warpId > 1);
+-    if (!legacyHull && !beyondGangway && !legacyRelayHall
++    if (!legacyGym && !beyondGangway && !pendingVaneRoom
+      && position.x >= 0 && position.x < layout->width && position.y >= 0 && position.y < layout->height)
+     {
+         u16 block = layout->map[position.y * layout->width + position.x];
+@@ -2400,8 +2406,15 @@
+         return TRUE;
+     }
+ 
+-    if (ResolveMeridianGymContinue(resume, UseContinueGameWarp()))
++    bool32 pending = UseContinueGameWarp();
++    if (ResolveMeridianGymContinue(resume, pending))
+         return TRUE;
++
++    // Restore native saved vane orientations in place. An ordinary map
++    // transition would reset the puzzle under a player past a gate.
++    if (!pending && resume->mapGroup == MAP_GROUP(MAP_MERIDIAN_HIGHMOOR_GYM)
++     && resume->mapNum == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM))
++        return FALSE;
+ 
+     // A pending Continue warp by coordinates gets the same cell check as a
+     // saved position. A warp by slot number resolves through the map's warps.
+@@ -2490,7 +2503,7 @@
+         [MAP_NUM(MAP_MERIDIAN_HIGHMOOR)] = {5, 14},
+         [MAP_NUM(MAP_MERIDIAN_HIGHMOOR_CLINIC)] = {7, 5},
+         [MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER)] = {7, 9},
+-        [MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM)] = {9, 16},
++        [MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM)] = {11, 29},
+         [MAP_NUM(MAP_MERIDIAN_CLOUDSTEP_PATH)] = {4, 11},
+         [MAP_NUM(MAP_MERIDIAN_COLDRUN)] = {5, 28},
+         [MAP_NUM(MAP_MERIDIAN_COLDRUN_CLINIC)] = {7, 5},
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1761,6 +1761,7 @@
+ #define FLAG_MERIDIAN_COPPERHOLD_TANSY_DEFEATED                   0x9A0
+ #define FLAG_MERIDIAN_COPPERHOLD_CATO_DEFEATED                    0x9A1
+ #define FLAG_VISITED_MERIDIAN_RELAY_HALL                          0x9A2
++#define FLAG_VISITED_MERIDIAN_WEATHER_VANES                       0x9A3
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000

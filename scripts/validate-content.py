@@ -1298,6 +1298,108 @@ class CopperholdRelayHall:
         return {(*door, state, 0) for door in self.doors}
 
 
+class HighmoorVanes:
+    """Model native gate motion from the pinned engine's actual tables."""
+
+    def __init__(self, area, engine):
+        self.area = area
+        source = (engine / "src/rotating_gate.c").read_text()
+
+        def table(name):
+            return source.split(name, 1)[1].split("=", 1)[1].split("};", 1)[0]
+
+        config = re.findall(r"{\s*(\d+),\s*(\d+),\s*GATE_SHAPE_(\w+),\s*GATE_ORIENTATION_(\d+)\s*}",
+                            table("sRotatingGate_HighmoorPuzzleConfig"))
+        shapes = re.findall(r"\bGATE_SHAPE_(\w+),", source.split("GATE_ORIENTATION_0", 1)[0])
+        arm_indices = {name: i for i, name in enumerate(("NORTH", "EAST", "SOUTH", "WEST"))}
+        self.gates = tuple((int(x), int(y), shapes.index(shape), int(angle) // 90)
+                           for x, y, shape, angle in config)
+        require(0 < len(self.gates) < 12, f"{area.name}: invalid vane count")
+        self.initial = tuple(gate[3] for gate in self.gates)
+        self.arms = [tuple(int(value) for value in re.findall(r"[01]", row))
+                     for row in re.findall(r"{([\s01,]+)}", table("sRotatingGate_ArmLayout"))]
+        self.sweep = {turn: tuple((int(x), int(y)) for x, y in re.findall(r"{\s*(-?\d+),\s*(-?\d+)\s*}",
+                       table("sRotatingGate_ArmPositions" + label + "Rotation")))
+                      for turn, label in ((-1, "AntiClockwise"), (1, "Clockwise"))}
+        self.contact = {}
+        for direction, compass in zip(("up", "down", "left", "right"), ("North", "South", "West", "East")):
+            entries = re.findall(r"GATE_ROT_(?:NONE|A?CW\(GATE_ARM_\w+,\s*[01]\))",
+                                 table("sRotatingGate_RotationInfo" + compass))
+            require(len(entries) == 16, f"{area.name}: invalid native {compass} gate table")
+            for i, entry in enumerate(entries):
+                if entry == "GATE_ROT_NONE":
+                    continue
+                turn, arm, long_arm = re.search(r"_(A?CW)\(GATE_ARM_(\w+),\s*([01])\)", entry).groups()
+                self.contact[direction, i % 4 - 2, i // 4 - 2] = (
+                    1 if turn == "CW" else -1, arm_indices[arm], int(long_arm)
+                )
+
+        self.occupied = {(obj["x"], obj["y"]) for obj in area.objects}
+        self.doors = {(warp["x"], warp["y"]) for warp in area.warps[:2]}
+        leader = next(obj for obj in area.objects if obj["script"] == f"{area.name}_Corwin")
+        facing = leader["movement_type"].removeprefix("MOVEMENT_TYPE_FACE_").lower()
+        dx, dy = DIRECTIONS[facing]
+        self.goal = leader["x"] + dx, leader["y"] + dy
+        self.blocked_sweeps = set()
+        for i, (x, y, shape, _) in enumerate(self.gates):
+            for orientation in range(4):
+                for turn, offsets in self.sweep.items():
+                    if any(
+                        not area.in_bounds(x + dx, y + dy)
+                        or area.blocks[(y + dy) * area.width + x + dx] & 0xC00
+                        for arm, present in enumerate(self.arms[shape]) if present
+                        for dx, dy in (offsets[(arm + 2 * orientation) % 8],)
+                    ):
+                        self.blocked_sweeps.add((i, orientation, turn))
+
+    def step(self, node, direction, avoid=()):
+        x, y, orientations = node
+        dx, dy = DIRECTIONS[direction]
+        destination = x + dx, y + dy
+        if not self.area.walkable(*destination) or destination in self.occupied or destination in avoid:
+            return None, None
+        for i, (gx, gy, shape, _) in enumerate(self.gates):
+            info = self.contact.get((direction, destination[0] - gx, destination[1] - gy))
+            if info:
+                turn, arm, long_arm = info
+                orientation = orientations[i]
+                if self.arms[shape][2 * ((arm - orientation) % 4) + long_arm]:
+                    if (i, orientation, turn) in self.blocked_sweeps:
+                        return None, i
+                    orientations = orientations[:i] + ((orientation + turn) % 4,) + orientations[i + 1:]
+                    return (*destination, orientations), i
+        return (*destination, orientations), None
+
+    def neighbors(self, node):
+        for direction in DIRECTIONS:
+            target, _ = self.step(node, direction)
+            if target:
+                yield target
+
+    def starts(self):
+        return {(*door, self.initial) for door in self.doors}
+
+    def path(self, start, goal, avoid=()):
+        """Return ordered inputs and resulting states to the first matching goal."""
+        previous = {start: None}
+        queue = deque([start])
+        while queue:
+            node = queue.popleft()
+            if goal(node):
+                path = []
+                while previous[node]:
+                    parent, direction, gate = previous[node]
+                    path.append((direction, node, gate))
+                    node = parent
+                return path[::-1]
+            for direction in DIRECTIONS:
+                target, gate = self.step(node, direction, avoid)
+                if target and target not in previous:
+                    previous[target] = (node, direction, gate)
+                    queue.append(target)
+        return None
+
+
 def moved_object(area, local_id):
     move = re.search(rf"setobjectxyperm\({local_id},\s*(\d+),\s*(\d+)\)", map_script(area))
     require(move is not None, f"{area.name}: missing moved position for {local_id}")
@@ -1873,14 +1975,7 @@ def validate(warning_limit=12, *, on_story_state=None):
     require(len(storm_gap) == 4 and all(copperline.walkable(x, y) for _, x, y in storm_gap),
             "The rescue must repair the full Copperline footbridge")
     highmoor_gym = maps["MAP_MERIDIAN_HIGHMOOR_GYM"]
-    decks = {(highmoor_gym.id, int(x), int(y)) for x, y in re.findall(
-        r"setmetatile\((\d+),\s*(\d+),\s*0x20D,\s*TRUE\)", map_script(highmoor_gym)
-    )}
-    deck_rows = sorted({y for _, _, y in decks})
-    require(len(decks) == 4 and len(deck_rows) == 2
-            and all(highmoor_gym.walkable(x, y) for _, x, y in decks),
-            "Highmoor Gym must open two complete two-tile gates")
-    east_deck = {cell for cell in decks if cell[2] == deck_rows[0]}
+    vanes = HighmoorVanes(highmoor_gym, ENGINE)
     highmoor = maps["MAP_MERIDIAN_HIGHMOOR"]
     mast_yard = maps["MAP_MERIDIAN_WINDBREAK_MAST_YARD"]
     mast_gallery = maps["MAP_MERIDIAN_WINDBREAK_MAST_GALLERY"]
@@ -1963,18 +2058,17 @@ def validate(warning_limit=12, *, on_story_state=None):
     copper_flags = dock_flags | {COPPER_BADGE}
     # The yard transition hides both entry guards after the rescue.
     rescue_flags = copper_flags | {"FLAG_MERIDIAN_COPPERLINE_RESCUE", "FLAG_TEMP_4"}
-    before_rescue = sample("before_rescue", copper_flags, moved, storm_gap | decks | cloudstep_closed)
-    after_rescue = sample("after_rescue", rescue_flags, moved, decks | cloudstep_closed | mast_gate | mast_gym_door)
-    after_mast_gate = sample("after_mast_gate", rescue_flags, moved, decks | cloudstep_closed | mast_gym_door)
+    before_rescue = sample("before_rescue", copper_flags, moved, storm_gap | cloudstep_closed)
+    after_rescue = sample("after_rescue", rescue_flags, moved, cloudstep_closed | mast_gate | mast_gym_door)
+    after_mast_gate = sample("after_mast_gate", rescue_flags, moved, cloudstep_closed | mast_gym_door)
     legacy_summit = sample("legacy_summit", rescue_flags | {SUMMIT_BADGE}, moved, cloudstep_closed | mast_gate)
     require(any(map_id == mast_gallery.id for map_id, _, _ in after_mast_gate)
             and not any(map_id == highmoor_gym.id for map_id, _, _ in after_mast_gate)
             and any(map_id == highmoor_gym.id for map_id, _, _ in legacy_summit),
             "The yard gate must open the gallery without opening Highmoor Gym, and Badge 7 saves must keep Gym access")
     mast_flags = rescue_flags | {"FLAG_MERIDIAN_LENGTH_MAST_DONE"}
-    after_mast = sample("after_mast", mast_flags, moved, decks | cloudstep_closed)
-    after_west_deck = sample("after_west_deck", mast_flags, moved, east_deck | cloudstep_closed)
-    after_east_deck = sample("after_east_deck", mast_flags, moved, cloudstep_closed)
+    after_mast = sample("after_mast", mast_flags, moved, cloudstep_closed)
+    solved_vanes = {(highmoor_gym.id, x, y) for x, y, _ in flood(vanes.starts(), vanes.neighbors)}
     summit_flags = mast_flags | {SUMMIT_BADGE}
     after_summit = sample("after_summit", summit_flags, moved, cloudstep_closed)
     survey_flags = summit_flags | {HIGHMOOR_SURVEY, "FLAG_TEMP_5"}
@@ -2129,9 +2223,7 @@ def validate(warning_limit=12, *, on_story_state=None):
         (before_rescue, copper_flags, moved),
         (after_rescue, rescue_flags, moved),
         (after_mast_gate, rescue_flags, moved),
-        (after_mast, mast_flags, moved),
-        (after_west_deck, mast_flags, moved),
-        (after_east_deck, mast_flags, moved),
+        ((after_mast - {tile for tile in after_mast if tile[0] == highmoor_gym.id}) | solved_vanes, mast_flags, moved),
         (after_summit, summit_flags, moved),
         (after_survey, survey_flags, moved),
         (after_station, station_flags, moved),
@@ -2286,14 +2378,9 @@ def validate(warning_limit=12, *, on_story_state=None):
     for event in ("Finn", "Winch", "HardStone"):
         require(interaction_reachable(copperline, f"MeridianCopperline_{event}", before_rescue),
                 f"Copperline {event} unreachable before the footbridge repair")
-    east_control = "MeridianHighmoorGym_EastControl"
-    corwin = "MeridianHighmoorGym_Corwin"
-    require(interaction_reachable(highmoor_gym, "MeridianHighmoorGym_WestControl", after_mast)
-            and not interaction_reachable(highmoor_gym, east_control, after_mast)
-            and interaction_reachable(highmoor_gym, east_control, after_west_deck)
-            and not interaction_reachable(highmoor_gym, corwin, after_west_deck)
-            and interaction_reachable(highmoor_gym, corwin, after_east_deck),
-            "Highmoor's levers must open the lower and upper bays in order")
+    require(interaction_reachable(highmoor_gym, "MeridianHighmoorGym_Guide", solved_vanes)
+            and interaction_reachable(highmoor_gym, "MeridianHighmoorGym_Corwin", solved_vanes),
+            "Highmoor's vane routes must reach the guide and Corwin after the mast opens the Gym")
     # Signal Tower: HALE's stair trigger holds 1F until the Summit Badge and his battle;
     # LARK's sight covers the 2F catwalk to the 3F stairs; Pell and the reset are on 3F.
     tower = maps["MAP_MERIDIAN_SIGNAL_TOWER"]

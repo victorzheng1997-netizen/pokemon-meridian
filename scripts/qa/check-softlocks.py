@@ -370,6 +370,62 @@ def check_copperhold_relay_hall(v, maps):
             "copperhold_all_beams_off": post_badge}
 
 
+def check_highmoor_vanes(v, maps):
+    area = maps["MAP_MERIDIAN_HIGHMOOR_GYM"]
+    puzzle = v.HighmoorVanes(area, v.ENGINE)
+    starts = puzzle.starts()
+    reached = v.flood(starts, puzzle.neighbors)
+    back = defaultdict(set)
+    blocked_pushes = Counter()
+    legal_pushes = Counter()
+    for node in reached:
+        for direction in v.DIRECTIONS:
+            target, gate = puzzle.step(node, direction)
+            if target:
+                back[target].add(node)
+            if gate is not None:
+                (legal_pushes if target else blocked_pushes)[gate] += 1
+    exits = {node for node in reached if node[:2] in puzzle.doors}
+    safe = v.flood(exits, back.__getitem__)
+    can_reach_corwin = v.flood({node for node in reached if node[:2] == puzzle.goal}, back.__getitem__)
+    # Native Continue preserves the temporary vane orientations.
+    # Entry from town resets at the mats, the same starts used by this sweep.
+    suspects = reached - (safe & can_reach_corwin)
+
+    required = ("Finch", "Shear", "Kite", "Sidra")
+    trainers = (*required, "Eider")
+    sights = {name: {point[1:] for point in v.trainer_sight_tiles(area, f"{area.name}_{name}", "0")}
+              for name in trainers}
+
+    def can_reach(allowed, avoid=()):
+        forbidden = set(avoid).union(*(sight for name, sight in sights.items() if name not in allowed))
+        reachable = v.flood(starts, lambda node: (target for direction in v.DIRECTIONS
+                                               if (target := puzzle.step(node, direction, forbidden)[0])))
+        return any(node[:2] == puzzle.goal for node in reachable)
+
+    for name in required:
+        if can_reach(set(trainers) - {name}):
+            raise ValueError(f"Highmoor Gym: a route skips {name}'s required fight")
+    if not can_reach(required):
+        raise ValueError("Highmoor Gym: Eider cannot be skipped")
+    idle = set(range(len(puzzle.gates))) - legal_pushes.keys()
+    if idle:
+        raise ValueError(f"Highmoor Gym: vanes without a legal push: {[(i, puzzle.gates[i][:2]) for i in sorted(idle)]}")
+
+    route = puzzle.path(min(starts), lambda node: node[:2] == puzzle.goal, sights["Eider"])
+    print(f"Highmoor Gym: {len(reached)} directed states, route of {len(route)} steps and "
+          f"{sum(gate is not None for _, _, gate in route)} pushes, "
+          f"{sum(blocked_pushes.values())} blocked pushes, {len(suspects)} suspect states.", flush=True)
+    return {
+        "starts": sorted(starts), "reachable_nodes": len(reached),
+        "exit_reachable_nodes": len(safe), "corwin_reachable_nodes": len(can_reach_corwin),
+        "shortest_route_steps": len(route), "pushes_on_shortest_route": sum(gate is not None for _, _, gate in route),
+        "legal_pushes_by_vane": dict(legal_pushes), "blocked_pushes_by_vane": dict(blocked_pushes),
+        "reached_maps": [area.id], "reason": "No directed route to town or Corwin after a push or Continue.",
+        "suspect_cells": {area.name: sorted(suspects)} if suspects else {},
+    }
+
+
 def check_story(audit):
     v = audit.v
     results = {}
@@ -483,6 +539,7 @@ def check_story(audit):
         results["old_pair_open" if open_ else "old_pair_closed"] = result
     results.update(check_wrackford_gym(v, maps))
     results.update(check_copperhold_relay_hall(v, maps))
+    results["highmoor_weather_vanes"] = check_highmoor_vanes(v, maps)
     return results, sorted(excluded - {*v.VICTORY_ROAD_MAPS, *v.GULLS_REST_MAPS,
                                        v.FARWATER_SHOALS, v.NEWMOON_ISLET, v.SALVAGE_RIG,
                                        v.VICTORY_STRAIT, trench, *v.DROWNED_GAUGE_FLOORS, *v.OLD_PAIR_MAPS})
