@@ -106,6 +106,11 @@ Vic's save (b619cf16) carried over in Sol's checks and is unchanged on the Deskt
 
 Vic's save (b619cf16) carried over in Sol's checks and is unchanged on the Desktop. The guide was rebuilt from FB16 (73 maps). Backups of the FB15 ROM and the save are in `.local/qa/claude-length/desktop-backup-s3/`; the old guide backup stopped on an iCloud-evicted sprite and was skipped, because the guide regenerates. Vic can now play through Badge 8.
 
+**FB20, Sleetfold forecourt fix (ROM 1366964b, source b7972750, `RELEASE=1`), installed 12-05.**
+- Sleetfold: the grass in front of the Storm Station no longer stops you. Seven tiles kept the raised height of the Emerald building they were copied from. Two strips nobody could reach are now closed off. Found in Sol's blind check of the length-pass maps.
+- From FB20 on, fix builds are **release builds**. FB5–FB19 were development builds with the debug menus (R+Start on the map, Select in battle) still active. Vic never used them (12-05). In the release build they're compiled out.
+- Vic's save (c2ea47a4) carried over in Sol's check and in Claude's release-ROM check, and it is unchanged on the Desktop. Backup of the FB19 ROM and the save: `.local/qa/claude-length/desktop-backup-fb20/`. Guide rebuilt from FB20.
+
 **FB19, small polish (ROM 6443ec4c, source 4701c79d), installed 12-05.**
 - Icehouse: the two gauges Mina sends you to are now visible instrument stands, one on the north wall and one by the exit.
 - Sleetfold clinic: the clerk has a separate shop counter, like the other late-game clinics.

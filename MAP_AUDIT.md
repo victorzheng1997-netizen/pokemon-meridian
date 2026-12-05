@@ -1703,3 +1703,18 @@ Layouts `f35dba4b` (Claude), wiring `4701c79d` (Business Sol), ROM FB19 `6443ec4
 - **Salvage Barge Cabin V 8→9:** a second life ring on the wall and a bin in the far corner fill the empty right half.
 - **Story:** BRIGID now hands over her storm log, and IONA (or the chart keeper after the shutdown) reads it once at the Crown Landing Chart House, points to HUSH TRENCH and gives a Max Repel. The lines fit the existing lamp-and-stones directions.
 
+## Claude review: Sol's slice 9 blind check and FB20 (2026-12-05)
+
+Business Sol blind-scored the 16 length-pass and FB18–19 maps on FB19 ([report](.local/qa/sol-second-check/slice-9.md)). All ROM layouts match the commits. Both lanes of every new seam pass both ways, every warp round-trips, and the head-clipping scan finds only PC doors. Fifteen maps cleared 8 in every category. The one gap of 2 or more was **Sleetfold Village C 7 / F 7**.
+
+- **Sleetfold (FB20, `b7972750`).** Sol was right. The Weather Institute stamp kept Route 119's plateau elevation 4 on seven walkable cells: (24–25, 11–12), (17–18, 12) and (22, 12). This map's ground is 3, so the forecourt grass stopped the player. All seven are now elevation 3. Their metatiles are covered-layer, so heads still draw correctly. The unreachable strips (2–37, 2) and (24–33, 25) are now blocked. The save lock shows only these 53 cells changed. A flood fill from the west seam reaches every walkable cell. On FB20 the validator, smoke and escape audit pass (0 suspect cells). Sol's native recheck ([report](.local/qa/fb20/REPORT.md)) passed: the forecourt both ways, the Station door, both seams, Continue fallback from saves seeded on the blocked cells, and Vic's save carry-over. **Sol re-scores C 9 / F 9,** which matches the table. FB20 installed as a `RELEASE=1` build (`1366964b`).
+- **Held for the final 9 pass (each under a 2-point gap, no map below 8):**
+  - Isolated Continue pockets that normal play can't reach: Sleetfold House 1 (8–9, 1), Windbreak's lower rim (4–13, 23), and the Icehouse terrace tops (6–7, 7–8), (6, 9) and (15, 9–10). Block them the same way, with a fallback check.
+  - Six trainer sight lines end at scenery (Tamsin, Ailsa, Tove, Astrid, Orla, Asta). All six still start their battle from the last clear tile. Shorten the configured ranges.
+  - Polish notes:
+    - the Mast Yard sheds read as enterable;
+    - Sleetfold's south spur at (19, 25) is empty;
+    - Frostline's crag foot at (57, 18–19) and its regular shelf edges need work;
+    - the Icehouse's three stands share one metatile.
+  - Sol's tree-join and Frostline-corner proposals are dropped, because native references support the current tiles.
+
