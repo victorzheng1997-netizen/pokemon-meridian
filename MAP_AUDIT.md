@@ -145,6 +145,7 @@ These are the latest category scores per map, collected from every category tabl
 | Crown Landing battle hall | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing House A | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing House B | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Salvage Barge Cabin | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-fb18-salvage-barge-cabin-2026-12-05) |
 
 Some smaller interiors were scored as one overall number before category ratings existed, such as several clinics and houses. Every one of them is at 8 or above, according to the [8/10 gate review](MAP_AUDIT_ARCHIVE.md#shipping-records-and-the-810-gate-2026-11-20). Give each one a category row the next time it changes.
 
@@ -1678,3 +1679,18 @@ Checks:
 - **Signal Tower 3F** keeps 9: the only change is the Space Center up-stair at (6–8,0–1). **4F** reuses the tower's machine as the antenna feed, with observation windows and a rail over HUSH TRENCH, chart tables and the bearing desk.
 
 Every new map and category clears 8. Sol's blind second check of the slice 2 and slice 3 maps is still open, as is the full campaign pacing (Task 17).
+
+## Claude review: FB18 Salvage Barge Cabin (2026-12-05)
+
+New 14×9 crew bunk room behind the barge deck cabin's two doors (run note 11). Layout `ab2f8fa2` (Claude), wiring `0af63c24` (Sol), ROM FB18 `5ed38c56`.
+
+- **T 9:** built entirely from S.S. Tidal cabin pieces: wall-mounted bunks with headboard shelves, life ring, desk, table with two chairs, bin, two exit mats. Wall shadows follow vanilla rows.
+- **V 8:** reads as a crew room, but the right half below the desk is plain floor apart from the item ball. Final-pass idea: a second bin or crate.
+- **W 9:** matches the deck cabin outside. The two mats line up with the two deck doors.
+- **N 9:** both doors and all four mat cells round-trip (Sol's mGBA run). Small room, no dead pockets.
+- **R 8:** an Ether and the SLUICE crew log, which ties into the canister scenes in the Dry Dock and Hold.
+- **C 9 / F 9:** walkable cells match the art; save, repeat Continue and the invalid-coordinate fallback pass.
+- **G 9:** Emerald cabin assembly and arrow-warp mats.
+
+Also checked in mGBA on FB18 (`.local/qa/claude-fb18/`): heads draw over the Wrackford crates (salvager at 30,14 and the player) and over the Coldrun pool rim. Fogwatch (21,14) is now the stall corner 0x227, walkable like the west stall and Slateport's.
+
