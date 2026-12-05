@@ -78751,3 +78751,336 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  
  // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
  #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9701,10 +9701,10 @@
+     {
+       "id": "LAYOUT_MERIDIAN_WRACKFORD_GYM",
+       "name": "MeridianWrackfordGym_Layout",
+-      "width": 18,
+-      "height": 17,
+-      "primary_tileset": "gTileset_Building",
+-      "secondary_tileset": "gTileset_SootopolisGym",
++      "width": 52,
++      "height": 60,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_InsideShip",
+       "border_filepath": "data/layouts/MeridianWrackfordGym/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianWrackfordGym/map.bin",
+       "layout_version": "emerald"
+@@ -11034,6 +11034,17 @@
+       "border_filepath": "data/layouts/MeridianFogwatchNetLoft/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianFogwatchNetLoft/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_WRACKFORD_GYM_ARENA",
++      "name": "MeridianWrackfordGymArena_Layout",
++      "width": 18,
++      "height": 17,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_SootopolisGym",
++      "border_filepath": "data/layouts/MeridianWrackfordGymArena/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianWrackfordGymArena/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1336,6 +1336,7 @@
+     "MeridianFogwatchKeepers",
+     "MeridianFogwatchHomeWest",
+     "MeridianFogwatchHomeEast",
+-    "MeridianFogwatchNetLoft"
++    "MeridianFogwatchNetLoft",
++    "MeridianWrackfordGymArena"
+   ]
+ }
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -304,6 +304,7 @@
+ 	.include "data/maps/MeridianFogwatchHomeWest/scripts.inc"
+ 	.include "data/maps/MeridianFogwatchHomeEast/scripts.inc"
+ 	.include "data/maps/MeridianFogwatchNetLoft/scripts.inc"
++	.include "data/maps/MeridianWrackfordGymArena/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1137,8 +1137,14 @@
+ #define TRAINER_MERIDIAN_LENGTH_FROSTLINE_08                     1106
+ #define TRAINER_MERIDIAN_LENGTH_COLDRUN_JUNIOR_1                 1107
+ 
+-#define TRAINERS_COUNT_EMERALD     1108
+-#define MAX_TRAINERS_COUNT_EMERALD 1108
++#define TRAINER_MERIDIAN_WRACKFORD_JUNIOR_NERI                     1108
++#define TRAINER_MERIDIAN_WRACKFORD_JUNIOR_MARA                     1109
++#define TRAINER_MERIDIAN_WRACKFORD_JUNIOR_DAX                      1110
++#define TRAINER_MERIDIAN_WRACKFORD_JUNIOR_INEZ                     1111
++#define TRAINER_MERIDIAN_WRACKFORD_JUNIOR_BRAM                     1112
++
++#define TRAINERS_COUNT_EMERALD     1113
++#define MAX_TRAINERS_COUNT_EMERALD 1113
+ 
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1751,6 +1751,12 @@
+ #define FLAG_MERIDIAN_FOGWATCH_KEEPER_GIFT                      0x996
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_FOGWATCH_PASSHO_BERRY         0x997
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_FOGWATCH_LURE_BALL            0x998
++#define FLAG_MERIDIAN_WRACKFORD_NERI_DEFEATED                    0x999
++#define FLAG_MERIDIAN_WRACKFORD_MARA_DEFEATED                    0x99A
++#define FLAG_MERIDIAN_WRACKFORD_DAX_DEFEATED                     0x99B
++#define FLAG_MERIDIAN_WRACKFORD_INEZ_DEFEATED                    0x99C
++#define FLAG_MERIDIAN_WRACKFORD_BRAM_DEFEATED                    0x99D
++#define FLAG_VISITED_MERIDIAN_WRACKFORD_HULL                     0x99E
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1119,6 +1119,17 @@
+         return FLAG_MERIDIAN_DOUBLE_HUSH;
+     case TRAINER_MERIDIAN_DOUBLE_SLUICE_CINDER:
+         return FLAG_MERIDIAN_DOUBLE_SLUICE_CINDER;
++    // These juniors use the permanent bits appended after the length-pass story flags.
++    case TRAINER_MERIDIAN_WRACKFORD_JUNIOR_NERI:
++        return FLAG_MERIDIAN_WRACKFORD_NERI_DEFEATED;
++    case TRAINER_MERIDIAN_WRACKFORD_JUNIOR_MARA:
++        return FLAG_MERIDIAN_WRACKFORD_MARA_DEFEATED;
++    case TRAINER_MERIDIAN_WRACKFORD_JUNIOR_DAX:
++        return FLAG_MERIDIAN_WRACKFORD_DAX_DEFEATED;
++    case TRAINER_MERIDIAN_WRACKFORD_JUNIOR_INEZ:
++        return FLAG_MERIDIAN_WRACKFORD_INEZ_DEFEATED;
++    case TRAINER_MERIDIAN_WRACKFORD_JUNIOR_BRAM:
++        return FLAG_MERIDIAN_WRACKFORD_BRAM_DEFEATED;
+     }
+ 
+     STATIC_ASSERT(MERIDIAN_DOUBLE_REMATCH_FLAGS_END - MERIDIAN_DOUBLE_REMATCH_FLAGS_START
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -23011,3 +23011,109 @@
+ 
+ Tentacool
+ Level: 19
++
++=== TRAINER_MERIDIAN_WRACKFORD_JUNIOR_NERI ===
++Name: NERI
++Class: Fisherman
++Pic: Fisherman
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Wooper
++Level: 28
++Ability: Water Absorb
++- Mud Shot
++- Yawn
++- Aqua Tail
++
++Shellos
++Level: 28
++Ability: Storm Drain
++- Water Pulse
++- Ancient Power
++- Recover
++
++=== TRAINER_MERIDIAN_WRACKFORD_JUNIOR_MARA ===
++Name: MARA
++Class: Pokefan
++Pic: Pokefan F
++Gender: Female
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Luvdisc
++Level: 28
++- Water Pulse
++- Draining Kiss
++- Wish
++
++Alomomola
++Level: 28
++- Aqua Jet
++- Aqua Ring
++- Protect
++- Water Pulse
++
++=== TRAINER_MERIDIAN_WRACKFORD_JUNIOR_DAX ===
++Name: DAX
++Class: Sailor
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Panpour
++Level: 28
++- Scald
++- Bite
++- Rock Tomb
++
++Simipour
++Level: 28
++- Scald
++- Ice Beam
++- Bite
++
++=== TRAINER_MERIDIAN_WRACKFORD_JUNIOR_INEZ ===
++Name: INEZ
++Class: Swimmer F
++Pic: Swimmer F
++Gender: Female
++Music: Swimmer
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Tentacool
++Level: 28
++- Wrap
++- Bubble Beam
++- Acid
++
++Shellder
++Level: 28
++- Whirlpool
++- Ice Shard
++- Aurora Beam
++
++=== TRAINER_MERIDIAN_WRACKFORD_JUNIOR_BRAM ===
++Name: BRAM
++Class: Sailor
++Pic: Sailor
++Gender: Male
++Music: Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Carvanha
++Level: 28
++Ability: Rough Skin
++- Aqua Jet
++- Ice Fang
++- Bite
++
++Krabby
++Level: 28
++Ability: Hyper Cutter
++- Metal Claw
++- Stomp
++- Knock Off
++- Bubble Beam
+diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -1125,6 +1125,12 @@
+             warpEventId = GetWarpEventAtMapPosition(&gMapHeader, position);
+             if (warpEventId != WARP_ID_NONE && IsWarpMetatileBehavior(metatileBehavior) == TRUE)
+             {
++                // Inside Renn's Hull, animated doors are arrival points. The
++                // sign scripts are the only way through a guarded hatch.
++                if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_WRACKFORD_GYM)
++                 && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM))
++                    return FALSE;
++
+                 // An active Safari visit ends only after confirming at the lodge door.
+                 if (GetSafariZoneFlag()
+                  && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS)
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2284,6 +2284,65 @@
+         || FlagGet(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG);
+ }
+ 
++// Each additional Gym floor resolves a blocked Continue to its town entrance.
++static s16 GetMeridianGymEntranceMap(u8 group, u8 map)
++{
++    if (group != MAP_GROUP(MAP_MERIDIAN_WRACKFORD_GYM))
++        return -1;
++
++    switch (map)
++    {
++    case MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM_ARENA):
++        return MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM);
++    case MAP_NUM(MAP_MERIDIAN_SALTWICK_GYM):
++    case MAP_NUM(MAP_MERIDIAN_REEDBUD_GYM):
++    case MAP_NUM(MAP_MERIDIAN_CINDER_GYM):
++    case MAP_NUM(MAP_MERIDIAN_BELLMOUTH_GYM):
++    case MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM):
++    case MAP_NUM(MAP_MERIDIAN_COPPERHOLD_GYM):
++    case MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM):
++    case MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM):
++        return map;
++    default:
++        return -1;
++    }
++}
++
++static bool32 ResolveMeridianGymContinue(const struct WarpData *resume, bool32 pending)
++{
++    s16 entrance = GetMeridianGymEntranceMap(resume->mapGroup, resume->mapNum);
++    if (entrance < 0)
++        return FALSE;
++
++    const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(resume->mapGroup, resume->mapNum);
++    const struct MapLayout *layout = pending ? header->mapLayout : gMapHeader.mapLayout;
++    struct Coords16 position = gSaveBlock1Ptr->pos;
++    if (pending)
++    {
++        position = (struct Coords16){resume->x, resume->y};
++        if (resume->warpId >= 0 && resume->warpId < header->events->warpCount)
++            position = (struct Coords16){header->events->warps[resume->warpId].x,
++                                         header->events->warps[resume->warpId].y};
++    }
++
++    // Old Hull coordinates can coincide with playable rooms beyond the
++    // gangway. Re-enter once to load the new map and its relocated crew.
++    bool32 wrackford = entrance == MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM);
++    bool32 legacyHull = wrackford && resume->mapNum == entrance
++                     && !FlagGet(FLAG_VISITED_MERIDIAN_WRACKFORD_HULL)
++                     && (!pending || resume->warpId < 0 || resume->warpId > 1);
++    bool32 beyondGangway = wrackford && !FlagGet(FLAG_MERIDIAN_DOCK_BRIDGE)
++                         && (resume->mapNum != entrance || position.y < 48);
++    if (!legacyHull && !beyondGangway
++     && position.x >= 0 && position.x < layout->width && position.y >= 0 && position.y < layout->height
++     && !UNPACK_COLLISION(layout->map[position.y * layout->width + position.x]))
++        return FALSE;
++
++    ClearContinueGameWarpStatus();
++    SetWarpDestinationToMapWarp(resume->mapGroup, entrance, 0);
++    return TRUE;
++}
++
+ static bool32 SetContinueGameDestination(void)
+ {
+     const struct WarpData *location = &gSaveBlock1Ptr->location;
+@@ -2332,6 +2391,9 @@
+         SetWarpDestinationForTeleport();
+         return TRUE;
+     }
++
++    if (ResolveMeridianGymContinue(resume, UseContinueGameWarp()))
++        return TRUE;
+ 
+     // A pending Continue warp by coordinates gets the same cell check as a
+     // saved position. A warp by slot number resolves through the map's warps.
+@@ -2411,7 +2473,7 @@
+         [MAP_NUM(MAP_MERIDIAN_WRACKFORD)] = {5, 15},
+         [MAP_NUM(MAP_MERIDIAN_DRY_DOCK)] = {5, 16},
+         [MAP_NUM(MAP_MERIDIAN_WRACKFORD_CLINIC)] = {7, 5},
+-        [MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM)] = {8, 13},
++        [MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM)] = {25, 59},
+         [MAP_NUM(MAP_MERIDIAN_WRACKYARD)] = {6, 22},
+         [MAP_NUM(MAP_MERIDIAN_COPPERHOLD)] = {4, 22},
+         [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_CLINIC)] = {7, 5},

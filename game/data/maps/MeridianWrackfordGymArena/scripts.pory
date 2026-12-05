@@ -1,0 +1,52 @@
+mapscripts MeridianWrackfordGymArena_MapScripts {}
+
+script MeridianWrackfordGym_Leda {
+    trainerbattle_single(TRAINER_MERIDIAN_LEDA, MeridianWrackfordGym_LedaIntro, MeridianWrackfordGym_LedaLost)
+    msgbox(format("Shellos has different forms on different coasts. Ours fits right in by the wharf."), MSGBOX_NPC)
+}
+
+text MeridianWrackfordGym_LedaIntro {
+    format("I teach the deck crew to swim. My Shellos takes a little more convincing.")
+}
+
+text MeridianWrackfordGym_LedaLost {
+    "Good thing I can float."
+}
+
+script MeridianWrackfordGym_Renn {
+    trainerbattle_single(TRAINER_MERIDIAN_RENN, MeridianWrackfordGym_RennIntro, MeridianWrackfordGym_RennLost, NULL, NO_MUSIC)
+    lock
+    faceplayer
+    if (!flag(FLAG_BADGE05_GET)) {
+        setflag(FLAG_BADGE05_GET)
+        playfanfare(MUS_OBTAIN_BADGE)
+        msgbox(format("RENN handed you the DOCK BADGE!"))
+        waitfanfare
+        msgbox(format("You read the current. That's what keeps a crew on its feet.\pI'll keep watch at berth three. The yard road's clear now. Follow it north to COPPERHOLD CITY."))
+        call(MeridianWrackfordGym_GiveTM)
+    } elif (!flag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED)) {
+        call(MeridianWrackfordGym_GiveTM)
+    } else {
+        msgbox(format("I'll watch berth three. The road north through WRACKYARD is clear."))
+    }
+    release
+}
+
+script(local) MeridianWrackfordGym_GiveTM {
+    giveitem(ITEM_TM_WATER_PULSE)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED)
+        msgbox(format("Water Pulse can leave a foe confused. Try it next time the tide turns against you."))
+    } else {
+        msgbox(format("Your Bag's full. I'll keep the TM here for you."))
+    }
+    return
+}
+
+text MeridianWrackfordGym_RennIntro {
+    format("Good eye spotting that cable. I'll send a crew down when we're done here.\pA dock changes with the tide. Let's see how your team handles the current!")
+}
+
+text MeridianWrackfordGym_RennLost {
+    "You read that current well.\pCome see me for your badge."
+}

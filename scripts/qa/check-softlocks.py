@@ -132,12 +132,14 @@ class EscapeGraph:
     Interactive changes to the state belong in separate snapshots.
     """
 
-    def __init__(self, validator, maps, flags, moved, blocked, *, surf=False, included=None, opened=()):
+    def __init__(self, validator, maps, flags, moved, blocked, *, surf=False, included=None, opened=(),
+                 hatch_routes=None):
         self.v, self.maps = validator, maps
         self.surf = surf
         self.included = set(maps) if included is None else included
         self.blocked = set(blocked)
         self.opened = set(opened)
+        self.hatches = {tile: warp for tile, (guard, warp) in (hatch_routes or {}).items() if guard in flags}
         self.old_pair_doors = {tile: door for tile, (_, flag, _, door) in validator.OLD_PAIR_ENTRANCES.items()
                                if flag in flags}
         for area in maps.values():
@@ -220,6 +222,8 @@ class EscapeGraph:
             return None
         event = area.warp_tiles.get((nx, ny))
         if event and target_behavior == self.v.ANIMATED_DOOR:
+            if self.v.wrackford_hatch(area, nx, ny):
+                return None
             return self.warp(event, elevation) if direction == (0, -1) else None
         if event and not solid and target_behavior in STEP_WARPS:
             if self.move(tile, direction, elevation):
@@ -234,6 +238,8 @@ class EscapeGraph:
             if target := self.directed_step(node, forced, behavior):
                 yield target
                 return
+        if (hatch := self.hatches.get(node[:3])) and (target := self.warp(hatch, node[3])):
+            yield target
         for direction in self.v.DIRECTIONS.values():
             if target := self.directed_step(node, direction, behavior):
                 yield target
@@ -258,6 +264,46 @@ class EscapeGraph:
         return {"starts": sorted(starts), "reachable_nodes": len(reached), "exit_reachable_nodes": len(safe),
                 "reached_maps": sorted({aid for aid, *_ in reached}),
                 "suspect_cells": {area: sorted(cells) for area, cells in sorted(bad.items())}}
+
+
+def check_wrackford_gym(v, maps):
+    hull, arena = maps[v.WRACKFORD_GYM], maps[v.WRACKFORD_ARENA]
+    routes = v.wrackford_hatch_routes(maps)
+    town = {v.warp_landing(maps, hull.warps[0])}
+    included = {hull.id, arena.id, "MAP_MERIDIAN_WRACKFORD"}
+    gangway = {(hull.id, event["x"], event["y"]) for event in hull.warps[:2]}
+    mats = {(area.id, warp["x"], warp["y"]) for area in (hull, arena)
+            for warp in area.warps if area.behavior(warp["x"], warp["y"]) == 0x65}
+    results = {}
+    trainer = "TRAINER_MERIDIAN_WRACKFORD_JUNIOR_"
+    # With no forward edges, every entry lane must still return to town.
+    cases = [("return_from_every_mat", set(), mats, False),
+             ("closed_no_logs", set(), gangway, False),
+             ("logs_before_winch", {v.DOCK_LOGS}, gangway, False)]
+    for deck_one, deck_two in (("IVA", "NERI"), ("IVA", "MARA"), ("ORLA", "MARA"), ("ORLA", "DAX")):
+        for deck_three in ("INEZ", "BRAM"):
+            label = f"{deck_one.lower()}_{deck_two.lower()}_{deck_three.lower()}"
+            flags = {v.DOCK_LOGS, v.DOCK_BRIDGE}
+            for name in (deck_one, deck_two, deck_three):
+                cases.append((f"{label}_before_{name.lower()}", flags.copy(), gangway, False))
+                flags.add(trainer + name)
+            cases.append((label, flags, gangway, True))
+
+    for label, flags, seeds, should_reach_arena in cases:
+        graph = EscapeGraph(v, maps, flags, {}, (), included=included, hatch_routes=routes)
+        result = graph.escape(seeds, town)
+        if label != "return_from_every_mat":
+            if (arena.id in result["reached_maps"]) != should_reach_arena:
+                raise ValueError(f"Wrackford Gym {label}: unexpected arena reachability")
+            if v.DOCK_BRIDGE not in flags and result["reachable_nodes"] != EscapeGraph(
+                v, maps, flags, {}, (), included=included
+            ).escape(gangway, town)["reachable_nodes"]:
+                raise ValueError(f"Wrackford Gym {label}: a hatch bypasses the winch")
+        result["flags"] = sorted(flags)
+        result["reason"] = "No directed path back to Wrackford through the return mats."
+        results["wrackford_gym_" + label] = result
+    print(f"Wrackford Gym: {len(cases)} directed hatch and return states, including all eight routes.", flush=True)
+    return results
 
 
 def check_story(audit):
@@ -371,6 +417,7 @@ def check_story(audit):
         result["flags"] = sorted(stage_flags)
         result["reason"] = "No directed path from the Old Pair approaches or chambers to a mainland heal point."
         results["old_pair_open" if open_ else "old_pair_closed"] = result
+    results.update(check_wrackford_gym(v, maps))
     return results, sorted(excluded - {*v.VICTORY_ROAD_MAPS, *v.GULLS_REST_MAPS,
                                        v.FARWATER_SHOALS, v.NEWMOON_ISLET, v.SALVAGE_RIG,
                                        v.VICTORY_STRAIT, trench, *v.DROWNED_GAUGE_FLOORS, *v.OLD_PAIR_MAPS})

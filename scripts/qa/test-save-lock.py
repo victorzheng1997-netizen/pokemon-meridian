@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression checks for the append-only length-pass save bank."""
+"""Regression checks for append-only save identifiers and Gym walkability."""
 
 from copy import deepcopy
 import unittest
@@ -71,6 +71,41 @@ class LengthBankTest(unittest.TestCase):
         later["constants"]["TRAINERS_COUNT_EMERALD"] += 1
         self.assertTrue(any(error.startswith("constants.TRAINERS_COUNT_EMERALD:")
                             for error in changes(self.candidate, later)))
+
+    def test_appended_trainer_needs_a_fresh_permanent_defeat_bit(self):
+        base = self.candidate | {"trainer_flag_overrides": {}}
+        updated = deepcopy(base)
+        updated["trainers"]["TRAINER_JUNIOR"] = 1108
+        updated["constants"]["TRAINERS_COUNT_EMERALD"] = 1109
+        updated["flags"]["FLAG_JUNIOR_DEFEATED"] = 0x984
+        updated["trainer_flag_overrides"]["TRAINER_JUNIOR"] = 0x984
+        self.assertEqual(changes(base, updated), [])
+        updated["trainer_flag_overrides"]["TRAINER_JUNIOR"] = 0x983
+        self.assertTrue(any(error.startswith("trainers.TRAINER_JUNIOR:")
+                            for error in changes(base, updated)))
+
+    def test_gym_exception_only_allows_walkability_changes(self):
+        gym = "MeridianWrackfordGym"
+        route = "MeridianFoghornWalk"
+        town_warp = [0, 0, 0, 1, 9, 75]
+        base = self.candidate | {
+            "map_groups": {"meridian": 75},
+            "gym_walkability_exceptions": [gym],
+            "maps": {
+                gym: {"id": [75, 1], "layout": 1, "walkability": ["33"],
+                      "objects": [], "warps": [town_warp]},
+                route: {"id": [75, 2], "layout": 2, "walkability": ["33"],
+                        "objects": [], "warps": []},
+            },
+        }
+        updated = deepcopy(base)
+        updated["maps"][gym]["walkability"] = ["#3"]
+        self.assertEqual(changes(base, updated), [])
+        updated["maps"][gym]["warps"][0][3] = 2
+        updated["maps"][route]["walkability"] = ["#3"]
+        errors = changes(base, updated)
+        for prefix in (f"maps.{gym}.warps[0]:", f"maps.{route}.walkability:"):
+            self.assertTrue(any(error.startswith(prefix) for error in errors), errors)
 
 
 if __name__ == "__main__":

@@ -19,6 +19,13 @@ DEFAULT_LOCK = ROOT / "docs/phase7/save_lock.json"
 SCHEMA_VERSION = 2
 BLOCKED = "#"
 UNUSED_FLAG = re.compile(r"FLAG_UNUSED_(0x[\dA-Fa-f]+)$")
+# Keep this list in step with GetMeridianGymEntranceMap in the engine.
+GYM_WALKABILITY_EXCEPTIONS = frozenset(
+    "Meridian" + name for name in (
+        "SaltwickGym", "ReedbudGym", "CinderGym", "BellmouthGym", "WrackfordGym",
+        "CopperholdGym", "HighmoorGym", "ColdrunGym", "WrackfordGymArena",
+    )
+)
 
 PREFIXES = {
     "flags": "FLAG_", "vars": "VAR_", "trainers": "TRAINER_",
@@ -439,6 +446,7 @@ def extract(build):
     for kind, names in categories.items():
         contract[kind] = {name: values[name] for name in names}
     contract.update(specials=specials, script_slots=opcodes, map_groups=group_ids, maps=maps,
+                    gym_walkability_exceptions=sorted(GYM_WALKABILITY_EXCEPTIONS & maps.keys()),
                     structures={name: layouts[name] for name in SAVED_STRUCTS},
                     flash=save_geometry(build, layouts, values),
                     regional_dex=[row[0] | row[1] << 16 for row in compiled_rows(build, "sHoennToNationalOrder", 4)],
@@ -535,7 +543,28 @@ def changes(locked, current):
                      and not LENGTH_BANK_CONSTANTS.keys() & locked["constants"].keys())
     if expanding:
         locked = with_length_bank(locked)
+    gym_exceptions = set(current.get("gym_walkability_exceptions", ()))
+    if not set(locked.get("gym_walkability_exceptions", ())) <= gym_exceptions <= GYM_WALKABILITY_EXCEPTIONS:
+        errors.append("gym_walkability_exceptions: unexpected or removed Gym exemption")
     has_length_bank = LENGTH_BANK_CONSTANTS.keys() <= locked["constants"].keys()
+    trainer_count = locked["constants"].get("TRAINERS_COUNT_EMERALD", 0)
+    old_trainers = locked.get("trainers", {})
+    added_trainers = {name: number for name, number in current.get("trainers", {}).items()
+                      if name not in old_trainers and number >= trainer_count}
+    old_flag_values = set(locked.get("flags", {}).values())
+    new_flag_values = set(current.get("flags", {}).values()) - old_flag_values
+    defeat_flags = current.get("trainer_flag_overrides", {})
+    override_counts = Counter(defeat_flags.values())
+    length_bank_end = locked["constants"].get("MERIDIAN_LENGTH_FLAGS_END", 0)
+    old_flag_tail = max((flag for flag in old_flag_values if flag <= length_bank_end), default=0)
+
+    def appended_defeat_flag(name, flag):
+        return (name in added_trainers and flag in new_flag_values
+                and old_flag_tail < flag <= length_bank_end and override_counts[flag] == 1)
+
+    count_extends = (bool(added_trainers)
+                     and sorted(added_trainers.values()) == list(range(trainer_count, trainer_count + len(added_trainers)))
+                     and all(appended_defeat_flag(name, defeat_flags.get(name)) for name in added_trainers))
 
     def fixed(path, old, new):
         if old != new:
@@ -570,9 +599,10 @@ def changes(locked, current):
                 continue
             for key in ("id", "layout"):
                 fixed(f"maps.{name}.{key}", row[key], new[name][key])
-            issue = walkability_change(row["walkability"], new[name]["walkability"])
-            if issue:
-                errors.append(f"maps.{name}.walkability: {issue}")
+            if name not in gym_exceptions:
+                issue = walkability_change(row["walkability"], new[name]["walkability"])
+                if issue:
+                    errors.append(f"maps.{name}.walkability: {issue}")
             prefix(f"maps.{name}.warps", row["warps"], new[name]["warps"], limit=128)
             prior = max((obj[0] for obj in row["objects"]), default=0)
             objects = new[name]["objects"]
@@ -600,7 +630,7 @@ def changes(locked, current):
     sentinels = {
         "species": {"SPECIES_SHINY_TAG", "SPECIES_EGG", "SPECIES_CUSTOM_START", "SPECIES_CUSTOM_END"},
     }
-    for key in locked.keys() ^ current.keys():
+    for key in (locked.keys() ^ current.keys()) - {"gym_walkability_exceptions"}:
         errors.append(f"{key}: save lock schema changed")
     for key in locked.keys() & current.keys():
         old, new = locked[key], current[key]
@@ -638,8 +668,9 @@ def changes(locked, current):
             if key == "trainers" and has_length_bank:
                 first = locked["constants"]["MERIDIAN_LENGTH_TRAINER_FIRST"]
                 last = locked["constants"]["MERIDIAN_LENGTH_TRAINER_LAST"]
-                mapping(key, old, new, lambda name, value: first <= value <= last and at_end(name, value))
-                if expanding and set(additions.values()) != set(range(first, last + 1)):
+                mapping(key, old, new, lambda name, value: at_end(name, value)
+                        and (first <= value <= last or count_extends and name in added_trainers))
+                if expanding and {value for value in additions.values() if value <= last} != set(range(first, last + 1)):
                     errors.append("trainers: the length bank must reserve every Trainer ID in its range")
             else:
                 mapping(key, old, new, lambda name, value: index(value) not in taken and at_end(name, value))
@@ -652,7 +683,13 @@ def changes(locked, current):
             ids = {(obj[0], obj[1]) for row in current["maps"].values() for obj in row["objects"]}
             mapping(key, old, new, lambda name, value: (value, name) in ids)
         elif key == "constants":
+            if count_extends:
+                old = old | {"TRAINERS_COUNT_EMERALD": trainer_count + len(added_trainers)}
             mapping(key, old, new)
+        elif key == "trainer_flag_overrides":
+            mapping(key, old, new, appended_defeat_flag)
+        elif key == "gym_walkability_exceptions":
+            continue
         elif key == "structures":
             for name in old.keys() | new.keys():
                 if name not in old or name not in new:

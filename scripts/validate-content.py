@@ -33,6 +33,9 @@ QUARRY_PORTAL = ("MAP_MERIDIAN_OLD_QUARRY_ROAD", 11, 9)
 SIGNAL_BADGE = "FLAG_BADGE04_GET"
 DOCK_BADGE = "FLAG_BADGE05_GET"
 DOCK_LOGS = "FLAG_MERIDIAN_DOCK_LOGS"
+DOCK_BRIDGE = "FLAG_MERIDIAN_DOCK_BRIDGE"
+WRACKFORD_GYM = "MAP_MERIDIAN_WRACKFORD_GYM"
+WRACKFORD_ARENA = "MAP_MERIDIAN_WRACKFORD_GYM_ARENA"
 COPPER_BADGE = "FLAG_BADGE06_GET"
 SUMMIT_BADGE = "FLAG_BADGE07_GET"
 HIGHMOOR_SURVEY = "FLAG_MERIDIAN_HIGHMOOR_SURVEY"
@@ -98,6 +101,8 @@ TIDE_WELLS_DOOR = (DROWNED_GAUGE_B1F, 30, 25)
 LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
 # These interiors have no wild encounters, including on native encounter tiles.
 NO_WILD_ENCOUNTERS = {
+    # The Hull's InsideShip grating has the indoor encounter behavior.
+    WRACKFORD_GYM,
     "MAP_MERIDIAN_SALVAGE_BARGE_DECK",
     "MAP_MERIDIAN_SALVAGE_BARGE_HOLD",
     "MAP_MERIDIAN_SALVAGE_BARGE_CABIN",
@@ -271,6 +276,10 @@ def blocked_door(area, x, y):
     return (x, y) in area.warp_tiles and area.behavior(x, y) == ANIMATED_DOOR and not area.walkable(x, y)
 
 
+def wrackford_hatch(area, x, y):
+    return area.id == WRACKFORD_GYM and blocked_door(area, x, y)
+
+
 def warp_access_position(area, x, y):
     # These doors return one tile south of the registered warp.
     if (blocked_door(area, x, y) or (area.id, x, y) in (QUARRY_PORTAL, QUARRY_LATCH, TRENCH_STATION_DOOR)
@@ -287,7 +296,8 @@ def warp_landing(maps, warp):
     return (map_id, *warp_access_position(maps[map_id], x, y))
 
 
-def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=(), *, external_maps=()):
+def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=(), *, external_maps=(),
+         scripted_warps=None):
     moved_objects = moved_objects or {}
     blocked = {
         (area.id, *moved_objects.get((area.id, event["local_id"]), (event["x"], event["y"])))
@@ -314,6 +324,8 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=(), *, ext
             neighbors.add(warp_landing(maps, warp))
         if (map_id, x, y) == SAFARI_DESK and SIGNAL_BADGE in hidden_flags:
             neighbors.add(SAFARI_LANDING)
+        if scripted_warps and (warp := scripted_warps.get((map_id, x, y))):
+            neighbors.add(warp_landing(maps, warp))
 
         for dx, dy in DIRECTIONS.values():
             nx, ny = x + dx, y + dy
@@ -323,7 +335,8 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=(), *, ext
                     continue
                 opens_quarry_latch = ((area.id, nx, ny) == QUARRY_LATCH
                                       and QUARRY_LATCH_FLAG in hidden_flags)
-                if dy == -1 and (blocked_door(area, nx, ny) or opens_quarry_latch):
+                automatic_door = blocked_door(area, nx, ny) and not wrackford_hatch(area, nx, ny)
+                if dy == -1 and (automatic_door or opens_quarry_latch):
                     warp = area.warp_tiles[nx, ny]
                     if warp["dest_map"] not in external_maps:
                         neighbors.add(warp_landing(maps, warp))
@@ -1188,6 +1201,47 @@ def map_script(area):
     return (GAME / "data/maps" / area.name / "scripts.pory").read_text()
 
 
+def wrackford_hatch_routes(maps):
+    """Read the gated A-button routes separately from the automatic return warps."""
+    hull = maps[WRACKFORD_GYM]
+    source = map_script(hull)
+    signs = {(event["x"], event["y"]): event for event in hull.data["bg_events"]}
+    routes = {}
+    for (x, y), warp in hull.warp_tiles.items():
+        if not wrackford_hatch(hull, x, y):
+            continue
+        event = signs.get((x, y))
+        require(event and event["player_facing_dir"] == "BG_EVENT_PLAYER_FACING_NORTH",
+                f"Wrackford hatch ({x}, {y}) needs a north-facing sign script")
+        script = re.search(rf"^script {event['script']} {{\n(.*?)^}}", source, re.M | re.S)
+        body = script[1] if script else ""
+        guard = re.search(r"if \(!(?:flag\((?P<flag>FLAG_\w+)\)|defeated\((?P<trainer>TRAINER_\w+)\))\)", body)
+        jump = re.search(r"warpdoor\((MAP_\w+), (\d+), (\d+)\)", body)
+        require(guard and jump and "MSGBOX_YESNO" in body and "if (var(VAR_RESULT) == YES)" in body,
+                f"Wrackford hatch ({x}, {y}) needs a gate and a confirmed YES/NO warp")
+        target, mx, my = destination(maps, warp)
+        require((jump[1], int(jump[2]), int(jump[3])) == (target, mx, my),
+                f"Wrackford hatch ({x}, {y}) script and entry warp disagree")
+        landing = maps[target]
+        slot = str(hull.warps.index(warp))
+        for mat_x in (mx, mx + 1):
+            back = landing.warp_tiles.get((mat_x, my))
+            require(back and back["dest_map"] == hull.id and back["dest_warp_id"] == slot
+                    and landing.behavior(mat_x, my) == 0x65,
+                    f"Wrackford hatch ({x}, {y}) needs two south-arrow mats returning to its own slot")
+        routes[hull.id, x, y + 1] = (guard["flag"] or guard["trainer"], warp)
+    require(len(routes) == 14 and Counter(guard for guard, _ in routes.values()) == {
+        DOCK_BRIDGE: 2,
+        **{"TRAINER_MERIDIAN_WRACKFORD_JUNIOR_" + name: count
+           for name, count in (("IVA", 2), ("ORLA", 2), ("NERI", 2), ("MARA", 2),
+                               ("DAX", 2), ("INEZ", 1), ("BRAM", 1))},
+    }, "Wrackford must have two gangway hatches and outgoing hatches for all seven juniors")
+    require(re.search(rf"elif \(!flag\({DOCK_LOGS}\)\).*?else {{\s+playse\(SE_PIN\)\s+setflag\({DOCK_BRIDGE}\)",
+                      source.split(f"script {hull.name}_Winch {{", 1)[-1].split("\n}", 1)[0], re.S),
+            "Wrackford's winch needs the dock logs to open the gangway")
+    return routes
+
+
 def moved_object(area, local_id):
     move = re.search(rf"setobjectxyperm\({local_id},\s*(\d+),\s*(\d+)\)", map_script(area))
     require(move is not None, f"{area.name}: missing moved position for {local_id}")
@@ -1616,9 +1670,12 @@ def validate(warning_limit=12, *, on_story_state=None):
             require(maps[map_id].walkable(x, y), f"Impassable heal location: {heal['id']}")
             checkpoints[heal["id"]] = map_id, x, y
     start = checkpoints["HEAL_LOCATION_MERIDIAN_HOME"]
+    hatch_routes = wrackford_hatch_routes(maps)
+    solved_hatches = {tile: warp for tile, (_, warp) in hatch_routes.items()}
 
     def sample(label, flags, moved=None, blocked=()):
-        seen = walk(maps, start, flags, moved, blocked)
+        # From the post-winch story snapshot onward the player can solve the Hull.
+        seen = walk(maps, start, flags, moved, blocked, scripted_warps=solved_hatches if DOCK_LOGS in flags else None)
         if on_story_state is not None:
             on_story_state(label, maps, start, checkpoints, flags, moved or {}, blocked, seen)
         return seen
@@ -1733,12 +1790,7 @@ def validate(warning_limit=12, *, on_story_state=None):
     )}
     require(len(foghorn_gate) == 2 and all(bellmouth.walkable(x, y) for _, x, y in foghorn_gate),
             "Bellmouth's east gate must open both lanes to Foghorn Walk")
-    wrackford_gym = maps["MAP_MERIDIAN_WRACKFORD_GYM"]
-    dock_bridge = {(wrackford_gym.id, int(x), int(y)) for x, y in re.findall(
-        r"setmetatile\((\d+),\s*(\d+),\s*0x202,\s*TRUE\)", map_script(wrackford_gym)
-    )}
-    require(len(dock_bridge) == 6 and all(wrackford_gym.walkable(x, y) for _, x, y in dock_bridge),
-            "Wrackford's gangway must open the full two-lane span to Renn")
+    wrackford_gym = maps[WRACKFORD_GYM]
     wrackford = maps["MAP_MERIDIAN_WRACKFORD"]
     yard_gate = {(wrackford.id, int(x), int(y)) for x, y in re.findall(
         r"setmetatile\((\d+),\s*(\d+),\s*0x14[89A],\s*TRUE\)", map_script(wrackford)
@@ -1846,8 +1898,8 @@ def validate(warning_limit=12, *, on_story_state=None):
     barge_gate = {(hold.id, x, y) for x in (4, 5) for y in (9, 10)}
     require(all(hold.walkable(x, y) for _, x, y in barge_gate),
             "Salvage Barge: the crate gate must default to walkable grate")
-    before_breck = sample("before_breck", signal_flags, moved, dock_bridge | yard_gate | barge_gate)
-    before_bridge = sample("before_bridge", signal_flags, moved, dock_bridge | yard_gate)
+    before_breck = sample("before_breck", signal_flags, moved, yard_gate | barge_gate)
+    before_bridge = sample("before_bridge", signal_flags, moved, yard_gate)
     report_flags = signal_flags | {DOCK_LOGS}
     after_bridge = sample("after_bridge", report_flags, moved, yard_gate)
     dock_flags = report_flags | {DOCK_BADGE}
@@ -2151,7 +2203,7 @@ def validate(warning_limit=12, *, on_story_state=None):
     barge_sides = trainer_sight_tiles(deck, "MeridianSalvageBargeDeck_Tove", DOCK_LOGS)
     barge_sides |= trainer_sight_tiles(deck, "MeridianSalvageBargeDeck_Hob", DOCK_LOGS)
     barge_sides |= trainer_sight_tiles(hold, "MeridianSalvageBargeHold_Gann", DOCK_LOGS)
-    barge_short_path = walk(maps, start, signal_flags, moved, dock_bridge | yard_gate | barge_gate | barge_sides)
+    barge_short_path = walk(maps, start, signal_flags, moved, yard_gate | barge_gate | barge_sides)
     require(barge_sides <= before_breck
             and interaction_reachable(hold, "MeridianSalvageBargeHold_Breck", barge_short_path),
             "Salvage Barge: all crew must be reachable, with an optional-free route to Breck")
@@ -2162,17 +2214,11 @@ def validate(warning_limit=12, *, on_story_state=None):
     require(cabin.walkable(12, 6) and not cabin.walkable(12, 8)
             and {(cabin.id, x, 8) for x in (3, 4, 9, 10)} <= barge_short_path,
             "Salvage Barge: the bin must clear the aisle and leave all four cabin exit mats reachable")
-    junior_sights = trainer_sight_tiles(wrackford_gym, "MeridianWrackfordGym_Iva", "0")
-    junior_sights |= trainer_sight_tiles(wrackford_gym, "MeridianWrackfordGym_Orla", "0")
-    renn = "MeridianWrackfordGym_Renn"
-    gym_short_path = walk(maps, start, report_flags, moved, yard_gate | junior_sights)
-    require(junior_sights <= after_bridge
-            and interaction_reachable(wrackford_gym, "MeridianWrackfordGym_Winch", gym_short_path)
-            and interaction_reachable(wrackford_gym, renn, gym_short_path),
-            "Wrackford: the junior battles must be reachable and avoidable")
-    require(not interaction_reachable(wrackford_gym, renn, before_bridge)
-            and interaction_reachable(wrackford_gym, renn, after_bridge),
-            "Wrackford's gangway must gate Renn")
+    hatch_approaches = {tile for tile, (guard, _) in hatch_routes.items() if guard == DOCK_BRIDGE}
+    require(hatch_approaches <= before_bridge
+            and before_bridge.intersection(hatch_routes) == hatch_approaches
+            and not any(map_id == WRACKFORD_ARENA for map_id, _, _ in before_bridge),
+            "Wrackford: walking must reach both gangway hatches without bypassing them")
     for relay in ("RelayOne", "RelayTwo", "RelayThree"):
         require(interaction_reachable(copperhold, f"MeridianCopperhold_{relay}", before_tram),
                 f"Copperhold {relay} unreachable before repairing the tram")

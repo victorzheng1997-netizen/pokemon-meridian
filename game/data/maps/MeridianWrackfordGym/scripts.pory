@@ -1,23 +1,16 @@
 mapscripts MeridianWrackfordGym_MapScripts {
-    MAP_SCRIPT_ON_LOAD {
-        if (!flag(FLAG_MERIDIAN_DOCK_BRIDGE)) {
-            setmetatile(8, 7, 0x202, TRUE)
-            setmetatile(9, 7, 0x202, TRUE)
-            setmetatile(8, 8, 0x202, TRUE)
-            setmetatile(9, 8, 0x202, TRUE)
-            setmetatile(8, 9, 0x202, TRUE)
-            setmetatile(9, 9, 0x202, TRUE)
-        }
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_MERIDIAN_WRACKFORD_HULL)
     }
 }
 
 script MeridianWrackfordGym_Guide {
-    if (flag(FLAG_BADGE05_GET)) {
-        msgbox(format("Nice work. Even LEDA stayed dry for the match."), MSGBOX_NPC)
-    } elif (!flag(FLAG_MERIDIAN_DOCK_LOGS)) {
+    if (!flag(FLAG_MERIDIAN_DOCK_LOGS)) {
         msgbox(format("RENN's waiting for a report from berth three. Walk east along the quay and look for {RIVAL}."), MSGBOX_NPC)
+    } elif (!flag(FLAG_MERIDIAN_DOCK_BRIDGE)) {
+        msgbox(format("Raise the gangway with the west winch.\pBeat the crew in each compartment to open its hatches."), MSGBOX_NPC)
     } else {
-        msgbox(format("Raise the gangway with the west winch.\pAn ELECTRIKE from FOGHORN WALK\ncan handle PELIPPER.\pPALPITOAD shrugs off ELECTRIC.\nGRASS hits it four times as hard.\pSave a GRASS move for DREDNAW, too."), MSGBOX_NPC)
+        msgbox(format("Beat the crew in each compartment to open its hatches. Pick either hatch to make your way down."), MSGBOX_NPC)
     }
 }
 
@@ -30,67 +23,231 @@ script MeridianWrackfordGym_Winch {
     } else {
         playse(SE_PIN)
         setflag(FLAG_MERIDIAN_DOCK_BRIDGE)
-        setmetatile(8, 7, 0x23E, FALSE)
-        setmetatile(9, 7, 0x23E, FALSE)
-        setmetatile(8, 8, 0x23E, FALSE)
-        setmetatile(9, 8, 0x23E, FALSE)
-        setmetatile(8, 9, 0x23E, FALSE)
-        setmetatile(9, 9, 0x23E, FALSE)
-        special(DrawWholeMapView)
         msgbox(format("The winch clicks. The gangway rises into place."))
     }
     release
 }
 
-script MeridianWrackfordGym_Leda {
-    trainerbattle_single(TRAINER_MERIDIAN_LEDA, MeridianWrackfordGym_LedaIntro, MeridianWrackfordGym_LedaLost)
-    msgbox(format("Shellos has different forms on different coasts. Ours fits right in by the wharf."), MSGBOX_NPC)
+script MeridianWrackfordGym_CargoPlaque {
+    msgbox(format("CARGO HOLD\pCargo crew practice in fast water."), MSGBOX_SIGN)
 }
 
-text MeridianWrackfordGym_LedaIntro {
-    format("I teach the deck crew to swim. My Shellos takes a little more convincing.")
+script MeridianWrackfordGym_CabinsPlaque {
+    msgbox(format("CREW CABINS\pThe cabin crew can weather a rough tide."), MSGBOX_SIGN)
 }
 
-text MeridianWrackfordGym_LedaLost {
-    "Good thing I can float."
+text(local) MeridianWrackfordGym_HatchShut {
+    "The hatch is shut tight."
 }
 
-script MeridianWrackfordGym_Renn {
-    trainerbattle_single(TRAINER_MERIDIAN_RENN, MeridianWrackfordGym_RennIntro, MeridianWrackfordGym_RennLost, NULL, NO_MUSIC)
-    lock
-    faceplayer
-    if (!flag(FLAG_BADGE05_GET)) {
-        setflag(FLAG_BADGE05_GET)
-        playfanfare(MUS_OBTAIN_BADGE)
-        msgbox(format("RENN handed you the DOCK BADGE!"))
-        waitfanfare
-        msgbox(format("You read the current. That's what keeps a crew on its feet.\pI'll keep watch at berth three. The yard road's clear now. Follow it north to COPPERHOLD CITY."))
-        call(MeridianWrackfordGym_GiveTM)
-    } elif (!flag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED)) {
-        call(MeridianWrackfordGym_GiveTM)
+script MeridianWrackfordGym_HatchCargo {
+    lockall
+    if (!flag(FLAG_MERIDIAN_DOCK_BRIDGE)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
     } else {
-        msgbox(format("I'll watch berth three. The road north through WRACKYARD is clear."))
+        msgbox(format("Go through to the CARGO HOLD?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 13, 41)
+            waitstate
+        }
     }
-    release
+    releaseall
 }
 
-script(local) MeridianWrackfordGym_GiveTM {
-    giveitem(ITEM_TM_WATER_PULSE)
-    if (var(VAR_RESULT) == TRUE) {
-        setflag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED)
-        msgbox(format("Water Pulse can leave a foe confused. Try it next time the tide turns against you."))
+script MeridianWrackfordGym_HatchCabins {
+    lockall
+    if (!flag(FLAG_MERIDIAN_DOCK_BRIDGE)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
     } else {
-        msgbox(format("Your Bag's full. I'll keep the TM here for you."))
+        msgbox(format("Go through to the CREW CABINS?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 37, 41)
+            waitstate
+        }
     }
-    return
+    releaseall
 }
 
-text MeridianWrackfordGym_RennIntro {
-    format("Good eye spotting that cable. I'll send a crew down when we're done here.\pA dock changes with the tide. Let's see how your team handles the current!")
+script MeridianWrackfordGym_HatchPump {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_IVA)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to the PUMP ROOM?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 5, 25)
+            waitstate
+        }
+    }
+    releaseall
 }
 
-text MeridianWrackfordGym_RennLost {
-    "You read that current well.\pCome see me for your badge."
+script MeridianWrackfordGym_HatchGalleyLeft {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_IVA)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to GALLEY?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 21, 25)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script MeridianWrackfordGym_HatchGalleyRight {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_ORLA)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to GALLEY?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 29, 25)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script MeridianWrackfordGym_HatchEngine {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_ORLA)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to the ENGINE ROOM?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 45, 25)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script MeridianWrackfordGym_HatchChainLeft {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_NERI)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to the CHAIN LOCKER?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 9, 9)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script MeridianWrackfordGym_HatchBallastLeft {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_NERI)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to the BALLAST TANK?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 33, 9)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script MeridianWrackfordGym_HatchChainCenter {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_MARA)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to the CHAIN LOCKER?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 13, 9)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script MeridianWrackfordGym_HatchBallastCenter {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_MARA)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to the BALLAST TANK?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 37, 9)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script MeridianWrackfordGym_HatchChainRight {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_DAX)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to the CHAIN LOCKER?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 17, 9)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script MeridianWrackfordGym_HatchBallastRight {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_DAX)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to the BALLAST TANK?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 41, 9)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script MeridianWrackfordGym_HatchArenaLeft {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_INEZ)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to RENN'S HOLD?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM_ARENA, 6, 16)
+            waitstate
+        }
+    }
+    releaseall
+}
+
+script MeridianWrackfordGym_HatchArenaRight {
+    lockall
+    if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_BRAM)) {
+        msgbox(MeridianWrackfordGym_HatchShut)
+    } else {
+        msgbox(format("Go through to RENN'S HOLD?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            warpdoor(MAP_MERIDIAN_WRACKFORD_GYM_ARENA, 10, 16)
+            waitstate
+        }
+    }
+    releaseall
 }
 
 script MeridianWrackfordGym_Iva {
@@ -117,4 +274,69 @@ text MeridianWrackfordGym_OrlaIntro {
 
 text MeridianWrackfordGym_OrlaLost {
     "I saw that wave coming\nand still got soaked."
+}
+
+script MeridianWrackfordGym_Neri {
+    trainerbattle_single(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_NERI, MeridianWrackfordGym_NeriIntro, MeridianWrackfordGym_NeriLost)
+    msgbox(format("A Water move just fills them up. Try something else."), MSGBOX_NPC)
+}
+
+text MeridianWrackfordGym_NeriIntro {
+    format("If a pipe springs a leak, my team drinks it up!")
+}
+
+text MeridianWrackfordGym_NeriLost {
+    format("Well, that burst my pipe!")
+}
+
+script MeridianWrackfordGym_Mara {
+    trainerbattle_single(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_MARA, MeridianWrackfordGym_MaraIntro, MeridianWrackfordGym_MaraLost)
+    msgbox(format("We do better when we have time to catch our breath."), MSGBOX_NPC)
+}
+
+text MeridianWrackfordGym_MaraIntro {
+    format("Soup is on. We can fit in a battle while it cools!")
+}
+
+text MeridianWrackfordGym_MaraLost {
+    format("I forgot the soup!")
+}
+
+script MeridianWrackfordGym_Dax {
+    trainerbattle_single(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_DAX, MeridianWrackfordGym_DaxIntro, MeridianWrackfordGym_DaxLost)
+    msgbox(format("A burn will take the sting out of a strong hit."), MSGBOX_NPC)
+}
+
+text MeridianWrackfordGym_DaxIntro {
+    format("Mind the pipes. The water down here is boiling!")
+}
+
+text MeridianWrackfordGym_DaxLost {
+    format("That cooled us off.")
+}
+
+script MeridianWrackfordGym_Inez {
+    trainerbattle_single(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_INEZ, MeridianWrackfordGym_InezIntro, MeridianWrackfordGym_InezLost)
+    msgbox(format("A good chain is only as strong as its weakest link."), MSGBOX_NPC)
+}
+
+text MeridianWrackfordGym_InezIntro {
+    format("Once my crew has you in its grip, good luck getting away!")
+}
+
+text MeridianWrackfordGym_InezLost {
+    format("Slipped right through!")
+}
+
+script MeridianWrackfordGym_Bram {
+    trainerbattle_single(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_BRAM, MeridianWrackfordGym_BramIntro, MeridianWrackfordGym_BramLost)
+    msgbox(format("Even the heaviest load moves if you hit it right."), MSGBOX_NPC)
+}
+
+text MeridianWrackfordGym_BramIntro {
+    format("We shift the heavy loads. Think your team can take the weight?")
+}
+
+text MeridianWrackfordGym_BramLost {
+    format("That knocked us flat!")
 }
