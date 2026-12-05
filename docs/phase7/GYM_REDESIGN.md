@@ -21,7 +21,7 @@ Junior counts grow from 3 to 12 across Emerald's Gyms. Ours sit at 2–5 in wide
 | Cinder | Fire | Lavaridge sand holes, with juniors hidden in the sand | tbd |
 | Bellmouth | Normal | Dewford darkness: the light grows with each junior you beat (fog harbour) | tbd |
 | Wrackford | Water | Petalburg room doors, as the compartments of a beached ship (look: ship hull, Vic 12-05) | +5 (7 total; a run fights 3) |
-| Copperhold | Electric | Mauville barrier switches | tbd |
+| Copperhold | Electric | Mauville barrier switches, as Halda's Relay Hall | +2 (7 total; a run fights 4, against 0 forced before) |
 | Highmoor | Flying | Mossdeep arrow tiles as wind currents | tbd |
 | Coldrun | Ice | Sootopolis cracked ice, over three stages | tbd |
 
@@ -55,7 +55,7 @@ Renn trains inside a liner beached in the breaker yard. You pick your way down t
   - Crew Cabins → Galley or Engine Room.
   - Every deck-2 room → Chain Locker or Ballast Tank.
   - Both deck-3 rooms → the Flooded Hold.
-- **Rooms and tactics.** Sol builds the parties at the current junior band, Lv. 23–24.
+- **Rooms and tactics.** Sol builds the parties at the existing junior band, Lv. 28 (as Iva and Orla).
 
   | Room | Junior | Tactic |
   | --- | --- | --- |
@@ -83,3 +83,30 @@ Renn trains inside a liner beached in the breaker yard. You pick your way down t
 - **Scale.** 7 juniors and about 60 steps on any route, which suits Gym 5.
 - **Juniors.** 5 new, 7 in total (Iva and Orla move into the hull), plus Leda in the arena. One run fights 3 juniors, against 2 juniors before, so that's +1 junior battle per run.
 - **Leader platform (Vic, 12-05).** The ship tileset has no leader dais, so Renn's arena is its own appended map, `MeridianWrackfordGymArena`. It reuses the current Wrackford arena in Sootopolis Gym tiles: the platform, the waterfalls, the bridge and the statues. The hull's deck-3 hatches open into it. The hull keeps the Gym's map ID and the town door. Anchors: [GYM_WRACKFORD_ANCHORS.md](GYM_WRACKFORD_ANCHORS.md).
+
+## Copperhold Gym: Halda's Relay Hall
+
+Vic approved the design on 2026-12-05. Halda tests her relays in a tall hall of poles and beams. Each floor switch flips the whole Gym, as in Mauville: the red beams go off and the green come on, or the other way round.
+
+```
+              [ HALDA's platform ]   Luce at the foot (talk-only)
+  [WEST ALCOVE]   relay block   [EAST ALCOVE]   stage 3: in by green, out by red, a switch and a junior in each
+                    LANDING
+   [ WEST LANE ]  relay block  [ EAST LANE ]    stage 2: in by red, out by green, a switch and 2 juniors in each
+       INTAKE HALL: guide, 2 switches, Coil      stage 1: teaches the rule
+                      door
+```
+
+- **Flow.**
+  - **Stage 1:** a switch turns the red beams off, which opens both lanes.
+  - **Stage 2:** the lane's own switch turns the green beams off, which lets you out to the landing.
+  - **Stage 3:** an alcove's switch turns the red beams off again, which opens the court in front of Halda.
+  - **Choices:** you pick a lane and an alcove, and any lane pairs with any alcove.
+  - **No traps:** the intake hall has two switches. The breadth-first search over every state found no trapped state.
+- **Juniors.**
+  - **Placement:** Coil is in the hall. Mica and Ohm are in the west lane, two new juniors are in the east lane, and Ada and Leni are in the alcoves.
+  - **Count:** 7 in total, 2 of them new at Lv. 31–32. A run fights 4.
+- **Map.**
+  - **Size:** 22×38, Building + MauvilleGym. The town door is kept, and the route is about 51 steps.
+  - **Construction:** the two centre blocks are native wall blocks over void.
+  - **Anchors:** [GYM_COPPERHOLD_ANCHORS.md](GYM_COPPERHOLD_ANCHORS.md).

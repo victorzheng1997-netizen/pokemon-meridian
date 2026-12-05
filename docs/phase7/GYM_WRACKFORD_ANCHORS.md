@@ -8,7 +8,7 @@ Claude's handoff to Sol. The design is in [GYM_REDESIGN.md](GYM_REDESIGN.md#wrac
 - **Save lock:** the eight Gym maps get a walkability exception, so their walkable cells may change. Everything else stays append-only.
 - **Safety rule (generic, for all eight Gym maps and their appended floors):** on Continue inside one of them, if the player's cell is now solid, move the player to that Gym's town-door arrival cell. Prove it with a fixture saved in the old Wrackford Gym at (4,4) (old Orla) and one at (8,9) (old bridge).
 - **IDs:** leader and junior trainer IDs, `FLAG_BADGE05_GET`, Water Pulse and the dock-logs story flags stay as they are. New trainer IDs, flags and maps are appended only.
-- **New juniors:** **+5**, at the current junior band (Lv. 23–24, Vic's numbers). The Gym has 7 juniors in total, and one run fights 3.
+- **New juniors:** **+5**, at the existing junior band (Lv. 28, as Iva and Orla; Renn is 30). The Gym has 7 juniors in total, and one run fights 3.
 
 ## Hull: `MeridianWrackfordGym` (layout changes)
 
