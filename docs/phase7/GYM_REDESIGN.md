@@ -175,7 +175,7 @@ Vic approved the design on 2026-12-05. It's a Rustboro-style wall maze of native
 Vic approved the design on 2026-12-05. It uses Fortree's native one-way ledges (`20C`/`20D`, `MB_JUMP_SOUTH`), as in Fortree Gym's east lane.
 
 - **Flow.**
-  - **Terrace 1:** three ramps up. The true ramp in the middle is guarded by a new junior. The outer ramps lead into side pockets on terrace 2 that have no way up; their exit is a ledge back down. Each pocket gets an item ball, Sol's choice at Gym 2 value.
+  - **Terrace 1:** three ramps up. The true ramp in the middle is guarded by a new junior. The outer ramps lead into side pockets on terrace 2 that have no way up. The player leaves by the same ramp or hops down a ledge. Each pocket gets an item ball, Sol's choice at Gym 2 value.
   - **Terrace 2:** the centre forks to the west ramp (Sorrel) or the east ramp (Mallow).
   - **Terrace 3:** Taiga guards the last gap before Isla's dais. The ledges on terrace 3 drop into the side pockets, a quick way out after the Badge.
 - **Checked.**

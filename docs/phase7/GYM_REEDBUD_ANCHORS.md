@@ -37,7 +37,7 @@ Claude's handoff to Sol.
 - **Shape.** Three garden terraces climb north from the hall, divided by planter rows. Each has one true ramp and a junior beside it.
   - **Hall (rows 22–24):** the gap at (14,21) leads up to terrace 1.
   - **Terrace 1 (rows 16–20):** the true ramp is the gap at (9,15). Basil stands beside it. The wrong ramps at (5,15) and (14,15) lead into the side pockets.
-  - **Terrace 2 (rows 9–14):** the centre court (x 7–12) has two ramps up, (7,8) guarded by Sorrel and (12,8) guarded by Mallow. The side pockets (x 1–5 and x 14–18) are dead ends. Their only way out is the ledges on row 15, back down to terrace 1.
+  - **Terrace 2 (rows 9–14):** the centre court (x 7–12) has two ramps up, (7,8) guarded by Sorrel and (12,8) guarded by Mallow. The side pockets (x 1–5 and x 14–18) are dead ends with no way up. The player leaves by the wrong ramp they came in by, or hops down a ledge on row 15 to terrace 1.
   - **Terrace 3 (rows 6–7):** the ledges on row 8 drop into the pockets. Taiga guards the gap at (9,5) up to the court and Isla.
 - **Length:** 36 steps from the mat to the dais front.
 - **Claude's checks** (ledge-aware: a ledge cell is entered only moving south, and the player lands one cell further south).
