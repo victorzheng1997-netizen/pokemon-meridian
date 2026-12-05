@@ -9,6 +9,9 @@ script MeridianCrownLandingChartHouse_Iona {
         setflag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)
         msgbox(format("{PLAYER} received IONA's clearance for the DROWNED GAUGE STATION."))
     }
+    if (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE) && !flag(FLAG_MERIDIAN_BRIGID_LOG_DELIVERED)) {
+        call(MeridianCrownLandingChartHouse_BrigidLog)
+    }
     if (!flag(FLAG_MERIDIAN_SURF_RECEIVED)) {
         call(MeridianCrownLandingChartHouse_GiveSurf)
     } else {
@@ -30,9 +33,32 @@ script(local) MeridianCrownLandingChartHouse_GiveSurf {
 }
 
 script MeridianCrownLandingChartHouse_Clerk {
-    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)
+        && flag(FLAG_MERIDIAN_LENGTH_STATION_DONE) && !flag(FLAG_MERIDIAN_BRIGID_LOG_DELIVERED)) {
+        lock
+        faceplayer
+        call(MeridianCrownLandingChartHouse_BrigidLog)
+        release
+    } elif (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("IONA's out by the lamp. She said a chart could wait until she'd heard the birds for herself."), MSGBOX_NPC)
     } else {
         msgbox(format("IONA charts every current around the headland. She's the CHAMPION, too, but she'd rather you asked about the tides."), MSGBOX_NPC)
+    }
+}
+
+script(local) MeridianCrownLandingChartHouse_BrigidLog {
+    checkitemspace(ITEM_MAX_REPEL, 1)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("You've a log for the chart house? Make a little room in your Bag first. I've something for you, too."))
+        return
+    }
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("Ah, BRIGID's log. Look here. Every storm she sent away turned toward HUSH TRENCH.\pI'll leave this on IONA's desk. She'll want to mark those bearings.\pTake this for your next trip out."))
+    } else {
+        msgbox(format("IONA: Let me see BRIGID's log.\pLook here. Those storms never blew out. Every one turned toward HUSH TRENCH.\pFollow the lamp past the quay. Keep close to the stones.\pHere, for the swim out."))
+    }
+    giveitem(ITEM_MAX_REPEL)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_BRIGID_LOG_DELIVERED)
     }
 }

@@ -77,7 +77,7 @@ The live partner IDs now start at `MAX_TRAINERS_COUNT` (1108), which gives the l
 | Reservation | Value | Plan task | Purpose |
 | --- | --- | --- | --- |
 | `FLAG_MERIDIAN_LENGTH_MAST_DONE` | `0x983` | 9 | Mast shut down and log delivered. Opens Highmoor Gym for new runs. |
-| `FLAG_MERIDIAN_LENGTH_STATION_DONE` | `0x984` | 14 | Station stood down and log delivered. Opens the Frostline gate for new runs. |
+| `FLAG_MERIDIAN_LENGTH_STATION_DONE` | `0x984` | 14 | Station stood down and BRIGID's log received. Opens the Frostline gate for new runs. |
 | `FLAG_MERIDIAN_LENGTH_VANE_STATION_SEEN` | `0x985` | 14 | Vane's scene completed. |
 | `FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION` | `0x986` | 14 | Records the roof observation during the post-Corwin climb. |
 | `FLAG_VISITED_MERIDIAN_SLEETFOLD` | `0x987` | 14 | Unlocks Sleetfold Fly. |
@@ -94,7 +94,8 @@ The live partner IDs now start at `MAX_TRAINERS_COUNT` (1108), which gives the l
 | `FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_MEADOW` | `0x992` | 14 | Max Repel in the southeast meadow. |
 | `FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_WOOD` | `0x993` | 14 | Full Heal in the east wood pocket. |
 | `FLAG_ITEM_MERIDIAN_SALVAGE_BARGE_CABIN_ETHER` | `0x994` | FB18 | One-time Ether in the Salvage Barge cabin. |
-| Remaining bank tail | `0x995–0x99F` | 14 | 11 unassigned bits. Assign by appending named flags. |
+| `FLAG_MERIDIAN_BRIGID_LOG_DELIVERED` | `0x995` | FB19 | BRIGID's log turned in at the Chart House and one Max Repel received. |
+| Remaining bank tail | `0x996–0x99F` | 14 | 10 unassigned bits. Assign by appending named flags. |
 | `HEAL_LOCATION_MERIDIAN_SLEETFOLD_CLINIC` | 56 | 14 | Append after Gull's Rest (55). Saves retain heal destinations as warp data. |
 | `MAPSEC_MERIDIAN_SLEETFOLD` | `0x4B` | 14 | Reuse the dormant `MAPSEC_FIERY_PATH2` entry and assign Town Map cell (13, 2). |
 | `MAPSEC_MERIDIAN_FROSTLINE_TRAIL` | `0x4D` | 14 | Reuse the dormant `MAPSEC_JAGGED_PASS2` entry and assign cell (12, 2). |

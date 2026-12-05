@@ -1967,6 +1967,15 @@ def validate(warning_limit=12, *, on_story_state=None):
     hq_after_green = hq_tiles(hq_after)
     cloudstep = maps["MAP_MERIDIAN_CLOUDSTEP_PATH"]
     sleetfold = maps["MAP_MERIDIAN_SLEETFOLD"]
+    sleetfold_clinic = maps["MAP_MERIDIAN_SLEETFOLD_CLINIC"]
+    sleetfold_clerk, = [obj for obj in sleetfold_clinic.objects if obj["script"] == "MeridianSleetfoldClinic_Clerk"]
+    x, y = sleetfold_clerk["x"], sleetfold_clerk["y"]
+    counter_approach = {(sleetfold_clinic.id, x, y + 2)}
+    require(sleetfold_clerk["movement_type"] == "MOVEMENT_TYPE_FACE_DOWN"
+            and not sleetfold_clinic.walkable(x, y + 1)
+            and counter_approach <= after_survey
+            and interaction_position_reachable(sleetfold_clinic, sleetfold_clerk, counter_approach),
+            "Sleetfold Clinic: the clerk must be reachable from the south across the counter")
     tess_sight = trainer_sight_tiles(cloudstep, "MeridianCloudstep_Tess", "0", optional_after="FLAG_BADGE08_GET")
     before_tess = walk(maps, start, survey_flags, moved, ice_crossing | tess_sight)
     require(not any(map_id == sleetfold.id for map_id, _, _ in before_tess)
@@ -2150,6 +2159,9 @@ def validate(warning_limit=12, *, on_story_state=None):
     require(all(interaction_reachable(cabin, f"{cabin.name}_{event}", barge_short_path)
                 for event in ("Note", "Ether")),
             "Salvage Barge: the cabin note and item must be reachable before reporting to the dock")
+    require(cabin.walkable(12, 6) and not cabin.walkable(12, 8)
+            and {(cabin.id, x, 8) for x in (3, 4, 9, 10)} <= barge_short_path,
+            "Salvage Barge: the bin must clear the aisle and leave all four cabin exit mats reachable")
     junior_sights = trainer_sight_tiles(wrackford_gym, "MeridianWrackfordGym_Iva", "0")
     junior_sights |= trainer_sight_tiles(wrackford_gym, "MeridianWrackfordGym_Orla", "0")
     renn = "MeridianWrackfordGym_Renn"
@@ -2213,9 +2225,16 @@ def validate(warning_limit=12, *, on_story_state=None):
         require(interaction_reachable(area, f"{area.name}_{event}", after_summit),
                 f"Signal Tower {event} is unreachable after the Summit Badge")
     icehouse = maps["MAP_MERIDIAN_COLDRUN_ICEHOUSE"]
-    for event in ("Mina", "Ice", "Upstream", "Downstream", "ShelfSign"):
+    for event in ("Mina", "Ice", "ShelfSign", "TreasureStarPiece"):
         require(interaction_reachable(icehouse, f"MeridianColdrunIcehouse_{event}", after_station),
                 f"Coldrun Icehouse {event} is unreachable")
+    for event in ("Upstream", "Downstream"):
+        gauge = next(bg for bg in icehouse.data["bg_events"] if bg["script"] == f"{icehouse.name}_{event}")
+        x, y = gauge["x"], gauge["y"]
+        approach = {(icehouse.id, x, y + 1)}
+        require(not icehouse.walkable(x, y) and approach <= after_station
+                and interaction_position_reachable(icehouse, gauge, approach),
+                f"Coldrun Icehouse: {event} gauge must be readable from its south side")
     petra = "MeridianColdrunGym_Petra"
     require(interaction_reachable(cold_gym, "MeridianColdrunGym_Winter", after_station)
             and not interaction_reachable(cold_gym, petra, after_station)
@@ -2252,6 +2271,8 @@ def validate(warning_limit=12, *, on_story_state=None):
             "Crown Landing: FINN's sight must cover the road from the tunnel mouth")
     require(interaction_reachable(chart, "MeridianCrownLandingChartHouse_Iona", after_glacier),
             "Crown Landing: IONA is unreachable after the Glacier Badge")
+    require(interaction_reachable(chart, "MeridianCrownLandingChartHouse_Clerk", after_glacier),
+            "Crown Landing: the chart keeper must be reachable to accept BRIGID's log after the shutdown")
     market = maps["MAP_MERIDIAN_CROWN_LANDING_MARKET"]
     for clerk in ("MeridianCrownLandingMarket_Clerk", "MeridianCrownLandingMarket_Clerk2"):
         require(interaction_reachable(market, clerk, after_glacier), f"Crown Landing: {clerk} is unreachable")

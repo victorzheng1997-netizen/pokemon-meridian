@@ -101,7 +101,7 @@
     {
       "type": "sign",
       "x": 9,
-      "y": 2,
+      "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "MeridianColdrunIcehouse_Upstream"
@@ -109,7 +109,7 @@
     {
       "type": "sign",
       "x": 13,
-      "y": 16,
+      "y": 17,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "MeridianColdrunIcehouse_Downstream"

@@ -33,6 +33,7 @@ script MeridianStormStation2F_Brigid {
         }
         msgbox(format("BRIGID: I'll tell the crew to open the trail. Take my log to whoever charts the currents. They'll know where to look."))
         setflag(FLAG_MERIDIAN_LENGTH_STATION_DONE)
+        msgbox(format("{PLAYER} received BRIGID's storm log."))
     } elif (flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_ICY_ROCK) && flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_SMOOTH_ROCK)) {
         msgbox(format("BRIGID: The crew's opened the trail. Go on, before the weather turns."))
     }
