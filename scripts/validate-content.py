@@ -1400,6 +1400,33 @@ class HighmoorVanes:
         return None
 
 
+def validate_salt_cuts(area):
+    """Check both routes while treating undefeated sight tiles as closed."""
+    west, east, last = (trainer_sight_tiles(area, f"{area.name}_{name}", "0")
+                        for name in ("Ellis", "Nava", "Flint"))
+    require(all(len(sight) == 1 for sight in (west, east, last)),
+            "Saltbloom Gym: longer sights let the juniors walk into the cuts")
+    external = {warp["dest_map"] for warp in area.warps}
+    floor = {(area.id, x, y) for y in range(area.height) for x in range(area.width)
+             if area.walkable(x, y)}
+    floor.difference_update((area.id, obj["x"], obj["y"]) for obj in area.objects)
+    gemma = f"{area.name}_Mica"
+    for mat in area.warps:
+        start = (area.id, mat["x"], mat["y"])
+
+        def reach(blocked=()):
+            return walk({area.id: area}, start, set(), blocked_tiles=blocked, external_maps=external)
+
+        reached = reach()
+        require(reached == floor, "Saltbloom Gym: a walkable cell cannot reach both mats")
+        require(all(interaction_reachable(area, gemma, reach(other)) for other in (west, east)),
+                "Saltbloom Gym: each cut must reach Gemma without the other cut's battle")
+        require(not any(interaction_reachable(area, gemma, reach(blocked)) for blocked in (west | east, last)),
+                "Saltbloom Gym: a route bypasses the side battles or Cole")
+        require(not last & reach(west | east),
+                "Saltbloom Gym: Cole must wait beyond the side battles")
+
+
 def coldrun_ice_fields(area, cellar):
     """Verify the layout and script match the native ice callback's save region."""
     tracked = (ENGINE / "src/field_tasks.c").read_text().split(
@@ -2581,6 +2608,7 @@ def validate(warning_limit=12, *, on_story_state=None):
     for map_id, interactions in required_interactions.items():
         for script in interactions:
             require(interaction_reachable(maps[map_id], script, after), f"Unreachable interaction: {script}")
+    validate_salt_cuts(maps["MAP_MERIDIAN_SALTWICK_GYM"])
     for map_id, script, stage in (
         ("MAP_MERIDIAN_SALTWICK_BRINE_HOUSE", "MeridianSaltwickBrineHouse_Etta", after),
         (reed_gym, "MeridianReedbudGym_Sorrel", after_drum),

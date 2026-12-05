@@ -1,4 +1,8 @@
-mapscripts MeridianSaltwickGym_MapScripts {}
+mapscripts MeridianSaltwickGym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_MERIDIAN_SALT_CUTS)
+    }
+}
 
 script MeridianSaltwickGym_Mica {
     trainerbattle_single(TRAINER_MERIDIAN_MICA, MeridianSaltwickGym_MicaIntro, MeridianSaltwickGym_MicaLost, MeridianSaltwickGym_MicaWon, NO_MUSIC)
@@ -98,7 +102,7 @@ script MeridianSaltwickGym_Guide {
     if (flag(FLAG_BADGE01_GET)) {
         msgbox(format("Nice BADGE! If you passed any of the crew, they're still happy to spar."), MSGBOX_NPC)
     } else {
-        msgbox(format("COLE takes the middle lane. ELLIS is on the left and NAVA is on the right.\pRock types are weak to Water, Grass, and Fighting moves.\pTry Shellos's Water Gun or Makuhita's Arm Thrust. Both live in TIDEPOOL CAVE."), MSGBOX_NPC)
+        msgbox(format("ELLIS has the left cut and NAVA has the right. Whichever way you go, COLE waits at the top.\pRock types are weak to Water, Grass and Fighting moves.\pTry Shellos's Water Gun or Makuhita's Arm Thrust. Both live in TIDEPOOL CAVE."), MSGBOX_NPC)
     }
 }
 

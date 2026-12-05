@@ -79743,3 +79743,49 @@ diff --git a/src/overworld.c b/src/overworld.c
          [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_SLUICE_1F)] = {8, 11},
          [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_SLUICE_2F)] = {14, 2},
          [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_STORE_1F)] = {8, 7},
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9426,8 +9426,8 @@
+     {
+       "id": "LAYOUT_MERIDIAN_SALTWICK_GYM",
+       "name": "MeridianSaltwickGym_Layout",
+-      "width": 20,
+-      "height": 17,
++      "width": 15,
++      "height": 22,
+       "primary_tileset": "gTileset_Building",
+       "secondary_tileset": "gTileset_RustboroGym",
+       "border_filepath": "data/layouts/MeridianSaltwickGym/border.bin",
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2341,6 +2341,8 @@
+         visitFlag = FLAG_VISITED_MERIDIAN_WEATHER_VANES;
+     else if (resume->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM))
+         visitFlag = FLAG_VISITED_MERIDIAN_FROZEN_INTAKE;
++    else if (entrance == MAP_NUM(MAP_MERIDIAN_SALTWICK_GYM))
++        visitFlag = FLAG_VISITED_MERIDIAN_SALT_CUTS;
+     bool32 doorSlot = pending && resume->warpId >= 0 && resume->warpId <= 1;
+     bool32 legacyGym = visitFlag && !FlagGet(visitFlag) && !doorSlot;
+     bool32 pendingVaneRoom = pending && !doorSlot && entrance == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM);
+@@ -2479,7 +2481,7 @@
+         [MAP_NUM(MAP_MERIDIAN_SALTWICK)] = {17, 12},
+         [MAP_NUM(MAP_MERIDIAN_SALTWICK_MART)] = {4, 6},
+         [MAP_NUM(MAP_MERIDIAN_SALTWICK_CLINIC)] = {7, 5},
+-        [MAP_NUM(MAP_MERIDIAN_SALTWICK_GYM)] = {7, 14},
++        [MAP_NUM(MAP_MERIDIAN_SALTWICK_GYM)] = {7, 21},
+         [MAP_NUM(MAP_MERIDIAN_TIDE_CAVES)] = {14, 19},
+         [MAP_NUM(MAP_MERIDIAN_TIDETOP)] = {7, 6},
+         [MAP_NUM(MAP_MERIDIAN_REEDBUD)] = {7, 12},
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1765,6 +1765,7 @@
+ #define FLAG_MERIDIAN_COLDRUN_TERN_DEFEATED                       0x9A4
+ #define FLAG_MERIDIAN_COLDRUN_OONA_DEFEATED                       0x9A5
+ #define FLAG_VISITED_MERIDIAN_FROZEN_INTAKE                     0x9A6
++#define FLAG_VISITED_MERIDIAN_SALT_CUTS                         0x9A7
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
