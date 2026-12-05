@@ -1,6 +1,6 @@
 # Gym redesign (run note 13)
 
-Status: the program was approved by Vic on 2026-12-05. Wrackford's design is waiting for his approval.
+Status: the program and Wrackford's design were approved by Vic on 2026-12-05.
 
 ## Why
 
