@@ -16,7 +16,7 @@ Junior counts grow from 3 to 12 across Emerald's Gyms. Ours sit at 2–5 in wide
 
 | Gym | Type | Native mechanic | New juniors |
 | --- | --- | --- | --- |
-| Saltbloom | Rock | Rustboro-style wall maze, no gimmick | tbd |
+| Saltbloom | Rock | Rustboro-style wall maze, no gimmick, as Gemma's Salt Cuts | +0 (3 total; a run fights 2) |
 | Reedbud | Grass | tbd: its rotating gates went to Highmoor (Vic, 12-05); a new mechanic is proposed when its turn comes | tbd |
 | Cinder | Fire | Lavaridge sand holes, with juniors hidden in the sand | tbd |
 | Bellmouth | Normal | Dewford darkness: the light grows with each junior you beat (fog harbour) | tbd |
@@ -154,3 +154,18 @@ Vic approved the design on 2026-12-05. It uses Sootopolis's cracked ice: a tile 
 - **Map.**
   - **Size and tiles:** 17×26, Building + SootopolisGym, with the same town door. The cellar is a new appended map.
   - **Anchors:** [GYM_COLDRUN_ANCHORS.md](GYM_COLDRUN_ANCHORS.md).
+
+## Saltbloom Gym: Gemma's Salt Cuts
+
+Vic approved the design on 2026-12-05. It's a Rustboro-style wall maze of native rock blocks with no gimmick, so the maze itself is the puzzle.
+
+- **Flow.**
+  - From the hall, a west cut (Ellis) and an east cut (Nava) each make an S-bend through the rock to a shared cross corridor.
+  - The last cut, where Cole stands, leads up to Gemma's dais.
+  - Each junior stands at their cut's only turn and sees the cell the player must step on, so the route you pick decides who you fight.
+- **Checked.** 28 steps by either cut (under 20 before). There are no sealed pockets, and no junior ever moves or blocks a route.
+- **Juniors.** +0 new, 3 in total, and a run fights 2. This is the first Gym, so the EXP stays at or below what it is now.
+- **Changes from the proposal.** The leader is Gemma and the last junior is Cole (I'd called them Mica and Flint after their script names). I dropped the dead ends: at Gym 1 size, each cut is one S-bend.
+- **Map.**
+  - **Size and tiles:** 15×22 (was 20×17), Building + RustboroGym, with the same door.
+  - **Anchors:** [GYM_SALTBLOOM_ANCHORS.md](GYM_SALTBLOOM_ANCHORS.md).
