@@ -149,7 +149,7 @@ Vic approved the design on 2026-12-05. It uses Sootopolis's cracked ice: a tile 
 - **Changes from the proposal.** The main floor uses the native 17×26 Sootopolis frame instead of about 21×34. The stages are 7, 13 and 26 tiles instead of about 6, 16 and 30.
 - **Juniors.**
   - **Landings:** Elsie and Neve on the stage 2 landing, Ross and Vail on the stage 3 landing. A clean run fights these 4.
-  - **Cellar:** Nessa and two new juniors at Lv. 41–42. They fight only a player who falls or climbs down. Beaten juniors stay beaten.
+  - **Cellar:** Hedda and two new juniors at Lv. 41–42. They fight only a player who falls or climbs down. Beaten juniors stay beaten.
   - **Count:** 7 in total, +2 new.
 - **Map.**
   - **Size and tiles:** 17×26, Building + SootopolisGym, with the same town door. The cellar is a new appended map.

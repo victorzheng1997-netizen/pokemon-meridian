@@ -11,11 +11,11 @@ Claude's handoff to Sol.
   - It is already covered by the Gym walkability exception and the Continue safety rule.
   - **Fixture:** save in the old Gym at (10,8), on the old footbridge. That cell is now a rock, and the save must resume at the new door.
 - **New map:** the intake cellar is a new map appended at the end of its group, `MeridianColdrunGymB1F` (name it as you like). Existing map IDs don't move.
-- **IDs.** Petra, Skye, Elsie, Neve, Ross, Vail and Nessa keep their trainer IDs and parties. These stay as they are:
+- **IDs.** Petra, Skye, Elsie, Neve, Ross, Vail and Hedda keep their trainer IDs and parties. These stay as they are:
   - `FLAG_BADGE08_GET` and the Badge reward (Glacier Badge and TM Ice Beam, with `FLAG_MERIDIAN_COLDRUN_ICE_BEAM`);
   - the Icehouse story gate on `FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG`.
 - **Flags.** `FLAG_MERIDIAN_COLDRUN_GYM_CROSSING` is reused as "winter intake opened" (see the story gate below). The ice state uses the native temp vars and `VAR_ICE_STEP_COUNT`, as in Sootopolis, so the puzzle needs no new persistent storage. Check that nothing else in Meridian uses `VAR_ICE_STEP_COUNT`.
-- **New juniors: +2,** at Lv. 41–42, the band of Elsie and Nessa. The Gym has 7 juniors in total. A clean run fights 4 (the two landings), and the 3 in the cellar fight only a player who falls through the ice or climbs down the ladder.
+- **New juniors: +2,** at Lv. 41–42, the band of Elsie and Hedda. The Gym has 7 juniors in total. A clean run fights 4 (the two landings), and the 3 in the cellar fight only a player who falls through the ice or climbs down the ladder.
 
 ## Layout
 
@@ -68,7 +68,7 @@ This replaces the footbridge.
 | Neve | 1F | (11,14) | left | 1 | stage 2 landing, east end |
 | Ross | 1F | (3,9) | right | 2 | stage 3 landing, west end |
 | Vail | 1F | (13,9) | left | 2 | stage 3 landing, east end |
-| Nessa | cellar | (7,19) | right | 1 | watches (8,19), the way out of the stage-1 hollow |
+| Hedda | cellar | (7,19) | right | 1 | watches (8,19), the way out of the stage-1 hollow |
 | new junior 1 | cellar | (9,14) | left | 1 | watches (8,14), the way out of the stage-2 hollow. Lv. 41–42 |
 | new junior 2 | cellar | (9,9) | left | 1 | watches (8,9), the way out of the stage-3 hollow. Lv. 41–42 |
 
