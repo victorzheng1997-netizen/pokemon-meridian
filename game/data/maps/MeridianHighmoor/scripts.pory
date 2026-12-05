@@ -39,7 +39,7 @@ script MeridianHighmoor_ClinicSign {
 }
 
 script MeridianHighmoor_GymSign {
-    msgbox(format("HIGHMOOR GYM\pCORWIN GALE, Flying specialist"), MSGBOX_SIGN)
+    msgbox(format("HIGHMOOR TOWN POKéMON GYM\nLEADER: CORWIN\pThe Flying-type specialist!"), MSGBOX_SIGN)
 }
 
 script MeridianHighmoor_TowerSign {

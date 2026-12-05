@@ -124,7 +124,7 @@ script MeridianCopperhold_UpperStation {
 }
 
 script MeridianCopperhold_GymSign {
-    msgbox(format("COPPERHOLD GYM\pHALDA FINCH, Electric specialist"), MSGBOX_SIGN)
+    msgbox(format("COPPERHOLD CITY POKéMON GYM\nLEADER: HALDA\pThe Electric-type specialist!"), MSGBOX_SIGN)
 }
 
 script MeridianCopperhold_RoadSign {

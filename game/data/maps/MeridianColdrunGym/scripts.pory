@@ -74,7 +74,11 @@ script MeridianColdrunGym_Guide {
 }
 
 script MeridianColdrunGym_Statue {
-    msgbox(format("COLDRUN GYM\pPETRA, Ice specialist"), MSGBOX_SIGN)
+    if (flag(FLAG_BADGE08_GET)) {
+        msgbox(format("COLDRUN VILLAGE POKéMON GYM\nLEADER: PETRA\pCERTIFIED TRAINER:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("COLDRUN VILLAGE POKéMON GYM\nLEADER: PETRA"), MSGBOX_SIGN)
+    }
 }
 
 script MeridianColdrunGym_Summer {

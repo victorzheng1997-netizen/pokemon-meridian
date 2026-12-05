@@ -28,7 +28,7 @@ script MeridianCinderQuay_ShedSign {
 }
 
 script MeridianCinderQuay_GymSign {
-    msgbox("CINDER QUAY GYM\nTILDA KILN, Fire specialist", MSGBOX_SIGN)
+    msgbox("CINDER QUAY POKéMON GYM\nLEADER: TILDA\pThe Fire-type specialist!", MSGBOX_SIGN)
 }
 
 script MeridianCinderQuay_BellmouthSign {

@@ -22,7 +22,7 @@ script MeridianBellmouth_OfficeSign {
 }
 
 script MeridianBellmouth_GymSign {
-    msgbox("BELLMOUTH GYM\nORRIN BELL, Normal specialist", MSGBOX_SIGN)
+    msgbox("BELLMOUTH CITY POKéMON GYM\nLEADER: ORRIN\pThe Normal-type specialist!", MSGBOX_SIGN)
 }
 
 script MeridianBellmouth_Lookout {

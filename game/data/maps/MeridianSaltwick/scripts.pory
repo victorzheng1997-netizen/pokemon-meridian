@@ -74,7 +74,7 @@ script MeridianSaltwick_SaltBeds {
 }
 
 script MeridianSaltwick_GymSign {
-    msgbox("SALTBLOOM GYM\nGEMMA, Rock specialist", MSGBOX_SIGN)
+    msgbox("SALTBLOOM TOWN POKéMON GYM\nLEADER: GEMMA\pThe Rock-type specialist!", MSGBOX_SIGN)
 }
 
 script MeridianSaltwick_CaveSign {

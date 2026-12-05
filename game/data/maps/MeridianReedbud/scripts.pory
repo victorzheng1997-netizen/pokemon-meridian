@@ -37,7 +37,7 @@ script MeridianReedbud_SluiceSign {
 }
 
 script MeridianReedbud_GymSign {
-    msgbox("REEDBUD GYM\nISLA MARSH, Grass specialist", MSGBOX_SIGN)
+    msgbox("REEDBUD TOWN POKéMON GYM\nLEADER: ISLA\pThe Grass-type specialist!", MSGBOX_SIGN)
 }
 
 script MeridianReedbud_EastSign {

@@ -28,7 +28,7 @@ script MeridianWrackford_Welcome {
 }
 
 script MeridianWrackford_GymSign {
-    msgbox(format("WRACKFORD GYM\pRENN MARLOW, Water specialist"), MSGBOX_SIGN)
+    msgbox(format("WRACKFORD PORT POKéMON GYM\nLEADER: RENN\pThe Water-type specialist!"), MSGBOX_SIGN)
 }
 
 script MeridianWrackford_DockSign {
