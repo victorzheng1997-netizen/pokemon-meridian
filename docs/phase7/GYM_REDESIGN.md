@@ -213,7 +213,7 @@ Vic approved the design on 2026-12-05. It uses Dewford's native darkness. The Gy
 - **Flow.** It is a corridor maze in Dewford's grammar.
   - Mara watches the first junction, Rue the west climb, and Nico the upper crossing. Then the quay walk leads to Orrin's platform.
   - Each junior sits at the end of a short stub and looks down it, as Dewford's trainers do, so a walk-up never blocks the way.
-- **Optional:** Wren and Hollis (new) on an east branch, for more light. Three item balls sit at the dead ends.
+- **Optional:** Fia and Bramley (new) on an east branch, for more light. Three item balls sit at the dead ends.
 - **Checked.**
   - The route is 48 steps.
   - Mara, Rue and Nico can't be avoided, and there is no unreachable floor.

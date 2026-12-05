@@ -19,7 +19,7 @@ Claude's handoff to Sol.
   - the Bellmouth east gate (the Signal Badge plus the Sluice vault record).
 - **Bell puzzle removed.** Drop the `ON_LOAD` rail metatile writes, both bell bg events and their scripts. `FLAG_MERIDIAN_SHORT_BELL` and `FLAG_MERIDIAN_SIGNAL_GATE` become unused; nothing outside this map reads them. Leave them reserved and don't renumber anything.
 - **New juniors: +2, both optional,** at Lv. 24–26, the band of Mara, Rue and Nico. The Gym then has 5 juniors, and every run fights 3: Mara, Rue and Nico.
-  - The new ones are WREN and HOLLIS. Neither name is used yet. Classes are your pick: Sailor, Tuber or Fisherman suit a harbour.
+  - The new ones are FIA and BRAMLEY (renamed from Wren and Hollis, which other trainers already use). Classes are your pick: Sailor, Tuber or Fisherman suit a harbour.
   - Vic owns the parties, so flag them in the handoff.
 - **Three new item balls** with new flags (below).
 
@@ -49,13 +49,13 @@ Run it as in vanilla Dewford Gym, using `setflashlevel`, the count of juniors be
 4. **Quay walk:** at (11,9), go up x 11 to row 5, then west to Orrin's room.
 
 - **Optional east branch:** from (11,9), go east and down x 14.
-  - Wren sits at (11,12), facing right with sight 3, and sees (12–14,12).
-  - Hollis sits at (11,15), facing right with sight 2, and sees (12–13,15).
+  - Fia sits at (11,12), facing right with sight 3, and sees (12–14,12).
+  - Bramley sits at (11,15), facing right with sight 2, and sees (12–13,15).
   - The branch ends at the item at (14,18).
 - **Other items:** (2,9) at the north-west end, and (12,25) in the entrance nook, the vanilla stub east of the hall.
 - **Length:** 48 steps from the mat to the platform front.
 - **Claude's checks:**
-  - Avoiding Mara's sight blocks every route, and so do avoiding Rue's and avoiding Nico's. Avoiding both Wren and Hollis still leaves the 48-step route.
+  - Avoiding Mara's sight blocks every route, and so do avoiding Rue's and avoiding Nico's. Avoiding both Fia and Bramley still leaves the 48-step route.
   - There is no unreachable floor.
   - Every junior faces down a stub or side corridor. The cell where each one stops walking up is off the main route and never seals a branch.
 
@@ -67,8 +67,8 @@ Run it as in vanilla Dewford Gym, using `setflashlevel`, the count of juniors be
 | Mara | (11,18) | left | 3 | forced |
 | Rue | (5,15) | left | 3 | forced |
 | Nico | (8,12) | up | 3 | forced |
-| Wren (new) | (11,12) | right | 3 | optional. Lv. 24–26 |
-| Hollis (new) | (11,15) | right | 2 | optional. Lv. 24–26 |
+| Fia (new) | (11,12) | right | 3 | optional. Lv. 24–26 |
+| Bramley (new) | (11,15) | right | 2 | optional. Lv. 24–26 |
 | Guide | (5,24) | down | – | in the entrance, as in vanilla Dewford. New rule line below. |
 | Item ball | (2,9) | – | – | north-west end |
 | Item ball | (14,18) | – | – | south-east end |
