@@ -172,7 +172,7 @@ Vic approved the design on 2026-12-05. It's a Rustboro-style wall maze of native
 
 ## Reedbud Gym: Isla's Terraced Marsh
 
-Vic approved the design on 2026-12-05, then called a break before the anchors went to Sol. It uses Fortree's native one-way ledges (`20C`/`20D`, `MB_JUMP_SOUTH`), as in Fortree Gym's east lane.
+Vic approved the design on 2026-12-05. It uses Fortree's native one-way ledges (`20C`/`20D`, `MB_JUMP_SOUTH`), as in Fortree Gym's east lane.
 
 - **Flow.**
   - **Terrace 1:** three ramps up. The true ramp in the middle is guarded by a new junior. The outer ramps lead into side pockets on terrace 2 that have no way up; their exit is a ledge back down. Each pocket gets an item ball, Sol's choice at Gym 2 value.
@@ -184,4 +184,4 @@ Vic approved the design on 2026-12-05, then called a break before the anchors we
   - Every reachable cell can get back to the door, and no floor is sealed.
 - **Juniors.** +1 new at Lv. 15, 4 in total, and a run fights 3. Every junior has sight 1 at their ramp, so none of them moves.
 - **Map.** 20×26 (was 18×16), Building + FortreeGym, with the same door. The draft composer is `.local/qa/claude-reedbudgym/compose.py`, with `map.bin` and `anchors.json`.
-- **Next.** Write `GYM_REEDBUD_ANCHORS.md` and send it to Sol for FB27. The town NPC's "slick boards" line and the guide line need a refresh to match the terraces.
+- **Anchors.** [GYM_REEDBUD_ANCHORS.md](GYM_REEDBUD_ANCHORS.md) went to Sol for FB27. The new junior is BASIL. The statues moved up a row so their signs read from below, and the pockets hold a Paralyze Heal and a Super Potion (suggested). The town's "slick boards" line is about the town boardwalk, not the Gym, so it stays.
