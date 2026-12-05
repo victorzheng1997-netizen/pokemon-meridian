@@ -24,7 +24,7 @@ These are the latest category scores per map, collected from every category tabl
 | Reedwater Loop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedwater-loop-pools-and-grass-2026-12-02) |
 | Reedbud Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-act-1-shops-and-copperhold-f-2026-12-02) |
 | Reedbud Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-act-1-shops-and-copperhold-f-2026-12-02) |
-| Reedbud Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedbud-gates-and-cinder-walls-2026-12-02) |
+| Reedbud Gym (Isla's Terraced Marsh) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb27-reedbud-gym-islas-terraced-marsh-2026-12-05) |
 | Sedge Flats | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Cinder Quay | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Cinder Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
@@ -1876,3 +1876,18 @@ Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_SALTBLOOM_ANCHORS.md` (
 - **Scores.** 9 in every category.
 - **Not done.** Campaign pacing, and Share-off.
 
+## Claude review: FB27 Reedbud Gym, Isla's Terraced Marsh (2026-12-05)
+
+Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_REEDBUD_ANCHORS.md` (`729eda9a`, wording fix `22b88636`). Claude's layout is `ec13efc4…` (composer `.local/qa/claude-reedbudgym/compose.py`), and Sol's wiring is `c4eccda0`. Reviewed on FB27: RELEASE=1 ROM `10107493…0a2c`. The ROM's layout matches the committed `map.bin` byte for byte.
+
+- **Layout.** 20×26, Building + FortreeGym. Native Fortree planters, floor shading, railing, side walls and dais, with Fortree's one-way ledges (`20C`/`20D`). The rotating gates are gone from Reedbud; Highmoor keeps its gates and its teaching vane still turns both ways.
+- **Route.** 36 or 38 steps by the west or east middle ramp. All four juniors have sight 1 at their ramps and never move. A run fights Basil, Sorrel or Mallow, then Taiga. The side pockets are optional dead ends with a ball each (Paralyze Heal west, Super Potion east), left by the ramp or a ledge.
+- **Sol's native QA.**
+  - Both middle ramps, the forced junior orders, and the juniors holding their posts.
+  - All 16 ledges, both pockets with each ball taken or left, both exits, both statue Badge states, and the guide.
+  - The directed audit found a way to the door from every state, in all four pickup combinations.
+  - The old (9,11) save moves to the mat. Pending warps, repeat Continue and Vic's FB26 save carry over.
+- **Claude's native tour.** Seven viewpoints from the court down through both pockets, terrace 1 and the hall, ledges included (`.local/qa/claude-fb27/tour/`). The terraces read clearly, and the ledge rails and pocket balls are visible from the ramps.
+- **Dialogue.** Basil's lines are fine. The guide's first line said a side ramp drops you down a ledge, but the pockets can also be left by their ramp. It now reads "The side ramps only lead to dead ends!", which ships in the next fix build.
+- **Scores.** 9 in every category except V 8. The hall and terrace 1 are wide stretches of bare floor; a planter pair or a shrub accent would help. Held for the final polish pass.
+- **Not done.** Campaign pacing and Share-off. In Sol's controlled Isla bouts, Braixen at 18 won, while Grotle at 19 and Frogadier at 18 lost. Balance is Vic's call.

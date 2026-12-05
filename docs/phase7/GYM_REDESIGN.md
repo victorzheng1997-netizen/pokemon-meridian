@@ -17,7 +17,7 @@ Junior counts grow from 3 to 12 across Emerald's Gyms. Ours sit at 2–5 in wide
 | Gym | Type | Native mechanic | New juniors |
 | --- | --- | --- | --- |
 | Saltbloom | Rock | Rustboro-style wall maze, no gimmick, as Gemma's Salt Cuts | +0 (3 total; a run fights 2) |
-| Reedbud | Grass | Fortree one-way ledges, as Isla's Terraced Marsh (Vic chose it over Mossdeep warp pads and hidden-in-the-reeds, 12-05) | +1 (4 total; a run fights 3) |
+| Reedbud | Grass | Fortree one-way ledges, as Isla's Terraced Marsh (Vic chose it over Mossdeep warp pads and hidden-in-the-reeds, 12-05). Done in FB27 | +1 (4 total; a run fights 3) |
 | Cinder | Fire | Lavaridge sand holes, with juniors hidden in the sand | tbd |
 | Bellmouth | Normal | Dewford darkness: the light grows with each junior you beat (fog harbour) | tbd |
 | Wrackford | Water | Petalburg room doors, as the compartments of a beached ship (look: ship hull, Vic 12-05) | +5 (7 total; a run fights 3) |
@@ -185,3 +185,4 @@ Vic approved the design on 2026-12-05. It uses Fortree's native one-way ledges (
 - **Juniors.** +1 new at Lv. 15, 4 in total, and a run fights 3. Every junior has sight 1 at their ramp, so none of them moves.
 - **Map.** 20×26 (was 18×16), Building + FortreeGym, with the same door. The draft composer is `.local/qa/claude-reedbudgym/compose.py`, with `map.bin` and `anchors.json`.
 - **Anchors.** [GYM_REEDBUD_ANCHORS.md](GYM_REEDBUD_ANCHORS.md) went to Sol for FB27. The new junior is BASIL. The statues moved up a row so their signs read from below, and the pockets hold a Paralyze Heal and a Super Potion (suggested). The town's "slick boards" line is about the town boardwalk, not the Gym, so it stays.
+- **Built.** FB27 (ROM `10107493`, wiring `c4eccda0`), installed 12-05. Basil is a Camper with a Lv. 15 Seedot. Review and scores in `MAP_AUDIT.md` (V 8, the rest 9).

@@ -90,7 +90,7 @@ script MeridianReedbudGym_Guide {
     if (flag(FLAG_BADGE02_GET)) {
         msgbox(format("That's the REED BADGE! Come practice any time."), MSGBOX_NPC)
     } else {
-        msgbox(format("The marsh climbs in three terraces. Take a side ramp and you'll hop back down a ledge!\pSORREL and MALLOW guard the middle terrace. Get past either one.\pTry the grass on TIDETOP TRAIL. Starly's Wing Attack hits every one of ISLA's Pokémon hard. I'd carry a Paralyze Heal, too."), MSGBOX_NPC)
+        msgbox(format("The marsh climbs in three terraces. The side ramps only lead to dead ends!\pSORREL and MALLOW guard the middle terrace. Get past either one.\pTry the grass on TIDETOP TRAIL. Starly's Wing Attack hits every one of ISLA's Pokémon hard. I'd carry a Paralyze Heal, too."), MSGBOX_NPC)
     }
 }
 

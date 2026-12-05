@@ -7,7 +7,7 @@ Keep these in sync with the scripts when a puzzle changes (texts quoted here com
 STUCK_STEPS = {
     "MeridianSaltwick": [
         {"title": "After the Shoal Badge", "steps": [
-            "Beat Gemma in Saltbloom Gym. Cole takes the middle lane, Ellis the left and Nava the right. Water, Grass and Fighting moves beat her Rock types.",
+            "Beat Gemma in Saltbloom Gym. Take the left cut past Ellis or the right cut past Nava; Cole waits in the last cut below her. Water, Grass and Fighting moves beat her Rock types.",
             "Talk to Nora in town to pick up the DexNav.",
             "Head back into Tidepool Cave. The badge lets you up onto the high shelf.",
         ]},
@@ -28,6 +28,11 @@ STUCK_STEPS = {
             "Once the crew leaves, cross the plank to the old gauge housing and listen to the drum inside.",
             "Check under the latch: there's a replacement receipt from Cinder Quay. Reedbud Gym is now open.",
             "Isla uses Grass types. Bring Fire, Flying, Ice or Bug moves.",
+        ]},
+        {"title": "Reedbud Gym", "steps": [
+            "The Gym climbs three garden terraces. Take the middle ramp on the first terrace, past Basil.",
+            "On the middle terrace, go up either ramp: Sorrel guards the left, Mallow the right.",
+            "Taiga guards the last gap below Isla. The side ramps only lead to dead ends with an item each; hop down a ledge or walk back out.",
         ]},
     ],
     "MeridianCinderQuay": [
@@ -71,7 +76,8 @@ STUCK_STEPS = {
         {"title": "The Wrackford Gym gangway", "steps": [
             "The winch is tagged 'Hold for berth three report', so finish the Salvage Barge at Dry Dock first.",
             "Use the west winch. The gangway rises into place.",
-            "Cross to Renn. He uses Water types: save a Grass move for his Drednaw and Palpitoad.",
+            "Inside the Gym, each hatch opens once you beat the crew in that room. Pick either hatch each time; a run fights three juniors.",
+            "Renn waits in the hold. He uses Water types: save a Grass move for his Drednaw and Palpitoad.",
         ]},
     ],
     "MeridianCopperhold": [
@@ -83,7 +89,8 @@ STUCK_STEPS = {
             "Step through the red door at the lower depot to ride up. The red door under the green roof up top rides back down.",
         ]},
         {"title": "Copperhold Gym", "steps": [
-            "Hit the test switch. The middle beam cuts out and the test bay opens.",
+            "Every floor switch swaps the red and green beams. A switch you just pressed won't swap them back, so use another.",
+            "Flip a hall switch to open the lanes, take either lane's switch to reach the landing, then an alcove switch to reach the court.",
             "Halda uses Electric types. Ground types ignore Electric moves; Mudbray and Sandile live in Wrackyard.",
         ]},
     ],
@@ -94,10 +101,10 @@ STUCK_STEPS = {
         ]},
     ],
     "MeridianHighmoor": [
-        {"title": "The Highmoor Gym levers", "steps": [
-            "Two gates, two levers. Start on the west side.",
-            "Flip the west lever. The west gate slides open and the lower passage clears.",
-            "Then flip the east lever. The east gate opens and the upper passage clears.",
+        {"title": "The Highmoor Gym vanes", "steps": [
+            "Push a vane's arm and the whole vane swings, as long as nothing blocks it.",
+            "Climb the centre of the planter maze, then cross east through the centre vane.",
+            "Turn the two east vanes to reach the summit court. The west side is a dead end with one optional junior.",
             "Corwin uses Flying types: Electric, Ice and Rock moves work well.",
         ]},
         {"title": "Resetting the Signal Tower", "steps": [
@@ -109,11 +116,13 @@ STUCK_STEPS = {
         ]},
     ],
     "MeridianColdrun": [
-        {"title": "The Coldrun Gym footbridge", "steps": [
+        {"title": "The Coldrun Gym ice", "steps": [
             "Go to Coldrun Icehouse first and talk to Mina for today's pressure log.",
-            "In the Gym, ignore the summer intake; it's shut for winter.",
-            "Use the winter intake. The pressure settles and the footbridge drops into place.",
-            "Cross to Petra. Lead with a Fighting type, and save an Electric type for her Walrein. Fighting moves can't touch Froslass.",
+            "In the Gym, ignore the summer intake; it's shut for winter. Read the winter intake sign to thaw the stairs.",
+            "Ice cracks when you step on it and gives way on a second step. Crack every tile on a floor and the next stairs open.",
+            "Middle floor: clear the west loop first, then the east side. Top floor: tap the two one-tile notches first, then go in on the right for the long sweep.",
+            "If you fall, the cellar ladder takes you back to the entrance.",
+            "Then face Petra. Lead with a Fighting type, and save an Electric type for her Walrein. Fighting moves can't touch Froslass.",
         ]},
     ],
     "MeridianDrownedGauge1F": [

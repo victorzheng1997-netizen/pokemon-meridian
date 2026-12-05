@@ -24,7 +24,7 @@ Return to Tidepool Cave, read the ledger on the inspection shelf, and climb the 
 
 Head east from Reedcross Village into Reedbud Town. Restock evolution stones at Reedbud Supply (Water, Leaf, Sun, and Shiny Stones) and check the Field House for supplies. Talk to Bess beside the sluice, then turn the red sluice wheel at the head of the wooden deck to lower the plank across the channel. Enter the Reedbud Pump House east of the deck and clear the three Sluice crew members holding the desk. Once the crew leaves, cross the plank to the old gauge housing and listen to the drum inside: under the latch is a Cinder Quay replacement receipt, which opens Reedbud Gym. Stop by the South Bank Nursery past the deck for Pecha Berries and a daily Berry.
 
-Bring Fire, Flying, Ice, or Bug coverage for Isla's Grass team in Reedbud Gym (see the Reedbud Town page for her party). Defeating Isla awards the Reed Badge and TM09 Bullet Seed, and clears Reedbud Town's east gate.
+Bring Fire, Flying, Ice, or Bug coverage for Isla's Grass team in Reedbud Gym (see the Reedbud Town page for her party). The Gym is Isla's Terraced Marsh: three garden terraces joined by ramps. Beat Basil at the middle ramp of the first terrace, then Sorrel or Mallow on the middle terrace, then Taiga before the dais. The side ramps lead to dead-end pockets holding a Paralyze Heal and a Super Potion, and you can hop down their ledges to get back. Defeating Isla awards the Reed Badge and TM09 Bullet Seed, and clears Reedbud Town's east gate.
 
 ## Kiln Badge
 
