@@ -17,7 +17,7 @@ Junior counts grow from 3 to 12 across Emerald's Gyms. Ours sit at 2–5 in wide
 | Gym | Type | Native mechanic | New juniors |
 | --- | --- | --- | --- |
 | Saltbloom | Rock | Rustboro-style wall maze, no gimmick, as Gemma's Salt Cuts | +0 (3 total; a run fights 2) |
-| Reedbud | Grass | tbd: its rotating gates went to Highmoor (Vic, 12-05); a new mechanic is proposed when its turn comes | tbd |
+| Reedbud | Grass | Fortree one-way ledges, as Isla's Terraced Marsh (Vic chose it over Mossdeep warp pads and hidden-in-the-reeds, 12-05) | +1 (4 total; a run fights 3) |
 | Cinder | Fire | Lavaridge sand holes, with juniors hidden in the sand | tbd |
 | Bellmouth | Normal | Dewford darkness: the light grows with each junior you beat (fog harbour) | tbd |
 | Wrackford | Water | Petalburg room doors, as the compartments of a beached ship (look: ship hull, Vic 12-05) | +5 (7 total; a run fights 3) |
@@ -169,3 +169,19 @@ Vic approved the design on 2026-12-05. It's a Rustboro-style wall maze of native
 - **Map.**
   - **Size and tiles:** 15×22 (was 20×17), Building + RustboroGym, with the same door.
   - **Anchors:** [GYM_SALTBLOOM_ANCHORS.md](GYM_SALTBLOOM_ANCHORS.md).
+
+## Reedbud Gym: Isla's Terraced Marsh
+
+Vic approved the design on 2026-12-05, then called a break before the anchors went to Sol. It uses Fortree's native one-way ledges (`20C`/`20D`, `MB_JUMP_SOUTH`), as in Fortree Gym's east lane.
+
+- **Flow.**
+  - **Terrace 1:** three ramps up. The true ramp in the middle is guarded by a new junior. The outer ramps lead into side pockets on terrace 2 that have no way up; their exit is a ledge back down. Each pocket gets an item ball, Sol's choice at Gym 2 value.
+  - **Terrace 2:** the centre forks to the west ramp (Sorrel) or the east ramp (Mallow).
+  - **Terrace 3:** Taiga guards the last gap before Isla's dais. The ledges on terrace 3 drop into the side pockets, a quick way out after the Badge.
+- **Checked.**
+  - The route is 36 steps.
+  - Avoiding the new junior or Taiga blocks every route, and so does avoiding both Sorrel and Mallow.
+  - Every reachable cell can get back to the door, and no floor is sealed.
+- **Juniors.** +1 new at Lv. 15, 4 in total, and a run fights 3. Every junior has sight 1 at their ramp, so none of them moves.
+- **Map.** 20×26 (was 18×16), Building + FortreeGym, with the same door. The draft composer is `.local/qa/claude-reedbudgym/compose.py`, with `map.bin` and `anchors.json`.
+- **Next.** Write `GYM_REEDBUD_ANCHORS.md` and send it to Sol for FB27. The town NPC's "slick boards" line and the guide line need a refresh to match the terraces.
