@@ -16,12 +16,12 @@ Claude's handoff to Sol.
   - the Badge reward.
 
   `FLAG_MERIDIAN_HIGHMOOR_WEST_DECK` and `_EAST_DECK` are retired, but stay allocated. The gate orientations live in temp vars, as in Fortree, so the puzzle needs no new persistent storage.
-- **New juniors: +1,** at Lv. 38, the band of Finch, Shear, Kite and Eider. The Gym has 6 juniors in total, and one run fights 4. This is fewer than the +3 in the design: the gate puzzle forces 4 fights with 6 juniors, which keeps the EXP lower.
+- **New juniors: none (+0).** The Gym keeps its 5 juniors (Finch, Shear, Kite, Eider, Sidra), and every run fights 4 of them. The revised maze forces those 4 fights without a new trainer, which keeps the EXP lower. Don't add the summit junior from the first draft.
 
 ## Layout
 
 - **Size and tiles:** 24×30, Building + FortreeGym (unchanged tilesets). `border.bin` is unchanged.
-- **Files:** the `map.bin` is `.local/qa/claude-highmoorgym/map.bin` (sha256 `44979a2b…`). The composer is `.local/qa/claude-highmoorgym/compose.py`, with `layout.py` and `final.json`. Copy `map.bin` into `game/data/layouts/MeridianHighmoorGym/` in the same commit as the patch dimension change.
+- **Files:** the `map.bin` is `.local/qa/claude-highmoorgym/map.bin` (sha256 `fbfbabc0…`, revision 2, the vane maze). It replaces the first `44979a2b…` file in your working tree. The composer and checker are in `.local/qa/claude-highmoorgym/run_m8/` (`compose.py`, `layout.py`, `pick.json`, `juniors.py`), and the same pick is copied to `final.json`. Copy `map.bin` into `game/data/layouts/MeridianHighmoorGym/` in the same commit as the patch dimension change. The size is still 24×30.
 - **Elevation:** walkable cells are elevation 3, and the mat is elevation 0.
 - **Statues:** (8,27)/(8,28) and (15,27)/(15,28). The bg events go on the bases at (8,28) and (15,28), with the existing statue text, or the Gym name and leader if there is none.
 - **Dais:** Corwin's dais is at x 9–13, rows 2–3, under the railing emblem.
@@ -32,20 +32,18 @@ Add `PUZZLE_MERIDIAN_HIGHMOOR_GYM` to `rotating_gate.c`, next to Reedbud, with t
 
 | # | x | y | Shape | Orientation | Role |
 | --- | --- | --- | --- | --- | --- |
-| 0 | 12 | 21 | T1 | 90 | teaching vane in the entrance passage |
-| 1 | 6 | 12 | L2 | 270 | west gallery exit |
-| 2 | 18 | 8 | T1 | 0 | summit approach (both routes push it twice) |
-| 3 | 2 | 12 | L2 | 0 | west gallery exit |
-| 4 | 6 | 9 | T2 | 270 | west summit band |
-| 5 | 22 | 14 | T1 | 180 | east gallery loop |
-| 6 | 11 | 12 | L3 | 270 | centre band |
+| 0 | 12 | 22 | T1 | 90 | teaching vane in the entrance passage |
+| 1 | 18 | 8 | T3 | 180 | summit approach |
+| 2 | 18 | 11 | T1 | 270 | east climb |
+| 3 | 9 | 9 | L2 | 270 | northwest decoy band |
+| 4 | 13 | 16 | T1 | 0 | centre crossing to the east side |
 
-- **Gate count.** Keep `MAX_GATES` under 12: this puzzle has 7.
-- **Claude's state check.** The checker is a Python port of `rotating_gate.c`: `.local/qa/claude-highmoorgym/gates.py` and `climb.py`. It was validated on Fortree, where it solves the Gym in 96 steps.
-  - **No traps:** every one of 9,504 reachable configurations can walk back to the door. This holds with the juniors and NPCs as obstacles.
-  - **West route:** 96 steps, at least 5 vane pushes.
-  - **East route:** 100 steps, at least 6 vane pushes.
-  - **No idle vanes:** removing any vane shortens the solution.
+- **Gate count.** Keep `MAX_GATES` under 12: this puzzle has 5.
+- **Revision.** This replaces the 7-vane table from the first draft, in which vanes #4 and #6 could never turn.
+- **Claude's state check.** The checker is a Python port of `rotating_gate.c` (`gates.py`), validated on Fortree, where it solves the Gym in 96 steps. Run it with `run_m8/climb.py` and `run_m8/juniors.py`.
+  - **No traps:** every one of 7,408 reachable configurations can walk back to the door. This holds with the juniors and NPCs as obstacles.
+  - **Route:** the shortest route is 110 steps with at least 7 vane pushes. With no vanes it would be 38.
+  - **Every vane matters:** all 5 can swing, and removing any one shortens the route.
 
 ## People
 
@@ -54,15 +52,13 @@ Add `PUZZLE_MERIDIAN_HIGHMOOR_GYM` to `rotating_gate.c`, next to Reedbud, with t
 | Corwin | (11,2) | down | – | on the dais, script unchanged |
 | Nila | (14,4) | down | – | talk-only battle, as now |
 | Guide | (13,27) | left | – | new rule line: "These are weather vanes. Push an arm and the whole vane swings, as long as nothing's in the way. Turn the wrong one and you may have to go around." Keep the mast lead and the post-Badge lines. |
-| Finch | (10,23) | right | 3 | covers both entrance-passage cells: every run fights him |
-| Shear | (5,16) | down | 1 | west gallery entry |
-| Kite | (3,14) | left | 2 | west gallery exit |
-| Eider | (18,16) | down | 1 | east gallery entry |
-| Sidra | (20,15) | up | 1 | east gallery: becomes a sight trainer (`TRAINER_TYPE_NORMAL`) |
-| new junior | (19,5) | left | 2 | summit court below the east entry: every run fights them. Lv. 38. |
+| Finch | (10,23) | right | 3 | covers the entrance passage: every run fights him |
+| Shear | (21,20) | left | 2 | east dead end beside the climb; sees (19,20) and (20,20) |
+| Kite | (15,16) | up | 2 | centre crossing; sees (15,14) and (15,15) |
+| Eider | (5,10) | left | 3 | west decoy dead end: optional |
+| Sidra | (19,5) | left | 2 | summit court: becomes a sight trainer (`TRAINER_TYPE_NORMAL`); every run fights Sidra |
 
-- **Forced fights.** Every route fights Finch, one gallery pair (Shear and Kite, or Eider and Sidra), and the summit junior: 4 in all. The niches at (5,16), (18,16) and (20,15) are dead-end cells, so the juniors standing there never block a route.
-- **Lines.** Give the new junior short Gen 3-style lines on a wind or weather theme. Claude edits them.
+- **Forced fights.** `juniors.py` gives exactly 4 for every route: Finch, Shear, Kite and Sidra. Eider is optional. No junior stands on a cell any route needs.
 
 ## Warps and removed events
 
