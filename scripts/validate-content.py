@@ -1242,6 +1242,62 @@ def wrackford_hatch_routes(maps):
     return routes
 
 
+class CopperholdRelayHall:
+    """Directed walking model with the active beam colour and pressed switch."""
+
+    def __init__(self, area):
+        self.area = area
+        self.switches = {(event["x"], event["y"]): index
+                         for index, event in enumerate(area.data["coord_events"], 1)}
+        self.doors = {(event["x"], event["y"]) for event in area.warps[:2]}
+        self.objects = {(event["x"], event["y"]) for event in area.objects}
+        leader = next(event for event in area.objects if event["script"] == f"{area.name}_Halda")
+        adjacent = {(leader["x"] + dx, leader["y"] + dy) for dx, dy in DIRECTIONS.values()}
+        self.goals = {point for point in adjacent - self.objects if area.walkable(*point)}
+        self.gates = {}
+        for i, block in enumerate(area.blocks):
+            tile = block & 0x3FF
+            point = i % area.width, i // area.width
+            if tile in (0x22A, 0x22B, 0x238, 0x239):
+                self.gates[point] = int(tile in (0x238, 0x239))
+            require(tile not in (0x21A, 0x240, 0x241, 0x248, 0x249),
+                    f"{area.name}: unexpected old floor or vertical beam at {point}")
+        require(Counter(self.gates.values()) == {0: 8, 1: 8}
+                and all(area.walkable(*point) == bool(colour) for point, colour in self.gates.items()),
+                f"{area.name}: state A needs eight blocked red and eight open green lower beam tiles")
+        source = map_script(area)
+        require(len(self.switches) == 6, f"{area.name}: expected six relay switches")
+        for index, event in enumerate(area.data["coord_events"], 1):
+            x, y = event["x"], event["y"]
+            prefix = f"script {event['script']} {{"
+            body = source.split(prefix, 1)[-1].split("\n}", 1)[0]
+            require(area.blocks[y * area.width + x] == 0x3205 and event["elevation"] == 3
+                    and f"setvar(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH, {index})" in body,
+                    f"{area.name}: switch {index} does not match its tile or saved ID")
+
+    def neighbors(self, node):
+        x, y, state, last = node
+        for dx, dy in DIRECTIONS.values():
+            point = x + dx, y + dy
+            if point in self.objects:
+                continue
+            if point in self.gates:
+                if self.gates[point] == state:
+                    continue
+            elif not self.area.walkable(*point):
+                continue
+            if not compatible_elevations(self.area.elevation(x, y), self.area.elevation(*point)):
+                continue
+            switch = self.switches.get(point)
+            if state != 2 and switch and switch != last:
+                yield (*point, 1 - state, switch)
+            else:
+                yield (*point, state, last)
+
+    def starts(self, state=0):
+        return {(*door, state, 0) for door in self.doors}
+
+
 def moved_object(area, local_id):
     move = re.search(rf"setobjectxyperm\({local_id},\s*(\d+),\s*(\d+)\)", map_script(area))
     require(move is not None, f"{area.name}: missing moved position for {local_id}")
@@ -1804,10 +1860,7 @@ def validate(warning_limit=12, *, on_story_state=None):
     require(len(tram_gate) == 1 and all((x, y) in copperhold.warp_tiles for _, x, y in tram_gate),
             "Copperhold's shutter must block the lower tram door before repairs")
     copperhold_gym = maps["MAP_MERIDIAN_COPPERHOLD_GYM"]
-    test_bay = {(copperhold_gym.id, int(x), int(y)) for x, y in re.findall(
-        r"setmetatile\((\d+),\s*(\d+),\s*0x22[23AB],\s*TRUE\)", map_script(copperhold_gym)
-    ) if copperhold_gym.walkable(int(x), int(y))}
-    require(len(test_bay) == 4, "Copperhold Gym's center beam must open all four test bay tiles")
+    relay_hall = CopperholdRelayHall(copperhold_gym)
     copperline_gate = {(copperhold.id, int(x), int(y)) for x, y in re.findall(
         r"setmetatile\((\d+),\s*(\d+),\s*0x14[89A],\s*TRUE\)", map_script(copperhold)
     )}
@@ -1903,9 +1956,10 @@ def validate(warning_limit=12, *, on_story_state=None):
     report_flags = signal_flags | {DOCK_LOGS}
     after_bridge = sample("after_bridge", report_flags, moved, yard_gate)
     dock_flags = report_flags | {DOCK_BADGE}
-    before_tram = sample("before_tram", dock_flags, moved, tram_gate | test_bay | copperline_gate)
-    after_tram = sample("after_tram", dock_flags, moved, test_bay | copperline_gate)
-    after_test = sample("after_test", dock_flags, moved, copperline_gate)
+    before_tram = sample("before_tram", dock_flags, moved, tram_gate | copperline_gate)
+    after_tram = sample("after_tram", dock_flags, moved, copperline_gate)
+    solved_relay_hall = after_tram | {(copperhold_gym.id, x, y)
+                                     for x, y, _, _ in flood(relay_hall.starts(), relay_hall.neighbors)}
     copper_flags = dock_flags | {COPPER_BADGE}
     # The yard transition hides both entry guards after the rescue.
     rescue_flags = copper_flags | {"FLAG_MERIDIAN_COPPERLINE_RESCUE", "FLAG_TEMP_4"}
@@ -1946,7 +2000,7 @@ def validate(warning_limit=12, *, on_story_state=None):
     venn_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Venn", "0", optional_after=COPPER_BADGE)
     optional_yard_sights = set().union(*(trainer_sight_tiles(wrackyard, f"MeridianWrackyard_{name}", "0")
                                         for name in ("Bryn", "Ned", "Gus")))
-    tram_closed = tram_gate | test_bay | copperline_gate
+    tram_closed = tram_gate | copperline_gate
     before_venn = walk(maps, start, dock_flags, moved, tram_closed | venn_sight)
     short_yard = walk(maps, start, dock_flags, moved, tram_closed | optional_yard_sights)
     require(venn_sight <= before_tram and not any(map_id == copperhold.id for map_id, _, _ in before_venn)
@@ -1960,7 +2014,7 @@ def validate(warning_limit=12, *, on_story_state=None):
                  if event.get("flag") == "FLAG_HIDDEN_ITEM_MERIDIAN_WRACKYARD_IRON")
     require(interaction_position_reachable(wrackyard, scrap, short_yard), "Wrackyard's scrap pit reward is unreachable")
     mack_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Mack", "0", optional_after=COPPER_BADGE)
-    before_mack = walk(maps, start, dock_flags, moved, tram_gate | test_bay | copperline_gate | mack_sight)
+    before_mack = walk(maps, start, dock_flags, moved, tram_closed | mack_sight)
     require(not any(map_id == copperhold.id for map_id, _, _ in before_mack)
             and any(map_id == copperhold.id for map_id, _, _ in before_tram),
             "Mack's sight needs to cover every path to Copperhold before his battle")
@@ -2071,7 +2125,7 @@ def validate(warning_limit=12, *, on_story_state=None):
         (after_bridge, report_flags, moved),
         (before_tram, dock_flags, moved),
         (after_tram, dock_flags, moved),
-        (after_test, dock_flags, moved),
+        (solved_relay_hall, dock_flags, moved),
         (before_rescue, copper_flags, moved),
         (after_rescue, rescue_flags, moved),
         (after_mast_gate, rescue_flags, moved),
@@ -2225,10 +2279,10 @@ def validate(warning_limit=12, *, on_story_state=None):
     require(interaction_reachable(wrackyard, "MeridianWrackyard_SoftSand", before_tram),
             "Wrackyard's lift turnout reward is unreachable")
     halda = "MeridianCopperholdGym_Halda"
-    require(interaction_reachable(copperhold_gym, "MeridianCopperholdGym_TestSwitch", after_tram)
+    require(interaction_reachable(copperhold_gym, "MeridianCopperholdGym_Guide", after_tram)
             and not interaction_reachable(copperhold_gym, halda, after_tram)
-            and interaction_reachable(copperhold_gym, halda, after_test),
-            "The test bay switch must gate Halda")
+            and interaction_reachable(copperhold_gym, halda, solved_relay_hall),
+            "The relay switches must gate Halda after the tram opens")
     for event in ("Finn", "Winch", "HardStone"):
         require(interaction_reachable(copperline, f"MeridianCopperline_{event}", before_rescue),
                 f"Copperline {event} unreachable before the footbridge repair")

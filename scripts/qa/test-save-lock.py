@@ -4,7 +4,7 @@
 from copy import deepcopy
 import unittest
 
-from save_lock import changes, with_length_bank
+from save_lock import changes, with_length_bank, with_relay_storage
 
 
 class LengthBankTest(unittest.TestCase):
@@ -105,6 +105,18 @@ class LengthBankTest(unittest.TestCase):
         updated["maps"][route]["walkability"] = ["#3"]
         errors = changes(base, updated)
         for prefix in (f"maps.{gym}.warps[0]:", f"maps.{route}.walkability:"):
+            self.assertTrue(any(error.startswith(prefix) for error in errors), errors)
+
+    def test_relay_storage_extends_only_the_saveblock3_tail(self):
+        original = self.candidate | {"vars": {"VAR_EXISTING": 0x40FF}}
+        updated = deepcopy(with_relay_storage(original))
+        self.assertEqual(changes(original, updated), [])
+        self.assertEqual(updated["structures"]["SaveBlock3"]["fields"]["meridianLengthFlags"], [368, 16])
+        self.assertEqual(updated["structures"]["SaveBlock3"]["fields"]["copperholdLastSwitch"], [384, 2])
+        updated["structures"]["SaveBlock3"]["fields"]["copperholdLastSwitch"] = [382, 2]
+        updated["vars"]["VAR_EXISTING"] = 0x4100
+        errors = changes(original, updated)
+        for prefix in ("structures.SaveBlock3.fields.copperholdLastSwitch:", "vars.VAR_EXISTING:"):
             self.assertTrue(any(error.startswith(prefix) for error in errors), errors)
 
 

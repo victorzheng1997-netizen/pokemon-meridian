@@ -4,6 +4,7 @@
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
 import importlib.util
+from itertools import combinations
 import json
 from pathlib import Path
 import sys
@@ -306,6 +307,69 @@ def check_wrackford_gym(v, maps):
     return results
 
 
+def check_copperhold_relay_hall(v, maps):
+    area = maps["MAP_MERIDIAN_COPPERHOLD_GYM"]
+    hall = v.CopperholdRelayHall(area)
+
+    def escape(starts):
+        reached = v.flood(starts, hall.neighbors)
+        back = defaultdict(set)
+        for node in reached:
+            for target in hall.neighbors(node):
+                back[target].add(node)
+        exit_nodes = {node for node in reached if node[:2] in hall.doors}
+        leader_nodes = {node for node in reached if node[:2] in hall.goals}
+        can_exit = v.flood(exit_nodes, back.__getitem__)
+        can_reach_halda = v.flood(leader_nodes, back.__getitem__)
+        suspects = reached - (can_exit & can_reach_halda)
+        return {"starts": sorted(starts), "reachable_nodes": len(reached), "exit_reachable_nodes": len(can_exit),
+                "halda_reachable_nodes": len(can_reach_halda), "reached_maps": [area.id],
+                "reason": "No directed route from this switch state to the entrance or Halda.",
+                "suspect_cells": {area.name: sorted(suspects)} if suspects else {}}
+
+    def reach_switch(starts, switch_id):
+        def take_step(node):
+            return (target for target in hall.neighbors(node) if target[3] in (node[3], switch_id))
+
+        reached = v.flood(starts, take_step)
+        targets = {node for node in reached if hall.switches.get(node[:2]) == switch_id and node[3] == switch_id}
+        if not targets:
+            raise ValueError(f"Copperhold Gym: cannot reach switch {switch_id} next")
+        return targets
+
+    starts = hall.starts()
+    normal = escape(starts)
+    recovery = starts
+    for switch_id in (1, 3, 4, 1, 2):
+        recovery = reach_switch(recovery, switch_id)
+    after_recovery = escape(recovery)
+    post_badge = escape(hall.starts(2))
+    if not post_badge["halda_reachable_nodes"]:
+        raise ValueError("Copperhold Gym: Halda is unreachable with all beams off")
+
+    trainers = ("Coil", "Mica", "Ohm", "Tansy", "Cato", "Ada", "Leni")
+    sights = {name: {point[1:] for point in v.trainer_sight_tiles(area, f"{area.name}_{name}", "0")}
+              for name in trainers}
+
+    def can_reach_halda(allowed):
+        forbidden = set().union(*(sight for name, sight in sights.items() if name not in allowed))
+        reached = v.flood(starts, lambda node: (target for target in hall.neighbors(node)
+                                               if target[:2] not in forbidden))
+        return any(node[:2] in hall.goals for node in reached)
+
+    if any(can_reach_halda(allowed) for allowed in combinations(trainers, 3)):
+        raise ValueError("Copperhold Gym: a route reaches Halda while bypassing a required fourth junior")
+    for lane in (("Mica", "Ohm"), ("Tansy", "Cato")):
+        for alcove in ("Ada", "Leni"):
+            if not can_reach_halda(("Coil", *lane, alcove)):
+                raise ValueError(f"Copperhold Gym: no four-fight route via {lane} and {alcove}")
+
+    print(f"Copperhold Gym: {normal['reachable_nodes']} directed states, "
+          "all four junior routes and the Hall 2 recovery verified.", flush=True)
+    return {"copperhold_relay_hall": normal, "copperhold_hall_two_recovery": after_recovery,
+            "copperhold_all_beams_off": post_badge}
+
+
 def check_story(audit):
     v = audit.v
     results = {}
@@ -418,6 +482,7 @@ def check_story(audit):
         result["reason"] = "No directed path from the Old Pair approaches or chambers to a mainland heal point."
         results["old_pair_open" if open_ else "old_pair_closed"] = result
     results.update(check_wrackford_gym(v, maps))
+    results.update(check_copperhold_relay_hall(v, maps))
     return results, sorted(excluded - {*v.VICTORY_ROAD_MAPS, *v.GULLS_REST_MAPS,
                                        v.FARWATER_SHOALS, v.NEWMOON_ISLET, v.SALVAGE_RIG,
                                        v.VICTORY_STRAIT, trench, *v.DROWNED_GAUGE_FLOORS, *v.OLD_PAIR_MAPS})

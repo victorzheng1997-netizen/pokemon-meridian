@@ -62,6 +62,9 @@ LENGTH_BANK_CONSTANTS = {
     "MERIDIAN_LENGTH_TRAINER_LAST": 1107,
 }
 LENGTH_BANK_FIELD = "meridianLengthFlags"
+RELAY_FLAG_END = 0x9DF
+RELAY_SWITCH_VAR = "VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH"
+RELAY_SWITCH_FIELD = "copperholdLastSwitch"
 SAVED_STRUCTS = """
     SaveBlock1 SaveBlock2 SaveBlock3 PokemonStorage Bag ItemSlot Pokemon BoxPokemon
     PokemonSubstruct0 PokemonSubstruct1 PokemonSubstruct2 PokemonSubstruct3
@@ -534,6 +537,36 @@ def with_length_bank(locked):
     }
 
 
+def with_relay_storage(locked):
+    """The Relay Hall appends eight flag bytes and one aligned saved variable."""
+    constants = locked["constants"]
+    block = locked["structures"]["SaveBlock3"]
+    used, limit, spare = locked["flash"]["budgets"]["SaveBlock3"]
+    offset, old_width = block["fields"][LENGTH_BANK_FIELD]
+    width = (RELAY_FLAG_END - constants["MERIDIAN_LENGTH_FLAGS_START"] + 1) // 8
+    var_offset = offset + width
+    new_size = (var_offset + 2 + 3) & ~3
+    added = new_size - used
+    if (constants["MERIDIAN_LENGTH_FLAGS_END"] != 0x99F or old_width != 8
+            or offset + old_width != used or block["size"] != used or added > spare):
+        raise ValueError("Relay storage requires the FB22 SaveBlock3 tail and twelve spare bytes")
+    structures = locked["structures"] | {
+        "SaveBlock3": {
+            "size": new_size,
+            "fields": block["fields"] | {LENGTH_BANK_FIELD: [offset, width], RELAY_SWITCH_FIELD: [var_offset, 2]},
+        },
+    }
+    flash = locked["flash"] | {"budgets": locked["flash"]["budgets"] | {
+        "SaveBlock3": [new_size, limit, spare - added],
+    }}
+    return locked | {
+        "constants": constants | {"MERIDIAN_LENGTH_FLAGS_END": RELAY_FLAG_END},
+        "vars": locked.get("vars", {}) | {RELAY_SWITCH_VAR: 0x4100},
+        "structures": structures,
+        "flash": flash,
+    }
+
+
 def changes(locked, current):
     """Compare existing entries and check additions against released ID tails."""
     if locked.get("schema") != current.get("schema"):
@@ -543,6 +576,9 @@ def changes(locked, current):
                      and not LENGTH_BANK_CONSTANTS.keys() & locked["constants"].keys())
     if expanding:
         locked = with_length_bank(locked)
+    if (locked["constants"].get("MERIDIAN_LENGTH_FLAGS_END") == 0x99F
+            and current["constants"].get("MERIDIAN_LENGTH_FLAGS_END") == RELAY_FLAG_END):
+        locked = with_relay_storage(locked)
     gym_exceptions = set(current.get("gym_walkability_exceptions", ()))
     if not set(locked.get("gym_walkability_exceptions", ())) <= gym_exceptions <= GYM_WALKABILITY_EXCEPTIONS:
         errors.append("gym_walkability_exceptions: unexpected or removed Gym exemption")

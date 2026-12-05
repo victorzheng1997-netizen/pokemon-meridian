@@ -79084,3 +79084,313 @@ diff --git a/src/overworld.c b/src/overworld.c
          [MAP_NUM(MAP_MERIDIAN_WRACKYARD)] = {6, 22},
          [MAP_NUM(MAP_MERIDIAN_COPPERHOLD)] = {4, 22},
          [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_CLINIC)] = {7, 5},
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9745,8 +9745,8 @@
+     {
+       "id": "LAYOUT_MERIDIAN_COPPERHOLD_GYM",
+       "name": "MeridianCopperholdGym_Layout",
+-      "width": 18,
+-      "height": 17,
++      "width": 22,
++      "height": 38,
+       "primary_tileset": "gTileset_Building",
+       "secondary_tileset": "gTileset_MauvilleGym",
+       "border_filepath": "data/layouts/MeridianCopperholdGym/border.bin",
+diff --git a/data/specials.inc b/data/specials.inc
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -665,3 +665,4 @@
+ 	def_special MeridianHyperTrainingStatus
+ 	def_special MeridianHyperTrainForCap
+ 	def_special MeridianTradeChartard
++	def_special MeridianCopperholdGymRedrawRelays
+diff --git a/include/constants/vars.h b/include/constants/vars.h
+--- a/include/constants/vars.h
++++ b/include/constants/vars.h
+@@ -279,6 +279,9 @@
+ #define VARS_END                                         0x40FF
+ #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
+ 
++// Stored in SaveBlock3, after the ordinary saved variable range.
++#define VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH               0x4100
++
+ #define SPECIAL_VARS_START            0x8000
+ // special vars
+ // They are commonly used as parameters to commands, or return values from commands.
+diff --git a/include/global.h b/include/global.h
+--- a/include/global.h
++++ b/include/global.h
+@@ -274,6 +274,7 @@
+     u8 dexNavSearchLevels[DEXNAV_SEARCH_LEVEL_CAPACITY]; // Index is regional Dex number minus one.
+ #endif
+     u8 meridianLengthFlags[MERIDIAN_LENGTH_FLAGS_BYTES] ALIGNED(4);
++    u16 copperholdLastSwitch;
+ }; /* max size 1624 bytes */
+ 
+ extern struct SaveBlock3 *gSaveBlock3Ptr;
+diff --git a/src/event_data.c b/src/event_data.c
+--- a/src/event_data.c
++++ b/src/event_data.c
+@@ -164,8 +164,12 @@
+ {
+     if (id < VARS_START)
+         return NULL;
++    else if (id <= VARS_END)
++        return &gSaveBlock1Ptr->vars[id - VARS_START];
++    else if (id == VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH)
++        return &gSaveBlock3Ptr->copperholdLastSwitch;
+     else if (id < SPECIAL_VARS_START)
+-        return &gSaveBlock1Ptr->vars[id - VARS_START];
++        return NULL;
+ #if TESTING
+     else if (id >= TESTING_VARS_START)
+         return &sTestVars[id - TESTING_VARS_START];
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1725,7 +1725,7 @@
+ 
+ // Permanent length-pass flags are stored in the appended SaveBlock3 bank.
+ #define MERIDIAN_LENGTH_FLAGS_START 0x960
+-#define MERIDIAN_LENGTH_FLAGS_END 0x99F
++#define MERIDIAN_LENGTH_FLAGS_END 0x9DF
+ #define MERIDIAN_LENGTH_FLAGS_BYTES ((MERIDIAN_LENGTH_FLAGS_END - MERIDIAN_LENGTH_FLAGS_START + 1) / 8)
+ #define MERIDIAN_LENGTH_TRAINER_FIRST 1073
+ #define MERIDIAN_LENGTH_TRAINER_LAST 1107
+@@ -1757,6 +1757,10 @@
+ #define FLAG_MERIDIAN_WRACKFORD_INEZ_DEFEATED                    0x99C
+ #define FLAG_MERIDIAN_WRACKFORD_BRAM_DEFEATED                    0x99D
+ #define FLAG_VISITED_MERIDIAN_WRACKFORD_HULL                     0x99E
++#define FLAG_MERIDIAN_COPPERHOLD_GREEN_BEAMS                      0x99F
++#define FLAG_MERIDIAN_COPPERHOLD_TANSY_DEFEATED                   0x9A0
++#define FLAG_MERIDIAN_COPPERHOLD_CATO_DEFEATED                    0x9A1
++#define FLAG_VISITED_MERIDIAN_RELAY_HALL                          0x9A2
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1143,8 +1143,11 @@
+ #define TRAINER_MERIDIAN_WRACKFORD_JUNIOR_INEZ                     1111
+ #define TRAINER_MERIDIAN_WRACKFORD_JUNIOR_BRAM                     1112
+ 
+-#define TRAINERS_COUNT_EMERALD     1113
+-#define MAX_TRAINERS_COUNT_EMERALD 1113
++#define TRAINER_MERIDIAN_JUNIOR_HALDA_TANSY                        1113
++#define TRAINER_MERIDIAN_JUNIOR_HALDA_CATO                         1114
++
++#define TRAINERS_COUNT_EMERALD     1115
++#define MAX_TRAINERS_COUNT_EMERALD 1115
+ 
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1130,6 +1130,10 @@
+         return FLAG_MERIDIAN_WRACKFORD_INEZ_DEFEATED;
+     case TRAINER_MERIDIAN_WRACKFORD_JUNIOR_BRAM:
+         return FLAG_MERIDIAN_WRACKFORD_BRAM_DEFEATED;
++    case TRAINER_MERIDIAN_JUNIOR_HALDA_TANSY:
++        return FLAG_MERIDIAN_COPPERHOLD_TANSY_DEFEATED;
++    case TRAINER_MERIDIAN_JUNIOR_HALDA_CATO:
++        return FLAG_MERIDIAN_COPPERHOLD_CATO_DEFEATED;
+     }
+ 
+     STATIC_ASSERT(MERIDIAN_DOUBLE_REMATCH_FLAGS_END - MERIDIAN_DOUBLE_REMATCH_FLAGS_START
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -23117,3 +23117,45 @@
+ - Stomp
+ - Knock Off
+ - Bubble Beam
++
++=== TRAINER_MERIDIAN_JUNIOR_HALDA_TANSY ===
++Name: TANSY
++Class: Lass
++Pic: Lass
++Gender: Female
++Music: Female
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pachirisu
++Level: 31
++Ability: Volt Absorb
++- Spark
++- Nuzzle
++- Charm
++
++Boltund
++Level: 31
++Ability: Strong Jaw
++- Spark
++- Bite
++- Roar
++
++=== TRAINER_MERIDIAN_JUNIOR_HALDA_CATO ===
++Name: CATO
++Class: Cooltrainer
++Pic: Cooltrainer M
++Gender: Male
++Music: Cool
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pawmo
++Level: 32
++- Spark
++- Arm Thrust
++- Quick Attack
++
++Electabuzz
++Level: 32
++- Shock Wave
++- Thunder Punch
++- Swift
+diff --git a/include/field_specials.h b/include/field_specials.h
+--- a/include/field_specials.h
++++ b/include/field_specials.h
+@@ -40,5 +40,6 @@
+ bool32 CheckPartyHasSpecies(enum Species);
+ bool8 CutMoveRuinValleyCheck(void);
+ void CutMoveOpenDottedHoleDoor(void);
++bool32 MeridianCopperholdGymUpdateBeam(u16 *block);
+ 
+ #endif // GUARD_FIELD_SPECIALS_H
+diff --git a/src/field_specials.c b/src/field_specials.c
+--- a/src/field_specials.c
++++ b/src/field_specials.c
+@@ -674,6 +674,62 @@
+     }
+ }
+ 
++// Pairs are ordered red then green, with two upper and two lower tiles per colour.
++static const u16 sCopperholdBeamTiles[][2] =
++{
++    {METATILE_MauvilleGym_RedBeamH1_On, METATILE_MauvilleGym_RedBeamH1_Off},
++    {METATILE_MauvilleGym_RedBeamH2_On, METATILE_MauvilleGym_RedBeamH2_Off},
++    {METATILE_MauvilleGym_RedBeamH3_On, METATILE_MauvilleGym_RedBeamH3_Off},
++    {METATILE_MauvilleGym_RedBeamH4_On, METATILE_MauvilleGym_RedBeamH4_Off},
++    {METATILE_MauvilleGym_GreenBeamH1_On, METATILE_MauvilleGym_GreenBeamH1_Off},
++    {METATILE_MauvilleGym_GreenBeamH2_On, METATILE_MauvilleGym_GreenBeamH2_Off},
++    {METATILE_MauvilleGym_GreenBeamH3_On, METATILE_MauvilleGym_GreenBeamH3_Off},
++    {METATILE_MauvilleGym_GreenBeamH4_On, METATILE_MauvilleGym_GreenBeamH4_Off},
++};
++
++bool32 MeridianCopperholdGymUpdateBeam(u16 *block)
++{
++    u16 tile = UNPACK_METATILE(*block);
++    for (u32 i = 0; i < ARRAY_COUNT(sCopperholdBeamTiles); i++)
++    {
++        const u16 *pair = sCopperholdBeamTiles[i];
++        if (tile == pair[0] || tile == pair[1])
++        {
++            bool32 green = FlagGet(FLAG_MERIDIAN_COPPERHOLD_GREEN_BEAMS);
++            bool32 on = !FlagGet(FLAG_BADGE06_GET) && green == (i >= 4);
++            *block = (*block & MAPGRID_ELEVATION_MASK) | pair[!on];
++            if (on && i % 4 >= 2)
++                *block |= MAPGRID_IMPASSABLE;
++            return TRUE;
++        }
++    }
++    return FALSE;
++}
++
++void MeridianCopperholdGymRedrawRelays(void)
++{
++    const struct MapLayout *layout = gMapHeader.mapLayout;
++    for (s32 y = 0; y < layout->height; y++)
++    {
++        for (s32 x = 0; x < layout->width; x++)
++        {
++            u16 block = layout->map[y * layout->width + x];
++            if (MeridianCopperholdGymUpdateBeam(&block))
++                MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + MAP_OFFSET, block);
++        }
++    }
++
++    // Trigger order supplies the six persisted switch IDs (1 through 6).
++    u16 last = VarGet(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH);
++    bool32 badge = FlagGet(FLAG_BADGE06_GET);
++    for (u32 i = 0; i < gMapHeader.events->coordEventCount; i++)
++    {
++        const struct CoordEvent *event = &gMapHeader.events->coordEvents[i];
++        u16 tile = (badge || last == i + 1) ? METATILE_MauvilleGym_PressedSwitch : METATILE_MauvilleGym_RaisedSwitch;
++        MapGridSetMetatileIdAt(event->x + MAP_OFFSET, event->y + MAP_OFFSET, tile);
++    }
++}
++
+ static const struct UCoords8 sMauvilleGymSwitchCoords[] =
+ {
+     { 0 + MAP_OFFSET, 15 + MAP_OFFSET},
+diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -43,6 +43,7 @@
+ #include "constants/field_poison.h"
+ #include "constants/layouts.h"
+ #include "constants/metatile_behaviors.h"
++#include "constants/metatile_labels.h"
+ #include "constants/songs.h"
+ #include "constants/trainer_hill.h"
+ 
+@@ -174,6 +175,11 @@
+     playerDirection = GetPlayerFacingDirection();
+     GetPlayerPosition(&position);
+     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
+ 
++    // Let the normal step script register a raised switch before starting a sight battle.
++    bool32 relaySwitch = gPlayerAvatar.tileTransitionState != T_NOT_MOVING
++                     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_COPPERHOLD_GYM)
++                     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_COPPERHOLD_GYM)
++                     && MapGridGetMetatileIdAt(position.x, position.y) == METATILE_MauvilleGym_RaisedSwitch;
+-    if (CheckForTrainersWantingBattle() == TRUE)
++    if (!relaySwitch && CheckForTrainersWantingBattle() == TRUE)
+         return TRUE;
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2333,10 +2333,18 @@
+                      && (!pending || resume->warpId < 0 || resume->warpId > 1);
+     bool32 beyondGangway = wrackford && !FlagGet(FLAG_MERIDIAN_DOCK_BRIDGE)
+                          && (resume->mapNum != entrance || position.y < 48);
+-    if (!legacyHull && !beyondGangway
+-     && position.x >= 0 && position.x < layout->width && position.y >= 0 && position.y < layout->height
+-     && !UNPACK_COLLISION(layout->map[position.y * layout->width + position.x]))
+-        return FALSE;
++    bool32 relayHall = entrance == MAP_NUM(MAP_MERIDIAN_COPPERHOLD_GYM);
++    bool32 legacyRelayHall = relayHall && !FlagGet(FLAG_VISITED_MERIDIAN_RELAY_HALL)
++                           && (!pending || resume->warpId < 0 || resume->warpId > 1);
++    if (!legacyHull && !beyondGangway && !legacyRelayHall
++     && position.x >= 0 && position.x < layout->width && position.y >= 0 && position.y < layout->height)
++    {
++        u16 block = layout->map[position.y * layout->width + position.x];
++        if (relayHall)
++            MeridianCopperholdGymUpdateBeam(&block);
++        if (!UNPACK_COLLISION(block))
++            return FALSE;
++    }
+ 
+     ClearContinueGameWarpStatus();
+     SetWarpDestinationToMapWarp(resume->mapGroup, entrance, 0);
+@@ -2477,7 +2485,7 @@
+         [MAP_NUM(MAP_MERIDIAN_WRACKYARD)] = {6, 22},
+         [MAP_NUM(MAP_MERIDIAN_COPPERHOLD)] = {4, 22},
+         [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_CLINIC)] = {7, 5},
+-        [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_GYM)] = {8, 14},
++        [MAP_NUM(MAP_MERIDIAN_COPPERHOLD_GYM)] = {10, 37},
+         [MAP_NUM(MAP_MERIDIAN_COPPERLINE)] = {6, 24},
+         [MAP_NUM(MAP_MERIDIAN_HIGHMOOR)] = {5, 14},
+         [MAP_NUM(MAP_MERIDIAN_HIGHMOOR_CLINIC)] = {7, 5},
+@@ -2715,6 +2723,8 @@
+     else
+     {
+         block = layout->map[position.y * layout->width + position.x];
++        if (location->mapNum == MAP_NUM(MAP_MERIDIAN_COPPERHOLD_GYM))
++            MeridianCopperholdGymUpdateBeam(&block);
+         // ON_LOAD restores the opened Moor Road gate after Continue.
+         bool32 openMoorGate = location->mapNum == MAP_NUM(MAP_MERIDIAN_MOOR_ROAD)
+                            && position.x == 33 && (position.y == 72 || position.y == 73)

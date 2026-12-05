@@ -1,12 +1,9 @@
 mapscripts MeridianCopperholdGym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_MERIDIAN_RELAY_HALL)
+    }
     MAP_SCRIPT_ON_LOAD {
-        if (!flag(FLAG_MERIDIAN_HALDA_TEST_BAY)) {
-            setmetatile(8, 7, 0x222, TRUE)
-            setmetatile(9, 7, 0x223, TRUE)
-            setmetatile(8, 8, 0x22A, TRUE)
-            setmetatile(9, 8, 0x22B, TRUE)
-            setmetatile(8, 11, 0x205, FALSE)
-        }
+        special(MeridianCopperholdGymRedrawRelays)
     }
 }
 
@@ -14,26 +11,70 @@ script MeridianCopperholdGym_Guide {
     if (flag(FLAG_BADGE06_GET)) {
         msgbox(format("Did she ask you to oil the tram too? She always keeps a wrench handy."), MSGBOX_NPC)
     } else {
-        msgbox(format("Hit the switch to open HALDA's test bay.\pGround Pokémon ignore Electric moves. Try a Mudbray or Sandile from WRACKYARD."), MSGBOX_NPC)
+        msgbox(format("Step on a switch and every red beam trades places with every green one.\pA switch you just pressed won't flip it back, so find another."), MSGBOX_NPC)
     }
 }
 
-script MeridianCopperholdGym_TestSwitch {
-    lockall
-    if (!flag(FLAG_MERIDIAN_HALDA_TEST_BAY)) {
-        setflag(FLAG_MERIDIAN_HALDA_TEST_BAY)
-        playse(SE_PIN)
-        setmetatile(8, 7, 0x232, FALSE)
-        setmetatile(9, 7, 0x233, FALSE)
-        setmetatile(8, 8, 0x23A, FALSE)
-        setmetatile(9, 8, 0x23B, FALSE)
-        setmetatile(8, 11, 0x206, FALSE)
-        special(DrawWholeMapView)
-        msgbox(format("The middle beam cuts out. The test bay is open."))
+script MeridianCopperholdGym_Statue {
+    if (flag(FLAG_BADGE06_GET)) {
+        msgbox(format("COPPERHOLD CITY POKéMON GYM\nLEADER: HALDA\pCERTIFIED TRAINER:\n{PLAYER}"), MSGBOX_SIGN)
     } else {
-        msgbox(format("TEST BAY\pThe middle beam is off."))
+        msgbox(format("COPPERHOLD CITY POKéMON GYM\nLEADER: HALDA"), MSGBOX_SIGN)
     }
-    releaseall
+}
+
+script MeridianCopperholdGym_HallOne {
+    if (!flag(FLAG_BADGE06_GET) && var(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH) != 1) {
+        setvar(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH, 1)
+        call(MeridianCopperholdGym_FlipRelays)
+    }
+}
+
+script MeridianCopperholdGym_HallTwo {
+    if (!flag(FLAG_BADGE06_GET) && var(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH) != 2) {
+        setvar(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH, 2)
+        call(MeridianCopperholdGym_FlipRelays)
+    }
+}
+
+script MeridianCopperholdGym_WestLane {
+    if (!flag(FLAG_BADGE06_GET) && var(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH) != 3) {
+        setvar(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH, 3)
+        call(MeridianCopperholdGym_FlipRelays)
+    }
+}
+
+script MeridianCopperholdGym_EastLane {
+    if (!flag(FLAG_BADGE06_GET) && var(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH) != 4) {
+        setvar(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH, 4)
+        call(MeridianCopperholdGym_FlipRelays)
+    }
+}
+
+script MeridianCopperholdGym_WestAlcove {
+    if (!flag(FLAG_BADGE06_GET) && var(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH) != 5) {
+        setvar(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH, 5)
+        call(MeridianCopperholdGym_FlipRelays)
+    }
+}
+
+script MeridianCopperholdGym_EastAlcove {
+    if (!flag(FLAG_BADGE06_GET) && var(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH) != 6) {
+        setvar(VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH, 6)
+        call(MeridianCopperholdGym_FlipRelays)
+    }
+}
+
+script(local) MeridianCopperholdGym_FlipRelays {
+    if (flag(FLAG_MERIDIAN_COPPERHOLD_GREEN_BEAMS)) {
+        clearflag(FLAG_MERIDIAN_COPPERHOLD_GREEN_BEAMS)
+    } else {
+        setflag(FLAG_MERIDIAN_COPPERHOLD_GREEN_BEAMS)
+    }
+    playse(SE_PIN)
+    special(MeridianCopperholdGymRedrawRelays)
+    special(DrawWholeMapView)
+    return
 }
 
 script MeridianCopperholdGym_Luce {
@@ -55,6 +96,8 @@ script MeridianCopperholdGym_Halda {
     faceplayer
     if (!flag(FLAG_BADGE06_GET)) {
         setflag(FLAG_BADGE06_GET)
+        special(MeridianCopperholdGymRedrawRelays)
+        special(DrawWholeMapView)
         playfanfare(MUS_OBTAIN_BADGE)
         msgbox(format("HALDA handed you the COPPER BADGE!"))
         waitfanfare
@@ -148,4 +191,30 @@ text MeridianCopperholdGym_LeniIntro {
 
 text MeridianCopperholdGym_LeniLost {
     format("I lost track of the rhythm!")
+}
+
+script MeridianCopperholdGym_Tansy {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_HALDA_TANSY, MeridianCopperholdGym_TansyIntro, MeridianCopperholdGym_TansyLost)
+    msgbox(format("One spark is all it takes to change the signal."), MSGBOX_NPC)
+}
+
+text MeridianCopperholdGym_TansyIntro {
+    format("I signal the tram when the line is clear. Ready for a spark?")
+}
+
+text MeridianCopperholdGym_TansyLost {
+    "That was my stop!"
+}
+
+script MeridianCopperholdGym_Cato {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_HALDA_CATO, MeridianCopperholdGym_CatoIntro, MeridianCopperholdGym_CatoLost)
+    msgbox(format("HALDA always says to leave room to stop."), MSGBOX_NPC)
+}
+
+text MeridianCopperholdGym_CatoIntro {
+    format("I check the brakes before each run. Let's see if yours hold!")
+}
+
+text MeridianCopperholdGym_CatoLost {
+    "You stopped us cold."
 }
