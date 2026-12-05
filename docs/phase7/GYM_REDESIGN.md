@@ -19,7 +19,7 @@ Junior counts grow from 3 to 12 across Emerald's Gyms. Ours sit at 2–5 in wide
 | Saltbloom | Rock | Rustboro-style wall maze, no gimmick, as Gemma's Salt Cuts | +0 (3 total; a run fights 2) |
 | Reedbud | Grass | Fortree one-way ledges, as Isla's Terraced Marsh (Vic chose it over Mossdeep warp pads and hidden-in-the-reeds, 12-05). Done in FB27 | +1 (4 total; a run fights 3) |
 | Cinder | Fire | Lavaridge sand holes and vents, with juniors buried in the sand, as Tilda's Ash Pits (approved 12-05) | +2 (5 total; a run fights 3) |
-| Bellmouth | Normal | Dewford darkness: the light grows with each junior you beat (fog harbour) | tbd |
+| Bellmouth | Normal | Dewford darkness: the light grows with each junior you beat, as Orrin's Fog Wharf (approved 12-05) | +2 optional (5 total; a run fights 3) |
 | Wrackford | Water | Petalburg room doors, as the compartments of a beached ship (look: ship hull, Vic 12-05) | +5 (7 total; a run fights 3) |
 | Copperhold | Electric | Mauville barrier switches, as Halda's Relay Hall | +2 (7 total; a run fights 4, against 0 forced before) |
 | Highmoor | Flying | Fortree rotating gates, as Corwin's Weather Vanes (swapped from Reedbud, Vic 12-05: Mossdeep's arrows move statues, not the player) | +0 (5 total; a run fights 4) |
@@ -204,3 +204,20 @@ Vic approved the design on 2026-12-05. It uses Lavaridge's native mechanic. Hole
 - **Juniors.** +2 new at Lv. 24–25, 5 in total, and a run fights 3. All have sight 1.
 - **Maps.** 1F is 20×23 (was 20×19), plus a new 20×23 B1F, both Building + LavaridgeGym. The two-valve puzzle is removed. The composer is `.local/qa/claude-cindergym/compose.py`, and the picture is `design.png`.
 - **Anchors.** [GYM_CINDER_ANCHORS.md](GYM_CINDER_ANCHORS.md) went to Sol for FB28.
+
+## Bellmouth Gym: Orrin's Fog Wharf
+
+Vic approved the design on 2026-12-05. It uses Dewford's native darkness. The Gym starts in fog, and each junior beaten widens the light (`setflashlevel`), until the Badge lights it fully. The tileset changes from PetalburgGym to DewfordGym, which no other Meridian Gym uses.
+
+- **Flow.** It is a corridor maze in Dewford's grammar.
+  - Mara watches the first junction, Rue the west climb, and Nico the upper crossing. Then the quay walk leads to Orrin's platform.
+  - Each junior sits at the end of a short stub and looks down it, as Dewford's trainers do, so a walk-up never blocks the way.
+- **Optional:** Wren and Hollis (new) on an east branch, for more light. Three item balls sit at the dead ends.
+- **Checked.**
+  - The route is 48 steps.
+  - Mara, Rue and Nico can't be avoided, and there is no unreachable floor.
+- **Juniors.** +2 new and optional at Lv. 24–26, 5 in total, and a run fights 3.
+- **Map.** 18×28 (was 16×16), Building + DewfordGym. The bell puzzle is removed.
+  - Every tile is the vanilla Dewford tile for the same neighbourhood (`.local/qa/claude-bellmouthgym/dewkit.py`), with the closest match at a few turns.
+  - The platform and the entrance are vanilla pieces at their vanilla cells.
+- **Anchors.** [GYM_BELLMOUTH_ANCHORS.md](GYM_BELLMOUTH_ANCHORS.md) is queued to Sol for FB29, with Neon's two statue-script fixes (Highmoor and the Wrackford Arena).
