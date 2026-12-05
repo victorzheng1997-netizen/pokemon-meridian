@@ -79946,3 +79946,210 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Growth
 +- Astonish
 +- Harden
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9559,7 +9559,7 @@
+       "id": "LAYOUT_MERIDIAN_CINDER_GYM",
+       "name": "MeridianCinderGym_Layout",
+       "width": 20,
+-      "height": 19,
++      "height": 23,
+       "primary_tileset": "gTileset_Building",
+       "secondary_tileset": "gTileset_LavaridgeGym",
+       "border_filepath": "data/layouts/MeridianCinderGym/border.bin",
+@@ -11056,6 +11056,17 @@
+       "border_filepath": "data/layouts/MeridianColdrunGymB1F/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianColdrunGymB1F/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CINDER_GYM_B1F",
++      "name": "MeridianCinderGymB1F_Layout",
++      "width": 20,
++      "height": 23,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_LavaridgeGym",
++      "border_filepath": "data/layouts/MeridianCinderGymB1F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCinderGymB1F/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1338,6 +1338,7 @@
+     "MeridianFogwatchHomeEast",
+     "MeridianFogwatchNetLoft",
+     "MeridianWrackfordGymArena",
+-    "MeridianColdrunGymB1F"
++    "MeridianColdrunGymB1F",
++    "MeridianCinderGymB1F"
+   ]
+ }
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -306,6 +306,7 @@
+ 	.include "data/maps/MeridianFogwatchNetLoft/scripts.inc"
+ 	.include "data/maps/MeridianWrackfordGymArena/scripts.inc"
+ 	.include "data/maps/MeridianColdrunGymB1F/scripts.inc"
++	.include "data/maps/MeridianCinderGymB1F/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1151,8 +1151,11 @@
+ 
+ #define TRAINER_MERIDIAN_JUNIOR_ISLA_BASIL                        1117
+ 
+-#define TRAINERS_COUNT_EMERALD     1118
+-#define MAX_TRAINERS_COUNT_EMERALD 1118
++#define TRAINER_MERIDIAN_JUNIOR_TILDA_ASHA                        1118
++#define TRAINER_MERIDIAN_JUNIOR_TILDA_DUNE                        1119
++
++#define TRAINERS_COUNT_EMERALD     1120
++#define MAX_TRAINERS_COUNT_EMERALD 1120
+ 
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1770,6 +1770,11 @@
+ #define FLAG_ITEM_MERIDIAN_REEDBUD_GYM_PARALYZE_HEAL               0x9A9
+ #define FLAG_ITEM_MERIDIAN_REEDBUD_GYM_SUPER_POTION                0x9AA
+ #define FLAG_VISITED_MERIDIAN_TERRACED_MARSH                       0x9AB
++#define FLAG_MERIDIAN_CINDER_ASHA_DEFEATED                        0x9AC
++#define FLAG_MERIDIAN_CINDER_DUNE_DEFEATED                        0x9AD
++#define FLAG_ITEM_MERIDIAN_CINDER_GYM_BURN_HEAL                 0x9AE
++#define FLAG_ITEM_MERIDIAN_CINDER_GYM_SUPER_POTION              0x9AF
++#define FLAG_VISITED_MERIDIAN_ASH_PITS                          0x9B0
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1140,6 +1140,10 @@
+         return FLAG_MERIDIAN_COLDRUN_OONA_DEFEATED;
+     case TRAINER_MERIDIAN_JUNIOR_ISLA_BASIL:
+         return FLAG_MERIDIAN_REEDBUD_BASIL_DEFEATED;
++    case TRAINER_MERIDIAN_JUNIOR_TILDA_ASHA:
++        return FLAG_MERIDIAN_CINDER_ASHA_DEFEATED;
++    case TRAINER_MERIDIAN_JUNIOR_TILDA_DUNE:
++        return FLAG_MERIDIAN_CINDER_DUNE_DEFEATED;
+     }
+ 
+     STATIC_ASSERT(MERIDIAN_DOUBLE_REMATCH_FLAGS_END - MERIDIAN_DOUBLE_REMATCH_FLAGS_START
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -23215,3 +23215,47 @@
+ - Growth
+ - Astonish
+ - Harden
++
++=== TRAINER_MERIDIAN_JUNIOR_TILDA_ASHA ===
++Name: ASHA
++Class: Picnicker
++Pic: Picnicker
++Gender: Female
++Music: Girl
++AI: Basic Trainer
++
++Slugma
++Level: 24
++- Ember
++- Rock Throw
++- Clear Smog
++- Yawn
++
++Numel
++Level: 24
++- Incinerate
++- Bulldoze
++- Amnesia
++- Focus Energy
++
++=== TRAINER_MERIDIAN_JUNIOR_TILDA_DUNE ===
++Name: DUNE
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Hiker
++AI: Basic Trainer
++
++Rolycoly
++Level: 24
++- Smack Down
++- Rapid Spin
++- Ancient Power
++- Smokescreen
++
++Litleo
++Level: 25
++- Fire Fang
++- Headbutt
++- Work Up
++- Noble Roar
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2294,6 +2294,8 @@
+     {
+     case MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM_ARENA):
+         return MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM);
++    case MAP_NUM(MAP_MERIDIAN_CINDER_GYM_B1F):
++        return MAP_NUM(MAP_MERIDIAN_CINDER_GYM);
+     case MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM_B1F):
+         return MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM);
+     case MAP_NUM(MAP_MERIDIAN_SALTWICK_GYM):
+@@ -2345,6 +2347,8 @@
+         visitFlag = FLAG_VISITED_MERIDIAN_SALT_CUTS;
+     else if (entrance == MAP_NUM(MAP_MERIDIAN_REEDBUD_GYM))
+         visitFlag = FLAG_VISITED_MERIDIAN_TERRACED_MARSH;
++    else if (resume->mapNum == MAP_NUM(MAP_MERIDIAN_CINDER_GYM))
++        visitFlag = FLAG_VISITED_MERIDIAN_ASH_PITS;
+     bool32 doorSlot = pending && resume->warpId >= 0 && resume->warpId <= 1;
+     bool32 legacyGym = visitFlag && !FlagGet(visitFlag) && !doorSlot;
+     bool32 pendingVaneRoom = pending && !doorSlot && entrance == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM);
+@@ -2355,7 +2359,8 @@
+     bool32 iceFloor = resume->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM);
+     bool32 resetIce = iceFloor && (pending ? (resume->warpId < 0 || resume->warpId >= header->events->warpCount)
+                                           : VarGet(VAR_ICE_STEP_COUNT) == 0);
+-    if (!legacyGym && !beyondGangway && !pendingVaneRoom && !resetIce
++    bool32 inAshFlues = resume->mapNum == MAP_NUM(MAP_MERIDIAN_CINDER_GYM_B1F);
++    if (!legacyGym && !beyondGangway && !pendingVaneRoom && !resetIce && !inAshFlues
+      && position.x >= 0 && position.x < layout->width && position.y >= 0 && position.y < layout->height)
+     {
+         u16 block = layout->map[position.y * layout->width + position.x];
+@@ -2495,7 +2500,7 @@
+         [MAP_NUM(MAP_MERIDIAN_CINDER_CLINIC)] = {7, 5},
+         [MAP_NUM(MAP_MERIDIAN_CINDER_MART)] = {4, 6},
+         [MAP_NUM(MAP_MERIDIAN_CINDER_SHED)] = {9, 11},
+-        [MAP_NUM(MAP_MERIDIAN_CINDER_GYM)] = {9, 16},
++        [MAP_NUM(MAP_MERIDIAN_CINDER_GYM)] = {9, 22},
+         [MAP_NUM(MAP_MERIDIAN_SALTWICK_BRINE_HOUSE)] = {7, 8},
+         [MAP_NUM(MAP_MERIDIAN_REEDBUD_FIELD_HOUSE)] = {7, 7},
+         [MAP_NUM(MAP_MERIDIAN_CINDER_CREW_HOUSE)] = {8, 7},
+diff --git a/src/field_effect.c b/src/field_effect.c
+--- a/src/field_effect.c
++++ b/src/field_effect.c
+@@ -2366,7 +2366,12 @@
+         objectEvent->invisible = FALSE;
+         CameraObjectReset();
+         PlaySE(SE_M_DIG);
+-        ObjectEventSetHeldMovement(objectEvent, GetJumpMovementAction(DIR_EAST));
++        // Cinder's paired vents land on their pits, with walls east of the two flues.
++        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_CINDER_GYM)
++         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_CINDER_GYM))
++            ObjectEventSetHeldMovement(objectEvent, GetJumpInPlaceMovementAction(DIR_EAST));
++        else
++            ObjectEventSetHeldMovement(objectEvent, GetJumpMovementAction(DIR_EAST));
+     }
+     return FALSE;
+ }

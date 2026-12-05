@@ -138,7 +138,10 @@ INTENTIONAL_DISCONNECTED_AREAS = {
 }
 SHIP_BOARDING_STAIRS = 0x1B
 EAST_ARROW_WARP = 0x62
-WARP_BEHAVIORS = {0x60, 0x61, EAST_ARROW_WARP, 0x65, ANIMATED_DOOR, SHIP_BOARDING_STAIRS}
+LAVARIDGE_VENT = 0x29
+LAVARIDGE_HOLE = 0x68
+LAVARIDGE_WARPS = {LAVARIDGE_VENT, LAVARIDGE_HOLE}
+WARP_BEHAVIORS = {0x60, 0x61, EAST_ARROW_WARP, 0x65, ANIMATED_DOOR, SHIP_BOARDING_STAIRS} | LAVARIDGE_WARPS
 # Behaviors that allow both launching from a bank and rolling a Surf encounter.
 SURF_ENCOUNTER_BEHAVIORS = {0x10, 0x11, 0x12, 0x15}
 SURF_CURRENTS = {0x50: (1, 0), 0x51: (-1, 0), 0x52: (0, -1), 0x53: (0, 1)}
@@ -320,7 +323,8 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=(), *, ext
         area = maps[map_id]
         neighbors = set()
         warp = area.warp_tiles.get((x, y))
-        if warp and warp["dest_map"] not in external_maps and warp["dest_map"] != SAFARI_PONDS:
+        if (warp and area.behavior(x, y) not in LAVARIDGE_WARPS
+                and warp["dest_map"] not in external_maps and warp["dest_map"] != SAFARI_PONDS):
             neighbors.add(warp_landing(maps, warp))
         if (map_id, x, y) == SAFARI_DESK and SIGNAL_BADGE in hidden_flags:
             neighbors.add(SAFARI_LANDING)
@@ -341,7 +345,12 @@ def walk(maps, start, hidden_flags, moved_objects=None, blocked_tiles=(), *, ext
                     if warp["dest_map"] not in external_maps:
                         neighbors.add(warp_landing(maps, warp))
                 elif compatible_elevations(area.elevation(x, y), area.elevation(nx, ny)):
-                    neighbors.add((map_id, nx, ny))
+                    warp = area.warp_tiles.get((nx, ny))
+                    if warp and area.behavior(nx, ny) in LAVARIDGE_WARPS:
+                        if (map_id, nx, ny) not in blocked and warp["dest_map"] not in external_maps:
+                            neighbors.add(warp_landing(maps, warp))
+                    else:
+                        neighbors.add((map_id, nx, ny))
                 continue
             for connection in area.connections:
                 dest = maps[connection["map"]]
@@ -1942,14 +1951,7 @@ def validate(warning_limit=12, *, on_story_state=None):
             "Cinder north cut must open three walkable freight gate tiles")
     shed = maps["MAP_MERIDIAN_CINDER_SHED"]
     cinder_gym = maps["MAP_MERIDIAN_CINDER_GYM"]
-    shutter_tiles = {(cinder_gym.id, int(x), int(y)) for x, y in re.findall(
-        r"setmetatile\((\d+),\s*(\d+),\s*0x22[014],\s*TRUE\)", map_script(cinder_gym)
-    )}
-    shutter_rows = sorted({y for _, _, y in shutter_tiles})
-    require(len(shutter_tiles) == 6 and len(shutter_rows) == 2
-            and all(cinder_gym.walkable(x, y) for _, x, y in shutter_tiles),
-            "Cinder's two shutters must each open three walkable tiles")
-    upper_shutter = {tile for tile in shutter_tiles if tile[2] == shutter_rows[0]}
+    cinder_basement = maps["MAP_MERIDIAN_CINDER_GYM_B1F"]
     moved |= moved_object(reedbud, "LOCALID_MERIDIAN_REEDBUD_GATE")
     reed_flags = drum_flags | {REED_BADGE}
     after_reed = sample("after_reed", reed_flags, moved, kiln_gate)
@@ -1972,13 +1974,11 @@ def validate(warning_limit=12, *, on_story_state=None):
     after_rematch = sample("after_rematch", reed_flags, moved, kiln_gate)
     moved |= moved_object(cinder, "LOCALID_MERIDIAN_CINDER_FOREMAN")
     moved |= moved_object(shed, "LOCALID_MERIDIAN_RUSK")
-    after_manifest = sample("after_manifest", reed_flags, moved, shutter_tiles | kiln_gate)
-    after_lower_vent = sample("after_lower_vent", reed_flags, moved, upper_shutter | kiln_gate)
-    after_upper_vent = sample("after_upper_vent", reed_flags, moved, kiln_gate)
+    after_manifest = sample("after_manifest", reed_flags, moved, kiln_gate)
     kiln_flags = reed_flags | {KILN_BADGE}
     quarry = maps[QUARRY_PORTAL[0]]
     closed_tiles = {(quarry.id, x, y) for x in (44, 45) for y in range(23, 27)}
-    require({cell for cell in after_upper_vent if cell[0] == quarry.id} == closed_tiles
+    require({cell for cell in after_manifest if cell[0] == quarry.id} == closed_tiles
             and not any(quarry.land_encounter(x, y) for _, x, y in closed_tiles),
             "Old Quarry Road: the foreman must hold both grass-free approach lanes before the Kiln Badge")
     _, latch_x, latch_y = QUARRY_LATCH
@@ -2277,8 +2277,6 @@ def validate(warning_limit=12, *, on_story_state=None):
         (after_reed, reed_flags, moved_object(caves, "LOCALID_MERIDIAN_CAVE_WARDEN") | moved_object(reedbud, "LOCALID_MERIDIAN_REEDBUD_GATE")),
         (after_rematch, reed_flags, {k: v for k, v in moved.items() if k[0] not in (cinder.id, shed.id)}),
         (after_manifest, reed_flags, moved),
-        (after_lower_vent, reed_flags, moved),
-        (after_upper_vent, reed_flags, moved),
         (before_call, kiln_flags, moved),
         (after_kiln, kiln_flags, moved),
         (before_breck, signal_flags, moved),
@@ -2347,11 +2345,9 @@ def validate(warning_limit=12, *, on_story_state=None):
             "Unexpected reachability before the Reed Badge")
     require({map_id for map_id, _, _ in after_reed} == first_act - (second_badge_maps - {sedge.id}),
             "Unexpected reachability before the rematch")
-    require({map_id for map_id, _, _ in after_rematch} == first_act - {cinder_gym.id},
+    require({map_id for map_id, _, _ in after_rematch} == first_act - {cinder_gym.id, cinder_basement.id},
             "Unexpected reachability before the manifest")
     require({map_id for map_id, _, _ in after_manifest} == first_act, "Unexpected reachability after the manifest")
-    require({map_id for map_id, _, _ in after_upper_vent} == first_act,
-            "The freight gate must hold until the Kiln Badge")
     require({map_id for map_id, _, _ in after_kiln} == through_copperhold - fourth_badge_maps - fifth_badge_maps,
             "Foghorn Walk must be the next stretch after the Signal Badge")
     require({map_id for map_id, _, _ in after_bridge} == through_copperhold - fifth_badge_maps,
@@ -2561,21 +2557,13 @@ def validate(warning_limit=12, *, on_story_state=None):
     require(interaction_reachable(sedge, "MeridianSedgeFlats_Gauge", after_reed), "Sedge Flats gauge unreachable")
     require(interaction_reachable(shed, "MeridianCinderShed_Manifest", after_rematch), "Cinder manifest unreachable")
     require(interaction_reachable(cinder, "MeridianCinderQuay_Cargo", after_rematch), "Cinder pier cache unreachable")
-    require(interaction_reachable(cinder_gym, "MeridianCinderGym_LowerValve", after_manifest),
-            "Lower Cinder valve unreachable")
-    require(not interaction_reachable(cinder_gym, "MeridianCinderGym_UpperValve", after_manifest)
-            and interaction_reachable(cinder_gym, "MeridianCinderGym_UpperValve", after_lower_vent),
-            "The first shutter must gate the upper Cinder valve")
-    require(not interaction_reachable(cinder_gym, "MeridianCinderGym_Tilda", after_lower_vent)
-            and interaction_reachable(cinder_gym, "MeridianCinderGym_Tilda", after_upper_vent),
-            "The second shutter must gate Tilda")
-    for script, before_gate, after_gate in (
-        ("MeridianCinderGym_Pyra", after_manifest, after_lower_vent),
-        ("MeridianCinderGym_Clay", after_lower_vent, after_upper_vent),
+    for area, scripts in (
+        (cinder_gym, ("MeridianCinderGym_" + name for name in
+                      ("Guide", "Tilda", "Kit", "Pyra", "BurnHeal", "SuperPotion"))),
+        (cinder_basement, ("MeridianCinderGym_Clay", "MeridianCinderGymB1F_Asha", "MeridianCinderGymB1F_Dune")),
     ):
-        require(not interaction_reachable(cinder_gym, script, before_gate)
-                and interaction_reachable(cinder_gym, script, after_gate),
-                f"Cinder shutter must gate {script}")
+        for script in scripts:
+            require(interaction_reachable(area, script, after_manifest), f"Unreachable Cinder event: {script}")
     for checkpoint, location in checkpoints.items():
         reached = island_reach if location[0] in GULLS_REST_MAPS else (
             surf_ready if location[0] in LEAGUE_MAPS else after_glacier)
@@ -2636,7 +2624,7 @@ def validate(warning_limit=12, *, on_story_state=None):
                 label = event.get("script", event.get("flag"))
                 require(interaction_position_reachable(area, event, after_badge), f"Unreachable interaction: {label}")
     badge_stages = (
-        (0, after), (1, after_drum), (2, after_upper_vent), (3, after_kiln),
+        (0, after), (1, after_drum), (2, after_manifest), (3, after_kiln),
         (4, before_bridge), (5, before_tram), (6, after_rescue), (7, after_station), (8, surf_ready),
         (HALL_OF_FAME_STAGE, ferry_reach),
     )

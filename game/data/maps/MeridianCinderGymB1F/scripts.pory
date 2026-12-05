@@ -1,0 +1,53 @@
+mapscripts MeridianCinderGymB1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_HIDE_FOLLOWER)
+        if (defeated(TRAINER_MERIDIAN_GYM_CLAY)) {
+            setobjectmovementtype(LOCALID_MERIDIAN_CINDER_GYM_B1F_CLAY, MOVEMENT_TYPE_FACE_UP)
+        }
+        if (defeated(TRAINER_MERIDIAN_JUNIOR_TILDA_ASHA)) {
+            setobjectmovementtype(LOCALID_MERIDIAN_CINDER_GYM_B1F_ASHA, MOVEMENT_TYPE_FACE_DOWN)
+        }
+        if (defeated(TRAINER_MERIDIAN_JUNIOR_TILDA_DUNE)) {
+            setobjectmovementtype(LOCALID_MERIDIAN_CINDER_GYM_B1F_DUNE, MOVEMENT_TYPE_FACE_DOWN)
+        }
+    }
+}
+
+script MeridianCinderGym_Clay {
+    trainerbattle_single(TRAINER_MERIDIAN_GYM_CLAY, MeridianCinderGym_ClayIntro, MeridianCinderGym_ClayLost)
+    msgbox(format("Torkoal's shell can take quite a pounding. I've had better luck with special moves like Water Gun."), MSGBOX_NPC)
+}
+
+text MeridianCinderGym_ClayIntro {
+    format("CLAY: My Growlithe barks when the kiln's too hot. Torkoal sits there like it owns the place!\pLet's see which one makes you sweat.")
+}
+
+text MeridianCinderGym_ClayLost {
+    "Phew! Time to open a window."
+}
+
+script MeridianCinderGymB1F_Asha {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_TILDA_ASHA, MeridianCinderGymB1F_AshaIntro, MeridianCinderGymB1F_AshaLost)
+    msgbox(format("The sand's warm down here. You get used to it."), MSGBOX_NPC)
+}
+
+text MeridianCinderGymB1F_AshaIntro {
+    format("ASHA: Got you! The sand was starting to tickle.")
+}
+
+text MeridianCinderGymB1F_AshaLost {
+    "Guess I'll dust myself off."
+}
+
+script MeridianCinderGymB1F_Dune {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_TILDA_DUNE, MeridianCinderGymB1F_DuneIntro, MeridianCinderGymB1F_DuneLost)
+    msgbox(format("Hear that rumble? A vent can blow you straight upstairs."), MSGBOX_NPC)
+}
+
+text MeridianCinderGymB1F_DuneIntro {
+    format("DUNE: Phew! I can stoke a kiln all day, but hiding in this sand is hot work!")
+}
+
+text MeridianCinderGymB1F_DuneLost {
+    "I could use a cold drink."
+}

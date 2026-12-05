@@ -1,61 +1,21 @@
 mapscripts MeridianCinderGym_MapScripts {
-    MAP_SCRIPT_ON_LOAD {
-        if (!flag(FLAG_MERIDIAN_CINDER_LOWER_VENT)) {
-            setmetatile(8, 11, 0x220, TRUE)
-            setmetatile(9, 11, 0x221, TRUE)
-            setmetatile(10, 11, 0x224, TRUE)
-        }
-        if (!flag(FLAG_MERIDIAN_CINDER_UPPER_VENT)) {
-            setmetatile(8, 6, 0x220, TRUE)
-            setmetatile(9, 6, 0x221, TRUE)
-            setmetatile(10, 6, 0x224, TRUE)
-        }
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_HIDE_FOLLOWER)
+        setflag(FLAG_VISITED_MERIDIAN_ASH_PITS)
     }
-}
-
-script MeridianCinderGym_LowerValve {
-    lock
-    if (flag(FLAG_MERIDIAN_CINDER_LOWER_VENT)) {
-        msgbox("The lower vent is open.")
-    } else {
-        playse(SE_SLIDING_DOOR)
-        setmetatile(8, 11, 0x202, FALSE)
-        setmetatile(9, 11, 0x202, FALSE)
-        setmetatile(10, 11, 0x202, FALSE)
-        special(DrawWholeMapView)
-        setflag(FLAG_MERIDIAN_CINDER_LOWER_VENT)
-        msgbox(format("Air rushes into the lower vent. The first shutter lifts."))
-    }
-    release
-}
-
-script MeridianCinderGym_UpperValve {
-    lock
-    if (flag(FLAG_MERIDIAN_CINDER_UPPER_VENT)) {
-        msgbox("The upper vent is open.")
-    } else {
-        playse(SE_SLIDING_DOOR)
-        setmetatile(8, 6, 0x202, FALSE)
-        setmetatile(9, 6, 0x202, FALSE)
-        setmetatile(10, 6, 0x202, FALSE)
-        special(DrawWholeMapView)
-        setflag(FLAG_MERIDIAN_CINDER_UPPER_VENT)
-        msgbox(format("Heat rolls out of the upper vent. The last shutter lifts."))
-    }
-    release
 }
 
 script MeridianCinderGym_Guide {
     if (flag(FLAG_BADGE03_GET)) {
-        msgbox(format("You can leave both vents open. We like a little air in here."), MSGBOX_NPC)
+        msgbox(format("The ledge by TILDA is the quick way out. We like a little air in here."), MSGBOX_NPC)
     } else {
-        msgbox(format("Valve on your left first. When the shutter lifts, the next one's on your right.\pA Buizel from SEDGE FLATS can cool things down with Water Gun. Mudbray's Bulldoze shakes the floor. Try one on KIT before you face TILDA."), MSGBOX_NPC)
+        msgbox(format("Step in a sand pit and you'll drop to the flues below. The vents down there blow you back up!\pSome of TILDA's crew hide in the sand. Watch your step.\pA Buizel from SEDGE FLATS can cool things down with Water Gun. Mudbray's Bulldoze shakes the floor, too."), MSGBOX_NPC)
     }
 }
 
 script MeridianCinderGym_Kit {
     trainerbattle_single(TRAINER_MERIDIAN_KIT, MeridianCinderGym_KitIntro, MeridianCinderGym_KitLost)
-    msgbox(format("When you hear the draft, the next shutter's ready to lift."), MSGBOX_NPC)
+    msgbox(format("The sand pits always drop you right below where you stepped."), MSGBOX_NPC)
 }
 
 text MeridianCinderGym_KitIntro {
@@ -79,19 +39,6 @@ text MeridianCinderGym_PyraLost {
     "You gave us a proper cooling."
 }
 
-script MeridianCinderGym_Clay {
-    trainerbattle_single(TRAINER_MERIDIAN_GYM_CLAY, MeridianCinderGym_ClayIntro, MeridianCinderGym_ClayLost)
-    msgbox(format("Torkoal's shell can take quite a pounding. I've had better luck with special moves like Water Gun."), MSGBOX_NPC)
-}
-
-text MeridianCinderGym_ClayIntro {
-    format("CLAY: My Growlithe barks when the kiln's too hot. Torkoal sits there like it owns the place!\pLet's see which one makes you sweat.")
-}
-
-text MeridianCinderGym_ClayLost {
-    "Phew! Time to open a window."
-}
-
 script MeridianCinderGym_Tilda {
     trainerbattle_single(TRAINER_MERIDIAN_TILDA, MeridianCinderGym_TildaIntro, MeridianCinderGym_TildaLost, MeridianCinderGym_TildaWon, NO_MUSIC)
     lock
@@ -110,7 +57,7 @@ script MeridianCinderGym_TildaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("TILDA: Ha! You kept your head when it got hot. I like that. Leave those vents open on your way out, will you?\pNow, about that drum. I've seen VANE's seal on invoices from BELLMOUTH CITY.\pYour BADGE opens KILN ROAD. Try the shipping office there."))
+    msgbox(format("TILDA: Ha! You kept your head when it got hot. I like that. Hop down the ledge on your way out, will you?\pNow, about that drum. I've seen VANE's seal on invoices from BELLMOUTH CITY.\pYour BADGE opens KILN ROAD. Try the shipping office there."))
     call(MeridianCinderGym_GiveTM)
     release
 }
@@ -132,4 +79,20 @@ text MeridianCinderGym_TildaIntro {
 
 text MeridianCinderGym_TildaLost {
     "You kept a cool head."
+}
+
+script MeridianCinderGym_BurnHeal {
+    finditem(ITEM_BURN_HEAL)
+}
+
+script MeridianCinderGym_SuperPotion {
+    finditem(ITEM_SUPER_POTION)
+}
+
+script MeridianCinderGym_Statue {
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(format("CINDER QUAY POKéMON GYM\nLEADER: TILDA\pCERTIFIED TRAINER:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("CINDER QUAY POKéMON GYM\nLEADER: TILDA"), MSGBOX_SIGN)
+    }
 }

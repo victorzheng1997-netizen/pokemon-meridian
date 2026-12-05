@@ -25,6 +25,8 @@ DROP_BEHAVIORS = {
     0x20: "ice",
     0x26: "thin ice",
     0x27: "cracked ice",
+    0x29: "Lavaridge vent",
+    0x68: "Lavaridge hole",
     **dict.fromkeys(range(0x38, 0x40), "ledge"),
     **dict.fromkeys(range(0x40, 0x44), "forced walk"),
     **dict.fromkeys(range(0x44, 0x48), "slide"),
@@ -112,7 +114,7 @@ def inventory_totals(report):
 
 ARROW_WARPS = {0x62: (1, 0), 0x63: (-1, 0), 0x64: (0, -1),
                0x65: (0, 1), 0x6D: (0, 1)}
-STEP_WARPS = {0x0F, 0x1B, 0x60, 0x61, 0x67, 0x68, 0x6A, 0x6B, 0x6C}
+STEP_WARPS = {0x0F, 0x1B, 0x29, 0x60, 0x61, 0x67, 0x68, 0x6A, 0x6B, 0x6C}
 ICE = {0x20}
 DIRECTED = {
     0x40: (1, 0), 0x41: (-1, 0), 0x42: (0, -1), 0x43: (0, 1),
@@ -578,6 +580,96 @@ def check_reedbud_terraces(v, maps):
     return results
 
 
+def check_cinder_ash_pits(v, maps):
+    floor, cellar = (maps[name] for name in ("MAP_MERIDIAN_CINDER_GYM", "MAP_MERIDIAN_CINDER_GYM_B1F"))
+    local = {area.id: area for area in (floor, cellar)}
+    mats = {(floor.id, warp["x"], warp["y"]) for warp in floor.warps[:2]}
+    goal = (floor.id, 9, 3)
+
+    pairs = []
+    for area, other, offset, other_offset, behavior in (
+        (floor, cellar, 2, 0, v.LAVARIDGE_HOLE),
+        (cellar, floor, 0, 2, v.LAVARIDGE_VENT),
+    ):
+        events = area.warps[offset:]
+        tiles = {(x, y) for y in range(area.height) for x in range(area.width)
+                 if area.behavior(x, y) == behavior}
+        if len(events) != 9 or tiles != {(event["x"], event["y"]) for event in events}:
+            raise ValueError(f"{area.name}: every pit or vent must have one warp")
+        for index, event in enumerate(events, start=other_offset):
+            point = event["x"], event["y"]
+            if (event["dest_map"], event["dest_warp_id"]) != (other.id, str(index)) or (
+                v.warp_landing(local, event) != (other.id, *point)
+            ):
+                raise ValueError(f"{area.name}: unpaired pit or vent at {point}")
+            pairs.append(((area.id, *point), (other.id, *point)))
+
+    def tiles(graph):
+        starts = {graph.move(mat, None, None) for mat in mats}
+        return {node[:3] for node in v.flood(starts, graph.neighbors)}
+
+    buried = {}
+    for obj in cellar.objects:
+        if (obj["trainer_type"], obj["movement_type"], obj["trainer_sight_or_berry_tree_id"], obj["flag"]) != (
+            "TRAINER_TYPE_BURIED", "MOVEMENT_TYPE_BURIED", "1", "0"
+        ):
+            raise ValueError(f"{cellar.name}: {obj['local_id']} must be a stationary buried trainer")
+        x, y = obj["x"], obj["y"]
+        sight = {(cellar.id, x + dx, y + dy) for dx, dy in v.DIRECTIONS.values()
+                 if cellar.walkable(x + dx, y + dy) and cellar.elevation(x + dx, y + dy) == obj["elevation"]}
+        if not sight or sight.intersection(source for source, _ in pairs):
+            raise ValueError(f"{cellar.name}: {obj['local_id']} has no sight or sees a landing")
+        buried[obj["local_id"]] = sight
+    asha, dune, clay = (buried[f"LOCALID_MERIDIAN_CINDER_GYM_B1F_{name}"] for name in ("ASHA", "DUNE", "CLAY"))
+    kit, pyra = (v.trainer_sight_tiles(floor, f"{floor.name}_{name}", "0") for name in ("Kit", "Pyra"))
+    if len(kit) != 1 or len(pyra) != 1:
+        raise ValueError(f"{floor.name}: side room juniors must stay in place")
+    for blocked, beyond in (
+        (asha | dune, kit | pyra | clay | {goal}),
+        (kit | pyra, clay | {goal}),
+        (clay, {goal}),
+    ):
+        if beyond & tiles(EscapeGraph(v, local, (), {}, blocked)):
+            raise ValueError(f"{floor.name}: a route bypasses a required battle")
+    for blocked in (asha | kit, dune | pyra):
+        if goal not in tiles(EscapeGraph(v, local, (), {}, blocked)):
+            raise ValueError(f"{floor.name}: both branches must reach Tilda")
+
+    items = sorted(obj["flag"] for obj in floor.objects if obj["graphics_id"] == "OBJ_EVENT_GFX_ITEM_BALL")
+    if len(set(items)) != 2 or "0" in items:
+        raise ValueError(f"{floor.name}: the items need separate pickup flags")
+    results = {}
+    for count in range(3):
+        for picked in combinations(items, count):
+            graph = EscapeGraph(v, local, picked, {}, ())
+            reached = tiles(graph)
+            free = {(area.id, x, y) for area in local.values() for y in range(area.height) for x in range(area.width)
+                    if area.walkable(x, y) and (area.id, x, y) not in graph.blocked}
+            if reached != free:
+                raise ValueError(f"{floor.name}: unreachable floor with pickups {picked}: {sorted(free - reached)}")
+            for source, target in pairs:
+                landing = graph.move(source, None, None)
+                destination = graph.move(target, None, None)
+                exits = list(graph.neighbors(landing))
+                if destination in exits or not any(destination in graph.neighbors(out) for out in exits):
+                    raise ValueError(f"{floor.name}: {source} must warp only after stepping off and back on")
+            for x in (9, 10):
+                top = graph.move((floor.id, x, 6), None, None)
+                bottom = graph.move((floor.id, x, 8), None, None)
+                if (top is None or bottom is None or bottom not in graph.neighbors(top)
+                    or graph.directed_step(bottom, (0, -1), floor.behavior(x, 8)) is not None):
+                    raise ValueError(f"{floor.name}: the court ledge at x={x} must only jump south")
+            result = graph.escape(mats, mats)
+            result.update(pickup_flags=list(picked), directed_hole_vent_edges=pairs)
+            if result["suspect_cells"]:
+                raise ValueError(f"{floor.name}: trapped with pickups {picked}: {result['suspect_cells']}")
+            tag = "_".join(flag.split("_GYM_", 1)[-1].lower() for flag in picked) or "unclaimed"
+            results["cinder_ash_pits_" + tag] = result
+    print("Cinder Gym: all nine pairs both ways, both branches, required battles and escape in four pickup states.",
+          flush=True)
+    return results
+
+
 def check_story(audit):
     v = audit.v
     results = {}
@@ -694,6 +786,7 @@ def check_story(audit):
     results["highmoor_weather_vanes"] = check_highmoor_vanes(v, maps)
     results["coldrun_frozen_intake"] = check_coldrun_intake(v, maps)
     results.update(check_reedbud_terraces(v, maps))
+    results.update(check_cinder_ash_pits(v, maps))
     return results, sorted(excluded - {*v.VICTORY_ROAD_MAPS, *v.GULLS_REST_MAPS,
                                        v.FARWATER_SHOALS, v.NEWMOON_ISLET, v.SALVAGE_RIG,
                                        v.VICTORY_STRAIT, trench, *v.DROWNED_GAUGE_FLOORS, *v.OLD_PAIR_MAPS})
