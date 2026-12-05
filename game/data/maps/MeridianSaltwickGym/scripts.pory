@@ -54,7 +54,7 @@ script MeridianSaltwickGym_Flint {
 }
 
 text MeridianSaltwickGym_FlintIntro {
-    format("Taking the middle lane, huh?\nTry moving my Geodude!")
+    format("You made it up the cut, huh?\nTry moving my Geodude!")
 }
 
 text MeridianSaltwickGym_FlintLost {
@@ -67,7 +67,7 @@ script MeridianSaltwickGym_Ellis {
 }
 
 text MeridianSaltwickGym_EllisIntro {
-    format("ELLIS: Hauled a rock up from TIDEPOOL CAVE. Halfway home, it started wriggling!\pCome on out, Roggenrola!")
+    format("ELLIS: Hauled a rock up from TIDEPOOL CAVE. Halfway home, it started chewing on my pickaxe!\pCome on out, Aron!")
 }
 
 text MeridianSaltwickGym_EllisLost {
@@ -80,7 +80,7 @@ script MeridianSaltwickGym_Nava {
 }
 
 text MeridianSaltwickGym_NavaIntro {
-    format("NAVA: My Binacle came off a rock by the bridge. Now it hangs on to my lunch pail!\pLet go a second, Binacle. It's your turn!")
+    format("NAVA: My Probopass parked itself by the bridge, nose pointing north. Now it guards my lunch pail!\pYour turn, Probopass!")
 }
 
 text MeridianSaltwickGym_NavaLost {
@@ -108,8 +108,8 @@ script MeridianSaltwickGym_Guide {
 
 script MeridianSaltwickGym_CourtSign {
     if (flag(FLAG_BADGE01_GET)) {
-        msgbox("SALTBLOOM GYM\nCertified: {PLAYER}", MSGBOX_SIGN)
+        msgbox("SALTBLOOM TOWN POKéMON GYM\nLEADER: GEMMA\pCERTIFIED TRAINER:\n{PLAYER}", MSGBOX_SIGN)
     } else {
-        msgbox("SALTBLOOM GYM\nLeader: GEMMA", MSGBOX_SIGN)
+        msgbox("SALTBLOOM TOWN POKéMON GYM\nLEADER: GEMMA", MSGBOX_SIGN)
     }
 }
