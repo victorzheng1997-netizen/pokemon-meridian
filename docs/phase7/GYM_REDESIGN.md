@@ -17,12 +17,12 @@ Junior counts grow from 3 to 12 across Emerald's Gyms. Ours sit at 2–5 in wide
 | Gym | Type | Native mechanic | New juniors |
 | --- | --- | --- | --- |
 | Saltbloom | Rock | Rustboro-style wall maze, no gimmick | tbd |
-| Reedbud | Grass | Fortree rotating gates (the town's sluice gates) | tbd |
+| Reedbud | Grass | tbd: its rotating gates went to Highmoor (Vic, 12-05); a new mechanic is proposed when its turn comes | tbd |
 | Cinder | Fire | Lavaridge sand holes, with juniors hidden in the sand | tbd |
 | Bellmouth | Normal | Dewford darkness: the light grows with each junior you beat (fog harbour) | tbd |
 | Wrackford | Water | Petalburg room doors, as the compartments of a beached ship (look: ship hull, Vic 12-05) | +5 (7 total; a run fights 3) |
 | Copperhold | Electric | Mauville barrier switches, as Halda's Relay Hall | +2 (7 total; a run fights 4, against 0 forced before) |
-| Highmoor | Flying | Mossdeep arrow tiles as wind currents | tbd |
+| Highmoor | Flying | Fortree rotating gates, as Corwin's Weather Vanes (swapped from Reedbud, Vic 12-05: Mossdeep's arrows move statues, not the player) | +1 (6 total; a run fights 4) |
 | Coldrun | Ice | Sootopolis cracked ice, over three stages | tbd |
 
 - **Scale.** Juniors climb from about 3 to 9 across the eight Gyms. Walks grow from about 25 steps to over 60. Each Gym has a guide's hint at the door and 2–3 stages.
@@ -110,3 +110,25 @@ Vic approved the design on 2026-12-05. Halda tests her relays in a tall hall of 
   - **Size:** 22×38, Building + MauvilleGym. The town door is kept, and the route is about 51 steps.
   - **Construction:** the two centre blocks are native wall blocks over void.
   - **Anchors:** [GYM_COPPERHOLD_ANCHORS.md](GYM_COPPERHOLD_ANCHORS.md).
+
+## Highmoor Gym: Corwin's Weather Vanes
+
+Vic approved the design on 2026-12-05. Mossdeep's arrow tiles can't push the player (they slide statues), so Vic chose to swap: Highmoor takes Fortree's rotating gates, which are Emerald's own Flying Gym mechanic and already sit on Highmoor's Fortree tiles.
+
+- **Flow.**
+  - A teaching vane stands in the entrance passage, and Finch guards it.
+  - The fork lane splits into a west gallery and an east gallery. Each is a loop of planters with its own vanes and two juniors.
+  - Both galleries lead into the summit band. Its vanes have to be pushed in the right order to reach the east entry, where the summit junior waits.
+  - Corwin is on his dais, with Nila at the foot.
+- **Checked.** A Python port of `rotating_gate.c` (validated on Fortree) shows the following:
+  - no trapped configuration;
+  - 96 steps and 5 vane pushes on the west route, and 100 steps and 6 pushes on the east;
+  - every vane matters;
+  - every route fights 4 juniors.
+- **Juniors.**
+  - **Placement:** Finch at the entrance passage. Shear and Kite in the west gallery. Eider and Sidra in the east gallery (Sidra becomes a sight trainer). One new junior at the summit.
+  - **Count:** 6 in total, and +1 new at Lv. 38. That's fewer than the +3 in the design, because the puzzle forces 4 fights with 6.
+- **Map.**
+  - **Size and tiles:** 24×30, Building + FortreeGym, with the same door.
+  - **Story gate:** the mast gate is unchanged.
+  - **Anchors:** [GYM_HIGHMOOR_ANCHORS.md](GYM_HIGHMOOR_ANCHORS.md).
