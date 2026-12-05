@@ -1349,6 +1349,7 @@
     "FLAG_ITEM_MERIDIAN_REEDWATER_ETHER": 618,
     "FLAG_ITEM_MERIDIAN_REEDWATER_NET_BALL": 617,
     "FLAG_ITEM_MERIDIAN_RELAY_FIRST_AID": 1141,
+    "FLAG_ITEM_MERIDIAN_SALVAGE_BARGE_CABIN_ETHER": 2452,
     "FLAG_ITEM_MERIDIAN_SALVAGE_BARGE_NUGGET": 1091,
     "FLAG_ITEM_MERIDIAN_SEDGE_EXP_CANDY": 1114,
     "FLAG_ITEM_MERIDIAN_SIGNAL_TOWER_MAGNET": 634,
@@ -4181,6 +4182,7 @@
     "LAYOUT_MERIDIAN_SALTWICK_CLINIC": 794,
     "LAYOUT_MERIDIAN_SALTWICK_GYM": 795,
     "LAYOUT_MERIDIAN_SALTWICK_MART": 793,
+    "LAYOUT_MERIDIAN_SALVAGE_BARGE_CABIN": 938,
     "LAYOUT_MERIDIAN_SALVAGE_BARGE_DECK": 866,
     "LAYOUT_MERIDIAN_SALVAGE_BARGE_HOLD": 867,
     "LAYOUT_MERIDIAN_SALVAGE_RIG": 908,
@@ -5467,6 +5469,7 @@
     "LOCALID_MERIDIAN_SALTWICK_NURSE": 1,
     "LOCALID_MERIDIAN_SALTWICK_SHOPPER": 2,
     "LOCALID_MERIDIAN_SALT_WORKER": 2,
+    "LOCALID_MERIDIAN_SALVAGE_BARGE_CABIN_ETHER": 1,
     "LOCALID_MERIDIAN_SALVAGE_BARGE_NUGGET": 4,
     "LOCALID_MERIDIAN_SEDGE": 1,
     "LOCALID_MERIDIAN_SEDGEFLATS_DOUBLE_A": 4,
@@ -15394,7 +15397,7 @@
         "##3333333333#333#3333333#33##333##33",
         "##333333333##333#3333333333333333333",
         "##333333#####333######33333333333333",
-        "######333###333333####3333333333####",
+        "######333###333333###33333333333####",
         "######333###333333###33333333333####",
         "######33###3#3333###3#33333#########",
         "######333##3333333##3333333#########",
@@ -17655,6 +17658,30 @@
         [4, 7, 0, 0, 6, 75]
       ]
     },
+    "MeridianSalvageBargeCabin": {
+      "id": [75, 169],
+      "layout": 938,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_SALVAGE_BARGE_CABIN_ETHER", "MeridianSalvageBargeCabin_Ether", 2452]
+      ],
+      "walkability": [
+        "##############",
+        "##############",
+        "###333####3###",
+        "###333####3###",
+        "#333333333333#",
+        "#33333##33333#",
+        "#33333##3333##",
+        "#333333333333#",
+        "#330033330033#"
+      ],
+      "warps": [
+        [3, 8, 0, 3, 80, 75],
+        [4, 8, 0, 3, 80, 75],
+        [9, 8, 0, 4, 80, 75],
+        [10, 8, 0, 4, 80, 75]
+      ]
+    },
     "MeridianSalvageBargeDeck": {
       "id": [75, 80],
       "layout": 866,
@@ -17681,7 +17708,9 @@
       "warps": [
         [0, 11, 0, 0, 32, 75],
         [16, 2, 0, 0, 81, 75],
-        [1, 11, 0, 0, 32, 75]
+        [1, 11, 0, 0, 32, 75],
+        [5, 9, 0, 0, 169, 75],
+        [8, 9, 0, 2, 169, 75]
       ]
     },
     "MeridianSalvageBargeHold": {

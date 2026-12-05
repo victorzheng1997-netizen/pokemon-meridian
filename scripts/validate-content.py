@@ -100,6 +100,7 @@ LAND_ENCOUNTER_BEHAVIORS = {0x02, 0x03, 0x05, 0x06, 0x08, 0x0B, 0x24, 0x25}
 NO_WILD_ENCOUNTERS = {
     "MAP_MERIDIAN_SALVAGE_BARGE_DECK",
     "MAP_MERIDIAN_SALVAGE_BARGE_HOLD",
+    "MAP_MERIDIAN_SALVAGE_BARGE_CABIN",
     # The native Mauville bike shop floor (BikeShop 0x23F) is an indoor-encounter tile with no table.
     "MAP_MERIDIAN_COPPERHOLD_BIKE_SHOP",
     # The relay HQ and Mast Gallery reuse BikeShop floors without land tables.
@@ -2145,6 +2146,10 @@ def validate(warning_limit=12, *, on_story_state=None):
     require(barge_sides <= before_breck
             and interaction_reachable(hold, "MeridianSalvageBargeHold_Breck", barge_short_path),
             "Salvage Barge: all crew must be reachable, with an optional-free route to Breck")
+    cabin = maps["MAP_MERIDIAN_SALVAGE_BARGE_CABIN"]
+    require(all(interaction_reachable(cabin, f"{cabin.name}_{event}", barge_short_path)
+                for event in ("Note", "Ether")),
+            "Salvage Barge: the cabin note and item must be reachable before reporting to the dock")
     junior_sights = trainer_sight_tiles(wrackford_gym, "MeridianWrackfordGym_Iva", "0")
     junior_sights |= trainer_sight_tiles(wrackford_gym, "MeridianWrackfordGym_Orla", "0")
     renn = "MeridianWrackfordGym_Renn"

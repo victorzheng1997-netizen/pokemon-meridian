@@ -55530,7 +55530,7 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
 diff --git a/data/event_scripts.s b/data/event_scripts.s
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -285,6 +285,20 @@
+@@ -285,6 +285,21 @@
  	.include "data/maps/MeridianColdrunMart/scripts.inc"
  	.include "data/maps/MeridianTrenchHollow/scripts.inc"
  	.include "data/maps/MeridianQuarryDeep/scripts.inc"
@@ -55548,6 +55548,7 @@ diff --git a/data/event_scripts.s b/data/event_scripts.s
 +	.include "data/maps/MeridianStormStation1F/scripts.inc"
 +	.include "data/maps/MeridianStormStation2F/scripts.inc"
 +	.include "data/maps/MeridianFrostlineTrail/scripts.inc"
++	.include "data/maps/MeridianSalvageBargeCabin/scripts.inc"
  
  
  	.include "data/maps/PetalburgCity/scripts.inc"
@@ -78396,3 +78397,248 @@ diff --git a/src/overworld.c b/src/overworld.c
 
      sLastSeamSource = MAP_UNDEFINED;
      // Continue resumes this room without its normal map-transition script.
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1331,6 +1331,7 @@
+     "MeridianSleetfoldHouse3",
+     "MeridianStormStation1F",
+     "MeridianStormStation2F",
+-    "MeridianFrostlineTrail"
++    "MeridianFrostlineTrail",
++    "MeridianSalvageBargeCabin"
+   ]
+ }
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10979,6 +10979,17 @@
+       "border_filepath": "data/layouts/MeridianFrostlineTrail/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianFrostlineTrail/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_SALVAGE_BARGE_CABIN",
++      "name": "MeridianSalvageBargeCabin_Layout",
++      "width": 14,
++      "height": 9,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_InsideShip",
++      "border_filepath": "data/layouts/MeridianSalvageBargeCabin/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianSalvageBargeCabin/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1746,6 +1746,7 @@
+ #define FLAG_ITEM_MERIDIAN_LENGTH_TOWER_ELIXIR                  0x991
+ #define FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_MEADOW              0x992
+ #define FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_WOOD                0x993
++#define FLAG_ITEM_MERIDIAN_SALVAGE_BARGE_CABIN_ETHER             0x994
+
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -9809,7 +9809,7 @@
+ Gender: Female
+ Music: Rival Female
+
+-Rockruff
++Rockruff @ Sitrus Berry
+ Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Tackle
+@@ -9903,7 +9903,7 @@
+ - Quick Attack
+ - Growl
+
+-Kirlia
++Kirlia @ Sitrus Berry
+ Level: 21
+ - Psybeam
+ - Draining Kiss
+@@ -17871,7 +17871,7 @@
+ Gender: Male
+ Music: Rival Male
+
+-Rockruff
++Rockruff @ Sitrus Berry
+ Level: 5
+ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+ - Tackle
+@@ -17988,6 +17988,7 @@
+ Pic: Leader Roxanne
+ Gender: Female
+ Music: Female
++Items: Potion / Potion
+ AI: Basic Trainer
+
+ Roggenrola
+@@ -18003,7 +18004,7 @@
+ - Scratch
+ - Fury Cutter
+
+-Rockruff
++Rockruff @ Oran Berry
+ Level: 17
+ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+ - Rock Throw
+@@ -18099,6 +18100,7 @@
+ Pic: Arena Tycoon Greta
+ Gender: Female
+ Music: Female
++Items: Super Potion / Super Potion
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Shroomish
+@@ -18115,7 +18117,7 @@
+ - Fake Out
+ - Astonish
+
+-Roselia
++Roselia @ Oran Berry
+ Level: 20
+ - Magical Leaf
+ - Poison Sting
+@@ -18151,7 +18153,7 @@
+ - Quick Attack
+ - Growl
+
+-Kirlia
++Kirlia @ Sitrus Berry
+ Level: 21
+ - Psybeam
+ - Draining Kiss
+@@ -18197,6 +18199,7 @@
+ Pic: Leader Flannery
+ Gender: Female
+ Music: Female
++Items: Super Potion / Super Potion
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Growlithe
+@@ -18219,7 +18222,7 @@
+ - Smack Down
+ - Rapid Spin
+
+-Torkoal
++Torkoal @ Sitrus Berry
+ Level: 26
+ - Flame Wheel
+ - Clear Smog
+@@ -18255,6 +18258,7 @@
+ Pic: Leader Norman
+ Gender: Male
+ Music: Male
++Items: Hyper Potion / Hyper Potion
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Staravia
+@@ -18326,6 +18330,7 @@
+ Pic: Leader Juan
+ Gender: Male
+ Music: Male
++Items: Hyper Potion / Hyper Potion
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+@@ -18351,7 +18356,7 @@
+ - Mud Shot
+ - Supersonic
+
+-Drednaw
++Drednaw @ Sitrus Berry
+ Level: 34
+ Ability: Strong Jaw
+ - Water Pulse
+@@ -18409,6 +18414,7 @@
+ Pic: Salon Maiden Anabel
+ Gender: Female
+ Music: Female
++Items: Hyper Potion / Hyper Potion
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Flaaffy
+@@ -18441,7 +18447,7 @@
+ - Volt Switch
+ - Tackle
+
+-Manectric
++Manectric @ Sitrus Berry
+ Level: 38
+ Ability: Lightning Rod
+ - Shock Wave
+@@ -18492,6 +18498,7 @@
+ Pic: Leader Brawly
+ Gender: Male
+ Music: Male
++Items: Hyper Potion / Hyper Potion
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+@@ -18518,7 +18525,7 @@
+ - Facade
+ - Agility
+
+-Staraptor
++Staraptor @ Sitrus Berry
+ Level: 47
+ Ability: Intimidate
+ - Aerial Ace
+@@ -18573,6 +18580,7 @@
+ Pic: Elite Four Glacia
+ Gender: Female
+ Music: Female
++Items: Full Restore / Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
+
+ Abomasnow
+@@ -19892,6 +19900,7 @@
+ Pic: Aqua Admin F
+ Gender: Female
+ Music: Aqua
++Items: Super Potion / Super Potion
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Castform
+@@ -20190,6 +20199,7 @@
+ Pic: Aqua Admin F
+ Gender: Female
+ Music: Aqua
++Items: Hyper Potion / Hyper Potion
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Vanillish
+@@ -21257,6 +21267,7 @@
+ Pic: Aqua Leader Archie
+ Gender: Male
+ Music: Intense
++Items: Full Restore / Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+@@ -21281,7 +21292,7 @@
+ - Surf
+ - Ice Beam
+
+-Kingdra
++Kingdra @ Sitrus Berry
+ Level: 61
+ Ability: Swift Swim
+ - Dragon Pulse
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2537,6 +2537,7 @@
+         [MAP_NUM(MAP_MERIDIAN_STORM_STATION_1F)] = {10, 11},
+         [MAP_NUM(MAP_MERIDIAN_STORM_STATION_2F)] = {17, 2},
+         [MAP_NUM(MAP_MERIDIAN_FROSTLINE_TRAIL)] = {1, 22},
++        [MAP_NUM(MAP_MERIDIAN_SALVAGE_BARGE_CABIN)] = {3, 7},
+     };
+
+     if (location->mapNum >= ARRAY_COUNT(sResumePositions)

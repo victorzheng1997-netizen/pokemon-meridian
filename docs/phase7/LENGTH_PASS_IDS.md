@@ -93,7 +93,8 @@ The live partner IDs now start at `MAX_TRAINERS_COUNT` (1108), which gives the l
 | `FLAG_ITEM_MERIDIAN_LENGTH_TOWER_ELIXIR` | `0x991` | 14 | Max Elixir on the antenna deck. |
 | `FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_MEADOW` | `0x992` | 14 | Max Repel in the southeast meadow. |
 | `FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_WOOD` | `0x993` | 14 | Full Heal in the east wood pocket. |
-| Remaining bank tail | `0x994–0x99F` | 14 | 12 unassigned bits. Assign by appending named flags. |
+| `FLAG_ITEM_MERIDIAN_SALVAGE_BARGE_CABIN_ETHER` | `0x994` | FB18 | One-time Ether in the Salvage Barge cabin. |
+| Remaining bank tail | `0x995–0x99F` | 14 | 11 unassigned bits. Assign by appending named flags. |
 | `HEAL_LOCATION_MERIDIAN_SLEETFOLD_CLINIC` | 56 | 14 | Append after Gull's Rest (55). Saves retain heal destinations as warp data. |
 | `MAPSEC_MERIDIAN_SLEETFOLD` | `0x4B` | 14 | Reuse the dormant `MAPSEC_FIERY_PATH2` entry and assign Town Map cell (13, 2). |
 | `MAPSEC_MERIDIAN_FROSTLINE_TRAIL` | `0x4D` | 14 | Reuse the dormant `MAPSEC_JAGGED_PASS2` entry and assign cell (12, 2). |
