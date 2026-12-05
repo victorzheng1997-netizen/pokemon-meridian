@@ -1,20 +1,80 @@
+const FIRST_STAIRS = 8
+const SECOND_STAIRS = 22
+const THIRD_STAIRS = 49
+
 mapscripts MeridianColdrunGym_MapScripts {
-    MAP_SCRIPT_ON_LOAD {
-        if (!flag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING)) {
-            setmetatile(10, 8, 0x20D, TRUE)
-            setmetatile(11, 8, 0x20D, TRUE)
-            setmetatile(10, 9, 0x20D, TRUE)
-            setmetatile(11, 9, 0x20D, TRUE)
-        }
+    MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_ICE_STEP_COUNT, 1)
+        setflag(FLAG_TEMP_HIDE_FOLLOWER)
+        setflag(FLAG_VISITED_MERIDIAN_FROZEN_INTAKE)
     }
+    MAP_SCRIPT_ON_RESUME {
+        setstepcallback(STEP_CB_SOOTOPOLIS_ICE)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_BADGE08_GET)
+            && (!flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG) || !flag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING))) {
+            setmetatile(8, 21, 0x20F, FALSE)
+        }
+        call(MeridianColdrunGym_RestoreStairs)
+        special(SetSootopolisGymCrackedIceMetatiles)
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_ICE_STEP_COUNT, FIRST_STAIRS: MeridianColdrunGym_UnlockStairs
+        VAR_ICE_STEP_COUNT, SECOND_STAIRS: MeridianColdrunGym_UnlockStairs
+        VAR_ICE_STEP_COUNT, THIRD_STAIRS: MeridianColdrunGym_UnlockStairs
+        VAR_ICE_STEP_COUNT, 0: MeridianColdrunGym_FallThroughIce
+    ]
+}
+
+script(local) MeridianColdrunGym_RestoreStairs {
+    if (var(VAR_ICE_STEP_COUNT) >= FIRST_STAIRS) {
+        setmetatile(8, 15, METATILE_SootopolisGym_Stairs, FALSE)
+        setmetatile(8, 16, METATILE_SootopolisGym_Stairs, FALSE)
+    }
+    if (var(VAR_ICE_STEP_COUNT) >= SECOND_STAIRS) {
+        setmetatile(8, 10, METATILE_SootopolisGym_Stairs, FALSE)
+        setmetatile(8, 11, METATILE_SootopolisGym_Stairs, FALSE)
+    }
+    if (var(VAR_ICE_STEP_COUNT) >= THIRD_STAIRS) {
+        setmetatile(8, 4, METATILE_SootopolisGym_Stairs, FALSE)
+        setmetatile(8, 5, METATILE_SootopolisGym_Stairs, FALSE)
+    }
+    return
+}
+
+script MeridianColdrunGym_UnlockStairs {
+    addvar(VAR_ICE_STEP_COUNT, 1)
+    delay(40)
+    playse(SE_ICE_STAIRS)
+    call(MeridianColdrunGym_RestoreStairs)
+    special(DrawWholeMapView)
+}
+
+script MeridianColdrunGym_FallThroughIce {
+    lockall
+    delay(20)
+    applymovement(LOCALID_PLAYER, moves(set_invisible))
+    waitmovement(0)
+    playse(SE_FALL)
+    delay(60)
+    warphole(MAP_MERIDIAN_COLDRUN_GYM_B1F)
+    waitstate
 }
 
 script MeridianColdrunGym_Guide {
     if (flag(FLAG_BADGE08_GET)) {
         msgbox(format("Eight BADGES! PETRA usually sticks around to hear how the next match goes."), MSGBOX_NPC)
     } else {
-        msgbox(format("MINA has the log at the ICEHOUSE.\nMatch it to lower the footbridge.\pFIGHTING moves crack ICE, but\nthey can't touch FROSLASS.\pELECTRIC moves can jolt WALREIN."), MSGBOX_NPC)
+        if (!flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
+            msgbox(format("MINA has the pressure log at the ICEHOUSE. You'll need it to open the winter intake."), MSGBOX_NPC)
+        }
+        msgbox(format("The ice cracks under your feet and gives way on the second step. Crack every tile and the stairs open.\pFall through and you'll have to climb back up from the cellar.\pRock and Steel moves are handy here. Fighting moves can't touch FROSLASS!"), MSGBOX_NPC)
     }
+}
+
+script MeridianColdrunGym_Statue {
+    msgbox(format("COLDRUN GYM\pPETRA, Ice specialist"), MSGBOX_SIGN)
 }
 
 script MeridianColdrunGym_Summer {
@@ -23,19 +83,18 @@ script MeridianColdrunGym_Summer {
 
 script MeridianColdrunGym_Winter {
     lockall
-    if (flag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING)) {
-        msgbox(format("WINTER INTAKE\pThe footbridge is down."))
+    if (flag(FLAG_BADGE08_GET)) {
+        msgbox(format("WINTER INTAKE\pThe stairs are clear."))
     } elif (!flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
         msgbox(format("WINTER INTAKE\pCheck today's pressure with MINA at the ICEHOUSE before opening."))
+    } elif (flag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING)) {
+        msgbox(format("WINTER INTAKE\pThe stairs are clear."))
     } else {
         setflag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING)
-        playse(SE_SWITCH)
-        setmetatile(10, 8, 0x23E, FALSE)
-        setmetatile(11, 8, 0x23E, FALSE)
-        setmetatile(10, 9, 0x23E, FALSE)
-        setmetatile(11, 9, 0x23E, FALSE)
+        playse(SE_ICE_STAIRS)
+        setmetatile(8, 21, METATILE_SootopolisGym_Stairs, FALSE)
         special(DrawWholeMapView)
-        msgbox(format("The pressure settles. The footbridge drops into place."))
+        msgbox(format("The pressure settles. The ice on the stairs melts away."))
     }
     releaseall
 }
@@ -46,7 +105,7 @@ script MeridianColdrunGym_Skye {
 }
 
 text MeridianColdrunGym_SkyeIntro {
-    format("I clear the ice off this bridge. Bet I can sweep your team just as fast.")
+    format("I shovel these steps every morning. Bet I can sweep your team just as fast.")
 }
 
 text MeridianColdrunGym_SkyeLost {
@@ -141,17 +200,4 @@ text MeridianColdrunGym_VailIntro {
 
 text MeridianColdrunGym_VailLost {
     format("You're ready. Go on, she's watching.")
-}
-
-
-script MeridianColdrunGym_Nessa {
-    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_COLDRUN_JUNIOR_1, MeridianColdrunGym_NessaIntro, MeridianColdrunGym_NessaLost)
-}
-
-text MeridianColdrunGym_NessaIntro {
-    format("I chip the ice off the valves before practice. Let's see if my hands are warm enough.")
-}
-
-text MeridianColdrunGym_NessaLost {
-    format("Warm enough to open a valve, anyway.")
 }

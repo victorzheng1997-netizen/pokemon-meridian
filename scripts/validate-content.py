@@ -1400,6 +1400,43 @@ class HighmoorVanes:
         return None
 
 
+def coldrun_ice_fields(area, cellar):
+    """Verify the layout and script match the native ice callback's save region."""
+    tracked = (ENGINE / "src/field_tasks.c").read_text().split(
+        "sSootopolisGymIceRowVars[] =", 1
+    )[1].split("};", 1)[0]
+    tracked = re.findall(r"\b(?:0|VAR_TEMP_[0-9A-F])\b", tracked)
+    raw_fields = [
+        {(x, y) for y in rows for x in range(area.width) if area.behavior(x, y) == 0x26}
+        for rows in (range(17, 20), range(12, 14), range(6, 9))
+    ]
+    all_ice = {(x, y) for y in range(area.height) for x in range(area.width)
+               if area.behavior(x, y) == 0x26}
+    require(set().union(*raw_fields) == all_ice and
+            all(3 <= x <= 13 and y < len(tracked) and tracked[y] != "0"
+                and area.walkable(x, y) and cellar.walkable(x, y) for x, y in all_ice),
+            "Coldrun: ice is outside the native tracking region or lacks a walkable cellar landing")
+    require(not all_ice.intersection((obj["x"], obj["y"]) for obj in cellar.objects),
+            "Coldrun: an ice fall lands on a cellar trainer")
+    script = map_script(area)
+    count = 1
+    for name, field in zip(("FIRST", "SECOND", "THIRD"), raw_fields, strict=True):
+        count += len(field)
+        require(f"const {name}_STAIRS = {count}\n" in script,
+                f"Coldrun: {name.lower()} stair threshold must match the ice count")
+        count += 1
+        top = min(y for _, y in field)
+        require(all(area.behavior(8, y) == 0x47
+                    and f"setmetatile(8, {y}, METATILE_SootopolisGym_Stairs, FALSE)" in script
+                    for y in (top - 1, top - 2)),
+                "Coldrun: both ice stairs must slide south until the stage clears")
+    require(f"warphole({cellar.id})" in script
+            and "setstepcallback(STEP_CB_SOOTOPOLIS_ICE)" in script
+            and "special(SetSootopolisGymCrackedIceMetatiles)" in script,
+            "Coldrun: the cracked-ice callback, restore, and cellar fall must be wired")
+    return raw_fields
+
+
 def moved_object(area, local_id):
     move = re.search(rf"setobjectxyperm\({local_id},\s*(\d+),\s*(\d+)\)", map_script(area))
     require(move is not None, f"{area.name}: missing moved position for {local_id}")
@@ -1996,11 +2033,14 @@ def validate(warning_limit=12, *, on_story_state=None):
     require(len(cloudstep_gate) == 2 and all(highmoor.walkable(x, y) for _, x, y in cloudstep_gate),
             "Highmoor must open both lanes to Cloudstep Path")
     cold_gym = maps["MAP_MERIDIAN_COLDRUN_GYM"]
+    cold_cellar = maps["MAP_MERIDIAN_COLDRUN_GYM_B1F"]
+    coldrun_ice_fields(cold_gym, cold_cellar)
     ice_crossing = {(cold_gym.id, int(x), int(y)) for x, y in re.findall(
-        r"setmetatile\((\d+),\s*(\d+),\s*0x20D,\s*TRUE\)", map_script(cold_gym)
+        r"setmetatile\((\d+),\s*(\d+),\s*0x20F,\s*FALSE\)", map_script(cold_gym)
     )}
-    require(len(ice_crossing) == 4 and all(cold_gym.walkable(x, y) for _, x, y in ice_crossing),
-            "Coldrun Gym must open the full two-lane footbridge")
+    require(ice_crossing == {(cold_gym.id, 8, 21)} and cold_gym.walkable(8, 21)
+            and cold_gym.behavior(8, 21) == 0,
+            "Coldrun Gym: the winter intake must melt the entrance stairs")
     cloudstep_closed = cloudstep_gate | ice_crossing
     sluice_1f = maps["MAP_MERIDIAN_BELLMOUTH_SLUICE_1F"]
     sluice_2f = maps["MAP_MERIDIAN_BELLMOUTH_SLUICE_2F"]
@@ -2468,14 +2508,11 @@ def validate(warning_limit=12, *, on_story_state=None):
             and interaction_reachable(maps["MAP_MERIDIAN_CLAYTURN"], "MeridianClayturn_DayCareKeeper", after_kiln),
             "Clayturn: both Day Care attendants must be reachable after the Kiln Badge")
     cold_juniors = set().union(*(trainer_sight_tiles(cold_gym, f"MeridianColdrunGym_{name}", "0")
-                                 for name in ("Elsie", "Neve", "Ross", "Vail", "Nessa")))
-    cold_before = walk(maps, start, station_flags, moved, ice_crossing | cold_juniors)
-    cold_after = walk(maps, start, station_flags | {COLDRUN_PRESSURE_LOG}, moved, cold_juniors)
+                                 for name in ("Elsie", "Neve", "Ross", "Vail")))
     require(cold_juniors <= after_intake
-            and all(interaction_reachable(cold_gym, f"MeridianColdrunGym_{sign}", cold_before)
-                    for sign in ("Summer", "Winter", "Guide"))
-            and interaction_reachable(cold_gym, petra, cold_after),
-            "Coldrun Gym: the juniors must be reachable and avoidable on the way to both intakes and Petra")
+            and all(interaction_reachable(cold_gym, f"MeridianColdrunGym_{sign}", after_station)
+                    for sign in ("Summer", "Winter", "Guide")),
+            "Coldrun Gym: both intakes must be reachable before the log and all sights after it")
     require(interaction_reachable(reedbud, "MeridianReedbud_Lever", after_badge), "Sluice wheel unreachable")
     require(not interaction_reachable(reedbud, "MeridianReedbud_Drum", after_badge), "Old drum reachable before the wheel")
     require(interaction_reachable(reedbud, "MeridianReedbud_Drum", after_sluice), "Old drum unreachable after the wheel")

@@ -2,7 +2,7 @@
 """Inventory Meridian softlock test sites and audit directed exits."""
 
 from argparse import ArgumentParser
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 import importlib.util
 from itertools import combinations
 import json
@@ -426,6 +426,100 @@ def check_highmoor_vanes(v, maps):
     }
 
 
+def check_coldrun_intake(v, maps):
+    floor = maps["MAP_MERIDIAN_COLDRUN_GYM"]
+    cellar = maps["MAP_MERIDIAN_COLDRUN_GYM_B1F"]
+    fields = v.coldrun_ice_fields(floor, cellar)
+    ladder = (cellar.warps[0]["x"], cellar.warps[0]["y"])
+    cellar_crew = {(obj["x"], obj["y"]) for obj in cellar.objects}
+
+    def cellar_predecessors(point):
+        x, y = point
+        # Entering an icy stair can only carry the player south.
+        sliding = cellar.behavior(x, y) == 0x47
+        for dx, dy in v.DIRECTIONS.values():
+            px, py = x + dx, y + dy
+            if ((px, py) not in cellar_crew and cellar.walkable(px, py)
+                and v.compatible_elevations(cellar.elevation(x, y), cellar.elevation(px, py))
+                and (not sliding or dy == -1)):
+                yield px, py
+
+    exits = v.flood({ladder}, cellar_predecessors)
+    all_ice = set().union(*fields)
+    if not all_ice <= exits:
+        raise ValueError(f"Coldrun cellar: fall cells cannot reach the ladder: {sorted(all_ice - exits)}")
+
+    stages = []
+    for index, ice in enumerate(fields, 1):
+        top, bottom = min(y for _, y in ice), max(y for _, y in ice) + 1
+        entry, goal = (8, bottom), (8, top - 1)
+        bits = {point: 1 << bit for bit, point in enumerate(sorted(ice))}
+        full = (1 << len(bits)) - 1
+        trainers = [obj for obj in floor.objects if obj["y"] == bottom
+                    and obj["trainer_type"] == "TRAINER_TYPE_NORMAL"]
+        anchors = tuple((obj["x"], obj["y"]) for obj in trainers)
+        sights = [
+            {point[1:] for point in v.trainer_sight_tiles(floor, obj["script"], "0")}
+            for obj in trainers
+        ]
+
+        def enter(point, cleared, positions):
+            for i, (anchor, sight) in enumerate(zip(anchors, sights, strict=True)):
+                if not (cleared & (1 << i)) and point in sight:
+                    x, y = point
+                    stop = (x - (1 if x > anchor[0] else -1), y)
+                    positions = positions[:i] + (stop,) + positions[i + 1:]
+                    cleared |= 1 << i
+            return cleared, positions
+
+        start = (*entry, 0, 0, anchors)
+        parent = {start: None}
+        back = defaultdict(set)
+        queue = deque([start])
+        successes, falls, fall_from = set(), set(), set()
+        while queue:
+            state = queue.popleft()
+            x, y, mask, cleared, positions = state
+            for direction, (dx, dy) in v.DIRECTIONS.items():
+                point = (x + dx, y + dy)
+                if point == goal and mask == full:
+                    successes.add(state)
+                    continue
+                if not top <= point[1] <= bottom or point in positions or not floor.walkable(*point):
+                    continue
+                bit = bits.get(point, 0)
+                if mask & bit:
+                    falls.add(point)
+                    fall_from.add(state)
+                    continue
+                after, occupied = enter(point, cleared, positions)
+                target = (*point, mask | bit, after, occupied)
+                back[target].add(state)
+                if target not in parent:
+                    parent[target] = (state, direction)
+                    queue.append(target)
+        if not successes or any(state[3] != (1 << len(trainers)) - 1 for state in successes):
+            raise ValueError(f"Coldrun stage {index}: no clear, or a clear skips a landing junior")
+        if falls != ice:
+            raise ValueError(f"Coldrun stage {index}: no fall path from {sorted(ice - falls)}")
+        safe = v.flood(successes | fall_from, back.__getitem__)
+        if len(safe) != len(parent):
+            raise ValueError(f"Coldrun stage {index}: {len(parent) - len(safe)} trapped ice states")
+        solved = next(node for node in parent if node in successes)
+        route = [("up", goal)]
+        while solved != start:
+            previous, direction = parent[solved]
+            route.append((direction, solved[:2]))
+            solved = previous
+        stages.append({"stage": index, "reachable_nodes": len(parent), "fall_cells": sorted(falls),
+                       "clear_states": len(successes), "route": route[::-1]})
+    print("Coldrun Gym: verified all three ice stages, falls to the cellar, and cellar stairs to the ladder.",
+          flush=True)
+    reached = sum(stage["reachable_nodes"] for stage in stages)
+    return {"reachable_nodes": reached, "exit_reachable_nodes": reached,
+            "reached_maps": [floor.id, cellar.id], "stages": stages, "suspect_cells": {}}
+
+
 def check_story(audit):
     v = audit.v
     results = {}
@@ -435,7 +529,7 @@ def check_story(audit):
     excluded = {*v.SAFARI_INSIDE, "MAP_MERIDIAN_REEDBUD_GYM",
                 *v.GULLS_REST_MAPS, *v.POSTGAME_MAPS, *v.OLD_PAIR_MAPS, *v.DROWNED_GAUGE_FLOORS,
                 *v.VICTORY_ROAD_MAPS, *v.LEAGUE_MAPS, v.VICTORY_STRAIT,
-                "MAP_MERIDIAN_HUSH_TRENCH"}
+                "MAP_MERIDIAN_HUSH_TRENCH", "MAP_MERIDIAN_COLDRUN_GYM_B1F"}
 
     def check(label, maps, start, heals, flags, moved, blocked, validator_reach):
         included = set(maps) - excluded
@@ -540,6 +634,7 @@ def check_story(audit):
     results.update(check_wrackford_gym(v, maps))
     results.update(check_copperhold_relay_hall(v, maps))
     results["highmoor_weather_vanes"] = check_highmoor_vanes(v, maps)
+    results["coldrun_frozen_intake"] = check_coldrun_intake(v, maps)
     return results, sorted(excluded - {*v.VICTORY_ROAD_MAPS, *v.GULLS_REST_MAPS,
                                        v.FARWATER_SHOALS, v.NEWMOON_ISLET, v.SALVAGE_RIG,
                                        v.VICTORY_STRAIT, trench, *v.DROWNED_GAUGE_FLOORS, *v.OLD_PAIR_MAPS})

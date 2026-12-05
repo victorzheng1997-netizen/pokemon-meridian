@@ -79539,3 +79539,207 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  
  // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
  #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9855,8 +9855,8 @@
+     {
+       "id": "LAYOUT_MERIDIAN_COLDRUN_GYM",
+       "name": "MeridianColdrunGym_Layout",
+-      "width": 21,
+-      "height": 18,
++      "width": 17,
++      "height": 26,
+       "primary_tileset": "gTileset_Building",
+       "secondary_tileset": "gTileset_SootopolisGym",
+       "border_filepath": "data/layouts/MeridianColdrunGym/border.bin",
+@@ -11045,6 +11045,17 @@
+       "border_filepath": "data/layouts/MeridianWrackfordGymArena/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianWrackfordGymArena/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_COLDRUN_GYM_B1F",
++      "name": "MeridianColdrunGymB1F_Layout",
++      "width": 17,
++      "height": 26,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_SootopolisGym",
++      "border_filepath": "data/layouts/MeridianColdrunGymB1F/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianColdrunGymB1F/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1337,6 +1337,7 @@
+     "MeridianFogwatchHomeWest",
+     "MeridianFogwatchHomeEast",
+     "MeridianFogwatchNetLoft",
+-    "MeridianWrackfordGymArena"
++    "MeridianWrackfordGymArena",
++    "MeridianColdrunGymB1F"
+   ]
+ }
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -305,6 +305,7 @@
+ 	.include "data/maps/MeridianFogwatchHomeEast/scripts.inc"
+ 	.include "data/maps/MeridianFogwatchNetLoft/scripts.inc"
+ 	.include "data/maps/MeridianWrackfordGymArena/scripts.inc"
++	.include "data/maps/MeridianColdrunGymB1F/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1146,8 +1146,11 @@
+ #define TRAINER_MERIDIAN_JUNIOR_HALDA_TANSY                        1113
+ #define TRAINER_MERIDIAN_JUNIOR_HALDA_CATO                         1114
+ 
+-#define TRAINERS_COUNT_EMERALD     1115
+-#define MAX_TRAINERS_COUNT_EMERALD 1115
++#define TRAINER_MERIDIAN_JUNIOR_PETRA_TERN                        1115
++#define TRAINER_MERIDIAN_JUNIOR_PETRA_OONA                        1116
++
++#define TRAINERS_COUNT_EMERALD     1117
++#define MAX_TRAINERS_COUNT_EMERALD 1117
+ 
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1762,6 +1762,9 @@
+ #define FLAG_MERIDIAN_COPPERHOLD_CATO_DEFEATED                    0x9A1
+ #define FLAG_VISITED_MERIDIAN_RELAY_HALL                          0x9A2
+ #define FLAG_VISITED_MERIDIAN_WEATHER_VANES                       0x9A3
++#define FLAG_MERIDIAN_COLDRUN_TERN_DEFEATED                       0x9A4
++#define FLAG_MERIDIAN_COLDRUN_OONA_DEFEATED                       0x9A5
++#define FLAG_VISITED_MERIDIAN_FROZEN_INTAKE                     0x9A6
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1134,6 +1134,10 @@
+         return FLAG_MERIDIAN_COPPERHOLD_TANSY_DEFEATED;
+     case TRAINER_MERIDIAN_JUNIOR_HALDA_CATO:
+         return FLAG_MERIDIAN_COPPERHOLD_CATO_DEFEATED;
++    case TRAINER_MERIDIAN_JUNIOR_PETRA_TERN:
++        return FLAG_MERIDIAN_COLDRUN_TERN_DEFEATED;
++    case TRAINER_MERIDIAN_JUNIOR_PETRA_OONA:
++        return FLAG_MERIDIAN_COLDRUN_OONA_DEFEATED;
+     }
+ 
+     STATIC_ASSERT(MERIDIAN_DOUBLE_REMATCH_FLAGS_END - MERIDIAN_DOUBLE_REMATCH_FLAGS_START
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -23159,3 +23159,44 @@
+ - Shock Wave
+ - Thunder Punch
+ - Swift
++
++=== TRAINER_MERIDIAN_JUNIOR_PETRA_TERN ===
++Name: TERN
++Class: Cooltrainer
++Pic: Cooltrainer M
++Gender: Male
++Music: Cool
++AI: Basic Trainer
++
++Sneasel
++Level: 41
++- Hone Claws
++- Icy Wind
++- Metal Claw
++- Quick Attack
++
++Bergmite
++Level: 42
++- Ice Fang
++- Crunch
++- Rapid Spin
++
++=== TRAINER_MERIDIAN_JUNIOR_PETRA_OONA ===
++Name: OONA
++Class: Lass
++Pic: Lass
++Gender: Female
++Music: Female
++AI: Basic Trainer
++
++Swinub
++Level: 41
++- Ice Shard
++- Icy Wind
++- Take Down
++
++Frosmoth
++Level: 42
++- Aurora Beam
++- Bug Buzz
++- Mist
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2294,6 +2294,8 @@
+     {
+     case MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM_ARENA):
+         return MAP_NUM(MAP_MERIDIAN_WRACKFORD_GYM);
++    case MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM_B1F):
++        return MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM);
+     case MAP_NUM(MAP_MERIDIAN_SALTWICK_GYM):
+     case MAP_NUM(MAP_MERIDIAN_REEDBUD_GYM):
+     case MAP_NUM(MAP_MERIDIAN_CINDER_GYM):
+@@ -2337,12 +2339,19 @@
+         visitFlag = FLAG_VISITED_MERIDIAN_RELAY_HALL;
+     else if (entrance == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM))
+         visitFlag = FLAG_VISITED_MERIDIAN_WEATHER_VANES;
++    else if (resume->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM))
++        visitFlag = FLAG_VISITED_MERIDIAN_FROZEN_INTAKE;
+     bool32 doorSlot = pending && resume->warpId >= 0 && resume->warpId <= 1;
+     bool32 legacyGym = visitFlag && !FlagGet(visitFlag) && !doorSlot;
+     bool32 pendingVaneRoom = pending && !doorSlot && entrance == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM);
+     bool32 beyondGangway = wrackford && !FlagGet(FLAG_MERIDIAN_DOCK_BRIDGE)
+                          && (resume->mapNum != entrance || position.y < 48);
+-    if (!legacyGym && !beyondGangway && !pendingVaneRoom
++    // A coordinate warp into the main intake has no cracked-ice history.
++    // Native saves with a live puzzle keep it, including after a battle.
++    bool32 iceFloor = resume->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM);
++    bool32 resetIce = iceFloor && (pending ? (resume->warpId < 0 || resume->warpId >= header->events->warpCount)
++                                          : VarGet(VAR_ICE_STEP_COUNT) == 0);
++    if (!legacyGym && !beyondGangway && !pendingVaneRoom && !resetIce
+      && position.x >= 0 && position.x < layout->width && position.y >= 0 && position.y < layout->height)
+     {
+         u16 block = layout->map[position.y * layout->width + position.x];
+@@ -2410,10 +2419,11 @@
+     if (ResolveMeridianGymContinue(resume, pending))
+         return TRUE;
+ 
+-    // Restore native saved vane orientations in place. An ordinary map
+-    // transition would reset the puzzle under a player past a gate.
++    // These puzzles already have native saved state. A map transition would
++    // reset it under a player past a gate or standing on cracked ice.
+     if (!pending && resume->mapGroup == MAP_GROUP(MAP_MERIDIAN_HIGHMOOR_GYM)
+-     && resume->mapNum == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM))
++     && (resume->mapNum == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM)
++      || resume->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM)))
+         return FALSE;
+ 
+     // A pending Continue warp by coordinates gets the same cell check as a
+@@ -2508,7 +2518,7 @@
+         [MAP_NUM(MAP_MERIDIAN_COLDRUN)] = {5, 28},
+         [MAP_NUM(MAP_MERIDIAN_COLDRUN_CLINIC)] = {7, 5},
+         [MAP_NUM(MAP_MERIDIAN_COLDRUN_ICEHOUSE)] = {10, 17},
+-        [MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM)] = {10, 16},
++        [MAP_NUM(MAP_MERIDIAN_COLDRUN_GYM)] = {8, 25},
+         [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_SLUICE_1F)] = {8, 11},
+         [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_SLUICE_2F)] = {14, 2},
+         [MAP_NUM(MAP_MERIDIAN_BELLMOUTH_STORE_1F)] = {8, 7},

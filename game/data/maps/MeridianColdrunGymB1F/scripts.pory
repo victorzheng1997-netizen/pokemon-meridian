@@ -1,0 +1,39 @@
+mapscripts MeridianColdrunGymB1F_MapScripts {}
+
+script MeridianColdrunGym_Nessa {
+    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_COLDRUN_JUNIOR_1, MeridianColdrunGym_NessaIntro, MeridianColdrunGym_NessaLost)
+}
+
+text MeridianColdrunGym_NessaIntro {
+    format("I chip the ice off the valves before practice. Let's see if my hands are warm enough.")
+}
+
+text MeridianColdrunGym_NessaLost {
+    format("Warm enough to open a valve, anyway.")
+}
+
+script MeridianColdrunGymB1F_Tern {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_TERN, MeridianColdrunGymB1F_TernIntro, MeridianColdrunGymB1F_TernLost)
+    msgbox(format("The ladder's on the far side. Mind the pipes on the way down."), MSGBOX_NPC)
+}
+
+text MeridianColdrunGymB1F_TernIntro {
+    format("Heard you land! That was louder than the old intake pump.")
+}
+
+text MeridianColdrunGymB1F_TernLost {
+    "Well, that woke me up!"
+}
+
+script MeridianColdrunGymB1F_Oona {
+    trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_OONA, MeridianColdrunGymB1F_OonaIntro, MeridianColdrunGymB1F_OonaLost)
+    msgbox(format("The ice upstairs freezes over when you climb back up."), MSGBOX_NPC)
+}
+
+text MeridianColdrunGymB1F_OonaIntro {
+    format("I keep the valves from freezing. A battle should warm us up!")
+}
+
+text MeridianColdrunGymB1F_OonaLost {
+    "I'll go check the valves."
+}

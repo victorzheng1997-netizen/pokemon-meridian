@@ -23,7 +23,7 @@ UNUSED_FLAG = re.compile(r"FLAG_UNUSED_(0x[\dA-Fa-f]+)$")
 GYM_WALKABILITY_EXCEPTIONS = frozenset(
     "Meridian" + name for name in (
         "SaltwickGym", "ReedbudGym", "CinderGym", "BellmouthGym", "WrackfordGym",
-        "CopperholdGym", "HighmoorGym", "ColdrunGym", "WrackfordGymArena",
+        "CopperholdGym", "HighmoorGym", "ColdrunGym", "WrackfordGymArena", "ColdrunGymB1F",
     )
 )
 
