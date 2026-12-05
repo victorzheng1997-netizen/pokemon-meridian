@@ -155,7 +155,7 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - The rotating gates are gone from Reedbud. The statues have the Emerald-format sign with CERTIFIED TRAINER after the Badge.
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-fb27/desktop-backup-fb27/`. The guide was rebuilt from FB27.
 - Claude's guide-line fix ("The side ramps only lead to dead ends!") ships in the next fix build.
-- Sol's test: Braixen at 18 beat Isla; Grotle at 19 and Frogadier at 18 lost. Vic tests balance, so nothing was changed.
+- Sol's test: Braixen at 18 beat Isla; Grotle at 19 and Frogadier at 18 lost. Vic approved Basil's party and Isla as they are (12-05).
 
 **FB26, Saltbloom Gym rebuilt as Gemma's Salt Cuts (RELEASE=1 ROM 327504c5, source bf5e625c), installed 12-05.**
 - A Rustboro-style rock maze. Take the left cut (Ellis) or the right cut (Nava), then Cole in the last cut. A run fights 2 of the 3 juniors, with no new juniors. The walk is 28 steps.
