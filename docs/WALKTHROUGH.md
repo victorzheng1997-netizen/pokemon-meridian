@@ -48,7 +48,7 @@ Leave Bellmouth City east along Foghorn Walk (pick up TM Poison Jab and the Magn
 
 Continue east to Wrackford Port, then follow the quay east into Dry Dock (grab TM Drain Punch). Board the Salvage Barge at berth three, clear the crew across the Deck (TM Iron Head) and Hold, and examine the looping canister below deck. Speak with your rival back at Dry Dock to log the blank hour and open Wrackford Gym.
 
-Inside Wrackford Gym, use the west winch to reach Renn (see the Wrackford Port page for his Water team). Bring a Pokémon with Grass or Electric moves for Renn's Drednaw. Speak to Renn after defeating him to collect the Dock Badge and TM03 Water Pulse.
+Inside Wrackford Gym, Renn trains in a beached liner. Turn the winch on the gangway to raise the planks, then work down through the ship's compartments: each hatch opens once you beat the crew in that room, and you pick one of two hatches each time, so a run fights three of the seven juniors before Renn's hold (see the Wrackford Port page for his Water team). Bring a Pokémon with Grass or Electric moves for Renn's Drednaw. Speak to Renn after defeating him to collect the Dock Badge and TM03 Water Pulse.
 
 Back outside in Wrackford Port, your rival hands over HM02 Fly (and reminds you to visit Larch if you haven't picked up the other two starters yet), and two salvagers give you the Super Rod and the Vs. Seeker.
 

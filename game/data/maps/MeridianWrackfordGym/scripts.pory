@@ -29,7 +29,7 @@ script MeridianWrackfordGym_Winch {
 }
 
 script MeridianWrackfordGym_CargoPlaque {
-    msgbox(format("CARGO HOLD\pCargo crew practice in fast water."), MSGBOX_SIGN)
+    msgbox(format("CARGO HOLD\pThe cargo crew trains in fast water."), MSGBOX_SIGN)
 }
 
 script MeridianWrackfordGym_CabinsPlaque {
@@ -90,7 +90,7 @@ script MeridianWrackfordGym_HatchGalleyLeft {
     if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_IVA)) {
         msgbox(MeridianWrackfordGym_HatchShut)
     } else {
-        msgbox(format("Go through to GALLEY?"), MSGBOX_YESNO)
+        msgbox(format("Go through to the GALLEY?"), MSGBOX_YESNO)
         if (var(VAR_RESULT) == YES) {
             closemessage
             warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 21, 25)
@@ -105,7 +105,7 @@ script MeridianWrackfordGym_HatchGalleyRight {
     if (!defeated(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_ORLA)) {
         msgbox(MeridianWrackfordGym_HatchShut)
     } else {
-        msgbox(format("Go through to GALLEY?"), MSGBOX_YESNO)
+        msgbox(format("Go through to the GALLEY?"), MSGBOX_YESNO)
         if (var(VAR_RESULT) == YES) {
             closemessage
             warpdoor(MAP_MERIDIAN_WRACKFORD_GYM, 29, 25)
@@ -291,15 +291,15 @@ text MeridianWrackfordGym_NeriLost {
 
 script MeridianWrackfordGym_Mara {
     trainerbattle_single(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_MARA, MeridianWrackfordGym_MaraIntro, MeridianWrackfordGym_MaraLost)
-    msgbox(format("We do better when we have time to catch our breath."), MSGBOX_NPC)
+    msgbox(format("Give my team a breather and they heal right up. Don't let them rest!"), MSGBOX_NPC)
 }
 
 text MeridianWrackfordGym_MaraIntro {
-    format("Soup is on. We can fit in a battle while it cools!")
+    format("Soup's on! There's time for a battle while it cools.")
 }
 
 text MeridianWrackfordGym_MaraLost {
-    format("I forgot the soup!")
+    format("Oh no, the soup!")
 }
 
 script MeridianWrackfordGym_Dax {
@@ -317,7 +317,7 @@ text MeridianWrackfordGym_DaxLost {
 
 script MeridianWrackfordGym_Inez {
     trainerbattle_single(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_INEZ, MeridianWrackfordGym_InezIntro, MeridianWrackfordGym_InezLost)
-    msgbox(format("A good chain is only as strong as its weakest link."), MSGBOX_NPC)
+    msgbox(format("Wrap and Whirlpool keep you from switching out. When you're stuck, hit back hard!"), MSGBOX_NPC)
 }
 
 text MeridianWrackfordGym_InezIntro {

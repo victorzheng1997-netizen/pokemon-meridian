@@ -66,7 +66,8 @@ These are the latest category scores per map, collected from every category tabl
 | Keeper's cottage | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Salvage barge deck | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
 | Salvage barge hold | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
-| Wrackford Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
+| Wrackford Gym (Renn's Hull) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb22-wrackford-gym-renns-hull-2026-12-05) |
+| Wrackford Gym arena (Renn's Hold) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-fb22-wrackford-gym-renns-hull-2026-12-05) |
 | Wrackyard | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-wrackyard-terrace-ledge-2026-12-02) |
 | Wrackford Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
 | Copperhold Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
@@ -1749,3 +1750,33 @@ Run note 9 (Vic: "Fogwatch is really small"). Design: `docs/phase7/FOGWATCH_EXPA
   - All four interiors score 9.
 - **Not done.** No surf link to Wrackford's harbour, because Wrackford's west edge is a tree wall (a ruling in the plan's ledger). A hooked fishing battle wasn't exercised.
 
+## Claude review: FB22 Wrackford Gym, Renn's Hull (2026-12-05)
+
+Run note 13, the Gym redesign. Design: `docs/phase7/GYM_REDESIGN.md`; anchors: `docs/phase7/GYM_WRACKFORD_ANCHORS.md`. Claude's layouts are `28d9317f` and Sol's wiring is `a0c96c4e`. Reviewed on FB22: RELEASE=1 ROM `11662129…03e5`.
+
+- **Layout.**
+  - The hull is 52×60, General + InsideShip: eight compartments on a void, joined by Petalburg-style hatches.
+  - Each room is built from native ship pieces and has its own character: crates on grating, bunks, tables and stools, capstans, flooded bays.
+  - The arena is the old Wrackford room with its platform, with two return mats in place of the town mat.
+- **Sol's native QA.**
+  - The winch before and after the dock logs.
+  - All 14 hatch prompts, locked and unlocked, plus cancel.
+  - Both return lanes of every mat pair.
+  - A full Cargo → Galley → Ballast → Renn run with native battles, the Badge and Water Pulse, then back out to town.
+  - Two repeat Continues.
+  - Starter parity held at turn one in all nine battles.
+  - Vic's FB21 save carried over. Old-Gym fixtures at (4,4), (8,9) and (9,8) resume at the gangway.
+  - Validator, legality, lock, smoke, text and the 79-state escape audit passed.
+- **Claude's checks.**
+  - Native frames of the Cargo Hold, Galley, Chain Locker and the arena from Sol's lane saves.
+  - The plaques and guide teach the rule, and the hatch prompts name each room.
+  - The juniors' tactics match their rooms: Neri absorb, Mara sustain, Dax Scald, Inez traps, Bram heavy hitters.
+- **Dialogue.** Claude's edit is in the working tree and goes into the next fix build (FB23):
+  - "the GALLEY" in both prompts;
+  - the Cargo plaque now reads "The cargo crew trains in fast water.";
+  - Mara's lines are warmer and her post-battle line hints at her tactic;
+  - Inez's post-battle line hints at her trap tactic.
+- **Scores.**
+  - Hull: V 8, everything else 9. The rooms read well but are sparse, and each room floats on black void. Final polish: one more prop per room (pipes in the Pump and Engine rooms, a ration shelf in the Galley).
+  - Arena: 9 (R doesn't apply).
+- **Not done.** End-to-end play of the other seven hatch routes, and campaign pacing with the +1 junior per run (this goes to the EXP pass after the Gyms).
