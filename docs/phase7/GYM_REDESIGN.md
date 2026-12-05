@@ -14,21 +14,23 @@ Junior counts grow from 3 to 12 across Emerald's Gyms. Ours sit at 2–5 in wide
 
 ## Program (Vic, 12-05)
 
-| Gym | Type | Native mechanic |
-| --- | --- | --- |
-| Saltbloom | Rock | Rustboro-style wall maze, no gimmick |
-| Reedbud | Grass | Fortree rotating gates (the town's sluice gates) |
-| Cinder | Fire | Lavaridge sand holes, with juniors hidden in the sand |
-| Bellmouth | Normal | Dewford darkness: the light grows with each junior you beat (fog harbour) |
-| Wrackford | Water | Petalburg room doors, as the compartments of a beached ship (look: ship hull, Vic 12-05) |
-| Copperhold | Electric | Mauville barrier switches |
-| Highmoor | Flying | Mossdeep arrow tiles as wind currents |
-| Coldrun | Ice | Sootopolis cracked ice, over three stages |
+| Gym | Type | Native mechanic | New juniors |
+| --- | --- | --- | --- |
+| Saltbloom | Rock | Rustboro-style wall maze, no gimmick | tbd |
+| Reedbud | Grass | Fortree rotating gates (the town's sluice gates) | tbd |
+| Cinder | Fire | Lavaridge sand holes, with juniors hidden in the sand | tbd |
+| Bellmouth | Normal | Dewford darkness: the light grows with each junior you beat (fog harbour) | tbd |
+| Wrackford | Water | Petalburg room doors, as the compartments of a beached ship (look: ship hull, Vic 12-05) | +5 (7 total; a run fights 3) |
+| Copperhold | Electric | Mauville barrier switches | tbd |
+| Highmoor | Flying | Mossdeep arrow tiles as wind currents | tbd |
+| Coldrun | Ice | Sootopolis cracked ice, over three stages | tbd |
 
 - **Scale.** Juniors climb from about 3 to 9 across the eight Gyms. Walks grow from about 25 steps to over 60. Each Gym has a guide's hint at the door and 2–3 stages.
 - **Saves (option A, Vic 12-05).** Rebuild each Gym in place, keeping its map ID and its door warp slots. The save lock gets an exception that lets these eight Gym maps change walkability. Safety rule: on Continue inside a Gym map, if the player stands on a cell that is now solid, they're moved to the Gym entrance. Extra floors are new maps, appended.
 - **Order (Vic 12-05).** Wrackford, Copperhold, Highmoor and Coldrun come first, in Vic's play order, each in a fix build before he reaches it. Then Saltbloom, Reedbud, Cinder and Bellmouth before release.
 - **Kept as they are.** Leader and junior trainer IDs, the story gates (for example, Wrackford's dock logs and winch), Badge flags and TM rewards. New juniors get appended trainer IDs at the Gym's existing level band (Vic owns the numbers).
+- **Junior count (Vic, 12-05).** Each Gym records how many juniors are new, how many the Gym has in total, and how many one run through it fights. One run's fights are what change the EXP curve.
+- **After the Gyms: EXP pass (Vic, 12-05).** Once all eight Gyms are done, cut trainers on the routes and towns around each Gym to offset the new junior EXP, so levels don't run away. The plan comes first: count each Gym's added fights per run, then remove or merge about that many optional trainers nearby. Rerun the level-curve check, and keep starter parity at each target battle. Vic owns the numbers and approves the cut list.
 - **Work split.** Claude designs and composes each Gym and shows Vic the design first. Sol wires the mechanic, the trainers and the scripts.
 
 ## Wrackford Gym: Renn's Hull
@@ -79,3 +81,5 @@ Renn trains inside a liner beached in the breaker yard. You pick your way down t
   - **Kept:** entrance warp slots 0 and 1 at the gangway foot.
   - **Gangway:** the winch lowers a plank bridge over a flooded gap, as the current bridge does.
 - **Scale.** 7 juniors and about 60 steps on any route, which suits Gym 5.
+- **Juniors.** 5 new, 7 in total (Iva and Orla move into the hull), plus Leda in the arena. One run fights 3 juniors, against 2 juniors before, so that's +1 junior battle per run.
+- **Leader platform (Vic, 12-05).** The ship tileset has no leader dais, so Renn's arena is its own appended map, `MeridianWrackfordGymArena`. It reuses the current Wrackford arena in Sootopolis Gym tiles: the platform, the waterfalls, the bridge and the statues. The hull's deck-3 hatches open into it. The hull keeps the Gym's map ID and the town door. Anchors: [GYM_WRACKFORD_ANCHORS.md](GYM_WRACKFORD_ANCHORS.md).
