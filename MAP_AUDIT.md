@@ -17,7 +17,7 @@ These are the latest category scores per map, collected from every category tabl
 | Saltbloom Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-1-seabell-to-saltbloom-2026-12-01) |
 | Saltbloom Mart | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-act-1-shops-and-copperhold-f-2026-12-02) |
 | Saltbloom Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
-| Saltbloom Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Saltbloom Gym (Gemma's Salt Cuts) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb26-saltbloom-gym-gemmas-salt-cuts-2026-12-05) |
 | Tidepool Cave | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-tidepool-cave-exit-and-wall-stubs-2026-12-02) |
 | Tidetop Trail | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Reedbud Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
@@ -1855,3 +1855,24 @@ Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_COLDRUN_ANCHORS.md` (`4
 - **Juniors.** +2 new (Tern and Oona, Lv. 41–42, legal), 7 in total. A clean run fights 4.
 - **Scores.** 9 in every category for both maps.
 - **Not done.** A live Petra win: two live Lv. 46 Delphox attempts whited out, and a seeded win covered the Badge, Ice Beam and persistence. Campaign pacing goes to the EXP pass.
+
+## Claude review: FB26 Saltbloom Gym, Gemma's Salt Cuts (2026-12-05)
+
+Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_SALTBLOOM_ANCHORS.md` (`eb84c594`). Claude's layout is `f9015387…` (composer `.local/qa/claude-saltwickgym/compose.py`), and Sol's wiring is `bf5e625c`. Reviewed on FB26: RELEASE=1 ROM `327504c5…7208`. FB26 also carries the Emerald-format Gym signs (`a67899f3`).
+
+- **Layout.** 15×22, Building + RustboroGym. Native Rustboro rock blocks (rim, body and front, rectangles only) with vanilla floor shading, the dais under the emblem and statues at the door. Two S-bend cuts lead to the cross corridor and the last cut.
+- **Route.** 28 steps by either cut. Each junior has sight 1 at their cut's only turn, so none of them ever moves. A run fights Ellis or Nava, then Cole.
+- **Sol's native QA.**
+  - Both cuts, and the juniors holding their posts.
+  - Both exits, the Potion, both statue bases and the ledger hints.
+  - The (12,6) and dais legacy saves move to the mat. Pending warps, repeat Continue and Vic's FB25 save carry over.
+  - The directed audit covered all 153 states.
+  - All three starters beat Gemma after healing at the clinic. Their three attempts straight after the juniors lost.
+- **Native look.** Clean and native, and it reads like Rustboro.
+- **Dialogue.** Claude fixed four lines for the next fix build:
+  - Ellis's intro names Aron and Nava's names Probopass; the inherited lines named Gemma's Roggenrola and Binacle (Sol's catch);
+  - Cole's "middle lane" became "the cut";
+  - the statue sign now uses the Emerald format, which Sol's FB26 missed.
+- **Scores.** 9 in every category.
+- **Not done.** Campaign pacing, and Share-off.
+
