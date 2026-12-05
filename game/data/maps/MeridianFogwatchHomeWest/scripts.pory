@@ -1,0 +1,9 @@
+mapscripts MeridianFogwatchHomeWest_MapScripts {}
+
+script MeridianFogwatchHomeWest_Parent {
+    msgbox(format("Come in and warm up. The fog leaves a chill even after the sun comes out."), MSGBOX_NPC)
+}
+
+script MeridianFogwatchHomeWest_Child {
+    msgbox(format("I can make a foghorn sound! BWOOO!\pOops. The whole house heard that one."), MSGBOX_NPC)
+}

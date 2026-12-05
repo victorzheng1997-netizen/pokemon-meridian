@@ -1,0 +1,9 @@
+mapscripts MeridianFogwatchHomeEast_MapScripts {}
+
+script MeridianFogwatchHomeEast_Elder {
+    msgbox(format("I used to keep the lamp. Now I watch for it from my window."), MSGBOX_NPC)
+}
+
+script MeridianFogwatchHomeEast_LampTender {
+    msgbox(format("The lamp glass needs a good rub after the wind blows salt up the hill."), MSGBOX_NPC)
+}

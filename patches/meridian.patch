@@ -78644,3 +78644,110 @@ diff --git a/src/overworld.c b/src/overworld.c
      };
 
      if (location->mapNum >= ARRAY_COUNT(sResumePositions)
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -10174,8 +10174,8 @@
+     {
+       "id": "LAYOUT_MERIDIAN_FOGWATCH",
+       "name": "MeridianFogwatch_Layout",
+-      "width": 36,
+-      "height": 28,
++      "width": 52,
++      "height": 33,
+       "primary_tileset": "gTileset_General",
+       "secondary_tileset": "gTileset_Slateport",
+       "border_filepath": "data/layouts/MeridianFogwatch/border.bin",
+@@ -10990,6 +10990,50 @@
+       "border_filepath": "data/layouts/MeridianSalvageBargeCabin/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianSalvageBargeCabin/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_FOGWATCH_KEEPERS",
++      "name": "MeridianFogwatchKeepers_Layout",
++      "width": 14,
++      "height": 11,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_PokemonFanClub",
++      "border_filepath": "data/layouts/MeridianFogwatchKeepers/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianFogwatchKeepers/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_FOGWATCH_HOME_WEST",
++      "name": "MeridianFogwatchHomeWest_Layout",
++      "width": 10,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianFogwatchHomeWest/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianFogwatchHomeWest/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_FOGWATCH_HOME_EAST",
++      "name": "MeridianFogwatchHomeEast_Layout",
++      "width": 11,
++      "height": 8,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianFogwatchHomeEast/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianFogwatchHomeEast/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_FOGWATCH_NET_LOFT",
++      "name": "MeridianFogwatchNetLoft_Layout",
++      "width": 10,
++      "height": 9,
++      "primary_tileset": "gTileset_Building",
++      "secondary_tileset": "gTileset_GenericBuilding",
++      "border_filepath": "data/layouts/MeridianFogwatchNetLoft/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianFogwatchNetLoft/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1332,6 +1332,10 @@
+     "MeridianStormStation1F",
+     "MeridianStormStation2F",
+     "MeridianFrostlineTrail",
+-    "MeridianSalvageBargeCabin"
++    "MeridianSalvageBargeCabin",
++    "MeridianFogwatchKeepers",
++    "MeridianFogwatchHomeWest",
++    "MeridianFogwatchHomeEast",
++    "MeridianFogwatchNetLoft"
+   ]
+ }
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -300,6 +300,10 @@
+ 	.include "data/maps/MeridianStormStation2F/scripts.inc"
+ 	.include "data/maps/MeridianFrostlineTrail/scripts.inc"
+ 	.include "data/maps/MeridianSalvageBargeCabin/scripts.inc"
++	.include "data/maps/MeridianFogwatchKeepers/scripts.inc"
++	.include "data/maps/MeridianFogwatchHomeWest/scripts.inc"
++	.include "data/maps/MeridianFogwatchHomeEast/scripts.inc"
++	.include "data/maps/MeridianFogwatchNetLoft/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1748,6 +1748,9 @@
+ #define FLAG_ITEM_MERIDIAN_LENGTH_FROSTLINE_WOOD                0x993
+ #define FLAG_ITEM_MERIDIAN_SALVAGE_BARGE_CABIN_ETHER             0x994
+ #define FLAG_MERIDIAN_BRIGID_LOG_DELIVERED                      0x995
++#define FLAG_MERIDIAN_FOGWATCH_KEEPER_GIFT                      0x996
++#define FLAG_HIDDEN_ITEM_MERIDIAN_FOGWATCH_PASSHO_BERRY         0x997
++#define FLAG_HIDDEN_ITEM_MERIDIAN_FOGWATCH_LURE_BALL            0x998
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000

@@ -81,6 +81,90 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianFogwatch_TM_ShadowBall",
       "flag": "FLAG_MERIDIAN_TM_14"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGWATCH_SIGNAL_KEEPER",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFogwatch_SignalKeeper",
+      "flag": "0",
+      "x": 33,
+      "y": 7
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGWATCH_FISHER",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFogwatch_Fisher",
+      "flag": "0",
+      "x": 37,
+      "y": 21
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGWATCH_NET_MENDER",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFogwatch_NetMender",
+      "flag": "0",
+      "x": 44,
+      "y": 24
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGWATCH_BEACH_CHILD",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFogwatch_BeachChild",
+      "flag": "0",
+      "x": 24,
+      "y": 29
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGWATCH_GARDENER",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFogwatch_Gardener",
+      "flag": "0",
+      "x": 27,
+      "y": 6
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_FOGWATCH_GATE_VILLAGER",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianFogwatch_GateVillager",
+      "flag": "0",
+      "x": 5,
+      "y": 11
     }
   ],
   "warp_events": [
@@ -96,6 +180,34 @@
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_FOGWATCH_COTTAGE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 44,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_FOGWATCH_KEEPERS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_FOGWATCH_HOME_WEST",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_FOGWATCH_HOME_EAST",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 43,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_FOGWATCH_NET_LOFT",
       "dest_warp_id": "0"
     }
   ],
@@ -124,6 +236,30 @@
       "elevation": 3,
       "item": "ITEM_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_FOGWATCH_PEARL"
+    },
+    {
+      "type": "sign",
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "MeridianFogwatch_KeepersSign",
+      "x": 43,
+      "y": 11
+    },
+    {
+      "type": "hidden_item",
+      "x": 47,
+      "y": 4,
+      "elevation": 3,
+      "item": "ITEM_PASSHO_BERRY",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_FOGWATCH_PASSHO_BERRY"
+    },
+    {
+      "type": "hidden_item",
+      "x": 6,
+      "y": 29,
+      "elevation": 3,
+      "item": "ITEM_LURE_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_MERIDIAN_FOGWATCH_LURE_BALL"
     }
   ]
 }

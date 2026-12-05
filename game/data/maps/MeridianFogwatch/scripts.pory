@@ -23,3 +23,31 @@ script MeridianFogwatch_BeachResident {
 script MeridianFogwatch_TM_ShadowBall {
     finditem(ITEM_TM_SHADOW_BALL)
 }
+
+script MeridianFogwatch_KeepersSign {
+    msgbox(format("SIGNAL KEEPERS' HOUSE"), MSGBOX_SIGN)
+}
+
+script MeridianFogwatch_SignalKeeper {
+    msgbox(format("Fog can hide the shore before a boat sees our lamp.\pThe horn carries over the water. Its call tells crews where the rocks begin."), MSGBOX_NPC)
+}
+
+script MeridianFogwatch_Fisher {
+    msgbox(format("Try a cast from the end of the pier.\pI'll mind the shore while you see what's biting."), MSGBOX_NPC)
+}
+
+script MeridianFogwatch_NetMender {
+    msgbox(format("One torn knot and the little fish all find the same door!"), MSGBOX_NPC)
+}
+
+script MeridianFogwatch_BeachChild {
+    msgbox(format("I found a shell with a hole in it! Think the sea will make me a necklace?"), MSGBOX_NPC)
+}
+
+script MeridianFogwatch_Gardener {
+    msgbox(format("I rinse the salt off these leaves every morning. They're worth the trouble."), MSGBOX_NPC)
+}
+
+script MeridianFogwatch_GateVillager {
+    msgbox(format("Welcome to FOGWATCH! Keep east for the market and the road to WRACKFORD."), MSGBOX_NPC)
+}

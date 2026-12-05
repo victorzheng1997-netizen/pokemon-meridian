@@ -1,0 +1,22 @@
+mapscripts MeridianFogwatchKeepers_MapScripts {}
+
+script MeridianFogwatchKeepers_HeadKeeper {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_FOGWATCH_KEEPER_GIFT)) {
+        msgbox(format("Give that Mystic Water to a Pokémon. It'll give its Water moves a little extra strength."))
+    } else {
+        msgbox(format("You came through the fog, did you? Here, take a bit of the coast with you."))
+        giveitem(ITEM_MYSTIC_WATER)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_MERIDIAN_FOGWATCH_KEEPER_GIFT)
+        } else {
+            msgbox(format("Your Bag's full. I'll keep it here for you."))
+        }
+    }
+    release
+}
+
+script MeridianFogwatchKeepers_WatchKeeper {
+    msgbox(format("I write down each call. My first night on watch, my hand shook more than the windows!"), MSGBOX_NPC)
+}
