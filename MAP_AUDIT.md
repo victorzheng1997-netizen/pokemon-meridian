@@ -57,8 +57,12 @@ These are the latest category scores per map, collected from every category tabl
 | Reedbud Pump House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Lantern Tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-3-lantern-tunnel-clayturn-nits-and-outdoor-drafts-2026-12-02) |
 | Old Quarry Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-old-quarry-road-cove-shoreline-2026-12-02) |
-| Fogwatch Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
+| Fogwatch Village | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb21-fogwatch-expansion-2026-12-05) |
 | Fogwatch shop | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Fogwatch keepers' house | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb21-fogwatch-expansion-2026-12-05) |
+| Fogwatch west home | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-fb21-fogwatch-expansion-2026-12-05) |
+| Fogwatch east home | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-fb21-fogwatch-expansion-2026-12-05) |
+| Fogwatch net loft | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-fb21-fogwatch-expansion-2026-12-05) |
 | Keeper's cottage | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Salvage barge deck | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
 | Salvage barge hold | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
@@ -1717,4 +1721,31 @@ Business Sol blind-scored the 16 length-pass and FB18–19 maps on FB19 ([report
     - Frostline's crag foot at (57, 18–19) and its regular shelf edges need work;
     - the Icehouse's three stands share one metatile.
   - Sol's tree-join and Frostline-corner proposals are dropped, because native references support the current tiles.
+
+## Claude review: FB21 Fogwatch expansion (2026-12-05)
+
+Run note 9 (Vic: "Fogwatch is really small"). Design: `docs/phase7/FOGWATCH_EXPANSION.md`. Claude's layout and interiors are `833a42df`, and Sol's wiring and dialogue are `4f677a84` and `abe1190d`. Reviewed on FB21: RELEASE=1 ROM `d78b6275…`, dev ROM `7ef61db2…`.
+
+- **Layout.**
+  - Fogwatch grew from 36×28 to 52×33, east and south only, because the RC1 lock freezes every old walkable cell and both doors (0 violations).
+  - Added: two red-roof homes on the road, a paved signal yard with the white beacon (the landmark, visible from the plaza's east edge), the green-roof keepers' house, a boat-shed net loft with a sand yard, the basin opened east with a 3-wide fishing pier, and a south beach.
+  - Per Vic's mid-task note, the market court lost its three boulders, its lone tree and the stray flowers.
+- **Checks (Claude).**
+  - `clipcheck`: no Fogwatch cells.
+  - `wallscan`: only the six known cottage-roof `2C1` cells (pre-existing).
+  - Reach: every door, the pier tip, the beach, the yard and both hidden items, from both seams.
+  - Tile pairs: only the Cinder Quay pier pattern and one old paving pair.
+  - Shore corners use `145` (top right) and `13D` (bottom right).
+- **Sol's native QA.**
+  - Both land seams, both ways.
+  - Six door round trips and both mats in every new room.
+  - Surf to (38,26) and an Old Rod cast from the pier tip.
+  - Both hidden items, the sign, and the gift on first talk, on repeat and with a full Bag.
+  - Vic's FB20 save, plus FB20 saves at (18,10) and (20,4), continued on the same cells, then passed native Save and two Continues.
+  - Lock, smoke, softlocks and text passed.
+- **Interiors.** Native rooms, unchanged: the keepers' house is Slateport's Fan Club, the west home Petalburg House 1, the east home Mossdeep House 1, and the net loft Pacifidlog House 1.
+- **Scores.**
+  - Fogwatch: V 8, everything else 9. After the declutter, the lawn between the market and the shore (x 7–31, rows 18–20) is wide and plain. Final polish: one deliberate feature there, such as a bench pair or a drying rack line, without bringing clutter back.
+  - All four interiors score 9.
+- **Not done.** No surf link to Wrackford's harbour, because Wrackford's west edge is a tree wall (a ruling in the plan's ledger). A hooked fishing battle wasn't exercised.
 

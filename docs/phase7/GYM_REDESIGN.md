@@ -1,0 +1,81 @@
+# Gym redesign (run note 13)
+
+Status: the program was approved by Vic on 2026-12-05. Wrackford's design is waiting for his approval.
+
+## Why
+
+Vic (12-04, run note 13): the Gym puzzles feel very basic, and the juniors seem placed with no rhyme or reason. In Emerald, by contrast:
+- the puzzle is the route;
+- the rule is taught at the door and gets harder over 2–4 stages;
+- juniors guard the forks, so your route decides who you fight;
+- mistakes cost a little but never trap you.
+
+Junior counts grow from 3 to 12 across Emerald's Gyms. Ours sit at 2–5 in wide, short rooms, and five of the eight can be crossed in under 20 steps.
+
+## Program (Vic, 12-05)
+
+| Gym | Type | Native mechanic |
+| --- | --- | --- |
+| Saltbloom | Rock | Rustboro-style wall maze, no gimmick |
+| Reedbud | Grass | Fortree rotating gates (the town's sluice gates) |
+| Cinder | Fire | Lavaridge sand holes, with juniors hidden in the sand |
+| Bellmouth | Normal | Dewford darkness: the light grows with each junior you beat (fog harbour) |
+| Wrackford | Water | Petalburg room doors, as the compartments of a beached ship (look: ship hull, Vic 12-05) |
+| Copperhold | Electric | Mauville barrier switches |
+| Highmoor | Flying | Mossdeep arrow tiles as wind currents |
+| Coldrun | Ice | Sootopolis cracked ice, over three stages |
+
+- **Scale.** Juniors climb from about 3 to 9 across the eight Gyms. Walks grow from about 25 steps to over 60. Each Gym has a guide's hint at the door and 2–3 stages.
+- **Saves (option A, Vic 12-05).** Rebuild each Gym in place, keeping its map ID and its door warp slots. The save lock gets an exception that lets these eight Gym maps change walkability. Safety rule: on Continue inside a Gym map, if the player stands on a cell that is now solid, they're moved to the Gym entrance. Extra floors are new maps, appended.
+- **Order (Vic 12-05).** Wrackford, Copperhold, Highmoor and Coldrun come first, in Vic's play order, each in a fix build before he reaches it. Then Saltbloom, Reedbud, Cinder and Bellmouth before release.
+- **Kept as they are.** Leader and junior trainer IDs, the story gates (for example, Wrackford's dock logs and winch), Badge flags and TM rewards. New juniors get appended trainer IDs at the Gym's existing level band (Vic owns the numbers).
+- **Work split.** Claude designs and composes each Gym and shows Vic the design first. Sol wires the mechanic, the trainers and the scripts.
+
+## Wrackford Gym: Renn's Hull
+
+Renn trains inside a liner beached in the breaker yard. You pick your way down through its compartments by the doors you choose, deck by deck, to the flooded hold.
+
+```
+                 [ FLOODED HOLD: Renn, with Leda ]
+                     ^                    ^
+          [ CHAIN LOCKER ]          [ BALLAST TANK ]        deck 3: fight 1 of 2
+            ^    ^    ^                ^    ^    ^
+   [ PUMP ROOM ]   [ GALLEY ]    [ ENGINE ROOM ]            deck 2: fight 1 of 3
+      ^     ^        ^     ^        ^     ^
+      [ CARGO HOLD ]          [ CREW CABINS ]               deck 1: fight 1 of 2
+              ^                       ^
+                    [ GANGWAY ]   winch + dock logs (story gate, unchanged)
+```
+
+- **Flow.** Each compartment has one junior standing in front of two hatches in the far wall. A plaque beside each hatch names the room behind it and hints at that crew's Water tactic. You fight 3 of the 7 juniors, then Renn.
+- **Routes.**
+  - Cargo Hold → Pump Room or Galley.
+  - Crew Cabins → Galley or Engine Room.
+  - Every deck-2 room → Chain Locker or Ballast Tank.
+  - Both deck-3 rooms → the Flooded Hold.
+- **Rooms and tactics.** Sol builds the parties at the current junior band, Lv. 23–24.
+
+  | Room | Junior | Tactic |
+  | --- | --- | --- |
+  | Cargo Hold | Iva (existing) | Swift Swim |
+  | Crew Cabins | Orla (existing) | bulk, Thick Fat |
+  | Pump Room | new | absorb: Water Absorb, Storm Drain |
+  | Galley | new | sustain: Aqua Ring, recovery |
+  | Engine Room | new | steam: Scald burns |
+  | Chain Locker | new | traps: Whirlpool, Clamp |
+  | Ballast Tank | new | heavy hitters |
+
+- **Look.** Each room is built from native ship pieces and has its own character:
+  - **Cargo Hold:** crates on a steel grate deck.
+  - **Crew Cabins:** bunks.
+  - **Pump Room and Engine Room:** machinery.
+  - **Galley:** tables.
+  - **Chain Locker:** grates.
+  - **Ballast Tank:** a flooded floor.
+  - **Flooded Hold:** a raised walkway through floodwater to Renn's platform.
+  - **Gangway:** two Gym plaques and the guide.
+- **Map.**
+  - **Layout:** one layout under the existing ID. Separate rooms sit on a void, joined by hatch warps (as in Petalburg's Gym and the Abandoned Ship), on General + InsideShip tilesets.
+  - **Kept:** entrance warp slots 0 and 1 at the gangway foot.
+  - **Gangway:** the winch lowers a plank bridge over a flooded gap, as the current bridge does.
+- **Scale.** 7 juniors and about 60 steps on any route, which suits Gym 5.

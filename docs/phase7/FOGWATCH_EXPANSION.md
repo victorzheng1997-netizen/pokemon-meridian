@@ -1,6 +1,6 @@
 # Fogwatch Village expansion (run note 9)
 
-Status: approved by Vic (2026-12-05). Plan: [FOGWATCH_EXPANSION_PLAN.md](FOGWATCH_EXPANSION_PLAN.md).
+Status: done, FB21 installed 2026-12-05. Plan: [FOGWATCH_EXPANSION_PLAN.md](FOGWATCH_EXPANSION_PLAN.md).
 
 ## Why
 
