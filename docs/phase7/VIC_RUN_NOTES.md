@@ -153,7 +153,7 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - A Rustboro-style rock maze. Take the left cut (Ellis) or the right cut (Nava), then Cole in the last cut. A run fights 2 of the 3 juniors, with no new juniors. The walk is 28 steps.
 - Every Gym sign now uses Emerald's format: "[TOWN] POKéMON GYM / LEADER: [NAME]".
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-saltwickgym/desktop-backup-fb26/`. The guide was rebuilt from FB26.
-- Claude's fixes to four lines (Ellis's and Nava's Pokémon, Cole's intro, the statue sign) go into the next fix build.
+- Claude's fixes to four lines (Ellis's and Nava's Pokémon, Cole's intro, the statue sign) are in the revised FB26 (ROM c3ac5619, built from 59ead9c1), which replaced 327504c5 on the Desktop the same night.
 - Sol's test: every starter beat Gemma after healing, and lost when going straight in after the juniors. Vic tests balance, so nothing was changed.
 
 **FB25, Coldrun Gym rebuilt as Petra's Frozen Intake (RELEASE=1 ROM ac273b02, source ae163e26), installed 12-05.**
