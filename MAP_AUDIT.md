@@ -1891,3 +1891,27 @@ Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_REEDBUD_ANCHORS.md` (`7
 - **Dialogue.** Basil's lines are fine. The guide's first line said a side ramp drops you down a ledge, but the pockets can also be left by their ramp. It now reads "The side ramps only lead to dead ends!", which ships in the next fix build.
 - **Scores.** 9 in every category except V 8. The hall and terrace 1 are wide stretches of bare floor; a planter pair or a shrub accent would help. Held for the final polish pass.
 - **Not done.** Campaign pacing and Share-off. In Sol's controlled Isla bouts, Braixen at 18 won, while Grotle at 19 and Frogadier at 18 lost. Balance is Vic's call.
+
+## Neon's blind second check: FB20–FB27 maps (2026-12-05)
+
+Neon blind-scored 14 maps ([report](.local/qa/neon-second-check/fb26.md)). Thirteen were on FB26 revised `c3ac5619`, and the Reedbud Gym was on FB27 `10107493`. Neon locked its rows before reading this file. Every map cleared 8 in every category, and no category differs from Claude's by 2 or more. Reedbud matches exactly.
+
+- **Passed in mGBA:**
+  - the Sleetfold forecourt fix and both slice-9 strips;
+  - every Fogwatch and Gym door;
+  - Wrackford's 14 hatches;
+  - Highmoor's vane maze, with 0 traps in 7,160 states and all 72 walk-up combinations;
+  - Coldrun's three ice stages, falls and intake gate;
+  - Copperhold's beams, with 0 traps in 2,014 states;
+  - Saltbloom's cuts.
+- **P2, held for the final pass** with the slice-9 pockets: Fogwatch West Home (8–9, 1) is a Continue pocket behind the potted plants, the same pattern as Sleetfold House 1.
+- **P3, queued for Sol with FB29:**
+  - Highmoor Gym's statues (8,28)/(15,28) reuse the town sign script and never show CERTIFIED TRAINER;
+  - Wrackford Arena's statues (5,14)/(12,14) have no sign events.
+- **P3, Claude, final pass:** the Coldrun Gym intake signs (7,21)/(9,21) sit on plain wall-rail tiles with no visible plaque.
+- **P4, final pass:**
+  - Fogwatch's pier corner (34,25);
+  - the portraits in Fogwatch Keepers;
+  - the Net Loft's interior fit;
+  - the Wrackford capstan's backing tile (23,51);
+  - the joins where Saltbloom Gym's blocks touch, and its right wall end at (14,20).
