@@ -221,4 +221,5 @@ Vic approved the design on 2026-12-05. It uses Dewford's native darkness. The Gy
 - **Map.** 18×28 (was 16×16), Building + DewfordGym. The bell puzzle is removed.
   - Every tile is the vanilla Dewford tile for the same neighbourhood (`.local/qa/claude-bellmouthgym/dewkit.py`), with the closest match at a few turns.
   - The platform and the entrance are vanilla pieces at their vanilla cells.
-- **Anchors.** [GYM_BELLMOUTH_ANCHORS.md](GYM_BELLMOUTH_ANCHORS.md) is queued to Sol for FB29, with Neon's two statue-script fixes (Highmoor and the Wrackford Arena).
+- **Built.** FB29 (ROM `dfc6ad9a`, wiring `2286559c`), installed 12-05, scored 9 across. The optional juniors are Picnicker FIA and Fisherman BRAMLEY.
+- **Anchors.** [GYM_BELLMOUTH_ANCHORS.md](GYM_BELLMOUTH_ANCHORS.md) went to Sol for FB29, with Neon's two statue-script fixes (Highmoor and the Wrackford Arena).

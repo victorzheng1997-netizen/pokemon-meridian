@@ -48,7 +48,7 @@ These are the latest category scores per map, collected from every category tabl
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
-| Bellmouth Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
+| Bellmouth Gym (Orrin's Fog Wharf) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb29-bellmouth-gym-orrins-fog-wharf-2026-12-05) |
 | Lantern Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-lantern-town-signal-lamp-2026-12-02) |
 | Lantern houses | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Route 2 / LANTERN BRIDGE | — | — | — | — | — | — | — | — | Superseded by the Route 2 row |
@@ -1936,3 +1936,25 @@ Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_CINDER_ANCHORS.md` (`39
 - **Dialogue.** Clay's lines named Growlithe and Torkoal, but his party is Salandit and Charmeleon (Sol's catch). His intro and after-battle tip are rewritten, and ship in the next fix build. Asha's and Dune's lines are fine.
 - **Scores.** 1F is 9 in every category. B1F is 9 except V 8: the centre flue room (x 6–13, rows 13–22) is large and plain, with only two vents. Held for the final polish pass.
 - **Not done.** Campaign pacing and Share-off. In Sol's runs, Frogadier at 24 beat Tilda by both branches, while Braixen at 21 and Grotle at 22 lost replays before the Gym. Balance is Vic's call.
+
+## Claude review: FB29 Bellmouth Gym, Orrin's Fog Wharf (2026-12-05)
+
+Run note 13, the Gym redesign, now complete for all eight Gyms. Anchors: `docs/phase7/GYM_BELLMOUTH_ANCHORS.md` (`540b942c`; layout refresh `a19c53b1`). Claude's layout is `448872cc…` (composer `.local/qa/claude-bellmouthgym/compose.py`, native tiler `dewkit.py`), and Sol's wiring is `2286559c`. Reviewed on FB29: RELEASE=1 ROM `dfc6ad9a…f9a`. The layout matches the committed bytes.
+
+- **Layout.** 18×28, Building + DewfordGym. Every tile is the tile vanilla Dewford Gym uses for the same neighbourhood, with the closest match at 11 corridor turns. Orrin's platform and the entrance with its statues are vanilla pieces at their vanilla cells. The corridor maze is original.
+- **Mechanic.** Vanilla Dewford darkness. The light widens as each of the five juniors is beaten, and the room is fully lit after the Badge. Sol verified all 32 defeat combinations, and Save and Continue at every light level.
+- **Sol's native QA.**
+  - All five walk-ups with the light animation.
+  - Both optional fights after the Badge.
+  - The three item detours, the guide states and both door slots.
+  - The old fixtures at (7,13) and (4,4) move to the mat. Vic's FB28 save carries over.
+  - The directed escape covered 408–420 states across eight pickup combinations.
+- **Also in FB29:**
+  - Highmoor Gym's statues now show CERTIFIED TRAINER after Badge 7, read from the side because the cells below them are solid;
+  - the Wrackford Arena statues now have sign events.
+
+  These were Neon's two P3s.
+- **Native look.** In the dark only a small circle shows, so the maze reads through its corridors and water faces. At full light it is a clean Dewford maze. The joins at the 11 closest-match turns read cleanly in-game.
+- **Dialogue.** The new juniors' lines are fine. Orrin's win line still said "the whole hall ringing", from the bell puzzle, and now reads "Fog to the rafters, and you still found your way to me." It ships in the next fix build.
+- **Scores.** 9 in every category.
+- **Balance, for Vic.** In Sol's runs, Frogadier at 28 lost to Orrin after winning all five junior battles, and Braixen 25, Grotle 27 and Frogadier 27 lost shorter replays. A Lv. 39 party won. Nothing was changed.

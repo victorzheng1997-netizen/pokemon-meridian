@@ -55,10 +55,11 @@ STUCK_STEPS = {
             "Cross the street into the Sluice office and battle up to the second floor.",
             "Reach the vault on 2F (TM Dark Pulse is there). Vane admits to swapping the drums and runs toward berth three.",
         ]},
-        {"title": "The Bellmouth Gym bells", "steps": [
-            "A boat call is short, then long. The short bell is on the west (left) side, the long bell on the east (right).",
-            "Ring the short bell on the west side first.",
-            "Then ring the long bell on the east side. The center rail opens.",
+        {"title": "The Bellmouth Gym fog", "steps": [
+            "The Gym is dark. Every trainer you beat clears the fog a little.",
+            "From the hall, go up the middle passage. Mara watches the first junction; head west from there.",
+            "Climb the west side past Rue, then cross east along the top corridor past Nico.",
+            "At the far end, go up to the quay walk and follow it west to Orrin. The east branch below it is optional, with two more trainers and an item.",
             "Orrin uses Normal types. Fighting moves pay off; watch for his Staravia.",
         ]},
         {"title": "Getting past the east gate", "steps": [
