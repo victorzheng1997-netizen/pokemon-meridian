@@ -23,7 +23,7 @@ Junior counts grow from 3 to 12 across Emerald's Gyms. Ours sit at 2–5 in wide
 | Wrackford | Water | Petalburg room doors, as the compartments of a beached ship (look: ship hull, Vic 12-05) | +5 (7 total; a run fights 3) |
 | Copperhold | Electric | Mauville barrier switches, as Halda's Relay Hall | +2 (7 total; a run fights 4, against 0 forced before) |
 | Highmoor | Flying | Fortree rotating gates, as Corwin's Weather Vanes (swapped from Reedbud, Vic 12-05: Mossdeep's arrows move statues, not the player) | +0 (5 total; a run fights 4) |
-| Coldrun | Ice | Sootopolis cracked ice, over three stages | tbd |
+| Coldrun | Ice | Sootopolis cracked ice, over three stages, with an intake cellar for falls | +2 (7 total; a clean run fights 4) |
 
 - **Scale.** Juniors climb from about 3 to 9 across the eight Gyms. Walks grow from about 25 steps to over 60. Each Gym has a guide's hint at the door and 2–3 stages.
 - **Saves (option A, Vic 12-05).** Rebuild each Gym in place, keeping its map ID and its door warp slots. The save lock gets an exception that lets these eight Gym maps change walkability. Safety rule: on Continue inside a Gym map, if the player stands on a cell that is now solid, they're moved to the Gym entrance. Extra floors are new maps, appended.
@@ -133,3 +133,24 @@ Vic approved the design on 2026-12-05. Mossdeep's arrow tiles can't push the pla
   - **Size and tiles:** 24×30, Building + FortreeGym, with the same door.
   - **Story gate:** the mast gate is unchanged.
   - **Anchors:** [GYM_HIGHMOOR_ANCHORS.md](GYM_HIGHMOOR_ANCHORS.md).
+
+## Coldrun Gym: Petra's Frozen Intake
+
+Vic approved the design on 2026-12-05. It uses Sootopolis's cracked ice: a tile cracks when you step on it and gives way if you step on it again, and a stage's stairs open only once every tile is cracked.
+
+- **Flow.**
+  - The winter intake replaces the footbridge. The entrance stairs stay iced over until the player has the pressure log from Mina at the Icehouse.
+  - Three ice stages climb toward Petra's dais: 7 tiles, then 13, then 26. Stage 1 teaches the rule and has one solution.
+  - Stages 2 and 3 have a floor landing below them, with a junior at each end. From a landing the player can step back onto any uncracked tile in the bottom row.
+  - Step on cracked ice and you fall into the intake cellar, which is the native Sootopolis B1F. Its juniors watch the way out, and a ladder leads back to the entrance.
+- **Checked.** Claude's exact ice solver was cross-checked against brute force; it gives 4 solutions for vanilla Sootopolis's top field.
+  - **Solutions:** stage 2 has 6 (the trick is to clear the west loop first) and stage 3 has 2 (tap the one-tile notches first, then make the long sweep).
+  - **Juniors:** a simulation of the landing juniors walking up to the player shows that every solution stays valid and fights all four.
+- **Changes from the proposal.** The main floor uses the native 17×26 Sootopolis frame instead of about 21×34. The stages are 7, 13 and 26 tiles instead of about 6, 16 and 30.
+- **Juniors.**
+  - **Landings:** Elsie and Neve on the stage 2 landing, Ross and Vail on the stage 3 landing. A clean run fights these 4.
+  - **Cellar:** Nessa and two new juniors at Lv. 41–42. They fight only a player who falls or climbs down. Beaten juniors stay beaten.
+  - **Count:** 7 in total, +2 new.
+- **Map.**
+  - **Size and tiles:** 17×26, Building + SootopolisGym, with the same town door. The cellar is a new appended map.
+  - **Anchors:** [GYM_COLDRUN_ANCHORS.md](GYM_COLDRUN_ANCHORS.md).
