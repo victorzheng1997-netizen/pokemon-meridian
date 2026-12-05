@@ -195,7 +195,7 @@ text MeridianCopperholdGym_LeniLost {
 
 script MeridianCopperholdGym_Tansy {
     trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_HALDA_TANSY, MeridianCopperholdGym_TansyIntro, MeridianCopperholdGym_TansyLost)
-    msgbox(format("One spark is all it takes to change the signal."), MSGBOX_NPC)
+    msgbox(format("Pachirisu soaks up Electric moves to heal. Try hitting it with something else!"), MSGBOX_NPC)
 }
 
 text MeridianCopperholdGym_TansyIntro {

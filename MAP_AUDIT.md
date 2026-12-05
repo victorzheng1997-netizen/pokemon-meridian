@@ -80,7 +80,7 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Copperhold Relay HQ 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Copperhold Relay HQ B1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Copperhold Gym | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
+| Copperhold Gym (Halda's Relay Hall) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb23-copperhold-gym-haldas-relay-hall-2026-12-05) |
 | Copperline | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-copperline-saddle-mounds-and-band-2026-12-02) |
 | Windbreak Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
 | Windbreak Mast Yard | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
@@ -1780,3 +1780,29 @@ Run note 13, the Gym redesign. Design: `docs/phase7/GYM_REDESIGN.md`; anchors: `
   - Hull: V 8, everything else 9. The rooms read well but are sparse, and each room floats on black void. Final polish: one more prop per room (pipes in the Pump and Engine rooms, a ration shelf in the Galley).
   - Arena: 9 (R doesn't apply).
 - **Not done.** End-to-end play of the other seven hatch routes, and campaign pacing with the +1 junior per run (this goes to the EXP pass after the Gyms).
+
+## Claude review: FB23 Copperhold Gym, Halda's Relay Hall (2026-12-05)
+
+Run note 13, the Gym redesign. Anchors: `docs/phase7/GYM_COPPERHOLD_ANCHORS.md`. Claude's layout is `04777d8a` (composer `.local/qa/claude-copperholdgym/compose.py`), and Sol's wiring is `c9245a11`. Reviewed on FB23: RELEASE=1 ROM `6d88dc8d…7bfd`.
+
+- **Layout.** 22×38, Building + MauvilleGym, in native Mauville assemblies:
+  - pole fences with 2-wide beams;
+  - two centre blocks built as the native wall-around-void;
+  - standalone poles in the court and the hall;
+  - the platform under the badge emblem;
+  - statues at the door.
+- **Mechanic.** Every switch flips all red and green beams. The switch that was pressed last can't flip them back. Claude's breadth-first search over position × state × last switch found no trap: the door and Halda are reachable from all 2,014 configurations. Every route fights 4 juniors.
+- **Sol's native QA.**
+  - Both beam colours in both lanes, and the inactive repeated switch.
+  - The Hall 1 → west → east → Hall 1 → Hall 2 recovery.
+  - Both alcoves, and the beams off after the Badge.
+  - Native battles on the east route (Coil, Tansy, Cato, Leni) and Ada on her own.
+  - The Badge, Shock Wave and repeat Continues.
+  - Vic's FB22 save carried over. The old (8,9) fixture resumes at the door.
+  - Starter parity held. The directed sweep, legality, lock, smoke and text all passed.
+- **Dialogue.**
+  - Sol's tram-themed lines for Tansy and Cato are good.
+  - Claude changed Tansy's post-battle line to hint at Volt Absorb. It goes into the next fix build.
+  - The guide's rule line teaches the one-press rule.
+- **Scores.** V is 8, everything else 9. The two void blocks read as the native wall construction, but they're large, and the landing row is plain. Final polish: relay consoles (the native `21C`/`21E` panels) set into the block faces.
+- **Not done.** Full battle runs of the other three route combinations, and campaign pacing (+4 junior battles per run; this goes to the EXP pass).
