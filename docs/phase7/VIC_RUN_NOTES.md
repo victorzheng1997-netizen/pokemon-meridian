@@ -150,6 +150,14 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB39, Relay HQ fixes and Frontier Brain EVs (RELEASE=1 ROM 0a65132a, source 624f3c41), installed 12-06.**
+- Relay HQ B1F (Vic, FB38): the first console press only lived in temporary map state, so leaving the room brought the worker back and the street feed never came on. One press now does both steps in order: room power, the worker leaves, then the street feed and the generator. No new save IDs. Rusk now says "Use the console by the generator."
+- Relay HQ 1F (Vic, FB38): the stair doorway in the middle wall was a Facility tile no Emerald map uses, solid and leading nowhere. It is plain wall now.
+- Frontier Brains (postgame): their EV spreads loaded into the wrong stats (`e9e03bf8`).
+- Checks: smoke, text, save lock, Vic's save (b854b0d3, Relay HQ B1F) carried over from FB38 with Save and two Continues, and a native test from that save where one press restores the feed. Guide rebuilt (Stuck step updated) and browser-swept clean in five modes.
+- Backups in `.local/qa/claude-fb39/desktop-backup/`. The old guide's iCloud copy was partly evicted; it regenerates from FB38.
+- Next (Vic, 12-06): the Copperhold relays become proper relay cabinets with a red or green light. Claude draws them and Sol wires them.
+
 **FB38, evolved trainer teams (RELEASE=1 ROM 5a0e4609, source af0bf5fe), installed 12-06.**
 - Neon (Vic-approved, night of 12-06) evolved 207 trainer Pokémon that were past their evolution: level evolutions everywhere (`6f929526`), plus stone, trade and friendship evolutions on higher-level trainers (`af0bf5fe`). Halda now has Magnezone, Petra Mamoswine, Ossa Magnezone. Eight trainer lines name the evolved Pokémon. No pacing batches (Vic is the tester).
 - Guide marks postgame trainers (`41e2ebda`); browser crawl clean with spoilers on and off at 0, 3 and 6 badges.
