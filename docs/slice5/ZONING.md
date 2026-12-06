@@ -2,7 +2,7 @@
 
 **Status:** Victor approved this packet as drafted on 2026-11-24. He chose to bring Surf with the Hush Trench batch, extended the wiring arrangement to Slice 5 (Claude reserves the IDs and wires the slice, then Sol audits), and approved a Neon job to draft the teams. He plans to celebrate finishing Phase 4 once Slice 5 is done. Slice 5 is the Phase 4 part of the League approach, the last two pieces of the Phase 4 plan: Coldrun Pass with the eighth-badge gate, and the Crown Landing hub. The source plans are:
 - [roadmap](../ROADMAP.md#badges-58-and-the-league-approach): "Connect Coldrun Pass, check the eighth-badge gate, and verify the return to healing. Crown Landing is the stop for trench clearance and Surf access."
-- [region plan](../REGION_PLAN.md) and [settlement briefs](../GYM_FREE_SETTLEMENTS.md#crown-landing)
+- [region plan](../REGION_PLAN.md) and [settlement briefs](../GYM_FREE_SETTLEMENTS.md#existing-and-planned-anchors)
 - [hub targets](../EXPANSION_PLAN.md#hub-cities)
 - [roster](../POKEDEX_ROSTER_PLAN.md)
 - [story beat 6](../STORY.md#story-beats)
@@ -39,7 +39,7 @@ Today the pass is only a sign at (35, 16) and a fence at (34–36, 14) beside th
 
 ## Crown Landing (hub)
 
-[Settlement brief](../GYM_FREE_SETTLEMENTS.md#crown-landing): the headland gateway between Coldrun Pass and the League approach, with "a chart house [that] faces the ferry quays". The hub target is the Ever Grande and Lilycove model: about 60 × 45, 15–25 residents and 8–12 doors.
+[Settlement brief](../GYM_FREE_SETTLEMENTS.md#existing-and-planned-anchors): the headland gateway between Coldrun Pass and the League approach, with "a chart house [that] faces the ferry quays". The hub target is the Ever Grande and Lilycove model: about 60 × 45, 15–25 residents and 8–12 doors.
 
 | Item | Plan |
 | --- | --- |
