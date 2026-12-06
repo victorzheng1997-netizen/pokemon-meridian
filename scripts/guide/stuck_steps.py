@@ -259,7 +259,7 @@ STUCK_STEPS = {
             "On the first floor inside, press A on the big switch marked LOBBY SHORTCUT. A blast door opens. Then take the stairs at the top down to B1F.",
             "On B1F, step on the green button on the floor. The green barriers drop and the blue one rises. TM24 Thunderbolt is on this floor.",
             "Beat Vern, then Rusk by the generator.",
-            "Use the console behind Rusk once to put the room's power back on, so the worker can leave. Use it again to send power to the street. The power log prints, and one hour is missing.",
+            "Use the console by the generator. It puts the room's power back on so the worker can leave, then sends power to the street. The power log prints, and one hour is missing.",
             "Go back outside. Reset the three relays by pressing A on each: one beside the Pokémon Center, one beside the tram station and one east past the station.",
             "Step through the red door at the lower tram station to ride up the hill. To come back down, use the red door under the green roof at the top.",
         ]},

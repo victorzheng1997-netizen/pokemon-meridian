@@ -97,7 +97,7 @@ script MeridianCopperholdRelayHqB1F_Rusk {
     if (!defeated(TRAINER_MERIDIAN_RELAY_HQ_RUSK)) {
         call(MeridianCopperholdRelayHqB1F_RuskBattle)
     } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
-        msgbox(format("RUSK: Use the console behind me. Give the crew room to get out first."))
+        msgbox(format("RUSK: Use the console by the generator. Room power first, for my crew."))
     } else {
         msgbox(format("RUSK: The power's back on. Your tram will run.\pI've got a call to make about Cal's shift. Go on, now."))
     }
@@ -125,9 +125,9 @@ script MeridianCopperholdRelayHqB1F_PowerLog {
         waitmovement(0)
         msgbox(format("RUSK: Hey! Hands off that console."))
         call(MeridianCopperholdRelayHqB1F_RuskBattle)
-    } elif (var(VAR_TEMP_3) == 0) {
-        call(MeridianCopperholdRelayHqB1F_RestoreRoomPower)
     } else {
+        // One visit does both steps, so leaving the room can't undo half the job.
+        call(MeridianCopperholdRelayHqB1F_RestoreRoomPower)
         call(MeridianCopperholdRelayHqB1F_RestoreStreetFeed)
     }
     releaseall
@@ -141,15 +141,19 @@ script(local) MeridianCopperholdRelayHqB1F_RestoreRoomPower {
     msgbox(format("POWER PANEL\pROOM POWER: OFF.\pYou switched the room power back on."))
     closemessage
     playse(SE_PIN)
-    msgbox(format("WORKER: That's it! I'll get clear. Here, for the walk back."))
-    call(MeridianCopperholdRelayHqB1F_WorkerThanks)
+    if (!flag(FLAG_ITEM_MERIDIAN_LENGTH_RELAY_WORKER)) {
+        msgbox(format("WORKER: That's it! I'll get clear. Here, for the walk back."))
+        call(MeridianCopperholdRelayHqB1F_WorkerThanks)
+    } else {
+        msgbox(format("WORKER: That's it! I'll get clear."))
+    }
     closemessage
     applymovement(LOCALID_MERIDIAN_RELAY_HQ_ROOM_WORKER, moves(walk_up, walk_left * 9))
     waitmovement(0)
     removeobject(LOCALID_MERIDIAN_RELAY_HQ_ROOM_WORKER)
     setflag(FLAG_TEMP_3)
-    setvar(VAR_TEMP_3, 1)
-    msgbox(format("RUSK: He's clear. Use that same panel to send the power to the street. The printer should come on with it."))
+    msgbox(format("RUSK: He's clear. Now send the power out to the street. The printer should come on with it."))
+    closemessage
 }
 
 script(local) MeridianCopperholdRelayHqB1F_RestoreStreetFeed {
