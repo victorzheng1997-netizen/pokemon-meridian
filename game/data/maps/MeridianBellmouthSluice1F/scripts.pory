@@ -27,7 +27,7 @@ script MeridianBellmouthSluice1F_Moss {
 }
 
 text MeridianBellmouthSluice1F_MossIntro {
-    format("No, Chewtle, you can't eat the bell. You'll have to get a job like the rest of us.\pOh! Are you here for a battle? Come on, Chewtle. Spit it out.")
+    format("No, Chewtle, you can't eat the bell. Get a job like the rest of us.\pOh! Are you here for a battle? Come on, Chewtle. Spit it out.")
 }
 
 text MeridianBellmouthSluice1F_MossLost {

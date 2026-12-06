@@ -5,7 +5,7 @@ script MeridianColdrunGym_Nessa {
 }
 
 text MeridianColdrunGym_NessaIntro {
-    format("I chip the ice off the valves before practice. Let's see if my hands are warm enough.")
+    format("I chip ice off the valves before practice. Are my hands warm yet?")
 }
 
 text MeridianColdrunGym_NessaLost {

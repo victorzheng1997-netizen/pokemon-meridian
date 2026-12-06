@@ -103,7 +103,7 @@ text MeridianDrownedGaugeB2F_VaneLost {
 
 script MeridianDrownedGaugeB2F_Iven {
     trainerbattle_single(TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN, MeridianDrownedGaugeB2F_IvenIntro, MeridianDrownedGaugeB2F_IvenLost)
-    msgbox(format("VANE has the controls up on the platform. I just keep this bench running.\pTake the Elixir off the bench if you need it."), MSGBOX_NPC)
+    msgbox(format("VANE runs the controls up top. I just keep this bench running.\pTake the Elixir off the bench if you need it."), MSGBOX_NPC)
 }
 
 text MeridianDrownedGaugeB2F_IvenIntro {
@@ -123,7 +123,7 @@ script MeridianDrownedGaugeB2F_Tera {
     faceplayer
     msgbox(format("TERA: Oh, great. Company. RUSK sent me for the spare relay, and this old transmitter won't even blink. Just let me finish packing!"))
     trainerbattle_no_intro(TRAINER_MERIDIAN_REMNANT_TERA, MeridianDrownedGaugeB2F_TeraLost)
-    msgbox(format("TERA: Fine, fine. Take the relay. We traced its pulse to a stone door in TIDEPOOL CAVE. It's in the wall past the pool."))
+    msgbox(format("TERA: Fine, fine. Take the relay.\pIts pulse led us to a stone door in TIDEPOOL CAVE, past the pool."))
     removeobject(LOCALID_MERIDIAN_REMNANT_TERA)
     release
 }

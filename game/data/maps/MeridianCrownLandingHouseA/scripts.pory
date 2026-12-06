@@ -30,13 +30,13 @@ script(local) MeridianCrownLandingHouseA_TradeDecline {
 
 script(local) MeridianCrownLandingHouseA_TradeWrong {
     bufferspeciesname(STR_VAR_1, VAR_0x8009)
-    msgbox(format("That's no {STR_VAR_1}. They roll about on the ice in the COLDRUN ICEHOUSE."))
+    msgbox(format("That's no {STR_VAR_1}.\nThey roll around on the ICEHOUSE ice."))
     release
     end
 }
 
 text MeridianCrownLandingHouseA_TradeAsk {
-    format("This Graveler rolled all the way down from COLDRUN PASS and parked itself by my door.\pIt's a good doorstop, but I'd rather watch a {STR_VAR_1} play on the quay. Trade your {STR_VAR_1} for my {STR_VAR_2}?")
+    format("This Graveler rolled all the way down from COLDRUN PASS and parked itself by my door.\pIt's a good doorstop, but I'd rather watch a {STR_VAR_1} on the quay.\pTrade your {STR_VAR_1} for my {STR_VAR_2}?")
 }
 
 text MeridianCrownLandingHouseA_TradeDone {

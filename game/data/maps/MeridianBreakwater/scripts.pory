@@ -8,7 +8,7 @@ mapscripts MeridianBreakwater_MapScripts {
 
 script MeridianBreakwater_Dockhand {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("Look at them all! I need both hands to count the Wingull again. And a few toes, too."), MSGBOX_NPC)
+        msgbox(format("So many Wingull! I need both hands and a few toes to count them."), MSGBOX_NPC)
     } else {
         msgbox(format("I count the Wingull on this pier every morning. Used to need both hands for the first flock alone!\pThis week? One hand.\p…And I'm not even using my thumb."), MSGBOX_NPC)
     }
@@ -75,7 +75,7 @@ script MeridianBreakwater_Welcome {
 }
 
 script MeridianBreakwater_LabSign {
-    msgbox(format("LARCH'S FIELD LAB\nCoastal Pokémon Survey\pA note from LARCH: If you find the Poké Ball I dropped by the east trees, it's yours."), MSGBOX_SIGN)
+    msgbox(format("LARCH'S FIELD LAB\nCoastal Pokémon Survey\pA note from LARCH: The Poké Ball I dropped by the east trees is yours."), MSGBOX_SIGN)
 }
 
 script MeridianBreakwater_EastSign {

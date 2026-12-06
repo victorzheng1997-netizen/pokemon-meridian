@@ -71,13 +71,13 @@ script MeridianReedbud_Bess {
     } elif (flag(FLAG_MERIDIAN_REEDBUD_SLUICE_OPEN)) {
         msgbox(format("The plank's down. Did you see the SLUICE crew waiting by the pool? Ask them why they need a cart for a drum that still turns."), MSGBOX_NPC)
     } else {
-        msgbox(format("I know that rattle. I've oiled the SLUICE WORKS paper drum since I was knee-high.\pTurn this wheel to lower the plank, then go hear it for yourself."), MSGBOX_NPC)
+        msgbox(format("I know that rattle. I've oiled that paper drum since I was knee-high.\pTurn this wheel to lower the plank, then go hear it for yourself."), MSGBOX_NPC)
     }
 }
 
 script MeridianReedbud_GymWatch {
     if (flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
-        msgbox(format("The SLUICE crew cleared off? Then go see what they were in such a rush to take. ISLA's right here when you get back."), MSGBOX_NPC)
+        msgbox(format("The SLUICE crew cleared off? Go see what they were rushing to take.\pISLA's right here when you get back."), MSGBOX_NPC)
     } else {
         msgbox(format("ISLA said to send anyone asking about the drum to BESS. She's south at the SLUICE WORKS. Mind the wet boards."), MSGBOX_NPC)
     }
@@ -140,7 +140,7 @@ script MeridianReedbud_Drum {
     if (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
         msgbox(format("The drum inside the old gauge housing still turns. A receipt on the side is stamped CINDER QUAY."))
     } elif (!flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
-        msgbox(format("An old gauge housing. Inside, the drum gives a little clack… It's still turning just fine.\pA SLUICE crew is waiting to haul it away. Their pump house is just east of the deck."))
+        msgbox(format("An old gauge housing. Inside, the drum gives a little clack… It's still turning just fine.\pA SLUICE crew wants it gone. Their pump house is east of the deck."))
     } else {
         msgbox(format("Inside the old tide gauge, the paper drum turns cleanly. It's still covered in tide marks.\pA replacement receipt is tucked under the latch, stamped CINDER QUAY.\pISLA at the GYM north of town will want to see this."))
         setflag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)

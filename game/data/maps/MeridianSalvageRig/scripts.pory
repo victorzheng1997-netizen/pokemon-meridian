@@ -37,7 +37,7 @@ script(local) MeridianSalvageRig_HideRival {
 script(local) MeridianSalvageRig_ChooseTagTeam {
     specialvar(VAR_RESULT, MeridianSurveyCanChooseTagParty)
     if (var(VAR_RESULT) == FALSE) {
-        msgbox(format("{RIVAL}: Bring three Pokémon that can battle. We'll each take a team of three."))
+        msgbox(format("{RIVAL}: Bring three Pokémon that can battle. We each use three."))
         return
     }
     checkplayergender

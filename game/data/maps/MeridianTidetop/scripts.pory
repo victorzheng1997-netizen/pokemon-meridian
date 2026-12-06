@@ -77,7 +77,7 @@ text MeridianTidetop_OatesLost {
 script MeridianTidetop_Percy {
     trainerbattle_single(TRAINER_MERIDIAN_TIDETOP_PERCY, MeridianTidetop_PercyIntro, MeridianTidetop_PercyLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_TIDETOP_PERCY, MeridianTidetop_PercyRematchIntro, MeridianTidetop_PercyLost)
-    msgbox(format("Got a rod? Try a cast farther up the bank. I'll mind this spot. I'm good at sitting."), MSGBOX_NPC)
+    msgbox(format("Got a rod? Try up the bank. I'll mind this spot. I'm good at sitting."), MSGBOX_NPC)
 }
 
 text MeridianTidetop_PercyIntro {
@@ -130,7 +130,7 @@ script MeridianTidetop_DoubleTidetopB {
 }
 
 text MeridianTidetop_DoubleTidetopIntroA {
-    format("JUNE: My little brother wants to battle. I'm only here to make sure he doesn't cry.")
+    format("JUNE: My brother wants to battle. I'm just here so he doesn't cry.")
 }
 
 text MeridianTidetop_DoubleTidetopIntroB {

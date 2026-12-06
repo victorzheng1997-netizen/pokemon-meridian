@@ -9,7 +9,7 @@ script MeridianGullsRestRematchHall_Host {
         end
     }
     if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {
-        msgbox(format("We all saw the same black wave in our sleep. Now nobody wants to close their eyes!\pAh, CHAMPION. Who would you like to battle?"))
+        msgbox(format("We all dreamed of the same black wave. Now nobody wants to sleep!\pAh, CHAMPION. Who would you like to battle?"))
     } elif (var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 4) {
         msgbox(format("Everyone looks a little brighter today. Who would you like to battle, CHAMPION?"))
     } else {

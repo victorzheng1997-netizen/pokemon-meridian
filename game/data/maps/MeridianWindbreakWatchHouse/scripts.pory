@@ -2,7 +2,7 @@ mapscripts MeridianWindbreakWatchHouse_MapScripts {}
 
 script MeridianWindbreakWatchHouse_Watcher {
     if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
-        msgbox(format("I heard a Wingull over the roofs this morning. I'd almost forgotten that sound."), MSGBOX_NPC)
+        msgbox(format("I heard a Wingull over the roofs this morning. I'd almost forgotten that."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
         msgbox(format("I saw a light flash up on the ridge. Then that storm came down the wrong side of the hill.\pSLUICE has a mast up there. The north path will take you."), MSGBOX_NPC)
     } else {

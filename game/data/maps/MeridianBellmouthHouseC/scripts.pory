@@ -7,7 +7,7 @@ script MeridianBellmouthHouseC_Merrit {
         goto(MeridianBellmouthHouseC_Trade)
     }
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("The trick is trimming the wick when it isn't lit. I learned that on the other hand."))
+        msgbox(format("Trim the wick when it isn't lit. I learned that on the other hand."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
             msgbox(format("Those GYM bells get everyone's attention. My little lamp has to work twice as hard."))
@@ -23,7 +23,7 @@ script MeridianBellmouthHouseC_Teo {
     lock
     faceplayer
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("I counted all the spare wicks. There were eleven till I found out one was my shoelace."))
+        msgbox(format("I counted eleven spare wicks. Then one turned out to be my shoelace."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
             msgbox(format("I made a practice call with a cup and a spoon. The cup's in two pieces now."))
@@ -61,5 +61,5 @@ text MeridianBellmouthHouseC_TradeAsk {
 }
 
 text MeridianBellmouthHouseC_TradeDone {
-    format("SIR WICK still has that stone. Maybe it's waiting for the right moment to use it.")
+    format("SIR WICK still has that stone. Maybe it's waiting for the right moment.")
 }

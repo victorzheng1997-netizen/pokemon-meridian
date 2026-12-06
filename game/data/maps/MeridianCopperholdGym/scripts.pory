@@ -186,7 +186,7 @@ script MeridianCopperholdGym_Leni {
 }
 
 text MeridianCopperholdGym_LeniIntro {
-    format("I can hear the tram from this corner. That's how I know it's time for practice!")
+    format("I hear the tram from this corner. That means it's practice time!")
 }
 
 text MeridianCopperholdGym_LeniLost {

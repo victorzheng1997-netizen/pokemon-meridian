@@ -12,7 +12,7 @@ script MeridianReedbudGym_Isla {
     if (!flag(FLAG_MERIDIAN_BULLET_SEED_RECEIVED)) {
         call(MeridianReedbudGym_GiveTM)
     } else {
-        msgbox(format("That old drum worked fine. Someone had a reason to take it out…\pHead east across SEDGE FLATS to CINDER QUAY, and check the KILN SHED records."))
+        msgbox(format("That old drum worked fine. Someone had a reason to take it out…\pHead east to CINDER QUAY and check the KILN SHED records."))
     }
     release
 }
@@ -40,7 +40,7 @@ script MeridianReedbudGym_GiveTM {
 }
 
 text MeridianReedbudGym_IslaIntro {
-    format("ISLA: Give me a sick reed and I can tell you what it needs. This receipt? I've read it three times and I'm angrier each time.\pBattle me a minute. Then we'll talk about that drum.")
+    format("ISLA: Give me a sick reed and I can tell you what it needs.\pThis receipt? I've read it three times, and I'm angrier each time.\pBattle me a minute. Then we'll talk about that drum.")
 }
 
 text MeridianReedbudGym_IslaLost {
@@ -79,7 +79,7 @@ script MeridianReedbudGym_Mallow {
 }
 
 text MeridianReedbudGym_MallowIntro {
-    format("Petilil shakes its leaves when it's startled. I used to think it was shivering!\pReady? Let's give it a surprise.")
+    format("Petilil shakes when it's startled. I used to think it was cold!\pReady? Let's give it a surprise.")
 }
 
 text MeridianReedbudGym_MallowLost {

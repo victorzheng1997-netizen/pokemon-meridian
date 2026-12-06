@@ -14,7 +14,7 @@ script MeridianClayturnDriversRest_Peta {
         setvar(VAR_0x8006, SPECIES_EEVEE)
         givemon(SPECIES_EEVEE, 15)
         if (var(VAR_RESULT) == MON_CANT_GIVE) {
-            msgbox(format("Your party and PC Boxes are both full! Make some room, and I'll keep it fed till then."))
+            msgbox(format("Your party and PC Boxes are full! I'll keep it fed till you make room."))
             release
             end
         }

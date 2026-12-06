@@ -68,7 +68,7 @@ script MeridianVictoryStrait_RayquazaArrival {
 script MeridianVictoryStrait_Eda {
     trainerbattle_single(TRAINER_MERIDIAN_STRAIT_EDA, MeridianVictoryStrait_EdaIntro, MeridianVictoryStrait_EdaLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_STRAIT_EDA, MeridianVictoryStrait_EdaRematchIntro, MeridianVictoryStrait_EdaLost)
-    msgbox(format("If you need to catch your breath, the little ring of sand to the east is a good place."), MSGBOX_NPC)
+    msgbox(format("Need a rest? The little ring of sand to the east is a good spot."), MSGBOX_NPC)
 }
 
 text MeridianVictoryStrait_EdaIntro {
@@ -100,7 +100,7 @@ script MeridianVictoryStrait_Merrit {
 }
 
 text MeridianVictoryStrait_MerritIntro {
-    format("See the white water on your right? That's the fast current. See me? I'm the one with enough sense to stay out of it.\pBattle here? Nice and flat.")
+    format("See the white water on your right? That's the fast current.\pSee me? I'm the one with enough sense to stay out of it.\pBattle here? Nice and flat.")
 }
 
 text MeridianVictoryStrait_MerritLost {

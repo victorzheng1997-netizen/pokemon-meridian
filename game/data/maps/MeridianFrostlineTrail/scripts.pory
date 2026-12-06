@@ -25,7 +25,7 @@ script MeridianFrostlineTrail_Hanne {
 }
 
 text MeridianFrostlineTrail_HanneIntro {
-    format("We followed the river up until the grass ran out. Fancy a match before the climb?")
+    format("We followed the river until the grass ran out. A match before the climb?")
 }
 
 text MeridianFrostlineTrail_HanneLost {

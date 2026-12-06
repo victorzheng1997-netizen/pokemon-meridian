@@ -34,7 +34,7 @@ script MeridianColdrun_Finn {
     } elif (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
         msgbox(format("Ours missed a whole hour. MINA had water moving through it the whole time. How does a gauge forget that?"), MSGBOX_NPC)
     } else {
-        msgbox(format("I asked around. MINA keeps the ICEHOUSE log by hand. It's up the terraces.\pBet hers doesn't have any missing pages."), MSGBOX_NPC)
+        msgbox(format("I asked around. MINA keeps the ICEHOUSE log by hand, up the terraces.\pBet hers doesn't have any missing pages."), MSGBOX_NPC)
     }
 }
 

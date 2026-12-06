@@ -18,5 +18,5 @@ script MeridianFogwatchKeepers_HeadKeeper {
 }
 
 script MeridianFogwatchKeepers_WatchKeeper {
-    msgbox(format("I write down each call. My first night on watch, my hand shook more than the windows!"), MSGBOX_NPC)
+    msgbox(format("I log each call. My first night, my hand shook more than the windows!"), MSGBOX_NPC)
 }

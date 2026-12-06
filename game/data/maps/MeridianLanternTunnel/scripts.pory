@@ -19,7 +19,7 @@ script MeridianLanternTunnel_QuarryLatch {
 script MeridianLanternTunnel_Orlo {
     trainerbattle_single(TRAINER_MERIDIAN_TUNNEL_ORLO, MeridianLanternTunnel_OrloIntro, MeridianLanternTunnel_OrloLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_TUNNEL_ORLO, MeridianLanternTunnel_OrloRematchIntro, MeridianLanternTunnel_OrloLost)
-    msgbox(format("There used to be two carts on this road. When they met, one of us had to pull all the way back. I got good at walking backward."), MSGBOX_NPC)
+    msgbox(format("Two carts used to share this road. When they met, one had to back up.\pI got good at walking backward."), MSGBOX_NPC)
 }
 
 text MeridianLanternTunnel_OrloIntro {

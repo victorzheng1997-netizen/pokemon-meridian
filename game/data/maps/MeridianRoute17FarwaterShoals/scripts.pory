@@ -71,7 +71,7 @@ script MeridianRoute17FarwaterShoals_Ivo {
 }
 
 text MeridianRoute17FarwaterShoals_IvoIntro {
-    format("First good swim I've had out here in ages. Fancy a battle while we catch our breath?")
+    format("My first good swim in ages! A battle while we catch our breath?")
 }
 
 text MeridianRoute17FarwaterShoals_IvoLost {
@@ -110,7 +110,7 @@ script MeridianRoute17FarwaterShoals_Nelle {
 }
 
 text MeridianRoute17FarwaterShoals_NelleIntro {
-    format("Rain or shine, you can see right down to the sand now. Want to see how my team swims?")
+    format("You can see right down to the sand now. Want to see my team swim?")
 }
 
 text MeridianRoute17FarwaterShoals_NelleLost {

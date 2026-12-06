@@ -31,7 +31,7 @@ script MeridianHighmoorGym_Guide {
 
 script MeridianHighmoorGym_Nila {
     trainerbattle_single(TRAINER_MERIDIAN_NILA, MeridianHighmoorGym_NilaIntro, MeridianHighmoorGym_NilaLost)
-    msgbox(format("Tailwind doubles your side's Speed for four turns. Keep an eye on the turn order."), MSGBOX_NPC)
+    msgbox(format("Tailwind doubles your side's Speed for four turns. Watch the turn order."), MSGBOX_NPC)
 }
 
 text MeridianHighmoorGym_NilaIntro {

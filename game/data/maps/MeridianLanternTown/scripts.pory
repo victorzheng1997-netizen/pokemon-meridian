@@ -10,7 +10,7 @@ script MeridianLanternTown_Angler {
     if (flag(FLAG_MERIDIAN_OLD_ROD_RECEIVED)) {
         msgbox(format("I tried fishing from the beach once. Spent the whole morning catching my own boot."))
     } else {
-        msgbox(format("I've been watching this water since breakfast. I could use another pair of eyes!\pHere, take my Old Rod. When you get a bite, reel it in quick."))
+        msgbox(format("I've watched this water all morning. I could use another pair of eyes!\pHere, take my Old Rod. When you get a bite, reel it in quick."))
         checkitemspace(ITEM_OLD_ROD, 1)
         if (var(VAR_RESULT) == TRUE) {
             giveitem(ITEM_OLD_ROD)

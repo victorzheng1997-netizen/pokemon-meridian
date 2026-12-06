@@ -83,7 +83,7 @@ text MeridianHushTrench_DaneLost {
 script MeridianHushTrench_Mira {
     trainerbattle_single(TRAINER_MERIDIAN_HUSH_MIRA, MeridianHushTrench_MiraIntro, MeridianHushTrench_MiraLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_HUSH_MIRA, MeridianHushTrench_MiraRematchIntro, MeridianHushTrench_MiraLost)
-    msgbox(format("If the current pulls you north, come back through the gap between the stones."), MSGBOX_NPC)
+    msgbox(format("If the current drags you north, return through the gap in the stones."), MSGBOX_NPC)
 }
 
 text MeridianHushTrench_MiraIntro {

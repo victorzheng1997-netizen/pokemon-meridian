@@ -68,7 +68,7 @@ text MeridianMoorRoad_GarthLost {
 script MeridianMoorRoad_Duncan {
     trainerbattle_single(TRAINER_MERIDIAN_MOOR_DUNCAN, MeridianMoorRoad_DuncanIntro, MeridianMoorRoad_DuncanLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_MOOR_DUNCAN, MeridianMoorRoad_DuncanRematchIntro, MeridianMoorRoad_DuncanLost)
-    msgbox(format("Six stones, and every one leans toward the tarn. I don't think that's an accident."), MSGBOX_NPC)
+    msgbox(format("Six stones, and every one leans toward the tarn. That's no accident."), MSGBOX_NPC)
 }
 
 text MeridianMoorRoad_DuncanIntro {
@@ -110,7 +110,7 @@ text MeridianMoorRoad_RoanLost {
 script MeridianMoorRoad_Callum {
     trainerbattle_single(TRAINER_MERIDIAN_MOOR_CALLUM, MeridianMoorRoad_CallumIntro, MeridianMoorRoad_CallumLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_MOOR_CALLUM, MeridianMoorRoad_CallumRematchIntro, MeridianMoorRoad_CallumLost)
-    msgbox(format("Take the stone stairs. The ledge is quicker, but there's no climbing back up it."), MSGBOX_NPC)
+    msgbox(format("Take the stone stairs. The ledge is quicker, but you can't climb back up."), MSGBOX_NPC)
 }
 
 text MeridianMoorRoad_CallumIntro {
@@ -124,7 +124,7 @@ text MeridianMoorRoad_CallumLost {
 script MeridianMoorRoad_Fiona {
     trainerbattle_single(TRAINER_MERIDIAN_MOOR_FIONA, MeridianMoorRoad_FionaIntro, MeridianMoorRoad_FionaLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_MOOR_FIONA, MeridianMoorRoad_FionaRematchIntro, MeridianMoorRoad_FionaLost)
-    msgbox(format("Down to BELLMOUTH and back up to HIGHMOOR before lunch. That's the plan, anyway."), MSGBOX_NPC)
+    msgbox(format("Down to BELLMOUTH and back up to HIGHMOOR by lunch. That's the plan."), MSGBOX_NPC)
 }
 
 text MeridianMoorRoad_FionaIntro {

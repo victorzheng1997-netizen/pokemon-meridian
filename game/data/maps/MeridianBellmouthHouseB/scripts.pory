@@ -17,7 +17,7 @@ script MeridianBellmouthHouseB_Len {
                 }
             } else {
                 msgbox(format("Keep that Amulet Coin on a Pokémon that enters battle. Good saving pays for a lot of medicine."))
-                msgbox(format("A bell used to mean one more line in the book. Nowadays it means I'm late for lunch."))
+                msgbox(format("A bell used to mean a line in the book. Now it means I'm late for lunch."))
             }
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
@@ -37,12 +37,12 @@ script MeridianBellmouthHouseB_Fia {
             msgbox(format("If you lose that BADGE behind the couch, you'll find about ten others and a teaspoon."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("LEN took the old WRACKFORD PORT logbook down again. His lunch has gone cold."))
+            msgbox(format("LEN pulled the WRACKFORD PORT logbook down again. His lunch went cold."))
         }
     }
     release
 }
 
 script MeridianBellmouthHouseB_Ledger {
-    msgbox(format("The last boat still has an empty line beside it. Someone has put the kettle on."), MSGBOX_SIGN)
+    msgbox(format("The last boat still has a blank line. Someone has put the kettle on."), MSGBOX_SIGN)
 }

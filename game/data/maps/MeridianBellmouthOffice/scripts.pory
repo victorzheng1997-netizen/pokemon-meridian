@@ -4,9 +4,9 @@ script MeridianBellmouthOffice_Pell {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("PELL: WRACKFORD PORT, berth three. You found the carbon copy yourself, remember?\pI mean, if anyone asks. Please."))
+        msgbox(format("PELL: WRACKFORD PORT, berth three. You found the carbon copy, remember?\pI mean, if anyone asks. Please."))
     } else {
-        msgbox(format("PELL: Careful, that ink's wet! From CINDER QUAY? Put your receipt beside mine.\pSame crates, same numbers. SLUICE told me to write SCRAP, so I did. Then they took the carbon copy, the sheet underneath.\pHead south to the SLUICE FIELD OFFICE, west of the GYM. Ask at the desk first, please. I don't want them seeing me go back in."))
+        msgbox(format("PELL: Careful, wet ink! From CINDER QUAY? Lay your receipt by mine.\pSame crates, same numbers. SLUICE told me to write SCRAP, so I did.\pThen they took the carbon copy, the sheet underneath.\pHead south to the SLUICE FIELD OFFICE, west of the GYM. Ask at the desk first, please. I don't want them seeing me go back in."))
     }
     release
 }

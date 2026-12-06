@@ -5,7 +5,7 @@ script MeridianClayRidgesKilnRuins_Hut {
 }
 
 script MeridianClayRidgesKilnRuins_Kiln {
-    msgbox(format("THE OLD KILN\pClay from the pits was fired here. When the pits filled with rain, the kiln was sealed."), MSGBOX_SIGN)
+    msgbox(format("THE OLD KILN\pThis kiln fired clay from the pits. When the pits flooded, it was sealed."), MSGBOX_SIGN)
 }
 
 script MeridianClayRidgesKilnRuins_KilnMouth {

@@ -12,7 +12,7 @@ script MeridianCrownLandingBattleHall_Reception {
 }
 
 script MeridianCrownLandingBattleHall_Ace {
-    msgbox(format("I'm saving myself for the GAUNTLET. Seven in a row, they say, and no healing between."), MSGBOX_NPC)
+    msgbox(format("I'm saving my strength for the GAUNTLET. Seven battles, no healing!"), MSGBOX_NPC)
 }
 
 script MeridianCrownLandingBattleHall_Fan {

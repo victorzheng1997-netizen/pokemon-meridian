@@ -22,7 +22,7 @@ script MeridianDrownedGauge1F_RuskTrigger {
 script MeridianDrownedGauge1F_Rusk {
     lockall
     if (!flag(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)) {
-        msgbox(format("RUSK: {PLAYER}! I sent the crew home. Well, most of them. A few won't leave until the pumps stop.\pI'm through fighting. Listen. The high water will carry you to the far stairs.\pOnce you're across, drain the wells from the other pump. There's a door down there you'll never see with the water up."))
+        msgbox(format("RUSK: {PLAYER}! I sent the crew home. Well, most of them. A few won't leave until the pumps stop.\pI'm through fighting. Listen. The high water will carry you to the far stairs.\pOnce you're across, drain the wells from the other pump.\pThere's a door down there you'll never see with the water up."))
         setflag(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)
     } else {
         msgbox(format("RUSK: Water up to cross. Water down to find the door. That's all there is to it.\pCheck the east hall up here first. The crew left a Max Potion."))
@@ -69,7 +69,7 @@ script MeridianDrownedGauge1F_Nera {
 }
 
 text MeridianDrownedGauge1F_NeraIntro {
-    format("I can tell which pump's on with my eyes closed. Can you tell where I'm about to strike?")
+    format("I know which pump's on with my eyes shut. Guess where I'll strike!")
 }
 
 text MeridianDrownedGauge1F_NeraLost {

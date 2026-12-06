@@ -10,7 +10,7 @@ script MeridianClayRidgesGate_Clerk {
     lock
     faceplayer
     if (!flag(FLAG_BADGE04_GET)) {
-        msgbox(format("Hello! You'll need BELLMOUTH's SIGNAL BADGE before you can go into the reserve."))
+        msgbox(format("Hello! You'll need BELLMOUTH's SIGNAL BADGE to go into the reserve."))
         release
         end
     }

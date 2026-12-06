@@ -32,7 +32,7 @@ script(local) MeridianLanternEastHouse_TradeWrong {
 }
 
 text MeridianLanternEastHouse_TradeAsk {
-    format("My Machop carries the mended coats down to the bridge crews. Now it wants to stay out hauling timber with them all day!\pI'd like some company that stays home. Would you trade me a {STR_VAR_1} for my {STR_VAR_2}?")
+    format("My Machop carries mended coats down to the bridge crews.\pNow it wants to stay out hauling timber with them all day!\pI'd like some company that stays home. Would you trade me a {STR_VAR_1} for my {STR_VAR_2}?")
 }
 
 text MeridianLanternEastHouse_TradeDone {

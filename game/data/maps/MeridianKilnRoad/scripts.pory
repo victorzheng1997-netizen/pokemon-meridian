@@ -135,7 +135,7 @@ text MeridianKilnRoad_BeckRematchIntro {
 }
 
 text MeridianKilnRoad_NellRematchIntro {
-    format("I got that load round the bend without dropping a brick. Let's see how I do here.")
+    format("I got that load round the bend without losing a brick. Now, a battle!")
 }
 
 text MeridianKilnRoad_SalRematchIntro {

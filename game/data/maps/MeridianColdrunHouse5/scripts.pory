@@ -1,5 +1,5 @@
 mapscripts MeridianColdrunHouse5_MapScripts {}
 
 script MeridianColdrunHouse5_GymWatcher {
-    msgbox(format("See that Walrein's thick coat? Fire barely warms it. I'd try a good Electric move."), MSGBOX_NPC)
+    msgbox(format("See Walrein's thick coat? Fire barely warms it. Try an Electric move."), MSGBOX_NPC)
 }

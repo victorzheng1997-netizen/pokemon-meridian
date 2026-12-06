@@ -6,7 +6,7 @@ script MeridianReedcrossEastHouse_Resident {
     if (!flag(FLAG_MERIDIAN_TRADE_SHELLOS)) {
         goto(MeridianReedcrossEastHouse_Trade)
     }
-    msgbox(format("If you're bound for REEDBUD TOWN, keep east across the boards. If you're bound for supper, take your wet boots off first!"))
+    msgbox(format("If you're bound for REEDBUD TOWN, keep east across the boards.\pIf you're bound for supper, take your wet boots off first!"))
     release
 }
 

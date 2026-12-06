@@ -7,10 +7,10 @@ script MeridianBellmouthHouseA_Sula {
         msgbox(format("My mother taught me to stitch a wet sail. When it dries, every mistake comes up like a knot."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("That cloth on the hook is from ORRIN's first boat. The patch is the bit that lasted."))
+            msgbox(format("That cloth is from ORRIN's first boat. The patch is the bit that lasted."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("Going to WRACKFORD PORT? The lower steps disappear quicker than you'd think."))
+            msgbox(format("Going to WRACKFORD PORT? The lower steps vanish faster than you'd think."))
         }
     }
     release

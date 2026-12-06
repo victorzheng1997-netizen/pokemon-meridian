@@ -43,7 +43,7 @@ script MeridianCopperhold_Tramkeeper {
     } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
         msgbox(format("Hear that hum? That's the tram. Walk through the red door to board."), MSGBOX_NPC)
     } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
-        msgbox(format("The tram's dead. Try the power substation at the east end of the street.\pTurn their room power back on first. Then they can restore the street."), MSGBOX_NPC)
+        msgbox(format("The tram's dead. Check the substation at the east end of the street.\pTurn their room power back on first. Then they can restore the street."), MSGBOX_NPC)
     } else {
         msgbox(format("Hear that hum? The power's back!\pReset all three relay switches.\pThey're by the Pokémon Center, by the tram, and east past the station.\pThen step through the red door."), MSGBOX_NPC)
     }

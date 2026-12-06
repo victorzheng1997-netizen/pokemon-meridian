@@ -23,7 +23,7 @@ script MeridianBellmouthSluice2F_ArdenWon {
 }
 
 text MeridianBellmouthSluice2F_ArdenIntro {
-    format("He said to knock if the phone rang again. All I can hear is water in the pipes.\pOh! You can't be here. Carkol, with me!")
+    format("He said knock if the phone rang. All I hear is water in the pipes.\pOh! You can't be here. Carkol, with me!")
 }
 
 text MeridianBellmouthSluice2F_ArdenLost {
@@ -37,9 +37,9 @@ script MeridianBellmouthSluice2F_Tamsin {
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("I keep listening for something in that pipe. Might be time to get off shift."))
     } elif (flag(FLAG_BADGE04_GET)) {
-        msgbox(format("A clean bell carries through two floors. I wish this pump made half as much sense."))
+        msgbox(format("A bell carries two floors. I wish this pump made half as much sense."))
     } else {
-        msgbox(format("If a sample looks still, I put my hand on the pipe. You can feel it moving through."))
+        msgbox(format("If a sample looks still, I touch the pipe. You can feel it moving."))
     }
     release
 }
@@ -101,7 +101,7 @@ script MeridianBellmouthSluice2F_CarbonCopy {
     msgbox(format("VANE: You can have that. I signed the change.\pA Wingull came down on our roof. It was so tired I could pick it up. I carried it to the harbor. It flew right back to that roof."))
     msgbox(format("VANE: When we send a storm past the headland, our signal goes with it. The birds hear us over whatever used to guide them.\pI promised to turn it down. Then the boats started coming home."))
     msgbox(format("The phone clicks. VANE picks it up.\pVANE: Hello? No, put Cal on. He knows where the shutoff is.\pHello?"))
-    msgbox(format("VANE: Berth three, at WRACKFORD PORT. The water went still. I told them to get up on deck.\pThere's a boat waiting for me. If you go down there, keep off the lower steps. Please."))
+    msgbox(format("VANE: Berth three, at WRACKFORD PORT. The water went still. I told them to get up on deck.\pMy boat's waiting. Down there, keep off the lower steps. Please."))
     closemessage
     applymovement(LOCALID_MERIDIAN_SLUICE_VANE, moves(walk_down, walk_right))
     waitmovement(0)

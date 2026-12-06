@@ -94,7 +94,7 @@ script MeridianBellmouth_Jo {
     lock
     faceplayer
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("Follow KILN AVENUE till it smells like salt. That's where HARBOR STREET starts."))
+        msgbox(format("Follow KILN AVENUE till you smell salt. HARBOR STREET starts there."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
             msgbox(format("You'll be hearing that practice call in your sleep."))
@@ -116,7 +116,7 @@ script MeridianBellmouth_Cora {
             msgbox(format("ORRIN used to buy the smallest fish on my table. Fed them to his Wingull."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("The WRACKFORD PORT order is still sitting here. Their boat never came for it."))
+            msgbox(format("The WRACKFORD PORT order is still here. Their boat never came for it."))
         }
     }
     release
@@ -161,7 +161,7 @@ script MeridianBellmouth_Hal {
         msgbox(format("I stack the empty crates on top. A new hand always thinks the light ones go on the bottom."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("That little bell in the GYM sounds just like our shift bell. I nearly clocked out."))
+            msgbox(format("The GYM's bell sounds just like our shift bell. I nearly clocked out."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("We had a pallet marked SCRAP. Nobody could tell me why it needed a dry cover."))
@@ -190,7 +190,7 @@ script MeridianBellmouth_Hett {
     lock
     faceplayer
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("Count with me. One, two, three. Now let the air settle so we can hear if they answer."))
+        msgbox(format("Count with me. One, two, three. Now hush and listen for an answer."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
             msgbox(format("ORRIN's practice call is short then long. Out here, three rings means a boat's coming in."))
@@ -212,7 +212,7 @@ script MeridianBellmouth_Ivoa {
             msgbox(format("Did ORRIN have his coat on indoors again? I want to count the pockets."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("A fellow ran past so fast he left one shoe. Bet I know where he has to come back."))
+            msgbox(format("A fellow ran by so fast he lost a shoe. He'll be back for it."))
         }
     }
     release
@@ -225,7 +225,7 @@ script MeridianBellmouth_Bea {
         msgbox(format("Wingull! Wait! I'm trying to learn your walk!"))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("I practiced short then long on two spoons. Mum put one of them back in the drawer."))
+            msgbox(format("I practiced short then long on two spoons. Mum took one of them away."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("PELL went toward the fog. I'm staying where my mum can see me."))
@@ -257,10 +257,10 @@ script MeridianBellmouth_Opal {
         msgbox(format("Put your ear here. I swear the little one sounds like a whole harbor."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("I tried a practice call into this shell. It gave me the short note back. Now we wait."))
+            msgbox(format("I called into this shell, and it gave the short note back. Now we wait."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("It went quiet while everyone was running about. I think it likes to listen too."))
+            msgbox(format("It went quiet while everyone ran about. I think it likes to listen too."))
         }
     }
     release
@@ -276,7 +276,7 @@ script MeridianBellmouth_Gus {
             msgbox(format("If they'd sit in a row like your BADGES, I could do this in half the time."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("I lost my place when PELL went by. There was one on his roof. I'm sure of that one."))
+            msgbox(format("I lost my place when PELL went by. There was one on his roof, I'm sure."))
         }
     }
     release
@@ -286,10 +286,10 @@ script MeridianBellmouth_Leni {
     lock
     faceplayer
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("Balls and medicine downstairs. Upstairs has the things I forget till I'm halfway home."))
+        msgbox(format("Balls and medicine are downstairs. Upstairs is everything I forget."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("You nicked a knee on the rail? Get it looked at before you go up those stairs."))
+            msgbox(format("Nicked a knee on the rail? Get it seen to before you go up the stairs."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("Out on FOGHORN WALK, you won't find a shop when you need one."))
@@ -308,7 +308,7 @@ script MeridianBellmouth_Ibis {
             msgbox(format("From here I heard both notes. The second one made my brush jump."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("PELL looked out the window at the real sea. I wish I could paint the look on his face."))
+            msgbox(format("PELL looked out at the real sea. I wish I could paint his face then."))
         }
     }
     release
@@ -337,10 +337,10 @@ script MeridianBellmouth_Ruth {
         msgbox(format("I take the cliff road when I can see my feet. Today I stopped where I could still see that sign."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("They'll check your SIGNAL BADGE at the cliff road. I hope you like walking in fog."))
+            msgbox(format("They'll check your SIGNAL BADGE at the cliff road. Hope you like fog."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("PELL says stay on the crest. I'd take his word for it, even if you can see a shortcut."))
+            msgbox(format("PELL says stay on the crest. Take his word, even if you see a shortcut."))
         }
     }
     release
@@ -350,13 +350,13 @@ script MeridianBellmouth_Ewan {
     lock
     faceplayer
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("I've been planning to buy a bicycle since spring. So far I've picked out a bell."))
+        msgbox(format("I've meant to buy a bicycle since spring. So far I've picked a bell."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
             msgbox(format("Two notes? Mine only does one. Maybe I should buy two bicycles."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("Everyone headed east on foot. I went back and checked the price of the bell again."))
+            msgbox(format("Everyone went east on foot. I went to check the bell's price again."))
         }
     }
     release

@@ -27,7 +27,7 @@ mapscripts MeridianClayturn_MapScripts {
 }
 
 script MeridianClayturn_Arrival {
-    msgbox(format("CLAYTURN TOWN\nFollow the road north to BELLMOUTH CITY."), MSGBOX_SIGN)
+    msgbox(format("CLAYTURN TOWN\nNorth to BELLMOUTH CITY."), MSGBOX_SIGN)
 }
 
 script MeridianClayturn_South {
@@ -43,7 +43,7 @@ script MeridianClayturn_Tally {
 }
 
 script MeridianClayturn_Scale {
-    msgbox(format("The needle rests at zero. Someone wore a groove in the floor waiting for it to settle."), MSGBOX_SIGN)
+    msgbox(format("The needle rests at zero. Someone wore a groove in the floor waiting."), MSGBOX_SIGN)
 }
 
 script MeridianClayturn_Fork {
@@ -70,7 +70,7 @@ script MeridianClayturn_Rafe {
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("Got a receipt? Keep it dry all the way to BELLMOUTH CITY. I've had to read my own handwriting through a wet pocket."), MSGBOX_NPC)
     } else {
-        msgbox(format("If I miss the harbor departure I'll have a cart full of clay and nobody to feed my Mudbray. Come on, old girl. Shift your feet."), MSGBOX_NPC)
+        msgbox(format("Miss the harbor boat, and I'm stuck with clay and a hungry Mudbray.\pCome on, old girl. Shift your feet."), MSGBOX_NPC)
     }
 }
 

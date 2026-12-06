@@ -21,7 +21,7 @@ script MeridianGullsRestHeights_IonaDebrief {
     faceplayer
     if (!flag(FLAG_MERIDIAN_IONA_REMATCH_UNLOCKED)) {
         msgbox(format("IONA: I saw the rig go dark from up here. Then, for a while, I just listened to the sea. I'd almost forgotten what that sounded like."))
-        msgbox(format("Because of you and {RIVAL}, the sea sounds like itself again. Thank you, {PLAYER}."))
+        msgbox(format("Because of you and {RIVAL}, the sea sounds like itself again.\pThank you, {PLAYER}."))
         setflag(FLAG_MERIDIAN_IONA_REMATCH_UNLOCKED)
         setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 6)
         setflag(FLAG_MERIDIAN_OLD_PAIR_UNLOCKED)
@@ -34,7 +34,7 @@ script MeridianGullsRestHeights_IonaDebrief {
         special(MeridianSurveyRearmEncounters)
         msgbox(format("I'll be at the REMATCH HALL when you feel like a battle. And if you want to keep looking, LARCH will always have time for your reports."))
     } else {
-        msgbox(format("IONA: The sea sounds like itself again. I'll see you at the REMATCH HALL, all right?"))
+        msgbox(format("IONA: The sea sounds like itself again.\pI'll see you at the REMATCH HALL, all right?"))
     }
     if (!flag(FLAG_MERIDIAN_GIFT_BELDUM)) {
         call(MeridianGullsRestHeights_Beldum)
@@ -44,7 +44,7 @@ script MeridianGullsRestHeights_IonaDebrief {
 
 // Phase 7 piece 7: IONA's Beldum, after the League.
 script(local) MeridianGullsRestHeights_Beldum {
-    msgbox(format("IONA: One more thing. This Beldum drifts toward my compass whenever the needle moves.\pIt's been drifting toward you since you landed. I think it's made up its mind.\pWill you take it?"), MSGBOX_YESNO)
+    msgbox(format("IONA: One more thing.\pThis Beldum drifts toward my compass whenever the needle moves.\pIt's been drifting toward you since you landed. I think it's made up its mind.\pWill you take it?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO) {
         msgbox(format("IONA: All right. It'll stay up here with me until you change your mind."))
         return
@@ -76,7 +76,7 @@ script MeridianGullsRestHeights_SurveyGuide {
     lock
     faceplayer
     if (!flag(FLAG_MERIDIAN_FULL_MOON_SURVEY_STARTED)) {
-        msgbox(format("{RIVAL}: I had that dream too. A black wave rolls in, and then I'm wide awake!\pLARCH says a Pokémon with bright wings comes here when the moon is full. Want to wait for moonrise with me?"), MSGBOX_YESNO)
+        msgbox(format("{RIVAL}: I had that dream too. A black wave rolls in, then I wake up!\pLARCH says a Pokémon with bright wings comes here when the moon is full. Want to wait for moonrise with me?"), MSGBOX_YESNO)
         if (var(VAR_RESULT) == YES) {
             closemessage
             fadescreenswapbuffers(FADE_TO_BLACK)
@@ -102,7 +102,7 @@ script MeridianGullsRestHeights_SurveyGuide {
         setvar(VAR_0x8004, MERIDIAN_SURVEY_DARKRAI)
         specialvar(VAR_RESULT, MeridianSurveyEncounterSeen)
         if (var(VAR_RESULT) == TRUE) {
-            msgbox(format("{RIVAL}: You faced Darkrai? The Lunar Feather's light lifted the nightmares off the whole island.\pLook… the windows are going dark, one by one. Everyone's finally getting some sleep!\pPROF. LARCH has new notes waiting at his lab in SEABELL TOWN. And tomorrow, let's see how FARWATER SHOALS is doing, east of here."))
+            msgbox(format("{RIVAL}: You faced Darkrai? The Lunar Feather's light lifted the nightmares off the whole island.\pLook… the windows are going dark one by one. Everyone's finally asleep!\pPROF. LARCH has new notes waiting at his lab in SEABELL TOWN. And tomorrow, let's see how FARWATER SHOALS is doing, east of here."))
             closemessage
             fadescreenswapbuffers(FADE_TO_BLACK)
             setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 4)

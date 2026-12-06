@@ -11,7 +11,7 @@ script MeridianCopperholdHouse_Parent {
 }
 
 script MeridianCopperholdHouse_Child {
-    msgbox(format("When I grow up, I'm going to ride the tram all day long!\pDad says the Pokémon he wants for our Horsea lives by the WRACKYARD power lines.\pUp and down, up and down… forever!"), MSGBOX_NPC)
+    msgbox(format("When I grow up, I'm going to ride the tram all day long!\pDad says the Pokémon he wants for our Horsea lives near WRACKYARD.\pUp and down, up and down… forever!"), MSGBOX_NPC)
 }
 
 script MeridianCopperholdHouse_Television {
@@ -40,7 +40,7 @@ script(local) MeridianCopperholdHouse_TradeWrong {
 }
 
 text MeridianCopperholdHouse_TradeAsk {
-    format("The kids caught a Horsea at the harbor. It came up clutching this shiny scale!\pBut a {STR_VAR_1} would help me find breaks in the tram cables. Would you trade your {STR_VAR_1} for my {STR_VAR_2}?")
+    format("The kids caught a Horsea at the harbor. It came up clutching this shiny scale!\pBut a {STR_VAR_1} would help me find breaks in the tram cables.\pWould you trade your {STR_VAR_1} for my {STR_VAR_2}?")
 }
 
 text MeridianCopperholdHouse_TradeDone {

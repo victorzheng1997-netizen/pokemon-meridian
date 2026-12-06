@@ -26,7 +26,7 @@ script MeridianSaltwick_Neri {
         } elif (flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
             msgbox(format("NORA: That's the east reading, thanks! Now I need the west one.\pCheck the tide gauge at the LANTERN TOWN end of the bridge."))
         } else {
-            msgbox(format("NORA: Helping with the survey? Wonderful, I could use a young pair of legs!\pThere's a tide gauge at each end of LANTERN BRIDGE on ROUTE 2. Bring me both readings, and we'll see what they say."))
+            msgbox(format("NORA: Helping with the survey? Lovely, I could use young legs!\pThere's a tide gauge at each end of LANTERN BRIDGE on ROUTE 2.\pBring me both readings, and we'll see what they say."))
         }
     }
     if (flag(FLAG_BADGE01_GET) && !flag(FLAG_MERIDIAN_DEXNAV_GET)) {
@@ -47,9 +47,9 @@ script(local) MeridianSaltwick_NextStep {
     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
         msgbox(format("NORA: A brand-new gauge in REEDBUD TOWN, and not a single mark? Hmph! I'll ask LARCH who signed for it.\pYou'd better see it for yourself. Climb the ladder by the logbook to TIDETOP TRAIL, then keep heading east to REEDBUD TOWN."))
     } elif (flag(FLAG_BADGE01_GET)) {
-        msgbox(format("NORA: A SHOAL BADGE! GEMMA doesn't hand those out lightly, you know.\pShow it to the warden in TIDEPOOL CAVE, northeast of town. Then see what the old logbook on the high shelf has to say."))
+        msgbox(format("NORA: A SHOAL BADGE! GEMMA doesn't hand those out lightly, you know.\pShow it to the warden in TIDEPOOL CAVE, northeast of town.\pThen see what the old logbook on the high shelf has to say."))
     } else {
-        msgbox(format("NORA: Seven marks, then nothing… I want a look at the old survey logbook. It's on the high shelf in TIDEPOOL CAVE, northeast of town.\pOnly SHOAL BADGE holders can go up there. GEMMA's GYM is north of the square.\pShe loves Rock types. A Shellos from the cave or a Shroomish from ROUTE 2 could give her a nasty surprise!"))
+        msgbox(format("NORA: Seven marks, then nothing… I want a look at the old survey logbook. It's on the high shelf in TIDEPOOL CAVE, northeast of town.\pYou need the SHOAL BADGE to go up. GEMMA's GYM is north of the square.\pShe loves Rock types. A Shellos from the cave or a Shroomish from ROUTE 2 could give her a nasty surprise!"))
     }
 }
 

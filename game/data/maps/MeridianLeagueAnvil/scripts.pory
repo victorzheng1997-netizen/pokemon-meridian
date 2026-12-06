@@ -23,7 +23,7 @@ script MeridianLeagueAnvil_Anvil {
     faceplayer
     if (!flag(FLAG_DEFEATED_ELITE_4_SIDNEY)) {
         playbgm(MUS_ENCOUNTER_ELITE_FOUR, FALSE)
-        msgbox(format("ANVIL OSSA: Ever mend a gate in the rain? Steel has a sound when it settles right. Let's hear what your team sounds like."))
+        msgbox(format("ANVIL OSSA: Ever mend a gate in the rain?\pSteel sounds different when it settles right. Let's hear your team."))
         trainerbattle_no_intro(TRAINER_SIDNEY, MeridianLeagueAnvil_Defeat)
         setflag(FLAG_DEFEATED_ELITE_4_SIDNEY)
         call(PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles)

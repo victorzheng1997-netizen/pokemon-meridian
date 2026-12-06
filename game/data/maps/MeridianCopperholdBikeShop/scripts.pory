@@ -32,7 +32,7 @@ script MeridianCopperholdBikeShop_Mechanic {
                 setflag(FLAG_MERIDIAN_GIFT_LARVITAR_EGG)
                 msgbox(format("There you go. Give it a few miles. The scarf can go back with the next crate."))
             } else {
-                msgbox(format("Your party's full. I'll keep it warm in the scarf. Come back when you have room."))
+                msgbox(format("Your party's full. I'll keep it warm in the scarf till you have room."))
             }
         } else {
             msgbox(format("That's all right. It's warm enough here."))

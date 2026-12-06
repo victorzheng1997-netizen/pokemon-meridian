@@ -19,7 +19,7 @@ text MeridianSalvageBargeDeck_ToveLost {
 
 script MeridianSalvageBargeDeck_Hob {
     trainerbattle_single(TRAINER_MERIDIAN_BARGE_HOB, MeridianSalvageBargeDeck_HobIntro, MeridianSalvageBargeDeck_HobLost)
-    msgbox(format("I joined up to haul scrap. Today they had me carry the same locked box three times."), MSGBOX_NPC)
+    msgbox(format("I joined to haul scrap. Today I carried the same locked box three times."), MSGBOX_NPC)
 }
 
 text MeridianSalvageBargeDeck_HobIntro {

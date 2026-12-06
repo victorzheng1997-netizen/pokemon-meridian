@@ -12,7 +12,7 @@ script BellmouthMuseum_ExpShare {
             giveitem(ITEM_EXP_SHARE, 1)
             if (var(VAR_RESULT) == TRUE) {
                 setflag(FLAG_MERIDIAN_BELLMOUTH_EXP_SHARE_CLAIMED)
-                msgbox(format("Use Exp. Share in your Bag to switch it on or off. You can change it in OPTIONS, too."))
+                msgbox(format("Use Exp. Share in your Bag to switch it on or off. OPTIONS works, too."))
             } else {
                 msgbox(format("Your Bag's full. I'll keep it at the desk until you've got room."))
             }
@@ -60,10 +60,10 @@ script MeridianBellmouthMuseum_Umi {
         msgbox(format("Read the little note next to the bell. Everyone reads the dates and walks right past the pillow.\pIf you dig up a fossil in the CLAY RIDGES, bring it in after you earn ORRIN's BADGE."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("Children always try the long note first. Try stopping them once they've started."))
+            msgbox(format("Kids always try the long note first. Just try to stop them!"))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("Someone asked for the WRACKFORD PORT chart in a hurry. I made them take a dry copy."))
+            msgbox(format("Someone needed the WRACKFORD PORT chart fast. I gave them a dry copy."))
         }
     }
     release
@@ -90,7 +90,7 @@ script BellmouthMuseum_StormBell {
 }
 
 script BellmouthMuseum_Homecoming {
-    msgbox(format("Nine boats went out that spring morning. The last one came in after dark.\pThe keeper wrote SAFE beside each name. Next to the last one: Kettle's still hot."), MSGBOX_SIGN)
+    msgbox(format("Nine boats went out that spring morning. The last came in after dark.\pThe keeper wrote SAFE beside each name. Next to the last one: Kettle's still hot."), MSGBOX_SIGN)
 }
 
 script(local) MeridianBellmouthMuseum_Fossil {

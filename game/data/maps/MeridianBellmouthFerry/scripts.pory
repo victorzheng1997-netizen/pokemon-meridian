@@ -16,7 +16,7 @@ script MeridianBellmouthFerry_Doss {
     lock
     faceplayer
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("I can tell you what's wrong with a boat by the smell. This office smells like soap."))
+        msgbox(format("I can smell what's wrong with a boat. This office smells like soap."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
             msgbox(format("The call from the GYM reminds me how quiet it gets when the engine cuts."))

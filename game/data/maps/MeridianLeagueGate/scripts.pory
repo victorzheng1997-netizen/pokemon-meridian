@@ -79,7 +79,7 @@ script MeridianLeagueGate_BadgeCheck {
     lockall
     call(MeridianLeagueGate_HasBadges)
     if (var(VAR_RESULT) == TRUE) {
-        msgbox(format("All eight BADGES. Take a good look back at the road you walked. Then go on through."))
+        msgbox(format("All eight BADGES. Look back at the road you walked. Then go on through."))
         setflag(FLAG_TEMP_2)
     } else {
         msgbox(format("Come back when you've earned all eight BADGES. We'll be here."))

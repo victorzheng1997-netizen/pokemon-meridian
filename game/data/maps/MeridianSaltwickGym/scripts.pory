@@ -11,7 +11,7 @@ script MeridianSaltwickGym_Mica {
     if (!flag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)) {
         call(MeridianSaltwickGym_GiveRockTomb)
     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("GEMMA: A brand-new gauge that never made a mark? That's not right.\pThe ladder by the logbook goes up to TIDETOP TRAIL. Follow it east to REEDBUD TOWN and see that gauge for yourself."))
+        msgbox(format("GEMMA: A brand-new gauge that never made a mark? That's not right.\pThe ladder by the logbook goes up to TIDETOP TRAIL.\pFollow it east to REEDBUD TOWN and see that gauge for yourself."))
     } else {
         msgbox(format("GEMMA: Still here? That BADGE opens the high shelf in TIDEPOOL CAVE, northeast of town.\pGo on, there's a survey logbook up there waiting for you."))
     }
@@ -67,7 +67,7 @@ script MeridianSaltwickGym_Ellis {
 }
 
 text MeridianSaltwickGym_EllisIntro {
-    format("Hauled a rock up from TIDEPOOL CAVE. Halfway home, it started chewing on my pickaxe!\pCome on out, Aron!")
+    format("I hauled a rock out of TIDEPOOL CAVE. Then it ate my pickaxe!\pCome on out, Aron!")
 }
 
 text MeridianSaltwickGym_EllisLost {

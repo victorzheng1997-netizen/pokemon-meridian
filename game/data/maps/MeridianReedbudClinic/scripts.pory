@@ -7,7 +7,7 @@ mapscripts MeridianReedbudClinic_MapScripts {
 script MeridianReedbudClinic_Nurse {
     lock
     faceplayer
-    msgbox(format("Welcome to the REEDBUD TOWN POKéMON CENTER. Would you like to rest your Pokémon?"), MSGBOX_YESNO)
+    msgbox(format("Welcome to the REEDBUD TOWN POKéMON CENTER.\pWould you like to rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         closemessage
         incrementgamestat(GAME_STAT_USED_POKECENTER)

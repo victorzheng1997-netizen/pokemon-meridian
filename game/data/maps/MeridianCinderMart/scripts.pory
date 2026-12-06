@@ -27,7 +27,7 @@ script MeridianCinderMart_Clerk {
             msgbox(format("Your Bag's full. I'll hold them here till you've made room."))
         }
     }
-    message(format("Burn Heals are up front. A crate of evolution items just came in off the boat."))
+    message(format("Burn Heals are up front. Evolution items just came in off the boat."))
     waitmessage
     pokemart(MeridianCinderMart_Stock)
     msgbox(format("Mind the heat off the bricks!"))

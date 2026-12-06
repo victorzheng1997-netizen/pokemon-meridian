@@ -156,7 +156,7 @@ text MeridianColdrunGym_PetraLost {
 
 script MeridianColdrunGym_Elsie {
     trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE, MeridianColdrunGym_ElsieIntro, MeridianColdrunGym_ElsieLost)
-    msgbox(format("The summer intake's shut all winter. I only come over here to watch the ice form."), MSGBOX_NPC)
+    msgbox(format("The summer intake's shut all winter. I come here to watch the ice form."), MSGBOX_NPC)
 }
 
 text MeridianColdrunGym_ElsieIntro {
@@ -182,7 +182,7 @@ text MeridianColdrunGym_NeveLost {
 
 script MeridianColdrunGym_Ross {
     trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS, MeridianColdrunGym_RossIntro, MeridianColdrunGym_RossLost)
-    msgbox(format("My Snorunt loves this corner. The draft from the spillway keeps it nice and frosty."), MSGBOX_NPC)
+    msgbox(format("My Snorunt loves this corner. The spillway keeps it nice and frosty."), MSGBOX_NPC)
 }
 
 text MeridianColdrunGym_RossIntro {
@@ -195,7 +195,7 @@ text MeridianColdrunGym_RossLost {
 
 script MeridianColdrunGym_Vail {
     trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL, MeridianColdrunGym_VailIntro, MeridianColdrunGym_VailLost)
-    msgbox(format("PETRA's Walrein holds a Sitrus Berry. Hit it hard, then hit it again before it eats."), MSGBOX_NPC)
+    msgbox(format("PETRA's Walrein holds a Sitrus Berry. Hit hard before it eats!"), MSGBOX_NPC)
 }
 
 text MeridianColdrunGym_VailIntro {

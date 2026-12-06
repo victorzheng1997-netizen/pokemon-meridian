@@ -129,7 +129,7 @@ text MeridianCauseway_InletFisherLost {
 script MeridianCauseway_SandbarFisher {
     trainerbattle_single(TRAINER_MERIDIAN_SANDBAR_FISHER, MeridianCauseway_SandbarFisherIntro, MeridianCauseway_SandbarFisherLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_SANDBAR_FISHER, MeridianCauseway_SandbarFisherRematchIntro, MeridianCauseway_SandbarFisherLost)
-    msgbox(format("See the ripples coming off the bridge posts? I try to land my line just past them."), MSGBOX_NPC)
+    msgbox(format("See the ripples off the bridge posts? I land my line just past them."), MSGBOX_NPC)
 }
 
 text MeridianCauseway_SandbarFisherIntro {

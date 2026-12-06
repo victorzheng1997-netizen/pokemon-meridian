@@ -111,7 +111,7 @@ script MeridianWrackford_FlyRival {
 
 script(local) MeridianWrackford_FlyRivalGive {
     if (flag(FLAG_MERIDIAN_FLY_RECEIVED)) {
-        msgbox(format("{RIVAL}: Go on, try it! Rockruff wants to see something fly that isn't a Wingull."))
+        msgbox(format("{RIVAL}: Try it! Rockruff wants to see something fly that isn't a Wingull."))
         releaseall
         end
     }
@@ -129,7 +129,7 @@ script(local) MeridianWrackford_FlyRivalGive {
             msgbox(format("{RIVAL}: Oh! LARCH asked after you, too. Fly home and say hello sometime!"))
         }
     } else {
-        msgbox(format("{RIVAL}: Your Bag's stuffed! Make some room and come find me. I'll be right here."))
+        msgbox(format("{RIVAL}: Your Bag's full! Make some room, then come find me."))
     }
     releaseall
 }

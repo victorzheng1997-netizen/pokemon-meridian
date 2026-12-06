@@ -57,7 +57,7 @@ script MeridianCinderGym_TildaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("TILDA: Ha! You kept your head when it got hot. Hop down the ledge on your way out, will you?\pNow, about that drum. I've seen VANE's seal on shipping papers from BELLMOUTH CITY.\pYour BADGE opens KILN ROAD north of town. Follow it to BELLMOUTH CITY's shipping office."))
+    msgbox(format("TILDA: Ha! You kept your head when it got hot. Hop down the ledge on your way out, will you?\pNow, about that drum.\pI've seen VANE's seal on shipping papers from BELLMOUTH CITY.\pYour BADGE opens KILN ROAD north of town. Follow it to BELLMOUTH CITY's shipping office."))
     call(MeridianCinderGym_GiveTM)
     release
 }

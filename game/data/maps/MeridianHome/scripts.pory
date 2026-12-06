@@ -11,7 +11,7 @@ script MeridianHome_Mara {
         } elif (flag(FLAG_BADGE01_GET)) {
             msgbox(format("AUNT JUNE: Look at you, with BADGES and everything! Your team looks proud enough to burst.\pThere, all rested up. Come home whenever you need a breather."))
         } else {
-            msgbox(format("AUNT JUNE: There! You two look much better. Come home whenever you need a rest."))
+            msgbox(format("AUNT JUNE: There, all better! Come home whenever you need a rest."))
         }
     } else {
         msgbox(format("AUNT JUNE: Morning, sleepyhead! Your mom's cargo boat is due home this week.\pPROF. LARCH came knocking before I'd even put the kettle on.\pHis lab's the big building just north of the beacon. Go see what he needs."))

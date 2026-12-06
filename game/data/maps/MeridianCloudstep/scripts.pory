@@ -5,7 +5,7 @@ script MeridianCloudstep_West {
 }
 
 script MeridianCloudstep_Overlook {
-    msgbox(format("WIND SHELTER\pWhen the flakes blow sideways, rest here. The trail bends uphill to the northeast."), MSGBOX_SIGN)
+    msgbox(format("WIND SHELTER\pRest here in a snowstorm. The trail bends uphill to the northeast."), MSGBOX_SIGN)
 }
 
 script MeridianCloudstep_East {
@@ -75,7 +75,7 @@ text MeridianCloudstep_YaraLost {
 script MeridianCloudstep_Torin {
     trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_TORIN, MeridianCloudstep_TorinIntro, MeridianCloudstep_TorinLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_CLOUDSTEP_TORIN, MeridianCloudstep_TorinRematchIntro, MeridianCloudstep_TorinLost)
-    msgbox(format("Snover hide in grass like this, right below the snow line. Listen for the rustle."), MSGBOX_NPC)
+    msgbox(format("Snover hide in grass below the snow line. Listen for the rustle."), MSGBOX_NPC)
 }
 
 text MeridianCloudstep_TorinIntro {
@@ -89,7 +89,7 @@ text MeridianCloudstep_TorinLost {
 script MeridianCloudstep_Maeve {
     trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_MAEVE, MeridianCloudstep_MaeveIntro, MeridianCloudstep_MaeveLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_CLOUDSTEP_MAEVE, MeridianCloudstep_MaeveRematchIntro, MeridianCloudstep_MaeveLost)
-    msgbox(format("If the snow ever buries the trail, look for the stone stairs. We keep those clear."), MSGBOX_NPC)
+    msgbox(format("If snow buries the trail, look for the stone stairs. We keep those clear."), MSGBOX_NPC)
 }
 
 text MeridianCloudstep_MaeveIntro {
@@ -117,7 +117,7 @@ text MeridianCloudstep_LeifLost {
 script MeridianCloudstep_Sonja {
     trainerbattle_single(TRAINER_MERIDIAN_CLOUDSTEP_SONJA, MeridianCloudstep_SonjaIntro, MeridianCloudstep_SonjaLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_CLOUDSTEP_SONJA, MeridianCloudstep_SonjaRematchIntro, MeridianCloudstep_SonjaLost)
-    msgbox(format("PETRA runs COLDRUN's GYM. Her Ice types hit hard, so bring something that hits back."), MSGBOX_NPC)
+    msgbox(format("PETRA runs COLDRUN's GYM. Her Ice types hit hard, so hit back harder."), MSGBOX_NPC)
 }
 
 text MeridianCloudstep_SonjaIntro {

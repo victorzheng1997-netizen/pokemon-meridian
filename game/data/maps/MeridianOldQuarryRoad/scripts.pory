@@ -28,9 +28,9 @@ script MeridianOldQuarryRoad_Foreman {
     lock
     faceplayer
     if (!flag(FLAG_BADGE03_GET)) {
-        msgbox(format("The quarry crew packed up years ago, but I still check this road every morning.\pShow me your KILN BADGE and I'll let you through."), MSGBOX_DEFAULT)
+        msgbox(format("The quarry closed years ago. I still check this road every morning.\pShow me your KILN BADGE and I'll let you through."), MSGBOX_DEFAULT)
     } elif (!flag(FLAG_ITEM_MERIDIAN_QUARRY_FOREMAN_REPEL)) {
-        msgbox(format("The road's clear, but the grass by the old winch is crawling. Take this for the walk."), MSGBOX_DEFAULT)
+        msgbox(format("The road's clear, but the grass by the old winch is crawling. Take this."), MSGBOX_DEFAULT)
         giveitem(ITEM_SUPER_REPEL)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_ITEM_MERIDIAN_QUARRY_FOREMAN_REPEL)
@@ -108,7 +108,7 @@ script MeridianOldQuarryRoad_Marn {
 }
 
 text MeridianOldQuarryRoad_MarnIntro {
-    format("Carkol got to the top first. It's warm, at least. Want a battle while I catch my breath?")
+    format("Carkol beat me to the top. It's warm, at least. A battle while I rest?")
 }
 
 text MeridianOldQuarryRoad_MarnLost {

@@ -32,7 +32,7 @@ script MeridianSignalTower4F_Rafe {
 }
 
 text MeridianSignalTower4F_RafeIntro {
-    format("Wind's picking up again. Give me something to do while the needle settles?")
+    format("Wind's picking up again. Battle me while the needle settles?")
 }
 
 text MeridianSignalTower4F_RafeLost {

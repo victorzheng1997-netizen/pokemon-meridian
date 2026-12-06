@@ -5,7 +5,7 @@ mapscripts MeridianColdrunPass_MapScripts {
 }
 
 script MeridianColdrunPass_Crew {
-    msgbox(format("Easy! The pass is still under clearance. Ice on every ledge from here to the tunnel.\pPETRA signs off on who goes up. Earn her GLACIER BADGE and I'll wave you through."), MSGBOX_NPC)
+    msgbox(format("Easy! The pass is closed. There's ice on every ledge up to the tunnel.\pPETRA decides who goes up. Earn her GLACIER BADGE first."), MSGBOX_NPC)
 }
 
 script MeridianColdrunPass_Sign {
@@ -16,7 +16,7 @@ script MeridianColdrunPass_FallsSign {
     if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 1) {
         setvar(VAR_0x8004, MERIDIAN_SURVEY_GAUGE_COLDRUN)
         special(MeridianSurveyRecordGauge)
-        msgbox(format("Frost creeps over the dial before your eyes! A pale blue wing dips behind the rocks…"), MSGBOX_SIGN)
+        msgbox(format("Frost creeps over the dial! A pale blue wing dips behind the rocks…"), MSGBOX_SIGN)
         call(MeridianColdrunPass_ArticunoVisibility)
         if (!flag(FLAG_MERIDIAN_SURVEY_HIDE_A)) {
             addobject(LOCALID_MERIDIAN_SURVEY_ARTICUNO)

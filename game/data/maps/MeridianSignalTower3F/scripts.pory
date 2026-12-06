@@ -40,7 +40,7 @@ script MeridianSignalTower3F_WatchLog {
 
 script MeridianSignalTower3F_Brant {
     trainerbattle_single(TRAINER_MERIDIAN_SIGNAL_TOWER_BRANT, MeridianSignalTower3F_BrantIntro, MeridianSignalTower3F_BrantLost)
-    msgbox(format("When the storm clears, you can see right down the ridge from these windows."), MSGBOX_NPC)
+    msgbox(format("When the storm clears, you can see right down the ridge from here."), MSGBOX_NPC)
 }
 
 text MeridianSignalTower3F_BrantIntro {
@@ -53,7 +53,7 @@ text MeridianSignalTower3F_BrantLost {
 
 script MeridianSignalTower3F_Astrid {
     trainerbattle_single(TRAINER_MERIDIAN_SIGNAL_TOWER_ASTRID, MeridianSignalTower3F_AstridIntro, MeridianSignalTower3F_AstridLost)
-    msgbox(format("PELL's right by the console. That static's been driving him up the wall all afternoon."), MSGBOX_NPC)
+    msgbox(format("PELL's by the console. The static's been driving him up the wall."), MSGBOX_NPC)
 }
 
 text MeridianSignalTower3F_AstridIntro {

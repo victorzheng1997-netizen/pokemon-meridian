@@ -2,7 +2,7 @@ mapscripts MeridianSignalTower2F_MapScripts {}
 
 script MeridianSignalTower2F_Lark {
     trainerbattle_single(TRAINER_MERIDIAN_SIGNAL_TOWER_LARK, MeridianSignalTower2F_LarkIntro, MeridianSignalTower2F_LarkLost)
-    msgbox(format("The stairs to 3F are up past the west rail. Keep a hand on it when the lights flicker!"), MSGBOX_NPC)
+    msgbox(format("The stairs to 3F are past the west rail. Hold on when the lights flicker!"), MSGBOX_NPC)
 }
 
 text MeridianSignalTower2F_LarkIntro {

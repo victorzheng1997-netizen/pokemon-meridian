@@ -79,7 +79,7 @@ script MeridianBellmouthGym_Rue {
 }
 
 text MeridianBellmouthGym_RueIntro {
-    format("My Taillow knows these turns by heart. Even in thick fog, she never clips a wing!")
+    format("My Taillow knows every turn here. Even in fog, she never clips a wing!")
 }
 
 text MeridianBellmouthGym_RueLost {
@@ -88,7 +88,7 @@ text MeridianBellmouthGym_RueLost {
 
 script MeridianBellmouthGym_Nico {
     trainerbattle_single(TRAINER_MERIDIAN_GYM_NICO, MeridianBellmouthGym_NicoIntro, MeridianBellmouthGym_NicoLost, MeridianBellmouthGym_Brighten)
-    msgbox(format("I write down what worked after every battle. Today? I ought to take more notes."), MSGBOX_NPC)
+    msgbox(format("I write down what worked after every battle. Today? I need more notes."), MSGBOX_NPC)
 }
 
 text MeridianBellmouthGym_NicoIntro {
@@ -169,7 +169,7 @@ text MeridianBellmouthGym_FiaLost {
 
 script MeridianBellmouthGym_Bramley {
     trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_ORRIN_BRAMLEY, MeridianBellmouthGym_BramleyIntro, MeridianBellmouthGym_BramleyLost, MeridianBellmouthGym_Brighten)
-    msgbox(format("My Meowth waits on the wharf when I fish. I always know who's eaten the bait."), MSGBOX_NPC)
+    msgbox(format("My Meowth sits by me when I fish. I always know who ate the bait."), MSGBOX_NPC)
 }
 
 text MeridianBellmouthGym_BramleyIntro {

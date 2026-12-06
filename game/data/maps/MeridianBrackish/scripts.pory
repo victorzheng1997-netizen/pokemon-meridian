@@ -3,7 +3,7 @@ mapscripts MeridianBrackish_MapScripts {}
 script MeridianBrackish_Pip {
     trainerbattle_single(TRAINER_MERIDIAN_PIP, MeridianBrackish_PipIntro, MeridianBrackish_PipLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_PIP, MeridianBrackish_PipRematchIntro, MeridianBrackish_PipLost)
-    msgbox(format("When the grass gets damp, Surskit come out like they're late for something. I look down before I put my feet anywhere."), MSGBOX_NPC)
+    msgbox(format("When the grass gets damp, Surskit come out like they're late for something.\pI look down before I put my feet anywhere."), MSGBOX_NPC)
 }
 
 text MeridianBrackish_PipIntro {

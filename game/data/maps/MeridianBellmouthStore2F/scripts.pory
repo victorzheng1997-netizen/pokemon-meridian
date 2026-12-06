@@ -17,13 +17,13 @@ script MeridianBellmouthStore2F_Idra {
     lock
     faceplayer
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("If you're going fishing, the Net Balls are up here. I should have put that sign downstairs."))
+        msgbox(format("Fishing? Net Balls are up here. That sign belongs downstairs."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
             msgbox(format("Drills are over. Got enough to get from here to your next bed?"))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("Take what you can spare room for. FOGHORN WALK has no counter halfway along."))
+            msgbox(format("Take what you can carry. FOGHORN WALK has no counter halfway along."))
         }
     }
     pokemart(BellmouthStore2F_Stock)

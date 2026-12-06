@@ -29,7 +29,7 @@ script MeridianFogwatch_KeepersSign {
 }
 
 script MeridianFogwatch_SignalKeeper {
-    msgbox(format("Fog hides the shore long before a boat can see our lamp.\pBut sound carries over water. When the horn calls, crews know where the rocks begin."), MSGBOX_NPC)
+    msgbox(format("Fog hides the shore long before a boat can see our lamp.\pSound carries over water. The horn tells crews where the rocks begin."), MSGBOX_NPC)
 }
 
 script MeridianFogwatch_Fisher {
@@ -49,5 +49,5 @@ script MeridianFogwatch_Gardener {
 }
 
 script MeridianFogwatch_GateVillager {
-    msgbox(format("Welcome to FOGWATCH!\pThe market's just up the road. Keep going east and you'll reach WRACKFORD PORT."), MSGBOX_NPC)
+    msgbox(format("Welcome to FOGWATCH!\pThe market's just up the road. Keep east to reach WRACKFORD PORT."), MSGBOX_NPC)
 }

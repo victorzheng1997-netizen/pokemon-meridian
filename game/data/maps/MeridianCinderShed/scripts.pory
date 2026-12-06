@@ -9,7 +9,7 @@ mapscripts MeridianCinderShed_MapScripts {
 
 script MeridianCinderShed_Manifest {
     lockall
-    msgbox(format("SHIPPING LIST\pREEDBUD TOWN and SEDGE FLATS. Both old paper drums tested and working. Both replaced on orders from SLUICE RECLAMATION."))
+    msgbox(format("SHIPPING LIST\pREEDBUD TOWN and SEDGE FLATS. Both old paper drums tested and working.\pBoth replaced on orders from SLUICE RECLAMATION."))
     if (!flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
         playse(SE_PIN)
         applymovement(LOCALID_MERIDIAN_RUSK, moves(walk_down, walk_left, walk_down * 2, walk_left * 3, walk_up * 2, face_left))
@@ -27,12 +27,12 @@ script MeridianCinderShed_Rusk {
     if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
         msgbox(format("RUSK: The orders came signed from BELLMOUTH CITY. I just swap the parts and make sure the crew gets paid.\pAsk the bosses back in BELLMOUTH CITY if you want to know more."), MSGBOX_NPC)
     } else {
-        msgbox(format("Here about a return? The shipping list is on the work bench. Leave it flat when you're done. I still have crates to count."), MSGBOX_NPC)
+        msgbox(format("Here about a return? The shipping list is on the work bench.\pLeave it flat when you're done. I still have crates to count."), MSGBOX_NPC)
     }
 }
 
 script MeridianCinderShed_Equipment {
-    msgbox(format("New gauge heads sit in padded slots. Each one carries the same brass SLUICE seal."), MSGBOX_SIGN)
+    msgbox(format("New gauge heads sit in padded slots. Each has the same brass SLUICE seal."), MSGBOX_SIGN)
 }
 
 script MeridianCinderShed_TM_WillOWisp {

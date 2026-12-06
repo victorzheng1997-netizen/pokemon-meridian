@@ -12,7 +12,7 @@ script MeridianDrownedGaugeB1F_Tarn {
 }
 
 text MeridianDrownedGaugeB1F_TarnIntro {
-    format("I drew the short straw. That means I keep watch down here, wet boots and all!")
+    format("I drew the short straw, so I keep watch down here. Wet boots and all!")
 }
 
 text MeridianDrownedGaugeB1F_TarnLost {
@@ -42,7 +42,7 @@ script MeridianDrownedGaugeB1F_Carys {
 }
 
 text MeridianDrownedGaugeB1F_CarysIntro {
-    format("Did you come all this way for the pump? I came down here for a little peace and quiet.")
+    format("Came all this way for the pump? I came down for some peace and quiet.")
 }
 
 text MeridianDrownedGaugeB1F_CarysLost {

@@ -1,7 +1,7 @@
 mapscripts MeridianFogwatchNetLoft_MapScripts {}
 
 script MeridianFogwatchNetLoft_RopeMaker {
-    msgbox(format("Hang a net up wet and it'll still be damp at dawn. That's why we keep the windows open."), MSGBOX_NPC)
+    msgbox(format("A wet net is still damp at dawn. That's why the windows stay open."), MSGBOX_NPC)
 }
 
 script MeridianFogwatchNetLoft_Apprentice {

@@ -29,7 +29,7 @@ script MeridianStormStation1F_Oren {
 }
 
 text MeridianStormStation1F_OrenIntro {
-    format("My sister fishes out of SEABELL. She got two extra days on the water this week. That's what this board means to me.")
+    format("My sister fishes out of SEABELL. She got two more days at sea this week.\pThat's what this board means to me.")
 }
 
 text MeridianStormStation1F_OrenLost {

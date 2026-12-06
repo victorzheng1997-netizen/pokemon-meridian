@@ -81,7 +81,7 @@ script MeridianCrownLanding_Dockhand {
     } elif (flag(FLAG_MERIDIAN_TRENCH_CLEARANCE)) {
         msgbox(format("IONA cleared you for the trench? Then you'll need to swim it. Nothing that floats is going out there."), MSGBOX_NPC)
     } else {
-        msgbox(format("See those waves past the lamp? That's VICTORY STRAIT. Nobody's crossed it in weeks."), MSGBOX_NPC)
+        msgbox(format("See the waves past the lamp? VICTORY STRAIT. No one's crossed in weeks."), MSGBOX_NPC)
     }
 }
 
@@ -109,7 +109,7 @@ text MeridianCrownLanding_FinnLost {
 }
 
 script MeridianCrownLanding_Shopper {
-    msgbox(format("The LATE MARKET up here never closes before midnight. Sailors keep strange hours!"), MSGBOX_NPC)
+    msgbox(format("The LATE MARKET never closes before midnight. Sailors keep strange hours!"), MSGBOX_NPC)
 }
 
 script MeridianCrownLanding_Lamplighter {
@@ -124,7 +124,7 @@ script MeridianCrownLanding_Fisher {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("First cast since the rain, and something bit. I nearly dropped my rod!"), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_TRENCH_CLEARANCE)) {
-        msgbox(format("Out over HUSH TRENCH the water goes flat and quiet. No birds, no fish. Just quiet."), MSGBOX_NPC)
+        msgbox(format("Over HUSH TRENCH the water goes flat. No birds, no fish. Just quiet."), MSGBOX_NPC)
     } else {
         msgbox(format("Not a bite all week. The fish have gone deep, and they don't come up."), MSGBOX_NPC)
     }
@@ -139,7 +139,7 @@ script MeridianCrownLanding_Deckhand {
 }
 
 script MeridianCrownLanding_Girl {
-    msgbox(format("My grandpa says CROWN LANDING is where every journey on the coast ends. Or starts!"), MSGBOX_NPC)
+    msgbox(format("Grandpa says every coast journey ends at CROWN LANDING. Or starts!"), MSGBOX_NPC)
 }
 
 script MeridianCrownLanding_Hiker {

@@ -59,7 +59,7 @@ script(local) MeridianCrownLandingFerryOffice_Ticket {
 
 script MeridianCrownLandingFerryOffice_Sailor {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("A Wingull landed on the roof this morning. I've missed being woken up like that."), MSGBOX_NPC)
+        msgbox(format("A Wingull woke me from the roof this morning. I've missed that."), MSGBOX_NPC)
     } else {
         msgbox(format("Twenty years on these boats, and I've never seen the sea this angry. Something's stirring it up."), MSGBOX_NPC)
     }

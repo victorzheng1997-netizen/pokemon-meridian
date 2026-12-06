@@ -39,7 +39,7 @@ script(local) MeridianWrackfordGym_GiveTM {
     giveitem(ITEM_TM_WATER_PULSE)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED)
-        msgbox(format("Water Pulse can leave a foe confused. Try it next time the tide turns against you."))
+        msgbox(format("Water Pulse can leave a foe confused. Try it when the tide turns on you."))
     } else {
         msgbox(format("Your Bag's full. I'll keep the TM here for you."))
     }

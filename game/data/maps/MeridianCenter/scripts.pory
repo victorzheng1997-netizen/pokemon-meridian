@@ -7,7 +7,7 @@ mapscripts MeridianCenter_MapScripts {
 script MeridianCenter_Nurse {
     lock
     faceplayer
-    msgbox(format("Welcome to the LANTERN TOWN POKéMON CENTER. Would you like to rest your Pokémon?"), MSGBOX_YESNO)
+    msgbox(format("Welcome to the LANTERN TOWN POKéMON CENTER.\pWould you like to rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         closemessage
         incrementgamestat(GAME_STAT_USED_POKECENTER)
@@ -29,7 +29,7 @@ script MeridianCenter_Keeper {
     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD)) {
         msgbox(format("Don't forget, there's a tide gauge at each end of LANTERN BRIDGE, east on ROUTE 2. They're easy to miss when you're watching the water!\pNORA in SALTBLOOM TOWN needs both readings."))
     } else {
-        msgbox(format("I keep LANTERN TOWN's signal lamp for the sailors. Usually I know who's coming home just by the Wingull cries.\pLast night I kept thinking I heard one. Every time, it was only the gauges ticking…\pThere's a tide gauge at each end of LANTERN BRIDGE, on ROUTE 2 just east of town. Could you read them both?\pThen take the readings east to NORA in SALTBLOOM TOWN. She'll know what the numbers mean."))
+        msgbox(format("I keep LANTERN TOWN's signal lamp for the sailors. Usually I know who's coming home just by the Wingull cries.\pAll night I thought I heard one. It was only the gauges ticking…\pThere's a tide gauge at each end of LANTERN BRIDGE, on ROUTE 2 just east of town. Could you read them both?\pThen take the readings east to NORA in SALTBLOOM TOWN. She'll know what the numbers mean."))
     }
     setflag(FLAG_MERIDIAN_KEEPER_HEARD)
     release
