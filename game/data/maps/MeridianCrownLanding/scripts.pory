@@ -41,7 +41,7 @@ script MeridianCrownLanding_IonaReturn {
     applymovement(LOCALID_MERIDIAN_CROWN_IONA_RETURN, moves(face_player))
     waitmovement(0)
     if (!flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
-        msgbox(format("IONA: {PLAYER}! There you are!\pI kept watching that dark patch of water where the lamplight gives out…\pThen I heard them. Wingull! All the way from the strait!\pThe patrol's brought its boat in. Head west to the gap in the reef whenever you're ready."))
+        msgbox(format("IONA: {PLAYER}, there you are!\pI kept watching the dark water where the lamplight gives out…\pThen I heard them. Wingull, all the way from the strait!\pThe patrol's brought its boat in. Head west through the gap in the reef to VICTORY STRAIT. The POKéMON LEAGUE is on the far side."))
         setflag(FLAG_MERIDIAN_IONA_RETURN_SEEN)
     } else {
         msgbox(format("IONA: I think I'll leave the lamp lit a while longer. There are still boats to bring in."))
@@ -54,7 +54,7 @@ script MeridianCrownLanding_Sign {
 }
 
 script MeridianCrownLanding_AvenueSign {
-    msgbox(format("MARKET AVENUE\pCLINIC and MARKET on the high road. CHART HOUSE down by the quay."), MSGBOX_SIGN)
+    msgbox(format("MARKET AVENUE\pPOKéMON CENTER and LATE MARKET on the high road. CHART HOUSE down by the quay."), MSGBOX_SIGN)
 }
 
 script MeridianCrownLanding_ChartSign {
@@ -120,7 +120,7 @@ script MeridianCrownLanding_HallKid {
 
 script MeridianCrownLanding_Fisher {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("First cast since the rain, and something bit! I nearly dropped my rod!"), MSGBOX_NPC)
+        msgbox(format("First cast since the rain, and something bit. I nearly dropped my rod!"), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_TRENCH_CLEARANCE)) {
         msgbox(format("Out over HUSH TRENCH the water goes flat and quiet. No birds, no fish. Just quiet."), MSGBOX_NPC)
     } else {

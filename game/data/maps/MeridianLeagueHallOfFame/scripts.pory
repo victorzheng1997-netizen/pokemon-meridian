@@ -10,7 +10,7 @@ script MeridianLeagueHallOfFame_Record {
     applymovement(LOCALID_MERIDIAN_HALL_IONA, moves(walk_up * 11, face_right))
     applymovement(LOCALID_PLAYER, moves(walk_up * 11, face_left))
     waitmovement(0)
-    msgbox(format("IONA: We'll put your names here together. The coast will remember who made this crossing."))
+    msgbox(format("IONA: We'll put your names here together.\pOut on the headland, the Wingull are crossing again, and {RIVAL} is waiting at the gate to hear all about it.\pThe coast will remember who made this crossing."))
     closemessage
     applymovement(LOCALID_MERIDIAN_HALL_IONA, moves(face_up))
     applymovement(LOCALID_PLAYER, moves(face_up))

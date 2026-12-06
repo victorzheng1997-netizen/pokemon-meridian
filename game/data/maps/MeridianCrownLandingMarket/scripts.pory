@@ -78,7 +78,7 @@ script MeridianCrownLandingMarket_Shopper {
                 giveitem(VAR_0x8005)
                 if (var(VAR_RESULT) != TRUE) {
                     copyvar(VAR_POKELOT_PRIZE_ITEM, VAR_0x8005)
-                    msgbox(format("Your BAG's full. I'll keep your prize safe until you come back."))
+                    msgbox(format("Your Bag's full. I'll keep your prize safe until you come back."))
                 }
             }
         } else {

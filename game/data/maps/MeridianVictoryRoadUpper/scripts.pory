@@ -18,11 +18,11 @@ text MeridianVictoryRoadUpper_GarranLost {
 script MeridianVictoryRoadUpper_Vera {
     trainerbattle_single(TRAINER_MERIDIAN_VR_VERA, MeridianVictoryRoadUpper_VeraIntro, MeridianVictoryRoadUpper_VeraLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_VR_VERA, MeridianVictoryRoadUpper_VeraRematchIntro, MeridianVictoryRoadUpper_VeraLost)
-    msgbox(format("The quiet down here grows on you. I think I will stay a while.\pBefore you head up, check the southeast shelf. There's a FULL RESTORE tucked away there."), MSGBOX_NPC)
+    msgbox(format("The stillness down here grows on you. I think I will stay a while.\pBefore you head up, check the southeast shelf. There's a Full Restore tucked away there."), MSGBOX_NPC)
 }
 
 text MeridianVictoryRoadUpper_VeraIntro {
-    format("I left a stone on the dais yesterday. This morning it was warm.")
+    format("I left a stone on the flat rock yesterday. This morning it was warm.")
 }
 
 text MeridianVictoryRoadUpper_VeraLost {

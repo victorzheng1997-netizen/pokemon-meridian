@@ -11,7 +11,7 @@ script MeridianCrownLandingFerryOffice_Clerk {
         if (var(VAR_RESULT) == YES) {
             givemon(SPECIES_LAPRAS, 35)
             if (var(VAR_RESULT) == MON_CANT_GIVE) {
-                msgbox(format("Oh, your party and BOXES are both full.\pMake some room, and Lapras and I will be right here."))
+                msgbox(format("Oh, your party and PC Boxes are both full.\pMake some room, and Lapras and I will be right here."))
             } else {
                 setflag(FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED)
                 if (var(VAR_RESULT) == MON_GIVEN_TO_PC) {

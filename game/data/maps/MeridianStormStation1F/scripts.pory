@@ -5,7 +5,7 @@ script MeridianStormStation1F_ForecastWest {
 }
 
 script MeridianStormStation1F_ForecastCenter {
-    msgbox(format("STORM TRACKS\pEach line bends seaward before landfall. The lines all stop over HUSH TRENCH."), MSGBOX_SIGN)
+    msgbox(format("STORM TRACKS\pEvery storm bends out to sea before it reaches land. Every track stops over HUSH TRENCH."), MSGBOX_SIGN)
 }
 
 script MeridianStormStation1F_ForecastEast {
@@ -17,7 +17,7 @@ script MeridianStormStation1F_Brynna {
 }
 
 text MeridianStormStation1F_BrynnaIntro {
-    format("Quiet on the stairs. Some of us have been here since yesterday.")
+    format("Keep it down on the stairs. Some of us have been here since yesterday.")
 }
 
 text MeridianStormStation1F_BrynnaLost {

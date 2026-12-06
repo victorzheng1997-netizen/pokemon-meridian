@@ -23,7 +23,7 @@ script MeridianColdrunPass_FallsSign {
         }
         end
     }
-    msgbox(format("OUTLET FALLS\pThe upper tarn spills over here all winter. Keep to the snow, not the ice."), MSGBOX_SIGN)
+    msgbox(format("OUTLET FALLS\pThe upper pond spills over here all winter. Keep to the snow, not the ice."), MSGBOX_SIGN)
 }
 
 script MeridianColdrunPass_ShelfItem {
@@ -37,7 +37,7 @@ script MeridianColdrunPass_FieldItem {
 script MeridianColdrunPass_Sander {
     trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_SANDER, MeridianColdrunPass_SanderIntro, MeridianColdrunPass_SanderLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_COLDRUN_PASS_SANDER, MeridianColdrunPass_SanderRematchIntro, MeridianColdrunPass_SanderLost)
-    msgbox(format("The tunnel's past the tarn, up the last stairs. Keep your team warm in there."), MSGBOX_NPC)
+    msgbox(format("The tunnel's past the pond, up the last stairs. Keep your team warm in there."), MSGBOX_NPC)
 }
 
 text MeridianColdrunPass_SanderIntro {
@@ -55,7 +55,7 @@ script MeridianColdrunPass_Bjorn {
 }
 
 text MeridianColdrunPass_BjornIntro {
-    format("Hoo! A trainer on the pass already? The crews barely cleared the road!")
+    format("Hoo, a trainer on the pass already? The crews barely cleared the road!")
 }
 
 text MeridianColdrunPass_BjornLost {
@@ -65,7 +65,7 @@ text MeridianColdrunPass_BjornLost {
 script MeridianColdrunPass_Sigrid {
     trainerbattle_single(TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID, MeridianColdrunPass_SigridIntro, MeridianColdrunPass_SigridLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID, MeridianColdrunPass_SigridRematchIntro, MeridianColdrunPass_SigridLost)
-    msgbox(format("Listen to the falls. That's the whole tarn talking."), MSGBOX_NPC)
+    msgbox(format("Listen to the falls. That's the whole pond talking."), MSGBOX_NPC)
 }
 
 text MeridianColdrunPass_SigridIntro {
@@ -97,7 +97,7 @@ script MeridianColdrunPass_Freya {
 }
 
 text MeridianColdrunPass_FreyaIntro {
-    format("Hyah! Morning drills! You're just in time to be one!")
+    format("Hyah! Morning drills, and you're just in time to join in.")
 }
 
 text MeridianColdrunPass_FreyaLost {
@@ -119,7 +119,7 @@ text MeridianColdrunPass_IngridLost {
 }
 
 text MeridianColdrunPass_SanderRematchIntro {
-    format("The pass is quiet for once. Fancy a battle before the wind gets up?")
+    format("The pass is calm for once. Fancy a battle before the wind picks up?")
 }
 
 text MeridianColdrunPass_BjornRematchIntro {
@@ -170,13 +170,13 @@ script MeridianColdrunPass_Articuno {
 script MeridianColdrunPass_DoubleColdrunA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_COLDRUN, MeridianColdrunPass_DoubleColdrunIntroA, MeridianColdrunPass_DoubleColdrunLost, MeridianColdrunPass_DoubleColdrunNotEnough)
     trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_COLDRUN, MeridianColdrunPass_DoubleColdrunRematchIntroA, MeridianColdrunPass_DoubleColdrunLost, MeridianColdrunPass_DoubleColdrunNotEnough)
-    msgbox(format("SIF: COLDRUN's just through the pass. The clinic has the warmest chairs."), MSGBOX_AUTOCLOSE)
+    msgbox(format("SIF: COLDRUN VILLAGE is back west. The Pokémon Center has the warmest chairs."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianColdrunPass_DoubleColdrunB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_COLDRUN, MeridianColdrunPass_DoubleColdrunIntroB, MeridianColdrunPass_DoubleColdrunLost, MeridianColdrunPass_DoubleColdrunNotEnough)
     trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_COLDRUN, MeridianColdrunPass_DoubleColdrunRematchIntroB, MeridianColdrunPass_DoubleColdrunLost, MeridianColdrunPass_DoubleColdrunNotEnough)
-    msgbox(format("SUNA: Race you to the ICEHOUSE! ...Oh. You're not racing."), MSGBOX_AUTOCLOSE)
+    msgbox(format("SUNA: Race you to the ICEHOUSE! …Oh. You're not racing."), MSGBOX_AUTOCLOSE)
 }
 
 text MeridianColdrunPass_DoubleColdrunIntroA {
@@ -184,7 +184,7 @@ text MeridianColdrunPass_DoubleColdrunIntroA {
 }
 
 text MeridianColdrunPass_DoubleColdrunIntroB {
-    format("SUNA: We were born in a snowstorm! Both of us!")
+    format("SUNA: We were born in a snowstorm, both of us!")
 }
 
 text MeridianColdrunPass_DoubleColdrunLost {

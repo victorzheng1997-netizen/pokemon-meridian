@@ -7,11 +7,11 @@ mapscripts MeridianSleetfold_MapScripts {
 }
 
 script MeridianSleetfold_Guard {
-    msgbox(format("BRIGID has us holding the trail while the instruments are running. She's upstairs at the station."), MSGBOX_NPC)
+    msgbox(format("BRIGID has us holding the trail while her instruments run. She's in the STORM STATION up the hill."), MSGBOX_NPC)
 }
 
 script MeridianSleetfold_Welcome {
-    msgbox(format("SLEETFOLD VILLAGE\pClinic just ahead. STORM STATION up the hill."), MSGBOX_SIGN)
+    msgbox(format("SLEETFOLD VILLAGE\pPokémon Center just ahead. STORM STATION up the hill."), MSGBOX_SIGN)
 }
 
 script MeridianSleetfold_Station {
@@ -19,11 +19,11 @@ script MeridianSleetfold_Station {
 }
 
 script MeridianSleetfold_Cairn {
-    msgbox(format("WEATHER CAIRN\pWatch the vane. When the sheep turn their backs to it, bring them in."), MSGBOX_SIGN)
+    msgbox(format("WEATHER CAIRN\pWatch the weather vane. When the sheep turn their backs to it, bring them in."), MSGBOX_SIGN)
 }
 
 script MeridianSleetfold_Frostline {
-    msgbox(format("FROSTLINE TRAIL\pEast to COLDRUN VILLAGE. Keep to the cut steps beyond the snow line."), MSGBOX_SIGN)
+    msgbox(format("FROSTLINE TRAIL\pEast to COLDRUN VILLAGE. Keep to the carved steps beyond the snow line."), MSGBOX_SIGN)
 }
 
 script MeridianSleetfold_MareepWest {

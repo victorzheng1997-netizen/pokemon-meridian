@@ -5,5 +5,5 @@ script MeridianCrownLandingHouseB_Mother {
 }
 
 script MeridianCrownLandingHouseB_Kid {
-    msgbox(format("I'm gonna be the CHAMPION someday, like IONA! She's always at the chart house, drawing maps."), MSGBOX_NPC)
+    msgbox(format("I'm gonna be the CHAMPION someday, like IONA! She's always at the CHART HOUSE, drawing maps."), MSGBOX_NPC)
 }

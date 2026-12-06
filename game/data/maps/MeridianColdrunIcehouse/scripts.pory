@@ -29,7 +29,7 @@ script MeridianColdrunIcehouse_Mina {
             msgbox(format("Winter intake for the GYM. And don't lose the log. Paper doesn't grow back like ice does."))
         }
     } elif (var(VAR_TEMP_1) == 3) {
-        msgbox(format("Steady at both gauges. Same as the hour that went blank on PELL's survey.\pI'll sign this for PETRA. Tell her the reservoir's on winter intake."))
+        msgbox(format("Steady at both gauges, right through the hour that went blank on PELL's survey.\pI'll sign this for PETRA. Take it to her at the GYM, and tell her the reservoir's on winter intake."))
         setflag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)
         msgbox(format("{PLAYER} took a copy of MINA's pressure log."))
         call(MeridianColdrunIcehouse_BrickBreak)
@@ -73,7 +73,7 @@ script(local) MeridianColdrunIcehouse_BrickBreak {
     giveitem(ITEM_TM_BRICK_BREAK)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_COLDRUN_BRICK_BREAK)
-        msgbox(format("Brick Break is a FIGHTING move. It shatters REFLECT and LIGHT SCREEN on the way in."))
+        msgbox(format("Brick Break is a Fighting move. It shatters Reflect and Light Screen on the way in."))
     } else {
         msgbox(format("No room in your Bag? I'll hold it here till you come back."))
     }
@@ -100,7 +100,7 @@ script(local) MeridianColdrunIcehouse_OpenRegiDoor {
 script MeridianColdrunIcehouse_Merrin {
     lock
     faceplayer
-    msgbox(format("MERRIN: Hey! Keep your boots off that ladder! RUSK wants whatever's making the ice sing."))
+    msgbox(format("MERRIN: Hey, keep your boots off that ladder! RUSK wants whatever's making the ice sing."))
     trainerbattle_no_intro(TRAINER_MERIDIAN_REMNANT_MERRIN, MeridianColdrunIcehouse_MerrinLost)
     call(MeridianColdrunIcehouse_OpenRegiDoor)
     special(DrawWholeMapView)

@@ -30,7 +30,7 @@ script MeridianDrownedGaugeB2F_ShutdownConsole {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("The transmitter is silent."))
     } elif (!defeated(TRAINER_MERIDIAN_VANE)) {
-        msgbox(format("The panel is locked from the dais."))
+        msgbox(format("The panel is locked from VANE's platform."))
     } else {
         msgbox(format("The switch is marked TRANSMITTER.\pCut the power?"), MSGBOX_YESNO)
         if (var(VAR_RESULT) == YES) {
@@ -50,7 +50,7 @@ script(local) MeridianDrownedGaugeB2F_CutPower {
     playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
     waitmoncry
     msgbox(format("Somewhere above the shaft, a Wingull calls out!"))
-    msgbox(format("VANE: …Oh. I'd forgotten how far that sound carries.\pWell. I think I'll take the stairs. I could use the walk."))
+    msgbox(format("VANE: …Oh. I'd forgotten how far that sound carries.\pThe storms I pushed aside piled up over the trench. Now they'll blow themselves out.\pIONA will be waiting by the lamp in CROWN LANDING. I think I'll take the stairs. I could use the walk."))
     closemessage
     special(SpawnCameraObject)
     applymovement(LOCALID_CAMERA, moves(walk_down * 5))
@@ -87,7 +87,7 @@ script MeridianDrownedGaugeB2F_Vane {
         if (flag(FLAG_MERIDIAN_VANE_INTRO_SEEN)) {
             msgbox(format("VANE: Back again? Good. Let's settle this properly, then!"))
         } else {
-            msgbox(format("VANE: Ah, {PLAYER}! Come in, come in. Listen…\pHear that hum? Every storm it turns aside means one more deckhand home for breakfast.\pWhen I was small, I'd wait on the quay for my father's boat. Hours and hours, I waited…\pAnd you want me to switch it off? Then show me you know what you're asking!"))
+            msgbox(format("VANE: Ah, {PLAYER}! Come in, come in. Listen…\pHear that hum? At 05:40 yesterday, I ran this machine at full power for one hour. It turned a storm away from the coast.\pIt's hummed ever since. Our new gauge heads lift their pens when they hear it, so they stay blank.\pEvery storm it turns aside means one more deckhand home for breakfast.\pWhen I was small, I'd wait on the quay for my father's boat. Hours and hours, I waited…\pAnd you want me to switch it off? Then show me you know what you're asking!"))
             setflag(FLAG_MERIDIAN_VANE_INTRO_SEEN)
         }
         setrespawn(HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC)
@@ -103,7 +103,7 @@ text MeridianDrownedGaugeB2F_VaneLost {
 
 script MeridianDrownedGaugeB2F_Iven {
     trainerbattle_single(TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN, MeridianDrownedGaugeB2F_IvenIntro, MeridianDrownedGaugeB2F_IvenLost)
-    msgbox(format("VANE has the controls on the dais. I just keep this bench running.\pTake the ELIXIR off the bench if you need it."), MSGBOX_NPC)
+    msgbox(format("VANE has the controls up on the platform. I just keep this bench running.\pTake the Elixir off the bench if you need it."), MSGBOX_NPC)
 }
 
 text MeridianDrownedGaugeB2F_IvenIntro {

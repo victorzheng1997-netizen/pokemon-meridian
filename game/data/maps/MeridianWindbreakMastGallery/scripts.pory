@@ -19,7 +19,7 @@ mapscripts MeridianWindbreakMastGallery_MapScripts {
 }
 
 script MeridianWindbreakMastGallery_Board {
-    msgbox(format("CABLE GALLERY\pGreen feeds the first run. Blue feeds the second.\pUse the north panel to power the lift."), MSGBOX_SIGN)
+    msgbox(format("CABLE GALLERY\pGreen powers the first cable. Blue powers the second.\pUse the north panel to power the lift."), MSGBOX_SIGN)
 }
 
 script MeridianWindbreakMastGallery_Green {
@@ -42,7 +42,7 @@ script MeridianWindbreakMastGallery_LiftFeed {
         setvar(VAR_TEMP_2, 1)
         call(MeridianWindbreakMastGallery_Switch)
     }
-    msgbox(format("Lift feed live."))
+    msgbox(format("Lift power is on."))
     releaseall
 }
 
@@ -153,7 +153,7 @@ text MeridianWindbreakMastGallery_ToveIntro {
 }
 
 text MeridianWindbreakMastGallery_ToveLost {
-    format("Quiet down here now.")
+    format("All still down here now.")
 }
 
 script MeridianWindbreakMastGallery_Merrit {
@@ -161,7 +161,7 @@ script MeridianWindbreakMastGallery_Merrit {
 }
 
 text MeridianWindbreakMastGallery_MerritIntro {
-    format("Hands off the lift feed. I've just got it steady.")
+    format("Hands off the lift power. I just got it steady.")
 }
 
 text MeridianWindbreakMastGallery_MerritLost {

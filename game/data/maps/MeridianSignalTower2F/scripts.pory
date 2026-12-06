@@ -10,7 +10,7 @@ text MeridianSignalTower2F_LarkIntro {
 }
 
 text MeridianSignalTower2F_LarkLost {
-    format("Whew! My Pelipper barely got its wings open!")
+    format("Whew, my Fletchinder barely got its wings open!")
 }
 
 script MeridianSignalTower2F_Otto {
@@ -23,7 +23,7 @@ text MeridianSignalTower2F_OttoIntro {
 }
 
 text MeridianSignalTower2F_OttoLost {
-    format("Oof! You blew my fuse right on the downbeat!")
+    format("Oof, you blew my fuse right on the downbeat!")
 }
 
 script MeridianSignalTower2F_Magnet {

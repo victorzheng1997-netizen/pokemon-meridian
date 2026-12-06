@@ -8,7 +8,7 @@ script MeridianCrownLandingClinic_Nurse {
     lock
     faceplayer
     if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 0) {
-        msgbox(format("Welcome back, CHAMPION! PROF. LARCH has been asking for you at the lab in SEABELL.\pAnd the ferry to GULL'S REST is running again! Shall I rest your Pokémon before you go?"), MSGBOX_YESNO)
+        msgbox(format("Welcome back, CHAMPION! PROF. LARCH has been asking for you at the lab in SEABELL TOWN.\pAnd the ferry to GULL'S REST is running again! Shall I rest your Pokémon before you go?"), MSGBOX_YESNO)
     } else {
         msgbox(format("Welcome to CROWN LANDING. Shall I rest your Pokémon after that climb?"), MSGBOX_YESNO)
     }

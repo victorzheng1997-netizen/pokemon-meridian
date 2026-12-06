@@ -161,7 +161,7 @@ script MeridianHushTrench_BeachItem {
 }
 
 text MeridianHushTrench_EbbRematchIntro {
-    format("It's a little quieter down here today. Time for a friendly round?")
+    format("It's a little calmer down here today. Time for a friendly round?")
 }
 
 text MeridianHushTrench_DaneRematchIntro {

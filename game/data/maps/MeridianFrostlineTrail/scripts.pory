@@ -5,7 +5,7 @@ script MeridianFrostlineTrail_West {
 }
 
 script MeridianFrostlineTrail_East {
-    msgbox(format("FROSTLINE TRAIL\pCOLDRUN VILLAGE east. Tarn steps on the upper terrace."), MSGBOX_SIGN)
+    msgbox(format("FROSTLINE TRAIL\pCOLDRUN VILLAGE east. Steps up to the pond on the upper terrace."), MSGBOX_SIGN)
 }
 
 script MeridianFrostlineTrail_Tarn {
@@ -37,7 +37,7 @@ script MeridianFrostlineTrail_Ivar {
 }
 
 text MeridianFrostlineTrail_IvarIntro {
-    format("See the cut steps in the white bank? Race you there after a battle.")
+    format("See the carved steps in the snow bank? Race you there after a battle.")
 }
 
 text MeridianFrostlineTrail_IvarLost {
@@ -85,7 +85,7 @@ script MeridianFrostlineTrail_Torben {
 }
 
 text MeridianFrostlineTrail_TorbenIntro {
-    format("The lower trail hugs the white bank. Keep to the cut stair when you climb.")
+    format("The lower trail hugs the snow bank. Keep to the carved stairs when you climb.")
 }
 
 text MeridianFrostlineTrail_TorbenLost {
@@ -97,11 +97,11 @@ script MeridianFrostlineTrail_Linnea {
 }
 
 text MeridianFrostlineTrail_LinneaIntro {
-    format("The tarn is up those steps. I wait here until the wind dies down.")
+    format("The pond is up those steps. I wait here until the wind dies down.")
 }
 
 text MeridianFrostlineTrail_LinneaLost {
-    format("It's quieter already.")
+    format("The wind's calmer already.")
 }
 
 script MeridianFrostlineTrail_Kjell {

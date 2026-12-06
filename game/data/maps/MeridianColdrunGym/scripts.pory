@@ -69,7 +69,7 @@ script MeridianColdrunGym_Guide {
         if (!flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
             msgbox(format("MINA has the pressure log at the ICEHOUSE. You'll need it to open the winter intake."), MSGBOX_NPC)
         }
-        msgbox(format("The ice cracks under your feet and gives way on the second step. Crack every tile and the stairs open.\pFall through and you'll have to climb back up from the cellar.\pRock and Steel moves are handy here. Fighting moves can't touch FROSLASS!"), MSGBOX_NPC)
+        msgbox(format("The ice cracks under your feet and gives way on the second step. Crack every tile and the stairs open.\pFall through and you'll have to climb back up from the cellar.\pRock and Steel moves are handy here. Fighting moves can't touch Froslass!"), MSGBOX_NPC)
     }
 }
 
@@ -125,7 +125,7 @@ script MeridianColdrunGym_Petra {
         playfanfare(MUS_OBTAIN_BADGE)
         msgbox(format("PETRA handed you the GLACIER BADGE!"))
         waitfanfare
-        msgbox(format("That's eight. You earned every one.\pI'll send MINA's reading on to PELL. Someone ought to explain that missing hour."))
+        msgbox(format("That's eight. You earned every one.\pI'll send MINA's log on to PELL. It proves the water never stopped. The gap came from SLUICE's signal, and now we need to find where it comes from.\pCOLDRUN PASS is open. Take it east to CROWN LANDING, and show the log to IONA."))
         call(MeridianColdrunGym_GiveTM)
     } elif (!flag(FLAG_MERIDIAN_COLDRUN_ICE_BEAM)) {
         call(MeridianColdrunGym_GiveTM)
@@ -151,7 +151,7 @@ text MeridianColdrunGym_PetraIntro {
 }
 
 text MeridianColdrunGym_PetraLost {
-    "Well handled. Come get your badge."
+    "Well handled. Come get your BADGE."
 }
 
 script MeridianColdrunGym_Elsie {
@@ -164,7 +164,7 @@ text MeridianColdrunGym_ElsieIntro {
 }
 
 text MeridianColdrunGym_ElsieLost {
-    format("Okay, okay! I'm thawed out!")
+    format("Okay, okay, I'm thawed out!")
 }
 
 script MeridianColdrunGym_Neve {
@@ -182,11 +182,11 @@ text MeridianColdrunGym_NeveLost {
 
 script MeridianColdrunGym_Ross {
     trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS, MeridianColdrunGym_RossIntro, MeridianColdrunGym_RossLost)
-    msgbox(format("My Vanillish loves this corner. The draft from the spillway keeps it nice and frosty."), MSGBOX_NPC)
+    msgbox(format("My Snorunt loves this corner. The draft from the spillway keeps it nice and frosty."), MSGBOX_NPC)
 }
 
 text MeridianColdrunGym_RossIntro {
-    format("You made it across! My babies have been waiting for a visitor!")
+    format("You made it across. My babies have been waiting for a visitor!")
 }
 
 text MeridianColdrunGym_RossLost {
@@ -195,11 +195,11 @@ text MeridianColdrunGym_RossLost {
 
 script MeridianColdrunGym_Vail {
     trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL, MeridianColdrunGym_VailIntro, MeridianColdrunGym_VailLost)
-    msgbox(format("PETRA's WALREIN holds a Sitrus Berry. Hit it hard, then hit it again before it eats."), MSGBOX_NPC)
+    msgbox(format("PETRA's Walrein holds a Sitrus Berry. Hit it hard, then hit it again before it eats."), MSGBOX_NPC)
 }
 
 text MeridianColdrunGym_VailIntro {
-    format("I'm PETRA's last check. Show me you can handle Thick Fat before you face hers.")
+    format("I'm PETRA's last check. Show me you can take the cold before you face her.")
 }
 
 text MeridianColdrunGym_VailLost {

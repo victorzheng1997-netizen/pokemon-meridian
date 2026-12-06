@@ -86,7 +86,7 @@ script MeridianVictoryStrait_Tavis {
 }
 
 text MeridianVictoryStrait_TavisIntro {
-    format("My dad taught me to fish on this ring. I still leave a dry spot beside me where he used to sit.\pGo on, set your bag down. Let's have a battle.")
+    format("My dad taught me to fish on this ring. I still leave a dry spot beside me where he used to sit.\pGo on, set your Bag down. Let's have a battle.")
 }
 
 text MeridianVictoryStrait_TavisLost {
@@ -96,11 +96,11 @@ text MeridianVictoryStrait_TavisLost {
 script MeridianVictoryStrait_Merrit {
     trainerbattle_single(TRAINER_MERIDIAN_STRAIT_MERRIT, MeridianVictoryStrait_MerritIntro, MeridianVictoryStrait_MerritLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_STRAIT_MERRIT, MeridianVictoryStrait_MerritRematchIntro, MeridianVictoryStrait_MerritLost)
-    msgbox(format("Keep to this calm water on the way back. I tried swimming up the race once. The sea won."), MSGBOX_NPC)
+    msgbox(format("Keep to this calm water on the way back. I tried swimming up that fast current once. The sea won."), MSGBOX_NPC)
 }
 
 text MeridianVictoryStrait_MerritIntro {
-    format("See the white water on your right? That's the race. See me? I'm the chap with enough sense to stay out of it.\pBattle here? Nice and flat.")
+    format("See the white water on your right? That's the fast current. See me? I'm the one with enough sense to stay out of it.\pBattle here? Nice and flat.")
 }
 
 text MeridianVictoryStrait_MerritLost {

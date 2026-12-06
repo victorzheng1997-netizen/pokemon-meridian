@@ -18,7 +18,7 @@ script MeridianSignalTower4F_Bearing {
     } elif (flag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION)) {
         msgbox(format("STORM BEARING\pSignal holds over HUSH TRENCH."), MSGBOX_SIGN)
     } else {
-        msgbox(format("The needle swings past the harbor and holds over HUSH TRENCH.\p{PLAYER} wrote down the bearing for PELL."), MSGBOX_SIGN)
+        msgbox(format("The needle swings past the harbor and stops over HUSH TRENCH.\p{PLAYER} wrote down where it points, to show PELL."), MSGBOX_SIGN)
         setflag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION)
     }
 }

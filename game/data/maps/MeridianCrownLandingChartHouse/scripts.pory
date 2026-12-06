@@ -38,7 +38,7 @@ script(local) MeridianCrownLandingChartHouse_BrigidLog {
         return
     }
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("Ah, BRIGID's log. Look here. Every storm she sent away turned toward HUSH TRENCH.\pI'll leave this on IONA's desk. She'll want to mark those bearings.\pTake this for your next trip out."))
+        msgbox(format("Ah, BRIGID's storm log. Look here. Every storm in it turned toward HUSH TRENCH.\pI'll leave this on IONA's desk. She'll want to mark those storm tracks on her chart.\pTake this for your next trip out."))
     } else {
         msgbox(format("IONA: Let me see BRIGID's log.\pLook here. Those storms never blew out. Every one turned toward HUSH TRENCH.\pFollow the lamp past the quay. Keep close to the stones.\pHere, for the swim out."))
     }

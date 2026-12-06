@@ -11,7 +11,7 @@ script MeridianPassTunnel_Casper {
 }
 
 text MeridianPassTunnel_CasperIntro {
-    format("This little chamber's mine! I've been charting every crack in it!")
+    format("This little chamber's mine. I've been charting every crack in it!")
 }
 
 text MeridianPassTunnel_CasperLost {
@@ -25,7 +25,7 @@ script MeridianPassTunnel_Kirsty {
 }
 
 text MeridianPassTunnel_KirstyIntro {
-    format("Fufufu... The dark in here likes company.")
+    format("Fufufu… The dark in here likes company.")
 }
 
 text MeridianPassTunnel_KirstyLost {

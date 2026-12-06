@@ -9,7 +9,7 @@ script MeridianStormStation2F_InstrumentWest {
 }
 
 script MeridianStormStation2F_InstrumentEast {
-    msgbox(format("INSTRUMENT LOG\pEvery relay is quiet. The pressure over HUSH TRENCH hasn't risen."), MSGBOX_SIGN)
+    msgbox(format("INSTRUMENT LOG\pEvery relay is down. The pressure over HUSH TRENCH still hasn't risen."), MSGBOX_SIGN)
 }
 
 script MeridianStormStation2F_Brigid {
@@ -25,17 +25,17 @@ script MeridianStormStation2F_Brigid {
             playse(SE_DOOR)
             clearflag(FLAG_TEMP_5)
             addobject(LOCALID_MERIDIAN_STORM_STATION_2F_VANE)
-            msgbox(format("VANE: BRIGID.\pI counted the boats. I never counted these."))
+            msgbox(format("VANE: BRIGID.\pI counted the boats. I never counted the storms."))
             msgbox(format("VANE: Go home, BRIGID. I'll go down to the trench."))
             setflag(FLAG_MERIDIAN_LENGTH_VANE_STATION_SEEN)
             setflag(FLAG_TEMP_5)
             removeobject(LOCALID_MERIDIAN_STORM_STATION_2F_VANE)
         }
-        msgbox(format("BRIGID: I'll tell the crew to open the trail. Take my log to whoever charts the currents. They'll know where to look."))
+        msgbox(format("BRIGID: I'll have the crew open FROSTLINE TRAIL. It runs east to COLDRUN VILLAGE.\pTake my storm log with you. Whoever charts the currents will know where to look."))
         setflag(FLAG_MERIDIAN_LENGTH_STATION_DONE)
         msgbox(format("{PLAYER} received BRIGID's storm log."))
     } elif (flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_ICY_ROCK) && flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_SMOOTH_ROCK)) {
-        msgbox(format("BRIGID: The crew's opened the trail. Go on, before the weather turns."))
+        msgbox(format("BRIGID: The crew's opened FROSTLINE TRAIL east to COLDRUN VILLAGE. Go on, before the weather turns."))
     }
     call(MeridianStormStation2F_WeatherRocks)
     release

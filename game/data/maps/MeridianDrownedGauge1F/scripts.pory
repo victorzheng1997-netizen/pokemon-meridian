@@ -25,7 +25,7 @@ script MeridianDrownedGauge1F_Rusk {
         msgbox(format("RUSK: {PLAYER}! I sent the crew home. Well, most of them. A few won't leave until the pumps stop.\pI'm through fighting. Listen. The high water will carry you to the far stairs.\pOnce you're across, drain the wells from the other pump. There's a door down there you'll never see with the water up."))
         setflag(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)
     } else {
-        msgbox(format("RUSK: Water up to cross. Water down to find the door. That's all there is to it.\pCheck the east hall up here first. The crew left a MAX POTION."))
+        msgbox(format("RUSK: Water up to cross. Water down to find the door. That's all there is to it.\pCheck the east hall up here first. The crew left a Max Potion."))
     }
     releaseall
 }
