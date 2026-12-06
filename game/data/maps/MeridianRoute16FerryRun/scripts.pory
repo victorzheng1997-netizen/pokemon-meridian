@@ -53,14 +53,14 @@ text MeridianRoute16FerryRun_AderLost {
 script MeridianRoute16FerryRun_Luma {
     trainerbattle_single(TRAINER_MERIDIAN_FERRY_LUMA, MeridianRoute16FerryRun_LumaIntro, MeridianRoute16FerryRun_LumaLost)
     if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 4) {
-        msgbox(format("I saw a red flash by the little shoal southeast of here. Far too fast for a ferry!"), MSGBOX_NPC)
+        msgbox(format("I saw a blue flash by the little shoal southeast of here. Far too fast for a ferry!"), MSGBOX_NPC)
     } else {
         msgbox(format("The little lights come out when the water gets dark."), MSGBOX_NPC)
     }
 }
 
 text MeridianRoute16FerryRun_LumaIntro {
-    format("That ripple behind me? My LANTURN keeps trying to catch up!")
+    format("That ripple behind me? My Jellicent keeps trying to catch up!")
 }
 
 text MeridianRoute16FerryRun_LumaLost {
@@ -69,7 +69,7 @@ text MeridianRoute16FerryRun_LumaLost {
 
 script MeridianRoute16FerryRun_Neris {
     trainerbattle_single(TRAINER_MERIDIAN_FERRY_NERIS, MeridianRoute16FerryRun_NerisIntro, MeridianRoute16FerryRun_NerisLost)
-    msgbox(format("Give those rocks a wide berth on your way south."), MSGBOX_NPC)
+    msgbox(format("Stay well clear of those rocks on your way south."), MSGBOX_NPC)
 }
 
 text MeridianRoute16FerryRun_NerisIntro {

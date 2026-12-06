@@ -8,7 +8,7 @@ script MeridianSalvageRig_Rusk {
     lockall
     if (!flag(FLAG_MERIDIAN_RIG_REACHED)) {
         setflag(FLAG_MERIDIAN_RIG_REACHED)
-        msgbox(format("RUSK: When the gauges went quiet, so did our pay. I promised my crew I'd get them work again."))
+        msgbox(format("RUSK: I walked away from VANE, then called the crew back when the jobs dried up. I promised them I'd get them work again."))
         msgbox(format("One last signal. If we can call a rare Pokémon here, we'll have something to sell. That's all I need."))
     } else {
         msgbox(format("RUSK: The rig's still running. You're welcome to try again."))
@@ -79,7 +79,7 @@ script(local) MeridianSalvageRig_ChooseTagTeam {
     removeobject(LOCALID_MERIDIAN_RIG_CHIEF)
     fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("{RIVAL}: That's the last of that hum. Nice work, partner."))
-    msgbox(format("IONA's watching from the BATTLE TOWER. Come on, let's give her the good news!"))
+    msgbox(format("IONA's watching from the BATTLE TOWER, back on GULL'S REST. Come on, let's give her the good news!"))
     return
 }
 

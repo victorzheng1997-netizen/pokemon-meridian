@@ -33,17 +33,17 @@ script MeridianRoute17FarwaterShoals_EggKeeper {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_MANAPHY_EGG_RECEIVED)) {
-        msgbox(format("Mind that EGG for me, will you? A bit of walking will do it good."))
+        msgbox(format("Mind that Egg for me, will you? A bit of walking will do it good."))
     } else {
         specialvar(VAR_RESULT, MeridianSurveyGiveManaphyEgg)
         if (var(VAR_RESULT) == TRUE) {
-            msgbox(format("This EGG washed up when the shoals came back. It's still warm!\pI think it's been waiting for someone like you."))
+            msgbox(format("This Egg washed up when the shoals came back. It's still warm!\pI think it's been waiting for someone like you."))
             closemessage
             playfanfare(MUS_OBTAIN_ITEM)
-            msgbox(format("{PLAYER} received an EGG!"))
+            msgbox(format("{PLAYER} received an Egg!"))
             waitfanfare
         } else {
-            msgbox(format("I found a warm EGG in the shallows, but your party's full.\pCome back when you have room. I'll keep it safe till then."))
+            msgbox(format("I found a warm Egg in the shallows, but your party's full.\pCome back when you have room. I'll keep it safe till then."))
         }
     }
     release
@@ -97,7 +97,7 @@ script MeridianRoute17FarwaterShoals_Rill {
 }
 
 text MeridianRoute17FarwaterShoals_RillIntro {
-    format("My CLAWITZER was scared of this channel. Now I have to race to keep up!")
+    format("My Sharpedo was scared of this channel. Now I have to race to keep up!")
 }
 
 text MeridianRoute17FarwaterShoals_RillLost {

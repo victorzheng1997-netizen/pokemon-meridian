@@ -51,7 +51,7 @@ script MeridianGullsRestRematchHall_Host {
 
 script(local) MeridianGullsRestRematchHall_Won {
     cleartrainerflag(VAR_TEMP_1)
-    msgbox(format("Well fought! If your team needs rest, the CLINIC is just west. Come back anytime!"))
+    msgbox(format("Well fought! If your team needs rest, the Pokémon Center is just west. Come back anytime."))
     release
     end
 }
@@ -179,7 +179,7 @@ text(local) MeridianGullsRestRematchHall_CorwinIntro {
 }
 
 text(local) MeridianGullsRestRematchHall_CorwinLost {
-    format("A smooth landing... for you, anyway!")
+    format("A smooth landing… for you, anyway!")
 }
 
 script(local) MeridianGullsRestRematchHall_Petra {
@@ -211,11 +211,11 @@ text(local) MeridianGullsRestRematchHall_RivalName {
 }
 
 text(local) MeridianGullsRestRematchHall_RivalIntro {
-    format("{RIVAL}: CHAMPION or not, I'm still chasing you! Come on, one more!")
+    format("{RIVAL}: CHAMPION or not, I'm still chasing you. Come on, one more!")
 }
 
 text(local) MeridianGullsRestRematchHall_RivalLost {
-    format("Still one step behind... Next time, I'm catching up!")
+    format("Still one step behind… Next time, I'm catching up!")
 }
 
 script(local) MeridianGullsRestRematchHall_Iona {

@@ -21,7 +21,7 @@ script MeridianGullsRestHeights_IonaDebrief {
     faceplayer
     if (!flag(FLAG_MERIDIAN_IONA_REMATCH_UNLOCKED)) {
         msgbox(format("IONA: I saw the rig go dark from up here. Then, for a while, I just listened to the sea. I'd almost forgotten what that sounded like."))
-        msgbox(format("You and {RIVAL} brought that quiet back. Thank you, {PLAYER}."))
+        msgbox(format("Because of you and {RIVAL}, the sea sounds like itself again. Thank you, {PLAYER}."))
         setflag(FLAG_MERIDIAN_IONA_REMATCH_UNLOCKED)
         setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 6)
         setflag(FLAG_MERIDIAN_OLD_PAIR_UNLOCKED)
@@ -52,7 +52,7 @@ script(local) MeridianGullsRestHeights_Beldum {
     setvar(VAR_0x8006, SPECIES_BELDUM)
     givemon(SPECIES_BELDUM, 5)
     if (var(VAR_RESULT) == MON_CANT_GIVE) {
-        msgbox(format("IONA: Your party and BOXES are both full. Come back when you've made room."))
+        msgbox(format("IONA: Your party and PC Boxes are both full. Come back when you've made room."))
         return
     }
     setflag(FLAG_MERIDIAN_GIFT_BELDUM)
@@ -102,7 +102,7 @@ script MeridianGullsRestHeights_SurveyGuide {
         setvar(VAR_0x8004, MERIDIAN_SURVEY_DARKRAI)
         specialvar(VAR_RESULT, MeridianSurveyEncounterSeen)
         if (var(VAR_RESULT) == TRUE) {
-            msgbox(format("{RIVAL}: You found DARKRAI? Look… The windows are going dark, one by one. Everyone's finally getting some sleep!\pI think I'll turn in, too. Tomorrow, let's go see how the shoals are doing."))
+            msgbox(format("{RIVAL}: You faced Darkrai? The Lunar Feather's light lifted the nightmares off the whole island.\pLook… the windows are going dark, one by one. Everyone's finally getting some sleep!\pPROF. LARCH has new notes waiting at his lab in SEABELL TOWN. And tomorrow, let's see how FARWATER SHOALS is doing, east of here."))
             closemessage
             fadescreenswapbuffers(FADE_TO_BLACK)
             setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 4)
@@ -150,7 +150,7 @@ script(local) MeridianGullsRestHeights_LunarFeather {
         msgbox(format("A feather glimmers by the rail."))
         giveitem(ITEM_MERIDIAN_LUNAR_FEATHER)
         if (var(VAR_RESULT) != TRUE) {
-            msgbox(format("Your BAG is full… Make some room, then come back for the feather."))
+            msgbox(format("Your Bag is full… Make some room, then come back for the feather."))
             return
         }
     }
@@ -159,7 +159,7 @@ script(local) MeridianGullsRestHeights_LunarFeather {
 }
 
 script(local) MeridianGullsRestHeights_NewmoonLead {
-    msgbox(format("{RIVAL}: They say a LUNAR FEATHER parts the mist on FERRY RUN.\pTry the channel south of the ferry lane. I'll wait here for you."))
+    msgbox(format("{RIVAL}: They say a Lunar Feather parts the mist on FERRY RUN.\pTry the channel south of the ferry lane. I'll wait here for you."))
     return
 }
 
@@ -180,7 +180,7 @@ script MeridianGullsRestHeights_ArenaSign {
 }
 
 script MeridianGullsRestHeights_ExchangeSign {
-    msgbox(format("EXCHANGE CORNER\pSpend your BATTLE POINTS here.\pSaving up for a CHOICE BAND? Bring 64 BP."), MSGBOX_SIGN)
+    msgbox(format("EXCHANGE CORNER\pSpend your BATTLE POINTS here.\pSaving up for a Choice Band? Bring 64 BP."), MSGBOX_SIGN)
 }
 
 script MeridianGullsRestHeights_RankingSign {

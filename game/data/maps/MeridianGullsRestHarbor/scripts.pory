@@ -69,11 +69,11 @@ script MeridianGullsRestHarbor_PikeSign {
 }
 
 script MeridianGullsRestHarbor_ClinicSign {
-    msgbox(format("GULL'S REST CLINIC\pRest your Pokémon inside."), MSGBOX_SIGN)
+    msgbox(format("GULL'S REST POKéMON CENTER\pRest your Pokémon inside."), MSGBOX_SIGN)
 }
 
 script MeridianGullsRestHarbor_MartSign {
-    msgbox(format("GULL'S REST MART\pThe shop counter is inside the CLINIC."), MSGBOX_SIGN)
+    msgbox(format("GULL'S REST POKé MART\pThe shop counter is inside the Pokémon Center."), MSGBOX_SIGN)
 }
 
 script MeridianGullsRestHarbor_HomeResident {
