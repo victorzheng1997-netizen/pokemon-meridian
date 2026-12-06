@@ -33,8 +33,7 @@ class Stretch:
 STRETCHES = (
     Stretch("Orrin", (("Kiln Road", ("Mara",)),)),
     Stretch("Renn", (("Foghorn Walk", ("Olin", "Leda")),)),
-    Stretch("Halda", (("Wrackyard", ("Wrackyard Bryn", "Wrackyard Ned", "Wrackyard Gus",
-                                  "Wrackyard Venn", "Dax", "Mack",
+    Stretch("Halda", (("Wrackyard", ("Wrackyard Venn", "Dax", "Mack",
                                   # Copperhold relay HQ, then the Gym juniors.
                                   "Relay HQ Worker 1", "Relay HQ Worker 2", "Relay HQ Worker 3",
                                   "Relay HQ Guard", "Relay HQ Rusk", "Luce", "Junior Halda Coil",
@@ -52,7 +51,7 @@ STRETCHES = (
 PILOT = (
     Stretch("Orrin", (("Kiln Road", ("Kiln Ivo", "Kiln Beck", "Kiln Nell", "Kiln Sal", "Kiln Edda")),),
             after_route=("Mara", "Gym Rue", "Gym Nico")),
-    Stretch("Renn", (("Foghorn Walk", ("Olin", "Foghorn Alba", "Foghorn Eno", "Foghorn Bess", "Foghorn Kell")),),
+    Stretch("Renn", (("Foghorn Walk", ("Olin", "Foghorn Alba", "Foghorn Bess")),),
             before_route=("Sluice Moss", "Sluice Jory", "Sluice Tamsin", "Sluice Wick", "Sluice Arden"),
             after_route=("Leda",)),
 )
@@ -142,7 +141,7 @@ def load_experience():
 
     blocks, aliases = engine_species(ENGINE)
     yield_pattern = re.compile(r"\.expYield\s*=\s*([^,]+)")
-    current_yield = re.compile(r"\(P_UPDATED_EXP_YIELDS >= GEN_5\) \? (\d+) : \d+")
+    current_yield = re.compile(r"\(P_UPDATED_EXP_YIELDS >= GEN_[1-9]\) \? (\d+) : \d+")
 
     @cache
     def base_yield(species):

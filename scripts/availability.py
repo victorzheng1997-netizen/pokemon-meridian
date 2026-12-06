@@ -118,6 +118,11 @@ def engine_species(engine):
     if result.returncode:
         raise ValueError(f"Could not read the engine's species data\n{result.stderr.strip()}")
     table = result.stdout.split("const struct SpeciesInfo gSpeciesInfo[] =", 1)[1].split("\n};", 1)[0]
+    # Directive-only preprocessing keeps names for the species and move reports.
+    # Expand the numeric yield aliases selected by the engine configuration.
+    exp_yields = dict(re.findall(r"(?m)^[ \t]*#define[ \t]+(\w+_EXP_YIELD)[ \t]+(\d+)[ \t]*$", result.stdout))
+    table = re.sub(r"(\.expYield\s*=\s*)(\w+_EXP_YIELD)\b",
+                   lambda match: match[1] + exp_yields.get(match[2], match[2]), table)
     parts = re.split(r"(?m)^\s*\[SPECIES_(\w+)\]\s*=", table)
     blocks = {key: block.split("\n    },", 1)[0] for key, block in zip(parts[1::2], parts[2::2])}
     aliases = dict(re.findall(r"\bSPECIES_(\w+)\s*=\s*SPECIES_(\w+)\s*,", result.stdout))

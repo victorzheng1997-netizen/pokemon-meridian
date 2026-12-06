@@ -1963,7 +1963,7 @@ def validate(warning_limit=12, *, on_story_state=None):
     mouth_lanes = {(x, y) for x in (4, 5, 72, 73) for y in range(4)}
     require(closed_loop == mouth_lanes and not any(loop.land_encounter(*xy) for xy in closed_loop),
             "Reedwater Loop: both pre-badge mouths must stop at the wardens before the grass")
-    for trainer in ("Moss", "Pike", "Sana", "Nico"):
+    for trainer in ("Moss", "Nico"):
         script = f"MeridianReedwaterLoop_{trainer}"
         require(trainer_sight_tiles(loop, script, "0") <= after_reed, f"Unreachable sight line: {script}")
     for event in loop.objects[2:] + loop.data["bg_events"]:
@@ -2156,21 +2156,17 @@ def validate(warning_limit=12, *, on_story_state=None):
                     f"{area.name}: unreachable Safari sign or item at ({event['x']}, {event['y']})")
     wrackyard = maps["MAP_MERIDIAN_WRACKYARD"]
     venn_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Venn", "0", optional_after=COPPER_BADGE)
-    optional_yard_sights = set().union(*(trainer_sight_tiles(wrackyard, f"MeridianWrackyard_{name}", "0")
-                                        for name in ("Bryn", "Ned", "Gus")))
     tram_closed = tram_gate | copperline_gate
     before_venn = walk(maps, start, dock_flags, moved, tram_closed | venn_sight)
-    short_yard = walk(maps, start, dock_flags, moved, tram_closed | optional_yard_sights)
     require(venn_sight <= before_tram and not any(map_id == copperhold.id for map_id, _, _ in before_venn)
-            and any(map_id == copperhold.id for map_id, _, _ in short_yard),
-            "Wrackyard must require Venn's battle and allow all three new optional battles to be skipped")
-    require(optional_yard_sights <= before_tram
-            and all(interaction_reachable(wrackyard, f"MeridianWrackyard_{event}", short_yard)
-                    for event in ("Entrance", "BreakersYard", "RockyHelmet")),
-            "Wrackyard's new trainer lanes, signs and rewards need reachable approaches")
+            and any(map_id == copperhold.id for map_id, _, _ in before_tram),
+            "Wrackyard must require Venn's battle to reach Copperhold")
+    require(all(interaction_reachable(wrackyard, f"MeridianWrackyard_{event}", before_tram)
+                for event in ("Entrance", "BreakersYard", "RockyHelmet")),
+            "Wrackyard's signs and rewards need reachable approaches")
     scrap = next(event for event in wrackyard.data["bg_events"]
                  if event.get("flag") == "FLAG_HIDDEN_ITEM_MERIDIAN_WRACKYARD_IRON")
-    require(interaction_position_reachable(wrackyard, scrap, short_yard), "Wrackyard's scrap pit reward is unreachable")
+    require(interaction_position_reachable(wrackyard, scrap, before_tram), "Wrackyard's scrap pit reward is unreachable")
     mack_sight = trainer_sight_tiles(wrackyard, "MeridianWrackyard_Mack", "0", optional_after=COPPER_BADGE)
     before_mack = walk(maps, start, dock_flags, moved, tram_closed | mack_sight)
     require(not any(map_id == copperhold.id for map_id, _, _ in before_mack)
@@ -2371,6 +2367,17 @@ def validate(warning_limit=12, *, on_story_state=None):
                 f"Bellmouth Gym: {name} must be reachable after the Kiln Badge")
     dry_dock = maps["MAP_MERIDIAN_DRY_DOCK"]
     foghorn = maps["MAP_MERIDIAN_FOGHORN_WALK"]
+    for area, names, reached in (
+        (loop, ("Sana", "Pike"), after_reed),
+        (foghorn, ("Eno", "Kell"), before_bridge),
+        (wrackyard, ("Bryn", "Ned", "Gus"), before_tram),
+        (maps["MAP_MERIDIAN_FROSTLINE_TRAIL"], ("Kjell",), after_station),
+    ):
+        for name in names:
+            event = next(obj for obj in area.objects if obj["script"] == f"{area.name}_{name}")
+            require(event["trainer_type"] == "TRAINER_TYPE_NONE" and int(event["trainer_sight_or_berry_tree_id"]) == 0
+                    and interaction_position_reachable(area, event, reached),
+                    f"{area.name}: {name} must be reachable as a regular NPC")
     fogwatch = maps["MAP_MERIDIAN_FOGWATCH"]
     shop = maps["MAP_MERIDIAN_FOGWATCH_SHOP"]
     cottage = maps["MAP_MERIDIAN_FOGWATCH_COTTAGE"]

@@ -105,13 +105,5 @@ text MeridianFrostlineTrail_LinneaLost {
 }
 
 script MeridianFrostlineTrail_Kjell {
-    trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_08, MeridianFrostlineTrail_KjellIntro, MeridianFrostlineTrail_KjellLost)
-}
-
-text MeridianFrostlineTrail_KjellIntro {
-    format("The trees are close enough to get out of the wind. Stay for a battle?")
-}
-
-text MeridianFrostlineTrail_KjellLost {
-    format("COLDRUN's just through the wood.")
+    msgbox(format("The pines catch the wind. Stand still and you can hear the snow fall."), MSGBOX_NPC)
 }

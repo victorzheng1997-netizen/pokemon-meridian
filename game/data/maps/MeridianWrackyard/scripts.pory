@@ -92,45 +92,15 @@ text MeridianWrackyard_VennLost {
 }
 
 script MeridianWrackyard_Bryn {
-    trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_BRYN, MeridianWrackyard_BrynIntro, MeridianWrackyard_BrynLost)
-    trainerbattle_rematch(TRAINER_MERIDIAN_WRACKYARD_BRYN, MeridianWrackyard_BrynRematchIntro, MeridianWrackyard_BrynLost)
     msgbox(format("We pull the rivets before we cut the plates. Miss one and the saw lets you know."), MSGBOX_NPC)
 }
 
-text MeridianWrackyard_BrynIntro {
-    format("Mind the stack on your left. If you want a battle, we've got room right here.")
-}
-
-text MeridianWrackyard_BrynLost {
-    "I'll call that my break."
-}
-
 script MeridianWrackyard_Ned {
-    trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_NED, MeridianWrackyard_NedIntro, MeridianWrackyard_NedLost)
-    trainerbattle_rematch(TRAINER_MERIDIAN_WRACKYARD_NED, MeridianWrackyard_NedRematchIntro, MeridianWrackyard_NedLost)
     msgbox(format("You can hop west off the ledge to get back to the haul road."), MSGBOX_NPC)
 }
 
-text MeridianWrackyard_NedIntro {
-    format("Shh. I'm hiding from my brother. One quick battle before he finds me?")
-}
-
-text MeridianWrackyard_NedLost {
-    "He must've heard that."
-}
-
 script MeridianWrackyard_Gus {
-    trainerbattle_single(TRAINER_MERIDIAN_WRACKYARD_GUS, MeridianWrackyard_GusIntro, MeridianWrackyard_GusLost)
-    trainerbattle_rematch(TRAINER_MERIDIAN_WRACKYARD_GUS, MeridianWrackyard_GusRematchIntro, MeridianWrackyard_GusLost)
     msgbox(format("I come up here to get away from the saws. You can hear the gulls from this far up."), MSGBOX_NPC)
-}
-
-text MeridianWrackyard_GusIntro {
-    format("I've stopped to shake gravel out of both boots. Still got enough breath to battle, though!")
-}
-
-text MeridianWrackyard_GusLost {
-    "Now I need a sit."
 }
 
 script MeridianWrackyard_RockyHelmet {
@@ -153,18 +123,6 @@ text MeridianWrackyard_MackRematchIntro {
 
 text MeridianWrackyard_VennRematchIntro {
     format("I brushed the grit off my boots. Let's see how long they stay clean!")
-}
-
-text MeridianWrackyard_BrynRematchIntro {
-    format("The last wagon's gone. Come on, let's use the lane.")
-}
-
-text MeridianWrackyard_NedRematchIntro {
-    format("My team perks right up when that thing beeps. I guess we're battling!")
-}
-
-text MeridianWrackyard_GusRematchIntro {
-    format("I found a bolt that fits! Stick around for a battle while I remember where it goes.")
 }
 
 script(local) MeridianWrackyard_OpenRegiDoor {

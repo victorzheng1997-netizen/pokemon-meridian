@@ -83,17 +83,7 @@ script MeridianFoghornWalk_AlbaWon {
 }
 
 script MeridianFoghornWalk_Eno {
-    trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_ENO, MeridianFoghornWalk_EnoIntro, MeridianFoghornWalk_EnoLost)
-    trainerbattle_rematch(TRAINER_MERIDIAN_FOGHORN_ENO, MeridianFoghornWalk_EnoRematchIntro, MeridianFoghornWalk_EnoLost)
     msgbox(format("The steps take you back to FOGHORN WALK. Don't try climbing the wet rocks."), MSGBOX_NPC)
-}
-
-text MeridianFoghornWalk_EnoIntro {
-    format("My Lombre likes that cold water. I'd go in with it if I could feel my feet. Battle instead?")
-}
-
-text MeridianFoghornWalk_EnoLost {
-    format("Now I can't feel my hands either.")
 }
 
 script MeridianFoghornWalk_Bess {
@@ -111,17 +101,7 @@ text MeridianFoghornWalk_BessLost {
 }
 
 script MeridianFoghornWalk_Kell {
-    trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_KELL, MeridianFoghornWalk_KellIntro, MeridianFoghornWalk_KellLost)
-    trainerbattle_rematch(TRAINER_MERIDIAN_FOGHORN_KELL, MeridianFoghornWalk_KellRematchIntro, MeridianFoghornWalk_KellLost)
     msgbox(format("FOGWATCH is just east. If you've used up your Potions, there's a counter by the road."), MSGBOX_NPC)
-}
-
-text MeridianFoghornWalk_KellIntro {
-    format("I've been getting warm under this roof. So has my Drednaw. We've both had about enough of sitting.")
-}
-
-text MeridianFoghornWalk_KellLost {
-    format("Whew. Back under the roof for me.")
 }
 
 text MeridianFoghornWalk_OlinRematchIntro {
@@ -132,16 +112,8 @@ text MeridianFoghornWalk_AlbaRematchIntro {
     format("I saw your signal through the fog. Mind your footing.")
 }
 
-text MeridianFoghornWalk_EnoRematchIntro {
-    format("The tide's still coming in. We've got time for another battle.")
-}
-
 text MeridianFoghornWalk_BessRematchIntro {
     format("We heard you from the steps. Ready for another go?")
-}
-
-text MeridianFoghornWalk_KellRematchIntro {
-    format("Drednaw heard that beep and stood right up. Come on, then!")
 }
 
 script(local) MeridianFoghornWalk_RaikouVisibility {
