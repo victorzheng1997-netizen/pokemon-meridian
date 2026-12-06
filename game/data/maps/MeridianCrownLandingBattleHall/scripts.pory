@@ -3,7 +3,11 @@ mapscripts MeridianCrownLandingBattleHall_MapScripts {}
 script MeridianCrownLandingBattleHall_Reception {
     lock
     faceplayer
-    msgbox(format("Welcome to the BATTLE HALL!\pThe real challenge, the GAUNTLET, waits on GULL'S REST ISLAND. Once the LEAGUE is behind you and the ferry runs again, show them what you've got!"))
+    if (flag(FLAG_IS_CHAMPION)) {
+        msgbox(format("Welcome to the BATTLE HALL, CHAMPION!\pThe ferry to GULL'S REST ISLAND is running again. Catch it at the FERRY OFFICE and test your team in the GAUNTLET."))
+    } else {
+        msgbox(format("Welcome to the BATTLE HALL!\pThe real challenge, the GAUNTLET, waits on GULL'S REST ISLAND. Once the LEAGUE is behind you and the ferry runs again, show them what you've got!"))
+    }
     release
 }
 

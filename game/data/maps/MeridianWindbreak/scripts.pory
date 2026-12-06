@@ -21,7 +21,9 @@ script MeridianWindbreak_Watcher {
 }
 
 script MeridianWindbreak_Neighbor {
-    if (flag(FLAG_BADGE07_GET)) {
+    if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+        msgbox(format("I hear HIGHMOOR's tower is working again. We all sleep better when it's on."), MSGBOX_NPC)
+    } elif (flag(FLAG_BADGE07_GET)) {
         msgbox(format("HIGHMOOR's tower has been quiet ever since the storm.\pI do hope somebody gets that signal working again."), MSGBOX_NPC)
     } else {
         msgbox(format("HIGHMOOR's Pokémon Center is just east down the road, dear.\pDo rest up before you climb to CORWIN's GYM. The wind up there bites!"), MSGBOX_NPC)
@@ -33,7 +35,11 @@ script MeridianWindbreak_Girl {
 }
 
 script MeridianWindbreak_Traveler {
-    msgbox(format("That's HIGHMOOR TOWN east past the trees. Pokémon Center, GYM, and the big SIGNAL TOWER.\pThe tower's been acting up since the storm, though."), MSGBOX_NPC)
+    if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
+        msgbox(format("That's HIGHMOOR TOWN east past the trees. Pokémon Center, GYM, and the big SIGNAL TOWER.\pThey got the tower working again, too."), MSGBOX_NPC)
+    } else {
+        msgbox(format("That's HIGHMOOR TOWN east past the trees. Pokémon Center, GYM, and the big SIGNAL TOWER.\pThe tower's been acting up since the storm, though."), MSGBOX_NPC)
+    }
 }
 
 script MeridianWindbreak_Elder {

@@ -93,6 +93,8 @@ script MeridianCrownLanding_Finn {
     trainerbattle_single(TRAINER_MERIDIAN_FINN_CROWN, MeridianCrownLanding_FinnIntro, MeridianCrownLanding_FinnLost)
     if (flag(FLAG_MERIDIAN_KYOGRE_CAUGHT) && flag(FLAG_MERIDIAN_GROUDON_CAUGHT)) {
         msgbox(format("{RIVAL}: The sea AND the land, both in your SURVEY LOG!\pAnd it all started with that old gauge by the bridge. Funny, huh?"), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("{RIVAL}: Did you hear that? The Wingull are back over the water.\pSee you at the LEAGUE gate, {PLAYER}."), MSGBOX_NPC)
     } else {
         msgbox(format("Take MINA's log to IONA. Her CHART HOUSE is down by the quay.\pI'll catch up once I can feel my toes."), MSGBOX_NPC)
     }

@@ -24,6 +24,10 @@ script MeridianCrownLandingChartHouse_Clerk {
         faceplayer
         call(MeridianCrownLandingChartHouse_BrigidLog)
         release
+    } elif (flag(FLAG_IS_CHAMPION)) {
+        msgbox(format("Congratulations, CHAMPION. IONA left her charts with me for now."), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)) {
+        msgbox(format("Something huge came down on the headland. IONA will want to hear all about it."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("IONA's out by the lamp. She said a chart could wait until she'd heard the birds for herself."), MSGBOX_NPC)
     } else {

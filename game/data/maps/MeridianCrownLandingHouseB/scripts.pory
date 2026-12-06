@@ -1,7 +1,11 @@
 mapscripts MeridianCrownLandingHouseB_MapScripts {}
 
 script MeridianCrownLandingHouseB_Mother {
-    msgbox(format("My husband's ship is stuck at GULL'S REST until the weather turns. He writes every day, though!"), MSGBOX_NPC)
+    if (flag(FLAG_IS_CHAMPION)) {
+        msgbox(format("My husband's ship finally made it home from GULL'S REST! Now he reads us his letters out loud."), MSGBOX_NPC)
+    } else {
+        msgbox(format("My husband's ship is stuck at GULL'S REST until the weather turns. He writes every day, though!"), MSGBOX_NPC)
+    }
 }
 
 script MeridianCrownLandingHouseB_Kid {
