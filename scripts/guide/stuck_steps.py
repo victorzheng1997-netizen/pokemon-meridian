@@ -148,7 +148,7 @@ STUCK_STEPS = {
             "The Kiln Shed is in the top row of buildings, in the middle, next to the docks. Its sign says KILN SHED.",
             "Go inside. Rusk, a SLUICE crew boss, stands on the right. Talk to him if you like.",
             "Press A on the shipping list on the workbench. Both old gauge drums were tested, worked fine, and were replaced anyway, on orders from SLUICE in Bellmouth City.",
-            "Grab TM61 Will-O-Wisp in the shed too.",
+            "Grab TM62 Will-O-Wisp in the shed too.",
             "Reading the list opens Cinder Gym. It's the building at the top right of town.",
         ]},
         {"title": "Cinder Gym sand pits", "goal": "Get through Tilda's sand pits and win the Kiln Badge.",
@@ -323,7 +323,7 @@ STUCK_STEPS = {
             "Push a vane's arm by walking into it. The whole vane swings around, as long as nothing is in the way.",
             "Climb up the middle of the garden maze, then cross right (east) through the middle vane.",
             "Turn the two vanes on the right to reach the top. The left side is a dead end with one optional trainer.",
-            "Corwin uses Flying types. Electric, Ice and Rock moves work well, but Rock moves barely hurt his Corviknight. Use Electric or Fire on that one.",
+            "Corwin uses Flying types. Electric, Ice and Rock moves work well, but Rock moves only do normal damage to his Corviknight, which is part Steel. Use Electric or Fire on that one.",
         ]},
         {"title": "Resetting the Signal Tower", "goal": "Get the Signal Tower working again so Pell can see where the strange signal comes from.",
          "steps": [

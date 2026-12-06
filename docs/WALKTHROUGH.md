@@ -77,7 +77,7 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
    Battle: DOUBLE_SLUICE_CINDER
 4. **Read Rusk's shipping list in the Kiln Shed.**
    The shed is beside the docks. The shipping list points to Sluice orders from Bellmouth City and opens Cinder Gym.
-   Get: TM61 Will-O-Wisp
+   Get: TM62 Will-O-Wisp
 5. **Beat Tilda at Cinder Gym.**
    The Gym is Tilda's Ash Pits. Step into a sand pit to drop to the flues below, and ride a vent to pop back up. Drop through either hall pit, pass the junior buried at the bottom (Asha to the west, Dune to the east), then ride up to a side room where Kit or Pyra guards the next pit. In the upper flues, the vent behind Clay blows you into Tilda's court. Water, Ground and Rock moves work well. Afterward, hop down the ledge by her court to get back to the door. Winning opens the freight gate north onto Kiln Road.
    Battle: TILDA
@@ -95,31 +95,31 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
    Get: Good Rod, Exp. Share, Amulet Coin, TM04 Calm Mind
 3. **Show Pell your receipt at the Shipping Office.**
 4. **Clear the Sluice office across the street.**
-   Battle up to the vault on 2F and grab TM Dark Pulse there. Vane admits to swapping the drums and runs off toward berth three.
-   Get: TM Dark Pulse
+   Battle up to the vault on 2F and grab TM64 Dark Pulse there. Vane admits to swapping the drums and runs off toward berth three.
+   Get: TM64 Dark Pulse
 5. **Beat Orrin at Bellmouth Gym.**
    The Gym is a dark corridor maze, and only a small circle around you is lit. Every junior you beat clears more of the fog. Mara, Rue and Nico each guard a turn on the way up. Fia and Bramley on the east branch are optional, and three dead ends hold items. Fighting moves work well. You need both the Badge and the vault record to pass Bellmouth's east gate.
    Battle: ORRIN
    Get: Signal Badge, TM05 Roar
 6. **Optional: collect the Signal Badge rewards.**
-   The Clay Ridges Safari Zone north of Clayturn opens, with TM X-Scissor in Ridge Scrub. Umi at the Museum revives a Lileep or Anorith. Merrit in House C trades a male Kirlia holding a Dawn Stone for a Kiln Road Whismur. Prof. Larch in Seabell Town gives you the two starters you didn't pick.
+   The Clay Ridges Safari Zone north of Clayturn opens, with TM57 X-Scissor in Ridge Scrub. Umi at the Museum revives a Lileep or Anorith. Merrit in House C trades a male Kirlia holding a Dawn Stone for a Kiln Road Whismur. Prof. Larch in Seabell Town gives you the two starters you didn't pick.
 
 ## Dock Badge
 
 **What's going on:** Vane ran for berth three at Wrackford Port, where a salvage barge holds the missing storm hour.
 
 1. **Walk east along Foghorn Walk to Fogwatch Village.**
-   Pick up TM Poison Jab and the Magnet on the way, and TM30 Shadow Ball in town. Fogwatch Shop sells Dusk Balls and Super Repels. Odile in the cottage trades a Duskull holding a Reaper Cloth for a Foghorn Walk Electrike.
-   Get: TM Poison Jab, Magnet, TM30 Shadow Ball
+   Pick up TM56 Poison Jab and the Magnet on the way, and TM30 Shadow Ball in town. Fogwatch Shop sells Dusk Balls and Super Repels. Odile in the cottage trades a Duskull holding a Reaper Cloth for a Foghorn Walk Electrike.
+   Get: TM56 Poison Jab, Magnet, TM30 Shadow Ball
 2. **Go to Wrackford Port and follow the quay east to Dry Dock.**
-   Get: TM Drain Punch
+   Get: TM59 Drain Punch
 3. **Board the Salvage Barge at berth three.**
    Clear the crew on the Deck and in the Hold, and examine the looping canister below deck.
-   Get: TM Iron Head
+   Get: TM58 Iron Head
 4. **Talk to your rival back at Dry Dock.**
    Together you log the blank hour, and Wrackford Gym opens.
 5. **Beat Renn at Wrackford Gym.**
-   Renn trains in a beached ship. Turn the winch on the gangway to raise the planks, then work down through the rooms. Each hatch opens once you beat the crew in that room, and you choose one of two hatches each time. Bring Grass or Electric moves for Renn's Drednaw. Talk to Renn after the battle for the Badge, a TM and HM03 Surf. Teach Surf to a Water type to cross the bays and harbours along the coast.
+   Renn trains in a beached ship. Turn the winch on the gangway to raise the planks, then work down through the rooms. Each hatch opens once you beat the crew in that room, and you choose one of two hatches each time. Bring Grass or Electric moves for Renn's Drednaw. Talk to Renn after the battle for the Badge, a TM and HM03 Surf. Teach Surf to a Water type to cross the bays and harbors along the coast.
    Battle: RENN
    Get: Dock Badge, TM03 Water Pulse, HM03 Surf
 6. **Pick up your gifts outside in Wrackford Port.**
@@ -156,19 +156,19 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 2. **Explore Windbreak Village.**
    Hearth House gives you TM35 Flamethrower. Bram in the Bunkhouse trades Machoke for a Copperline Corvisquire, and it evolves into Machamp when it arrives.
    Get: TM35 Flamethrower
-3. **Talk to the lookout in the Watch House.**
-   He saw a light on the ridge when the storm turned. A new path opens north to the Windbreak Mast.
+3. **Head north to the Windbreak Mast.**
+   Saving the Wingull on Copperline already opened the path north. The lookout in the Watch House is worth a chat: he saw a light on the ridge when the storm turned.
 4. **Climb the Windbreak Mast and beat Brigid.**
    A Damp Rock sits outside the locked supply shed, and three crew guard the yard. In the Cable Gallery, step on a green button to open the green cable run and a blue button for the blue one. Every room has a button, so you can always get back. Power the lift at the generator and ride it to the Mast Deck. After the battle, Brigid shuts the mast down. Read Vane's note on the chart table before you leave.
    Battle: BRIGID_MAST
    Get: Damp Rock, Heat Rock
 5. **Beat Corwin at Highmoor Gym.**
-   The Gym opens once the Mast is shut down. Push a vane arm and the whole vane swings if nothing blocks it. Climb the middle of the maze, cross east through the centre vane, then turn the two east vanes to reach the summit, beating four juniors on the way. Electric, Ice and Rock moves work well.
+   The Gym opens once the Mast is shut down. Push a vane arm and the whole vane swings if nothing blocks it. Climb the middle of the maze, cross east through the center vane, then turn the two east vanes to reach the summit, beating four juniors on the way. Electric, Ice and Rock moves work well.
    Battle: CORWIN
    Get: Summit Badge, TM40 Aerial Ace
 6. **Note the storm bearing in Signal Tower.**
-   The tower is east of the Gym. Climb to 3F and reset the receiver (TM Air Slash is on 2F). Pell sends you up to 4F, where three watch trainers guard the bearing desk. Bring the bearing back to Pell for his survey. It points toward Hush Trench, and with it you can leave east along Cloudstep Path.
-   Get: TM Air Slash, Pell's survey
+   The tower is east of the Gym. Climb to 3F and reset the receiver (TM63 Air Slash is on 2F). Pell sends you up to 4F, where three watch trainers guard the bearing desk. Bring the bearing back to Pell for his survey. It points toward Hush Trench, and with it you can leave east along Cloudstep Path.
+   Get: TM63 Air Slash, Pell's survey
 
 ## Glacier Badge
 
@@ -207,7 +207,7 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 3. **Explore Crown Landing.**
    The Market sells Dusk Stones, Razor Claws and strong TMs, and runs a daily Lottery. Ansel in House A trades Graveler for a Coldrun Icehouse Spheal, and it evolves into Golem when it arrives. The Move Deleter is here, and the Battle Hall previews the postgame Gauntlet.
 4. **Get Iona's clearance at the Chart House.**
-   Iona matches Mina's log to the storm over Hush Trench. Until she clears you, the harbour patrol turns swimmers back at the trench.
+   Iona matches Mina's log to the storm over Hush Trench. Until she clears you, the harbor patrol turns swimmers back at the trench.
 5. **Pick up a Lapras at the Ferry Office.**
    Get: Lapras
 
@@ -215,14 +215,14 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 
 Four optional side routes branch off the main journey (a fifth sea route opens in the postgame):
 
-- **Lantern Tunnel** (opens on reaching Lantern Town or Saltbloom Town): links Lantern Town to Saltbloom Town and holds TM Swords Dance and a Hard Stone. Its northern door to Old Quarry Road stays latched until opened from the quarry side.
-- **Reedwater Loop** (opens on reaching Tidetop Trail or Reedbud Town): loops along the southern water between Tidetop Trail and Reedbud Town, with wild marsh encounters and TM U-turn.
-- **Old Quarry Road** (opens north from Cinder Quay; foreman rewards unlock after the Kiln Badge): unlatches the back passage into Lantern Tunnel and holds TM Rock Slide and a Revive. After Badge 3, talk to the foreman for a Super Repel and directions through the tunnel.
-- **Moor Road** (opens south from Highmoor Town once you lift the drovers' gate latch on the moor side): forms a direct shortcut back to Bellmouth City and holds TM Energy Ball, a Sharp Beak, and a Star Piece.
+- **Lantern Tunnel** (opens after the Shoal Badge): links Lantern Town to Saltbloom Town and holds TM53 Swords Dance and a Hard Stone. Its northern door to Old Quarry Road stays latched until opened from the quarry side.
+- **Reedwater Loop** (opens on reaching Tidetop Trail or Reedbud Town): loops along the southern water between Tidetop Trail and Reedbud Town, with wild marsh encounters and TM52 U-turn.
+- **Old Quarry Road** (opens north from Cinder Quay; foreman rewards unlock after the Kiln Badge): unlatches the back passage into Lantern Tunnel and holds TM54 Rock Slide and a Revive. After Badge 3, talk to the foreman for a Super Repel and directions through the tunnel.
+- **Moor Road** (opens south from Highmoor Town once you lift the drovers' gate latch on the moor side): forms a direct shortcut back to Bellmouth City and holds TM61 Energy Ball, a Sharp Beak, and a Star Piece.
 
 ## Gifts, trades, and evolution stones
 
-For exact levels, stats, shop prices, and evolution details, see the Pokédex and Shops & Items pages.
+For exact levels, stats, shop prices, and evolution details, see the Pokédex and Items & TMs pages.
 
 **Main-story gifts:**
 - **Seabell Town (Larch's Lab):** Choose Turtwig, Fennekin, or Froakie at the start, then choose its normal or hidden ability (a Protean Froakie becomes Battle Bond Greninja). Return after Badge 4 to receive the two unpicked starters, with the same ability choice (only your first Froakie can become Battle Bond Greninja).
@@ -260,8 +260,8 @@ For exact levels, stats, shop prices, and evolution details, see the Pokédex an
 1. **Surf south from Crown Landing into Hush Trench.**
    Iona's clearance lets you past the patrol. Enter the Drowned Gauge Station.
 2. **Drain B1F and go down to B2F.**
-   Toggle the wells switch on 1F to drain B1F. TM Flash Cannon is on the drained floor.
-   Get: TM Flash Cannon
+   Toggle the wells switch on 1F to drain B1F. TM65 Flash Cannon is on the drained floor.
+   Get: TM65 Flash Cannon
 3. **Beat Vane and shut down the pulse.**
    Vane stands in front of the transmitter. After the battle, pull the switch so the piled-up storms can clear.
    Battle: VANE
@@ -272,7 +272,7 @@ For exact levels, stats, shop prices, and evolution details, see the Pokédex an
 **What's going on:** With the storms gone, the way to the Pokémon League opens, and a Legendary Pokémon comes down from the sky.
 
 1. **Talk to Iona in Crown Landing.**
-   The harbour patrol reopens Victory Strait south of town.
+   The harbor patrol reopens Victory Strait south of town.
 2. **Surf south down Victory Strait.**
    Rayquaza crosses the sky, parts the storm clouds and lands on Headland Ledge. TM02 Dragon Claw is along the way.
    Get: TM02 Dragon Claw
@@ -282,14 +282,14 @@ For exact levels, stats, shop prices, and evolution details, see the Pokédex an
 4. **Optional: catch Rayquaza on Headland Ledge.**
    If you walk past it, it waits for you. If you run, black out or knock it out, it comes back after you enter the Hall of Fame. Once you catch it, it's gone for good.
 5. **Battle your rival at League Gate.**
-   TM Stone Edge is in Victory Road Upper on the way.
+   TM66 Stone Edge is in Victory Road Upper on the way.
    Battle: FINN_SUMMIT
-   Get: TM Stone Edge
+   Get: TM66 Stone Edge
 
 ## The Pokémon League
 <!-- spoiler -->
 
-Heal and stock up in the League Lobby before taking on the Elite Four and Champion in sequence (see the Bosses → League page for full parties and movesets):
+Heal and stock up in the League Lobby before taking on the Elite Four and Champion in sequence (see Battles, Elite Four and Champion, for full parties and movesets):
 
 - **Mira (Ghost):** Dark and Ghost moves hit her whole squad hard.
 - **Anvil (Steel):** Bring reliable Fire, Fighting, or Ground coverage.
@@ -376,8 +376,8 @@ After the nightmares, Larch's notes place two optional encounters on the open se
 ## Postgame — Rematch Hall, Battle Hall, Battle Frontier, and daily events
 <!-- spoiler -->
 
-- **Gull's Rest Rematch Hall (Gull's Rest Harbor):** Rechallenge all eight Gym Leaders and your rival anytime after the Hall of Fame, plus Champion Iona once the Farwater Shoals rig chapter is cleared (see the Bosses → Rematches page).
-- **Battle Hall and the Battle Frontier:** Crown Landing's Battle Hall previews the Gauntlet, while all seven Battle Frontier facilities operate on Gull's Rest — Battle Dome, Battle Factory, and Battle Pike in Gull's Rest Harbor, and Battle Tower, Battle Arena, Battle Palace, Battle Pyramid, Ranking Hall, and the Exchange Service Corner (BP prizes) on Gull's Rest Heights (see Bosses → Frontier Brains and Shops & Items).
+- **Gull's Rest Rematch Hall (Gull's Rest Harbor):** Rechallenge all eight Gym Leaders and your rival anytime after the Hall of Fame, plus Champion Iona once the Farwater Shoals rig chapter is cleared (see the Battles, Rematches page).
+- **Battle Hall and the Battle Frontier:** Crown Landing's Battle Hall previews the Gauntlet, while all seven Battle Frontier facilities operate on Gull's Rest — Battle Dome, Battle Factory, and Battle Pike in Gull's Rest Harbor, and Battle Tower, Battle Arena, Battle Palace, Battle Pyramid, Ranking Hall, and the Exchange Service Corner (BP prizes) on Gull's Rest Heights (see Battles, Battle facilities and Items & TMs).
 - **Daily events (once per calendar day):**
   - **Reedbud Town (South Bank Nursery):** Pick up a daily Berry from the nursery keeper.
   - **Bellmouth City (Pokémon Center):** Check inside for the daily Mass Outbreak report.

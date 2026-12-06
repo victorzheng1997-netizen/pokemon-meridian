@@ -231,7 +231,7 @@ def verify_integrity(
     missing_tips = [g["name"] for g in data["bosses"]["gyms"] if not g.get("prep_tip")]
     bad_species_tips = [
         g["name"] for g in data["bosses"]["gyms"]
-        if any(bad in g.get("prep_tip", "").lower() for bad in ("shinx", "luxio", "luxray"))
+        if any(bad in g.get("prep_tip", "").lower() for bad in ("shinx", "luxio", "luxray", "pass tunnel", "signal tower"))
     ]
     required_terms = {
         "tilda": ("Shellos", "Tympole", "Rock Tomb", "Dig"),

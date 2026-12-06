@@ -16,18 +16,17 @@ CURATED = {
     "MeridianBreakwaterRivalHouse": ("Rival's house", "Your rival's family home.", "home"),
     "MeridianBreakwaterCottage": ("East cottage", "One-time trade: any Pokémon for a shiny Charmander named Chartard.", "trade"),
     "MeridianReedcrossMenderHouse": ("Mender's House", "The float maker gives you Treecko, Torchic or Mudkip.", "gift"),
-    "MeridianCinderShed": ("Kiln Shed", "Read Rusk's shipping list to open the Gym. TM61 Will-O-Wisp inside.", "story"),
+    "MeridianCinderShed": ("Kiln Shed", "Read Rusk's shipping list to open the Gym. TM62 Will-O-Wisp inside.", "story"),
     "MeridianClayturnDriversRest": ("Drivers' Rest", "Peta gives you an Eevee.", "gift"),
     "MeridianClayturnDayCare": ("Pokémon Day Care", "Leave two Pokémon to raise, or find an Egg.", "service"),
     "MeridianClayRidgesGate": ("Clay Ridges gate", "Entrance to the Clay Ridges Safari Zone. Opens with the Signal Badge.", "entrance"),
     "MeridianBellmouthOffice": ("Shipping Office", "Show Pell your Cinder Quay receipt.", "story"),
     "MeridianBellmouthMuseum": ("Maritime Museum", "Ina gives you the Exp. Share. Umi revives a fossil after Badge 4.", "gift"),
     "MeridianBellmouthNameRater": ("Name Rater", "Change your Pokémon's nicknames.", "service"),
-    "MeridianBellmouthFerry": ("Ferry pier", "The ferry runs to Gull's Rest after the League.", "service"),
     "MeridianCopperholdBikeShop": ("Bike Shop", "Get the Mach Bike. The mechanic also has a Larvitar Egg.", "gift"),
     "MeridianCopperholdSchool": ("Trainer School", "Gives you TM55 Volt Switch and an Air Balloon.", "gift"),
     "MeridianCopperholdTutorHouse": ("Tutor House", "Teaches Thunder Punch, Light Screen or Dig.", "tutor"),
-    "MeridianWindbreakWatchHouse": ("Watch House", "The lookout saw a light on the ridge. Talk to him to open the way north.", "story"),
+    "MeridianWindbreakWatchHouse": ("Watch House", "The lookout saw a light on the ridge and points you north to the mast.", "story"),
     "MeridianSleetfoldHouse3": ("Shepherd's house", "The keeper gives you a Riolu Egg. Bring an open party slot.", "gift"),
     "MeridianCrownLandingChartHouse": ("Chart House", "Iona clears you for Hush Trench.", "story"),
     "MeridianCrownLandingFerryOffice": ("Ferry Office", "Gift Lapras after Iona's clearance.", "gift"),
@@ -63,7 +62,7 @@ MINOR_GIFT = re.compile(r"(Potion|Heal|Berry|Ball|Escape Rope|Repel|Ether|Elixir
 def _place_name(name: str, kind: str) -> str:
     """Builder names like "Bellmouth House B" mean nothing to a player; name the house by what it offers."""
     name = re.sub(r" 1F$", "", name)
-    if re.search(r"\bHouse( [A-Z0-9])?$|\b[A-Z][a-z]+ House$", name) and not re.search(r"(Tutor|Hearth|Survey|Brine|Field|Crew|Mender)", name):
+    if re.search(r"\bHouse( [A-Z0-9])?$|\b[A-Z][a-z]+ House$", name) and not re.search(r"(Tutor|Hearth|Survey|Brine|Field|Crew|Mender|Pump|Watch|Chart|Ferry)", name):
         return {"trade": "Trade house", "tutor": "Tutor's house"}.get(kind, "Gift house")
     return name
 
@@ -105,7 +104,7 @@ def _block(script: str, name: str) -> str:
 
 
 KEY_GIFTS = ("ITEM_OLD_ROD", "ITEM_GOOD_ROD", "ITEM_SUPER_ROD", "ITEM_MACH_BIKE", "ITEM_ACRO_BIKE", "ITEM_EXP_SHARE",
-             "ITEM_ITEMFINDER", "ITEM_DOWSING_MACHINE", "ITEM_WAILMER_PAIL", "ITEM_HM_SURF")
+             "ITEM_ITEMFINDER", "ITEM_DOWSING_MACHINE", "ITEM_WAILMER_PAIL", "ITEM_HM_SURF", "ITEM_VS_SEEKER")
 
 
 def _outdoor_npcs(mname, raw_maps, trades, items):
@@ -142,7 +141,11 @@ def _outdoor_npcs(mname, raw_maps, trades, items):
                 name = first.removeprefix("Gift Pokémon: ").rstrip(".") + " gift"
             else:
                 name = "Egg giver" if "Egg" in first else "Tutor"
-            out.append({"name": name, "kind": kind, "note": " ".join(bits), "coords": coords})
+            pin = {"name": name, "kind": kind, "note": " ".join(bits), "coords": coords}
+            if re.search(r"\bflag\(\s*FLAG_(IS_CHAMPION|SYS_GAME_CLEAR)\s*\)", body):
+                pin["note"] += " After the Hall of Fame."
+                pin["spoiler"] = True
+            out.append(pin)
     return out
 
 

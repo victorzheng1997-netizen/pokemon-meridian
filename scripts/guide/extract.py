@@ -50,7 +50,7 @@ def pretty_gba_name(s: str) -> str:
     """Title-case all-caps GBA trainer/class names while preserving PkMn and mixed case."""
     if not s:
         return s
-    test = s.replace("PkMn", "")
+    test = s.replace("PkMn", "").replace("é", "")
     if not any(c.isalpha() for c in test) or any(c.islower() for c in test):
         return s
     words = []
@@ -65,6 +65,25 @@ def pretty_gba_name(s: str) -> str:
         else:
             words.append(w.capitalize())
     return " ".join(words)
+
+
+def nice_class(s: str) -> str:
+    """Trainer class as a player reads it: "PkMn Trainer" -> "Pokémon Trainer", "Sr. And Jr." -> "Sr. and Jr."."""
+    s = pretty_gba_name(s)
+    s = re.sub(r"^PkMn ", "Pokémon ", s)
+    return re.sub(r"(?<=\S) And (?=\S)", " and ", s)
+
+
+FORM_LABELS = {"ALOLA": "Alolan", "GALAR": "Galarian", "HISUI": "Hisuian", "PALDEA": "Paldean",
+               "EAST": "East Sea", "WEST": "West Sea", "POM_POM": "Pom-Pom", "PAU": "Pa'u", "SENSU": "Sensu"}
+
+
+def form_name(sp_key: str, name: str) -> str:
+    """Name a regional or style form so it isn't confused with the base Pokémon."""
+    for suffix, label in FORM_LABELS.items():
+        if sp_key.endswith("_" + suffix) and label not in name:
+            return f"{name} ({label})"
+    return name
 
 
 def load_availability_module():
@@ -586,7 +605,6 @@ MAIN_PROGRESSION_ORDER = [
     ("MeridianSaltwick", 0, "Act 1", False),
     ("MeridianTideCaves", 0, "Act 1", False),
     ("MeridianLanternTunnel", 1, "Act 1", False),
-    ("MeridianOldQuarryRoad", 1, "Act 1", False),
     ("MeridianTidetop", 1, "Act 1", False),
     ("MeridianReedcross", 1, "Act 1", False),
     ("MeridianReedwaterLoop", 1, "Act 1", False),
@@ -594,14 +612,15 @@ MAIN_PROGRESSION_ORDER = [
     ("MeridianReedbudPumpHouse", 1, "Act 1", False),
     ("MeridianSedgeFlats", 2, "Act 1", False),
     ("MeridianCinderQuay", 2, "Act 1", False),
+    ("MeridianOldQuarryRoad", 2, "Act 1", False),
     ("MeridianKilnRoad", 3, "Act 2", False),
     ("MeridianClayturn", 3, "Act 2", False),
-    ("MeridianClayRidgesPitPonds", 3, "Act 2", False),
-    ("MeridianClayRidgesRidgeScrub", 3, "Act 2", False),
-    ("MeridianClayRidgesKilnRuins", 3, "Act 2", False),
     ("MeridianBellmouth", 3, "Act 2", False),
     ("MeridianBellmouthSluice1F", 3, "Act 2", False),
     ("MeridianBellmouthSluice2F", 3, "Act 2", False),
+    ("MeridianClayRidgesPitPonds", 4, "Act 2", False),
+    ("MeridianClayRidgesRidgeScrub", 4, "Act 2", False),
+    ("MeridianClayRidgesKilnRuins", 4, "Act 2", False),
     ("MeridianFoghornWalk", 4, "Act 2", False),
     ("MeridianFogwatch", 4, "Act 2", False),
     ("MeridianWrackford", 4, "Act 2", False),
@@ -681,6 +700,9 @@ def format_evs(evs: list[int] | None) -> str | None:
 
 _SPECIES_CACHE: dict[int, dict] = {}
 
+# Trades whose script asks for more badges than the town they sit in.
+TRADE_BADGE_GATES = {"MeridianBellmouthHouseC": 4}
+
 
 def species_entry_cached(rom: CompiledROM, sp_id: int) -> dict:
     if sp_id not in _SPECIES_CACHE:
@@ -720,7 +742,7 @@ def extract_trainers_from_rom(
         if not raw or not raw["party"]:
             continue
         tc = tclasses.get(raw["class_id"], {"name": "PkMn Trainer", "money": 5})
-        cls_name = pretty_gba_name(tc["name"])
+        cls_name = nice_class(tc["name"])
         base_rate = tc["money"] if tc["money"] > 0 else 5
 
         party = []
@@ -731,7 +753,7 @@ def extract_trainers_from_rom(
             sp_name = species_by_key.get(sp_key, {}).get("name")
             if not sp_name:
                 # Non-regional species: read compiled speciesName straight from ROM
-                sp_name = rom.read_species_entry(pm["species_id"])["name"] or title_from_const(sp_key)
+                sp_name = form_name(sp_key, rom.read_species_entry(pm["species_id"])["name"] or title_from_const(sp_key))
 
             held = items_by_idx[pm["held_item_id"]]["name"] if pm["held_item_id"] in items_by_idx else None
             ab_name = abilities_by_idx[pm["ability_id"]]["name"] if pm["ability_id"] in abilities_by_idx else None
@@ -743,7 +765,7 @@ def extract_trainers_from_rom(
             if default_moves:
                 # No moves set: the game gives the last four level-up moves learned at or below this level.
                 for lv_, mv_ in comp_sp["level_up"]:
-                    if lv_ > pm["level"] or not mv_ or mv_ in move_ids:
+                    if lv_ == 0 or lv_ > pm["level"] or not mv_ or mv_ in move_ids:
                         continue
                     if len(move_ids) == 4:
                         move_ids.pop(0)
@@ -867,7 +889,7 @@ def extract_frontier_brains_from_rom(
         brains.append({
             "facility": fac_name,
             "facility_id": fac_const,
-            "title": pretty_gba_name(tc["name"]),
+            "title": nice_class(tc["name"]),
             "name": pretty_gba_name(tr["name"]) if tr else "",
             "trainer_id": id_to_tid.get(tid_num, f"TRAINER_{tid_num}"),
             "silver": silver,
@@ -1252,7 +1274,7 @@ def extract_all(
                 tr["map"] = mname
                 tr["parent_map"] = parent
                 tr["map_name"] = map_display_names.get(mname, mname)
-                tr["badge"] = badge
+                tr["badge"] = max(badge, TRADE_BADGE_GATES.get(mname, 0))
                 tr["receive_name"] = species_by_key.get(tr["receive_species"], {}).get("name", title_from_const(tr["receive_species"]))
                 tr["request_name"] = species_by_key.get(tr["request_species"], {}).get("name", title_from_const(tr["request_species"]))
                 trade_entries.append(tr)
@@ -1404,7 +1426,7 @@ def extract_all(
                 abil.append({"id": ab["id"], "name": ab["name"], "hidden": slot_i == 2})
         st = comp["stats"]
         extra_species[sp_k] = {
-            "key": sp_k, "name": comp["name"] or title_from_const(sp_k), "types": type_names(comp["types"]),
+            "key": sp_k, "name": form_name(sp_k, comp["name"] or title_from_const(sp_k)), "types": type_names(comp["types"]),
             "abilities": abil, "stats": st, "bst": sum(st.values()), "used_by": users, "get": [], "brains": [],
         }
 
@@ -1444,7 +1466,7 @@ def extract_all(
         {"species_key": "FENNEKIN", "method": "Starter choice in Larch's Lab (Lv. 5; choose Blaze or Magician)", "map": "MeridianBreakwater", "map_name": "Seabell Town (Larch's Lab)", "badge": 0, "spoiler": False},
         {"species_key": "FROAKIE", "method": "Starter choice in Larch's Lab (Lv. 5; choose Torrent or Protean; Protean -> Battle Bond Greninja)", "map": "MeridianBreakwater", "map_name": "Seabell Town (Larch's Lab)", "badge": 0, "spoiler": False},
         {"species_key": "LAPRAS", "method": "Gift at Crown Landing Ferry Office", "map": "MeridianCrownLanding", "map_name": "Crown Landing (Ferry Office)", "badge": 8, "spoiler": False},
-        {"species_key": "DITTO", "method": "Gift from Clayturn Day Care Keeper", "map": "MeridianClayturn", "map_name": "Clayturn (Day Care)", "badge": 3, "spoiler": False},
+        {"species_key": "DITTO", "method": "Gift from the Day Care Keeper outside, after the Hall of Fame (when no Egg is waiting)", "map": "MeridianClayturn", "map_name": "Clayturn (Day Care)", "badge": 9, "spoiler": True},
     ]
     for mname, (stage, label, sps) in avail_mod.PHASE7_GIFTS.items():
         parent = interior_parent.get(mname, mname)
@@ -1469,6 +1491,15 @@ def extract_all(
                 "badge": 9,
                 "spoiler": True,
             })
+    # The Old Pair and the Manaphy Egg (postgame)
+    gifts_list += [
+        {"species_key": "KYOGRE", "method": "Postgame encounter in Trench Hollow, the cave mouth in Hush Trench (Lv. 70; returns until caught)",
+         "map": "MeridianHushTrench", "map_name": "Hush Trench (Trench Hollow)", "badge": 9, "spoiler": True},
+        {"species_key": "GROUDON", "method": "Postgame encounter in Quarry Deep, the cavern on Old Quarry Road (Lv. 70; returns until caught)",
+         "map": "MeridianOldQuarryRoad", "map_name": "Old Quarry Road (Quarry Deep)", "badge": 9, "spoiler": True},
+        {"species_key": "MANAPHY", "method": "Manaphy Egg on the Farwater Shoals (keep a party slot open)",
+         "map": "MeridianRoute17FarwaterShoals", "map_name": "Farwater Shoals", "badge": 9, "spoiler": True},
+    ]
     # Rayquaza (Headland Ledge)
     gifts_list.append({
         "species_key": "RAYQUAZA",
@@ -1507,6 +1538,10 @@ def extract_all(
                 how = m.group(4).strip()
                 sp_e = next((s for s in species_list if s["dex"] == dnum), None)
                 if sp_e:
+                    # Drop Emerald-only routes (e.g. "level up in New Mauville (unavailable here)") when another way exists.
+                    clauses = [c for c in how.split(" / ") if "(unavailable here)" not in c]
+                    if clauses:
+                        how = " / ".join(clauses)
                     sp_e["availability"] = {"stage": earliest, "how": how}
                     # Judge only the earliest route: "1 badge · Choose Torchic · Hall of Fame otherwise" is not a spoiler.
                     first_route = earliest.split("\u00b7")[0]
@@ -1534,15 +1569,15 @@ def extract_all(
             "alongside Force Palm. Avoid sending Grass types into Growlithe or Flying types into Carkol's Rock move."
         ),
         "MeridianBellmouthGym": (
-            "Fighting moves break this whole Normal lineup: Makuhita (Kiln Road Lv. 21 to 23 or Tidepool Cave, "
+            "Fighting moves break this whole Normal lineup: Makuhita (Kiln Road Lv. 23 to 25 or Tidepool Cave, "
             "with Force Palm, Fake Out, Rock Tomb, and Knock Off) hits Dunsparce, Linoone, Stantler, and Loudred "
             "hard. Loudred holds an Oran Berry and its Soundproof blocks sound moves, so keep a second hitter "
             "ready, like Geodude with Rock Tomb holding Lantern Tunnel's Hard Stone (Geodude lives in Tidepool Cave "
             "and Lantern Tunnel)."
         ),
         "MeridianWrackfordGym": (
-            "Electric and Grass attackers shine here: wild Electrike on Foghorn Walk (31% encounter), "
-            "Shroomish/Breloom or Lombre from Reedcross and Foghorn Walk, Grotle/Torterra, and TM09 Bullet Seed "
+            "Electric and Grass attackers shine here: wild Electrike on Foghorn Walk (Lv. 25 to 28), "
+            "Shroomish/Breloom or Lombre from Foghorn Walk, Lotad from Reedcross, Grotle/Torterra, and TM09 Bullet Seed "
             "from Isla. Grab the Magnet on Foghorn Walk to boost Electric STAB."
         ),
         "MeridianCopperholdGym": (
@@ -1552,14 +1587,14 @@ def extract_all(
             "or TM09 Bullet Seed from Isla). Use TM28 Dig (Tidetop Trail) if a teammate needs Ground coverage."
         ),
         "MeridianHighmoorGym": (
-            "Lead a wild Copperline Manectric (Lv. 33 to 36, 30% encounter) taught TM24 Thunderbolt "
-            "(Copperhold Relay HQ B1F) and holding the saved Magnet (Copperhold Signal Tower 2F or Foghorn Walk). "
+            "Lead a wild Copperline Manectric (Lv. 35 to 38), or an Electrike from Foghorn Walk you have evolved, "
+            "taught TM24 Thunderbolt (Copperhold Relay HQ B1F) and holding the Magnet from Foghorn Walk. "
             "Fast STAB Thunderbolt cleanly handles Pelipper and the rest of the Flying roster. Back it up with "
             "TM39 Rock Tomb on Torterra or Gastrodon, or TM34 Shock Wave (from Halda) on Delphox. Corviknight is "
-            "part Steel, so Rock moves barely scratch it: use Electric or Fire there."
+            "part Steel, so Rock moves only do normal damage to it: use Electric or Fire there."
         ),
         "MeridianColdrunGym": (
-            "Lead Hariyama (Makuhita from Tidepool Cave / Kiln Road, or wild Hariyama in Pass Tunnel) into "
+            "Lead Hariyama (evolve a Makuhita from Tidepool Cave or Kiln Road) into "
             "Abomasnow, and save Magneton (Magnemite from Wrackyard / Copperline) for Walrein. Avoid hard-switching "
             "Magneton into Abomasnow or Hariyama into Walrein's Surf. Bring Hariyama back on a free switch and "
             "plan around Walrein's Sitrus Berry. Vanilluxe knows Mirror Coat, so hit it with physical moves like "
@@ -1731,13 +1766,13 @@ def extract_all(
     # Level Curve dataset (100% computed from extracted trainers & encounters!)
     level_curve = []
     for gb in gym_bosses:
-        level_curve.append({"label": gb["name"], "category": "Gym Leader", "level": gb["ace_level"], "spoiler": False})
+        level_curve.append({"label": gb["name"], "category": "Gym Leader", "level": gb["ace_level"], "spoiler": False, "badge": len([x for x in level_curve if x["category"] == "Gym Leader"])})
     for rb in rival_bosses:
         if any(k in rb["id"] for k in ("TERN", "REMATCH", "CROWN", "SUMMIT")):
-            level_curve.append({"label": f"Rival ({rb['map_name']})", "category": "Rival", "level": rb["ace_level"], "spoiler": rb["spoiler"]})
+            level_curve.append({"label": f"Rival ({rb['map_name']})", "category": "Rival", "level": rb["ace_level"], "spoiler": rb["spoiler"], "map": rb.get("parent_map") or rb.get("map", "")})
     for sb in story_bosses:
         if "VANE" in sb["id"] or "RELAY_HQ_RUSK" in sb["id"] or "_BRIGID_" in sb["id"]:
-            level_curve.append({"label": f"{sb['name']} ({sb['map_name']})" if "_BRIGID_" in sb["id"] else sb["name"], "category": "Story Boss", "level": sb["ace_level"], "spoiler": sb["spoiler"]})
+            level_curve.append({"label": f"{sb['name']} ({sb['map_name']})" if "_BRIGID_" in sb["id"] else sb["name"], "category": "Story Boss", "level": sb["ace_level"], "spoiler": sb["spoiler"], "map": sb.get("parent_map") or sb.get("map", "")})
     for lb in league_bosses:
         level_curve.append({"label": lb["name"], "category": lb["role"], "level": lb["ace_level"], "spoiler": True})
     for rh in rematch_bosses:
@@ -1825,7 +1860,7 @@ def extract_all(
             if ab and not any(x["id"] == ab["id"] for x in abil):
                 abil.append({"id": ab["id"], "name": ab["name"], "hidden": slot_i == 2})
         st = comp["stats"]
-        return {"key": sp_k, "name": comp["name"] or title_from_const(sp_k), "types": type_names(comp["types"]),
+        return {"key": sp_k, "name": form_name(sp_k, comp["name"] or title_from_const(sp_k)), "types": type_names(comp["types"]),
                 "abilities": abil, "stats": st, "bst": sum(st.values()), "used_by": [], "get": [], "brains": []}
 
     def _need(sp_k):
