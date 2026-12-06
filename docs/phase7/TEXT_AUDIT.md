@@ -11,6 +11,13 @@ In his playthrough, Vic found many words, terms and phrases that weren't intuiti
   - All of Meridian's own text, including the item descriptions for Meridian's own items.
   - A light pass on kept Emerald engine text: only leftovers that name an Emerald place, team or character, or that clash with Meridian terms. Emerald's menu and battle wording otherwise stays.
 
+## Yardstick (Vic, 2026-12-05)
+
+"It's a Pokémon game. Would a 10-year-old know what's going on, and know where to go next?" Every chapter applies three checks:
+- plain words, with each story term shown or explained simply the first time;
+- after each story beat, a kid can say in one sentence what just happened;
+- a **next-step trail**, where every story step has a line that names where to go next, and it stays true until the player gets there.
+
 ## Inputs (Claude, `.local/qa/claude-textaudit/`)
 
 - `extract.py` → `lines.json`: 2,226 player-visible lines from 177 maps. Each line has:
