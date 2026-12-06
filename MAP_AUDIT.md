@@ -48,7 +48,7 @@ These are the latest category scores per map, collected from every category tabl
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
-| Bellmouth Gym (Orrin's Fog Wharf) | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-fb30-bellmouth-gym-re-tile-2026-12-05) |
+| Bellmouth Gym (Orrin's Fog Wharf) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-fb30-bellmouth-gym-re-tile-2026-12-05) |
 | Lantern Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-lantern-town-signal-lamp-2026-12-02) |
 | Lantern houses | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Route 2 / LANTERN BRIDGE | — | — | — | — | — | — | — | — | Superseded by the Route 2 row |
@@ -1929,6 +1929,12 @@ Reviewed on FB30, RELEASE=1 ROM `68a62bd0…`, source `0b27378d`. The built layo
   - Kjell's new line, "The pines catch the wind. Stand still and you can hear the snow fall.", kept as drafted;
   - Orrin's win line.
 - **Scores:** T 8, the rest 9. Neon re-checks Bellmouth on FB30.
+- **Neon's blind re-check on FB30** ([report](.local/qa/neon-second-check/fb30.md)) passed at 9 across.
+  - Every FB29 tile item is fixed in lit frames, and the 5 scanner hits read cleanly in-game.
+  - Save and Continue on elevation-1 floor resumes in place, in the dark and after the Badge.
+  - The 8 converted townspeople pass: none battles or blocks a path.
+  - Its in-game evidence clears the scanner caveat, so **T is raised to 9**.
+  - P4s for the final pass: a 2 px step gap at (5,6) below Orrin's platform, and a flush rim start at (11,10).
 
 ## Neon's blind second check: FB29 Cinder and Bellmouth Gyms (2026-12-05)
 
