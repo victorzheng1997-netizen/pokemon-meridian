@@ -22,6 +22,7 @@ from PIL import Image
 
 from guide.rom import CompiledROM
 from guide.stuck_steps import STUCK_STEPS
+from guide.places import build_places
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1493,14 +1494,15 @@ def extract_all(
         ("Badge 2 — Reed Badge", "Grass", "MeridianReedbud", "MeridianReedbudGym", "TM09 Bullet Seed"),
         ("Badge 3 — Kiln Badge", "Fire", "MeridianCinderQuay", "MeridianCinderGym", "TM50 Overheat"),
         ("Badge 4 — Signal Badge", "Normal", "MeridianBellmouth", "MeridianBellmouthGym", "TM05 Roar"),
-        ("Badge 5 — Dock Badge", "Water", "MeridianWrackford", "MeridianWrackfordGym", "TM03 Water Pulse"),
+        ("Badge 5 — Dock Badge", "Water", "MeridianWrackford", "MeridianWrackfordGym", "TM03 Water Pulse and HM03 Surf"),
         ("Badge 6 — Copper Badge", "Electric", "MeridianCopperhold", "MeridianCopperholdGym", "TM34 Shock Wave"),
         ("Badge 7 — Summit Badge", "Flying", "MeridianHighmoor", "MeridianHighmoorGym", "TM40 Aerial Ace"),
         ("Badge 8 — Glacier Badge", "Ice", "MeridianColdrun", "MeridianColdrunGym", "TM13 Ice Beam"),
     ]
     gym_bosses = []
     for badge_label, spec_type, town_map, gm, reward in gym_leaders_spec:
-        stxt = raw_maps[gm]["script"]
+        # Every floor of the Gym counts (Wrackford's Leader is in the Arena, Cinder and Coldrun have a B1F).
+        stxt = "\n".join(raw_maps[m]["script"] for m in raw_maps if m == gm or (m.startswith(gm) and m[len(gm):] in ("Arena", "B1F")))
         tids = [t for t in re.findall(r"trainerbattle\w*\(\s*(TRAINER_\w+)", stxt) if t in trainers]
         # Leader is the highest-ace trainer in the Gym (preferring LEADER class on ties)
         leader_tid = max(tids, key=lambda t: (trainers[t]["ace_level"], "leader" in trainers[t]["class"].lower())) if tids else None
@@ -1639,6 +1641,7 @@ def extract_all(
             "prev_stop": prev_stop,
             "map_size": layout_sizes.get(d.get("layout")),
             "stuck": [{"title": h["title"], "steps": h["steps"], "spoiler": bool(h.get("spoiler"))} for h in STUCK_STEPS.get(mname, [])],
+            "places": build_places(mname, raw_maps, id_to_map, PROG_META, map_display_names, shops, trade_entries, all_items_found, gym_bosses),
             "encounters": encounters_by_map.get(mname, []),
             "trainers": loc_trainers,
             "shops": loc_shops,

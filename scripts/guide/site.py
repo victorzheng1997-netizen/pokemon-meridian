@@ -318,6 +318,12 @@ img.sprite, img.sprite-sm, img.sprite-lg, img.sprite-xl { image-rendering: pixel
 .map-pins-wrap .map-frame { position: relative; display: inline-block; }
 .map-pin { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #F2C14E; border: 2px solid #18294F; box-shadow: 0 0 0 2px rgba(255,255,255,0.6); pointer-events: auto; }
 .map-pin.hid { background: #E0607E; }
+.place-pin { position: absolute; min-width: 18px; height: 18px; margin: -9px 0 0 -9px; padding: 0 3px; border-radius: 9px; font: 700 11px/18px system-ui, sans-serif; color: #fff; text-align: center; border: 2px solid #fff; box-shadow: 0 0 0 1px #18294F, 0 1px 3px rgba(0,0,0,0.4); box-sizing: content-box; pointer-events: auto; }
+.places { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; }
+.places li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; }
+.places .num { display: inline-block; min-width: 18px; height: 18px; border-radius: 9px; font: 700 11px/18px system-ui, sans-serif; color: #fff; text-align: center; margin-top: 2px; }
+.places b { display: block; }
+.places small { opacity: 0.85; }
 .team-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-bottom: 12px; }
 .team-slot { display: flex; align-items: center; gap: 8px; }
 .team-slot select { flex: 1; min-width: 0; }
@@ -1383,6 +1389,9 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     if (hidden(l)) { app.innerHTML = `<a class="back" href="#locations">‹ Places</a>` + spoilerBanner(`This place`); return; }
     const gifts = l.gifts.filter(g => !hidden(g));
     const secs = [];
+    const places = (l.places || []).filter(p => !(p.spoiler && !showSpoilers));
+    const placeColor = (k) => ({center: "#D94F4F", mart: "#3F7FD9", gym: "#8A5CD1", entrance: "#6B7A90", home: "#9A8A6A"})[k] || "#2E9E8F";
+    if (places.length) secs.push(["sec-places", "Places"]);
     if (l.encounters.length) secs.push(["sec-wild", "Wild Pokémon"]);
     if (l.trainers.length) secs.push(["sec-trainers", `Trainers (${l.trainers.length})`]);
     if (l.items.length || gifts.length || l.trades.length) secs.push(["sec-items", "Items and gifts"]);
@@ -1425,9 +1434,11 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
           const [mw, mh] = l.map_size || [1, 1];
           return `<div class="map-pins-wrap">
             <a class="map-frame" onclick="zoomMap('${l.map_image}')"><img src="${l.map_image}" alt="Map of ${esc(l.name)}" onerror="this.closest('.map-pins-wrap').style.display='none'" />
-            ${pins.map(i => `<span class="map-pin ${i.kind === "Hidden Item" ? "hid" : ""}" style="left:${((i.coords[0] + 0.5) / mw * 100).toFixed(2)}%;top:${((i.coords[1] + 0.5) / mh * 100).toFixed(2)}%" title="${esc(i.name)}${i.kind === "Hidden Item" ? " (hidden)" : ""}"></span>`).join("")}</a>
-            ${pins.length ? `<div class="map-key" style="margin-top:6px"><span><i class="dot" style="background:#F2C14E"></i>Item ball</span><span><i class="dot" style="background:#E0607E"></i>Hidden item</span></div>` : ""}
+            ${pins.map(i => `<span class="map-pin ${i.kind === "Hidden Item" ? "hid" : ""}" style="left:${((i.coords[0] + 0.5) / mw * 100).toFixed(2)}%;top:${((i.coords[1] + 0.5) / mh * 100).toFixed(2)}%" title="${esc(i.name)}${i.kind === "Hidden Item" ? " (hidden)" : ""}"></span>`).join("")}
+            ${l.map_size ? places.map(p => `<span class="place-pin" style="background:${placeColor(p.kind)};left:${((p.coords[0] + 0.5) / mw * 100).toFixed(2)}%;top:${((p.coords[1] + 0.5) / mh * 100).toFixed(2)}%" title="${p.n}. ${esc(p.name)}">${p.n}</span>`).join("") : ""}</a>
+            ${(pins.length || places.length) ? `<div class="map-key" style="margin-top:6px">${places.length ? `<span><i class="dot" style="background:#D94F4F"></i>Pokémon Center</span><span><i class="dot" style="background:#3F7FD9"></i>Shop</span><span><i class="dot" style="background:#8A5CD1"></i>Gym</span><span><i class="dot" style="background:#2E9E8F"></i>Gift, trade or service</span><span><i class="dot" style="background:#6B7A90"></i>Entrance</span>` : ""}${pins.length ? `<span><i class="dot" style="background:#F2C14E"></i>Item ball</span><span><i class="dot" style="background:#E0607E"></i>Hidden item</span>` : ""}</div>` : ""}
           </div>`; })()}
+        ${places.length ? `<section id="sec-places" style="margin-top:14px"><h2>Places</h2><ol class="places">${places.map(p => `<li><span class="num" style="background:${placeColor(p.kind)}">${p.n}</span><span><b>${p.link ? `<a href="#location/${p.link}">${esc(p.name)}</a>` : esc(p.name)}</b><small>${esc(p.note)}</small></span></li>`).join("")}</ol></section>` : ""}
       </div>
 
       ${l.encounters.length ? `<section class="section" id="sec-wild"><h2>Wild Pokémon</h2>
