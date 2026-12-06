@@ -82930,3 +82930,33 @@ index 50fa5a60..1e1101b3 100644
  Level: 41
  
  Arctozolt
+diff --git a/src/frontier_util.c b/src/frontier_util.c
+--- a/src/frontier_util.c
++++ b/src/frontier_util.c
+@@ -50,8 +50,16 @@
+     enum Item heldItem;
+     u8 fixedIV;
+     u8 nature;
+-    u8 evs[NUM_STATS];
++    u8 evs[NUM_STATS]; // Meridian: HP/Atk/Def/SpA/SpD/Spe, like TRAINER_PARTY_EVS
+     enum Move moves[MAX_MON_MOVES];
++};
++
++// Meridian: the Brain spreads use HP/Atk/Def/SpA/SpD/Spe order, but the
++// MON_DATA EV fields run HP/Atk/Def/Spe/SpA/SpD.
++static const u8 sFrontierBrainEvFields[NUM_STATS] =
++{
++    MON_DATA_HP_EV, MON_DATA_ATK_EV, MON_DATA_DEF_EV,
++    MON_DATA_SPATK_EV, MON_DATA_SPDEF_EV, MON_DATA_SPEED_EV,
+ };
+ 
+ // This file's functions.
+@@ -2610,7 +2618,7 @@
+                   sFrontierBrainsMons[facility][symbol][i].fixedIV);
+         SetMonData(&gParties[B_TRAINER_OPPONENT_A][monPartyId], MON_DATA_HELD_ITEM, &sFrontierBrainsMons[facility][symbol][i].heldItem);
+         for (j = 0; j < NUM_STATS; j++)
+-            SetMonData(&gParties[B_TRAINER_OPPONENT_A][monPartyId], MON_DATA_HP_EV + j, &sFrontierBrainsMons[facility][symbol][i].evs[j]);
++            SetMonData(&gParties[B_TRAINER_OPPONENT_A][monPartyId], sFrontierBrainEvFields[j], &sFrontierBrainsMons[facility][symbol][i].evs[j]);
+         friendship = MAX_FRIENDSHIP;
+         for (j = 0; j < MAX_MON_MOVES; j++)
+         {
