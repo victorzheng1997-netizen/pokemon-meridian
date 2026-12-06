@@ -234,9 +234,12 @@ Both seam lanes passed in both directions, including Continue at the Windbreak e
 
 ### Task 17: Starter parity and the final curve (Sol, Vic decides)
 
+**Replaced by Vic's run (2026-12-06).** Vic tests balance in his own playthrough and asked for no scripted battle batches (2026-12-03 and 12-05), so Steps 1 and 2 don't run. The parity evidence is Sol's static curve in FB30 (`.local/qa/fb30/REPORT.md`, 2,000 runs of the two-member model, eight wild wins per stretch): the starter is tied for highest at Corwin (median pair 39/39) and at Petra (43/43). The model doesn't include the BRIGID fights or the length-pass maps, so those two fights rest on Vic's run. Level changes stay Vic's call.
+
 - [ ] **Step 1:** using the existing scripted-driver protocol, at ace +2 and then ace +4 if needed, run each starter with Exp. Share on and off into Corwin, both BRIGID fights and Petra. **Expected:** at turn one of each fight, the starter is the highest-level Pokémon in the party or tied for highest. Record the levels and win rates in [BALANCE_PLAN.md](BALANCE_PLAN.md).
 - [ ] **Step 2:** if the new EXP puts the player too far ahead of Petra, propose +1 or +2. **Expected:** Vic decides. Any change ships in one small build, installed as in Task 7.
 
 ### Task 18: Close-out (Claude)
 
-- [ ] **Step 1:** update the [playtime estimate](../ROADMAP.md#playtime-estimate-claude-2026-11-30) and mark the spec as built. Log Vic's Trainer Card time at Badges 6, 7 and 8 in the run notes as he reports them, then commit by path.
+- [x] **Step 1a (2026-12-06):** updated the [playtime estimate](../ROADMAP.md#playtime-estimate-claude-2026-11-30) and marked the spec as built.
+- [ ] **Step 1b:** log Vic's Trainer Card time at Badges 6, 7 and 8 as he reports them. Original step: update the [playtime estimate](../ROADMAP.md#playtime-estimate-claude-2026-11-30) and mark the spec as built. Log Vic's Trainer Card time at Badges 6, 7 and 8 in the run notes as he reports them, then commit by path.

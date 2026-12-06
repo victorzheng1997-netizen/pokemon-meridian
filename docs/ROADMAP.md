@@ -406,6 +406,8 @@ No one has timed a real playthrough yet. The campaign walks were scripted. This 
 
 Phase 7's additions (doubles, the Safari Zone, trades, gifts and daily events) add an hour or two. **Victor's playthrough (piece 30) replaces this with a measured number** from the Trainer Card clock, logged at each badge. If the main game comes in well under 15 hours, the routes are still too thin.
 
+**Measured so far (updated 2026-12-06).** Vic plays at normal speed and fights every optional trainer. His Trainer Card read 2h15m at Badge 1 and 5h30m at Badge 4. At that pace the main game projected to about 12 to 16 hours, so Vic approved the [length pass](phase7/LENGTH_PASS.md) for Badges 5 to 8 (built in FB14 to FB19, about +1.5 to 2.5 hours). The eight Gym redesigns (FB22 to FB29) add more walking and juniors. The current projection is about 15 to 19 hours to the Hall of Fame, inside the target. His times at Badges 6, 7 and 8 go in the [run notes](phase7/VIC_RUN_NOTES.md) as he reports them.
+
 ## Expansion idea (Victor, 2026-11-30)
 
 Victor asked about an expansion: a brand-new map with new trainers, new Pokémon and a new story. **Status: idea only.** Nothing is scheduled. It would be its own phase, after Phase 7 and the friend's release.

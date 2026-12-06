@@ -1,6 +1,6 @@
 # Length pass: Badges 5–8 (design draft)
 
-**Status: approved by Vic, 2026-12-04** (scope, names and the append-only save-lock extension). Nothing is built yet. Claude wrote this design after Sol's [pacing audit](../../.local/qa/sol-playtime/REPORT.md) and Vic's choices in chat. Working names are marked *(working name)*, and Vic can rename them.
+**Status: built.** Vic approved it on 2026-12-04 (scope, names and the append-only save-lock extension). Slices 0 to 3 shipped in FB14 to FB19 (2026-12-04 and 12-05). Slice 4's battle check was replaced by Vic's own run, because Vic tests balance himself (2026-12-06). Claude wrote this design after Sol's [pacing audit](../../.local/qa/sol-playtime/REPORT.md) and Vic's choices in chat. Working names are marked *(working name)*, and Vic can rename them.
 
 ## Why
 
@@ -198,4 +198,4 @@ Each slice is committed, reviewed, scored and installed on Vic's save before the
 2. **Slice 1, Badge 5 → 6.** Relay HQ job, Gym 6 juniors, the detour pointers. Vic can play through Badge 6 when it lands.
 3. **Slice 2, Badge 6 → 7.** Storm-watch, Windbreak Mast, Signal Tower 4F, Gym 7 juniors, and BRIGID's first battle.
 4. **Slice 3, Badge 7 → 8.** Sleetfold, Storm Station, Frostline Trail, the seam moves, Icehouse test, Gym 8 juniors, Fly and the Town Map, and the region plan update.
-5. **Slice 4, the curve.** One starter-parity check at Corwin, BRIGID ×2 and Petra, using the existing scripted-driver protocol. Vic decides any level changes. Then a carry-over check on Vic's save.
+5. **Slice 4, the curve.** One starter-parity check at Corwin, BRIGID ×2 and Petra, using the existing scripted-driver protocol. Vic decides any level changes. Then a carry-over check on Vic's save. **Replaced (2026-12-06):** Vic's playthrough is the balance test, so no battle batches run. Sol's static curve in FB30 covers Corwin and Petra; see the [close-out](LENGTH_PASS_PLAN.md#task-18-close-out-claude).
