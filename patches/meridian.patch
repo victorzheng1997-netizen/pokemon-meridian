@@ -81117,3 +81117,13 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +Maushold-Four
  Level: 26
  - Double Hit
+diff --git a/src/data/graphics/pokemon.h b/src/data/graphics/pokemon.h
+--- a/src/data/graphics/pokemon.h
++++ b/src/data/graphics/pokemon.h
+@@ -19693,5 +19693,5 @@
+     const u32 gMonFrontPic_GreninjaAsh[] = INCGFX_U32("graphics/pokemon/greninja/ash/anim_front.png", ".4bpp.smol");
+     const u16 gMonPalette_GreninjaAsh[] = INCGFX_U16("graphics/pokemon/greninja/ash/normal.pal", ".gbapal");
+-    const u32 gMonBackPic_GreninjaAsh[] = INCGFX_U32("graphics/pokemon/greninja/ash/back.png", ".4bpp.smol");
++    const u32 gMonBackPic_GreninjaAsh[] = INCGFX_U32("graphics/pokemon/greninja/ash/meridian_back.png", ".4bpp.smol");
+     const u16 gMonShinyPalette_GreninjaAsh[] = INCGFX_U16("graphics/pokemon/greninja/ash/shiny.pal", ".gbapal");
+     const u8 gMonIcon_GreninjaAsh[] = INCGFX_U8("graphics/pokemon/greninja/ash/icon.png", ".4bpp");
