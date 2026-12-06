@@ -10,6 +10,25 @@ mapscripts MeridianCrownLanding_MapScripts {
     }
 }
 
+script MeridianCrownLanding_TrenchPatrol {
+    setflag(FLAG_SAFE_FOLLOWER_MOVEMENT)
+    lockall
+    msgbox(format("PATROL: Hold there! You'll need clearance for HUSH TRENCH.\pAsk IONA at the CHART HOUSE."))
+    closemessage
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) == 46) {
+        applymovement(LOCALID_PLAYER, moves(ride_water_current_left))
+        waitmovement(0)
+    } elif (var(VAR_0x8004) == 47) {
+        applymovement(LOCALID_PLAYER, moves(ride_water_current_right))
+        waitmovement(0)
+    }
+    applymovement(LOCALID_PLAYER, moves(ride_water_current_up))
+    waitmovement(0)
+    releaseall
+    clearflag(FLAG_SAFE_FOLLOWER_MOVEMENT)
+}
+
 script MeridianCrownLanding_IonaApproach {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) && !flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
         call(MeridianCrownLanding_IonaReturn)
@@ -59,7 +78,7 @@ script MeridianCrownLanding_PatrolBoat {
 script MeridianCrownLanding_Dockhand {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("Hear that? This morning we had to shout over the wind. Now it's all gulls!"), MSGBOX_NPC)
-    } elif (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
+    } elif (flag(FLAG_MERIDIAN_TRENCH_CLEARANCE)) {
         msgbox(format("IONA cleared you for the trench? Then you'll need to swim it. Nothing that floats is going out there."), MSGBOX_NPC)
     } else {
         msgbox(format("See those waves past the lamp? That's VICTORY STRAIT. Nobody's crossed it in weeks."), MSGBOX_NPC)
@@ -102,7 +121,7 @@ script MeridianCrownLanding_HallKid {
 script MeridianCrownLanding_Fisher {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("First cast since the rain, and something bit! I nearly dropped my rod!"), MSGBOX_NPC)
-    } elif (flag(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE)) {
+    } elif (flag(FLAG_MERIDIAN_TRENCH_CLEARANCE)) {
         msgbox(format("Out over HUSH TRENCH the water goes flat and quiet. No birds, no fish. Just quiet."), MSGBOX_NPC)
     } else {
         msgbox(format("Not a bite all week. The fish have gone deep, and they don't come up."), MSGBOX_NPC)

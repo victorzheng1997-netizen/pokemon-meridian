@@ -80376,3 +80376,87 @@ diff --git a/src/vs_seeker.c b/src/vs_seeker.c
      for (u32 row = 0; row < ARRAY_COUNT(sMeridianRematches); row++)
      {
          if (sMeridianRematches[row].trainerIds[0] == trainerId)
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1781,6 +1781,7 @@
+ #define FLAG_ITEM_MERIDIAN_BELLMOUTH_GYM_SUPER_POTION             0x9B4
+ #define FLAG_ITEM_MERIDIAN_BELLMOUTH_GYM_AWAKENING                0x9B5
+ #define FLAG_VISITED_MERIDIAN_FOG_WHARF                           0x9B6
++#define FLAG_MERIDIAN_TRENCH_CLEARANCE                           0x9B7
+
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/src/fieldmap.c b/src/fieldmap.c
+--- a/src/fieldmap.c
++++ b/src/fieldmap.c
+@@ -233,6 +233,9 @@
+     if (connection->mapGroup == MAP_GROUP(MAP_MERIDIAN_ROUTE16_FERRY_RUN)
+      && connection->mapNum == MAP_NUM(MAP_MERIDIAN_ROUTE16_FERRY_RUN))
+         return FlagGet(FLAG_IS_CHAMPION);
++    if (connection->mapGroup == MAP_GROUP(MAP_MERIDIAN_HUSH_TRENCH)
++     && connection->mapNum == MAP_NUM(MAP_MERIDIAN_HUSH_TRENCH))
++        return FlagGet(FLAG_MERIDIAN_TRENCH_CLEARANCE);
+     return MeridianCanEnterPostgameMap(connection->mapGroup, connection->mapNum);
+ }
+
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2417,6 +2417,23 @@
+         ClearContinueGameWarpStatus();
+         SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_SLEETFOLD), MAP_NUM(MAP_MERIDIAN_SLEETFOLD),
+                            WARP_ID_NONE, 36, 9);
++        return TRUE;
++    }
++
++    bool32 trenchClearance = FlagGet(FLAG_MERIDIAN_TRENCH_CLEARANCE);
++    bool32 hushTrench = resume->mapGroup == MAP_GROUP(MAP_MERIDIAN_HUSH_TRENCH)
++                     && resume->mapNum == MAP_NUM(MAP_MERIDIAN_HUSH_TRENCH);
++    bool32 leagueRoute = (resume->mapGroup == MAP_GROUP(MAP_MERIDIAN_VICTORY_ROAD_1F)
++                       && IsMeridianVictoryRoadMap(resume->mapNum))
++                      || IsMeridianLeagueMap(resume->mapGroup, resume->mapNum);
++    if ((hushTrench && !trenchClearance)
++     || (leagueRoute && (!trenchClearance || !FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN))))
++    {
++        struct Coords16 crown = trenchClearance
++            ? (struct Coords16){24, 42} : (struct Coords16){32, 40};
++        ClearContinueGameWarpStatus();
++        SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING), MAP_NUM(MAP_MERIDIAN_CROWN_LANDING),
++                           WARP_ID_NONE, crown.x, crown.y);
+         return TRUE;
+     }
+
+@@ -2654,23 +2671,6 @@
+         return pendingCoords;
+     }
+
+-    if ((IsMeridianVictoryRoadMap(location->mapNum) || IsMeridianLeagueMap(location->mapGroup, location->mapNum))
+-     && (!FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) || !FlagGet(FLAG_MERIDIAN_SURF_RECEIVED)))
+-    {
+-        struct Coords16 crown = FlagGet(FLAG_MERIDIAN_SURF_RECEIVED)
+-            ? (struct Coords16){24, 42} : (struct Coords16){32, 40};
+-        SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING), MAP_NUM(MAP_MERIDIAN_CROWN_LANDING),
+-                           WARP_ID_NONE, crown.x, crown.y);
+-        return TRUE;
+-    }
+-
+-    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_HUSH_TRENCH) && !FlagGet(FLAG_MERIDIAN_SURF_RECEIVED))
+-    {
+-        SetWarpDestination(MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING), MAP_NUM(MAP_MERIDIAN_CROWN_LANDING),
+-                           WARP_ID_NONE, 32, 40);
+-        return TRUE;
+-    }
+-
+     if (IsDrownedGaugeFloor(location->mapNum))
+     {
+         if (!CanResumeAtDrownedGaugePosition(location->mapNum, position, layout))
+@@ -2794,5 +2794,8 @@
+     FieldClearVBlankHBlankCallbacks();
+     StopMapMusic();
+     ResetSafariZoneFlag_();
++    // Older saves recorded Iona's log match separately from the HM gift.
++    if (FlagGet(FLAG_MERIDIAN_CROWN_TRENCH_CLEARANCE))
++        FlagSet(FLAG_MERIDIAN_TRENCH_CLEARANCE);
+     if (gSaveFileStatus == SAVE_STATUS_ERROR)
+         ResetWinStreaks();

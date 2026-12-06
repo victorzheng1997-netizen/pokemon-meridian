@@ -372,6 +372,258 @@
       "var": "VAR_TEMP_4",
       "var_value": "0",
       "script": "MeridianFarwater_TurnBack"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 34,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 35,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 36,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 40,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 41,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 42,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 43,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 44,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 45,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 47,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 48,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 49,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 50,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 51,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 53,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 55,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 56,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 57,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 58,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
+    },
+    {
+      "type": "trigger",
+      "x": 59,
+      "y": 44,
+      "elevation": 1,
+      "var": "FLAG_MERIDIAN_TRENCH_CLEARANCE",
+      "var_value": "0",
+      "script": "MeridianCrownLanding_TrenchPatrol"
     }
   ],
   "bg_events": [

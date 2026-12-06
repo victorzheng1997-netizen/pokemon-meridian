@@ -452,19 +452,27 @@ def ocean_neighbors(area, blocked, tile):
             yield u, v
 
 
-def surf_tiles_from_shores(source_maps, on_foot):
-    # Follow continuous water into maps reached by this stage. Areas gated to
-    # later stages, such as Ferry Run, have their own progression checks.
-    reached_maps = {map_id for map_id, _, _ in on_foot}
-    maps = {area.id: area for area in source_maps if area.id in reached_maps}
+def surf_tiles_from_shores(source_maps, reachable, badges, *, trench_clearance):
+    # A water connection can reach a map before its land route opens.
+    closed = set()
+    if not trench_clearance:
+        closed.add(TRENCH_STATION_DOOR[0])
+    if badges < 8:
+        closed.add(VICTORY_STRAIT)
+    if badges < HALL_OF_FAME_STAGE:
+        closed.update((FERRY_RUN, *POSTGAME_MAPS))
+    maps = {area.id: area for area in source_maps if area.id not in closed}
     blocked = {area.id: {(event["x"], event["y"]) for event in area.objects} for area in maps.values()}
     seeds = {
         (area.id, x + dx, y + dy)
         for area in maps.values()
-        for _, x, y in set(encounter_shores(area, SURF_ENCOUNTER_BEHAVIORS)) & on_foot
+        for _, x, y in set(encounter_shores(area, SURF_ENCOUNTER_BEHAVIORS)) & reachable
         for dx, dy in DIRECTIONS.values()
         if ocean_surfable(area, x + dx, y + dy) and (x + dx, y + dy) not in blocked[area.id]
     }
+    # The later checkpoints include separately validated water-only routes.
+    seeds.update((map_id, x, y) for map_id, x, y in reachable if map_id in maps
+                 and ocean_surfable(maps[map_id], x, y) and (x, y) not in blocked[map_id])
 
     def neighbors(tile):
         map_id, x, y = tile
@@ -649,6 +657,16 @@ def validate_hush_trench(crown, trench, glacier_reach):
     seam = {(x, 0) for x in range(trench.width)
             if ocean_surfable(trench, x, 0) and (x + 30, crown.height - 1) in crown_water}
     require(seam == {(x, 0) for x in range(2, 30)}, "Hush Trench: wrong Crown Surf seam")
+    fieldmap = (ENGINE / "src/fieldmap.c").read_text()
+    require(re.search(r"static bool32 IsConnectionOpen\([^)]*\)[^}]*"
+                      r"if \(connection->mapGroup == MAP_GROUP\(MAP_MERIDIAN_HUSH_TRENCH\)"
+                      r"\s*&& connection->mapNum == MAP_NUM\(MAP_MERIDIAN_HUSH_TRENCH\)\)"
+                      r"\s*return FlagGet\(FLAG_MERIDIAN_TRENCH_CLEARANCE\);", fieldmap),
+            "Hush Trench: the engine must close incoming connections until Iona's clearance")
+    patrol = [e for e in crown.data["coord_events"] if e["script"] == "MeridianCrownLanding_TrenchPatrol"]
+    require({(e["x"], e["y"], e["elevation"], e["var"], e["var_value"]) for e in patrol}
+            == {(x + 30, crown.height - 1, 1, "FLAG_MERIDIAN_TRENCH_CLEARANCE", "0") for x, _ in seam},
+            "Hush Trench: every Crown seam approach needs the pre-clearance patrol trigger")
 
     blocked = {(obj["x"], obj["y"]) for obj in trench.objects}
 
@@ -671,7 +689,7 @@ def validate_hush_trench(crown, trench, glacier_reach):
     for event in trench.objects + trench.data["bg_events"]:
         require(interaction_position_reachable(trench, event, reachable),
                 f"Hush Trench: unreachable event {event.get('script', event.get('item'))}")
-    print(f"Hush Trench after HM03: {len(reached)} reachable cells and {len(seam)} reciprocal Crown seam cells.")
+    print(f"Hush Trench after Iona's clearance: {len(reached)} reachable cells and {len(seam)} reciprocal Crown seam cells.")
     return reachable
 
 
@@ -1089,33 +1107,44 @@ def validate_dex(source_maps, badge_stages):
     require({"MAKUHITA", "SHELLOS", "WOOPER"} <= catchable_before_badge,
             "Missing a pre-badge Rock-type counter")
     print(f"Available before badge 1 on land: {len(catchable_before_badge)} wild species, plus the starter choice.")
-    hm_stage = 8
-    surf_reach = set()
+    hm_stage = 5
+    surf_stages = {}
+    surf_fishing_stages = {}
     if surf_tables:
+        arena = sources["MeridianWrackfordGymArena"]
+        renn = "MeridianWrackfordGym_Renn"
+        script = map_script(arena)
+        require(re.search(r"script\(local\) MeridianWrackfordGym_GiveSurf \{[^}]*"
+                          r"giveitem\(ITEM_HM_SURF\)\s+if \(var\(VAR_RESULT\) == TRUE\) \{\s+"
+                          r"setflag\(FLAG_MERIDIAN_SURF_RECEIVED\)", script),
+                "Renn must set the Surf authorization flag after giving HM03")
+        dialogue = script.split(f"script {renn} {{", 1)[-1].split("\n}", 1)[0]
+        require(next((badges for badges, reach in badge_stages if interaction_reachable(arena, renn, reach)), None)
+                in (hm_stage - 1, hm_stage) and re.search(rf"setflag\({DOCK_BADGE}\).*?"
+                    r"if \(!flag\(FLAG_MERIDIAN_SURF_RECEIVED\)\) \{\s*call\(MeridianWrackfordGym_GiveSurf\)",
+                    dialogue, re.S),
+                "Renn must give HM03 when awarding the Dock Badge")
         chart_house = sources["MeridianCrownLandingChartHouse"]
-        iona = "MeridianCrownLandingChartHouse_Iona"
-        require(re.search(r"giveitem\(ITEM_HM_SURF\)\s+if \(var\(VAR_RESULT\) == TRUE\) \{\s+"
-                          r"setflag\(FLAG_MERIDIAN_SURF_RECEIVED\)", map_script(chart_house)),
-                "Iona must set the Surf authorization flag after giving HM03")
-        require([badges for badges, reach in badge_stages if interaction_reachable(chart_house, iona, reach)] == [hm_stage],
-                "Iona's Surf HM must first be reachable at the Glacier Badge stage")
+        require("setflag(FLAG_MERIDIAN_TRENCH_CLEARANCE)" in map_script(chart_house)
+                and "ITEM_HM_SURF" not in map_script(chart_house), "Iona must grant trench clearance")
     if surf_tables or fishing_tables:
-        surf_reach = surf_tiles_from_shores(source_maps, next(reach for stage, reach in badge_stages if stage == hm_stage))
+        maps = {area.id: area for area in source_maps}
+        for badges, reach in badge_stages:
+            if badges < hm_stage:
+                continue
+            for map_id, x, y in surf_tiles_from_shores(source_maps, reach, badges, trench_clearance=badges >= 8):
+                area = maps[map_id]
+                if area.behavior(x, y) in SURF_ENCOUNTER_BEHAVIORS:
+                    surf_stages.setdefault(map_id, badges)
+                if any(ocean_surfable(area, x + dx, y + dy) and area.behavior(x + dx, y + dy) in FISHABLE_BEHAVIORS
+                       for dx, dy in DIRECTIONS.values()):
+                    surf_fishing_stages.setdefault(map_id, badges)
     for area in source_maps:
         periods = surf_tables.get(area.id)
         if periods is None:
             continue
-        if area.id == FERRY_RUN:
-            stage = HALL_OF_FAME_STAGE
-            spots = {(area.id, x, y) for x in range(area.width) for y in range(area.height)
-                     if ocean_surfable(area, x, y)}
-        else:
-            stage = hm_stage
-            spots = set(encounter_shores(area, SURF_ENCOUNTER_BEHAVIORS))
-        require(any(count == stage and spots & reach for count, reach in badge_stages)
-                or (stage == hm_stage and any(map_id == area.id and area.behavior(x, y) in SURF_ENCOUNTER_BEHAVIORS
-                                              for map_id, x, y in surf_reach)),
-                f"{area.name}: no reachable Surf encounter approach")
+        stage = surf_stages.get(area.id)
+        require(stage is not None, f"{area.name}: no reachable Surf encounter approach")
         require(False in periods, f"{area.name}: Surf needs a daytime fallback")
         for night, table in periods.items():
             slots = table["mons"]
@@ -1136,18 +1165,9 @@ def validate_dex(source_maps, badge_stages):
         if area.id not in fishing_tables:
             continue
         spots = set(encounter_shores(area, FISHABLE_BEHAVIORS))
-        if area.id == FERRY_RUN:
-            spots = {(area.id, x, y) for x in range(area.width) for y in range(area.height)
-                     if ocean_surfable(area, x, y) and area.behavior(x, y) in FISHABLE_BEHAVIORS
-                     and any(ocean_surfable(area, x + dx, y + dy) for dx, dy in DIRECTIONS.values())}
-        shore_stage = next((badges for badges, tiles in badge_stages if spots & tiles), None)
-        can_cast_from_surf = any(
-            map_id == area.id and any(ocean_surfable(area, x + dx, y + dy) for dx, dy in DIRECTIONS.values())
-            for map_id, x, y in surf_reach
-        )
-        if can_cast_from_surf:
-            # A cast while Surfing can be earlier than the first legal bank.
-            shore_stage = hm_stage if shore_stage is None else min(shore_stage, hm_stage)
+        # A cast while Surfing can be earlier than the first legal bank.
+        surf_stage = surf_fishing_stages.get(area.id)
+        shore_stage = next((badges for badges, tiles in badge_stages if badges == surf_stage or spots & tiles), None)
         require(shore_stage is not None, f"{area.name}: no reachable fishing position")
         period_tables = fishing_tables[area.id]
         require(False in period_tables, f"{area.name}: fishing needs a daytime fallback")
