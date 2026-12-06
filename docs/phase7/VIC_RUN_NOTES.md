@@ -150,6 +150,14 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB42, tile sweep and the Escape Rope fix (RELEASE=1 ROM b7e858ec, source b58a8b0b), installed 12-06.**
+- Vic (12-06): asked for a bug sweep, then a full tile sweep (tree tips, broken trunks, road tiles), with screenshots of Route 1, Cinder Quay and the Causeway sand bars. Findings are in [SWEEP_FINDINGS.md](SWEEP_FINDINGS.md).
+- Bug sweep (`803db376`): the Escape Rope is a reusable key item, so Sleetfold Clinic now sells a Max Repel in its place and the Bellmouth Gym ball holds a Super Repel.
+- Tile sweep (`1344d696` to `b58a8b0b`): every sand cell on grass or water uses the piece native Emerald uses for its neighbourhood, and 421 tree crowns got their tip over grass, sand, beach, pavement, quarry ground or the snowy cliff rim. Hand fixes: the Causeway island, the Route 1 junction and the Cinder Quay west blobs. Collision, height and behaviour are unchanged on every cell except the Causeway island; the save lock was refreshed for those rows.
+- Checks: validator, save lock, smoke; Vic's save (b854b0d3) carried FB40 to FB42 with Save and two Continues; in-game frames at five changed spots. Guide rebuilt from FB42 and browser-swept clean.
+- Still open: 45 crowns under fences, hedges and ledges; about 340 sand cells in shapes Emerald never uses; snow, cobble and cave edges; interiors.
+- Backups in `.local/qa/claude-fb42/desktop-backup/`.
+
 **FB40, Copperhold relay cabinets (RELEASE=1 ROM 6a39a1ff, source fd569eac), installed 12-06.**
 - Vic (12-06): the three tram relays looked like a glass lamp on a post. They are now grey power cabinets with a yellow bolt plate (Claude's art, `a35db8df`). The light is red until you reset that relay and turns green as soon as the reset message closes (Sol, `fd569eac`).
 - Sol's checks: smoke, save lock, validator, text; Vic's save (b854b0d3) carried FB39 to FB40 with Save and two Continues; each cabinet red, then green, then still green after Continue; no reset while the feed is off; the tram door opens only after all three. The one-press Relay HQ console passed again.
