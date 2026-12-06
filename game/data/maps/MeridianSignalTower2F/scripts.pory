@@ -10,7 +10,7 @@ text MeridianSignalTower2F_LarkIntro {
 }
 
 text MeridianSignalTower2F_LarkLost {
-    format("Whew, my Fletchinder barely got its wings open!")
+    format("Whew, my Talonflame barely got its wings open!")
 }
 
 script MeridianSignalTower2F_Otto {

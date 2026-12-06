@@ -81127,3 +81127,773 @@ diff --git a/src/data/graphics/pokemon.h b/src/data/graphics/pokemon.h
 +    const u32 gMonBackPic_GreninjaAsh[] = INCGFX_U32("graphics/pokemon/greninja/ash/meridian_back.png", ".4bpp.smol");
      const u16 gMonShinyPalette_GreninjaAsh[] = INCGFX_U16("graphics/pokemon/greninja/ash/shiny.pal", ".gbapal");
      const u8 gMonIcon_GreninjaAsh[] = INCGFX_U8("graphics/pokemon/greninja/ash/icon.png", ".4bpp");
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 24d7cf6e..50fa5a60 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -709,7 +709,7 @@ Ability: Intimidate
+ - Icy Wind
+ - Stun Spore
+ 
+-Pineco
++Forretress
+ Level: 33
+ 
+ === TRAINER_ROSE_2 ===
+@@ -2753,7 +2753,7 @@ Ability: Damp
+ - Mud Shot
+ - Yawn
+ 
+-Horsea
++Seadra
+ Level: 33
+ 
+ === TRAINER_MERIDIAN_INLET_FISHER_GLACIER ===
+@@ -5638,7 +5638,7 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Shellos
++Gastrodon
+ Level: 31
+ Ability: Sticky Hold
+ - Water Pulse
+@@ -5962,7 +5962,7 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Shellos
++Gastrodon
+ Level: 45
+ 
+ Floatzel
+@@ -6012,7 +6012,7 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Shellos
++Gastrodon
+ Level: 56
+ 
+ Floatzel
+@@ -6466,7 +6466,7 @@ Ability: Steam Engine
+ Croagunk
+ Level: 29
+ 
+-Mudbray
++Mudsdale
+ Level: 31
+ Ability: Stamina
+ - Bulldoze
+@@ -6719,7 +6719,7 @@ Gender: Female
+ Music: Girl
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Skwovet
++Greedent
+ Level: 29
+ 
+ Boldore
+@@ -7105,14 +7105,14 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Sandile
++Krokorok
+ Level: 29
+ Ability: Moxie
+ - Crunch
+ - Earthquake
+ - Sand Attack
+ 
+-Larvitar
++Pupitar
+ Level: 31
+ 
+ Flareon
+@@ -7178,7 +7178,7 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Krokorok
++Krookodile
+ Level: 43
+ Ability: Moxie
+ - Crunch
+@@ -7552,7 +7552,7 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Salazzle
+ Level: 33
+ 
+-Numel
++Camerupt
+ Level: 33
+ 
+ === TRAINER_EDWARDO ===
+@@ -7714,9 +7714,9 @@ Ability: Keen Eye
+ - Secret Power
+ - Sand Attack
+ 
+-Numel
++Camerupt
+ Level: 33
+-Ability: Oblivious
++Ability: Magma Armor
+ - Bulldoze
+ - Lava Plume
+ - Secret Power
+@@ -8202,7 +8202,7 @@ Ability: Flame Body
+ - Flame Charge
+ - Rock Polish
+ 
+-Larvitar
++Pupitar
+ Level: 33
+ 
+ === TRAINER_MADELINE_2 ===
+@@ -8396,7 +8396,7 @@ Ability: Drizzle
+ - Wing Attack
+ - Protect
+ 
+-Goldeen
++Seaking
+ Level: 33
+ Ability: Swift Swim
+ 
+@@ -8459,10 +8459,10 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Goldeen
++Seaking
+ Level: 33
+ 
+-Barboach
++Whiscash
+ Level: 33
+ 
+ === TRAINER_MERIDIAN_FOGHORN_ENO_GLACIER ===
+@@ -8554,7 +8554,7 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Barboach
++Whiscash
+ Level: 31
+ 
+ Gallade
+@@ -9188,7 +9188,7 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Lileep
++Cradily
+ Level: 43
+ 
+ Krookodile
+@@ -9493,7 +9493,7 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Anorith
++Armaldo
+ Level: 43
+ 
+ Klang
+@@ -9531,7 +9531,7 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Lileep
++Cradily
+ Level: 43
+ 
+ Klang
+@@ -10370,7 +10370,7 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Corvisquire
++Corviknight
+ Level: 43
+ 
+ Chandelure
+@@ -11181,7 +11181,7 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Anorith
++Armaldo
+ Level: 45
+ 
+ Flygon
+@@ -11887,7 +11887,7 @@ Gender: Female
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Anorith
++Armaldo
+ Level: 43
+ 
+ Mawile
+@@ -12970,7 +12970,7 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Gabite
+ Level: 45
+ 
+-Vanillish
++Vanilluxe
+ Level: 47
+ Ability: Ice Body
+ - Avalanche
+@@ -18272,7 +18272,7 @@ Music: Hiker
+ Horsea
+ Level: 26
+ 
+-Wingull
++Pelipper
+ Level: 26
+ Ability: Keen Eye
+ - Water Pulse
+@@ -18345,7 +18345,7 @@ Music: Hiker
+ Baltoy
+ Level: 27
+ 
+-Gible
++Gabite
+ Level: 28
+ - Dig
+ - Bite
+@@ -18510,13 +18510,13 @@ Pic: Hiker
+ Gender: Female
+ Music: Hiker
+ 
+-Anorith
++Armaldo
+ Level: 41
+ 
+ Mawile
+ Level: 42
+ 
+-Klink
++Klang
+ Level: 42
+ 
+ === TRAINER_MERIDIAN_SKYE ===
+@@ -18607,7 +18607,7 @@ Ability: Sturdy
+ Croagunk
+ Level: 27
+ 
+-Chinchou
++Lanturn
+ Level: 29
+ 
+ === TRAINER_MERIDIAN_TESS ===
+@@ -18620,7 +18620,7 @@ Music: Girl
+ Floette
+ Level: 42
+ 
+-Cubchoo
++Beartic
+ Level: 42
+ 
+ Piloswine
+@@ -18675,7 +18675,7 @@ Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ 
+-Chewtle
++Drednaw
+ Level: 27
+ Ability: Strong Jaw
+ - Water Gun
+@@ -18700,7 +18700,7 @@ Ability: Sturdy
+ Jolteon
+ Level: 26
+ 
+-Makuhita
++Hariyama
+ Level: 26
+ 
+ === TRAINER_MERIDIAN_SLUICE_TAMSIN ===
+@@ -18716,7 +18716,7 @@ Ability: Sticky Hold
+ - Water Pulse
+ - Mud-Slap
+ 
+-Dewpider
++Araquanid
+ Level: 27
+ Ability: Water Bubble
+ - Bubble Beam
+@@ -18729,10 +18729,10 @@ Pic: Aqua Grunt M
+ Gender: Male
+ Music: Aqua
+ 
+-Geodude
++Graveler
+ Level: 28
+ 
+-Wingull
++Pelipper
+ Level: 28
+ 
+ === TRAINER_MERIDIAN_SLUICE_ARDEN ===
+@@ -18751,7 +18751,7 @@ Ability: Steam Engine
+ Machoke
+ Level: 29
+ 
+-Electrike
++Manectric
+ Level: 29
+ Ability: Lightning Rod
+ - Shock Wave
+@@ -18764,9 +18764,9 @@ Pic: Hiker
+ Gender: Male
+ Music: Hiker
+ 
+-Rolycoly
++Carkol
+ Level: 23
+-Ability: Heatproof
++Ability: Flame Body
+ - Smack Down
+ - Rapid Spin
+ 
+@@ -18878,7 +18878,7 @@ Pic: Swimmer F
+ Gender: Female
+ Music: Swimmer
+ 
+-Wingull
++Pelipper
+ Level: 26
+ Ability: Keen Eye
+ - Water Pulse
+@@ -18908,7 +18908,7 @@ Pic: Picnicker
+ Gender: Female
+ Music: Girl
+ 
+-Shroomish
++Breloom
+ Level: 28
+ Ability: Effect Spore
+ - Mega Drain
+@@ -19214,7 +19214,7 @@ Gender: Female
+ Music: Girl
+ AI: Basic Trainer
+ 
+-Lotad
++Lombre
+ Level: 17
+ Ability: Swift Swim
+ - Absorb
+@@ -19351,7 +19351,7 @@ Ability: Soundproof
+ - Howl
+ - Pound
+ 
+-Makuhita
++Hariyama
+ Level: 29
+ 
+ Binacle
+@@ -19388,7 +19388,7 @@ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+ 
+-Makuhita
++Hariyama
+ Level: 28
+ Ability: Thick Fat
+ - Force Palm
+@@ -19464,7 +19464,7 @@ Level: 27
+ Aron
+ Level: 27
+ 
+-Wingull
++Pelipper
+ Level: 27
+ 
+ === TRAINER_MERIDIAN_WRACKYARD_BRYN ===
+@@ -19475,7 +19475,7 @@ Gender: Female
+ Music: Cool
+ AI: Basic Trainer
+ 
+-Gible
++Gabite
+ Level: 28
+ 
+ Magnemite
+@@ -19500,7 +19500,7 @@ Ability: Cheek Pouch
+ - Parabolic Charge
+ - Tackle
+ 
+-Drifloon
++Drifblim
+ Level: 28
+ 
+ === TRAINER_MERIDIAN_WRACKYARD_GUS ===
+@@ -19558,7 +19558,7 @@ AI: Basic Trainer
+ Electrode
+ Level: 31
+ 
+-Electrike
++Manectric
+ Level: 31
+ 
+ Magneton
+@@ -19586,7 +19586,7 @@ Gender: Female
+ Music: Aqua
+ AI: Basic Trainer
+ 
+-Mudbray
++Mudsdale
+ Level: 30
+ Ability: Stamina
+ - Bulldoze
+@@ -19594,7 +19594,7 @@ Ability: Stamina
+ - Double Kick
+ - Iron Defense
+ 
+-Machop
++Machoke
+ Level: 30
+ 
+ === TRAINER_MERIDIAN_RELAY_HQ_WORKER_3 ===
+@@ -19725,7 +19725,7 @@ AI: Basic Trainer
+ Nosepass
+ Level: 34
+ 
+-Flaaffy
++Ampharos
+ Level: 35
+ 
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_02 ===
+@@ -19736,7 +19736,7 @@ Gender: Female
+ Music: Aqua
+ AI: Basic Trainer
+ 
+-Swablu
++Altaria
+ Level: 35
+ 
+ Golbat
+@@ -19753,7 +19753,7 @@ AI: Basic Trainer
+ Gligar
+ Level: 35
+ 
+-Marshtomp
++Swampert
+ Level: 36
+ 
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_04 ===
+@@ -19778,7 +19778,7 @@ Gender: Female
+ Music: Aqua
+ AI: Basic Trainer
+ 
+-Bronzor
++Bronzong
+ Level: 36
+ 
+ Roselia
+@@ -19940,7 +19940,7 @@ Gender: Female
+ Music: Aqua
+ AI: Basic Trainer
+ 
+-Flaaffy
++Ampharos
+ Level: 42
+ 
+ Vanillish
+@@ -19982,7 +19982,7 @@ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+ 
+-Lairon
++Aggron
+ Level: 43
+ 
+ Klang
+@@ -19996,10 +19996,10 @@ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+ 
+-Carkol
++Coalossal
+ Level: 43
+ 
+-Sealeo
++Walrein
+ Level: 44
+ 
+ === TRAINER_MERIDIAN_LENGTH_STATION_CREW_06 ===
+@@ -20055,7 +20055,7 @@ AI: Basic Trainer
+ Sneasel
+ Level: 43
+ 
+-Lairon
++Aggron
+ Level: 44
+ 
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_03 ===
+@@ -20080,7 +20080,7 @@ Gender: Male
+ Music: Male
+ AI: Basic Trainer
+ 
+-Sealeo
++Walrein
+ Level: 44
+ 
+ Piloswine
+@@ -20108,7 +20108,7 @@ Gender: Male
+ Music: Male
+ AI: Basic Trainer
+ 
+-Lairon
++Aggron
+ Level: 44
+ 
+ Piloswine
+@@ -20122,7 +20122,7 @@ Gender: Female
+ Music: Female
+ AI: Basic Trainer
+ 
+-Sealeo
++Walrein
+ Level: 44
+ 
+ Glalie
+@@ -20209,7 +20209,7 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move
+ 
+-Trubbish
++Garbodor
+ Level: 36
+ 
+ Pawniard
+@@ -20403,17 +20403,17 @@ Gender: Male
+ Music: Intense
+ AI: Check Bad Move
+ 
+-Corvisquire
++Corviknight
+ Level: 39
+-Ability: Keen Eye
++Ability: Pressure
+ - Pluck
+ - Taunt
+ - Scary Face
+ 
+-Grimer
++Muk
+ Level: 39
+ 
+-Klink
++Klang
+ Level: 40
+ 
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_VERA ===
+@@ -20431,7 +20431,7 @@ Ability: Sturdy
+ - Tri Attack
+ - Thunder Wave
+ 
+-Croagunk
++Toxicroak
+ Level: 39
+ 
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_LARK ===
+@@ -20445,7 +20445,7 @@ AI: Check Bad Move
+ Drifblim
+ Level: 40
+ 
+-Fletchinder
++Talonflame
+ Level: 40
+ 
+ Dedenne
+@@ -20467,7 +20467,7 @@ Electrode
+ Level: 41
+ Ability: Static
+ 
+-Binacle
++Barbaracle
+ Level: 41
+ Ability: Tough Claws
+ - Rock Tomb
+@@ -20503,7 +20503,7 @@ Ability: Sturdy
+ - Spark
+ - Light Screen
+ 
+-Corvisquire
++Corviknight
+ Level: 42
+ Ability: Unnerve
+ - Drill Peck
+@@ -20518,13 +20518,13 @@ Gender: Female
+ Music: Intense
+ AI: Check Bad Move
+ 
+-Snover
++Abomasnow
+ Level: 41
+ Ability: Snow Warning
+ - Ice Shard
+ - Razor Leaf
+ 
+-Klink
++Klang
+ Level: 41
+ 
+ Floette
+@@ -20558,14 +20558,14 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+ 
+-Snover
++Abomasnow
+ Level: 40
+ Ability: Snow Warning
+ - Razor Leaf
+ - Icy Wind
+ - Ice Shard
+ 
+-Trapinch
++Vibrava
+ Level: 40
+ 
+ === TRAINER_MERIDIAN_CLOUDSTEP_MAEVE ===
+@@ -20576,7 +20576,7 @@ Gender: Female
+ Music: Cool
+ AI: Basic Trainer
+ 
+-Cubchoo
++Beartic
+ Level: 41
+ 
+ Mawile
+@@ -20608,7 +20608,7 @@ Gender: Female
+ Music: Cool
+ AI: Basic Trainer
+ 
+-Snover
++Abomasnow
+ Level: 43
+ Ability: Snow Warning
+ - Razor Leaf
+@@ -20727,9 +20727,9 @@ Gender: Male
+ Music: Cool
+ AI: Basic Trainer
+ 
+-Corvisquire
++Corviknight
+ Level: 38
+-Ability: Keen Eye
++Ability: Pressure
+ - Drill Peck
+ - Pluck
+ - Hone Claws
+@@ -21029,7 +21029,7 @@ AI: Basic Trainer
+ Staryu
+ Level: 44
+ 
+-Sealeo
++Walrein
+ Level: 45
+ Ability: Thick Fat
+ - Aurora Beam
+@@ -21166,7 +21166,7 @@ AI: Basic Trainer
+ Bronzong
+ Level: 47
+ 
+-Vibrava
++Flygon
+ Level: 47
+ 
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_TARN ===
+@@ -21220,7 +21220,7 @@ Ability: Natural Cure
+ - Psychic
+ - Recover
+ 
+-Vibrava
++Flygon
+ Level: 48
+ 
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN ===
+@@ -21935,7 +21935,7 @@ Gender: Male
+ Music: Girl
+ Double Battle: Yes
+ 
+-Lotad
++Lombre
+ Level: 17
+ 
+ Nincada
+@@ -21961,7 +21961,7 @@ Level: 22
+ Machop
+ Level: 21
+ 
+-Ralts
++Kirlia
+ Level: 21
+ 
+ Budew
+@@ -22016,7 +22016,7 @@ Music: Girl
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Electrike
++Manectric
+ Level: 27
+ 
+ Linoone
+@@ -22103,7 +22103,7 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Vanillish
+ Level: 45
+ 
+-Snorunt
++Glalie
+ Level: 45
+ 
+ Gogoat
+@@ -22121,7 +22121,7 @@ Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Sealeo
++Walrein
+ Level: 45
+ 
+ Jolteon
+@@ -22355,7 +22355,7 @@ Music: Twins
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Mudbray
++Mudsdale
+ Level: 31
+ Ability: Own Tempo
+ - Bulldoze
+@@ -22439,7 +22439,7 @@ Ability: Sturdy
+ - Headbutt
+ - Sand Attack
+ 
+-Salandit
++Salazzle
+ Level: 33
+ 
+ Baltoy
+@@ -22509,7 +22509,7 @@ Music: Intense
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Kirlia
++Gardevoir
+ Level: 31
+ 
+ Growlithe
+@@ -22927,7 +22927,7 @@ Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Sealeo
++Walrein
+ Level: 45
+ Ability: Thick Fat
+ - Waterfall

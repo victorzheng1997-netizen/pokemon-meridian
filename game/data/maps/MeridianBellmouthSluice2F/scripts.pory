@@ -67,7 +67,7 @@ script MeridianBellmouthSluice2F_Wick {
 }
 
 text MeridianBellmouthSluice2F_WickIntro {
-    format("If you can get my Geodude to let go of this folder, I'd be grateful. It's got a proper grip.")
+    format("If you can get my Graveler to let go of this folder, I'd be grateful. It's got a proper grip.")
 }
 
 text MeridianBellmouthSluice2F_WickLost {

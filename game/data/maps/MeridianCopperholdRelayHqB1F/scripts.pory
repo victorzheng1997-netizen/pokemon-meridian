@@ -80,7 +80,7 @@ script MeridianCopperholdRelayHqB1F_Vern {
 }
 
 script(local) MeridianCopperholdRelayHqB1F_VernBattle {
-    msgbox(format("VERN: Whoa, how'd you get past the barriers?\pThis room's closed. Orders from up top. Electrike, see our guest out!"))
+    msgbox(format("VERN: Whoa, how'd you get past the barriers?\pThis room's closed. Orders from up top. Manectric, see our guest out!"))
     trainerbattle_no_intro(TRAINER_MERIDIAN_RELAY_HQ_GUARD, MeridianCopperholdRelayHqB1F_VernLost)
     setvar(VAR_TEMP_1, 1)
     msgbox(format("VERN: Go on, then. The boss is by the generator. Don't say I didn't warn you."))

@@ -22,13 +22,35 @@ for m in re.finditer(r'static const struct LevelUpMove (s\w+LevelUpLearnset)\[\]
     lvl[m.group(1)]=[(int(a),b) for a,b in re.findall(r'LEVEL_UP_MOVE\(\s*(\d+),\s*(MOVE_\w+)\)',m.group(2))]
 teach={m.group(1):set(re.findall(r'MOVE_\w+',m.group(2))) for m in re.finditer(r'static const u16 (s\w+TeachableLearnset)\[\] = \{(.*?)\};', open(E/'src/data/pokemon/teachable_learnsets.h').read(), re.S)}
 egg={m.group(1):set(re.findall(r'MOVE_\w+',m.group(2))) for m in re.finditer(r'static const u16 (s\w+EggMoveLearnset)\[\] = \{(.*?)\};', open(E/'src/data/pokemon/egg_moves.h').read(), re.S)}
-# evolutions: parent -> (child, method, param)
+# evolutions: parent -> (child, method, param), and direct unconditional level-up evos: sp -> [(req_lv, child)]
 parent={}
+level_evos={}
 for sp,b in blocks.items():
-    m=re.search(r'\.evolutions\s*=\s*EVOLUTION\((.*?)\)\s*,(?:\s*\n|$)',b,re.S)
+    m=re.search(r'\.evolutions\s*=\s*EVOLUTION\(',b)
     if not m: continue
-    for e in re.finditer(r'\{(EVO_\w+),\s*([^,]+),\s*(SPECIES_\w+)',m.group(1)):
-        parent.setdefault(e.group(3),[]).append((sp,e.group(1),e.group(2).strip()))
+    start=m.end(); d=1; i=start
+    while i<len(b) and d>0:
+        if b[i]=='(': d+=1
+        elif b[i]==')': d-=1
+        i+=1
+    body=b[start:i-1]
+    j=0
+    while j<len(body):
+        if body[j]=='{':
+            dd=1; k=j+1
+            while k<len(body) and dd>0:
+                if body[k]=='{': dd+=1
+                elif body[k]=='}': dd-=1
+                k+=1
+            m2=re.match(r'(EVO_\w+)\s*,\s*([^,]+)\s*,\s*(SPECIES_\w+)(.*)',body[j+1:k-1].strip(),re.S)
+            if m2:
+                meth,param,target,rest=m2.group(1).strip(),m2.group(2).strip(),m2.group(3).strip(),m2.group(4).strip().lstrip(',').strip()
+                parent.setdefault(target,[]).append((sp,meth,param))
+                if meth=='EVO_LEVEL' and param.isdigit() and int(param)>0 and not rest:
+                    level_evos.setdefault(sp,[]).append((int(param),target))
+            j=k
+        else:
+            j+=1
 def chain(sp):
     out=[sp]; cur=sp
     while cur in parent:
@@ -70,14 +92,19 @@ for t in re.split(r'\n(?====)',party):
         lines=[l for l in mon.strip().split('\n') if l]
         if not lines: continue
         head=lines[0]; spn=re.split(r' @ | \(',head)[0].strip()
-        sp='SPECIES_'+re.sub(r'[^A-Z0-9]','_',spn.upper()).strip('_')
+        sp='SPECIES_'+re.sub(r'[^A-Z0-9]+','_',spn.upper()).strip('_')
         sp=ALIAS.get(sp,sp)
         lv=next((int(l.split(':')[1]) for l in lines if l.startswith('Level:')),None)
         ab=next((l.split(':',1)[1].strip() for l in lines if l.startswith('Ability:')),None)
-        moves=['MOVE_'+re.sub(r'[^A-Z0-9]','_',l[2:].strip().upper()).strip('_') for l in lines if l.startswith('- ')]
+        moves=['MOVE_'+re.sub(r'[^A-Z0-9]+','_',l[2:].strip().upper()).strip('_') for l in lines if l.startswith('- ')]
         probs=[]
         if sp not in blocks: probs.append('unknown species')
         if lv is not None and lv<minlevel(sp): probs.append(f'below evolution level {minlevel(sp)}')
+        if lv is not None and ' @ Eviolite' not in head and ' @ Everstone' not in head:
+            for req,tgt in level_evos.get(sp,[]):
+                if lv>=req:
+                    probs.append(f'unevolved at/above level {req} ({tgt})')
+                    break
         if ab:
             abilities=re.findall(r'ABILITY_\w+',field(sp,'abilities') or '')
             if 'ABILITY_'+re.sub(r'[^A-Z0-9]','_',ab.upper()).strip('_') not in abilities: probs.append(f'ability {ab} not in {abilities}')

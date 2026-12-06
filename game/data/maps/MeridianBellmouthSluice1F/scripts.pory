@@ -21,13 +21,13 @@ script MeridianBellmouthSluice1F_Moss {
     } elif (flag(FLAG_BADGE04_GET)) {
         msgbox(format("The big bell at the GYM? Believe me, I've thought about getting one."))
     } else {
-        msgbox(format("Chewtle, I'm going to ring it once. Try not to take that personally."))
+        msgbox(format("Drednaw, I'm going to ring it once. Try not to take that personally."))
     }
     release
 }
 
 text MeridianBellmouthSluice1F_MossIntro {
-    format("No, Chewtle, you can't eat the bell. Get a job like the rest of us.\pOh! Are you here for a battle? Come on, Chewtle. Spit it out.")
+    format("No, Drednaw, you can't eat the bell. Get a job like the rest of us.\pOh! Are you here for a battle? Come on, Drednaw. Spit it out.")
 }
 
 text MeridianBellmouthSluice1F_MossLost {
