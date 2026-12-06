@@ -377,7 +377,7 @@ After the nightmares, Larch's notes place two optional encounters on the open se
 <!-- spoiler -->
 
 - **Gull's Rest Rematch Hall (Gull's Rest Harbor):** Rechallenge all eight Gym Leaders and your rival anytime after the Hall of Fame, plus Champion Iona once the Farwater Shoals rig chapter is cleared (see the Battles, Rematches page).
-- **Battle Hall and the Battle Frontier:** Crown Landing's Battle Hall previews the Gauntlet, while all seven Battle Frontier facilities operate on Gull's Rest — Battle Dome, Battle Factory, and Battle Pike in Gull's Rest Harbor, and Battle Tower, Battle Arena, Battle Palace, Battle Pyramid, Ranking Hall, and the Exchange Service Corner (BP prizes) on Gull's Rest Heights (see Battles, Battle facilities and Items & TMs).
+- **Battle Hall and the Battle Frontier:** Crown Landing's Battle Hall previews the Gauntlet, while all seven Battle Frontier facilities operate on Gull's Rest: Battle Dome, Battle Factory, and Battle Pike in Gull's Rest Harbor, and Battle Tower, Battle Arena, Battle Palace, Battle Pyramid, Ranking Hall, and the Exchange Service Corner (BP prizes) on Gull's Rest Heights (see Battles, Battle facilities and Items & TMs).
 - **Daily events (once per calendar day):**
   - **Reedbud Town (South Bank Nursery):** Pick up a daily Berry from the nursery keeper.
   - **Bellmouth City (Pokémon Center):** Check inside for the daily Mass Outbreak report.
