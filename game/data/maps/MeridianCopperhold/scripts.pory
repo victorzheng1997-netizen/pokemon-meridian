@@ -11,19 +11,19 @@ mapscripts MeridianCopperhold_MapScripts {
 
 script(local) MeridianCopperhold_UpdateRelays {
     if (!flag(FLAG_MERIDIAN_TRAM_RELAY_WEST)) {
-        setmetatile(9, 19, 0x224, TRUE)
+        setmetatile(9, 19, 0x39A, TRUE)
     } else {
-        setmetatile(9, 19, 0x21C, TRUE)
+        setmetatile(9, 19, 0x39B, TRUE)
     }
     if (!flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER)) {
-        setmetatile(23, 17, 0x224, TRUE)
+        setmetatile(23, 17, 0x39A, TRUE)
     } else {
-        setmetatile(23, 17, 0x21C, TRUE)
+        setmetatile(23, 17, 0x39B, TRUE)
     }
     if (!flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
-        setmetatile(29, 20, 0x224, TRUE)
+        setmetatile(29, 20, 0x39A, TRUE)
     } else {
-        setmetatile(29, 20, 0x21C, TRUE)
+        setmetatile(29, 20, 0x39B, TRUE)
     }
     if (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
         setmetatile(20, 17, 0x021, FALSE)
