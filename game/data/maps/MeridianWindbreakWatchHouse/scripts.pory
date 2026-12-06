@@ -6,7 +6,7 @@ script MeridianWindbreakWatchHouse_Watcher {
     } elif (flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
         msgbox(format("I saw a light flash up on the ridge. Then that storm came down the wrong side of the hill.\pSLUICE has a mast up there. The north path will take you."), MSGBOX_NPC)
     } else {
-        msgbox(format("I check the weather dial every hour, on the hour.\pWhen the needle drops fast, I ring the bell and everyone runs for shelter!\pIf the snow blows sideways on CLOUDSTEP PATH, stop at the wind shelter. The trail turns uphill from there."), MSGBOX_NPC)
+        msgbox(format("I check the weather dial every hour, on the hour.\pWhen the needle drops fast, I ring the bell and everyone runs for shelter!\pIf snow blows sideways on CLOUDSTEP PATH, stop at the wind shelter.\pThe trail turns uphill from there."), MSGBOX_NPC)
     }
 }
 

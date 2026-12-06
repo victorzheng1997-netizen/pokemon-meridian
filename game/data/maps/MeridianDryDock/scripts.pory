@@ -18,7 +18,7 @@ script MeridianDryDock_Finn {
         setflag(FLAG_MERIDIAN_DOCK_LOGS)
         msgbox(format("Head west back to WRACKFORD PORT. RENN's GYM is uphill from the dock. The GYM winch should be unlocked once I send word."))
     } else {
-        msgbox(format("You found berth three! I brought my old tide gauge records.\pRockruff carried one. It's a little damp.\pSee that cable running into the barge? I'll stay here with the papers. Can you see what it's hooked to?"))
+        msgbox(format("You found berth three! I brought my old tide gauge records.\pRockruff carried one. It's a little damp.\pSee that cable running into the barge?\pI'll stay here with the papers. Can you see what it's hooked to?"))
     }
     release
 }

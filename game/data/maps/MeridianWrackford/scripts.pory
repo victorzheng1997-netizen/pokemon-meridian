@@ -116,7 +116,7 @@ script(local) MeridianWrackford_FlyRivalGive {
         end
     }
     if (var(VAR_TEMP_2) == 0) {
-        msgbox(format("{RIVAL}: {PLAYER}, you beat RENN? Rockruff saw you come out and nearly pulled my arm off!\pI've been running up and down this coast with my gauge records. A pilot at the dock gave me this so I'd stop wearing out my shoes.\pYou've got farther to go than me. Here!"))
+        msgbox(format("{RIVAL}: {PLAYER}, you beat RENN?\pRockruff saw you come out and nearly pulled my arm off!\pI've been running up and down the coast with my gauge records.\pA pilot at the dock gave me this so I'd stop wearing out my shoes.\pYou've got farther to go than me. Here!"))
     } else {
         msgbox(format("{RIVAL}: Made some room? Here, take it this time!"))
     }
@@ -124,7 +124,7 @@ script(local) MeridianWrackford_FlyRivalGive {
     giveitem(ITEM_HM_FLY)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_FLY_RECEIVED)
-        msgbox(format("{RIVAL}: Teach Fly to a Pokémon that can carry you. It'll take you back to any town you've visited.\pIf you forget where you've been, check the map in your menu. See you up north!"))
+        msgbox(format("{RIVAL}: Teach Fly to a Pokémon that can carry you.\pIt'll take you back to any town you've visited.\pIf you forget where you've been, check the map in your menu. See you up north!"))
         if (!flag(FLAG_MERIDIAN_GIFT_STARTER_A) || !flag(FLAG_MERIDIAN_GIFT_STARTER_B)) {
             msgbox(format("{RIVAL}: Oh! LARCH asked after you, too. Fly home and say hello sometime!"))
         }

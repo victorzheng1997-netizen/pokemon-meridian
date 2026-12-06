@@ -32,7 +32,7 @@ script MeridianWindbreakMastDeck_Brigid {
         if (!flag(FLAG_ITEM_MERIDIAN_LENGTH_MAST_HEAT_ROCK)) {
             msgbox(format("Your Bag's full. I'll leave it by the board."))
         }
-        msgbox(format("I'm heading to the storm station up the line to find out what sent that pulse.\pTake this storm direction east to HIGHMOOR TOWN. CORWIN should be back at the GYM now."))
+        msgbox(format("I'm heading to the storm station up the line to find out what sent that pulse.\pTake this storm direction east to HIGHMOOR TOWN.\pCORWIN should be back at the GYM now."))
         setflag(FLAG_MERIDIAN_LENGTH_MAST_DONE)
         setflag(FLAG_TEMP_1)
         removeobject(LOCALID_MERIDIAN_WINDBREAK_MAST_DECK_BRIGID)

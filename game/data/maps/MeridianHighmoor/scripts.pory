@@ -31,7 +31,7 @@ script MeridianHighmoor_MastLead {
 }
 
 script MeridianHighmoor_Welcome {
-    msgbox(format("HIGHMOOR TOWN\pPokémon Center first. GYM uphill. SIGNAL TOWER east at the end of the street.\pAfter a hard wind, look for a sparkle in the grove southwest of the Pokémon Center."), MSGBOX_SIGN)
+    msgbox(format("HIGHMOOR TOWN\pPokémon Center first. GYM uphill. SIGNAL TOWER east at the end of town.\pAfter a hard wind, look for a sparkle southwest of the Pokémon Center."), MSGBOX_SIGN)
 }
 
 script MeridianHighmoor_ClinicSign {

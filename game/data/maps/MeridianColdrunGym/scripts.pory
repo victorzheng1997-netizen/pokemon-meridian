@@ -125,7 +125,7 @@ script MeridianColdrunGym_Petra {
         playfanfare(MUS_OBTAIN_BADGE)
         msgbox(format("PETRA handed you the GLACIER BADGE!"))
         waitfanfare
-        msgbox(format("That's eight. You earned every one.\pI'll send MINA's log on to PELL. It proves the water never stopped. The gap came from SLUICE's signal, and now we need to find where it comes from.\pCOLDRUN PASS is open. Take it east to CROWN LANDING, and show the log to IONA."))
+        msgbox(format("That's eight. You earned every one.\pI'll send MINA's log to PELL. It proves the water never stopped.\pThat gap came from SLUICE's signal. Now we need to find its source.\pCOLDRUN PASS is open. Take it east to CROWN LANDING and show IONA."))
         call(MeridianColdrunGym_GiveTM)
     } elif (!flag(FLAG_MERIDIAN_COLDRUN_ICE_BEAM)) {
         call(MeridianColdrunGym_GiveTM)

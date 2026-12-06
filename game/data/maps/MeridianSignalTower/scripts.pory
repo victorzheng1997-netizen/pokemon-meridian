@@ -60,7 +60,7 @@ script(local) MeridianSignalTower_HaleBattle {
 script(local) MeridianSignalTower_HaleDirections {
     msgbox(format("HALE: Go on up. Mind the shaft on the next floor. The wind comes straight up it."))
     if (flag(FLAG_BADGE07_GET)) {
-        msgbox(format("Got time before the snow? MOOR ROAD runs south to BELLMOUTH CITY.\pThere's something by the pond stones, and a latch gate at the end.\pAnd when you reach COLDRUN, the ICEHOUSE keeps Never-Melt Ice on its far shelf."))
+        msgbox(format("Got time before the snow? MOOR ROAD runs south to BELLMOUTH CITY.\pThere's something by the pond stones, and a latch gate at the end.\pIn COLDRUN, the ICEHOUSE keeps Never-Melt Ice on its far shelf."))
     }
 }
 

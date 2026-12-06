@@ -5,7 +5,7 @@ script MeridianStormStation1F_ForecastWest {
 }
 
 script MeridianStormStation1F_ForecastCenter {
-    msgbox(format("STORM TRACKS\pEvery storm bends out to sea before it reaches land. Every track stops over HUSH TRENCH."), MSGBOX_SIGN)
+    msgbox(format("STORM TRACKS\pEvery storm bends out to sea before it reaches land.\pEvery track stops over HUSH TRENCH."), MSGBOX_SIGN)
 }
 
 script MeridianStormStation1F_ForecastEast {

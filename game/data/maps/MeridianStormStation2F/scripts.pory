@@ -31,7 +31,7 @@ script MeridianStormStation2F_Brigid {
             setflag(FLAG_TEMP_5)
             removeobject(LOCALID_MERIDIAN_STORM_STATION_2F_VANE)
         }
-        msgbox(format("BRIGID: I'll have the crew open FROSTLINE TRAIL. It runs east to COLDRUN VILLAGE.\pTake my storm log with you. Whoever charts the currents will know where to look."))
+        msgbox(format("BRIGID: I'll have the crew open FROSTLINE TRAIL.\pIt runs east to COLDRUN VILLAGE.\pTake my storm log. Whoever charts the currents will know where to look."))
         setflag(FLAG_MERIDIAN_LENGTH_STATION_DONE)
         msgbox(format("{PLAYER} received BRIGID's storm log."))
     } elif (flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_ICY_ROCK) && flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_SMOOTH_ROCK)) {

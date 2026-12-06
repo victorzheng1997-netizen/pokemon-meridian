@@ -50,7 +50,7 @@ script(local) MeridianDrownedGaugeB2F_CutPower {
     playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
     waitmoncry
     msgbox(format("Somewhere above the shaft, a Wingull calls out!"))
-    msgbox(format("VANE: …Oh. I'd forgotten how far that sound carries.\pThe storms I pushed aside piled up over the trench. Now they'll blow themselves out.\pIONA will be waiting by the lamp in CROWN LANDING. I think I'll take the stairs. I could use the walk."))
+    msgbox(format("VANE: …Oh. I'd forgotten how far that sound carries.\pThe storms I pushed aside piled up over the trench.\pNow they'll blow themselves out.\pIONA will be waiting by the lamp down in CROWN LANDING.\pI think I'll take the stairs. I could use the walk."))
     closemessage
     special(SpawnCameraObject)
     applymovement(LOCALID_CAMERA, moves(walk_down * 5))
@@ -87,7 +87,7 @@ script MeridianDrownedGaugeB2F_Vane {
         if (flag(FLAG_MERIDIAN_VANE_INTRO_SEEN)) {
             msgbox(format("VANE: Back again? Good. Let's settle this properly, then!"))
         } else {
-            msgbox(format("VANE: Ah, {PLAYER}! Come in, come in. Listen…\pHear that hum? At 05:40 yesterday, I ran this machine at full power for one hour. It turned a storm away from the coast.\pIt's hummed ever since. Our new gauge heads lift their pens when they hear it, so they stay blank.\pEvery storm it turns aside means one more deckhand home for breakfast.\pWhen I was small, I'd wait on the quay for my father's boat. Hours and hours, I waited…\pAnd you want me to switch it off? Then show me you know what you're asking!"))
+            msgbox(format("VANE: Ah, {PLAYER}! Come in, come in. Listen…\pHear that hum? At 05:40 yesterday, I ran this at full power for one hour.\pIt turned a storm away from the coast. It's hummed ever since.\pOur new gauge heads lift their pens when they hear it, so they stay blank.\pEvery storm it turns aside means one more deckhand home for breakfast.\pWhen I was small, I'd wait on the quay for my father's boat.\pHours and hours, I waited…\pAnd you want me to switch it off? Then show me you know what you're asking!"))
             setflag(FLAG_MERIDIAN_VANE_INTRO_SEEN)
         }
         setrespawn(HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC)

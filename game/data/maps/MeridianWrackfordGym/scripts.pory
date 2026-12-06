@@ -6,7 +6,7 @@ mapscripts MeridianWrackfordGym_MapScripts {
 
 script MeridianWrackfordGym_Guide {
     if (!flag(FLAG_MERIDIAN_DOCK_LOGS)) {
-        msgbox(format("RENN's waiting for a report from berth three. Head east along the dock to DRY DOCK and look for {RIVAL}."), MSGBOX_NPC)
+        msgbox(format("RENN's waiting on a report from berth three.\pHead east along the dock to DRY DOCK and look for {RIVAL}."), MSGBOX_NPC)
     } elif (!flag(FLAG_MERIDIAN_DOCK_BRIDGE)) {
         msgbox(format("Raise the gangway with the west winch.\pBeat the crew in each compartment to open its hatches."), MSGBOX_NPC)
     } else {

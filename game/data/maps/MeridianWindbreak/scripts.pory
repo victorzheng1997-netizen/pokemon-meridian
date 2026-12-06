@@ -17,7 +17,7 @@ script MeridianWindbreak_Kid {
 }
 
 script MeridianWindbreak_Watcher {
-    msgbox(format("From here you can see the whole crossing.\pThe river, the gorge, the bridge…\pThe day the planks fell, I watched the whole rescue from this spot.\pWhen the wind drops, look in the grass east of the lookout. I saw a big mushroom there."), MSGBOX_NPC)
+    msgbox(format("From here you can see the whole crossing.\pThe river, the gorge, the bridge…\pThe day the planks fell, I watched the whole rescue from this spot.\pWhen the wind drops, check the grass east of here. I saw a big mushroom."), MSGBOX_NPC)
 }
 
 script MeridianWindbreak_Neighbor {
@@ -36,9 +36,9 @@ script MeridianWindbreak_Girl {
 
 script MeridianWindbreak_Traveler {
     if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
-        msgbox(format("That's HIGHMOOR TOWN east past the trees. Pokémon Center, GYM, and the big SIGNAL TOWER.\pThey got the tower working again, too."), MSGBOX_NPC)
+        msgbox(format("That's HIGHMOOR TOWN just east past the trees.\pPokémon Center, GYM, and the big SIGNAL TOWER.\pThey got the tower working again, too."), MSGBOX_NPC)
     } else {
-        msgbox(format("That's HIGHMOOR TOWN east past the trees. Pokémon Center, GYM, and the big SIGNAL TOWER.\pThe tower's been acting up since the storm, though."), MSGBOX_NPC)
+        msgbox(format("That's HIGHMOOR TOWN just east past the trees.\pPokémon Center, GYM, and the big SIGNAL TOWER.\pThe tower's been acting up since the storm, though."), MSGBOX_NPC)
     }
 }
 

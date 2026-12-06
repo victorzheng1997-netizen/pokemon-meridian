@@ -45,7 +45,7 @@ script MeridianCopperhold_Tramkeeper {
     } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
         msgbox(format("The tram's dead. Try the power substation at the east end of the street.\pTurn their room power back on first. Then they can restore the street."), MSGBOX_NPC)
     } else {
-        msgbox(format("Hear that hum? The power's back! Reset all three relay switches: by the Pokémon Center, by the tram, and east past the station.\pThen step through the red door."), MSGBOX_NPC)
+        msgbox(format("Hear that hum? The power's back!\pReset all three relay switches.\pThey're by the Pokémon Center, by the tram, and east past the station.\pThen step through the red door."), MSGBOX_NPC)
     }
 }
 
@@ -140,7 +140,7 @@ script MeridianCopperhold_Viewpoint {
 }
 
 script MeridianCopperhold_Hiker {
-    msgbox(format("Whew! WRACKYARD is nothing but grit and gravel.\pIf your Pokémon are worn out, the Pokémon Center is just east up the street."), MSGBOX_NPC)
+    msgbox(format("Whew! WRACKYARD is all grit and gravel.\pIf your Pokémon are worn out, the Pokémon Center is east up the street."), MSGBOX_NPC)
 }
 
 script MeridianCopperhold_LaneWoman {
