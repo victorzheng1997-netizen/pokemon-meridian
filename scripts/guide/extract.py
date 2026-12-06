@@ -676,6 +676,24 @@ def format_evs(evs: list[int] | None) -> str | None:
     return " / ".join(f"{v} {l}" for v, l in zip(evs, labels) if v > 0)
 
 
+_SPECIES_CACHE: dict[int, dict] = {}
+
+
+def species_entry_cached(rom: CompiledROM, sp_id: int) -> dict:
+    if sp_id not in _SPECIES_CACHE:
+        _SPECIES_CACHE[sp_id] = rom.read_species_entry(sp_id)
+    return _SPECIES_CACHE[sp_id]
+
+
+def type_names(type_consts) -> list[str]:
+    out = []
+    for tc_ in type_consts:
+        tn_ = TYPE_CONST_TO_NAME.get(tc_)
+        if tn_ and tn_ not in out:
+            out.append(tn_)
+    return out
+
+
 def extract_trainers_from_rom(
     rom: CompiledROM,
     moves_by_idx: dict[int, dict],
@@ -716,8 +734,19 @@ def extract_trainers_from_rom(
             ab_name = abilities_by_idx[pm["ability_id"]]["name"] if pm["ability_id"] in abilities_by_idx else None
             nat_name = natures.get(pm["nature_id"]) if pm["nature_id"] > 0 else None
 
+            comp_sp = species_entry_cached(rom, pm["species_id"])
+            move_ids = [m for m in pm["move_ids"] if m]
+            default_moves = not move_ids
+            if default_moves:
+                # No moves set: the game gives the last four level-up moves learned at or below this level.
+                for lv_, mv_ in comp_sp["level_up"]:
+                    if lv_ > pm["level"] or not mv_ or mv_ in move_ids:
+                        continue
+                    if len(move_ids) == 4:
+                        move_ids.pop(0)
+                    move_ids.append(mv_)
             mvs = []
-            for mv_id in pm["move_ids"]:
+            for mv_id in move_ids:
                 mi = moves_by_idx.get(mv_id, {})
                 mvs.append({
                     "id": mi.get("id", f"MOVE_{mv_id}"),
@@ -737,6 +766,8 @@ def extract_trainers_from_rom(
                 "ivs": format_ivs(pm["ivs"]),
                 "evs": format_evs(pm["evs"]),
                 "moves": mvs,
+                "default_moves": default_moves,
+                "types": type_names(comp_sp["types"]),
             })
 
         ace_lv = max((m["level"] for m in party), default=0)
@@ -818,6 +849,7 @@ def extract_frontier_brains_from_rom(
                 "ivs": f"{pm['fixed_iv']} all",
                 "evs": format_evs(pm["evs"]),
                 "moves": mvs,
+                "types": type_names(species_entry_cached(rom, pm["species_id"])["types"]),
             })
         return out
 
@@ -1344,6 +1376,35 @@ def extract_all(
                 if url:
                     extra_sprites[sp_k] = url
 
+    # Trainer-only species (not in the regional dex) get a short page: types, stats, abilities, who uses them.
+    extra_species = {}
+    sp_vals_x = rom.enum_values.get("Species", {})
+    used_by: dict[str, list] = {}
+    for tlist in map_trainers.values():
+        for t_ in tlist:
+            for m in t_["party"]:
+                if m["species_key"] in species_by_key:
+                    continue
+                lst = used_by.setdefault(m["species_key"], [])
+                if not any(u["id"] == t_["id"] for u in lst):
+                    lst.append({"id": t_["id"], "name": t_["name"], "class": t_["class"], "map": t_.get("map", ""),
+                                "map_name": t_.get("map_name", ""), "level": m["level"], "spoiler": bool(t_.get("spoiler"))})
+    for sp_k, users in sorted(used_by.items()):
+        sp_id = sp_vals_x.get(f"SPECIES_{sp_k}")
+        if sp_id is None:
+            continue
+        comp = species_entry_cached(rom, sp_id)
+        abil = []
+        for slot_i, ab_idx in enumerate(comp["abilities"]):
+            ab = abilities_by_idx.get(ab_idx) if ab_idx else None
+            if ab and not any(x["id"] == ab["id"] for x in abil):
+                abil.append({"id": ab["id"], "name": ab["name"], "hidden": slot_i == 2})
+        st = comp["stats"]
+        extra_species[sp_k] = {
+            "key": sp_k, "name": comp["name"] or title_from_const(sp_k), "types": type_names(comp["types"]),
+            "abilities": abil, "stats": st, "bst": sum(st.values()), "used_by": users,
+        }
+
     # Filter each species' displayed TM list to TMs/HMs actually placed in Meridian,
     # and build the full placed TMs & HMs table with compiled move stats & teachable compatibility.
     placed_tm_items = set(tm_sources.keys())
@@ -1772,6 +1833,7 @@ def extract_all(
         "abilities": abilities,
         "species": species_list,
         "extra_sprites": extra_sprites,
+        "extra_species": extra_species,
         "locations": locations,
         "bosses": {
             "gyms": gym_bosses,

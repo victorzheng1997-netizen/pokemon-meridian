@@ -183,7 +183,7 @@ def build_places(mname, raw_maps, id_to_map, prog_meta, display, shops, trades, 
             continue
         if "Gym" in dest and dj.get("map_type") == "MAP_TYPE_INDOOR":
             g = next((g for g in gyms if g.get("map") == mname), None)
-            note = f"Leader {g['name']}, {g['specialty']} type. Win the {g['badge_label'].split(' — ')[-1]}. Prize: {g['reward']}." if g else "Pokémon Gym."
+            note = f"Leader {g['name']}, {g['specialty']} type. Win the {g['badge_label'].split(': ')[-1]}. Prize: {g['reward']}." if g else "Pokémon Gym."
             out.append({"name": "Pokémon Gym", "kind": "gym", "note": note, "coords": coords})
             continue
         if dest in CURATED and CURATED[dest][2] == "mart":

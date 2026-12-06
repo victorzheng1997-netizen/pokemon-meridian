@@ -9,6 +9,7 @@ for reading. Fonts ship in assets/fonts so the guide works fully offline.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -617,6 +618,8 @@ a.evo-node:hover { border-color: var(--sea); text-decoration: none; }
 .slot-name { font-weight: 700; color: var(--text); }
 .slot-lv { font-family: var(--display); color: var(--muted); margin-left: 4px; }
 .slot-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+.slot-types { display: flex; flex-wrap: wrap; gap: 3px; margin: 3px 0 2px; }
+.slot-types .type-pill { min-width: 0; font-size: 0.66rem; padding: 2px 6px 1px; margin: 0; }
 .moves { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.85rem; }
 .moves li { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .tdot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
@@ -731,6 +734,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   };
 
   const speciesByKey = Object.fromEntries(G.species.map(s => [s.key, s]));
+  const extraSpecies = G.extra_species || {};
   const locById = Object.fromEntries(G.locations.map(l => [l.id, l]));
   const dexOrder = G.species.filter(s => s.dex).sort((a, b) => a.dex - b.dex);
 
@@ -852,7 +856,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   const monLink = (key, name) => `<a class="mon-link" href="#pokemon/${esc(key)}">${spriteImg(key, "sprite-sm")}${esc(name || monName(key))}</a>`;
   const dexNo = (s) => (s.dex ? "#" + String(s.dex).padStart(3, "0") : "Form");
   const money = (n, cur = "₽") => cur === "BP" ? `${Number(n || 0).toLocaleString()} BP` : `₽${Number(n || 0).toLocaleString()}`;
-  const lvRange = (a, b) => (a === b ? `Lv. ${a}` : `Lv. ${a}–${b}`);
+  const lvRange = (a, b) => (a === b ? `Lv. ${a}` : `Lv. ${a} to ${b}`);
   const timeChip = (t) => `<span class="chip ${t === "Night" ? "night" : t === "Day" ? "day" : ""}">${esc(t === "Any" ? "Any time" : t)}</span>`;
   const statColor = (v) => v >= 120 ? "#2B8C6E" : v >= 90 ? "#4FA34F" : v >= 65 ? "#B9B437" : v >= 45 ? "#D99A2B" : "#C8503A";
   const kindOf = (mt) => ({ MAP_TYPE_TOWN: "Town", MAP_TYPE_CITY: "City", MAP_TYPE_ROUTE: "Route", MAP_TYPE_UNDERGROUND: "Cave", MAP_TYPE_OCEAN_ROUTE: "Sea route", MAP_TYPE_INDOOR: "Building" }[mt] || "Area");
@@ -970,13 +974,13 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   const speciesByName = Object.fromEntries(G.species.map(s => [s.name.toLowerCase(), s.key]));
   const bossById = {};
   bossLists.forEach(([sub, list]) => (list || []).forEach(t => { if (!bossById[t.id]) bossById[t.id] = { sub, t }; }));
-  // Place names a step may mention: the full name, and the short form before " (" or " — ".
+  // Place names a step may mention: the full name, and the short form before " (" or ": ".
   function placeAliases() {
     const out = [];
     for (const l of G.locations) {
       if (l.spoiler && !showSpoilers) continue;
       if (l.map_type === "MAP_TYPE_INDOOR") continue;
-      const forms = new Set([l.name, l.name.split(" (")[0], l.name.split(" — ")[0]]);
+      const forms = new Set([l.name, l.name.split(" (")[0], l.name.split(": ")[0]]);
       forms.forEach(f => { if (f.length > 3) out.push([f, l]); });
     }
     return out.sort((a, b) => b[0].length - a[0].length);
@@ -1221,7 +1225,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
             <td>${s.types.map(typePill).join("")}</td>
             <td style="font-size:0.86rem">${s.abilities.map(a => a.hidden ? `<em>${esc(a.name)} (hidden)</em>` : esc(a.name)).join(", ")}</td>
             ${statCols.map(([key]) => `<td class="num">${key === "bst" ? `<b>${s.bst}</b>` : s.stats[key]}</td>`).join("")}
-            <td style="font-size:0.86rem">${s.availability ? esc(s.availability.stage) : "—"}</td>
+            <td style="font-size:0.86rem">${s.availability ? esc(s.availability.stage) : ""}</td>
           </tr>`).join("")}</tbody></table></div>`;
         out.querySelectorAll("th.sortable").forEach(h => h.addEventListener("click", () => {
           const key = h.dataset.k;
@@ -1285,8 +1289,48 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
       <p class="muted" style="margin-top:8px">Find the stat you want raised on the left and the one you can spare along the top. Grey natures change nothing. A raised stat gets 10% more, a lowered one 10% less.</p>`;
   }
 
+  // Pokémon that only trainers use (not in the Meridian Pokédex): a short page.
+  function renderTrainerOnlyPokemon(x) {
+    setTitle(x.name);
+    const statLabels = [["hp", "HP"], ["atk", "Atk"], ["def", "Def"], ["spa", "SpA"], ["spd", "SpD"], ["spe", "Spe"]];
+    const users = x.used_by.filter(u => !hidden(u));
+    const hiddenCount = x.used_by.length - users.length;
+    const usersHtml = users.length ? `<div class="panel table-wrap"><table>
+        <thead><tr><th>Trainer</th><th>Where</th><th>Level</th></tr></thead>
+        <tbody>${users.map(u => `<tr>
+          <td><a href="#location/${esc(u.map)}?t=${esc(u.id)}"><b>${esc(u.class.replace(/^PkMn /, "Pokémon "))} ${esc(u.name)}</b></a></td>
+          <td>${esc(u.map_name)}</td>
+          <td>Lv. ${u.level}</td>
+        </tr>`).join("")}</tbody></table></div>` : "";
+    app.innerHTML = `
+      <div class="entry-nav"><a class="back" href="#pokedex" style="margin:0">‹ Pokédex</a></div>
+      <section class="mon-hero frame">
+        <div class="platform">${spriteImg(x.key, "sprite-xl")}</div>
+        <div>
+          <h1>${esc(x.name)}</h1>
+          <div>${x.types.map(typePill).join("")}</div>
+          <p class="desc">You can't catch this Pokémon in Meridian. Only trainers use it, so it isn't in the Pokédex.</p>
+        </div>
+      </section>
+      <section class="section"><h2>Trainers who use it</h2>${usersHtml}${hiddenCount ? `<p class="muted">${hiddenCount} more later in the game. Change "I'm at" or turn on spoilers to see them.</p>` : ""}</section>
+      <section class="section"><h2>Type matchups <small>damage it takes</small></h2>${matchupList(x.types)}</section>
+      <div class="two-col">
+        <section class="section"><h2>Base stats</h2>
+          ${statLabels.map(([k, lbl]) => {
+            const v = x.stats[k];
+            return `<div class="stat-row"><b>${lbl}</b><span>${v}</span><div class="stat-bar"><div class="stat-fill" style="width:${Math.min(100, Math.round(v / 180 * 100))}%;background:${statColor(v)}"></div></div></div>`;
+          }).join("")}
+          <div class="stat-total">Total ${x.bst}</div>
+        </section>
+        <section class="section"><h2>Abilities</h2>
+          ${x.abilities.map(a => `<div class="ability"><b>${esc(a.name)}</b>${a.hidden ? '<span class="chip">Hidden ability</span>' : ""}<div class="muted">${esc((G.abilities[a.id] && G.abilities[a.id].description) || "")}</div></div>`).join("")}
+        </section>
+      </div>`;
+  }
+
   function renderPokemon(key) {
     const s = speciesByKey[key];
+    if (!s && extraSpecies[key]) { renderTrainerOnlyPokemon(extraSpecies[key]); return; }
     if (!s) { app.innerHTML = `<p class="empty">That Pokémon isn't in this guide. <a href="#pokedex">Back to the Pokédex</a></p>`; return; }
     setTitle(s.name);
     if (hidden(s)) { app.innerHTML = `<a class="back" href="#pokedex">‹ Pokédex</a>` + spoilerBanner(`This Pokémon's entry`); return; }
@@ -1384,11 +1428,11 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         </div>
         <div class="panel table-wrap" id="p-lv"><table>
           <thead><tr><th>Level</th><th>Move</th><th>Type</th><th>Kind</th><th class="num">Power</th><th class="num">Acc.</th><th class="num">PP</th></tr></thead>
-          <tbody>${s.level_up.map(m => `<tr><td><b>${m.level === 0 ? "Evolve" : m.level}</b></td><td>${esc(m.name)}</td><td>${typePill(m.type)}</td><td>${catPill(m.category)}</td><td class="num">${m.power || "—"}</td><td class="num">${m.accuracy || "—"}</td><td class="num">${m.pp}</td></tr>`).join("")}</tbody>
+          <tbody>${s.level_up.map(m => `<tr><td><b>${m.level === 0 ? "Evolve" : m.level}</b></td><td>${esc(m.name)}</td><td>${typePill(m.type)}</td><td>${catPill(m.category)}</td><td class="num">${m.power || ""}</td><td class="num">${m.accuracy || ""}</td><td class="num">${m.pp}</td></tr>`).join("")}</tbody>
         </table></div>
         <div class="panel table-wrap hidden" id="p-tm"><table>
           <thead><tr><th>TM</th><th>Move</th><th>Type</th><th>Kind</th><th class="num">Power</th></tr></thead>
-          <tbody>${s.tms.map(m => `<tr><td><b>${esc(m.code)}</b></td><td>${esc(m.name)}</td><td>${typePill(m.type)}</td><td>${catPill(m.category)}</td><td class="num">${m.power || "—"}</td></tr>`).join("")}</tbody>
+          <tbody>${s.tms.map(m => `<tr><td><b>${esc(m.code)}</b></td><td>${esc(m.name)}</td><td>${typePill(m.type)}</td><td>${catPill(m.category)}</td><td class="num">${m.power || ""}</td></tr>`).join("")}</tbody>
         </table></div>
       </section>
     `;
@@ -1497,10 +1541,12 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
       <div class="slot-head">
         <a href="#pokemon/${m.species_key}">${spriteImg(m.species_key, "sprite-sm")}</a>
         <div><a class="slot-name" href="#pokemon/${m.species_key}">${esc(m.species)}</a>${m.level ? `<span class="slot-lv">Lv. ${m.level}</span>` : ""}
+          ${m.types && m.types.length ? `<div class="slot-types">${m.types.map(typePill).join("")}</div>` : ""}
           ${sub ? `<div class="slot-sub">${sub}</div>` : ""}
           ${m.evs ? `<div class="slot-sub">EVs ${esc(m.evs)}</div>` : ""}</div>
       </div>
       <ul class="moves">${m.moves.map(mv => `<li><i class="tdot type-${esc(mv.type)}" title="${esc(mv.type)}"></i>${esc(mv.name)}</li>`).join("")}</ul>
+      ${m.default_moves && m.moves.length ? `<div class="slot-sub">Usual moves at this level</div>` : ""}
     </div>`;
   }
 
@@ -1627,7 +1673,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     const t = params && params.get("t");
     if (!t) return;
     const el = document.getElementById("tr-" + t);
-    if (!el) return;
+    if (!el || restoringScroll) return;
     setTimeout(() => { scrollToEl(el); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); }, 30);
   }
 
@@ -1648,7 +1694,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     if (!tabs.some(([k]) => k === sub)) sub = "gyms";
     let body = "";
     if (sub === "gyms") {
-      body = `<div class="leader-index">${G.bosses.gyms.map(t => `<button type="button" data-to="tr-${esc(t.id)}"><b>${esc(t.name)}</b><small class="muted">${esc((t.badge_label || "").replace(/^Badge \d+ — /, ""))}</small><small>Strongest Lv. ${t.ace_level}</small></button>`).join("")}</div>`
+      body = `<div class="leader-index">${G.bosses.gyms.map(t => `<button type="button" data-to="tr-${esc(t.id)}"><b>${esc(t.name)}</b><small class="muted">${esc((t.badge_label || "").replace(/^Badge \d+: /, ""))}</small><small>Strongest Lv. ${t.ace_level}</small></button>`).join("")}</div>`
         + G.bosses.gyms.map(t => trainerCard(t, true)).join("");
     } else if (sub === "rivals" || sub === "story") {
       const all = G.bosses[sub];
@@ -1740,7 +1786,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
           const rows = G.tms.map((t, idx) => ({ t, idx })).filter(({ t }) => !q || t.code.toLowerCase().includes(q) || t.move_name.toLowerCase().includes(q) || t.type.toLowerCase() === q);
           document.getElementById("tm-body").innerHTML = rows.map(({ t, idx }) => `<tr>
             <td><b>${esc(t.code)}</b></td><td><b>${esc(t.move_name)}</b></td><td>${typePill(t.type)}</td><td>${catPill(t.category)}</td>
-            <td class="num">${t.power || "—"}</td><td class="num">${t.accuracy || "—"}</td>
+            <td class="num">${t.power || ""}</td><td class="num">${t.accuracy || ""}</td>
             <td><a href="#location/${t.map}">${esc(t.map_name)}</a><br><small>${esc(t.method)}</small></td>
             <td><button type="button" class="btn ghost small" data-x="${idx}" aria-expanded="false">${t.compatible_count} Pokémon</button></td>
           </tr>
@@ -1803,7 +1849,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
               <td><a href="#location/${tr.parent_map}">${esc(tr.map_name)}</a></td><td>${esc(tr.ot_name)}</td>
               <td>${tr.request_species ? monLink(tr.request_species, tr.request_name) : esc(tr.request_name)}</td>
               <td>${monLink(tr.receive_species, tr.receive_name)}${tr.nickname ? ` <small>named ${esc(tr.nickname)}</small>` : ""}</td>
-              <td>${tr.held_item_name ? esc(tr.held_item_name) : "—"}</td></tr>`).join("")}</tbody>
+              <td>${tr.held_item_name ? esc(tr.held_item_name) : ""}</td></tr>`).join("")}</tbody>
           </table></div>
         </section>`;
     } else if (sub === "daily") {
@@ -2030,8 +2076,8 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
           <td><input type="checkbox" class="ck-box" data-key="${s.key}" aria-label="Caught ${esc(s.name)}" ${caughtSet.has(s.key) ? "checked" : ""} /></td>
           <td class="muted">${dexNo(s)}</td>
           <td>${monLink(s.key, s.name)}</td>
-          <td style="min-width:170px;font-size:0.88rem">${s.availability ? esc(s.availability.stage) : "—"}</td>
-          <td style="font-size:0.88rem">${s.availability ? esc(s.availability.how) : "—"}</td>
+          <td style="min-width:170px;font-size:0.88rem">${s.availability ? esc(s.availability.stage) : ""}</td>
+          <td style="font-size:0.88rem">${s.availability ? esc(s.availability.how) : ""}</td>
         </tr>`).join("") || `<tr><td colspan="5" class="empty">Nothing here yet.</td></tr>`;
       document.querySelectorAll(".ck-box").forEach(cb => cb.addEventListener("change", () => {
         if (cb.checked) caughtSet.add(cb.dataset.key); else caughtSet.delete(cb.dataset.key);
@@ -2084,13 +2130,70 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     else renderHome();
   }
 
-  window.addEventListener("hashchange", () => renderRoute(true));
-  renderRoute(true);
+  // Scroll memory: a link click opens the new page at the top, and Back or Forward
+  // returns to where you were on that page.
+  const scrollMem = (() => { try { return JSON.parse(sessionStorage.getItem("meridian_scroll") || "{}"); } catch (e) { return {}; } })();
+  let restoringScroll = false;
+  let freshTarget = null;
+  let curHash = location.hash || "#home";
+  let saveTimer = 0;
+  function saveScroll() {
+    scrollMem[curHash] = window.scrollY;
+    try { sessionStorage.setItem("meridian_scroll", JSON.stringify(scrollMem)); } catch (e) { /* private mode */ }
+  }
+  window.addEventListener("scroll", () => { if (restoringScroll) return; clearTimeout(saveTimer); saveTimer = setTimeout(saveScroll, 120); }, { passive: true });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey) { saveScroll(); freshTarget = a.getAttribute("href"); }
+  }, true);
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  function restoreScroll(y) {
+    restoringScroll = true;
+    const go = () => window.scrollTo(0, y);
+    go();
+    requestAnimationFrame(go);
+    setTimeout(() => { go(); restoringScroll = false; }, 80);
+  }
+  window.addEventListener("hashchange", () => {
+    const newHash = location.hash || "#home";
+    const fresh = freshTarget === newHash;
+    freshTarget = null;
+    if (!restoringScroll) saveScroll();
+    const saved = scrollMem[newHash];
+    curHash = newHash;
+    if (fresh || typeof saved !== "number") { renderRoute(true); return; }
+    restoringScroll = true;
+    renderRoute(false);
+    restoreScroll(saved);
+  });
+  const firstSaved = scrollMem[curHash];
+  if (typeof firstSaved === "number") { restoringScroll = true; renderRoute(false); restoreScroll(firstSaved); }
+  else renderRoute(true);
 })();
 """
 
 
+def _undash(s: str) -> str:
+    """The guide never shows em or en dashes (Vic, 2026-12-05). Rewrite them in plain words."""
+    s = re.sub(r"(\d)\s?[–—]\s?(\d)", r"\1 to \2", s)
+    s = re.sub(r"\b(Clay Ridges|Postgame) [–—] ", r"\1: ", s)
+    s = s.replace("Pokémon Meridian — Player's Guide", "Pokémon Meridian Player's Guide")
+    s = re.sub(r"\s+[–—]\s+", ", ", s)
+    return s.replace("—", ", ").replace("–", " to ")
+
+
+def undash_data(x):
+    if isinstance(x, str):
+        return _undash(x)
+    if isinstance(x, list):
+        return [undash_data(v) for v in x]
+    if isinstance(x, dict):
+        return {k: undash_data(v) for k, v in x.items()}
+    return x
+
+
 def write_site(data: dict, out_dir: Path) -> None:
+    data = undash_data(data)
     out_dir.mkdir(parents=True, exist_ok=True)
     data_dir = out_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
