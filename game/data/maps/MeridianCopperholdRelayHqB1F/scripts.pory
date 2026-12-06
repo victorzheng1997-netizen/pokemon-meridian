@@ -80,7 +80,7 @@ script MeridianCopperholdRelayHqB1F_Vern {
 }
 
 script(local) MeridianCopperholdRelayHqB1F_VernBattle {
-    msgbox(format("VERN: Whoa, how'd you get past the barriers?\pThis room's closed. Orders from up top. Manectric, see our guest out!"))
+    msgbox(format("VERN: Whoa, how'd you get past the barriers?\pThis room's closed. Orders from up top. Electrike, see our guest out!"))
     trainerbattle_no_intro(TRAINER_MERIDIAN_RELAY_HQ_GUARD, MeridianCopperholdRelayHqB1F_VernLost)
     setvar(VAR_TEMP_1, 1)
     msgbox(format("VERN: Go on, then. The boss is by the generator. Don't say I didn't warn you."))
@@ -99,7 +99,7 @@ script MeridianCopperholdRelayHqB1F_Rusk {
     } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
         msgbox(format("RUSK: Use the console behind me. Give the crew room to get out first."))
     } else {
-        msgbox(format("RUSK: The feed's back on. Your tram will run.\pI've got a call to make about Cal's shift. Go on, now."))
+        msgbox(format("RUSK: The power's back on. Your tram will run.\pI've got a call to make about Cal's shift. Go on, now."))
     }
     release
 }
@@ -138,7 +138,7 @@ script MeridianCopperholdRelayHqB1F_Worker {
 }
 
 script(local) MeridianCopperholdRelayHqB1F_RestoreRoomPower {
-    msgbox(format("FEED PANEL\pROOM SUPPLY: OFF.\pYou turned the room supply on."))
+    msgbox(format("POWER PANEL\pROOM POWER: OFF.\pYou switched the room power back on."))
     closemessage
     playse(SE_PIN)
     msgbox(format("WORKER: That's it! I'll get clear. Here, for the walk back."))
@@ -153,14 +153,14 @@ script(local) MeridianCopperholdRelayHqB1F_RestoreRoomPower {
 }
 
 script(local) MeridianCopperholdRelayHqB1F_RestoreStreetFeed {
-    msgbox(format("FEED PANEL\pROOM SUPPLY: ON.\pYou sent the power through to the street feed."))
+    msgbox(format("POWER PANEL\pROOM POWER: ON.\pYou sent power back out to the street."))
     closemessage
     playse(SE_PIN)
     call(MeridianCopperholdRelayHqB1F_GeneratorOn)
     special(DrawWholeMapView)
     setflag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)
     msgbox(format("SUBSTATION POWER LOG\pFEED NORMAL. FEED NORMAL.\pOne line is blank. The next entry is an hour later."))
-    msgbox(format("RUSK: Same as the berth records. A whole hour, gone.\pWell, at least the street relays will hold now. Go get your tram running."))
+    msgbox(format("RUSK: Same as the berth records. A whole hour, gone.\pAt least the street switches have power now. Head outside, reset the relays, and get your tram running."))
 }
 
 script(local) MeridianCopperholdRelayHqB1F_WorkerThanks {
@@ -174,7 +174,7 @@ script(local) MeridianCopperholdRelayHqB1F_WorkerThanks {
 
 script MeridianCopperholdRelayHqB1F_Cora {
     trainerbattle_single(TRAINER_MERIDIAN_RELAY_HQ_WORKER_2, MeridianCopperholdRelayHqB1F_CoraIntro, MeridianCopperholdRelayHqB1F_CoraLost)
-    msgbox(format("Step on the green button, and the green barriers drop.\pThe blue one pops up instead.\pSimple, once you've stubbed your toe on it.\pWe left the THUNDERBOLT disc on the side of the switch floor. You can keep it if you reach it."), MSGBOX_NPC)
+    msgbox(format("Step on the green button, and the green barriers drop.\pThe blue one pops up instead.\pSimple, once you've stubbed your toe on it.\pWe left the Thunderbolt TM on the side of the switch floor. You can keep it if you reach it."), MSGBOX_NPC)
 }
 
 text MeridianCopperholdRelayHqB1F_CoraIntro {
@@ -191,7 +191,7 @@ script MeridianCopperholdRelayHqB1F_Kent {
 }
 
 text MeridianCopperholdRelayHqB1F_KentIntro {
-    format("You lost? This isn't the clinic, you know. But since you're here...")
+    format("You lost? This isn't the Pokémon Center, you know. But since you're here…")
 }
 
 text MeridianCopperholdRelayHqB1F_KentLost {

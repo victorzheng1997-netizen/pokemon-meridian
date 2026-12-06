@@ -1,24 +1,24 @@
 mapscripts MeridianDryDock_MapScripts {}
 
 script MeridianDryDock_Berth {
-    msgbox(format("DRY DOCK\pBerth three below the hoist. Use the marked gangplank."), MSGBOX_SIGN)
+    msgbox(format("DRY DOCK\pBerth three is below the crane. Board by the gangplank."), MSGBOX_SIGN)
 }
 
 script MeridianDryDock_Hoist {
-    msgbox(format("The sling is empty. The hook is lashed to the frame."), MSGBOX_SIGN)
+    msgbox(format("The crane sling is empty. The hook is tied down to the frame."), MSGBOX_SIGN)
 }
 
 script MeridianDryDock_Finn {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
-        msgbox(format("I'll copy the times while they're still legible. RENN's GYM is up from the quay."))
+        msgbox(format("I'll copy the times while they're still clear. Head west back to WRACKFORD PORT. RENN's GYM is uphill from the dock."))
     } elif (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ)) {
         msgbox(format("{RIVAL}: That's the time off the canister? Here, hold this corner down.\pSame blank. Same hour. I wrote they'd moved on. I was so sure.\pI'll leave a copy for RENN before anyone comes for that canister."))
         setflag(FLAG_MERIDIAN_DOCK_LOGS)
-        msgbox(format("RENN's GYM is up from the quay. The west winch should be clear once I send word."))
+        msgbox(format("Head west back to WRACKFORD PORT. RENN's GYM is uphill from the dock. The GYM winch should be unlocked once I send word."))
     } else {
-        msgbox(format("You found the berth! I brought my old gauge sheets.\pRockruff carried one. It's a little damp.\pSee the cable? It goes into the barge. I'll stay here with the sheets. Can you see what it's hooked to?"))
+        msgbox(format("You found berth three! I brought my old tide gauge records.\pRockruff carried one. It's a little damp.\pSee that cable running into the barge? I'll stay here with the papers. Can you see what it's hooked to?"))
     }
     release
 }

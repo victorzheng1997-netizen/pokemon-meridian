@@ -7,7 +7,7 @@ mapscripts MeridianCopperholdClinic_MapScripts {
 script MeridianCopperholdClinic_Nurse {
     lock
     faceplayer
-    msgbox(format("You can hear the tram from here when it's running. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    msgbox(format("You can hear the tram from here when it's running. Would you like to rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         closemessage
         incrementgamestat(GAME_STAT_USED_POKECENTER)

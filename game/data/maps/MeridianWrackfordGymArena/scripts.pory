@@ -22,7 +22,7 @@ script MeridianWrackfordGym_Renn {
         playfanfare(MUS_OBTAIN_BADGE)
         msgbox(format("RENN handed you the DOCK BADGE!"))
         waitfanfare
-        msgbox(format("You read the current. That's what keeps a crew on its feet.\pI'll keep watch at berth three. The yard road's clear now. Follow it north to COPPERHOLD CITY."))
+        msgbox(format("You read the current. That's what keeps a crew on its feet.\pI'll keep watch at berth three. WRACKYARD's road is clear now. Follow it north to COPPERHOLD CITY."))
     } elif (flag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED) && flag(FLAG_MERIDIAN_SURF_RECEIVED)) {
         msgbox(format("I'll watch berth three. The road north through WRACKYARD is clear."))
     }
@@ -63,7 +63,7 @@ text MeridianWrackfordGym_RennIntro {
 }
 
 text MeridianWrackfordGym_RennLost {
-    "You read that current well.\pCome see me for your badge."
+    "You read that current well.\pCome see me for your BADGE."
 }
 
 script MeridianWrackfordGymArena_Statue {

@@ -60,7 +60,7 @@ script(local) MeridianSignalTower_HaleBattle {
 script(local) MeridianSignalTower_HaleDirections {
     msgbox(format("HALE: Go on up. Mind the shaft on the next floor. The wind comes straight up it."))
     if (flag(FLAG_BADGE07_GET)) {
-        msgbox(format("Got time before the snow?\nMOOR ROAD runs down to BELLMOUTH.\pThere's something by the tarn\nstones, and a latch gate at the end.\pAnd if you reach COLDRUN, the\nICEHOUSE keeps NEVER-MELT ICE\lon its far shelf."))
+        msgbox(format("Got time before the snow? MOOR ROAD runs south to BELLMOUTH CITY.\pThere's something by the pond stones, and a latch gate at the end.\pAnd when you reach COLDRUN, the ICEHOUSE keeps Never-Melt Ice on its far shelf."))
     }
 }
 
@@ -70,7 +70,7 @@ text MeridianSignalTower_HaleLost {
 
 script MeridianSignalTower_Vera {
     trainerbattle_single(TRAINER_MERIDIAN_SIGNAL_TOWER_VERA, MeridianSignalTower_VeraIntro, MeridianSignalTower_VeraLost)
-    msgbox(format("PELL's been pacing up on 3F for hours. Bring him good news... or at least dry socks."), MSGBOX_NPC)
+    msgbox(format("PELL's been pacing up on 3F for hours. Bring him good news… or at least dry socks."), MSGBOX_NPC)
 }
 
 text MeridianSignalTower_VeraIntro {

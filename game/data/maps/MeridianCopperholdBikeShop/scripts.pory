@@ -24,7 +24,7 @@ script MeridianCopperholdBikeShop_Mechanic {
     if (flag(FLAG_MERIDIAN_GIFT_LARVITAR_EGG)) {
         msgbox(format("I've put a new chain on this bike three times this week.\pThe hill roads chew right through them.\pWRACKYARD's gravel is even worse. Mind your tires out there!"))
     } else {
-        msgbox(format("This Egg came in a crate of ore from the old haul road. The foreman tucked it in his scarf.\pI can keep it warm here, but an Egg ought to travel. Would you take it?"), MSGBOX_YESNO)
+        msgbox(format("This Egg came in a crate of ore from OLD QUARRY ROAD. The foreman tucked it in his scarf.\pI can keep it warm here, but an Egg ought to travel. Would you take it?"), MSGBOX_YESNO)
         if (var(VAR_RESULT) == YES) {
             setvar(VAR_0x8006, SPECIES_LARVITAR)
             call(MeridianGift_GiveEgg)

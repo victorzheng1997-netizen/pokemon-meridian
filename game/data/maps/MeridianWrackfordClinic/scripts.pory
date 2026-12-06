@@ -7,7 +7,7 @@ mapscripts MeridianWrackfordClinic_MapScripts {
 script MeridianWrackfordClinic_Nurse {
     lock
     faceplayer
-    msgbox(format("You can leave your boots by the door. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    msgbox(format("You can leave your boots by the door. Would you like to rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         closemessage
         incrementgamestat(GAME_STAT_USED_POKECENTER)

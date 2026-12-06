@@ -27,15 +27,15 @@ script MeridianHighmoor_GymDoor {
 }
 
 script MeridianHighmoor_MastLead {
-    msgbox(format("CORWIN's up on the ridge with the watch.\pTry the mast north of WINDBREAK."), MSGBOX_SIGN)
+    msgbox(format("CORWIN's up on the ridge with the watch.\pCheck WINDBREAK MAST, north of WINDBREAK VILLAGE."), MSGBOX_SIGN)
 }
 
 script MeridianHighmoor_Welcome {
-    msgbox(format("HIGHMOOR TOWN\pClinic first. GYM uphill. SIGNAL TOWER at the end of the street.\pAfter a hard wind, look for a sparkle in the grove southwest of the clinic."), MSGBOX_SIGN)
+    msgbox(format("HIGHMOOR TOWN\pPokémon Center first. GYM uphill. SIGNAL TOWER east at the end of the street.\pAfter a hard wind, look for a sparkle in the grove southwest of the Pokémon Center."), MSGBOX_SIGN)
 }
 
 script MeridianHighmoor_ClinicSign {
-    msgbox(format("HIGHMOOR CLINIC\pThe wind can wait. Come in and rest."), MSGBOX_SIGN)
+    msgbox(format("HIGHMOOR POKéMON CENTER\pThe wind can wait. Come in and rest."), MSGBOX_SIGN)
 }
 
 script MeridianHighmoor_GymSign {

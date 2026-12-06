@@ -24,7 +24,7 @@ mapscripts MeridianWrackford_MapScripts {
 }
 
 script MeridianWrackford_Welcome {
-    msgbox(format("WRACKFORD PORT\pClinic west. GYM uphill. DRY DOCK east along the quay."), MSGBOX_SIGN)
+    msgbox(format("WRACKFORD PORT\pPokémon Center west. GYM uphill. DRY DOCK east along the dock."), MSGBOX_SIGN)
 }
 
 script MeridianWrackford_GymSign {
@@ -60,7 +60,7 @@ script MeridianWrackford_Salvager {
         faceplayer
         checkitem(ITEM_VS_SEEKER, 1)
         if (var(VAR_RESULT) == FALSE) {
-            msgbox(format("This turned up in the old gear locker. It's a VS. SEEKER!\pTrainers you've already battled might want another go. Here, take it."))
+            msgbox(format("This turned up in the old gear locker. It's a Vs. Seeker!\pTrainers you've already battled might want another go. Here, take it."))
             giveitem(ITEM_VS_SEEKER)
             if (var(VAR_RESULT) == FALSE) {
                 msgbox(format("Your Bag's full. I'll keep it dry until you come back."))
@@ -81,16 +81,16 @@ script MeridianWrackford_Salvager {
     } elif (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
         msgbox(format("I saw RENN's Drednaw take a mouthful of fire once. Didn't even blink!\pIf I were you, I'd catch an Electrike in the grass on FOGHORN WALK. Train it up a little first.\pOne good jolt, and that big shell will feel it!"), MSGBOX_NPC)
     } else {
-        msgbox(format("Berth three? Past the hoist, down by the water. Mind the edge."), MSGBOX_NPC)
+        msgbox(format("Berth three? Keep east past the dock crane, down by the water. Mind the edge."), MSGBOX_NPC)
     }
 }
 
 script MeridianWrackford_WarehouseDoor {
-    msgbox(format("Locked. A SLUICE notice reads:\pNight crew: draw keys at berth three."), MSGBOX_SIGN)
+    msgbox(format("Locked. A SLUICE notice reads:\pNight crew: pick up keys at berth three."), MSGBOX_SIGN)
 }
 
 script(local) MeridianWrackford_SeekerAdvice {
-    msgbox(format("Use it outside, near TRAINERS you've beaten before. If any of them want a rematch, they'll signal back!\pIt needs a little walking to recharge between uses, though."))
+    msgbox(format("Use it outside, near Trainers you've beaten before. If any of them want a rematch, they'll signal back!\pIt needs a little walking to recharge between uses, though."))
 }
 
 script MeridianWrackford_FlyRivalTrigger {
@@ -116,7 +116,7 @@ script(local) MeridianWrackford_FlyRivalGive {
         end
     }
     if (var(VAR_TEMP_2) == 0) {
-        msgbox(format("{RIVAL}: {PLAYER}! You beat RENN? Rockruff saw you come out and nearly pulled my arm off!\pI've been running up and down this coast with my sheets. A pilot at the dock gave me this so I'd stop wearing out my shoes.\pYou've got farther to go than me. Here!"))
+        msgbox(format("{RIVAL}: {PLAYER}, you beat RENN? Rockruff saw you come out and nearly pulled my arm off!\pI've been running up and down this coast with my gauge records. A pilot at the dock gave me this so I'd stop wearing out my shoes.\pYou've got farther to go than me. Here!"))
     } else {
         msgbox(format("{RIVAL}: Made some room? Here, take it this time!"))
     }
@@ -124,7 +124,7 @@ script(local) MeridianWrackford_FlyRivalGive {
     giveitem(ITEM_HM_FLY)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_FLY_RECEIVED)
-        msgbox(format("{RIVAL}: Teach Fly to a Pokémon that can carry you. It'll take you back to any town you've been to.\pIf you forget where you've been, check MAP in the menu. See you up north!"))
+        msgbox(format("{RIVAL}: Teach Fly to a Pokémon that can carry you. It'll take you back to any town you've visited.\pIf you forget where you've been, check the map in your menu. See you up north!"))
         if (!flag(FLAG_MERIDIAN_GIFT_STARTER_A) || !flag(FLAG_MERIDIAN_GIFT_STARTER_B)) {
             msgbox(format("{RIVAL}: Oh! LARCH asked after you, too. Fly home and say hello sometime!"))
         }

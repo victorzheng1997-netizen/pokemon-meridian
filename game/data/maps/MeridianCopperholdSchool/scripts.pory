@@ -33,7 +33,7 @@ script MeridianCopperholdSchool_StudentOne {
             msgbox(format("Your Bag's full. I'll keep it in my desk."))
         }
     } else {
-        msgbox(format("I'm copying the board so I don't forget.\pElectric is great against Water and Flying...\pBut Grass, Electric and Dragon types shrug it off.\pAnd Ground ignores it completely!"))
+        msgbox(format("I'm copying the board so I don't forget.\pElectric is great against Water and Flying…\pBut Grass, Electric and Dragon types shrug it off.\pAnd Ground ignores it completely!"))
     }
     release
 }
@@ -51,5 +51,5 @@ script MeridianCopperholdSchool_BoardEast {
 }
 
 script MeridianCopperholdSchool_Notebook {
-    msgbox(format("A notebook full of doodles. One margin says GROUND BEATS ELECTRIC!!!"), MSGBOX_SIGN)
+    msgbox(format("A notebook full of doodles. One page says GROUND BEATS ELECTRIC!"), MSGBOX_SIGN)
 }

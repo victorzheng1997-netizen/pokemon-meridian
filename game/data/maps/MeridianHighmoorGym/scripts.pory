@@ -23,7 +23,7 @@ script MeridianHighmoorGym_Guide {
             end
         }
         if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
-            msgbox(format("The watch has your bearing. PELL will want to see it when the tower's back up."), MSGBOX_NPC)
+            msgbox(format("The watch logged that storm direction from the mast. PELL will want to see it once the tower's back up."), MSGBOX_NPC)
         }
         msgbox(format("These are weather vanes. Push an arm and the whole vane swings, as long as nothing's in the way.\pTurn the wrong one and you may have to go around.\pAnd CORWIN's birds hate Electric, Ice and Rock moves!"), MSGBOX_NPC)
     }
@@ -72,7 +72,7 @@ script(local) MeridianHighmoorGym_GiveTM {
     giveitem(ITEM_TM_AERIAL_ACE)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_HIGHMOOR_AERIAL_ACE)
-        msgbox(format("Aerial Ace skips the accuracy check. Good when your opponent's hard to pin down."))
+        msgbox(format("Aerial Ace never misses. Great when your opponent's hard to pin down."))
     } else {
         msgbox(format("Your TM pocket's full. I'll keep this one here for you."))
     }
@@ -84,7 +84,7 @@ text MeridianHighmoorGym_CorwinIntro {
 }
 
 text MeridianHighmoorGym_CorwinLost {
-    "Ha! You caught the current.\pCome see me for your badge."
+    "Ha! You caught the current.\pCome see me for your BADGE."
 }
 
 script MeridianHighmoorGym_Finch {
@@ -93,11 +93,11 @@ script MeridianHighmoorGym_Finch {
 }
 
 text MeridianHighmoorGym_FinchIntro {
-    format("Fast in, fast out! That's how CORWIN taught us to fly!")
+    format("Fast in, fast out. That's how CORWIN taught us to fly!")
 }
 
 text MeridianHighmoorGym_FinchLost {
-    format("Too slow... that was me?")
+    format("Too slow… that was me?")
 }
 
 script MeridianHighmoorGym_Shear {
@@ -136,7 +136,7 @@ text MeridianHighmoorGym_EiderIntro {
 }
 
 text MeridianHighmoorGym_EiderLost {
-    format("The wind changed its mind...")
+    format("The wind changed its mind…")
 }
 
 script MeridianHighmoorGym_Sidra {

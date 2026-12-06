@@ -5,5 +5,5 @@ script MeridianFogwatchHomeWest_Parent {
 }
 
 script MeridianFogwatchHomeWest_Child {
-    msgbox(format("I can make a foghorn sound! BWOOO!\pOops. The whole house heard that one."), MSGBOX_NPC)
+    msgbox(format("I can make a foghorn sound… BWOOO!\pOops. The whole house heard that one."), MSGBOX_NPC)
 }

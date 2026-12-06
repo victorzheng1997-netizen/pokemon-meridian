@@ -17,22 +17,22 @@ script MeridianWindbreakMastDeck_Brigid {
     lock
     faceplayer
     if (!defeated(TRAINER_MERIDIAN_BRIGID_MAST)) {
-        msgbox(format("I'm BRIGID. I keep the ridge relays running.\pWe were told the turn would spare the harbors...\pSo who sent you up here?"))
+        msgbox(format("I'm BRIGID. I keep the ridge relays running.\pThey told us turning the storm would spare the harbors…\pSo who sent you up here?"))
         trainerbattle_no_intro(TRAINER_MERIDIAN_BRIGID_MAST, MeridianWindbreakMastDeck_BrigidLost)
     }
     if (!flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
         msgbox(format("Look at this. One long pulse at 05:40.\pIt came in from the sea, and we passed it on.\pWe turned that storm inland. I never thought it'd reach the bridge."))
         playse(SE_SWITCH)
-        msgbox(format("BRIGID opened the cutoff. The mast fell quiet."))
+        msgbox(format("BRIGID pulled the shutoff switch. The mast's hum died away."))
         closemessage
         playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
         waitmoncry
-        msgbox(format("Hear that? A WINGULL! I haven't heard one up here in days.\pHere, take this. I won't need it where I'm going."))
+        msgbox(format("Hear that? A Wingull! I haven't heard one up here in days.\pHere, take this. I won't need it where I'm going."))
         call(MeridianWindbreakMastDeck_HeatRock)
         if (!flag(FLAG_ITEM_MERIDIAN_LENGTH_MAST_HEAT_ROCK)) {
             msgbox(format("Your Bag's full. I'll leave it by the board."))
         }
-        msgbox(format("I'm heading to the station up the line. Someone there must know what that pulse was.\pTake this bearing to the watch in HIGHMOOR."))
+        msgbox(format("I'm heading to the storm station up the line to find out what sent that pulse.\pTake this storm direction east to HIGHMOOR TOWN. CORWIN should be back at the GYM now."))
         setflag(FLAG_MERIDIAN_LENGTH_MAST_DONE)
         setflag(FLAG_TEMP_1)
         removeobject(LOCALID_MERIDIAN_WINDBREAK_MAST_DECK_BRIGID)
@@ -41,7 +41,7 @@ script MeridianWindbreakMastDeck_Brigid {
 }
 
 text MeridianWindbreakMastDeck_BrigidLost {
-    format("...All right. You've made your point.")
+    format("…All right. You've made your point.")
 }
 
 script MeridianWindbreakMastDeck_Board {

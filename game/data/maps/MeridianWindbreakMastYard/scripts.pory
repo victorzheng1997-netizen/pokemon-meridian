@@ -38,7 +38,7 @@ script MeridianWindbreakMastYard_Board {
 }
 
 script MeridianWindbreakMastYard_SupplyShed {
-    msgbox(format("The supply shed is locked.\pThe crate label says DAMP ROCK. It's for the yard crew."), MSGBOX_SIGN)
+    msgbox(format("The supply shed is locked.\pThe crate label says Damp Rock. It's for the yard crew."), MSGBOX_SIGN)
 }
 
 script MeridianWindbreakMastYard_DampRock {
@@ -54,7 +54,7 @@ text MeridianWindbreakMastYard_JossIntro {
 }
 
 text MeridianWindbreakMastYard_JossLost {
-    format("Well... I watched it.")
+    format("Well… I watched it.")
 }
 
 script MeridianWindbreakMastYard_Neve {

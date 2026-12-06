@@ -101,12 +101,12 @@ script MeridianCopperholdGym_Halda {
         playfanfare(MUS_OBTAIN_BADGE)
         msgbox(format("HALDA handed you the COPPER BADGE!"))
         waitfanfare
-        msgbox(format("You kept your footing! The crew's cleared the north cut.\p{RIVAL} went up to check the footbridge."))
+        msgbox(format("You kept your footing! The crew cleared the north trail onto COPPERLINE.\p{RIVAL} went up to check the footbridge toward HIGHMOOR TOWN."))
         call(MeridianCopperholdGym_GiveTM)
     } elif (!flag(FLAG_MERIDIAN_SHOCK_WAVE_RECEIVED)) {
         call(MeridianCopperholdGym_GiveTM)
     } else {
-        msgbox(format("COPPERLINE starts at the north cut. Keep an eye out for {RIVAL}."))
+        msgbox(format("COPPERLINE starts up the north trail toward HIGHMOOR TOWN. Keep an eye out for {RIVAL}."))
     }
     release
 }
@@ -115,7 +115,7 @@ script(local) MeridianCopperholdGym_GiveTM {
     giveitem(ITEM_TM_SHOCK_WAVE)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_SHOCK_WAVE_RECEIVED)
-        msgbox(format("Shock Wave skips the accuracy check. Handy when a foe's been dodging everything."))
+        msgbox(format("Shock Wave never misses. Handy when a foe's been dodging everything."))
     } else {
         msgbox(format("Your TM pocket's full. I'll leave this one on my bench for you."))
     }
@@ -127,7 +127,7 @@ text MeridianCopperholdGym_HaldaIntro {
 }
 
 text MeridianCopperholdGym_HaldaLost {
-    "You kept up just fine.\pCome see me for your badge."
+    "You kept up just fine.\pCome see me for your BADGE."
 }
 
 script MeridianCopperholdGym_Coil {
@@ -140,15 +140,15 @@ text MeridianCopperholdGym_CoilIntro {
 }
 
 text MeridianCopperholdGym_CoilLost {
-    format("Whoa... I snapped a string.")
+    format("Whoa… I snapped a string.")
 }
 script MeridianCopperholdGym_Mica {
     trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_HALDA_MICA, MeridianCopperholdGym_MicaIntro, MeridianCopperholdGym_MicaLost)
-    msgbox(format("Dedenne stores electricity in its cheeks. I store snacks in mine!"), MSGBOX_NPC)
+    msgbox(format("HALDA's Dedenne stores electricity in its cheeks. I store snacks in mine!"), MSGBOX_NPC)
 }
 
 text MeridianCopperholdGym_MicaIntro {
-    format("Dedenne's cheeks are fully charged! Ready or not!")
+    format("Voltorb is fully charged. Ready or not!")
 }
 
 text MeridianCopperholdGym_MicaLost {

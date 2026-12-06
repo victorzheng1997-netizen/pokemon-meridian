@@ -6,7 +6,7 @@ script MeridianFogwatchCottage_Keeper {
     if (!flag(FLAG_MERIDIAN_TRADE_DUSKULL)) {
         goto(MeridianFogwatchCottage_Trade)
     }
-    msgbox(format("My brother steers a freight boat. If he can hear the horn, I can go back to sleep.\pWhen it goes quiet, we don't wait for the fog to lift. Somebody goes up to check it."))
+    msgbox(format("My brother steers a freight boat. If he can hear the horn, I can go back to sleep.\pIf the horn ever stops, we don't wait for the fog to lift. Somebody goes right up to check it."))
     release
 }
 

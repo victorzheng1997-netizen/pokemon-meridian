@@ -72,11 +72,11 @@ script MeridianMoorRoad_Duncan {
 }
 
 text MeridianMoorRoad_DuncanIntro {
-    format("Shh! I'm measuring the shadows between the stones!\p...Oh, never mind. You've stepped right in one. Battle!")
+    format("Shh, I'm measuring the shadows between the stones!\p…Oh, never mind. You've stepped right in one. Battle!")
 }
 
 text MeridianMoorRoad_DuncanLost {
-    format("My notes! I've lost count of my notes!")
+    format("My notes… I've lost count of my notes!")
 }
 
 script MeridianMoorRoad_Morag {
@@ -128,11 +128,11 @@ script MeridianMoorRoad_Fiona {
 }
 
 text MeridianMoorRoad_FionaIntro {
-    format("Training run! Keep up if you can!")
+    format("Training run. Keep up if you can!")
 }
 
 text MeridianMoorRoad_FionaLost {
-    format("Okay, okay, you win! I need to catch my breath!")
+    format("Okay, okay, you win. I need to catch my breath!")
 }
 
 text MeridianMoorRoad_GarthRematchIntro {

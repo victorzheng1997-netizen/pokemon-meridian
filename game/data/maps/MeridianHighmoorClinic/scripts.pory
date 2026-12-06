@@ -7,7 +7,7 @@ mapscripts MeridianHighmoorClinic_MapScripts {
 script MeridianHighmoorClinic_Nurse {
     lock
     faceplayer
-    msgbox(format("The ridge takes it out of you. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    msgbox(format("The ridge takes it out of you. Would you like to rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         closemessage
         incrementgamestat(GAME_STAT_USED_POKECENTER)

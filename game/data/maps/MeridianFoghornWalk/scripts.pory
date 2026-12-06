@@ -65,11 +65,11 @@ script MeridianFoghornWalk_EastOverlook {
 script MeridianFoghornWalk_Alba {
     trainerbattle_single(TRAINER_MERIDIAN_FOGHORN_ALBA, MeridianFoghornWalk_AlbaIntro, MeridianFoghornWalk_AlbaLost, MeridianFoghornWalk_AlbaWon)
     trainerbattle_rematch(TRAINER_MERIDIAN_FOGHORN_ALBA, MeridianFoghornWalk_AlbaRematchIntro, MeridianFoghornWalk_AlbaLost)
-    msgbox(format("Keep to the crest. The far shelter's where the road stays level."), MSGBOX_NPC)
+    msgbox(format("Stay on the high road. The far shelter's where the path stays level."), MSGBOX_NPC)
 }
 
 text MeridianFoghornWalk_AlbaIntro {
-    format("Hold up. Let that fog blow across. I can still see your shoes.\pWhile I've got you, let's find out how steady you are on the crest.")
+    format("Hold up. Let that fog blow past. I can still see your shoes.\pWhile I've got you, let's see how steady you are on this ridge.")
 }
 
 text MeridianFoghornWalk_AlbaLost {
@@ -78,7 +78,7 @@ text MeridianFoghornWalk_AlbaLost {
 
 script MeridianFoghornWalk_AlbaWon {
     setobjectxy(LOCALID_MERIDIAN_FOGHORN_ALBA, 25, 12)
-    msgbox(format("Keep to the crest. The far shelter's where the road stays level."))
+    msgbox(format("Stay on the high road. The far shelter's where the path stays level."))
     release
 }
 
@@ -93,15 +93,15 @@ script MeridianFoghornWalk_Bess {
 }
 
 text MeridianFoghornWalk_BessIntro {
-    format("My Taillow flew right into that fog, then came back and waited for me. Let's see how we do together.")
+    format("My Loudred shouted right into that fog and listened for the echo. Let's see how we do together!")
 }
 
 text MeridianFoghornWalk_BessLost {
-    format("I'd follow that bird anywhere.")
+    format("Guess my Loudred wasn't loud enough!")
 }
 
 script MeridianFoghornWalk_Kell {
-    msgbox(format("FOGWATCH is just east. If you've used up your Potions, there's a counter by the road."), MSGBOX_NPC)
+    msgbox(format("FOGWATCH VILLAGE is just east. If you're low on Potions, there's a shop right by the road."), MSGBOX_NPC)
 }
 
 text MeridianFoghornWalk_OlinRematchIntro {
@@ -162,7 +162,7 @@ text MeridianFoghornWalk_DoubleFoghornIntroB {
 }
 
 text MeridianFoghornWalk_DoubleFoghornLost {
-    format("JED: ...We missed the horn. Worth it.")
+    format("JED: …We missed the horn. Worth it.")
 }
 
 text MeridianFoghornWalk_DoubleFoghornNotEnough {

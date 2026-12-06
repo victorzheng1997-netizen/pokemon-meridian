@@ -13,18 +13,18 @@ script MeridianWindbreak_Crew {
 }
 
 script MeridianWindbreak_Kid {
-    msgbox(format("When the wind blows hard, I lean into it like this... Whoa!\pI almost flew away that time!"), MSGBOX_NPC)
+    msgbox(format("When the wind blows hard, I lean into it like this… Whoa!\pI almost flew away that time!"), MSGBOX_NPC)
 }
 
 script MeridianWindbreak_Watcher {
-    msgbox(format("From here you can see the whole crossing.\pThe river, the gorge, the bridge...\pThe day the planks fell, I watched the whole rescue from this spot.\pWhen the wind drops, look in the grass east of the lookout. I saw a big mushroom there."), MSGBOX_NPC)
+    msgbox(format("From here you can see the whole crossing.\pThe river, the gorge, the bridge…\pThe day the planks fell, I watched the whole rescue from this spot.\pWhen the wind drops, look in the grass east of the lookout. I saw a big mushroom there."), MSGBOX_NPC)
 }
 
 script MeridianWindbreak_Neighbor {
     if (flag(FLAG_BADGE07_GET)) {
         msgbox(format("HIGHMOOR's tower has been quiet ever since the storm.\pI do hope somebody gets that signal working again."), MSGBOX_NPC)
     } else {
-        msgbox(format("HIGHMOOR's clinic is just down the lane, dear.\pDo rest up before you climb to CORWIN's GYM. The wind up there bites!"), MSGBOX_NPC)
+        msgbox(format("HIGHMOOR's Pokémon Center is just east down the road, dear.\pDo rest up before you climb to CORWIN's GYM. The wind up there bites!"), MSGBOX_NPC)
     }
 }
 
@@ -33,7 +33,7 @@ script MeridianWindbreak_Girl {
 }
 
 script MeridianWindbreak_Traveler {
-    msgbox(format("That's HIGHMOOR TOWN past the trees. Clinic, GYM, and the big SIGNAL TOWER.\pThe tower's been on the fritz since the storm, though."), MSGBOX_NPC)
+    msgbox(format("That's HIGHMOOR TOWN east past the trees. Pokémon Center, GYM, and the big SIGNAL TOWER.\pThe tower's been acting up since the storm, though."), MSGBOX_NPC)
 }
 
 script MeridianWindbreak_Elder {
@@ -42,9 +42,9 @@ script MeridianWindbreak_Elder {
 
 script MeridianWindbreak_RouteBoard {
     if (flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
-        msgbox(format("WINDBREAK VILLAGE\pWest: COPPERLINE and the footbridge\nEast: HIGHMOOR TOWN and its clinic\pNorth: WINDBREAK MAST."), MSGBOX_SIGN)
+        msgbox(format("WINDBREAK VILLAGE\pWest: COPPERLINE. East: HIGHMOOR TOWN and its Pokémon Center.\pNorth: WINDBREAK MAST."), MSGBOX_SIGN)
     } else {
-        msgbox(format("WINDBREAK VILLAGE\pWest: COPPERLINE and the footbridge\nEast: HIGHMOOR TOWN and its clinic"), MSGBOX_SIGN)
+        msgbox(format("WINDBREAK VILLAGE\pWest: COPPERLINE. East: HIGHMOOR TOWN and its Pokémon Center."), MSGBOX_SIGN)
     }
 }
 

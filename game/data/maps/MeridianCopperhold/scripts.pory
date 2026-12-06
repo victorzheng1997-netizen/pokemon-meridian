@@ -34,7 +34,7 @@ script(local) MeridianCopperhold_UpdateRelays {
 }
 
 script MeridianCopperhold_Welcome {
-    msgbox(format("COPPERHOLD CITY\pClinic up ahead. Take the hill tram to the GYM."), MSGBOX_SIGN)
+    msgbox(format("COPPERHOLD CITY\pPokémon Center up ahead. Take the hill tram to the GYM."), MSGBOX_SIGN)
 }
 
 script MeridianCopperhold_Tramkeeper {
@@ -43,9 +43,9 @@ script MeridianCopperhold_Tramkeeper {
     } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
         msgbox(format("Hear that hum? That's the tram. Walk through the red door to board."), MSGBOX_NPC)
     } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
-        msgbox(format("The tram's dead. Try the substation at the east end of the street.\pGet their room power back first. Then they can put the street on."), MSGBOX_NPC)
+        msgbox(format("The tram's dead. Try the power substation at the east end of the street.\pTurn their room power back on first. Then they can restore the street."), MSGBOX_NPC)
     } else {
-        msgbox(format("Hear that hum? The feed's back! Reset the relay by the clinic, the one by the tram and the one past the lower station.\pThen try the red door."), MSGBOX_NPC)
+        msgbox(format("Hear that hum? The power's back! Reset all three relay switches: by the Pokémon Center, by the tram, and east past the station.\pThen step through the red door."), MSGBOX_NPC)
     }
 }
 
@@ -55,7 +55,7 @@ script MeridianCopperhold_Finn {
     } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
         msgbox(format("The whole street's dark, and the substation crew won't open up.\pIf anybody can get a look at that power log, it's you."), MSGBOX_NPC)
     } else {
-        msgbox(format("The power log skips the same hour as the berth records.\pI don't know what did it. I'll keep both copies this time."), MSGBOX_NPC)
+        msgbox(format("The power log skips the same hour as the berth records.\pWe still need to find where VANE's signal comes from. I'll keep both copies this time."), MSGBOX_NPC)
     }
 }
 
@@ -136,15 +136,15 @@ script MeridianCopperhold_RoadSign {
 }
 
 script MeridianCopperhold_Viewpoint {
-    msgbox(format("TRAM OVERLOOK\pBelow are the depot and clinic. The tram runs both ways."), MSGBOX_SIGN)
+    msgbox(format("TRAM OVERLOOK\pBelow are the tram station and Pokémon Center. The tram runs both ways."), MSGBOX_SIGN)
 }
 
 script MeridianCopperhold_Hiker {
-    msgbox(format("Whew! WRACKYARD is nothing but grit and gravel.\pIf your Pokémon are worn out, the clinic is just up the street."), MSGBOX_NPC)
+    msgbox(format("Whew! WRACKYARD is nothing but grit and gravel.\pIf your Pokémon are worn out, the Pokémon Center is just east up the street."), MSGBOX_NPC)
 }
 
 script MeridianCopperhold_LaneWoman {
-    msgbox(format("This lane runs down to the COMMONS.\pBike shop, Trainer School, move tutor...\pMy kids would live down there if I let them!"), MSGBOX_NPC)
+    msgbox(format("This lane runs south to the COMMONS.\pBike shop, Trainer School, move tutor…\pMy kids would live down there if I let them!"), MSGBOX_NPC)
 }
 
 script MeridianCopperhold_TramFan {
@@ -160,11 +160,11 @@ script MeridianCopperhold_OldMiner {
 }
 
 script MeridianCopperhold_RelayCrew {
-    msgbox(format("Another double shift at the substation.\pAnd my tea's gone cold again.\pMind the drums, kid. I've got enough paperwork as it is."), MSGBOX_NPC)
+    msgbox(format("Another double shift at the substation.\pAnd my tea's gone cold again.\pMind the cable spools, kid. I've got enough paperwork as it is."), MSGBOX_NPC)
 }
 
 script MeridianCopperhold_Hauler {
-    msgbox(format("Forty crates of copper wire, and they went and built the city on a hill!\pNext load, they can push the cart themselves. Oof, my back..."), MSGBOX_NPC)
+    msgbox(format("Forty crates of copper wire, and they went and built the city on a hill!\pNext load, they can push the cart themselves. Oof, my back…"), MSGBOX_NPC)
 }
 
 script MeridianCopperhold_Cyclist {
@@ -172,7 +172,7 @@ script MeridianCopperhold_Cyclist {
 }
 
 script MeridianCopperhold_SchoolKid {
-    msgbox(format("This is the Trainer School! We're doing Electric types all week.\pWait... Ground types don't mind Electric moves at all, right?\pI'd better check the board again!"), MSGBOX_NPC)
+    msgbox(format("This is the Trainer School! We're doing Electric types all week.\pWait… Ground types don't mind Electric moves at all, right?\pI'd better check the board again!"), MSGBOX_NPC)
 }
 
 script MeridianCopperhold_TutorFan {
@@ -197,9 +197,9 @@ script MeridianCopperhold_Sightseer {
 
 script MeridianCopperhold_Challenger {
     if (flag(FLAG_BADGE06_GET)) {
-        msgbox(format("You beat HALDA already?! You're not even singed!\pRight. That settles it. I'm going in! ...Right after I heal up one more time."), MSGBOX_NPC)
+        msgbox(format("You beat HALDA already? You're not even singed!\pRight, that settles it. I'm going in! …Right after I heal up one more time."), MSGBOX_NPC)
     } else {
-        msgbox(format("I rode the tram up to challenge HALDA, and now my knees are jelly!\pJust give me a minute... Okay, maybe five."), MSGBOX_NPC)
+        msgbox(format("I rode the tram up to challenge HALDA, and now my knees are jelly!\pJust give me a minute… Okay, maybe five."), MSGBOX_NPC)
     }
 }
 

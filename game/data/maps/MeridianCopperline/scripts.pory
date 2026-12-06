@@ -29,7 +29,7 @@ script MeridianCopperline_Finn {
     if (flag(FLAG_MERIDIAN_COPPERLINE_BRACE)) {
         msgbox(format("I've got the winch! Get as close as the good planks let you."))
     } elif (var(VAR_TEMP_1) == 0) {
-        msgbox(format("A WINGULL came down in the storm! I lost sight of it by the bridge.\pHelp me look for feathers in the grass?"))
+        msgbox(format("A Wingull came down in the storm! I lost sight of it by the bridge.\pHelp me look for feathers in the grass?"))
     } elif (var(VAR_TEMP_1) == 1) {
         msgbox(format("A feather? Try the bank by the winch. Something's caught down there!"))
     } else {
@@ -93,8 +93,8 @@ script MeridianCopperline_Recovery {
         special(DrawWholeMapView)
         applymovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL, moves(jump_in_place_left, walk_left * 4))
         waitmovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL)
-        msgbox(format("The cable draws tight. WINGULL hops onto the firm planks."))
-        msgbox(format("{RIVAL}: Easy, little one. We've got you.\pI'll run it to the clinic. See you in HIGHMOOR!"))
+        msgbox(format("The cable draws tight. Wingull hops onto the firm planks."))
+        msgbox(format("{RIVAL}: Easy, little one. We've got you.\pI'll run it to the Pokémon Center. See you in HIGHMOOR TOWN!"))
         setflag(FLAG_MERIDIAN_COPPERLINE_RESCUE)
         removeobject(LOCALID_MERIDIAN_COPPERLINE_WINGULL)
         removeobject(LOCALID_MERIDIAN_COPPERLINE_FINN)
@@ -155,7 +155,7 @@ text MeridianCopperline_RhoIntro {
 }
 
 text MeridianCopperline_RhoLost {
-    format("Whoa... I got blown away.")
+    format("Whoa… I got blown away.")
 }
 
 script MeridianCopperline_Thane {
@@ -169,7 +169,7 @@ text MeridianCopperline_ThaneIntro {
 }
 
 text MeridianCopperline_ThaneLost {
-    format("My Boldore needs more training...")
+    format("My team needs more training…")
 }
 
 script MeridianCopperline_Wren {
@@ -183,21 +183,21 @@ text MeridianCopperline_WrenIntro {
 }
 
 text MeridianCopperline_WrenLost {
-    format("My blanket AND my battle... gone!")
+    format("My blanket AND my battle… gone!")
 }
 
 script MeridianCopperline_Avery {
     trainerbattle_single(TRAINER_MERIDIAN_COPPERLINE_AVERY, MeridianCopperline_AveryIntro, MeridianCopperline_AveryLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_COPPERLINE_AVERY, MeridianCopperline_AveryRematchIntro, MeridianCopperline_AveryLost)
-    msgbox(format("Swellow get stronger when they're hurt or burned. Don't give them a reason to."), MSGBOX_NPC)
+    msgbox(format("CORWIN's Swellow gets stronger if you burn or poison it. Don't give it a boost!"), MSGBOX_NPC)
 }
 
 text MeridianCopperline_AveryIntro {
-    format("My Swellow has been riding the updrafts all morning. It's ready for you!")
+    format("My Gligar has been riding the updrafts all morning. It's ready for you!")
 }
 
 text MeridianCopperline_AveryLost {
-    format("Grounded...")
+    format("Grounded…")
 }
 
 script MeridianCopperline_Rowan {
@@ -207,11 +207,11 @@ script MeridianCopperline_Rowan {
 }
 
 text MeridianCopperline_RowanIntro {
-    format("Camping on a ridge in storm season? Best idea I ever had! Let's battle!")
+    format("Camping on a ridge in storm season? Best idea I ever had. Let's battle!")
 }
 
 text MeridianCopperline_RowanLost {
-    format("My tent... and my team. Both flattened.")
+    format("My tent… and my team. Both flattened.")
 }
 
 script MeridianCopperline_Perrin {
@@ -251,7 +251,7 @@ script MeridianCopperline_WindbreakSign {
 }
 
 text MeridianCopperline_BramRematchIntro {
-    format("The rails have stopped humming. Let's have a battle while it's quiet.")
+    format("The rails have stopped humming. Let's have a battle while it's calm.")
 }
 
 text MeridianCopperline_LisRematchIntro {
@@ -316,7 +316,7 @@ script MeridianCopperline_DoubleCopperlineA {
 script MeridianCopperline_DoubleCopperlineB {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_COPPERLINE, MeridianCopperline_DoubleCopperlineIntroB, MeridianCopperline_DoubleCopperlineLost, MeridianCopperline_DoubleCopperlineNotEnough)
     trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_COPPERLINE, MeridianCopperline_DoubleCopperlineRematchIntroB, MeridianCopperline_DoubleCopperlineLost, MeridianCopperline_DoubleCopperlineNotEnough)
-    msgbox(format("GUS: Three hundred and twelve... no, eleven..."), MSGBOX_AUTOCLOSE)
+    msgbox(format("GUS: Three hundred and twelve… no, eleven…"), MSGBOX_AUTOCLOSE)
 }
 
 text MeridianCopperline_DoubleCopperlineIntroA {
@@ -324,7 +324,7 @@ text MeridianCopperline_DoubleCopperlineIntroA {
 }
 
 text MeridianCopperline_DoubleCopperlineIntroB {
-    format("GUS: I'm counting the poles! Three hundred and... uh. Let's battle!")
+    format("GUS: I'm counting the poles. Three hundred and… uh. Let's battle!")
 }
 
 text MeridianCopperline_DoubleCopperlineLost {
@@ -340,5 +340,5 @@ text MeridianCopperline_DoubleCopperlineRematchIntroA {
 }
 
 text MeridianCopperline_DoubleCopperlineRematchIntroB {
-    format("GUS: Four hundred and... Oh! Time for a rematch!")
+    format("GUS: Four hundred and… oh, time for a rematch!")
 }

@@ -24,7 +24,7 @@ script MeridianWrackyard_Hull {
 }
 
 script MeridianWrackyard_Entrance {
-    msgbox(format("WRACKYARD\pFollow the haul road to COPPERHOLD CITY."), MSGBOX_SIGN)
+    msgbox(format("WRACKYARD\pFollow the road north to COPPERHOLD CITY."), MSGBOX_SIGN)
 }
 
 script MeridianWrackyard_BreakersYard {
@@ -52,11 +52,11 @@ script MeridianWrackyard_Mack {
     }
     trainerbattle_single(TRAINER_MERIDIAN_MACK, MeridianWrackyard_MackIntro, MeridianWrackyard_MackLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_MACK, MeridianWrackyard_MackRematchIntro, MeridianWrackyard_MackLost)
-    msgbox(format("I'm heading home. If you need to patch up, the clinic's on COPPERHOLD's lower street."), MSGBOX_NPC)
+    msgbox(format("I'm heading home. If you need to heal, the Pokémon Center's on COPPERHOLD's lower street."), MSGBOX_NPC)
 }
 
 text MeridianWrackyard_MackIntro {
-    format("Mudbray hauled the last load. Before I clock out, care for a quick battle?")
+    format("Magnemite helped check the last load. Before I clock out, care for a quick battle?")
 }
 
 text MeridianWrackyard_MackLost {
@@ -84,7 +84,7 @@ script MeridianWrackyard_Venn {
 }
 
 text MeridianWrackyard_VennIntro {
-    format("You made it up the switchback. Let's see what you've got left in you!")
+    format("You made it up the steep bend. Let's see what you've got left in you!")
 }
 
 text MeridianWrackyard_VennLost {
@@ -96,7 +96,7 @@ script MeridianWrackyard_Bryn {
 }
 
 script MeridianWrackyard_Ned {
-    msgbox(format("You can hop west off the ledge to get back to the haul road."), MSGBOX_NPC)
+    msgbox(format("You can hop west off the ledge to get back to the main road."), MSGBOX_NPC)
 }
 
 script MeridianWrackyard_Gus {
