@@ -343,6 +343,12 @@ img.sprite, img.sprite-sm, img.sprite-lg, img.sprite-xl { image-rendering: pixel
 .stuck-task ol { margin: 10px 0; padding-left: 22px; }
 .stuck-task li { margin: 6px 0; }
 .stuck-task li.hidden { display: none; }
+.stuck-goal { margin: 10px 0 6px; }
+.stuck-words { margin: 6px 0 10px; padding: 8px 10px; border-radius: 6px; background: var(--paper); border: 1px dashed var(--line); display: grid; gap: 4px; }
+.stuck-words div { display: block; }
+.stuck-words dt { display: inline; font-weight: 700; }
+.stuck-words dt::after { content: ":"; }
+.stuck-words dd { display: inline; margin: 0 0 0 4px; }
 .rematch { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 8px; }
 .rematch summary { cursor: pointer; font-weight: 700; color: var(--sea); }
 .rematch h4 { margin: 12px 0 6px; }
@@ -1564,6 +1570,8 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
       ${l.stuck && l.stuck.length ? `<section class="section stuck"><h2>Stuck? <small>step-by-step help, one step at a time</small></h2>
         ${l.stuck.map((h, hi) => (h.spoiler && !showSpoilers) ? `<p class="muted">${esc(h.title)}: hidden until spoilers are on.</p>` : `
           <details class="stuck-task" data-task="${hi}"><summary>${esc(h.title)}</summary>
+            ${h.goal ? `<p class="stuck-goal"><b>What you're doing:</b> ${esc(h.goal)}</p>` : ""}
+            ${h.words && h.words.length ? `<dl class="stuck-words">${h.words.map(([w, m]) => `<div><dt>${esc(w)}</dt><dd>${esc(m)}</dd></div>`).join("")}</dl>` : ""}
             <ol>${h.steps.map((st, si) => `<li class="${si ? "hidden" : ""}">${esc(st)}</li>`).join("")}</ol>
             ${h.steps.length > 1 ? `<div class="btn-row"><button type="button" class="btn small" data-act="next">Show next step</button><button type="button" class="btn ghost small" data-act="all">Show all</button></div>` : ""}
           </details>`).join("")}
