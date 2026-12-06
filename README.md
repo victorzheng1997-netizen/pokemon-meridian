@@ -46,4 +46,6 @@ GitHub's contributor list shows only Claude. It counts a model only when the add
 
 Claude also installed many of Sol's and Neon's drafts under its own credit line, and those commit messages name the drafter.
 
+The Ash-Greninja back sprite (`graphics/pokemon/greninja/ash/meridian_back.png`) adapts a community DPPt-style back by MM980, from PorousMist326's sprite resource.
+
 Based off [RHH's pokeemerald-expansion 1.17.2](https://github.com/rh-hideout/pokeemerald-expansion/) and the pret contributors. Pokémon and the inherited assets belong to their respective rights holders. This repository tracks Meridian's source changes. Local ROMs and saves stay in the ignored build directory.

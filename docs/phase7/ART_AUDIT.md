@@ -46,7 +46,7 @@ Status codes: **OK** means native and correct. **Fixed** means fixed in this pie
 
 | # | Item | Status |
 | --- | --- | --- |
-| P1 | **Ash-Greninja back sprite.** `meridian_back.png` is 64×64 with 12 colours on the shared palettes, so it fits the hardware limits. It adapts a community DPPt-style back by MM980 from PorousMist326's resource. It is cropped closer and drawn more coarsely than the expansion's native `ash/back.png`, which ships unused. The credit appears only in `TECHNICAL_ARCHITECTURE.md`, not in the game credits or the README. | **Vic** (decision 3) |
+| P1 | **Ash-Greninja back sprite.** (12-06: Vic saw the native back in battle and chose the community sprite again; restored, credited in README.) `meridian_back.png` is 64×64 with 12 colours on the shared palettes, so it fits the hardware limits. It adapts a community DPPt-style back by MM980 from PorousMist326's resource. It is cropped closer and drawn more coarsely than the expansion's native `ash/back.png`, which ships unused. The credit appears only in `TECHNICAL_ARCHITECTURE.md`, not in the game credits or the README. | **Vic** (decision 3) |
 | P2 | Every other front, back, icon and follower sprite is engine-native. Piece 12 audited followers. | OK |
 
 ### Menus, maps and documents
