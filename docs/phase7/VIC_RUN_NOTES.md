@@ -149,6 +149,14 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB34, postgame text and page breaks (RELEASE=1 ROM aafd6015, source 56207647), installed 12-05.**
+- Text audit chapters 10–11 (postgame): Luma, Rill and the Latios hint now match the game, RUSK and IONA use the canon postgame lines, and the rival's Darkrai debrief points to LARCH's notes and FARWATER SHOALS.
+- Neon read FB33's changed lines in mGBA. 30 boxes that scrolled mid-sentence now break at a sentence instead.
+- The last old words are gone: logbook and paper drum in LARCH's lab and Tidepool Cave, "PC Boxes" in every party-full line, and "Poké Mart" on the Saltbloom shop sign.
+- Three more lines change as the story moves on: the Hush Trench swimmer and the Drowned Gauge worker after the shutdown, and HUGH on MOOR ROAD after the Highmoor signal is fixed. The Survey Log description says LARCH's.
+- Sol checked the text diffs (no flags, events or IDs changed) and ran the dialogue, Continue, smoke, validator, availability, save lock and text checks. No full replay, and the Survey Log wasn't checked in the Bag.
+- Vic's save is unchanged. Backups are in `.local/qa/claude-fb34/desktop-backup-fb34/`. The guide was rebuilt from FB34 and now says Dowsing Machine instead of Itemfinder.
+
 **FB33, text audit chapters 05–09 (RELEASE=1 ROM b22306d1, source 1fd1d3dd), installed 12-05.**
 - 203 more lines reworded in the house style, from Badge 5 to the LEAGUE. More trainers now name the Pokémon they actually use, the Cloudstep hiker points to SLEETFOLD VILLAGE, and every step names where to go next.
 - Story lines: VANE explains the missing hour and the blank gauges in plain words and says the piled-up storms will blow themselves out. PELL explains his walkout and mentions IONA. PETRA sends you on to find where the signal comes from. IONA's Hall of Fame line brings back the Wingull and the rival.
