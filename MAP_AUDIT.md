@@ -48,7 +48,7 @@ These are the latest category scores per map, collected from every category tabl
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
-| Bellmouth Gym (Orrin's Fog Wharf) | 6 | 7 | 9 | 9 | 9 | 9 | 7 | 7 | [Neon check](#neons-blind-second-check-fb29-cinder-and-bellmouth-gyms-2026-12-05) |
+| Bellmouth Gym (Orrin's Fog Wharf) | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-fb30-bellmouth-gym-re-tile-2026-12-05) |
 | Lantern Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-lantern-town-signal-lamp-2026-12-02) |
 | Lantern houses | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Route 2 / LANTERN BRIDGE | — | — | — | — | — | — | — | — | Superseded by the Route 2 row |
@@ -1916,6 +1916,19 @@ Neon blind-scored 14 maps ([report](.local/qa/neon-second-check/fb26.md)). Thirt
   - the Net Loft's interior fit;
   - the Wrackford capstan's backing tile (23,51);
   - the joins where Saltbloom Gym's blocks touch, and its right wall end at (14,20).
+
+## Claude re-review: FB30 Bellmouth Gym re-tile (2026-12-05)
+
+Reviewed on FB30, RELEASE=1 ROM `68a62bd0…`, source `0b27378d`. The built layout is `5f98b2de…`. Collision (504 cells) and all 114 walkable elevations are unchanged.
+
+- **Tiles.** Sol's full-light post-Badge frames (`.local/qa/fb30/bellmouth-full-light.png`) cover the court, north passage, both nooks, west turn, crossing, east branch and entrance. Every water face has its rim, and the rock fill is plain with no floating strips. The dead-end caps below Nico and at the east end are gone. The corners at (2,18), (2,22) and (3,22) join cleanly.
+  - The scanner has 5 hits, all deliberate: back-to-back side rims where two walls meet, and one face end. They read cleanly, but they aren't vanilla pairings, so T is 8 until Neon's re-check.
+- **Continue.** Sol reproduced the reset on FB29 at (4,25), (7,9), (2,18) and (6,5), in the dark and after the Badge. On FB30, all eight old fixtures and eight fresh saves resume in place. Repeat Continue, pending slots and the legacy fallback pass.
+- **Also in FB30:**
+  - the 8 approved EXP cuts are now townspeople. Sol checked each from a beaten save and an unbeaten approach;
+  - Kjell's new line, "The pines catch the wind. Stand still and you can hear the snow fall.", kept as drafted;
+  - Orrin's win line.
+- **Scores:** T 8, the rest 9. Neon re-checks Bellmouth on FB30.
 
 ## Neon's blind second check: FB29 Cinder and Bellmouth Gyms (2026-12-05)
 
