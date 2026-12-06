@@ -150,6 +150,12 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB40, Copperhold relay cabinets (RELEASE=1 ROM 6a39a1ff, source fd569eac), installed 12-06.**
+- Vic (12-06): the three tram relays looked like a glass lamp on a post. They are now grey power cabinets with a yellow bolt plate (Claude's art, `a35db8df`). The light is red until you reset that relay and turns green as soon as the reset message closes (Sol, `fd569eac`).
+- Sol's checks: smoke, save lock, validator, text; Vic's save (b854b0d3) carried FB39 to FB40 with Save and two Continues; each cabinet red, then green, then still green after Continue; no reset while the feed is off; the tram door opens only after all three. The one-press Relay HQ console passed again.
+- Guide rebuilt from FB40 (new Copperhold map) and browser-swept clean in five modes.
+- Backups in `.local/qa/claude-fb40/desktop-backup/`.
+
 **FB39, Relay HQ fixes and Frontier Brain EVs (RELEASE=1 ROM 0a65132a, source 624f3c41), installed 12-06.**
 - Relay HQ B1F (Vic, FB38): the first console press only lived in temporary map state, so leaving the room brought the worker back and the street feed never came on. One press now does both steps in order: room power, the worker leaves, then the street feed and the generator. No new save IDs. Rusk now says "Use the console by the generator."
 - Relay HQ 1F (Vic, FB38): the stair doorway in the middle wall was a Facility tile no Emerald map uses, solid and leading nowhere. It is plain wall now.
