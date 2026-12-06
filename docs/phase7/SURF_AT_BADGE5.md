@@ -37,3 +37,8 @@ Today `FLAG_MERIDIAN_SURF_RECEIVED` does two jobs: it means the player has the H
   - Surf reach and the water tables are judged from Badge 5;
   - the availability report follows.
 - **Docs (Claude, after the build):** the walkthrough's Dock Badge and Crown Landing sections, the guide's stuck steps, and `VIC_RUN_NOTES.md`.
+
+## Built
+
+- **FB31** (`07f47241`; Claude's wording `a2ececba`). Renn gives HM03 with the Dock Badge, and also on a repeat talk for saves that already have the Badge. Iona's clearance uses the appended flag `0x9B7`, and the old log-match bit migrates to it on Continue. The Crown patrol turns the player back at the trench seam.
+- **Final pass (Claude, layout).** Give the patrol a narrow channel. It covers a wide seam today, with two awkward retreat cells around a rock (Sol's note).

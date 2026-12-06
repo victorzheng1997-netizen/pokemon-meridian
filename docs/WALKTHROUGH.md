@@ -48,7 +48,7 @@ Leave Bellmouth City east along Foghorn Walk (pick up TM Poison Jab and the Magn
 
 Continue east to Wrackford Port, then follow the quay east into Dry Dock (grab TM Drain Punch). Board the Salvage Barge at berth three, clear the crew across the Deck (TM Iron Head) and Hold, and examine the looping canister below deck. Speak with your rival back at Dry Dock to log the blank hour and open Wrackford Gym.
 
-Inside Wrackford Gym, Renn trains in a beached liner. Turn the winch on the gangway to raise the planks, then work down through the ship's compartments: each hatch opens once you beat the crew in that room, and you pick one of two hatches each time, so a run fights three of the seven juniors before Renn's hold (see the Wrackford Port page for his Water team). Bring a Pokémon with Grass or Electric moves for Renn's Drednaw. Speak to Renn after defeating him to collect the Dock Badge and TM03 Water Pulse.
+Inside Wrackford Gym, Renn trains in a beached liner. Turn the winch on the gangway to raise the planks, then work down through the ship's compartments: each hatch opens once you beat the crew in that room, and you pick one of two hatches each time, so a run fights three of the seven juniors before Renn's hold (see the Wrackford Port page for his Water team). Bring a Pokémon with Grass or Electric moves for Renn's Drednaw. Speak to Renn after defeating him to collect the Dock Badge, TM03 Water Pulse and HM03 Surf. Teach Surf to a Water-type, and you can now cross the bays and harbours along the coast.
 
 Back outside in Wrackford Port, your rival hands over HM02 Fly (and reminds you to visit Larch if you haven't picked up the other two starters yet), and two salvagers give you the Super Rod and the Vs. Seeker.
 
@@ -92,7 +92,7 @@ Head east from Coldrun Village through Coldrun Pass and Pass Tunnel (pick up the
 
 Battle your rival in town. Their Kirlia has evolved into Gardevoir, so bring Poison, Steel or Ghost moves again. Then browse Crown Landing Market for Dusk Stones, Razor Claws, high-power TMs (including Fire Blast, Thunder, Blizzard, Solar Beam, Play Rough, Dragon Pulse, Nasty Plot, and Dragon Dance), and the daily Pokémon Lottery Corner. Visit Ansel in House A if you want to trade a Coldrun Icehouse Spheal for Graveler (which evolves into Golem on arrival), check the Tutor House, and stop by the Battle Hall for a preview of the postgame Gauntlet.
 
-Meet Iona inside the Chart House to match Mina's log to the storm over Hush Trench and receive HM03 Surf along with trench clearance. Once you have Surf, visit the Ferry Office to receive a gift Lapras.
+Meet Iona inside the Chart House to match Mina's log to the storm over Hush Trench and receive her clearance for the trench. Until then, the harbour patrol turns boats and swimmers back at the trench. Once you're cleared, visit the Ferry Office to receive a gift Lapras.
 
 ## Side routes
 
@@ -114,7 +114,7 @@ For exact levels, stats, shop prices, and evolution details, see the Pokédex an
 - **Bellmouth City (Maritime Museum):** Choose Lileep (Root Fossil) or Anorith (Claw Fossil) from Umi after Badge 4.
 - **Copperhold City (Bike Shop):** Larvitar Egg from the mechanic (requires an open party slot).
 - **Sleetfold Village (shepherd's house):** Riolu Egg from the keeper (requires an open party slot).
-- **Crown Landing (Ferry Office):** Gift Lapras after receiving HM03 Surf from Iona.
+- **Crown Landing (Ferry Office):** Gift Lapras after Iona clears you for Hush Trench.
 
 **In-game trades (all nine):**
 - **Seabell Town (east cottage):** One-time trade for a shiny Charmander nicknamed Chartard in exchange for any non-Egg Pokémon (bring a spare Pokémon; its level matches the one you trade, minimum 5).
@@ -138,7 +138,7 @@ For exact levels, stats, shop prices, and evolution details, see the Pokédex an
 ## Hush Trench and Drowned Gauge Station
 <!-- spoiler -->
 
-With HM03 Surf and Iona's trench clearance, Surf south from Crown Landing into Hush Trench and enter the Drowned Gauge Station.
+With Iona's trench clearance, Surf south from Crown Landing into Hush Trench and enter the Drowned Gauge Station.
 
 Inside 1F, toggle the wells switch to drain B1F, pick up TM Flash Cannon on the drained floor, and descend to B2F. Battle Vane in front of the transmitter (see the Bosses → Story Bosses page for his team), then pull the switch to shut down the pulse and let the piled-up storms clear.
 
