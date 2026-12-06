@@ -150,6 +150,21 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB43, tile sweep finished (RELEASE=1 ROM 3fd35061, source 7992a343), installed 12-06.**
+- Vic (12-06): "fix whats left open" after FB42.
+- Tips (`bb3ecc05`): every tree crown now has its tip, including those under fences, ledges, railings, hedges and snowy rims. Under a fence, the treetop draws in front.
+- Seams (`05cba537`): sand meeting water partway along a tile border went from 69 to 4, and the 4 left are harmless.
+  - Tidetop's tide pools are clean rectangles. A riverbank tree is stacked under the one above, so the sand path runs through.
+  - Reedbud loses a stray one-tile pool in its bank.
+  - The save lock was refreshed for Reedbud and Tidetop only (`7992a343`).
+- Checked by eye and left alone: one-tile sand rims around ponds, which look clean; and snow, paved, cave and interior edges, which are deliberate design.
+- Checks:
+  - validator, save lock and smoke passed;
+  - Vic's save (b854b0d3) carried from FB42 to FB43, with Save and two Continues;
+  - in-game frames at six changed spots;
+  - guide rebuilt from FB43 and browser-swept clean.
+- Tools are now in `scripts/qa/tiles/` (`f364b99d`). Backups are in `.local/qa/claude-fb43/desktop-backup/`.
+
 **FB42, tile sweep and the Escape Rope fix (RELEASE=1 ROM b7e858ec, source b58a8b0b), installed 12-06.**
 - Vic (12-06): asked for a bug sweep, then a full tile sweep (tree tips, broken trunks, road tiles), with screenshots of Route 1, Cinder Quay and the Causeway sand bars. Findings are in [SWEEP_FINDINGS.md](SWEEP_FINDINGS.md).
 - Bug sweep (`803db376`): the Escape Rope is a reusable key item, so Sleetfold Clinic now sells a Max Repel in its place and the Bellmouth Gym ball holds a Super Repel.
