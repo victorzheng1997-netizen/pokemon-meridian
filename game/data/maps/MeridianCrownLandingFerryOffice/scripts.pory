@@ -27,7 +27,7 @@ script MeridianCrownLandingFerryOffice_Clerk {
         if (flag(FLAG_MERIDIAN_TRENCH_CLEARANCE)) {
             msgbox(format("Head east off the quay for HUSH TRENCH.\pThe patrol won't let anyone through VICTORY STRAIT yet."))
         } else {
-            msgbox(format("The patrol's closed VICTORY STRAIT, and our ferry's tied up.\pAsk IONA at the CHART HOUSE for clearance to HUSH TRENCH."))
+            msgbox(format("The patrol's closed VICTORY STRAIT, so our ferry's stuck at the pier.\pIf you're headed for HUSH TRENCH, IONA at the CHART HOUSE can clear you."))
         }
     }
     if (flag(FLAG_IS_CHAMPION)) {

@@ -47,13 +47,13 @@ script(local) MeridianWrackfordGym_GiveTM {
 }
 
 script(local) MeridianWrackfordGym_GiveSurf {
-    msgbox(format("RENN: You've earned the right to Surf. Here, take this HM."))
+    msgbox(format("RENN: Anyone who can read a current like that belongs out on the water.\pHere. This HM teaches Surf."))
     giveitem(ITEM_HM_SURF)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_SURF_RECEIVED)
-        msgbox(format("Teach Surf to a Pokémon that can carry you. Try it in the shallows by the quay."))
+        msgbox(format("Teach Surf to a Pokémon that can carry you, and the whole coast opens up.\pTry it off the quay. The water's calm there."))
     } else {
-        msgbox(format("Your Bag's full. I'll keep HM03 here for you."))
+        msgbox(format("Your Bag's full! Make some room, and I'll have the HM waiting."))
     }
     return
 }

@@ -13,7 +13,7 @@ mapscripts MeridianCrownLanding_MapScripts {
 script MeridianCrownLanding_TrenchPatrol {
     setflag(FLAG_SAFE_FOLLOWER_MOVEMENT)
     lockall
-    msgbox(format("PATROL: Hold there! You'll need clearance for HUSH TRENCH.\pAsk IONA at the CHART HOUSE."))
+    msgbox(format("PATROL: Hold up! Nobody heads out to HUSH TRENCH without clearance.\pIONA can clear you. She's in the CHART HOUSE."))
     closemessage
     getplayerxy(VAR_0x8004, VAR_0x8005)
     if (var(VAR_0x8004) == 46) {
