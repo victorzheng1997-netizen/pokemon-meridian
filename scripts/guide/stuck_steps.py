@@ -197,7 +197,7 @@ STUCK_STEPS = {
             "From the entrance, go up the middle passage. Mara stands at the first corner. Turn left (west) there.",
             "Climb up the left side past Rue, then cross right along the top corridor past Nico.",
             "At the far end, go up to the walkway along the water and follow it left (west) to Orrin. The branch on the right below it is optional, with two more trainers and an item.",
-            "Orrin uses Normal types. Fighting moves are great. Rock moves are good against his bird Pokémon.",
+            "Orrin uses Normal types, and Fighting moves are great against all of them. His Loudred holds an Oran Berry, so expect it to heal once.",
         ]},
         {"title": "Getting past the east gate", "goal": "Go east to Wrackford Port, where Vane ran off to.",
          "steps": [
@@ -269,7 +269,7 @@ STUCK_STEPS = {
             "Stepping on a floor switch swaps every red beam with every green one. A beam in your way disappears, and a new one appears somewhere else.",
             "A switch you just used won't swap them back. To undo it, find another switch.",
             "Go in this order: a switch in the entry hall opens the lanes. Either lane's switch gets you to the landing. A switch in a side alcove gets you to Halda.",
-            "Halda uses Electric types. Ground-type Pokémon don't get hurt by Electric moves at all. Mudbray and Sandile live in Wrackyard.",
+            "Halda uses Electric types. Ground-type Pokémon don't get hurt by Electric moves at all. Mudbray and Sandile live in Wrackyard. Her Lanturn is part Water, so use a Grass move on it.",
         ]},
     ],
     # ------------------------------------------------------------------ Summit Badge
@@ -323,7 +323,7 @@ STUCK_STEPS = {
             "Push a vane's arm by walking into it. The whole vane swings around, as long as nothing is in the way.",
             "Climb up the middle of the garden maze, then cross right (east) through the middle vane.",
             "Turn the two vanes on the right to reach the top. The left side is a dead end with one optional trainer.",
-            "Corwin uses Flying types. Electric, Ice and Rock moves work well.",
+            "Corwin uses Flying types. Electric, Ice and Rock moves work well, but Rock moves barely hurt his Corviknight. Use Electric or Fire on that one.",
         ]},
         {"title": "Resetting the Signal Tower", "goal": "Get the Signal Tower working again so Pell can see where the strange signal comes from.",
          "steps": [

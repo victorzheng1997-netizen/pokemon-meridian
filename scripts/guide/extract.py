@@ -1470,11 +1470,11 @@ def extract_all(
             "alongside Force Palm. Avoid sending Grass types into Growlithe or Flying types into Carkol's Rock move."
         ),
         "MeridianBellmouthGym": (
-            "Pair Rock and Fighting cover: Geodude (Tidepool Cave or Lantern Tunnel, with Rock Tomb, Bulldoze, "
-            "Smack Down, and Defense Curl) checks Staravia, while Makuhita (Kiln Road Lv. 21–23 or Tidepool Cave, "
-            "with Force Palm, Fake Out, Rock Tomb, and Knock Off) breaks the Normal lineup and Linoone. "
-            "Noctowl's Reflect and Echoed Voice punish physical chip—save a special/Rock answer like Shellos "
-            "with Ancient Power and Lantern Tunnel's Hard Stone for a clean switch."
+            "Fighting moves break this whole Normal lineup: Makuhita (Kiln Road Lv. 21 to 23 or Tidepool Cave, "
+            "with Force Palm, Fake Out, Rock Tomb, and Knock Off) hits Dunsparce, Linoone, Stantler, and Loudred "
+            "hard. Loudred holds an Oran Berry and its Soundproof blocks sound moves, so keep a second hitter "
+            "ready, like Geodude with Rock Tomb holding Lantern Tunnel's Hard Stone (Geodude lives in Tidepool Cave "
+            "and Lantern Tunnel)."
         ),
         "MeridianWrackfordGym": (
             "Electric and Grass attackers shine here: wild Electrike on Foghorn Walk (31% encounter), "
@@ -1482,31 +1482,35 @@ def extract_all(
             "from Isla. Grab the Magnet on Foghorn Walk to boost Electric STAB."
         ),
         "MeridianCopperholdGym": (
-            "Ground types shut down Halda's Electric core: Sandile, Mudbray, or Drilbur from Wrackyard or Kiln Road, "
-            "plus Torterra, Gastrodon, or Palpitoad. Use TM28 Dig (Tidetop Trail) if a teammate needs Ground coverage."
+            "Ground types shut down most of Halda's Electric team: Sandile, Mudbray, or Drilbur from Wrackyard or "
+            "Kiln Road, plus Torterra, Gastrodon, or Palpitoad. Watch Lanturn: it is part Water, its Bubble Beam hits "
+            "Ground types hard, and Volt Absorb heals it from Electric moves, so hit it with Grass moves (Torterra, "
+            "or TM09 Bullet Seed from Isla). Use TM28 Dig (Tidetop Trail) if a teammate needs Ground coverage."
         ),
         "MeridianHighmoorGym": (
-            "Lead a wild Copperline Manectric (Lv. 33–36, 30% encounter) taught TM24 Thunderbolt "
-            "(Copperhold Relay HQ B1F) and holding the saved Magnet (Copperhold Signal Tower 2F or Foghorn Walk)—"
-            "fast STAB Thunderbolt cleanly handles Pelipper and the rest of the Flying roster. Back it up with "
-            "TM39 Rock Tomb on Torterra or Gastrodon, or TM34 Shock Wave (from Halda) on Delphox."
+            "Lead a wild Copperline Manectric (Lv. 33 to 36, 30% encounter) taught TM24 Thunderbolt "
+            "(Copperhold Relay HQ B1F) and holding the saved Magnet (Copperhold Signal Tower 2F or Foghorn Walk). "
+            "Fast STAB Thunderbolt cleanly handles Pelipper and the rest of the Flying roster. Back it up with "
+            "TM39 Rock Tomb on Torterra or Gastrodon, or TM34 Shock Wave (from Halda) on Delphox. Corviknight is "
+            "part Steel, so Rock moves barely scratch it: use Electric or Fire there."
         ),
         "MeridianColdrunGym": (
             "Lead Hariyama (Makuhita from Tidepool Cave / Kiln Road, or wild Hariyama in Pass Tunnel) into "
             "Abomasnow, and save Magneton (Magnemite from Wrackyard / Copperline) for Walrein. Avoid hard-switching "
-            "Magneton into Abomasnow or Hariyama into Walrein's Surf—bring Hariyama back on a free switch and "
-            "plan around Walrein's Sitrus Berry."
+            "Magneton into Abomasnow or Hariyama into Walrein's Surf. Bring Hariyama back on a free switch and "
+            "plan around Walrein's Sitrus Berry. Vanilluxe knows Mirror Coat, so hit it with physical moves like "
+            "Hariyama's Fighting attacks."
         ),
     }
     gym_leaders_spec = [
-        ("Badge 1 — Shoal Badge", "Rock", "MeridianSaltwick", "MeridianSaltwickGym", "TM39 Rock Tomb"),
-        ("Badge 2 — Reed Badge", "Grass", "MeridianReedbud", "MeridianReedbudGym", "TM09 Bullet Seed"),
-        ("Badge 3 — Kiln Badge", "Fire", "MeridianCinderQuay", "MeridianCinderGym", "TM50 Overheat"),
-        ("Badge 4 — Signal Badge", "Normal", "MeridianBellmouth", "MeridianBellmouthGym", "TM05 Roar"),
-        ("Badge 5 — Dock Badge", "Water", "MeridianWrackford", "MeridianWrackfordGym", "TM03 Water Pulse and HM03 Surf"),
-        ("Badge 6 — Copper Badge", "Electric", "MeridianCopperhold", "MeridianCopperholdGym", "TM34 Shock Wave"),
-        ("Badge 7 — Summit Badge", "Flying", "MeridianHighmoor", "MeridianHighmoorGym", "TM40 Aerial Ace"),
-        ("Badge 8 — Glacier Badge", "Ice", "MeridianColdrun", "MeridianColdrunGym", "TM13 Ice Beam"),
+        ("Badge 1: Shoal Badge", "Rock", "MeridianSaltwick", "MeridianSaltwickGym", "TM39 Rock Tomb"),
+        ("Badge 2: Reed Badge", "Grass", "MeridianReedbud", "MeridianReedbudGym", "TM09 Bullet Seed"),
+        ("Badge 3: Kiln Badge", "Fire", "MeridianCinderQuay", "MeridianCinderGym", "TM50 Overheat"),
+        ("Badge 4: Signal Badge", "Normal", "MeridianBellmouth", "MeridianBellmouthGym", "TM05 Roar"),
+        ("Badge 5: Dock Badge", "Water", "MeridianWrackford", "MeridianWrackfordGym", "TM03 Water Pulse and HM03 Surf"),
+        ("Badge 6: Copper Badge", "Electric", "MeridianCopperhold", "MeridianCopperholdGym", "TM34 Shock Wave"),
+        ("Badge 7: Summit Badge", "Flying", "MeridianHighmoor", "MeridianHighmoorGym", "TM40 Aerial Ace"),
+        ("Badge 8: Glacier Badge", "Ice", "MeridianColdrun", "MeridianColdrunGym", "TM13 Ice Beam"),
     ]
     gym_bosses = []
     for badge_label, spec_type, town_map, gm, reward in gym_leaders_spec:

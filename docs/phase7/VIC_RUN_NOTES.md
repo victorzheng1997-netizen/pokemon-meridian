@@ -150,6 +150,14 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB36, Gym teams (RELEASE=1 ROM 12e6e6d4, source c89500c6), installed 12-06.**
+- Run note 14: every Gym junior from Gym 4 on has 3 Pokémon, stair-stepped to their ace, with no repeated species in a Gym and none of their Leader's species. Every junior's Pokémon past its evolution level is evolved (three-stage lines all the way). Coldrun's Sealeo pile is now 24 distinct Ice lines. One off-type: Nico's Azumarill (resists Fighting). Dune has Houndoom.
+- Leaders and bosses evolve at the same levels: Halda's Ampharos and Lanturn, Corwin's Corviknight, Petra's and Brigid's Vanilluxe. Orrin swaps his birds for Dunsparce and Stantler (Hall team too). No levels changed.
+- Wrackford Gym: whole wall boxes and grey-floor trash cans (`768ad5ff`).
+- Sol checked compiled parties, legality, smoke, validator, availability, save lock, text, and Vic's save carry-over at Wrackford Gym (46,20). No Gym battles or balance batches were run (Vic is the tester).
+- Guide rebuilt from FB36: new teams everywhere; Orrin, Halda, Corwin and Petra prep tips and Stuck lines updated (Lanturn's Bubble Beam, Corviknight's Steel, Vanilluxe's Mirror Coat); badge labels lost their dashes.
+- Backups in `.local/qa/claude-fb36/desktop-backup-fb36/` (save 8e6f0095).
+
 **FB35, no more lone scrolling words (RELEASE=1 ROM b89bf597, source e85e7020), installed 12-05.**
 - 183 dialogue boxes in 88 maps used to push one word onto its own scrolled line. Each now fits its box: trimmed by a word or two, or split into two boxes at a sentence break (`00b14d90`). Three road signs are one line under their title, and two trade lines can't overflow with a long Pokémon name.
 - Sol checked the diff as owner (text only, no events or flags) and kept two clues whole in `e85e7020`: LARCH's bridge readings and the Copperhold boy's WRACKYARD power-line hint.
