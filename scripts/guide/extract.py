@@ -1324,12 +1324,14 @@ def extract_all(
                      "party": trainers[tid + suffix]["party"], "ace_level": trainers[tid + suffix]["ace_level"]}
                     for suffix, label, tier_badge in REMATCH_TIERS if tid + suffix in trainers
                 ]
+            is_postgame = (badge >= 9 or act == "Postgame" or mname == "MeridianGullsRestRematchHall"
+                           or "_REMNANT_" in tid or "_RIG_" in tid)
             tinfo["map"] = mname
             tinfo["parent_map"] = parent
             tinfo["map_name"] = map_display_names.get(mname, mname)
-            tinfo["badge"] = badge
-            tinfo["spoiler"] = (is_spoiler or mname.startswith("MeridianLeague") or mname == "MeridianGullsRestRematchHall"
-                                or "_REMNANT_" in tid)
+            tinfo["badge"] = 9 if is_postgame else badge
+            tinfo["postgame"] = is_postgame
+            tinfo["spoiler"] = (is_spoiler or is_postgame or mname.startswith("MeridianLeague"))
             map_trainers[parent].append(tinfo)
             trainer_to_map[tid] = parent
 
@@ -1413,7 +1415,8 @@ def extract_all(
                 lst = used_by.setdefault(m["species_key"], [])
                 if not any(u["id"] == t_["id"] for u in lst):
                     lst.append({"id": t_["id"], "name": t_["name"], "class": t_["class"], "map": t_.get("parent_map") or t_.get("map", ""),
-                                "map_name": t_.get("map_name", ""), "level": m["level"], "spoiler": bool(t_.get("spoiler"))})
+                                "map_name": t_.get("map_name", ""), "level": m["level"], "badge": t_.get("badge", 0),
+                                "postgame": bool(t_.get("postgame")), "spoiler": bool(t_.get("spoiler"))})
     for sp_k, users in sorted(used_by.items()):
         sp_id = sp_vals_x.get(f"SPECIES_{sp_k}")
         if sp_id is None:
@@ -1650,9 +1653,12 @@ def extract_all(
             if not m:
                 continue
             entry = dict(t)
+            is_postgame = ("REMNANT" in tid or "_RIG_" in tid)
             entry["map"] = m
             entry["map_name"] = map_display_names.get(m, m)
-            entry["spoiler"] = ("VANE" in tid or "REMNANT" in tid or "_RIG_" in tid)
+            entry["badge"] = 9 if is_postgame else PROG_META.get(m, (999, 8, "Other", False))[1]
+            entry["postgame"] = is_postgame
+            entry["spoiler"] = ("VANE" in tid or is_postgame)
             story_bosses.append(entry)
     story_bosses.sort(key=lambda x: (x["ace_level"], x["id"]))
 
@@ -1681,7 +1687,7 @@ def extract_all(
         if tid in trainers and tid not in seen_rh:
             seen_rh.add(tid)
             entry = dict(trainers[tid])
-            entry.update({"map": "MeridianGullsRestHarbor", "map_name": "Gull's Rest Rematch Hall", "spoiler": True})
+            entry.update({"map": "MeridianGullsRestHarbor", "map_name": "Gull's Rest Rematch Hall", "badge": 9, "postgame": True, "spoiler": True})
             rematch_bosses.append(entry)
 
     # Pin item balls to their map tiles so the guide can mark them on the map picture.

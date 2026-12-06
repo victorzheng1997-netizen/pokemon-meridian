@@ -913,7 +913,8 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         if (seen.has(t.id) || (bossSpoiler(sub, t) && !showSpoilers) || hidden(t)) continue;
         if (has(t.name) || has(t.badge_label)) {
           seen.add(t.id);
-          hits.push({ label: `${t.class} ${t.name}`, sub: t.badge_label || t.map_name || "", cat: "Battle", href: `#bosses/${sub}?t=${t.id}`, rank: 1 });
+          const subLbl = [t.badge_label || t.map_name || "", t.postgame ? "Postgame" : ""].filter(Boolean).join(", ");
+          hits.push({ label: `${t.class} ${t.name}`, sub: subLbl, cat: "Battle", href: `#bosses/${sub}?t=${t.id}`, rank: 1 });
         }
       }
     }
@@ -922,7 +923,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
       for (const t of l.trainers) {
         if (seen.has(t.id) || !has(t.name) || hidden(t)) continue;
         seen.add(t.id);
-        hits.push({ label: `${t.class} ${t.name}`, sub: l.name, cat: "Trainer", href: `#location/${l.id}?t=${t.id}`, rank: 3 });
+        hits.push({ label: `${t.class} ${t.name}`, sub: t.postgame ? `${l.name}, Postgame` : l.name, cat: "Trainer", href: `#location/${l.id}?t=${t.id}`, rank: 3 });
       }
     }
     for (const tm of G.tms) {
@@ -1027,7 +1028,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     const { sub, t } = hit;
     if (bossSpoiler(sub, t) && !showSpoilers) return `<div class="boss-mini muted">${esc(t.class)} battle: team hidden until spoilers are on.</div>`;
     return `<a class="boss-mini" href="#bosses/${sub}?t=${esc(t.id)}">
-      <span class="bm-head"><b>${esc(sub === "rivals" ? "Rival" : t.class.replace(/^PkMn /, "Pokémon "))} ${esc(t.name)}</b>${t.specialty ? typePill(t.specialty.split(" ")[0]) : ""}${t.is_double ? '<span class="chip">Double</span>' : ""}<small>Strongest Lv. ${t.ace_level}</small></span>
+      <span class="bm-head"><b>${esc(sub === "rivals" ? "Rival" : t.class.replace(/^PkMn /, "Pokémon "))} ${esc(t.name)}</b>${t.postgame ? '<span class="chip buoy">Postgame</span>' : ""}${t.specialty ? typePill(t.specialty.split(" ")[0]) : ""}${t.is_double ? '<span class="chip">Double</span>' : ""}<small>Strongest Lv. ${t.ace_level}</small></span>
       <span class="bm-party">${t.party.map(m => `<span class="bm-mon" title="${esc(m.species)} Lv. ${m.level}">${spriteImg(m.species_key, "sprite-sm")}<small>${m.level}</small></span>`).join("")}</span>
       <span class="bm-more">Team and tips ›</span>
     </a>`;
@@ -1326,7 +1327,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         <thead><tr><th>Trainer</th><th>Where</th><th>Level</th></tr></thead>
         <tbody>${users.map(u => `<tr>
           <td><a href="${trainerHref(u)}"><b>${esc(u.class.replace(/^PkMn /, "Pokémon "))} ${esc(u.name)}</b></a></td>
-          <td>${esc(u.map_name)}</td>
+          <td>${esc(u.map_name)}${u.postgame ? ' <span class="chip buoy">Postgame</span>' : ""}</td>
           <td>Lv. ${u.level}</td>
         </tr>`).join("")}</tbody></table></div>` : "";
     app.innerHTML = `
@@ -1588,6 +1589,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
       <div class="tr-head">
         <div><span class="tr-class">${esc(t.class)}</span><span class="tr-name">${esc(t.name)}</span></div>
         <div class="chips">
+          ${t.postgame ? '<span class="chip buoy">Postgame</span>' : ""}
           ${t.badge_label ? `<span class="chip sand">${esc(t.badge_label)}</span>` : ""}
           ${t.specialty ? typePill(t.specialty.split(" ")[0]) : ""}
           ${t.role ? `<span class="chip">${esc(t.role)}</span>` : ""}
@@ -1603,7 +1605,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
       <div class="party">${t.party.map(monSlot).join("")}</div>
       ${t.rematches && t.rematches.length ? `<details class="rematch"><summary>VS Seeker rematches (${t.rematches.length})</summary>
         ${t.rematches.map(r => hidden(r) ? `<p class="muted">${esc(r.label)}: hidden until spoilers are on.</p>` : `
-          <h4>${esc(r.label)} <small class="muted">strongest Lv. ${r.ace_level}</small></h4>
+          <h4>${esc(r.label)}${r.badge >= 9 ? ' <span class="chip buoy">Postgame</span>' : ""} <small class="muted">strongest Lv. ${r.ace_level}</small></h4>
           <div class="party">${r.party.map(monSlot).join("")}</div>`).join("")}
       </details>` : ""}
       ${t.prep_tip ? `<div class="note"><b>How to prepare.</b> ${esc(t.prep_tip)}</div>` : ""}
@@ -1755,7 +1757,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     } else if (sub === "brains") {
       body = !showSpoilers ? spoilerBanner("The battle facility teams") : G.bosses.brains.map(b => `
         <article class="trainer key">
-          <div class="tr-head"><div><span class="tr-class">${esc(b.facility)}</span><span class="tr-name">${esc(b.title)} ${esc(b.name)}</span></div></div>
+          <div class="tr-head"><div><span class="tr-class">${esc(b.facility)}</span><span class="tr-name">${esc(b.title)} ${esc(b.name)}</span></div><div class="chips"><span class="chip buoy">Postgame</span></div></div>
           ${b.note ? `<p class="muted" style="margin:8px 0 0">${esc(b.note)}</p>` : ""}
           <h3 style="margin:14px 0 8px">Silver symbol team</h3>
           <div class="party">${b.silver.map(monSlot).join("")}</div>
