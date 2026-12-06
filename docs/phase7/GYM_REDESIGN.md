@@ -31,6 +31,14 @@ Junior counts grow from 3 to 12 across Emerald's Gyms. Ours sit at 2–5 in wide
 - **Kept as they are.** Leader and junior trainer IDs, the story gates (for example, Wrackford's dock logs and winch), Badge flags and TM rewards. New juniors get appended trainer IDs at the Gym's existing level band (Vic owns the numbers).
 - **Junior count (Vic, 12-05).** Each Gym records how many juniors are new, how many the Gym has in total, and how many one run through it fights. One run's fights are what change the EXP curve.
 - **After the Gyms: EXP pass (Vic, 12-05).** Once all eight Gyms are done, cut trainers on the routes and towns around each Gym to offset the new junior EXP, so levels don't run away. The plan comes first: count each Gym's added fights per run, then remove or merge about that many optional trainers nearby. Rerun the level-curve check, and keep starter parity at each target battle. Vic owns the numbers and approves the cut list.
+  - **Cut list (Vic approved Claude's recommendations, 12-05).** These 8 battles become ordinary townspeople who keep their after-battle lines. Their trainer IDs and flags stay reserved, and their rematches go with them.
+    - Cinder: Reedwater Loop's Sana and Pike.
+    - Wrackford: Foghorn Walk's Kell and Eno.
+    - Copperhold: Wrackyard's Ned, Bryn and Gus.
+    - Coldrun: Frostline Trail's Kjell.
+  - **No cut** at Saltbloom, Reedbud (Basil adds 0.2 levels), Highmoor (no new juniors) or Bellmouth (Orrin is already hard: Frogadier at 28 lost after all five juniors).
+  - **Leftover** for a player who fights every trainer: about +0.2 levels at Reedbud, +0.2 at Cinder, +0.55 at Bellmouth, +0.65 at Wrackford, +0.3 at Copperhold and +0.15 at Coldrun.
+  - **Numbers:** `.local/qa/claude-exppass/` (`gyms.py`, `forced.py`, `stretch.txt`). Ships in FB30 (or FB31).
 - **Work split.** Claude designs and composes each Gym and shows Vic the design first. Sol wires the mechanic, the trainers and the scripts.
 
 ## Wrackford Gym: Renn's Hull
