@@ -113,7 +113,7 @@ script(local) MeridianBellmouthMuseum_ReviveFossil {
     msgbox(format("Wonderful! Give the restorer a moment…\p…\p…There!"))
     givemon(VAR_0x8006, 20)
     if (var(VAR_RESULT) == MON_CANT_GIVE) {
-        msgbox(format("Oh no, your party and BOXES are both full! It'll be safe here until you've made room."))
+        msgbox(format("Oh no, your party and PC Boxes are both full! It'll be safe here until you've made room."))
         return
     }
     setflag(FLAG_MERIDIAN_GIFT_FOSSIL)

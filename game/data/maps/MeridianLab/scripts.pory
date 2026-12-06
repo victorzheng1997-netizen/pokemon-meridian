@@ -48,9 +48,9 @@ script MeridianLab_Sedge {
     } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
         msgbox(format("LARCH: It still turns? Ha! Good old thing. Then why on earth did they rip it out?\pShow that receipt to ISLA at the REEDBUD GYM. If anyone knows who signed it, she will."))
     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("LARCH: A brand-new gauge in REEDBUD TOWN, and the ribbon's been blank ever since? That's no coincidence!\pSee if anyone kept the old drum. Take the ladder by the ledger. It comes out on TIDETOP TRAIL."))
+        msgbox(format("LARCH: A brand-new gauge in REEDBUD TOWN, and its paper drum's been blank ever since? That's no coincidence!\pSee if anyone kept the old drum. Take the ladder by the logbook. It comes out on TIDETOP TRAIL."))
     } elif (flag(FLAG_BADGE01_GET)) {
-        msgbox(format("LARCH: The SHOAL BADGE! Look at it shine! Don't put it away just yet. The warden at TIDEPOOL CAVE will want to see it.\pThe ledger's up on the high shelf. I can't wait to hear what's in it!"))
+        msgbox(format("LARCH: The SHOAL BADGE! Look at it shine! Don't put it away just yet. The warden at TIDEPOOL CAVE will want to see it.\pThe logbook's up on the high shelf. I can't wait to hear what's in it!"))
     } elif (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
         msgbox(format("LARCH: Seven to the west… and none to the east? Not one? Even on a bad morning, the east gauge marks something!\pGEMMA runs the GYM in SALTBLOOM TOWN. Earn her BADGE, and you can check the old survey logbook in TIDEPOOL CAVE."))
     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
@@ -357,7 +357,7 @@ script(local) MeridianLab_GiveStarters {
 }
 
 script(local) MeridianLab_StartersNoRoom {
-    msgbox(format("LARCH: Your party and BOXES are both full! Make a little room, and I'll keep them here till you're back."))
+    msgbox(format("LARCH: Your party and PC Boxes are both full! Make a little room, and I'll keep them here till you're back."))
     return
 }
 

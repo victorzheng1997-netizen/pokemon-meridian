@@ -5,7 +5,7 @@ script MeridianCrownLandingChartHouse_Iona {
     faceplayer
     if (!flag(FLAG_MERIDIAN_TRENCH_CLEARANCE)) {
         msgbox(format("IONA: {PLAYER}? PETRA wrote to say you were coming.\pCome closer. Let's see MINA's log in the lamplight."))
-        msgbox(format("IONA: Here's the hour every other gauge lost...\pBut MINA's water kept running steady.\pAnd on my chart... there.\pThat's the hour the storm first gathered over HUSH TRENCH.\pWingull used to follow my boat out there, calling all the way.\pNow there's not a sound.\pThe old station still stands over the trench.\pIf something's silencing the gauges, I'd look there first."))
+        msgbox(format("IONA: Here's the hour every other gauge lost…\pBut MINA's water kept running steady.\pAnd on my chart… there.\pThat's the hour the storm first gathered over HUSH TRENCH.\pWingull used to follow my boat out there, calling all the way.\pNow there's not a sound.\pThe old station still stands over the trench.\pIf something's silencing the gauges, I'd look there first."))
         setflag(FLAG_MERIDIAN_TRENCH_CLEARANCE)
         msgbox(format("IONA: I'll tell the patrol you're cleared for HUSH TRENCH.\pI'll keep the lamp lit for you."))
         msgbox(format("{PLAYER} received IONA's clearance for HUSH TRENCH."))

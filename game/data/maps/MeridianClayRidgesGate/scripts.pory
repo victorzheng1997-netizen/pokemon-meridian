@@ -32,7 +32,7 @@ script MeridianClayRidgesGate_Clerk {
     if (var(VAR_RESULT) == PARTY_SIZE) {
         specialvar(VAR_RESULT, ScriptCheckFreePokemonStorageSpace)
         if (var(VAR_RESULT) == FALSE) {
-            msgbox(format("Your party and BOXES are full. Make some room for your catches first."))
+            msgbox(format("Your party and PC Boxes are full. Make some room for your catches first."))
             release
             end
         }

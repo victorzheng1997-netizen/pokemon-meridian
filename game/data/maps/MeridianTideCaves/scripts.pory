@@ -46,7 +46,7 @@ text MeridianTideCaves_InletLost {
 
 script MeridianTideCaves_Warden {
     if (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("You want TIDETOP TRAIL? Take the ladder by the ledger, then head east for REEDBUD TOWN.\pComing back, hang on to the wall by that slick patch."), MSGBOX_NPC)
+        msgbox(format("You want TIDETOP TRAIL? Take the ladder by the logbook, then head east for REEDBUD TOWN.\pComing back, hang on to the wall by that slick patch."), MSGBOX_NPC)
     } elif (flag(FLAG_BADGE01_GET)) {
         msgbox(format("Is that GEMMA's BADGE? Well, look at you! The shelf's just up that ledge. Watch your footing!"), MSGBOX_NPC)
     } else {

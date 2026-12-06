@@ -62,7 +62,7 @@ script MeridianSaltwick_Welcome {
 }
 
 script MeridianSaltwick_SupplySign {
-    msgbox("SALTBLOOM SUPPLY\nField supplies and medicine", MSGBOX_SIGN)
+    msgbox("SALTBLOOM SUPPLY\nPoké Mart\pField supplies and medicine.", MSGBOX_SIGN)
 }
 
 script MeridianSaltwick_ClinicSign {
