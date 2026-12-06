@@ -26,7 +26,7 @@ Claude's handoff to Sol.
 ## Layout
 
 - **Size and tiles:** 18×28 (changed from 16×16), Building + DewfordGym. Give it the vanilla Dewford Gym border.
-- **File:** `.local/qa/claude-bellmouthgym/map.bin` (sha256 `448872cc…`; the first version was `e34a4a4a…`, with only the rock-fill elevation changed). The composer is `compose.py` in the same folder, the native tiler is `dewkit.py`, and the rows, people and items are in `anchors.json`. The annotated picture is `design.png`.
+- **File:** `.local/qa/claude-bellmouthgym/map.bin` (sha256 `448872cc…`; the first version was `e34a4a4a…`, with only the rock-fill elevation changed. Re-tiled after Neon's FB29 check as `5f98b2de…` by `compose2.py` and `dewkit2.py`, with collision and elevation unchanged). The composer is `compose.py` in the same folder, the native tiler is `dewkit.py`, and the rows, people and items are in `anchors.json`. The annotated picture is `design.png`.
   - Copy `map.bin` into `game/data/layouts/MeridianBellmouthGym/`, along with the Dewford border, in the same commit as the patch dimension and tileset change.
 - **Construction:**
   - Every rock and floor tile is the tile vanilla Dewford Gym uses for the same neighbourhood of rock and floor. A few corridor turns use the closest vanilla neighbourhood.

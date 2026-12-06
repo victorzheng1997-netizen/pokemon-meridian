@@ -48,7 +48,7 @@ These are the latest category scores per map, collected from every category tabl
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
-| Bellmouth Gym (Orrin's Fog Wharf) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb29-bellmouth-gym-orrins-fog-wharf-2026-12-05) |
+| Bellmouth Gym (Orrin's Fog Wharf) | 6 | 7 | 9 | 9 | 9 | 9 | 7 | 7 | [Neon check](#neons-blind-second-check-fb29-cinder-and-bellmouth-gyms-2026-12-05) |
 | Lantern Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-lantern-town-signal-lamp-2026-12-02) |
 | Lantern houses | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-2-pump-house-shipping-records-and-ten-houses-2026-12-02) |
 | Route 2 / LANTERN BRIDGE | — | — | — | — | — | — | — | — | Superseded by the Route 2 row |
@@ -1916,6 +1916,25 @@ Neon blind-scored 14 maps ([report](.local/qa/neon-second-check/fb26.md)). Thirt
   - the Net Loft's interior fit;
   - the Wrackford capstan's backing tile (23,51);
   - the joins where Saltbloom Gym's blocks touch, and its right wall end at (14,20).
+
+## Neon's blind second check: FB29 Cinder and Bellmouth Gyms (2026-12-05)
+
+Neon blind-scored three maps on FB29 `dfc6ad9a` ([report](.local/qa/neon-second-check/fb29.md)) and locked its rows before reading this file. Both re-checks of its FB26 P3s pass: the Highmoor and Wrackford Arena statues show CERTIFIED TRAINER after their Badges.
+
+- **Cinder Gym 1F and B1F: pass,** 9 across (B1F has no N). No category differs from Claude's by 2. Neon walked all 9 hole and vent pairs both ways, both item rooms, the court ledges, all three buried juniors, Continue on both floors and the old (8,10) save. It found 0 traps in 561 states.
+- **Bellmouth Gym: fails the gate,** at T 6, V 7, F 7, G 7, against Claude's 9s. Neon is right on both P2s, and its scores stand until the fix passes review.
+  - **P2, tiles.** Neon found 43 scanner hits, confirmed in lit mGBA frames. Grey rim strips floated inside the rock fill, and rims were missing above several water faces, for example (2,7), (5–6,7), (2,10), (11,13) and (10–11,16). Below Nico (8,13) and at the east dead end (14,19) there were floating caps.
+    - **Cause.** Dewford's art is offset by half a tile, and `dewkit.py` copied vanilla words by neighbourhood, so vanilla's hand-drawn lines leaked into new contexts. Claude scored it from the dark frames and a full render without zooming. That was a miss.
+  - **P2, Continue.** 56 of the floor cells carry Dewford's elevation 1, and the Continue safety check (`SetContinueGameDestination`) treats elevation 1 on dry floor as the surf level. Saving on those cells sends the player back to the mat on Continue. That isn't a softlock, but it is wrong. The validator already allows dry elevation-1 floor on the Dewford tileset.
+- **Fix (Claude, layout `5f98b2de…`).**
+  - Re-tiled with `dewkit2.py` (in `.local/qa/claude-bellmouthgym/`). Cells are tri-state, so the map frame matches vanilla's. Rock with no floor in its 3×4 window becomes plain fill, and there is no whole-cell copying.
+  - On vanilla Dewford, the tiler reproduces every word outside the leader-room corner.
+  - Two explicit rules from the tile sheet: rock with floor below is a face (`224`, `226`/`225` at ends open to floor), and rock above a face is a rim row (`21C`, `21E`/`21D`).
+  - The corner cells (2,18), (2,22), (3,18), (3,22) use vanilla's words for the same shapes, and the stray post at (6,6) became fill.
+  - Scanner: 43 hits → 5. Those 5 are back-to-back side rims and one face end. All of them render cleanly.
+  - Collision and floor elevation are byte-for-byte unchanged. The script asserts both.
+- **Fix (Sol).** The Continue check should accept elevation 1 on non-water floor on the DewfordGym tileset, the same rule the validator already uses.
+- **Re-score** after the fix build, from lit in-game frames at every corridor turn. Neon then re-checks Bellmouth.
 
 ## Claude review: FB28 Cinder Gym, Tilda's Ash Pits (2026-12-05)
 
