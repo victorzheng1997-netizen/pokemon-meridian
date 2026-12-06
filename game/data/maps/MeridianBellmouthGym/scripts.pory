@@ -180,8 +180,10 @@ text MeridianBellmouthGym_BramleyLost {
     "That was a knot I couldn't pick."
 }
 
+// The Escape Rope is a reusable key item (Saltwick gift), so this ball holds a Super Repel.
+// Flag and script names stay for save stability.
 script MeridianBellmouthGym_EscapeRope {
-    finditem(ITEM_ESCAPE_ROPE)
+    finditem(ITEM_SUPER_REPEL)
 }
 
 script MeridianBellmouthGym_SuperPotion {

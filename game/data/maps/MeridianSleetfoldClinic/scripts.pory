@@ -24,7 +24,7 @@ mart MeridianSleetfoldClinic_Stock {
     ITEM_REVIVE
     ITEM_FULL_HEAL
     ITEM_SUPER_REPEL
-    ITEM_ESCAPE_ROPE
+    ITEM_MAX_REPEL
 }
 
 script MeridianSleetfoldClinic_Clerk {
