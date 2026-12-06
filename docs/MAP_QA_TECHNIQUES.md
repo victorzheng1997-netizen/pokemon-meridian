@@ -80,3 +80,42 @@ Check `git status` and file timestamps before and during a pass. Another agent m
 - Keep the baseline ROM, ELF, layout copies, frames and comparison sheets under `.local/qa/<pass>/` so the next pass can compare against them.
 - Prune a pass once its evidence is recorded in [MAP_AUDIT.md](../MAP_AUDIT.md) or the [development log](DEV_LOG.md). Keep save files, logs, PNG frames, manifests, comparison sheets, and one ROM per tested build. Keep the ELF only beside a ROM the docs still reference, or one the next pass uses as its baseline. Delete raw `.ppm` frames once a matching PNG exists, along with copied engine checkouts and `mktemp` build sandboxes. Never delete `.local/qa/mgba-capture`, which the capture and walk tools use. Identical ROM snapshots under `.local/qa` share one file through hard links. To replace one, write a new file and rename it over the old path, because writing in place changes every linked copy.
 - Ask the agent that made a pass before deleting its ELFs. Its recapture scripts may expect an ELF beside each candidate ROM, and an untracked variant can't be recaptured exactly without its matching symbols.
+
+## 8. Tile sweep tools (December 2026)
+
+The 2026-12-06 sweep (FB42 and FB43) fixed flat-topped trees and broken sand edges that Vic spotted in play and the older scanners missed. The tools are in `scripts/qa/tiles/`. Run them from the repo root with `.local/venv/bin/python3`. Their reports go to `.local/qa/tiles/`.
+
+**Checkers** (read only):
+
+| Tool | What it finds |
+| --- | --- |
+| `seam.py` | Sand meeting water partway along a cell border, from the pixels on both sides. Emerald's own maps score 9 (`--native`), so almost every hit is real. Meridian went from 69 to 4, and the 4 left are harmless. |
+| `adjseam.py` | Any tile pair Emerald never places side by side, where the colour also jumps at the border. It's noisy: on snow, paved plazas and interiors most hits are deliberate hard edges. Use it to point your eye, not as a gate. |
+| `autotile.py` (no `--apply`) | Sand cells with no native piece for their neighbourhood. Most of these are one-tile sand rims around ponds. Emerald never builds them, but they look clean. |
+| `walkcheck.py` | Every cell whose collision, elevation or behaviour differs from HEAD. Each one must be intended. |
+
+**Fixers**, in the order `redo.sh` runs them:
+1. `hand-edits.sh`: hand composition edits applied before the auto-tiler.
+2. `autotile.py --apply`: learns from Emerald which grass-sand or water-sand piece goes with each set of neighbours, and re-pieces our sand to match. It only swaps pieces with the same behaviour, so water stays water.
+3. `hand-post.sh`: hand fixes the auto-tiler mustn't touch, such as the Tidetop tide pools and the Reedbud bank. Add new hand fixes here.
+4. `seamfix.py --apply`: for each cell on a bad seam, tries every water-sand piece with the same behaviour and keeps the one with the fewest sand-against-water border pixels.
+5. `tipper.py --apply`: adds the missing tip above a crown on any surface (sand, road, flowers) by copying the base metatile and putting the tip in its free top quarter. Copies go into the map's secondary tileset and are reused. A cell's covered layer becomes split.
+6. `snowtip.py --apply`: for snowy cliff rims, which use both layers, merges each top quarter into its bottom quarter when the palettes match, freeing the top slot for the tip.
+7. `tipmerge.py --apply`: tips for the rest.
+   - If the base tile shares the tip's palette, the tip is painted into it.
+   - Under a fence, ledge or railing on another palette, the tip's outline is cut out of the top tile so the crown draws in front.
+   - Where the palettes differ, it flattens the quarter into the top tile's palette. A colour with no close match there is filled from the nearest top pixel. This covers the Saltwick pond corners and the Coldrun Pass and Frostline rims.
+
+`reset-tilesets.sh` puts `game/` tilesets back to HEAD and restores the engine's vanilla secondary sheets wherever `game/` has no copy. Without it, a rerun reuses tiles that only exist in a stale engine sheet and won't be in a clean build. Sync and validate after every run.
+
+**Helpers:**
+- `edit.py MAP x,y,TILE[,ELEV[,COLL]]`: sets cells.
+- `dump.py MAP x0 y0 x1 y1`: prints `tile:collision elevation`.
+- `zoom.py` and `sheet.py`: make labelled crops from `render-maps.py` output saved in `.local/qa/tiles/<dir>/`.
+
+**Facts learned:**
+- **Sand-enclosed pool.** The top edge and both sides are drawn on water cells: `146 12C… 145`, then `125` (left) and `123` (right). The bottom shore is drawn on the sand row below: `13E 11C… 13D`. Mixing the two methods on one side produces notches. Emerald has no example of this pool, so `seam.py` is the check.
+- **Crown under a trunk.** A crown directly under another tree's trunk takes `1DC/1DD` in the trunk row. Keep the trees in the same columns, because a half-tile offset breaks both trees.
+- **Tip-only fixes.** The tip goes on the top layer. A cell above a crown that is walkable stays walkable, because only the graphics change.
+- **Secondary tileset space.** Tilesets fill up: Facility is full, so Wrackyard falls back to grass tips. `Sec.tile()` in `tipmerge.py` reuses unreferenced blank slots before appending, and refuses past 512 tiles. Keep custom tiles out of local slots 496–511, which door animations overwrite.
+- **Grass fringe on one-tile rims doesn't work.** On a one-tile sand rim, Emerald's grass-fringed sand pieces turn the rim into grass with a sand corner. A clean hard sand edge reads better, so `autotile.py --land` stays off.
