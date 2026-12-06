@@ -591,7 +591,7 @@ class FontModel:
 # Extra byte counts from the pinned engine's RenderText switch.
 CONTROL_ARGS = dict.fromkeys((1, 2, 3, 5, 6, 8, 12, 13, 14, 17, 18, 19, 20, 25, 26, 27), 1)
 CONTROL_ARGS.update({4: 3, 11: 2, 16: 2, 28: 3})
-HARD = ("Overflow", "Broken controls", "Placeholders")
+HARD = ("Overflow", "Broken controls", "Placeholders", "Dashes")
 ADVISORIES = ("Unknown words", "Capitalization", "Spacing", "Doubled words",
               "Quotes", "Page punctuation", "Variable width")
 
@@ -728,6 +728,11 @@ def collect_findings(entries, model, vocabulary, dictionary, terms, name_pattern
             add(category, detail.split(" · ", 1)[0], detail)
         for detail in placeholders(entry, text):
             add("Placeholders", detail, detail)
+        # Vic's rule (2026-12-05): no em or en dashes in game text. The GBA font
+        # has no glyph for them, so they print as garbage.
+        for match in re.finditer("[\u2013\u2014]", entry.body):
+            around = entry.body[max(0, match.start() - 20):match.end() + 20]
+            add("Dashes", "em or en dash", f"{'em' if match[0] == chr(0x2014) else 'en'} dash · {around}")
 
         # format() may discard spaces from the input. Check original script
         # spelling/spacing where line markers identify a single source literal.
