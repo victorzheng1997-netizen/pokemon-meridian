@@ -56,7 +56,7 @@ script MeridianLab_Sedge {
     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
         msgbox(format("LARCH: Go find NORA by the square in SALTBLOOM TOWN. She reads a gauge better than I do.\pDon't tell her I said so!"))
     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD) || flag(FLAG_MERIDIAN_WEST_GAUGE_READ) || flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("LARCH: I need both ends of the bridge. With only one, I'm guessing!\pThere's a tide gauge at each end of the bridge on ROUTE 2, east of LANTERN TOWN. Take both readings to NORA in SALTBLOOM TOWN."))
+        msgbox(format("LARCH: I need both readings. With only one, I'm guessing!\pCheck both tide gauges on LANTERN BRIDGE.\pIt's on ROUTE 2, east of LANTERN TOWN.\pTake both readings to NORA in SALTBLOOM TOWN."))
     } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
         msgbox(format("LARCH: The keeper at LANTERN CENTER hears every cry on that road. Ask what they heard last night!\pJust follow ROUTE 1 east."))
     } elif (flag(FLAG_SYS_POKEMON_GET)) {
