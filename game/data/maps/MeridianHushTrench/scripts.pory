@@ -137,7 +137,11 @@ text MeridianHushTrench_KerrLost {
 
 script MeridianHushTrench_Marris {
     trainerbattle_single(TRAINER_MERIDIAN_HUSH_MARRIS, MeridianHushTrench_MarrisIntro, MeridianHushTrench_MarrisLost)
-    msgbox(format("I can hear the station humming through the rock. Can you hear it, too?"), MSGBOX_NPC)
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("I can't hear the station through the rock anymore. Just the sea, the way it should be."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I can hear the station humming through the rock. Can you hear it, too?"), MSGBOX_NPC)
+    }
 }
 
 text MeridianHushTrench_MarrisIntro {

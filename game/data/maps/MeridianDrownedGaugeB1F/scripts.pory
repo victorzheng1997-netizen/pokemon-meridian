@@ -34,7 +34,11 @@ text MeridianDrownedGaugeB1F_PellaLost {
 
 script MeridianDrownedGaugeB1F_Carys {
     trainerbattle_single(TRAINER_MERIDIAN_DROWNED_GAUGE_CARYS, MeridianDrownedGaugeB1F_CarysIntro, MeridianDrownedGaugeB1F_CarysLost)
-    msgbox(format("The water's loud enough to drown out the transmitter down here."), MSGBOX_NPC)
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("With the transmitter off, all you can hear down here is the water."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The water's loud enough to drown out the transmitter down here."), MSGBOX_NPC)
+    }
 }
 
 text MeridianDrownedGaugeB1F_CarysIntro {

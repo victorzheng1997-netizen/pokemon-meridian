@@ -41385,7 +41385,7 @@ diff --git a/src/data/items.h b/src/data/items.h
 +        .name = ITEM_NAME("Survey Log"),
 +        .price = 0,
 +        .description = COMPOUND_STRING(
-+            "Larch's log for\n"
++            "LARCH's log for\n"
 +            "the eight coastal\n"
 +            "gauge readings."),
 +        .importance = 1,
