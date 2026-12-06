@@ -150,6 +150,12 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB38, evolved trainer teams (RELEASE=1 ROM 5a0e4609, source af0bf5fe), installed 12-06.**
+- Neon (Vic-approved, night of 12-06) evolved 207 trainer Pokémon that were past their evolution: level evolutions everywhere (`6f929526`), plus stone, trade and friendship evolutions on higher-level trainers (`af0bf5fe`). Halda now has Magnezone, Petra Mamoswine, Ossa Magnezone. Eight trainer lines name the evolved Pokémon. No pacing batches (Vic is the tester).
+- Guide marks postgame trainers (`41e2ebda`); browser crawl clean with spoilers on and off at 0, 3 and 6 badges.
+- Neon first installed a non-release build (a95760eb, debug menu on). Claude rebuilt with RELEASE=1 and swapped it in. Vic's save (Relay HQ B1F, Espeon now Timid with Magic Bounce) passed Save plus two Continues on the release ROM.
+- Backups in `.local/qa/claude-fb38/desktop-backup/`.
+
 **FB37, Ash-Greninja back sprite (RELEASE=1 ROM 1552714c, source 5bfed8f3), installed 12-06.**
 - Ash-Greninja uses the community back sprite Vic picked (red-blue, shuriken on the back), credited in the README (`a1c8f5b7`, `5bfed8f3`). Sol checked normal and shiny Battle Bond in battle, smoke, validator, availability, save lock, text, and Vic's save carry-over at Wrackford Gym (46,20) with two repeat Continues.
 - Guide: types on every trainer Pokémon, default moves for teams with none set, pages for Pokémon outside the dex (Shellder and 98 trainer-only species, legendaries, gift, trade and Frontier Pokémon), Back keeps your place, all sub-area links fixed (132 dead links found by a full crawl), no dashes left (`bdc5b270`, `b267329b`). The build now fails on dead links, bare trainer Pokémon or dashes.
