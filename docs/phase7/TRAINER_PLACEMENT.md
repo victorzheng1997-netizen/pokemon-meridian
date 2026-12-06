@@ -20,8 +20,9 @@ FireRed/LeafGreen is included for contrast. The targets below come from Emerald.
 | Average sight | 3.0 tiles (most common: 3) | 2.4 (most common: 2) |
 | Sight of 1 or 2 | 33% | 54% |
 | Sight of 4 or more | 31% | 12% |
-| Tiles watched per trainer | **4.6** | **2.4** |
-| Watch two directions, look around or walk | 28% | **0%** |
+| Tiles watched per trainer | **5.4** | **2.4** |
+| Watch two directions, look around or walk | 46% | **0%** |
+| Walk a short beat | 23% | 0% |
 | Different sight values on one route | 3.4 | 2.2 |
 | Sight line crosses the main path | 38% | 60% |
 | Forced battles (no way around) | 5% | 9% |
@@ -30,7 +31,7 @@ FireRed/LeafGreen is included for contrast. The targets below come from Emerald.
 
 **What makes ours feel random:**
 - **They stand on the path and look along it.** Many Meridian trainers stand on the path itself and look one or two tiles along it. You either bump into them or step around them in the open. Emerald trainers stand at the edge of a path, in grass, beside a tree or at a corner, and look across it. Their line spans the full width of the path, so passing them is a real choice: fight, or find the gap.
-- **They never turn.** About a quarter of Emerald's route trainers watch two directions (`FACE_DOWN_AND_LEFT` and the like), usually at a corner or junction. Others look around or walk a short beat, which makes the route feel watched. Every Meridian trainer faces one fixed direction.
+- **They never turn.** Nearly half of Emerald's route trainers watch more than one direction (`FACE_DOWN_AND_LEFT` and the like, usually at a corner or junction), look around, or walk. About one in four walks a short beat, which makes the route feel watched. Every Meridian trainer faces one fixed direction.
 - **Their ranges are uniform.** Emerald mixes short, medium and long sight on one route: 1–2 tiles in tight gaps, 3 as the default, and 5–7 down long straights and open sand. Ours cluster at 2–3.
 - **Some don't match their terrain.** Most of Emerald's fishermen stand at the water's edge, but only 5 of our 11 do.
 
@@ -46,7 +47,7 @@ Gyms are the exception. Emerald's gym trainers see little: an average of 1.7, wi
    - Long straights, beaches and open sand get 4–6.
 
    On each route, aim for roughly a third short, a third at 3 and a third at 4 or more.
-4. **About one trainer in four should watch two directions,** placed at corners and junctions. Add an occasional look-around or turning trainer on open ground.
+4. **About one trainer in four should watch two directions,** placed at corners and junctions. About one in five walks a short beat (range 1–2) beside the path, never on it, with sight across it.
 5. **Match the terrain.** Swimmers go in water, fishermen on the shore facing the water, bug catchers in or beside tall grass, hikers by rocks and slopes, and sailors on docks and decks.
 6. **Spacing.** Keep about 7 tiles between trainers, with occasional pairs such as twins or a two-person post at a gate.
 7. **Keep most battles optional,** and leave a visible way around for players who want it. Forced battles belong at real chokepoints.
@@ -56,3 +57,33 @@ Gyms are the exception. Emerald's gym trainers see little: an average of 1.7, wi
 - **Unavoidable battles.** Longer or two-way sight can make a trainer impossible to avoid. Re-run the forced-battle check and the progression-gate and bypass checks.
 - **More EXP.** More battles become likely, so slightly more EXP. Vic owns balance, so flag any route where a battle becomes forced.
 - **Event coordinates.** Trainer positions and sight are event data in `map.json`, which Sol owns. Moving a trainer must avoid warps, signs and `setmetatile` cells. Flags and IDs stay the same, so saves are unaffected.
+
+## Draft pass (2026-12-06)
+
+Vic approved a placement pass on route, cave and town trainers, with some trainers walking. `propose.py` drafts new spots under hard rules:
+- Never block or seal a path, and keep each trainer's elevation and terrain theme.
+- Stay off warps, signs, other objects and `setmetatile` cells, and at least 1 tile from a warp.
+- Never make a battle forced that wasn't forced before.
+
+Each map was then reviewed by eye, and `overrides.json` fixes the spots the scorer got wrong. Party levels are unchanged.
+
+| | Before | Draft |
+| --- | --- | --- |
+| Trainers (28 maps, including Doubles) | 127 | 127 |
+| Changed / moved | | 77 / 51 |
+| Average sight | 2.4 | 3.5 |
+| Sight of 1 or 2 | | 22% |
+| Sight of 4 or more | | 40% |
+| Two-direction watchers | 0 | 12 |
+| Walkers | 0 | 17 |
+| Newly forced battles | | **0** |
+| No longer forced | | 2 |
+
+**What stays the same:**
+- Story-scripted trainers. Alba and Ivo are placed by `setobjectxy`.
+- The Windbreak gate post (Joss and Neve facing each other).
+- Trainers whose spot already scored well.
+
+**Battles that were already forced** (Beck, Iris, Garran, Eda and Venn) stay forced, with new sight lines.
+
+The proposals, drafts and before-and-after renders are in `.local/qa/claude-trainers/` (`proposals.json`, `draft/`, `review/`). `apply.py proposals.json --game` writes them into `game/data/maps/*/map.json`. Sol installs them.
