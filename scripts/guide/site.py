@@ -736,6 +736,12 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   const speciesByKey = Object.fromEntries(G.species.map(s => [s.key, s]));
   const extraSpecies = G.extra_species || {};
   const locById = Object.fromEntries(G.locations.map(l => [l.id, l]));
+  // Links often name a building or Gym floor; send them to the place page that holds it.
+  const parentOf = {};
+  G.locations.forEach(l => (l.trainers || []).forEach(t => { if (t.map && !locById[t.map]) parentOf[t.map] = l.id; }));
+  [G.gifts, G.trades, G.items, G.tms, G.daily_events].forEach(list => (Array.isArray(list) ? list : []).forEach(x => {
+    if (x && x.map && x.parent_map && !locById[x.map] && locById[x.parent_map]) parentOf[x.map] = x.parent_map;
+  }));
   const dexOrder = G.species.filter(s => s.dex).sort((a, b) => a.dex - b.dex);
 
   let showSpoilers = store.get("meridian_spoilers", "0") === "1";
@@ -1289,16 +1295,26 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
       <p class="muted" style="margin-top:8px">Find the stat you want raised on the left and the one you can spare along the top. Grey natures change nothing. A raised stat gets 10% more, a lowered one 10% less.</p>`;
   }
 
+  // Big battles have their own cards under Battles; everyone else is on their place page.
+  function trainerHref(u) {
+    for (const [sub, list] of bossLists) if ((list || []).some(t => t.id === u.id)) return `#bosses/${sub}?t=${esc(u.id)}`;
+    return `#location/${esc(resolveLoc(u.map))}?t=${esc(u.id)}`;
+  }
+
   // Pokémon that only trainers use (not in the Meridian Pokédex): a short page.
   function renderTrainerOnlyPokemon(x) {
     setTitle(x.name);
     const statLabels = [["hp", "HP"], ["atk", "Atk"], ["def", "Def"], ["spa", "SpA"], ["spd", "SpD"], ["spe", "Spe"]];
     const users = x.used_by.filter(u => !hidden(u));
     const hiddenCount = x.used_by.length - users.length;
+    const gets = x.get.filter(g => !hidden(g));
+    const getHtml = x.get.length ? `<section class="section"><h2>How to get it</h2>${gets.length ? `<div class="panel table-wrap"><table>
+        <thead><tr><th>Place</th><th>How</th></tr></thead>
+        <tbody>${gets.map(g => `<tr><td><a href="#location/${esc(g.map)}"><b>${esc(g.map_name)}</b></a></td><td>${esc(g.method)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Later in the game. Change "I'm at" or turn on spoilers to see where.</p>`}</section>` : "";
     const usersHtml = users.length ? `<div class="panel table-wrap"><table>
         <thead><tr><th>Trainer</th><th>Where</th><th>Level</th></tr></thead>
         <tbody>${users.map(u => `<tr>
-          <td><a href="#location/${esc(u.map)}?t=${esc(u.id)}"><b>${esc(u.class.replace(/^PkMn /, "Pokémon "))} ${esc(u.name)}</b></a></td>
+          <td><a href="${trainerHref(u)}"><b>${esc(u.class.replace(/^PkMn /, "Pokémon "))} ${esc(u.name)}</b></a></td>
           <td>${esc(u.map_name)}</td>
           <td>Lv. ${u.level}</td>
         </tr>`).join("")}</tbody></table></div>` : "";
@@ -1309,10 +1325,12 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         <div>
           <h1>${esc(x.name)}</h1>
           <div>${x.types.map(typePill).join("")}</div>
-          <p class="desc">You can't catch this Pokémon in Meridian. Only trainers use it, so it isn't in the Pokédex.</p>
+          <p class="desc">${x.get.length ? "This Pokémon isn't in the Meridian Pokédex, but you can get one. See below." : "You can't catch this Pokémon in Meridian. Only trainers use it, so it isn't in the Pokédex."}</p>
         </div>
       </section>
-      <section class="section"><h2>Trainers who use it</h2>${usersHtml}${hiddenCount ? `<p class="muted">${hiddenCount} more later in the game. Change "I'm at" or turn on spoilers to see them.</p>` : ""}</section>
+      ${getHtml}
+      ${x.used_by.length ? `<section class="section"><h2>Trainers who use it</h2>${usersHtml}${hiddenCount ? `<p class="muted">${hiddenCount} more later in the game. Change "I'm at" or turn on spoilers to see them.</p>` : ""}</section>` : ""}
+      ${x.brains.length ? `<section class="section"><h2>Frontier Brains who use it</h2><p>${x.brains.map(esc).join("<br>")} <a href="#bosses/brains">Battle Frontier</a></p></section>` : ""}
       <section class="section"><h2>Type matchups <small>damage it takes</small></h2>${matchupList(x.types)}</section>
       <div class="two-col">
         <section class="section"><h2>Base stats</h2>
@@ -1577,8 +1595,15 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     </article>`;
   }
 
+  function resolveLoc(id) {
+    if (locById[id]) return id;
+    if (parentOf[id]) return parentOf[id];
+    const l = G.locations.filter(x => id && id.startsWith(x.id)).sort((a, b) => b.id.length - a.id.length)[0];
+    return l ? l.id : id;
+  }
+
   function renderLocation(id, params) {
-    const l = locById[id];
+    const l = locById[resolveLoc(id)];
     if (!l) { app.innerHTML = `<p class="empty">That place isn't in this guide. <a href="#locations">Back to places</a></p>`; return; }
     setTitle(l.name);
     if (hidden(l)) { app.innerHTML = `<a class="back" href="#locations">‹ Places</a>` + spoilerBanner(`This place`); return; }
@@ -1698,7 +1723,9 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         + G.bosses.gyms.map(t => trainerCard(t, true)).join("");
     } else if (sub === "rivals" || sub === "story") {
       const all = G.bosses[sub];
-      const list = all.filter(r => !hidden(r));
+      // A boss the walkthrough links to stays visible even past your "I'm at" badge count.
+      const want = params && params.get("t");
+      const list = all.filter(r => !hidden(r) || (r.id === want && !(r.spoiler && !showSpoilers)));
       body = list.map(t => trainerCard(t, true)).join("") + (list.length < all.length ? spoilerBanner(sub === "rivals" ? "Later rival battles" : "Later story bosses") : "");
     } else if (sub === "league" || sub === "rematches") {
       body = showSpoilers ? G.bosses[sub].map(t => trainerCard(t, true)).join("") : spoilerBanner(sub === "league" ? "The Elite Four and Champion teams" : "The rematch teams");

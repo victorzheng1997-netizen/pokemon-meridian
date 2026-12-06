@@ -252,6 +252,44 @@ def verify_integrity(
     else:
         checks.append("Gym prep tips: all 8 Leaders have obtainable-only coverage tips (Tilda/Orrin/Corwin/Petra Queue D verified)")
 
+    # Link and party sweep (Vic, 2026-12-06): every Pokémon the guide links to has a page and a
+    # sprite, every trainer Pokémon shows its types and some moves, and no page shows a dash.
+    sp_keys = {s["key"] for s in data["species"]}
+    extra = data.get("extra_species", {})
+    extra_sprites = data.get("extra_sprites", {})
+    linked: dict[str, str] = {}
+
+    def _walk(x, where):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in ("species_key", "receive_species") and isinstance(v, str) and v:
+                    linked.setdefault(v, where)
+                _walk(v, where)
+        elif isinstance(x, list):
+            for v in x:
+                _walk(v, where)
+
+    for top in ("locations", "bosses", "gifts", "trades"):
+        _walk(data.get(top), top)
+    no_page = sorted(k for k in linked if k not in sp_keys and k not in extra)
+    if no_page:
+        errors.append(f"Pokémon linked with no guide page: {', '.join(no_page[:8])}")
+    if check_sprites:
+        no_sprite = sorted(k for k in linked if k not in sp_keys and k not in extra_sprites)
+        if no_sprite:
+            errors.append(f"Pokémon linked with no sprite: {', '.join(no_sprite[:8])}")
+    party_mons = [m for l in data["locations"] for tr in l.get("trainers", []) for m in tr["party"]]
+    party_mons += [m for k in ("gyms", "rivals", "story", "league", "rematches") for tr in data["bosses"][k] for m in tr["party"]]
+    bare = [m["species"] for m in party_mons if not m.get("types") or not m.get("moves")]
+    if bare:
+        errors.append(f"Trainer Pokémon with no types or no moves: {', '.join(bare[:8])}")
+    js_blob = (out_dir / "data/guide_data.js").read_text(encoding="utf-8")
+    dash_hits = len(re.findall("[\u2013\u2014]", js_blob))
+    if dash_hits:
+        errors.append(f"{dash_hits} em or en dashes in the guide data")
+    checks.append(f"Links and parties: {len(linked)} linked Pokémon all have pages and sprites; "
+                  f"{len(party_mons)} trainer Pokémon all show types and moves; 0 dashes")
+
     return errors, checks
 
 

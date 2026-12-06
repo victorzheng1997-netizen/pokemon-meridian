@@ -242,12 +242,15 @@ def export_species_sprite(engine: Path, species_key: str, front_pic_path: str | 
     if front_pic_path:
         candidates.append(engine / front_pic_path)
     slug = species_key.lower()
+    parts = slug.split("_")
     for fname in ("anim_front.png", "front.png"):
         candidates.append(engine / f"graphics/pokemon/{slug}/{fname}")
-        if "_" in slug:
-            base, form = slug.split("_", 1)
+        # Try every split, longest base first: mr_mime_galar -> mr_mime/galar before mr/mime_galar.
+        for i in range(len(parts) - 1, 0, -1):
+            base, form = "_".join(parts[:i]), "_".join(parts[i:])
             candidates.append(engine / f"graphics/pokemon/{base}/{form}/{fname}")
-            candidates.append(engine / f"graphics/pokemon/{base}/{fname}")
+        for i in range(len(parts) - 1, 0, -1):
+            candidates.append(engine / f"graphics/pokemon/{'_'.join(parts[:i])}/{fname}")
     src = next((p for p in candidates if p.exists()), None)
     if not src:
         return None
@@ -1387,7 +1390,7 @@ def extract_all(
                     continue
                 lst = used_by.setdefault(m["species_key"], [])
                 if not any(u["id"] == t_["id"] for u in lst):
-                    lst.append({"id": t_["id"], "name": t_["name"], "class": t_["class"], "map": t_.get("map", ""),
+                    lst.append({"id": t_["id"], "name": t_["name"], "class": t_["class"], "map": t_.get("parent_map") or t_.get("map", ""),
                                 "map_name": t_.get("map_name", ""), "level": m["level"], "spoiler": bool(t_.get("spoiler"))})
     for sp_k, users in sorted(used_by.items()):
         sp_id = sp_vals_x.get(f"SPECIES_{sp_k}")
@@ -1402,7 +1405,7 @@ def extract_all(
         st = comp["stats"]
         extra_species[sp_k] = {
             "key": sp_k, "name": comp["name"] or title_from_const(sp_k), "types": type_names(comp["types"]),
-            "abilities": abil, "stats": st, "bst": sum(st.values()), "used_by": users,
+            "abilities": abil, "stats": st, "bst": sum(st.values()), "used_by": users, "get": [], "brains": [],
         }
 
     # Filter each species' displayed TM list to TMs/HMs actually placed in Meridian,
@@ -1808,6 +1811,58 @@ def extract_all(
     # beginning with `<!-- spoiler -->` stay hidden until the spoiler toggle is on)
     walkthrough_sections = parse_markdown_sections(ROOT / "docs/WALKTHROUGH.md")
     emerald_differences_sections = parse_markdown_sections(ROOT / "docs/EMERALD_DIFFERENCES.md")
+
+    # Every Pokémon the guide links to gets a page. Species outside the regional dex that come
+    # from gifts, trades or the Frontier Brains join the trainer-only ones above.
+    def _extra_entry(sp_k):
+        sp_id = sp_vals_x.get(f"SPECIES_{sp_k}")
+        if sp_id is None:
+            return None
+        comp = species_entry_cached(rom, sp_id)
+        abil = []
+        for slot_i, ab_idx in enumerate(comp["abilities"]):
+            ab = abilities_by_idx.get(ab_idx) if ab_idx else None
+            if ab and not any(x["id"] == ab["id"] for x in abil):
+                abil.append({"id": ab["id"], "name": ab["name"], "hidden": slot_i == 2})
+        st = comp["stats"]
+        return {"key": sp_k, "name": comp["name"] or title_from_const(sp_k), "types": type_names(comp["types"]),
+                "abilities": abil, "stats": st, "bst": sum(st.values()), "used_by": [], "get": [], "brains": []}
+
+    def _need(sp_k):
+        if not sp_k or sp_k in species_by_key:
+            return None
+        if sp_k not in extra_species:
+            e = _extra_entry(sp_k)
+            if e is None:
+                return None
+            extra_species[sp_k] = e
+            if out_sprites_dir is not None and sp_k not in extra_sprites:
+                url = export_species_sprite(engine, sp_k, None, out_sprites_dir)
+                if url:
+                    extra_sprites[sp_k] = url
+        x = extra_species[sp_k]
+        x.setdefault("get", [])
+        x.setdefault("brains", [])
+        return x
+
+    for g_ in gifts_list:
+        x = _need(g_["species_key"])
+        if x is not None:
+            x["get"].append({"map": g_.get("parent_map") or g_["map"], "map_name": g_["map_name"], "method": g_["method"],
+                             "badge": g_["badge"], "spoiler": bool(g_.get("spoiler"))})
+    for tr_ in trade_entries:
+        x = _need(tr_.get("receive_species"))
+        if x is not None:
+            x["get"].append({"map": tr_.get("parent_map") or tr_["map"], "map_name": tr_["map_name"],
+                             "method": f"In-game trade for {tr_.get('request_name') or 'any Pokémon'}",
+                             "badge": tr_["badge"], "spoiler": bool(tr_.get("spoiler"))})
+    for b_ in brains:
+        for m in b_["silver"] + b_["gold"]:
+            x = _need(m["species_key"])
+            if x is not None:
+                who = f"{b_['title']} {b_['name']} ({b_['facility']})"
+                if who not in x["brains"]:
+                    x["brains"].append(who)
 
     # Git commit SHA of repo (read-only metadata)
     git_sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, capture_output=True).stdout.strip()
