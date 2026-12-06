@@ -62,11 +62,11 @@ script MeridianBellmouthGym_Guide {
 
 script MeridianBellmouthGym_Mara {
     trainerbattle_single(TRAINER_MERIDIAN_MARA, MeridianBellmouthGym_MaraIntro, MeridianBellmouthGym_MaraLost, MeridianBellmouthGym_Brighten)
-    msgbox(format("My Whismur starts off squeaking like a loose floorboard. Wait till she gets going. The whole hall hears it!"), MSGBOX_NPC)
+    msgbox(format("My Chatot starts with a little squeak.\pWait till she gets going. The whole hall hears it!"), MSGBOX_NPC)
 }
 
 text MeridianBellmouthGym_MaraIntro {
-    format("Can you hear my Whismur from down there? You will in a minute!")
+    format("Can you hear my Chatot from down there? You will in a minute!")
 }
 
 text MeridianBellmouthGym_MaraLost {
@@ -75,11 +75,11 @@ text MeridianBellmouthGym_MaraLost {
 
 script MeridianBellmouthGym_Rue {
     trainerbattle_single(TRAINER_MERIDIAN_GYM_RUE, MeridianBellmouthGym_RueIntro, MeridianBellmouthGym_RueLost, MeridianBellmouthGym_Brighten)
-    msgbox(format("My Taillow gets out fast. If you're bringing Fighting moves for ORRIN, keep an answer for his Staravia."), MSGBOX_NPC)
+    msgbox(format("My Swellow gets out fast.\pORRIN's Stantler can lower your Attack. Special moves don't mind the glare!"), MSGBOX_NPC)
 }
 
 text MeridianBellmouthGym_RueIntro {
-    format("My Taillow knows every turn here. Even in fog, she never clips a wing!")
+    format("My Swellow knows every turn here. Even in fog, she never clips a wing!")
 }
 
 text MeridianBellmouthGym_RueLost {

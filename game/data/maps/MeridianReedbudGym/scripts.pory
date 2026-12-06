@@ -62,11 +62,11 @@ text MeridianReedbudGym_TaigaLost {
 
 script MeridianReedbudGym_Sorrel {
     trainerbattle_single(TRAINER_MERIDIAN_GYM_SORREL, MeridianReedbudGym_SorrelIntro, MeridianReedbudGym_SorrelLost)
-    msgbox(format("Lotad takes a good soaking. A Flying move'll ruffle those leaves, though!"), MSGBOX_NPC)
+    msgbox(format("Hoppip rides the breeze. A Flying move'll ruffle those leaves, though!"), MSGBOX_NPC)
 }
 
 text MeridianReedbudGym_SorrelIntro {
-    format("I've got two pots out back. Lotad's the only one that waters itself!\pCome on. Show me what you've grown!")
+    format("I've got two pots out back. Hoppip keeps drifting from one to the other!\pCome on. Show me what you've grown!")
 }
 
 text MeridianReedbudGym_SorrelLost {
@@ -79,7 +79,7 @@ script MeridianReedbudGym_Mallow {
 }
 
 text MeridianReedbudGym_MallowIntro {
-    format("Petilil shakes when it's startled. I used to think it was cold!\pReady? Let's give it a surprise.")
+    format("Cottonee shakes when it's startled. I used to think it was cold!\pReady? Let's give it a surprise.")
 }
 
 text MeridianReedbudGym_MallowLost {

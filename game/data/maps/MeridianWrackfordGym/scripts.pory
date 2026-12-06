@@ -252,11 +252,11 @@ script MeridianWrackfordGym_HatchArenaRight {
 
 script MeridianWrackfordGym_Iva {
     trainerbattle_single(TRAINER_MERIDIAN_WRACKFORD_JUNIOR_IVA, MeridianWrackfordGym_IvaIntro, MeridianWrackfordGym_IvaLost)
-    msgbox(format("I judge the water by my ankles. Tympole doesn't have ankles. It still beats me to the warm spots."), MSGBOX_NPC)
+    msgbox(format("I test the water with my toes.\pFloatzel dives right in and finds the warm spots first."), MSGBOX_NPC)
 }
 
 text MeridianWrackfordGym_IvaIntro {
-    format("I was going to swim another lap. Tympole already wants out.\pGive us a battle and I'll call it practice.")
+    format("One more lap? Floatzel could go all day!\pGive us a battle and I'll call it practice.")
 }
 
 text MeridianWrackfordGym_IvaLost {

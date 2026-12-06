@@ -148,7 +148,7 @@ script MeridianCopperholdGym_Mica {
 }
 
 text MeridianCopperholdGym_MicaIntro {
-    format("Voltorb is fully charged. Ready or not!")
+    format("Electrode is fully charged. Ready or not!")
 }
 
 text MeridianCopperholdGym_MicaLost {

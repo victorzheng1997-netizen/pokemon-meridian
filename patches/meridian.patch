@@ -80460,3 +80460,660 @@ diff --git a/src/overworld.c b/src/overworld.c
 +        FlagSet(FLAG_MERIDIAN_TRENCH_CLEARANCE);
      if (gSaveFileStatus == SAVE_STATUS_ERROR)
          ResetWinStreaks();
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -14720,11 +14720,6 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Staraptor
++Dunsparce
+ Level: 62
+-Ability: Intimidate
+-- Brave Bird
+-- Close Combat
+-- Quick Attack
+-- Double-Edge
+
+ Linoone @ Sitrus Berry
+@@ -14736,11 +14731,6 @@
+ - Thunder Wave
+
+-Noctowl
++Stantler
+ Level: 63
+-Ability: Tinted Lens
+-- Air Slash
+-- Extrasensory
+-- Reflect
+-- Roost
+
+ Farigiraf
+@@ -18089,9 +18079,6 @@
+ Level: 15
+
+-Budew
++Sunkern
+ Level: 15
+-- Absorb
+-- Stun Spore
+-- Growth
+
+ === TRAINER_MERIDIAN_ISLA ===
+@@ -18191,5 +18178,5 @@
+ Level: 25
+
+-Charmeleon
++Vulpix
+ Level: 25
+
+@@ -18237,19 +18224,12 @@
+ Music: Girl
+
+-Whismur
++Chatot
+ Level: 24
+-- Echoed Voice
+-- Astonish
+-- Howl
+-- Pound
+-
+-Skwovet
++
++Jigglypuff
++Level: 24
++
++Greedent
+ Level: 25
+-
+-Taillow
+-Level: 24
+-- Quick Attack
+-- Peck
+-- Focus Energy
+
+ === TRAINER_MERIDIAN_ORRIN ===
+@@ -18262,10 +18242,6 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Staravia
++Dunsparce
+ Level: 27
+-Ability: Intimidate
+-- Wing Attack
+-- Quick Attack
+-- Endeavor
+
+ Linoone
+@@ -18277,10 +18253,6 @@
+ - Tail Whip
+
+-Noctowl
++Stantler
+ Level: 29
+-Ability: Insomnia
+-- Peck
+-- Echoed Voice
+-- Reflect
+
+ Loudred @ Oran Berry
+@@ -18315,12 +18287,11 @@
+ Music: Swimmer
+
+-Shellos
++Seel
+ Level: 28
+-Ability: Sticky Hold
+-- Water Pulse
+-- Mud-Slap
+-- Harden
+-
+-Chinchou
++
++Azumarill
++Level: 28
++
++Lanturn
+ Level: 28
+
+@@ -18395,15 +18366,11 @@
+ Music: Cool
+
+-Voltorb
++Tynamo
+ Level: 29
+
+-Electrike
++Luxio
+ Level: 29
+-Ability: Static
+-- Thunder Fang
+-- Bite
+-- Quick Attack
+-
+-Pichu
++
++Pikachu
+ Level: 29
+ Ability: Static
+@@ -18418,5 +18385,5 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Flaaffy
++Ampharos
+ Level: 34
+ Ability: Static
+@@ -18425,5 +18392,5 @@
+ - Charge
+
+-Chinchou
++Lanturn
+ Level: 34
+ Ability: Volt Absorb
+@@ -18490,5 +18457,8 @@
+ Level: 38
+
+-Swablu
++Masquerain
++Level: 38
++
++Altaria
+ Level: 38
+
+@@ -18510,7 +18480,7 @@
+ - Tailwind
+
+-Corvisquire
++Corviknight
+ Level: 46
+-Ability: Keen Eye
++Ability: Pressure
+ - Drill Peck
+ - Pluck
+@@ -18571,7 +18541,6 @@
+ - Body Slam
+
+-Snorunt
++Cryogonal
+ Level: 41
+-Ability: Ice Body
+
+ === TRAINER_MERIDIAN_PETRA ===
+@@ -18600,5 +18569,5 @@
+ - Ice Shard
+
+-Vanillish
++Vanilluxe
+ Level: 53
+ Ability: Ice Body
+@@ -18669,5 +18638,5 @@
+ Music: Intense
+
+-Taillow
++Swellow
+ Level: 24
+ Ability: Guts
+@@ -18675,15 +18644,9 @@
+ - Wing Attack
+
+-Zigzagoon
++Furret
+ Level: 24
+-Ability: Pickup
+-- Headbutt
+-- Sand Attack
+-
+-Greedent
++
++Pidgeotto
+ Level: 25
+-- Covet
+-- Bullet Seed
+-- Rest
+
+ === TRAINER_MERIDIAN_GYM_NICO ===
+@@ -18694,12 +18657,9 @@
+ Music: Male
+
+-Azurill
++Azumarill
+ Level: 24
+
+-Zigzagoon
++Bibarel
+ Level: 25
+-Ability: Pickup
+-- Headbutt
+-- Sand Attack
+
+ Eevee
+@@ -19049,5 +19009,5 @@
+ Ability: Sturdy
+
+-Nosepass
++Nacli
+ Level: 13
+
+@@ -19063,9 +19023,6 @@
+ Level: 13
+
+-Geodude
++Dwebble
+ Level: 12
+-Ability: Rock Head
+-- Tackle
+-- Defense Curl
+
+ === TRAINER_MERIDIAN_GYM_SORREL ===
+@@ -19077,12 +19034,9 @@
+ AI: Basic Trainer
+
+-Budew
++Oddish
+ Level: 15
+
+-Lotad
++Hoppip
+ Level: 15
+-Ability: Swift Swim
+-- Absorb
+-- Growl
+
+ === TRAINER_MERIDIAN_GYM_MALLOW ===
+@@ -19094,8 +19048,8 @@
+ AI: Basic Trainer
+
+-Nuzleaf
++Gossifleur
+ Level: 15
+
+-Petilil
++Cottonee
+ Level: 15
+
+@@ -19471,12 +19425,11 @@
+ AI: Basic Trainer
+
+-Tympole
++Floatzel
+ Level: 28
+-Ability: Swift Swim
+-- Bubble Beam
+-- Mud Shot
+-- Echoed Voice
+-
+-Wingull
++
++Wartortle
++Level: 28
++
++Goldeen
+ Level: 28
+
+@@ -19490,4 +19443,7 @@
+
+ Horsea
++Level: 28
++
++Mantine
+ Level: 28
+
+@@ -19674,11 +19630,11 @@
+ AI: Basic Trainer
+
+-Magnemite
++Rotom
+ Level: 31
+-Ability: Sturdy
+-- Supersonic
+-- Thunder Shock
+-
+-Electrode
++
++Togedemaru
++Level: 31
++
++Charjabug
+ Level: 31
+
+@@ -19691,8 +19647,11 @@
+ AI: Basic Trainer
+
+-Voltorb
++Electrode
+ Level: 31
+
+-Lanturn
++Kilowattrel
++Level: 31
++
++Bellibolt
+ Level: 31
+
+@@ -19708,5 +19667,8 @@
+ Level: 32
+
+-Raichu
++Heliolisk
++Level: 32
++
++Zebstrika
+ Level: 32
+
+@@ -19726,10 +19688,9 @@
+ - Quick Attack
+
+-Lanturn
++Pincurchin
++Level: 36
++
++Toxtricity-Amped
+ Level: 37
+-Ability: Volt Absorb
+-- Spark
+-- Bubble Beam
+-- Aqua Ring
+
+ === TRAINER_MERIDIAN_LENGTH_COPPERHOLD_JUNIOR_2 ===
+@@ -19748,10 +19709,9 @@
+ - Agility
+
+-Ampharos
++Oricorio-Pom-Pom
++Level: 36
++
++Plusle
+ Level: 37
+-Ability: Static
+-- Thunder Punch
+-- Power Gem
+-- Thunder Wave
+
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_01 ===
+@@ -19892,5 +19852,8 @@
+ Level: 38
+
+-Swellow
++Golbat
++Level: 38
++
++Murkrow
+ Level: 38
+
+@@ -20188,8 +20151,11 @@
+ AI: Basic Trainer
+
+-Vanillish
++Mr. Mime-Galar
+ Level: 41
+
+-Sealeo
++Jynx
++Level: 41
++
++Arctovish
+ Level: 42
+
+@@ -20203,5 +20169,5 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Vanillish
++Vanilluxe
+ Level: 51
+ Ability: Ice Body
+@@ -20370,5 +20336,8 @@
+ Level: 38
+
+-Yanma
++Ninjask
++Level: 38
++
++Vivillon
+ Level: 38
+
+@@ -20381,5 +20350,5 @@
+ AI: Basic Trainer
+
+-Fletchinder
++Talonflame
+ Level: 38
+ Ability: Flame Body
+@@ -20387,5 +20356,8 @@
+ - Quick Attack
+
+-Corviknight
++Skarmory
++Level: 38
++
++Fearow
+ Level: 38
+
+@@ -20398,11 +20370,11 @@
+ AI: Basic Trainer
+
+-Staravia
++Dodrio
+ Level: 38
+-Ability: Intimidate
+-- Wing Attack
+-- Quick Attack
+-
+-Swablu
++
++Swanna
++Level: 38
++
++Tropius
+ Level: 38
+
+@@ -20418,5 +20390,8 @@
+ Level: 38
+
+-Fletchinder
++Drifblim
++Level: 38
++
++Jumpluff
+ Level: 38
+
+@@ -20655,9 +20630,9 @@
+ Level: 41
+
+-Snover
++Sandslash-Alola
+ Level: 41
+-Ability: Snow Warning
+-- Razor Leaf
+-- Icy Wind
++
++Ninetales-Alola
++Level: 41
+
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE ===
+@@ -20669,11 +20644,11 @@
+ AI: Basic Trainer
+
+-Sealeo
++Dewgong
+ Level: 41
+-Ability: Thick Fat
+-- Aurora Beam
+-- Water Pulse
+-
+-Cubchoo
++
++Lapras
++Level: 41
++
++Beartic
+ Level: 41
+
+@@ -20686,8 +20661,11 @@
+ AI: Basic Trainer
+
+-Snorunt
++Delibird
+ Level: 41
+
+-Beartic
++Cetitan
++Level: 41
++
++Eiscue-Ice
+ Level: 41
+
+@@ -20703,5 +20681,8 @@
+ Level: 42
+
+-Cubchoo
++Arctibax
++Level: 42
++
++Crabominable
+ Level: 42
+
+@@ -23021,5 +23002,5 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Wooper
++Quagsire
+ Level: 28
+ Ability: Water Absorb
+@@ -23027,4 +23008,8 @@
+ - Yawn
+ - Aqua Tail
++
++Araquanid
++Level: 28
++Ability: Water Absorb
+
+ Shellos
+@@ -23049,4 +23034,7 @@
+ - Wish
+
++Corsola
++Level: 28
++
+ Alomomola
+ Level: 28
+@@ -23064,9 +23052,9 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+-Panpour
++Clauncher
+ Level: 28
+-- Scald
+-- Bite
+-- Rock Tomb
++
++Basculin-Red-Striped
++Level: 28
+
+ Simipour
+@@ -23089,4 +23077,7 @@
+ - Bubble Beam
+ - Acid
++
++Binacle
++Level: 28
+
+ Shellder
+@@ -23111,5 +23102,8 @@
+ - Bite
+
+-Krabby
++Gyarados
++Level: 28
++
++Kingler
+ Level: 28
+ Ability: Hyper Cutter
+@@ -23134,4 +23128,7 @@
+ - Charm
+
++Morpeko-Full-Belly
++Level: 31
++
+ Boltund
+ Level: 31
+@@ -23155,4 +23152,7 @@
+ - Quick Attack
+
++Stunfisk
++Level: 32
++
+ Electabuzz
+ Level: 32
+@@ -23176,5 +23176,8 @@
+ - Quick Attack
+
+-Bergmite
++Aurorus
++Level: 41
++
++Avalugg
+ Level: 42
+ - Ice Fang
+@@ -23190,9 +23193,9 @@
+ AI: Basic Trainer
+
+-Swinub
++Darumaka-Galar
+ Level: 41
+-- Ice Shard
+-- Icy Wind
+-- Take Down
++
++Arctozolt
++Level: 41
+
+ Frosmoth
+@@ -23210,5 +23213,5 @@
+ AI: Basic Trainer
+
+-Seedot
++Nuzleaf
+ Level: 15
+ - Mega Drain
+@@ -23232,10 +23235,6 @@
+ - Yawn
+
+-Numel
++Ponyta
+ Level: 24
+-- Incinerate
+-- Bulldoze
+-- Amnesia
+-- Focus Energy
+
+ === TRAINER_MERIDIAN_JUNIOR_TILDA_DUNE ===
+@@ -23247,10 +23246,6 @@
+ AI: Basic Trainer
+
+-Rolycoly
++Houndoom
+ Level: 24
+-- Smack Down
+-- Rapid Spin
+-- Ancient Power
+-- Smokescreen
+
+ Litleo
+@@ -23276,4 +23271,7 @@
+ - Mist
+
++Tranquill
++Level: 24
++
+ Minccino
+ Level: 25
+@@ -23298,5 +23296,8 @@
+ - Taunt
+
+-Tandemaus
++Aipom
++Level: 25
++
++Maushold-Four
+ Level: 26
+ - Double Hit

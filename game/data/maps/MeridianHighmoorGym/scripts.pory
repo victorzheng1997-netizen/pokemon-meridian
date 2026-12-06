@@ -106,7 +106,7 @@ script MeridianHighmoorGym_Shear {
 }
 
 text MeridianHighmoorGym_ShearIntro {
-    format("Feel that draft? Fletchinder will warm it right up!")
+    format("Feel that draft? Talonflame will warm it right up!")
 }
 
 text MeridianHighmoorGym_ShearLost {
@@ -115,11 +115,11 @@ text MeridianHighmoorGym_ShearLost {
 
 script MeridianHighmoorGym_Kite {
     trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_CORWIN_KITE, MeridianHighmoorGym_KiteIntro, MeridianHighmoorGym_KiteLost)
-    msgbox(format("Intimidate lowers your Attack the moment it comes out.\pSpecial moves don't care, though!"), MSGBOX_NPC)
+    msgbox(format("Flying types can have a lot of different moves.\pTry to keep an answer for more than one."), MSGBOX_NPC)
 }
 
 text MeridianHighmoorGym_KiteIntro {
-    format("One glare from Staravia can spoil a good plan. Let's see yours!")
+    format("Dodrio can sprint even when the wind's against it. Let's see your team keep up!")
 }
 
 text MeridianHighmoorGym_KiteLost {

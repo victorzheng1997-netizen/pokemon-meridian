@@ -2,11 +2,11 @@ mapscripts MeridianWrackfordGymArena_MapScripts {}
 
 script MeridianWrackfordGym_Leda {
     trainerbattle_single(TRAINER_MERIDIAN_LEDA, MeridianWrackfordGym_LedaIntro, MeridianWrackfordGym_LedaLost)
-    msgbox(format("Shellos has different forms on different coasts. Ours fits right in by the wharf."), MSGBOX_NPC)
+    msgbox(format("Seel swims just fine in cold water. The rest of us take a little longer."), MSGBOX_NPC)
 }
 
 text MeridianWrackfordGym_LedaIntro {
-    format("I teach the deck crew to swim. My Shellos takes a little more convincing.")
+    format("I teach the deck crew to swim. My Seel always gets to the quay first!")
 }
 
 text MeridianWrackfordGym_LedaLost {
