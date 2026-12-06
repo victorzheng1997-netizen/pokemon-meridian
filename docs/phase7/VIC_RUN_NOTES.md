@@ -149,6 +149,13 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB35, no more lone scrolling words (RELEASE=1 ROM b89bf597, source e85e7020), installed 12-05.**
+- 183 dialogue boxes in 88 maps used to push one word onto its own scrolled line. Each now fits its box: trimmed by a word or two, or split into two boxes at a sentence break (`00b14d90`). Three road signs are one line under their title, and two trade lines can't overflow with a long Pokémon name.
+- Sol checked the diff as owner (text only, no events or flags) and kept two clues whole in `e85e7020`: LARCH's bridge readings and the Copperhold boy's WRACKYARD power-line hint.
+- The text checker now fails on any em or en dash (`d4acb640`).
+- Sol read the changed lines on screen in mGBA and ran the Continue, smoke, validator, availability, save lock and text checks. No full dialogue replay, and no trade or heal run-through.
+- Vic's save is unchanged (c2ea47a4). Backups are in `.local/qa/claude-fb35/desktop-backup-fb35/`. The guide was rebuilt from FB35, with the new Stuck help from `84ae6402`.
+
 **FB34, postgame text and page breaks (RELEASE=1 ROM aafd6015, source 56207647), installed 12-05.**
 - Text audit chapters 10–11 (postgame): Luma, Rill and the Latios hint now match the game, RUSK and IONA use the canon postgame lines, and the rival's Darkrai debrief points to LARCH's notes and FARWATER SHOALS.
 - Neon read FB33's changed lines in mGBA. 30 boxes that scrolled mid-sentence now break at a sentence instead.
