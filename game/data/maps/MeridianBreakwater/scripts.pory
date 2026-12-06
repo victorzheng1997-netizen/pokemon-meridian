@@ -7,7 +7,11 @@ mapscripts MeridianBreakwater_MapScripts {
 }
 
 script MeridianBreakwater_Dockhand {
-    msgbox(format("I count the Wingull on this pier every morning. Used to need both hands for the first flock alone!\pThis week? One hand.\p…And I'm not even using my thumb."), MSGBOX_NPC)
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("Look at them all! I need both hands to count the Wingull again. And a few toes, too."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I count the Wingull on this pier every morning. Used to need both hands for the first flock alone!\pThis week? One hand.\p…And I'm not even using my thumb."), MSGBOX_NPC)
+    }
 }
 
 script MeridianBreakwater_Tern {

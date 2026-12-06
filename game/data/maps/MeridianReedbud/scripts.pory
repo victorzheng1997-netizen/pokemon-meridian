@@ -46,11 +46,15 @@ script MeridianReedbud_EastSign {
 
 script MeridianReedbud_EastGate {
     if (flag(FLAG_BADGE02_GET)) {
-        checkplayergender
-        if (var(VAR_RESULT) == FEMALE) {
-            msgbox(format("{RIVAL} left with the morning crew. He looked back twice. Catch him on SEDGE FLATS if you hurry."), MSGBOX_NPC)
+        if (flag(FLAG_MERIDIAN_FINN_CROSSING_CLEAR)) {
+            msgbox(format("Head east across SEDGE FLATS to CINDER QUAY. Mind the wet boards."), MSGBOX_NPC)
         } else {
-            msgbox(format("{RIVAL} left with the morning crew. She looked back twice. Catch her on SEDGE FLATS if you hurry."), MSGBOX_NPC)
+            checkplayergender
+            if (var(VAR_RESULT) == FEMALE) {
+                msgbox(format("{RIVAL} left with the morning crew. He looked back twice. Catch him on SEDGE FLATS if you hurry."), MSGBOX_NPC)
+            } else {
+                msgbox(format("{RIVAL} left with the morning crew. She looked back twice. Catch her on SEDGE FLATS if you hurry."), MSGBOX_NPC)
+            }
         }
     } else {
         msgbox(format("See the shine on those boards? That's how slick they are. ISLA only lets REED BADGE holders through.\pHer GYM's up the road."), MSGBOX_NPC)

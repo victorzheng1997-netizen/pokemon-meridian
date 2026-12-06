@@ -79,7 +79,11 @@ text MeridianCauseway_SolLost {
 script MeridianCauseway_Nella {
     trainerbattle_single(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaIntro, MeridianCauseway_NellaLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaRematchIntro, MeridianCauseway_NellaLost)
-    msgbox(format("Tick, tick. Still not one mark on that east gauge. Makes you want to give it a shake, doesn't it?\pAt least the Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("Tick, tick, and the pen's busy again. The east gauge is back to work.\pThe Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Tick, tick. Still not one mark on that east gauge. Makes you want to give it a shake, doesn't it?\pAt least the Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
+    }
 }
 
 text MeridianCauseway_NellaIntro {

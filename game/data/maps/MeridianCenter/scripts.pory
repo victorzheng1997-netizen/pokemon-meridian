@@ -20,7 +20,9 @@ script MeridianCenter_Nurse {
 script MeridianCenter_Keeper {
     lock
     faceplayer
-    if (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("I heard Wingull over the point this morning. I still keep the lamp lit, though. Old habit."))
+    } elif (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
         msgbox(format("NORA sent word. Seven west, none east… I read it twice, just to be sure.\pI'll keep the lamp burning tonight. I don't like to think of anyone out there looking for it."))
     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
         msgbox(format("You got both readings? Wonderful! NORA's by the square in SALTBLOOM TOWN.\pHurry, while the numbers are still fresh in your head!"))
