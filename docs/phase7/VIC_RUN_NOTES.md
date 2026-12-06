@@ -149,6 +149,12 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB31, Surf at Badge 5 (RELEASE=1 ROM ff6f99d6, source a2ececba), installed 12-05.**
+- Renn gives HM03 Surf with the Dock Badge, along with TM03 Water Pulse. Teach it to a Water-type to cross the bays and harbours. If you already have the Badge, talk to Renn again.
+- At Crown Landing, Iona now gives clearance for Hush Trench instead of the HM. A harbour patrol turns you back at the trench until she does. The Lapras gift comes after her clearance.
+- No encounters, levels or parties changed. 18 Surf tables now open at Badge 5 and 3 at Badge 7.
+- Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-fb31/desktop-backup-fb31/`. The guide was rebuilt from FB31.
+
 **FB30, Bellmouth Gym re-tile, EXP trainer cuts, Continue fix (RELEASE=1 ROM 68a62bd0, source 0b27378d), installed 12-05.**
 - Bellmouth Gym re-tiled after Neon's check, with no stray rims in the rock and full rims over every water face. The maze, its walls and the trainers are unchanged.
 - Saving anywhere on Bellmouth Gym's floor now resumes in place. Before, about half the floor sent you to the door on Continue.
