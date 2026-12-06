@@ -164,7 +164,7 @@ script MeridianMoorRoad_DoubleMoorA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_MOOR, MeridianMoorRoad_DoubleMoorIntroA, MeridianMoorRoad_DoubleMoorLost, MeridianMoorRoad_DoubleMoorNotEnough)
     trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_MOOR, MeridianMoorRoad_DoubleMoorRematchIntroA, MeridianMoorRoad_DoubleMoorLost, MeridianMoorRoad_DoubleMoorNotEnough)
     if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
-        msgbox(format("HUGH: Look, the HIGHMOOR signal's blinking again. We watch it every night from here."), MSGBOX_AUTOCLOSE)
+        msgbox(format("HUGH: Look, the HIGHMOOR signal's blinking again.\pWe watch it every night from here."), MSGBOX_AUTOCLOSE)
     } else {
         msgbox(format("HUGH: We used to watch the HIGHMOOR signal blink at night from here."), MSGBOX_AUTOCLOSE)
     }
