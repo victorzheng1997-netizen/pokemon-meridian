@@ -150,6 +150,11 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB37, Ash-Greninja back sprite (RELEASE=1 ROM 1552714c, source 5bfed8f3), installed 12-06.**
+- Ash-Greninja uses the community back sprite Vic picked (red-blue, shuriken on the back), credited in the README (`a1c8f5b7`, `5bfed8f3`). Sol checked normal and shiny Battle Bond in battle, smoke, validator, availability, save lock, text, and Vic's save carry-over at Wrackford Gym (46,20) with two repeat Continues.
+- Guide: types on every trainer Pokémon, default moves for teams with none set, pages for Pokémon outside the dex (Shellder and 98 trainer-only species, legendaries, gift, trade and Frontier Pokémon), Back keeps your place, all sub-area links fixed (132 dead links found by a full crawl), no dashes left (`bdc5b270`, `b267329b`). The build now fails on dead links, bare trainer Pokémon or dashes. Neon is doing a full accuracy sweep and an improvement list.
+- Backups in `.local/qa/claude-fb37/desktop-backup-fb37/` (save d2df8856).
+
 **FB36, Gym teams (RELEASE=1 ROM 12e6e6d4, source c89500c6), installed 12-06.**
 - Run note 14: every Gym junior from Gym 4 on has 3 Pokémon, stair-stepped to their ace, with no repeated species in a Gym and none of their Leader's species. Every junior's Pokémon past its evolution level is evolved (three-stage lines all the way). Coldrun's Sealeo pile is now 24 distinct Ice lines. One off-type: Nico's Azumarill (resists Fighting). Dune has Houndoom.
 - Leaders and bosses evolve at the same levels: Halda's Ampharos and Lanturn, Corwin's Corviknight, Petra's and Brigid's Vanilluxe. Orrin swaps his birds for Dunsparce and Stantler (Hall team too). No levels changed.
