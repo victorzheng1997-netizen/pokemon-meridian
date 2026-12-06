@@ -73,7 +73,7 @@ script MeridianFrostlineTrail_Asta {
 }
 
 text MeridianFrostlineTrail_AstaIntro {
-    format("I brought gloves for myself. I forgot my Roselia has two hands, too.")
+    format("I brought gloves for myself. I forgot my Roserade has two hands, too.")
 }
 
 text MeridianFrostlineTrail_AstaLost {

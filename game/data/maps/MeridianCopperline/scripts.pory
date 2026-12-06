@@ -193,7 +193,7 @@ script MeridianCopperline_Avery {
 }
 
 text MeridianCopperline_AveryIntro {
-    format("My Gligar has been riding the updrafts all morning. It's ready for you!")
+    format("My Gliscor has been riding the updrafts all morning. It's ready for you!")
 }
 
 text MeridianCopperline_AveryLost {

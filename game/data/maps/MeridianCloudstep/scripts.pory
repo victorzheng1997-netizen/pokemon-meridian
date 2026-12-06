@@ -65,7 +65,7 @@ script MeridianCloudstep_Yara {
 }
 
 text MeridianCloudstep_YaraIntro {
-    format("Shh! My Piloswine's napping out of the wind.\p…Oh, now you've woken it. Well, it wants a battle!")
+    format("Shh! My Mamoswine's napping out of the wind.\p…Oh, now you've woken it. Well, it wants a battle!")
 }
 
 text MeridianCloudstep_YaraLost {

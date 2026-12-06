@@ -74,7 +74,7 @@ script MeridianSignalTower_Vera {
 }
 
 text MeridianSignalTower_VeraIntro {
-    format("Every time the thunder rolls, this meter drops to zero and squeals!\pCare to give my Magneton something steadier to lock onto?")
+    format("Every time the thunder rolls, this meter drops to zero and squeals!\pCare to give my Magnezone something steadier to lock onto?")
 }
 
 text MeridianSignalTower_VeraLost {
