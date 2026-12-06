@@ -26,8 +26,8 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 3. **Optional: trade at the east cottage in Seabell Town.**
    Once you have a second Pokémon, trade any Pokémon for a shiny Charmander named Chartard. Its level matches the Pokémon you give, with a minimum of 5.
 4. **Walk east along Route 1 to Lantern Town.**
-   Heal at the Pokémon Center. The angler on Lantern Jetty gives you the Old Rod, and the Survey House has the Itemfinder. Wren in the east house trades Machop for a Route 1 Zigzagoon.
-   Get: Old Rod, Itemfinder
+   Heal at the Pokémon Center. The angler on Lantern Jetty gives you the Old Rod, and the Survey House has the Dowsing Machine. Wren in the east house trades Machop for a Route 1 Zigzagoon.
+   Get: Old Rod, Dowsing Machine
 5. **Read both tide gauges on Route 2 (Lantern Bridge).**
    The west gauge logged crossings, but the east gauge went blank. Pick up the Wailmer Pail on the way.
    Get: Wailmer Pail
@@ -42,9 +42,9 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 
 ## Reed Badge
 
-**What's going on:** The inspection shelf in Tidepool Cave holds a ledger that leads you inland toward the marsh towns.
+**What's going on:** The inspection shelf in Tidepool Cave holds an old survey logbook that leads you inland toward the marsh towns.
 
-1. **Read the ledger in Tidepool Cave and climb to Tidetop Trail.**
+1. **Read the logbook in Tidepool Cave and climb to Tidetop Trail.**
    The ladder is beside the inspection shelf. Grab TM28 Dig along the ridge.
    Get: TM28 Dig
 2. **Get a second partner at Mender's House in Reedcross Village.**
@@ -75,8 +75,8 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 3. **Optional: take on the double battle on the quay.**
    Two Sluice loaders, Bea and Len, stand together on the quay.
    Battle: DOUBLE_SLUICE_CINDER
-4. **Read Rusk's manifest in the Kiln Shed.**
-   The shed is beside the docks. The manifest points to Sluice orders from Bellmouth City and opens Cinder Gym.
+4. **Read Rusk's shipping list in the Kiln Shed.**
+   The shed is beside the docks. The shipping list points to Sluice orders from Bellmouth City and opens Cinder Gym.
    Get: TM61 Will-O-Wisp
 5. **Beat Tilda at Cinder Gym.**
    The Gym is Tilda's Ash Pits. Step into a sand pit to drop to the flues below, and ride a vent to pop back up. Drop through either hall pit, pass the junior buried at the bottom (Asha to the west, Dune to the east), then ride up to a side room where Kit or Pyra guards the next pit. In the upper flues, the vent behind Clay blows you into Tilda's court. Water, Ground and Rock moves work well. Afterward, hop down the ledge by her court to get back to the door. Winning opens the freight gate north onto Kiln Road.
@@ -380,5 +380,5 @@ After the nightmares, Larch's notes place two optional encounters on the open se
 - **Battle Hall and the Battle Frontier:** Crown Landing's Battle Hall previews the Gauntlet, while all seven Battle Frontier facilities operate on Gull's Rest — Battle Dome, Battle Factory, and Battle Pike in Gull's Rest Harbor, and Battle Tower, Battle Arena, Battle Palace, Battle Pyramid, Ranking Hall, and the Exchange Service Corner (BP prizes) on Gull's Rest Heights (see Bosses → Frontier Brains and Shops & Items).
 - **Daily events (once per calendar day):**
   - **Reedbud Town (South Bank Nursery):** Pick up a daily Berry from the nursery keeper.
-  - **Bellmouth City (Clinic):** Check inside for the daily Mass Outbreak report.
+  - **Bellmouth City (Pokémon Center):** Check inside for the daily Mass Outbreak report.
   - **Crown Landing (Market):** Draw a daily Pokémon Lottery Corner ticket at the counter.

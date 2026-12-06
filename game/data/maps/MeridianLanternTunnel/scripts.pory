@@ -31,7 +31,7 @@ text MeridianLanternTunnel_OrloLost {
 }
 
 script MeridianLanternTunnel_Worker {
-    msgbox(format("I swept the narrow cut by the east shelf. Should save you a few steps!\pThe haul road's wider, if you'd rather keep your hands in your pockets."), MSGBOX_NPC)
+    msgbox(format("I swept the narrow path by the east shelf. Should save you a few steps!\pThe main tunnel's wider, if you'd rather have more room."), MSGBOX_NPC)
 }
 
 script MeridianLanternTunnel_SuperPotion {

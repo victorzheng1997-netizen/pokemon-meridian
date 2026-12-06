@@ -28,11 +28,11 @@ text MeridianCinderGym_KitLost {
 
 script MeridianCinderGym_Pyra {
     trainerbattle_single(TRAINER_MERIDIAN_GYM_PYRA, MeridianCinderGym_PyraIntro, MeridianCinderGym_PyraLost)
-    msgbox(format("Numel's part Ground. Water hits it even harder than most Fire types."), MSGBOX_NPC)
+    msgbox(format("TILDA's Numel is part Ground. Water hits it even harder than most Fire types."), MSGBOX_NPC)
 }
 
 text MeridianCinderGym_PyraIntro {
-    format("PYRA: I judge the heat by how close Numel wants to stand. It's got a better nose for the kiln than I do!\pNow let's see how you handle the heat.")
+    format("I judge the heat by how bright Litwick's flame burns. It's got a better feel for the kiln than I do!\pNow let's see how you handle the heat.")
 }
 
 text MeridianCinderGym_PyraLost {
@@ -46,7 +46,7 @@ script MeridianCinderGym_Tilda {
     if (!flag(FLAG_MERIDIAN_CINDER_OVERHEAT_RECEIVED)) {
         call(MeridianCinderGym_GiveTM)
     } else {
-        msgbox(format("BELLMOUTH CITY keeps the shipping records. The freight gate north of the GYM opens for your KILN BADGE.\pFind out who signed those orders."))
+        msgbox(format("BELLMOUTH CITY keeps the shipping records. The gate to KILN ROAD north of the GYM opens for your KILN BADGE.\pFind out who signed those orders."))
     }
     release
 }
@@ -57,7 +57,7 @@ script MeridianCinderGym_TildaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("TILDA: Ha! You kept your head when it got hot. I like that. Hop down the ledge on your way out, will you?\pNow, about that drum. I've seen VANE's seal on invoices from BELLMOUTH CITY.\pYour BADGE opens KILN ROAD. Try the shipping office there."))
+    msgbox(format("TILDA: Ha! You kept your head when it got hot. Hop down the ledge on your way out, will you?\pNow, about that drum. I've seen VANE's seal on shipping papers from BELLMOUTH CITY.\pYour BADGE opens KILN ROAD north of town. Follow it to BELLMOUTH CITY's shipping office."))
     call(MeridianCinderGym_GiveTM)
     release
 }
@@ -74,7 +74,7 @@ script MeridianCinderGym_GiveTM {
 }
 
 text MeridianCinderGym_TildaIntro {
-    format("TILDA: Hear that draft? That's what a kiln should sound like.\pI read the return sheet. I'd replace a bad drum in a heartbeat. A good one? I'd want to know who told me to.\pCome on. Show me what you do when the heat comes up.")
+    format("TILDA: Hear that draft? That's what a kiln should sound like.\pI read the shipping list. I'd replace a bad drum in a heartbeat. But a working one? I'd want to know who ordered that.\pCome on. Show me what you do when the heat comes up.")
 }
 
 text MeridianCinderGym_TildaLost {

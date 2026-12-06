@@ -14,7 +14,7 @@ script MeridianBreakwaterCottage_ChartardTrade {
         release
         end
     }
-    msgbox(format("See my golden Charmander? That's Chartard. I'd trade for any Pokémon you've got. Want to?"), MSGBOX_YESNO)
+    msgbox(format("I've got a golden Charmander named Chartard. I'd trade it for any Pokémon you've got. Want to?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) != YES) {
         release
         end
@@ -27,12 +27,12 @@ script MeridianBreakwaterCottage_ChartardTrade {
     }
     specialvar(VAR_RESULT, ScriptGetPartyMonSpecies)
     if (var(VAR_RESULT) == SPECIES_EGG) {
-        msgbox(format("Oh, an Egg! Keep it warm for me, will you?"))
+        msgbox(format("Oh, that's an Egg! Bring me a hatched Pokémon to trade instead."))
         release
         end
     }
     bufferpartymonnick(STR_VAR_1, VAR_0x8004)
-    msgbox(format("Trade {STR_VAR_1} for Chartard? Anything it's holding comes with it."), MSGBOX_YESNO)
+    msgbox(format("Trade {STR_VAR_1} for Chartard? If {STR_VAR_1} is holding an item, the item goes too."), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         specialvar(VAR_RESULT, MeridianTradeChartard)
         if (var(VAR_RESULT) == TRUE) {

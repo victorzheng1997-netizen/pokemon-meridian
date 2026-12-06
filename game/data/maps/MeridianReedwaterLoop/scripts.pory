@@ -5,7 +5,7 @@ script MeridianReedwaterLoop_WestWarden {
 }
 
 script MeridianReedwaterLoop_EastWarden {
-    msgbox(format("The old weir still catches the current. I nearly lost my boots checking it!\pISLA lets REED BADGE holders through. Come back when you've earned yours!"), MSGBOX_NPC)
+    msgbox(format("The old stone dam still catches the current. I nearly lost my boots checking it!\pISLA lets REED BADGE holders through. Come back when you've earned yours!"), MSGBOX_NPC)
 }
 
 script MeridianReedwaterLoop_WestSign {
@@ -17,7 +17,7 @@ script MeridianReedwaterLoop_EastSign {
 }
 
 script MeridianReedwaterLoop_WeirSign {
-    msgbox(format("WEIR POOL\pThese stones slow the water so the reeds can take root. Please leave them where they lie."), MSGBOX_SIGN)
+    msgbox(format("WEIR POOL\pThis low stone dam slows the water so the reeds can grow. Please leave the stones alone."), MSGBOX_SIGN)
 }
 
 script MeridianReedwaterLoop_Moss {
@@ -27,7 +27,7 @@ script MeridianReedwaterLoop_Moss {
 }
 
 text MeridianReedwaterLoop_MossIntro {
-    format("A Wooper followed my line all the way to the pier. Now it follows me home, too!")
+    format("A Tympole followed my line all the way to the pier. Now it follows me home, too!")
 }
 
 text MeridianReedwaterLoop_MossLost {

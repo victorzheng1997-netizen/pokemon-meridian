@@ -28,7 +28,7 @@ script MeridianOldQuarryRoad_Foreman {
     lock
     faceplayer
     if (!flag(FLAG_BADGE03_GET)) {
-        msgbox(format("The quarry crew knocked off years ago. I still check the haul road every morning.\pShow me your KILN BADGE and I'll let you through."), MSGBOX_DEFAULT)
+        msgbox(format("The quarry crew packed up years ago, but I still check this road every morning.\pShow me your KILN BADGE and I'll let you through."), MSGBOX_DEFAULT)
     } elif (!flag(FLAG_ITEM_MERIDIAN_QUARRY_FOREMAN_REPEL)) {
         msgbox(format("The road's clear, but the grass by the old winch is crawling. Take this for the walk."), MSGBOX_DEFAULT)
         giveitem(ITEM_SUPER_REPEL)
@@ -66,7 +66,7 @@ script MeridianOldQuarryRoad_Dene {
 }
 
 text MeridianOldQuarryRoad_DeneIntro {
-    format("I bet my Mudbray a whole apple we could get a cart up here. Look at him. He's still waiting for the apple!")
+    format("I bet my Numel a whole apple we could get a cart up here. Look at him. He's still waiting for the apple!")
 }
 
 text MeridianOldQuarryRoad_DeneLost {
@@ -124,7 +124,7 @@ script MeridianOldQuarryRoad_HaulSign {
 }
 
 script MeridianOldQuarryRoad_CoveSign {
-    msgbox(format("KILN COVE\pOn a clear day you can watch the boats round the stacks."), MSGBOX_SIGN)
+    msgbox(format("KILN COVE\pOn a clear day you can watch the boats sail past the sea rocks."), MSGBOX_SIGN)
 }
 
 text MeridianOldQuarryRoad_LorneRematchIntro {
@@ -169,7 +169,7 @@ text MeridianOldQuarryRoad_DoubleQuarryIntroB {
 }
 
 text MeridianOldQuarryRoad_DoubleQuarryLost {
-    format("DASH: Dot, dot, dash... That spells defeat!")
+    format("DASH: Dot, dot, dash… That spells defeat!")
 }
 
 text MeridianOldQuarryRoad_DoubleQuarryNotEnough {

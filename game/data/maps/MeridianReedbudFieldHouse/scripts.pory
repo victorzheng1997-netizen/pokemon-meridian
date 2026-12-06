@@ -10,12 +10,12 @@ script MeridianReedbudFieldHouse_Wren {
             msgbox(format("WREN: ISLA's Shroomish likes a long match. Bring a partner that can hit Grass types hard."))
         }
     } else {
-        msgbox(format("WREN: My Starly flew TIDETOP TRAIL so often I could hear when it learned Wing Attack. The whole hedge jumped.\pYou're training for ISLA? Take these. The clinic's just west of here."))
+        msgbox(format("WREN: My Starly flew TIDETOP TRAIL so often I could hear when it learned Wing Attack. The whole hedge jumped.\pTraining for ISLA? Take these. The Pokémon Center's just west of here."))
         giveitem(ITEM_SUPER_POTION, 2)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_FIELD_HOUSE_SUPPLIES)
         } else {
-            msgbox("WREN: I'll keep the bottles here.")
+            msgbox(format("WREN: Your Bag's full. I'll keep the bottles here for you."))
         }
     }
     release

@@ -10,7 +10,7 @@ script MeridianLanternTown_Angler {
     if (flag(FLAG_MERIDIAN_OLD_ROD_RECEIVED)) {
         msgbox(format("I tried fishing from the beach once. Spent the whole morning catching my own boot."))
     } else {
-        msgbox(format("See that float? I've been watching it since breakfast. I could use another pair of eyes! Here, take my OLD ROD. When you get a bite, reel it in quick!"))
+        msgbox(format("I've been watching this water since breakfast. I could use another pair of eyes!\pHere, take my Old Rod. When you get a bite, reel it in quick."))
         checkitemspace(ITEM_OLD_ROD, 1)
         if (var(VAR_RESULT) == TRUE) {
             giveitem(ITEM_OLD_ROD)
@@ -18,7 +18,7 @@ script MeridianLanternTown_Angler {
                 setflag(FLAG_MERIDIAN_OLD_ROD_RECEIVED)
             }
         } else {
-            msgbox(format("Your BAG's packed solid. I'll keep the rod right here."))
+            msgbox(format("Your Bag's packed solid. I'll keep the rod right here."))
         }
     }
     release
@@ -33,7 +33,7 @@ script MeridianLanternTown_YoungerKid {
 }
 
 script MeridianLanternTown_Passerby {
-    msgbox(format("Heading east? Follow this road straight onto LANTERN BRIDGE. The CENTER's right here if your Pokémon need a breather."), MSGBOX_NPC)
+    msgbox(format("Looking for the lamp keeper? He's inside the Pokémon Center, under the red roof.\pHeading east? This road runs straight onto LANTERN BRIDGE."), MSGBOX_NPC)
 }
 
 script MeridianLanternTown_TownSign {
@@ -41,7 +41,7 @@ script MeridianLanternTown_TownSign {
 }
 
 script MeridianLanternTown_LampSign {
-    msgbox("SIGNAL LAMP\nMind your step on the headland.", MSGBOX_SIGN)
+    msgbox("SIGNAL LAMP\nMind your step on the rocky point.", MSGBOX_SIGN)
 }
 
 script MeridianLanternTown_JettySign {
@@ -53,5 +53,5 @@ script MeridianLanternTown_SignalLamp {
 }
 
 script MeridianLanternTown_TunnelGuard {
-    msgbox(format("Sorry, the quarry carts stopped running when the rock started coming down. It's not safe in there!\pCome back with the SHOAL BADGE, and I'll know you can handle yourself."), MSGBOX_NPC)
+    msgbox(format("Sorry, rocks started falling in LANTERN TUNNEL. Even the quarry carts had to stop. It's not safe in there!\pCome back with the SHOAL BADGE, and I'll know you can handle yourself."), MSGBOX_NPC)
 }

@@ -16,7 +16,7 @@ STUCK_STEPS = {
         {"title": "Reaching Tidetop Trail", "steps": [
             "You need the Shoal Badge from Gemma in Saltbloom Gym first.",
             "Walk to the inspection shelf. With the badge, the crew lets you up.",
-            "Read the survey ledger on the shelf.",
+            "Read the survey logbook on the shelf.",
             "Climb the ladder beside it. It comes out on Tidetop Trail, which leads east to Reedcross Village.",
         ]},
     ],
@@ -38,7 +38,7 @@ STUCK_STEPS = {
     "MeridianCinderQuay": [
         {"title": "Opening Cinder Gym", "steps": [
             "Go into the Kiln Shed beside the docks. TM61 Will-O-Wisp is inside.",
-            "Read Rusk's shipping manifest in the shed. It points to Sluice orders from Bellmouth City and opens Cinder Gym.",
+            "Read Rusk's shipping list in the shed. It points to Sluice orders from Bellmouth City and opens Cinder Gym.",
         ]},
         {"title": "The Cinder Gym sand pits", "steps": [
             "Step into a sand pit to drop to the flues below. A vent down there blows you back up to the same spot.",
@@ -88,7 +88,7 @@ STUCK_STEPS = {
             "Enter Relay HQ. On 1F, press the big LOBBY SHORTCUT switch to open the blast door.",
             "Go down to B1F. Step on the green button: the green barriers drop and the blue one rises. TM24 Thunderbolt is on the switch floor.",
             "Beat Vern, then Rusk. Use the console behind him to put the room power on and let the worker leave. Use the console again to restore the street feed and print the power log.",
-            "Outside, reset the three tram relays: beside the clinic, beside the tram station and in the east yard.",
+            "Outside, reset the three tram relays: beside the Pokémon Center, beside the tram station and in the east yard.",
             "Step through the red door at the lower depot to ride up. The red door under the green roof up top rides back down.",
         ]},
         {"title": "Copperhold Gym", "steps": [

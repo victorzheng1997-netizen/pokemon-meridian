@@ -19,7 +19,7 @@ script MeridianCinderGym_Clay {
 }
 
 text MeridianCinderGym_ClayIntro {
-    format("CLAY: Salandit loves it down here in the warm sand. Charmeleon just wants to get back to the kiln!\pLet's see which one makes you sweat.")
+    format("Salandit loves it down here in the warm sand. Charmeleon just wants to get back to the kiln!\pLet's see which one makes you sweat.")
 }
 
 text MeridianCinderGym_ClayLost {
@@ -32,7 +32,7 @@ script MeridianCinderGymB1F_Asha {
 }
 
 text MeridianCinderGymB1F_AshaIntro {
-    format("ASHA: Got you! The sand was starting to tickle.")
+    format("Got you! The sand was starting to tickle.")
 }
 
 text MeridianCinderGymB1F_AshaLost {
@@ -45,7 +45,7 @@ script MeridianCinderGymB1F_Dune {
 }
 
 text MeridianCinderGymB1F_DuneIntro {
-    format("DUNE: Phew! I can stoke a kiln all day, but hiding in this sand is hot work!")
+    format("Phew, I can stoke a kiln all day, but hiding in this sand is hot work!")
 }
 
 text MeridianCinderGymB1F_DuneLost {

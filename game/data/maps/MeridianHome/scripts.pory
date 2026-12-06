@@ -7,14 +7,14 @@ script MeridianHome_Mara {
         call(Common_EventScript_OutOfCenterPartyHeal)
         incrementgamestat(GAME_STAT_RESTED_AT_HOME)
         if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-            msgbox(format("AUNT JUNE: Your mom's boat came in safe last night. I watched her tie up from the quay.\pShe's been asking all about you!"))
+            msgbox(format("AUNT JUNE: There, all rested. Oh, and your mom's boat came in safe last night! I watched her tie up at the pier.\pShe's been asking all about you."))
         } elif (flag(FLAG_BADGE01_GET)) {
-            msgbox(format("AUNT JUNE: Look at that BADGE! Your partner looks proud enough to burst.\pCome in. You've both earned a rest."))
+            msgbox(format("AUNT JUNE: Look at you, with BADGES and everything! Your team looks proud enough to burst.\pThere, all rested up. Come home whenever you need a breather."))
         } else {
             msgbox(format("AUNT JUNE: There! You two look much better. Come home whenever you need a rest."))
         }
     } else {
-        msgbox(format("AUNT JUNE: Morning, sleepyhead! Your mom's boat is due home this week. A long cargo run, that one.\pOh, and PROF. LARCH came knocking before I'd even put the kettle on! His lab's just north of the beacon square. Go see what's got him up so early."))
+        msgbox(format("AUNT JUNE: Morning, sleepyhead! Your mom's cargo boat is due home this week.\pPROF. LARCH came knocking before I'd even put the kettle on.\pHis lab's the big building just north of the beacon. Go see what he needs."))
     }
     release
 }

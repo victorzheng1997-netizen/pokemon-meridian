@@ -14,7 +14,7 @@ mapscripts MeridianBellmouth_MapScripts {
 }
 
 script MeridianBellmouth_Welcome {
-    msgbox(format("BELLMOUTH CITY\pFollow KILN AVENUE to the harbor.\pClinic just north. GYM east along Garden Row."), MSGBOX_SIGN)
+    msgbox(format("BELLMOUTH CITY\pFollow KILN AVENUE north to the harbor.\pPokémon Center just north. GYM east along Garden Row."), MSGBOX_SIGN)
 }
 
 script MeridianBellmouth_OfficeSign {
@@ -31,7 +31,7 @@ script MeridianBellmouth_Lookout {
 
 script MeridianBellmouth_FoghornSign {
     if (!flag(FLAG_BADGE04_GET)) {
-        msgbox(format("FOGHORN WALK\pThis cut is closed in fog. SIGNAL BADGE holders may pass."), MSGBOX_SIGN)
+        msgbox(format("FOGHORN WALK\pThis road is closed in fog. SIGNAL BADGE holders may pass."), MSGBOX_SIGN)
     } elif (!flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("FOGHORN WALK\pAsk PELL at the shipping office about the missing return."), MSGBOX_SIGN)
     } else {
@@ -57,7 +57,7 @@ script MeridianBellmouth_DockWatch {
         msgbox(format("Fog's swallowed the harbor mouth again. Hold still a second.\pThree rings and you know there's a boat coming, even if you can't see the bow."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("Heading on to WRACKFORD?\nTake a day first!\pThe CLAY RIDGES reserve is just\nsouth, at the east end of CLAYTURN.\pFolks say a DRATINI swims there!\pAnd our museum can bring an old\nfossil back to life."))
+            msgbox(format("Heading on to WRACKFORD PORT? Take a day first!\pThe CLAY RIDGES reserve is just south, at the east end of CLAYTURN TOWN.\pFolks say a Dratini swims there!\pAnd our museum can bring an old fossil back to life."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("WRACKFORD PORT? Put that manifest somewhere dry. Last time I went down there, the crew didn't even look up when the water hit their knees."))
@@ -71,7 +71,7 @@ script MeridianBellmouth_FerrySign {
 }
 
 script MeridianBellmouth_StoreSign {
-    msgbox(format("DEPARTMENT STORE\n1F: Balls and medicine\p2F: Harbor and field supplies"), MSGBOX_SIGN)
+    msgbox(format("BELLMOUTH DEPARTMENT STORE\n1F: Poké Mart (Balls and medicine)\p2F: TMs and field supplies"), MSGBOX_SIGN)
 }
 
 script MeridianBellmouth_MuseumSign {
@@ -87,7 +87,7 @@ script MeridianBellmouth_NameRaterSign {
 }
 
 script MeridianBellmouth_ClinicSign {
-    msgbox(format("BELLMOUTH CLINIC\nPokémon care and storage"), MSGBOX_SIGN)
+    msgbox(format("BELLMOUTH POKéMON CENTER\nHeal your Pokémon and use the PC!"), MSGBOX_SIGN)
 }
 
 script MeridianBellmouth_Jo {
@@ -190,7 +190,7 @@ script MeridianBellmouth_Hett {
     lock
     faceplayer
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("Count with me. One, two, three. Now let the air go quiet so we can hear if they answer."))
+        msgbox(format("Count with me. One, two, three. Now let the air settle so we can hear if they answer."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
             msgbox(format("ORRIN's practice call is short then long. Out here, three rings means a boat's coming in."))
@@ -292,7 +292,7 @@ script MeridianBellmouth_Leni {
             msgbox(format("You nicked a knee on the rail? Get it looked at before you go up those stairs."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("Out on FOGHORN WALK, you won't find a counter when you want one."))
+            msgbox(format("Out on FOGHORN WALK, you won't find a shop when you need one."))
         }
     }
     release
@@ -337,7 +337,7 @@ script MeridianBellmouth_Ruth {
         msgbox(format("I take the cliff road when I can see my feet. Today I stopped where I could still see that sign."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
-            msgbox(format("They'll check your SIGNAL BADGE at the cut. I hope you like walking in fog."))
+            msgbox(format("They'll check your SIGNAL BADGE at the cliff road. I hope you like walking in fog."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
             msgbox(format("PELL says stay on the crest. I'd take his word for it, even if you can see a shortcut."))
@@ -372,9 +372,9 @@ script MeridianBellmouth_PellOutside {
         msgbox(format("PELL: Oh, thank goodness. I was about to go in after you. I'd got as far as holding the door. Twice.\pDid you say the line went dead? Then we haven't got till morning."))
         checkplayergender
         if (var(VAR_RESULT) == FEMALE) {
-            msgbox(format("PELL: Take FOGHORN WALK east. Stay on the crest. It takes you to WRACKFORD PORT.\p{RIVAL} went to the dry dock. He said he was only going to look. You know what he's like. Please catch up with him."))
+            msgbox(format("PELL: Take FOGHORN WALK east along the high road. It leads straight to WRACKFORD PORT.\p{RIVAL} went to the dry dock. He said he was only going to look. Please catch up with him."))
         } else {
-            msgbox(format("PELL: Take FOGHORN WALK east. Stay on the crest. It takes you to WRACKFORD PORT.\p{RIVAL} went to the dry dock. She said she was only going to look. You know what she's like. Please catch up with her."))
+            msgbox(format("PELL: Take FOGHORN WALK east along the high road. It leads straight to WRACKFORD PORT.\p{RIVAL} went to the dry dock. She said she was only going to look. Please catch up with her."))
         }
         setflag(FLAG_MERIDIAN_SLUICE_PELL_BRIEFED)
     }

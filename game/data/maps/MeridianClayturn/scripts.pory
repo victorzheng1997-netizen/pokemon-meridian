@@ -27,7 +27,7 @@ mapscripts MeridianClayturn_MapScripts {
 }
 
 script MeridianClayturn_Arrival {
-    msgbox(format("CLAYTURN TOWN\nPublic road to BELLMOUTH CITY."), MSGBOX_SIGN)
+    msgbox(format("CLAYTURN TOWN\nFollow the road north to BELLMOUTH CITY."), MSGBOX_SIGN)
 }
 
 script MeridianClayturn_South {
@@ -39,7 +39,7 @@ script MeridianClayturn_Yard {
 }
 
 script MeridianClayturn_Tally {
-    msgbox(format("CART TALLY\nTwo loads of clay. One load of bricks.\pThe steward has underlined the last column: Keep a copy for the harbor."), MSGBOX_SIGN)
+    msgbox(format("CART TALLY\nTwo loads of clay. One load of bricks.\pA note at the bottom is underlined: Keep a copy for the harbor."), MSGBOX_SIGN)
 }
 
 script MeridianClayturn_Scale {
@@ -101,19 +101,19 @@ script MeridianClayturn_DayCareKeeper {
     }
     lock
     faceplayer
-    msgbox(format("DITTO's made friends with just about everyone here.\pWould you take it out to meet a few more?"), MSGBOX_YESNO)
+    msgbox(format("Ditto's made friends with just about everyone here.\pWould you take it out to meet a few more?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         setvar(VAR_0x8006, SPECIES_DITTO)
         givemon(SPECIES_DITTO, 25)
         if (var(VAR_RESULT) == MON_CANT_GIVE) {
-            msgbox(format("Oh, your party and BOXES are full. DITTO can wait here a while."))
+            msgbox(format("Oh, your party and BOXES are full. Ditto can wait here a while."))
         } else {
             setflag(FLAG_MERIDIAN_GIFT_DITTO)
             call(MeridianGift_Received)
-            msgbox(format("Leave DITTO here with a partner sometime. You might come back to find an EGG!"))
+            msgbox(format("Leave Ditto here with a partner sometime. You might come back to find an Egg!"))
         }
     } else {
-        msgbox(format("All right. DITTO doesn't mind. It's happy as anything here."))
+        msgbox(format("All right. Ditto doesn't mind. It's happy as anything here."))
     }
     release
 }

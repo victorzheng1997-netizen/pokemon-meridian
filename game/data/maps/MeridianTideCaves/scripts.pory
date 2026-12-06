@@ -19,7 +19,7 @@ script MeridianTideCaves_Reeve {
 }
 
 text MeridianTideCaves_ReeveIntro {
-    format("The tide's out. Time to see if\nyou can budge my Geodude!")
+    format("The tide's out! Time to see if you can budge my Nosepass!")
 }
 
 text MeridianTideCaves_ReeveLost {
@@ -55,7 +55,7 @@ script MeridianTideCaves_Warden {
 }
 
 script MeridianTideCaves_TideMarks {
-    msgbox(format("Dark bands mark old water levels. The newest stops below a narrow channel in the rock."), MSGBOX_SIGN)
+    msgbox(format("Dark stripes on the rock show how high the water used to reach. The newest one stops below a narrow crack."), MSGBOX_SIGN)
 }
 
 script MeridianTideCaves_ShelfCache {
@@ -63,7 +63,7 @@ script MeridianTideCaves_ShelfCache {
     if (flag(FLAG_MERIDIAN_TIDE_CACHE)) {
         msgbox(format("The survey crew's dry shelf. The tin is empty."), MSGBOX_SIGN)
     } else {
-        msgbox(format("A dry tin holds berries and a note: FOR THE NEXT SURVEY CREW."), MSGBOX_SIGN)
+        msgbox(format("A dry tin holds Berries and a note: FOR THE NEXT SURVEY CREW."), MSGBOX_SIGN)
         giveitem(ITEM_ORAN_BERRY, 3)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_TIDE_CACHE)
@@ -75,7 +75,7 @@ script MeridianTideCaves_ShelfCache {
 
 script MeridianTideCaves_FenrowLedger {
     lock
-    msgbox(format("A ledger is tucked under the rock.\pREEDBUD TOWN\nNew gauge fitted. No marks since.\pA note in the margin reads: Keep the old drum. Compare it at the SLUICE WORKS.\pA ladder beside the ledger leads up to TIDETOP TRAIL."), MSGBOX_SIGN)
+    msgbox(format("An old survey logbook is tucked under the rock.\pREEDBUD TOWN: New gauge fitted. No marks since.\pA note on the side says: Keep the old drum. Check it at the SLUICE WORKS.\pA ladder beside the logbook leads up to TIDETOP TRAIL. REEDBUD TOWN is east from there."), MSGBOX_SIGN)
     setflag(FLAG_MERIDIAN_LEDGER_READ)
     release
 }

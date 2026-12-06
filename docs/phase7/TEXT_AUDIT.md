@@ -24,6 +24,7 @@ Vic chose Claude's edits over Neon's first drafts as the voice for every chapter
 
 - **Explain a word once,** where the player first meets it. Later lines just use it.
 - **Short, eerie lines stay short.** A gauge sign can be two plain sentences.
+- **No em dashes or en dashes, ever** (Vic). The game font can't print them. Use a full stop, a comma or a new sentence.
 - **At most one "!" per text box.**
 - **No new lore.** If a line needs a fact, take it from `docs/STORY.md`.
 - **Every next-step line names the place and the direction:** "Follow it east to REEDBUD TOWN."

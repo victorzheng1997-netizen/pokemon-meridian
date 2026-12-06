@@ -6,7 +6,7 @@ script MeridianBellmouthOffice_Pell {
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("PELL: WRACKFORD PORT, berth three. You found the carbon copy yourself, remember?\pI mean, if anyone asks. Please."))
     } else {
-        msgbox(format("PELL: Careful! That ink's wet. You're from CINDER QUAY? Quick, put your receipt beside mine.\pSame crates. See the numbers? SLUICE told me to write SCRAP. I did. They took the carbon copy across HARBOR STREET.\pGo to the SLUICE FIELD OFFICE. Ask at the desk first, please. I don't want them to see me go back in there."))
+        msgbox(format("PELL: Careful, that ink's wet! From CINDER QUAY? Put your receipt beside mine.\pSame crates, same numbers. SLUICE told me to write SCRAP, so I did. Then they took the carbon copy, the sheet underneath.\pHead south to the SLUICE FIELD OFFICE, west of the GYM. Ask at the desk first, please. I don't want them seeing me go back in."))
     }
     release
 }
@@ -15,6 +15,6 @@ script MeridianBellmouthOffice_Records {
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("The public log now reads WRACKFORD PORT, BERTH THREE. The original entry was crossed out."), MSGBOX_SIGN)
     } else {
-        msgbox(format("A shipping sheet is drying beside the ledger.\pA note in the margin reads: Loose GREAT BALL sample, east parcel stack."), MSGBOX_SIGN)
+        msgbox(format("A shipping sheet is drying beside the logbook.\pA side note reads: Loose Great Ball sample by the east parcels."), MSGBOX_SIGN)
     }
 }

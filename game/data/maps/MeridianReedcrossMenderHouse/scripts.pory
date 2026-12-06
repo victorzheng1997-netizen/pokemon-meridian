@@ -73,7 +73,7 @@ script(local) MeridianReedcrossMenderHouse_GiveStarter {
 }
 
 script(local) MeridianReedcrossMenderHouse_ChooseAbility {
-    message(format("Before you two set off, which ability suits your new partner?"))
+    message(format("Before you two set off, which Ability suits your new partner?"))
     waitmessage
     switch (var(VAR_0x8006)) {
         case SPECIES_TREECKO:

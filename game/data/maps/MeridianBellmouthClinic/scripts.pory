@@ -19,9 +19,9 @@ script MeridianBellmouthClinic_Nurse {
             msgbox(format("Come in out of the fog. Oh, and word from the trail!\pThere are lots of {STR_VAR_1} on {STR_VAR_2} today."))
             setflag(FLAG_MERIDIAN_DAILY_OUTBREAK_REPORTED)
         }
-        msgbox(format("Shall I rest your Pokémon?"), MSGBOX_YESNO)
+        msgbox(format("Would you like to rest your Pokémon?"), MSGBOX_YESNO)
     } else {
-        msgbox(format("Come in out of the fog. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+        msgbox(format("Come in out of the fog. Would you like to rest your Pokémon?"), MSGBOX_YESNO)
     }
     if (var(VAR_RESULT) == YES) {
         closemessage

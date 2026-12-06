@@ -71,7 +71,7 @@ script MeridianBrackish_FisherBram {
 }
 
 text MeridianBrackish_FisherBramIntro {
-    format("My line's been still all morning. Bet my Shellos could use a little exercise.")
+    format("My line's been still all morning. Bet my Tympole could use a little exercise.")
 }
 
 text MeridianBrackish_FisherBramLost {

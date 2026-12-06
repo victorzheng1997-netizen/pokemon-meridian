@@ -79,7 +79,7 @@ script MeridianBellmouthGym_Rue {
 }
 
 text MeridianBellmouthGym_RueIntro {
-    format("RUE: My Taillow knows these turns by heart. Even in pea soup, she never clips a wing!")
+    format("My Taillow knows these turns by heart. Even in thick fog, she never clips a wing!")
 }
 
 text MeridianBellmouthGym_RueLost {
@@ -92,7 +92,7 @@ script MeridianBellmouthGym_Nico {
 }
 
 text MeridianBellmouthGym_NicoIntro {
-    format("NICO: I log every boat that makes it in. Tonight I'll put our battle down too!")
+    format("I log every boat that makes it in. Tonight I'll put our battle down too!")
 }
 
 text MeridianBellmouthGym_NicoLost {
@@ -130,7 +130,7 @@ script(local) MeridianBellmouthGym_ShippingLead {
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("Berth three. That's across the mouth of the harbor. Take PELL's lead east through FOGHORN WALK. The cliff road goes straight to WRACKFORD PORT."))
     } else {
-        msgbox(format("CINDER QUAY sent the crates? Go next door. PELL keeps the returns in the shipping office. He'll know what to look for."))
+        msgbox(format("CINDER QUAY sent the crates? Try the shipping office northwest of here. PELL keeps the returns there. He'll know what to look for."))
     }
     return
 }
@@ -160,7 +160,7 @@ script MeridianBellmouthGym_Fia {
 }
 
 text MeridianBellmouthGym_FiaIntro {
-    format("FIA: Is that you, BRAMLEY? Oh! A challenger! Swablu, over here!")
+    format("Is that you, BRAMLEY? Oh, a challenger! Swablu, over here.")
 }
 
 text MeridianBellmouthGym_FiaLost {
@@ -173,7 +173,7 @@ script MeridianBellmouthGym_Bramley {
 }
 
 text MeridianBellmouthGym_BramleyIntro {
-    format("BRAMLEY: I've tied knots since I was knee-high. Let's see if I can untangle this battle.")
+    format("I've tied knots since I was knee-high. Let's see if I can untangle this battle.")
 }
 
 text MeridianBellmouthGym_BramleyLost {

@@ -38,7 +38,7 @@ script MeridianLab_Sedge {
     if (flag(FLAG_IS_CHAMPION)) {
         call(MeridianLab_Survey)
     } elif (flag(FLAG_BADGE03_GET)) {
-        msgbox(format("LARCH: I keep thinking about the names on those forms. You don't sign off on a working drum by mistake.\pKeep following SLUICE RECLAMATION's paperwork, {PLAYER}. I'll watch the gauges here."))
+        msgbox(format("LARCH: I keep thinking about the names on those forms. You don't swap out a working drum by mistake.\pKeep following that trail, {PLAYER}. I'll watch the gauges here."))
     } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
         msgbox(format("LARCH: Both of them still worked? Both?! One bad reading, I could forgive. But two? Something doesn't add up.\pTake that to TILDA at the CINDER QUAY GYM. She knows what good equipment sounds like."))
     } elif (flag(FLAG_BADGE02_GET)) {
@@ -50,16 +50,16 @@ script MeridianLab_Sedge {
     } elif (flag(FLAG_BADGE01_GET)) {
         msgbox(format("LARCH: The SHOAL BADGE! Look at it shine! Don't put it away just yet. The warden at TIDEPOOL CAVE will want to see it.\pThe ledger's up on the high shelf. I can't wait to hear what's in it!"))
     } elif (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
-        msgbox(format("LARCH: Seven to the west… and none to the east? Not one? Even on a bad morning, the east gauge catches something!\pGEMMA knows TIDEPOOL CAVE inside and out. Earn her BADGE, then ask her about the survey shelf."))
+        msgbox(format("LARCH: Seven to the west… and none to the east? Not one? Even on a bad morning, the east gauge marks something!\pGEMMA runs the GYM in SALTBLOOM TOWN. Earn her BADGE, and you can check the old survey logbook in TIDEPOOL CAVE."))
     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("LARCH: Go find NORA by the square in SALTBLOOM TOWN. Her eyes are much sharper than mine on a ribbon.\pDon't tell her I said so!"))
+        msgbox(format("LARCH: Go find NORA by the square in SALTBLOOM TOWN. She reads a gauge better than I do.\pDon't tell her I said so!"))
     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD) || flag(FLAG_MERIDIAN_WEST_GAUGE_READ) || flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("LARCH: One ribbon isn't enough. Without both, I'm only guessing!\pThere's a gauge at each end of the bridge on ROUTE 2. Take both readings to NORA in SALTBLOOM TOWN."))
+        msgbox(format("LARCH: I need readings from both ends of the bridge. With only one, I'm guessing!\pThere's a tide gauge at each end of the bridge on ROUTE 2, east of LANTERN TOWN. Take both readings to NORA in SALTBLOOM TOWN."))
     } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
         msgbox(format("LARCH: The keeper at LANTERN CENTER hears every cry on that road. Ask what they heard last night!\pJust follow ROUTE 1 east."))
     } elif (flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("LARCH: {RIVAL}'s waiting by the east gate. Say hello on your way out!"))
-        msgbox(format("LARCH: Every knack has its uses. It's how you use it that counts."))
+        msgbox(format("LARCH: {RIVAL}'s waiting on the east road. Say hello on your way out!"))
+        msgbox(format("LARCH: Every Ability has its uses. It's how you use it that counts."))
     } else {
         call(MeridianLab_OpeningBrief)
     }
@@ -68,7 +68,7 @@ script MeridianLab_Sedge {
 
 script(local) MeridianLab_OpeningBrief {
     if (var(VAR_TEMP_1) == 0) {
-        msgbox(format("LARCH: Ah, {PLAYER}! The Wingull have gone quiet… and every storm gauge on the coast has gone blank.\pWith your mom's boat due this week, I don't like it one bit.\pI can't leave the receiver. Will you walk the coast and read the gauges for me? Start at LANTERN CENTER. Ask the keeper what they heard last night.\pYou'll want a partner for the road. Go on, meet all three!"))
+        msgbox(format("LARCH: Ah, {PLAYER}! The Wingull have gone quiet… and every tide gauge on the coast has gone blank.\pEach gauge has a pen that marks a turning paper drum all night. A blank drum means something's wrong.\pWith your mom's boat due this week, I don't like it one bit.\pI have to stay by my radio. Will you check the gauges for me? Go east along ROUTE 1 to LANTERN TOWN, and ask the lamp keeper at the Pokémon Center.\pYou'll want a partner for the road. Go on, meet all three!"))
         setvar(VAR_TEMP_1, 1)
     }
 }
@@ -127,22 +127,22 @@ script MeridianLab_Froakie {
 // Species in VAR_0x8006. Return the chosen ability slot in VAR_0x8007.
 script(local) MeridianLab_ChooseAbility {
     bufferspeciesname(STR_VAR_1, VAR_0x8006)
-    msgbox(format("LARCH: One more thing. Every Pokémon has its own knack, and {STR_VAR_1} can have one of two."))
+    msgbox(format("LARCH: One more thing. Every Pokémon has an Ability, and {STR_VAR_1} can have one of two."))
     switch (var(VAR_0x8006)) {
         case SPECIES_TURTWIG:
             msgbox(format("Overgrow powers up its Grass moves when it's in a pinch.\pShell Armor keeps foes from landing critical hits on it."))
         case SPECIES_FENNEKIN:
-            msgbox(format("Blaze powers up its Fire moves when it's in a pinch.\pMagician lets it snatch a foe's held item when it lands a hit, as long as it isn't holding one itself.\pJust watch what it grabs. A Pokémon holding an Everstone won't evolve!"))
+            msgbox(format("Blaze powers up its Fire moves when it's in a pinch.\pMagician lets it take a foe's held item when it lands a hit, if it isn't holding one already.\pJust watch what it grabs. A Pokémon holding an Everstone won't evolve!"))
         case SPECIES_FROAKIE:
             msgbox(format("Torrent powers up its Water moves when it's in a pinch.\pProtean changes its type to match its move, once each time it comes out."))
             if (!flag(FLAG_SYS_POKEMON_GET)) {
-                msgbox(format("When it evolves into Greninja, that knack becomes Battle Bond, and it grows stronger after it knocks out a foe."))
+                msgbox(format("When it evolves into Greninja, Protean becomes Battle Bond, and it grows stronger after it knocks out a foe."))
             }
     }
 
     setvar(VAR_RESULT, MULTI_B_PRESSED)
     while (var(VAR_RESULT) == MULTI_B_PRESSED) {
-        message(format("Which knack suits you?"))
+        message(format("Which Ability suits you?"))
         waitmessage
         switch (var(VAR_0x8006)) {
             case SPECIES_TURTWIG:
@@ -198,12 +198,12 @@ script(local) MeridianLab_FinishChoice {
     removeobject(LOCALID_MERIDIAN_FROAKIE)
     giveitem(ITEM_POKE_BALL, 10)
     giveitem(ITEM_POTION, 3)
-    msgbox(format("LARCH: And this is for you: your very own Pokédex!\pFill it with whatever you find out there. Big ones, small ones, strange ones. Especially the strange ones!\p{RIVAL}'s waiting by the east gate. Off you go!"))
+    msgbox(format("LARCH: And this is for you: your very own Pokédex!\pFill it with whatever you find out there. Big ones, small ones, strange ones. Especially the strange ones!\p{RIVAL}'s waiting on the east road. Off you go!"))
     return
 }
 
 script MeridianLab_Log {
-    msgbox(format("Gauge 03. Yesterday, 05:40.\nLast mark before the ribbon fell quiet."), MSGBOX_SIGN)
+    msgbox(format("Gauge 03. Yesterday, 05:40.\pThe last mark before the paper went blank."), MSGBOX_SIGN)
 }
 
 script(local) MeridianLab_Survey {
@@ -213,7 +213,7 @@ script(local) MeridianLab_Survey {
         if (var(VAR_RESULT) == FALSE) {
             giveitem(ITEM_MERIDIAN_SURVEY_LOG)
             if (var(VAR_RESULT) != TRUE) {
-                msgbox(format("LARCH: Oh, your BAG is full! Make a little room, and I'll hold on to the log until then."))
+                msgbox(format("LARCH: Oh, your Bag is full! Make a little room, and I'll hold on to the log until then."))
                 return
             }
         }
@@ -240,7 +240,7 @@ script(local) MeridianLab_Survey {
             msgbox(format("LARCH: Oh, good timing! Two odd readings came in right after IONA got back."))
             msgbox(format("The sea is swelling at HUSH TRENCH, and there isn't a breath of wind!"))
             msgbox(format("And the old dig face at OLD QUARRY ROAD is warm. Warm, down in the dark!"))
-            msgbox(format("RAYQUAZA calmed the sky... Maybe something under it is waking up. I've put both readings in your SURVEY LOG!"))
+            msgbox(format("Rayquaza calmed the sky… Maybe something under it is waking up. I've put both readings in your SURVEY LOG!"))
         } else {
             msgbox(format("LARCH: Thanks for coming back. The gauges still catch a little flutter now and then."))
             msgbox(format("Try the old sites again if something slipped away. I'll keep the log up to date."))
@@ -257,7 +257,7 @@ script MeridianSurvey_ReadLog {
     special(MeridianSurveyFormatLog)
     msgbox("{STR_VAR_1}")
     if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 4) {
-        msgbox(format("LARCH'S NOTES\pSwimmers saw LATIAS circling west of the ring of sand on VICTORY STRAIT.\pAnd LATIOS skimmed past the rocky sandbar halfway down FERRY RUN!"))
+        msgbox(format("LARCH'S NOTES\pSwimmers saw Latias circling west of the ring of sand on VICTORY STRAIT.\pAnd Latios skimmed past the rocky sandbar halfway down FERRY RUN!"))
     }
     releaseall
 }
@@ -305,7 +305,7 @@ script(local) MeridianLab_RemnantReport {
     } elif (!flag(FLAG_MERIDIAN_WRACKYARD_REMNANT_CLEARED)) {
         msgbox(format("LARCH: That leaves the WRACKYARD crew. Try the old works in the north yard."))
     } else {
-        msgbox(format("LARCH: All three stations are quiet again! Leave the rest to VANE and me.\pOh, and {RIVAL} left you a note. Nobody on GULL'S REST is sleeping well… Could you go check on them?"))
+        msgbox(format("LARCH: All three stations are clear again! Leave the rest to VANE and me.\pOh, and {RIVAL} left you a note. Nobody on GULL'S REST is sleeping well… Could you go check on them?"))
         setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 3)
         special(MeridianSurveyRearmEncounters)
         removeobject(LOCALID_MERIDIAN_LAB_VANE)
@@ -316,7 +316,7 @@ script(local) MeridianLab_RemnantReport {
 // Phase 7 piece 7: after Badge 4, LARCH gives the two starters the player didn't pick.
 script(local) MeridianLab_GiveStarters {
     if (!flag(FLAG_MERIDIAN_GIFT_STARTER_A) && !flag(FLAG_MERIDIAN_GIFT_STARTER_B)) {
-        msgbox(format("LARCH: {PLAYER}! Four BADGES! Word travels fast along the coast.\pThe two who stayed behind have been restless ever since you left. They watch the door every morning.\pI think they'd like to see the coast, too. Will you take them both?"))
+        msgbox(format("LARCH: {PLAYER}! Look at all those BADGES! Word travels fast along the coast.\pThe two who stayed behind have watched the door every morning since you left.\pI think they'd like to see the coast, too. Let's get them ready."))
     } else {
         msgbox(format("LARCH: There you are! The other one's been waiting by the door."))
     }

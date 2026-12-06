@@ -25,7 +25,7 @@ script MeridianBreakwater_TernTrigger {
 
 script(local) MeridianBreakwater_TernMeet {
     if (!flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("{RIVAL}: Hey, {PLAYER}! Wait… where's your partner?\pRockruff, stop wagging! It's not polite to gloat.\pGo see PROF. LARCH already! We'll wait right here. …Won't we, Rockruff?"))
+        msgbox(format("{RIVAL}: Hey, {PLAYER}! Wait… where's your partner?\pRockruff, stop wagging! It's not polite to show off.\pGo see PROF. LARCH already! We'll wait right here. …Won't we, Rockruff?"))
         closemessage
         applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_left))
         waitmovement(0)
@@ -33,12 +33,12 @@ script(local) MeridianBreakwater_TernMeet {
         end
     }
     call(Meridian_PlayRivalEncounterMusic)
-    msgbox(format("{RIVAL}: Remember counting boats from this wall? You always stayed for one more.\pHey, your partner looks ready. Shall we see who's quicker?"))
+    msgbox(format("{RIVAL}: Remember counting boats from the sea wall? You always stayed for one more.\pHey, your partner looks ready. Let's see who's quicker!"))
     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
     special(HealPlayerParty)
     setflag(FLAG_MERIDIAN_RIVAL_RESOLVED)
     setvar(VAR_TEMP_1, 1)
-    msgbox(format("{RIVAL}: Ha! Not bad for our first real battle! …Oh, the gauges! I'm due by noon!\pSee that red roof up ROUTE 1? That's LANTERN CENTER. Last one there buys the Oran Berries!"))
+    msgbox(format("{RIVAL}: Ha, not bad for our first real battle! …Oh no, my gauge shift. I'm due by noon.\pLANTERN TOWN is east along ROUTE 1. Last one to the Pokémon Center buys the Oran Berries!"))
     closemessage
     hidefollower(0)
     applymovement(LOCALID_MERIDIAN_TERN, moves(walk_right * 8))
@@ -67,15 +67,15 @@ text MeridianBreakwater_TernWon {
 }
 
 script MeridianBreakwater_Welcome {
-    msgbox("SEABELL TOWN\nLab north. Beacon south.", MSGBOX_SIGN)
+    msgbox("SEABELL TOWN\nLARCH's lab north. Beacon south.", MSGBOX_SIGN)
 }
 
 script MeridianBreakwater_LabSign {
-    msgbox(format("LARCH'S FIELD LAB\nCoastal migration survey\pA note from LARCH: If you find the Poké Ball I dropped in the side garden, it's yours."), MSGBOX_SIGN)
+    msgbox(format("LARCH'S FIELD LAB\nCoastal Pokémon Survey\pA note from LARCH: If you find the Poké Ball I dropped by the east trees, it's yours."), MSGBOX_SIGN)
 }
 
 script MeridianBreakwater_EastSign {
-    msgbox("East: ROUTE 1\nLANTERN CENTER ahead.", MSGBOX_SIGN)
+    msgbox("East: ROUTE 1\nLANTERN TOWN ahead.", MSGBOX_SIGN)
 }
 
 script MeridianBreakwater_Gauge {
@@ -85,5 +85,5 @@ script MeridianBreakwater_Gauge {
         msgbox(format("The needle is steady. The cries of Wingull drift in from the harbor."), MSGBOX_SIGN)
         end
     }
-    msgbox(format("A tag in LARCH's handwriting:\pLeave this running, please. I'll be here at first light, even if the gauge is the only thing awake.\p- LARCH"), MSGBOX_SIGN)
+    msgbox(format("A tide gauge stands by the pier. A tag in LARCH's handwriting hangs from it:\pLeave this running, please. I'll be here at first light, even if the gauge is the only thing awake.\p- LARCH"), MSGBOX_SIGN)
 }

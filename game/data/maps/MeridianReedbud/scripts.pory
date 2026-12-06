@@ -25,11 +25,11 @@ mapscripts MeridianReedbud_MapScripts {
 }
 
 script MeridianReedbud_Welcome {
-    msgbox("REEDBUD TOWN\nClinic north. Trail west.", MSGBOX_SIGN)
+    msgbox("REEDBUD TOWN\nA marsh town built on boardwalks.\pPokémon Center north.\nTIDETOP TRAIL west.", MSGBOX_SIGN)
 }
 
 script MeridianReedbud_MarketSign {
-    msgbox("REEDBUD SUPPLY\nNorth, beside the clinic.", MSGBOX_SIGN)
+    msgbox("REEDBUD SUPPLY\nPoké Mart\pNorth, beside the Pokémon Center.", MSGBOX_SIGN)
 }
 
 script MeridianReedbud_SluiceSign {
@@ -41,7 +41,7 @@ script MeridianReedbud_GymSign {
 }
 
 script MeridianReedbud_EastSign {
-    msgbox("SEDGE FLATS\nCINDER QUAY east", MSGBOX_SIGN)
+    msgbox("East: SEDGE FLATS\nFollow the road east to CINDER QUAY.", MSGBOX_SIGN)
 }
 
 script MeridianReedbud_EastGate {
@@ -59,15 +59,15 @@ script MeridianReedbud_EastGate {
 
 script MeridianReedbud_Bess {
     if (flag(FLAG_BADGE02_GET)) {
-        msgbox(format("You'll find CINDER QUAY past the east gate. I'll stay and keep this wheel oiled."), MSGBOX_NPC)
+        msgbox(format("Follow SEDGE FLATS east past the gate to CINDER QUAY. I'll stay and keep this wheel oiled."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
-        msgbox(format("Hear it? Same little catch on every turn, sweet as anything. I TOLD them it still worked!\pTake that receipt to ISLA at the GYM. She'll listen to you."), MSGBOX_NPC)
+        msgbox(format("Hear it? Same little click on every turn. I TOLD them it still worked!\pTake that receipt north to ISLA at the GYM. She'll listen to you."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
         msgbox(format("They called off the cart? Ha! Go on, then. The old gauge is across the plank. Put an ear to it."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_REEDBUD_SLUICE_OPEN)) {
         msgbox(format("The plank's down. Did you see the SLUICE crew waiting by the pool? Ask them why they need a cart for a drum that still turns."), MSGBOX_NPC)
     } else {
-        msgbox(format("I know that rattle. I've oiled the SLUICE WORKS drum myself since I was knee-high.\pTurn this wheel and the plank'll come down. Go hear it for yourself."), MSGBOX_NPC)
+        msgbox(format("I know that rattle. I've oiled the SLUICE WORKS paper drum since I was knee-high.\pTurn this wheel to lower the plank, then go hear it for yourself."), MSGBOX_NPC)
     }
 }
 
@@ -75,12 +75,12 @@ script MeridianReedbud_GymWatch {
     if (flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
         msgbox(format("The SLUICE crew cleared off? Then go see what they were in such a rush to take. ISLA's right here when you get back."), MSGBOX_NPC)
     } else {
-        msgbox(format("ISLA said to send anyone asking about the drum to BESS. She's down at the SLUICE WORKS. Mind the wet boards."), MSGBOX_NPC)
+        msgbox(format("ISLA said to send anyone asking about the drum to BESS. She's south at the SLUICE WORKS. Mind the wet boards."), MSGBOX_NPC)
     }
 }
 
 script MeridianReedbud_PumpLookout {
-    msgbox(format("This old thing? Scrap. Soon as the cart rolls in, it's gone.\pGot a problem with that? Take it up with MERRIT in the pump house. Right behind me.\pWatch your boots by the intake. ETTA's Tympole slings mud clear to the rails.\pThe Starly from TIDETOP fly right over it. Lucky things."), MSGBOX_NPC)
+    msgbox(format("This old gauge? Scrap. Soon as the cart rolls in, it's gone.\pGot a problem with that? Talk to MERRIT in the pump house, just east of here.\pWatch your boots by the water pipe. ETTA's Tympole slings mud everywhere.\pThe Starly from TIDETOP TRAIL fly right over it. Lucky things."), MSGBOX_NPC)
 }
 
 script(local) MeridianReedbud_LowerPlank {
@@ -138,7 +138,7 @@ script MeridianReedbud_Drum {
     } elif (!flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
         msgbox(format("An old gauge housing. Inside, the drum gives a little clack… It's still turning just fine.\pA SLUICE crew is waiting to haul it away. Their pump house is just east of the deck."))
     } else {
-        msgbox(format("Inside the old gauge housing, the drum turns cleanly. It still carries a full ribbon of tide marks.\pA replacement receipt is tucked under the latch. It bears a CINDER QUAY stamp.\pISLA will want to see this."))
+        msgbox(format("Inside the old tide gauge, the paper drum turns cleanly. It's still covered in tide marks.\pA replacement receipt is tucked under the latch, stamped CINDER QUAY.\pISLA at the GYM north of town will want to see this."))
         setflag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)
         removeobject(LOCALID_MERIDIAN_REEDBUD_GUIDE)
     }
@@ -164,10 +164,10 @@ script MeridianReedbud_NurseryKeeper {
             setflag(FLAG_MERIDIAN_REEDBUD_NURSERY_BERRIES)
             setflag(FLAG_MERIDIAN_DAILY_NURSERY_BERRY)
         } else {
-            msgbox("I'll keep them in the shade for you.")
+            msgbox(format("Your Bag's full. I'll keep them in the shade for you."))
         }
     } elif (flag(FLAG_MERIDIAN_DAILY_NURSERY_BERRY)) {
-        msgbox(format("The reeds break the current. Without them, last spring's seedlings would be halfway to the quay.\pCome back tomorrow. I'll see what's ripe."))
+        msgbox(format("The reeds slow the current. Without them, last spring's sprouts would have washed out to sea.\pCome back tomorrow. I'll see what's ripe."))
     } else {
         msgbox(format("I picked one for you this morning. Go on, take it!"))
         specialvar(VAR_0x8004, MeridianDailyBerry)
@@ -175,7 +175,7 @@ script MeridianReedbud_NurseryKeeper {
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_DAILY_NURSERY_BERRY)
         } else {
-            msgbox("I'll keep it in the shade for you.")
+            msgbox(format("Your Bag's full. I'll keep it in the shade for you."))
         }
     }
     release

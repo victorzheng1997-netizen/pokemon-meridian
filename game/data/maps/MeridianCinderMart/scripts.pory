@@ -24,10 +24,10 @@ script MeridianCinderMart_Clerk {
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_CINDER_SUPPLIES_RECEIVED)
         } else {
-            msgbox(format("I'll hold them here till you've made room."))
+            msgbox(format("Your Bag's full. I'll hold them here till you've made room."))
         }
     }
-    message(format("Burn cream's up front. A crate of evolution items just came in off the freight boat."))
+    message(format("Burn Heals are up front. A crate of evolution items just came in off the boat."))
     waitmessage
     pokemart(MeridianCinderMart_Stock)
     msgbox(format("Mind the heat off the bricks!"))

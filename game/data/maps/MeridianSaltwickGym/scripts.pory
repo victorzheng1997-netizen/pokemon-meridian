@@ -11,9 +11,9 @@ script MeridianSaltwickGym_Mica {
     if (!flag(FLAG_MERIDIAN_ROCK_TOMB_RECEIVED)) {
         call(MeridianSaltwickGym_GiveRockTomb)
     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("GEMMA: A new drum with no marks on it? Huh. That's not right.\pTell NORA what you read. She keeps the delivery records."))
+        msgbox(format("GEMMA: A brand-new gauge that never made a mark? That's not right.\pThe ladder by the logbook goes up to TIDETOP TRAIL. Follow it east to REEDBUD TOWN and see that gauge for yourself."))
     } else {
-        msgbox(format("GEMMA: Still here? That BADGE opens the high shelf in TIDEPOOL CAVE.\pGo on, there's a survey ledger up there waiting for you."))
+        msgbox(format("GEMMA: Still here? That BADGE opens the high shelf in TIDEPOOL CAVE, northeast of town.\pGo on, there's a survey logbook up there waiting for you."))
     }
     release
 }
@@ -24,7 +24,7 @@ script MeridianSaltwickGym_MicaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("GEMMA: Ha! You knew when to give ground and when to push. Took me years to learn that.\pThat's the SHOAL BADGE. Show it at TIDEPOOL CAVE, and they'll let you up to the high shelf.\pOh, and take this too!"))
+    msgbox(format("GEMMA: Ha! You knew when to give ground and when to push. Took me years to learn that.\pThat's the SHOAL BADGE. Show it at TIDEPOOL CAVE, northeast of town, and they'll let you up to the high shelf.\pOh, and take this too!"))
     call(MeridianSaltwickGym_GiveRockTomb)
     release
 }
@@ -41,7 +41,7 @@ script MeridianSaltwickGym_GiveRockTomb {
 }
 
 text MeridianSaltwickGym_MicaIntro {
-    format("GEMMA: My team hauled every stone on this court out of TIDEPOOL CAVE. That chipped one? Geodude dropped it on my boot.\pWe got it in the end. Let's see how well the two of you hold up.")
+    format("GEMMA: My team hauled every stone on this court out of TIDEPOOL CAVE. That chipped one? Roggenrola dropped it on my boot.\pWe got it in the end. Let's see how well you two hold up!")
 }
 
 text MeridianSaltwickGym_MicaLost {
@@ -50,11 +50,11 @@ text MeridianSaltwickGym_MicaLost {
 
 script MeridianSaltwickGym_Flint {
     trainerbattle_single(TRAINER_MERIDIAN_FLINT, MeridianSaltwickGym_FlintIntro, MeridianSaltwickGym_FlintLost)
-    msgbox(format("If GEMMA slows your partner down, try switching out. The speed drop won't follow them back in."), MSGBOX_NPC)
+    msgbox(format("Careful: GEMMA's Roggenrola sets Stealth Rock. After that, every Pokémon you switch in takes a hit from the rocks."), MSGBOX_NPC)
 }
 
 text MeridianSaltwickGym_FlintIntro {
-    format("You made it up the cut, huh?\nTry moving my Geodude!")
+    format("You made it all the way up here, huh? Try moving my Geodude!")
 }
 
 text MeridianSaltwickGym_FlintLost {
@@ -67,7 +67,7 @@ script MeridianSaltwickGym_Ellis {
 }
 
 text MeridianSaltwickGym_EllisIntro {
-    format("ELLIS: Hauled a rock up from TIDEPOOL CAVE. Halfway home, it started chewing on my pickaxe!\pCome on out, Aron!")
+    format("Hauled a rock up from TIDEPOOL CAVE. Halfway home, it started chewing on my pickaxe!\pCome on out, Aron!")
 }
 
 text MeridianSaltwickGym_EllisLost {
@@ -76,11 +76,11 @@ text MeridianSaltwickGym_EllisLost {
 
 script MeridianSaltwickGym_Nava {
     trainerbattle_single(TRAINER_MERIDIAN_GYM_NAVA, MeridianSaltwickGym_NavaIntro, MeridianSaltwickGym_NavaLost)
-    msgbox(format("Binacle is part Water, too. A Grass move gives both its claws something to worry about!"), MSGBOX_NPC)
+    msgbox(format("GEMMA's Binacle is part Water, too. A Grass move gives both its claws something to worry about!"), MSGBOX_NPC)
 }
 
 text MeridianSaltwickGym_NavaIntro {
-    format("NAVA: My Probopass parked itself by the bridge, nose pointing north. Now it guards my lunch pail!\pYour turn, Probopass!")
+    format("My Probopass parked itself by the bridge, nose pointing north. Now it guards my lunch pail!\pYour turn, Probopass!")
 }
 
 text MeridianSaltwickGym_NavaLost {
@@ -102,7 +102,7 @@ script MeridianSaltwickGym_Guide {
     if (flag(FLAG_BADGE01_GET)) {
         msgbox(format("Nice BADGE! If you passed any of the crew, they're still happy to spar."), MSGBOX_NPC)
     } else {
-        msgbox(format("ELLIS has the left cut and NAVA has the right. Whichever way you go, COLE waits at the top.\pRock types are weak to Water, Grass and Fighting moves.\pTry Shellos's Water Gun or Makuhita's Arm Thrust. Both live in TIDEPOOL CAVE."), MSGBOX_NPC)
+        msgbox(format("ELLIS has the left lane and NAVA has the right. Whichever way you go, COLE waits at the top.\pRock types are weak to Water, Grass and Fighting moves.\pTry Shellos's Water Gun or Makuhita's Arm Thrust. Both live in TIDEPOOL CAVE."), MSGBOX_NPC)
     }
 }
 

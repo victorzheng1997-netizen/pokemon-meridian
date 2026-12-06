@@ -15,7 +15,7 @@ script MeridianClayRidgesGate_Clerk {
         end
     }
     showmoneybox(0, 0)
-    msgbox(format("It's ¥500 for 30 SAFARI BALLS and 600 steps. Going in?"), MSGBOX_YESNO)
+    msgbox(format("It's ¥500 for 30 Safari Balls and 600 steps. Going in?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO) {
         hidemoneybox
         release
@@ -38,7 +38,7 @@ script MeridianClayRidgesGate_Clerk {
         }
     }
     removemoney(500)
-    msgbox(format("Here are your SAFARI BALLS. Try the reeds or cast a line from the banks. Enjoy the reserve!"))
+    msgbox(format("Here are your Safari Balls. Try the reeds or cast a line from the shore. Enjoy the reserve!"))
     closemessage
     special(EnterSafariMode)
     warp(MAP_MERIDIAN_CLAY_RIDGES_PIT_PONDS, 32, 23)

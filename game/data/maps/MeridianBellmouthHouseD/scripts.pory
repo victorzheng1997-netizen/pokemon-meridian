@@ -24,7 +24,7 @@ script MeridianBellmouthHouseD_Renna {
         setflag(FLAG_MERIDIAN_TM_11)
     }
     if (!flag(FLAG_MERIDIAN_TM_11)) {
-        msgbox(format("Tying splices takes a steady hand and a quiet head. Here, teach your Pokémon Calm Mind. Works wonders when a match gets loud!"))
+        msgbox(format("Tying rope knots takes a steady hand and a calm head. Here, teach your Pokémon Calm Mind. It works wonders when a match gets loud!"))
         giveitem(ITEM_TM_CALM_MIND)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_TM_11)
@@ -38,7 +38,7 @@ script MeridianBellmouthHouseD_Renna {
             msgbox(format("I tied a knot round my finger to remember the long note. Now I can't remember what the knot was for."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("I left a dry rope by the door. Tell Della I remembered the coil this time."))
+            msgbox(format("I left a dry rope by the door. Tell DELLA I remembered the coil this time."))
         }
     }
     release

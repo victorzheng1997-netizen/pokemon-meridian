@@ -1,5 +1,5 @@
 mapscripts MeridianClayturnDayCare_MapScripts {}
 
 script MeridianClayturnDayCare_Notice {
-    msgbox(format("POKéMON DAY CARE\pWe raise your Pokémon with love.\pAsk at the counter, or ask my husband by the paddock."), MSGBOX_SIGN)
+    msgbox(format("POKéMON DAY CARE\pWe raise your Pokémon with love.\pAsk at the counter, or talk to my husband out by the yard."), MSGBOX_SIGN)
 }

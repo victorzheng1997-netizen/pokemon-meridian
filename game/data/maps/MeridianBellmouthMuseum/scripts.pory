@@ -14,7 +14,7 @@ script BellmouthMuseum_ExpShare {
                 setflag(FLAG_MERIDIAN_BELLMOUTH_EXP_SHARE_CLAIMED)
                 msgbox(format("Use Exp. Share in your Bag to switch it on or off. You can change it in OPTIONS, too."))
             } else {
-                msgbox(format("I'll keep it at the desk until you've got room."))
+                msgbox(format("Your Bag's full. I'll keep it at the desk until you've got room."))
             }
             release
             end
@@ -74,7 +74,7 @@ script BellmouthMuseum_GaugeDrum {
 }
 
 script BellmouthMuseum_BridgeReadings {
-    msgbox(format("LANTERN BRIDGE has a gauge at each landing. Surveyors read the west and east strips together.\pOne line tells you what happened at that bank. It takes both to follow the tide across."), MSGBOX_SIGN)
+    msgbox(format("LANTERN BRIDGE has a tide gauge at each end. Surveyors read the west and east paper drums together.\pOne line tells you what happened at that bank. It takes both to follow the tide across."), MSGBOX_SIGN)
 }
 
 script BellmouthMuseum_WingullRoute {
@@ -110,7 +110,7 @@ script(local) MeridianBellmouthMuseum_Fossil {
 }
 
 script(local) MeridianBellmouthMuseum_ReviveFossil {
-    msgbox(format("Wonderful! Give the restorer a moment...\p...\p...There!"))
+    msgbox(format("Wonderful! Give the restorer a moment…\p…\p…There!"))
     givemon(VAR_0x8006, 20)
     if (var(VAR_RESULT) == MON_CANT_GIVE) {
         msgbox(format("Oh no, your party and BOXES are both full! It'll be safe here until you've made room."))

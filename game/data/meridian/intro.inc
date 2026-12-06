@@ -5,7 +5,7 @@ gText_Birch_Welcome::
 	.string "$"
 
 gText_Birch_Pokemon::
-	.string "Lotad is a good survey partner.$"
+	.string "Lotad helps me study the coast.$"
 
 gText_Birch_MainSpeech::
 	.string "Most mornings I can hear Wingull\n"
@@ -15,16 +15,16 @@ gText_Birch_MainSpeech::
 	.string "$"
 
 gText_Birch_AndYouAre::
-	.string "Let's fill in your field card.$"
+	.string "Now, tell me about yourself.$"
 
 gText_Birch_BoyOrGirl::
-	.string "Which trainer are you?$"
+	.string "Which one looks like you?$"
 
 gText_Birch_WhatsYourName::
-	.string "What name goes on the card?$"
+	.string "And what's your name?$"
 
 gText_Birch_SoItsPlayer::
-	.string "Put down {PLAYER}?$"
+	.string "So it's {PLAYER}, right?$"
 
 gText_Birch_YourePlayer::
 	.string "All set, {PLAYER}.\p"

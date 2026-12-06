@@ -17,7 +17,7 @@ mart MeridianReedbudMart_Stock {
 script MeridianReedbudMart_Clerk {
     lock
     faceplayer
-    message(format("Dry goods and evolution stones, right by the marsh. What can I get you?"))
+    message(format("Welcome! We've got travel supplies and evolution stones. What can I get you?"))
     waitmessage
     pokemart(MeridianReedbudMart_Stock)
     msgbox(format("See you after the tide turns!"))

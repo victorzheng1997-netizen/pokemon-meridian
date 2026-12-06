@@ -19,7 +19,7 @@ script MeridianCinderCrewHouse_Milo {
             setflag(FLAG_MERIDIAN_CREW_HOUSE_SUPPLIES)
             msgbox(format("MILO: If you're here about the returned drums, RUSK keeps the papers at the KILN SHED."))
         } else {
-            msgbox("MILO: They'll be here when you need them.")
+            msgbox(format("MILO: Your Bag's full. I'll leave the Burn Heals here till you have room."))
         }
     }
     release
@@ -38,7 +38,7 @@ script(local) MeridianCinderCrewHouse_Trade {
 }
 
 script(local) MeridianCinderCrewHouse_TradeDecline {
-    msgbox(format("MILO: No? BEACON and the quench tank will keep arguing, then."))
+    msgbox(format("MILO: No? BEACON and the cooling tank will keep arguing, then."))
     release
     end
 }
@@ -51,7 +51,7 @@ script(local) MeridianCinderCrewHouse_TradeWrong {
 }
 
 text MeridianCinderCrewHouse_TradeAsk {
-    format("MILO: My Chinchou used to light the deck for me on night runs. Now I work the kilns, and it keeps trying to swim in the quench tank!\pA {STR_VAR_1} would feel right at home here. Trade you my {STR_VAR_2} for one?")
+    format("MILO: My Chinchou used to light the deck for me on night runs. Now I work the kilns, and it keeps trying to swim in the cooling tank!\pA {STR_VAR_1} would feel right at home here. Trade you my {STR_VAR_2} for one?")
 }
 
 text MeridianCinderCrewHouse_TradeDone {

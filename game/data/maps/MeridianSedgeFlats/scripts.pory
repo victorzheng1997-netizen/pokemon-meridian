@@ -12,9 +12,9 @@ script MeridianSedgeFlats_Finn {
     vsseeker_rematchid(TRAINER_MERIDIAN_FINN_REMATCH)
     if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 1) {
         if (var(VAR_MERIDIAN_POSTGAME_GAUGES) == MERIDIAN_SURVEY_ALL_GAUGES) {
-            msgbox(format("{RIVAL}: All eight already? Hurry and show LARCH! I think I'll stay a while. The flats are nice when it's this quiet."), MSGBOX_NPC)
+            msgbox(format("{RIVAL}: All eight already? Hurry and show LARCH! I think I'll stay a while. The flats feel nice when the air is this calm."), MSGBOX_NPC)
         } else {
-            msgbox(format("{RIVAL}: Hey, {PLAYER}! Back on my old route, huh? Look how clear the water is. I can count every stone!\pThe old gauge is just up the track. I'll keep watch down here."), MSGBOX_NPC)
+            msgbox(format("{RIVAL}: Hey, {PLAYER}, back on my old route? Look how clear the water is. I can count every stone!\pThe old tide gauge is just up the track. I'll keep watch here."), MSGBOX_NPC)
         }
         end
     }
@@ -23,14 +23,14 @@ script MeridianSedgeFlats_Finn {
     }
     trainerbattle_single(TRAINER_MERIDIAN_FINN_REMATCH, MeridianSedgeFlats_FinnIntro, MeridianSedgeFlats_FinnLost, MeridianSedgeFlats_FinnWon)
     if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
-        msgbox(format("{RIVAL}: They took a working drum from here, too? I put my name on this station. I was proud of it.\pI'm going back through my old sheets. I need to see what I missed."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: They took a working paper drum from here, too? I put my name on this station. I was proud of it.\pI'm going back through my old gauge records. I need to see what I missed."), MSGBOX_NPC)
     } else {
-        msgbox(format("{RIVAL}: Take the receipt to the KILN SHED. Shh. It's about to move. I want to see if I've got the timing right."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: Take the receipt east to the KILN SHED in CINDER QUAY.\pShh… the gauge needle's about to move. I want to see if my timing's right."), MSGBOX_NPC)
     }
 }
 
 script MeridianSedgeFlats_FinnWon {
-    msgbox(format("{RIVAL}: All right, you win. You get first look at the KILN SHED records. It's up the road.\pI'm staying till this needle moves. I want to see it for myself."))
+    msgbox(format("{RIVAL}: All right, you win. You get first look at the KILN SHED records. Head east to CINDER QUAY.\pI'm staying till this needle moves. I want to see it myself."))
     applymovement(LOCALID_MERIDIAN_FINN_REMATCH, moves(walk_up, face_down))
     waitmovement(0)
     setobjectxyperm(LOCALID_MERIDIAN_FINN_REMATCH, 21, 11)
@@ -65,7 +65,7 @@ script MeridianSedgeFlats_Gauge {
         }
         end
     }
-    msgbox(format("The paper ends mid-line. Someone has unbolted the recording head, but the dial still follows the tide."), MSGBOX_SIGN)
+    msgbox(format("The marks stop mid-line. Someone has unbolted the pen, but the dial still follows the tide."), MSGBOX_SIGN)
 }
 
 script MeridianSedgeFlats_QuaySign {
@@ -87,7 +87,7 @@ text MeridianSedgeFlats_LinnLost {
 }
 
 text MeridianSedgeFlats_LinnRematchIntro {
-    format("The flats are quiet today. We've got room for another round.")
+    format("The flats are calm today. We've got room for another round.")
 }
 
 script(local) MeridianSedgeFlats_SuicuneVisibility {

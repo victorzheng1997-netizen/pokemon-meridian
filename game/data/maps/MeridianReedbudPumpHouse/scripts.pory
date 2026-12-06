@@ -6,7 +6,7 @@ script MeridianReedbudPumpHouse_Noll {
 }
 
 text MeridianReedbudPumpHouse_NollIntro {
-    format("I was told to mind the door. Usually that means I get to finish my sandwich.\pAll right, MACHOP. Up you get.")
+    format("I was told to mind the door. Usually that means I get to finish my sandwich.\pAll right, Machop. Up you get.")
 }
 
 text MeridianReedbudPumpHouse_NollLost {
@@ -19,7 +19,7 @@ script MeridianReedbudPumpHouse_Etta {
 }
 
 text MeridianReedbudPumpHouse_EttaIntro {
-    format("Hear that gurgle? That's a happy pump. If it goes quiet, shout. If it bangs, run!\pTYMPOLE! Give 'em a song louder than the pump!")
+    format("Hear that gurgle? That's a happy pump. If it stops, shout. If it bangs, run!\pTympole, give 'em a song louder than the pump!")
 }
 
 text MeridianReedbudPumpHouse_EttaLost {
@@ -50,22 +50,22 @@ script MeridianReedbudPumpHouse_Merrit {
 }
 
 script(local) MeridianReedbudPumpHouse_MerritBusy {
-    msgbox(format("I trust my crew with that pump. If they tell you to step back, you step back.\pNOLL's by the door. ETTA's at the intake. NIBS is in the parts."))
+    msgbox(format("I trust my crew with that pump. If they tell you to step back, you step back.\pNOLL's by the door. ETTA's by the water pipe. NIBS is sorting the parts."))
     release
 }
 
 script MeridianReedbudPumpHouse_Desk {
     lockall
     if (flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
-        msgbox(format("REEDBUD DRUM. Bench test passed. Scrap pickup canceled.\pA copy of the replacement receipt is still tucked under the drum's latch.\pA crew note reads: Spare ETHER in the southeast bay. Help yourself."))
+        msgbox(format("REEDBUD DRUM. Tested: works fine. Scrap pickup canceled.\pA copy of the replacement receipt is still tucked under the drum's latch.\pA crew note reads: Spare Ether in the southeast corner. Help yourself."))
     } else {
         goto_if_not_defeated(TRAINER_MERIDIAN_PUMP_NOLL, MeridianReedbudPumpHouse_DeskHeld)
         goto_if_not_defeated(TRAINER_MERIDIAN_PUMP_ETTA, MeridianReedbudPumpHouse_DeskHeld)
         goto_if_not_defeated(TRAINER_MERIDIAN_PUMP_NIBS, MeridianReedbudPumpHouse_DeskHeld)
-        msgbox(format("SLUICE WORKS ORDER\pREEDBUD GAUGE DRUM. Bench test passed. Drum turns freely.\pSCRAP ON COLLECTION. Replacement dispatched from CINDER QUAY."))
+        msgbox(format("SLUICE WORKS ORDER\pREEDBUD GAUGE DRUM. Tested: works fine. Drum turns freely.\pSCRAP WHEN THE CART COMES. Replacement sent from CINDER QUAY."))
         applymovement(LOCALID_MERIDIAN_PUMP_MERRIT, moves(face_left))
         waitmovement(LOCALID_MERIDIAN_PUMP_MERRIT)
-        msgbox(format("MERRIT: I was there for the bench test. It passed clean. They sent the cart anyway.\p…Ah, forget the cart. Call it off. BESS can keep her drum."))
+        msgbox(format("MERRIT: I was there for the test. It passed clean, and they sent the scrap cart anyway.\p…Forget the cart. Call it off. BESS can keep her drum. Go and hear it for yourself."))
         fadescreen(FADE_TO_BLACK)
         setflag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)
         removeobject(LOCALID_MERIDIAN_PUMP_NOLL)

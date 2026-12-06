@@ -20,7 +20,7 @@ script MeridianBellmouthStore1F_Mae {
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_BELLMOUTH_SUPPLIES_RECEIVED)
         } else {
-            msgbox(format("Oh, your BAG's full! Make some room, and I'll keep them for you."))
+            msgbox(format("Oh, your Bag's full! Make some room, and I'll keep them for you."))
         }
     }
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {

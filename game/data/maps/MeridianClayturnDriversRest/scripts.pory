@@ -5,7 +5,7 @@ script MeridianClayturnDriversRest_Peta {
     if (!flag(FLAG_MERIDIAN_GIFT_EEVEE)) {
         lock
         faceplayer
-        msgbox(format("See that Eevee by the stove? It hopped off a freight cart one morning and never hopped back on.\pIt eats better than the drivers do. But it keeps watching the door like it's waiting for a ride.\pYou travel. Would you take it along?"), MSGBOX_YESNO)
+        msgbox(format("An Eevee hopped off a freight cart one morning and never hopped back on.\pIt eats better than the drivers do, yet it keeps watching the door for a ride.\pYou travel. Would you take it along?"), MSGBOX_YESNO)
         if (var(VAR_RESULT) == NO) {
             msgbox(format("Suit yourself. It'll be right here, guarding the stew."))
             release

@@ -11,12 +11,12 @@ script MeridianSaltwickBrineHouse_Etta {
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_BRINE_HOUSE_SUPPLIES)
         } else {
-            msgbox("ETTA: I'll set them by the stove.")
+            msgbox(format("ETTA: Your Bag's full. I'll set them by the stove for now."))
         }
     }
     release
 }
 
 script MeridianSaltwickBrineHouse_Notice {
-    msgbox(format("A salt tally is pinned to the wall.\pSomeone drew a Shellos in the column for spoiled batches."), MSGBOX_SIGN)
+    msgbox(format("A salt chart is pinned to the wall.\pSomeone drew a Shellos in the column for spoiled batches."), MSGBOX_SIGN)
 }

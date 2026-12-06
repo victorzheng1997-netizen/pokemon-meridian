@@ -8,9 +8,9 @@ script MeridianLanternSurveyHouse_Volunteer {
         setflag(FLAG_MERIDIAN_ITEMFINDER_RECEIVED)
     }
     if (flag(FLAG_MERIDIAN_ITEMFINDER_RECEIVED)) {
-        msgbox(format("I let the kids call out the numbers while I write. They shout zero loudest. That's how I know they've got it right."))
+        msgbox(format("I let the kids call out the gauge numbers while I write. They shout zero the loudest. That's how I know they've got it right."))
     } else {
-        msgbox(format("You're helping PROF. LARCH with the survey? Bless you! Folks drop all sorts of things along these trails, you know.\pHere, take my spare DOWSING MACHINE. Switch it on, and it chimes when something's hidden nearby!"))
+        msgbox(format("You're helping PROF. LARCH with the survey? Bless you! Folks drop all sorts of things along these trails, you know.\pHere, take my spare Dowsing Machine. Switch it on, and it chimes when something's hidden nearby."))
         checkitemspace(ITEM_ITEMFINDER, 1)
         if (var(VAR_RESULT) == TRUE) {
             giveitem(ITEM_ITEMFINDER)
@@ -18,7 +18,7 @@ script MeridianLanternSurveyHouse_Volunteer {
                 setflag(FLAG_MERIDIAN_ITEMFINDER_RECEIVED)
             }
         } else {
-            msgbox(format("BAG full? I'll leave the Dowsing Machine on the desk until you make space."))
+            msgbox(format("Bag full? I'll leave the Dowsing Machine on the desk until you make space."))
         }
     }
     release

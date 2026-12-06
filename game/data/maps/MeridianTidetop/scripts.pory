@@ -49,11 +49,11 @@ text MeridianTidetop_RenLost {
 script MeridianTidetop_Posy {
     trainerbattle_single(TRAINER_MERIDIAN_TIDETOP_POSY, MeridianTidetop_PosyIntro, MeridianTidetop_PosyLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_TIDETOP_POSY, MeridianTidetop_PosyRematchIntro, MeridianTidetop_PosyLost)
-    msgbox(format("Up on the lookout, even Shinx sits still. For about three breaths."), MSGBOX_NPC)
+    msgbox(format("Up on the lookout, even Pikachu sits still. For about three breaths."), MSGBOX_NPC)
 }
 
 text MeridianTidetop_PosyIntro {
-    format("My Shinx keeps chasing its own shadow. I bet it'd rather chase you!")
+    format("My Pikachu keeps chasing its own shadow. I bet it'd rather chase you!")
 }
 
 text MeridianTidetop_PosyLost {
@@ -138,7 +138,7 @@ text MeridianTidetop_DoubleTidetopIntroB {
 }
 
 text MeridianTidetop_DoubleTidetopLost {
-    format("JOE: ...I'm not crying. The wind's in my eyes.")
+    format("JOE: …I'm not crying. The wind's in my eyes.")
 }
 
 text MeridianTidetop_DoubleTidetopNotEnough {

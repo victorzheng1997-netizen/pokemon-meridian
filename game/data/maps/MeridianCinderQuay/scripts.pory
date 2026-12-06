@@ -16,11 +16,11 @@ mapscripts MeridianCinderQuay_MapScripts {
 }
 
 script MeridianCinderQuay_Welcome {
-    msgbox("CINDER QUAY\nClinic just north", MSGBOX_SIGN)
+    msgbox("CINDER QUAY\nA warm dock town beside the kilns.\pPokémon Center just north.", MSGBOX_SIGN)
 }
 
 script MeridianCinderQuay_ShopSign {
-    msgbox("QUAY SUPPLY\nBurn Heal in stock", MSGBOX_SIGN)
+    msgbox("QUAY SUPPLY\nPoké Mart\pBurn Heals and travel goods in stock.", MSGBOX_SIGN)
 }
 
 script MeridianCinderQuay_ShedSign {
@@ -33,7 +33,7 @@ script MeridianCinderQuay_GymSign {
 
 script MeridianCinderQuay_BellmouthSign {
     if (flag(FLAG_BADGE03_GET)) {
-        msgbox(format("KILN ROAD\pBELLMOUTH CITY lies beyond the brickworks."), MSGBOX_SIGN)
+        msgbox(format("KILN ROAD\nNorth to BELLMOUTH CITY, past the brickworks."), MSGBOX_SIGN)
     } else {
         msgbox(format("KILN ROAD\pKILN BADGE required beyond the freight gate."), MSGBOX_SIGN)
     }
@@ -45,7 +45,7 @@ script MeridianCinderQuay_FreightSign {
 
 script MeridianCinderQuay_Foreman {
     if (flag(FLAG_BADGE03_GET)) {
-        msgbox(format("TILDA gave you the BADGE? Nice work! Not many walk out of that heat still smiling.\pTake the lane beside the GYM. It'll carry you past the brickworks to BELLMOUTH CITY."), MSGBOX_NPC)
+        msgbox(format("TILDA gave you the BADGE? Nice work! Not many walk out of that heat smiling.\pTake KILN ROAD north beside the GYM. It leads past the brickworks to BELLMOUTH CITY."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
         msgbox(format("You found the return sheet? TILDA's already thrown open the practice floor. Go on in."), MSGBOX_NPC)
     } else {
@@ -55,16 +55,16 @@ script MeridianCinderQuay_Foreman {
 
 script MeridianCinderQuay_Dockhand {
     if (flag(FLAG_MERIDIAN_CINDER_CHARCOAL_RECEIVED)) {
-        msgbox(format("Thanks for clearing that drum. One less thing for me to haul."), MSGBOX_NPC)
+        msgbox(format("Thanks for clearing that barrel. One less thing for me to haul."), MSGBOX_NPC)
     } else {
-        msgbox(format("I rolled two drums back before breakfast. There's one left at the end of the pier with Charcoal in it.\pTake it. My back will thank you."), MSGBOX_NPC)
+        msgbox(format("I rolled two barrels back before breakfast. There's one left at the end of the pier with Charcoal inside.\pTake it. My back will thank you."), MSGBOX_NPC)
     }
 }
 
 script MeridianCinderQuay_Cargo {
     lock
     if (flag(FLAG_MERIDIAN_CINDER_CHARCOAL_RECEIVED)) {
-        msgbox("An empty drum.")
+        msgbox("An empty barrel.")
     } else {
         giveitem(ITEM_CHARCOAL)
         if (var(VAR_RESULT) == TRUE) {

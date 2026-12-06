@@ -16,7 +16,7 @@ CURATED = {
     "MeridianBreakwaterRivalHouse": ("Rival's house", "Your rival's family home.", "home"),
     "MeridianBreakwaterCottage": ("East cottage", "One-time trade: any Pokémon for a shiny Charmander named Chartard.", "trade"),
     "MeridianReedcrossMenderHouse": ("Mender's House", "The float maker gives you Treecko, Torchic or Mudkip.", "gift"),
-    "MeridianCinderShed": ("Kiln Shed", "Read Rusk's manifest to open the Gym. TM61 Will-O-Wisp inside.", "story"),
+    "MeridianCinderShed": ("Kiln Shed", "Read Rusk's shipping list to open the Gym. TM61 Will-O-Wisp inside.", "story"),
     "MeridianClayturnDriversRest": ("Drivers' Rest", "Peta gives you an Eevee.", "gift"),
     "MeridianClayturnDayCare": ("Pokémon Day Care", "Leave two Pokémon to raise, or find an Egg.", "service"),
     "MeridianClayRidgesGate": ("Clay Ridges gate", "Entrance to the Clay Ridges Safari Zone. Opens with the Signal Badge.", "entrance"),

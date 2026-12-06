@@ -9,14 +9,14 @@ mapscripts MeridianCinderShed_MapScripts {
 
 script MeridianCinderShed_Manifest {
     lockall
-    msgbox(format("RETURN MANIFEST\pREEDBUD TOWN and SEDGE FLATS. Both old drums tested and found working. Both replaced on order from SLUICE RECLAMATION."))
+    msgbox(format("SHIPPING LIST\pREEDBUD TOWN and SEDGE FLATS. Both old paper drums tested and working. Both replaced on orders from SLUICE RECLAMATION."))
     if (!flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
         playse(SE_PIN)
         applymovement(LOCALID_MERIDIAN_RUSK, moves(walk_down, walk_left, walk_down * 2, walk_left * 3, walk_up * 2, face_left))
         waitmovement(0)
         msgbox(format("RUSK: Hey! Careful with that sheet. Let me see the stamp on your receipt."))
         msgbox(format("RUSK: Director VANE said the new heads would keep a steadier beat. So I put them in. All of them.\pThe old drums spun fine when I pulled them. I heard them myself."))
-        msgbox(format("RUSK: Here. Take a copy to TILDA at the GYM if you want.\pI've got a crew waiting on that boat. I need to get back out there."))
+        msgbox(format("RUSK: Here. Take a copy east to TILDA at the GYM if you want.\pI've got a crew waiting on that boat. I need to get back out there."))
         setobjectxyperm(LOCALID_MERIDIAN_RUSK, 11, 8)
         setflag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)
     }
@@ -25,14 +25,14 @@ script MeridianCinderShed_Manifest {
 
 script MeridianCinderShed_Rusk {
     if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
-        msgbox(format("RUSK: The orders came signed from BELLMOUTH CITY. I do the fittings and make sure the crew gets paid.\pAsk someone in a dry coat if you want to know more."), MSGBOX_NPC)
+        msgbox(format("RUSK: The orders came signed from BELLMOUTH CITY. I just swap the parts and make sure the crew gets paid.\pAsk the bosses back in BELLMOUTH CITY if you want to know more."), MSGBOX_NPC)
     } else {
-        msgbox(format("Here for a return? Sheet's on the dispatch bench. Leave it flat when you're done. I still have three crates to count."), MSGBOX_NPC)
+        msgbox(format("Here about a return? The shipping list is on the work bench. Leave it flat when you're done. I still have crates to count."), MSGBOX_NPC)
     }
 }
 
 script MeridianCinderShed_Equipment {
-    msgbox(format("New recorder heads sit in padded slots. Each one bears the same brass SLUICE seal."), MSGBOX_SIGN)
+    msgbox(format("New gauge heads sit in padded slots. Each one carries the same brass SLUICE seal."), MSGBOX_SIGN)
 }
 
 script MeridianCinderShed_TM_WillOWisp {

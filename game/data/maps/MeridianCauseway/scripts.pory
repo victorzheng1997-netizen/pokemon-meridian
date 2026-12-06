@@ -9,7 +9,7 @@ mapscripts MeridianCauseway_MapScripts {
 }
 
 script MeridianCauseway_WestSign {
-    msgbox(format("ROUTE 2: LANTERN BRIDGE\nEast: SALTBLOOM TOWN\pSurvey gauges: one at each landing."), MSGBOX_SIGN)
+    msgbox(format("ROUTE 2: LANTERN BRIDGE\nEast: SALTBLOOM TOWN\pTide gauges: one at each end of the bridge."), MSGBOX_SIGN)
 }
 
 script MeridianCauseway_Gardener {
@@ -20,9 +20,9 @@ script MeridianCauseway_Gardener {
         setflag(FLAG_MERIDIAN_WAILMER_PAIL_RECEIVED)
     }
     if (flag(FLAG_MERIDIAN_WAILMER_PAIL_RECEIVED)) {
-        msgbox(format("ORAN and CHERI BERRIES take well to the sea air. Yours should do fine here."))
+        msgbox(format("Oran and Cheri Berries take well to the sea air. Yours should do fine here."))
     } else {
-        msgbox(format("See that soft soil by the bridge? Berries grow fast if you keep them watered.\pTake my spare WAILMER PAIL. Give your plants a splash now and then!"))
+        msgbox(format("See that soft soil right here? Berries grow fast if you keep them watered.\pTake my spare Wailmer Pail. Give your plants a splash now and then!"))
         checkitemspace(ITEM_WAILMER_PAIL, 1)
         if (var(VAR_RESULT) == TRUE) {
             giveitem(ITEM_WAILMER_PAIL)
@@ -30,14 +30,14 @@ script MeridianCauseway_Gardener {
                 setflag(FLAG_MERIDIAN_WAILMER_PAIL_RECEIVED)
             }
         } else {
-            msgbox(format("Your BAG's packed tight! I'll have the pail when you have room."))
+            msgbox(format("Your Bag's packed tight! I'll have the pail when you have room."))
         }
     }
     release
 }
 
 script MeridianCauseway_EastSign {
-    msgbox("West: LANTERN CENTER\nEast: SALTBLOOM TOWN", MSGBOX_SIGN)
+    msgbox("West: LANTERN TOWN\nEast: SALTBLOOM TOWN", MSGBOX_SIGN)
 }
 
 script MeridianCauseway_WestGauge {
@@ -47,7 +47,7 @@ script MeridianCauseway_WestGauge {
         msgbox(format("The needle rocks gently with a slow swell from the west."), MSGBOX_SIGN)
         end
     }
-    msgbox(format("WEST GAUGE\nSeven crossings before dawn.\pThe stylus stopped at 05:40."), MSGBOX_SIGN)
+    msgbox(format("WEST GAUGE\nSeven marks before dawn.\pThen the pen stopped at 05:40."), MSGBOX_SIGN)
     setflag(FLAG_MERIDIAN_WEST_GAUGE_READ)
 }
 
@@ -58,14 +58,14 @@ script MeridianCauseway_EastGauge {
         msgbox(format("The east needle flicks back and forth as the tide turns."), MSGBOX_SIGN)
         end
     }
-    msgbox(format("EAST GAUGE\nThe drum is still turning.\pThe ribbon is blank."), MSGBOX_SIGN)
+    msgbox(format("EAST GAUGE\nThe paper drum is still turning.\pBut the pen hasn't made a single mark."), MSGBOX_SIGN)
     setflag(FLAG_MERIDIAN_EAST_GAUGE_READ)
 }
 
 script MeridianCauseway_Sol {
     trainerbattle_single(TRAINER_MERIDIAN_SOL, MeridianCauseway_SolIntro, MeridianCauseway_SolLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_SOL, MeridianCauseway_SolRematchIntro, MeridianCauseway_SolLost)
-    msgbox(format("The west gauge? Down the sand track. Tell my Shroomish he can't have the whole shade to himself."), MSGBOX_NPC)
+    msgbox(format("The west gauge? Just south of the west end of the bridge. Tell my Shroomish he can't have the whole shade to himself."), MSGBOX_NPC)
 }
 
 text MeridianCauseway_SolIntro {
@@ -79,7 +79,7 @@ text MeridianCauseway_SolLost {
 script MeridianCauseway_Nella {
     trainerbattle_single(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaIntro, MeridianCauseway_NellaLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaRematchIntro, MeridianCauseway_NellaLost)
-    msgbox(format("Tick. Tick. Still a blank ribbon. Makes you want to give it a shake, doesn't it?\pAt least the Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
+    msgbox(format("Tick, tick. Still not one mark on that east gauge. Makes you want to give it a shake, doesn't it?\pAt least the Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
 }
 
 text MeridianCauseway_NellaIntro {
@@ -91,7 +91,7 @@ text MeridianCauseway_NellaLost {
 }
 
 script MeridianCauseway_MarshSign {
-    msgbox(format("REED MARSH\nThe inlet is east of the grass.\pCast from the bank. Please leave the reeds standing."), MSGBOX_SIGN)
+    msgbox(format("REED MARSH\nThe water's just east of the grass.\pFish from the bank, and please leave the reeds standing."), MSGBOX_SIGN)
 }
 
 script MeridianCauseway_MarshLass {
@@ -105,7 +105,7 @@ text MeridianCauseway_MarshLassIntro {
 }
 
 text MeridianCauseway_MarshLassLost {
-    "Lotad, duck! ...Too late."
+    "Lotad, duck! …Too late."
 }
 
 script MeridianCauseway_InletFisher {
@@ -115,7 +115,7 @@ script MeridianCauseway_InletFisher {
 }
 
 text MeridianCauseway_InletFisherIntro {
-    format("Shh! My bobber just dipped... Oh, it's only Wooper again. Want a battle?")
+    format("Shh! My bobber just dipped… Oh, it's only Wooper again. Want a battle?")
 }
 
 text MeridianCauseway_InletFisherLost {
@@ -125,7 +125,7 @@ text MeridianCauseway_InletFisherLost {
 script MeridianCauseway_SandbarFisher {
     trainerbattle_single(TRAINER_MERIDIAN_SANDBAR_FISHER, MeridianCauseway_SandbarFisherIntro, MeridianCauseway_SandbarFisherLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_SANDBAR_FISHER, MeridianCauseway_SandbarFisherRematchIntro, MeridianCauseway_SandbarFisherLost)
-    msgbox(format("See the ripples coming off the bridge pilings? I try to land my line just past them."), MSGBOX_NPC)
+    msgbox(format("See the ripples coming off the bridge posts? I try to land my line just past them."), MSGBOX_NPC)
 }
 
 text MeridianCauseway_SandbarFisherIntro {
@@ -160,7 +160,7 @@ text MeridianCauseway_SandbarFisherRematchIntro {
 script MeridianCauseway_DoubleCausewayA {
     trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_CAUSEWAY, MeridianCauseway_DoubleCausewayIntroA, MeridianCauseway_DoubleCausewayLost, MeridianCauseway_DoubleCausewayNotEnough)
     trainerbattle_rematch_double(TRAINER_MERIDIAN_DOUBLE_CAUSEWAY, MeridianCauseway_DoubleCausewayRematchIntroA, MeridianCauseway_DoubleCausewayLost, MeridianCauseway_DoubleCausewayNotEnough)
-    msgbox(format("BEA: BEX and I finish each other's... sandwiches."), MSGBOX_AUTOCLOSE)
+    msgbox(format("BEA: BEX and I finish each other's… sandwiches."), MSGBOX_AUTOCLOSE)
 }
 
 script MeridianCauseway_DoubleCausewayB {

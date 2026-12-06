@@ -18,7 +18,7 @@ script MeridianBellmouthSluice2F_ArdenWon {
     setobjectxy(LOCALID_MERIDIAN_SLUICE_ARDEN, 4, 11)
     setmetatile(6, 10, 0x229, FALSE)
     special(DrawWholeMapView)
-    msgbox(format("Arden lifts the vault latch.\pARDEN: If he asks, I knocked. I should've knocked."))
+    msgbox(format("ARDEN lifts the vault latch.\pARDEN: If he asks, I knocked. I should've knocked."))
     release
 }
 
@@ -67,7 +67,7 @@ script MeridianBellmouthSluice2F_Wick {
 }
 
 text MeridianBellmouthSluice2F_WickIntro {
-    format("If you can get my Binacle to let go of this folder, I'd be grateful. It's got a proper grip.")
+    format("If you can get my Geodude to let go of this folder, I'd be grateful. It's got a proper grip.")
 }
 
 text MeridianBellmouthSluice2F_WickLost {
@@ -75,7 +75,7 @@ text MeridianBellmouthSluice2F_WickLost {
 }
 
 script MeridianBellmouthSluice2F_Vane {
-    msgbox(format("VANE: Take a look at the ledger. My pencil's just there."), MSGBOX_NPC)
+    msgbox(format("VANE: Take a look at the logbook. My pencil's just there."), MSGBOX_NPC)
 }
 
 script MeridianBellmouthSluice2F_Rusk {
@@ -85,7 +85,7 @@ script MeridianBellmouthSluice2F_Rusk {
 script MeridianBellmouthSluice2F_CarbonCopy {
     lockall
     if (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE)) {
-        msgbox(format("The carbon copy reads WRACKFORD PORT, BERTH THREE.\pThe ledger entry above it still says SCRAP."))
+        msgbox(format("The carbon copy reads WRACKFORD PORT, BERTH THREE.\pThe logbook entry above it still says SCRAP."))
         releaseall
         end
     }
@@ -97,11 +97,11 @@ script MeridianBellmouthSluice2F_CarbonCopy {
     waitse
     msgbox(format("VANE: That's nine. When I was little, we kept the kettle on till we heard my father's horn.\pMy mother wore a groove between the stove and the window. You could feel it through your socks."))
     msgbox(format("VANE: Is that the CINDER QUAY receipt? Look at that edge. PELL still uses the cheap blue paper."))
-    msgbox(format("VANE lays a carbon copy beside the receipt. The crate numbers match.\pThe ledger says SCRAP. The copy says WRACKFORD PORT, BERTH THREE."))
+    msgbox(format("VANE lays a carbon copy beside the receipt. The crate numbers match.\pThe logbook says SCRAP. The copy says WRACKFORD PORT, BERTH THREE."))
     msgbox(format("VANE: You can have that. I signed the change.\pA Wingull came down on our roof. It was so tired I could pick it up. I carried it to the harbor. It flew right back to that roof."))
     msgbox(format("VANE: When we send a storm past the headland, our signal goes with it. The birds hear us over whatever used to guide them.\pI promised to turn it down. Then the boats started coming home."))
-    msgbox(format("The receiver clicks. VANE picks it up.\pVANE: Hello? No. Put Cal on. He knows where the shutoff is.\pHello?"))
-    msgbox(format("VANE: Berth three. They said the water went still. I told them to get up on deck.\pThere's a boat waiting for me. If you go down there, keep off the lower steps. Please."))
+    msgbox(format("The phone clicks. VANE picks it up.\pVANE: Hello? No, put Cal on. He knows where the shutoff is.\pHello?"))
+    msgbox(format("VANE: Berth three, at WRACKFORD PORT. The water went still. I told them to get up on deck.\pThere's a boat waiting for me. If you go down there, keep off the lower steps. Please."))
     closemessage
     applymovement(LOCALID_MERIDIAN_SLUICE_VANE, moves(walk_down, walk_right))
     waitmovement(0)
@@ -109,7 +109,7 @@ script MeridianBellmouthSluice2F_CarbonCopy {
     waitmovement(0)
     removeobject(LOCALID_MERIDIAN_SLUICE_VANE)
 
-    msgbox(format("RUSK: Who was that?\p...Berth three? I put Cal on that shift. His kid's waiting for him at the ferry."))
+    msgbox(format("RUSK: Who was that?\p…Berth three? I put Cal on that shift. His kid's waiting for him at the ferry."))
     msgbox(format("RUSK smooths the edge of the copy.\pRUSK: Those old gauges worked. I knew they worked.\pI signed anyway. We hadn't had a full week's pay since March."))
     closemessage
     applymovement(LOCALID_MERIDIAN_SLUICE_RUSK, moves(walk_left))
@@ -131,7 +131,7 @@ movement MeridianBellmouthSluice2F_ExitVault {
 }
 
 script MeridianBellmouthSluice2F_Phone {
-    msgbox(format("The receiver is worn smooth where a hand rests against it."), MSGBOX_SIGN)
+    msgbox(format("The phone handle is worn smooth where a hand rests against it."), MSGBOX_SIGN)
 }
 
 script MeridianBellmouthSluice2F_Manifest {
@@ -143,7 +143,7 @@ script MeridianBellmouthSluice2F_Window {
 }
 
 script MeridianBellmouthSluice2F_Tank {
-    msgbox(format("The surface in the tank is perfectly still. A pipe under the glass shakes against its bracket.\pA maintenance tag hangs from the pipe. The DARK PULSE disc is still by the west desk."), MSGBOX_SIGN)
+    msgbox(format("The water in the tank is perfectly still. A pipe under the glass shakes against its bracket.\pA tag hangs from the pipe. The Dark Pulse TM is still by the west desk."), MSGBOX_SIGN)
 }
 
 script MeridianBellmouthSluice2F_TM_DarkPulse {

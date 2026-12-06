@@ -17,11 +17,11 @@ script MeridianKilnRoad_Yard {
 }
 
 script MeridianKilnRoad_North {
-    msgbox("CLAYTURN TOWN\nNorth along the haul road", MSGBOX_SIGN)
+    msgbox("CLAYTURN TOWN\nNorth along the cart road.", MSGBOX_SIGN)
 }
 
 script MeridianKilnRoad_Brickmaker {
-    msgbox(format("We rake the ash over the clay so it holds the heat. I've shooed three Numel off it already today!\pAnd there's the first one coming back... Mind your feet."), MSGBOX_NPC)
+    msgbox(format("We rake the ash over the clay so it holds the heat. I've shooed three Numel off it already today!\pAnd there's the first one coming back… Mind your feet."), MSGBOX_NPC)
 }
 
 script MeridianKilnRoad_Kiln {
@@ -57,7 +57,7 @@ script MeridianKilnRoad_Ivo {
 }
 
 text MeridianKilnRoad_IvoIntro {
-    format("Mind the cut. Last wagon left a groove right down the middle.\pWhile we wait for the dust to settle, let's have a battle.")
+    format("Mind the road. Last wagon left a groove right down the middle.\pWhile we wait for the dust to settle, let's have a battle.")
 }
 
 text MeridianKilnRoad_IvoLost {
@@ -105,7 +105,7 @@ script MeridianKilnRoad_Sal {
 }
 
 text MeridianKilnRoad_SalIntro {
-    format("Don't lean on the cart. My Mudbray thinks leaning means push. Want to see?")
+    format("Don't lean on the cart. My Larvitar thinks leaning means push. Want to see?")
 }
 
 text MeridianKilnRoad_SalLost {
@@ -216,7 +216,7 @@ text MeridianKilnRoad_DoubleKilnIntroA {
 }
 
 text MeridianKilnRoad_DoubleKilnIntroB {
-    format("ROSE: ABE, let the young one catch a breath. ...Oh, never mind. Let's battle!")
+    format("ROSE: ABE, let the young one catch a breath. …Oh, never mind. Let's battle!")
 }
 
 text MeridianKilnRoad_DoubleKilnLost {

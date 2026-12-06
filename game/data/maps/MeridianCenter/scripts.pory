@@ -7,7 +7,7 @@ mapscripts MeridianCenter_MapScripts {
 script MeridianCenter_Nurse {
     lock
     faceplayer
-    msgbox(format("Welcome to LANTERN CENTER. Shall I rest your Pokémon?"), MSGBOX_YESNO)
+    msgbox(format("Welcome to the LANTERN TOWN POKéMON CENTER. Would you like to rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         closemessage
         incrementgamestat(GAME_STAT_USED_POKECENTER)
@@ -25,9 +25,9 @@ script MeridianCenter_Keeper {
     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
         msgbox(format("You got both readings? Wonderful! NORA's by the square in SALTBLOOM TOWN.\pHurry, while the numbers are still fresh in your head!"))
     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD)) {
-        msgbox(format("Don't forget, there's a brass case at each end of LANTERN BRIDGE. They're easy to miss when you're watching the water!\pNORA needs both readings."))
+        msgbox(format("Don't forget, there's a tide gauge at each end of LANTERN BRIDGE, east on ROUTE 2. They're easy to miss when you're watching the water!\pNORA in SALTBLOOM TOWN needs both readings."))
     } else {
-        msgbox(format("I keep this lamp for the sailors. Usually I know who's coming home just by the Wingull cries.\pLast night I kept thinking I heard one. Every time, it was only the gauge ticking…\pThere's a brass gauge at each end of LANTERN BRIDGE. Could you read them both?\pNORA in SALTBLOOM TOWN will know what the numbers mean."))
+        msgbox(format("I keep LANTERN TOWN's signal lamp for the sailors. Usually I know who's coming home just by the Wingull cries.\pLast night I kept thinking I heard one. Every time, it was only the gauges ticking…\pThere's a tide gauge at each end of LANTERN BRIDGE, on ROUTE 2 just east of town. Could you read them both?\pThen take the readings east to NORA in SALTBLOOM TOWN. She'll know what the numbers mean."))
     }
     setflag(FLAG_MERIDIAN_KEEPER_HEARD)
     release
