@@ -1,0 +1,76 @@
+POKÉMON MERIDIAN
+START HERE
+
+Hi! This folder has everything you need to play. Nothing to install.
+
+  Play Pokémon Meridian    double-click this to play
+  Pokémon Meridian.gba     the game itself (keep it next to the app)
+  Player's Guide           maps, Pokémon, trainers and step-by-step help
+
+
+1. FIRST TIME ONLY: LET YOUR MAC OPEN IT
+
+Move this whole folder somewhere safe first, like Documents.
+Your save file lives in this folder, so keep it all together.
+
+Double-click "Play Pokémon Meridian". Your Mac will probably say it
+can't check the app, because it isn't from the App Store. To allow it:
+
+  1. Click Done (or OK) on that message.
+  2. Open System Settings, then Privacy & Security.
+  3. Scroll down. You'll see a line about "Play Pokémon Meridian".
+     Click Open Anyway, then confirm with your password or Touch ID.
+
+If it asks the same thing about mGBA (the game player inside), do the
+same steps once more. After that it opens with a normal double-click.
+
+
+2. CONTROLS
+
+  Move ............ W A S D
+  A button ........ O   (talk, confirm)
+  B button ........ P   (cancel; hold it while walking to run)
+  L / R ........... Q / E
+  Start ........... Return   (opens the menu)
+  Select .......... Backspace
+  Speed up ........ hold Tab
+
+To change any key: click "mGBA" at the top left of the screen, choose
+Settings (it may say Preferences), then Controllers.
+(If you already use mGBA, your own keys stay as they are.)
+
+
+3. SAVING
+
+Save inside the game: press Return, choose SAVE, and say YES.
+The game writes "Pokémon Meridian.sav" next to the game file.
+That file IS your progress. To back it up, copy it somewhere else.
+
+
+4. STUCK OR CURIOUS?
+
+Open the Player's Guide folder and double-click index.html. It opens
+in your web browser and works without the internet.
+
+Every place has a "Stuck?" box that tells you where to go next, one
+step at a time. Spoilers stay hidden until you switch them on.
+
+
+5. GETTING AN UPDATE
+
+If you get a newer "Pokémon Meridian.gba", drag it into this folder
+and choose Replace. Keep your .sav file! Your progress carries over.
+
+
+6. MORE THAN ONE ADVENTURE AT ONCE
+
+Each copy of the game keeps its own save. To start a second run:
+
+  1. Duplicate "Pokémon Meridian.gba" and rename the copy,
+     for example "Meridian Run 2.gba".
+  2. Open the game as usual. In the mGBA menu bar choose File, then
+     Load ROM, and pick your copy. It gets its own save file.
+
+
+This is a private fan game made for you. Please don't share it or
+post it online. Have fun out there!
