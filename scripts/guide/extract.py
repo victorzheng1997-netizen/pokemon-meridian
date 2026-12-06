@@ -28,6 +28,14 @@ from guide.places import build_places
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def add_item_aliases(engine: Path, items: dict[str, dict]) -> None:
+    """Old constant names (ITEM_ITEMFINDER = ITEM_DOWSING_MACHINE) resolve to the item the engine prints."""
+    txt = (engine / "include/constants/items.h").read_text()
+    for alias, target in re.findall(r"^\s*(ITEM_\w+)\s*=\s*(ITEM_\w+)\s*,", txt, re.M):
+        if alias not in items and target in items:
+            items[alias] = items[target]
+
+
 # ---------------------------------------------------------------------------
 # Helpers: string formatting & availability import
 # ---------------------------------------------------------------------------
@@ -973,6 +981,7 @@ def extract_all(
     abilities, abilities_by_idx = extract_abilities(rom)
     moves, moves_by_idx = extract_moves(rom)
     items, items_by_idx = extract_items(rom)
+    add_item_aliases(engine, items)
     species_list, species_by_key = extract_species(
         engine, rom, avail_mod, abilities_by_idx, moves_by_idx, items, out_sprites_dir
     )

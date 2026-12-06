@@ -49,7 +49,7 @@ Meridian uses **Generation 9 battle rules by default** inside the classic GBA pr
 
 - **Music and sound:** Overworld themes, battle tracks, trainer encounter jingles, Legendary themes, credits music, sound effects, and cries all stay on Emerald's classic GBA audio.
 - **GBA art and feel:** Native Emerald tilesets, sprites, battle UI, Trainer Card badge art, and snappy Gen 3 pacing remain intact.
-- **Classic systems:** Clayturn Day Care breeding, Move Tutors and the Move Deleter, the Itemfinder and hidden items, and the Battle Frontier structure all carry over from Emerald.
+- **Classic systems:** Clayturn Day Care breeding, Move Tutors and the Move Deleter, the Dowsing Machine (Emerald's Itemfinder) and hidden items, and the Battle Frontier structure all carry over from Emerald.
 
 ## Postgame chapters and Legendaries
 <!-- spoiler -->
