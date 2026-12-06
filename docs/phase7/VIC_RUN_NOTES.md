@@ -149,6 +149,13 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB32, text audit chapters 01–04 (RELEASE=1 ROM e2a626f1, source 2c563405), installed 12-05.**
+- 224 lines from the opening to Badge 4 reworded in the house style (`docs/phase7/TEXT_AUDIT.md`). Trainers now name the Pokémon they actually use. Each step names where to go next, and the old jargon is gone: Pokémon Center instead of clinic, logbook instead of ledger, and tide gauge, paper drum and pen.
+- Five lines now change as the story moves on: the Seabell Dockhand, the Lantern lamp keeper, Lena on Route 2, Larch after Badge 4, and the Reedbud gate after the Sedge Flats battle.
+- Wording only. No flags, events, levels or parties changed. Sol checked the diff and ran the dialogue, Continue and text checks.
+- Vic's save is unchanged. Backups are in `.local/qa/claude-fb32/desktop-backup-fb32/`. The guide was rebuilt from FB32. It now has a step-by-step walkthrough and "What's here" pins on town maps.
+- Chapters 05–07 are installed in the source (`e48771e0`) and ship in FB33.
+
 **FB31, Surf at Badge 5 (RELEASE=1 ROM ff6f99d6, source a2ececba), installed 12-05.**
 - Renn gives HM03 Surf with the Dock Badge, along with TM03 Water Pulse. Teach it to a Water-type to cross the bays and harbours. If you already have the Badge, talk to Renn again.
 - At Crown Landing, Iona now gives clearance for Hush Trench instead of the HM. A harbour patrol turns you back at the trench until she does. The Lapras gift comes after her clearance.
