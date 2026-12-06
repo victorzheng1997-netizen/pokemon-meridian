@@ -18,6 +18,24 @@ In his playthrough, Vic found many words, terms and phrases that weren't intuiti
 - after each story beat, a kid can say in one sentence what just happened;
 - a **next-step trail**, where every story step has a line that names where to go next, and it stays true until the player gets there.
 
+## House style (Vic, 2026-12-05, after the chapter 01 calibration)
+
+Vic chose Claude's edits over Neon's first drafts as the voice for every chapter.
+
+- **Explain a word once,** where the player first meets it. Later lines just use it.
+- **Short, eerie lines stay short.** A gauge sign can be two plain sentences.
+- **At most one "!" per text box.**
+- **No new lore.** If a line needs a fact, take it from `docs/STORY.md`.
+- **Every next-step line names the place and the direction:** "Follow it east to REEDBUD TOWN."
+- **Gauge words:** tide gauge, paper drum, pen. Drop *storm gauge*, *survey gauge*, *brass case*, *stylus* and *ribbon*. The pen marks the paper drum.
+- **Healing buildings are Pokémon Centers** everywhere: SALTBLOOM POKéMON CENTER on signs, "the Pokémon Center" in dialogue. *Clinic* goes.
+- **Shops keep their local names,** and each sign adds "Poké Mart": "SALTBLOOM SUPPLY ¶ Poké Mart".
+- **Ledger becomes logbook** everywhere.
+- **Plain game words:** *knack* becomes *Ability*, and a Gym *cut* becomes a *lane*. Town directions use the town's name (LANTERN TOWN), never a building's.
+- **Casing** follows `docs/STORY.md` (Bag, Old Rod, Rayquaza), and the ellipsis is "…".
+- **A tip must match the current team.** When a line is wrong about a trainer's Pokémon or moves, fix the line, not the team.
+- **Stale lines** (true early, wrong after the story moves on) are flagged with a suggested later line. Claude bundles them for Sol, because they need a script branch.
+
 ## Inputs (Claude, `.local/qa/claude-textaudit/`)
 
 - `extract.py` → `lines.json`: 2,226 player-visible lines from 177 maps. Each line has:
