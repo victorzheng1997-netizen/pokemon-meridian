@@ -319,6 +319,15 @@ img.sprite, img.sprite-sm, img.sprite-lg, img.sprite-xl { image-rendering: pixel
 .map-pin { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #F2C14E; border: 2px solid #18294F; box-shadow: 0 0 0 2px rgba(255,255,255,0.6); pointer-events: auto; }
 .map-pin.hid { background: #E0607E; }
 .place-pin { position: absolute; min-width: 18px; height: 18px; margin: -9px 0 0 -9px; padding: 0 3px; border-radius: 9px; font: 700 11px/18px system-ui, sans-serif; color: #fff; text-align: center; border: 2px solid #fff; box-shadow: 0 0 0 1px #18294F, 0 1px 3px rgba(0,0,0,0.4); box-sizing: content-box; pointer-events: auto; }
+.map-split.side { display: grid; grid-template-columns: auto minmax(240px, 1fr); gap: 20px; align-items: start; }
+.map-split.side .map-pins-wrap { position: sticky; top: 84px; }
+.map-split:not(.side) #sec-places { margin-top: 14px; }
+.map-split.side #sec-places h2 { margin-top: 0; }
+.map-split.side .places { grid-template-columns: 1fr; }
+.place-pin { cursor: pointer; transition: transform 0.12s; }
+.place-pin.lit { transform: scale(1.45); z-index: 3; box-shadow: 0 0 0 2px #18294F, 0 0 0 5px rgba(242,193,78,0.9); }
+.places li { padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+.places li.lit { background: var(--sand-soft); outline: 1px solid var(--sand-deep); }
 .places { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; }
 .places li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; }
 .places .num { display: inline-block; min-width: 18px; height: 18px; border-radius: 9px; font: 700 11px/18px system-ui, sans-serif; color: #fff; text-align: center; margin-top: 2px; }
@@ -462,6 +471,44 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .route-head { font-family: var(--display); color: var(--muted); font-size: 0.95rem; margin: 0 0 8px 8px; }
 .chapter { padding-bottom: 26px; margin-bottom: 26px; border-bottom: 1px solid var(--line); scroll-margin-top: 84px; }
 .chapter:last-child { border-bottom: 0; }
+.ch-intro { max-width: 76ch; margin: 6px 0 14px; padding: 10px 14px; background: var(--sea-soft); border-left: 4px solid var(--sea); border-radius: 0 8px 8px 0; }
+.ch-intro p { margin: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 80ch; }
+.step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 84px; }
+.step.opt { border-style: dashed; }
+.step h3 { margin: 4px 0 4px; font: 700 1.03rem/1.35 var(--body); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.step p { margin: 0 0 4px; }
+.step .tick { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 0.92rem var(--body); cursor: pointer; padding: 0; }
+.step .tick:hover { background: var(--kelp-soft); }
+.step.done .tick { background: var(--kelp); border-color: var(--kelp); color: #fff; }
+.step.done .tick .n { display: none; }
+.step.done .tick::after { content: "✓"; font-size: 1rem; }
+.step.done { background: transparent; }
+.step.done h3 { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.step.done .step-body > :not(h3) { display: none; }
+.step-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.step-links .lbl { min-width: 30px; }
+.step-links .lbl, .next-step .lbl, .tip-box .lbl { font: 700 0.72rem var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.get-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; background: var(--sand-soft); border: 1px solid var(--sand-deep); font-size: 0.86rem; }
+.get-chip a { display: inline-flex; align-items: center; color: inherit; text-decoration: none; font-weight: 700; }
+.get-chip i { font-style: normal; color: var(--muted); }
+.sprite-xs { width: 24px; height: 24px; margin: -4px 0; image-rendering: pixelated; }
+.place-chip { text-decoration: none; }
+.boss-mini { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--buoy); border-radius: 0 8px 8px 0; background: var(--mist); color: inherit; text-decoration: none; }
+.boss-mini:hover { border-color: var(--buoy); }
+.bm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bm-head small { color: var(--muted); }
+.bm-party { display: flex; flex-wrap: wrap; gap: 2px; }
+.bm-mon { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.bm-mon small { font-size: 0.7rem; color: var(--muted); }
+.bm-more { margin-left: auto; font-weight: 700; color: var(--sea); font-size: 0.88rem; }
+.next-step { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; width: 100%; max-width: 80ch; margin: 0 0 14px; padding: 12px 16px; text-align: left; font: inherit; color: var(--text); background: var(--sand-soft); border: 2px solid var(--sand-deep); border-radius: 10px; cursor: pointer; }
+.next-step b { font-size: 1.05rem; }
+.next-step small { color: var(--muted); }
+.tip-box { max-width: 80ch; margin: 0 0 20px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.tip-box summary { cursor: pointer; font-weight: 700; display: flex; gap: 10px; align-items: baseline; }
+.tip-box .prose { margin-top: 8px; }
+.ch-count { margin-left: auto; padding-left: 8px; font-size: 0.75rem; color: var(--muted); }
 .chapter h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .chapter.here h2::after { content: "You are here"; font: 700 0.8rem var(--body); padding: 2px 10px; border-radius: 999px; background: var(--sand); border: 1px solid var(--sand-deep); color: var(--text); }
 
@@ -627,7 +674,9 @@ tr.got td { background: var(--kelp-soft); }
   .topbar { padding: 10px 16px; }
   .search-kbd { display: none; }
   #app { padding: 20px 16px 56px; }
-  .journey, .two-col, .calc { grid-template-columns: 1fr; gap: 20px; }
+  .journey, .two-col, .calc { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .map-split.side { grid-template-columns: minmax(0, 1fr); }
+  .map-split.side .map-pins-wrap { position: static; }
   .route-nav { position: static; max-height: none; overflow: visible; }
   .route { display: flex; overflow-x: auto; gap: 4px; padding-bottom: 6px; }
   .route::before { display: none; }
@@ -730,6 +779,12 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     (btn.dataset.act === "all" ? hiddenSteps : hiddenSteps.slice(0, 1)).forEach(li => li.classList.remove("hidden"));
     if (!task.querySelector("li.hidden")) task.querySelector(".btn-row").remove();
   });
+  // Light up one place's pin and list row. From a pin tap, also bring its row into view.
+  window.litPlace = (n, fromPin) => {
+    app.querySelectorAll(".place-pin.lit, .places li.lit").forEach(el => el.classList.remove("lit"));
+    app.querySelectorAll(`.place-pin[data-n="${n}"], .places li[data-n="${n}"]`).forEach(el => el.classList.add("lit"));
+    if (fromPin) { const row = app.querySelector(`.places li[data-n="${n}"]`); if (row) row.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" }); }
+  };
   window.zoomMap = (src) => {
     document.getElementById("lightbox-img").src = src;
     document.getElementById("lightbox").classList.remove("hidden");
@@ -901,22 +956,94 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   // ---------------------------------------------------------------------
   // Walkthrough (home)
   // ---------------------------------------------------------------------
+  // Steps: what the player has ticked off, by chapter and goal, so edits elsewhere don't shift them.
+  let doneSteps;
+  try { doneSteps = new Set(JSON.parse(store.get("meridian_steps", "[]"))); } catch (e) { doneSteps = new Set(); }
+  const saveSteps = () => store.set("meridian_steps", JSON.stringify([...doneSteps]));
+  const stepId = (w, st) => (w.title + "|" + st.goal).toLowerCase().replace(/[^a-z0-9|]+/g, "-");
+  const speciesByName = Object.fromEntries(G.species.map(s => [s.name.toLowerCase(), s.key]));
+  const bossById = {};
+  bossLists.forEach(([sub, list]) => (list || []).forEach(t => { if (!bossById[t.id]) bossById[t.id] = { sub, t }; }));
+  // Place names a step may mention: the full name, and the short form before " (" or " — ".
+  function placeAliases() {
+    const out = [];
+    for (const l of G.locations) {
+      if (l.spoiler && !showSpoilers) continue;
+      if (l.map_type === "MAP_TYPE_INDOOR") continue;
+      const forms = new Set([l.name, l.name.split(" (")[0], l.name.split(" — ")[0]]);
+      forms.forEach(f => { if (f.length > 3) out.push([f, l]); });
+    }
+    return out.sort((a, b) => b[0].length - a[0].length);
+  }
+  function stepPlaces(text, aliases) {
+    let rest = text; const found = [];
+    for (const [f, l] of aliases) {
+      const re = new RegExp("\\b" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
+      if (re.test(rest)) {
+        rest = rest.replace(re, " ");
+        if (!found.some(x => x.id === l.id || x.name.split(" (")[0] === l.name.split(" (")[0])) found.push(l);
+      }
+    }
+    return found.slice(0, 4);
+  }
+  function getChip(g) {
+    const parts = g.split(/\s+or\s+/);
+    return `<span class="get-chip">${parts.map(part => {
+      const egg = / Egg$/.test(part);
+      const key = speciesByName[part.replace(/ Egg$/, "").toLowerCase()];
+      return key ? `<a href="#pokemon/${esc(key)}">${spriteImg(key, "sprite-xs")}${esc(part)}</a>` : esc(part);
+    }).join(` <i>or</i> `)}</span>`;
+  }
+  function bossMini(id) {
+    const hit = bossById[id] || bossById["TRAINER_MERIDIAN_" + id];
+    if (!hit) return "";
+    const { sub, t } = hit;
+    if (bossSpoiler(sub, t) && !showSpoilers) return `<div class="boss-mini muted">${esc(t.class)} battle: team hidden until spoilers are on.</div>`;
+    return `<a class="boss-mini" href="#bosses/${sub}?t=${esc(t.id)}">
+      <span class="bm-head"><b>${esc(sub === "rivals" ? "Rival" : t.class.replace(/^PkMn /, "Pokémon "))} ${esc(t.name)}</b>${t.specialty ? typePill(t.specialty.split(" ")[0]) : ""}${t.is_double ? '<span class="chip">Double</span>' : ""}<small>Strongest Lv. ${t.ace_level}</small></span>
+      <span class="bm-party">${t.party.map(m => `<span class="bm-mon" title="${esc(m.species)} Lv. ${m.level}">${spriteImg(m.species_key, "sprite-sm")}<small>${m.level}</small></span>`).join("")}</span>
+      <span class="bm-more">Team and tips ›</span>
+    </a>`;
+  }
+
   function renderHome() {
     setTitle("");
     const all = G.walkthrough.map((w, i) => ({ ...w, i }));
+    const tips = all.filter(w => w.tip);
     // Chapters ignore the "I'm at" setting, so the next step is always readable.
-    const wt = all.filter(w => showSpoilers || !w.spoiler);
-    const hiddenCh = all.length - wt.length;
+    const wt = all.filter(w => !w.tip && (showSpoilers || !w.spoiler));
+    const hiddenCh = all.filter(w => !w.tip).length - wt.length;
     const badges = progress === "" ? -1 : Math.min(8, Number(progress));
-    const hereIdx = badges >= 0 ? badges + 1 : -1;
+    const story = all.filter(w => !w.tip);
+    const hereIdx = badges >= 0 && story[badges] ? story[badges].i : -1;
     const isBadge = (w) => / Badge$/.test(w.title);
+    const aliases = placeAliases();
+    const count = (w) => (w.steps || []).filter(st => doneSteps.has(stepId(w, st))).length;
+    let next = null;
+    for (const w of wt) { const st = (w.steps || []).find(st => !st.optional && !doneSteps.has(stepId(w, st))); if (st) { next = { w, st }; break; } }
+
+    const stepHtml = (w, st, n) => {
+      const id = stepId(w, st);
+      const done = doneSteps.has(id);
+      const places = stepPlaces(st.goal + " " + st.text, aliases);
+      return `<li class="step ${done ? "done" : ""} ${st.optional ? "opt" : ""}" id="st-${esc(id)}">
+        <button type="button" class="tick" data-sid="${esc(id)}" aria-pressed="${done}" aria-label="${done ? "Mark step not done" : "Mark step done"}"><span class="n">${n}</span></button>
+        <div class="step-body">
+          <h3>${inline(st.goal)}${st.optional ? ' <span class="chip">Optional</span>' : ""}</h3>
+          ${st.text ? `<p>${inline(st.text)}</p>` : ""}
+          ${st.battle.map(bossMini).join("")}
+          ${st.get.length ? `<div class="step-links"><span class="lbl">Get</span>${st.get.map(getChip).join("")}</div>` : ""}
+          ${places.length ? `<div class="step-links"><span class="lbl">Map</span>${places.map(l => `<a class="chip place-chip" href="#location/${l.id}">${esc(l.name.split(" (")[0])} ›</a>`).join("")}</div>` : ""}
+        </div>
+      </li>`;
+    };
 
     app.innerHTML = `
       <section class="home-hero frame">
         <div>
           <h1>Meridian</h1>
           <div class="tagline">Player's guide</div>
-          <p class="lede">The whole journey across the Meridian peninsula, from Seabell Town to Crown Landing. Every encounter, trainer team, shop and TM here is read straight from the game.</p>
+          <p class="lede">The whole journey across the Meridian peninsula, from Seabell Town to Crown Landing, one step at a time. Tick off each step as you go. Every encounter, trainer team, shop and TM here is read straight from the game.</p>
           <div class="btn-row">
             <a class="btn" href="#pokedex">Open the Pokédex</a>
             <a class="btn ghost" href="#locations">Browse places</a>
@@ -940,20 +1067,36 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
         <nav class="route-nav" aria-label="Chapters">
           <p class="route-head">Chapters</p>
           <ol class="route">
-            ${wt.map(w => `<li class="${w.i === hereIdx ? "here" : ""}"><button type="button" data-ch="${w.i}"><span class="stop ${isBadge(w) ? "badge" : ""} ${w.spoiler ? "late" : ""}"></span>${esc(w.title)}</button></li>`).join("")}
+            ${wt.map(w => `<li class="${w.i === hereIdx ? "here" : ""}"><button type="button" data-ch="${w.i}"><span class="stop ${isBadge(w) ? "badge" : ""} ${w.spoiler ? "late" : ""} ${w.steps && w.steps.length && count(w) === w.steps.length ? "done" : ""}"></span>${esc(w.title)}${w.steps && w.steps.length ? `<small class="ch-count">${count(w)}/${w.steps.length}</small>` : ""}</button></li>`).join("")}
           </ol>
         </nav>
         <div>
+          ${next ? `<button type="button" class="next-step" data-goto="st-${esc(stepId(next.w, next.st))}"><span class="lbl">Next step</span><b>${inline(next.st.goal)}</b><small>${esc(next.w.title)}</small></button>` : ""}
+          ${tips.map(w => `<details class="tip-box"><summary><span class="lbl">Tip</span>${esc(w.title)}</summary><div class="prose">${prose(w.body)}</div></details>`).join("")}
           ${wt.map(w => `
             <article class="chapter ${w.i === hereIdx ? "here" : ""}" id="ch-${w.i}">
               <h2>${esc(w.title)}</h2>
-              <div class="prose">${prose(w.body)}</div>
+              ${w.steps && w.steps.length ? `
+                ${w.intro ? `<div class="ch-intro">${prose(w.intro)}</div>` : ""}
+                <ol class="steps">${w.steps.map((st, si) => stepHtml(w, st, si + 1)).join("")}</ol>
+                ${w.outro ? `<div class="prose" style="margin-top:12px">${prose(w.outro)}</div>` : ""}`
+              : `<div class="prose">${prose(w.body)}</div>`}
             </article>`).join("")}
           ${hiddenCh ? spoilerBanner(`${hiddenCh} late-game and postgame chapters`) : ""}
         </div>
       </div>
     `;
     app.querySelectorAll(".route button").forEach(b => b.addEventListener("click", () => scrollToEl(document.getElementById("ch-" + b.dataset.ch))));
+    const nb = app.querySelector(".next-step");
+    if (nb) nb.addEventListener("click", () => scrollToEl(document.getElementById(nb.dataset.goto)));
+    app.querySelectorAll(".step .tick").forEach(b => b.addEventListener("click", () => {
+      const id = b.dataset.sid;
+      if (doneSteps.has(id)) doneSteps.delete(id); else doneSteps.add(id);
+      saveSteps();
+      const y = window.scrollY;
+      renderHome();
+      window.scrollTo(0, y);
+    }));
     document.getElementById("badge-sel").addEventListener("change", (e) => {
       progress = e.target.value === "-1" ? "" : e.target.value;
       progressSel.value = progress;
@@ -1391,7 +1534,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     const secs = [];
     const places = (l.places || []).filter(p => !(p.spoiler && !showSpoilers));
     const placeColor = (k) => ({center: "#D94F4F", mart: "#3F7FD9", gym: "#8A5CD1", entrance: "#6B7A90", home: "#9A8A6A"})[k] || "#2E9E8F";
-    if (places.length) secs.push(["sec-places", "Places"]);
+    if (places.length) secs.push(["sec-places", "What's here"]);
     if (l.encounters.length) secs.push(["sec-wild", "Wild Pokémon"]);
     if (l.trainers.length) secs.push(["sec-trainers", `Trainers (${l.trainers.length})`]);
     if (l.items.length || gifts.length || l.trades.length) secs.push(["sec-items", "Items and gifts"]);
@@ -1428,17 +1571,17 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
 
       ${secs.length > 1 ? `<nav class="jump" aria-label="On this page">${secs.map(([sid, lbl]) => `<button type="button" data-to="${sid}">${esc(lbl)}</button>`).join("")}</nav>` : ""}
 
-      <div class="section" style="margin-top:20px">
+      <div class="section map-split ${places.length && l.map_size && l.map_size[0] / l.map_size[1] <= 1.6 ? "side" : ""}" style="margin-top:20px">
         ${(() => {
           const pins = l.map_size ? l.items.filter(i => i.coords && i.map === l.id && !hidden(i)) : [];
           const [mw, mh] = l.map_size || [1, 1];
           return `<div class="map-pins-wrap">
             <a class="map-frame" onclick="zoomMap('${l.map_image}')"><img src="${l.map_image}" alt="Map of ${esc(l.name)}" onerror="this.closest('.map-pins-wrap').style.display='none'" />
             ${pins.map(i => `<span class="map-pin ${i.kind === "Hidden Item" ? "hid" : ""}" style="left:${((i.coords[0] + 0.5) / mw * 100).toFixed(2)}%;top:${((i.coords[1] + 0.5) / mh * 100).toFixed(2)}%" title="${esc(i.name)}${i.kind === "Hidden Item" ? " (hidden)" : ""}"></span>`).join("")}
-            ${l.map_size ? places.map(p => `<span class="place-pin" style="background:${placeColor(p.kind)};left:${((p.coords[0] + 0.5) / mw * 100).toFixed(2)}%;top:${((p.coords[1] + 0.5) / mh * 100).toFixed(2)}%" title="${p.n}. ${esc(p.name)}">${p.n}</span>`).join("") : ""}</a>
+            ${l.map_size ? places.map(p => `<span class="place-pin" style="background:${placeColor(p.kind)};left:${((p.coords[0] + 0.5) / mw * 100).toFixed(2)}%;top:${((p.coords[1] + 0.5) / mh * 100).toFixed(2)}%" title="${p.n}. ${esc(p.name)}" data-n="${p.n}" onclick="event.stopPropagation();litPlace(${p.n},true)">${p.n}</span>`).join("") : ""}</a>
             ${(pins.length || places.length) ? `<div class="map-key" style="margin-top:6px">${places.length ? `<span><i class="dot" style="background:#D94F4F"></i>Pokémon Center</span><span><i class="dot" style="background:#3F7FD9"></i>Shop</span><span><i class="dot" style="background:#8A5CD1"></i>Gym</span><span><i class="dot" style="background:#2E9E8F"></i>Gift, trade or service</span><span><i class="dot" style="background:#6B7A90"></i>Entrance</span>` : ""}${pins.length ? `<span><i class="dot" style="background:#F2C14E"></i>Item ball</span><span><i class="dot" style="background:#E0607E"></i>Hidden item</span>` : ""}</div>` : ""}
           </div>`; })()}
-        ${places.length ? `<section id="sec-places" style="margin-top:14px"><h2>Places</h2><ol class="places">${places.map(p => `<li><span class="num" style="background:${placeColor(p.kind)}">${p.n}</span><span><b>${p.link ? `<a href="#location/${p.link}">${esc(p.name)}</a>` : esc(p.name)}</b><small>${esc(p.note)}</small></span></li>`).join("")}</ol></section>` : ""}
+        ${places.length ? `<section id="sec-places"><h2>What's here</h2><ol class="places">${places.map(p => `<li data-n="${p.n}" tabindex="0" onmouseenter="litPlace(${p.n})" onfocus="litPlace(${p.n})" onclick="litPlace(${p.n})"><span class="num" style="background:${placeColor(p.kind)}">${p.n}</span><span><b>${p.link ? `<a href="#location/${p.link}">${esc(p.name)}</a>` : esc(p.name)}</b><small>${esc(p.note)}</small></span></li>`).join("")}</ol></section>` : ""}
       </div>
 
       ${l.encounters.length ? `<section class="section" id="sec-wild"><h2>Wild Pokémon</h2>

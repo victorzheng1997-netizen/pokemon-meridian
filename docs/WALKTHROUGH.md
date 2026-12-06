@@ -2,97 +2,214 @@
 
 The whole journey through Pokémon Meridian, from Seabell Town to the Pokémon League and on into the postgame. Save often from the Start menu. For exact levels, trainer teams, encounter rates and shop prices, check the Places, Battles, Items & TMs and Pokédex pages in this guide.
 
+Each story chapter starts with a line on what's going on, then lists the steps in order. A step's **Get:** line lists what you pick up there, and its **Battle:** line names the boss you fight.
+
 ## Exp. Share
+<!-- tip -->
 
 Exp. Share is on when you start a new game. Every Pokémon in your party earns Exp. Points from each win, even if it never left its Poké Ball, so your whole team keeps pace with your starter. The Gyms and trainers are balanced for playing with it on.
 
-To switch it off or back on, open the Start menu, choose OPTION and change EXP. SHARE. The row appears only when you open OPTION from the Start menu, not from the title screen. In Bellmouth City, Ina at the maritime museum also gives you an Exp. Share key item. Use it from your Bag to switch it on the spot.
+To switch it off or back on, open the Start menu, choose OPTION and change EXP. SHARE. The row appears only when you open OPTION from the Start menu, not from the title screen. In Bellmouth City, Ina at the Maritime Museum also gives you an Exp. Share key item. Use it from your Bag to switch it on the spot.
 
 Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, so your team levels more slowly, and Gym Leaders will often need some extra training or a better plan first.
 
 ## Shoal Badge
 
-Start at home in Seabell Town. Your mom captains a cargo boat and is due home this week, so you're staying with Aunt June, and your rival, who grew up with you, lives right next door. This morning the Wingull have gone quiet and every storm gauge on the coast has gone blank. Head to Professor Larch's large research lab north of the beacon square. He can't leave his receiver, so he asks you to walk the coast and read the gauges, and gives you a partner for the road: Turtwig, Fennekin, or Froakie. Larch then lets you pick its ability: Overgrow or Shell Armor for Turtwig, Blaze or Magician for Fennekin, and Torrent or Protean for Froakie. He explains each one before you choose. A Protean Froakie becomes Battle Bond Greninja when it evolves. If you pick Magician, keep an eye on what Fennekin steals: a Pokémon holding an Everstone won't evolve, and wild Roggenrola often carry one. Meet your rival at the east gate — Rowan if you play as a girl, Marin if you play as a boy — for your first battle against their Rockruff (see the Bosses → Rivals page). Once you have a spare Pokémon in your party, visit the cottage on the east side of Seabell Town for a one-time trade: a shiny Charmander nicknamed Chartard for any non-Egg Pokémon (its level matches the Pokémon you trade, with a minimum of 5).
+**What's going on:** The Wingull have gone quiet and every storm gauge on the coast has gone blank. Prof. Larch asks you to walk the coast and read the gauges.
 
-Follow Route 1 east into Lantern Town. Heal at the Pokémon Center, pick up the Old Rod from the angler on Lantern Jetty, grab the Itemfinder in the Survey House, and visit Wren in the east house if you want to trade a Route 1 Zigzagoon for Machop. Continue east across Route 2 (Lantern Bridge), pick up the Wailmer Pail along the way, and inspect both tide gauges on the bridge: the west gauge logged crossings, while the east gauge went blank.
-
-Bring both readings to Nora in Saltbloom Town. Heal at the clinic (pick up a free Escape Rope inside), stop by Brine House down the side lane for Oran Berries, and resupply at Saltbloom Mart. Train thoroughly in Tidepool Cave northeast of town — Gemma's Rock team and the Gym juniors are a noticeable step up from Route 1 and 2 (see the Saltbloom Town page for exact teams; a Water or Grass type such as Shellos or Lotad helps against Rock types) — then challenge Gemma in Saltbloom Gym. The Gym is a maze of salt-rock cuts: take the left cut past Ellis or the right cut past Nava, and Cole waits in the last cut below Gemma's dais. Heal first if you need to; the juniors wear a starter down. Winning earns the Shoal Badge and TM39 Rock Tomb, unlocks the DexNav from Nora in town, and opens the inspection shelf inside Tidepool Cave.
+1. **Get your first Pokémon at Prof. Larch's Lab.**
+   You live in Seabell Town with Aunt June while your mom's cargo boat is at sea. The Lab is north of the beacon square. Choose Turtwig, Fennekin or Froakie, then choose its ability. Larch explains each one. A Protean Froakie becomes Battle Bond Greninja when it evolves. A Magician Fennekin steals held items, and wild Roggenrola often carry an Everstone, which stops evolution.
+   Get: Turtwig or Fennekin or Froakie
+2. **Battle your rival at the east gate.**
+   Your rival grew up next door: Rowan if you play as a girl, Marin if you play as a boy.
+   Battle: TERN
+3. **Optional: trade at the east cottage in Seabell Town.**
+   Once you have a second Pokémon, trade any Pokémon for a shiny Charmander named Chartard. Its level matches the Pokémon you give, with a minimum of 5.
+4. **Walk east along Route 1 to Lantern Town.**
+   Heal at the Pokémon Center. The angler on Lantern Jetty gives you the Old Rod, and the Survey House has the Itemfinder. Wren in the east house trades Machop for a Route 1 Zigzagoon.
+   Get: Old Rod, Itemfinder
+5. **Read both tide gauges on Route 2 (Lantern Bridge).**
+   The west gauge logged crossings, but the east gauge went blank. Pick up the Wailmer Pail on the way.
+   Get: Wailmer Pail
+6. **Bring the readings to Nora in Saltbloom Town.**
+   Heal at the Pokémon Center and grab the free Escape Rope inside. Brine House down the side lane has Oran Berries, and Saltbloom Mart sells supplies.
+7. **Train in Tidepool Cave, northeast of town.**
+   Gemma's Rock team is a big step up from Routes 1 and 2. A Water or Grass type such as Shellos or Lotad helps.
+8. **Beat Gemma at Saltbloom Gym.**
+   The Gym is a maze of salt-rock cuts. Take the left cut past Ellis or the right cut past Nava. Cole waits in the last cut below Gemma. Heal first if the juniors wore you down. Winning also unlocks the DexNav from Nora and opens the inspection shelf in Tidepool Cave.
+   Battle: MICA
+   Get: Shoal Badge, TM39 Rock Tomb, DexNav
 
 ## Reed Badge
 
-Return to Tidepool Cave, read the ledger on the inspection shelf, and climb the ladder beside it to Tidetop Trail. Grab TM28 Dig along the ridge and follow the trail east into Reedcross Village. Inside Mender's House, the float maker offers your choice of Treecko, Torchic, or Mudkip — and lets you pick between its standard or hidden ability (Unburden, Speed Boost, or Swift Swim). In the east house, Maren trades a Reedcross Lotad for an East Sea Shellos.
+**What's going on:** The inspection shelf in Tidepool Cave holds a ledger that leads you inland toward the marsh towns.
 
-Head east from Reedcross Village into Reedbud Town. Restock evolution stones at Reedbud Supply (Water, Leaf, Sun, and Shiny Stones) and check the Field House for supplies. Talk to Bess beside the sluice, then turn the red sluice wheel at the head of the wooden deck to lower the plank across the channel. Enter the Reedbud Pump House east of the deck and clear the three Sluice crew members holding the desk. Once the crew leaves, cross the plank to the old gauge housing and listen to the drum inside: under the latch is a Cinder Quay replacement receipt, which opens Reedbud Gym. Stop by the South Bank Nursery past the deck for Pecha Berries and a daily Berry.
-
-Bring Fire, Flying, Ice, or Bug coverage for Isla's Grass team in Reedbud Gym (see the Reedbud Town page for her party). The Gym is Isla's Terraced Marsh: three garden terraces joined by ramps. Beat Basil at the middle ramp of the first terrace, then Sorrel or Mallow on the middle terrace, then Taiga before the dais. The side ramps lead to dead-end pockets holding a Paralyze Heal and a Super Potion, and you can hop down their ledges to get back. Defeating Isla awards the Reed Badge and TM09 Bullet Seed, and clears Reedbud Town's east gate.
+1. **Read the ledger in Tidepool Cave and climb to Tidetop Trail.**
+   The ladder is beside the inspection shelf. Grab TM28 Dig along the ridge.
+   Get: TM28 Dig
+2. **Get a second partner at Mender's House in Reedcross Village.**
+   The float maker offers Treecko, Torchic or Mudkip, with a normal or hidden ability (Unburden, Speed Boost or Swift Swim). Maren in the east house trades an East Sea Shellos for a Reedcross Lotad.
+   Get: Treecko or Torchic or Mudkip
+3. **Go east to Reedbud Town and talk to Bess by the sluice.**
+   Reedbud Supply sells the Water, Leaf, Sun and Shiny Stones.
+4. **Turn the red sluice wheel and clear the Reedbud Pump House.**
+   The wheel at the head of the wooden deck lowers a plank across the channel. Inside the Pump House east of the deck, beat the three Sluice crew at the desk.
+5. **Find the receipt in the old gauge housing.**
+   Cross the plank and listen to the drum inside. Under the latch is a Cinder Quay replacement receipt. Finding it opens Reedbud Gym. The South Bank Nursery past the deck gives Pecha Berries and a daily Berry.
+   Get: Cinder Quay receipt
+6. **Beat Isla at Reedbud Gym.**
+   Bring Fire, Flying, Ice or Bug moves. The Gym is three garden terraces joined by ramps: Basil at the first, Sorrel or Mallow on the middle one, and Taiga before Isla. The side ramps lead to dead-end pockets with a Paralyze Heal and a Super Potion. Hop down their ledges to get back. Winning opens Reedbud Town's east gate.
+   Battle: ISLA
+   Get: Reed Badge, TM09 Bullet Seed
 
 ## Kiln Badge
 
-Leave Reedbud Town east onto Sedge Flats. Battle your rival at the crossing. Their team includes a Kirlia that knows Hypnosis. You can't buy Awakenings yet, so keep a strong backup ready in case your lead falls asleep. Poison, Steel and Ghost moves hit Kirlia hard. Pick up TM06 Toxic off the main path, and continue east into Cinder Quay. Visit Quay Supply for Fire Stones, Thunder Stones, Linking Cords, and Razor Fangs, and check the Crew House for Burn Heals (once claimed, Milo there will trade a Lantern Tunnel Rolycoly for Chinchou). Two Sluice loaders, Bea and Len, stand together on the quay and offer an optional double battle.
+**What's going on:** The receipt points to Cinder Quay, where the shipping crew known as the Sluice has been loading strange orders.
 
-Head into the Kiln Shed beside the docks to find TM61 Will-O-Wisp and read Rusk's shipping manifest, which points to Sluice orders from Bellmouth City and opens Cinder Gym. Cinder Gym is Tilda's Ash Pits. Step into a sand pit to drop to the flues below, and ride a vent to pop back up at the same spot. Drop through either hall pit, get past a junior buried in the sand at the bottom of the flues (Asha to the west, Dune to the east), then ride up into a side room where Kit or Pyra guards the next pit. In the upper flues Clay is buried by the gap, and the vent behind him blows you into Tilda's court. Two more vents lead to small item rooms beside the court. Challenge Tilda (see the Cinder Quay page for her Fire team; Water, Ground, or Rock moves carry well here). Winning earns the Kiln Badge and TM50 Overheat, and opens the freight gate north onto Kiln Road. Hop down the ledge by Tilda's court to get back to the door.
+1. **Battle your rival on Sedge Flats.**
+   Their Kirlia knows Hypnosis, and you can't buy Awakenings yet, so keep a strong backup ready. Poison, Steel and Ghost moves hit Kirlia hard. TM06 Toxic is off the main path.
+   Battle: FINN_REMATCH
+   Get: TM06 Toxic
+2. **Reach Cinder Quay.**
+   Quay Supply sells Fire Stones, Thunder Stones, Linking Cords and Razor Fangs. The Crew House has Burn Heals, and after you take them, Milo trades Chinchou for a Lantern Tunnel Rolycoly.
+3. **Optional: take on the double battle on the quay.**
+   Two Sluice loaders, Bea and Len, stand together on the quay.
+   Battle: DOUBLE_SLUICE_CINDER
+4. **Read Rusk's manifest in the Kiln Shed.**
+   The shed is beside the docks. The manifest points to Sluice orders from Bellmouth City and opens Cinder Gym.
+   Get: TM61 Will-O-Wisp
+5. **Beat Tilda at Cinder Gym.**
+   The Gym is Tilda's Ash Pits. Step into a sand pit to drop to the flues below, and ride a vent to pop back up. Drop through either hall pit, pass the junior buried at the bottom (Asha to the west, Dune to the east), then ride up to a side room where Kit or Pyra guards the next pit. In the upper flues, the vent behind Clay blows you into Tilda's court. Water, Ground and Rock moves work well. Afterward, hop down the ledge by her court to get back to the door. Winning opens the freight gate north onto Kiln Road.
+   Battle: TILDA
+   Get: Kiln Badge, TM50 Overheat
 
 ## Signal Badge
 
-Head north from Cinder Quay up Kiln Road (pick up TM19 Giga Drain along the route) into Clayturn Town. Stop by Drivers' Rest to receive a gift Eevee from Peta, visit Osa's House for TM Dazzling Gleam, and note the Pokémon Day Care and the Clay Ridges Safari Zone gate north of town (the Safari Zone opens once you hold the Signal Badge).
+**What's going on:** The Sluice orders came from Bellmouth City. Someone there has been swapping the storm drums.
 
-Continue north into Bellmouth City. Heal at the clinic — check inside daily for Mass Outbreak reports — then pick up the Good Rod from the waterfront angler, the Exp. Share key item from Ina at the Maritime Museum, the Amulet Coin in House B, and TM04 Calm Mind in House D. The two-story Bellmouth Store carries weather, screen, and utility TMs along with King's Rock upstairs.
-
-Visit Pell at the Shipping Office to match your Cinder Quay receipt, then cross the street into the Sluice office (1F and 2F). Battle through to the second-floor vault (grab TM Dark Pulse), where Vane admits to swapping the drums and rushes out toward berth three. Next door, Bellmouth Gym is Orrin's Fog Wharf: a dark corridor maze where only a small circle around you is lit, and every junior you beat clears the fog a little. Mara, Rue and Nico each watch a turn on the way up; Fia and Bramley on the east branch are optional, but beating them lights more of the maze, and three dead ends hold an Escape Rope, a Super Potion and an Awakening. Climb to the quay walk at the top and challenge Orrin (see the Bellmouth City page for his Normal team; Fighting coverage pays off here). Winning earns the Signal Badge and TM05 Roar. Both the Signal Badge and the Sluice vault record are required to pass Bellmouth City's east gate.
-
-Once you hold the Signal Badge, several optional rewards open up before you head east: Clay Ridges Safari Zone north of Clayturn Town opens (with TM X-Scissor in Ridge Scrub), Umi at Bellmouth Museum revives your choice of Lileep (Root Fossil) or Anorith (Claw Fossil), Merrit in Bellmouth House C trades a Kiln Road Whismur for a male Kirlia holding a Dawn Stone, and Professor Larch in Seabell Town gives you the two unpicked starters.
+1. **Head north up Kiln Road to Clayturn Town.**
+   Pick up TM19 Giga Drain on the road. In Clayturn, Peta at Drivers' Rest gives you an Eevee, and Osa's house has TM60 Dazzling Gleam. The Pokémon Day Care is here too, and the Clay Ridges Safari Zone gate opens once you have the Signal Badge.
+   Get: TM19 Giga Drain, Eevee, TM60 Dazzling Gleam
+2. **Explore Bellmouth City.**
+   Check the Pokémon Center each day for Mass Outbreak reports. The waterfront angler gives you the Good Rod, and Ina at the Maritime Museum gives you the Exp. Share. House B has an Amulet Coin, and House D has TM04 Calm Mind. The two-floor Bellmouth Department Store sells TMs and a King's Rock upstairs.
+   Get: Good Rod, Exp. Share, Amulet Coin, TM04 Calm Mind
+3. **Show Pell your receipt at the Shipping Office.**
+4. **Clear the Sluice office across the street.**
+   Battle up to the vault on 2F and grab TM Dark Pulse there. Vane admits to swapping the drums and runs off toward berth three.
+   Get: TM Dark Pulse
+5. **Beat Orrin at Bellmouth Gym.**
+   The Gym is a dark corridor maze, and only a small circle around you is lit. Every junior you beat clears more of the fog. Mara, Rue and Nico each guard a turn on the way up. Fia and Bramley on the east branch are optional, and three dead ends hold items. Fighting moves work well. You need both the Badge and the vault record to pass Bellmouth's east gate.
+   Battle: ORRIN
+   Get: Signal Badge, TM05 Roar
+6. **Optional: collect the Signal Badge rewards.**
+   The Clay Ridges Safari Zone north of Clayturn opens, with TM X-Scissor in Ridge Scrub. Umi at the Museum revives a Lileep or Anorith. Merrit in House C trades a male Kirlia holding a Dawn Stone for a Kiln Road Whismur. Prof. Larch in Seabell Town gives you the two starters you didn't pick.
 
 ## Dock Badge
 
-Leave Bellmouth City east along Foghorn Walk (pick up TM Poison Jab and the Magnet) into Fogwatch Village. Grab TM30 Shadow Ball in town, check Fogwatch Shop for Dusk Balls and Super Repels, and talk to Odile in the cottage if you want to trade a Foghorn Walk Electrike for Duskull holding a Reaper Cloth.
+**What's going on:** Vane ran for berth three at Wrackford Port, where a salvage barge holds the missing storm hour.
 
-Continue east to Wrackford Port, then follow the quay east into Dry Dock (grab TM Drain Punch). Board the Salvage Barge at berth three, clear the crew across the Deck (TM Iron Head) and Hold, and examine the looping canister below deck. Speak with your rival back at Dry Dock to log the blank hour and open Wrackford Gym.
-
-Inside Wrackford Gym, Renn trains in a beached liner. Turn the winch on the gangway to raise the planks, then work down through the ship's compartments: each hatch opens once you beat the crew in that room, and you pick one of two hatches each time, so a run fights three of the seven juniors before Renn's hold (see the Wrackford Port page for his Water team). Bring a Pokémon with Grass or Electric moves for Renn's Drednaw. Speak to Renn after defeating him to collect the Dock Badge, TM03 Water Pulse and HM03 Surf. Teach Surf to a Water-type, and you can now cross the bays and harbours along the coast.
-
-Back outside in Wrackford Port, your rival hands over HM02 Fly (and reminds you to visit Larch if you haven't picked up the other two starters yet), and two salvagers give you the Super Rod and the Vs. Seeker.
+1. **Walk east along Foghorn Walk to Fogwatch Village.**
+   Pick up TM Poison Jab and the Magnet on the way, and TM30 Shadow Ball in town. Fogwatch Shop sells Dusk Balls and Super Repels. Odile in the cottage trades a Duskull holding a Reaper Cloth for a Foghorn Walk Electrike.
+   Get: TM Poison Jab, Magnet, TM30 Shadow Ball
+2. **Go to Wrackford Port and follow the quay east to Dry Dock.**
+   Get: TM Drain Punch
+3. **Board the Salvage Barge at berth three.**
+   Clear the crew on the Deck and in the Hold, and examine the looping canister below deck.
+   Get: TM Iron Head
+4. **Talk to your rival back at Dry Dock.**
+   Together you log the blank hour, and Wrackford Gym opens.
+5. **Beat Renn at Wrackford Gym.**
+   Renn trains in a beached ship. Turn the winch on the gangway to raise the planks, then work down through the rooms. Each hatch opens once you beat the crew in that room, and you choose one of two hatches each time. Bring Grass or Electric moves for Renn's Drednaw. Talk to Renn after the battle for the Badge, a TM and HM03 Surf. Teach Surf to a Water type to cross the bays and harbours along the coast.
+   Battle: RENN
+   Get: Dock Badge, TM03 Water Pulse, HM03 Surf
+6. **Pick up your gifts outside in Wrackford Port.**
+   Your rival hands over HM02 Fly, and two salvagers give you the Super Rod and the Vs. Seeker.
+   Get: HM02 Fly, Super Rod, Vs. Seeker
 
 ## Copper Badge
 
-With the Dock Badge, take Wrackford Port's north road through Wrackyard. Grab TM36 Sludge Bomb, Rocky Helmet, and Soft Sand as you go, and battle Mack near the eastern exit to reach Copperhold City.
+**What's going on:** Rusk, the Sluice boss, is running his signal through Copperhold's relays.
 
-In Copperhold City, claim the Mach Bike at the Bike Shop (the mechanic there also has a Larvitar Egg for you, so keep an open party slot), pick up TM Volt Switch and an Air Balloon at the School, and visit Tess's house if you want to trade a Wrackyard Magnemite for Horsea holding a Dragon Scale.
-
-Before the hillside tram can run, enter Relay HQ (1F and B1F). Unlock the blast door on 1F, fight down to B1F (grab TM24 Thunderbolt), defeat Rusk, and work the B1F console in two steps: first put the room back on its own feed so the trapped worker can leave, then send the power through the feed panel to the street and read the printed log. Outside, reset the three tram relays beside the clinic, the tram station, and the east yard, then step through the red door at the lower depot to ride up (step through the upper station's red door under the green roof to ride back down).
-
-On the upper terrace, Copperhold Gym is Halda's relay hall: every floor switch swaps the red and green beams, and a switch you just pressed won't swap them back, so use another. Flip a hall switch to open the lanes, take either lane's switch to reach the landing, then an alcove switch to reach the court, fighting four juniors on the way to challenge Halda Finch (see the Copperhold City page for her Electric team; Ground types shine here). Speak to her after winning for the Copper Badge and TM34 Shock Wave, opening the trail north into Copperline.
+1. **Take the north road through Wrackyard to Copperhold City.**
+   Grab TM36 Sludge Bomb, a Rocky Helmet and Soft Sand. Mack waits near the east exit.
+   Get: TM36 Sludge Bomb, Rocky Helmet, Soft Sand
+2. **Explore Copperhold City.**
+   The Bike Shop gives you the Mach Bike, and the mechanic has a Larvitar Egg (keep a party slot open). The Trainer School has TM55 Volt Switch and an Air Balloon. Tess trades a Horsea holding a Dragon Scale for a Wrackyard Magnemite.
+   Get: Mach Bike, Larvitar Egg, TM55 Volt Switch, Air Balloon
+3. **Stop Rusk in Relay HQ.**
+   Unlock the blast door on 1F and fight down to B1F, where TM24 Thunderbolt sits. After you beat Rusk, use the B1F console twice: first put the room on its own power so the trapped worker can leave, then send the power to the street and read the printed log.
+   Battle: RELAY_HQ_RUSK
+   Get: TM24 Thunderbolt
+4. **Reset the three tram relays and ride up.**
+   The relays are beside the Pokémon Center, the tram station and the east yard. Step through the red door at the lower depot to ride up. The red door under the green roof at the top brings you back down.
+5. **Beat Halda at Copperhold Gym.**
+   Every floor switch swaps the red and green beams, and the switch you just pressed won't swap them back, so use another. Flip a hall switch, then a lane switch, then an alcove switch to reach the court, beating four juniors on the way. Ground types shine here. Winning opens the trail north into Copperline.
+   Battle: HALDA
+   Get: Copper Badge, TM34 Shock Wave
 
 ## Summit Badge
 
-With the Copper Badge, follow the trail north from Copperhold City's upper terrace into Copperline. Speak with your rival at the damaged footbridge: a Wingull came down in the storm. Follow the wet feather and the torn net toward the river, then choose which side of the windbreak to brace (the east side holds; the wrong side just lets you try again). Your rival takes the winch while you walk out to the last good plank and bring the Wingull in, and then you can cross east.
+**What's going on:** A storm is battering the mountains. The Sluice has taken over a relay mast on the ridge.
 
-Continue east into Windbreak Village. Stop by Hearth House to receive TM35 Flamethrower, and visit Bram in the Bunkhouse if you want to trade a Copperline Corvisquire for Machoke (which evolves into Machamp on arrival).
-
-Talk to the lookout in Windbreak's Watch House: he saw a light on the ridge when the storm turned. Take the new path north out of Windbreak to the Windbreak Mast, where SLUICE runs two relay towers inside a fenced yard. The supply shed by the west fence is locked, but a Damp Rock sits on the path outside it. Three crew guard the yard. Enter the control shed to reach the Cable Gallery. Its three rooms are joined by cable runs that block the way: step on a green floor button to open the green run and a blue one for the blue run (each room has a button, so you can always open the way back). Four crew work the gallery, and an Ether is hidden by the crates in the far room. Power the lift at the generator, then ride it up to the Mast Deck. Pass Ivo at the way down and Dara by the chart tables to reach BRIGID, who keeps the ridge relays running (Lv. 43–45). After the battle she shuts the mast down, gives you a Heat Rock and heads up the line; read VANE's note on the chart table before you go.
-
-Keep heading east into Highmoor Town. Highmoor Gym stays closed until the Mast is done, because Corwin is up on the ridge with the watch. Heal at the clinic, then enter Highmoor Gym, Corwin's weather vanes: push an arm and the whole vane swings if nothing blocks it. Climb the centre of the planter maze, cross east through the centre vane, then turn the two east vanes to reach the summit court, fighting four juniors on the way (the west side is a dead end with one optional junior), and challenge Corwin (see the Highmoor Town page for his Flying team; Electric, Ice, and Rock moves work well). Speak to Corwin after winning for the Summit Badge and TM40 Aerial Ace.
-
-With the Summit Badge, enter Signal Tower east of the Gym. Climb through 2F (pick up TM Air Slash) to 3F and reset the receiver. Pell then sends you up the new stairs on 3F to the antenna room on 4F: three watch trainers (Lv. 42–43) stand between you and the bearing desk, where you note the storm bearing. A Max Elixir sits in the far corner. Bring the bearing back down to Pell to claim his raw survey pointing toward Hush Trench. Both the Summit Badge and Pell's survey are required to leave east along Cloudstep Path.
+1. **Help your rival rescue a Wingull in Copperline.**
+   A Wingull came down by the broken footbridge. Follow the wet feather and the torn net to the river, then brace the east side of the windbreak. If you pick the wrong side, you can try again. Your rival takes the winch while you bring the Wingull in, and then the way east is open.
+2. **Explore Windbreak Village.**
+   Hearth House gives you TM35 Flamethrower. Bram in the Bunkhouse trades Machoke for a Copperline Corvisquire, and it evolves into Machamp when it arrives.
+   Get: TM35 Flamethrower
+3. **Talk to the lookout in the Watch House.**
+   He saw a light on the ridge when the storm turned. A new path opens north to the Windbreak Mast.
+4. **Climb the Windbreak Mast and beat Brigid.**
+   A Damp Rock sits outside the locked supply shed, and three crew guard the yard. In the Cable Gallery, step on a green button to open the green cable run and a blue button for the blue one. Every room has a button, so you can always get back. Power the lift at the generator and ride it to the Mast Deck. After the battle, Brigid shuts the mast down. Read Vane's note on the chart table before you leave.
+   Battle: BRIGID_MAST
+   Get: Damp Rock, Heat Rock
+5. **Beat Corwin at Highmoor Gym.**
+   The Gym opens once the Mast is shut down. Push a vane arm and the whole vane swings if nothing blocks it. Climb the middle of the maze, cross east through the centre vane, then turn the two east vanes to reach the summit, beating four juniors on the way. Electric, Ice and Rock moves work well.
+   Battle: CORWIN
+   Get: Summit Badge, TM40 Aerial Ace
+6. **Note the storm bearing in Signal Tower.**
+   The tower is east of the Gym. Climb to 3F and reset the receiver (TM Air Slash is on 2F). Pell sends you up to 4F, where three watch trainers guard the bearing desk. Bring the bearing back to Pell for his survey. It points toward Hush Trench, and with it you can leave east along Cloudstep Path.
+   Get: TM Air Slash, Pell's survey
 
 ## Glacier Badge
 
-Take Cloudstep Path east from Highmoor Town. Battle Tess at the foot of the west stairs, grab TM29 Psychic, and continue east into Sleetfold Village.
+**What's going on:** Pell's survey points east across the snow. The Sluice is holding the trail at a storm station.
 
-Sleetfold is the last village below the snow line, and a new Fly point. Heal and shop at the clinic by the arrival street, and visit the keeper in the shepherd's house by the folds for a Riolu Egg (keep an open party slot). SLUICE's crew is holding the trail east, so enter the Storm Station at the top of the village. Four crew (Lv. 42–44) watch the forecast floor and its storm board, and three more (Lv. 43–45) guard the instrument loft upstairs. BRIGID waits in the loft's west alcove (Lv. 51–53). After the battle she stands the station down and gives you an Icy Rock and a Smooth Rock, and VANE has a word with her before you go.
-
-With the Station done, the crew lets you onto Frostline Trail. Climb the stairs onto the snowfield, cross the lower terrace and take the ridge stairs to the upper terrace. Seven trainers (Lv. 44–45) line the way. The optional tarn up the stairs above the upper terrace holds a Big Pearl, the meadow below the snowfield has a Max Repel, and the wood near the east end has a Full Heal. The trail drops through the woods into Coldrun Village.
-
-Heal at the clinic, pick up the Ice Stone in town, and head into Coldrun Icehouse. Talk to Mina to start her pressure test: take the upstream reading at the gauge on the north shelf and the downstream reading at the gauge near the lower exit, then bring both back so she can sign the log. The slide to the Never-Melt Ice shelf is on a signed side branch, and TM31 Brick Break is inside too.
-
-Enter Coldrun Gym, Petra's frozen intake. With Mina's pressure log, read the winter intake sign beside the stairs to thaw them. Each of the three ice floors cracks under your feet and gives way on a second step; crack every tile and the next stairs open. On the middle floor, clear the west loop before the east side; on the top floor, tap the two one-tile notches in the rocky shore first, then go in on the right for the long sweep. Two juniors wait on each landing. If you fall, the cellar's three juniors watch the way out, and a ladder takes you back to the entrance. Then challenge Petra (see the Coldrun Village page for her Ice team). Rock and Steel moves work well, but Fighting moves can't touch her Froslass; save an Electric type for Walrein. Speak to Petra afterward for the Glacier Badge and reusable TM13 Ice Beam. Earning the eighth badge opens Coldrun Pass east of town.
+1. **Take Cloudstep Path east to Sleetfold Village.**
+   Tess battles you at the foot of the west stairs. Grab TM29 Psychic on the way.
+   Get: TM29 Psychic
+2. **Explore Sleetfold Village.**
+   It's the last village below the snow line, and you can Fly here. Heal and shop at the Pokémon Center. The keeper in the shepherd's house gives you a Riolu Egg (keep a party slot open).
+   Get: Riolu Egg
+3. **Clear the Storm Station and beat Brigid again.**
+   The Station is at the top of the village. Four crew watch the forecast floor, and three more guard the loft upstairs. Brigid waits in the loft's west alcove. After the battle, she stands the station down.
+   Battle: BRIGID_STATION
+   Get: Icy Rock, Smooth Rock
+4. **Cross Frostline Trail to Coldrun Village.**
+   Climb onto the snowfield and take the ridge stairs to the upper terrace. Seven trainers line the way. Side paths hold a Big Pearl at the tarn, a Max Repel in the meadow and a Full Heal in the east wood.
+5. **Help Mina with her pressure test in Coldrun Icehouse.**
+   Take the upstream reading at the gauge on the north shelf and the downstream reading near the lower exit, then bring both back so she can sign the log. Never-Melt Ice is down a signed side slide, and TM31 Brick Break is inside too.
+   Get: TM31 Brick Break, Never-Melt Ice
+6. **Beat Petra at Coldrun Gym.**
+   With Mina's log, read the winter intake sign to thaw the stairs. On each ice floor, a tile cracks on your first step and gives way on the second. Crack every tile to open the next stairs. If you fall, the cellar leads back to the entrance. Rock and Steel moves work well, but Fighting moves can't touch Froslass, so save an Electric type for Walrein. Winning opens Coldrun Pass.
+   Battle: PETRA
+   Get: Glacier Badge, TM13 Ice Beam
 
 ## Crown Landing
 
-Head east from Coldrun Village through Coldrun Pass and Pass Tunnel (pick up the Dragon Fang inside) to arrive in Crown Landing.
+**What's going on:** All eight Badges are yours. The storms are piling up over Hush Trench, and Iona in Crown Landing can clear you to go there.
 
-Battle your rival in town. Their Kirlia has evolved into Gardevoir, so bring Poison, Steel or Ghost moves again. Then browse Crown Landing Market for Dusk Stones, Razor Claws, high-power TMs (including Fire Blast, Thunder, Blizzard, Solar Beam, Play Rough, Dragon Pulse, Nasty Plot, and Dragon Dance), and the daily Pokémon Lottery Corner. Visit Ansel in House A if you want to trade a Coldrun Icehouse Spheal for Graveler (which evolves into Golem on arrival), check the Tutor House, and stop by the Battle Hall for a preview of the postgame Gauntlet.
-
-Meet Iona inside the Chart House to match Mina's log to the storm over Hush Trench and receive her clearance for the trench. Until then, the harbour patrol turns boats and swimmers back at the trench. Once you're cleared, visit the Ferry Office to receive a gift Lapras.
+1. **Go through Coldrun Pass to Crown Landing.**
+   Pick up the Dragon Fang in the Pass Tunnel.
+   Get: Dragon Fang
+2. **Battle your rival in town.**
+   Their Kirlia is now a Gardevoir, so bring Poison, Steel or Ghost moves again.
+   Battle: FINN_CROWN
+3. **Explore Crown Landing.**
+   The Market sells Dusk Stones, Razor Claws and strong TMs, and runs a daily Lottery. Ansel in House A trades Graveler for a Coldrun Icehouse Spheal, and it evolves into Golem when it arrives. The Move Deleter is here, and the Battle Hall previews the postgame Gauntlet.
+4. **Get Iona's clearance at the Chart House.**
+   Iona matches Mina's log to the storm over Hush Trench. Until she clears you, the harbour patrol turns swimmers back at the trench.
+5. **Pick up a Lapras at the Ferry Office.**
+   Get: Lapras
 
 ## Side routes
 
@@ -138,18 +255,36 @@ For exact levels, stats, shop prices, and evolution details, see the Pokédex an
 ## Hush Trench and Drowned Gauge Station
 <!-- spoiler -->
 
-With Iona's trench clearance, Surf south from Crown Landing into Hush Trench and enter the Drowned Gauge Station.
+**What's going on:** Vane is hiding at the bottom of a sunken gauge station, where his transmitter keeps the storms piled up.
 
-Inside 1F, toggle the wells switch to drain B1F, pick up TM Flash Cannon on the drained floor, and descend to B2F. Battle Vane in front of the transmitter (see the Bosses → Story Bosses page for his team), then pull the switch to shut down the pulse and let the piled-up storms clear.
+1. **Surf south from Crown Landing into Hush Trench.**
+   Iona's clearance lets you past the patrol. Enter the Drowned Gauge Station.
+2. **Drain B1F and go down to B2F.**
+   Toggle the wells switch on 1F to drain B1F. TM Flash Cannon is on the drained floor.
+   Get: TM Flash Cannon
+3. **Beat Vane and shut down the pulse.**
+   Vane stands in front of the transmitter. After the battle, pull the switch so the piled-up storms can clear.
+   Battle: VANE
 
 ## Victory Strait, Victory Road, and Headland Ledge
 <!-- spoiler -->
 
-Return to Crown Landing and speak with Iona so the harbor patrol reopens Victory Strait south of town. Surf south down Victory Strait (grab TM02 Dragon Claw along the way) as Rayquaza crosses the sky, parts the storm clouds, and lands on Headland Ledge.
+**What's going on:** With the storms gone, the way to the Pokémon League opens, and a Legendary Pokémon comes down from the sky.
 
-Climb Victory Road 1F (grab TM26 Earthquake) and take the optional side path onto Headland Ledge if you want to challenge Rayquaza right away. Rayquaza is optional. If you walk past it, it waits on the ledge for you. If you flee, black out or knock it out, it returns after you enter the Hall of Fame. Once you catch it, it's gone for good.
-
-Continue through Victory Road Upper (grab TM Stone Edge) to League Gate, where your rival challenges you to one final match before the League (see the Bosses → Rivals page for their team).
+1. **Talk to Iona in Crown Landing.**
+   The harbour patrol reopens Victory Strait south of town.
+2. **Surf south down Victory Strait.**
+   Rayquaza crosses the sky, parts the storm clouds and lands on Headland Ledge. TM02 Dragon Claw is along the way.
+   Get: TM02 Dragon Claw
+3. **Climb Victory Road.**
+   TM26 Earthquake is on 1F. A side path leads onto Headland Ledge.
+   Get: TM26 Earthquake
+4. **Optional: catch Rayquaza on Headland Ledge.**
+   If you walk past it, it waits for you. If you run, black out or knock it out, it comes back after you enter the Hall of Fame. Once you catch it, it's gone for good.
+5. **Battle your rival at League Gate.**
+   TM Stone Edge is in Victory Road Upper on the way.
+   Battle: FINN_SUMMIT
+   Get: TM Stone Edge
 
 ## The Pokémon League
 <!-- spoiler -->
@@ -165,59 +300,76 @@ Heal and stock up in the League Lobby before taking on the Elite Four and Champi
 ## Postgame — Survey Log and the five Legendary sites
 <!-- spoiler -->
 
-After entering the Hall of Fame, visit Professor Larch in Seabell Town's lab (the clerk at Crown Landing Clinic points you there) to receive the Survey Log.
+**What's going on:** Prof. Larch wants a full reading of every tide gauge, and some of the gauges are guarded by Legendary Pokémon.
 
-Check all eight tide gauges across the peninsula. Seabell Town and the two Route 2 bridge gauges provide comparison readings, while five sites hold optional Legendary encounters (see each location's page or Shops & Items → Gifts & Legendaries for details):
-
-- **Sedge Flats:** Suicune
-- **Kiln Road:** Entei and Moltres
-- **Foghorn Walk:** Raikou
-- **Copperline:** Zapdos
-- **Coldrun Pass:** Articuno
-
-Once all eight gauges are logged, report back to Larch in Seabell Town to open the next chapter.
+1. **Get the Survey Log from Prof. Larch in Seabell Town.**
+   The clerk at the Crown Landing Pokémon Center points you there.
+   Get: Survey Log
+2. **Check all eight tide gauges.**
+   Seabell Town and the two Route 2 bridge gauges give comparison readings. Five sites hold optional Legendary encounters: Suicune on Sedge Flats, Entei and Moltres on Kiln Road, Raikou on Foghorn Walk, Zapdos in Copperline and Articuno in Coldrun Pass.
+3. **Report back to Larch.**
 
 ## Postgame — Vane and the Regi rooms
 <!-- spoiler -->
 
-Speak with Vane and Larch at Seabell Town's lab to learn that Rusk's remnant crews are tracking live pulses toward three sealed rooms. Clear all three crews in any order:
+**What's going on:** What's left of Rusk's crews is tracking live pulses toward three sealed rooms.
 
-- **Drowned Gauge Station B2F (Tera):** Unseals Regirock's Chamber inside Tidepool Cave.
-- **Coldrun Icehouse (Merrin):** Unseals Regice's Chamber inside Coldrun Icehouse.
-- **Wrackyard (Greer):** Unseals Registeel's Chamber in Wrackyard.
-
-Challenging Regirock, Regice, and Registeel is optional. Report back to Larch once all three remnant crews are cleared to advance to Gull's Rest.
+1. **Talk to Vane and Larch at the Lab in Seabell Town.**
+2. **Clear all three remnant crews, in any order.**
+   Tera in Drowned Gauge Station B2F unseals Regirock's Chamber in Tidepool Cave. Merrin in Coldrun Icehouse unseals Regice's Chamber there. Greer in Wrackyard unseals Registeel's Chamber. The Regis are optional.
+   Battle: REMNANT_TERA
+3. **Report back to Larch.**
+   He sends you on to Gull's Rest.
 
 ## Postgame — Gull's Rest nightmares
 <!-- spoiler -->
 
-Board the ferry from Crown Landing — or Surf west along Route 16 (Ferry Run) — to reach Gull's Rest Harbor. Speak with the pass clerk on the pier for the Frontier Pass.
+**What's going on:** Black-wave nightmares are hitting the island of Gull's Rest.
 
-Head east up to Gull's Rest Heights and talk to your rival about the black-wave nightmares hitting the island. Encounter Cresselia on the Heights and collect the Lunar Feather, then Surf south from Ferry Run to Newmoon Islet (pick up the Dusk Ball there) to face Darkrai. Return to your rival on Gull's Rest Heights to lift the nightmares and open the next lead.
+1. **Take the ferry from Crown Landing, or Surf west along Route 16 (Ferry Run).**
+   The pass clerk on the pier at Gull's Rest Harbor gives you the Frontier Pass.
+   Get: Frontier Pass
+2. **Talk to your rival on Gull's Rest Heights.**
+3. **Meet Cresselia on the Heights and take the Lunar Feather.**
+   Get: Lunar Feather
+4. **Surf south from Ferry Run to Newmoon Islet and face Darkrai.**
+   A Dusk Ball is on the islet.
+5. **Return to your rival on the Heights.**
+   The nightmares lift.
 
 ## Postgame — Latias and Latios
 <!-- spoiler -->
 
-Following the nightmares debrief, Larch's notes place two optional encounters on the open sea: Latias on Victory Strait and Latios on Route 16 (Ferry Run). Both are optional, so you can track them down now or continue straight to Farwater Shoals.
+After the nightmares, Larch's notes place two optional encounters on the open sea: Latias on Victory Strait and Latios on Route 16 (Ferry Run). Track them down now, or go straight on to Farwater Shoals.
 
 ## Postgame — Farwater Shoals, Manaphy Egg, and the Salvage Rig
 <!-- spoiler -->
 
-Farwater Shoals (Route 17) opens east of Crown Landing and Gull's Rest Heights as the postgame side route, with Rare Candy, PP Up, Pearl String, and Max Ether along the reefs.
+**What's going on:** Rusk is back, broadcasting from a salvage rig far out on the shoals.
 
-Look for the Manaphy Egg washed up on the shoals (leave an open party slot; you can pick it up before or after visiting the rig). When ready, Surf out to the Salvage Rig to team up with your rival in a tag battle against Rusk and shut down the rig's signal (see the Bosses → Story Bosses page for the teams).
+1. **Explore Farwater Shoals (Route 17).**
+   It opens east of Crown Landing and Gull's Rest Heights. Rare Candy, PP Up, a Pearl String and a Max Ether lie along the reefs.
+2. **Pick up the Manaphy Egg on the shoals.**
+   Keep a party slot open. You can get it before or after the rig.
+   Get: Manaphy Egg
+3. **Team up with your rival at the Salvage Rig.**
+   Beat Rusk in a tag battle and shut down the rig's signal.
+   Battle: RIG_RUSK
 
 ## Postgame — Iona's debrief, Iona's rematch, and Kyogre and Groudon
 <!-- spoiler -->
 
-After shutting down the Salvage Rig, return to Iona on Gull's Rest Heights. Her debrief gives you a gift Beldum, unlocks Iona's rematch at the Gull's Rest Rematch Hall, and opens the final chapter, The Old Pair:
+**What's going on:** The last chapter, The Old Pair. Two ancient Pokémon stir under the sea and the earth.
 
-- **Kyogre (Trench Hollow):** Surf to the newly unsealed cave mouth on Hush Trench.
-- **Groudon (Quarry Deep):** Enter the newly opened cavern on foot on Old Quarry Road.
-
-Both Kyogre and Groudon are optional stationary encounters; if you knock one out, flee, or black out, it re-arms on your next visit until caught.
-
-Iona's rematch at the Rematch Hall is a late postgame battle — train your whole party well before challenging her, and bring answers for both her rain core and Metagross (see the Bosses → Rematches page for her full team).
+1. **Report to Iona on Gull's Rest Heights.**
+   Her debrief gives you a Beldum and unlocks her rematch at the Gull's Rest Rematch Hall.
+   Get: Beldum
+2. **Optional: catch Kyogre in Trench Hollow.**
+   Surf to the newly opened cave mouth in Hush Trench. If you knock it out, run or black out, it comes back on your next visit.
+3. **Optional: catch Groudon in Quarry Deep.**
+   Walk into the newly opened cavern on Old Quarry Road. It also comes back until you catch it.
+4. **Optional: rematch Iona at the Rematch Hall.**
+   This is a late postgame battle. Train your whole team, and bring answers for her rain team and Metagross.
 
 **Post-Hall of Fame bonus gifts:** Once you enter the Hall of Fame, revisit Reedcross Village's Mender's House to claim the two unpicked Hoenn starters (each with your choice of ability), visit Umi at Bellmouth Museum to revive the unpicked fossil, and talk to the outside Day Care keeper in Clayturn Town (when no Egg is waiting) for a gift Ditto to breed extra Eevee or hatch Phione from Manaphy.
 

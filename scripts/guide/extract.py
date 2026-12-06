@@ -1668,6 +1668,46 @@ def extract_all(
             level_curve.append({"label": f"{rh['name']} (Rematch)", "category": "Postgame", "level": rh["ace_level"], "spoiler": True})
     level_curve.sort(key=lambda x: x["level"])
 
+    def parse_steps(body: str) -> dict:
+        """Split a chapter into its intro and numbered steps.
+
+        A step is "1. **Goal.** optional text", followed by indented lines: plain text,
+        "Get: a, b" (what you pick up) or "Battle: ID" (a boss, by trainer ID)."""
+        lines = body.split("\n")
+        first = next((i for i, ln in enumerate(lines) if re.match(r"^\d+\.\s", ln)), None)
+        if first is None:
+            return {}
+        last = first
+        steps = []
+        for i in range(first, len(lines)):
+            ln = lines[i]
+            m = re.match(r"^\d+\.\s+(.*)$", ln)
+            if m:
+                gm = re.match(r"^\*\*(.+?)\*\*\s*(.*)$", m.group(1))
+                goal, rest = (gm.group(1), gm.group(2)) if gm else (m.group(1), "")
+                optional = goal.lower().startswith("optional:")
+                if optional:
+                    goal = goal.split(":", 1)[1].strip()
+                    goal = goal[:1].upper() + goal[1:]
+                steps.append({"goal": goal, "text": [rest] if rest else [], "get": [], "battle": [], "optional": optional})
+                last = i
+            elif steps and re.match(r"^\s{2,}\S", ln):
+                t = ln.strip()
+                if t.startswith("Get:"):
+                    steps[-1]["get"] += [g.strip() for g in t[4:].split(",") if g.strip()]
+                elif t.startswith("Battle:"):
+                    steps[-1]["battle"] += [b.strip() for b in t[7:].split(",") if b.strip()]
+                else:
+                    steps[-1]["text"].append(t)
+                last = i
+            elif ln.strip():
+                break
+        for st in steps:
+            st["text"] = " ".join(st["text"])
+        intro = "\n".join(lines[:first]).strip()
+        outro = "\n".join(lines[last + 1:]).strip()
+        return {"intro": intro, "steps": steps, "outro": outro}
+
     def parse_markdown_sections(md_path: Path) -> list[dict]:
         sections = []
         if not md_path.exists():
@@ -1676,16 +1716,17 @@ def extract_all(
         parts = re.split(r"(?m)^##\s+(.+)$", txt)
         for title, body in zip(parts[1::2], parts[2::2]):
             stripped = body.lstrip()
-            is_spoiler = False
-            m_sp = re.match(r"^<!--\s*spoiler\s*-->\s*", stripped, flags=re.IGNORECASE)
-            if m_sp:
-                is_spoiler = True
-                stripped = stripped[m_sp.end():]
+            flags = set()
+            while (m_fl := re.match(r"^<!--\s*(spoiler|tip)\s*-->\s*", stripped, flags=re.IGNORECASE)):
+                flags.add(m_fl.group(1).lower())
+                stripped = stripped[m_fl.end():]
             clean_body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", stripped.strip())
             sections.append({
                 "title": title.strip(),
                 "body": clean_body,
-                "spoiler": is_spoiler,
+                "spoiler": "spoiler" in flags,
+                "tip": "tip" in flags,
+                **parse_steps(clean_body),
             })
         return sections
 
