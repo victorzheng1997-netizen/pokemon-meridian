@@ -149,6 +149,14 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB33, text audit chapters 05–09 (RELEASE=1 ROM b22306d1, source 1fd1d3dd), installed 12-05.**
+- 203 more lines reworded in the house style, from Badge 5 to the LEAGUE. More trainers now name the Pokémon they actually use, the Cloudstep hiker points to SLEETFOLD VILLAGE, and every step names where to go next.
+- Story lines: VANE explains the missing hour and the blank gauges in plain words and says the piled-up storms will blow themselves out. PELL explains his walkout and mentions IONA. PETRA sends you on to find where the signal comes from. IONA's Hall of Fame line brings back the Wingull and the rival.
+- Seven lines now change as the story moves on: two in WINDBREAK after the Signal Tower reset, the CROWN LANDING rival after the shutdown, the mother, the BATTLE HALL desk and the CHART HOUSE clerk after you become CHAMPION, and the LEAGUE gate rival after Rayquaza lands.
+- Wording only in the audit commits. Sol checked both diffs (no flags, events, IDs or coordinates changed) and ran the dialogue, Continue, smoke, validator, availability, save lock and text checks. No full chapter replay.
+- Vic's save is unchanged. Backups are in `.local/qa/claude-fb33/desktop-backup-fb33/`. The guide was rebuilt from FB33.
+- Chapters 10–11 (postgame) are installed in the source (`67440bbc`) and ship in FB34. That finishes the chapter 01–11 audit.
+
 **FB32, text audit chapters 01–04 (RELEASE=1 ROM e2a626f1, source 2c563405), installed 12-05.**
 - 224 lines from the opening to Badge 4 reworded in the house style (`docs/phase7/TEXT_AUDIT.md`). Trainers now name the Pokémon they actually use. Each step names where to go next, and the old jargon is gone: Pokémon Center instead of clinic, logbook instead of ledger, and tide gauge, paper drum and pen.
 - Five lines now change as the story moves on: the Seabell Dockhand, the Lantern lamp keeper, Lena on Route 2, Larch after Badge 4, and the Reedbud gate after the Sedge Flats battle.
