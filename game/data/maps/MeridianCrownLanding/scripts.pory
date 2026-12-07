@@ -149,3 +149,43 @@ script MeridianCrownLanding_Hiker {
 script MeridianCrownLanding_Gentleman {
     msgbox(format("Looking for IONA? Down the avenue, then the stairs to the quay. The grand building with the pillars."), MSGBOX_NPC)
 }
+
+script MeridianCrownLanding_OwLitwick {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_LITWICK, CRY_MODE_NORMAL)
+    msgbox(format("LITWICK: Wick-wick!"))
+    waitmoncry
+    release
+}
+
+script MeridianCrownLanding_OwWingull {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("WINGULL: Pihyoo!"))
+    waitmoncry
+    release
+}
+
+script MeridianCrownLanding_OwEevee {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_EEVEE, CRY_MODE_NORMAL)
+    msgbox(format("EEVEE: Vee!"))
+    waitmoncry
+    release
+}
+
+script MeridianCrownLanding_OwMarill {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MARILL, CRY_MODE_NORMAL)
+    msgbox(format("MARILL: Marii!"))
+    waitmoncry
+    release
+}

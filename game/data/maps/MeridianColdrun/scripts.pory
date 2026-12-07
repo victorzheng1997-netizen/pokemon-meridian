@@ -57,3 +57,43 @@ script MeridianColdrun_GroveKeeper {
 script MeridianColdrun_BankAngler {
     msgbox(format("I left a Max Repel at the end of the east lane. If you're off to the pass, it's yours."), MSGBOX_NPC)
 }
+
+script MeridianColdrun_OwSwablu {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SWABLU, CRY_MODE_NORMAL)
+    msgbox(format("SWABLU: Swaa-bluu!"))
+    waitmoncry
+    release
+}
+
+script MeridianColdrun_OwSpheal {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SPHEAL, CRY_MODE_NORMAL)
+    msgbox(format("SPHEAL: Orf! Orf!"))
+    waitmoncry
+    release
+}
+
+script MeridianColdrun_OwSwinub {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SWINUB, CRY_MODE_NORMAL)
+    msgbox(format("SWINUB: Snuff-snuff!"))
+    waitmoncry
+    release
+}
+
+script MeridianColdrun_OwSnorunt {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SNORUNT, CRY_MODE_NORMAL)
+    msgbox(format("SNORUNT: Brrr!"))
+    waitmoncry
+    release
+}

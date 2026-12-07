@@ -141,3 +141,13 @@ script MeridianSalvageRig_MaxElixir {
 script MeridianSalvageRig_AbilityCapsule {
     finditem(ITEM_ABILITY_CAPSULE)
 }
+
+script MeridianSalvageRig_OwRigKellSwampert {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SWAMPERT, CRY_MODE_NORMAL)
+    msgbox(format("SWAMPERT: Swam!"))
+    waitmoncry
+    release
+}

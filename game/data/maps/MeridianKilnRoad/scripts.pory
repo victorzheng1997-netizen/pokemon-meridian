@@ -242,3 +242,13 @@ script MeridianKilnRoad_TM_GigaDrain {
 script MeridianKilnRoad_ExpCandy {
     finditem(ITEM_EXP_CANDY_S)
 }
+
+script MeridianKilnRoad_OwSalSandile {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SANDILE, CRY_MODE_NORMAL)
+    msgbox(format("SANDILE: Snap!"))
+    waitmoncry
+    release
+}

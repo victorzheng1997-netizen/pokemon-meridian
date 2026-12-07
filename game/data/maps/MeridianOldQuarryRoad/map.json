@@ -160,6 +160,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianOldQuarryRoad_TM_RockSlide",
       "flag": "FLAG_MERIDIAN_TM_04"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_QUARRY_LORNE_GEODUDE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GEODUDE)",
+      "x": 9,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianOldQuarryRoad_OwQuarryLorneGeodude",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_QUARRY_SOREN_TRAPINCH",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TRAPINCH)",
+      "x": 21,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianOldQuarryRoad_OwQuarrySorenTrapinch",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_QUARRY_MARN_CARKOL",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CARKOL)",
+      "x": 46,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianOldQuarryRoad_OwQuarryMarnCarkol",
+      "flag": "0"
     }
   ],
   "warp_events": [

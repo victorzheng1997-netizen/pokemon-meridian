@@ -115,3 +115,33 @@ text MeridianCinderQuay_SluicePairNotEnough {
 text MeridianCinderQuay_SluicePairLost {
     format("Well! That went smoother than unloading the barge.")
 }
+
+script MeridianCinderQuay_OwBuizel {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_BUIZEL, CRY_MODE_NORMAL)
+    msgbox(format("BUIZEL: Bui-bui!"))
+    waitmoncry
+    release
+}
+
+script MeridianCinderQuay_OwWingull {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("WINGULL: Pihyoo!"))
+    waitmoncry
+    release
+}
+
+script MeridianCinderQuay_OwGrowlithe {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_GROWLITHE, CRY_MODE_NORMAL)
+    msgbox(format("GROWLITHE: Arf! Arf!"))
+    waitmoncry
+    release
+}

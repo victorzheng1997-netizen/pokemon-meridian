@@ -187,3 +187,33 @@ text MeridianOldQuarryRoad_DoubleQuarryRematchIntroB {
 script MeridianOldQuarryRoad_TM_RockSlide {
     finditem(ITEM_TM_ROCK_SLIDE)
 }
+
+script MeridianOldQuarryRoad_OwQuarryLorneGeodude {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_GEODUDE, CRY_MODE_NORMAL)
+    msgbox(format("GEODUDE: Geo!"))
+    waitmoncry
+    release
+}
+
+script MeridianOldQuarryRoad_OwQuarrySorenTrapinch {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_TRAPINCH, CRY_MODE_NORMAL)
+    msgbox(format("TRAPINCH: Chomp!"))
+    waitmoncry
+    release
+}
+
+script MeridianOldQuarryRoad_OwQuarryMarnCarkol {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_CARKOL, CRY_MODE_NORMAL)
+    msgbox(format("CARKOL: Krk-krk!"))
+    waitmoncry
+    release
+}

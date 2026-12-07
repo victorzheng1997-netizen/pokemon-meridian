@@ -218,3 +218,43 @@ script MeridianCopperhold_HqGateSign {
 script MeridianCopperhold_CommonsSign {
     msgbox(format("COPPERHOLD COMMONS\pBike shop, Trainer School and move tutor."), MSGBOX_SIGN)
 }
+
+script MeridianCopperhold_OwMagnemite {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MAGNEMITE, CRY_MODE_NORMAL)
+    msgbox(format("MAGNEMITE: Bzzzt!"))
+    waitmoncry
+    release
+}
+
+script MeridianCopperhold_OwDedenne {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_DEDENNE, CRY_MODE_NORMAL)
+    msgbox(format("DEDENNE: Dede-ne!"))
+    waitmoncry
+    release
+}
+
+script MeridianCopperhold_OwAron {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ARON, CRY_MODE_NORMAL)
+    msgbox(format("ARON: Ron-ron!"))
+    waitmoncry
+    release
+}
+
+script MeridianCopperhold_OwRoggenrola {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ROGGENROLA, CRY_MODE_NORMAL)
+    msgbox(format("ROGGENROLA: Rogg!"))
+    waitmoncry
+    release
+}

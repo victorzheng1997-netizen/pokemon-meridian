@@ -57,3 +57,33 @@ script MeridianWindbreak_RouteBoard {
 script MeridianWindbreak_LookoutSign {
     msgbox(format("WINDBREAK LOOKOUT\pThe crossing below can be seen from the rail. Please don't lean over!"), MSGBOX_SIGN)
 }
+
+script MeridianWindbreak_OwRookideeYard {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ROOKIDEE, CRY_MODE_NORMAL)
+    msgbox(format("ROOKIDEE: Cheep!"))
+    waitmoncry
+    release
+}
+
+script MeridianWindbreak_OwRookideeGorge {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ROOKIDEE, CRY_MODE_NORMAL)
+    msgbox(format("ROOKIDEE: Chirp-chirp!"))
+    waitmoncry
+    release
+}
+
+script MeridianWindbreak_OwMachoke {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MACHOKE, CRY_MODE_NORMAL)
+    msgbox(format("MACHOKE: Choke!"))
+    waitmoncry
+    release
+}

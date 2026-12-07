@@ -342,3 +342,33 @@ text MeridianCopperline_DoubleCopperlineRematchIntroA {
 text MeridianCopperline_DoubleCopperlineRematchIntroB {
     format("GUS: Four hundred and… oh, time for a rematch!")
 }
+
+script MeridianCopperline_OwPerrinGliscor {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_GLISCOR, CRY_MODE_NORMAL)
+    msgbox(format("GLISCOR: Scree!"))
+    waitmoncry
+    release
+}
+
+script MeridianCopperline_OwWrenSylveon {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SYLVEON, CRY_MODE_NORMAL)
+    msgbox(format("SYLVEON: Syl-vee!"))
+    waitmoncry
+    release
+}
+
+script MeridianCopperline_OwRowanCorvisquire {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_CORVISQUIRE, CRY_MODE_NORMAL)
+    msgbox(format("CORVISQUIRE: Caw!"))
+    waitmoncry
+    release
+}

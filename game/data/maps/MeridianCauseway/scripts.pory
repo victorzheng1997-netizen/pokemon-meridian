@@ -200,3 +200,23 @@ text MeridianCauseway_DoubleCausewayRematchIntroB {
 script MeridianCauseway_TM_Facade {
     finditem(ITEM_TM_FACADE)
 }
+
+script MeridianCauseway_OwFernLotad {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_LOTAD, CRY_MODE_NORMAL)
+    msgbox(format("LOTAD: Lo-tad!"))
+    waitmoncry
+    release
+}
+
+script MeridianCauseway_OwLenaTympole {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_TYMPOLE, CRY_MODE_NORMAL)
+    msgbox(format("TYMPOLE: Tymp-tymp!"))
+    waitmoncry
+    release
+}

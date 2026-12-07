@@ -186,3 +186,33 @@ script MeridianGullsRestHeights_ExchangeSign {
 script MeridianGullsRestHeights_RankingSign {
     msgbox(format("RANKING HALL\pBrowse challenge records from all seven facilities."), MSGBOX_SIGN)
 }
+
+script MeridianGullsRestHeights_OwGullsheightsAltaria {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ALTARIA, CRY_MODE_NORMAL)
+    msgbox(format("ALTARIA: Tariaa!"))
+    waitmoncry
+    release
+}
+
+script MeridianGullsRestHeights_OwGullsheightsLucario {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_LUCARIO, CRY_MODE_NORMAL)
+    msgbox(format("LUCARIO: Rrrr!"))
+    waitmoncry
+    release
+}
+
+script MeridianGullsRestHeights_OwGullsheightsGardevoir {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_GARDEVOIR, CRY_MODE_NORMAL)
+    msgbox(format("GARDEVOIR: Vooir!"))
+    waitmoncry
+    release
+}

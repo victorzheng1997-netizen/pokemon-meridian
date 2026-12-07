@@ -203,3 +203,33 @@ text MeridianMoorRoad_DoubleMoorRematchIntroB {
 script MeridianMoorRoad_TM_EnergyBall {
     finditem(ITEM_TM_ENERGY_BALL)
 }
+
+script MeridianMoorRoad_OwGarthLycanroc {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_LYCANROC, CRY_MODE_NORMAL)
+    msgbox(format("LYCANROC: Awooo!"))
+    waitmoncry
+    release
+}
+
+script MeridianMoorRoad_OwDuncanForretress {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_FORRETRESS, CRY_MODE_NORMAL)
+    msgbox(format("FORRETRESS: Clang!"))
+    waitmoncry
+    release
+}
+
+script MeridianMoorRoad_OwRoanCorviknight {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_CORVIKNIGHT, CRY_MODE_NORMAL)
+    msgbox(format("CORVIKNIGHT: Kraaa!"))
+    waitmoncry
+    release
+}

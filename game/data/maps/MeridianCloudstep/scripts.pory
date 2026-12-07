@@ -208,3 +208,23 @@ text MeridianCloudstep_DoubleCloudstepRematchIntroB {
 script MeridianCloudstep_TM_Psychic {
     finditem(ITEM_TM_PSYCHIC)
 }
+
+script MeridianCloudstep_OwTorinAbomasnow {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ABOMASNOW, CRY_MODE_NORMAL)
+    msgbox(format("ABOMASNOW: Grooo!"))
+    waitmoncry
+    release
+}
+
+script MeridianCloudstep_OwMaeveBeartic {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_BEARTIC, CRY_MODE_NORMAL)
+    msgbox(format("BEARTIC: Roaar!"))
+    waitmoncry
+    release
+}

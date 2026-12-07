@@ -83,3 +83,33 @@ script MeridianGullsRestHarbor_HomeResident {
 script MeridianGullsRestHarbor_QuaySupply {
     finditem(ITEM_FULL_HEAL)
 }
+
+script MeridianGullsRestHarbor_OwGullsharborWingull {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("WINGULL: Pihyoo!"))
+    waitmoncry
+    release
+}
+
+script MeridianGullsRestHarbor_OwGullsharborAzumarill {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_AZUMARILL, CRY_MODE_NORMAL)
+    msgbox(format("AZUMARILL: Maririri!"))
+    waitmoncry
+    release
+}
+
+script MeridianGullsRestHarbor_OwGullsharborPelipper {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_PELIPPER, CRY_MODE_NORMAL)
+    msgbox(format("PELIPPER: Peli-per!"))
+    waitmoncry
+    release
+}

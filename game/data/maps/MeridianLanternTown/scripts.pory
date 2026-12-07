@@ -55,3 +55,33 @@ script MeridianLanternTown_SignalLamp {
 script MeridianLanternTown_TunnelGuard {
     msgbox(format("Sorry, rocks started falling in LANTERN TUNNEL. Even the quarry carts had to stop. It's not safe in there!\pCome back with the SHOAL BADGE, and I'll know you can handle yourself."), MSGBOX_NPC)
 }
+
+script MeridianLanternTown_OwWooper {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WOOPER, CRY_MODE_NORMAL)
+    msgbox(format("WOOPER: Woop!"))
+    waitmoncry
+    release
+}
+
+script MeridianLanternTown_OwWingullKid {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("WINGULL: Pihyoo!"))
+    waitmoncry
+    release
+}
+
+script MeridianLanternTown_OwWingullLamp {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("WINGULL: Kree!"))
+    waitmoncry
+    release
+}

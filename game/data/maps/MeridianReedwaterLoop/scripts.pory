@@ -112,3 +112,23 @@ text MeridianReedwaterLoop_DoubleReedwaterRematchIntroB {
 script MeridianReedwaterLoop_TM_UTurn {
     finditem(ITEM_TM_U_TURN)
 }
+
+script MeridianReedwaterLoop_OwMossBinacle {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_BINACLE, CRY_MODE_NORMAL)
+    msgbox(format("BINACLE: Clack!"))
+    waitmoncry
+    release
+}
+
+script MeridianReedwaterLoop_OwNicoNincada {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_NINCADA, CRY_MODE_NORMAL)
+    msgbox(format("NINCADA: Zzz-zip!"))
+    waitmoncry
+    release
+}

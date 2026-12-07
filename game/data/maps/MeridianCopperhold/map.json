@@ -249,6 +249,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianCopperhold_Runner",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COPPERHOLD_MAGNEMITE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAGNEMITE)",
+      "x": 45,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCopperhold_OwMagnemite",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COPPERHOLD_DEDENNE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(DEDENNE)",
+      "x": 25,
+      "y": 35,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCopperhold_OwDedenne",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COPPERHOLD_ARON",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ARON)",
+      "x": 11,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCopperhold_OwAron",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COPPERHOLD_ROGGENROLA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ROGGENROLA)",
+      "x": 44,
+      "y": 37,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCopperhold_OwRoggenrola",
+      "flag": "0"
     }
   ],
   "warp_events": [

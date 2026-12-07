@@ -107,3 +107,33 @@ text MeridianFrostlineTrail_LinneaLost {
 script MeridianFrostlineTrail_Kjell {
     msgbox(format("The pines catch the wind. Stand still and you can hear the snow fall."), MSGBOX_NPC)
 }
+
+script MeridianFrostlineTrail_OwSigneVanillish {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_VANILLISH, CRY_MODE_NORMAL)
+    msgbox(format("VANILLISH: Chii!"))
+    waitmoncry
+    release
+}
+
+script MeridianFrostlineTrail_OwAstaRoserade {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ROSERADE, CRY_MODE_NORMAL)
+    msgbox(format("ROSERADE: Rosaa!"))
+    waitmoncry
+    release
+}
+
+script MeridianFrostlineTrail_OwLinneaWalrein {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WALREIN, CRY_MODE_NORMAL)
+    msgbox(format("WALREIN: Bwoor!"))
+    waitmoncry
+    release
+}

@@ -156,3 +156,23 @@ text MeridianTidetop_DoubleTidetopRematchIntroB {
 script MeridianTidetop_TM_Dig {
     finditem(ITEM_TM_DIG)
 }
+
+script MeridianTidetop_OwPosyPikachu {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_PIKACHU, CRY_MODE_NORMAL)
+    msgbox(format("PIKACHU: Pika-pi!"))
+    waitmoncry
+    release
+}
+
+script MeridianTidetop_OwOatesMakuhita {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MAKUHITA, CRY_MODE_NORMAL)
+    msgbox(format("MAKUHITA: Hita!"))
+    waitmoncry
+    release
+}

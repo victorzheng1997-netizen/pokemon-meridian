@@ -220,3 +220,13 @@ text MeridianHushTrench_DoubleHushRematchIntroA {
 text MeridianHushTrench_DoubleHushRematchIntroB {
     format("NILS: Same patch of water. A whole new race!")
 }
+
+script MeridianHushTrench_OwDaneTentacruel {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_TENTACRUEL, CRY_MODE_NORMAL)
+    msgbox(format("TENTACRUEL: Kruu!"))
+    waitmoncry
+    release
+}

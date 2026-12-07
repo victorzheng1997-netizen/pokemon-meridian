@@ -96,3 +96,33 @@ script MeridianSaltwick_BrineVendor {
 script MeridianSaltwick_TunnelGuard {
     msgbox(format("We cleared LANTERN TUNNEL as far as LANTERN TOWN.\pGEMMA says I can let SHOAL BADGE holders through."), MSGBOX_NPC)
 }
+
+script MeridianSaltwick_OwShellosQuay {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SHELLOS, CRY_MODE_NORMAL)
+    msgbox(format("SHELLOS: Bloop!"))
+    waitmoncry
+    release
+}
+
+script MeridianSaltwick_OwRoggenrola {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ROGGENROLA, CRY_MODE_NORMAL)
+    msgbox(format("ROGGENROLA: Grrmph!"))
+    waitmoncry
+    release
+}
+
+script MeridianSaltwick_OwShellosPan {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SHELLOS, CRY_MODE_NORMAL)
+    msgbox(format("SHELLOS: Bloo-bloop!"))
+    waitmoncry
+    release
+}

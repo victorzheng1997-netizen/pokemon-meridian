@@ -80,3 +80,23 @@ text MeridianWindbreakMastYard_TamsinIntro {
 text MeridianWindbreakMastYard_TamsinLost {
     format("I can go check the fence.")
 }
+
+script MeridianWindbreakMastYard_OwMastyardJossProbopass {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_PROBOPASS, CRY_MODE_NORMAL)
+    msgbox(format("PROBOPASS: Bwoo!"))
+    waitmoncry
+    release
+}
+
+script MeridianWindbreakMastYard_OwMastyardNeveAltaria {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ALTARIA, CRY_MODE_NORMAL)
+    msgbox(format("ALTARIA: Tariaa!"))
+    waitmoncry
+    release
+}

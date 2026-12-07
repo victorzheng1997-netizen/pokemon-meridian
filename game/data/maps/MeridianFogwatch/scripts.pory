@@ -51,3 +51,43 @@ script MeridianFogwatch_Gardener {
 script MeridianFogwatch_GateVillager {
     msgbox(format("Welcome to FOGWATCH!\pThe market's just up the road. Keep east to reach WRACKFORD PORT."), MSGBOX_NPC)
 }
+
+script MeridianFogwatch_OwElectrike {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ELECTRIKE, CRY_MODE_NORMAL)
+    msgbox(format("ELECTRIKE: Bzz-arf!"))
+    waitmoncry
+    release
+}
+
+script MeridianFogwatch_OwShroomish {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SHROOMISH, CRY_MODE_NORMAL)
+    msgbox(format("SHROOMISH: Shroo!"))
+    waitmoncry
+    release
+}
+
+script MeridianFogwatch_OwWingull {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("WINGULL: Pihyoo!"))
+    waitmoncry
+    release
+}
+
+script MeridianFogwatch_OwShellos {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SHELLOS, CRY_MODE_NORMAL)
+    msgbox(format("SHELLOS: Bloop!"))
+    waitmoncry
+    release
+}

@@ -35,3 +35,33 @@ script MeridianReedcross_WestSign {
 script MeridianReedcross_EastSign {
     msgbox("REEDCROSS VILLAGE\nWest: TIDETOP TRAIL", MSGBOX_SIGN)
 }
+
+script MeridianReedcross_OwWooper {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WOOPER, CRY_MODE_NORMAL)
+    msgbox(format("WOOPER: Woop-woop!"))
+    waitmoncry
+    release
+}
+
+script MeridianReedcross_OwLotadGreen {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_LOTAD, CRY_MODE_NORMAL)
+    msgbox(format("LOTAD: Lo-tad!"))
+    waitmoncry
+    release
+}
+
+script MeridianReedcross_OwLotadEast {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_LOTAD, CRY_MODE_NORMAL)
+    msgbox(format("LOTAD: Looo!"))
+    waitmoncry
+    release
+}

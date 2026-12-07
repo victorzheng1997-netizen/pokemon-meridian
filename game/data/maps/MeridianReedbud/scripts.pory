@@ -184,3 +184,33 @@ script MeridianReedbud_NurseryKeeper {
     }
     release
 }
+
+script MeridianReedbud_OwBudew {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_BUDEW, CRY_MODE_NORMAL)
+    msgbox(format("BUDEW: Dew-dew!"))
+    waitmoncry
+    release
+}
+
+script MeridianReedbud_OwMarill {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MARILL, CRY_MODE_NORMAL)
+    msgbox(format("MARILL: Mari-mari!"))
+    waitmoncry
+    release
+}
+
+script MeridianReedbud_OwPetilil {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_PETILIL, CRY_MODE_NORMAL)
+    msgbox(format("PETILIL: Til-lil!"))
+    waitmoncry
+    release
+}

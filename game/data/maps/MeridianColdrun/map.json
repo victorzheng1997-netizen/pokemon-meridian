@@ -123,6 +123,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianColdrun_BankAngler",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COLDRUN_SWABLU",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SWABLU)",
+      "x": 16,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianColdrun_OwSwablu",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COLDRUN_SPHEAL",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SPHEAL)",
+      "x": 30,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianColdrun_OwSpheal",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COLDRUN_SWINUB",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SWINUB)",
+      "x": 29,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianColdrun_OwSwinub",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COLDRUN_SNORUNT",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SNORUNT)",
+      "x": 45,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianColdrun_OwSnorunt",
+      "flag": "0"
     }
   ],
   "warp_events": [

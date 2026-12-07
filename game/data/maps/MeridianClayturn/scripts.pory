@@ -125,3 +125,33 @@ script MeridianClayturn_ReserveSign {
         msgbox(format("CLAY RIDGES RESERVE\pOpens after you earn BELLMOUTH's SIGNAL BADGE."), MSGBOX_SIGN)
     }
 }
+
+script MeridianClayturn_OwMudbrayToma {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MUDBRAY, CRY_MODE_NORMAL)
+    msgbox(format("MUDBRAY: Bray!"))
+    waitmoncry
+    release
+}
+
+script MeridianClayturn_OwMudbrayScale {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MUDBRAY, CRY_MODE_NORMAL)
+    msgbox(format("MUDBRAY: Hee-haw!"))
+    waitmoncry
+    release
+}
+
+script MeridianClayturn_OwEevee {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_EEVEE, CRY_MODE_NORMAL)
+    msgbox(format("EEVEE: Vee-vee!"))
+    waitmoncry
+    release
+}

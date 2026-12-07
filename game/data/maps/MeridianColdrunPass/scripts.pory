@@ -202,3 +202,23 @@ text MeridianColdrunPass_DoubleColdrunRematchIntroA {
 text MeridianColdrunPass_DoubleColdrunRematchIntroB {
     format("SUNA: Another battle will warm us right up!")
 }
+
+script MeridianColdrunPass_OwBjornMamoswine {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MAMOSWINE, CRY_MODE_NORMAL)
+    msgbox(format("MAMOSWINE: Grrum!"))
+    waitmoncry
+    release
+}
+
+script MeridianColdrunPass_OwSigridAbsol {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ABSOL, CRY_MODE_NORMAL)
+    msgbox(format("ABSOL: Ab-sol!"))
+    waitmoncry
+    release
+}

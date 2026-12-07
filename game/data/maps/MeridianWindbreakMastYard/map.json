@@ -104,6 +104,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianWindbreakMastYard_DampRock",
       "flag": "FLAG_ITEM_MERIDIAN_LENGTH_MAST_SHED"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_MASTYARD_JOSS_PROBOPASS",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PROBOPASS)",
+      "x": 10,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianWindbreakMastYard_OwMastyardJossProbopass",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_MASTYARD_NEVE_ALTARIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ALTARIA)",
+      "x": 19,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianWindbreakMastYard_OwMastyardNeveAltaria",
+      "flag": "0"
     }
   ],
   "warp_events": [

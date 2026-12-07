@@ -380,3 +380,43 @@ script MeridianBellmouth_PellOutside {
     }
     release
 }
+
+script MeridianBellmouth_OwWingullNessa {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("WINGULL: Pihyoo!"))
+    waitmoncry
+    release
+}
+
+script MeridianBellmouth_OwWingullGus {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("WINGULL: Kree-kree!"))
+    waitmoncry
+    release
+}
+
+script MeridianBellmouth_OwWhismur {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WHISMUR, CRY_MODE_NORMAL)
+    msgbox(format("WHISMUR: Mur-mur!"))
+    waitmoncry
+    release
+}
+
+script MeridianBellmouth_OwMachop {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MACHOP, CRY_MODE_NORMAL)
+    msgbox(format("MACHOP: Gwoh!"))
+    waitmoncry
+    release
+}

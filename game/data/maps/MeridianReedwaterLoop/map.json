@@ -179,6 +179,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianReedwaterLoop_TM_UTurn",
       "flag": "FLAG_MERIDIAN_TM_03"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_REEDWATER_MOSS_BINACLE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(BINACLE)",
+      "x": 13,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianReedwaterLoop_OwMossBinacle",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_REEDWATER_NICO_NINCADA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(NINCADA)",
+      "x": 20,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianReedwaterLoop_OwNicoNincada",
+      "flag": "0"
     }
   ],
   "warp_events": [],

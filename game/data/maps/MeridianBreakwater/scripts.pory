@@ -91,3 +91,33 @@ script MeridianBreakwater_Gauge {
     }
     msgbox(format("A tide gauge stands by the pier. A tag in LARCH's handwriting hangs from it:\pLeave this running, please. I'll be here at first light, even if the gauge is the only thing awake.\p- LARCH"), MSGBOX_SIGN)
 }
+
+script MeridianBreakwater_OwWingullPier {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("WINGULL: Pihyoo!"))
+    waitmoncry
+    release
+}
+
+script MeridianBreakwater_OwWingullQuay {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("WINGULL: Kree-kree!"))
+    waitmoncry
+    release
+}
+
+script MeridianBreakwater_OwZigzagoon {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_ZIGZAGOON, CRY_MODE_NORMAL)
+    msgbox(format("ZIGZAGOON: Gugu!"))
+    waitmoncry
+    release
+}

@@ -263,6 +263,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianCopperline_TornNet",
       "flag": "FLAG_MERIDIAN_COPPERLINE_RESCUE"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COPPERLINE_PERRIN_GLISCOR",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GLISCOR)",
+      "x": 36,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCopperline_OwPerrinGliscor",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COPPERLINE_WREN_SYLVEON",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SYLVEON)",
+      "x": 61,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCopperline_OwWrenSylveon",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COPPERLINE_ROWAN_CORVISQUIRE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(CORVISQUIRE)",
+      "x": 79,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCopperline_OwRowanCorvisquire",
+      "flag": "0"
     }
   ],
   "warp_events": [],

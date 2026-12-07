@@ -93,3 +93,13 @@ text MeridianBrackish_KittoRematchIntro {
 text MeridianBrackish_FisherBramRematchIntro {
     format("The bobber hasn't budged. My team could use a stretch.")
 }
+
+script MeridianBrackish_OwPipSurskit {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SURSKIT, CRY_MODE_NORMAL)
+    msgbox(format("SURSKIT: Skit-skit!"))
+    waitmoncry
+    release
+}

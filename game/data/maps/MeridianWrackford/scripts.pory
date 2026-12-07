@@ -144,3 +144,33 @@ script MeridianWrackford_Cal {
 script MeridianWrackford_CalKid {
     msgbox(format("I waited at the ferry ALL night! Dad said he'd be back by breakfast.\pHe was late. But he came back!"), MSGBOX_NPC)
 }
+
+script MeridianWrackford_OwMachop {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MACHOP, CRY_MODE_NORMAL)
+    msgbox(format("MACHOP: Goggoh!"))
+    waitmoncry
+    release
+}
+
+script MeridianWrackford_OwPelipper {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_PELIPPER, CRY_MODE_NORMAL)
+    msgbox(format("PELIPPER: Peli-per!"))
+    waitmoncry
+    release
+}
+
+script MeridianWrackford_OwBuizel {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_BUIZEL, CRY_MODE_NORMAL)
+    msgbox(format("BUIZEL: Bui-bui!"))
+    waitmoncry
+    release
+}

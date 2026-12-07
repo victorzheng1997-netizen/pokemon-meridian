@@ -67,3 +67,33 @@ script MeridianHighmoor_Finn {
 script MeridianHighmoor_Wingull {
     msgbox(format("Wingull: Kree!"), MSGBOX_NPC)
 }
+
+script MeridianHighmoor_OwSwablu {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SWABLU, CRY_MODE_NORMAL)
+    msgbox(format("SWABLU: Swaa!"))
+    waitmoncry
+    release
+}
+
+script MeridianHighmoor_OwTaillow {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_TAILLOW, CRY_MODE_NORMAL)
+    msgbox(format("TAILLOW: Chii!"))
+    waitmoncry
+    release
+}
+
+script MeridianHighmoor_OwSkiddo {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_SKIDDO, CRY_MODE_NORMAL)
+    msgbox(format("SKIDDO: Meeh!"))
+    waitmoncry
+    release
+}

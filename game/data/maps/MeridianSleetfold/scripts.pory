@@ -27,17 +27,41 @@ script MeridianSleetfold_Frostline {
 }
 
 script MeridianSleetfold_MareepWest {
-    msgbox(format("Maa!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MAREEP, CRY_MODE_NORMAL)
+    msgbox(format("MAREEP: Maa!"))
+    waitmoncry
+    release
 }
 
 script MeridianSleetfold_WoolooWest {
-    msgbox(format("Baa!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WOOLOO, CRY_MODE_NORMAL)
+    msgbox(format("WOOLOO: Baa!"))
+    waitmoncry
+    release
 }
 
 script MeridianSleetfold_WoolooEast {
-    msgbox(format("Baa!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_WOOLOO, CRY_MODE_NORMAL)
+    msgbox(format("WOOLOO: Baa!"))
+    waitmoncry
+    release
 }
 
 script MeridianSleetfold_MareepEast {
-    msgbox(format("Maa!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MAREEP, CRY_MODE_NORMAL)
+    msgbox(format("MAREEP: Maa!"))
+    waitmoncry
+    release
 }
