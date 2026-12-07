@@ -177,6 +177,7 @@ EXTRA_CELLS = {'GULLS_REST': [(5, 9), (7, 9)]}  # more cursor cells for a sectio
 SHARED = {  # sections with no cell of their own: json position borrowed from another section
     'COLDRUN_ICEHOUSE': 'COLDRUN', 'VICTORY_ROAD_1F': 'LEAGUE_GATE', 'HEADLAND_LEDGE': 'LEAGUE_GATE',
     'VICTORY_ROAD_UPPER': 'LEAGUE_GATE',
+    'VICTORY_ROAD_DEPTHS': 'LEAGUE_GATE',
 }
 NEWMOON_ISLAND = [(4, 10)]
 

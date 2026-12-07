@@ -242,4 +242,4 @@ Both seam lanes passed in both directions, including Continue at the Windbreak e
 ### Task 18: Close-out (Claude)
 
 - [x] **Step 1a (2026-12-06):** updated the [playtime estimate](../ROADMAP.md#playtime-estimate-claude-2026-11-30) and marked the spec as built.
-- [ ] **Step 1b:** log Vic's Trainer Card time at Badges 6, 7 and 8 as he reports them. Original step: update the [playtime estimate](../ROADMAP.md#playtime-estimate-claude-2026-11-30) and mark the spec as built. Log Vic's Trainer Card time at Badges 6, 7 and 8 in the run notes as he reports them, then commit by path.
+- [ ] **Step 1b:** log Vic's Trainer Card time at Badges 6, 7 and 8 as he reports them. Logged: Badge 6 at 8h28m, Badge 7 at 10h26m (VIC_RUN_NOTES batch 2 clock line); Badge 8 still to come. Original step: update the [playtime estimate](../ROADMAP.md#playtime-estimate-claude-2026-11-30) and mark the spec as built. Log Vic's Trainer Card time at Badges 6, 7 and 8 in the run notes as he reports them, then commit by path.

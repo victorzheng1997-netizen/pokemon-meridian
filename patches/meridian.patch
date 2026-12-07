@@ -86185,3 +86185,569 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  Level: 47
  Ability: Ice Body
  - Avalanche
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -307,6 +307,7 @@ gStdScripts_End::
+ 	.include "data/maps/MeridianWrackfordGymArena/scripts.inc"
+ 	.include "data/maps/MeridianColdrunGymB1F/scripts.inc"
+ 	.include "data/maps/MeridianCinderGymB1F/scripts.inc"
++	.include "data/maps/MeridianVictoryRoadDepths/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -11067,6 +11067,17 @@
+       "border_filepath": "data/layouts/MeridianCinderGymB1F/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianCinderGymB1F/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_VICTORY_ROAD_DEPTHS",
++      "name": "MeridianVictoryRoadDepths_Layout",
++      "width": 46,
++      "height": 36,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Cave",
++      "border_filepath": "data/layouts/MeridianVictoryRoadDepths/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianVictoryRoadDepths/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1339,6 +1339,7 @@
+     "MeridianFogwatchNetLoft",
+     "MeridianWrackfordGymArena",
+     "MeridianColdrunGymB1F",
+-    "MeridianCinderGymB1F"
++    "MeridianCinderGymB1F",
++    "MeridianVictoryRoadDepths"
+   ]
+ }
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1782,6 +1782,19 @@
+ #define FLAG_ITEM_MERIDIAN_BELLMOUTH_GYM_AWAKENING                0x9B5
+ #define FLAG_VISITED_MERIDIAN_FOG_WHARF                           0x9B6
+ #define FLAG_MERIDIAN_TRENCH_CLEARANCE                           0x9B7
++#define FLAG_MERIDIAN_VR_DEPTHS_DARIEN_DEFEATED                  0x9B8
++#define FLAG_MERIDIAN_VR_DEPTHS_OSRIC_DEFEATED                   0x9B9
++#define FLAG_MERIDIAN_VR_DEPTHS_KANE_DEFEATED                    0x9BA
++#define FLAG_MERIDIAN_VR_DEPTHS_VESPER_DEFEATED                  0x9BB
++#define FLAG_MERIDIAN_VR_DEPTHS_ELIN_HALE_DEFEATED               0x9BC
++#define FLAG_MERIDIAN_VR_DEPTHS_HALVARD_DEFEATED                 0x9BD
++#define FLAG_MERIDIAN_VR_DEPTHS_NERISSA_DEFEATED                 0x9BE
++#define FLAG_MERIDIAN_DRYDOCK_RIVAL_DEFEATED                     0x9BF
++#define FLAG_ITEM_MERIDIAN_VR_DEPTHS_FULL_RESTORE                0x9C0
++#define FLAG_ITEM_MERIDIAN_VR_DEPTHS_MAX_ELIXIR                  0x9C1
++#define FLAG_ITEM_MERIDIAN_VR_DEPTHS_RARE_CANDY                  0x9C2
++#define FLAG_ITEM_MERIDIAN_VR_DEPTHS_MAX_ETHER                   0x9C3
++#define FLAG_HIDDEN_ITEM_MERIDIAN_VR_DEPTHS_MAX_REVIVE           0x9C4
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/include/constants/opponents.h b/include/constants/opponents.h
+--- a/include/constants/opponents.h
++++ b/include/constants/opponents.h
+@@ -1157,8 +1157,19 @@
+ #define TRAINER_MERIDIAN_JUNIOR_ORRIN_FIA                        1120
+ #define TRAINER_MERIDIAN_JUNIOR_ORRIN_BRAMLEY                    1121
+ 
+-#define TRAINERS_COUNT_EMERALD     1122
+-#define MAX_TRAINERS_COUNT_EMERALD 1122
++// FB56: Victory Road Depths and the Dry Dock rival battle.
++#define TRAINER_MERIDIAN_VR_DEPTHS_DARIEN                         1122
++#define TRAINER_MERIDIAN_VR_DEPTHS_OSRIC                          1123
++#define TRAINER_MERIDIAN_VR_DEPTHS_KANE                           1124
++#define TRAINER_MERIDIAN_VR_DEPTHS_VESPER                         1125
++#define TRAINER_MERIDIAN_DOUBLE_VR_DEPTHS                         1126
++#define TRAINER_MERIDIAN_VR_DEPTHS_HALVARD                        1127
++#define TRAINER_MERIDIAN_VR_DEPTHS_NERISSA                        1128
++#define TRAINER_MERIDIAN_FINN_DRYDOCK                             1129
++#define TRAINER_MERIDIAN_MARIN_DRYDOCK                            1130
++
++#define TRAINERS_COUNT_EMERALD     1131
++#define MAX_TRAINERS_COUNT_EMERALD 1131
+ 
+ #if IS_FRLG
+ #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1148,6 +1148,23 @@ u16 GetTrainerDefeatFlag(u16 trainerId)
+         return FLAG_MERIDIAN_BELLMOUTH_FIA_DEFEATED;
+     case TRAINER_MERIDIAN_JUNIOR_ORRIN_BRAMLEY:
+         return FLAG_MERIDIAN_BELLMOUTH_BRAMLEY_DEFEATED;
++    case TRAINER_MERIDIAN_VR_DEPTHS_DARIEN:
++        return FLAG_MERIDIAN_VR_DEPTHS_DARIEN_DEFEATED;
++    case TRAINER_MERIDIAN_VR_DEPTHS_OSRIC:
++        return FLAG_MERIDIAN_VR_DEPTHS_OSRIC_DEFEATED;
++    case TRAINER_MERIDIAN_VR_DEPTHS_KANE:
++        return FLAG_MERIDIAN_VR_DEPTHS_KANE_DEFEATED;
++    case TRAINER_MERIDIAN_VR_DEPTHS_VESPER:
++        return FLAG_MERIDIAN_VR_DEPTHS_VESPER_DEFEATED;
++    case TRAINER_MERIDIAN_DOUBLE_VR_DEPTHS:
++        return FLAG_MERIDIAN_VR_DEPTHS_ELIN_HALE_DEFEATED;
++    case TRAINER_MERIDIAN_VR_DEPTHS_HALVARD:
++        return FLAG_MERIDIAN_VR_DEPTHS_HALVARD_DEFEATED;
++    case TRAINER_MERIDIAN_VR_DEPTHS_NERISSA:
++        return FLAG_MERIDIAN_VR_DEPTHS_NERISSA_DEFEATED;
++    case TRAINER_MERIDIAN_FINN_DRYDOCK:
++    case TRAINER_MERIDIAN_MARIN_DRYDOCK:
++        return FLAG_MERIDIAN_DRYDOCK_RIVAL_DEFEATED;
+     }
+ 
+     STATIC_ASSERT(MERIDIAN_DOUBLE_REMATCH_FLAGS_END - MERIDIAN_DOUBLE_REMATCH_FLAGS_START
+diff --git a/src/data.c b/src/data.c
+--- a/src/data.c
++++ b/src/data.c
+@@ -37,6 +37,8 @@ u16 GetMeridianRivalTrainerDataId(u16 trainerId)
+         return TRAINER_MERIDIAN_MARIN_GLACIER;
+     case TRAINER_MERIDIAN_ROWAN_CHAMPION:
+         return TRAINER_MERIDIAN_MARIN_CHAMPION;
++    case TRAINER_MERIDIAN_FINN_DRYDOCK:
++        return TRAINER_MERIDIAN_MARIN_DRYDOCK;
+     case TRAINER_MERIDIAN_HALL_RIVAL:
+         return TRAINER_MERIDIAN_HALL_MARIN;
+     default:
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -23358,3 +23358,202 @@ Level: 26
+ - Super Fang
+ - Bullet Seed
+ - Play Rough
++
++=== TRAINER_MERIDIAN_VR_DEPTHS_DARIEN ===
++Name: DARIEN
++Class: Cooltrainer
++Pic: Cooltrainer M
++Gender: Male
++Music: Cool
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Gallade
++Level: 58
++
++Flygon
++Level: 58
++
++Starmie
++Level: 59
++
++
++=== TRAINER_MERIDIAN_VR_DEPTHS_OSRIC ===
++Name: OSRIC
++Class: Hiker
++Pic: Hiker
++Gender: Male
++Music: Hiker
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Golem
++Level: 58
++
++Aggron
++Level: 59
++
++
++=== TRAINER_MERIDIAN_VR_DEPTHS_KANE ===
++Name: KANE
++Class: Black Belt
++Pic: Black Belt
++Gender: Male
++Music: Intense
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Hariyama
++Level: 59
++
++Machamp
++Level: 59
++
++
++=== TRAINER_MERIDIAN_VR_DEPTHS_VESPER ===
++Name: VESPER
++Class: Psychic
++Pic: Psychic M
++Gender: Male
++Music: Intense
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Gardevoir
++Level: 58
++
++Bronzong
++Level: 59
++
++Claydol
++Level: 59
++
++
++=== TRAINER_MERIDIAN_DOUBLE_VR_DEPTHS ===
++Name: ELIN & TAL
++Class: Cooltrainer
++Pic: Cooltrainer F
++Gender: Female
++Music: Cool
++Double Battle: Yes
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Salamence
++Level: 59
++
++Kingdra
++Level: 59
++
++Garchomp
++Level: 59
++
++Lapras
++Level: 59
++
++
++=== TRAINER_MERIDIAN_VR_DEPTHS_HALVARD ===
++Name: HALVARD
++Class: Expert
++Pic: Expert M
++Gender: Male
++Music: Intense
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Metagross
++Level: 59
++
++Tyranitar
++Level: 60
++
++Excadrill
++Level: 60
++
++
++=== TRAINER_MERIDIAN_VR_DEPTHS_NERISSA ===
++Name: NERISSA
++Class: Swimmer F
++Pic: Swimmer F
++Gender: Female
++Music: Swimmer
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Gyarados
++Level: 59
++
++Vaporeon
++Level: 60
++
++
++=== TRAINER_MERIDIAN_FINN_DRYDOCK ===
++Name: ROWAN
++Class: Rival
++Pic: Brendan
++Gender: Male
++Music: Rival Male
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 31
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Protect
++- Roost
++
++Staravia
++Level: 31
++Ability: Intimidate
++- Wing Attack
++- Quick Attack
++- Roost
++
++Gardevoir
++Level: 32
++- Psybeam
++- Draining Kiss
++- Hypnosis
++- Disarming Voice
++
++Lycanroc @ Sitrus Berry
++Level: 33
++Ability: Keen Eye
++- Accelerock
++- Rock Slide
++- Bite
++- Howl
++
++
++=== TRAINER_MERIDIAN_MARIN_DRYDOCK ===
++Name: MARIN
++Class: Rival
++Pic: May
++Gender: Female
++Music: Rival Female
++AI: Check Bad Move / Try To Faint / Check Viability
++
++Pelipper
++Level: 31
++Ability: Keen Eye
++- Water Pulse
++- Air Slash
++- Protect
++- Roost
++
++Staravia
++Level: 31
++Ability: Intimidate
++- Wing Attack
++- Quick Attack
++- Roost
++
++Gardevoir
++Level: 32
++- Psybeam
++- Draining Kiss
++- Hypnosis
++- Disarming Voice
++
++Lycanroc @ Sitrus Berry
++Level: 33
++Ability: Keen Eye
++- Accelerock
++- Rock Slide
++- Bite
++- Howl
++
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -40648,6 +40648,160 @@
+             ]
+           }
+         },
++        {
++          "map": "MAP_MERIDIAN_VICTORY_ROAD_DEPTHS",
++          "base_label": "gMeridianVictoryRoadDepths",
++          "land_mons": {
++            "encounter_rate": 10,
++            "mons": [
++              {
++                "min_level": 47,
++                "max_level": 49,
++                "species": "SPECIES_GOLBAT"
++              },
++              {
++                "min_level": 47,
++                "max_level": 49,
++                "species": "SPECIES_GRAVELER"
++              },
++              {
++                "min_level": 47,
++                "max_level": 49,
++                "species": "SPECIES_MACHOKE"
++              },
++              {
++                "min_level": 48,
++                "max_level": 50,
++                "species": "SPECIES_ABSOL"
++              },
++              {
++                "min_level": 48,
++                "max_level": 50,
++                "species": "SPECIES_GRAVELER"
++              },
++              {
++                "min_level": 48,
++                "max_level": 49,
++                "species": "SPECIES_SABLEYE"
++              },
++              {
++                "min_level": 46,
++                "max_level": 48,
++                "species": "SPECIES_DUSKULL"
++              },
++              {
++                "min_level": 49,
++                "max_level": 50,
++                "species": "SPECIES_MACHOKE"
++              },
++              {
++                "min_level": 48,
++                "max_level": 49,
++                "species": "SPECIES_DUSKULL"
++              },
++              {
++                "min_level": 49,
++                "max_level": 50,
++                "species": "SPECIES_SABLEYE"
++              },
++              {
++                "min_level": 46,
++                "max_level": 48,
++                "species": "SPECIES_BAGON"
++              },
++              {
++                "min_level": 48,
++                "max_level": 49,
++                "species": "SPECIES_BAGON"
++              }
++            ]
++          },
++          "water_mons": {
++            "encounter_rate": 4,
++            "mons": [
++              {
++                "min_level": 44,
++                "max_level": 47,
++                "species": "SPECIES_ZUBAT"
++              },
++              {
++                "min_level": 44,
++                "max_level": 47,
++                "species": "SPECIES_BARBOACH"
++              },
++              {
++                "min_level": 46,
++                "max_level": 49,
++                "species": "SPECIES_WHISCASH"
++              },
++              {
++                "min_level": 47,
++                "max_level": 50,
++                "species": "SPECIES_GOLBAT"
++              },
++              {
++                "min_level": 49,
++                "max_level": 50,
++                "species": "SPECIES_SEAKING"
++              }
++            ]
++          },
++          "fishing_mons": {
++            "encounter_rate": 20,
++            "mons": [
++              {
++                "min_level": 42,
++                "max_level": 44,
++                "species": "SPECIES_BARBOACH"
++              },
++              {
++                "min_level": 42,
++                "max_level": 44,
++                "species": "SPECIES_GOLDEEN"
++              },
++              {
++                "min_level": 44,
++                "max_level": 47,
++                "species": "SPECIES_BARBOACH"
++              },
++              {
++                "min_level": 44,
++                "max_level": 47,
++                "species": "SPECIES_GOLDEEN"
++              },
++              {
++                "min_level": 45,
++                "max_level": 47,
++                "species": "SPECIES_WHISCASH"
++              },
++              {
++                "min_level": 47,
++                "max_level": 49,
++                "species": "SPECIES_WHISCASH"
++              },
++              {
++                "min_level": 47,
++                "max_level": 49,
++                "species": "SPECIES_GOLDEEN"
++              },
++              {
++                "min_level": 48,
++                "max_level": 50,
++                "species": "SPECIES_MARSHTOMP"
++              },
++              {
++                "min_level": 48,
++                "max_level": 50,
++                "species": "SPECIES_SEAKING"
++              },
++              {
++                "min_level": 49,
++                "max_level": 51,
++                "species": "SPECIES_PELIPPER"
++              }
++            ]
++          }
++        },
+         {
+           "map": "MAP_MERIDIAN_VICTORY_ROAD_UPPER",
+           "base_label": "gMeridianVictoryRoadUpper",
+diff --git a/src/item_use.c b/src/item_use.c
+--- a/src/item_use.c
++++ b/src/item_use.c
+@@ -1473,6 +1473,7 @@ static bool32 IsValidLocationForVsSeeker(void)
+     case MAP_MERIDIAN_PASS_TUNNEL:
+     case MAP_MERIDIAN_VICTORY_ROAD_1F:
+     case MAP_MERIDIAN_VICTORY_ROAD_UPPER:
++    case MAP_MERIDIAN_VICTORY_ROAD_DEPTHS:
+         return TRUE;
+     default:
+         return IsMapTypeOutdoors(gMapHeader.mapType);
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2274,6 +2274,24 @@ static struct Coords16 GetMeridianVictoryRoadBridgeResumePosition(struct Coords1
+     return (struct Coords16){position.x, 7};
+ }
+ 
++// Victory Road Depths has the same kind of bridge: elevation 15 over the x 31-33 channel.
++static struct Coords16 GetMeridianDepthsBridgeResumePosition(struct Coords16 position, bool32 pendingCoords)
++{
++    if (!pendingCoords)
++    {
++        for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
++        {
++            const struct ObjectEvent *object = &gSaveBlock1Ptr->objectEvents[i];
++            if (object->active && object->isPlayer && object->previousElevation == 4
++             && object->currentCoords.x == position.x + MAP_OFFSET
++             && object->currentCoords.y == position.y + MAP_OFFSET)
++                return (struct Coords16){position.x < 32 ? 30 : 34, position.y};
++        }
++    }
++
++    return (struct Coords16){position.x, 6};
++}
++
+ static bool32 MeridianHasAllBadges(void)
+ {
+     for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
+@@ -2472,7 +2490,8 @@ static bool32 SetContinueGameDestination(void)
+     bool32 hushTrench = resume->mapGroup == MAP_GROUP(MAP_MERIDIAN_HUSH_TRENCH)
+                      && resume->mapNum == MAP_NUM(MAP_MERIDIAN_HUSH_TRENCH);
+     bool32 leagueRoute = (resume->mapGroup == MAP_GROUP(MAP_MERIDIAN_VICTORY_ROAD_1F)
+-                       && IsMeridianVictoryRoadMap(resume->mapNum))
++                       && (IsMeridianVictoryRoadMap(resume->mapNum)
++                        || resume->mapNum == MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_DEPTHS)))
+                       || IsMeridianLeagueMap(resume->mapGroup, resume->mapNum);
+     if ((hushTrench && !trenchClearance)
+      || (leagueRoute && (!trenchClearance || !FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN))))
+@@ -2710,6 +2729,15 @@ static bool32 SetContinueGameDestination(void)
+         [MAP_NUM(MAP_MERIDIAN_SALVAGE_BARGE_CABIN)] = {3, 7},
+     };
+ 
++    if (location->mapNum == MAP_NUM(MAP_MERIDIAN_VICTORY_ROAD_DEPTHS)
++     && position.x >= 0 && position.x < layout->width && position.y >= 0 && position.y < layout->height
++     && UNPACK_ELEVATION(layout->map[position.y * layout->width + position.x]) == ELEVATION_MULTI_LEVEL)
++    {
++        position = GetMeridianDepthsBridgeResumePosition(position, pendingCoords);
++        SetWarpDestination(location->mapGroup, location->mapNum, WARP_ID_NONE, position.x, position.y);
++        return TRUE;
++    }
++
+     if (location->mapNum >= ARRAY_COUNT(sResumePositions)
+      || (location->mapNum > MAP_NUM(MAP_MERIDIAN_QUARRY_DEEP)
+       && location->mapNum < MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER_4F)))

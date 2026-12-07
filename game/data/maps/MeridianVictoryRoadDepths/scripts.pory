@@ -1,0 +1,123 @@
+mapscripts MeridianVictoryRoadDepths_MapScripts {
+}
+
+script MeridianVictoryRoadDepths_Darien {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_DEPTHS_DARIEN, MeridianVictoryRoadDepths_DarienIntro, MeridianVictoryRoadDepths_DarienLost)
+    msgbox(format("The lake splits this floor in two. Go around by the west passage."), MSGBOX_NPC)
+}
+
+text MeridianVictoryRoadDepths_DarienIntro {
+    format("Down here every step echoes. I heard you coming from the ladder!")
+}
+
+text MeridianVictoryRoadDepths_DarienLost {
+    format("Loud footsteps, louder battling.")
+}
+
+script MeridianVictoryRoadDepths_Osric {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_DEPTHS_OSRIC, MeridianVictoryRoadDepths_OsricIntro, MeridianVictoryRoadDepths_OsricLost)
+    msgbox(format("This nook is a dead end. Hikers always drop something in dead ends, though."), MSGBOX_NPC)
+}
+
+text MeridianVictoryRoadDepths_OsricIntro {
+    format("I come down here for the quiet. You're not very quiet, are you?")
+}
+
+text MeridianVictoryRoadDepths_OsricLost {
+    format("Rocks don't lose. I do, apparently.")
+}
+
+script MeridianVictoryRoadDepths_Kane {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_DEPTHS_KANE, MeridianVictoryRoadDepths_KaneIntro, MeridianVictoryRoadDepths_KaneLost)
+    msgbox(format("Keep to the lake's west bank and head north. The path bends east under the falls."), MSGBOX_NPC)
+}
+
+text MeridianVictoryRoadDepths_KaneIntro {
+    format("I train to the roar of the waterfall! Can you hear yourself think? Me neither!")
+}
+
+text MeridianVictoryRoadDepths_KaneLost {
+    format("My ears are ringing, and so is my pride.")
+}
+
+script MeridianVictoryRoadDepths_Vesper {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_DEPTHS_VESPER, MeridianVictoryRoadDepths_VesperIntro, MeridianVictoryRoadDepths_VesperLost)
+    msgbox(format("The spring above the falls never freezes. Nobody knows where it starts."), MSGBOX_NPC)
+}
+
+text MeridianVictoryRoadDepths_VesperIntro {
+    format("I saw you in the lake before you got here. Shall we?")
+}
+
+text MeridianVictoryRoadDepths_VesperLost {
+    format("The water didn't show me this part.")
+}
+
+// Double-battle pair ELIN & TAL.
+script MeridianVictoryRoadDepths_DoubleA {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_VR_DEPTHS, MeridianVictoryRoadDepths_DoubleIntroA, MeridianVictoryRoadDepths_DoubleLost, MeridianVictoryRoadDepths_DoubleNotEnough)
+    msgbox(format("ELIN: The east side of the cave climbs up to the high shelf."), MSGBOX_AUTOCLOSE)
+}
+
+script MeridianVictoryRoadDepths_DoubleB {
+    trainerbattle_double(TRAINER_MERIDIAN_DOUBLE_VR_DEPTHS, MeridianVictoryRoadDepths_DoubleIntroB, MeridianVictoryRoadDepths_DoubleLost, MeridianVictoryRoadDepths_DoubleNotEnough)
+    msgbox(format("TAL: Cross the bridge up there and you're nearly out."), MSGBOX_AUTOCLOSE)
+}
+
+text MeridianVictoryRoadDepths_DoubleIntroA {
+    format("ELIN: We've been waiting by this shore all morning!")
+}
+
+text MeridianVictoryRoadDepths_DoubleIntroB {
+    format("TAL: Two dragons, two from the sea. Ready?")
+}
+
+text MeridianVictoryRoadDepths_DoubleLost {
+    format("ELIN: Maybe we should have waited longer.")
+}
+
+text MeridianVictoryRoadDepths_DoubleNotEnough {
+    format("ELIN: Just one Pokémon? Come back with two!")
+}
+
+script MeridianVictoryRoadDepths_Halvard {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_DEPTHS_HALVARD, MeridianVictoryRoadDepths_HalvardIntro, MeridianVictoryRoadDepths_HalvardLost)
+    msgbox(format("Over the bridge, then out. The LEAGUE GATE isn't far now."), MSGBOX_NPC)
+}
+
+text MeridianVictoryRoadDepths_HalvardIntro {
+    format("Few trainers reach this shelf. Fewer get past me.")
+}
+
+text MeridianVictoryRoadDepths_HalvardLost {
+    format("Well earned. The bridge is yours.")
+}
+
+script MeridianVictoryRoadDepths_Nerissa {
+    trainerbattle_single(TRAINER_MERIDIAN_VR_DEPTHS_NERISSA, MeridianVictoryRoadDepths_NerissaIntro, MeridianVictoryRoadDepths_NerissaLost)
+    msgbox(format("Something shiny sits on each side of the waterfall. I saw it while floating!"), MSGBOX_NPC)
+}
+
+text MeridianVictoryRoadDepths_NerissaIntro {
+    format("A cave lake is so peaceful to swim in. Until someone surfs right into me!")
+}
+
+text MeridianVictoryRoadDepths_NerissaLost {
+    format("I'll float here and think about that one.")
+}
+
+script MeridianVictoryRoadDepths_FullRestore {
+    finditem(ITEM_FULL_RESTORE)
+}
+
+script MeridianVictoryRoadDepths_MaxElixir {
+    finditem(ITEM_MAX_ELIXIR)
+}
+
+script MeridianVictoryRoadDepths_RareCandy {
+    finditem(ITEM_RARE_CANDY)
+}
+
+script MeridianVictoryRoadDepths_MaxEther {
+    finditem(ITEM_MAX_ETHER)
+}

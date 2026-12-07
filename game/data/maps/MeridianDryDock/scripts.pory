@@ -14,13 +14,21 @@ script MeridianDryDock_Finn {
     if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
         msgbox(format("I'll copy the times while they're still clear. Head west back to WRACKFORD PORT. RENN's GYM is uphill from the dock."))
     } elif (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ)) {
-        msgbox(format("{RIVAL}: That's the time off the canister? Here, hold this corner down.\pIt's missing the exact same hour as my tide logs!\pAnd I wrote that they'd moved on. I was so sure.\pI'll leave a copy for RENN before anyone comes for that canister."))
+        if (!defeated(TRAINER_MERIDIAN_FINN_DRYDOCK)) {
+            msgbox(format("{RIVAL}: That's the time off the canister? Here, hold this corner down.\pIt's missing the exact same hour as my tide logs!\pAnd I wrote that they'd moved on. Ugh, my head's spinning.\pOh! Look who evolved while you were down there!\pLycanroc's raring to go. Battle me, {PLAYER}? It'll clear my head."))
+            trainerbattle_no_intro(TRAINER_MERIDIAN_FINN_DRYDOCK, MeridianDryDock_FinnLost)
+        }
+        msgbox(format("{RIVAL}: I'll leave a copy for RENN before anyone comes for that canister."))
         setflag(FLAG_MERIDIAN_DOCK_LOGS)
         msgbox(format("Head west back to WRACKFORD PORT. RENN's GYM is uphill from the dock. The GYM winch should be unlocked once I send word."))
     } else {
         msgbox(format("You found berth three! I brought my old tide gauge records.\pRockruff carried one. It's a little damp.\pSee that cable running into the barge?\pI'll stay here with the papers. Can you see what it's hooked to?"))
     }
     release
+}
+
+text MeridianDryDock_FinnLost {
+    format("Ha! Head's clear. Lycanroc, did you see that?")
 }
 
 script MeridianDryDock_Device {

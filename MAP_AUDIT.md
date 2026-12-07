@@ -119,6 +119,7 @@ These are the latest category scores per map, collected from every category tabl
 | Drowned Gauge Station B2F | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-shutter-plaques-2026-12-03) |
 | Victory Strait | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
 | Victory Road 1F | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
+| Victory Road Depths | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-fb56-victory-road-depths-2026-12-07) |
 | Headland Ledge | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
 | Victory Road Upper | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-victory-road-upper-corners-2026-12-03) |
 | League Gate | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -1996,3 +1997,21 @@ Run note 13, the Gym redesign, now complete for all eight Gyms. Anchors: `docs/p
 - **Dialogue.** The new juniors' lines are fine. Orrin's win line still said "the whole hall ringing", from the bell puzzle, and now reads "Fog to the rafters, and you still found your way to me." It ships in the next fix build.
 - **Scores.** 9 in every category.
 - **Balance, for Vic.** In Sol's runs, Frogadier at 28 lost to Orrin after winning all five junior battles, and Braixen 25, Grotle 27 and Frogadier 27 lost shorter replays. A Lv. 39 party won. Nothing was changed.
+
+## Claude review: FB56 Victory Road Depths (2026-12-07)
+
+A new third cave floor between Victory Road 1F and Headland Ledge (Vic approved draft v4 on 12-07). 46x36, built from the same General + Cave kit as 1F and Upper. Map ID 177 and layout 945 are appended at the end of their tables. The 1F cave mouth and Headland Ledge's lower door now lead into the Depths. Both directions were checked in mGBA from Vic's save with the route flags set.
+
+| T | V | W | N | R | C | F | G |
+| -: | -: | -: | -: | -: | -: | -: | -: |
+| 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 |
+
+- **Landmark:** the spring and three-wide waterfall into the lake (Emerald B2F's falls and foam pieces) can be seen from the west passage and the south shore. The bridge crosses a real canyon with both ends on rock.
+- **Route:** the hall, the west lane, the south shore (the ELIN & TAL double holds it), the east column, the stairs, the shelf, the bridge and the exit. The validator checks it in both directions and checks that the pair blocks the shore together.
+- **Rewards:** a Full Restore in the west high room, a Max Elixir in the hall alcove, a Max Ether in the channel under the bridge, and two Surf pockets beside the falls (a Rare Candy, and a hidden Max Revive). Each one returns the way it came.
+- **Evidence:** the tile-pair scan has 0 suspects, after one fix: the row-27 wall ended in a thin lip at x 40-41, and now its face runs to an end cap against the east wall. Both cells were already solid. The invisible-wall scan has no candidates. The 0x359 crystals beside the falls are not used in vanilla, but 1F uses them the same way. Frames are in `.local/qa/claude-fb56/frames/`.
+- **T 8:** the long open floor in the hall and the east column is plain. A polish idea for the final pass is more floor variety and one more rock group in the east column.
+- **N 8:** the west passage and the west bank are optional and come back to the shore, but a first-time player may walk them before finding the shore lane.
+- **Continue:** the bridge is elevation 15 like 1F's. A save on top of the bridge resumes on the shelf at x 30 or 34, and a save under it resumes in the channel at (x, 6). The route guard sends a Depths save back to Crown Landing until the trench clearance and the transmitter shutdown are done.
+- **Owed:** Neon's blind second check (Vic's 12-03 rule), when Neon is back.
+

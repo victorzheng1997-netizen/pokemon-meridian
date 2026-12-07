@@ -1,6 +1,6 @@
 # Victory Road Depths (draft, 2026-12-07)
 
-Status: draft only (layout composed and trainers drafted 12-07; nothing wired). Vic picked option 2 (add a third floor) on 12-07 and asked for a draft tonight. Nothing is built or wired.
+Status: BUILT in FB56 (Vic approved 12-07). Map `MeridianVictoryRoadDepths` (ID 177, layout 945). Changes from this draft: trainer names are Darien, Osric, Kane, Vesper, Elin & Tal (the double), Halvard and Nerissa; the under-bridge item is a Max Ether; facings were set so no sight line hits a rock; the shore pair blocks the south shore together; Halvard faces the bridge. Score and evidence in MAP_AUDIT "Claude review: FB56 Victory Road Depths". The text below is the original draft.
 
 ## Why
 

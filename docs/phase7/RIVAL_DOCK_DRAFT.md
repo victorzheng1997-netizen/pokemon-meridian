@@ -1,6 +1,6 @@
 # Rival battle at the Dry Dock (draft, 2026-12-07)
 
-Status: draft only. Vic asked on 12-07 about a mid-game rival battle; nothing is built or wired. Vic is past this point, so only later playthroughs (and the friend's copy) would see it.
+Status: BUILT in FB56 (Vic approved 12-07). Trainer IDs `TRAINER_MERIDIAN_FINN_DRYDOCK` (Rowan) and `TRAINER_MERIDIAN_MARIN_DRYDOCK` (Marin, picked by player gender like the other rival fights), with one new defeat flag `FLAG_MERIDIAN_DRYDOCK_RIVAL_DEFEATED` (0x9BF, Meridian bank). Team as drafted. Vic is past this point, so only later playthroughs (and the friend's copy) see it. The text below is the original draft.
 
 ## Why
 

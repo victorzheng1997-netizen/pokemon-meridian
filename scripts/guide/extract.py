@@ -665,6 +665,7 @@ MAIN_PROGRESSION_ORDER = [
     ("MeridianDrownedGaugeB2F", 8, "Act 3", True),
     ("MeridianVictoryStrait", 8, "Act 3", True),
     ("MeridianVictoryRoad1F", 8, "Act 3", True),
+    ("MeridianVictoryRoadDepths", 8, "Act 3", True),
     ("MeridianHeadlandLedge", 8, "Act 3", True),
     ("MeridianVictoryRoadUpper", 8, "Act 3", True),
     ("MeridianLeagueGate", 8, "Act 3", True),
@@ -1127,6 +1128,8 @@ def extract_all(
             pretty = "Coldrun Pass Tunnel"
         elif mname == "MeridianVictoryRoad1F":
             pretty = "Victory Road 1F"
+        elif mname == "MeridianVictoryRoadDepths":
+            pretty = "Victory Road Depths"
         elif mname == "MeridianVictoryRoadUpper":
             pretty = "Victory Road Upper"
         elif mname == "MeridianLeagueLobby":

@@ -49,6 +49,7 @@ VICTORY_STRAIT = "MAP_MERIDIAN_VICTORY_STRAIT"
 VICTORY_ROAD_1F = "MAP_MERIDIAN_VICTORY_ROAD_1F"
 HEADLAND_LEDGE = "MAP_MERIDIAN_HEADLAND_LEDGE"
 VICTORY_ROAD_UPPER = "MAP_MERIDIAN_VICTORY_ROAD_UPPER"
+VICTORY_ROAD_DEPTHS = "MAP_MERIDIAN_VICTORY_ROAD_DEPTHS"
 LEAGUE_GATE = "MAP_MERIDIAN_LEAGUE_GATE"
 VICTORY_ROAD_MAPS = (VICTORY_ROAD_1F, HEADLAND_LEDGE, VICTORY_ROAD_UPPER, LEAGUE_GATE)
 LEAGUE_MAPS = tuple("MAP_MERIDIAN_LEAGUE_" + suffix for suffix in (
@@ -834,10 +835,14 @@ def validate_victory_road(maps, groups, registry):
     require(groups[112:116] == [area.name for area in route]
             and [entry["id"] for entry in registry[898:902]] == [area.data["layout"] for area in route],
             "Victory Road: a map or layout ID moved")
+    depths = maps[VICTORY_ROAD_DEPTHS]
+    require(groups[177] == depths.name and registry[945]["id"] == depths.data["layout"],
+            "Victory Road Depths: its map or layout ID moved")
     cases = (
         (maps[VICTORY_STRAIT], [(19, 73, 3, first.id, "0")]),
-        (first, [(13, 34, 3, VICTORY_STRAIT, "0"), (16, 3, 4, ledge.id, "0")]),
-        (ledge, [(11, 30, 3, first.id, "1"), (24, 10, 3, upper.id, "0")]),
+        (first, [(13, 34, 3, VICTORY_STRAIT, "0"), (16, 3, 4, depths.id, "0")]),
+        (depths, [(10, 34, 3, first.id, "1"), (28, 1, 4, ledge.id, "0")]),
+        (ledge, [(11, 30, 3, depths.id, "1"), (24, 10, 3, upper.id, "0")]),
         (upper, [(8, 27, 3, ledge.id, "1"), (31, 1, 4, gate.id, "0")]),
         (gate, [(8, 31, 0, upper.id, "1"), (15, 5, 0, LEAGUE_MAPS[0], "0")]),
     )
@@ -848,6 +853,7 @@ def validate_victory_road(maps, groups, registry):
     all_tiles = set()
     for area, start, goal, required, optional in (
         (first, (13, 34), (16, 4), ("Bram", "Iris"), ("Marl",)),
+        (depths, (10, 34), (28, 2), (), ("Darien", "Osric", "Kane", "Vesper", "DoubleA", "DoubleB", "Halvard")),
         (ledge, (11, 31), (24, 11), (), ("Nell",)),
         (upper, (8, 27), (31, 2), ("Garran",), ("Vera",)),
         (gate, (8, 32), (15, 6), (), ()),
@@ -863,6 +869,15 @@ def validate_victory_road(maps, groups, registry):
             sight = {(x, y) for _, x, y in trainer_sight_tiles(area, script, "0")}
             require(sight <= reached and (goal not in floor_reach(area, start, blocked=blocked | sight))
                     == (label in required), f"{area.name}: {label}'s sight doesn't match the route")
+        if area is depths:
+            pair = set()
+            for label in ("DoubleA", "DoubleB"):
+                pair |= {(x, y) for _, x, y in trainer_sight_tiles(area, f"{area.name}_{label}", "0")}
+            require(goal not in floor_reach(area, start, blocked=blocked | pair),
+                    "Victory Road Depths: the shore double must hold the south shore together")
+            water = floor_reach(area, start, blocked=blocked, surf=True)
+            require({(x, y) for _, x, y in trainer_sight_tiles(area, f"{area.name}_Nerissa", "0", surf=True)} <= water,
+                    "Victory Road Depths: Nerissa's sight must stay on reachable water")
         if area is gate:
             for script, cells, gate_state in (
                 ("FinnApproach", {(11, y) for y in (32, 33, 34)}, "VAR_MERIDIAN_VR_FINN_STATE"),
@@ -877,7 +892,7 @@ def validate_victory_road(maps, groups, registry):
                         f"League Gate: {script} must cover the whole choke")
         reached |= floor_reach(area, start, blocked=blocked, surf=True)
         all_tiles.update((area.id, x, y) for x, y in reached)
-    print("Victory Road: four registered maps, reciprocal warps, optional Surf and three required trainer lanes.")
+    print("Victory Road: five registered maps, reciprocal warps, optional Surf, three required trainer lanes and the Depths shore double.")
     return all_tiles
 
 
@@ -2339,7 +2354,7 @@ def validate(warning_limit=12, *, on_story_state=None):
         name for name in maps if name.startswith(("MAP_MERIDIAN_SLEETFOLD", "MAP_MERIDIAN_STORM_STATION"))
     }
     # Past the pass crew: the tunnel and Crown Landing. The pass lane at x 0-3 is reachable before the badge.
-    post_surf_maps = {hush_trench.id, VICTORY_STRAIT, *VICTORY_ROAD_MAPS, *LEAGUE_MAPS} | DROWNED_GAUGE_FLOORS
+    post_surf_maps = {hush_trench.id, VICTORY_STRAIT, VICTORY_ROAD_DEPTHS, *VICTORY_ROAD_MAPS, *LEAGUE_MAPS} | DROWNED_GAUGE_FLOORS
     eighth_badge_maps = post_surf_maps | {
         name for name in maps if name.startswith(("MAP_MERIDIAN_PASS_TUNNEL", "MAP_MERIDIAN_CROWN_LANDING"))
     }
