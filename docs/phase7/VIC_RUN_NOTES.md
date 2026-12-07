@@ -186,8 +186,8 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - 30: Highmoor Gym pillar caps walkable as in Fortree; the four gate-critical caps redrawn so they read as pillar.
 - 31: Blaziken nature Naughty (save edit). The save's stored view near Vic (Gym, 16,5) was refreshed so the new caps show on Continue.
 
-**FB55, notes 44-46 (RELEASE=1 ROM e6c48d26), built 12-07, waiting for Vic to close mGBA.**
-- Coldrun Pass fence post, the missing-hour lines, and the post-Petra curve with the evolution fixes. Checks: trainer legality (0 problems), validate, save lock, check-text, smoke, carry-over on Vic's save (Sleetfold, FB54 to FB55, Save and two Continues): all pass. Guide rebuilt from FB55; browser sweep clean both modes. Evidence in `.local/qa/claude-fb55/`.
+**FB55, notes 44-46 (RELEASE=1 ROM e6c48d26), installed 12-07.**
+- Coldrun Pass fence post, the missing-hour lines, and the post-Petra curve with the evolution fixes. Checks: trainer legality (0 problems), validate, save lock, check-text, smoke, carry-over on Vic's save (Sleetfold, FB54 to FB55, Save and two Continues): all pass. Guide rebuilt from FB55; browser sweep clean both modes. Evidence in `.local/qa/claude-fb55/`; backups in `.local/qa/claude-fb55/desktop-backup/`.
 
 **FB54, Petra's held items (RELEASE=1 ROM a0bee1a1), installed 12-07 with the note 43 save edit.**
 - Note 42. Checks: validate, save lock, check-text, smoke, carry-over on Vic's save (Sleetfold Clinic): all pass. Guide rebuilt from FB54; browser sweep clean both modes. Backups in `.local/qa/claude-fb54/desktop-backup/`.
