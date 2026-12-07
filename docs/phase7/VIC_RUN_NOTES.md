@@ -26,7 +26,7 @@ FB1 (`c1dbff0b`) and FB2 (`9127bb64`, story only) are installed on Vic's Desktop
 
 ## Batch 2 (open)
 
-Clock: Badge 4 at 5h30m (12-04, Trainer Card). Badge 6 at 8h28m (12-06): Greninja 40, Blaziken 39, Lycanroc 39, Breloom 36, Espeon 36, Pupitar 35; ₽10,057, 38 seen. Badge 1 was 2h15m, so Badges 2–4 took about 65 minutes each.
+Clock: Badge 4 at 5h30m (12-04, Trainer Card). Badge 6 at 8h28m (12-06): Greninja 40, Blaziken 39, Lycanroc 39, Breloom 36, Espeon 36, Pupitar 35; ₽10,057, 38 seen. Badge 7 at 10h26m (12-07, Corwin): Greninja 50, Lycanroc 49, Blaziken 48 (fainted in the fight), Espeon 47, Pupitar 47, Breloom 46; ₽20,965, 42 seen. Badge 6 to 7 took about 2h (the Windbreak Mast length-pass content sits between them). Starter Greninja highest. Badge 1 was 2h15m, so Badges 2–4 took about 65 minutes each.
 
 Length pass (Vic, 12-04): Vic plays at normal speed and fights every optional trainer. Sol's audit (`.local/qa/sol-playtime/REPORT.md`) found Badges 5–8 thinnest, Badge 6 → 7 most of all. Vic picked: detour signposting, the Copperline storm-watch job, the Icehouse pressure test, a second Relay HQ job, and a new Sluice story dungeon in the Badge 6 → 7 leg. Not picked: the puzzle house and habitat jobs. Estimate +1.5–2.5h for Vic. Built in FB14 to FB19 (slices 0 to 3). Slice 4's battle check is replaced by Vic's own run (2026-12-06).
 
