@@ -119,3 +119,12 @@ The 2026-12-06 sweep (FB42 and FB43) fixed flat-topped trees and broken sand edg
 - **Tip-only fixes.** The tip goes on the top layer. A cell above a crown that is walkable stays walkable, because only the graphics change.
 - **Secondary tileset space.** Tilesets fill up: Facility is full, so Wrackyard falls back to grass tips. `Sec.tile()` in `tipmerge.py` reuses unreferenced blank slots before appending, and refuses past 512 tiles. Keep custom tiles out of local slots 496–511, which door animations overwrite.
 - **Grass fringe on one-tile rims doesn't work.** On a one-tile sand rim, Emerald's grass-fringed sand pieces turn the rim into grass with a sand corner. A clean hard sand edge reads better, so `autotile.py --land` stays off.
+
+### Tiles the engine overwrites (12-06)
+
+Two engine habits break tiles that look fine in a render. Check both after any tileset or layout batch.
+
+- **Door animations** copy their frames into the last 8 secondary tiles (504–511). 2x2 Frontier doors use the last 16. Tileset animations write fixed slots too, like Slateport's balloons at 224–227. Art placed there looks fine until a door opens nearby; then it stays broken until a warp reloads the tileset. This happened to the Copperhold relay cabinets.
+  - Check: `scripts/qa/tiles/animzones.py`, which flags changed art in those slots. It needs pristine tilesets in `.local/qa/tiles/native` (see the comment at the top of the script).
+- **Map seams.** Emerald draws a connected map's cells with the current map's tilesets. After a crossing, it reloads the secondary tileset but doesn't redraw, so cells near a seam must look the same under both maps' tilesets. That means using primary General pieces, unless both maps share a secondary tileset. The tile sweep broke this at 52 cells, including the strip on Copperhold's west edge seen from Wrackyard.
+  - Check: `scripts/qa/tiles/edgeview.py [REV]` lists cells within 8 tiles of a seam that look different from the neighbour. The baseline is 390 cells on 13 seams, all from building placements that predate the sweep. Don't let it rise.
