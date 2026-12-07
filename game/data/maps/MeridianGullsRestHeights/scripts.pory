@@ -310,3 +310,8 @@ script MeridianGullsRestHeights_Hiker {
     msgbox(format("Raise it in the evening light. Rockruff like that one turn into something special."))
     release
 }
+
+// FB61: PP Max, a visible pickup.
+script MeridianGullsRestHeights_PpMax {
+    finditem(ITEM_PP_MAX)
+}

@@ -194,6 +194,13 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - 30: Highmoor Gym pillar caps walkable as in Fortree; the four gate-critical caps redrawn so they read as pillar.
 - 31: Blaziken nature Naughty (save edit). The save's stored view near Vic (Gym, 16,5) was refreshed so the new caps show on Continue.
 
+**FB61, PP Ups (RELEASE=1 ROM 0f105b0e), built 12-07.** Includes FB60.
+- Vic 12-07: more PP Ups through the game, all visible, PP Up buyable late game, 5 into his bag.
+- Five new PP Up balls: Tidetop Trail riverbank (25,19), Sedge Flats northwest corner (2,2), Kiln Road west tree strip (1,28), Wrackyard pond nook (27,30), Cloudstep plateau corner (15,8). The hidden Kiln Ruins PP Up (22,6) is now a visible ball on the same flag, so it won't come back if it was already taken. With Copperline, Victory Road and Farwater that makes 9 PP Ups, one about every badge.
+- Two PP Max balls after the Hall of Fame: Gull's Rest Harbor garden (44,6) and Gull's Rest Heights (8,31).
+- PP Up is sold at the Crown Landing Late Market's second counter (after the Glacier Badge), at the engine price.
+- Checks: validate (178 maps), save lock (refreshed for the new flags and objects), check-text, smoke, availability unchanged, guide rebuilt and browser sweep clean both modes.
+
 **FB60, notes 53-54 (RELEASE=1 ROM da8a4c8b), built 12-07.**
 - Coldrun Gym landing pairs are doubles (note 54) and walk back to their posts after the battle. The winter intake now has pointers from Mina, the Gym guide and the frozen stairs (note 53). Note 52 (Icehouse gauges) still waits for Vic's go.
 - Checks: trainer legality (0 problems), validate (178 maps), save lock, check-text (0 dashes), smoke, carry-over on Vic's 11:55 save (Save and two Continues), guide rebuilt and browser sweep clean both modes, ice solver with the walk-back (all solutions valid), and mGBA frames from the Gym entrance: the frozen-stairs line, both guide lines, stage 1 solved and the stage 2 double starting on arrival. Not seen in-game: the pair walking back after a won double (the scripted input couldn't win the battle), and the stage 3 double. Evidence in `.local/qa/claude-fb60/`.

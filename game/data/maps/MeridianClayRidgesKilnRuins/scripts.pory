@@ -11,3 +11,8 @@ script MeridianClayRidgesKilnRuins_Kiln {
 script MeridianClayRidgesKilnRuins_KilnMouth {
     msgbox(format("The kiln is bricked up from inside."), MSGBOX_SIGN)
 }
+
+// FB61: PP Up, a visible pickup.
+script MeridianClayRidgesKilnRuins_PpUp {
+    finditem(ITEM_PP_UP)
+}

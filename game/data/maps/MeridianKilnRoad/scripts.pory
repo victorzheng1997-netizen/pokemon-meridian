@@ -252,3 +252,8 @@ script MeridianKilnRoad_OwSalSandile {
     waitmoncry
     release
 }
+
+// FB61: PP Up, a visible pickup.
+script MeridianKilnRoad_PpUp {
+    finditem(ITEM_PP_UP)
+}

@@ -88204,3 +88204,20 @@ diff --git a/src/pokedex_area_screen.c b/src/pokedex_area_screen.c
                  return TRUE;
          }
      }
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1815,6 +1815,13 @@
+ #define FLAG_MERIDIAN_MEGA_CHOICE_STONE                          0x9D5 // FB59: Larch's choice stone delivered
+ #define FLAG_ITEM_MERIDIAN_RED_ORB                               0x9D6 // FB59: Red Orb in Quarry Deep, shown after Groudon is caught
+ #define FLAG_ITEM_MERIDIAN_BLUE_ORB                              0x9D7 // FB59: Blue Orb in Trench Hollow, shown after Kyogre is caught
++#define FLAG_ITEM_MERIDIAN_TIDETOP_PP_UP                                 0x9D8 // FB61: visible PP Up
++#define FLAG_ITEM_MERIDIAN_SEDGE_PP_UP                                   0x9D9 // FB61: visible PP Up
++#define FLAG_ITEM_MERIDIAN_KILN_ROAD_PP_UP                               0x9DA // FB61: visible PP Up
++#define FLAG_ITEM_MERIDIAN_WRACKYARD_PP_UP                               0x9DB // FB61: visible PP Up
++#define FLAG_ITEM_MERIDIAN_CLOUDSTEP_PP_UP                               0x9DC // FB61: visible PP Up
++#define FLAG_ITEM_MERIDIAN_HARBOR_PP_MAX                                 0x9DD // FB61: visible PP Max
++#define FLAG_ITEM_MERIDIAN_HEIGHTS_PP_MAX                                0x9DE // FB61: visible PP Max
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000

@@ -152,3 +152,8 @@ text MeridianWrackyard_GreerLost {
 script MeridianWrackyard_TM_SludgeBomb {
     finditem(ITEM_TM_SLUDGE_BOMB)
 }
+
+// FB61: PP Up, a visible pickup.
+script MeridianWrackyard_PpUp {
+    finditem(ITEM_PP_UP)
+}

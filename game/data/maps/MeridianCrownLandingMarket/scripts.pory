@@ -21,6 +21,7 @@ mart MeridianCrownLandingMarket_Stock2 {
     ITEM_DEEP_SEA_TOOTH
     ITEM_DEEP_SEA_SCALE
     ITEM_RAZOR_CLAW
+    ITEM_PP_UP
 }
 
 script MeridianCrownLandingMarket_Clerk {

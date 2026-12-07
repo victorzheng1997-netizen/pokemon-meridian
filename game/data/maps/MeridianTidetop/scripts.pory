@@ -176,3 +176,8 @@ script MeridianTidetop_OwOatesMakuhita {
     waitmoncry
     release
 }
+
+// FB61: PP Up, a visible pickup.
+script MeridianTidetop_PpUp {
+    finditem(ITEM_PP_UP)
+}

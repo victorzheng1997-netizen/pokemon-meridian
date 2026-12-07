@@ -158,3 +158,8 @@ script MeridianSedgeFlats_TM_Toxic {
 script MeridianSedgeFlats_ExpCandy {
     finditem(ITEM_EXP_CANDY_S)
 }
+
+// FB61: PP Up, a visible pickup.
+script MeridianSedgeFlats_PpUp {
+    finditem(ITEM_PP_UP)
+}

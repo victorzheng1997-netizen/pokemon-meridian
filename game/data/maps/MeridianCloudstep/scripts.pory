@@ -228,3 +228,8 @@ script MeridianCloudstep_OwMaeveBeartic {
     waitmoncry
     release
 }
+
+// FB61: PP Up, a visible pickup.
+script MeridianCloudstep_PpUp {
+    finditem(ITEM_PP_UP)
+}
