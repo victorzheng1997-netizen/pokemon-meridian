@@ -88028,3 +88028,179 @@ diff --git a/src/dexnav.c b/src/dexnav.c
      return &gSaveBlock3Ptr->dexNavSearchLevels[dexNum - 1];
  }
  #endif
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1811,6 +1811,10 @@
+ #define FLAG_ITEM_MERIDIAN_MEGA_GYARADOSITE                      0x9D1
+ #define FLAG_ITEM_MERIDIAN_MEGA_LUCARIONITE_Z                    0x9D2
+ #define FLAG_ITEM_MERIDIAN_MEGA_GARCHOMPITE_Z                    0x9D3
++#define FLAG_MERIDIAN_MEGA_STARTER_STONE                         0x9D4 // FB59: Larch's starter stone delivered (or none for Turtwig)
++#define FLAG_MERIDIAN_MEGA_CHOICE_STONE                          0x9D5 // FB59: Larch's choice stone delivered
++#define FLAG_ITEM_MERIDIAN_RED_ORB                               0x9D6 // FB59: Red Orb in Quarry Deep, shown after Groudon is caught
++#define FLAG_ITEM_MERIDIAN_BLUE_ORB                              0x9D7 // FB59: Blue Orb in Trench Hollow, shown after Kyogre is caught
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/src/data/items.h b/src/data/items.h
+--- a/src/data/items.h
++++ b/src/data/items.h
+@@ -5852,7 +5852,7 @@
+     [ITEM_GYARADOSITE] =
+     {
+         .name = ITEM_NAME("Gyaradosite"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6104,7 +6104,7 @@
+     [ITEM_SABLENITE] =
+     {
+         .name = ITEM_NAME("Sablenite"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6122,7 +6122,7 @@
+     [ITEM_MAWILITE] =
+     {
+         .name = ITEM_NAME("Mawilite"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6140,7 +6140,7 @@
+     [ITEM_AGGRONITE] =
+     {
+         .name = ITEM_NAME("Aggronite"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6194,7 +6194,7 @@
+     [ITEM_SHARPEDONITE] =
+     {
+         .name = ITEM_NAME("Sharpedonite"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6284,7 +6284,7 @@
+     [ITEM_GLALITITE] =
+     {
+         .name = ITEM_NAME("Glalitite"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6320,7 +6320,7 @@
+     [ITEM_METAGROSSITE] =
+     {
+         .name = ITEM_NAME("Metagrossite"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6662,7 +6662,7 @@
+     [ITEM_EXCADRITE] =
+     {
+         .name = ITEM_NAME("Excadrite"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6824,7 +6824,7 @@
+     [ITEM_FLOETTITE] =
+     {
+         .name = ITEM_NAME("Floettite"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6860,7 +6860,7 @@
+     [ITEM_BARBARACITE] =
+     {
+         .name = ITEM_NAME("Barbaracite"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -7076,7 +7076,7 @@
+     [ITEM_ABSOLITE_Z] =
+     {
+         .name = ITEM_NAME("Absolite Z"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -7112,7 +7112,7 @@
+     [ITEM_GARCHOMPITE_Z] =
+     {
+         .name = ITEM_NAME("Garchompite Z"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -7130,7 +7130,7 @@
+     [ITEM_LUCARIONITE_Z] =
+     {
+         .name = ITEM_NAME("Lucarionite Z"),
+-        .price = 10000,
++        .price = 0, // Meridian: one of a kind, so it can't be sold
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+diff --git a/src/pokedex.c b/src/pokedex.c
+--- a/src/pokedex.c
++++ b/src/pokedex.c
+@@ -5907,10 +5907,24 @@
+ 
+ enum Species NationalPokedexNumToSpeciesForm(enum NationalDexOrder nationalNum)
+ {
++    enum Species species;
++
+     if (POKEDEX_PLUS_HGSS && nationalNum && sPokedexView && sPokedexView->formSpecies)
+         return sPokedexView->formSpecies;
+ 
+-    return NationalPokedexNumToSpecies(nationalNum);
++    // Meridian: these entries only exist here as a regional form, so the Pokédex shows that form.
++    species = NationalPokedexNumToSpecies(nationalNum);
++    switch (species)
++    {
++    case SPECIES_VULPIX:     return SPECIES_VULPIX_ALOLA;
++    case SPECIES_NINETALES:  return SPECIES_NINETALES_ALOLA;
++    case SPECIES_SANDSHREW:  return SPECIES_SANDSHREW_ALOLA;
++    case SPECIES_SANDSLASH:  return SPECIES_SANDSLASH_ALOLA;
++    case SPECIES_DARUMAKA:   return SPECIES_DARUMAKA_GALAR;
++    case SPECIES_DARMANITAN: return SPECIES_DARMANITAN_GALAR_STANDARD;
++    case SPECIES_SNEASEL:    return SPECIES_SNEASEL_HISUI;
++    default:                 return species;
++    }
+ }
+ 
+ void LoadSpriteSilhouettePalette(u32 spriteId)
+diff --git a/src/pokedex_area_screen.c b/src/pokedex_area_screen.c
+--- a/src/pokedex_area_screen.c
++++ b/src/pokedex_area_screen.c
+@@ -477,7 +477,8 @@
+     {
+         for (i = 0; i < size; i++)
+         {
+-            if (info->wildPokemon[i].species == species)
++            // Meridian: the area map is species-wide, so every form of the entry counts.
++            if (SpeciesToNationalPokedexNum(info->wildPokemon[i].species) == SpeciesToNationalPokedexNum(species))
+                 return TRUE;
+         }
+     }

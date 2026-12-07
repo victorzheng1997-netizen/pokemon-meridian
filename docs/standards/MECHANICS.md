@@ -47,6 +47,7 @@ Use Generation 9 battle mechanics by default wherever the pinned `pokeemerald-ex
 ### Postgame Mega Evolution and form evolutions (Victor, 2026-12-07)
 
 - **Mega Evolution.** Gen 9 has no Mega Evolution. Victor approved it for the postgame only. Larch gives the Mega Ring after the Hall of Fame, so no main-game battle can use it, and only Rematch Hall trainers hold Mega Stones. The engine's Gen 9 rules otherwise apply: one Mega per trainer per battle, and Mega Evolution can't combine with another gimmick. Battle Bond Greninja keeps its own transformation and can't Mega Evolve. Rayquaza Mega Evolves through Dragon Ascent, taught at Gull's Rest Heights.
+- **Primal Reversion.** Gen 9 has no Primal Reversion. Victor approved it for the postgame only alongside Mega Evolution. After Groudon is caught in Quarry Deep, a Red Orb appears on the ledge beside the player; after Kyogre is caught in Trench Hollow, a Blue Orb appears the same way. Holding its Orb triggers Primal Reversion automatically on switch-in without needing the Mega Ring or consuming the battle's Mega Evolution.
 - **Alolan Raichu.** The engine evolves Pikachu into Alolan Raichu only in Alola. Meridian treats Gull's Rest as Alola for evolution checks, so a Thunder Stone used there gives Alolan Raichu. The same check affects no other species in the regional Pokédex.
 
 ### Trainer held-item theft

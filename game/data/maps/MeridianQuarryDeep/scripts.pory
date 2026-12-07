@@ -6,6 +6,10 @@ mapscripts MeridianQuarryDeep_MapScripts {
         } else {
             setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
         }
+        // FB59: the Red Orb stays hidden until Groudon is caught.
+        if (!flag(FLAG_MERIDIAN_GROUDON_CAUGHT)) {
+            setflag(FLAG_ITEM_MERIDIAN_RED_ORB)
+        }
     }
 
     MAP_SCRIPT_ON_RESUME {
@@ -14,6 +18,8 @@ mapscripts MeridianQuarryDeep_MapScripts {
             if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
                 setflag(FLAG_MERIDIAN_GROUDON_CAUGHT)
                 removeobject(LOCALID_MERIDIAN_GROUDON)
+                clearflag(FLAG_ITEM_MERIDIAN_RED_ORB)
+                addobject(LOCALID_MERIDIAN_RED_ORB)
             }
         }
     }
@@ -33,6 +39,9 @@ script MeridianQuarryDeep_Groudon {
     special(BattleSetup_StartLegendaryBattle)
     clearflag(FLAG_SYS_CTRL_OBJ_DELETE)
     specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        msgbox(format("Something glints on the rock ledge beside you."))
+    }
     if (var(VAR_RESULT) != B_OUTCOME_CAUGHT) {
         fadescreenswapbuffers(FADE_TO_BLACK)
         removeobject(LOCALID_MERIDIAN_GROUDON)
@@ -49,4 +58,9 @@ movement(local) MeridianQuarryDeep_Approach {
     walk_down_affine
     delay_16 * 2
     walk_down_affine
+}
+
+// FB59: Groudon's Orb. Held by Groudon, it triggers Primal Reversion in battle (postgame only).
+script MeridianQuarryDeep_RedOrb {
+    finditem(ITEM_RED_ORB)
 }

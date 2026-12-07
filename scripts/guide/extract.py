@@ -684,6 +684,8 @@ MAIN_PROGRESSION_ORDER = [
     ("MeridianRegirockChamber", 9, "Postgame", True),
     ("MeridianRegiceChamber", 9, "Postgame", True),
     ("MeridianRegisteelChamber", 9, "Postgame", True),
+    ("MeridianQuarryDeep", 9, "Postgame", True),
+    ("MeridianTrenchHollow", 9, "Postgame", True),
 ]
 REMATCH_TIERS = (("_DOCK", "Rematch after the Dock Badge", 5),
                  ("_GLACIER", "Rematch after the Glacier Badge", 8),
@@ -1149,6 +1151,10 @@ def extract_all(
             pretty = "Icehouse Chamber (Regice)"
         elif mname == "MeridianRegisteelChamber":
             pretty = "Wrackyard Chamber (Registeel)"
+        elif mname == "MeridianQuarryDeep":
+            pretty = "Quarry Deep (Groudon)"
+        elif mname == "MeridianTrenchHollow":
+            pretty = "Trench Hollow (Kyogre)"
         elif d.get("map_type") == "MAP_TYPE_INDOOR" and mname not in PROG_META:
             # Make readable interior name like "Saltbloom Supply", "Bellmouth Store 2F"
             short = re.sub(r"(?<!^)(?=[A-Z0-9])", " ", mname.removeprefix("Meridian"))
@@ -1276,19 +1282,40 @@ def extract_all(
                 tm_sources[ic] = {"map": parent, "map_name": map_display_names.get(mname, mname), "method": "Visible Pickup", "badge": badge}
 
         # 3) NPC rewards (giveitem / additem)
+        postgame_lab_rewards = {
+            "ITEM_MERIDIAN_SURVEY_LOG", "ITEM_MEGA_RING",
+            "ITEM_DELPHOXITE", "ITEM_GRENINJITE",
+            "ITEM_TYRANITARITE", "ITEM_GARCHOMPITE", "ITEM_SALAMENCITE",
+        }
         for m in re.finditer(r"\b(?:giveitem|additem)\s*\(\s*(ITEM_\w+)(?:\s*,\s*(\d+))?", txt):
             ic = m.group(1)
             q = int(m.group(2)) if m.group(2) else 1
             it = items.get(ic, {})
+            item_badge = badge
+            item_spoiler = is_spoiler
+            if mname == "MeridianLab" and ic in postgame_lab_rewards:
+                item_badge = 9
+                item_spoiler = True
             entry = {
                 "item": ic, "name": it.get("name", title_from_const(ic, "ITEM_")),
                 "qty": q, "kind": "NPC Gift / Reward", "map": mname, "parent_map": parent,
-                "map_name": map_display_names.get(mname, mname), "badge": badge, "spoiler": is_spoiler,
+                "map_name": map_display_names.get(mname, mname), "badge": item_badge, "spoiler": item_spoiler,
                 "description": it.get("description", ""),
             }
             all_items_found.append(entry)
             if ic.startswith("ITEM_TM_") or ic.startswith("ITEM_HM_"):
-                tm_sources[ic] = {"map": parent, "map_name": map_display_names.get(mname, mname), "method": "NPC / Gym Reward", "badge": badge}
+                tm_sources[ic] = {"map": parent, "map_name": map_display_names.get(mname, mname), "method": "NPC / Gym Reward", "badge": item_badge}
+
+        # 3b) Held items on gift Pokémon (e.g., Floettite held by Eternal Flower Floette)
+        for m in re.finditer(r"\bgivemon\s*\([^)\n]*\bitem\s*=\s*(ITEM_\w+)", txt):
+            ic = m.group(1)
+            it = items.get(ic, {})
+            all_items_found.append({
+                "item": ic, "name": it.get("name", title_from_const(ic, "ITEM_")),
+                "qty": 1, "kind": "Held by Gift Pokémon", "map": mname, "parent_map": parent,
+                "map_name": map_display_names.get(mname, mname), "badge": badge, "spoiler": is_spoiler,
+                "description": it.get("description", ""),
+            })
 
         # 4) Hidden items (bg_events)
         for bg in d.get("bg_events", []):
@@ -1517,7 +1544,7 @@ def extract_all(
         for sp_k in sps:
             gifts_list.append({
                 "species_key": sp_k,
-                "method": label,
+                "method": avail_mod.PHASE7_GIFT_LABELS.get(sp_k, label),
                 "map": parent,
                 "map_name": map_display_names.get(mname, mname),
                 "badge": stage,
@@ -1537,10 +1564,10 @@ def extract_all(
             })
     # The Old Pair and the Manaphy Egg (postgame)
     gifts_list += [
-        {"species_key": "KYOGRE", "method": "Postgame encounter in Trench Hollow, the cave mouth in Hush Trench (Lv. 70; returns until caught)",
-         "map": "MeridianHushTrench", "map_name": "Hush Trench (Trench Hollow)", "badge": 9, "spoiler": True},
-        {"species_key": "GROUDON", "method": "Postgame encounter in Quarry Deep, the cavern on Old Quarry Road (Lv. 70; returns until caught)",
-         "map": "MeridianOldQuarryRoad", "map_name": "Old Quarry Road (Quarry Deep)", "badge": 9, "spoiler": True},
+        {"species_key": "KYOGRE", "method": "Postgame encounter in Trench Hollow, the cave mouth in Hush Trench (Lv. 70; returns until caught; leaves Blue Orb after capture)",
+         "map": "MeridianTrenchHollow", "map_name": "Trench Hollow (Kyogre)", "badge": 9, "spoiler": True},
+        {"species_key": "GROUDON", "method": "Postgame encounter in Quarry Deep, the cavern on Old Quarry Road (Lv. 70; returns until caught; leaves Red Orb after capture)",
+         "map": "MeridianQuarryDeep", "map_name": "Quarry Deep (Groudon)", "badge": 9, "spoiler": True},
         {"species_key": "MANAPHY", "method": "Manaphy Egg on the Farwater Shoals (keep a party slot open)",
          "map": "MeridianRoute17FarwaterShoals", "map_name": "Farwater Shoals", "badge": 9, "spoiler": True},
     ]

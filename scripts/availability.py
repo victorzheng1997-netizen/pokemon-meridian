@@ -90,6 +90,11 @@ PHASE7_GIFTS = {
     "MeridianGullsRestHeights": (HALL_OF_FAME_STAGE, "Iona's debrief (one-time Lv. 5 gift)",
                                  ("BELDUM", "ROCKRUFF_OWN_TEMPO", "FLOETTE_ETERNAL")),
 }
+PHASE7_GIFT_LABELS = {
+    "BELDUM": "Iona's debrief (one-time Lv. 5 gift)",
+    "ROCKRUFF_OWN_TEMPO": "Gull's Rest Heights hiker (one-time Lv. 24 gift)",
+    "FLOETTE_ETERNAL": "Gull's Rest Heights florist (one-time Lv. 50 gift, holding Floettite)",
+}
 TRADE_SITES = {
     "MeridianLanternEastHouse": (0, "Wren in Lantern Town", "MACHOP"),
     "MeridianReedcrossEastHouse": (1, "Maren in Reedcross", "SHELLOS"),
@@ -370,7 +375,7 @@ def script_sources(game, source_stages, item_requirements, starters, order):
             else:
                 for name in species:
                     if name in order:
-                        pokemon[name].append((stage, source))
+                        pokemon[name].append((stage, PHASE7_GIFT_LABELS.get(name, source)))
             # The Reedcross gift has separate givemon commands for its two ability slots.
             # The Heights hold three separate one-time gifts (Iona's Beldum, the hiker, the florist).
             expected_gifts = {"MeridianReedcrossMenderHouse": 2, "MeridianGullsRestHeights": 3}.get(path.parent.name, 1)
@@ -530,6 +535,10 @@ def render(engine, game, order, starters, tables, source_stages):
         block = blocks[source]
         if source not in form_parents:
             names[species] = OTHER_EVOLUTION_PARENTS.get(species) or SPECIES_NAME.search(block)[1]
+        else:
+            # A placed regional form keeps its own identity, so form-only evolutions need that exact form.
+            names[source] = f"{REGIONAL_FORMS[source][1]} {SPECIES_NAME.search(block)[1]}"
+        parent = source if source in form_parents else species
         for method, parameter, target, conditions in meridian_evolution_steps(block):
             if method == "EVO_NONE":
                 continue
@@ -542,10 +551,12 @@ def render(engine, game, order, starters, tables, source_stages):
                 form = "Midday" if target == "LYCANROC_MIDDAY" else ""
             else:
                 raise ValueError(f"{source} evolves into {target}, which is missing from the regional order")
-            evolution = describe_evolution(species, method, parameter, conditions, form)
+            evolution = describe_evolution(parent, method, parameter, conditions, form)
             if method == "EVO_ITEM" and parameter in held_evo_items and held_item_mode[1] == "FALSE":
                 evolution = replace(evolution, supported=False)
             incoming[entry].append(evolution)
+            if target in form_parents:
+                incoming[target].append(evolution)  # track the exact form for its own evolutions
 
     wild = wild_sources(engine, tables)
     item_requirements = {rule.item for options in incoming.values() for rule in options if rule.item}
@@ -572,6 +583,11 @@ def render(engine, game, order, starters, tables, source_stages):
             items[item] = earliest, " or ".join(sorted(label for stage, label in sources if stage == earliest))
 
     base = {species: min(badges for badges, _ in locations) for species, locations in wild.items()}
+    for _, badges, slots, _, _ in tables:
+        for slot in slots:
+            form = slot["species"].removeprefix("SPECIES_")
+            if form in form_parents:
+                base[form] = min(base.get(form, badges), badges)
     early_gifts = {name: source for group in choices for name, source in group.items()}
     for species, locations in scripted.items():
         base[species] = min(stage for stage, _ in wild.get(species, []) + locations)
@@ -582,8 +598,11 @@ def render(engine, game, order, starters, tables, source_stages):
             starting[name] = min(starting[name], early_gifts[name][0])
         by_choice[(starter, *gifts)] = evolve_sources(starting, incoming, items)
     legacy = evolve_sources(dict.fromkeys(LEGACY_STARTERS, 0), incoming, items)
-    reachable = {species: min(stages[species] for stages in by_choice.values() if species in stages)
+    reach_all = {species: min(stages[species] for stages in by_choice.values() if species in stages)
                  for species in set().union(*by_choice.values())}
+    # Exact form keys drive the search; the report counts regional entries only.
+    by_choice = {choice: {k: v for k, v in stages.items() if k not in form_parents} for choice, stages in by_choice.items()}
+    reachable = {k: v for k, v in reach_all.items() if k not in form_parents}
     unrestricted = len(set.intersection(*(set(stages) for stages in by_choice.values())))
     if unrestricted != len(order):
         missing = set(order) - set.intersection(*(set(stages) for stages in by_choice.values()))
@@ -632,7 +651,7 @@ def render(engine, game, order, starters, tables, source_stages):
                 action += f" ({items[rule.item][1]})"
             if rule.parent == "ROCKRUFF_OWN_TEMPO":
                 action += " (Own Tempo Rockruff: Gull's Rest Heights hiker, one-time Lv. 24 gift after the Hall of Fame)"
-            elif rule.earliest(0, items) is None or (rule.parent not in reachable and rule.parent not in legacy):
+            elif rule.earliest(0, items) is None or (rule.parent not in reach_all and rule.parent not in legacy):
                 action += " (unavailable here)"
             details.append(action)
         if species in reachable:

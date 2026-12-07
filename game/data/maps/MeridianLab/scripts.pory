@@ -19,7 +19,7 @@ script MeridianLab_Sedge {
         release
         end
     }
-    if (flag(FLAG_IS_CHAMPION) && !flag(FLAG_MERIDIAN_MEGA_RING_RECEIVED)) {
+    if (flag(FLAG_IS_CHAMPION) && (!flag(FLAG_MERIDIAN_MEGA_RING_RECEIVED) || !flag(FLAG_MERIDIAN_MEGA_STARTER_STONE) || !flag(FLAG_MERIDIAN_MEGA_CHOICE_STONE))) {
         call(MeridianLab_MegaRing)
         release
         end
@@ -413,41 +413,109 @@ script MeridianGift_GiveEgg {
 }
 
 // FB58: the Mega Ring after the Hall of Fame, the starter's stone, and one more stone of the player's choice.
+// FB59: each stone is given only when it fits, with its own flag, so a full Bag never loses one.
 script(local) MeridianLab_MegaRing {
-    msgbox(format("LARCH: Oh! Before I forget. A colleague overseas sent me this for our CHAMPION. It's called a MEGA RING.\pIf a Pokémon holds the right MEGA STONE, the ring lets it MEGA EVOLVE in battle. Just once per battle, mind you!"))
-    giveitem(ITEM_MEGA_RING)
-    if (var(VAR_RESULT) != TRUE) {
-        msgbox(format("LARCH: Your Bag is full! Make a little room, and I'll keep it safe till then."))
-        return
+    if (!flag(FLAG_MERIDIAN_MEGA_RING_RECEIVED)) {
+        msgbox(format("LARCH: Oh! Before I forget. A colleague overseas sent me this for our CHAMPION. It's called a MEGA RING.\pIf a Pokémon holds the right MEGA STONE, the ring lets it MEGA EVOLVE in battle. Just once per battle, mind you!"))
+        giveitem(ITEM_MEGA_RING)
+        if (var(VAR_RESULT) != TRUE) {
+            msgbox(format("LARCH: Your Bag is full! Make a little room, and I'll keep it safe till then."))
+            return
+        }
+        setflag(FLAG_MERIDIAN_MEGA_RING_RECEIVED)
     }
-    setflag(FLAG_MERIDIAN_MEGA_RING_RECEIVED)
-    switch (var(VAR_MERIDIAN_STARTER_CHOICE)) {
-        case MERIDIAN_STARTER_FENNEKIN:
-            msgbox(format("LARCH: This stone came in the same box. It's for Delphox, your very first partner!"))
-            giveitem(ITEM_DELPHOXITE)
-        case MERIDIAN_STARTER_FROAKIE:
-            msgbox(format("LARCH: This stone came in the same box. It's for Greninja, your very first partner!"))
-            giveitem(ITEM_GRENINJITE)
-            msgbox(format("LARCH: One catch. A Greninja with Battle Bond already has a power of its own, so it can't MEGA EVOLVE."))
-        case MERIDIAN_STARTER_TURTWIG:
-            msgbox(format("LARCH: Torterra has no MEGA STONE, I'm afraid. Not yet, anyway!"))
+    if (!flag(FLAG_MERIDIAN_MEGA_STARTER_STONE)) {
+        switch (var(VAR_MERIDIAN_STARTER_CHOICE)) {
+            case MERIDIAN_STARTER_FENNEKIN:
+                checkitem(ITEM_DELPHOXITE, 1)
+                if (var(VAR_RESULT) != TRUE) {
+                    checkitemspace(ITEM_DELPHOXITE, 1)
+                    if (var(VAR_RESULT) != TRUE) {
+                        call(MeridianLab_StoneFull)
+                        return
+                    }
+                    msgbox(format("LARCH: This stone came in the same box. It's for Delphox, your very first partner!"))
+                    giveitem(ITEM_DELPHOXITE)
+                    if (var(VAR_RESULT) != TRUE) {
+                        call(MeridianLab_StoneFull)
+                        return
+                    }
+                }
+            case MERIDIAN_STARTER_FROAKIE:
+                checkitem(ITEM_GRENINJITE, 1)
+                if (var(VAR_RESULT) != TRUE) {
+                    checkitemspace(ITEM_GRENINJITE, 1)
+                    if (var(VAR_RESULT) != TRUE) {
+                        call(MeridianLab_StoneFull)
+                        return
+                    }
+                    msgbox(format("LARCH: This stone came in the same box. It's for Greninja, your very first partner!"))
+                    giveitem(ITEM_GRENINJITE)
+                    if (var(VAR_RESULT) != TRUE) {
+                        call(MeridianLab_StoneFull)
+                        return
+                    }
+                    msgbox(format("LARCH: One catch. A Greninja with Battle Bond already has a power of its own, so it can't MEGA EVOLVE."))
+                }
+            case MERIDIAN_STARTER_TURTWIG:
+                msgbox(format("LARCH: Torterra has no MEGA STONE, I'm afraid. Not yet, anyway!"))
+        }
+        setflag(FLAG_MERIDIAN_MEGA_STARTER_STONE)
     }
-    msgbox(format("LARCH: And you can pick one more. I could never decide which one I liked best!"))
-    setvar(VAR_RESULT, MULTI_B_PRESSED)
-    while (var(VAR_RESULT) == MULTI_B_PRESSED) {
-        message(format("Which MEGA STONE will you take?"))
-        waitmessage
-        dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, MeridianLab_Tyranitarite, MeridianLab_Garchompite, MeridianLab_Salamencite)
+    if (!flag(FLAG_MERIDIAN_MEGA_CHOICE_STONE)) {
+        checkitemspace(ITEM_TYRANITARITE, 1)
+        if (var(VAR_RESULT) != TRUE) {
+            checkitemspace(ITEM_GARCHOMPITE, 1)
+            if (var(VAR_RESULT) != TRUE) {
+                checkitemspace(ITEM_SALAMENCITE, 1)
+                if (var(VAR_RESULT) != TRUE) {
+                    call(MeridianLab_StoneFull)
+                    return
+                }
+            }
+        }
+        msgbox(format("LARCH: And you can pick one more. I could never decide which one I liked best!"))
+        setvar(VAR_RESULT, MULTI_B_PRESSED)
+        while (var(VAR_RESULT) == MULTI_B_PRESSED) {
+            message(format("Which MEGA STONE will you take?"))
+            waitmessage
+            dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, MeridianLab_Tyranitarite, MeridianLab_Garchompite, MeridianLab_Salamencite)
+        }
+        switch (var(VAR_RESULT)) {
+            case 0:
+                checkitemspace(ITEM_TYRANITARITE, 1)
+                if (var(VAR_RESULT) != TRUE) {
+                    call(MeridianLab_StoneFull)
+                    return
+                }
+                giveitem(ITEM_TYRANITARITE)
+            case 1:
+                checkitemspace(ITEM_GARCHOMPITE, 1)
+                if (var(VAR_RESULT) != TRUE) {
+                    call(MeridianLab_StoneFull)
+                    return
+                }
+                giveitem(ITEM_GARCHOMPITE)
+            default:
+                checkitemspace(ITEM_SALAMENCITE, 1)
+                if (var(VAR_RESULT) != TRUE) {
+                    call(MeridianLab_StoneFull)
+                    return
+                }
+                giveitem(ITEM_SALAMENCITE)
+        }
+        if (var(VAR_RESULT) != TRUE) {
+            call(MeridianLab_StoneFull)
+            return
+        }
+        setflag(FLAG_MERIDIAN_MEGA_CHOICE_STONE)
+        msgbox(format("LARCH: There are more stones out there. The collector at the GULL'S REST CLINIC trades in them, and a few rare ones are hidden around the islands."))
     }
-    switch (var(VAR_RESULT)) {
-        case 0:
-            giveitem(ITEM_TYRANITARITE)
-        case 1:
-            giveitem(ITEM_GARCHOMPITE)
-        default:
-            giveitem(ITEM_SALAMENCITE)
-    }
-    msgbox(format("LARCH: There are more stones out there. The collector at the GULL'S REST CLINIC trades in them, and a few rare ones are hidden around the islands."))
+    return
+}
+
+script(local) MeridianLab_StoneFull {
+    msgbox(format("LARCH: I have a MEGA STONE for you too, but your Bag is full! Make a little room and come see me."))
     return
 }
 

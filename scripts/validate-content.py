@@ -718,7 +718,11 @@ def validate_old_pair(maps, existing_reach):
         require(cave.behavior(exit_warp["x"], exit_warp["y"]) == 0x65 and (
                 exit_warp["dest_map"], exit_warp["dest_warp_id"]) == (parent_id, str(parent.warps.index(entrance))),
                 f"{cave.name}: exit must be a reciprocal south-arrow warp")
-        obj, = cave.objects
+        obj, *orb = cave.objects
+        require(len(orb) <= 1 and all(o["graphics_id"] == "OBJ_EVENT_GFX_ITEM_BALL" and (o["x"], o["y"]) != (9, 12)
+                                      and o["flag"].startswith("FLAG_ITEM_MERIDIAN_") and o["flag"].endswith("_ORB")
+                                      for o in orb),
+                f"{cave.name}: only the postgame Orb ball may join the encounter")
         trigger, = cave.data["coord_events"]
         require((obj["x"], obj["y"], obj["elevation"]) == (9, 8, 1)
                 and (trigger["x"], trigger["y"], trigger["elevation"]) == (9, 12, 3)

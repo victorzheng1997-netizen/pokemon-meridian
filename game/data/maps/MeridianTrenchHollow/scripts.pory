@@ -6,6 +6,10 @@ mapscripts MeridianTrenchHollow_MapScripts {
         } else {
             setflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
         }
+        // FB59: the Blue Orb stays hidden until Kyogre is caught.
+        if (!flag(FLAG_MERIDIAN_KYOGRE_CAUGHT)) {
+            setflag(FLAG_ITEM_MERIDIAN_BLUE_ORB)
+        }
     }
 
     MAP_SCRIPT_ON_RESUME {
@@ -14,6 +18,8 @@ mapscripts MeridianTrenchHollow_MapScripts {
             if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
                 setflag(FLAG_MERIDIAN_KYOGRE_CAUGHT)
                 removeobject(LOCALID_MERIDIAN_KYOGRE)
+                clearflag(FLAG_ITEM_MERIDIAN_BLUE_ORB)
+                addobject(LOCALID_MERIDIAN_BLUE_ORB)
             }
         }
     }
@@ -33,6 +39,9 @@ script MeridianTrenchHollow_Kyogre {
     special(BattleSetup_StartLegendaryBattle)
     clearflag(FLAG_SYS_CTRL_OBJ_DELETE)
     specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        msgbox(format("Something glints at the pool's edge beside you."))
+    }
     if (var(VAR_RESULT) != B_OUTCOME_CAUGHT) {
         fadescreenswapbuffers(FADE_TO_BLACK)
         removeobject(LOCALID_MERIDIAN_KYOGRE)
@@ -49,4 +58,9 @@ movement(local) MeridianTrenchHollow_Approach {
     walk_down_affine
     delay_16 * 2
     walk_down_affine
+}
+
+// FB59: Kyogre's Orb. Held by Kyogre, it triggers Primal Reversion in battle (postgame only).
+script MeridianTrenchHollow_BlueOrb {
+    finditem(ITEM_BLUE_ORB)
 }
