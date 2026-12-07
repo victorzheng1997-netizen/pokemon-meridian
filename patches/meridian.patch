@@ -83592,3 +83592,148 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  - Shock Wave
  - Thunder Punch
  - Swift
+
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18481,13 +18481,13 @@
+ Music: Cool
+
+ Yanmega
+-Level: 38
++Level: 42
+
+ Masquerain
+-Level: 38
++Level: 42
+
+ Altaria
+-Level: 38
++Level: 42
+
+ === TRAINER_MERIDIAN_CORWIN ===
+ Name: CORWIN
+@@ -18499,7 +18499,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pelipper
+-Level: 46
++Level: 44
+ Ability: Keen Eye
+ - Air Slash
+ - Water Pulse
+@@ -18507,7 +18507,7 @@
+ - Tailwind
+
+ Corviknight
+-Level: 46
++Level: 44
+ Ability: Pressure
+ - Drill Peck
+ - Iron Head
+@@ -18515,7 +18515,7 @@
+ - Taunt
+
+ Swellow
+-Level: 47
++Level: 45
+ Ability: Guts
+ - Aerial Ace
+ - Quick Attack
+@@ -18523,7 +18523,7 @@
+ - Agility
+
+ Staraptor @ Sitrus Berry
+-Level: 47
++Level: 45
+ Ability: Intimidate
+ - Aerial Ace
+ - Close Combat
+@@ -19886,13 +19886,13 @@
+ AI: Basic Trainer
+
+ Noctowl
+-Level: 38
++Level: 42
+
+ Crobat
+-Level: 38
++Level: 42
+
+ Honchkrow
+-Level: 38
++Level: 42
+
+ === TRAINER_MERIDIAN_BRIGID_MAST ===
+ Name: BRIGID
+@@ -20370,13 +20370,13 @@
+ AI: Basic Trainer
+
+ Beautifly
+-Level: 38
++Level: 40
+
+ Ninjask
+-Level: 38
++Level: 40
+
+ Vivillon
+-Level: 38
++Level: 40
+
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_SHEAR ===
+ Name: SHEAR
+@@ -20387,16 +20387,16 @@
+ AI: Basic Trainer
+
+ Talonflame
+-Level: 38
++Level: 40
+ Ability: Flame Body
+ - Flame Charge
+ - Quick Attack
+
+ Skarmory
+-Level: 38
++Level: 40
+
+ Fearow
+-Level: 38
++Level: 40
+
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_KITE ===
+ Name: KITE
+@@ -20407,13 +20407,13 @@
+ AI: Basic Trainer
+
+ Dodrio
+-Level: 38
++Level: 41
+
+ Swanna
+-Level: 38
++Level: 41
+
+ Tropius
+-Level: 38
++Level: 41
+
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_EIDER ===
+ Name: EIDER
+@@ -20424,13 +20424,13 @@
+ AI: Basic Trainer
+
+ Gliscor
+-Level: 38
++Level: 41
+
+ Drifblim
+-Level: 38
++Level: 41
+
+ Jumpluff
+-Level: 38
++Level: 41
+
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_HALE ===
+ Name: HALE
