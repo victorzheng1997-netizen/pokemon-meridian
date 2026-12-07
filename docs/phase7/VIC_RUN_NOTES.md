@@ -194,6 +194,11 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - 30: Highmoor Gym pillar caps walkable as in Fortree; the four gate-critical caps redrawn so they read as pillar.
 - 31: Blaziken nature Naughty (save edit). The save's stored view near Vic (Gym, 16,5) was refreshed so the new caps show on Continue.
 
+**Guide: Gym route pictures (no ROM change), installed 12-07.**
+- Vic 12-07, after the stage 3 ice picture: "put pics in the guide for all puzzles". Every Gym's Stuck? task now shows a route picture: Saltbloom, Reedbud, Cinder (both floors, holes and vents lettered), Bellmouth, Wrackford (hull and arena, hatches lettered), Copperhold (switches numbered), Highmoor (vanes in blue) and Coldrun (every ice tile numbered).
+- Routes come from `scripts/guide/puzzles.py`, a search over the real map data with each Gym's mechanic (ledges, warps, beam switches, the rotating-gate port, the exact ice solver). The guide build stops if a Gym change breaks a route. Coldrun's two hint steps now point at the numbers.
+- Checks: guide built from FB63, browser sweep clean both modes, the Coldrun task opened in a browser with the picture loaded.
+
 **FB63, controls hotfix (RELEASE=1 ROM 9a8279a7), installed 12-07.** Includes FB62.
 - Vic 12-07: "my controls are broken". FB60's landing walk-back (a frame-table script with lockall and getobjectxy/walk loops) fired on Continue from the Gym door, where the pairs are off screen, and never released the player. Every FB60 to FB62 Continue inside Coldrun Gym with the stage 2 pair beaten was frozen; FB59 moved fine on the same save.
 - Fix: the walk-back is gone. ON_RETURN_TO_FIELD now puts a beaten pair straight back on the landing ends (setobjectxy + turnobject, skipping a cell the player stands on), so there is no lock and nothing to wait on. VAR_TEMP_B/C are no longer used.

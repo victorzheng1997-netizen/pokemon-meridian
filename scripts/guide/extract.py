@@ -1840,7 +1840,7 @@ def extract_all(
             "next_stop": next_stop,
             "prev_stop": prev_stop,
             "map_size": layout_sizes.get(d.get("layout")),
-            "stuck": [{"title": h["title"], "goal": h.get("goal", ""), "words": h.get("words", []), "steps": h["steps"], "spoiler": bool(h.get("spoiler"))} for h in STUCK_STEPS.get(mname, [])],
+            "stuck": [{"title": h["title"], "goal": h.get("goal", ""), "words": h.get("words", []), "steps": h["steps"], "spoiler": bool(h.get("spoiler")), "image": f"assets/puzzles/{h['image']}.png" if h.get("image") else ""} for h in STUCK_STEPS.get(mname, [])],
             "places": build_places(mname, raw_maps, id_to_map, PROG_META, map_display_names, shops, trade_entries, all_items_found, gym_bosses),
             "encounters": encounters_by_map.get(mname, []),
             "trainers": loc_trainers,

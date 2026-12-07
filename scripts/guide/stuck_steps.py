@@ -7,6 +7,7 @@ Keyed by the place's map id. Each entry is one task:
 - "steps": revealed one at a time. Each step says where to go using screen directions
   (up, down, left, right) with the compass word, and names a landmark you can see.
 - "spoiler": hides postgame tasks until spoilers are on.
+- "image": a map id from scripts/guide/puzzles.py GYMS; shows that route picture (assets/puzzles/<id>.png).
 
 Write for a 10-year-old: short sentences, one action per step, no dashes, at most one "!".
 Keep these in sync with the scripts and layouts when a map or puzzle changes. Directions were
@@ -75,7 +76,7 @@ STUCK_STEPS = {
             "The Pokémon Center has the red roof on the right. Saltbloom Supply, the Poké Mart, has the blue roof on the left.",
             "Gemma uses Rock types, a big step up from the trainers so far. Train first in Tidepool Cave. Its entrance is in the rocks at the top right of town.",
         ]},
-        {"title": "Beating Gemma", "goal": "Win the Shoal Badge at Saltbloom Gym.",
+        {"title": "Beating Gemma", "image": "MeridianSaltwickGym", "goal": "Win the Shoal Badge at Saltbloom Gym.",
          "steps": [
             "Water, Grass and Fighting moves hit Rock types hard. Shellos (Water) and Makuhita (Fighting) both live in Tidepool Cave.",
             "Inside the Gym, a long wall splits the room. Take the left lane past Ellis or the right lane past Nava. Both lanes lead to the top.",
@@ -121,7 +122,7 @@ STUCK_STEPS = {
             "Go back up the walkway. Halfway across the river, on the right side, is the old gauge housing. Press A on it and listen. The drum still works. A receipt from Cinder Quay is tucked under its latch.",
             "Now the boy in front of the Gym moves away. The Gym is the building at the top of town, to the right.",
         ]},
-        {"title": "Reedbud Gym", "goal": "Win the Reed Badge from Isla, who uses Grass types.",
+        {"title": "Reedbud Gym", "image": "MeridianReedbudGym", "goal": "Win the Reed Badge from Isla, who uses Grass types.",
          "steps": [
             "Bring Fire, Flying, Ice or Bug moves. Starly from Tidetop Trail knows Wing Attack, which hits Isla's whole team hard.",
             "The Gym is three garden steps, joined by ramps. On the bottom step, go up the middle ramp past Basil.",
@@ -151,7 +152,7 @@ STUCK_STEPS = {
             "Grab TM62 Will-O-Wisp in the shed too.",
             "Reading the list opens Cinder Gym. It's the building at the top right of town.",
         ]},
-        {"title": "Cinder Gym sand pits", "goal": "Get through Tilda's sand pits and win the Kiln Badge.",
+        {"title": "Cinder Gym sand pits", "image": "MeridianCinderGym", "goal": "Get through Tilda's sand pits and win the Kiln Badge.",
          "words": [["Flues", "The tunnels under the Gym where hot air flows. Vents down there blow you back up."]],
          "steps": [
             "Stepping into a sand pit drops you to the flues below. A vent down there blows you back up to the floor above.",
@@ -190,7 +191,7 @@ STUCK_STEPS = {
             "On the second floor, Vane is in the room on the left. Look at the carbon copy on his desk. Vane admits SLUICE ordered the swaps, then gets a call and rushes off to berth three at Wrackford Port.",
             "Grab the TM Dark Pulse on the second floor too.",
         ]},
-        {"title": "Bellmouth Gym fog", "goal": "Find your way to Orrin through the fog and win the Signal Badge.",
+        {"title": "Bellmouth Gym fog", "image": "MeridianBellmouthGym", "goal": "Find your way to Orrin through the fog and win the Signal Badge.",
          "steps": [
             "The Gym is on the right side of the city, with a tan roof.",
             "Inside it's foggy, and you can only see a small circle around you. Every trainer you beat clears a bit more fog.",
@@ -233,7 +234,7 @@ STUCK_STEPS = {
         ]},
     ],
     "MeridianWrackford": [
-        {"title": "Wrackford Gym", "goal": "Board Renn's ship and win the Dock Badge.",
+        {"title": "Wrackford Gym", "image": "MeridianWrackfordGym", "goal": "Board Renn's ship and win the Dock Badge.",
          "steps": [
             "Finish the salvage barge at Dry Dock first. Until then, the Gym's winch is tagged 'Hold for berth three report'.",
             "The Gym is the beached ship at the top of town, in the middle. Use the winch on the left (west) side of the gangway. The gangway rises so you can walk aboard.",
@@ -263,7 +264,7 @@ STUCK_STEPS = {
             "Go back outside. Reset the three relays by pressing A on each: one beside the Pokémon Center, one beside the tram station and one east past the station.",
             "Step through the red door at the lower tram station to ride up the hill. To come back down, use the red door under the green roof at the top.",
         ]},
-        {"title": "Copperhold Gym", "goal": "Get past the red and green light beams and win the Copper Badge from Halda.",
+        {"title": "Copperhold Gym", "image": "MeridianCopperholdGym", "goal": "Get past the red and green light beams and win the Copper Badge from Halda.",
          "steps": [
             "The Gym is at the top of the hill, so ride the tram up first.",
             "Stepping on a floor switch swaps every red beam with every green one. A beam in your way disappears, and a new one appears somewhere else.",
@@ -315,7 +316,7 @@ STUCK_STEPS = {
         ]},
     ],
     "MeridianHighmoor": [
-        {"title": "Highmoor Gym vanes", "goal": "Turn the weather vanes to make a path to Corwin and win the Summit Badge.",
+        {"title": "Highmoor Gym vanes", "image": "MeridianHighmoorGym", "goal": "Turn the weather vanes to make a path to Corwin and win the Summit Badge.",
          "words": [["Weather vane", "A spinning arrow that points where the wind blows. In this Gym they're big enough to block your path."]],
          "steps": [
             "If the Gym door says Corwin is up on the ridge, finish Windbreak Mast first. It's north of Windbreak Village.",
@@ -375,13 +376,13 @@ STUCK_STEPS = {
             "The downstream gauge is right by the door, 2 steps to the right of it. Press A on it.",
             "Go back to Mina and talk to her. She signs the log for Petra.",
         ]},
-        {"title": "Coldrun Gym ice", "goal": "Crack every ice tile to open the stairs, and win the Glacier Badge from Petra.",
+        {"title": "Coldrun Gym ice", "image": "MeridianColdrunGym", "goal": "Crack every ice tile to open the stairs, and win the Glacier Badge from Petra.",
          "steps": [
             "The Gym is up the terraces on the right side of the village.",
             "Inside, ignore the summer intake. It's shut for winter. Press A on the winter intake sign to open the stairs.",
             "The ice cracks when you step on it. If you step on a cracked tile again, it breaks and you fall. Crack every tile on a floor, and the stairs to the next floor open.",
-            "Middle floor: clear the loop on the left first, then the right side.",
-            "Top floor: first step on the two single tiles that stick out, then go in on the right for the long sweep.",
+            "Each ice floor has numbers in the picture above. Step on the tiles in that order, every tile once. Stepping back down onto the plain floor between ice tiles is always safe.",
+            "Top floor: step up on the lone tile left of the rocks and back down, then the tile right of the rocks and back down. Then go up two tiles further right and follow the numbers to the stairs.",
             "If you fall, climb the ladder in the cellar to get back to the entrance.",
             "Petra uses Ice types. Fighting, Rock and Steel moves work well, but Fighting moves can't touch her Froslass. Save an Electric move for her Walrein.",
         ]},

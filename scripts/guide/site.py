@@ -344,6 +344,8 @@ img.sprite, img.sprite-sm, img.sprite-lg, img.sprite-xl { image-rendering: pixel
 .stuck-task ol { margin: 10px 0; padding-left: 22px; }
 .stuck-task li { margin: 6px 0; }
 .stuck-task li.hidden { display: none; }
+.stuck-pic { display: inline-block; margin: 10px 0 4px; max-width: min(100%, 640px); cursor: zoom-in; }
+.stuck-pic img { display: block; max-width: 100%; max-height: 80vh; height: auto; border-radius: 6px; }
 .stuck-goal { margin: 10px 0 6px; }
 .stuck-words { margin: 6px 0 10px; padding: 8px 10px; border-radius: 6px; background: var(--paper); border: 1px dashed var(--line); display: grid; gap: 4px; }
 .stuck-words div { display: block; }
@@ -1665,6 +1667,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
           <details class="stuck-task" data-task="${hi}"><summary>${esc(h.title)}</summary>
             ${h.goal ? `<p class="stuck-goal"><b>What you're doing:</b> ${esc(h.goal)}</p>` : ""}
             ${h.words && h.words.length ? `<dl class="stuck-words">${h.words.map(([w, m]) => `<div><dt>${esc(w)}</dt><dd>${esc(m)}</dd></div>`).join("")}</dl>` : ""}
+            ${h.image ? `<a class="stuck-pic" onclick="zoomMap('${h.image}')"><img src="${h.image}" alt="Route through ${esc(h.title)}" loading="lazy" /></a><p class="muted small">Tap the picture to zoom in.</p>` : ""}
             <ol>${h.steps.map((st, si) => `<li class="${si ? "hidden" : ""}">${esc(st)}</li>`).join("")}</ol>
             ${h.steps.length > 1 ? `<div class="btn-row"><button type="button" class="btn small" data-act="next">Show next step</button><button type="button" class="btn ghost small" data-act="all">Show all</button></div>` : ""}
           </details>`).join("")}

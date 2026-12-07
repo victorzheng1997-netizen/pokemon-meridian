@@ -326,6 +326,9 @@ def main() -> int:
             out_dir / "assets/maps",
             out_dir / "assets",
         )
+        from guide.puzzles import render_all as render_puzzles
+        print("Drawing Gym puzzle routes ...")
+        render_puzzles(engine, out_dir / "assets/puzzles")
 
     print(f"Writing offline static site to {out_dir} ...")
     write_site(data, out_dir)
