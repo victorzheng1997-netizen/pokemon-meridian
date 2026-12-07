@@ -1,6 +1,6 @@
 # Alternate forms (draft, 2026-12-07)
 
-Status: draft only. Vic asked on 12-07 which alternate forms we could add, and said he may want Megas for the postgame. Nothing is built.
+Status: decisions taken 12-07 (below), not built yet. Vic asked on 12-07 which alternate forms we could add, and said he may want Megas for the postgame.
 
 The engine (pokeemerald-expansion 1.17.2) already has the data, sprites and items for everything below. Using a form costs no new art and almost no ROM space. The work is placing it, wiring how you get it, and checking its evolution.
 
@@ -68,3 +68,10 @@ Not all 35. Pick about 12 to 15 that match the region's themes (coast, cold, ind
 2. Whether to add the cosmetic forms.
 3. Megas: yes or no for the postgame, how many, and what to do about Torterra.
 4. Who gives the Mega Ring.
+
+## Vic's decisions (2026-12-07)
+
+1. **Regional forms: yes.** The core set: Paldean Wooper into Clodsire, Galarian Zigzagoon and Linoone into Obstagoon, the Alolan Geodude line, and Alolan Grimer and Muk. That is 8 forms and 2 new dex entries, so the dex goes from 254 to 256. Still open: the optional forms (Hisuian Growlithe and Arcanine, Hisuian Voltorb and Electrode, and Alolan Raichu: 5 forms, no dex change) and the extras that would add dex entries (Alolan Vulpix and Sandshrew, Galarian Darumaka, Hisuian Sneasel into Sneasler: 5 entries).
+2. **Cosmetic forms: yes.** East Sea Shellos and Gastrodon, Flabébé line colors, and a Dusk Lycanroc route through an Own Tempo Rockruff.
+3. **Megas: all 35 species, postgame only.** About 40 Mega forms in all, because Charizard and Raichu have X and Y and Absol, Garchomp and Lucario have Z forms. Rayquaza Mega Evolves through Dragon Ascent and needs no stone. Mega Floette needs an Eternal Flower Floette, which would have to be a gift. Torterra has no Mega, so Turtwig players pick one stone for another Pokémon when they get the Mega Ring. Ash-Greninja and Mega Greninja need a test together.
+4. **Mega Ring: Prof. Larch, after the Hall of Fame.**
