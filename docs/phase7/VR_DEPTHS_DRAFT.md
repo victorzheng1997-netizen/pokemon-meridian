@@ -22,18 +22,18 @@ Draft: VR 1F -> **VR Depths** -> Headland Ledge.
 
 ![VR Depths draft](img/vr-depths-draft.png)
 
-46x40, composed with the same cave kit as VR 1F and Upper (`.local/qa/claude-vr-depths/cdepths.py`): native Emerald cave edges, the 1F pool assembly scaled up for the lake, the Upper door and entry mat. Not installed.
+46x36, composed with the same cave kit as VR 1F and Upper (`.local/qa/claude-vr-depths/cdepths.py`): native Emerald cave edges, the 1F pool assembly scaled up for the lake, the Upper door and entry mat. Not installed.
 
-- **Entry:** mat at (10,37), bottom left, arriving from the VR 1F top door.
+- **Entry:** mat at (10,34), bottom left, arriving from the VR 1F top door.
 - **Main loop:** south hall, then north up the west passage, along the lake's west bank, east under the lake on the south shore, up the east column, stairs at (39,8-9) onto the high shelf, and the exit door at (38,1). The hall and the east column don't touch, so you can't skip the lake loop.
-- **Landmark:** the lake (17x8 water, two rocks standing in it), visible from the west passage.
+- **Landmark:** a spring runs out of the north wall and drops over a three-wide waterfall into the lake (Emerald Victory Road B2F's waterfall and foam pieces, word for word). The lake's top edge steps down on the west side, and two rocks stand in the water. It's visible from the west passage.
 - **Optional:**
   - the west high room (stairs at (6,8-9)) with a Full Restore;
   - the hall's east alcove with a trainer and a Max Elixir;
-  - Surf across the lake to the north pocket under the light crack (Rare Candy, hidden Max Revive) and the swimmer on the water.
+  - Surf across the lake to the two pockets either side of the waterfall (Rare Candy west, hidden Max Revive east) and the swimmer on the water.
   All return the way they came.
-- **Checks on the draft:** all 773 land cells and 128 water cells are reachable; the north pocket only with Surf; no sealed pockets. Not yet done: invisible-wall scan, tile-pair scan, in-game walk, Neon's blind check, and a score.
-- **Known weak spots for the real pass:** the lake is a plain rectangle (round its corners with native pool corners), and the band of solid rock along the bottom right is plain.
+- **Checks on the draft:** all 749 land cells are reachable; both pockets only with Surf; no sealed pockets. Not yet done: invisible-wall scan, tile-pair scan, in-game walk, Neon's blind check, and a score.
+- **Revised 12-07:** waterfall and spring added, the lake's top edge steps, and the map is 4 rows shorter so the bare rock along the bottom is mostly gone. Still to look at in mGBA: the spring's top edge against the wall, and the crystals beside the falls.
 
 ## Trainers (draft)
 
@@ -55,8 +55,8 @@ With these, Strait plus Victory Road reaches 18 trainers (Emerald: 17).
 
 - West high room (13,4): Full Restore
 - Hall alcove (41,31): Max Elixir
-- North pocket (22,13): Rare Candy
-- North pocket (25,12): hidden Max Revive
+- West pocket (18,13): Rare Candy
+- East pocket (26,12): hidden Max Revive
 
 ## Level curve after Petra (flag for Vic)
 
