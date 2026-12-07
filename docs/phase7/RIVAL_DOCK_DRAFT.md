@@ -34,7 +34,8 @@ Rowan's voice elsewhere: upbeat, a bit jittery, talks to the dog, and battles to
 Story fix: the rival's Rockruff evolves while you're on the barge. The first Dry Dock talk ("Rockruff carried one") happens before the barge, so it stays. After Renn, the two Wrackford lines that say Rockruff become Lycanroc.
 
 - **Before the battle** (replaces the current "same blank" line):
-  "{RIVAL}: Same blank. Same hour. And I wrote they'd moved on!\pSorry. My head's spinning.\pOh! Look who evolved while you were down there!\pLycanroc's raring to go. Battle me, {PLAYER}? It'll clear my head."
+  "{RIVAL}: The canister's missing the exact same hour as my tide logs!\pAnd I wrote that they'd moved on. Ugh, my head's spinning.\pOh! Look who evolved while you were down there!\pLycanroc's raring to go. Battle me, {PLAYER}? It'll clear my head."
+  (v3, Vic 12-07: "same blank" was unclear. The live Dry Dock line now says the same thing in plain words, note 45.)
 - **When you win:**
   "Ha! Head's clear. Lycanroc, did you see that?"
 - **After the battle:** the existing lines continue ("I'll leave a copy for RENN...", then the directions to the Gym).

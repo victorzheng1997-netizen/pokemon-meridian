@@ -14,7 +14,7 @@ script MeridianDryDock_Finn {
     if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
         msgbox(format("I'll copy the times while they're still clear. Head west back to WRACKFORD PORT. RENN's GYM is uphill from the dock."))
     } elif (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ)) {
-        msgbox(format("{RIVAL}: That's the time off the canister? Here, hold this corner down.\pSame blank. Same hour. I wrote they'd moved on. I was so sure.\pI'll leave a copy for RENN before anyone comes for that canister."))
+        msgbox(format("{RIVAL}: That's the time off the canister? Here, hold this corner down.\pIt's missing the exact same hour as my tide logs!\pAnd I wrote that they'd moved on. I was so sure.\pI'll leave a copy for RENN before anyone comes for that canister."))
         setflag(FLAG_MERIDIAN_DOCK_LOGS)
         msgbox(format("Head west back to WRACKFORD PORT. RENN's GYM is uphill from the dock. The GYM winch should be unlocked once I send word."))
     } else {

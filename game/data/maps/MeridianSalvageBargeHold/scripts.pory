@@ -55,7 +55,7 @@ script MeridianSalvageBargeHold_Device {
     } elif (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ)) {
         msgbox(format("You copied the time from the paper strip. {RIVAL} is waiting with the gauge records back at DRY DOCK."))
     } elif (defeated(TRAINER_MERIDIAN_BARGE_BRECK)) {
-        msgbox(format("The sealed canister ticks a beat ahead of the waves on the hull.\pA paper strip feeds out the side.\pOne time is printed over and over, with a blank hour beneath it.\pYou copy down the time for {RIVAL}, who's waiting at DRY DOCK."))
+        msgbox(format("The sealed canister ticks a beat ahead of the waves on the hull.\pA paper strip feeds out the side.\pOne time is printed over and over. Then nothing for a whole hour.\pYou copy down the time for {RIVAL}, who's waiting at DRY DOCK."))
         setflag(FLAG_MERIDIAN_BARGE_DEVICE_READ)
     } else {
         msgbox(format("The crew still has the device under guard."))
