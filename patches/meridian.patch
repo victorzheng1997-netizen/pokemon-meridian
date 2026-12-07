@@ -84057,3 +84057,172 @@ diff --git a/src/overworld.c b/src/overworld.c
 +        }
      }
  }
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18499,7 +18499,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 44
++Level: 45
+ Ability: Keen Eye
+ - Air Slash
+ - Water Pulse
+@@ -18507,7 +18507,7 @@
+ - Tailwind
+ 
+ Corviknight
+-Level: 44
++Level: 45
+ Ability: Pressure
+ - Drill Peck
+ - Iron Head
+@@ -18515,7 +18515,7 @@
+ - Taunt
+ 
+ Swellow
+-Level: 45
++Level: 46
+ Ability: Guts
+ - Aerial Ace
+ - Quick Attack
+@@ -18523,7 +18523,7 @@
+ - Agility
+ 
+ Staraptor @ Sitrus Berry
+-Level: 45
++Level: 46
+ Ability: Intimidate
+ - Aerial Ace
+ - Close Combat
+@@ -19760,11 +19760,14 @@
+ AI: Basic Trainer
+ 
+ Probopass
+-Level: 34
++Level: 38
+ 
+ Ampharos
+-Level: 35
++Level: 39
+ 
++Magneton
++Level: 39
++
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_02 ===
+ Name: NEVE
+ Class: Sluice Worker
+@@ -19774,11 +19777,14 @@
+ AI: Basic Trainer
+ 
+ Altaria
+-Level: 35
++Level: 38
+ 
+ Crobat
+-Level: 35
++Level: 39
+ 
++Talonflame
++Level: 39
++
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_03 ===
+ Name: TAMSIN
+ Class: Sluice Worker
+@@ -19788,10 +19794,13 @@
+ AI: Basic Trainer
+ 
+ Gliscor
+-Level: 35
++Level: 39
+ 
++Whiscash
++Level: 39
++
+ Swampert
+-Level: 36
++Level: 40
+ 
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_04 ===
+ Name: HOB
+@@ -19801,11 +19810,11 @@
+ Music: Aqua
+ AI: Basic Trainer
+ 
+-Klink
+-Level: 35
++Klang
++Level: 39
+ 
+ Dedenne
+-Level: 36
++Level: 40
+ 
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_05 ===
+ Name: AILSA
+@@ -19816,10 +19825,10 @@
+ AI: Basic Trainer
+ 
+ Bronzong
+-Level: 36
++Level: 39
+ 
+ Roserade
+-Level: 37
++Level: 40
+ 
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_06 ===
+ Name: TOVE
+@@ -19830,10 +19839,10 @@
+ AI: Basic Trainer
+ 
+ Drifblim
+-Level: 36
++Level: 40
+ 
+ Ludicolo
+-Level: 37
++Level: 41
+ 
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_07 ===
+ Name: MERRIT
+@@ -19844,10 +19853,10 @@
+ AI: Basic Trainer
+ 
+ Manectric
+-Level: 37
++Level: 40
+ 
+ Forretress
+-Level: 38
++Level: 41
+ 
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_08 ===
+ Name: DARA
+@@ -19858,10 +19867,10 @@
+ AI: Basic Trainer
+ 
+ Mienfoo
+-Level: 38
++Level: 40
+ 
+ Skarmory
+-Level: 38
++Level: 41
+ 
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_09 ===
+ Name: IVO
+@@ -19872,10 +19881,10 @@
+ AI: Basic Trainer
+ 
+ Eelektross
+-Level: 39
++Level: 41
+ 
+ Altaria
+-Level: 39
++Level: 42
+ 
+ === TRAINER_MERIDIAN_LENGTH_HIGHMOOR_JUNIOR_1 ===
+ Name: SIDRA
