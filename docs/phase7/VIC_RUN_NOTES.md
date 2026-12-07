@@ -194,6 +194,11 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - 30: Highmoor Gym pillar caps walkable as in Fortree; the four gate-critical caps redrawn so they read as pillar.
 - 31: Blaziken nature Naughty (save edit). The save's stored view near Vic (Gym, 16,5) was refreshed so the new caps show on Continue.
 
+**FB63, controls hotfix (RELEASE=1 ROM 9a8279a7), installed 12-07.** Includes FB62.
+- Vic 12-07: "my controls are broken". FB60's landing walk-back (a frame-table script with lockall and getobjectxy/walk loops) fired on Continue from the Gym door, where the pairs are off screen, and never released the player. Every FB60 to FB62 Continue inside Coldrun Gym with the stage 2 pair beaten was frozen; FB59 moved fine on the same save.
+- Fix: the walk-back is gone. ON_RETURN_TO_FIELD now puts a beaten pair straight back on the landing ends (setobjectxy + turnobject, skipping a cell the player stands on), so there is no lock and nothing to wait on. VAR_TEMP_B/C are no longer used.
+- Checks: Vic's save Continues and walks (FB60/62 frozen, FB63 moves); the stage 2 double played to a win in mGBA (enemy HP lowered by memory write), after which Elsie is at (5,14) facing right, Neve at (11,14) facing left, and the player walks; validate, save lock, smoke, guide rebuilt and browser sweep clean both modes. Not played: the stage 3 double (same script shape). Evidence `.local/qa/claude-fb63/`.
+
 **FB62, note 52 (RELEASE=1 ROM 00e50064), installed 12-07.** Includes FB61.
 - Icehouse: the Upstream and Downstream gauges are now dial gauges on pipes instead of sign posts. Ten Cave tiles and three metatiles appended; nothing else in any cave changes. Same text, collision and events.
 - Checks: validate (178 maps), save lock, smoke, animzones, guide rebuilt and browser sweep clean both modes; mGBA frames of both gauges read from below (`.local/qa/claude-fb62/frames/`). Save untouched; Desktop backup in `.local/qa/claude-fb62/desktop-backup/`.

@@ -5,24 +5,20 @@ const THIRD_STAIRS = 49
 mapscripts MeridianColdrunGym_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setvar(VAR_ICE_STEP_COUNT, 1)
-        // FB60: landing pairs already beaten stand at their posts on entry.
-        if (defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE) && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE)) {
-            setvar(VAR_TEMP_B, 2)
-        }
-        if (defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS) && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL)) {
-            setvar(VAR_TEMP_C, 2)
-        }
         setflag(FLAG_TEMP_HIDE_FOLLOWER)
         setflag(FLAG_VISITED_MERIDIAN_FROZEN_INTAKE)
     }
     MAP_SCRIPT_ON_RESUME {
         setstepcallback(STEP_CB_SOOTOPOLIS_ICE)
-        // FB60: after a landing double, the pair walks back so the landing stays open for the ice.
-        if (var(VAR_TEMP_B) == 0 && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE) && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE)) {
-            setvar(VAR_TEMP_B, 1)
+    }
+    MAP_SCRIPT_ON_RETURN_TO_FIELD {
+        // FB63: after a landing double, the pair is back at the landing ends when the screen
+        // returns, so the landing stays open for the ice. No lock, no movement to wait on.
+        if (defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE) && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE)) {
+            call(MeridianColdrunGym_Stage2Home)
         }
-        if (var(VAR_TEMP_C) == 0 && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS) && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL)) {
-            setvar(VAR_TEMP_C, 1)
+        if (defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS) && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL)) {
+            call(MeridianColdrunGym_Stage3Home)
         }
     }
     MAP_SCRIPT_ON_LOAD {
@@ -38,8 +34,6 @@ mapscripts MeridianColdrunGym_MapScripts {
         VAR_ICE_STEP_COUNT, SECOND_STAIRS: MeridianColdrunGym_UnlockStairs
         VAR_ICE_STEP_COUNT, THIRD_STAIRS: MeridianColdrunGym_UnlockStairs
         VAR_ICE_STEP_COUNT, 0: MeridianColdrunGym_FallThroughIce
-        VAR_TEMP_B, 1: MeridianColdrunGym_Stage2Home
-        VAR_TEMP_C, 1: MeridianColdrunGym_Stage3Home
     ]
 }
 
@@ -231,48 +225,29 @@ script MeridianColdrunGym_FrozenStairs {
     }
 }
 
-// FB60: a landing pair walks back to its posts after the double, one step at a time.
-// getobjectxy mode 0 is CURRENT_POSITION.
+// FB63: put a beaten landing pair back on the landing ends (ON_RESUME, after the double).
+// Replaces FB60's walk-back, which locked the player and hung on Continue when the pair was off screen.
+// A cell the player stands on is skipped; that trainer respawns at its post once off screen.
 script MeridianColdrunGym_Stage2Home {
-    lockall
-    getobjectxy(LOCALID_MERIDIAN_COLDRUN_ELSIE, 0, VAR_0x8004, VAR_0x8005)
-    getobjectxy(LOCALID_MERIDIAN_COLDRUN_NEVE, 0, VAR_0x8006, VAR_0x8007)
-    while (var(VAR_0x8004) > 5 || var(VAR_0x8006) < 11) {
-        if (var(VAR_0x8004) > 5) {
-            applymovement(LOCALID_MERIDIAN_COLDRUN_ELSIE, moves(walk_left))
-            subvar(VAR_0x8004, 1)
-        }
-        if (var(VAR_0x8006) < 11) {
-            applymovement(LOCALID_MERIDIAN_COLDRUN_NEVE, moves(walk_right))
-            addvar(VAR_0x8006, 1)
-        }
-        waitmovement(0)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) != 5 || var(VAR_0x8005) != 14) {
+        setobjectxy(LOCALID_MERIDIAN_COLDRUN_ELSIE, 5, 14)
+        turnobject(LOCALID_MERIDIAN_COLDRUN_ELSIE, DIR_EAST)
     }
-    applymovement(LOCALID_MERIDIAN_COLDRUN_ELSIE, moves(face_right))
-    applymovement(LOCALID_MERIDIAN_COLDRUN_NEVE, moves(face_left))
-    waitmovement(0)
-    setvar(VAR_TEMP_B, 2)
-    releaseall
+    if (var(VAR_0x8004) != 11 || var(VAR_0x8005) != 14) {
+        setobjectxy(LOCALID_MERIDIAN_COLDRUN_NEVE, 11, 14)
+        turnobject(LOCALID_MERIDIAN_COLDRUN_NEVE, DIR_WEST)
+    }
 }
 
 script MeridianColdrunGym_Stage3Home {
-    lockall
-    getobjectxy(LOCALID_MERIDIAN_COLDRUN_ROSS, 0, VAR_0x8004, VAR_0x8005)
-    getobjectxy(LOCALID_MERIDIAN_COLDRUN_VAIL, 0, VAR_0x8006, VAR_0x8007)
-    while (var(VAR_0x8004) > 3 || var(VAR_0x8006) < 13) {
-        if (var(VAR_0x8004) > 3) {
-            applymovement(LOCALID_MERIDIAN_COLDRUN_ROSS, moves(walk_left))
-            subvar(VAR_0x8004, 1)
-        }
-        if (var(VAR_0x8006) < 13) {
-            applymovement(LOCALID_MERIDIAN_COLDRUN_VAIL, moves(walk_right))
-            addvar(VAR_0x8006, 1)
-        }
-        waitmovement(0)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) != 3 || var(VAR_0x8005) != 9) {
+        setobjectxy(LOCALID_MERIDIAN_COLDRUN_ROSS, 3, 9)
+        turnobject(LOCALID_MERIDIAN_COLDRUN_ROSS, DIR_EAST)
     }
-    applymovement(LOCALID_MERIDIAN_COLDRUN_ROSS, moves(face_right))
-    applymovement(LOCALID_MERIDIAN_COLDRUN_VAIL, moves(face_left))
-    waitmovement(0)
-    setvar(VAR_TEMP_C, 2)
-    releaseall
+    if (var(VAR_0x8004) != 13 || var(VAR_0x8005) != 9) {
+        setobjectxy(LOCALID_MERIDIAN_COLDRUN_VAIL, 13, 9)
+        turnobject(LOCALID_MERIDIAN_COLDRUN_VAIL, DIR_WEST)
+    }
 }
