@@ -30,7 +30,7 @@ Checks for each one: that evolution keeps the form, that DexNav and the guide sh
 
 | Form | Today | Suggestion |
 |---|---|---|
-| Lycanroc Midday, Midnight, Dusk | Rockruff evolves by time of day, so all three already work | add a guide note on how to get each |
+| Lycanroc Midday, Midnight, Dusk | Rockruff already evolves into Midday by day and Midnight at night. Dusk needs the separate Own Tempo Rockruff, which nothing gives yet | add a guide note for Midday and Midnight; Dusk would need an Own Tempo Rockruff gift (for example, postgame) |
 | Shellos and Gastrodon, East and West | only the West form appears | East Sea form on the east coast (Fogwatch, Crown Landing), West Sea in the west |
 | Flabébé line colors | only the red flower appears | blue, yellow, orange and white flowers at the Clay Ridges Safari or Moor Road |
 
