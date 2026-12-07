@@ -2032,3 +2032,8 @@ No layout changed. New objects only, placed on open floor and checked in mGBA fr
 - **Gull's Rest Harbor:** islander (33,31) by the Pokémon Center corner. **Clinic:** stone collector (1,2) at the west end of the counter.
 - **Item balls:** the three Regi chambers (12,21), Salvage Rig (24,13) and (13,10), Barge Hold (19,3), Newmoon Islet (20,10) and (6,20), Farwater Shoals (10,31) and (25,21).
 - Scores unchanged. **Owed:** Neon's blind check of the Heights placements, when Neon is back.
+
+## Claude review: FB59 Orb balls and Neon's FB59 commit (2026-12-07)
+
+- **Quarry Deep and Trench Hollow:** one item ball each at (10,12), beside the encounter trigger at (9,12), hidden until Groudon or Kyogre is caught. No layout change. Scores unchanged.
+- **Neon's commit b09d6393** (finished FB59 while Claude was paused): reviewed and accepted. Larch's stone grants check space per stone, the Orbs gate on the catch flags, and the guide and availability changes match Sol's FB58 findings.
