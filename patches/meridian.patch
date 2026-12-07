@@ -84900,3 +84900,42 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  - Aurora Beam
  - Bug Buzz
  - Mist
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18587,7 +18587,7 @@
+ Items: Full Restore / Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
+ 
+-Abomasnow
++Abomasnow @ Icy Rock
+ Level: 51
+ Ability: Snow Warning
+ - Ice Shard
+@@ -18595,7 +18595,7 @@
+ - Icy Wind
+ - Protect
+ 
+-Mamoswine
++Mamoswine @ Life Orb
+ Level: 51
+ Ability: Thick Fat
+ - Ice Fang
+@@ -18603,7 +18603,7 @@
+ - Rock Slide
+ - Ice Shard
+ 
+-Vanilluxe
++Vanilluxe @ Never-Melt Ice
+ Level: 53
+ Ability: Ice Body
+ - Ice Beam
+@@ -18611,7 +18611,7 @@
+ - Mirror Coat
+ - Acid Armor
+ 
+-Froslass
++Froslass @ Focus Sash
+ Level: 53
+ Ability: Snow Cloak
+ - Icy Wind
