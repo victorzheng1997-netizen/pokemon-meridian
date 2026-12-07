@@ -27,16 +27,19 @@ The same line as Sedge Flats, grown up. All four are already the rival's species
 
 Moves follow the rematch tier's sets; the Gen 9 legality check runs before wiring. Vic owns the levels.
 
-## Script (draft)
+## Script (draft v2, after Vic's "reads bad")
 
-The battle goes inside the existing rival scene, after the "same blank, same hour" line and before the logs are written, so the flags stay exactly as they are (`FLAG_MERIDIAN_BARGE_DEVICE_READ` in, `FLAG_MERIDIAN_DOCK_LOGS` out).
+Rowan's voice elsewhere: upbeat, a bit jittery, talks to the dog, and battles to shake off nerves ("Battle me? That always helps." at Crown Landing; "Ha! There go the shakes." after it). The draft now matches that.
 
-- **Before the battle:** "{RIVAL}: Same blank. Same hour. I wrote they'd moved on. I was so sure.\pI need to shake this off before RENN's crew sees my face. Battle me? Lycanroc's been pacing the pier all morning."
-- **If the rival loses:** "Ha. You read the canister first and you beat me first. Some day I'll get one of those."
+Story fix: the rival's Rockruff evolves while you're on the barge. The first Dry Dock talk ("Rockruff carried one") happens before the barge, so it stays. After Renn, the two Wrackford lines that say Rockruff become Lycanroc.
+
+- **Before the battle** (replaces the current "same blank" line):
+  "{RIVAL}: Same blank. Same hour. And I wrote they'd moved on!\pSorry. My head's spinning.\pOh! Look who evolved while you were down there!\pLycanroc's raring to go. Battle me, {PLAYER}? It'll clear my head."
+- **When you win:**
+  "Ha! Head's clear. Lycanroc, did you see that?"
 - **After the battle:** the existing lines continue ("I'll leave a copy for RENN...", then the directions to the Gym).
-- **If you lose:** you white out as usual; the rival is still at the dock, and the scene starts over from the battle.
-
-No em or en dashes, short lines, Gen 3 voice.
+- **Wrackford, after Renn:** "Rockruff saw you come out and nearly pulled my arm off!" and "Rockruff wants to see something fly that isn't a Wingull." say Lycanroc instead.
+- **If you lose:** you white out as usual; the rival is still at the dock, and talking again starts the battle line.
 
 ## Save and build notes
 
