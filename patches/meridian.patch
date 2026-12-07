@@ -84226,3 +84226,17 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  
  === TRAINER_MERIDIAN_LENGTH_HIGHMOOR_JUNIOR_1 ===
  Name: SIDRA
+diff --git a/src/battle_move_resolution.c b/src/battle_move_resolution.c
+--- a/src/battle_move_resolution.c
++++ b/src/battle_move_resolution.c
+@@ -5195,6 +5195,10 @@
+     // go to next Bouncer or original attacker if possible
+     if (gBattleStruct->bouncedMoveIsUsed)
+     {
++        // Meridian: the bouncer's targetsDone marks were set while it used the bounced move.
++        // Clear them, or its next move skips that target and does nothing.
++        for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
++            gBattleStruct->battlerState[gBattlerAttacker].targetsDone[battler] = FALSE;
+         RestoreAttacker();
+         RestoreTarget();
+         gBattleStruct->bouncedMoveIsUsed = FALSE;

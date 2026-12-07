@@ -84,24 +84,25 @@ script(local) MeridianWindbreakMastGallery_DrawCircuits {
 }
 
 script(local) MeridianWindbreakMastGallery_DrawGenerator {
+    // The generator fills (26-29, 2-5). Like New Mauville, power swaps its middle two rows.
     if (var(VAR_TEMP_2) == 1) {
-        setmetatile(26, 2, 0x2D0, TRUE)
-        setmetatile(27, 2, 0x2D1, TRUE)
-        setmetatile(28, 2, 0x2D2, TRUE)
-        setmetatile(29, 2, 0x2D3, TRUE)
         setmetatile(26, 3, 0x2D8, TRUE)
         setmetatile(27, 3, 0x2D9, TRUE)
         setmetatile(28, 3, 0x2DA, TRUE)
         setmetatile(29, 3, 0x2DB, TRUE)
+        setmetatile(26, 4, 0x2E0, TRUE)
+        setmetatile(27, 4, 0x2E1, TRUE)
+        setmetatile(28, 4, 0x2E2, TRUE)
+        setmetatile(29, 4, 0x2E3, TRUE)
     } else {
-        setmetatile(26, 2, METATILE_BikeShop_Generator_Off_Tile0, TRUE)
-        setmetatile(27, 2, METATILE_BikeShop_Generator_Off_Tile1, TRUE)
-        setmetatile(28, 2, METATILE_BikeShop_Generator_Off_Tile2, TRUE)
-        setmetatile(29, 2, METATILE_BikeShop_Generator_Off_Tile3, TRUE)
-        setmetatile(26, 3, METATILE_BikeShop_Generator_Off_Tile4, TRUE)
-        setmetatile(27, 3, METATILE_BikeShop_Generator_Off_Tile5, TRUE)
-        setmetatile(28, 3, METATILE_BikeShop_Generator_Off_Tile6, TRUE)
-        setmetatile(29, 3, METATILE_BikeShop_Generator_Off_Tile7, TRUE)
+        setmetatile(26, 3, METATILE_BikeShop_Generator_Off_Tile0, TRUE)
+        setmetatile(27, 3, METATILE_BikeShop_Generator_Off_Tile1, TRUE)
+        setmetatile(28, 3, METATILE_BikeShop_Generator_Off_Tile2, TRUE)
+        setmetatile(29, 3, METATILE_BikeShop_Generator_Off_Tile3, TRUE)
+        setmetatile(26, 4, METATILE_BikeShop_Generator_Off_Tile4, TRUE)
+        setmetatile(27, 4, METATILE_BikeShop_Generator_Off_Tile5, TRUE)
+        setmetatile(28, 4, METATILE_BikeShop_Generator_Off_Tile6, TRUE)
+        setmetatile(29, 4, METATILE_BikeShop_Generator_Off_Tile7, TRUE)
     }
 }
 
