@@ -34,7 +34,7 @@ script MeridianSignalTower2F_Board {
     if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
         msgbox(format("RELAY STATUS\pRIDGE LINE: OK\nRECEIVER: OK\pAll lights green."), MSGBOX_SIGN)
     } else {
-        msgbox(format("RELAY STATUS\pRIDGE LINE: OK\nRECEIVER: NO SIGNAL\pReset from the console on 3F."), MSGBOX_SIGN)
+        msgbox(format("RELAY STATUS\pRIDGE LINE: OK\nRECEIVER: NO SIGNAL\pReset from the receiver on 3F."), MSGBOX_SIGN)
     }
 }
 

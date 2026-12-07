@@ -8,7 +8,7 @@ script MeridianSignalTower4F_Feed {
     if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
         msgbox(format("ANTENNA FEED\pReceiver link steady."), MSGBOX_SIGN)
     } else {
-        msgbox(format("ANTENNA FEED\pNo receiver link. Reset the console downstairs."), MSGBOX_SIGN)
+        msgbox(format("ANTENNA FEED\pNo receiver link. Reset the receiver downstairs."), MSGBOX_SIGN)
     }
 }
 

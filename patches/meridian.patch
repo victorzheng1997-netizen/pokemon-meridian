@@ -84278,3 +84278,625 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  Level: 46
  Ability: Guts
  - Aerial Ace
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18546,13 +18546,13 @@
+ Music: Hiker
+ 
+ Armaldo
+-Level: 41
++Level: 46
+ 
+ Mawile
+-Level: 42
++Level: 47
+ 
+ Klang
+-Level: 42
++Level: 47
+ 
+ === TRAINER_MERIDIAN_SKYE ===
+ Name: SKYE
+@@ -18562,21 +18562,21 @@
+ Music: Girl
+ 
+ Snover
+-Level: 37
++Level: 46
+ Ability: Snow Warning
+ - Ice Shard
+ - Razor Leaf
+ - Icy Wind
+ 
+ Sealeo
+-Level: 39
++Level: 48
+ Ability: Ice Body
+ - Aurora Beam
+ - Water Pulse
+ - Body Slam
+ 
+ Cryogonal
+-Level: 41
++Level: 50
+ 
+ === TRAINER_MERIDIAN_PETRA ===
+ Name: PETRA
+@@ -18655,13 +18655,13 @@
+ Music: Girl
+ 
+ Floette
+-Level: 42
++Level: 47
+ 
+ Beartic
+-Level: 42
++Level: 47
+ 
+ Mamoswine
+-Level: 43
++Level: 48
+ Ability: Thick Fat
+ - Ice Fang
+ - Ice Shard
+@@ -19953,10 +19953,10 @@
+ AI: Basic Trainer
+ 
+ Klang
+-Level: 42
++Level: 46
+ 
+ Pelipper
+-Level: 43
++Level: 47
+ 
+ === TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_02 ===
+ Name: ANWEN
+@@ -19967,10 +19967,10 @@
+ AI: Basic Trainer
+ 
+ Swellow
+-Level: 42
++Level: 46
+ 
+ Emolga
+-Level: 43
++Level: 47
+ 
+ === TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_03 ===
+ Name: LINET
+@@ -19981,10 +19981,10 @@
+ AI: Basic Trainer
+ 
+ Noctowl
+-Level: 42
++Level: 46
+ 
+ Manectric
+-Level: 43
++Level: 47
+ 
+ === TRAINER_MERIDIAN_LENGTH_STATION_CREW_01 ===
+ Name: BRYNNA
+@@ -19995,10 +19995,10 @@
+ AI: Basic Trainer
+ 
+ Ampharos
+-Level: 42
++Level: 47
+ 
+ Vanillish
+-Level: 43
++Level: 48
+ 
+ === TRAINER_MERIDIAN_LENGTH_STATION_CREW_02 ===
+ Name: OREN
+@@ -20009,10 +20009,10 @@
+ AI: Basic Trainer
+ 
+ Lanturn
+-Level: 43
++Level: 48
+ 
+ Crobat
+-Level: 43
++Level: 48
+ 
+ === TRAINER_MERIDIAN_LENGTH_STATION_CREW_03 ===
+ Name: EIRA
+@@ -20023,10 +20023,10 @@
+ AI: Basic Trainer
+ 
+ Sealeo
+-Level: 43
++Level: 48
+ 
+ Magnezone
+-Level: 44
++Level: 49
+ 
+ === TRAINER_MERIDIAN_LENGTH_STATION_CREW_04 ===
+ Name: FENWICK
+@@ -20037,10 +20037,10 @@
+ AI: Basic Trainer
+ 
+ Aggron
+-Level: 43
++Level: 48
+ 
+ Klang
+-Level: 44
++Level: 49
+ 
+ === TRAINER_MERIDIAN_LENGTH_STATION_CREW_05 ===
+ Name: PERRAN
+@@ -20051,10 +20051,10 @@
+ AI: Basic Trainer
+ 
+ Coalossal
+-Level: 43
++Level: 48
+ 
+ Walrein
+-Level: 44
++Level: 49
+ 
+ === TRAINER_MERIDIAN_LENGTH_STATION_CREW_06 ===
+ Name: RHEA
+@@ -20065,10 +20065,10 @@
+ AI: Basic Trainer
+ 
+ Vanillish
+-Level: 44
++Level: 49
+ 
+ Abomasnow
+-Level: 45
++Level: 50
+ 
+ === TRAINER_MERIDIAN_LENGTH_STATION_CREW_07 ===
+ Name: STEN
+@@ -20079,10 +20079,10 @@
+ AI: Basic Trainer
+ 
+ Magnezone
+-Level: 44
++Level: 49
+ 
+ Lanturn
+-Level: 45
++Level: 50
+ 
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_01 ===
+ Name: HANNE
+@@ -20093,10 +20093,10 @@
+ AI: Basic Trainer
+ 
+ Mamoswine
+-Level: 43
++Level: 48
+ 
+ Furret
+-Level: 44
++Level: 49
+ 
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_02 ===
+ Name: IVAR
+@@ -20107,10 +20107,10 @@
+ AI: Basic Trainer
+ 
+ Weavile
+-Level: 43
++Level: 48
+ 
+ Aggron
+-Level: 44
++Level: 49
+ 
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_03 ===
+ Name: SIGNE
+@@ -20121,10 +20121,10 @@
+ AI: Basic Trainer
+ 
+ Vanillish
+-Level: 44
++Level: 49
+ 
+ Glalie
+-Level: 44
++Level: 49
+ 
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_04 ===
+ Name: NILS
+@@ -20135,10 +20135,10 @@
+ AI: Basic Trainer
+ 
+ Walrein
+-Level: 44
++Level: 49
+ 
+ Mamoswine
+-Level: 45
++Level: 50
+ 
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_05 ===
+ Name: ASTA
+@@ -20149,10 +20149,10 @@
+ AI: Basic Trainer
+ 
+ Roserade
+-Level: 44
++Level: 49
+ 
+ Weavile
+-Level: 45
++Level: 50
+ 
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_06 ===
+ Name: TORBEN
+@@ -20163,10 +20163,10 @@
+ AI: Basic Trainer
+ 
+ Aggron
+-Level: 44
++Level: 49
+ 
+ Mamoswine
+-Level: 45
++Level: 50
+ 
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_07 ===
+ Name: LINNEA
+@@ -20177,10 +20177,10 @@
+ AI: Basic Trainer
+ 
+ Walrein
+-Level: 44
++Level: 49
+ 
+ Glalie
+-Level: 45
++Level: 50
+ 
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_08 ===
+ Name: KJELL
+@@ -20205,13 +20205,13 @@
+ AI: Basic Trainer
+ 
+ Mr. Mime-Galar
+-Level: 41
++Level: 48
+ 
+ Jynx
+-Level: 41
++Level: 48
+ 
+ Arctovish
+-Level: 42
++Level: 49
+ 
+ === TRAINER_MERIDIAN_BRIGID_STATION ===
+ Name: BRIGID
+@@ -20458,17 +20458,17 @@
+ AI: Check Bad Move
+ 
+ Corviknight
+-Level: 39
++Level: 44
+ Ability: Pressure
+ - Pluck
+ - Taunt
+ - Scary Face
+ 
+ Muk
+-Level: 39
++Level: 44
+ 
+ Klang
+-Level: 40
++Level: 45
+ 
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_VERA ===
+ Name: VERA
+@@ -20479,14 +20479,14 @@
+ AI: Basic Trainer
+ 
+ Magnezone
+-Level: 39
++Level: 44
+ Ability: Sturdy
+ - Spark
+ - Tri Attack
+ - Thunder Wave
+ 
+ Toxicroak
+-Level: 39
++Level: 44
+ 
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_LARK ===
+ Name: LARK
+@@ -20497,13 +20497,13 @@
+ AI: Check Bad Move
+ 
+ Drifblim
+-Level: 40
++Level: 45
+ 
+ Talonflame
+-Level: 40
++Level: 45
+ 
+ Dedenne
+-Level: 41
++Level: 46
+ Ability: Cheek Pouch
+ - Parabolic Charge
+ - Nuzzle
+@@ -20518,11 +20518,11 @@
+ AI: Basic Trainer
+ 
+ Electrode
+-Level: 41
++Level: 46
+ Ability: Static
+ 
+ Barbaracle
+-Level: 41
++Level: 46
+ Ability: Tough Claws
+ - Rock Tomb
+ - Slash
+@@ -20537,10 +20537,10 @@
+ AI: Basic Trainer
+ 
+ Yanmega
+-Level: 42
++Level: 46
+ 
+ Drifblim
+-Level: 42
++Level: 46
+ 
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_ASTRID ===
+ Name: ASTRID
+@@ -20551,14 +20551,14 @@
+ AI: Basic Trainer
+ 
+ Magnezone
+-Level: 42
++Level: 46
+ Ability: Sturdy
+ - Flash Cannon
+ - Spark
+ - Light Screen
+ 
+ Corviknight
+-Level: 42
++Level: 46
+ Ability: Unnerve
+ - Drill Peck
+ - Hone Claws
+@@ -20573,16 +20573,16 @@
+ AI: Check Bad Move
+ 
+ Abomasnow
+-Level: 41
++Level: 46
+ Ability: Snow Warning
+ - Ice Shard
+ - Razor Leaf
+ 
+ Klang
+-Level: 41
++Level: 46
+ 
+ Floette
+-Level: 41
++Level: 46
+ 
+ === TRAINER_MERIDIAN_CLOUDSTEP_YARA ===
+ Name: YARA
+@@ -20593,13 +20593,13 @@
+ AI: Basic Trainer
+ 
+ Mamoswine
+-Level: 44
++Level: 49
+ Ability: Thick Fat
+ - Ice Shard
+ - Ice Fang
+ 
+ Sealeo
+-Level: 42
++Level: 47
+ Ability: Thick Fat
+ - Aurora Beam
+ - Water Pulse
+@@ -20613,14 +20613,14 @@
+ AI: Basic Trainer
+ 
+ Abomasnow
+-Level: 40
++Level: 45
+ Ability: Snow Warning
+ - Razor Leaf
+ - Icy Wind
+ - Ice Shard
+ 
+ Vibrava
+-Level: 40
++Level: 45
+ 
+ === TRAINER_MERIDIAN_CLOUDSTEP_MAEVE ===
+ Name: MAEVE
+@@ -20631,10 +20631,10 @@
+ AI: Basic Trainer
+ 
+ Beartic
+-Level: 41
++Level: 46
+ 
+ Mawile
+-Level: 41
++Level: 46
+ 
+ === TRAINER_MERIDIAN_CLOUDSTEP_LEIF ===
+ Name: LEIF
+@@ -20645,10 +20645,10 @@
+ AI: Basic Trainer
+ 
+ Gabite
+-Level: 42
++Level: 47
+ 
+ Vanillish
+-Level: 42
++Level: 47
+ Ability: Ice Body
+ - Avalanche
+ - Icy Wind
+@@ -20663,14 +20663,14 @@
+ AI: Basic Trainer
+ 
+ Abomasnow
+-Level: 43
++Level: 48
+ Ability: Snow Warning
+ - Razor Leaf
+ - Icy Wind
+ - Ingrain
+ 
+ Mismagius
+-Level: 44
++Level: 49
+ 
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE ===
+ Name: ELSIE
+@@ -20681,13 +20681,13 @@
+ AI: Basic Trainer
+ 
+ Glaceon
+-Level: 41
++Level: 48
+ 
+ Sandslash-Alola
+-Level: 41
++Level: 48
+ 
+ Ninetales-Alola
+-Level: 41
++Level: 48
+ 
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE ===
+ Name: NEVE
+@@ -20698,13 +20698,13 @@
+ AI: Basic Trainer
+ 
+ Dewgong
+-Level: 41
++Level: 48
+ 
+ Lapras
+-Level: 41
++Level: 48
+ 
+ Beartic
+-Level: 41
++Level: 48
+ 
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS ===
+ Name: ROSS
+@@ -20715,13 +20715,13 @@
+ AI: Basic Trainer
+ 
+ Delibird
+-Level: 41
++Level: 48
+ 
+ Cetitan
+-Level: 41
++Level: 48
+ 
+ Eiscue-Ice
+-Level: 41
++Level: 48
+ 
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL ===
+ Name: VAIL
+@@ -20732,13 +20732,13 @@
+ AI: Basic Trainer
+ 
+ Glalie
+-Level: 42
++Level: 49
+ 
+ Arctibax
+-Level: 42
++Level: 49
+ 
+ Crabominable
+-Level: 42
++Level: 49
+ 
+ === TRAINER_MERIDIAN_MOOR_GARTH ===
+ Name: GARTH
+@@ -22134,16 +22134,16 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Vanillish
+-Level: 41
++Level: 46
+ 
+ Mamoswine
+-Level: 42
++Level: 47
+ 
+ Dusknoir
+-Level: 42
++Level: 47
+ 
+ Talonflame
+-Level: 42
++Level: 47
+ 
+ === TRAINER_MERIDIAN_DOUBLE_COLDRUN ===
+ Name: SIF & SUNA
+@@ -23223,17 +23223,17 @@
+ AI: Basic Trainer
+ 
+ Weavile
+-Level: 41
++Level: 48
+ - Hone Claws
+ - Icy Wind
+ - Metal Claw
+ - Quick Attack
+ 
+ Aurorus
+-Level: 41
++Level: 48
+ 
+ Avalugg
+-Level: 42
++Level: 49
+ - Ice Fang
+ - Crunch
+ - Rapid Spin
+@@ -23247,13 +23247,13 @@
+ AI: Basic Trainer
+ 
+ Darmanitan-Galar
+-Level: 41
++Level: 48
+ 
+ Arctozolt
+-Level: 41
++Level: 48
+ 
+ Frosmoth
+-Level: 42
++Level: 49
+ - Aurora Beam
+ - Bug Buzz
+ - Mist
