@@ -57,14 +57,14 @@
     {
       "local_id": "LOCALID_MERIDIAN_KILN_BECK",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 23,
-      "y": 28,
+      "x": 26,
+      "y": 30,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "2",
+      "trainer_sight_or_berry_tree_id": "4",
       "script": "MeridianKilnRoad_Beck",
       "flag": "0"
     },
@@ -92,7 +92,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "1",
+      "trainer_sight_or_berry_tree_id": "2",
       "script": "MeridianKilnRoad_Sal",
       "flag": "0"
     },
