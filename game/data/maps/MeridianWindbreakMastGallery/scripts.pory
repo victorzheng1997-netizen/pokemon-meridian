@@ -122,6 +122,7 @@ script MeridianWindbreakMastGallery_Lift {
 
 script MeridianWindbreakMastGallery_Hob {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_04, MeridianWindbreakMastGallery_HobIntro, MeridianWindbreakMastGallery_HobLost)
+    msgbox(format("Smell that? That's a fuse that tried its best."), MSGBOX_NPC)
 }
 
 text MeridianWindbreakMastGallery_HobIntro {
@@ -134,6 +135,7 @@ text MeridianWindbreakMastGallery_HobLost {
 
 script MeridianWindbreakMastGallery_Ailsa {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_05, MeridianWindbreakMastGallery_AilsaIntro, MeridianWindbreakMastGallery_AilsaLost)
+    msgbox(format("Cable duty again. Someday I'll draw the long straw."), MSGBOX_NPC)
 }
 
 text MeridianWindbreakMastGallery_AilsaIntro {
@@ -146,6 +148,7 @@ text MeridianWindbreakMastGallery_AilsaLost {
 
 script MeridianWindbreakMastGallery_Tove {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_06, MeridianWindbreakMastGallery_ToveIntro, MeridianWindbreakMastGallery_ToveLost)
+    msgbox(format("When the lift runs, the whole gallery hums. I miss that hum."), MSGBOX_NPC)
 }
 
 text MeridianWindbreakMastGallery_ToveIntro {
@@ -158,6 +161,7 @@ text MeridianWindbreakMastGallery_ToveLost {
 
 script MeridianWindbreakMastGallery_Merrit {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_07, MeridianWindbreakMastGallery_MerritIntro, MeridianWindbreakMastGallery_MerritLost)
+    msgbox(format("Easy on the lift lever. It's steady now, so let's keep it that way."), MSGBOX_NPC)
 }
 
 text MeridianWindbreakMastGallery_MerritIntro {

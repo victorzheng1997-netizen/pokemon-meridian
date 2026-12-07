@@ -65,6 +65,7 @@ text MeridianStormStation2F_BrigidLost {
 
 script MeridianStormStation2F_Jory {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_05, MeridianStormStation2F_JoryIntro, MeridianStormStation2F_JoryLost)
+    msgbox(format("BRIGID hasn't left those charts all day. Bring her good news if you can."), MSGBOX_NPC)
 }
 
 text MeridianStormStation2F_JoryIntro {
@@ -77,6 +78,7 @@ text MeridianStormStation2F_JoryLost {
 
 script MeridianStormStation2F_Rhea {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_06, MeridianStormStation2F_RheaIntro, MeridianStormStation2F_RheaLost)
+    msgbox(format("Tick, tick, tick. Even with the relays down, the meter keeps time."), MSGBOX_NPC)
 }
 
 text MeridianStormStation2F_RheaIntro {
@@ -89,6 +91,7 @@ text MeridianStormStation2F_RheaLost {
 
 script MeridianStormStation2F_Sten {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_07, MeridianStormStation2F_StenIntro, MeridianStormStation2F_StenLost)
+    msgbox(format("A normal day here was rain, tea and paperwork. I never thought I'd miss the paperwork."), MSGBOX_NPC)
 }
 
 text MeridianStormStation2F_StenIntro {

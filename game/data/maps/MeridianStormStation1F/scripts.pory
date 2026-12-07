@@ -14,6 +14,7 @@ script MeridianStormStation1F_ForecastEast {
 
 script MeridianStormStation1F_Brynna {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_01, MeridianStormStation1F_BrynnaIntro, MeridianStormStation1F_BrynnaLost)
+    msgbox(format("If you see a spare chair upstairs, it's mine. I called it."), MSGBOX_NPC)
 }
 
 text MeridianStormStation1F_BrynnaIntro {
@@ -26,6 +27,7 @@ text MeridianStormStation1F_BrynnaLost {
 
 script MeridianStormStation1F_Oren {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_02, MeridianStormStation1F_OrenIntro, MeridianStormStation1F_OrenLost)
+    msgbox(format("Every mark on that board is a boat out on the water. I want them all home."), MSGBOX_NPC)
 }
 
 text MeridianStormStation1F_OrenIntro {
@@ -38,6 +40,7 @@ text MeridianStormStation1F_OrenLost {
 
 script MeridianStormStation1F_Eira {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_03, MeridianStormStation1F_EiraIntro, MeridianStormStation1F_EiraLost)
+    msgbox(format("If you're heading upstairs, tell them the night shift saw it first."), MSGBOX_NPC)
 }
 
 text MeridianStormStation1F_EiraIntro {
@@ -50,6 +53,7 @@ text MeridianStormStation1F_EiraLost {
 
 script MeridianStormStation1F_Fenwick {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_04, MeridianStormStation1F_FenwickIntro, MeridianStormStation1F_FenwickLost)
+    msgbox(format("Desks, lamps, the kettle. I can fix all of those. The chart is someone else's job."), MSGBOX_NPC)
 }
 
 text MeridianStormStation1F_FenwickIntro {

@@ -47,6 +47,7 @@ script MeridianWindbreakMastYard_DampRock {
 
 script MeridianWindbreakMastYard_Joss {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_01, MeridianWindbreakMastYard_JossIntro, MeridianWindbreakMastYard_JossLost)
+    msgbox(format("Gate's still here. I checked. Twice."), MSGBOX_NPC)
 }
 
 text MeridianWindbreakMastYard_JossIntro {
@@ -59,6 +60,7 @@ text MeridianWindbreakMastYard_JossLost {
 
 script MeridianWindbreakMastYard_Neve {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_02, MeridianWindbreakMastYard_NeveIntro, MeridianWindbreakMastYard_NeveLost)
+    msgbox(format("That gust came right up from the bridge. Hold on to your cap out there."), MSGBOX_NPC)
 }
 
 text MeridianWindbreakMastYard_NeveIntro {
@@ -71,6 +73,7 @@ text MeridianWindbreakMastYard_NeveLost {
 
 script MeridianWindbreakMastYard_Tamsin {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_03, MeridianWindbreakMastYard_TamsinIntro, MeridianWindbreakMastYard_TamsinLost)
+    msgbox(format("Shed's clear, fence is fine. I'm running out of things to check."), MSGBOX_NPC)
 }
 
 text MeridianWindbreakMastYard_TamsinIntro {

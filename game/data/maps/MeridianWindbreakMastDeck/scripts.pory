@@ -79,6 +79,7 @@ script MeridianWindbreakMastDeck_Note {
 
 script MeridianWindbreakMastDeck_Dara {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_08, MeridianWindbreakMastDeck_DaraIntro, MeridianWindbreakMastDeck_DaraLost)
+    msgbox(format("You can see the whole ridge from up here. Next time, I'll look properly."), MSGBOX_NPC)
 }
 
 text MeridianWindbreakMastDeck_DaraIntro {
@@ -91,6 +92,7 @@ text MeridianWindbreakMastDeck_DaraLost {
 
 script MeridianWindbreakMastDeck_Ivo {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_MAST_CREW_09, MeridianWindbreakMastDeck_IvoIntro, MeridianWindbreakMastDeck_IvoLost)
+    msgbox(format("That board's still ticking. At least I'm not the only one who hears it now."), MSGBOX_NPC)
 }
 
 text MeridianWindbreakMastDeck_IvoIntro {

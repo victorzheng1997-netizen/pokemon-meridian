@@ -2,6 +2,7 @@ mapscripts MeridianColdrunGymB1F_MapScripts {}
 
 script MeridianColdrunGym_Nessa {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_COLDRUN_JUNIOR_1, MeridianColdrunGym_NessaIntro, MeridianColdrunGym_NessaLost)
+    msgbox(format("Ice on the valves, ice on the floor. Watch your step on the way to PETRA!"), MSGBOX_NPC)
 }
 
 text MeridianColdrunGym_NessaIntro {

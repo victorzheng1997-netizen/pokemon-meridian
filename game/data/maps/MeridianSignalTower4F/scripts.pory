@@ -29,6 +29,7 @@ script MeridianSignalTower4F_Elixir {
 
 script MeridianSignalTower4F_Rafe {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_01, MeridianSignalTower4F_RafeIntro, MeridianSignalTower4F_RafeLost)
+    msgbox(format("The needle never really settles up here. It just takes a breath now and then."), MSGBOX_NPC)
 }
 
 text MeridianSignalTower4F_RafeIntro {
@@ -41,6 +42,7 @@ text MeridianSignalTower4F_RafeLost {
 
 script MeridianSignalTower4F_Anwen {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_02, MeridianSignalTower4F_AnwenIntro, MeridianSignalTower4F_AnwenLost)
+    msgbox(format("Swellow loves a headwind. It flies harder when something pushes back."), MSGBOX_NPC)
 }
 
 text MeridianSignalTower4F_AnwenIntro {
@@ -53,6 +55,7 @@ text MeridianSignalTower4F_AnwenLost {
 
 script MeridianSignalTower4F_Orla {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_03, MeridianSignalTower4F_OrlaIntro, MeridianSignalTower4F_OrlaLost)
+    msgbox(format("Hear that? The windows are still rattling. I think they enjoyed the battle."), MSGBOX_NPC)
 }
 
 text MeridianSignalTower4F_OrlaIntro {

@@ -22,6 +22,7 @@ script MeridianFrostlineTrail_Wood {
 
 script MeridianFrostlineTrail_Hanne {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_01, MeridianFrostlineTrail_HanneIntro, MeridianFrostlineTrail_HanneLost)
+    msgbox(format("The grass gives out just past here. After that it's snow all the way to the pond."), MSGBOX_NPC)
 }
 
 text MeridianFrostlineTrail_HanneIntro {
@@ -34,6 +35,7 @@ text MeridianFrostlineTrail_HanneLost {
 
 script MeridianFrostlineTrail_Ivar {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_02, MeridianFrostlineTrail_IvarIntro, MeridianFrostlineTrail_IvarLost)
+    msgbox(format("The trail crew cut those steps by hand. I always lose count on the way up!"), MSGBOX_NPC)
 }
 
 text MeridianFrostlineTrail_IvarIntro {
@@ -46,6 +48,7 @@ text MeridianFrostlineTrail_IvarLost {
 
 script MeridianFrostlineTrail_Signe {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_03, MeridianFrostlineTrail_SigneIntro, MeridianFrostlineTrail_SigneLost)
+    msgbox(format("Dry boots and warm toes. That's all a hiker really wants."), MSGBOX_NPC)
 }
 
 text MeridianFrostlineTrail_SigneIntro {
@@ -58,6 +61,7 @@ text MeridianFrostlineTrail_SigneLost {
 
 script MeridianFrostlineTrail_Nils {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_04, MeridianFrostlineTrail_NilsIntro, MeridianFrostlineTrail_NilsLost)
+    msgbox(format("Up here the wind steals half of every word. Good thing a battle speaks for itself!"), MSGBOX_NPC)
 }
 
 text MeridianFrostlineTrail_NilsIntro {
@@ -70,6 +74,7 @@ text MeridianFrostlineTrail_NilsLost {
 
 script MeridianFrostlineTrail_Asta {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_05, MeridianFrostlineTrail_AstaIntro, MeridianFrostlineTrail_AstaLost)
+    msgbox(format("Roserade's hands are tucked in my scarf now. Don't tell anyone."), MSGBOX_NPC)
 }
 
 text MeridianFrostlineTrail_AstaIntro {
@@ -82,6 +87,7 @@ text MeridianFrostlineTrail_AstaLost {
 
 script MeridianFrostlineTrail_Torben {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_06, MeridianFrostlineTrail_TorbenIntro, MeridianFrostlineTrail_TorbenLost)
+    msgbox(format("Stick to the carved stairs. The snow bank looks solid, but it isn't."), MSGBOX_NPC)
 }
 
 text MeridianFrostlineTrail_TorbenIntro {
@@ -94,6 +100,7 @@ text MeridianFrostlineTrail_TorbenLost {
 
 script MeridianFrostlineTrail_Linnea {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_FROSTLINE_07, MeridianFrostlineTrail_LinneaIntro, MeridianFrostlineTrail_LinneaLost)
+    msgbox(format("When the wind drops, the pond goes still as glass. It's worth the wait."), MSGBOX_NPC)
 }
 
 text MeridianFrostlineTrail_LinneaIntro {
