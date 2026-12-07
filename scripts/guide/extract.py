@@ -318,6 +318,7 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
     pic_paths, _ = parse_front_pic_paths(engine)
 
     sp_const_to_id = rom.enum_values.get("Species", {})
+    item_idx_to_const = {v: k for k, v in rom.enum_values.get("Item", {}).items() if k in items}
     growth_enum = rom.enums.get("GrowthRate", {})
     egg_enum = rom.enums.get("EggGroup", {})
 
@@ -496,6 +497,12 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
             "stats": stats,
             "bst": bst,
             "catch_rate": comp["catch_rate"],
+            # Items wild Pokémon of this species may hold (common 50%, rare 5%).
+            "wild_held": [
+                {"id": item_idx_to_const[i], "name": items[item_idx_to_const[i]]["name"], "chance": ch}
+                for i, ch in ((comp["item_common_id"], "common"), (comp["item_rare_id"], "rare"))
+                if i and i in item_idx_to_const
+            ],
             "exp_yield": comp["exp_yield"],
             "growth_rate": title_from_const(gr_const, "GROWTH_") if gr_const else "",
             "egg_groups": egg_groups,
@@ -1153,6 +1160,7 @@ def extract_all(
     trainer_to_map: dict[str, str] = {}
     trade_entries = []
     daily_events = []
+    services = []
 
     # Helper: map interior -> parent outdoor map if not a standalone dungeon
     interior_parent = {}
@@ -1224,6 +1232,27 @@ def extract_all(
                 "spoiler": is_spoiler,
                 "stock": stock,
             })
+
+        # 1b) Services: move tutors, Day Care, Name Rater, Move Deleter (read from the map's own scripts)
+        svc_where = {"map": mname, "parent_map": parent, "map_name": map_display_names.get(mname, mname),
+                     "badge": badge, "spoiler": is_spoiler}
+        tutor_moves = list(dict.fromkeys(re.findall(r"\bmove_tutor\s*\(\s*(MOVE_\w+)", txt)))
+        if tutor_moves:
+            names = [moves.get(m, {}).get("name", title_from_const(m, "MOVE_")) for m in tutor_moves]
+            services.append({**svc_where, "kind": "Move Tutor", "moves": names,
+                             "description": "Teaches " + ", ".join(names[:-1]) + (" or " if len(names) > 1 else "") + names[-1] + " to a Pokémon that can learn it."})
+        obj_scripts = " ".join(o.get("script", "") for o in d.get("object_events", []))
+        if "MoveDeleter" in obj_scripts:
+            services.append({**svc_where, "kind": "Move Deleter",
+                             "description": "Makes a Pokémon forget a move, including HMs."})
+            services.append({**svc_where, "kind": "Move Relearner",
+                             "description": "The Move Deleter's brother explains it: open a Pokémon's Summary and it can relearn any move it has outgrown. No NPC or fee needed."})
+        if "DaycareWoman" in obj_scripts:
+            services.append({**svc_where, "kind": "Day Care",
+                             "description": "Leave up to two Pokémon to gain levels; a compatible pair can leave an Egg."})
+        if "NameRater" in mname:
+            services.append({**svc_where, "kind": "Name Rater",
+                             "description": "Renames a Pokémon you caught yourself."})
 
         # 2) Visible overworld pickups (finditem)
         for ic in re.findall(r"\bfinditem\s*\(\s*(ITEM_\w+)", txt):
@@ -1945,6 +1974,7 @@ def extract_all(
         "gifts": sorted(gifts_list, key=lambda g: (g["badge"], g["species"])),
         "trades": sorted(trade_entries, key=lambda t: (t["badge"], t["map_name"])),
         "daily_events": daily_events,
+        "services": sorted(services, key=lambda x: (x["badge"], x["map_name"], x["kind"])),
         "level_curve": level_curve,
         "walkthrough": walkthrough_sections,
         "emerald_differences": emerald_differences_sections,

@@ -606,6 +606,8 @@ class CompiledROM:
             "types": types,
             "abilities": abilities,
             "catch_rate": self.read_field("SpeciesInfo", base, "catchRate"),
+            "item_common_id": self.read_field("SpeciesInfo", base, "itemCommon"),
+            "item_rare_id": self.read_field("SpeciesInfo", base, "itemRare"),
             "exp_yield": self.read_field("SpeciesInfo", base, "expYield"),
             "growth_rate_id": self.read_field("SpeciesInfo", base, "growthRate"),
             "egg_group_ids": egg_groups,

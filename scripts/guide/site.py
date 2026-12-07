@@ -1782,7 +1782,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   // ---------------------------------------------------------------------
   function renderItems(sub, params) {
     setTitle("Items and TMs");
-    const tabs = [["find", "Find an item"], ["shops", "Shops"], ["tms", "TMs and HMs"], ["pickups", "Items on the ground"], ["gifts", "Gifts and trades"], ["daily", "Daily events"]];
+    const tabs = [["find", "Find an item"], ["shops", "Shops"], ["tms", "TMs and HMs"], ["pickups", "Items on the ground"], ["gifts", "Gifts and trades"], ["evo", "Evolution items"], ["services", "Services"], ["daily", "Daily events"]];
     if (!tabs.some(([k]) => k === sub)) sub = "find";
     const q0 = (params && params.get("q")) || "";
     let body = "";
@@ -1904,6 +1904,46 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
               <td>${tr.held_item_name ? esc(tr.held_item_name) : ""}</td></tr>`).join("")}</tbody>
           </table></div>
         </section>`;
+    } else if (sub === "evo") {
+      const evoItems = {};
+      for (const sp of G.species) {
+        if (hidden(sp)) continue;
+        for (const ev of (sp.evolutions || [])) {
+          if (!ev.item || ev.item === "ITEM_POKE_BALL" || ev.supported === false) continue;
+          const to = speciesByKey[ev.to];
+          if (to && hidden(to)) continue;
+          (evoItems[ev.item] = evoItems[ev.item] || []).push({ from: sp, to: ev.to, toName: to ? to.name : ev.to, method: ev.method });
+        }
+      }
+      const itemName = (id) => { const it = G.items.find(i => i.item === id); if (it) return it.name; for (const sh of G.shops) { const st = sh.stock.find(x => x.id === id); if (st) return st.name; } for (const sp of G.species) { const h = (sp.wild_held || []).find(x => x.id === id); if (h) return h.name; } return id.replace(/^ITEM_/, "").toLowerCase().replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()); };
+      const ids = Object.keys(evoItems).sort((a, b) => itemName(a).localeCompare(itemName(b)));
+      const sources = (id) => {
+        const out = [];
+        for (const sh of G.shops) { if (hidden(sh)) continue; const st = sh.stock.find(x => x.id === id); if (st) out.push(`<a href="#location/${sh.parent_map}">${esc(sh.name)}</a> <small>₽${st.price.toLocaleString()}</small>`); }
+        for (const it of G.items) { if (it.item !== id || hidden(it)) continue; out.push(`<a href="#location/${it.parent_map}">${esc(it.map_name)}</a> <small>${esc(it.kind === "NPC Gift / Reward" ? "gift" : it.kind === "Hidden Item" ? "hidden" : "on the ground")}</small>`); }
+        for (const t of (G.trades || [])) { if (t.held_item !== id || hidden(t)) continue; out.push(`<a href="#location/${t.parent_map}">${esc(t.map_name)}</a> <small>held by ${esc(t.ot_name ? t.ot_name + "'s " : "")}${esc(t.receive_name)} in a trade</small>`); }
+        for (const sp of G.species) {
+          if (hidden(sp) || !(sp.locations || []).length) continue;
+          for (const h of (sp.wild_held || [])) if (h.id === id) out.push(`${monLink(sp.key, sp.name)} <small>wild ones sometimes hold it${h.chance === "rare" ? " (rare)" : ""}</small>`);
+        }
+        return out;
+      };
+      const anyHidden = (id) => G.shops.some(sh => hidden(sh) && sh.stock.some(x => x.id === id)) || G.items.some(it => it.item === id && hidden(it)) || (G.trades || []).some(t => t.held_item === id && hidden(t)) || G.species.some(sp => hidden(sp) && (sp.wild_held || []).some(h => h.id === id));
+      body = `<p class="lede" style="margin:0 0 10px">Every item that makes a Pokémon evolve, which Pokémon use it, and where to get it.</p>
+        <div class="panel table-wrap"><table>
+          <thead><tr><th>Item</th><th>Evolves</th><th>Where to get it</th></tr></thead>
+          <tbody>${ids.map(id => { const src = sources(id); return `<tr><td><b>${esc(itemName(id))}</b></td>
+            <td>${evoItems[id].map(e => `${monLink(e.from.key, e.from.name)} → ${monLink(e.to, e.toName)}${/^use an? /.test(e.method) ? "" : ` <small>${esc(e.method)}</small>`}`).join("<br>")}</td>
+            <td>${src.length ? src.join("<br>") : `<span class="muted">${anyHidden(id) ? "Later in the game" : "Not found in Meridian"}</span>`}</td></tr>`; }).join("")}</tbody>
+        </table></div>`;
+    } else if (sub === "services") {
+      const sv = (G.services || []).filter(x => !hidden(x));
+      body = `<p class="lede" style="margin:0 0 10px">People who teach, remove or restore moves, raise your Pokémon, or rename them.</p>
+        <div class="panel table-wrap"><table>
+          <thead><tr><th>Service</th><th>Where</th><th>What it does</th></tr></thead>
+          <tbody>${sv.map(x => `<tr><td><b>${esc(x.kind)}</b></td><td><a href="#location/${x.parent_map}">${esc(x.map_name)}</a></td><td>${esc(x.description)}</td></tr>`).join("") || `<tr><td colspan="3" class="empty">No services yet at this point.</td></tr>`}</tbody>
+        </table></div>
+        ${sv.length < (G.services || []).length ? spoilerBanner("Later services") : ""}`;
     } else if (sub === "daily") {
       body = `<div class="panel table-wrap"><table>
         <thead><tr><th>Event</th><th>Where</th><th>What happens</th></tr></thead>
