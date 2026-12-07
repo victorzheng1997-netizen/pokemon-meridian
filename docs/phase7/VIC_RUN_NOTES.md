@@ -162,6 +162,15 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB49, run notes 19-26 (RELEASE=1 ROM ccfbcd4b, source 197c3f76), installed 12-06.**
+- 19: the Copperline feather and torn net are drawn on the grass and read as signs; the old Poké Ball objects are retired.
+- 20: map crossings now redraw every cell drawn from the old map, including the far buffer row (Windbreak row 6 from the Mast Yard is clean; 36 crossings between maps with different tilesets checked).
+- 21: in-game trades evolve the received Pokémon in the party and the PC (GIRDER to Machamp, PEBBLES to Golem). Vic's existing GIRDER is unchanged; a Linking Cord evolves it.
+- 22: the Highmoor pond is Surf water. 23: the Windbreak Keeper stands at (15,7), visible. 24: 27 trainers have after-battle lines. 25: Joss and Neve start a double on the gate path. 26: an orange control box marks the Mast Yard gate switch.
+- Checks: validator, legality, text, smoke, save lock, softlocks and regressions passed; Vic's save (abffb512, Mast Yard) carried from FB48 to FB49 with Save and two Continues; guide rebuilt and browser-swept clean.
+- Not tested: physical hardware, link trades, 25 of the 27 new after-battle lines in game.
+- Backups are in `.local/qa/claude-fb49/desktop-backup/`.
+
 **FB48, Highmoor Gym levels (RELEASE=1 ROM e5ee38ba, source eba23cf0), installed 12-06.**
 - Note 18: Corwin 44/44/45/45 (moves, ace slot and Sitrus Berry kept); Gym trainers Finch and Shear 40, Kite and Eider 41, Sidra and Nila 42. His other fights are unchanged.
 - New level-up default moves: Beautifly Quiver Dance, Skarmory Metal Sound, Swanna Tailwind, Tropius Body Slam, Gliscor X-Scissor, Jumpluff U-turn, Crobat Haze.
