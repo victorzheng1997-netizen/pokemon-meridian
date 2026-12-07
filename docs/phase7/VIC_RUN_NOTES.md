@@ -150,6 +150,25 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB45, overworld Pokémon (RELEASE=1 ROM 1cfcc070, source 03f95a5a), installed 12-06.**
+- Vic (12-06): Pokémon in the overworld, beside townsfolk and next to some trainers. Neon drafted it, Sol installed it and Claude reviewed it.
+- New Pokémon:
+  - 56 town Pokémon across all 18 towns, matched to each place (Wingull on docks, Machop in Wrackford, Mudbray in Clayturn, Spheal at Coldrun, Litwick in Crown Landing).
+  - 28 route trainers stand with their real lead Pokémon.
+- The four Sleetfold sheep now cry when you talk to them. Talking to any of these Pokémon plays its cry and a short line.
+- Rules held:
+  - at most 3 species drawn on one screen;
+  - nothing in a trainer's sight line, on a path or by a door;
+  - new objects added at the end of each map's list, with no new flags.
+- Checks:
+  - validator, bypass, softlock, text, legality, save lock and smoke;
+  - FB44 trainer sights and walkers unchanged;
+  - Vic's save (b854b0d3) carried from FB44 to FB45, with Save and two Continues;
+  - captures of all 18 towns and four partners;
+  - guide rebuilt from FB45 and browser-swept clean.
+- Not tested: cries by ear, every interaction, a full playthrough.
+- Backups are in `.local/qa/claude-fb45/desktop-backup/`. The FB44 guide is in `.local/qa/claude-fb44/guide/`.
+
 **FB44, trainer placement pass (RELEASE=1 ROM 0a5f6d5d, source 94b2c792), installed 12-06.**
 - Vic (12-06): trainers felt randomly placed and mostly saw 1–2 tiles, and some should walk. The research is in [TRAINER_PLACEMENT.md](TRAINER_PLACEMENT.md).
 - 68 trainers on 22 maps have a new spot, sight or facing:
