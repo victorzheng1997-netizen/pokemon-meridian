@@ -170,6 +170,7 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Checks: validator, legality, text, smoke, save lock, softlocks and regressions passed; Vic's save (abffb512, Mast Yard) carried from FB48 to FB49 with Save and two Continues; guide rebuilt and browser-swept clean.
 - Not tested: physical hardware, link trades, 25 of the 27 new after-battle lines in game.
 - Backups are in `.local/qa/claude-fb49/desktop-backup/`.
+- Save edit 12-06 (Vic asked): GIRDER (box slot 22) changed from Machoke to Machamp; Machamp was already marked caught. Your save at the Mast Yard gate had kept the old fence tile at (13,13), because Continue restores the tiles saved around the player, so the control box is now drawn into the save too. Done in the game's own Save and checked with a Continue. Save cd7e0705 to 44c0d078; before/after copies in `.local/qa/claude-fb49/girder-edit/`.
 
 **FB48, Highmoor Gym levels (RELEASE=1 ROM e5ee38ba, source eba23cf0), installed 12-06.**
 - Note 18: Corwin 44/44/45/45 (moves, ace slot and Sitrus Berry kept); Gym trainers Finch and Shear 40, Kite and Eider 41, Sidra and Nila 42. His other fights are unchanged.
