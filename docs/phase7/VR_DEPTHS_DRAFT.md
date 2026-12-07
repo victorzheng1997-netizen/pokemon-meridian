@@ -34,7 +34,8 @@ Draft: VR 1F -> **VR Depths** -> Headland Ledge.
   - Surf across the lake to the two pockets either side of the waterfall (Rare Candy west, hidden Max Revive east) and the swimmer on the water.
   All return the way they came.
 - **Structure (v3, after Vic's "kinda bare"):** rock ridges split the west passage and the east column into two lanes each; a hall spur and a west-room pillar; the bridge channel through the high shelf.
-- **Checks on the draft:** all 722 land cells are reachable; both pockets only with Surf; the exit is unreachable if the bridge is blocked; no sealed pockets. Not yet done: invisible-wall scan, tile-pair scan, in-game walk, Neon's blind check, and a score.
+- **Tile pass (v4, after Vic's "looks rough" and "bridge looks like its floating"):** the bridge now crosses a real canyon, with two-wide cliff walls down both sides of the channel and both ends resting on rock, as in VR 1F. Free-standing two-wide ridges (which drew as broken pillars) became low 3x2 mounds plus one rock mass between the west passage and the lake's west bank. The waterfall is flanked by rock instead of floor. The double wall between the east column and the hall alcove is a single wall row. Stray chamfers and two decorations that had opened rock cells were removed.
+- **Checks on the draft:** all 728 land cells are reachable; both pockets only with Surf; the exit is unreachable if the bridge is blocked; no sealed pockets. Not yet done: invisible-wall scan, tile-pair scan, in-game walk, Neon's blind check, and a score.
 - **Revised 12-07:** waterfall and spring added, the lake's top edge steps, and the map is 4 rows shorter so the bare rock along the bottom is mostly gone. Still to look at in mGBA: the spring's top edge against the wall, and the crystals beside the falls.
 
 ## Trainers (draft)
