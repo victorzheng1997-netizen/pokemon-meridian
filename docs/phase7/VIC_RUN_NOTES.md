@@ -194,9 +194,9 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - 30: Highmoor Gym pillar caps walkable as in Fortree; the four gate-critical caps redrawn so they read as pillar.
 - 31: Blaziken nature Naughty (save edit). The save's stored view near Vic (Gym, 16,5) was refreshed so the new caps show on Continue.
 
-**FB62, note 52 (RELEASE=1 ROM 00e50064), built 12-07.** Includes FB61.
+**FB62, note 52 (RELEASE=1 ROM 00e50064), installed 12-07.** Includes FB61.
 - Icehouse: the Upstream and Downstream gauges are now dial gauges on pipes instead of sign posts. Ten Cave tiles and three metatiles appended; nothing else in any cave changes. Same text, collision and events.
-- Checks: validate (178 maps), save lock, smoke, animzones; mGBA frames of both gauges read from below (`.local/qa/claude-fb62/frames/`).
+- Checks: validate (178 maps), save lock, smoke, animzones, guide rebuilt and browser sweep clean both modes; mGBA frames of both gauges read from below (`.local/qa/claude-fb62/frames/`). Save untouched; Desktop backup in `.local/qa/claude-fb62/desktop-backup/`.
 
 **FB61, PP Ups (RELEASE=1 ROM 0f105b0e), installed 12-07.** Includes FB60.
 - Vic 12-07: more PP Ups through the game, all visible, PP Up buyable late game, 5 into his bag.
