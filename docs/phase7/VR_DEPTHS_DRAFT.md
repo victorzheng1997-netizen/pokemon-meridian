@@ -1,6 +1,6 @@
 # Victory Road Depths (draft, 2026-12-07)
 
-Status: draft only. Vic picked option 2 (add a third floor) on 12-07 and asked for a draft tonight. Nothing is built or wired.
+Status: draft only (layout composed and trainers drafted 12-07; nothing wired). Vic picked option 2 (add a third floor) on 12-07 and asked for a draft tonight. Nothing is built or wired.
 
 ## Why
 
@@ -18,61 +18,45 @@ Draft: VR 1F -> **VR Depths** -> Headland Ledge.
 - New map ID and layout ID are appended to the end of their groups, so saves keep working (release-candidate rule).
 - Both directions have to be checked: walking back from Headland Ledge must land in the Depths, not 1F.
 
-## Layout idea
+## Layout (composed draft, 12-07)
 
-46x40, Emerald Victory Road B1F tiles (same cave tileset as our 1F and Upper). It's a lower cave where Victory Strait seeps in from above.
+![VR Depths draft](img/vr-depths-draft.png)
 
-- **Landmark:** an underground lake in the middle, fed by a thin waterfall from the ceiling crack, the same water as the Strait. You can see it from the entry ladder, so the goal is clear.
-- **Route:** the main path loops around the lake on a raised rock shelf (ledges and stairs like Emerald B1F). You go down the west side, cross the south end and climb the east side to the exit in the northeast.
-- **Surf side path (optional):** Surfing across the lake reaches a small island with an item and one trainer, then returns to the main shelf. Surf is fine (no Cut or Rock Smash style blockers, per Vic).
-- **No field-move blockers** on the main path.
+46x40, composed with the same cave kit as VR 1F and Upper (`.local/qa/claude-vr-depths/cdepths.py`): native Emerald cave edges, the 1F pool assembly scaled up for the lake, the Upper door and entry mat. Not installed.
 
-```
-  0         1         2         3         4
-  0123456789012345678901234567890123456789012345
-0 ##############################################
-1 ##..H.......#######################.......X..##   H = ladder up to VR 1F
-2 ##..........#######################..........##   X = exit to Headland Ledge
-3 ##...T1.....###....waterfall....###....T6....##
-4 ###=====....###......||.........###...=====..##   = = ledge (one way, down)
-5 ###.........###....~~~~~~.......###.........###
-6 ###...........#..~~~~~~~~~~.....#...........###
-7 ####....T2.....~~~~~~~~~~~~~~..........I2..####
-8 ####..........~~~~~~ii~~~~~~~.............#####   i = island (item + T7)
-9 #####.........~~~~~~iT~~~~~~~.......T5....#####
-0 #####...I1.....~~~~~~~~~~~~~...............####
-1 ####...........~~~~~~~~~~~~.................###
-2 ####.....=====..~~~~~~~~~~..........=====...###
-3 ###..T3.............................T4.......##
-4 ###..............S.......................S...##   S = stairs
-5 ##############################################
-  (rows 16-39: second, wider lower gallery under the shelf, same idea,
-   drawn properly in the real composition)
-```
-
-This is a direction sketch, not a tile map. The real layout gets composed with Emerald's native cave assemblies and has to pass the map standards (8/10 or better in every category) before it's wired.
+- **Entry:** mat at (10,37), bottom left, arriving from the VR 1F top door.
+- **Main loop:** south hall, then north up the west passage, along the lake's west bank, east under the lake on the south shore, up the east column, stairs at (39,8-9) onto the high shelf, and the exit door at (38,1). The hall and the east column don't touch, so you can't skip the lake loop.
+- **Landmark:** the lake (17x8 water, two rocks standing in it), visible from the west passage.
+- **Optional:**
+  - the west high room (stairs at (6,8-9)) with a Full Restore;
+  - the hall's east alcove with a trainer and a Max Elixir;
+  - Surf across the lake to the north pocket under the light crack (Rare Candy, hidden Max Revive) and the swimmer on the water.
+  All return the way they came.
+- **Checks on the draft:** all 773 land cells and 128 water cells are reachable; the north pocket only with Surf; no sealed pockets. Not yet done: invisible-wall scan, tile-pair scan, in-game walk, Neon's blind check, and a score.
+- **Known weak spots for the real pass:** the lake is a plain rectangle (round its corners with native pool corners), and the band of solid rock along the bottom right is plain.
 
 ## Trainers (draft)
 
-Six trainers on the main path and one on the island, so Strait plus the cave reach 16, about Emerald's count. Levels fit between Vane (61, Drowned Gauge B2F) and the rival at the League Gate (64).
+Species are all in the Meridian dex. Moves are left to the game's defaults (last four level-up moves) for the draft; Gen 9 legality check before wiring. Vic owns the levels.
 
-| # | Spot | Class | Team (draft) | Levels |
+| # | Spot | Class | Team | Levels |
 |---|---|---|---|---|
-| T1 | first shelf | Cooltrainer | Gallade, Hippowdon, Starmie | 58/58/59 |
-| T2 | west shelf | Black Belt | Hariyama, Conkeldurr | 59/59 |
-| T3 | southwest | Psychic | Gardevoir, Bronzong, Reuniclus | 58/59/59 |
-| T4 and T5 | southeast pair | Cooltrainer twins (double battle) | Salamence, Garchomp + Milotic, Kingdra | 59/59 + 59/59 |
-| T6 | by the exit | Expert | Aggron, Tyranitar, Excadrill | 59/60/60 |
-| T7 | island (Surf) | Swimmer | Lapras, Gyarados | 59/60 |
+| T1 | south hall | Cooltrainer | Gallade, Flygon, Starmie | 58/58/59 |
+| T8 | hall alcove | Hiker | Golem, Aggron | 58/59 |
+| T2 | west passage | Black Belt | Hariyama, Machamp | 59/59 |
+| T3 | west bank | Psychic | Gardevoir, Bronzong, Claydol | 58/59/59 |
+| T4 + T5 | south shore | Cooltrainer pair (double battle) | Salamence, Garchomp + Kingdra, Lapras | 59/59 + 59/59 |
+| T6 | high shelf | Expert | Metagross, Tyranitar, Excadrill | 59/60/60 |
+| T7 | lake (Surf) | Swimmer | Gyarados, Vaporeon | 59/60 |
 
-All species and levels are placeholders. Final teams go through the regional dex and Gen 9 legality check, and Vic owns the numbers.
+With these, Strait plus Victory Road reaches 18 trainers (Emerald: 17).
 
 ## Items (draft)
 
-- I1: Full Restore (west shelf)
-- I2: Max Elixir (east shelf)
-- Island: Rare Candy
-- One hidden Max Revive by the waterfall
+- West high room (13,4): Full Restore
+- Hall alcove (41,31): Max Elixir
+- North pocket (22,13): Rare Candy
+- North pocket (25,12): hidden Max Revive
 
 ## Level curve after Petra (flag for Vic)
 
@@ -91,6 +75,18 @@ Raising the Badge 7 to 8 stretch (FB53) left the League approach lower than what
 | Rival, League Gate | 61-64 |
 
 Proposed when the Depths are built (Vic decides): Coldrun Pass 53-55, Hush Trench 54-56, Drowned Gauge 56-58, Strait 56-58, VR 1F and Upper 57-60, Depths as above. That gives a steady climb from Petra (56) through Vane (61) to the rival (64).
+
+Projected teams at those levels (same species, each trainer shifted by one amount per area: Coldrun Pass +9, Hush +10, Drowned Gauge +9, Strait +8, VR +7). Final numbers wait for Vic's post-Petra team (Vic 12-07: "adjust levels as we go").
+
+| Area | Trainers at the proposed levels |
+|---|---|
+| Coldrun Pass | Bjorn 54/54, Freya 56/56, Ingrid 56/56/57, Magnus 55/55/56, Sander 53/53/54, Sigrid 54/55, double 54/54/55/55 |
+| Hush Trench | double 55/56/56/56, Brea 56/56, Dane 55/55, Ebb 54/55, Kerr 56/56/57, Marris 56/56/57, Mira 55/56, Noam 56/56 |
+| Drowned Gauge | Lenn 56/56/57, Nera 56/56, Carys 57/57, Pella 56/56, Tarn 57/57/57 |
+| Victory Strait | Eda 56/56/57, Merrit 58/59, Naia 58/58, Tavis 55/57 |
+| VR 1F, Ledge, Upper | Bram 57/57/58, Iris 58/58/59, Marl 57/57, Nell 57/58, Garran 59/60/60, Vera 58/59 |
+
+Only one Pokémon would sit well past its evolution level: the Coldrun Pass double battle's Vanillish at 54 (evolves at 47). Swap it for Vanilluxe when this is built.
 
 ## Work order when Vic says go
 
