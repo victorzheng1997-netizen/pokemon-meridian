@@ -77,7 +77,7 @@ Raising the Badge 7 to 8 stretch (FB53) left the League approach lower than what
 | VR 1F, Headland Ledge, Upper | 50-53 |
 | Rival, League Gate | 61-64 |
 
-Proposed when the Depths are built (Vic decides): Coldrun Pass 53-55, Hush Trench 54-56, Drowned Gauge 56-58, Strait 56-58, VR 1F and Upper 57-60, Depths as above. That gives a steady climb from Petra (56) through Vane (61) to the rival (64).
+Vic approved these numbers on 12-07 and they ship in FB55 without the Depths (Iven +9 too; Glacier rematch tiers shifted the same; the Vanillish swap done). Proposed: Coldrun Pass 53-55, Hush Trench 54-56, Drowned Gauge 56-58, Strait 56-58, VR 1F and Upper 57-60, Depths as above. That gives a steady climb from Petra (56) through Vane (61) to the rival (64).
 
 Projected teams at those levels (same species, each trainer shifted by one amount per area: Coldrun Pass +9, Hush +10, Drowned Gauge +9, Strait +8, VR +7). Final numbers wait for Vic's post-Petra team (Vic 12-07: "adjust levels as we go").
 
