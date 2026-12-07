@@ -150,6 +150,27 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB44, trainer placement pass (RELEASE=1 ROM 0a5f6d5d, source 94b2c792), installed 12-06.**
+- Vic (12-06): trainers felt randomly placed and mostly saw 1–2 tiles, and some should walk. The research is in [TRAINER_PLACEMENT.md](TRAINER_PLACEMENT.md).
+- 68 trainers on 22 maps have a new spot, sight or facing:
+  - 47 moved;
+  - 9 watch two directions;
+  - 13 walk a short beat beside the path.
+- They now stand beside the path and look across it, with sight matched to the space.
+- Parties, levels, flags and IDs are unchanged, and no battle became newly forced.
+- Kept in place:
+  - Siv, to keep the battle before Sleetfold unavoidable;
+  - Naia, whose walk-up would cross the Rayquaza trigger;
+  - Nico, Lorne, Merrit, Ader, Brann, Posy and Oates, because the route checker assumes each of them faces one fixed way. They could join a later pass once the checker handles them.
+- Checks:
+  - validator, bypass, softlock, legality and save lock (unchanged);
+  - every changed trainer spotted the player in mGBA, and all 13 walkers stayed in their lanes;
+  - smoke passed;
+  - Vic's save (b854b0d3) carried from FB43 to FB44, with Save and two Continues;
+  - guide rebuilt from FB44 and browser-swept clean.
+- A trainer already loaded before a Continue can sit in its old spot until you leave the map and come back.
+- Backups are in `.local/qa/claude-fb44/desktop-backup/`.
+
 **FB43, tile sweep finished (RELEASE=1 ROM 3fd35061, source 7992a343), installed 12-06.**
 - Vic (12-06): "fix whats left open" after FB42.
 - Tips (`bb3ecc05`): every tree crown now has its tip, including those under fences, ledges, railings, hedges and snowy rims. Under a fence, the treetop draws in front.
