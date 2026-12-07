@@ -86751,3 +86751,200 @@ diff --git a/src/overworld.c b/src/overworld.c
      if (location->mapNum >= ARRAY_COUNT(sResumePositions)
       || (location->mapNum > MAP_NUM(MAP_MERIDIAN_QUARRY_DEEP)
        && location->mapNum < MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER_4F)))
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18562,21 +18562,21 @@
+ Music: Girl
+ 
+ Abomasnow
+-Level: 46
++Level: 55
+ Ability: Snow Warning
+ - Ice Shard
+ - Razor Leaf
+ - Icy Wind
+ 
+ Walrein
+-Level: 48
++Level: 57
+ Ability: Ice Body
+ - Aurora Beam
+ - Water Pulse
+ - Body Slam
+ 
+ Cryogonal
+-Level: 50
++Level: 59
+ 
+ === TRAINER_MERIDIAN_PETRA ===
+ Name: PETRA
+@@ -18588,7 +18588,7 @@
+ AI: Check Bad Move / Try To Faint / Check Viability / Smart Mon Choices
+ 
+ Abomasnow @ Icy Rock
+-Level: 51
++Level: 57
+ Ability: Snow Warning
+ - Ice Shard
+ - Giga Drain
+@@ -18596,7 +18596,7 @@
+ - Protect
+ 
+ Mamoswine @ Life Orb
+-Level: 51
++Level: 57
+ Ability: Thick Fat
+ - Ice Fang
+ - Earthquake
+@@ -18604,7 +18604,7 @@
+ - Ice Shard
+ 
+ Vanilluxe @ Never-Melt Ice
+-Level: 53
++Level: 59
+ Ability: Ice Body
+ - Ice Beam
+ - Freeze-Dry
+@@ -18612,7 +18612,7 @@
+ - Acid Armor
+ 
+ Froslass @ Focus Sash
+-Level: 53
++Level: 59
+ Ability: Snow Cloak
+ - Icy Wind
+ - Hex
+@@ -18620,7 +18620,7 @@
+ - Will-O-Wisp
+ 
+ Walrein @ Sitrus Berry
+-Level: 56
++Level: 62
+ Ability: Thick Fat
+ - Ice Beam
+ - Surf
+@@ -20205,13 +20205,13 @@
+ AI: Basic Trainer
+ 
+ Mr. Rime
+-Level: 48
++Level: 57
+ 
+ Jynx
+-Level: 48
++Level: 57
+ 
+ Arctovish
+-Level: 49
++Level: 58
+ 
+ === TRAINER_MERIDIAN_BRIGID_STATION ===
+ Name: BRIGID
+@@ -20681,13 +20681,13 @@
+ AI: Basic Trainer
+ 
+ Glaceon
+-Level: 48
++Level: 57
+ 
+ Sandslash-Alola
+-Level: 48
++Level: 57
+ 
+ Ninetales-Alola
+-Level: 48
++Level: 57
+ 
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE ===
+ Name: NEVE
+@@ -20698,13 +20698,13 @@
+ AI: Basic Trainer
+ 
+ Dewgong
+-Level: 48
++Level: 57
+ 
+ Lapras
+-Level: 48
++Level: 57
+ 
+ Beartic
+-Level: 48
++Level: 57
+ 
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS ===
+ Name: ROSS
+@@ -20715,13 +20715,13 @@
+ AI: Basic Trainer
+ 
+ Delibird
+-Level: 48
++Level: 57
+ 
+ Cetitan
+-Level: 48
++Level: 57
+ 
+ Eiscue-Ice
+-Level: 48
++Level: 57
+ 
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL ===
+ Name: VAIL
+@@ -20732,13 +20732,13 @@
+ AI: Basic Trainer
+ 
+ Glalie
+-Level: 49
++Level: 58
+ 
+-Arctibax
+-Level: 49
++Baxcalibur
++Level: 58
+ 
+ Crabominable
+-Level: 49
++Level: 58
+ 
+ === TRAINER_MERIDIAN_MOOR_GARTH ===
+ Name: GARTH
+@@ -23223,17 +23223,17 @@
+ AI: Basic Trainer
+ 
+ Weavile
+-Level: 48
++Level: 57
+ - Hone Claws
+ - Icy Wind
+ - Metal Claw
+ - Quick Attack
+ 
+ Aurorus
+-Level: 48
++Level: 57
+ 
+ Avalugg
+-Level: 49
++Level: 58
+ - Ice Fang
+ - Crunch
+ - Rapid Spin
+@@ -23247,13 +23247,13 @@
+ AI: Basic Trainer
+ 
+ Darmanitan-Galar
+-Level: 48
++Level: 57
+ 
+ Arctozolt
+-Level: 48
++Level: 57
+ 
+ Frosmoth
+-Level: 49
++Level: 58
+ - Aurora Beam
+ - Bug Buzz
+ - Mist

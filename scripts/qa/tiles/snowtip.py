@@ -16,6 +16,8 @@ APPLY = "--apply" in sys.argv
 SEC = "data/tilesets/secondary/sootopolis"
 OK = {0x1D4: {0x1DC, 0x1CE, 0x1F2, 0x1C6, 0x1F0, 0x1E8, 0x1EE, 0x1DE},
       0x1D5: {0x1DD, 0x1CF, 0x1F3, 0x1C7, 0x1F1, 0x1E9, 0x1EF}}
+# Lone-tree crowns (1D6/1D7) take the same tips as the forest crowns in native maps.
+OK[0x1D6], OK[0x1D7] = OK[0x1D4], OK[0x1D5]
 def pick(rel, f):
     g = ROOT / "game" / rel / f
     return g if g.exists() else E / rel / f
@@ -26,6 +28,7 @@ sec_px = sec_png.load(); sec_w, sec_h = sec_png.size
 pri_png = Image.open(pick("data/tilesets/primary/general", "tiles.png")); pri_px = pri_png.load()
 gm = pick("data/tilesets/primary/general", "metatiles.bin").read_bytes()
 TIP = {0x1D4: (7, struct.unpack_from("<8H", gm, 0x1CE * 16)[7]), 0x1D5: (6, struct.unpack_from("<8H", gm, 0x1CF * 16)[6])}
+TIP[0x1D6], TIP[0x1D7] = TIP[0x1D4], TIP[0x1D5]
 
 def tile_pixels(entry):
     t = entry & 0x3FF; hf = entry >> 10 & 1; vf = entry >> 11 & 1

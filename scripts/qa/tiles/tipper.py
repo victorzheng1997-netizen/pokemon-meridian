@@ -16,6 +16,8 @@ E = ROOT / ".local/engine"
 APPLY = "--apply" in sys.argv
 OK = {0x1D4: {0x1DC, 0x1CE, 0x1F2, 0x1C6, 0x1F0, 0x1E8, 0x1EE, 0x1DE},
       0x1D5: {0x1DD, 0x1CF, 0x1F3, 0x1C7, 0x1F1, 0x1E9, 0x1EF}}
+# Lone-tree crowns (1D6/1D7) take the same tips as the forest crowns in native maps.
+OK[0x1D6], OK[0x1D7] = OK[0x1D4], OK[0x1D5]
 
 def ts_dir(name):
     hdr = (E / "src/data/tilesets/headers.h").read_text()
@@ -51,6 +53,7 @@ class TS:
 
 gen = TS("data/tilesets/primary/general")
 TIP = {0x1D4: (7, gen.entries(0x1CE)[7]), 0x1D5: (6, gen.entries(0x1CF)[6])}
+TIP[0x1D6], TIP[0x1D7] = TIP[0x1D4], TIP[0x1D5]
 tsets = {}
 made = {}  # (secondary, base id, crown) -> new id
 layouts = [l for l in json.load(open(E / "data/layouts/layouts.json"))["layouts"] if "name" in l]

@@ -97,7 +97,7 @@ These are the latest category scores per map, collected from every category tabl
 | Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Signal Tower 4F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
-| Sleetfold Village | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Sleetfold Village | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-fb57-sleetfold-back-wall-and-the-lone-tree-tips-2026-12-07) |
 | Sleetfold Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-fb19-icehouse-gauges-sleetfold-counter-and-cabin-props-2026-12-05) |
 | Sleetfold House 1 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Sleetfold House 2 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
@@ -2015,3 +2015,11 @@ A new third cave floor between Victory Road 1F and Headland Ledge (Vic approved 
 - **Continue:** the bridge is elevation 15 like 1F's. A save on top of the bridge resumes on the shelf at x 30 or 34, and a save under it resumes in the channel at (x, 6). The route guard sends a Depths save back to Crown Landing until the trench clearance and the transmitter shutdown are done.
 - **Owed:** Neon's blind second check (Vic's 12-03 rule), when Neon is back.
 
+
+## Claude review: FB57 Sleetfold back wall and the lone-tree tips (2026-12-07)
+
+Vic's notes 49 and 50.
+
+- **Sleetfold back wall (note 49):** the band behind the Storm Station was rock fill (0x07C over 0x0A9) under a grass strip, with no top and no base, and a one-cell grass notch at x 26. It is now a native General mountain, built the way Route 103's north wall is: a rounded top (0x068, 0x069, 0x06A) on row 2, plateau (0x071), face (0x07C) and base (0x091). The face steps up once over x 4-14 with the native corner pieces (0x074, 0x07D, 0x089, 0x07B). The x 26 notch is closed. That is the only collision change, a dead-end cell with no events. Scores unchanged (T 9 holds).
+- **Tips (note 50):** the tip tools now treat the lone-tree crowns 0x1D6 and 0x1D7 like the forest crowns, so lone trees under paths, sand, cliff edges and fences get their tip. About 150 cells across 23 maps, including Frostline (36-37, 19). Walkability is unchanged everywhere except Sleetfold (26, 5). New tiles went into blank, unused sheet slots, and every new metatile is in use. All the changed cells were checked on the review sheets.
+- **Owed:** Neon's blind check of both, when Neon is back.
