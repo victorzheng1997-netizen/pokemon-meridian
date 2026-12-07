@@ -2037,3 +2037,10 @@ No layout changed. New objects only, placed on open floor and checked in mGBA fr
 
 - **Quarry Deep and Trench Hollow:** one item ball each at (10,12), beside the encounter trigger at (9,12), hidden until Groudon or Kyogre is caught. No layout change. Scores unchanged.
 - **Neon's commit b09d6393** (finished FB59 while Claude was paused): reviewed and accepted. Larch's stone grants check space per stone, the Orbs gate on the catch flags, and the guide and availability changes match Sol's FB58 findings.
+
+## Claude review: FB62 Icehouse intake gauges, run note 52 (2026-12-07)
+
+- **Change.** The Upstream gauge (9,3) and the Downstream gauge (13,17) were General sign posts (0x003). Each is now a dial gauge on a pipe: a white dial with a needle and a red zone, fed by a pipe down the north wall face (9,2) or out of the ice ridge (13,16). The safety chart (6,15) stays a sign.
+- **Tiles.** Ten new tiles appended to the Cave sheet (secondary 0x1B0 onward, after the lava animation slots) in General palette 1, plus three appended metatiles: 0x39E gauge on ice floor (covered layer, so sprites draw in front), 0x39F pipe on the wall face, 0x3A0 pipe on the ledge (jump-south behavior kept). Existing Cave metatiles are untouched. Composer: `.local/qa/claude-note52/gauge.py`.
+- **Checks.** Collision bits, bg events and scripts unchanged. Validate (178 maps), save lock, smoke and animzones pass. In mGBA (ROM `00e50064`) both gauges draw, the player stands in front of them, and both still read UPSTREAM / DOWNSTREAM GAUGE (`.local/qa/claude-fb62/frames/sheet.png`).
+- **Score.** Coldrun Icehouse stays at 9. The gauges now read as machinery, which fixes Vic's note.
