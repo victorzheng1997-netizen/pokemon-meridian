@@ -150,6 +150,19 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB46, tiles that broke after doors and map edges (RELEASE=1 ROM 995cd40c, source a4c8d1cc), installed 12-06.**
+- Vic (12-06): the Copperhold relay cabinets broke after using the Pokémon Center, and a ledge strip appeared on Copperhold's west road.
+- **Doors:** every door animation copies its frames into the last 8 secondary tiles. The cabinet art lived there, so it now uses free slots.
+- **Map edges:** Emerald draws a neighbour's cells with the current map's tiles and doesn't redraw after a crossing. The tile sweep had put Copperhold-only tree tips (and 52 similar cells on 7 edges) within view of a seam. Those cells are back to shared General pieces.
+- New checks: `scripts/qa/tiles/animzones.py` and `edgeview.py`. 390 older edge cells on 13 seams still draw wrong from the other side; that pass is next (Vic said yes).
+- Checks:
+  - validator, smoke and save lock passed;
+  - walkability unchanged;
+  - the cabinet survives the Pokémon Center and the Wrackyard walk-in is clean in mGBA;
+  - Vic's current save (711d0e87, Copperhold) carried from FB45 to FB46, with Save and two Continues;
+  - guide rebuilt and browser-swept clean.
+- Backups are in `.local/qa/claude-fb46/desktop-backup/`.
+
 **FB45, overworld Pokémon (RELEASE=1 ROM 1cfcc070, source 03f95a5a), installed 12-06.**
 - Vic (12-06): Pokémon in the overworld, beside townsfolk and next to some trainers. Neon drafted it, Sol installed it and Claude reviewed it.
 - New Pokémon:
