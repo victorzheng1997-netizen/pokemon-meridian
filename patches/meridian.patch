@@ -84240,3 +84240,41 @@ diff --git a/src/battle_move_resolution.c b/src/battle_move_resolution.c
          RestoreAttacker();
          RestoreTarget();
          gBattleStruct->bouncedMoveIsUsed = FALSE;
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -18498,7 +18498,7 @@
+ Items: Hyper Potion / Hyper Potion
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper
++Pelipper @ Mystic Water
+ Level: 45
+ Ability: Keen Eye
+ - Air Slash
+@@ -18506,7 +18506,7 @@
+ - U-turn
+ - Tailwind
+ 
+-Corviknight
++Corviknight @ Rocky Helmet
+ Level: 45
+ Ability: Pressure
+ - Drill Peck
+@@ -18514,7 +18514,15 @@
+ - U-turn
+ - Taunt
+ 
+-Swellow
++Altaria @ Leftovers
++Level: 45
++Ability: Natural Cure
++- Dragon Pulse
++- Moonblast
++- Flamethrower
++- Cotton Guard
++
++Swellow @ Flame Orb
+ Level: 46
+ Ability: Guts
+ - Aerial Ace
