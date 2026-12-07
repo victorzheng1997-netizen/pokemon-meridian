@@ -153,6 +153,19 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB47, map edge redraw and Gym Leader rebalance (RELEASE=1 ROM 8e69f329, source 17836936), installed 12-06.**
+- **Map edges:** the camera now redraws a neighbour's cells after a crossing, so leftover strips clear by the third frame (FB46 still showed them 13 frames later). Claude's edge pass (a60502ec): Cloudstep 8 columns wider east, Wrackford crates and a Windbreak bush swapped for plain ground. Only Copperhold (22,4) still differs from one Copperline tile, as accepted.
+- **Notes 15-17:**
+  - Leaders, the Elite Four and the Champion use items only on the ace or when down to two Pokémon. Halda with five usable kept her Hyper Potion; with two, she healed;
+  - Copperhold Gym Lv. 33-36 and Halda 35/35/36/36/38. Leni stays 36/35/36 (Vic confirmed the Lv. 36 Galvantula);
+  - 28 Leader sets across all eight Leaders lose their filler moves; levels are unchanged apart from Copperhold. The table is in `.local/qa/sol-seam-redraw/leader-moves.md`.
+- Checks:
+  - validator, legality, smoke, save lock, progression and softlock sweep passed;
+  - Vic's current save (711d0e87, Copperhold (16,19)) carried from FB46 to FB47, with Save and two Continues;
+  - guide rebuilt and browser-swept clean in both modes.
+- Not tested: physical hardware, a full pacing run, and item use by the Elite Four, the Champion and ordinary trainers.
+- Backups are in `.local/qa/claude-fb47/desktop-backup/`.
+
 **FB46, tiles that broke after doors and map edges (RELEASE=1 ROM 995cd40c, source a4c8d1cc), installed 12-06.**
 - Vic (12-06): the Copperhold relay cabinets broke after using the Pokémon Center, and a ledge strip appeared on Copperhold's west road.
 - **Doors:** every door animation copies its frames into the last 8 secondary tiles. The cabinet art lived there, so it now uses free slots.
