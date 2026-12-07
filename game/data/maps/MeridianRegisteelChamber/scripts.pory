@@ -27,3 +27,8 @@ script MeridianRegisteelChamber_Registeel {
     }
     release
 }
+
+// FB58: postgame Mega Stone.
+script MeridianRegisteelChamber_Metagrossite {
+    finditem(ITEM_METAGROSSITE)
+}

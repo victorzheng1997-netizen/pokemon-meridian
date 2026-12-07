@@ -216,3 +216,97 @@ script MeridianGullsRestHeights_OwGullsheightsGardevoir {
     waitmoncry
     release
 }
+
+// FB58: postgame Mega Stone.
+script MeridianGullsRestHeights_LucarioniteZ {
+    finditem(ITEM_LUCARIONITE_Z)
+}
+
+script MeridianGullsRestHeights_GarchompiteZ {
+    finditem(ITEM_GARCHOMPITE_Z)
+}
+
+// FB58: Eternal Flower Floette and its Floettite.
+script MeridianGullsRestHeights_Florist {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_GIFT_ETERNAL_FLOETTE)) {
+        msgbox(format("Is your Floette well? Its flower should never wilt, no matter where you travel."))
+        release
+        end
+    }
+    msgbox(format("This Floette holds a flower that never wilts. It's been waiting a long time for a trainer who could match its strength.\pI think that's you, CHAMPION. Will you take it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Oh. Then it'll wait a little longer with me."))
+        release
+        end
+    }
+    setvar(VAR_0x8006, SPECIES_FLOETTE_ETERNAL)
+    givemon(SPECIES_FLOETTE_ETERNAL, 50, item=ITEM_FLOETTITE)
+    if (var(VAR_RESULT) == MON_CANT_GIVE) {
+        msgbox(format("Your party and PC Boxes are both full. Come back when you've made room."))
+        release
+        end
+    }
+    setflag(FLAG_MERIDIAN_GIFT_ETERNAL_FLOETTE)
+    call(MeridianGift_Received)
+    msgbox(format("It's holding a FLOETTITE. With a MEGA RING, that stone lets it MEGA EVOLVE. Take good care of each other."))
+    release
+}
+
+// FB58: Dragon Ascent for Rayquaza, which lets it Mega Evolve with no stone.
+script MeridianGullsRestHeights_SkyWatcher {
+    lock
+    faceplayer
+    msgbox(format("I watch the sky over the headland every night.\pThe old sailors say Rayquaza once climbed so high, it came back changed. They called that move DRAGON ASCENT."))
+    move_tutor(MOVE_DRAGON_ASCENT, MeridianGullsRestHeights_Text_AscentTeach, MeridianGullsRestHeights_Text_AscentWhich, MeridianGullsRestHeights_AscentDeclined, MeridianGullsRestHeights_AscentTaught)
+    release
+}
+
+script MeridianGullsRestHeights_AscentDeclined {
+    msgbox(format("If you ever meet Rayquaza, come back and see me."))
+    release
+    end
+}
+
+script MeridianGullsRestHeights_AscentTaught {
+    msgbox(format("There! A Rayquaza that knows DRAGON ASCENT can MEGA EVOLVE without any stone, as long as you carry a MEGA RING."))
+    release
+    end
+}
+
+text MeridianGullsRestHeights_Text_AscentTeach {
+    format("I can teach DRAGON ASCENT to a Rayquaza. Shall I?")
+}
+
+text MeridianGullsRestHeights_Text_AscentWhich {
+    format("Which Pokémon should learn it?")
+}
+
+// FB58: Own Tempo Rockruff, the only way to Dusk Lycanroc.
+script MeridianGullsRestHeights_Hiker {
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_GIFT_OWN_TEMPO_ROCKRUFF)) {
+        msgbox(format("That Rockruff never minds the wind. Train it in the evening, and see what it becomes."))
+        release
+        end
+    }
+    msgbox(format("This Rockruff never gets confused, even in a storm. It just does things its own way.\pMy legs aren't what they were. Would you take it with you?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("No rush. We'll be up here, watching the gulls."))
+        release
+        end
+    }
+    setvar(VAR_0x8006, SPECIES_ROCKRUFF_OWN_TEMPO)
+    givemon(SPECIES_ROCKRUFF_OWN_TEMPO, 24)
+    if (var(VAR_RESULT) == MON_CANT_GIVE) {
+        msgbox(format("Your party and PC Boxes are both full. Come back when you've made room."))
+        release
+        end
+    }
+    setflag(FLAG_MERIDIAN_GIFT_OWN_TEMPO_ROCKRUFF)
+    call(MeridianGift_Received)
+    msgbox(format("Raise it in the evening light. Rockruff like that one turn into something special."))
+    release
+}

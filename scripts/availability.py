@@ -40,6 +40,29 @@ FORMS = {
     "LYCANROC_DUSK": ("LYCANROC", "Dusk"),
 }
 OTHER_EVOLUTION_PARENTS = {"ROCKRUFF_OWN_TEMPO": "Own Tempo Rockruff"}
+# Regional and flower forms placed in Meridian (FB58). Each counts toward its species' entry.
+REGIONAL_FORMS = {
+    **{f"{s}_ALOLA": (s, "Alolan") for s in ("GEODUDE", "GRAVELER", "GOLEM", "GRIMER", "MUK", "VULPIX",
+                                              "NINETALES", "SANDSHREW", "SANDSLASH", "RAICHU")},
+    **{f"{s}_HISUI": (s, "Hisuian") for s in ("GROWLITHE", "ARCANINE", "VOLTORB", "ELECTRODE", "SNEASEL")},
+    **{f"{s}_GALAR": (s, "Galarian") for s in ("ZIGZAGOON", "LINOONE", "DARUMAKA")},
+    "DARMANITAN_GALAR_STANDARD": ("DARMANITAN", "Galarian"),
+    "WOOPER_PALDEA": ("WOOPER", "Paldean"),
+    "SHELLOS_EAST": ("SHELLOS", "East Sea"),
+    "GASTRODON_EAST": ("GASTRODON", "East Sea"),
+    **{f"{s}_{c}": (s, f"{c.title()} Flower") for s in ("FLABEBE", "FLOETTE", "FLORGES")
+       for c in ("YELLOW", "ORANGE", "BLUE", "WHITE")},
+}
+# Entries whose only Meridian source is a regional form take their evolutions from that form.
+FORM_ONLY = {"VULPIX": "VULPIX_ALOLA", "SANDSHREW": "SANDSHREW_ALOLA",
+             "DARUMAKA": "DARUMAKA_GALAR", "SNEASEL": "SNEASEL_HISUI"}
+
+
+def dex_entry(species):
+    """The regional Pokédex entry a wild or gift species counts toward."""
+    return REGIONAL_FORMS.get(species, (species, ""))[0]
+
+
 EVOLUTION_SHOPS = {
     "MeridianSaltwickMart": ("Saltbloom Mart", "MeridianSaltwickMart_Stock", "MeridianSaltwickMart_Clerk"),
     "MeridianReedbudMart": ("Reedbud Supply", "MeridianReedbudMart_Stock", "MeridianReedbudMart_Clerk"),
@@ -47,6 +70,7 @@ EVOLUTION_SHOPS = {
     "MeridianBellmouthStore2F": ("Bellmouth Store 2F", "BellmouthStore2F_Stock", "MeridianBellmouthStore2F_Idra"),
     "MeridianCrownLandingMarket": ("Late Market's second counter", "MeridianCrownLandingMarket_Stock2",
                                   "MeridianCrownLandingMarket_Clerk2"),
+    "MeridianSleetfoldClinic": ("Sleetfold Clinic", "MeridianSleetfoldClinic_Stock", "MeridianSleetfoldClinic_Clerk"),
 }
 EVOLUTION_PICKUPS = {
     "MeridianColdrun": ("visible pickup by the Coldrun Village clinic", "MeridianColdrun_IceStone",
@@ -63,7 +87,8 @@ PHASE7_GIFTS = {
     "MeridianBellmouthMuseum": (4, "Bellmouth Museum (one-time Lv. 20 fossil choice)", ("LILEEP", "ANORITH")),
     "MeridianCopperholdBikeShop": (5, "Copperhold Bike Shop mechanic (one-time Egg)", ("LARVITAR",)),
     "MeridianSleetfoldHouse3": (7, "Sleetfold shepherd's house keeper (one-time Egg)", ("RIOLU",)),
-    "MeridianGullsRestHeights": (HALL_OF_FAME_STAGE, "Iona's debrief (one-time Lv. 5 gift)", ("BELDUM",)),
+    "MeridianGullsRestHeights": (HALL_OF_FAME_STAGE, "Iona's debrief (one-time Lv. 5 gift)",
+                                 ("BELDUM", "ROCKRUFF_OWN_TEMPO", "FLOETTE_ETERNAL")),
 }
 TRADE_SITES = {
     "MeridianLanternEastHouse": (0, "Wren in Lantern Town", "MACHOP"),
@@ -132,7 +157,8 @@ def engine_species(engine):
         r"(?m)^#define (?:FLABEBE_MISC_INFO|FLOETTE_(?:MISC|NORMAL)_INFO|FLORGES_MISC_INFO)\([^\n]+",
         result.stdout,
     )
-    for form in ("FLABEBE_RED", "FLOETTE_RED", "FLORGES_RED"):
+    for form in (f"{s}_{c}" for s in ("FLABEBE", "FLOETTE", "FLORGES")
+                 for c in ("RED", "YELLOW", "ORANGE", "BLUE", "WHITE")):
         if form not in blocks:
             continue
         expanded = subprocess.run(
@@ -161,6 +187,10 @@ def meridian_evolution_steps(block):
     # Meridian map sections resolve to Hoenn in the engine's region lookup.
     for method, parameter, target, conditions in evolution_steps(block):
         region = re.fullmatch(r"\s*\{(IF_REGION|IF_NOT_REGION),\s*(REGION_\w+)\}\s*", conditions)
+        if region and region[1] == "IF_REGION" and region[2] == "REGION_ALOLA" and target == "RAICHU_ALOLA":
+            # Meridian counts Gull's Rest as Alola for evolutions (pokemon.c).
+            yield method, parameter, target, "GULLS_REST"
+            continue
         if region:
             if (region[2] == "REGION_HOENN") != (region[1] == "IF_REGION"):
                 continue
@@ -191,6 +221,8 @@ def describe_evolution(parent, method, parameter, conditions, form):
             if known_move:
                 move = known_move[1].replace("_", " ").title()
                 return rule(f"relearn {move} from the Summary screen, then level up")
+            if condition == "{IF_NOT_TIME,TIME_NIGHT},{IF_HOLD_ITEM,ITEM_RAZOR_CLAW}":
+                return rule("level up outside of night holding a Razor Claw", item="ITEM_RAZOR_CLAW")
             if condition == "{IF_TIME,TIME_NIGHT},{IF_HOLD_ITEM,ITEM_RAZOR_FANG}":
                 return rule("level up at night holding a Razor Fang", item="ITEM_RAZOR_FANG")
             if condition == "{IF_DEFEAT_X_WITH_ITEMS,SPECIES_BISHARP,ITEM_LEADERS_CREST,3}":
@@ -226,6 +258,10 @@ def describe_evolution(parent, method, parameter, conditions, form):
         article = "an" if name[0] in "AEIOU" else "a"
         if not conditions:
             return rule(f"use {article} {name}", item=parameter)
+        if conditions == "GULLS_REST":
+            return rule(f"use {article} {name} at Gull's Rest", item=parameter)
+        if re.sub(r"\s+", "", conditions) == "{IF_NOT_TIME,TIME_NIGHT}":
+            return rule(f"use {article} {name} outside of night", item=parameter)
         if re.sub(r"\s+", "", conditions) == "{IF_GENDER,MON_MALE}":
             return rule(f"use {article} {name} on a male {parent.title()}", item=parameter)
         if re.sub(r"\s+", "", conditions) == "{IF_GENDER,MON_FEMALE}":
@@ -336,7 +372,8 @@ def script_sources(game, source_stages, item_requirements, starters, order):
                     if name in order:
                         pokemon[name].append((stage, source))
             # The Reedcross gift has separate givemon commands for its two ability slots.
-            expected_gifts = 2 if path.parent.name == "MeridianReedcrossMenderHouse" else 1
+            # The Heights hold three separate one-time gifts (Iona's Beldum, the hiker, the florist).
+            expected_gifts = {"MeridianReedcrossMenderHouse": 2, "MeridianGullsRestHeights": 3}.get(path.parent.name, 1)
         if path.parent.name == "MeridianClayturn":
             label = "MeridianClayturn_DayCareKeeper"
             npc = re.search(rf"(?m)^script {label} \{{\n([\s\S]*?)^\}}", script)
@@ -440,6 +477,7 @@ def wild_sources(engine, tables):
             levels[species].update(range(slot["min_level"], slot["max_level"] + 1))
             rates[species] += weight
         for species, rate in rates.items():
+            entry, form = REGIONAL_FORMS.get(species, (species, ""))
             choices = levels[species]
             low, high = min(choices), max(choices)
             if len(choices) != high - low + 1:
@@ -447,7 +485,8 @@ def wild_sources(engine, tables):
             else:
                 level_text = str(low) if low == high else f"{low}–{high}"
             prefix = f"{method}, " if method else ""
-            sources[species].append((badges, f"{names[section]} ({prefix}Lv. {level_text}, {rate}%)"))
+            form_text = f"{form} form, " if form else ""
+            sources[entry].append((badges, f"{names[section]} ({form_text}{prefix}Lv. {level_text}, {rate}%)"))
     return sources
 
 
@@ -478,12 +517,19 @@ def render(engine, game, order, starters, tables, source_stages):
     held_evo_items = set(re.findall(r"\[(ITEM_\w+)\]\s*=\s*\{[^}]*\.fieldUseFunc\s*=\s*EVO_HELD_ITEM_FIELD_FUNC",
                                     (engine / "src/data/items.h").read_text()))
     species_ids = {aliases.get(species, species): species for species in order}
-    forms = {species: (base, name) for species, (base, name) in FORMS.items() if base in order}
+    for entry, form in FORM_ONLY.items():
+        if entry in order:
+            del species_ids[aliases.get(entry, entry)]
+            species_ids[form] = entry
+    forms = {species: (base, name) for species, (base, name) in {**FORMS, **REGIONAL_FORMS}.items() if base in order}
+    form_parents = {form: base for form, (base, _) in REGIONAL_FORMS.items()
+                    if base in order and form not in species_ids and form in blocks}
     names = {}
     incoming = defaultdict(list)
-    for source, species in {**species_ids, **{form: form for form in OTHER_EVOLUTION_PARENTS}}.items():
+    for source, species in {**species_ids, **{form: form for form in OTHER_EVOLUTION_PARENTS}, **form_parents}.items():
         block = blocks[source]
-        names[species] = OTHER_EVOLUTION_PARENTS.get(species) or SPECIES_NAME.search(block)[1]
+        if source not in form_parents:
+            names[species] = OTHER_EVOLUTION_PARENTS.get(species) or SPECIES_NAME.search(block)[1]
         for method, parameter, target, conditions in meridian_evolution_steps(block):
             if method == "EVO_NONE":
                 continue
@@ -565,7 +611,7 @@ def render(engine, game, order, starters, tables, source_stages):
         "- Wild percentages describe species selection after an encounter starts. Fishing odds are per rod. Locations list a time of day wherever a table varies.",
         "- Friendship and time requirements use the pinned engine's rules. Time-dependent evolutions require a working in-game clock.",
         "- Earliest stages apply to each entry individually. To collect all the Eeveelutions, breed Peta's Eevee or one of its evolutions at the Clayturn Day Care. The outside keeper gives one Ditto after the Hall of Fame. Ditto is outside the regional list. Link trades are unavailable.",
-        "- Wild Wooper and Zigzagoon are their original forms. Wild Shellos are West Sea. Maren trades East Sea Shellos, which evolves into East Sea Gastrodon at Lv. 30. Own Tempo Rockruff and Dusk Lycanroc have no fresh-save source.",
+        "- Regional forms count toward their species' entries and are listed with their form. Shellos west of Bellmouth are West Sea, and from Foghorn Walk on they are East Sea. Alolan Raichu comes from a Thunder Stone used at Gull's Rest. A Gull's Rest hiker gives an Own Tempo Rockruff after the Hall of Fame, the only route to Dusk Lycanroc.",
         "- King's Rock, Razor Claw, Deep Sea Tooth and Deep Sea Scale are in stock. Their evolution targets are outside the regional list.",
         *(["- The prepared engine disables Bag use for trade-held evolution items. The Reaper Cloth and Dragon Scale are obtainable, with Dusknoir and Kingdra still unavailable."]
           if held_item_mode[1] == "FALSE" else []),
@@ -584,7 +630,9 @@ def render(engine, game, order, starters, tables, source_stages):
             action = f"{names[rule.parent]} → {rule.form + ' form, ' if rule.form else ''}{rule.description}"
             if rule.item and rule.item in items:
                 action += f" ({items[rule.item][1]})"
-            if rule.earliest(0, items) is None or (rule.parent not in reachable and rule.parent not in legacy):
+            if rule.parent == "ROCKRUFF_OWN_TEMPO":
+                action += " (Own Tempo Rockruff: Gull's Rest Heights hiker, one-time Lv. 24 gift after the Hall of Fame)"
+            elif rule.earliest(0, items) is None or (rule.parent not in reachable and rule.parent not in legacy):
                 action += " (unavailable here)"
             details.append(action)
         if species in reachable:

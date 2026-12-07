@@ -45,3 +45,12 @@ script MeridianNewmoonIslet_LumBerry {
 script MeridianNewmoonIslet_LandingSupply {
     finditem(ITEM_MAX_ETHER)
 }
+
+// FB58: postgame Mega Stone.
+script MeridianNewmoonIslet_AbsoliteZ {
+    finditem(ITEM_ABSOLITE_Z)
+}
+
+script MeridianNewmoonIslet_Sablenite {
+    finditem(ITEM_SABLENITE)
+}

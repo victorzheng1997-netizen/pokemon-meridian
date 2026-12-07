@@ -113,3 +113,11 @@ script MeridianGullsRestHarbor_OwGullsharborPelipper {
     waitmoncry
     release
 }
+
+// FB58: Alolan Raichu hint. Gull's Rest counts as Alola for evolutions.
+script MeridianGullsRestHarbor_Islander {
+    lock
+    faceplayer
+    msgbox(format("Back on my home island, a Pikachu that touches a THUNDER STONE becomes a different RAICHU. It surfs along on its tail!\pFunny thing is, it works here at GULL'S REST too. Must be the sea air."))
+    release
+}

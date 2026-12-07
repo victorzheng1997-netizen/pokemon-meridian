@@ -13,6 +13,14 @@ script MeridianLab_Sedge {
     faceplayer
     if (flag(FLAG_IS_CHAMPION) && !flag(FLAG_MERIDIAN_SURVEY_LOG_RECEIVED)) {
         call(MeridianLab_Survey)
+        if (flag(FLAG_MERIDIAN_SURVEY_LOG_RECEIVED)) {
+            call(MeridianLab_MegaRing)
+        }
+        release
+        end
+    }
+    if (flag(FLAG_IS_CHAMPION) && !flag(FLAG_MERIDIAN_MEGA_RING_RECEIVED)) {
+        call(MeridianLab_MegaRing)
         release
         end
     }
@@ -403,3 +411,46 @@ script MeridianGift_GiveEgg {
     setvar(VAR_RESULT, TRUE)
     return
 }
+
+// FB58: the Mega Ring after the Hall of Fame, the starter's stone, and one more stone of the player's choice.
+script(local) MeridianLab_MegaRing {
+    msgbox(format("LARCH: Oh! Before I forget. A colleague overseas sent me this for our CHAMPION. It's called a MEGA RING.\pIf a Pokémon holds the right MEGA STONE, the ring lets it MEGA EVOLVE in battle. Just once per battle, mind you!"))
+    giveitem(ITEM_MEGA_RING)
+    if (var(VAR_RESULT) != TRUE) {
+        msgbox(format("LARCH: Your Bag is full! Make a little room, and I'll keep it safe till then."))
+        return
+    }
+    setflag(FLAG_MERIDIAN_MEGA_RING_RECEIVED)
+    switch (var(VAR_MERIDIAN_STARTER_CHOICE)) {
+        case MERIDIAN_STARTER_FENNEKIN:
+            msgbox(format("LARCH: This stone came in the same box. It's for Delphox, your very first partner!"))
+            giveitem(ITEM_DELPHOXITE)
+        case MERIDIAN_STARTER_FROAKIE:
+            msgbox(format("LARCH: This stone came in the same box. It's for Greninja, your very first partner!"))
+            giveitem(ITEM_GRENINJITE)
+            msgbox(format("LARCH: One catch. A Greninja with Battle Bond already has a power of its own, so it can't MEGA EVOLVE."))
+        case MERIDIAN_STARTER_TURTWIG:
+            msgbox(format("LARCH: Torterra has no MEGA STONE, I'm afraid. Not yet, anyway!"))
+    }
+    msgbox(format("LARCH: And you can pick one more. I could never decide which one I liked best!"))
+    setvar(VAR_RESULT, MULTI_B_PRESSED)
+    while (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        message(format("Which MEGA STONE will you take?"))
+        waitmessage
+        dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, MeridianLab_Tyranitarite, MeridianLab_Garchompite, MeridianLab_Salamencite)
+    }
+    switch (var(VAR_RESULT)) {
+        case 0:
+            giveitem(ITEM_TYRANITARITE)
+        case 1:
+            giveitem(ITEM_GARCHOMPITE)
+        default:
+            giveitem(ITEM_SALAMENCITE)
+    }
+    msgbox(format("LARCH: There are more stones out there. The collector at the GULL'S REST CLINIC trades in them, and a few rare ones are hidden around the islands."))
+    return
+}
+
+text MeridianLab_Tyranitarite { "Tyranitarite" }
+text MeridianLab_Garchompite { "Garchompite" }
+text MeridianLab_Salamencite { "Salamencite" }

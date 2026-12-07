@@ -25,6 +25,7 @@ mart MeridianSleetfoldClinic_Stock {
     ITEM_FULL_HEAL
     ITEM_SUPER_REPEL
     ITEM_MAX_REPEL
+    ITEM_ICE_STONE
 }
 
 script MeridianSleetfoldClinic_Clerk {

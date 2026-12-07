@@ -156,6 +156,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianRoute17FarwaterShoals_RareCandy",
       "flag": "FLAG_MERIDIAN_FARWATER_RARE_CANDY"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_MEGA_SHARPEDONITE",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 10,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianRoute17FarwaterShoals_Sharpedonite",
+      "flag": "FLAG_ITEM_MERIDIAN_MEGA_SHARPEDONITE"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_MEGA_GYARADOSITE",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 25,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianRoute17FarwaterShoals_Gyaradosite",
+      "flag": "FLAG_ITEM_MERIDIAN_MEGA_GYARADOSITE"
     }
   ],
   "warp_events": [],

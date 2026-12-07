@@ -66,6 +66,7 @@ LENGTH_BANK_FIELD = "meridianLengthFlags"
 RELAY_FLAG_END = 0x9DF
 RELAY_SWITCH_VAR = "VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH"
 RELAY_SWITCH_FIELD = "copperholdLastSwitch"
+DEXNAV_EXTRA_FIELD = "dexNavSearchLevelsExtra"
 SAVED_STRUCTS = """
     SaveBlock1 SaveBlock2 SaveBlock3 PokemonStorage Bag ItemSlot Pokemon BoxPokemon
     PokemonSubstruct0 PokemonSubstruct1 PokemonSubstruct2 PokemonSubstruct3
@@ -568,6 +569,24 @@ def with_relay_storage(locked):
     }
 
 
+def with_dexnav_extra(locked, block):
+    """FB58 appends DexNav search levels for regional numbers past 255 after the SaveBlock3 tail."""
+    old = locked["structures"]["SaveBlock3"]
+    used, limit, spare = locked["flash"]["budgets"]["SaveBlock3"]
+    offset, width = block["fields"][DEXNAV_EXTRA_FIELD]
+    old_end = max(start + size for start, size in old["fields"].values())
+    added = block["size"] - used
+    if old["size"] != used or offset < old_end or offset + width > block["size"] or added > spare:
+        raise ValueError("The DexNav overflow must follow the FB57 SaveBlock3 tail within the spare bytes")
+    structures = locked["structures"] | {
+        "SaveBlock3": {"size": block["size"], "fields": old["fields"] | {DEXNAV_EXTRA_FIELD: [offset, width]}},
+    }
+    flash = locked["flash"] | {"budgets": locked["flash"]["budgets"] | {
+        "SaveBlock3": [block["size"], limit, spare - added],
+    }}
+    return locked | {"structures": structures, "flash": flash}
+
+
 def changes(locked, current):
     """Compare existing entries and check additions against released ID tails."""
     if locked.get("schema") != current.get("schema"):
@@ -580,6 +599,10 @@ def changes(locked, current):
     if (locked["constants"].get("MERIDIAN_LENGTH_FLAGS_END") == 0x99F
             and current["constants"].get("MERIDIAN_LENGTH_FLAGS_END") == RELAY_FLAG_END):
         locked = with_relay_storage(locked)
+    block = current.get("structures", {}).get("SaveBlock3", {})
+    if (DEXNAV_EXTRA_FIELD in block.get("fields", {})
+            and DEXNAV_EXTRA_FIELD not in locked["structures"]["SaveBlock3"]["fields"]):
+        locked = with_dexnav_extra(locked, block)
     gym_exceptions = set(current.get("gym_walkability_exceptions", ()))
     if not set(locked.get("gym_walkability_exceptions", ())) <= gym_exceptions <= GYM_WALKABILITY_EXCEPTIONS:
         errors.append("gym_walkability_exceptions: unexpected or removed Gym exemption")
@@ -712,7 +735,8 @@ def changes(locked, current):
             else:
                 mapping(key, old, new, lambda name, value: index(value) not in taken and at_end(name, value))
         elif key in {"regional_dex", "tmhm_items"}:
-            limit = (locked["structures"]["SaveBlock3"]["fields"]["dexNavSearchLevels"][1]
+            fields = locked["structures"]["SaveBlock3"]["fields"]
+            limit = (fields["dexNavSearchLevels"][1] + fields.get(DEXNAV_EXTRA_FIELD, (0, 0))[1]
                      if key == "regional_dex" else None)
             prefix(key, old, new, limit=limit)
         elif key == "local_id_constants":

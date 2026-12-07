@@ -13,6 +13,9 @@ import shutil
 import struct
 import subprocess
 import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from availability import dex_entry  # noqa: E402  (regional forms count toward their species' entry)
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1102,7 +1105,7 @@ def validate_dex(source_maps, badge_stages):
             rates = Counter()
             for slot, weight in zip(slots, weights):
                 species = slot["species"].removeprefix("SPECIES_")
-                require(species in roster, f"{area.name}: {species} absent from regional Pokédex")
+                require(dex_entry(species) in roster, f"{area.name}: {species} absent from regional Pokédex")
                 require(1 <= slot["min_level"] <= slot["max_level"] <= 100, f"{area.name}: invalid encounter level")
                 rates[species] += weight
             require(max(rates.values()) <= 25, f"{area.name}: land species exceeds 25%")
@@ -1115,7 +1118,7 @@ def validate_dex(source_maps, badge_stages):
             summary = ", ".join(f"{species} {rate}%" for species, rate in rates.most_common())
             print(f"{area.name} ({period + ', ' if period else ''}{levels}): {summary}")
     catchable_before_badge = {
-        slot["species"].removeprefix("SPECIES_")
+        dex_entry(slot["species"].removeprefix("SPECIES_"))
         for _, badges, slots, _, _ in reachable_tables if badges == 0
         for slot in slots
     }
@@ -1167,7 +1170,7 @@ def validate_dex(source_maps, badge_stages):
                     f"{area.name}: invalid Surf table")
             rates = Counter()
             for slot, weight in zip(slots, surf_weights):
-                require(slot["species"].removeprefix("SPECIES_") in roster
+                require(dex_entry(slot["species"].removeprefix("SPECIES_")) in roster
                         and 1 <= slot["min_level"] <= slot["max_level"] <= 100,
                         f"{area.name}: invalid Surf slot {slot}")
                 rates[slot["species"]] += weight
@@ -1191,7 +1194,7 @@ def validate_dex(source_maps, badge_stages):
             require(1 <= table["encounter_rate"] <= 100
                     and len(slots) == len(fishing["encounter_rates"]), f"{area.name}: invalid fishing table")
             for slot in slots:
-                require(slot["species"].removeprefix("SPECIES_") in roster
+                require(dex_entry(slot["species"].removeprefix("SPECIES_")) in roster
                         and 1 <= slot["min_level"] <= slot["max_level"] <= 100,
                         f"{area.name}: invalid fishing slot {slot}")
             for rod, indices in fishing["groups"].items():

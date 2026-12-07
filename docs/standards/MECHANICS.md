@@ -44,6 +44,11 @@ Use Generation 9 battle mechanics by default wherever the pinned `pokeemerald-ex
 - **Battle Bond.** The original Lv. 5 Froakie met at the Breakwater can evolve into Battle Bond Greninja if it has Protean as Frogadier. The form uses the Gen 7 Ash-Greninja transformation. A Torrent starter keeps Torrent as Greninja. Larch's later Froakie gift keeps its chosen ability through Greninja.
 - **Mudkip line.** The hidden ability in slot 2 of Mudkip, Marshtomp and base Swampert is Swift Swim in place of Damp. Victor chose it to make the line's hidden ability a direct option on rain teams, using Mega Swampert's official ability and the engine's ordinary rain effect. Torrent remains the normal ability. The change applies wherever those species use slot 2, including gifts, evolution and DexNav. Saved Pokémon retain their slot, so an existing slot-2 Pokémon in this line resolves to Swift Swim.
 
+### Postgame Mega Evolution and form evolutions (Victor, 2026-12-07)
+
+- **Mega Evolution.** Gen 9 has no Mega Evolution. Victor approved it for the postgame only. Larch gives the Mega Ring after the Hall of Fame, so no main-game battle can use it, and only Rematch Hall trainers hold Mega Stones. The engine's Gen 9 rules otherwise apply: one Mega per trainer per battle, and Mega Evolution can't combine with another gimmick. Battle Bond Greninja keeps its own transformation and can't Mega Evolve. Rayquaza Mega Evolves through Dragon Ascent, taught at Gull's Rest Heights.
+- **Alolan Raichu.** The engine evolves Pikachu into Alolan Raichu only in Alola. Meridian treats Gull's Rest as Alola for evolution checks, so a Thunder Stone used there gives Alolan Raichu. The same check affects no other species in the regional Pokédex.
+
 ### Trainer held-item theft
 
 The pinned engine sets `B_RETURN_STOLEN_NPC_ITEMS` to `GEN_LATEST` (Gen 9). Meridian tracks each original player item and the NPC origin of borrowed items through exchanges, theft, consumption and Recycle in trainer battles. Borrowed items work during battle and leave the player's party at battle end. The original holders recover their non-Berry items and any intact original Berries. A Berry still consumed when the battle ends stays consumed. Wild item handling follows the engine's existing rules.

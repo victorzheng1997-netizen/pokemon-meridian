@@ -116,3 +116,12 @@ text MeridianRoute17FarwaterShoals_NelleIntro {
 text MeridianRoute17FarwaterShoals_NelleLost {
     format("I hope I didn't splash you too much.")
 }
+
+// FB58: postgame Mega Stone.
+script MeridianRoute17FarwaterShoals_Sharpedonite {
+    finditem(ITEM_SHARPEDONITE)
+}
+
+script MeridianRoute17FarwaterShoals_Gyaradosite {
+    finditem(ITEM_GYARADOSITE)
+}

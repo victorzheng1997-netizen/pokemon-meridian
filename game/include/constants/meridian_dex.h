@@ -256,9 +256,19 @@
     F(NUZLEAF) \
     F(SHIFTRY) \
     F(PETILIL) \
-    F(LILLIGANT)
+    F(LILLIGANT) \
+    F(CLODSIRE) \
+    F(OBSTAGOON) \
+    F(VULPIX) \
+    F(NINETALES) \
+    F(SANDSHREW) \
+    F(SANDSLASH) \
+    F(DARUMAKA) \
+    F(DARMANITAN) \
+    F(SNEASEL) \
+    F(SNEASLER)
 
 // Planning numbers stay outside the live dex until their entries are registered.
-#define MERIDIAN_DEX_EXPECTED_COUNT 254
+#define MERIDIAN_DEX_EXPECTED_COUNT 264
 
 #endif

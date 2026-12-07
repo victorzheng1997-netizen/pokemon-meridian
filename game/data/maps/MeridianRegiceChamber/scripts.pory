@@ -27,3 +27,8 @@ script MeridianRegiceChamber_Regice {
     }
     release
 }
+
+// FB58: postgame Mega Stone.
+script MeridianRegiceChamber_Glalitite {
+    finditem(ITEM_GLALITITE)
+}

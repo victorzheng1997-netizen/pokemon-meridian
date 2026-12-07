@@ -62,3 +62,8 @@ script MeridianSalvageBargeHold_Device {
     }
     releaseall
 }
+
+// FB58: postgame Mega Stone.
+script MeridianSalvageBargeHold_Mawilite {
+    finditem(ITEM_MAWILITE)
+}

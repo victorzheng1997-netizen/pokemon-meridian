@@ -151,3 +151,12 @@ script MeridianSalvageRig_OwRigKellSwampert {
     waitmoncry
     release
 }
+
+// FB58: postgame Mega Stone.
+script MeridianSalvageRig_Barbaracite {
+    finditem(ITEM_BARBARACITE)
+}
+
+script MeridianSalvageRig_Excadrite {
+    finditem(ITEM_EXCADRITE)
+}

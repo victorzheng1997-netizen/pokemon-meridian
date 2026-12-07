@@ -86948,3 +86948,1083 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
  - Aurora Beam
  - Bug Buzz
  - Mist
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1795,6 +1795,22 @@
+ #define FLAG_ITEM_MERIDIAN_VR_DEPTHS_RARE_CANDY                  0x9C2
+ #define FLAG_ITEM_MERIDIAN_VR_DEPTHS_MAX_ETHER                   0x9C3
+ #define FLAG_HIDDEN_ITEM_MERIDIAN_VR_DEPTHS_MAX_REVIVE           0x9C4
++// FB58: Mega Ring, form gifts and the postgame Mega Stone pickups.
++#define FLAG_MERIDIAN_MEGA_RING_RECEIVED                         0x9C5
++#define FLAG_MERIDIAN_GIFT_OWN_TEMPO_ROCKRUFF                    0x9C6
++#define FLAG_MERIDIAN_GIFT_ETERNAL_FLOETTE                       0x9C7
++#define FLAG_ITEM_MERIDIAN_MEGA_AGGRONITE                        0x9C8
++#define FLAG_ITEM_MERIDIAN_MEGA_GLALITITE                        0x9C9
++#define FLAG_ITEM_MERIDIAN_MEGA_METAGROSSITE                     0x9CA
++#define FLAG_ITEM_MERIDIAN_MEGA_BARBARACITE                      0x9CB
++#define FLAG_ITEM_MERIDIAN_MEGA_EXCADRITE                        0x9CC
++#define FLAG_ITEM_MERIDIAN_MEGA_MAWILITE                         0x9CD
++#define FLAG_ITEM_MERIDIAN_MEGA_ABSOLITE_Z                       0x9CE
++#define FLAG_ITEM_MERIDIAN_MEGA_SABLENITE                        0x9CF
++#define FLAG_ITEM_MERIDIAN_MEGA_SHARPEDONITE                     0x9D0
++#define FLAG_ITEM_MERIDIAN_MEGA_GYARADOSITE                      0x9D1
++#define FLAG_ITEM_MERIDIAN_MEGA_LUCARIONITE_Z                    0x9D2
++#define FLAG_ITEM_MERIDIAN_MEGA_GARCHOMPITE_Z                    0x9D3
+ 
+ // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+ #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/src/data/items.h b/src/data/items.h
+--- a/src/data/items.h
++++ b/src/data/items.h
+@@ -5672,7 +5672,7 @@
+     [ITEM_CHARIZARDITE_X] =
+     {
+         .name = ITEM_NAME("Charizardite X"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -5690,7 +5690,7 @@
+     [ITEM_CHARIZARDITE_Y] =
+     {
+         .name = ITEM_NAME("Charizardite Y"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -5852,7 +5852,7 @@
+     [ITEM_GYARADOSITE] =
+     {
+         .name = ITEM_NAME("Gyaradosite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6014,7 +6014,7 @@
+     [ITEM_TYRANITARITE] =
+     {
+         .name = ITEM_NAME("Tyranitarite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6032,7 +6032,7 @@
+     [ITEM_SCEPTILITE] =
+     {
+         .name = ITEM_NAME("Sceptilite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6050,7 +6050,7 @@
+     [ITEM_BLAZIKENITE] =
+     {
+         .name = ITEM_NAME("Blazikenite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6068,7 +6068,7 @@
+     [ITEM_SWAMPERTITE] =
+     {
+         .name = ITEM_NAME("Swampertite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6086,7 +6086,7 @@
+     [ITEM_GARDEVOIRITE] =
+     {
+         .name = ITEM_NAME("Gardevoirite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6104,7 +6104,7 @@
+     [ITEM_SABLENITE] =
+     {
+         .name = ITEM_NAME("Sablenite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6122,7 +6122,7 @@
+     [ITEM_MAWILITE] =
+     {
+         .name = ITEM_NAME("Mawilite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6140,7 +6140,7 @@
+     [ITEM_AGGRONITE] =
+     {
+         .name = ITEM_NAME("Aggronite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6176,7 +6176,7 @@
+     [ITEM_MANECTITE] =
+     {
+         .name = ITEM_NAME("Manectite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6194,7 +6194,7 @@
+     [ITEM_SHARPEDONITE] =
+     {
+         .name = ITEM_NAME("Sharpedonite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6212,7 +6212,7 @@
+     [ITEM_CAMERUPTITE] =
+     {
+         .name = ITEM_NAME("Cameruptite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6230,7 +6230,7 @@
+     [ITEM_ALTARIANITE] =
+     {
+         .name = ITEM_NAME("Altarianite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6266,7 +6266,7 @@
+     [ITEM_ABSOLITE] =
+     {
+         .name = ITEM_NAME("Absolite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6284,7 +6284,7 @@
+     [ITEM_GLALITITE] =
+     {
+         .name = ITEM_NAME("Glalitite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6302,7 +6302,7 @@
+     [ITEM_SALAMENCITE] =
+     {
+         .name = ITEM_NAME("Salamencite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6320,7 +6320,7 @@
+     [ITEM_METAGROSSITE] =
+     {
+         .name = ITEM_NAME("Metagrossite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6392,7 +6392,7 @@
+     [ITEM_GARCHOMPITE] =
+     {
+         .name = ITEM_NAME("Garchompite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6410,7 +6410,7 @@
+     [ITEM_LUCARIONITE] =
+     {
+         .name = ITEM_NAME("Lucarionite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6428,7 +6428,7 @@
+     [ITEM_ABOMASITE] =
+     {
+         .name = ITEM_NAME("Abomasite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6446,7 +6446,7 @@
+     [ITEM_GALLADITE] =
+     {
+         .name = ITEM_NAME("Galladite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6536,7 +6536,7 @@
+     [ITEM_STARMINITE] =
+     {
+         .name = ITEM_NAME("Starminite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6554,7 +6554,7 @@
+     [ITEM_DRAGONINITE] =
+     {
+         .name = ITEM_NAME("Dragoninite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6626,7 +6626,7 @@
+     [ITEM_FROSLASSITE] =
+     {
+         .name = ITEM_NAME("Froslassite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6662,7 +6662,7 @@
+     [ITEM_EXCADRITE] =
+     {
+         .name = ITEM_NAME("Excadrite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6680,7 +6680,7 @@
+     [ITEM_SCOLIPITE] =
+     {
+         .name = ITEM_NAME("Scolipite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6734,7 +6734,7 @@
+     [ITEM_CHANDELURITE] =
+     {
+         .name = ITEM_NAME("Chandelurite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6770,7 +6770,7 @@
+     [ITEM_DELPHOXITE] =
+     {
+         .name = ITEM_NAME("Delphoxite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6788,7 +6788,7 @@
+     [ITEM_GRENINJITE] =
+     {
+         .name = ITEM_NAME("Greninjite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6824,7 +6824,7 @@
+     [ITEM_FLOETTITE] =
+     {
+         .name = ITEM_NAME("Floettite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -6860,7 +6860,7 @@
+     [ITEM_BARBARACITE] =
+     {
+         .name = ITEM_NAME("Barbaracite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -7022,7 +7022,7 @@
+     [ITEM_RAICHUNITE_X] =
+     {
+         .name = ITEM_NAME("Raichunite X"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -7040,7 +7040,7 @@
+     [ITEM_RAICHUNITE_Y] =
+     {
+         .name = ITEM_NAME("Raichunite Y"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -7076,7 +7076,7 @@
+     [ITEM_ABSOLITE_Z] =
+     {
+         .name = ITEM_NAME("Absolite Z"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -7094,7 +7094,7 @@
+     [ITEM_STARAPTITE] =
+     {
+         .name = ITEM_NAME("Staraptite"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -7112,7 +7112,7 @@
+     [ITEM_GARCHOMPITE_Z] =
+     {
+         .name = ITEM_NAME("Garchompite Z"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+@@ -7130,7 +7130,7 @@
+     [ITEM_LUCARIONITE_Z] =
+     {
+         .name = ITEM_NAME("Lucarionite Z"),
+-        .price = 0,
++        .price = 10000,
+         .holdEffect = HOLD_EFFECT_MEGA_STONE,
+         .description = COMPOUND_STRING(
+             "This stone enables\n"
+diff --git a/src/data/pokemon/special_movesets.json b/src/data/pokemon/special_movesets.json
+--- a/src/data/pokemon/special_movesets.json
++++ b/src/data/pokemon/special_movesets.json
+@@ -32,6 +32,6 @@
+     ],
+   "extraTutors":
+     [
+-      
++      "MOVE_DRAGON_ASCENT"
+     ]
+ }
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -14583,7 +14583,7 @@
+ - Earthquake
+ - Heavy Slam
+ 
+-Barbaracle
++Barbaracle @ Barbaracite
+ Level: 61
+ Ability: Tough Claws
+ - Razor Shell
+@@ -14703,7 +14703,7 @@
+ - Rapid Spin
+ - Earthquake
+ 
+-Chandelure @ Sitrus Berry
++Chandelure @ Chandelurite
+ Level: 65
+ Ability: Flash Fire
+ - Flamethrower
+@@ -14829,7 +14829,7 @@
+ - Super Fang
+ - Protect
+ 
+-Manectric
++Manectric @ Manectite
+ Level: 65
+ Ability: Lightning Rod
+ - Flamethrower
+@@ -14885,7 +14885,7 @@
+ - Swords Dance
+ - Roost
+ 
+-Staraptor @ Sitrus Berry
++Staraptor @ Staraptite
+ Level: 68
+ Ability: Intimidate
+ - Brave Bird
+@@ -14925,7 +14925,7 @@
+ - Freeze-Dry
+ - Mirror Coat
+ 
+-Froslass
++Froslass @ Froslassite
+ Level: 67
+ Ability: Cursed Body
+ - Shadow Ball
+@@ -14965,13 +14965,13 @@
+ - Quick Attack
+ - Double-Edge
+ 
+-Magnezone
++Gardevoir @ Gardevoirite
+ Level: 67
+-Ability: Sturdy
+-- Discharge
+-- Flash Cannon
+-- Light Screen
+-- Thunder Wave
++Ability: Trace
++- Moonblast
++- Psychic
++- Calm Mind
++- Mystical Fire
+ 
+ Roserade
+ Level: 68
+@@ -15084,13 +15084,13 @@
+ - Quick Attack
+ - Double-Edge
+ 
+-Magnezone
++Gardevoir @ Gardevoirite
+ Level: 67
+-Ability: Sturdy
+-- Discharge
+-- Flash Cannon
+-- Light Screen
+-- Thunder Wave
++Ability: Trace
++- Moonblast
++- Psychic
++- Calm Mind
++- Mystical Fire
+ 
+ Roserade
+ Level: 68
+@@ -21939,7 +21939,7 @@
+ - Body Slam
+ - Ice Shard
+ 
+-Metagross @ Sitrus Berry
++Metagross @ Metagrossite
+ Level: 70
+ Ability: Clear Body
+ - Meteor Mash
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -36728,6 +36728,75 @@
+                 "min_level": 25,
+                 "max_level": 28,
+                 "species": "SPECIES_DEWPIDER"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_BRACKISH",
++          "base_label": "gMeridianBrackish_Night",
++          "land_mons": {
++            "encounter_rate": 20,
++            "mons": [
++              {
++                "min_level": 3,
++                "max_level": 5,
++                "species": "SPECIES_WINGULL"
++              },
++              {
++                "min_level": 4,
++                "max_level": 6,
++                "species": "SPECIES_ZIGZAGOON_GALAR"
++              },
++              {
++                "min_level": 2,
++                "max_level": 3,
++                "species": "SPECIES_DEWPIDER"
++              },
++              {
++                "min_level": 3,
++                "max_level": 5,
++                "species": "SPECIES_WURMPLE"
++              },
++              {
++                "min_level": 4,
++                "max_level": 6,
++                "species": "SPECIES_POOCHYENA"
++              },
++              {
++                "min_level": 3,
++                "max_level": 5,
++                "species": "SPECIES_SURSKIT"
++              },
++              {
++                "min_level": 3,
++                "max_level": 5,
++                "species": "SPECIES_SKWOVET"
++              },
++              {
++                "min_level": 3,
++                "max_level": 4,
++                "species": "SPECIES_WOOPER"
++              },
++              {
++                "min_level": 3,
++                "max_level": 4,
++                "species": "SPECIES_NINCADA"
++              },
++              {
++                "min_level": 3,
++                "max_level": 4,
++                "species": "SPECIES_LOTAD"
++              },
++              {
++                "min_level": 3,
++                "max_level": 4,
++                "species": "SPECIES_PICHU"
++              },
++              {
++                "min_level": 4,
++                "max_level": 4,
++                "species": "SPECIES_AZURILL"
+               }
+             ]
+           }
+@@ -37540,7 +37609,7 @@
+               {
+                 "min_level": 15,
+                 "max_level": 17,
+-                "species": "SPECIES_DEWPIDER"
++                "species": "SPECIES_WOOPER_PALDEA"
+               },
+               {
+                 "min_level": 15,
+@@ -37689,7 +37758,7 @@
+               {
+                 "min_level": 20,
+                 "max_level": 22,
+-                "species": "SPECIES_ROGGENROLA"
++                "species": "SPECIES_GEODUDE_ALOLA"
+               },
+               {
+                 "min_level": 20,
+@@ -37763,7 +37832,7 @@
+               {
+                 "min_level": 20,
+                 "max_level": 22,
+-                "species": "SPECIES_GROWLITHE"
++                "species": "SPECIES_GROWLITHE_HISUI"
+               },
+               {
+                 "min_level": 22,
+@@ -37867,7 +37936,7 @@
+               {
+                 "min_level": 33,
+                 "max_level": 36,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 35,
+@@ -37897,7 +37966,7 @@
+               {
+                 "min_level": 26,
+                 "max_level": 29,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 26,
+@@ -37917,7 +37986,7 @@
+               {
+                 "min_level": 32,
+                 "max_level": 35,
+-                "species": "SPECIES_GASTRODON"
++                "species": "SPECIES_GASTRODON_EAST"
+               },
+               {
+                 "min_level": 32,
+@@ -37928,6 +37997,75 @@
+                 "min_level": 35,
+                 "max_level": 35,
+                 "species": "SPECIES_BINACLE"
++              }
++            ]
++          }
++        },
++        {
++          "map": "MAP_MERIDIAN_FOGHORN_WALK",
++          "base_label": "gMeridianFoghornWalk_Night",
++          "land_mons": {
++            "encounter_rate": 18,
++            "mons": [
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_ELECTRIKE"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_WINGULL"
++              },
++              {
++                "min_level": 23,
++                "max_level": 25,
++                "species": "SPECIES_CHEWTLE"
++              },
++              {
++                "min_level": 24,
++                "max_level": 26,
++                "species": "SPECIES_LOMBRE"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_MISDREAVUS"
++              },
++              {
++                "min_level": 25,
++                "max_level": 27,
++                "species": "SPECIES_SHROOMISH"
++              },
++              {
++                "min_level": 24,
++                "max_level": 26,
++                "species": "SPECIES_TAILLOW"
++              },
++              {
++                "min_level": 24,
++                "max_level": 26,
++                "species": "SPECIES_DRIFLOON"
++              },
++              {
++                "min_level": 24,
++                "max_level": 26,
++                "species": "SPECIES_LINOONE_GALAR"
++              },
++              {
++                "min_level": 25,
++                "max_level": 27,
++                "species": "SPECIES_DUSKULL"
++              },
++              {
++                "min_level": 25,
++                "max_level": 28,
++                "species": "SPECIES_ELECTRIKE"
++              },
++              {
++                "min_level": 25,
++                "max_level": 26,
++                "species": "SPECIES_GLIGAR"
+               }
+             ]
+           }
+@@ -37969,9 +38107,9 @@
+                 "species": "SPECIES_VOLTORB"
+               },
+               {
+-                "min_level": 29,
+-                "max_level": 31,
+-                "species": "SPECIES_DRILBUR"
++                "min_level": 28,
++                "max_level": 30,
++                "species": "SPECIES_GRIMER_ALOLA"
+               },
+               {
+                 "min_level": 28,
+@@ -37991,7 +38129,7 @@
+               {
+                 "min_level": 28,
+                 "max_level": 30,
+-                "species": "SPECIES_MAGNEMITE"
++                "species": "SPECIES_GRAVELER_ALOLA"
+               },
+               {
+                 "min_level": 28,
+@@ -38093,9 +38231,9 @@
+                 "species": "SPECIES_VOLTORB"
+               },
+               {
+-                "min_level": 29,
+-                "max_level": 31,
+-                "species": "SPECIES_DRILBUR"
++                "min_level": 28,
++                "max_level": 30,
++                "species": "SPECIES_GRIMER_ALOLA"
+               },
+               {
+                 "min_level": 28,
+@@ -38115,7 +38253,7 @@
+               {
+                 "min_level": 28,
+                 "max_level": 30,
+-                "species": "SPECIES_MAGNEMITE"
++                "species": "SPECIES_GRAVELER_ALOLA"
+               },
+               {
+                 "min_level": 28,
+@@ -38376,8 +38514,8 @@
+               },
+               {
+                 "min_level": 34,
+-                "max_level": 38,
+-                "species": "SPECIES_CORVISQUIRE"
++                "max_level": 37,
++                "species": "SPECIES_VOLTORB_HISUI"
+               },
+               {
+                 "min_level": 34,
+@@ -38520,8 +38658,8 @@
+               },
+               {
+                 "min_level": 37,
+-                "max_level": 42,
+-                "species": "SPECIES_SWINUB"
++                "max_level": 40,
++                "species": "SPECIES_DARUMAKA_GALAR"
+               },
+               {
+                 "min_level": 37,
+@@ -38551,7 +38689,7 @@
+               {
+                 "min_level": 37,
+                 "max_level": 39,
+-                "species": "SPECIES_VANILLISH"
++                "species": "SPECIES_SNEASEL_HISUI"
+               },
+               {
+                 "min_level": 38,
+@@ -38822,8 +38960,8 @@
+               },
+               {
+                 "min_level": 38,
+-                "max_level": 43,
+-                "species": "SPECIES_SWINUB"
++                "max_level": 41,
++                "species": "SPECIES_SANDSHREW_ALOLA"
+               },
+               {
+                 "min_level": 38,
+@@ -39514,7 +39652,7 @@
+               {
+                 "min_level": 22,
+                 "max_level": 25,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 22,
+@@ -39554,7 +39692,7 @@
+               {
+                 "min_level": 32,
+                 "max_level": 35,
+-                "species": "SPECIES_GASTRODON"
++                "species": "SPECIES_GASTRODON_EAST"
+               },
+               {
+                 "min_level": 32,
+@@ -39574,7 +39712,7 @@
+               {
+                 "min_level": 33,
+                 "max_level": 36,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 34,
+@@ -39584,7 +39722,7 @@
+               {
+                 "min_level": 35,
+                 "max_level": 38,
+-                "species": "SPECIES_GASTRODON"
++                "species": "SPECIES_GASTRODON_EAST"
+               },
+               {
+                 "min_level": 41,
+@@ -39631,9 +39769,9 @@
+                 "species": "SPECIES_SNOVER"
+               },
+               {
+-                "min_level": 40,
+-                "max_level": 42,
+-                "species": "SPECIES_SNORUNT"
++                "min_level": 39,
++                "max_level": 41,
++                "species": "SPECIES_VULPIX_ALOLA"
+               },
+               {
+                 "min_level": 41,
+@@ -39851,7 +39989,7 @@
+               {
+                 "min_level": 32,
+                 "max_level": 35,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 33,
+@@ -39876,7 +40014,7 @@
+               {
+                 "min_level": 22,
+                 "max_level": 25,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 22,
+@@ -39901,7 +40039,7 @@
+               {
+                 "min_level": 32,
+                 "max_level": 35,
+-                "species": "SPECIES_GASTRODON"
++                "species": "SPECIES_GASTRODON_EAST"
+               },
+               {
+                 "min_level": 32,
+@@ -39945,7 +40083,7 @@
+               {
+                 "min_level": 33,
+                 "max_level": 36,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 34,
+@@ -39955,7 +40093,7 @@
+               {
+                 "min_level": 35,
+                 "max_level": 38,
+-                "species": "SPECIES_GASTRODON"
++                "species": "SPECIES_GASTRODON_EAST"
+               }
+             ]
+           },
+@@ -39965,7 +40103,7 @@
+               {
+                 "min_level": 21,
+                 "max_level": 24,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 21,
+@@ -39985,7 +40123,7 @@
+               {
+                 "min_level": 26,
+                 "max_level": 29,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 34,
+@@ -40000,7 +40138,7 @@
+               {
+                 "min_level": 32,
+                 "max_level": 35,
+-                "species": "SPECIES_GASTRODON"
++                "species": "SPECIES_GASTRODON_EAST"
+               },
+               {
+                 "min_level": 32,
+@@ -40118,7 +40256,7 @@
+               {
+                 "min_level": 42,
+                 "max_level": 45,
+-                "species": "SPECIES_GASTRODON"
++                "species": "SPECIES_GASTRODON_EAST"
+               },
+               {
+                 "min_level": 42,
+@@ -40143,7 +40281,7 @@
+               {
+                 "min_level": 35,
+                 "max_level": 38,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 35,
+@@ -40168,7 +40306,7 @@
+               {
+                 "min_level": 45,
+                 "max_level": 48,
+-                "species": "SPECIES_GASTRODON"
++                "species": "SPECIES_GASTRODON_EAST"
+               },
+               {
+                 "min_level": 45,
+@@ -40222,7 +40360,7 @@
+               {
+                 "min_level": 47,
+                 "max_level": 48,
+-                "species": "SPECIES_GASTRODON"
++                "species": "SPECIES_GASTRODON_EAST"
+               }
+             ]
+           },
+@@ -40237,7 +40375,7 @@
+               {
+                 "min_level": 35,
+                 "max_level": 38,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 41,
+@@ -40252,7 +40390,7 @@
+               {
+                 "min_level": 38,
+                 "max_level": 41,
+-                "species": "SPECIES_SHELLOS"
++                "species": "SPECIES_SHELLOS_EAST"
+               },
+               {
+                 "min_level": 45,
+@@ -40262,7 +40400,7 @@
+               {
+                 "min_level": 45,
+                 "max_level": 48,
+-                "species": "SPECIES_GASTRODON"
++                "species": "SPECIES_GASTRODON_EAST"
+               },
+               {
+                 "min_level": 46,
+@@ -40920,7 +41058,7 @@
+               {
+                 "min_level": 24,
+                 "max_level": 30,
+-                "species": "SPECIES_LOTAD"
++                "species": "SPECIES_FLABEBE_BLUE"
+               },
+               {
+                 "min_level": 25,
+@@ -41029,7 +41167,7 @@
+               {
+                 "min_level": 25,
+                 "max_level": 30,
+-                "species": "SPECIES_TRAPINCH"
++                "species": "SPECIES_FLABEBE_YELLOW"
+               },
+               {
+                 "min_level": 26,
+@@ -41039,7 +41177,7 @@
+               {
+                 "min_level": 27,
+                 "max_level": 29,
+-                "species": "SPECIES_SANDILE"
++                "species": "SPECIES_FLABEBE_ORANGE"
+               },
+               {
+                 "min_level": 24,
+@@ -41123,7 +41261,7 @@
+               {
+                 "min_level": 26,
+                 "max_level": 29,
+-                "species": "SPECIES_NUMEL"
++                "species": "SPECIES_FLABEBE_WHITE"
+               },
+               {
+                 "min_level": 27,
+diff --git a/src/pokemon.c b/src/pokemon.c
+--- a/src/pokemon.c
++++ b/src/pokemon.c
+@@ -4085,6 +4085,14 @@
+             return formChanges[i].targetSpecies;
+     }
+     return species;
++}
++
++// Meridian: Gull's Rest counts as Alola for evolutions, so a Thunder Stone there gives Alolan Raichu.
++static enum Region GetMeridianEvolutionRegion(void)
++{
++    if (gMapHeader.regionMapSectionId == MAPSEC_MERIDIAN_GULLS_REST)
++        return REGION_ALOLA;
++    return GetCurrentRegion();
+ }
+ 
+ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct EvolutionParam *params, struct Pokemon *tradePartner, u32 partyId, bool32 *canStopEvo, enum EvoState evoState)
+@@ -4377,11 +4385,11 @@
+             }
+             break;
+         case IF_REGION:
+-            if (GetCurrentRegion() == params[i].arg1)
++            if (GetMeridianEvolutionRegion() == params[i].arg1)
+                 currentCondition = TRUE;
+             break;
+         case IF_NOT_REGION:
+-            if (GetCurrentRegion() != params[i].arg1)
++            if (GetMeridianEvolutionRegion() != params[i].arg1)
+                 currentCondition = TRUE;
+             break;
+         case CONDITIONS_END:
+diff --git a/include/config/dexnav.h b/include/config/dexnav.h
+--- a/include/config/dexnav.h
++++ b/include/config/dexnav.h
+@@ -4,6 +4,7 @@
+ #define DEXNAV_ENABLED                TRUE
+ #define USE_DEXNAV_SEARCH_LEVELS      TRUE
+ #define DEXNAV_SEARCH_LEVEL_CAPACITY  255 // Append-only regional Pokédex search levels.
++#define DEXNAV_SEARCH_LEVEL_EXTRA     16  // FB58: regional numbers past 255, stored after the Meridian fields.
+ 
+ // Flag/var defines
+ #define DN_FLAG_SEARCHING             FLAG_MERIDIAN_DEXNAV_SEARCHING
+diff --git a/include/global.h b/include/global.h
+--- a/include/global.h
++++ b/include/global.h
+@@ -275,6 +275,9 @@
+ #endif
+     u8 meridianLengthFlags[MERIDIAN_LENGTH_FLAGS_BYTES] ALIGNED(4);
+     u16 copperholdLastSwitch;
++#if USE_DEXNAV_SEARCH_LEVELS == TRUE
++    u8 dexNavSearchLevelsExtra[DEXNAV_SEARCH_LEVEL_EXTRA]; // FB58: regional Dex numbers 256 and up.
++#endif
+ }; /* max size 1624 bytes */
+ 
+ extern struct SaveBlock3 *gSaveBlock3Ptr;
+diff --git a/src/dexnav.c b/src/dexnav.c
+--- a/src/dexnav.c
++++ b/src/dexnav.c
+@@ -68,7 +68,7 @@
+ STATIC_ASSERT(DN_VAR_STEP_COUNTER != 0, DNVarStepCounter_Must_Not_Be_Zero);
+ #endif
+ #if USE_DEXNAV_SEARCH_LEVELS == TRUE
+-STATIC_ASSERT(REGIONAL_DEX_COUNT - 1 <= DEXNAV_SEARCH_LEVEL_CAPACITY, MeridianDexNavSearchLevelCount);
++STATIC_ASSERT(REGIONAL_DEX_COUNT - 1 <= DEXNAV_SEARCH_LEVEL_CAPACITY + DEXNAV_SEARCH_LEVEL_EXTRA, MeridianDexNavSearchLevelCount);
+ #endif
+ 
+ // Defines
+@@ -794,6 +794,8 @@
+     if (dexNum == 0 || dexNum >= REGIONAL_DEX_COUNT)
+         return NULL;
+ 
++    if (dexNum - 1 >= DEXNAV_SEARCH_LEVEL_CAPACITY)
++        return &gSaveBlock3Ptr->dexNavSearchLevelsExtra[dexNum - 1 - DEXNAV_SEARCH_LEVEL_CAPACITY];
+     return &gSaveBlock3Ptr->dexNavSearchLevels[dexNum - 1];
+ }
+ #endif

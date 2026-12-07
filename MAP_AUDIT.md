@@ -2023,3 +2023,12 @@ Vic's notes 49 and 50.
 - **Sleetfold back wall (note 49):** the band behind the Storm Station was rock fill (0x07C over 0x0A9) under a grass strip, with no top and no base, and a one-cell grass notch at x 26. It is now a native General mountain, built the way Route 103's north wall is: a rounded top (0x068, 0x069, 0x06A) on row 2, plateau (0x071), face (0x07C) and base (0x091). The face steps up once over x 4-14 with the native corner pieces (0x074, 0x07D, 0x089, 0x07B). The x 26 notch is closed. That is the only collision change, a dead-end cell with no events. Scores unchanged (T 9 holds).
 - **Tips (note 50):** the tip tools now treat the lone-tree crowns 0x1D6 and 0x1D7 like the forest crowns, so lone trees under paths, sand, cliff edges and fences get their tip. About 150 cells across 23 maps, including Frostline (36-37, 19). Walkability is unchanged everywhere except Sleetfold (26, 5). New tiles went into blank, unused sheet slots, and every new metatile is in use. All the changed cells were checked on the review sheets.
 - **Owed:** Neon's blind check of both, when Neon is back.
+
+## Claude review: FB58 objects for the alternate forms and Megas (2026-12-07)
+
+No layout changed. New objects only, placed on open floor and checked in mGBA frames:
+
+- **Gull's Rest Heights:** florist (14,19) above the west planter, sky-watcher (46,19) above the east planter, hiker (4,36) on the south walk; Mega Stone balls at (3,17) and (54,17) in the corners by the cliff wall. Each NPC can be reached from the open tile above or beside it.
+- **Gull's Rest Harbor:** islander (33,31) by the Pokémon Center corner. **Clinic:** stone collector (1,2) at the west end of the counter.
+- **Item balls:** the three Regi chambers (12,21), Salvage Rig (24,13) and (13,10), Barge Hold (19,3), Newmoon Islet (20,10) and (6,20), Farwater Shoals (10,31) and (25,21).
+- Scores unchanged. **Owed:** Neon's blind check of the Heights placements, when Neon is back.

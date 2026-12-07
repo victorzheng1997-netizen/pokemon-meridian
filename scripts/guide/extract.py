@@ -75,7 +75,9 @@ def nice_class(s: str) -> str:
 
 
 FORM_LABELS = {"ALOLA": "Alolan", "GALAR": "Galarian", "HISUI": "Hisuian", "PALDEA": "Paldean",
-               "EAST": "East Sea", "WEST": "West Sea", "POM_POM": "Pom-Pom", "PAU": "Pa'u", "SENSU": "Sensu"}
+               "GALAR_STANDARD": "Galarian", "EAST": "East Sea", "WEST": "West Sea", "POM_POM": "Pom-Pom",
+               "PAU": "Pa'u", "SENSU": "Sensu", "YELLOW": "Yellow Flower", "ORANGE": "Orange Flower",
+               "BLUE": "Blue Flower", "WHITE": "White Flower", "ETERNAL": "Eternal Flower"}
 
 
 def form_name(sp_key: str, name: str) -> str:
@@ -310,7 +312,8 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
                     out_sprites_dir: Path | None) -> tuple[list[dict], dict[str, dict]]:
     dex_order = extract_meridian_dex_order(engine)
     dex_num = {sp: i + 1 for i, sp in enumerate(dex_order)}
-    extra_forms = ["LYCANROC_MIDNIGHT", "LYCANROC_DUSK", "ROCKRUFF_OWN_TEMPO", "GRENINJA_BATTLE_BOND"]
+    extra_forms = ["LYCANROC_MIDNIGHT", "LYCANROC_DUSK", "ROCKRUFF_OWN_TEMPO", "GRENINJA_BATTLE_BOND",
+                   *avail_mod.REGIONAL_FORMS, "FLOETTE_ETERNAL"]
     wanted = list(dex_order) + [f for f in extra_forms if f not in dex_num]
 
     # Source blocks only for evolution descriptions (availability.py) and frontPic PNG path lookup
@@ -360,6 +363,8 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
             name = "Rockruff (Own Tempo)"
         elif key == "GRENINJA_BATTLE_BOND":
             name = "Greninja (Battle Bond)"
+        else:
+            name = form_name(key, name)
 
         types = []
         for t in comp["types"]:
@@ -1468,6 +1473,10 @@ def extract_all(
     # Filter each species' displayed TM list to TMs/HMs actually placed in Meridian,
     # and build the full placed TMs & HMs table with compiled move stats & teachable compatibility.
     placed_tm_items = set(tm_sources.keys())
+    for base, form in {**avail_mod.FORM_ONLY, "NINETALES": "NINETALES_ALOLA", "SANDSLASH": "SANDSLASH_ALOLA",
+                       "DARMANITAN": "DARMANITAN_GALAR_STANDARD"}.items():
+        if base in species_by_key and form in species_by_key:
+            species_by_key[base]["tms"] = species_by_key[form]["tms"]
     for s in species_list:
         s["tms"] = [t for t in s["tms"] if t["item"] in placed_tm_items]
 
@@ -1584,6 +1593,20 @@ def extract_all(
                         sp_e["spoiler"] = True
     except Exception as exc:
         print(f"Warning: availability report integration skipped: {exc}", file=sys.stderr)
+
+    # Dex entries Meridian only has as a regional form: the dex page shows that form's data.
+    form_shown = {**avail_mod.FORM_ONLY, "NINETALES": "NINETALES_ALOLA", "SANDSLASH": "SANDSLASH_ALOLA",
+                  "DARMANITAN": "DARMANITAN_GALAR_STANDARD"}
+    for base, form in form_shown.items():
+        b, f = species_by_key.get(base), species_by_key.get(form)
+        if not b or not f or b["is_form"]:
+            continue
+        for field in ("name", "types", "abilities", "stats", "bst", "catch_rate", "wild_held", "exp_yield",
+                      "growth_rate", "egg_groups", "category", "description", "evolutions", "evolves_from",
+                      "level_up", "tms", "sprite", "locations"):
+            b[field] = f[field]
+        label = f["name"].split("(")[-1].rstrip(")")
+        b["ability_note"] = " ".join(x for x in (f.get("ability_note"), f"Meridian has only the {label} form.") if x)
 
     # Categorize Bosses (Gyms 1-8 — extracted directly from each Gym's scripts.pory!)
     gym_prep_tips = {

@@ -39,3 +39,48 @@ mart MeridianGullsRestClinic_Stock {
     ITEM_REVIVE
     ITEM_MAX_REPEL
 }
+
+// FB58: Mega Stone collector. The rarer stones are pickups around the islands.
+script MeridianGullsRestClinic_Stones {
+    lock
+    faceplayer
+    if (!flag(FLAG_MERIDIAN_MEGA_RING_RECEIVED)) {
+        msgbox(format("I collect MEGA STONES. Without a MEGA RING, though, they're only pretty rocks.\pPROF. LARCH in SEABELL TOWN might know where to find one."))
+        release
+        end
+    }
+    message(format("Each stone wakes one kind of Pokémon. Take a good look."))
+    waitmessage
+    pokemart(MeridianGullsRestClinic_StoneStock)
+    msgbox(format("A few rarer stones are hidden around the islands. I'd love to hear where you find them."))
+    release
+}
+
+mart MeridianGullsRestClinic_StoneStock {
+    ITEM_CHARIZARDITE_X
+    ITEM_CHARIZARDITE_Y
+    ITEM_RAICHUNITE_X
+    ITEM_RAICHUNITE_Y
+    ITEM_STARMINITE
+    ITEM_DRAGONINITE
+    ITEM_TYRANITARITE
+    ITEM_SCEPTILITE
+    ITEM_BLAZIKENITE
+    ITEM_SWAMPERTITE
+    ITEM_GARDEVOIRITE
+    ITEM_GALLADITE
+    ITEM_MANECTITE
+    ITEM_CAMERUPTITE
+    ITEM_ALTARIANITE
+    ITEM_ABSOLITE
+    ITEM_FROSLASSITE
+    ITEM_SALAMENCITE
+    ITEM_STARAPTITE
+    ITEM_GARCHOMPITE
+    ITEM_LUCARIONITE
+    ITEM_ABOMASITE
+    ITEM_SCOLIPITE
+    ITEM_CHANDELURITE
+    ITEM_DELPHOXITE
+    ITEM_GRENINJITE
+}

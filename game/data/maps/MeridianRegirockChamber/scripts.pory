@@ -37,3 +37,8 @@ script MeridianSurvey_OpenRegiInnerDoor {
     setmetatile(9, 20, METATILE_Cave_SealedChamberEntrance_BottomRight, TRUE)
     return
 }
+
+// FB58: postgame Mega Stone.
+script MeridianRegirockChamber_Aggronite {
+    finditem(ITEM_AGGRONITE)
+}
