@@ -166,8 +166,9 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 **FB50, note 27 Mast crew levels (RELEASE=1 ROM f45dda1d), installed 12-07.**
 - Mast Yard: Joss 38/39/39 (+Magneton), Neve 38/39/39 (+Talonflame), Tamsin 39/39/40 (+Whiscash). Gallery: Hob Klang 39/Dedenne 40, Ailsa 39/40, Tove 40/41, Merrit 40/41. Deck: Dara 40/41, Ivo 41/42. Corwin 45/45/46/46.
 - Vic's save had already beaten Joss, Neve, Tamsin and Hob, so the new levels apply from Ailsa on.
-- Checks: validator, trainer legality (0 problems), save lock, text, smoke passed; Vic's save (7097cb13, Mast Gallery) carried from FB49 with Save and two Continues; guide rebuilt, its build check passed.
-- Not tested: guide browser sweep (Playwright not installed), battles against the new teams.
+- Checks: validator, trainer legality (0 problems), save lock, text, smoke passed; Vic's save (7097cb13, Mast Gallery) carried from FB49 with Save and two Continues; guide rebuilt.
+- Guide browser sweep: 0 problems (560 pages spoilers on, 426 pages spoilers off at 6 badges).
+- Not tested: battles against the new teams.
 - Backups are in `.local/qa/claude-fb50/desktop-backup/`.
 
 **FB49, run notes 19-26 (RELEASE=1 ROM ccfbcd4b, source 197c3f76), installed 12-06.**
