@@ -7685,7 +7685,7 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
        "id": "LAYOUT_MERIDIAN_CLOUDSTEP_PATH",
        "name": "MeridianCloudstep_Layout",
 -      "width": 42,
-+      "width": 84,
++      "width": 92,
        "height": 25,
        "primary_tileset": "gTileset_General",
        "secondary_tileset": "gTileset_Sootopolis",
@@ -82960,3 +82960,635 @@ diff --git a/src/frontier_util.c b/src/frontier_util.c
          friendship = MAX_FRIENDSHIP;
          for (j = 0; j < MAX_MON_MOVES; j++)
          {
+
+diff --git a/src/field_camera.c b/src/field_camera.c
+--- a/src/field_camera.c
++++ b/src/field_camera.c
+@@ -91,10 +91,18 @@
+     *y = sFieldCameraOffset.yPixelOffset + sVerticalCameraPan + 8;
+ }
+
++static void ScheduleFieldTilemapCopy(void)
++{
++    ScheduleBgCopyTilemapToVram(1);
++    ScheduleBgCopyTilemapToVram(2);
++    ScheduleBgCopyTilemapToVram(3);
++}
++
+ void DrawWholeMapView(void)
+ {
+     DrawWholeMapViewInternal(gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y, gMapHeader.mapLayout);
+     sFieldCameraOffset.copyBGToVRAM = TRUE;
++    ScheduleFieldTilemapCopy();
+ }
+
+ static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *mapLayout)
+@@ -120,6 +128,47 @@
+     }
+ }
+
++// The incoming tileset can interpret cached metatile IDs differently.
++// Refresh the overlapping view after CameraMove restores it; the ordinary
++// slice redraw handles the newly exposed edge.
++static void RedrawMapTilesetChanges(const struct MapLayout *previousLayout, s32 deltaX, s32 deltaY)
++{
++    const struct MapLayout *layout = gMapHeader.mapLayout;
++    bool32 primaryChanged = previousLayout->primaryTileset != layout->primaryTileset;
++    bool32 secondaryChanged = previousLayout->secondaryTileset != layout->secondaryTileset;
++    if (!primaryChanged && !secondaryChanged)
++        return;
++
++    s32 x = gSaveBlock1Ptr->pos.x;
++    s32 y = gSaveBlock1Ptr->pos.y;
++    s32 width = gBackupMapLayout.width;
++    u32 primaryCount = GetNumMetatilesInPrimary(layout);
++    for (s32 row = deltaY < 0; row < MAP_OFFSET_H - (deltaY > 0); row++)
++    {
++        const u16 *blocks = gBackupMapLayout.map + (y + row) * width + x;
++        s32 offsetY = ((sFieldCameraOffset.yTileOffset + row * 2) & 31) * 32;
++        for (s32 col = deltaX < 0; col < MAP_OFFSET_W - (deltaX > 0); col++)
++        {
++            u32 metatileId = blocks[col] == MAPGRID_UNDEFINED
++                ? MapGridGetMetatileIdAt(x + col, y + row) : UNPACK_METATILE(blocks[col]);
++            bool32 secondary = metatileId >= primaryCount;
++            if (!(secondary ? secondaryChanged : primaryChanged))
++                continue;
++
++            s32 offsetX = (sFieldCameraOffset.xTileOffset + col * 2) & 31;
++            if (layout->isFrlg)
++                DrawMetatileAt(layout, offsetY + offsetX, x + col, y + row);
++            else
++            {
++                const struct Tileset *tileset = secondary ? layout->secondaryTileset : layout->primaryTileset;
++                u32 index = secondary ? metatileId - primaryCount : metatileId;
++                u16 layer = UNPACK_LAYER_TYPE(tileset->metatileAttributes[index]);
++                DrawMetatile(layer, tileset->metatiles + index * NUM_TILES_PER_METATILE, offsetY + offsetX);
++            }
++        }
++    }
++}
++
+ static void RedrawMapSlicesForCameraUpdate(struct FieldCameraOffset *cameraOffset, int x, int y)
+ {
+     const struct MapLayout *mapLayout = gMapHeader.mapLayout;
+@@ -133,6 +182,7 @@
+     if (y < 0)
+         RedrawMapSliceSouth(cameraOffset, mapLayout);
+     cameraOffset->copyBGToVRAM = TRUE;
++    ScheduleFieldTilemapCopy();
+ }
+
+ static void RedrawMapSliceNorth(struct FieldCameraOffset *cameraOffset, const struct MapLayout *mapLayout)
+@@ -209,6 +259,7 @@
+     {
+         DrawMetatileAt(gMapHeader.mapLayout, offset, x, y);
+         sFieldCameraOffset.copyBGToVRAM = TRUE;
++        ScheduleFieldTilemapCopy();
+     }
+ }
+
+@@ -220,6 +271,7 @@
+     {
+         DrawMetatile(METATILE_LAYER_TYPE_COVERED, tiles, offset);
+         sFieldCameraOffset.copyBGToVRAM = TRUE;
++        ScheduleFieldTilemapCopy();
+     }
+ }
+
+@@ -304,9 +356,6 @@
+         gOverworldTilemapBuffer_Bg1[offset + 0x21] = tiles[7];
+         break;
+     }
+-    ScheduleBgCopyTilemapToVram(1);
+-    ScheduleBgCopyTilemapToVram(2);
+-    ScheduleBgCopyTilemapToVram(3);
+ }
+
+ static s32 MapPosToBgTilemapOffset(struct FieldCameraOffset *cameraOffset, s32 x, s32 y)
+@@ -412,9 +461,12 @@
+
+     if (deltaX != 0 || deltaY != 0)
+     {
+-        CameraMove(deltaX, deltaY);
++        const struct MapLayout *previousLayout = gMapHeader.mapLayout;
++        bool8 crossedConnection = CameraMove(deltaX, deltaY);
+         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+         RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
++        if (crossedConnection)
++            RedrawMapTilesetChanges(previousLayout, deltaX, deltaY);
+     }
+
+     AddCameraPixelOffset(&sFieldCameraOffset, movementSpeedX, movementSpeedY);
+@@ -475,11 +527,14 @@
+
+     if (deltaX != 0 || deltaY != 0)
+     {
+-        CameraMove(deltaX, deltaY);
++        const struct MapLayout *previousLayout = gMapHeader.mapLayout;
++        bool8 crossedConnection = CameraMove(deltaX, deltaY);
+         UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
+         RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
+         SetBerryTreesSeen();
+         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+         RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
++        if (crossedConnection)
++            RedrawMapTilesetChanges(previousLayout, deltaX, deltaY);
+         TryDespawnOWEsCrossingMapConnection();
+     }
+
+diff --git a/src/battle_ai_items.c b/src/battle_ai_items.c
+--- a/src/battle_ai_items.c
++++ b/src/battle_ai_items.c
+@@ -25,6 +25,39 @@
+ static bool32 AI_ShouldHeal(enum BattlerId battler, u32 healAmount);
+ static u32 GetHPHealAmount(u8 itemEffectParam, struct Pokemon *mon);
+
++// Meridian's major bosses reserve bag items for their ace or final pair.
++static bool32 CanBossUseBagItem(enum BattlerId battler)
++{
++    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
++        return TRUE;
++
++    enum BattleTrainer trainer = GetBattlerTrainer(battler);
++    if (trainer != B_TRAINER_OPPONENT_A && trainer != B_TRAINER_OPPONENT_B)
++        return TRUE;
++
++    u16 trainerId = trainer == B_TRAINER_OPPONENT_B ? TRAINER_BATTLE_PARAM.opponentB : TRAINER_BATTLE_PARAM.opponentA;
++    if (IsSpecialTrainer(trainerId))
++        return TRUE;
++
++    enum TrainerClassID trainerClass = GetTrainerClassFromId(trainerId);
++    if (trainerClass != TRAINER_CLASS_LEADER && trainerClass != TRAINER_CLASS_ELITE_FOUR
++     && trainerClass != TRAINER_CLASS_CHAMPION)
++        return TRUE;
++
++    u32 partySize = CalculatePartyCount(trainer);
++    if (partySize != 0 && gBattlerPartyIndexes[battler] == partySize - 1)
++        return TRUE;
++
++    struct Pokemon *party = GetBattlerParty(battler);
++    u32 usable = 0;
++    for (u32 slot = 0; slot < partySize; slot++)
++    {
++        if (IsValidForBattle(&party[slot]) && ++usable > 2)
++            return FALSE;
++    }
++    return TRUE;
++}
++
+ bool32 ShouldUseItem(enum BattlerId battler)
+ {
+     bool32 shouldUse = FALSE;
+@@ -41,7 +74,7 @@
+     if (gBattleMons[battler].volatiles.embargoTimer)
+         return FALSE;
+
+-    if (AiExpectsToFaintPlayer(battler))
++    if (AiExpectsToFaintPlayer(battler) || !CanBossUseBagItem(battler))
+         return FALSE;
+
+     for (u32 itemIndex = 0; itemIndex < MAX_TRAINER_ITEMS; itemIndex++)
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -17984,21 +17984,25 @@
+ Roggenrola
+ Level: 14
+ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+-- Tackle
++- Rock Tomb
++- Mud-Slap
++- Rock Smash
+ - Stealth Rock
+
+ Binacle
+ Level: 15
+ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
++- Rock Tomb
+ - Water Gun
+-- Scratch
+ - Fury Cutter
++- Mud-Slap
+
+ Rockruff @ Oran Berry
+ Level: 17
+ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+ - Rock Throw
+-- Tackle
++- Sucker Punch
++- Mud-Slap
+ - Howl
+
+ === TRAINER_MERIDIAN_HOLLIS ===
+@@ -18093,22 +18097,23 @@
+ Shroomish
+ Level: 17
+ Ability: Poison Heal
++- Mega Drain
++- Headbutt
++- Seed Bomb
+ - Stun Spore
+-- Absorb
+-- Tackle
+
+ Lombre
+ Level: 16
+-- Water Gun
++- Water Pulse
+ - Mega Drain
+ - Fake Out
+-- Astonish
++- Icy Wind
+
+ Roselia @ Oran Berry
+ Level: 20
+ - Magical Leaf
+-- Poison Sting
+-- Mega Drain
++- Sludge Bomb
++- Swift
+ - Growth
+
+ === TRAINER_MERIDIAN_FINN_REMATCH ===
+@@ -18193,14 +18198,15 @@
+ Level: 23
+ - Flame Wheel
+ - Bite
+-- Ember
++- Aerial Ace
+ - Howl
+
+ Numel
+ Level: 23
+ - Incinerate
+ - Bulldoze
+-- Focus Energy
++- Rock Tomb
++- Yawn
+
+ Carkol
+ Level: 25
+@@ -18208,13 +18214,14 @@
+ - Flame Charge
+ - Smack Down
+ - Rapid Spin
++- Will-O-Wisp
+
+ Torkoal @ Sitrus Berry
+ Level: 26
+ - Flame Wheel
+ - Clear Smog
+-- Ember
+-- Withdraw
++- Rock Tomb
++- Protect
+
+ === TRAINER_MERIDIAN_MARA ===
+ Name: MARA
+@@ -18243,17 +18250,25 @@
+
+ Dunsparce
+ Level: 27
++- Headbutt
++- Drill Run
++- Bite
++- Glare
+
+ Linoone
+ Level: 27
+ Ability: Pickup
+ - Headbutt
+-- Covet
+-- Fury Swipes
+-- Tail Whip
++- Pin Missile
++- Thief
++- Hone Claws
+
+ Stantler
+ Level: 29
++- Stomp
++- Zen Headbutt
++- Double Kick
++- Hypnosis
+
+ Loudred @ Oran Berry
+ Level: 32
+@@ -18261,6 +18276,7 @@
+ - Echoed Voice
+ - Bite
+ - Stomp
++- Howl
+
+ === TRAINER_MERIDIAN_OLIN ===
+ Name: OLIN
+@@ -18308,29 +18324,30 @@
+ Level: 30
+ Ability: Keen Eye
+ - Water Pulse
+-- Wing Attack
++- Air Slash
++- U-turn
+ - Protect
+-- Quick Attack
+
+ Lombre
+ Level: 30
+ Ability: Swift Swim
+ - Bubble Beam
+-- Mega Drain
++- Giga Drain
+ - Fake Out
+-- Astonish
++- Icy Wind
+
+ Palpitoad
+ Level: 32
+ Ability: Hydration
+ - Bubble Beam
+ - Mud Shot
+-- Supersonic
++- Sludge Bomb
++- Rain Dance
+
+ Drednaw @ Sitrus Berry
+ Level: 34
+ Ability: Strong Jaw
+-- Water Pulse
++- Razor Shell
+ - Rock Tomb
+ - Bite
+ - Headbutt
+@@ -18366,14 +18383,22 @@
+ Music: Cool
+
+ Tynamo
+-Level: 29
+-
+-Luxio
+-Level: 29
++Level: 33
++
++Luxio @ Everstone
++Level: 33
++- Charge
++- Bite
++- Spark
++- Roar
+
+ Pikachu
+-Level: 29
++Level: 33
+ Ability: Static
++- Feint
++- Spark
++- Agility
++- Iron Tail
+
+ === TRAINER_MERIDIAN_HALDA ===
+ Name: HALDA
+@@ -18385,26 +18410,28 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Ampharos
+-Level: 34
++Level: 35
+ Ability: Static
+-- Electro Ball
+-- Cotton Spore
+-- Charge
++- Discharge
++- Power Gem
++- Dragon Pulse
++- Thunder Wave
+
+ Lanturn
+-Level: 34
++Level: 35
+ Ability: Volt Absorb
+-- Bubble Beam
+-- Spark
+-- Supersonic
++- Surf
++- Discharge
++- Ice Beam
++- Volt Switch
+
+ Magnezone
+-Level: 35
++Level: 36
+ Ability: Sturdy
+-- Spark
+-- Electro Ball
+-- Magnet Rise
+-- Gyro Ball
++- Thunderbolt
++- Flash Cannon
++- Tri Attack
++- Light Screen
+
+ Dedenne
+ Level: 36
+@@ -18412,14 +18439,14 @@
+ - Nuzzle
+ - Parabolic Charge
+ - Volt Switch
+-- Tackle
++- Dazzling Gleam
+
+ Manectric @ Sitrus Berry
+ Level: 38
+ Ability: Lightning Rod
+-- Shock Wave
+-- Thunder Fang
+-- Bite
++- Thunderbolt
++- Flamethrower
++- Crunch
+ - Thunder Wave
+
+ === TRAINER_MERIDIAN_BRAM ===
+@@ -18474,18 +18501,18 @@
+ Pelipper
+ Level: 46
+ Ability: Keen Eye
+-- Wing Attack
++- Air Slash
+ - Water Pulse
+-- Protect
++- U-turn
+ - Tailwind
+
+ Corviknight
+ Level: 46
+ Ability: Pressure
+ - Drill Peck
+-- Pluck
++- Iron Head
++- U-turn
+ - Taunt
+-- Scary Face
+
+ Swellow
+ Level: 47
+@@ -18500,7 +18527,7 @@
+ Ability: Intimidate
+ - Aerial Ace
+ - Close Combat
+-- Take Down
++- U-turn
+ - Quick Attack
+
+ === TRAINER_MERIDIAN_RUNA ===
+@@ -18572,6 +18599,7 @@
+ Level: 53
+ Ability: Ice Body
+ - Ice Beam
++- Freeze-Dry
+ - Mirror Coat
+ - Acid Armor
+
+@@ -18580,6 +18608,7 @@
+ Ability: Snow Cloak
+ - Icy Wind
+ - Hex
++- Draining Kiss
+ - Will-O-Wisp
+
+ Walrein @ Sitrus Berry
+@@ -19630,13 +19659,13 @@
+ AI: Basic Trainer
+
+ Rotom
+-Level: 31
++Level: 33
+
+ Togedemaru
+-Level: 31
++Level: 33
+
+ Charjabug
+-Level: 31
++Level: 33
+
+ === TRAINER_MERIDIAN_JUNIOR_HALDA_MICA ===
+ Name: MICA
+@@ -19647,13 +19676,17 @@
+ AI: Basic Trainer
+
+ Electrode
+-Level: 31
++Level: 33
+
+ Kilowattrel
+-Level: 31
++Level: 33
+
+ Bellibolt
+-Level: 31
++Level: 33
++- Charge
++- Spark
++- Mud Shot
++- Flail
+
+ === TRAINER_MERIDIAN_JUNIOR_HALDA_OHM ===
+ Name: OHM
+@@ -19664,13 +19697,13 @@
+ AI: Basic Trainer
+
+ Jolteon
+-Level: 32
++Level: 34
+
+ Heliolisk
+-Level: 32
++Level: 34
+
+ Zebstrika
+-Level: 32
++Level: 34
+
+ === TRAINER_MERIDIAN_LENGTH_COPPERHOLD_JUNIOR_1 ===
+ Name: ADA
+@@ -19681,17 +19714,17 @@
+ AI: Basic Trainer
+
+ Emolga
+-Level: 36
++Level: 35
+ Ability: Static
+ - Nuzzle
+ - Acrobatics
+ - Quick Attack
+
+ Pincurchin
++Level: 35
++
++Toxtricity-Amped
+ Level: 36
+-
+-Toxtricity-Amped
+-Level: 37
+
+ === TRAINER_MERIDIAN_LENGTH_COPPERHOLD_JUNIOR_2 ===
+ Name: LENI
+@@ -19709,10 +19742,14 @@
+ - Agility
+
+ Oricorio-Pom-Pom
++Level: 35
++- Teeter Dance
++- Roost
++- Flatter
++- Air Slash
++
++Plusle
+ Level: 36
+-
+-Plusle
+-Level: 37
+
+ === TRAINER_MERIDIAN_LENGTH_MAST_CREW_01 ===
+ Name: JOSS
+@@ -23121,17 +23158,17 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pachirisu
+-Level: 31
++Level: 33
+ Ability: Volt Absorb
+ - Spark
+ - Nuzzle
+ - Charm
+
+ Morpeko-Full-Belly
+-Level: 31
++Level: 33
+
+ Boltund
+-Level: 31
++Level: 33
+ Ability: Strong Jaw
+ - Spark
+ - Bite
+@@ -23146,16 +23183,16 @@
+ AI: Check Bad Move / Try To Faint / Check Viability
+
+ Pawmo
+-Level: 32
++Level: 34
+ - Spark
+ - Arm Thrust
+ - Quick Attack
+
+ Stunfisk
+-Level: 32
++Level: 34
+
+ Electabuzz
+-Level: 32
++Level: 34
+ - Shock Wave
+ - Thunder Punch
+ - Swift
