@@ -25,14 +25,16 @@ Draft: VR 1F -> **VR Depths** -> Headland Ledge.
 46x36, composed with the same cave kit as VR 1F and Upper (`.local/qa/claude-vr-depths/cdepths.py`): native Emerald cave edges, the 1F pool assembly scaled up for the lake, the Upper door and entry mat. Not installed.
 
 - **Entry:** mat at (10,34), bottom left, arriving from the VR 1F top door.
-- **Main loop:** south hall, then north up the west passage, along the lake's west bank, east under the lake on the south shore, up the east column, stairs at (39,8-9) onto the high shelf, and the exit door at (38,1). The hall and the east column don't touch, so you can't skip the lake loop.
+- **Main loop:** south hall, then north up the west passage, along the lake's west bank, east under the lake on the south shore, up the east column, stairs at (39,8-9) onto the high shelf, then west over a bridge (31-33,4-5) to the exit door at (28,1). The hall and the east column don't touch, so you can't skip the lake loop, and the exit can't be reached without the bridge.
 - **Landmark:** a spring runs out of the north wall and drops over a three-wide waterfall into the lake (Emerald Victory Road B2F's waterfall and foam pieces, word for word). The lake's top edge steps down on the west side, and two rocks stand in the water. It's visible from the west passage.
 - **Optional:**
   - the west high room (stairs at (6,8-9)) with a Full Restore;
   - the hall's east alcove with a trainer and a Max Elixir;
+  - the channel under the bridge, walked from the lake's east bank, with an item at its north end (32,2), in the spirit of Emerald's under-bridge pickups;
   - Surf across the lake to the two pockets either side of the waterfall (Rare Candy west, hidden Max Revive east) and the swimmer on the water.
   All return the way they came.
-- **Checks on the draft:** all 749 land cells are reachable; both pockets only with Surf; no sealed pockets. Not yet done: invisible-wall scan, tile-pair scan, in-game walk, Neon's blind check, and a score.
+- **Structure (v3, after Vic's "kinda bare"):** rock ridges split the west passage and the east column into two lanes each; a hall spur and a west-room pillar; the bridge channel through the high shelf.
+- **Checks on the draft:** all 722 land cells are reachable; both pockets only with Surf; the exit is unreachable if the bridge is blocked; no sealed pockets. Not yet done: invisible-wall scan, tile-pair scan, in-game walk, Neon's blind check, and a score.
 - **Revised 12-07:** waterfall and spring added, the lake's top edge steps, and the map is 4 rows shorter so the bare rock along the bottom is mostly gone. Still to look at in mGBA: the spring's top edge against the wall, and the crystals beside the falls.
 
 ## Trainers (draft)
@@ -43,10 +45,10 @@ Species are all in the Meridian dex. Moves are left to the game's defaults (last
 |---|---|---|---|---|
 | T1 | south hall | Cooltrainer | Gallade, Flygon, Starmie | 58/58/59 |
 | T8 | hall alcove | Hiker | Golem, Aggron | 58/59 |
-| T2 | west passage | Black Belt | Hariyama, Machamp | 59/59 |
+| T2 | west passage, left lane | Black Belt | Hariyama, Machamp | 59/59 |
 | T3 | west bank | Psychic | Gardevoir, Bronzong, Claydol | 58/59/59 |
 | T4 + T5 | south shore | Cooltrainer pair (double battle) | Salamence, Garchomp + Kingdra, Lapras | 59/59 + 59/59 |
-| T6 | high shelf | Expert | Metagross, Tyranitar, Excadrill | 59/60/60 |
+| T6 | high shelf, east end of the bridge | Expert | Metagross, Tyranitar, Excadrill | 59/60/60 |
 | T7 | lake (Surf) | Swimmer | Gyarados, Vaporeon | 59/60 |
 
 With these, Strait plus Victory Road reaches 18 trainers (Emerald: 17).
