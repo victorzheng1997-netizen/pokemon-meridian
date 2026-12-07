@@ -26,10 +26,10 @@ script MeridianColdrunIcehouse_Mina {
         if (!flag(FLAG_MERIDIAN_COLDRUN_BRICK_BREAK)) {
             call(MeridianColdrunIcehouse_BrickBreak)
         } else {
-            msgbox(format("Winter intake for the GYM. And don't lose the log. Paper doesn't grow back like ice does."))
+            msgbox(format("Set the WINTER INTAKE panel by the GYM stairs. And don't lose the log. Paper doesn't grow back like ice does."))
         }
     } elif (var(VAR_TEMP_1) == 3) {
-        msgbox(format("Steady at both gauges, right through the hour that's missing on PELL's survey.\pI'll sign this for PETRA. Take it to her at the GYM.\pTell her the reservoir's on winter intake."))
+        msgbox(format("Steady at both gauges, right through the hour that's missing on PELL's survey.\pI'll sign this for PETRA. Take it to her at the GYM.\pSet the WINTER INTAKE panel by the GYM stairs, and the ice on them will melt."))
         setflag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)
         msgbox(format("{PLAYER} took a copy of MINA's pressure log."))
         call(MeridianColdrunIcehouse_BrickBreak)

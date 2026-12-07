@@ -5,11 +5,25 @@ const THIRD_STAIRS = 49
 mapscripts MeridianColdrunGym_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setvar(VAR_ICE_STEP_COUNT, 1)
+        // FB60: landing pairs already beaten stand at their posts on entry.
+        if (defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE) && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE)) {
+            setvar(VAR_TEMP_B, 2)
+        }
+        if (defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS) && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL)) {
+            setvar(VAR_TEMP_C, 2)
+        }
         setflag(FLAG_TEMP_HIDE_FOLLOWER)
         setflag(FLAG_VISITED_MERIDIAN_FROZEN_INTAKE)
     }
     MAP_SCRIPT_ON_RESUME {
         setstepcallback(STEP_CB_SOOTOPOLIS_ICE)
+        // FB60: after a landing double, the pair walks back so the landing stays open for the ice.
+        if (var(VAR_TEMP_B) == 0 && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE) && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_NEVE)) {
+            setvar(VAR_TEMP_B, 1)
+        }
+        if (var(VAR_TEMP_C) == 0 && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_ROSS) && defeated(TRAINER_MERIDIAN_JUNIOR_PETRA_VAIL)) {
+            setvar(VAR_TEMP_C, 1)
+        }
     }
     MAP_SCRIPT_ON_LOAD {
         if (!flag(FLAG_BADGE08_GET)
@@ -24,6 +38,8 @@ mapscripts MeridianColdrunGym_MapScripts {
         VAR_ICE_STEP_COUNT, SECOND_STAIRS: MeridianColdrunGym_UnlockStairs
         VAR_ICE_STEP_COUNT, THIRD_STAIRS: MeridianColdrunGym_UnlockStairs
         VAR_ICE_STEP_COUNT, 0: MeridianColdrunGym_FallThroughIce
+        VAR_TEMP_B, 1: MeridianColdrunGym_Stage2Home
+        VAR_TEMP_C, 1: MeridianColdrunGym_Stage3Home
     ]
 }
 
@@ -67,7 +83,9 @@ script MeridianColdrunGym_Guide {
         msgbox(format("Eight BADGES! PETRA usually sticks around to hear how the next match goes."), MSGBOX_NPC)
     } else {
         if (!flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
-            msgbox(format("MINA has the pressure log at the ICEHOUSE. You'll need it to open the winter intake."), MSGBOX_NPC)
+            msgbox(format("The stairs are iced over. See the panel on the right pillar? That's the WINTER INTAKE.\pMINA at the ICEHOUSE has the pressure log. Bring it here and set the panel, and the ice will melt."), MSGBOX_NPC)
+        } elif (!flag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING)) {
+            msgbox(format("You've got MINA's log! Set the WINTER INTAKE panel on the right pillar, and the stairs will thaw."), MSGBOX_NPC)
         }
         msgbox(format("The ice cracks under your feet and gives way on the second step. Crack every tile and the stairs open.\pFall through and you'll have to climb back up from the cellar.\pRock and Steel moves are handy here. Fighting moves can't touch Froslass!"), MSGBOX_NPC)
     }
@@ -204,4 +222,57 @@ text MeridianColdrunGym_VailIntro {
 
 text MeridianColdrunGym_VailLost {
     format("You're ready. Go on, she's watching.")
+}
+
+// FB60: the frozen entrance stairs point at the panel.
+script MeridianColdrunGym_FrozenStairs {
+    if (!flag(FLAG_BADGE08_GET) && !flag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING)) {
+        msgbox(format("The stairs are frozen solid. The panel on the right pillar reads WINTER INTAKE."), MSGBOX_SIGN)
+    }
+}
+
+// FB60: a landing pair walks back to its posts after the double, one step at a time.
+// getobjectxy mode 0 is CURRENT_POSITION.
+script MeridianColdrunGym_Stage2Home {
+    lockall
+    getobjectxy(LOCALID_MERIDIAN_COLDRUN_ELSIE, 0, VAR_0x8004, VAR_0x8005)
+    getobjectxy(LOCALID_MERIDIAN_COLDRUN_NEVE, 0, VAR_0x8006, VAR_0x8007)
+    while (var(VAR_0x8004) > 5 || var(VAR_0x8006) < 11) {
+        if (var(VAR_0x8004) > 5) {
+            applymovement(LOCALID_MERIDIAN_COLDRUN_ELSIE, moves(walk_left))
+            subvar(VAR_0x8004, 1)
+        }
+        if (var(VAR_0x8006) < 11) {
+            applymovement(LOCALID_MERIDIAN_COLDRUN_NEVE, moves(walk_right))
+            addvar(VAR_0x8006, 1)
+        }
+        waitmovement(0)
+    }
+    applymovement(LOCALID_MERIDIAN_COLDRUN_ELSIE, moves(face_right))
+    applymovement(LOCALID_MERIDIAN_COLDRUN_NEVE, moves(face_left))
+    waitmovement(0)
+    setvar(VAR_TEMP_B, 2)
+    releaseall
+}
+
+script MeridianColdrunGym_Stage3Home {
+    lockall
+    getobjectxy(LOCALID_MERIDIAN_COLDRUN_ROSS, 0, VAR_0x8004, VAR_0x8005)
+    getobjectxy(LOCALID_MERIDIAN_COLDRUN_VAIL, 0, VAR_0x8006, VAR_0x8007)
+    while (var(VAR_0x8004) > 3 || var(VAR_0x8006) < 13) {
+        if (var(VAR_0x8004) > 3) {
+            applymovement(LOCALID_MERIDIAN_COLDRUN_ROSS, moves(walk_left))
+            subvar(VAR_0x8004, 1)
+        }
+        if (var(VAR_0x8006) < 13) {
+            applymovement(LOCALID_MERIDIAN_COLDRUN_VAIL, moves(walk_right))
+            addvar(VAR_0x8006, 1)
+        }
+        waitmovement(0)
+    }
+    applymovement(LOCALID_MERIDIAN_COLDRUN_ROSS, moves(face_right))
+    applymovement(LOCALID_MERIDIAN_COLDRUN_VAIL, moves(face_left))
+    waitmovement(0)
+    setvar(VAR_TEMP_C, 2)
+    releaseall
 }
