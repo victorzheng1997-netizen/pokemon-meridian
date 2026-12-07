@@ -154,6 +154,13 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - Vic's save is unchanged and carried over in Sol's check. Backups are in `.local/qa/claude-wrackgym/desktop-backup-fb22/`. The guide was rebuilt from FB22.
 - Claude's small dialogue polish for the new juniors goes into FB23.
 
+**FB48, Highmoor Gym levels (RELEASE=1 ROM e5ee38ba, source eba23cf0), installed 12-06.**
+- Note 18: Corwin 44/44/45/45 (moves, ace slot and Sitrus Berry kept); Gym trainers Finch and Shear 40, Kite and Eider 41, Sidra and Nila 42. His other fights are unchanged.
+- New level-up default moves: Beautifly Quiver Dance, Skarmory Metal Sound, Swanna Tailwind, Tropius Body Slam, Gliscor X-Scissor, Jumpluff U-turn, Crobat Haze.
+- Checks: validator, legality, smoke, save lock and softlock sweep passed; all seven changed battles reach turn one with the right teams; Vic's save (711d0e87) carried from FB47 to FB48 with Save and two Continues; guide rebuilt and browser-swept clean in both modes.
+- Not tested: full battle outcomes, a pacing run, physical hardware.
+- Backups are in `.local/qa/claude-fb48/desktop-backup/`.
+
 **FB47, map edge redraw and Gym Leader rebalance (RELEASE=1 ROM 8e69f329, source 17836936), installed 12-06.**
 - **Map edges:** the camera now redraws a neighbour's cells after a crossing, so leftover strips clear by the third frame (FB46 still showed them 13 frames later). Claude's edge pass (a60502ec): Cloudstep 8 columns wider east, Wrackford crates and a Windbreak bush swapped for plain ground. Only Copperhold (22,4) still differs from one Copperline tile, as accepted.
 - **Notes 15-17:**
