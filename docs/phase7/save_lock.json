@@ -15088,8 +15088,8 @@
         [13, "LOCALID_MERIDIAN_SURVEY_ZAPDOS", "MeridianCopperline_Zapdos", 10],
         [14, "LOCALID_MERIDIAN_COPPERLINE_DOUBLE_A", "MeridianCopperline_DoubleCopperlineA", 0],
         [15, "LOCALID_MERIDIAN_COPPERLINE_DOUBLE_B", "MeridianCopperline_DoubleCopperlineB", 0],
-        [16, "LOCALID_MERIDIAN_COPPERLINE_FEATHER", "MeridianCopperline_Feather", 71],
-        [17, "LOCALID_MERIDIAN_COPPERLINE_TORN_NET", "MeridianCopperline_TornNet", 71]
+        [16, "LOCALID_MERIDIAN_COPPERLINE_FEATHER", "MeridianCopperline_Feather", 3],
+        [17, "LOCALID_MERIDIAN_COPPERLINE_TORN_NET", "MeridianCopperline_TornNet", 3]
       ],
       "walkability": [
         "##################111111############################################################",
@@ -16114,7 +16114,7 @@
         "###33333333331111113333##3#################",
         "###33##3333331111113333##3#################",
         "###33##33##331111113333333#################",
-        "#######33##3311111133##3333################",
+        "#######33##3333333333##3333################",
         "#######33333333333333##3333################",
         "###############333333333333################",
         "###################33######################",

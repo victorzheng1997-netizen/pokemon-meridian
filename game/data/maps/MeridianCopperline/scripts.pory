@@ -5,14 +5,27 @@ mapscripts MeridianCopperline_MapScripts {
             setweather(WEATHER_SUNNY)
         }
     }
+    MAP_SCRIPT_ON_RESUME {
+        // Old saves in Copperline can still have the retired clue objects loaded.
+        removeobject(LOCALID_MERIDIAN_COPPERLINE_FEATHER)
+        removeobject(LOCALID_MERIDIAN_COPPERLINE_TORN_NET)
+    }
     MAP_SCRIPT_ON_LOAD {
-        if (!flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
+        setflag(FLAG_TEMP_3)
+        if (flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
+            call(MeridianCopperline_ClearClueArt)
+        } else {
             setmetatile(20, 12, 0x0A1, TRUE)
             setmetatile(21, 12, 0x0A1, TRUE)
             setmetatile(20, 13, 0x0A1, TRUE)
             setmetatile(21, 13, 0x0A1, TRUE)
         }
     }
+}
+
+script(local) MeridianCopperline_ClearClueArt {
+    setmetatile(12, 14, 0x004, FALSE)
+    setmetatile(14, 11, 0x001, FALSE)
 }
 
 script MeridianCopperline_Directions {
@@ -98,8 +111,8 @@ script MeridianCopperline_Recovery {
         setflag(FLAG_MERIDIAN_COPPERLINE_RESCUE)
         removeobject(LOCALID_MERIDIAN_COPPERLINE_WINGULL)
         removeobject(LOCALID_MERIDIAN_COPPERLINE_FINN)
-        removeobject(LOCALID_MERIDIAN_COPPERLINE_FEATHER)
-        removeobject(LOCALID_MERIDIAN_COPPERLINE_TORN_NET)
+        call(MeridianCopperline_ClearClueArt)
+        special(DrawWholeMapView)
         setweather(WEATHER_SUNNY)
         doweather
         releaseall

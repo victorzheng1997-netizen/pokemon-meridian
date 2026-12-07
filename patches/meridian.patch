@@ -83737,3 +83737,323 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 
  === TRAINER_MERIDIAN_SIGNAL_TOWER_HALE ===
  Name: HALE
+
+diff --git a/src/field_camera.c b/src/field_camera.c
+--- a/src/field_camera.c
++++ b/src/field_camera.c
+@@ -107,71 +107,57 @@
+
+ static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *mapLayout)
+ {
+-    u8 i;
+-    u8 j;
+-    u32 r6;
+-    u8 temp;
+-
+-    for (i = 0; i < 32; i += 2)
+-    {
+-        temp = sFieldCameraOffset.yTileOffset + i;
+-        if (temp >= 32)
+-            temp -= 32;
+-        r6 = temp * 32;
+-        for (j = 0; j < 32; j += 2)
++    s32 gridWidth = gBackupMapLayout.width;
++    u32 primaryCount = GetNumMetatilesInPrimary(mapLayout);
++    bool32 rowInBounds = x >= 0 && x + 16 <= gridWidth;
++
++    for (s32 row = 0; row < 16; row++)
++    {
++        s32 mapY = y + row;
++        u16 offsetY = ((sFieldCameraOffset.yTileOffset + row * 2) & 31) * 32;
++        const u16 *blocks = NULL;
++        if (!mapLayout->isFrlg && rowInBounds && mapY >= 0 && mapY < gBackupMapLayout.height)
++            blocks = gBackupMapLayout.map + mapY * gridWidth + x;
++
++        for (s32 col = 0; col < 16; col++)
+         {
+-            temp = sFieldCameraOffset.xTileOffset + j;
+-            if (temp >= 32)
+-                temp -= 32;
+-            DrawMetatileAt(mapLayout, r6 + temp, x + j / 2, y + i / 2);
++            u16 offset = offsetY + ((sFieldCameraOffset.xTileOffset + col * 2) & 31);
++            if (blocks == NULL)
++            {
++                DrawMetatileAt(mapLayout, offset, x + col, mapY);
++                continue;
++            }
++
++            // Read the cached cell once for both layer type and tile words.
++            u32 metatileId = blocks[col] == MAPGRID_UNDEFINED
++                ? MapGridGetMetatileIdAt(x + col, mapY) : UNPACK_METATILE(blocks[col]);
++            const struct Tileset *tileset = mapLayout->primaryTileset;
++            if (metatileId >= primaryCount)
++            {
++                tileset = mapLayout->secondaryTileset;
++                metatileId -= primaryCount;
++            }
++            u16 layer = UNPACK_LAYER_TYPE(tileset->metatileAttributes[metatileId]);
++            DrawMetatile(layer, tileset->metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
+         }
+     }
+ }
+
+-// The incoming tileset can interpret cached metatile IDs differently.
+-// Refresh the overlapping view after CameraMove restores it; the ordinary
+-// slice redraw handles the newly exposed edge.
+-static void RedrawMapTilesetChanges(const struct MapLayout *previousLayout, s32 deltaX, s32 deltaY)
+-{
+-    const struct MapLayout *layout = gMapHeader.mapLayout;
+-    bool32 primaryChanged = previousLayout->primaryTileset != layout->primaryTileset;
+-    bool32 secondaryChanged = previousLayout->secondaryTileset != layout->secondaryTileset;
+-    if (!primaryChanged && !secondaryChanged)
++static void RedrawMapForCameraUpdate(const struct MapLayout *previousLayout, bool32 crossedConnection, int x, int y)
++{
++    const struct MapLayout *mapLayout = gMapHeader.mapLayout;
++    struct FieldCameraOffset *cameraOffset = &sFieldCameraOffset;
++
++    if (crossedConnection
++     && (previousLayout->primaryTileset != mapLayout->primaryTileset
++      || previousLayout->secondaryTileset != mapLayout->secondaryTileset
++      || previousLayout->isFrlg != mapLayout->isFrlg))
++    {
++        // The off-screen rows and columns can contain tiles from the old map.
++        // Rebuild the whole ring after CameraMove restores the map and offsets.
++        DrawWholeMapView();
+         return;
+-
+-    s32 x = gSaveBlock1Ptr->pos.x;
+-    s32 y = gSaveBlock1Ptr->pos.y;
+-    s32 width = gBackupMapLayout.width;
+-    u32 primaryCount = GetNumMetatilesInPrimary(layout);
+-    for (s32 row = deltaY < 0; row < MAP_OFFSET_H - (deltaY > 0); row++)
+-    {
+-        const u16 *blocks = gBackupMapLayout.map + (y + row) * width + x;
+-        s32 offsetY = ((sFieldCameraOffset.yTileOffset + row * 2) & 31) * 32;
+-        for (s32 col = deltaX < 0; col < MAP_OFFSET_W - (deltaX > 0); col++)
+-        {
+-            u32 metatileId = blocks[col] == MAPGRID_UNDEFINED
+-                ? MapGridGetMetatileIdAt(x + col, y + row) : UNPACK_METATILE(blocks[col]);
+-            bool32 secondary = metatileId >= primaryCount;
+-            if (!(secondary ? secondaryChanged : primaryChanged))
+-                continue;
+-
+-            s32 offsetX = (sFieldCameraOffset.xTileOffset + col * 2) & 31;
+-            if (layout->isFrlg)
+-                DrawMetatileAt(layout, offsetY + offsetX, x + col, y + row);
+-            else
+-            {
+-                const struct Tileset *tileset = secondary ? layout->secondaryTileset : layout->primaryTileset;
+-                u32 index = secondary ? metatileId - primaryCount : metatileId;
+-                u16 layer = UNPACK_LAYER_TYPE(tileset->metatileAttributes[index]);
+-                DrawMetatile(layer, tileset->metatiles + index * NUM_TILES_PER_METATILE, offsetY + offsetX);
+-            }
+-        }
+-    }
+-}
+-
+-static void RedrawMapSlicesForCameraUpdate(struct FieldCameraOffset *cameraOffset, int x, int y)
+-{
+-    const struct MapLayout *mapLayout = gMapHeader.mapLayout;
++    }
+
+     if (x > 0)
+         RedrawMapSliceWest(cameraOffset, mapLayout);
+@@ -464,9 +450,7 @@
+         const struct MapLayout *previousLayout = gMapHeader.mapLayout;
+         bool8 crossedConnection = CameraMove(deltaX, deltaY);
+         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+-        if (crossedConnection)
+-            RedrawMapTilesetChanges(previousLayout, deltaX, deltaY);
++        RedrawMapForCameraUpdate(previousLayout, crossedConnection, deltaX * 2, deltaY * 2);
+     }
+
+     AddCameraPixelOffset(&sFieldCameraOffset, movementSpeedX, movementSpeedY);
+@@ -533,9 +517,7 @@
+         RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
+         SetBerryTreesSeen();
+         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+-        if (crossedConnection)
+-            RedrawMapTilesetChanges(previousLayout, deltaX, deltaY);
++        RedrawMapForCameraUpdate(previousLayout, crossedConnection, deltaX * 2, deltaY * 2);
+         TryDespawnOWEsCrossingMapConnection();
+     }
+
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -897,6 +897,7 @@
+
+ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
+ {
++    const struct MapLayout *previousLayout = gMapHeader.mapLayout;
+     bool32 returningAcrossSeam = sLastSeamSource == (mapGroup << 8 | mapNum);
+     sLastSeamSource = gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum;
+     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
+@@ -930,12 +931,22 @@
+     Overworld_ClearSavedMusic();
+     RunOnTransitionMapScript();
+     InitMap();
+-    CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
+-    LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE); // skip copying to Faded, gamma shift will take care of it
+-
+-    ApplyWeatherColorMapToPals(GetNumPalsInPrimary(gMapHeader.mapLayout), NUM_PALS_TOTAL - GetNumPalsInPrimary(gMapHeader.mapLayout)); // palettes [6,12]
+-
+-    InitSecondaryTilesetAnimation();
++    if (previousLayout->primaryTileset != gMapHeader.mapLayout->primaryTileset
++     || previousLayout->isFrlg != gMapHeader.mapLayout->isFrlg)
++    {
++        CopyMapTilesetsToVram(gMapHeader.mapLayout);
++        LoadMapTilesetPalettes(gMapHeader.mapLayout);
++        ApplyWeatherColorMapToPals(0, NUM_PALS_TOTAL);
++        InitTilesetAnimations();
++    }
++    else
++    {
++        CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
++        LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE); // skip copying to Faded, gamma shift will take care of it
++        u32 primaryPals = GetNumPalsInPrimary(gMapHeader.mapLayout);
++        ApplyWeatherColorMapToPals(primaryPals, NUM_PALS_TOTAL - primaryPals);
++        InitSecondaryTilesetAnimation();
++    }
+     UpdateLocationHistoryForRoamer();
+     MoveAllRoamers();
+     DoCurrentWeather();
+diff --git a/src/trade.c b/src/trade.c
+--- a/src/trade.c
++++ b/src/trade.c
+@@ -3119,8 +3119,6 @@
+         }
+     }
+     UpdatePokedexForReceivedMon(playerPartyIdx);
+-    if (playerPartyIdx == PC_MON_CHOSEN)
+-        CopyMonToPC(playerMon);
+     if (gReceivedRemoteLinkPlayers)
+         TryEnableNationalDexFromLinkPartner();
+ }
+@@ -4386,6 +4384,9 @@
+         sTradeAnim->state++;
+         break;
+     case STATE_FADE_OUT_END:
++        // Store the received Pokémon after the evolution scene updates it.
++        if (gSpecialVar_0x8004 == PC_MON_CHOSEN)
++            CopyMonToPC(&gParties[B_TRAINER_OPPONENT_A][TRADEMON_FROM_PC]);
+         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+         sTradeAnim->state++;
+         break;
+
+diff --git a/include/fieldmap.h b/include/fieldmap.h
+--- a/include/fieldmap.h
++++ b/include/fieldmap.h
+@@ -32,6 +32,7 @@
+ u32 GetNumTilesInPrimary(struct MapLayout const *mapLayout);
+ u32 GetNumMetatilesInPrimary(struct MapLayout const *mapLayout);
+ u32 GetNumPalsInPrimary(struct MapLayout const *mapLayout);
++u32 MapGridGetBorderMetatileIdAt(s32 x, s32 y);
+ u32 MapGridGetMetatileIdAt(s32 x, s32 y);
+ u32 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
+ u32 GetLayoutMetatileBehavior(const struct MapLayout *layout, u16 metatile);
+diff --git a/src/fieldmap.c b/src/fieldmap.c
+--- a/src/fieldmap.c
++++ b/src/fieldmap.c
+@@ -473,6 +473,11 @@
+     return mapLayout->isFrlg ? NUM_PALS_IN_PRIMARY_FRLG : NUM_PALS_IN_PRIMARY;
+ }
+
++u32 MapGridGetBorderMetatileIdAt(s32 x, s32 y)
++{
++    return UNPACK_METATILE(GetBorderBlockAt(x, y));
++}
++
+ u32 MapGridGetMetatileIdAt(s32 x, s32 y)
+ {
+     s32 block = GetMapGridBlockAt(x, y);
+diff --git a/src/field_camera.c b/src/field_camera.c
+--- a/src/field_camera.c
++++ b/src/field_camera.c
+@@ -138,7 +138,10 @@
+                 metatileId -= primaryCount;
+             }
+             u16 layer = UNPACK_LAYER_TYPE(tileset->metatileAttributes[metatileId]);
+-            DrawMetatile(layer, tileset->metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
++            if (layer <= METATILE_LAYER_TYPE_SPLIT)
++                DrawMetatile(layer, tileset->metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
++            else
++                DrawMetatileAt(mapLayout, offset, x + col, mapY);
+         }
+     }
+ }
+@@ -264,7 +267,16 @@
+ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x, int y)
+ {
+     u16 metatileId = MapGridGetMetatileIdAt(x, y);
++    u16 layer = MapGridGetMetatileLayerTypeAt(x, y);
+     const u16 *metatiles;
++
++    // A connected map can reference a metatile missing from this tileset.
++    // Use this map's border instead of leaving the previous BG words in place.
++    if (layer > METATILE_LAYER_TYPE_SPLIT)
++    {
++        metatileId = MapGridGetBorderMetatileIdAt(x, y);
++        layer = GetAttributeByMetatileIdAndMapLayout(metatileId, METATILE_ATTRIBUTE_LAYER_TYPE, mapLayout->isFrlg);
++    }
+
+     if (metatileId > NUM_METATILES_TOTAL)
+         metatileId = 0;
+@@ -277,7 +289,7 @@
+         metatiles = mapLayout->secondaryTileset->metatiles;
+         metatileId -= GetNumMetatilesInPrimary(mapLayout);
+     }
+-    DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
++    DrawMetatile(layer, metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
+ }
+
+ static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)
+
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -595,5 +595,42 @@
+          && savObjTemplates[i].localId == mapHeaderObjTemplates[i].localId
+          && mapHeaderObjTemplates[i].graphicsId == OBJ_EVENT_GFX_MERIDIAN_RIVAL)
+             savObjTemplates[i].graphicsId = OBJ_EVENT_GFX_MERIDIAN_RIVAL;
++    }
++
++    u8 group = gSaveBlock1Ptr->location.mapGroup;
++    u8 map = gSaveBlock1Ptr->location.mapNum;
++
++    // Retire the old clue objects without setting the rescue flag on Continue.
++    if (group == MAP_GROUP(MAP_MERIDIAN_COPPERLINE)
++     && map == MAP_NUM(MAP_MERIDIAN_COPPERLINE))
++    {
++        for (i = 0; i < gMapHeader.events->objectEventCount; i++)
++        {
++            u8 localId = mapHeaderObjTemplates[i].localId;
++            if ((localId == LOCALID_MERIDIAN_COPPERLINE_FEATHER
++              || localId == LOCALID_MERIDIAN_COPPERLINE_TORN_NET)
++             && savObjTemplates[i].localId == localId)
++                savObjTemplates[i].flagId = mapHeaderObjTemplates[i].flagId;
++        }
++    }
++
++    // An existing save in the Mast Yard still has the old gate pair's sight.
++    if (group == MAP_GROUP(MAP_MERIDIAN_WINDBREAK_MAST_YARD)
++     && map == MAP_NUM(MAP_MERIDIAN_WINDBREAK_MAST_YARD))
++    {
++        for (i = 0; i < gMapHeader.events->objectEventCount; i++)
++        {
++            u8 localId = mapHeaderObjTemplates[i].localId;
++            if ((localId != LOCALID_MERIDIAN_WINDBREAK_MAST_YARD_JOSS
++              && localId != LOCALID_MERIDIAN_WINDBREAK_MAST_YARD_NEVE)
++             || savObjTemplates[i].localId != localId)
++                continue;
++
++            u8 range = mapHeaderObjTemplates[i].trainerRange_berryTreeId;
++            savObjTemplates[i].trainerRange_berryTreeId = range;
++            u8 objectId = GetObjectEventIdByLocalIdAndMap(localId, map, group);
++            if (objectId != OBJECT_EVENTS_COUNT)
++                gObjectEvents[objectId].trainerRange_berryTreeId = range;
++        }
+     }
+ }
