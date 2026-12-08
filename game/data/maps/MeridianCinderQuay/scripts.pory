@@ -40,7 +40,7 @@ script MeridianCinderQuay_BellmouthSign {
 }
 
 script MeridianCinderQuay_FreightSign {
-    msgbox(format("RETURN FREIGHT\pCheck the tag at the shed. Stack drums inside the yellow marks."), MSGBOX_SIGN)
+    msgbox(format("RETURN FREIGHT\pCheck the tag at the shed. Stack paper rolls inside the yellow marks."), MSGBOX_SIGN)
 }
 
 script MeridianCinderQuay_Foreman {
@@ -101,7 +101,7 @@ script(local) MeridianCinderQuay_SluicePairDone {
 }
 
 text MeridianCinderQuay_SluiceBeaIntro {
-    format("SLUICE works us in pairs on this quay. I haul the crates, LEN minds the drains. Want to see how we work together?")
+    format("SLUICE works us in pairs on this dock. I haul the crates, LEN minds the drains. Want to see how we work together?")
 }
 
 text MeridianCinderQuay_SluiceLenIntro {

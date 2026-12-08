@@ -1,7 +1,7 @@
 mapscripts MeridianSalvageBargeCabin_MapScripts {}
 
 script MeridianSalvageBargeCabin_Note {
-    msgbox(format("SLUICE CREW LOG\pKeep the salvage canister below deck.\pIf it ticks again, write down the time. Leave the lid alone."), MSGBOX_SIGN)
+    msgbox(format("SLUICE CREW LOG\pKeep the timer box below deck.\pIf it ticks again, write down the time. Leave the lid alone."), MSGBOX_SIGN)
 }
 
 script MeridianSalvageBargeCabin_Ether {

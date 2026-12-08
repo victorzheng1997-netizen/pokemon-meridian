@@ -12,7 +12,7 @@ script MeridianReedbudGym_Isla {
     if (!flag(FLAG_MERIDIAN_BULLET_SEED_RECEIVED)) {
         call(MeridianReedbudGym_GiveTM)
     } else {
-        msgbox(format("That old drum worked fine. Someone had a reason to take it out…\pHead east to CINDER QUAY and check the KILN SHED records."))
+        msgbox(format("That old paper roll worked fine. Someone had a reason to take it out…\pHead east to CINDER QUAY and check the KILN SHED records."))
     }
     release
 }
@@ -23,7 +23,7 @@ script MeridianReedbudGym_IslaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("ISLA: Phew… You gave me some room to think. Thank you. I needed that.\pIf the old drum worked, somebody wanted it gone. And I don't like that one bit.\pHead east across SEDGE FLATS to CINDER QUAY. The KILN SHED keeps the shipping records."))
+    msgbox(format("ISLA: Phew… You gave me some room to think. Thank you. I needed that.\pIf the old paper roll worked, somebody wanted it gone. And I don't like that one bit.\pHead east across SEDGE FLATS to CINDER QUAY. The KILN SHED keeps the shipping records."))
     call(MeridianReedbudGym_GiveTM)
     release
 }
@@ -40,7 +40,7 @@ script MeridianReedbudGym_GiveTM {
 }
 
 text MeridianReedbudGym_IslaIntro {
-    format("ISLA: Give me a sick reed and I can tell you what it needs.\pThis receipt? I've read it three times, and I'm angrier each time.\pBattle me a minute. Then we'll talk about that drum.")
+    format("ISLA: Give me a sick reed and I can tell you what it needs.\pThis receipt? I've read it three times, and I'm angrier each time.\pBattle me a minute. Then we'll talk about that paper roll.")
 }
 
 text MeridianReedbudGym_IslaLost {

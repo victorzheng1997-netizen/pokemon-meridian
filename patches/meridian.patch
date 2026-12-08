@@ -41387,7 +41387,7 @@ diff --git a/src/data/items.h b/src/data/items.h
 +        .description = COMPOUND_STRING(
 +            "LARCH's log for\n"
 +            "the eight coastal\n"
-+            "gauge readings."),
++            "tide machines."),
 +        .importance = 1,
 +        .pocket = POCKET_KEY_ITEMS,
 +        .type = ITEM_USE_FIELD,
@@ -54596,7 +54596,7 @@ diff --git a/src/strings.c b/src/strings.c
  const u8 gText_Boy[] = _("BOY");
  const u8 gText_Girl[] = _("GIRL");
 -const u8 gText_ThisIsAPokemon[] = _("This is what we call a “POKéMON.”{PAUSE 96}\p");
-+const u8 gText_ThisIsAPokemon[] = _("Lotad is a good survey partner.{PAUSE 96}\p");
++const u8 gText_ThisIsAPokemon[] = _("Lotad is a good field partner.{PAUSE 96}\p");
  const u8 gText_5MarksPokemon[] = _("????? POKéMON");
  const u8 gText_CryOf[] = _("CRY OF");
  const u8 gText_SizeComparedTo[] = _("SIZE COMPARED TO ");

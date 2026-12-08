@@ -143,12 +143,12 @@ script MeridianCrownLanding_AvenueSign {
 }
 
 script MeridianCrownLanding_ChartSign {
-    msgbox(format("CROWN LANDING CHART HOUSE\pCharts, tides and sailing clearances."), MSGBOX_SIGN)
+    msgbox(format("CROWN LANDING CHART HOUSE\pCharts, tides and sailing passes."), MSGBOX_SIGN)
 }
 
 script MeridianCrownLanding_FerryNotice {
     if (flag(FLAG_IS_CHAMPION)) {
-        msgbox(format("FERRY OFFICE NOTICE\pSailings to GULL'S REST have resumed. Tickets at the counter.\pStrong swimmers can take FERRY RUN west of the quay."), MSGBOX_SIGN)
+        msgbox(format("FERRY OFFICE NOTICE\pSailings to GULL'S REST have resumed. Tickets at the counter.\pStrong swimmers can take FERRY RUN west of the dock."), MSGBOX_SIGN)
     } elif (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("FERRY OFFICE NOTICE\pPatrol has reopened VICTORY STRAIT.\pFERRY RUN is still closed to boats and swimmers."), MSGBOX_SIGN)
     } else {
@@ -200,7 +200,7 @@ script MeridianCrownLanding_Shopper {
 }
 
 script MeridianCrownLanding_Lamplighter {
-    msgbox(format("At night, a little Pokémon sits in the lamp by the quay and keeps the flame lit. Litwick, I think they call it."), MSGBOX_NPC)
+    msgbox(format("At night, a little Pokémon sits in the lamp by the dock and keeps the flame lit. Litwick, I think they call it."), MSGBOX_NPC)
 }
 
 script MeridianCrownLanding_HallKid {
@@ -234,7 +234,7 @@ script MeridianCrownLanding_Hiker {
 }
 
 script MeridianCrownLanding_Gentleman {
-    msgbox(format("Looking for IONA? Down the avenue, then the stairs to the quay. The grand building with the pillars."), MSGBOX_NPC)
+    msgbox(format("Looking for IONA? Down the avenue, then the stairs to the dock. The grand building with the pillars."), MSGBOX_NPC)
 }
 
 script MeridianCrownLanding_OwLitwick {

@@ -48,7 +48,7 @@ script MeridianLab_Sedge {
     } elif (flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("LARCH: So VANE has a storm machine under HUSH TRENCH, and he won't switch it off. Goodness.\pAnd that dark sky to the south is getting closer, isn't it? I can see it from my window now.\pBe careful out there, {PLAYER}. I'll keep my radio on."))
     } elif (flag(FLAG_BADGE03_GET)) {
-        msgbox(format("LARCH: I keep thinking about the names on those forms. You don't swap out a working drum by mistake.\pKeep following that trail, {PLAYER}. I'll watch the gauges here."))
+        msgbox(format("LARCH: I keep thinking about the names on those forms. You don't swap out a working paper roll by mistake.\pKeep following that trail, {PLAYER}. I'll watch the tide machines here."))
     } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
         msgbox(format("LARCH: Both of them still worked? Both?! One bad reading, I could forgive. But two? Something doesn't add up.\pTake that to TILDA at the CINDER QUAY GYM. She knows what good equipment sounds like."))
     } elif (flag(FLAG_BADGE02_GET)) {
@@ -56,15 +56,15 @@ script MeridianLab_Sedge {
     } elif (flag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)) {
         msgbox(format("LARCH: It still turns? Ha! Good old thing.\pThen why on earth did they rip it out?\pShow that receipt to ISLA at the REEDBUD GYM. If anyone knows who signed it, she will."))
     } elif (flag(FLAG_MERIDIAN_LEDGER_READ)) {
-        msgbox(format("LARCH: A brand-new gauge in REEDBUD TOWN, and its paper drum's been blank ever since? That's no coincidence!\pSee if anyone kept the old drum. Take the ladder by the logbook. It comes out on TIDETOP TRAIL."))
+        msgbox(format("LARCH: A brand-new tide machine in REEDBUD TOWN, and its paper roll's been blank ever since? That's no coincidence!\pSee if anyone kept the old paper roll. Take the ladder by the logbook. It comes out on TIDETOP TRAIL."))
     } elif (flag(FLAG_BADGE01_GET)) {
         msgbox(format("LARCH: The SHOAL BADGE! Look at it shine! Don't put it away just yet. The warden at TIDEPOOL CAVE will want to see it.\pThe logbook's up on the high shelf. I can't wait to hear what's in it!"))
     } elif (flag(FLAG_MERIDIAN_CAUSEWAY_REPORTED)) {
-        msgbox(format("LARCH: Seven to the west… and none to the east? Not one?\pEven on a bad morning, the east gauge marks something!\pGEMMA runs the GYM in SALTBLOOM TOWN. Earn her BADGE, and you can check the old survey logbook in TIDEPOOL CAVE."))
+        msgbox(format("LARCH: Seven to the west… and none to the east? Not one?\pEven on a bad morning, the east tide machine marks something!\pGEMMA runs the GYM in SALTBLOOM TOWN. Earn her BADGE, and you can check the old logbook in TIDEPOOL CAVE."))
     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("LARCH: Go find NORA by the square in SALTBLOOM TOWN. She reads a gauge better than I do.\pDon't tell her I said so!"))
+        msgbox(format("LARCH: Go find NORA by the square in SALTBLOOM TOWN. She reads a tide machine better than I do.\pDon't tell her I said so!"))
     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD) || flag(FLAG_MERIDIAN_WEST_GAUGE_READ) || flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
-        msgbox(format("LARCH: I need both readings. With only one, I'm guessing!\pCheck both tide gauges on LANTERN BRIDGE.\pIt's on ROUTE 2, east of LANTERN TOWN.\pTake both readings to NORA in SALTBLOOM TOWN."))
+        msgbox(format("LARCH: I need both readings. With only one, I'm guessing!\pCheck both tide machines on LANTERN BRIDGE.\pIt's on ROUTE 2, east of LANTERN TOWN.\pTake both readings to NORA in SALTBLOOM TOWN."))
     } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
         msgbox(format("LARCH: {PLAYER}! Did you feel that shake? The Wingull outside my window all went silent at once!\pAnd my tide machine by the pier stopped drawing at 05:40. The paper's been blank ever since.\pThe lamp keeper at LANTERN CENTER hears every cry on that road. Ask what they heard this morning!\pJust follow ROUTE 1 east."))
     } elif (flag(FLAG_SYS_POKEMON_GET)) {
@@ -222,7 +222,7 @@ script MeridianLab_Log {
 
 script(local) MeridianLab_Survey {
     if (!flag(FLAG_MERIDIAN_SURVEY_LOG_RECEIVED)) {
-        msgbox(format("LARCH: Ah, welcome home, CHAMPION! The gauges are finally calming down. But a few of the readings… Hm. I'd rather you saw them for yourself.\pHere, take this SURVEY LOG! It lists all eight gauge stations. {RIVAL} already went ahead to SEDGE FLATS."))
+        msgbox(format("LARCH: Ah, welcome home, CHAMPION! The tide machines are finally calming down. But a few of the readings… Hm. I'd rather you saw them for yourself.\pHere, take this SURVEY LOG! It lists all eight stations. {RIVAL} already went ahead to SEDGE FLATS."))
         checkitem(ITEM_MERIDIAN_SURVEY_LOG, 1)
         if (var(VAR_RESULT) == FALSE) {
             giveitem(ITEM_MERIDIAN_SURVEY_LOG)
@@ -236,7 +236,7 @@ script(local) MeridianLab_Survey {
         msgbox(format("LARCH: If you lose your place, just check the log. Come back once all eight readings are in!"))
     } elif (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 1) {
         if (var(VAR_MERIDIAN_POSTGAME_GAUGES) == MERIDIAN_SURVEY_ALL_GAUGES) {
-            msgbox(format("LARCH: All eight readings! You've got a sharp eye, you know.\pNow, let me lay them side by side… Hm! I've seen this pulse before. There's someone we ought to ask about it."))
+            msgbox(format("LARCH: All eight readings! You've got a sharp eye, you know.\pNow, let me lay them side by side… Hm! I've seen this signal before. There's someone we ought to ask about it."))
             setvar(VAR_MERIDIAN_POSTGAME_CHAPTER, 2)
             special(MeridianSurveyRearmEncounters)
             clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
@@ -256,12 +256,12 @@ script(local) MeridianLab_Survey {
             msgbox(format("And the old dig face at OLD QUARRY ROAD is warm. Warm, down in the dark!"))
             msgbox(format("Rayquaza calmed the sky… Maybe something under it is waking up. I've put both readings in your SURVEY LOG!"))
         } else {
-            msgbox(format("LARCH: Thanks for coming back. The gauges still catch a little flutter now and then."))
+            msgbox(format("LARCH: Thanks for coming back. The tide machines still catch a little flutter now and then."))
             msgbox(format("Try the old sites again if something got away. I'll update the log."))
         }
         special(MeridianSurveyRearmEncounters)
     } else {
-        msgbox(format("LARCH: I'll keep watching that pulse. Your SURVEY LOG has every reading."))
+        msgbox(format("LARCH: I'll keep watching that signal. Your SURVEY LOG has every reading."))
     }
     return
 }
@@ -303,7 +303,7 @@ script MeridianLab_Vane {
     if (flag(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)) {
         msgbox(format("VANE: RUSK has three crews left. One is at the DROWNED GAUGE STATION.\pOne's in the COLDRUN ICEHOUSE, and one's at the WRACKYARD works.\p…Please be careful."))
     } else {
-        msgbox(format("VANE: …CHAMPION. I don't blame you for staring.\pI used to tell my crew the sea owed us a living. Some of them believed me. RUSK most of all.\pHe's sent crews to the DROWNED GAUGE STATION, the COLDRUN ICEHOUSE and the old WRACKYARD works.\pThey're chasing that pulse to three sealed rooms. …I'm the one who taught them how. That's why I came."))
+        msgbox(format("VANE: …CHAMPION. I don't blame you for staring.\pI used to tell my crew the sea owed us a living. Some of them believed me. RUSK most of all.\pHe's sent crews to the DROWNED GAUGE STATION, the COLDRUN ICEHOUSE and the old WRACKYARD works.\pThey're chasing that signal to three sealed rooms. …I'm the one who taught them how. That's why I came."))
         setflag(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)
     }
     release

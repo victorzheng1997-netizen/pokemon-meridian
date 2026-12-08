@@ -8,7 +8,7 @@ script MeridianWrackfordGym_Guide {
     if (!flag(FLAG_MERIDIAN_DOCK_LOGS)) {
         msgbox(format("RENN's waiting on a report from dock three.\pHead east along the dock to DRY DOCK and look for {RIVAL}."), MSGBOX_NPC)
     } elif (!flag(FLAG_MERIDIAN_DOCK_BRIDGE)) {
-        msgbox(format("Raise the gangway with the west winch.\pBeat the crew in each compartment to open its hatches."), MSGBOX_NPC)
+        msgbox(format("Raise the gangway with the west crank.\pBeat the crew in each compartment to open its hatches."), MSGBOX_NPC)
     } else {
         msgbox(format("Beat the crew in each compartment to open its hatches. Pick either hatch to make your way down."), MSGBOX_NPC)
     }
@@ -17,13 +17,13 @@ script MeridianWrackfordGym_Guide {
 script MeridianWrackfordGym_Winch {
     lock
     if (flag(FLAG_MERIDIAN_DOCK_BRIDGE)) {
-        msgbox(format("GANGWAY WINCH\pThe deck is secure."))
+        msgbox(format("GANGWAY CRANK\pThe deck is secure."))
     } elif (!flag(FLAG_MERIDIAN_DOCK_LOGS)) {
-        msgbox(format("A tag hangs from the winch.\pHold for berth three report."))
+        msgbox(format("A tag hangs from the crank.\pHold for dock three report."))
     } else {
         playse(SE_PIN)
         setflag(FLAG_MERIDIAN_DOCK_BRIDGE)
-        msgbox(format("The winch clicks. The gangway rises into place."))
+        msgbox(format("The crank clicks. The gangway rises into place."))
     }
     release
 }

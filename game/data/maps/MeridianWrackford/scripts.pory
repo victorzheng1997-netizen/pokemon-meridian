@@ -36,7 +36,7 @@ script MeridianWrackford_GymSign {
 }
 
 script MeridianWrackford_DockSign {
-    msgbox(format("DRY DOCK this way\pVisitors keep to the quay."), MSGBOX_SIGN)
+    msgbox(format("DRY DOCK this way\pVisitors keep to the harbor path."), MSGBOX_SIGN)
 }
 
 script MeridianWrackford_RoadSign {
@@ -85,12 +85,12 @@ script MeridianWrackford_Salvager {
     } elif (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
         msgbox(format("I saw RENN's Drednaw take a mouthful of fire once. Didn't even blink!\pIf I were you, I'd catch an Electrike in the grass on FOGHORN WALK. Train it up a little first.\pOne good jolt, and that big shell will feel it!"), MSGBOX_NPC)
     } else {
-        msgbox(format("Berth three? Keep east past the dock crane, down by the water. Mind the edge."), MSGBOX_NPC)
+        msgbox(format("Dock three? Keep east past the dock crane, down by the water. Mind the edge."), MSGBOX_NPC)
     }
 }
 
 script MeridianWrackford_WarehouseDoor {
-    msgbox(format("Locked. A SLUICE notice reads:\pNight crew: pick up keys at berth three."), MSGBOX_SIGN)
+    msgbox(format("Locked. A SLUICE notice reads:\pNight crew: pick up keys at dock three."), MSGBOX_SIGN)
 }
 
 script(local) MeridianWrackford_SeekerAdvice {

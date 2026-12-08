@@ -30,7 +30,7 @@ script MeridianOldQuarryRoad_Foreman {
     if (!flag(FLAG_BADGE03_GET)) {
         msgbox(format("The quarry closed years ago. I still check this road every morning.\pShow me your KILN BADGE and I'll let you through."), MSGBOX_DEFAULT)
     } elif (!flag(FLAG_ITEM_MERIDIAN_QUARRY_FOREMAN_REPEL)) {
-        msgbox(format("The road's clear, but the grass by the old winch is crawling. Take this."), MSGBOX_DEFAULT)
+        msgbox(format("The road's clear, but the grass by the old crank is crawling. Take this."), MSGBOX_DEFAULT)
         giveitem(ITEM_SUPER_REPEL)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_ITEM_MERIDIAN_QUARRY_FOREMAN_REPEL)
@@ -90,11 +90,11 @@ text MeridianOldQuarryRoad_PiaLost {
 script MeridianOldQuarryRoad_Soren {
     trainerbattle_single(TRAINER_MERIDIAN_QUARRY_SOREN, MeridianOldQuarryRoad_SorenIntro, MeridianOldQuarryRoad_SorenLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_QUARRY_SOREN, MeridianOldQuarryRoad_SorenRematchIntro, MeridianOldQuarryRoad_SorenLost)
-    msgbox(format("They used to hear that winch down at CINDER QUAY. Imagine what a relief it was when it stopped for lunch."), MSGBOX_NPC)
+    msgbox(format("They used to hear that crank down at CINDER QUAY. Imagine what a relief it was when it stopped for lunch."), MSGBOX_NPC)
 }
 
 text MeridianOldQuarryRoad_SorenIntro {
-    format("I came to sketch the winch. My Trapinch took a bite out of the sketch. Let's give it something else to do.")
+    format("I came to sketch the crank. My Trapinch took a bite out of the sketch. Let's give it something else to do.")
 }
 
 text MeridianOldQuarryRoad_SorenLost {
@@ -140,7 +140,7 @@ text MeridianOldQuarryRoad_PiaRematchIntro {
 }
 
 text MeridianOldQuarryRoad_SorenRematchIntro {
-    format("I finished the winch sketch! Hold it a minute while we battle?")
+    format("I finished the crank sketch! Hold it a minute while we battle?")
 }
 
 text MeridianOldQuarryRoad_MarnRematchIntro {

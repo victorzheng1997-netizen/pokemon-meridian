@@ -77,7 +77,7 @@ script MeridianColdrunGym_Guide {
         msgbox(format("Eight BADGES! PETRA usually sticks around to hear how the next match goes."), MSGBOX_NPC)
     } else {
         if (!flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
-            msgbox(format("The stairs are iced over. See the panel on the right pillar? That's the WINTER INTAKE.\pMINA at the ICEHOUSE has the pressure log. Bring it here and set the panel, and the ice will melt."), MSGBOX_NPC)
+            msgbox(format("The stairs are iced over. See the panel on the right pillar? That's the WINTER INTAKE.\pMINA at the ICEHOUSE has the water log. Bring it here and set the panel, and the ice will melt."), MSGBOX_NPC)
         } elif (!flag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING)) {
             msgbox(format("You've got MINA's log! Set the WINTER INTAKE panel on the right pillar, and the stairs will thaw."), MSGBOX_NPC)
         }
@@ -102,7 +102,7 @@ script MeridianColdrunGym_Winter {
     if (flag(FLAG_BADGE08_GET)) {
         msgbox(format("WINTER INTAKE\pThe stairs are clear."))
     } elif (!flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
-        msgbox(format("WINTER INTAKE\pCheck today's pressure with MINA at the ICEHOUSE before opening."))
+        msgbox(format("WINTER INTAKE\pCheck today's water flow with MINA at the ICEHOUSE before opening."))
     } elif (flag(FLAG_MERIDIAN_COLDRUN_GYM_CROSSING)) {
         msgbox(format("WINTER INTAKE\pThe stairs are clear."))
     } else {
@@ -110,7 +110,7 @@ script MeridianColdrunGym_Winter {
         playse(SE_ICE_STAIRS)
         setmetatile(8, 21, METATILE_SootopolisGym_Stairs, FALSE)
         special(DrawWholeMapView)
-        msgbox(format("The pressure settles. The ice on the stairs melts away."))
+        msgbox(format("The water flow settles. The ice on the stairs melts away."))
     }
     releaseall
 }
@@ -159,7 +159,7 @@ script(local) MeridianColdrunGym_GiveTM {
 }
 
 text MeridianColdrunGym_PetraIntro {
-    format("You read the pressure before you touched the valve. Good.\pNow let's see how you handle a little pressure of your own.")
+    format("You checked the water flow before you touched the valve. Good.\pNow let's see how you handle a little pressure of your own.")
 }
 
 text MeridianColdrunGym_PetraLost {
@@ -168,11 +168,11 @@ text MeridianColdrunGym_PetraLost {
 
 script MeridianColdrunGym_Elsie {
     trainerbattle_single(TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE, MeridianColdrunGym_ElsieIntro, MeridianColdrunGym_ElsieLost)
-    msgbox(format("The summer intake's shut all winter. I come here to watch the ice form."), MSGBOX_NPC)
+    msgbox(format("The summer water gate's shut all winter. I come here to watch the ice form."), MSGBOX_NPC)
 }
 
 text MeridianColdrunGym_ElsieIntro {
-    format("Brr! Standing by the intake keeps my team tough. Want to feel the chill?")
+    format("Brr! Standing by the water gate keeps my team tough. Want to feel the chill?")
 }
 
 text MeridianColdrunGym_ElsieLost {

@@ -19,7 +19,7 @@ script MeridianLeagueChampion_Enter {
     call(MeridianLeagueChampion_CloseEntry)
     special(DrawWholeMapView)
     setvar(VAR_ELITE_4_STATE, 5)
-    msgbox(format("IONA: I charted those waters for years. When you left my quay, I hoped you'd come back with the wind at your back."))
+    msgbox(format("IONA: I charted those waters for years. When you left my harbor, I hoped you'd come back with the wind at your back."))
     releaseall
 }
 

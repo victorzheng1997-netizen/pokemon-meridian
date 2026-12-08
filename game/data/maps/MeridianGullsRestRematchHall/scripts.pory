@@ -229,7 +229,7 @@ text(local) MeridianGullsRestRematchHall_IonaName {
 }
 
 text(local) MeridianGullsRestRematchHall_IonaIntro {
-    format("IONA: I used to keep one ear on the gauges, even in a battle. Today you've got my whole attention.")
+    format("IONA: I used to keep one ear on the tide machines, even in a battle. Today you've got my whole attention.")
 }
 
 text(local) MeridianGullsRestRematchHall_IonaLost {

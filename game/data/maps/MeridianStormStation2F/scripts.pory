@@ -84,11 +84,11 @@ text MeridianStormStation2F_JoryLost {
 
 script MeridianStormStation2F_Rhea {
     trainerbattle_single(TRAINER_MERIDIAN_LENGTH_STATION_CREW_06, MeridianStormStation2F_RheaIntro, MeridianStormStation2F_RheaLost)
-    msgbox(format("Tick, tick, tick. Even with the relays down, the meter keeps time."), MSGBOX_NPC)
+    msgbox(format("Tick, tick, tick. Even with the signal towers down, the meter keeps time."), MSGBOX_NPC)
 }
 
 text MeridianStormStation2F_RheaIntro {
-    format("Put your ear here. The meter ticks even when the relays stop.")
+    format("Put your ear here. The meter ticks even when the signal towers stop.")
 }
 
 text MeridianStormStation2F_RheaLost {

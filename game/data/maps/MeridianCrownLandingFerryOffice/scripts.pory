@@ -7,7 +7,7 @@ script MeridianCrownLandingFerryOffice_Clerk {
         msgbox(format("The patrol boat's in! VICTORY STRAIT is open again.\pOur GULL'S REST ferry still needs work. I'll post the moment we can sail."))
     }
     if (flag(FLAG_MERIDIAN_TRENCH_CLEARANCE) && !flag(FLAG_MERIDIAN_CROWN_LAPRAS_RECEIVED)) {
-        msgbox(format("This Lapras used to tow our ferry home through the fog.\pIt hasn't left the quay since we tied up.\pIONA says you're heading out to sea. Would you take Lapras along?"), MSGBOX_YESNO)
+        msgbox(format("This Lapras used to tow our ferry home through the fog.\pIt hasn't left the dock since we tied up.\pIONA says you're heading out to sea. Would you take Lapras along?"), MSGBOX_YESNO)
         if (var(VAR_RESULT) == YES) {
             givemon(SPECIES_LAPRAS, 35)
             if (var(VAR_RESULT) == MON_CANT_GIVE) {
@@ -25,7 +25,7 @@ script MeridianCrownLandingFerryOffice_Clerk {
         }
     } elif (!flag(FLAG_IS_CHAMPION) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         if (flag(FLAG_MERIDIAN_TRENCH_CLEARANCE)) {
-            msgbox(format("Head east off the quay for HUSH TRENCH.\pThe patrol won't let anyone through VICTORY STRAIT yet."))
+            msgbox(format("Head east off the dock for HUSH TRENCH.\pThe patrol won't let anyone through VICTORY STRAIT yet."))
         } else {
             msgbox(format("The patrol's closed VICTORY STRAIT, so our ferry's stuck at the pier.\pIf you're headed for HUSH TRENCH, IONA at the CHART HOUSE can clear you."))
         }

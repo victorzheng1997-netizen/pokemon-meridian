@@ -83,8 +83,8 @@ text MeridianSignalTower_VeraLost {
 
 script MeridianSignalTower_Log {
     if (flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
-        msgbox(format("HEADLAND WATCH RECORD\pPELL filed this with the survey.\pA green shape crossed the sky\nabove HUSH TRENCH.\pThe watch recognized Rayquaza."), MSGBOX_SIGN)
+        msgbox(format("HEADLAND WATCH RECORD\pPELL filed this with the notes.\pA green shape crossed the sky\nabove HUSH TRENCH.\pThe watch recognized Rayquaza."), MSGBOX_SIGN)
     } else {
-        msgbox(format("RECEIVER LOG\pLast clear signal before the storm.\pOriginal survey held by PELL on 3F."), MSGBOX_SIGN)
+        msgbox(format("RECEIVER LOG\pLast clear signal before the storm.\pOriginal notes held by PELL on 3F."), MSGBOX_SIGN)
     }
 }

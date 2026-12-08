@@ -13,7 +13,7 @@ script MeridianFogwatch_CrateTender {
 }
 
 script MeridianFogwatch_PortDirections {
-    msgbox(format("The Pokémon Center's the first open door in WRACKFORD PORT.\pFor berth three, keep east along the dock until you see the crane."), MSGBOX_NPC)
+    msgbox(format("The Pokémon Center's the first open door in WRACKFORD PORT.\pFor dock three, keep east along the water until you see the crane."), MSGBOX_NPC)
 }
 
 script MeridianFogwatch_BeachResident {

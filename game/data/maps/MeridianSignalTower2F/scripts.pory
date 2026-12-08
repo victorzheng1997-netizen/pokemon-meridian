@@ -15,7 +15,7 @@ text MeridianSignalTower2F_LarkLost {
 
 script MeridianSignalTower2F_Otto {
     trainerbattle_single(TRAINER_MERIDIAN_SIGNAL_TOWER_OTTO, MeridianSignalTower2F_OttoIntro, MeridianSignalTower2F_OttoLost)
-    msgbox(format("Half these relays are older than me, and twice as stubborn. Good thing PELL knows their moods."), MSGBOX_NPC)
+    msgbox(format("Half these signal boxes are older than me, and twice as stubborn. Good thing PELL knows their moods."), MSGBOX_NPC)
 }
 
 text MeridianSignalTower2F_OttoIntro {
@@ -32,9 +32,9 @@ script MeridianSignalTower2F_Magnet {
 
 script MeridianSignalTower2F_Board {
     if (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
-        msgbox(format("RELAY STATUS\pRIDGE LINE: OK\nRECEIVER: OK\pAll lights green."), MSGBOX_SIGN)
+        msgbox(format("SIGNAL TOWER STATUS\pRIDGE LINE: OK\nRECEIVER: OK\pAll lights green."), MSGBOX_SIGN)
     } else {
-        msgbox(format("RELAY STATUS\pRIDGE LINE: OK\nRECEIVER: NO SIGNAL\pReset from the receiver on 3F."), MSGBOX_SIGN)
+        msgbox(format("SIGNAL TOWER STATUS\pRIDGE LINE: OK\nRECEIVER: NO SIGNAL\pReset from the receiver on 3F."), MSGBOX_SIGN)
     }
 }
 

@@ -19,7 +19,7 @@ script MeridianColdrunGymB1F_Tern {
 }
 
 text MeridianColdrunGymB1F_TernIntro {
-    format("Heard you land! That was louder than the old intake pump.")
+    format("Heard you land! That was louder than the old water pump.")
 }
 
 text MeridianColdrunGymB1F_TernLost {

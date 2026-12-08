@@ -12,7 +12,7 @@ script MeridianWrackfordClinic_Nurse {
         closemessage
         incrementgamestat(GAME_STAT_USED_POKECENTER)
         call(EventScript_PkmnCenterNurse_TakeAndHealPkmn)
-        msgbox(format("All rested. DRY DOCK is along the quay."))
+        msgbox(format("All rested. DRY DOCK is along the harbor."))
     }
     release
 }
@@ -20,7 +20,7 @@ script MeridianWrackfordClinic_Nurse {
 script MeridianWrackfordClinic_Mart {
     lock
     faceplayer
-    message(format("Harbor supplies at this counter. Need gear for the quay?"))
+    message(format("Harbor supplies at this counter. Need gear for the dock?"))
     waitmessage
     pokemart(MeridianWrackfordClinic_Stock)
     msgbox(format("Fair weather out on the docks."))

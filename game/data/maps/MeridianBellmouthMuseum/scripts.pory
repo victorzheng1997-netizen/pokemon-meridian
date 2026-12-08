@@ -8,7 +8,7 @@ script BellmouthMuseum_ExpShare {
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_BELLMOUTH_EXP_SHARE_CLAIMED)
         } else {
-            msgbox(format("I used to bring only my strongest partner on survey trips. The little ones never got any practice. Here."))
+            msgbox(format("I used to bring only my strongest partner on field trips. The little ones never got any practice. Here."))
             giveitem(ITEM_EXP_SHARE, 1)
             if (var(VAR_RESULT) == TRUE) {
                 setflag(FLAG_MERIDIAN_BELLMOUTH_EXP_SHARE_CLAIMED)
@@ -21,7 +21,7 @@ script BellmouthMuseum_ExpShare {
         }
     }
     if (!flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("The pen scratches louder when the drum's dry. I can hear from here when it needs oil."))
+        msgbox(format("The pen scratches louder when the paper roll's dry. I can hear from here when it needs oil."))
     } else {
         if (flag(FLAG_BADGE04_GET)) {
             msgbox(format("ORRIN comes in to tap the old storm bell. He listens till it fades."))
@@ -70,11 +70,11 @@ script MeridianBellmouthMuseum_Umi {
 }
 
 script BellmouthMuseum_GaugeDrum {
-    msgbox(format("The tide moves the float. The float moves the pen.\pThe drum keeps turning, even when the pen has nothing to say."), MSGBOX_SIGN)
+    msgbox(format("The tide moves the float. The float moves the pen.\pThe paper roll keeps turning, even when the pen has nothing to say."), MSGBOX_SIGN)
 }
 
 script BellmouthMuseum_BridgeReadings {
-    msgbox(format("LANTERN BRIDGE has a tide gauge at each end. Surveyors read the west and east paper drums together.\pOne line tells you what happened at that bank. It takes both to follow the tide across."), MSGBOX_SIGN)
+    msgbox(format("LANTERN BRIDGE has a tide machine at each end. People read the west and east paper rolls together.\pOne line tells you what happened at that bank. It takes both to follow the tide across."), MSGBOX_SIGN)
 }
 
 script BellmouthMuseum_WingullRoute {

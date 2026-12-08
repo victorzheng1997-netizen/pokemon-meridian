@@ -16,7 +16,7 @@ script MeridianCrownLandingClinic_Nurse {
         closemessage
         incrementgamestat(GAME_STAT_USED_POKECENTER)
         call(EventScript_PkmnCenterNurse_TakeAndHealPkmn)
-        msgbox(format("All rested. Mind the sea spray on the quay."))
+        msgbox(format("All rested. Mind the sea spray on the dock."))
     }
     release
 }

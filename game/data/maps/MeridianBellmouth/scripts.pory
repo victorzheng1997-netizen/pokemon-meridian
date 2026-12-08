@@ -101,7 +101,7 @@ script MeridianBellmouth_Welcome {
 }
 
 script MeridianBellmouth_OfficeSign {
-    msgbox("SHIPPING RECORDS\nManifests and return slips", MSGBOX_SIGN)
+    msgbox("SHIPPING RECORDS\nShipping lists and return slips", MSGBOX_SIGN)
 }
 
 script MeridianBellmouth_GymSign {
@@ -143,7 +143,7 @@ script MeridianBellmouth_DockWatch {
             msgbox(format("Heading on to WRACKFORD PORT? Take a day first!\pThe CLAY RIDGES reserve is just south, at the east end of CLAYTURN TOWN.\pFolks say a Dratini swims there!\pAnd our museum can bring an old fossil back to life."))
         }
         if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-            msgbox(format("WRACKFORD PORT? Put that manifest somewhere dry. Last time I went down there, the crew didn't even look up when the water hit their knees."))
+            msgbox(format("WRACKFORD PORT? Put that shipping list somewhere dry. Last time I went down there, the crew didn't even look up when the water hit their knees."))
         }
     }
     release
@@ -158,7 +158,7 @@ script MeridianBellmouth_StoreSign {
 }
 
 script MeridianBellmouth_MuseumSign {
-    msgbox(format("MARITIME MUSEUM\nGauges, migration and the harbor"), MSGBOX_SIGN)
+    msgbox(format("MARITIME MUSEUM\nTide machines, sea birds and the harbor"), MSGBOX_SIGN)
 }
 
 script MeridianBellmouth_SluiceSign {
@@ -450,7 +450,7 @@ script MeridianBellmouth_PellOutside {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_SLUICE_PELL_BRIEFED)) {
-        msgbox(format("PELL: WRACKFORD PORT. Berth three. I can still smell the ink on that copy."))
+        msgbox(format("PELL: WRACKFORD PORT. Dock three. I can still smell the ink on that copy."))
     } else {
         msgbox(format("PELL: Oh, thank goodness. I was about to go in after you. I'd got as far as holding the door. Twice.\pDid you say the line went dead? Then we haven't got till morning."))
         checkplayergender

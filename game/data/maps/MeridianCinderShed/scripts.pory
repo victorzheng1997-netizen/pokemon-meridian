@@ -9,13 +9,13 @@ mapscripts MeridianCinderShed_MapScripts {
 
 script MeridianCinderShed_Manifest {
     lockall
-    msgbox(format("SHIPPING LIST\pREEDBUD TOWN and SEDGE FLATS. Both old paper drums tested and working.\pBoth replaced on orders from SLUICE RECLAMATION."))
+    msgbox(format("SHIPPING LIST\pREEDBUD TOWN and SEDGE FLATS. Both old paper rolls tested and working.\pBoth replaced on orders from SLUICE RECLAMATION."))
     if (!flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
         playse(SE_PIN)
         applymovement(LOCALID_MERIDIAN_RUSK, moves(walk_down, walk_left, walk_down * 2, walk_left * 3, walk_up * 2, face_left))
         waitmovement(0)
         msgbox(format("RUSK: Hey! Careful with that sheet. Let me see the stamp on your receipt."))
-        msgbox(format("RUSK: Director VANE said the new heads would keep a steadier beat. So I put them in. All of them.\pThe old drums spun fine when I pulled them. I heard them myself."))
+        msgbox(format("RUSK: Director VANE said the new heads would keep a steadier beat. So I put them in. All of them.\pThe old paper rolls spun fine when I pulled them. I heard them myself."))
         msgbox(format("RUSK: Here. Take a copy east to TILDA at the GYM if you want.\pI've got a crew waiting on that boat. I need to get back out there."))
         setobjectxyperm(LOCALID_MERIDIAN_RUSK, 11, 8)
         setflag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)
@@ -32,7 +32,7 @@ script MeridianCinderShed_Rusk {
 }
 
 script MeridianCinderShed_Equipment {
-    msgbox(format("New gauge heads sit in padded slots. Each has the same brass SLUICE seal."), MSGBOX_SIGN)
+    msgbox(format("New tide machine heads sit in padded slots. Each has the same brass SLUICE seal."), MSGBOX_SIGN)
 }
 
 script MeridianCinderShed_TM_WillOWisp {

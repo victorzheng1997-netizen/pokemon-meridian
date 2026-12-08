@@ -289,7 +289,7 @@ script MeridianCopperhold_RelayCrew {
     if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
         msgbox(format("They told us to cut the city's power and keep quiet about it.\pMy own house is dark, kid. My tea's gone cold, too."), MSGBOX_NPC)
     } else {
-        msgbox(format("Another double shift at the substation.\pAnd my tea's gone cold again.\pMind the cable spools, kid. I've got enough paperwork as it is."), MSGBOX_NPC)
+        msgbox(format("Another double shift at the power station.\pAnd my tea's gone cold again.\pMind the cable spools, kid. I've got enough paperwork as it is."), MSGBOX_NPC)
     }
 }
 

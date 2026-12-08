@@ -160,7 +160,7 @@ text MeridianCloudstep_YaraRematchIntro {
 }
 
 text MeridianCloudstep_TorinRematchIntro {
-    format("We were watching the clouds pile up. Want to give us something to do?")
+    format("We were watching the clouds gather. Want to give us something to do?")
 }
 
 text MeridianCloudstep_MaeveRematchIntro {

@@ -90,5 +90,5 @@ text MeridianRoute16FerryRun_BrannIntro {
 }
 
 text MeridianRoute16FerryRun_BrannLost {
-    format("Back to the quay for me!")
+    format("Back to the dock for me!")
 }

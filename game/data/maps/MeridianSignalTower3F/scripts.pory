@@ -20,7 +20,7 @@ script MeridianSignalTower3F_Pell {
     if (flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
         msgbox(format("PELL: Take CLOUDSTEP PATH east to COLDRUN VILLAGE.\pThe ICEHOUSE keeps its records by hand. See if their water kept flowing through that hour."))
     } elif (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL) && !flag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION)) {
-        msgbox(format("The receiver's back. Go up to the top floor and read the storm bearing on the computer.\pThe stairs are by the north wall."))
+        msgbox(format("The receiver's back. Go up to the top floor and read the storm direction on the computer.\pThe stairs are by the north wall."))
     } elif (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
         msgbox(format("PELL: I walked out of that shipping office in BELLMOUTH and went back to my notes. Nothing gets erased here.\pYou saw it too, didn't you? A long green shape, circling the storm. My notes caught it the morning the birds went quiet.\pMy grandmother had a tale about that. A sky dragon that comes down to fight the greatest storms. I always thought it was just a bedtime story…"))
         setflag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)

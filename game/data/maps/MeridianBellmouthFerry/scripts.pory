@@ -2,7 +2,7 @@ mapscripts MeridianBellmouthFerry_MapScripts {}
 
 script BellmouthFerry_Closed {
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ) && flag(FLAG_BADGE04_GET)) {
-        msgbox(format("Berth three is across the mouth of the harbor. You'll get there on FOGHORN WALK. The ferry's still out of service."), MSGBOX_NPC)
+        msgbox(format("Dock three is across the mouth of the harbor. You'll get there on FOGHORN WALK. The ferry's still out of service."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
         msgbox(format("WRACKFORD PORT? The ferry can't take you. Show your SIGNAL BADGE for the east road when you've earned it."), MSGBOX_NPC)
     } elif (flag(FLAG_BADGE04_GET)) {

@@ -57,7 +57,7 @@ script MeridianCinderGym_TildaWon {
     waitmessage
     call(Common_EventScript_PlayGymBadgeFanfare)
     waitbuttonpress
-    msgbox(format("TILDA: Ha! You kept your head when it got hot. Hop down the ledge on your way out, will you?\pNow, about that drum.\pI've seen VANE's seal on shipping papers from BELLMOUTH CITY.\pYour BADGE opens KILN ROAD north of town. Follow it to BELLMOUTH CITY's shipping office."))
+    msgbox(format("TILDA: Ha! You kept your head when it got hot. Hop down the ledge on your way out, will you?\pNow, about that paper roll.\pI've seen VANE's seal on shipping papers from BELLMOUTH CITY.\pYour BADGE opens KILN ROAD north of town. Follow it to BELLMOUTH CITY's shipping office."))
     call(MeridianCinderGym_GiveTM)
     release
 }
@@ -74,7 +74,7 @@ script MeridianCinderGym_GiveTM {
 }
 
 text MeridianCinderGym_TildaIntro {
-    format("TILDA: Hear that draft? That's what a kiln should sound like.\pI read the shipping list. I'd replace a bad drum in a heartbeat. But a working one? I'd want to know who ordered that.\pCome on. Show me what you do when the heat comes up.")
+    format("TILDA: Hear that draft? That's what a kiln should sound like.\pI read the shipping list. I'd replace a bad paper roll in a heartbeat. But a working one? I'd want to know who ordered that.\pCome on. Show me what you do when the heat comes up.")
 }
 
 text MeridianCinderGym_TildaLost {

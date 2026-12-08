@@ -6,7 +6,7 @@ script MeridianWrackfordGym_Leda {
 }
 
 text MeridianWrackfordGym_LedaIntro {
-    format("I teach the deck crew to swim. My Seel always gets to the quay first!")
+    format("I teach the deck crew to swim. My Seel always gets to the dock first!")
 }
 
 text MeridianWrackfordGym_LedaLost {
@@ -22,9 +22,9 @@ script MeridianWrackfordGym_Renn {
         playfanfare(MUS_OBTAIN_BADGE)
         msgbox(format("RENN handed you the DOCK BADGE!"))
         waitfanfare
-        msgbox(format("You read the current. That's what keeps a crew on its feet.\pI'll keep watch at berth three. WRACKYARD's road is clear now. Follow it north to COPPERHOLD CITY."))
+        msgbox(format("You read the current. That's what keeps a crew on its feet.\pI'll keep watch at dock three. WRACKYARD's road is clear now. Follow it north to COPPERHOLD CITY."))
     } elif (flag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED) && flag(FLAG_MERIDIAN_SURF_RECEIVED)) {
-        msgbox(format("I'll watch berth three. The road north through WRACKYARD is clear."))
+        msgbox(format("I'll watch dock three. The road north through WRACKYARD is clear."))
     }
     if (!flag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED)) {
         call(MeridianWrackfordGym_GiveTM)
@@ -51,7 +51,7 @@ script(local) MeridianWrackfordGym_GiveSurf {
     giveitem(ITEM_HM_SURF)
     if (var(VAR_RESULT) == TRUE) {
         setflag(FLAG_MERIDIAN_SURF_RECEIVED)
-        msgbox(format("Teach Surf to a Pokémon that can carry you, and the whole coast opens up.\pTry it off the quay. The water's calm there."))
+        msgbox(format("Teach Surf to a Pokémon that can carry you, and the whole coast opens up.\pTry it off the dock. The water's calm there."))
     } else {
         msgbox(format("Your Bag's full! Make some room, and I'll have the HM waiting."))
     }

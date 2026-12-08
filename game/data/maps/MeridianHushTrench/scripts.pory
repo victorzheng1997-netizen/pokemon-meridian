@@ -25,7 +25,7 @@ script MeridianHushTrench_HollowMouth {
 }
 
 script MeridianHushTrench_Notice {
-    msgbox(format("HUSH TRENCH\pSurvey area. No entry.\pSomeone scrawled a line underneath:\nSTAY CLOSE TO THE STONES."), MSGBOX_SIGN)
+    msgbox(format("HUSH TRENCH\pClosed waters. No entry.\pSomeone scrawled a line underneath:\nSTAY CLOSE TO THE STONES."), MSGBOX_SIGN)
 }
 
 script MeridianHushTrench_Shutter {
@@ -39,7 +39,7 @@ script MeridianHushTrench_Shutter {
 script MeridianHushTrench_Healer {
     lock
     faceplayer
-    msgbox(format("IONA sent me out to watch the gauge. Come sit a while.\pShall I rest your Pokémon?"), MSGBOX_YESNO)
+    msgbox(format("IONA sent me out to watch the tide machine. Come sit a while.\pShall I rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         // Same-map fade: swap buffers so the rain and night tint aren't baked into the palette (darker after every heal).
         fadescreenswapbuffers(FADE_TO_BLACK)

@@ -128,7 +128,7 @@ script MeridianBellmouthGym_OrrinWon {
 
 script(local) MeridianBellmouthGym_ShippingLead {
     if (flag(FLAG_MERIDIAN_PELL_RECORD_READ)) {
-        msgbox(format("Berth three. That's across the mouth of the harbor. Take PELL's lead east through FOGHORN WALK. The cliff road goes straight to WRACKFORD PORT."))
+        msgbox(format("Dock three. That's across the mouth of the harbor. Take PELL's lead east through FOGHORN WALK. The cliff road goes straight to WRACKFORD PORT."))
     } else {
         msgbox(format("CINDER QUAY sent the crates? Try the shipping office northwest of here. PELL keeps the returns there. He'll know what to look for."))
     }

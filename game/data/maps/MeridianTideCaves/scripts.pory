@@ -61,9 +61,9 @@ script MeridianTideCaves_TideMarks {
 script MeridianTideCaves_ShelfCache {
     lock
     if (flag(FLAG_MERIDIAN_TIDE_CACHE)) {
-        msgbox(format("The survey crew's dry shelf. The tin is empty."), MSGBOX_SIGN)
+        msgbox(format("The coast crew's dry shelf. The tin is empty."), MSGBOX_SIGN)
     } else {
-        msgbox(format("A dry tin holds Berries and a note: FOR THE NEXT SURVEY CREW."), MSGBOX_SIGN)
+        msgbox(format("A dry tin holds Berries and a note: FOR THE NEXT COAST CREW."), MSGBOX_SIGN)
         giveitem(ITEM_ORAN_BERRY, 3)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_TIDE_CACHE)
@@ -75,7 +75,7 @@ script MeridianTideCaves_ShelfCache {
 
 script MeridianTideCaves_FenrowLedger {
     lock
-    msgbox(format("An old survey logbook is tucked under the rock.\pREEDBUD TOWN: New gauge fitted. No marks since.\pA note on the side says: Keep the old drum. Check it at the SLUICE WORKS.\pA ladder beside the logbook leads up to TIDETOP TRAIL. REEDBUD TOWN is east from there."), MSGBOX_SIGN)
+    msgbox(format("An old logbook is tucked under the rock.\pREEDBUD TOWN: New tide machine fitted. No marks since.\pA note on the side says: Keep the old paper roll. Check it at the SLUICE WORKS.\pA ladder beside the logbook leads up to TIDETOP TRAIL. REEDBUD TOWN is east from there."), MSGBOX_SIGN)
     setflag(FLAG_MERIDIAN_LEDGER_READ)
     release
 }

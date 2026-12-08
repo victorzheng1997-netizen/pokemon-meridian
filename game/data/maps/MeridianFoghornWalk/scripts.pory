@@ -12,7 +12,7 @@ script MeridianFoghornWalk_Horn {
     if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) >= 1) {
         setvar(VAR_0x8004, MERIDIAN_SURVEY_GAUGE_FOGHORN)
         special(MeridianSurveyRecordGauge)
-        msgbox(format("The gauge is scorched, as if by lightning. Paw prints circle the horn…"), MSGBOX_SIGN)
+        msgbox(format("The horn's meter is scorched, as if by lightning. Paw prints circle the horn…"), MSGBOX_SIGN)
         call(MeridianFoghornWalk_RaikouVisibility)
         if (!flag(FLAG_MERIDIAN_SURVEY_HIDE_A)) {
             addobject(LOCALID_MERIDIAN_SURVEY_RAIKOU)

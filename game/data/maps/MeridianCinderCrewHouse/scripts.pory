@@ -17,7 +17,7 @@ script MeridianCinderCrewHouse_Milo {
         giveitem(ITEM_BURN_HEAL, 2)
         if (var(VAR_RESULT) == TRUE) {
             setflag(FLAG_MERIDIAN_CREW_HOUSE_SUPPLIES)
-            msgbox(format("MILO: If you're here about the returned drums, RUSK keeps the papers at the KILN SHED."))
+            msgbox(format("MILO: If you're here about the returned paper rolls, RUSK keeps the papers at the KILN SHED."))
         } else {
             msgbox(format("MILO: Your Bag's full. I'll leave the Burn Heals here till you have room."))
         }

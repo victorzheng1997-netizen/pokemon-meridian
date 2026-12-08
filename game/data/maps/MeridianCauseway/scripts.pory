@@ -9,7 +9,7 @@ mapscripts MeridianCauseway_MapScripts {
 }
 
 script MeridianCauseway_WestSign {
-    msgbox(format("ROUTE 2: LANTERN BRIDGE\nEast: SALTBLOOM TOWN\pTide gauges: one at each end of the bridge."), MSGBOX_SIGN)
+    msgbox(format("ROUTE 2: LANTERN BRIDGE\nEast: SALTBLOOM TOWN\pTide machines: one at each end of the bridge."), MSGBOX_SIGN)
 }
 
 script MeridianCauseway_Gardener {
@@ -47,7 +47,7 @@ script MeridianCauseway_WestGauge {
         msgbox(format("The needle rocks gently with a slow swell from the west."), MSGBOX_SIGN)
         end
     }
-    msgbox(format("WEST GAUGE\nSeven marks before dawn.\pThen the pen stopped at 05:40."), MSGBOX_SIGN)
+    msgbox(format("WEST TIDE MACHINE\nSeven marks before dawn.\pThen the pen stopped at 05:40."), MSGBOX_SIGN)
     setflag(FLAG_MERIDIAN_WEST_GAUGE_READ)
 }
 
@@ -58,14 +58,14 @@ script MeridianCauseway_EastGauge {
         msgbox(format("The east needle flicks back and forth as the tide turns."), MSGBOX_SIGN)
         end
     }
-    msgbox(format("EAST GAUGE\nThe paper drum is still turning.\pBut the pen hasn't made a single mark."), MSGBOX_SIGN)
+    msgbox(format("EAST TIDE MACHINE\nThe paper roll is still turning.\pBut the pen hasn't made a single mark."), MSGBOX_SIGN)
     setflag(FLAG_MERIDIAN_EAST_GAUGE_READ)
 }
 
 script MeridianCauseway_Sol {
     trainerbattle_single(TRAINER_MERIDIAN_SOL, MeridianCauseway_SolIntro, MeridianCauseway_SolLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_SOL, MeridianCauseway_SolRematchIntro, MeridianCauseway_SolLost)
-    msgbox(format("The west gauge? Just south of the west end of the bridge. Tell my Shroomish he can't have the whole shade to himself."), MSGBOX_NPC)
+    msgbox(format("The west tide machine? Just south of the west end of the bridge. Tell my Shroomish he can't have the whole shade to himself."), MSGBOX_NPC)
 }
 
 text MeridianCauseway_SolIntro {
@@ -80,9 +80,9 @@ script MeridianCauseway_Nella {
     trainerbattle_single(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaIntro, MeridianCauseway_NellaLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_NELLA, MeridianCauseway_NellaRematchIntro, MeridianCauseway_NellaLost)
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("Tick, tick, and the pen's busy again. The east gauge is back to work.\pThe Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
+        msgbox(format("Tick, tick, and the pen's busy again. The east tide machine is back to work.\pThe Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
     } else {
-        msgbox(format("Tick, tick. Still not one mark on that east gauge. Makes you want to give it a shake, doesn't it?\pAt least the Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
+        msgbox(format("Tick, tick. Still not one mark on that east tide machine. Makes you want to give it a shake, doesn't it?\pAt least the Tympole are still singing in the grass below the trail."), MSGBOX_NPC)
     }
 }
 

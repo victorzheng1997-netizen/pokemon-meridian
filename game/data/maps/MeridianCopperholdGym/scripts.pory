@@ -173,7 +173,7 @@ script MeridianCopperholdGym_Ada {
 }
 
 text MeridianCopperholdGym_AdaIntro {
-    format("I help test the spare relays. Want to see what I've picked up?")
+    format("I help test the spare signal boxes. Want to see what I've picked up?")
 }
 
 text MeridianCopperholdGym_AdaLost {

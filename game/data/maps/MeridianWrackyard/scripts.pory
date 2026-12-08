@@ -144,7 +144,7 @@ script MeridianWrackyard_Greer {
     trainerbattle_no_intro(TRAINER_MERIDIAN_REMNANT_GREER, MeridianWrackyard_GreerLost)
     call(MeridianWrackyard_OpenRegiDoor)
     special(DrawWholeMapView)
-    msgbox(format("GREER: All right, all right. I'm calling off the winch.\pThe opening's wide enough to get through. Mind the loose stones."))
+    msgbox(format("GREER: All right, all right. I'm calling off the crank.\pThe opening's wide enough to get through. Mind the loose stones."))
     removeobject(LOCALID_MERIDIAN_REMNANT_GREER)
     release
 }
