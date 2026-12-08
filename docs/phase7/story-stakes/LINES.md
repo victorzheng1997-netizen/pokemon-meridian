@@ -33,7 +33,7 @@ Sign names that still say GAUGE (WEST GAUGE and so on) wait for the Task 8 sweep
 ## Contents
 
 - [Task 4: Act 1](#task-4-act-1): intro, Seabell (scene 1), rival house, home, Lab, Lantern Town, Lantern Center, Reedbud, Bellmouth Sluice 2F (scene 2)
-- Task 5: Badges 5 and 6 (scenes 3, 4, 5): to come
+- [Task 5: Badges 5 and 6](#task-5-badges-5-and-6): barge deck and hold (scene 3), Dry Dock, Copperhold and Relay HQ (scene 4), Copperline (scene 5)
 - Task 6: Badges 7 and 8: to come
 - Task 7: finale: to come
 - Task 8: rival voice and plain words: to come
@@ -286,3 +286,266 @@ Before the scene, the copy is just a sign (the trigger plays the scene first):
 - Before the scene: unchanged.
 - After the scene:
   > Boats slide out of the harbor one at a time.\pFar beyond them, the dark wall of cloud hasn't moved.
+
+---
+
+## Task 5: Badges 5 and 6
+
+### Wrackford barge deck: `MeridianSalvageBargeDeck` (scene 3, first half)
+
+The deck beat plays when the player first steps onto the deck from the gangplank, while `FLAG_MERIDIAN_BARGE_DEVICE_READ` is clear. It has no saved milestone of its own, so it may replay on a later visit before the booster is stopped. That's fine: it is short and never blocks. Guard it with a temp var so it plays once per visit. Hide the follower first and restore it after.
+
+[Stage: a white flash (screen flash). A short low hum. Three Wingull objects glide down from the top of the screen and land in odd spots: one on a crate, one on the railing, one in the middle of the deck. Each gets a "?" emote. No cries.]
+
+> A flash from out at sea! A few Wingull glide down onto the deck and land in all the wrong places.\pThey look around like they've forgotten which way is home.
+
+[Stage: the three Wingull stay on the deck until `FLAG_MERIDIAN_DOCK_LOGS`, then are gone. They can be talked to.]
+
+Deck Wingull, talked to (any of the three):
+
+> WINGULL is staring the wrong way, out to sea. It opens its beak.\p…\pNo sound comes out.
+
+#### Deck crew
+
+- HOB, after battle (replaces "Today I carried the same locked box three times."):
+  > I joined to haul scrap. Today I carried the same humming box three times. It's down in the hold now.\pI don't like that hum. My Magnemite doesn't either.
+- HOB intro (replaces "since breakfast", keeps the joke):
+  > We've been told to stand by this crate since breakfast. How about we do something while we're still awake?
+- Deck sign (`ReturnSign`) is unchanged.
+
+### Wrackford barge hold: `MeridianSalvageBargeHold` (scene 3, second half)
+
+Milestone: `FLAG_MERIDIAN_BARGE_DEVICE_READ`. The interaction stays where it is (`MeridianSalvageBargeHold_Device`), so nothing can be skipped.
+
+#### BRECK
+
+- Intro (unchanged words except the night, which is fine): `That sound went right through my bunk last night. They told me to keep people out till the shift changed.\pThat's you, I'm afraid.`
+- Lost: unchanged.
+- Won (replaces the depth gauge line):
+  > BRECK shoves the crates aside.\pBRECK: They told us it was for measuring the water. I grew up on boats.\pThat thing's no measuring tool. Listen to it!
+
+#### The booster (`MeridianSalvageBargeHold_Device`)
+
+- Before BRECK is beaten:
+  > The crew still has the machine under guard.
+- After BRECK, before the milestone (the scene):
+
+[Stage: a rising hum loop or repeated low sound. Small `ShakeCamera`.]
+
+  > A metal box is bolted to the hull, humming louder and louder. A sign on the lid reads:\pBOOSTER. FULL POWER AT THE BELL.\pIt's about to run another full-power hour, like the morning the birds went quiet!
+
+  > You yank the thick cable out of the box!
+
+[Stage: a hard switch sound, then the hum winds down to silence.]
+
+  > The hum winds down and stops.
+
+[Stage: muffled, from above.]
+
+  > Up on deck, you can hear {RIVAL} shouting.\p{RIVAL}: Everybody off the barge! Single file! Yes, you too, Mister Magnemite!
+
+  > A paper strip hangs out of the box. One time is printed over and over: 05:40.\pThen nothing for a whole hour.\pYou tear off the strip and head for DRY DOCK, where {RIVAL} took the crew.
+
+  Then set the milestone as today.
+- After the milestone, before `FLAG_MERIDIAN_DOCK_LOGS`:
+  > The booster sits cold and silent. {RIVAL} is waiting at DRY DOCK with the crew.
+- After `FLAG_MERIDIAN_DOCK_LOGS`:
+  > The booster sits cold and silent. Nobody's turning that back on.
+
+#### GANN
+
+Unchanged.
+
+### Wrackford Dry Dock: `MeridianDryDock`
+
+#### Signs
+
+- `MeridianDryDock_Berth`:
+  > DRY DOCK\pDock three is below the crane. Board by the gangplank.
+- `MeridianDryDock_Device`, before `FLAG_MERIDIAN_DOCK_LOGS`:
+  > A new cable runs under the dock and disappears into the barge.\pThe gangplank is just past the end of the pier.
+- After `FLAG_MERIDIAN_DOCK_LOGS`:
+  > The cable leads into the barge. The booster on the other end has gone cold.
+- Crane (`Hoist`) and warehouse door: unchanged.
+
+#### The rival (`MeridianDryDock_Finn`)
+
+Before `FLAG_MERIDIAN_BARGE_DEVICE_READ`:
+
+> {RIVAL}: You made it to dock three! I brought all my old tide records. Rockruff carried one. It's a little damp.\pSee that cable running into the barge? It's been humming since I got here, and the crew won't let me near it.\pYou go find out what it's hooked to. I'll keep watch. If anything goes wrong, I'm coming in!
+
+After the milestone, before the battle (the page tear; replaces the canister line):
+
+> {RIVAL}: You did it! I got the whole crew off. Even the Magnemite.\pIs that the strip off the booster? Let me see…\p05:40. Then nothing for a whole hour.
+
+> {RIVAL}: That's the same hole as in my notebook. Look, right here. I wrote: The Wingull have moved on. Nothing to worry about.\pI was so sure. I wrote it down, so it had to be true…
+
+[Stage: the rival faces away for a moment. A paper sound if one fits.]
+
+> {RIVAL} tears the page out of the notebook.
+
+> {RIVAL}: There. No more trusting the notebook over my own eyes and ears.\pOh! Speaking of eyes. Look who got bigger while you were down there!\pPIP evolved! Still not a peep, though.\pBattle me, {PLAYER}? I need to clear my head.
+
+Battle (`TRAINER_MERIDIAN_FINN_DRYDOCK`, no intro). Rival-loses text (`MeridianDryDock_FinnLost`):
+
+> Ha! Head's clear. PIP, you saw that, right?
+
+After the battle (the mother's first radio call; replaces "I'll leave a copy for RENN before anyone comes for that canister."). Set `FLAG_MERIDIAN_DOCK_LOGS` at the end, as today.
+
+[Stage: a radio crackle. If there's no radio sound, use a short static-like sound effect twice.]
+
+> The radio in the crane cab crackles.
+
+> MOM: …this is the SEA LARK, calling SEABELL… Can anyone hear me?
+
+> {RIVAL}: That's your mom! {PLAYER}, quick, over here!
+
+> MOM: The weather out past HUSH TRENCH has gone strange. Storm clouds everywhere, all bunched up into one big wall. We can't get around it.\pWe're safe. We'll wait for a gap. Tell JUNE not to worry, and tell {PLAYER}…
+
+[Stage: static. Silence.]
+
+> {RIVAL}: She's gone. Just static.\p…Hey. She said she's safe. And I made her a promise, remember? I'm looking after you. That's not changing.\pI'll leave a copy of the strip for RENN. Head west back to WRACKFORD PORT. RENN's GYM is uphill from the dock.\pThe GYM crank should be unlocked once I send word.
+
+After `FLAG_MERIDIAN_DOCK_LOGS` (repeatable):
+
+> {RIVAL}: I'm keeping that radio on, in case your mom calls back.\pHead west back to WRACKFORD PORT. RENN's GYM is uphill from the dock.
+
+### Copperhold: `MeridianCopperhold` (scene 4, outside)
+
+Milestone: `FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED`. Windows are dark until it is set (tiles in commit 7e7e6363; Sol rebuilds them on load).
+
+#### The rival (`MeridianCopperhold_Finn`), with a lantern
+
+Before the power is back. If the builder adds two kid NPCs beside the rival (little boy and little girl, new appended IDs, shown only until the milestone), these are their lines.
+
+> {RIVAL}: {PLAYER}! Over here! Mind the step, it's really dark.\pThe SLUICE crew cut the whole city's power to keep their signal towers running. Everything's on backup power!\pThese two got stuck on the tram when it stopped. I'm walking them home. Hold the lantern up high, you two!\pThe power station is at the east end of the street. If anybody can get those lights back on, it's you. Go!
+
+- Kid 1 (little girl):
+  > {RIVAL} says the dark is just the day with its eyes shut.\p…I don't think that's true.
+- Kid 2 (little boy):
+  > Is the tram going to fall down? {RIVAL} says trams can't fall down.\p{RIVAL} also tells a lot of jokes, though.
+
+After the power is back, before `FLAG_BADGE06_GET` (kids gone home):
+
+> {RIVAL}: Did you see the lights come on? One house at a time! The kids cheered so loud.\pThey're home safe. Now go win that BADGE. I'll cheer even louder than they did!
+
+After `FLAG_BADGE06_GET`:
+
+> {RIVAL}: The kids made me a medal out of a bottle cap. Best one I've ever won.\p…Don't tell HALDA.
+
+#### Townsfolk in the dark (before the milestone only; after it, today's lines)
+
+- `MeridianCopperhold_RelayCrew`:
+  > They told us to cut the city's power and keep quiet about it.\pMy own house is dark, kid. My tea's gone cold, too.
+- `MeridianCopperhold_LaneWoman`:
+  > The whole city's on backup power. Just the Pokémon Center and a few street lamps.\pMy kids are scared of the dark. …So am I, a little.
+- `MeridianCopperhold_TramFan`:
+  > The tram stopped halfway up the hill! With people on it!\p…Okay, they all climbed down. But still!
+
+#### Tram switches (plain words; replace "relay" and "substation")
+
+- `MeridianCopperhold_Tramkeeper`, before the milestone:
+  > The tram's dead. The whole city is. Check the power station at the east end of the street.\pTurn their room power back on first. Then they can send power to the city.
+- Tramkeeper, power back, switches not all set:
+  > Hear that hum? The power's back!\pNow reset all three tram switches.\pThey're by the Pokémon Center, by the tram, and east past the station.\pThen step through the red door.
+- Tramkeeper, switches all set and after the Badge: unchanged.
+- `RelayOne/Two/Three`, no power:
+  > The switch won't click in. No power is coming from the power station.
+- Set already: `WEST SWITCH\pPower is steady.` / `STATION SWITCH\pPower is steady.` / `EAST SWITCH\pPower is steady.`
+- Setting it: `The west switch clicks into place.` / `The station switch clicks into place.` / `The east switch clicks into place.`
+- `LowerStation`, out of service:
+  > HILL TRAM\pOut of service. Reset all three tram switches to restore power.
+- `HqGateSign`:
+  > SLUICE SIGNAL STATION\pCrews only.\pCrews go home once the city's power is back.
+
+### Copperhold Relay HQ: `MeridianCopperholdRelayHq1F` and `B1F` (scene 4, inside)
+
+#### 1F
+
+- DREW, before the milestone (replaces "There's a worker waiting on room power. The same panel runs the street feed."):
+  > Take the stairs. There's a worker stuck down there with no lights. The same panel runs the city's power.
+
+#### B1F, RUSK
+
+Before the battle (`RuskBattle`, replaces the "inspectors" line):
+
+> RUSK: {PLAYER}. I should've known it'd be you.\pVANE says every signal tower stays on. The towers need more power than we've got, so I took the city's.\pThe whole city's sitting in the dark because of me. I don't like it. But if the towers drop, that storm drops on all of us.\pSo let's get this over with.
+
+After the battle:
+
+> RUSK: All right. The console runs the room and the city's power. Put the room back on first.\pI want my crew out before you touch anything else.
+
+Talked to before the panel: unchanged (`Use the console by the generator. Room power first, for my crew.`).
+
+#### Power panel
+
+- Room power: unchanged (`POWER PANEL\pROOM POWER: OFF.\pYou switched the room power back on.`). The worker lines are unchanged.
+- RUSK after the worker leaves:
+  > RUSK: He's clear. Now send the power back out to the city.
+- City power (`RestoreStreetFeed`, the scene):
+  > POWER PANEL\pROOM POWER: ON.\pYou sent the power back out to the city!
+
+[Stage: cutaway to Copperhold at the tram station. The dark windows light up one house at a time, in the order in Sol's tile note, with a small click sound for each. The rival and the kids, if present, are seen cheering. Then back to B1F. If a cutaway isn't safe here, play the lights on the next load of Copperhold instead, once, with the same text.]
+
+  > Up in the city, one window flickers on. Then another.\pThen the whole street lights up, one house at a time.
+
+- The record, now one line (replaces the "SUBSTATION POWER LOG" box):
+  > POWER STATION RECORD\pOne line is blank. The next entry is an hour later.
+- RUSK, closing:
+  > RUSK: Same blank hour as everywhere else.\pGo on. Get your tram running. And {PLAYER}… tell them I'm sorry about the dark.
+- RUSK, repeatable after the milestone:
+  > RUSK: The city's lit up again. The towers will have to make do.\pI've got a call to make about CAL's shift. Go on, now.
+- The record sign after the milestone (`PowerLog`):
+  > POWER STATION RECORD\pOne line is blank. The next entry is an hour later.
+- KENT, after battle (replaces "Nobody tells us why the feed's off."):
+  > Nobody tells us why the power's off. They just say keep quiet and wait.
+
+### Copperline footbridge: `MeridianCopperline` (scene 5)
+
+Milestone: `FLAG_MERIDIAN_COPPERLINE_RESCUE`. The feather, net, brace and crank steps stay. PIP is a separate Pelipper actor (new appended ID), shown only during the rescue scene. Hide the follower first and restore it after.
+
+#### The rival (`MeridianCopperline_Finn`)
+
+- Step 0:
+  > {RIVAL}: {PLAYER}! A young Wingull came down in the storm, out by the bridge! I think it's from SEABELL. One of PIP's flock!\pHelp me look for feathers in the grass?
+- Step 1:
+  > {RIVAL}: A feather? Try the bank by the crank. Something's caught down there!
+- Step 2 question:
+  > {RIVAL}: The wind's coming hard off the ridge. Which side should we brace?
+- Right choice:
+  > {RIVAL}: That's holding! I've got the crank.\pWalk out as far as the good planks go. PIP and I are right behind you!
+- Wrong choice: unchanged (`Whoa! Feel that? The gust's hitting the other side!`).
+- After the brace, before the rescue:
+  > {RIVAL}: I've got the crank! Get as close as the good planks let you.
+
+#### Crank sign (`MeridianCopperline_Winch`)
+
+- After the rescue: `FOOTBRIDGE CRANK\pThe rope is holding tight.`
+- After the brace: `{RIVAL} has the handle. The last good plank is just ahead.`
+- Before: `FOOTBRIDGE CRANK\pThe handle rattles in the wind.`
+
+#### The rescue (`MeridianCopperline_Recovery`)
+
+> {RIVAL}: Ready? I'm pulling the rope tight!
+
+[Stage: as today: switch sound, the planks redraw, and the Wingull hops to the firm planks. Then the Pelipper actor (PIP) appears by the rival and flies out over the river to land beside the young Wingull.]
+
+> {RIVAL}: Go on, PIP! Call it in!
+
+[Stage: PIP faces the Wingull and gets a "…" emote. No cry. A pause, then a second "…" emote.]
+
+> PIP opens its beak wide.\p…\pNothing comes out. The young Wingull doesn't move.
+
+> {RIVAL}: Come on, PIP… You can do it…
+
+[Stage: PIP turns and flies back beside the rival, head low.]
+
+> {RIVAL}: Hey. Hey, it's okay, buddy. It's not your fault.\p{PLAYER}, it's scared of the wind. Maybe it'll come to you. Go slow.
+
+[Stage: the player steps one tile toward the Wingull. The Wingull hops along the planks to the player.]
+
+> You hold out your hand. The young Wingull wobbles over the planks and tucks itself in against your feet.
+
+> {RIVAL}: You did it! Easy, little one. We've got you.\pI'll run it to the Pokémon Center. PIP, you're on babysitting duty!\pSee you in HIGHMOOR TOWN, {PLAYER}!
+
+[Stage: as today, set the flag and remove the Wingull, the rival and PIP. The weather goes to `WEATHER_SHADE` here instead of sunny (Task 3 table), through `Meridian_StormSky`.]
