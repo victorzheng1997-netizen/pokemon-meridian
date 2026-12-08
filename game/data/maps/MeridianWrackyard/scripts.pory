@@ -1,5 +1,9 @@
 mapscripts MeridianWrackyard_MapScripts {
+    MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
+    }
     MAP_SCRIPT_ON_TRANSITION {
+        call(Meridian_StormSky)
         if (flag(FLAG_IS_CHAMPION) && var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 2
             && flag(FLAG_MERIDIAN_VANE_BRIEFING_SEEN)
             && !flag(FLAG_MERIDIAN_WRACKYARD_REMNANT_CLEARED)) {

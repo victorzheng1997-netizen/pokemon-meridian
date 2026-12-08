@@ -1,4 +1,10 @@
 mapscripts MeridianCopperhold_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(Meridian_StormSky)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
+    }
     MAP_SCRIPT_ON_LOAD {
         call(MeridianCopperhold_UpdateRelays)
         if (!flag(FLAG_BADGE06_GET)) {

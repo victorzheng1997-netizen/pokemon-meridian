@@ -139,13 +139,15 @@ class NativeGame(Game):
         require(name.startswith("WEATHER_") and expected < self.fmt.const["WEATHER_COUNT"],
                 f"Unknown overworld weather {name}")
         offset, width = self.fmt.field("Weather", "currWeather")
-        address = self.number("gWeatherPtr", 4) + offset
+        next_offset, next_width = self.fmt.field("Weather", "nextWeather")
+        address = self.number("gWeatherPtr", 4)
         for _ in range(60):
-            actual = self.number_at(address, width)
-            if actual == expected:
+            actual = self.number_at(address + offset, width)
+            queued = self.number_at(address + next_offset, next_width)
+            if actual == queued == expected:
                 return
             self.step(12)
-        raise ValueError(f"Expected {name} ({expected}), got weather {actual} at {self.where()}")
+        raise ValueError(f"Expected {name} ({expected}), got weather {actual} -> {queued} at {self.where()}")
 
     def expect(self, name, point):
         expected = map_id(self.fmt, name), tuple(point)
@@ -264,6 +266,10 @@ def main():
             require(re.fullmatch(r"[a-z0-9-]+", name), f"Invalid case name {name!r}")
             case_output = output_dir(output / name)
             print(f"Case {name}", flush=True)
+            defaults, seed = plan.get("seed", {}), case.get("seed", {})
+            if defaults or seed:
+                flags = defaults.get("flags", {}) | seed.get("flags", {})
+                case = case | {"seed": defaults | seed | {"flags": flags}}
             run_case(args, build, fmt, case, case_output, data)
     else:
         run_case(args, build, fmt, plan, output, data)

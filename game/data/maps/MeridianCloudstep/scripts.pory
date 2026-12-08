@@ -1,4 +1,11 @@
-mapscripts MeridianCloudstep_MapScripts {}
+mapscripts MeridianCloudstep_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(Meridian_StormSky)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
+    }
+}
 
 script MeridianCloudstep_West {
     msgbox(format("CLOUDSTEP PATH\pWest: HIGHMOOR TOWN. East: SLEETFOLD VILLAGE, then COLDRUN VILLAGE."), MSGBOX_SIGN)

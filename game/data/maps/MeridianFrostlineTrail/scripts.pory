@@ -1,4 +1,11 @@
-mapscripts MeridianFrostlineTrail_MapScripts {}
+mapscripts MeridianFrostlineTrail_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(Meridian_StormSky)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
+    }
+}
 
 script MeridianFrostlineTrail_West {
     msgbox(format("FROSTLINE TRAIL\pSLEETFOLD VILLAGE west. The trail climbs two sets of steps to COLDRUN."), MSGBOX_SIGN)

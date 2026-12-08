@@ -1,8 +1,6 @@
 mapscripts MeridianHushTrench_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-            setweather(WEATHER_SUNNY)
-        }
+        call(Meridian_StormSky)
     }
     MAP_SCRIPT_ON_LOAD {
         if (flag(FLAG_MERIDIAN_TRENCH_HOLLOW_OPEN)) {
@@ -11,6 +9,7 @@ mapscripts MeridianHushTrench_MapScripts {
         }
     }
     MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
         if (defeated(TRAINER_MERIDIAN_HUSH_KERR) && defeated(TRAINER_MERIDIAN_HUSH_MARRIS)) {
             setmetatile(18, 72, 0x0A7, FALSE)
         }

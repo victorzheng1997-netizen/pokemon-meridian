@@ -1,11 +1,10 @@
 mapscripts MeridianCopperline_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        call(Meridian_StormSky)
         call(MeridianCopperline_ZapdosVisibility)
-        if (flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
-            setweather(WEATHER_SUNNY)
-        }
     }
     MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
         // Old saves in Copperline can still have the retired clue objects loaded.
         removeobject(LOCALID_MERIDIAN_COPPERLINE_FEATHER)
         removeobject(LOCALID_MERIDIAN_COPPERLINE_TORN_NET)
@@ -113,8 +112,7 @@ script MeridianCopperline_Recovery {
         removeobject(LOCALID_MERIDIAN_COPPERLINE_FINN)
         call(MeridianCopperline_ClearClueArt)
         special(DrawWholeMapView)
-        setweather(WEATHER_SUNNY)
-        doweather
+        call(Meridian_StormSky)
         releaseall
     }
 }

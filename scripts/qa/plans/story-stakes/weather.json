@@ -1,0 +1,560 @@
+{
+  "seed": {
+    "clock_hour": 23,
+    "flags": {
+      "FLAG_SYS_CLOCK_SET": true,
+      "FLAG_MERIDIAN_SURF_RECEIVED": true,
+      "FLAG_BADGE01_GET": true,
+      "FLAG_BADGE02_GET": true,
+      "FLAG_BADGE03_GET": true,
+      "FLAG_BADGE04_GET": true,
+      "FLAG_BADGE05_GET": true,
+      "FLAG_BADGE06_GET": true,
+      "FLAG_BADGE07_GET": true,
+      "FLAG_MERIDIAN_HIGHMOOR_SURVEY": true,
+      "FLAG_MERIDIAN_IONA_RETURN_SEEN": true,
+      "FLAG_MERIDIAN_SLUICE_VAULT_SCENE": false,
+      "FLAG_MERIDIAN_COPPERLINE_RESCUE": false,
+      "FLAG_MERIDIAN_LENGTH_MAST_DONE": false,
+      "FLAG_MERIDIAN_LENGTH_STATION_DONE": false,
+      "FLAG_MERIDIAN_TRENCH_CLEARANCE": false,
+      "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": false
+    }
+  },
+  "cases": {
+    "wrackford-before": {
+      "seed": {"map": "MeridianWrackford", "point": [35, 0]},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_SLUICE_VAULT_SCENE", false],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "up", "MeridianWrackyard", [6, 63]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "down", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["continue"],
+        ["expect", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "wrackford-active": {
+      "seed": {"map": "MeridianWrackford", "point": [35, 0], "flags": {"FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_SLUICE_VAULT_SCENE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "up", "MeridianWrackyard", [6, 63]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "down", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["continue"],
+        ["expect", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SHADE"]
+      ]
+    },
+    "wrackford-after": {
+      "seed": {"map": "MeridianWrackford", "point": [35, 0], "flags": {"FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true, "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_SLUICE_VAULT_SCENE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", true],
+        ["expect", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "up", "MeridianWrackyard", [6, 63]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "down", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["continue"],
+        ["expect", "MeridianWrackford", [35, 0]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "wrackyard-before": {
+      "seed": {"map": "MeridianWrackyard", "point": [39, 9]},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_SLUICE_VAULT_SCENE", false],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "right", "MeridianCopperhold", [0, 22]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "left", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["continue"],
+        ["expect", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "wrackyard-active": {
+      "seed": {"map": "MeridianWrackyard", "point": [39, 9], "flags": {"FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_SLUICE_VAULT_SCENE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "right", "MeridianCopperhold", [0, 22]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "left", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["continue"],
+        ["expect", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SHADE"]
+      ]
+    },
+    "wrackyard-after": {
+      "seed": {"map": "MeridianWrackyard", "point": [39, 9], "flags": {"FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true, "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_SLUICE_VAULT_SCENE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", true],
+        ["expect", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "right", "MeridianCopperhold", [0, 22]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "left", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["continue"],
+        ["expect", "MeridianWrackyard", [39, 9]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "copperline-before": {
+      "seed": {"map": "MeridianCopperline", "point": [6, 25], "flags": {"FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_COPPERLINE_RESCUE", false],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_RAIN"],
+        ["step", 180],
+        ["capture", "copperline.png"],
+        ["walk", "down", "MeridianCopperhold", [30, 0]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "up", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_RAIN"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_RAIN"],
+        ["continue"],
+        ["expect", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_RAIN"]
+      ]
+    },
+    "copperline-active": {
+      "seed": {"map": "MeridianCopperline", "point": [6, 25], "flags": {"FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true, "FLAG_MERIDIAN_COPPERLINE_RESCUE": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_COPPERLINE_RESCUE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["step", 180],
+        ["capture", "copperline.png"],
+        ["walk", "down", "MeridianCopperhold", [30, 0]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "up", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["continue"],
+        ["expect", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_SHADE"]
+      ]
+    },
+    "copperline-after": {
+      "seed": {"map": "MeridianCopperline", "point": [6, 25], "flags": {"FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true, "FLAG_MERIDIAN_COPPERLINE_RESCUE": true, "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_COPPERLINE_RESCUE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", true],
+        ["expect", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["step", 180],
+        ["capture", "copperline.png"],
+        ["walk", "down", "MeridianCopperhold", [30, 0]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "up", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["continue"],
+        ["expect", "MeridianCopperline", [6, 25]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "windbreak-before": {
+      "seed": {"map": "MeridianWindbreak", "point": [31, 12], "flags": {"FLAG_MERIDIAN_COPPERLINE_RESCUE": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_MAST_DONE", false],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "right", "MeridianHighmoor", [0, 14]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "left", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["continue"],
+        ["expect", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "windbreak-active": {
+      "seed": {"map": "MeridianWindbreak", "point": [31, 12], "flags": {"FLAG_MERIDIAN_COPPERLINE_RESCUE": true, "FLAG_MERIDIAN_LENGTH_MAST_DONE": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_MAST_DONE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "right", "MeridianHighmoor", [0, 14]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "left", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["continue"],
+        ["expect", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SHADE"]
+      ]
+    },
+    "windbreak-after": {
+      "seed": {"map": "MeridianWindbreak", "point": [31, 12], "flags": {"FLAG_MERIDIAN_COPPERLINE_RESCUE": true, "FLAG_MERIDIAN_LENGTH_MAST_DONE": true, "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_MAST_DONE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", true],
+        ["expect", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "right", "MeridianHighmoor", [0, 14]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "left", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["continue"],
+        ["expect", "MeridianWindbreak", [31, 12]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "sleetfold-before": {
+      "seed": {"map": "MeridianSleetfold", "point": [0, 14], "flags": {"FLAG_MERIDIAN_LENGTH_MAST_DONE": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_STATION_DONE", false],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_NONE"],
+        ["walk", "left", "MeridianCloudstep", [91, 14]],
+        ["expect_weather", "WEATHER_SNOW"],
+        ["walk", "right", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_NONE"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_NONE"],
+        ["continue"],
+        ["expect", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_NONE"]
+      ]
+    },
+    "sleetfold-active": {
+      "seed": {"map": "MeridianSleetfold", "point": [0, 14], "flags": {"FLAG_MERIDIAN_LENGTH_MAST_DONE": true, "FLAG_MERIDIAN_LENGTH_STATION_DONE": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_STATION_DONE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "left", "MeridianCloudstep", [91, 14]],
+        ["expect_weather", "WEATHER_SNOW"],
+        ["step", 180],
+        ["capture", "cloudstep.png"],
+        ["walk", "right", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["continue"],
+        ["expect", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_SHADE"]
+      ]
+    },
+    "sleetfold-after": {
+      "seed": {"map": "MeridianSleetfold", "point": [0, 14], "flags": {"FLAG_MERIDIAN_LENGTH_MAST_DONE": true, "FLAG_MERIDIAN_LENGTH_STATION_DONE": true, "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_STATION_DONE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", true],
+        ["expect", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_NONE"],
+        ["walk", "left", "MeridianCloudstep", [91, 14]],
+        ["expect_weather", "WEATHER_SNOW"],
+        ["walk", "right", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_NONE"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_NONE"],
+        ["continue"],
+        ["expect", "MeridianSleetfold", [0, 14]],
+        ["expect_weather", "WEATHER_NONE"]
+      ]
+    },
+    "frostline-active": {
+      "seed": {"map": "MeridianFrostlineTrail", "point": [69, 12], "flags": {"FLAG_MERIDIAN_LENGTH_STATION_DONE": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_STATION_DONE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianFrostlineTrail", [69, 12]],
+        ["expect_weather", "WEATHER_SNOW"],
+        ["walk", "right", "MeridianColdrun", [0, 28]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "left", "MeridianFrostlineTrail", [69, 12]],
+        ["expect_weather", "WEATHER_SNOW"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianFrostlineTrail", [69, 12]],
+        ["expect_weather", "WEATHER_SNOW"],
+        ["continue"],
+        ["expect", "MeridianFrostlineTrail", [69, 12]],
+        ["expect_weather", "WEATHER_SNOW"]
+      ]
+    },
+    "frostline-after": {
+      "seed": {"map": "MeridianFrostlineTrail", "point": [69, 12], "flags": {"FLAG_MERIDIAN_LENGTH_STATION_DONE": true, "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_STATION_DONE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", true],
+        ["expect", "MeridianFrostlineTrail", [69, 12]],
+        ["expect_weather", "WEATHER_SNOW"],
+        ["walk", "right", "MeridianColdrun", [0, 28]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "left", "MeridianFrostlineTrail", [69, 12]],
+        ["expect_weather", "WEATHER_SNOW"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianFrostlineTrail", [69, 12]],
+        ["expect_weather", "WEATHER_SNOW"],
+        ["continue"],
+        ["expect", "MeridianFrostlineTrail", [69, 12]],
+        ["expect_weather", "WEATHER_SNOW"]
+      ]
+    },
+    "coldrun-active": {
+      "seed": {"map": "MeridianColdrun", "point": [55, 27], "flags": {"FLAG_MERIDIAN_LENGTH_STATION_DONE": true, "FLAG_BADGE08_GET": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_STATION_DONE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianColdrun", [55, 27]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "right", "MeridianColdrunPass", [0, 17]],
+        ["expect_weather", "WEATHER_SNOW"],
+        ["walk", "left", "MeridianColdrun", [55, 27]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianColdrun", [55, 27]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["continue"],
+        ["expect", "MeridianColdrun", [55, 27]],
+        ["expect_weather", "WEATHER_SHADE"]
+      ]
+    },
+    "coldrun-after": {
+      "seed": {"map": "MeridianColdrun", "point": [55, 27], "flags": {"FLAG_MERIDIAN_LENGTH_STATION_DONE": true, "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": true, "FLAG_BADGE08_GET": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_STATION_DONE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", true],
+        ["expect", "MeridianColdrun", [55, 27]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "right", "MeridianColdrunPass", [0, 17]],
+        ["expect_weather", "WEATHER_SNOW"],
+        ["walk", "left", "MeridianColdrun", [55, 27]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianColdrun", [55, 27]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["continue"],
+        ["expect", "MeridianColdrun", [55, 27]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "hush-trench-active": {
+      "seed": {"map": "MeridianCrownLanding", "point": [42, 44], "flags": {"FLAG_MERIDIAN_TRENCH_CLEARANCE": true, "FLAG_BADGE08_GET": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_TRENCH_CLEARANCE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["step", 180],
+        ["capture", "crown.png"],
+        ["walk", "down", "MeridianHushTrench", [12, 0]],
+        ["expect_weather", "WEATHER_RAIN"],
+        ["step", 180],
+        ["capture", "trench.png"],
+        ["walk", "up", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["continue"],
+        ["expect", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SHADE"]
+      ]
+    },
+    "hush-trench-after": {
+      "seed": {"map": "MeridianCrownLanding", "point": [42, 44], "flags": {"FLAG_MERIDIAN_TRENCH_CLEARANCE": true, "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": true, "FLAG_BADGE08_GET": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_TRENCH_CLEARANCE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", true],
+        ["expect", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["step", 180],
+        ["capture", "crown.png"],
+        ["walk", "down", "MeridianHushTrench", [12, 0]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["step", 180],
+        ["capture", "trench.png"],
+        ["walk", "up", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["continue"],
+        ["expect", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "crown-approach-before": {
+      "seed": {"map": "MeridianCrownLanding", "point": [45, 4], "flags": {"FLAG_BADGE08_GET": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_TRENCH_CLEARANCE", false],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianCrownLanding", [45, 4]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "up", "MeridianPassTunnel", [18, 12]],
+        ["expect_weather", "WEATHER_NONE"],
+        ["walk", "down", "MeridianCrownLanding", [45, 4]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianCrownLanding", [45, 4]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["continue"],
+        ["expect", "MeridianCrownLanding", [45, 4]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "trench-resume-active": {
+      "seed": {"map": "MeridianHushTrench", "point": [12, 0], "flags": {"FLAG_MERIDIAN_TRENCH_CLEARANCE": true, "FLAG_BADGE08_GET": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_TRENCH_CLEARANCE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", false],
+        ["expect", "MeridianHushTrench", [12, 0]],
+        ["expect_weather", "WEATHER_RAIN"],
+        ["walk", "up", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "down", "MeridianHushTrench", [12, 0]],
+        ["expect_weather", "WEATHER_RAIN"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianHushTrench", [12, 0]],
+        ["expect_weather", "WEATHER_RAIN"],
+        ["continue"],
+        ["expect", "MeridianHushTrench", [12, 0]],
+        ["expect_weather", "WEATHER_RAIN"]
+      ]
+    },
+    "trench-resume-after": {
+      "seed": {"map": "MeridianHushTrench", "point": [12, 0], "flags": {"FLAG_MERIDIAN_TRENCH_CLEARANCE": true, "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": true, "FLAG_BADGE08_GET": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_TRENCH_CLEARANCE", true],
+        ["expect_flag", "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN", true],
+        ["expect", "MeridianHushTrench", [12, 0]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "up", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "down", "MeridianHushTrench", [12, 0]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianHushTrench", [12, 0]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["continue"],
+        ["expect", "MeridianHushTrench", [12, 0]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "crown-coast-blocked-before-clearance": {
+      "seed": {"map": "MeridianCrownLanding", "point": [42, 44], "flags": {"FLAG_BADGE08_GET": true}},
+      "actions": [
+        ["expect_flag", "FLAG_MERIDIAN_TRENCH_CLEARANCE", false],
+        ["expect", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["walk", "down", "MeridianCrownLanding", [42, 44]],
+        ["expect_weather", "WEATHER_SUNNY"]
+      ]
+    },
+    "copperline-rescue-live": {
+      "seed": {"map": "MeridianCopperline", "point": [18, 12], "flags": {"FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true, "FLAG_MERIDIAN_COPPERLINE_BRACE": true}},
+      "actions": [
+        ["expect", "MeridianCopperline", [18, 12]],
+        ["expect_weather", "WEATHER_RAIN"],
+        ["step", 24, "right"],
+        ["step", 70],
+        ["tap", "a", 85],
+        ["tap", "a", 85],
+        ["tap", "a", 85],
+        ["tap", "a", 85],
+        ["tap", "a", 85],
+        ["tap", "a", 85],
+        ["tap", "a", 85],
+        ["tap", "a", 85],
+        ["tap", "a", 85],
+        ["expect_flag", "FLAG_MERIDIAN_COPPERLINE_RESCUE", true],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["expect", "MeridianCopperline", [19, 12]],
+        ["save"],
+        ["continue"],
+        ["expect_flag", "FLAG_MERIDIAN_COPPERLINE_RESCUE", true],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["continue"],
+        ["expect_flag", "FLAG_MERIDIAN_COPPERLINE_RESCUE", true],
+        ["expect_weather", "WEATHER_SHADE"]
+      ]
+    }
+  }
+}

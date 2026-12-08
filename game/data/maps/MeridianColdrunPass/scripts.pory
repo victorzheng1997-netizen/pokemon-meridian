@@ -1,5 +1,9 @@
 mapscripts MeridianColdrunPass_MapScripts {
+    MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
+    }
     MAP_SCRIPT_ON_TRANSITION {
+        call(Meridian_StormSky)
         call(MeridianColdrunPass_ArticunoVisibility)
     }
 }

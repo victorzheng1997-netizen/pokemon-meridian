@@ -1,5 +1,9 @@
 mapscripts MeridianSleetfold_MapScripts {
+    MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
+    }
     MAP_SCRIPT_ON_TRANSITION {
+        call(Meridian_StormSky)
         if (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE) || flag(FLAG_VISITED_MERIDIAN_COLDRUN) || flag(FLAG_BADGE08_GET) || flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
             setflag(FLAG_TEMP_9)
         }

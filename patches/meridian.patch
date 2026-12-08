@@ -93517,3 +93517,35 @@ diff --git a/include/constants/metatile_labels.h b/include/constants/metatile_la
 +#define METATILE_Meridian_StationBoardRight_Red       0x29F
 +
  #endif // GUARD_METATILE_LABELS_H
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -1917,6 +1917,7 @@
+ 	.include "data/scripts/follower.inc"
+ 	.include "data/text/save.inc"
+ 	.include "data/meridian/intro.inc"
++	.include "data/meridian/storm_sky.inc"
+ 	.include "data/scripts/dexnav.inc"
+ 	.include "data/scripts/battle_frontier.inc"
+ 	.include "data/scripts/apricorn_tree.inc"
+diff --git a/src/meridian_story_fx.c b/src/meridian_story_fx.c
+--- a/src/meridian_story_fx.c
++++ b/src/meridian_story_fx.c
+@@ -1,5 +1,7 @@
+ #include "global.h"
+ #include "constants/rgb.h"
++#include "event_data.h"
+ #include "meridian_story_fx.h"
+ #include "palette.h"
++#include "script.h"
+ 
+@@ -40,3 +42,9 @@
+         }
+     }
+ }
++
++void MeridianStormSky_GetMap(struct ScriptContext *ctx)
++{
++    const struct WarpData *location = &gSaveBlock1Ptr->location;
++    gSpecialVar_Result = ((u16)(u8)location->mapGroup << 8) | (u8)location->mapNum;
++}

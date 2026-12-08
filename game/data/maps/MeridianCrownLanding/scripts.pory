@@ -1,5 +1,9 @@
 mapscripts MeridianCrownLanding_MapScripts {
+    MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
+    }
     MAP_SCRIPT_ON_TRANSITION {
+        call(Meridian_StormSky)
         special(MeridianPostgameSetFarwaterGate)
         if (!flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
             setflag(FLAG_TEMP_1)

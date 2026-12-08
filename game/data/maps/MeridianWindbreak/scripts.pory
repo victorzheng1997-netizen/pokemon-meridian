@@ -1,4 +1,11 @@
-mapscripts MeridianWindbreak_MapScripts {}
+mapscripts MeridianWindbreak_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(Meridian_StormSky)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
+    }
+}
 
 script MeridianWindbreak_Keeper {
     msgbox(format("Every stone in that wall came up the ridge on somebody's back.\pWhen a storm rolls in, the whole village squeezes in under this roof.\pCozy, I'd say!"), MSGBOX_NPC)

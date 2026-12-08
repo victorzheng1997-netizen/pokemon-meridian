@@ -1,5 +1,9 @@
 mapscripts MeridianWrackford_MapScripts {
+    MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
+    }
     MAP_SCRIPT_ON_TRANSITION {
+        call(Meridian_StormSky)
         // After RENN's badge, the rival waits outside the GYM with HM02 until the player takes it.
         if (flag(FLAG_BADGE05_GET) && !flag(FLAG_MERIDIAN_FLY_RECEIVED)) {
             clearflag(FLAG_TEMP_11)

@@ -80,7 +80,8 @@ fi
 python3 "$root/scripts/sync-content.py" "$root" "$engine"
 poryscript_dir="$(dirname "$poryscript")"
 cd "$engine"
-for source in data/maps/Meridian*/scripts.pory; do
+for source in data/maps/Meridian*/scripts.pory data/meridian/*.pory; do
+    [[ -f "$source" ]] || continue
     script="${source%.pory}.inc"
     if [[ ! -f "$script" || "$source" -nt "$script" ]]; then
         "$poryscript" -cc "$poryscript_dir/command_config.json" \

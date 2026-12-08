@@ -1,4 +1,10 @@
 mapscripts MeridianHighmoor_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(Meridian_StormSky)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
+    }
     MAP_SCRIPT_ON_LOAD {
         call(MeridianHighmoor_CheckMast)
         if (var(VAR_RESULT) == FALSE) {

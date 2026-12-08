@@ -1,0 +1,52 @@
+// Rebuild the playable sky from saved progress on entry and Continue.
+script Meridian_StormSky {
+    callnative(MeridianStormSky_GetMap)
+    switch (var(VAR_RESULT)) {
+        case MAP_MERIDIAN_COPPERLINE:
+            if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+                setweather(WEATHER_SUNNY)
+            } elif (flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
+                setweather(WEATHER_SHADE)
+            } else {
+                resetweather
+            }
+        case MAP_MERIDIAN_HUSH_TRENCH:
+            if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+                setweather(WEATHER_SUNNY)
+            } else {
+                resetweather
+            }
+        case MAP_MERIDIAN_WRACKFORD:
+        case MAP_MERIDIAN_WRACKYARD:
+        case MAP_MERIDIAN_COPPERHOLD:
+            if (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+                setweather(WEATHER_SHADE)
+            } else {
+                resetweather
+            }
+        case MAP_MERIDIAN_WINDBREAK:
+        case MAP_MERIDIAN_HIGHMOOR:
+            if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+                setweather(WEATHER_SHADE)
+            } else {
+                resetweather
+            }
+        case MAP_MERIDIAN_SLEETFOLD:
+        case MAP_MERIDIAN_COLDRUN:
+            if (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+                setweather(WEATHER_SHADE)
+            } else {
+                resetweather
+            }
+        case MAP_MERIDIAN_CROWN_LANDING:
+            if (flag(FLAG_MERIDIAN_TRENCH_CLEARANCE) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+                setweather(WEATHER_SHADE)
+            } else {
+                resetweather
+            }
+        default:
+            resetweather
+    }
+    doweather
+    return
+}
