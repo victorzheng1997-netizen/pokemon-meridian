@@ -90059,3 +90059,1705 @@ index 8693911e..2d7e34e1 100644
  
  
  	.include "data/maps/PetalburgCity/scripts.inc"
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 513b7caf..92809ae4 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -4617,35 +4617,35 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Magnezone
+-Level: 64
++Level: 73
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+ - Thunder Wave
+ 
+ Skarmory
+-Level: 63
++Level: 72
+ Ability: Sturdy
+ - Steel Wing
+ - Drill Peck
+ - Spikes
+ 
+ Aggron
+-Level: 65
++Level: 74
+ Ability: Rock Head
+ - Iron Head
+ - Rock Slide
+ - Earthquake
+ 
+ Bronzong
+-Level: 65
++Level: 74
+ Ability: Levitate
+ - Gyro Ball
+ - Extrasensory
+ - Iron Defense
+ 
+ Excadrill @ Persim Berry
+-Level: 66
++Level: 75
+ Ability: Mold Breaker
+ - Earthquake
+ - Metal Claw
+@@ -4662,7 +4662,7 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Sableye
+-Level: 63
++Level: 72
+ Ability: Keen Eye
+ - Fake Out
+ - Foul Play
+@@ -4670,28 +4670,28 @@ Ability: Keen Eye
+ - Recover
+ 
+ Banette
+-Level: 63
++Level: 72
+ Ability: Insomnia
+ - Shadow Ball
+ - Sucker Punch
+ - Will-O-Wisp
+ 
+ Dusclops
+-Level: 64
++Level: 73
+ Ability: Pressure
+ - Night Shade
+ - Will-O-Wisp
+ - Shadow Sneak
+ 
+ Mismagius
+-Level: 64
++Level: 73
+ Ability: Levitate
+ - Shadow Ball
+ - Power Gem
+ - Mystical Fire
+ 
+ Dusknoir
+-Level: 65
++Level: 74
+ Ability: Pressure
+ - Shadow Punch
+ - Ice Punch
+@@ -4708,35 +4708,35 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mawile
+-Level: 65
++Level: 74
+ Ability: Intimidate
+ - Play Rough
+ - Iron Head
+ - Crunch
+ 
+ Azumarill
+-Level: 66
++Level: 75
+ Ability: Huge Power
+ - Play Rough
+ - Aqua Tail
+ - Superpower
+ 
+ Clefable
+-Level: 66
++Level: 75
+ Ability: Magic Guard
+ - Moonblast
+ - Moonlight
+ - Psychic
+ 
+ Gardevoir
+-Level: 67
++Level: 76
+ Ability: Trace
+ - Moonblast
+ - Psychic
+ - Calm Mind
+ 
+ Sylveon
+-Level: 68
++Level: 77
+ Ability: Cute Charm
+ - Moonblast
+ - Light Screen
+@@ -4752,35 +4752,35 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Altaria
+-Level: 64
++Level: 73
+ Ability: Natural Cure
+ - Dragon Pulse
+ - Moonblast
+ - Cotton Guard
+ 
+ Flygon
+-Level: 65
++Level: 74
+ Ability: Levitate
+ - Dragon Claw
+ - Earthquake
+ - Crunch
+ 
+ Haxorus
+-Level: 66
++Level: 75
+ Ability: Mold Breaker
+ - Dragon Claw
+ - Crunch
+ - Scary Face
+ 
+ Dragonite
+-Level: 67
++Level: 76
+ Ability: Inner Focus
+ - Dragon Rush
+ - Hurricane
+ - Aqua Tail
+ 
+ Salamence
+-Level: 67
++Level: 76
+ Ability: Intimidate
+ - Dragon Claw
+ - Headbutt
+@@ -6287,7 +6287,7 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 65
++Level: 75
+ Ability: Drizzle
+ - Air Slash
+ - Water Pulse
+@@ -6295,35 +6295,35 @@ Ability: Drizzle
+ - Protect
+ 
+ Lanturn
+-Level: 65
++Level: 75
+ Ability: Volt Absorb
+ - Discharge
+ - Surf
+ - Confuse Ray
+ 
+ Drednaw
+-Level: 66
++Level: 76
+ Ability: Swift Swim
+ - Liquidation
+ - Rock Slide
+ - Crunch
+ 
+ Kingdra
+-Level: 66
++Level: 76
+ Ability: Sniper
+ - Dragon Pulse
+ - Surf
+ - Ice Beam
+ 
+ Lapras
+-Level: 67
++Level: 77
+ Ability: Water Absorb
+ - Ice Beam
+ - Surf
+ - Body Slam
+ 
+ Metagross
+-Level: 69
++Level: 79
+ Ability: Clear Body
+ - Meteor Mash
+ - Zen Headbutt
+@@ -10085,7 +10085,7 @@ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper @ Sharp Beak
+-Level: 61
++Level: 71
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -10093,7 +10093,7 @@ Ability: Keen Eye
+ - Protect
+ 
+ Magnezone @ Magnet
+-Level: 62
++Level: 72
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -10101,7 +10101,7 @@ Ability: Sturdy
+ - Thunder Wave
+ 
+ Roserade @ Black Sludge
+-Level: 63
++Level: 73
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -10109,14 +10109,14 @@ Ability: Natural Cure
+ - Synthesis
+ 
+ Gardevoir @ Leftovers
+-Level: 61
++Level: 71
+ - Psychic
+ - Moonblast
+ - Calm Mind
+ - Draining Kiss
+ 
+ Lycanroc @ Life Orb
+-Level: 64
++Level: 74
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Slide
+@@ -13811,7 +13811,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Tentacruel
+-Level: 56
++Level: 68
+ Ability: Clear Body
+ - Poison Jab
+ - Waterfall
+@@ -13819,7 +13819,7 @@ Ability: Clear Body
+ - Screech
+ 
+ Vaporeon
+-Level: 57
++Level: 69
+ 
+ === TRAINER_MERIDIAN_STRAIT_EDA_CHAMPION ===
+ Name: EDA
+@@ -13830,7 +13830,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Tentacruel
+-Level: 57
++Level: 69
+ Ability: Clear Body
+ - Sludge Bomb
+ - Waterfall
+@@ -13838,7 +13838,7 @@ Ability: Clear Body
+ - Screech
+ 
+ Vaporeon
+-Level: 59
++Level: 71
+ 
+ === TRAINER_MERIDIAN_STRAIT_TAVIS_GLACIER ===
+ Name: TAVIS
+@@ -13849,10 +13849,10 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lapras
+-Level: 55
++Level: 67
+ 
+ Kingdra
+-Level: 57
++Level: 69
+ Ability: Sniper
+ - Waterfall
+ - Dragon Breath
+@@ -13868,10 +13868,10 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lapras
+-Level: 57
++Level: 69
+ 
+ Kingdra
+-Level: 59
++Level: 71
+ Ability: Sniper
+ - Waterfall
+ - Dragon Breath
+@@ -14128,7 +14128,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+-Level: 58
++Level: 70
+ Ability: Strong Jaw
+ - Razor Shell
+ - Rock Slide
+@@ -14136,7 +14136,7 @@ Ability: Strong Jaw
+ - Poison Jab
+ 
+ Vaporeon
+-Level: 59
++Level: 71
+ 
+ === TRAINER_MAXIE_MOSSDEEP ===
+ Name: MAXIE
+@@ -14169,7 +14169,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+-Level: 59
++Level: 71
+ Ability: Strong Jaw
+ - Liquidation
+ - Rock Slide
+@@ -14177,7 +14177,7 @@ Ability: Strong Jaw
+ - Rock Polish
+ 
+ Vaporeon
+-Level: 61
++Level: 73
+ 
+ === TRAINER_MERIDIAN_STRAIT_NAIA_GLACIER ===
+ Name: NAIA
+@@ -14188,7 +14188,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gyarados
+-Level: 58
++Level: 70
+ Ability: Intimidate
+ - Waterfall
+ - Crunch
+@@ -14196,7 +14196,7 @@ Ability: Intimidate
+ - Thunder Wave
+ 
+ Starmie
+-Level: 58
++Level: 70
+ 
+ === TRAINER_ANDRES_1 ===
+ Name: ANDRES
+@@ -14224,7 +14224,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gyarados
+-Level: 60
++Level: 72
+ Ability: Intimidate
+ - Aqua Tail
+ - Crunch
+@@ -14240,7 +14240,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+-Level: 57
++Level: 69
+ Ability: Inner Focus
+ - Cross Poison
+ - Shadow Ball
+@@ -14248,7 +14248,7 @@ Ability: Inner Focus
+ - Tailwind
+ 
+ Golem
+-Level: 58
++Level: 70
+ Ability: Sturdy
+ - Rock Slide
+ - Bulldoze
+@@ -14285,7 +14285,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+-Level: 58
++Level: 70
+ Ability: Inner Focus
+ - Sludge Bomb
+ - Air Slash
+@@ -14293,7 +14293,7 @@ Ability: Inner Focus
+ - Tailwind
+ 
+ Golem
+-Level: 60
++Level: 72
+ Ability: Sturdy
+ - Earthquake
+ - Stone Edge
+@@ -14309,10 +14309,10 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Espeon
+-Level: 58
++Level: 70
+ 
+ Sableye
+-Level: 59
++Level: 71
+ Ability: Keen Eye
+ - Shadow Claw
+ - Foul Play
+@@ -14379,10 +14379,10 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Espeon
+-Level: 59
++Level: 71
+ 
+ Sableye
+-Level: 61
++Level: 73
+ Ability: Keen Eye
+ - Foul Play
+ - Shadow Ball
+@@ -14398,7 +14398,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Whiscash
+-Level: 57
++Level: 69
+ Ability: Oblivious
+ - Muddy Water
+ - Earthquake
+@@ -14406,7 +14406,7 @@ Ability: Oblivious
+ - Strength
+ 
+ Lanturn
+-Level: 57
++Level: 69
+ Ability: Volt Absorb
+ - Discharge
+ - Waterfall
+@@ -14422,7 +14422,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Whiscash
+-Level: 57
++Level: 69
+ Ability: Oblivious
+ - Earthquake
+ - Aqua Tail
+@@ -14430,7 +14430,7 @@ Ability: Oblivious
+ - Zen Headbutt
+ 
+ Lanturn
+-Level: 59
++Level: 71
+ Ability: Volt Absorb
+ - Discharge
+ - Waterfall
+@@ -14446,10 +14446,10 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Salamence
+-Level: 57
++Level: 69
+ 
+ Altaria
+-Level: 58
++Level: 70
+ Ability: Natural Cure
+ - Dragon Claw
+ - Pluck
+@@ -14465,10 +14465,10 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Salamence
+-Level: 58
++Level: 70
+ 
+ Altaria
+-Level: 60
++Level: 72
+ Ability: Natural Cure
+ - Dragon Claw
+ - Pluck
+@@ -14484,7 +14484,7 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Machamp
+-Level: 59
++Level: 71
+ Ability: No Guard
+ - Brick Break
+ - Bullet Punch
+@@ -14492,10 +14492,10 @@ Ability: No Guard
+ - Bulk Up
+ 
+ Lucario
+-Level: 60
++Level: 72
+ 
+ Dusknoir
+-Level: 60
++Level: 72
+ Ability: Pressure
+ - Shadow Ball
+ - Thunder Punch
+@@ -14511,7 +14511,7 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Machamp
+-Level: 58
++Level: 70
+ Ability: No Guard
+ - Cross Chop
+ - Strength
+@@ -14519,10 +14519,10 @@ Ability: No Guard
+ - Bulk Up
+ 
+ Lucario
+-Level: 60
++Level: 72
+ 
+ Dusknoir
+-Level: 62
++Level: 74
+ Ability: Pressure
+ - Shadow Ball
+ - Body Slam
+@@ -14538,10 +14538,10 @@ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Shiftry
+-Level: 58
++Level: 70
+ 
+ Dusknoir
+-Level: 59
++Level: 71
+ Ability: Pressure
+ - Shadow Ball
+ - Ice Punch
+@@ -14557,10 +14557,10 @@ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Shiftry
+-Level: 59
++Level: 71
+ 
+ Dusknoir
+-Level: 61
++Level: 73
+ Ability: Pressure
+ - Shadow Ball
+ - Ice Punch
+@@ -14950,7 +14950,7 @@ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper @ Sharp Beak
+-Level: 64
++Level: 70
+ Ability: Keen Eye
+ - Surf
+ - Hurricane
+@@ -14958,7 +14958,7 @@ Ability: Keen Eye
+ - Roost
+ 
+ Staraptor @ Sharp Beak
+-Level: 65
++Level: 71
+ Ability: Intimidate
+ - Brave Bird
+ - Close Combat
+@@ -14966,7 +14966,7 @@ Ability: Intimidate
+ - Double-Edge
+ 
+ Gardevoir @ Gardevoirite
+-Level: 67
++Level: 73
+ Ability: Trace
+ - Moonblast
+ - Psychic
+@@ -14974,7 +14974,7 @@ Ability: Trace
+ - Mystical Fire
+ 
+ Roserade @ Black Sludge
+-Level: 68
++Level: 74
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -14982,7 +14982,7 @@ Ability: Natural Cure
+ - Sleep Powder
+ 
+ Lycanroc @ Life Orb
+-Level: 70
++Level: 76
+ Ability: Keen Eye
+ - Stone Edge
+ - Accelerock
+@@ -15069,7 +15069,7 @@ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper @ Sharp Beak
+-Level: 64
++Level: 70
+ Ability: Keen Eye
+ - Surf
+ - Hurricane
+@@ -15077,7 +15077,7 @@ Ability: Keen Eye
+ - Roost
+ 
+ Staraptor @ Sharp Beak
+-Level: 65
++Level: 71
+ Ability: Intimidate
+ - Brave Bird
+ - Close Combat
+@@ -15085,7 +15085,7 @@ Ability: Intimidate
+ - Double-Edge
+ 
+ Gardevoir @ Gardevoirite
+-Level: 67
++Level: 73
+ Ability: Trace
+ - Moonblast
+ - Psychic
+@@ -15093,7 +15093,7 @@ Ability: Trace
+ - Mystical Fire
+ 
+ Roserade @ Black Sludge
+-Level: 68
++Level: 74
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -15101,7 +15101,7 @@ Ability: Natural Cure
+ - Sleep Powder
+ 
+ Lycanroc @ Life Orb
+-Level: 70
++Level: 76
+ Ability: Keen Eye
+ - Stone Edge
+ - Accelerock
+@@ -21344,17 +21344,17 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Tentacruel
+-Level: 56
++Level: 68
+ Ability: Clear Body
+ - Surf
+ - Sludge Bomb
+ - Icy Wind
+ 
+ Vaporeon
+-Level: 56
++Level: 68
+ 
+ Walrein
+-Level: 57
++Level: 69
+ 
+ === TRAINER_MERIDIAN_STRAIT_TAVIS ===
+ Name: TAVIS
+@@ -21365,10 +21365,10 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Lapras
+-Level: 55
++Level: 67
+ 
+ Kingdra
+-Level: 57
++Level: 69
+ Ability: Sniper
+ - Surf
+ - Dragon Pulse
+@@ -21383,14 +21383,14 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+-Level: 58
++Level: 70
+ Ability: Strong Jaw
+ - Razor Shell
+ - Jaw Lock
+ - Rock Tomb
+ 
+ Vaporeon
+-Level: 59
++Level: 71
+ 
+ === TRAINER_MERIDIAN_STRAIT_NAIA ===
+ Name: NAIA
+@@ -21401,14 +21401,14 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Gyarados
+-Level: 58
++Level: 70
+ Ability: Intimidate
+ - Waterfall
+ - Ice Fang
+ - Crunch
+ 
+ Starmie
+-Level: 58
++Level: 70
+ 
+ === TRAINER_MERIDIAN_VR_BRAM ===
+ Name: BRAM
+@@ -21419,17 +21419,17 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Crobat
+-Level: 57
++Level: 69
+ Ability: Inner Focus
+ - Air Cutter
+ - Bite
+ - Venoshock
+ 
+ Golem
+-Level: 57
++Level: 69
+ 
+ Klinklang
+-Level: 58
++Level: 70
+ 
+ === TRAINER_MERIDIAN_VR_IRIS ===
+ Name: IRIS
+@@ -21440,16 +21440,16 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Espeon
+-Level: 58
++Level: 70
+ - Psychic
+ - Shadow Ball
+ - Reflect
+ 
+ Sableye
+-Level: 58
++Level: 70
+ 
+ Kingambit
+-Level: 59
++Level: 71
+ 
+ === TRAINER_MERIDIAN_VR_MARL ===
+ Name: MARL
+@@ -21460,14 +21460,14 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Whiscash
+-Level: 57
++Level: 69
+ Ability: Oblivious
+ - Earthquake
+ - Water Pulse
+ - Amnesia
+ 
+ Lanturn
+-Level: 57
++Level: 69
+ Ability: Volt Absorb
+ - Discharge
+ - Surf
+@@ -21482,10 +21482,10 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Salamence
+-Level: 57
++Level: 69
+ 
+ Altaria
+-Level: 58
++Level: 70
+ Ability: Natural Cure
+ - Dragon Pulse
+ - Moonblast
+@@ -21500,17 +21500,17 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Machamp
+-Level: 59
++Level: 71
+ Ability: No Guard
+ - Dynamic Punch
+ - Rock Slide
+ - Knock Off
+ 
+ Lucario
+-Level: 60
++Level: 72
+ 
+ Dusknoir
+-Level: 60
++Level: 72
+ Ability: Pressure
+ - Shadow Punch
+ - Will-O-Wisp
+@@ -21525,13 +21525,13 @@ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Shiftry
+-Level: 58
++Level: 70
+ - Sucker Punch
+ - Leaf Blade
+ - Hurricane
+ 
+ Dusknoir
+-Level: 59
++Level: 71
+ Ability: Pressure
+ - Shadow Punch
+ - Ice Punch
+@@ -21546,7 +21546,7 @@ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper @ Sharp Beak
+-Level: 61
++Level: 71
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -21554,7 +21554,7 @@ Ability: Keen Eye
+ - Protect
+ 
+ Magnezone @ Magnet
+-Level: 62
++Level: 72
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -21562,7 +21562,7 @@ Ability: Sturdy
+ - Thunder Wave
+ 
+ Roserade @ Black Sludge
+-Level: 63
++Level: 73
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -21570,14 +21570,14 @@ Ability: Natural Cure
+ - Synthesis
+ 
+ Gardevoir @ Leftovers
+-Level: 61
++Level: 71
+ - Psychic
+ - Moonblast
+ - Calm Mind
+ - Draining Kiss
+ 
+ Lycanroc @ Life Orb
+-Level: 64
++Level: 74
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Slide
+@@ -21901,7 +21901,7 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper @ Damp Rock
+-Level: 66
++Level: 77
+ Ability: Drizzle
+ - Surf
+ - Hurricane
+@@ -21909,7 +21909,7 @@ Ability: Drizzle
+ - Roost
+ 
+ Lanturn
+-Level: 66
++Level: 77
+ Ability: Volt Absorb
+ - Surf
+ - Discharge
+@@ -21917,14 +21917,14 @@ Ability: Volt Absorb
+ - Ice Beam
+ 
+ Drednaw
+-Level: 67
++Level: 78
+ Ability: Swift Swim
+ - Liquidation
+ - Rock Slide
+ - Crunch
+ 
+ Kingdra
+-Level: 68
++Level: 79
+ Ability: Swift Swim
+ - Surf
+ - Dragon Pulse
+@@ -21932,7 +21932,7 @@ Ability: Swift Swim
+ - Protect
+ 
+ Lapras @ Leftovers
+-Level: 68
++Level: 79
+ Ability: Water Absorb
+ - Freeze-Dry
+ - Surf
+@@ -21940,7 +21940,7 @@ Ability: Water Absorb
+ - Ice Shard
+ 
+ Metagross @ Metagrossite
+-Level: 70
++Level: 81
+ Ability: Clear Body
+ - Meteor Mash
+ - Zen Headbutt
+@@ -23368,13 +23368,13 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gallade
+-Level: 58
++Level: 70
+ 
+ Flygon
+-Level: 58
++Level: 70
+ 
+ Starmie
+-Level: 59
++Level: 71
+ 
+ 
+ === TRAINER_MERIDIAN_VR_DEPTHS_OSRIC ===
+@@ -23386,10 +23386,10 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Golem
+-Level: 58
++Level: 70
+ 
+ Aggron
+-Level: 59
++Level: 71
+ 
+ 
+ === TRAINER_MERIDIAN_VR_DEPTHS_KANE ===
+@@ -23401,10 +23401,10 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Hariyama
+-Level: 59
++Level: 71
+ 
+ Machamp
+-Level: 59
++Level: 71
+ 
+ 
+ === TRAINER_MERIDIAN_VR_DEPTHS_VESPER ===
+@@ -23416,13 +23416,13 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gardevoir
+-Level: 58
++Level: 70
+ 
+ Bronzong
+-Level: 59
++Level: 71
+ 
+ Claydol
+-Level: 59
++Level: 71
+ 
+ 
+ === TRAINER_MERIDIAN_DOUBLE_VR_DEPTHS ===
+@@ -23435,16 +23435,16 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Salamence
+-Level: 59
++Level: 71
+ 
+ Kingdra
+-Level: 59
++Level: 71
+ 
+ Garchomp
+-Level: 59
++Level: 71
+ 
+ Lapras
+-Level: 59
++Level: 71
+ 
+ 
+ === TRAINER_MERIDIAN_VR_DEPTHS_HALVARD ===
+@@ -23456,13 +23456,13 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Metagross
+-Level: 59
++Level: 71
+ 
+ Tyranitar
+-Level: 60
++Level: 72
+ 
+ Excadrill
+-Level: 60
++Level: 72
+ 
+ 
+ === TRAINER_MERIDIAN_VR_DEPTHS_NERISSA ===
+@@ -23474,10 +23474,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gyarados
+-Level: 59
++Level: 71
+ 
+ Vaporeon
+-Level: 60
++Level: 72
+ 
+ 
+ === TRAINER_MERIDIAN_FINN_DRYDOCK ===
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+index 526fac13..6a176984 100644
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -40427,28 +40427,28 @@
+             "encounter_rate": 4,
+             "mons": [
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_TENTACOOL"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_HORSEA"
+               },
+               {
+-                "min_level": 43,
+-                "max_level": 46,
++                "min_level": 55,
++                "max_level": 58,
+                 "species": "SPECIES_WINGULL"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 48,
++                "min_level": 58,
++                "max_level": 60,
+                 "species": "SPECIES_PELIPPER"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 49,
++                "min_level": 58,
++                "max_level": 61,
+                 "species": "SPECIES_CHINCHOU"
+               }
+             ]
+@@ -40457,53 +40457,53 @@
+             "encounter_rate": 30,
+             "mons": [
+               {
+-                "min_level": 37,
+-                "max_level": 40,
++                "min_level": 49,
++                "max_level": 52,
+                 "species": "SPECIES_MAGIKARP"
+               },
+               {
+-                "min_level": 38,
+-                "max_level": 41,
++                "min_level": 50,
++                "max_level": 53,
+                 "species": "SPECIES_TENTACOOL"
+               },
+               {
+-                "min_level": 42,
+-                "max_level": 45,
++                "min_level": 54,
++                "max_level": 57,
+                 "species": "SPECIES_HORSEA"
+               },
+               {
+-                "min_level": 42,
+-                "max_level": 45,
++                "min_level": 54,
++                "max_level": 57,
+                 "species": "SPECIES_CHINCHOU"
+               },
+               {
+-                "min_level": 43,
+-                "max_level": 46,
++                "min_level": 55,
++                "max_level": 58,
+                 "species": "SPECIES_TENTACOOL"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 50,
++                "min_level": 59,
++                "max_level": 62,
+                 "species": "SPECIES_SEADRA"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 50,
++                "min_level": 59,
++                "max_level": 62,
+                 "species": "SPECIES_GYARADOS"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 51,
++                "min_level": 60,
++                "max_level": 63,
+                 "species": "SPECIES_TENTACRUEL"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 50,
++                "min_level": 59,
++                "max_level": 62,
+                 "species": "SPECIES_LANTURN"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 51,
++                "min_level": 61,
++                "max_level": 63,
+                 "species": "SPECIES_DRATINI"
+               }
+             ]
+@@ -40516,28 +40516,28 @@
+             "encounter_rate": 4,
+             "mons": [
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_TENTACOOL"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_HORSEA"
+               },
+               {
+-                "min_level": 45,
+-                "max_level": 48,
++                "min_level": 57,
++                "max_level": 60,
+                 "species": "SPECIES_STARYU"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 48,
++                "min_level": 58,
++                "max_level": 60,
+                 "species": "SPECIES_PELIPPER"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 49,
++                "min_level": 58,
++                "max_level": 61,
+                 "species": "SPECIES_CHINCHOU"
+               }
+             ]
+@@ -40639,63 +40639,63 @@
+             "encounter_rate": 10,
+             "mons": [
+               {
+-                "min_level": 47,
+-                "max_level": 49,
++                "min_level": 59,
++                "max_level": 61,
+                 "species": "SPECIES_GOLBAT"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 49,
++                "min_level": 59,
++                "max_level": 61,
+                 "species": "SPECIES_GRAVELER"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 49,
++                "min_level": 59,
++                "max_level": 61,
+                 "species": "SPECIES_MACHOKE"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 50,
++                "min_level": 60,
++                "max_level": 62,
+                 "species": "SPECIES_ABSOL"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 50,
++                "min_level": 60,
++                "max_level": 62,
+                 "species": "SPECIES_GRAVELER"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 49,
++                "min_level": 60,
++                "max_level": 61,
+                 "species": "SPECIES_SABLEYE"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 48,
++                "min_level": 58,
++                "max_level": 60,
+                 "species": "SPECIES_DUSKULL"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 50,
++                "min_level": 61,
++                "max_level": 62,
+                 "species": "SPECIES_MACHOKE"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 49,
++                "min_level": 60,
++                "max_level": 61,
+                 "species": "SPECIES_DUSKULL"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 50,
++                "min_level": 61,
++                "max_level": 62,
+                 "species": "SPECIES_SABLEYE"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 48,
++                "min_level": 58,
++                "max_level": 60,
+                 "species": "SPECIES_BAGON"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 49,
++                "min_level": 60,
++                "max_level": 61,
+                 "species": "SPECIES_BAGON"
+               }
+             ]
+@@ -40704,28 +40704,28 @@
+             "encounter_rate": 4,
+             "mons": [
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_ZUBAT"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_BARBOACH"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 49,
++                "min_level": 58,
++                "max_level": 61,
+                 "species": "SPECIES_WHISCASH"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 50,
++                "min_level": 59,
++                "max_level": 62,
+                 "species": "SPECIES_GOLBAT"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 50,
++                "min_level": 61,
++                "max_level": 62,
+                 "species": "SPECIES_SEAKING"
+               }
+             ]
+@@ -40734,53 +40734,53 @@
+             "encounter_rate": 20,
+             "mons": [
+               {
+-                "min_level": 42,
+-                "max_level": 44,
++                "min_level": 54,
++                "max_level": 56,
+                 "species": "SPECIES_BARBOACH"
+               },
+               {
+-                "min_level": 42,
+-                "max_level": 44,
++                "min_level": 54,
++                "max_level": 56,
+                 "species": "SPECIES_GOLDEEN"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_BARBOACH"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_GOLDEEN"
+               },
+               {
+-                "min_level": 45,
+-                "max_level": 47,
++                "min_level": 57,
++                "max_level": 59,
+                 "species": "SPECIES_WHISCASH"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 49,
++                "min_level": 59,
++                "max_level": 61,
+                 "species": "SPECIES_WHISCASH"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 49,
++                "min_level": 59,
++                "max_level": 61,
+                 "species": "SPECIES_GOLDEEN"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 50,
++                "min_level": 60,
++                "max_level": 62,
+                 "species": "SPECIES_MARSHTOMP"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 50,
++                "min_level": 60,
++                "max_level": 62,
+                 "species": "SPECIES_SEAKING"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 51,
++                "min_level": 61,
++                "max_level": 63,
+                 "species": "SPECIES_PELIPPER"
+               }
+             ]
+@@ -40793,63 +40793,63 @@
+             "encounter_rate": 10,
+             "mons": [
+               {
+-                "min_level": 47,
+-                "max_level": 49,
++                "min_level": 59,
++                "max_level": 61,
+                 "species": "SPECIES_GOLBAT"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 49,
++                "min_level": 59,
++                "max_level": 61,
+                 "species": "SPECIES_GRAVELER"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 49,
++                "min_level": 59,
++                "max_level": 61,
+                 "species": "SPECIES_MACHOKE"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 50,
++                "min_level": 60,
++                "max_level": 62,
+                 "species": "SPECIES_ABSOL"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 50,
++                "min_level": 60,
++                "max_level": 62,
+                 "species": "SPECIES_GRAVELER"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 49,
++                "min_level": 60,
++                "max_level": 61,
+                 "species": "SPECIES_SABLEYE"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 48,
++                "min_level": 58,
++                "max_level": 60,
+                 "species": "SPECIES_DUSKULL"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 50,
++                "min_level": 61,
++                "max_level": 62,
+                 "species": "SPECIES_MACHOKE"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 49,
++                "min_level": 60,
++                "max_level": 61,
+                 "species": "SPECIES_DUSKULL"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 50,
++                "min_level": 61,
++                "max_level": 62,
+                 "species": "SPECIES_SABLEYE"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 48,
++                "min_level": 58,
++                "max_level": 60,
+                 "species": "SPECIES_BAGON"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 49,
++                "min_level": 60,
++                "max_level": 61,
+                 "species": "SPECIES_BAGON"
+               }
+             ]
+@@ -40858,28 +40858,28 @@
+             "encounter_rate": 4,
+             "mons": [
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_ZUBAT"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_BARBOACH"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 49,
++                "min_level": 58,
++                "max_level": 61,
+                 "species": "SPECIES_WHISCASH"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 50,
++                "min_level": 59,
++                "max_level": 62,
+                 "species": "SPECIES_GOLBAT"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 50,
++                "min_level": 61,
++                "max_level": 62,
+                 "species": "SPECIES_SEAKING"
+               }
+             ]
+@@ -40888,53 +40888,53 @@
+             "encounter_rate": 20,
+             "mons": [
+               {
+-                "min_level": 42,
+-                "max_level": 44,
++                "min_level": 54,
++                "max_level": 56,
+                 "species": "SPECIES_BARBOACH"
+               },
+               {
+-                "min_level": 42,
+-                "max_level": 44,
++                "min_level": 54,
++                "max_level": 56,
+                 "species": "SPECIES_GOLDEEN"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_BARBOACH"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 47,
++                "min_level": 56,
++                "max_level": 59,
+                 "species": "SPECIES_GOLDEEN"
+               },
+               {
+-                "min_level": 45,
+-                "max_level": 47,
++                "min_level": 57,
++                "max_level": 59,
+                 "species": "SPECIES_WHISCASH"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 49,
++                "min_level": 59,
++                "max_level": 61,
+                 "species": "SPECIES_WHISCASH"
+               },
+               {
+-                "min_level": 47,
+-                "max_level": 49,
++                "min_level": 59,
++                "max_level": 61,
+                 "species": "SPECIES_GOLDEEN"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 50,
++                "min_level": 60,
++                "max_level": 62,
+                 "species": "SPECIES_MARSHTOMP"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 50,
++                "min_level": 60,
++                "max_level": 62,
+                 "species": "SPECIES_SEAKING"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 51,
++                "min_level": 61,
++                "max_level": 63,
+                 "species": "SPECIES_PELIPPER"
+               }
+             ]
+@@ -40947,63 +40947,63 @@
+             "encounter_rate": 10,
+             "mons": [
+               {
+-                "min_level": 49,
+-                "max_level": 51,
++                "min_level": 61,
++                "max_level": 63,
+                 "species": "SPECIES_GOLBAT"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 51,
++                "min_level": 61,
++                "max_level": 63,
+                 "species": "SPECIES_GRAVELER"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 51,
++                "min_level": 61,
++                "max_level": 63,
+                 "species": "SPECIES_MACHOKE"
+               },
+               {
+-                "min_level": 50,
+-                "max_level": 52,
++                "min_level": 62,
++                "max_level": 64,
+                 "species": "SPECIES_ABSOL"
+               },
+               {
+-                "min_level": 50,
+-                "max_level": 52,
++                "min_level": 62,
++                "max_level": 64,
+                 "species": "SPECIES_MACHOKE"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 50,
++                "min_level": 60,
++                "max_level": 62,
+                 "species": "SPECIES_DUSKULL"
+               },
+               {
+-                "min_level": 49,
+-                "max_level": 51,
++                "min_level": 61,
++                "max_level": 63,
+                 "species": "SPECIES_SABLEYE"
+               },
+               {
+-                "min_level": 52,
+-                "max_level": 52,
++                "min_level": 64,
++                "max_level": 64,
+                 "species": "SPECIES_BISHARP"
+               },
+               {
+-                "min_level": 50,
+-                "max_level": 52,
++                "min_level": 62,
++                "max_level": 64,
+                 "species": "SPECIES_DUSCLOPS"
+               },
+               {
+-                "min_level": 50,
+-                "max_level": 52,
++                "min_level": 62,
++                "max_level": 64,
+                 "species": "SPECIES_SABLEYE"
+               },
+               {
+-                "min_level": 48,
+-                "max_level": 50,
++                "min_level": 60,
++                "max_level": 62,
+                 "species": "SPECIES_BAGON"
+               },
+               {
+-                "min_level": 50,
+-                "max_level": 51,
++                "min_level": 62,
++                "max_level": 63,
+                 "species": "SPECIES_BAGON"
+               }
+             ]
