@@ -88221,3 +88221,1147 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  
  // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
  #define SPECIAL_FLAGS_START                     0x4000
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index f683b364..2af86783 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -13044,10 +13044,10 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Absol
+-Level: 54
++Level: 59
+ 
+ Froslass
+-Level: 56
++Level: 61
+ 
+ === TRAINER_KOJI_1 ===
+ Name: KOJI
+@@ -13071,10 +13071,10 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Absol
+-Level: 56
++Level: 61
+ 
+ Froslass
+-Level: 58
++Level: 63
+ 
+ === TRAINER_MERIDIAN_COLDRUN_PASS_BJORN_GLACIER ===
+ Name: BJORN
+@@ -13085,7 +13085,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mamoswine
+-Level: 54
++Level: 59
+ Ability: Thick Fat
+ - Ice Fang
+ - Earthquake
+@@ -13093,7 +13093,7 @@ Ability: Thick Fat
+ - Ice Shard
+ 
+ Armaldo
+-Level: 56
++Level: 61
+ - Rock Slide
+ - Strength
+ - Earthquake
+@@ -13108,7 +13108,7 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mamoswine
+-Level: 56
++Level: 61
+ Ability: Thick Fat
+ - Earthquake
+ - Ice Fang
+@@ -13116,7 +13116,7 @@ Ability: Thick Fat
+ - Ice Shard
+ 
+ Armaldo
+-Level: 58
++Level: 63
+ - Rock Slide
+ - Earthquake
+ - Strength
+@@ -13131,10 +13131,10 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Absol
+-Level: 54
++Level: 59
+ 
+ Mismagius
+-Level: 56
++Level: 61
+ 
+ === TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID_CHAMPION ===
+ Name: SIGRID
+@@ -13145,10 +13145,10 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Absol
+-Level: 56
++Level: 61
+ 
+ Mismagius
+-Level: 58
++Level: 63
+ 
+ === TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS_GLACIER ===
+ Name: MAGNUS
+@@ -13159,7 +13159,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Swellow
+-Level: 55
++Level: 60
+ Ability: Guts
+ - Air Slash
+ - U-turn
+@@ -13167,7 +13167,7 @@ Ability: Guts
+ - Quick Attack
+ 
+ Talonflame
+-Level: 55
++Level: 60
+ Ability: Flame Body
+ - Acrobatics
+ - Flame Charge
+@@ -13175,7 +13175,7 @@ Ability: Flame Body
+ - Tailwind
+ 
+ Altaria
+-Level: 56
++Level: 61
+ 
+ === TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS_CHAMPION ===
+ Name: MAGNUS
+@@ -13186,7 +13186,7 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Swellow
+-Level: 54
++Level: 59
+ Ability: Guts
+ - Air Slash
+ - Secret Power
+@@ -13194,7 +13194,7 @@ Ability: Guts
+ - Quick Attack
+ 
+ Talonflame
+-Level: 56
++Level: 61
+ Ability: Flame Body
+ - Flare Blitz
+ - Acrobatics
+@@ -13202,7 +13202,7 @@ Ability: Flame Body
+ - Tailwind
+ 
+ Altaria
+-Level: 58
++Level: 63
+ 
+ === TRAINER_MERIDIAN_COLDRUN_PASS_FREYA_GLACIER ===
+ Name: FREYA
+@@ -13213,10 +13213,10 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lucario
+-Level: 56
++Level: 61
+ 
+ Hariyama
+-Level: 56
++Level: 61
+ Ability: Thick Fat
+ - Brick Break
+ - Rock Slide
+@@ -13357,10 +13357,10 @@ Music: Intense
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lucario
+-Level: 56
++Level: 61
+ 
+ Hariyama
+-Level: 58
++Level: 63
+ Ability: Thick Fat
+ - Brick Break
+ - Body Slam
+@@ -13461,13 +13461,13 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Florges
+-Level: 56
++Level: 61
+ 
+ Froslass
+-Level: 56
++Level: 61
+ 
+ Vanilluxe
+-Level: 57
++Level: 62
+ 
+ === TRAINER_MERIDIAN_COLDRUN_PASS_INGRID_CHAMPION ===
+ Name: INGRID
+@@ -13478,13 +13478,13 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Florges
+-Level: 55
++Level: 60
+ 
+ Froslass
+-Level: 57
++Level: 62
+ 
+ Vanilluxe
+-Level: 59
++Level: 64
+ 
+ === TRAINER_MERIDIAN_PASS_TUNNEL_CASPER_GLACIER ===
+ Name: CASPER
+@@ -13495,11 +13495,11 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Chandelure
+-Level: 46
++Level: 59
+ Ability: Flame Body
+ 
+ Camerupt
+-Level: 46
++Level: 59
+ Ability: Solid Rock
+ - Lava Plume
+ - Earth Power
+@@ -13507,7 +13507,7 @@ Ability: Solid Rock
+ - Sandstorm
+ 
+ Excadrill
+-Level: 47
++Level: 60
+ Ability: Sand Force
+ - Drill Run
+ - Metal Claw
+@@ -13523,11 +13523,11 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Chandelure
+-Level: 54
++Level: 58
+ Ability: Flame Body
+ 
+ Camerupt
+-Level: 56
++Level: 60
+ Ability: Solid Rock
+ - Earth Power
+ - Lava Plume
+@@ -13535,7 +13535,7 @@ Ability: Solid Rock
+ - Yawn
+ 
+ Excadrill
+-Level: 58
++Level: 62
+ Ability: Sand Force
+ - Earthquake
+ - Metal Claw
+@@ -13551,13 +13551,13 @@ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mismagius
+-Level: 47
++Level: 60
+ 
+ Chandelure
+-Level: 47
++Level: 60
+ 
+ Krookodile
+-Level: 48
++Level: 61
+ Ability: Intimidate
+ - Crunch
+ - Earthquake
+@@ -13573,13 +13573,13 @@ Music: Suspicious
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mismagius
+-Level: 54
++Level: 59
+ 
+ Chandelure
+-Level: 56
++Level: 61
+ 
+ Krookodile
+-Level: 58
++Level: 63
+ Ability: Intimidate
+ - Foul Play
+ - Earthquake
+@@ -13595,10 +13595,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Starmie
+-Level: 55
++Level: 61
+ 
+ Walrein
+-Level: 57
++Level: 63
+ Ability: Thick Fat
+ - Aurora Beam
+ - Waterfall
+@@ -13614,10 +13614,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Starmie
+-Level: 57
++Level: 63
+ 
+ Walrein
+-Level: 59
++Level: 65
+ Ability: Thick Fat
+ - Aurora Beam
+ - Waterfall
+@@ -13633,10 +13633,10 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Tentacruel
+-Level: 55
++Level: 61
+ 
+ Gastrodon
+-Level: 57
++Level: 63
+ Ability: Storm Drain
+ - Earth Power
+ - Waterfall
+@@ -13652,10 +13652,10 @@ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Tentacruel
+-Level: 57
++Level: 63
+ 
+ Gastrodon
+-Level: 59
++Level: 65
+ Ability: Storm Drain
+ - Earth Power
+ - Waterfall
+@@ -13671,10 +13671,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gyarados
+-Level: 55
++Level: 61
+ 
+ Kingdra
+-Level: 57
++Level: 63
+ 
+ === TRAINER_MERIDIAN_HUSH_MIRA_CHAMPION ===
+ Name: MIRA
+@@ -13685,10 +13685,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gyarados
+-Level: 57
++Level: 63
+ 
+ Kingdra
+-Level: 59
++Level: 65
+ 
+ === TRAINER_TYRON ===
+ Name: TYRON
+@@ -13751,7 +13751,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+-Level: 57
++Level: 63
+ Ability: Strong Jaw
+ - Razor Shell
+ - Rock Slide
+@@ -13759,7 +13759,7 @@ Ability: Strong Jaw
+ - Rock Polish
+ 
+ Starmie
+-Level: 57
++Level: 63
+ 
+ === TRAINER_MERIDIAN_HUSH_BREA_CHAMPION ===
+ Name: BREA
+@@ -13770,7 +13770,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Drednaw
+-Level: 59
++Level: 65
+ Ability: Strong Jaw
+ - Liquidation
+ - Rock Slide
+@@ -13786,10 +13786,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lapras
+-Level: 57
++Level: 63
+ 
+ Starmie
+-Level: 57
++Level: 63
+ 
+ === TRAINER_MERIDIAN_HUSH_NOAM_CHAMPION ===
+ Name: NOAM
+@@ -13800,7 +13800,7 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Lapras
+-Level: 59
++Level: 65
+ 
+ === TRAINER_MERIDIAN_STRAIT_EDA_GLACIER ===
+ Name: EDA
+@@ -20871,13 +20871,13 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Absol
+-Level: 53
++Level: 58
+ 
+ Froslass
+-Level: 53
++Level: 58
+ 
+ Beartic
+-Level: 54
++Level: 59
+ 
+ === TRAINER_MERIDIAN_COLDRUN_PASS_BJORN ===
+ Name: BJORN
+@@ -20888,7 +20888,7 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Mamoswine
+-Level: 54
++Level: 59
+ Ability: Thick Fat
+ - Ice Shard
+ - Ancient Power
+@@ -20896,7 +20896,7 @@ Ability: Thick Fat
+ - Amnesia
+ 
+ Armaldo
+-Level: 54
++Level: 59
+ 
+ === TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID ===
+ Name: SIGRID
+@@ -20907,10 +20907,10 @@ Music: Intense
+ AI: Basic Trainer
+ 
+ Absol
+-Level: 54
++Level: 59
+ 
+ Mismagius
+-Level: 55
++Level: 60
+ 
+ === TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS ===
+ Name: MAGNUS
+@@ -20921,7 +20921,7 @@ Music: Cool
+ AI: Basic Trainer
+ 
+ Swellow
+-Level: 55
++Level: 60
+ Ability: Guts
+ - Air Slash
+ - Aerial Ace
+@@ -20929,7 +20929,7 @@ Ability: Guts
+ - Agility
+ 
+ Talonflame
+-Level: 55
++Level: 60
+ Ability: Flame Body
+ - Acrobatics
+ - Flame Charge
+@@ -20937,7 +20937,7 @@ Ability: Flame Body
+ - Flare Blitz
+ 
+ Altaria
+-Level: 56
++Level: 61
+ 
+ === TRAINER_MERIDIAN_COLDRUN_PASS_FREYA ===
+ Name: FREYA
+@@ -20948,10 +20948,10 @@ Music: Intense
+ AI: Basic Trainer
+ 
+ Lucario
+-Level: 56
++Level: 61
+ 
+ Hariyama
+-Level: 56
++Level: 61
+ Ability: Thick Fat
+ - Force Palm
+ - Knock Off
+@@ -20967,13 +20967,13 @@ Music: Cool
+ AI: Check Bad Move / Try To Faint
+ 
+ Florges
+-Level: 56
++Level: 61
+ 
+ Froslass
+-Level: 56
++Level: 61
+ 
+ Vanilluxe
+-Level: 57
++Level: 62
+ 
+ === TRAINER_MERIDIAN_PASS_TUNNEL_CASPER ===
+ Name: CASPER
+@@ -20984,11 +20984,11 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Chandelure
+-Level: 46
++Level: 59
+ Ability: Flame Body
+ 
+ Camerupt
+-Level: 46
++Level: 59
+ Ability: Solid Rock
+ - Earth Power
+ - Lava Plume
+@@ -20996,7 +20996,7 @@ Ability: Solid Rock
+ - Yawn
+ 
+ Excadrill
+-Level: 47
++Level: 60
+ Ability: Sand Force
+ - Rock Slide
+ - Dig
+@@ -21012,13 +21012,13 @@ Music: Suspicious
+ AI: Basic Trainer
+ 
+ Mismagius
+-Level: 47
++Level: 60
+ 
+ Chandelure
+-Level: 47
++Level: 60
+ 
+ Krookodile
+-Level: 48
++Level: 61
+ Ability: Intimidate
+ - Earthquake
+ - Crunch
+@@ -21034,7 +21034,7 @@ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 55
++Level: 62
+ Ability: Keen Eye
+ - Water Pulse
+ - Air Slash
+@@ -21042,7 +21042,7 @@ Ability: Keen Eye
+ - Protect
+ 
+ Magnezone
+-Level: 56
++Level: 63
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -21050,7 +21050,7 @@ Ability: Sturdy
+ - Thunder Wave
+ 
+ Roserade
+-Level: 56
++Level: 63
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -21058,14 +21058,14 @@ Ability: Natural Cure
+ - Synthesis
+ 
+ Gardevoir
+-Level: 55
++Level: 62
+ - Psychic
+ - Dazzling Gleam
+ - Calm Mind
+ - Draining Kiss
+ 
+ Lycanroc @ Sitrus Berry
+-Level: 58
++Level: 65
+ Ability: Keen Eye
+ - Accelerock
+ - Rock Slide
+@@ -21081,10 +21081,10 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Starmie
+-Level: 54
++Level: 60
+ 
+ Walrein
+-Level: 55
++Level: 61
+ Ability: Thick Fat
+ - Aurora Beam
+ - Water Pulse
+@@ -21099,10 +21099,10 @@ Music: Hiker
+ AI: Basic Trainer
+ 
+ Tentacruel
+-Level: 55
++Level: 61
+ 
+ Gastrodon
+-Level: 55
++Level: 61
+ Ability: Storm Drain
+ - Muddy Water
+ - Earth Power
+@@ -21117,10 +21117,10 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Gyarados
+-Level: 55
++Level: 61
+ 
+ Kingdra
+-Level: 56
++Level: 62
+ 
+ === TRAINER_MERIDIAN_HUSH_BREA ===
+ Name: BREA
+@@ -21131,14 +21131,14 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Drednaw
+-Level: 56
++Level: 62
+ Ability: Strong Jaw
+ - Rock Tomb
+ - Jaw Lock
+ - Razor Shell
+ 
+ Starmie
+-Level: 56
++Level: 62
+ 
+ === TRAINER_MERIDIAN_HUSH_NOAM ===
+ Name: NOAM
+@@ -21149,10 +21149,10 @@ Music: Swimmer
+ AI: Basic Trainer
+ 
+ Lapras
+-Level: 56
++Level: 62
+ 
+ Starmie
+-Level: 56
++Level: 62
+ 
+ === TRAINER_MERIDIAN_HUSH_KERR ===
+ Name: KERR
+@@ -21163,13 +21163,13 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Bronzong
+-Level: 56
++Level: 62
+ 
+ Muk
+-Level: 56
++Level: 62
+ 
+ Barbaracle
+-Level: 57
++Level: 63
+ Ability: Tough Claws
+ - Razor Shell
+ - Ancient Power
+@@ -21184,13 +21184,13 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Magnezone
+-Level: 56
++Level: 62
+ 
+ Roserade
+-Level: 56
++Level: 62
+ 
+ Mamoswine
+-Level: 57
++Level: 63
+ 
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_LENN ===
+ Name: LENN
+@@ -21201,13 +21201,13 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Bronzong
+-Level: 56
++Level: 62
+ 
+ Machamp
+-Level: 56
++Level: 62
+ 
+ Magnezone
+-Level: 57
++Level: 63
+ 
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_NERA ===
+ Name: NERA
+@@ -21218,10 +21218,10 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Bronzong
+-Level: 56
++Level: 62
+ 
+ Flygon
+-Level: 56
++Level: 62
+ 
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_TARN ===
+ Name: TARN
+@@ -21232,17 +21232,17 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Barbaracle
+-Level: 57
++Level: 63
+ Ability: Tough Claws
+ - Razor Shell
+ - Ancient Power
+ - Slash
+ 
+ Starmie
+-Level: 57
++Level: 63
+ 
+ Garchomp
+-Level: 57
++Level: 63
+ 
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_PELLA ===
+ Name: PELLA
+@@ -21253,10 +21253,10 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Salazzle
+-Level: 56
++Level: 62
+ 
+ Mamoswine
+-Level: 56
++Level: 62
+ Ability: Thick Fat
+ 
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_CARYS ===
+@@ -21268,14 +21268,14 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Starmie
+-Level: 57
++Level: 63
+ Ability: Natural Cure
+ - Surf
+ - Psychic
+ - Recover
+ 
+ Flygon
+-Level: 57
++Level: 63
+ 
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_IVEN ===
+ Name: IVEN
+@@ -21286,11 +21286,11 @@ Music: Aqua
+ AI: Basic Trainer
+ 
+ Jolteon
+-Level: 57
++Level: 63
+ Ability: Volt Absorb
+ 
+ Magnezone
+-Level: 57
++Level: 63
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -21306,14 +21306,14 @@ Items: Full Restore / Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 59
++Level: 64
+ Ability: Drizzle
+ - Surf
+ - Air Slash
+ - Protect
+ 
+ Floatzel
+-Level: 60
++Level: 65
+ Ability: Swift Swim
+ - Liquidation
+ - Ice Fang
+@@ -21321,14 +21321,14 @@ Ability: Swift Swim
+ - Crunch
+ 
+ Ludicolo
+-Level: 60
++Level: 65
+ Ability: Swift Swim
+ - Giga Drain
+ - Surf
+ - Ice Beam
+ 
+ Kingdra @ Sitrus Berry
+-Level: 61
++Level: 67
+ Ability: Swift Swim
+ - Dragon Pulse
+ - Surf
+@@ -21593,7 +21593,7 @@ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper
+-Level: 60
++Level: 64
+ Ability: Drizzle
+ - Surf
+ - Air Slash
+@@ -21601,7 +21601,7 @@ Ability: Drizzle
+ - Protect
+ 
+ Lanturn
+-Level: 61
++Level: 65
+ Ability: Volt Absorb
+ - Discharge
+ - Surf
+@@ -21609,7 +21609,7 @@ Ability: Volt Absorb
+ - Ice Beam
+ 
+ Toxicroak
+-Level: 62
++Level: 66
+ Ability: Dry Skin
+ - Poison Jab
+ - Drain Punch
+@@ -21617,7 +21617,7 @@ Ability: Dry Skin
+ - Swords Dance
+ 
+ Barraskewda @ Mystic Water
+-Level: 63
++Level: 67
+ Ability: Swift Swim
+ - Liquidation
+ - Double-Edge
+@@ -22155,16 +22155,16 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Vanilluxe
+-Level: 54
++Level: 59
+ 
+ Glalie
+-Level: 54
++Level: 59
+ 
+ Gogoat
+-Level: 55
++Level: 60
+ 
+ Glaceon
+-Level: 55
++Level: 60
+ 
+ === TRAINER_MERIDIAN_DOUBLE_HUSH ===
+ Name: NIA & NILS
+@@ -22176,16 +22176,16 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Walrein
+-Level: 55
++Level: 61
+ 
+ Jolteon
+-Level: 56
++Level: 62
+ 
+ Glalie
+-Level: 56
++Level: 62
+ 
+ Mismagius
+-Level: 56
++Level: 62
+ 
+ === TRAINER_MERIDIAN_DOUBLE_CAUSEWAY_DOCK ===
+ Name: BEA & BEX
+@@ -22930,7 +22930,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Vanilluxe
+-Level: 54
++Level: 59
+ Ability: Ice Body
+ - Avalanche
+ - Secret Power
+@@ -22938,13 +22938,13 @@ Ability: Ice Body
+ - Harden
+ 
+ Glalie
+-Level: 54
++Level: 59
+ 
+ Gogoat
+-Level: 55
++Level: 60
+ 
+ Glaceon
+-Level: 56
++Level: 61
+ 
+ === TRAINER_MERIDIAN_DOUBLE_COLDRUN_CHAMPION ===
+ Name: SIF & SUNA
+@@ -22956,7 +22956,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Vanilluxe
+-Level: 52
++Level: 57
+ Ability: Ice Body
+ - Icicle Crash
+ - Secret Power
+@@ -22964,13 +22964,13 @@ Ability: Ice Body
+ - Harden
+ 
+ Glalie
+-Level: 54
++Level: 59
+ 
+ Gogoat
+-Level: 56
++Level: 61
+ 
+ Glaceon
+-Level: 58
++Level: 63
+ 
+ === TRAINER_MERIDIAN_DOUBLE_HUSH_GLACIER ===
+ Name: NIA & NILS
+@@ -22982,7 +22982,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Walrein
+-Level: 55
++Level: 61
+ Ability: Thick Fat
+ - Waterfall
+ - Aurora Beam
+@@ -22990,14 +22990,14 @@ Ability: Thick Fat
+ - Body Slam
+ 
+ Jolteon
+-Level: 56
++Level: 62
+ Ability: Volt Absorb
+ 
+ Glalie
+-Level: 56
++Level: 62
+ 
+ Mismagius
+-Level: 57
++Level: 63
+ 
+ === TRAINER_MERIDIAN_DOUBLE_HUSH_CHAMPION ===
+ Name: NIA & NILS
+@@ -23009,7 +23009,7 @@ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Walrein
+-Level: 52
++Level: 57
+ Ability: Thick Fat
+ - Waterfall
+ - Aurora Beam
+@@ -23017,14 +23017,14 @@ Ability: Thick Fat
+ - Swords Dance
+ 
+ Jolteon
+-Level: 54
++Level: 59
+ Ability: Volt Absorb
+ 
+ Glalie
+-Level: 56
++Level: 61
+ 
+ Mismagius
+-Level: 60
++Level: 65
+ 
+ === TRAINER_MERIDIAN_DOUBLE_SLUICE_CINDER ===
+ Name: BEA & LEN
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+index e740269a..526fac13 100644
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -38860,58 +38860,58 @@
+             "encounter_rate": 8,
+             "mons": [
+               {
+-                "min_level": 43,
+-                "max_level": 45,
++                "min_level": 55,
++                "max_level": 57,
+                 "species": "SPECIES_GOLBAT"
+               },
+               {
+-                "min_level": 43,
+-                "max_level": 45,
++                "min_level": 55,
++                "max_level": 57,
+                 "species": "SPECIES_GRAVELER"
+               },
+               {
+-                "min_level": 43,
+-                "max_level": 45,
++                "min_level": 55,
++                "max_level": 57,
+                 "species": "SPECIES_BOLDORE"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 46,
++                "min_level": 56,
++                "max_level": 58,
+                 "species": "SPECIES_GOLBAT"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 46,
++                "min_level": 56,
++                "max_level": 58,
+                 "species": "SPECIES_GRAVELER"
+               },
+               {
+-                "min_level": 44,
+-                "max_level": 46,
++                "min_level": 56,
++                "max_level": 58,
+                 "species": "SPECIES_HARIYAMA"
+               },
+               {
+-                "min_level": 45,
+-                "max_level": 47,
++                "min_level": 57,
++                "max_level": 59,
+                 "species": "SPECIES_BRONZONG"
+               },
+               {
+-                "min_level": 45,
+-                "max_level": 47,
++                "min_level": 57,
++                "max_level": 59,
+                 "species": "SPECIES_HARIYAMA"
+               },
+               {
+-                "min_level": 45,
+-                "max_level": 47,
++                "min_level": 57,
++                "max_level": 59,
+                 "species": "SPECIES_CLAYDOL"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 47,
++                "min_level": 58,
++                "max_level": 59,
+                 "species": "SPECIES_BOLDORE"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 47,
++                "min_level": 58,
++                "max_level": 59,
+                 "species": "SPECIES_GRAVELER"
+               },
+               {
+@@ -40160,28 +40160,28 @@
+             "encounter_rate": 4,
+             "mons": [
+               {
+-                "min_level": 42,
+-                "max_level": 45,
+-                "species": "SPECIES_SEALEO"
++                "min_level": 54,
++                "max_level": 57,
++                "species": "SPECIES_FLOATZEL"
+               },
+               {
+-                "min_level": 41,
+-                "max_level": 44,
+-                "species": "SPECIES_SPHEAL"
++                "min_level": 53,
++                "max_level": 56,
++                "species": "SPECIES_PELIPPER"
+               },
+               {
+-                "min_level": 42,
+-                "max_level": 45,
++                "min_level": 54,
++                "max_level": 57,
+                 "species": "SPECIES_QUAGSIRE"
+               },
+               {
+-                "min_level": 43,
+-                "max_level": 46,
++                "min_level": 55,
++                "max_level": 58,
+                 "species": "SPECIES_AZUMARILL"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 48,
++                "min_level": 58,
++                "max_level": 60,
+                 "species": "SPECIES_WALREIN"
+               }
+             ]
