@@ -254,6 +254,8 @@
 
 - [x] **Step 1:** Update the docs and the guide. Rebuild the guide. Run both browser sweeps: 0 problems.
 - [x] **Step 2:** Neon runs the full campaign walk on a new game, using the spec's QA section as the checklist, with the highest-risk scenes first. Report under `.local/qa/neon-story-stakes/`.
-- [ ] **Step 3:** Run the carry-over: `save-carryover.py` from FB72 to the new build on Vic's final save. Expected: a clean load, no story regression, and a repeatable account at home.
+- [x] **Step 3:** Run the carry-over: `save-carryover.py` from FB72 to the new build on Vic's final save. Expected: a clean load, no story regression, and a repeatable account at home.
 - [x] **Step 4:** Claude scores any map whose tiles changed (Copperhold, Storm Station 1F) in `MAP_AUDIT.md`. Each must score 8 or more.
-- [ ] **Step 5:** Commit. Hand off to Vic with the ROM hash, what was tested and what wasn't. Install only when Vic says.
+- [x] **Step 5:** Commit. Hand off to Vic with the ROM hash, what was tested and what wasn't. Install only when Vic says.
+
+**Installed 2026-12-08 as FB73** (Vic: "just switch it over to the new version now"). RELEASE=1 ROM sha1 `c5e06355`, sha256 `f5ea41ee`, built from `6cbf02ca`; `main` fast-forwarded to the story branch. Vic's Desktop save (Victory Strait, sha1 `a2fd0810`) carried over from FB72 with PASS (`save-carryover.py`, manifest = FB72's `save_lock.json`). The guide comes from Sol's `6cbf02ca` build (both sweeps 0 problems). Backups: `.local/qa/claude-fb73/desktop-backup/`; ROM, ELF and guide in `.local/keep/builds/FB73/`.
