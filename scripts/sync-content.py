@@ -16,7 +16,16 @@ def matches_engine_head(engine, relative, digest):
         ["git", "-C", str(engine), "show", f"HEAD:{relative}"],
         capture_output=True,
     )
-    return result.returncode == 0 and sha256(result.stdout).hexdigest() == digest
+    if result.returncode != 0:
+        return False
+    if sha256(result.stdout).hexdigest() == digest:
+        return True
+    # Files checked out with line-ending conversion (the engine's .pal files are
+    # eol=crlf) differ byte for byte from the stored blob, so ask git instead.
+    clean = subprocess.run(
+        ["git", "-C", str(engine), "diff", "--quiet", "HEAD", "--", relative],
+    )
+    return clean.returncode == 0
 
 
 def main():

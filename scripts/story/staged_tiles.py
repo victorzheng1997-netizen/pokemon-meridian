@@ -79,11 +79,12 @@ def build(ts, jobs, prim, avoid=()):
                 if px is None:
                     made[key] = None
                 else:
+                    px, np_ = px if isinstance(px, tuple) else (px, p)
                     slot = slots.pop(0)
                     put_tile(im, slot, px)
-                    made[key] = slot + 512
+                    made[key] = (slot + 512, np_)
             nt = made[key]
-            out.append(e if nt is None else (e & ~0x3FF) | nt)
+            out.append(e if nt is None else (e & 0x0C00) | nt[0] | nt[1] << 12)
         mid = 0x200 + len(mt) // 16
         mt += struct.pack('<8H', *out)
         at += struct.pack('<H', attr)
@@ -107,7 +108,7 @@ def dark_glass(t, p, px):
     if t == 0: return None
     path = PRIMARY['general'] if p < 6 else BASE['slateport'][2]
     cols = pal(path, p)
-    def glass(c): r, g, b = c; return b > r + 25 and b > 170
+    def glass(c): r, g, b = c; return b > r + 25 and b > 170 and b > g
     glassy = {i for i, c in enumerate(cols) if glass(c)}
     used = {v for r in px for v in r}
     if not (glassy & used): return None
@@ -116,6 +117,41 @@ def dark_glass(t, p, px):
     hi, lo = near((70, 80, 115)), near((35, 45, 85))
     # Brighter glass gets the lighter of the two dark tones, so the pane keeps its shape.
     return [[(hi if sum(cols[v]) > 600 else lo) if v in glassy else v for v in r] for r in px]
+
+# Lit window glass, for the lights-on moment. Glow tiles move to Slateport palette 12
+# (unused), whose glass colors are listed in 12.pla as light colors: the engine skips
+# the night tint for them and blends them toward lamp yellow, so they glow after dark.
+GLOW_PAL = 12
+GLOW_HI, GLOW_LO = (255, 246, 197), (246, 213, 115)
+glow_colors = [(0, 0, 0), GLOW_HI, GLOW_LO]   # index 0 transparent; 1-2 light colors
+
+def glow_index(c):
+    if c not in glow_colors:
+        glow_colors.append(c)
+        assert len(glow_colors) <= 16, 'glow palette full'
+    return glow_colors.index(c)
+
+def glow_glass(t, p, px):
+    if t == 0: return None
+    path = PRIMARY['general'] if p < 6 else BASE['slateport'][2]
+    cols = pal(path, p)
+    def glass(c): r, g, b = c; return b > r + 25 and b > 170 and b > g
+    glassy = {i for i, c in enumerate(cols) if glass(c)}
+    used = {v for r in px for v in r}
+    if not (glassy & used): return None
+    def to12(v):
+        if v == 0: return 0
+        if v in glassy: return 1 if sum(cols[v]) > 600 else 2
+        return glow_index(cols[v])
+    return [[to12(v) for v in r] for r in px], GLOW_PAL
+
+def write_glow_palette():
+    d = GAME / 'secondary/slateport/palettes'
+    d.mkdir(parents=True, exist_ok=True)
+    rows = glow_colors + [(0, 0, 0)] * (16 - len(glow_colors))
+    (d / f'{GLOW_PAL:02d}.pal').write_text('JASC-PAL\r\n0100\r\n16\r\n' + ''.join(f'{r} {g} {b}\r\n' for r, g, b in rows))
+    # gbagfx reads .pla lines in 64-character chunks: keep comments short.
+    (d / f'{GLOW_PAL:02d}.pla').write_text('# Lit window glass (story stakes)\n1\n2\n')
 
 # Forecast screen: dark gray interior (index 2) turns red (8), its glare (3) light red (12).
 SCREEN = {951: (range(2, 7), range(4, 8)), 952: (range(2, 7), range(0, 6))}
@@ -132,9 +168,13 @@ def red_screen(t, p, px):
 if __name__ == '__main__':
     gen = entries_of(PRIMARY['general'], 0x013)
     s59, s5b = entries_of('slateport', 0x51), entries_of('slateport', 0x53)
-    win = build('slateport', [(gen[0], gen[1], dark_glass), (s59[0], s59[1], dark_glass), (s5b[0], s5b[1], dark_glass)],
+    # Order matters: appended IDs and tile slots are assigned in this order.
+    win = build('slateport', [(gen[0], gen[1], dark_glass), (s59[0], s59[1], dark_glass), (s5b[0], s5b[1], dark_glass),
+                              (gen[0], gen[1], glow_glass), (s59[0], s59[1], glow_glass), (s5b[0], s5b[1], glow_glass)],
                 'general', avoid=range(224, 228))
+    write_glow_palette()
     m90, m91 = entries_of('lab', 0x90), entries_of('lab', 0x91)
     red = build('lab', [(m90[0], m90[1], red_screen), (m91[0], m91[1], red_screen)], 'building')
     print('Copperhold dark windows: 0x013 ->', hex(win[0]), ' 0x251 ->', hex(win[1]), ' 0x253 ->', hex(win[2]))
+    print('Copperhold glowing windows: 0x013 ->', hex(win[3]), ' 0x251 ->', hex(win[4]), ' 0x253 ->', hex(win[5]))
     print('Station board red: 0x290 ->', hex(red[0]), ' 0x291 ->', hex(red[1]))
