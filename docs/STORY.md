@@ -89,7 +89,7 @@ PELL leaves a signed survey note in the postgame. *(piece 24)*
 ### Rayquaza encounter
 
 Base Rayquaza, using the pinned engine's species, move, ability and catch data:
-- **Levels:** 49 before the Hall of Fame, 70 after it.
+- **Levels:** 65 before the Hall of Fame (Vic 12-07; was 49), 70 after it.
 - **Arrival:** the scene sets the arrival flag. The League stays reachable whatever the battle outcome.
 - **Retries:** a player who never challenges Rayquaza can return to the ledge. A player who flees, blacks out or defeats it can try again after the Hall of Fame.
 - **Capture** ends the encounter permanently, including when Rayquaza goes to storage.

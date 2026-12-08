@@ -30,7 +30,7 @@ script MeridianHeadlandLedge_Rayquaza {
     if (flag(FLAG_IS_CHAMPION)) {
         setwildbattle(SPECIES_RAYQUAZA, 70)
     } else {
-        setwildbattle(SPECIES_RAYQUAZA, 49)
+        setwildbattle(SPECIES_RAYQUAZA, 65)
     }
     // The script does not resume after a whiteout.
     setflag(FLAG_MERIDIAN_RAYQUAZA_TRIED)
