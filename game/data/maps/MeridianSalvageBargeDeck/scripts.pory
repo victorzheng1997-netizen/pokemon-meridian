@@ -1,12 +1,12 @@
 mapscripts MeridianSalvageBargeDeck_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
+    MAP_SCRIPT_ON_RESUME {
         if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
             setflag(FLAG_TEMP_2)
             setvar(VAR_TEMP_1, 1)
         } elif (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ)) {
             clearflag(FLAG_TEMP_2)
             setvar(VAR_TEMP_1, 1)
-        } else {
+        } elif (var(VAR_TEMP_1) == 0) {
             setflag(FLAG_TEMP_2)
         }
     }

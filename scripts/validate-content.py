@@ -2270,7 +2270,8 @@ def validate(warning_limit=12, *, on_story_state=None):
             "Relay HQ: VERN's triggers must cover every way to RUSK and the power log")
     require("elif (!defeated(TRAINER_MERIDIAN_RELAY_HQ_RUSK))" in hq_script.split("MeridianCopperholdRelayHqB1F_PowerLog {")[1],
             "Relay HQ: the power log must start RUSK's battle until he is beaten")
-    require(map_script(copperhold).count("if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {\n        msgbox(format(\"The relay won't latch") == 3,
+    require(map_script(copperhold).count("if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {\n"
+                                        "        msgbox(format(\"The switch won't click in. No power is coming from the power station.\"))") == 3,
             "Copperhold: all three relays must wait for the relay HQ feed")
     hq_after_green = hq_tiles(hq_after)
     cloudstep = maps["MAP_MERIDIAN_CLOUDSTEP_PATH"]

@@ -1,16 +1,17 @@
+// Cutaway markers exceed the NPC IDs also stored in VAR_0x800B.
 mapscripts MeridianSignalTower4F_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        if (var(VAR_0x800B) == 6 || (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL) && !flag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION))) {
+    MAP_SCRIPT_ON_RESUME {
+        if (var(VAR_0x800B) == 0x5106 || (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL) && !flag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION))) {
             clearflag(FLAG_TEMP_2)
         } else {
             setflag(FLAG_TEMP_2)
         }
     }
     MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
-        VAR_0x800B, 6: MeridianSignalTower4F_ResumeFaceNorth
+        VAR_0x800B, 0x5106: MeridianSignalTower4F_ResumeFaceNorth
     ]
     MAP_SCRIPT_ON_FRAME_TABLE [
-        VAR_0x800B, 6: MeridianSignalTower4F_AfterCutaway
+        VAR_0x800B, 0x5106: MeridianSignalTower4F_AfterCutaway
     ]
 }
 
@@ -52,7 +53,7 @@ script MeridianSignalTower4F_Bearing {
         waitmovement(0)
         msgbox(format("{RIVAL}: HUSH TRENCH… That's where the storm wall is. Quick, look out the window!"))
         closemessage
-        setvar(VAR_0x800B, 5)
+        setvar(VAR_0x800B, 0x5105)
         setflag(FLAG_HIDE_MAP_NAME_POPUP)
         warpsilent(MAP_MERIDIAN_BELLMOUTH, 19, 5)
         waitstate

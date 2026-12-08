@@ -1,11 +1,13 @@
 mapscripts MeridianBreakwater_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        setflag(FLAG_TEMP_2)
-        setflag(FLAG_TEMP_3)
-        setflag(FLAG_TEMP_4)
         if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
             setvar(VAR_TEMP_1, 1)
         }
+    }
+    MAP_SCRIPT_ON_RESUME {
+        setflag(FLAG_TEMP_2)
+        setflag(FLAG_TEMP_3)
+        setflag(FLAG_TEMP_4)
     }
 }
 

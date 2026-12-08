@@ -1,6 +1,7 @@
+// Cutaway markers exceed the NPC IDs also stored in VAR_0x800B.
 mapscripts MeridianCopperholdRelayHqB1F_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || flag(FLAG_BADGE06_GET) || var(VAR_0x800B) == 4) {
+        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || flag(FLAG_BADGE06_GET) || var(VAR_0x800B) == 0x5104) {
             setflag(FLAG_TEMP_3)
         }
     }
@@ -10,7 +11,7 @@ mapscripts MeridianCopperholdRelayHqB1F_MapScripts {
             call(MeridianCopperholdRelayHqB1F_GreenDown)
             setvar(VAR_TEMP_2, 1)
         }
-        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || var(VAR_0x800B) == 4) {
+        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || var(VAR_0x800B) == 0x5104) {
             call(MeridianCopperholdRelayHqB1F_GeneratorOn)
         }
         if (defeated(TRAINER_MERIDIAN_RELAY_HQ_GUARD) || flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
@@ -19,11 +20,11 @@ mapscripts MeridianCopperholdRelayHqB1F_MapScripts {
     }
 
     MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
-        VAR_0x800B, 4: MeridianCopperholdRelayHqB1F_ResumeFaceNorth
+        VAR_0x800B, 0x5104: MeridianCopperholdRelayHqB1F_ResumeFaceNorth
     ]
 
     MAP_SCRIPT_ON_FRAME_TABLE [
-        VAR_0x800B, 4: MeridianCopperholdRelayHqB1F_AfterLightsCutaway
+        VAR_0x800B, 0x5104: MeridianCopperholdRelayHqB1F_AfterLightsCutaway
     ]
 }
 
@@ -176,7 +177,7 @@ script(local) MeridianCopperholdRelayHqB1F_RestoreStreetFeed {
     playse(SE_PIN)
     call(MeridianCopperholdRelayHqB1F_GeneratorOn)
     special(DrawWholeMapView)
-    setvar(VAR_0x800B, 3)
+    setvar(VAR_0x800B, 0x5103)
     setflag(FLAG_HIDE_MAP_NAME_POPUP)
     warpsilent(MAP_MERIDIAN_COPPERHOLD, 21, 20)
     waitstate

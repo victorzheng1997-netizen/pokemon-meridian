@@ -93832,3 +93832,31 @@ diff --git a/src/meridian_story_fx.c b/src/meridian_story_fx.c
  }
 
  void MeridianStoryReturnFromCutaway(struct ScriptContext *ctx)
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -591,14 +591,21 @@
+     for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+     {
+         savObjTemplates[i].script = mapHeaderObjTemplates[i].script;
+-        // These three maps gained appended finale actors without replacing
+-        // existing local IDs. Restore their templates on an older in-place save.
++        // These maps gained appended story actors without replacing existing
++        // local IDs. Restore their templates on an older in-place save.
+         if (i < gMapHeader.events->objectEventCount
+          && savObjTemplates[i].localId == 0
+          && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING)
+          && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_CROWN_LANDING)
+           || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_CHART_HOUSE)
+-          || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_HOME)))
++          || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_HOME)
++          || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_BELLMOUTH)
++          || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_BREAKWATER)
++          || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_COPPERHOLD)
++          || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_COPPERLINE)
++          || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_HIGHMOOR)
++          || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_SALVAGE_BARGE_DECK)
++          || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_SIGNAL_TOWER_4F)))
+             savObjTemplates[i] = mapHeaderObjTemplates[i];
+         // A pre-update save still has the old rival graphics in its object template.
+         if (i < gMapHeader.events->objectEventCount

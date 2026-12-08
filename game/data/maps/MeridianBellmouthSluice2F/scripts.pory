@@ -1,6 +1,7 @@
+// Cutaway markers exceed the NPC IDs also stored in VAR_0x800B.
 mapscripts MeridianBellmouthSluice2F_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        if (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE) || var(VAR_0x800B) == 2) {
+        if (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE) || var(VAR_0x800B) == 0x5102) {
             setvar(VAR_TEMP_1, 1)
         }
     }
@@ -8,10 +9,10 @@ mapscripts MeridianBellmouthSluice2F_MapScripts {
         call_if_not_defeated(TRAINER_MERIDIAN_SLUICE_ARDEN, MeridianBellmouthSluice2F_LockVault)
     }
     MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
-        VAR_0x800B, 2: MeridianBellmouthSluice2F_ResumeFaceNorth
+        VAR_0x800B, 0x5102: MeridianBellmouthSluice2F_ResumeFaceNorth
     ]
     MAP_SCRIPT_ON_FRAME_TABLE [
-        VAR_0x800B, 2: MeridianBellmouthSluice2F_Scene2AfterCutaway
+        VAR_0x800B, 0x5102: MeridianBellmouthSluice2F_Scene2AfterCutaway
     ]
 }
 
@@ -101,7 +102,7 @@ script MeridianBellmouthSluice2F_Rusk {
 script MeridianBellmouthSluice2F_VaultSceneTrigger {
     lockall
     setvar(VAR_TEMP_1, 1)
-    if (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE)) {
+    if (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE) || !defeated(TRAINER_MERIDIAN_SLUICE_ARDEN)) {
         releaseall
         end
     }
@@ -118,7 +119,7 @@ script MeridianBellmouthSluice2F_VaultSceneTrigger {
     waitmovement(0)
     msgbox(format("VANE: The bell… It's ringing by itself again."))
     closemessage
-    setvar(VAR_0x800B, 1)
+    setvar(VAR_0x800B, 0x5101)
     setflag(FLAG_HIDE_MAP_NAME_POPUP)
     warpsilent(MAP_MERIDIAN_BELLMOUTH, 19, 5)
     waitstate
@@ -185,6 +186,8 @@ script MeridianBellmouthSluice2F_Scene2AfterCutaway {
 script MeridianBellmouthSluice2F_CarbonCopy {
     if (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE)) {
         msgbox(format("The copy reads WRACKFORD PORT, DOCK THREE.\pThe record book above it still says SCRAP."), MSGBOX_SIGN)
+    } elif (defeated(TRAINER_MERIDIAN_SLUICE_ARDEN)) {
+        goto(MeridianBellmouthSluice2F_VaultSceneTrigger)
     } else {
         msgbox(format("A copy of a shipping list, tucked under the record book."), MSGBOX_SIGN)
     }

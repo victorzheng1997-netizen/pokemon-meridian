@@ -1,13 +1,14 @@
+// Cutaway markers exceed the NPC IDs also stored in VAR_0x800B.
 mapscripts MeridianStormStation1F_MapScripts {
     MAP_SCRIPT_ON_LOAD {
-        if (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE) && var(VAR_0x800B) != 7) {
+        if (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE) && var(VAR_0x800B) != 0x5107) {
             call(MeridianStormStation1F_SetBoardsRed)
         } else {
             call(MeridianStormStation1F_SetBoardsIdle)
         }
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
-        VAR_0x800B, 7: MeridianStormStation1F_BoardFlashRed
+        VAR_0x800B, 0x5107: MeridianStormStation1F_BoardFlashRed
     ]
 }
 

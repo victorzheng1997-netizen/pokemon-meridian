@@ -1,18 +1,19 @@
+// Cutaway markers exceed the NPC IDs also stored in VAR_0x800B.
 mapscripts MeridianCopperhold_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         call(Meridian_StormSky)
-        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) && var(VAR_0x800B) != 3) {
+    }
+    MAP_SCRIPT_ON_RESUME {
+        call(Meridian_StormSky)
+        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) && var(VAR_0x800B) != 0x5103) {
             setflag(FLAG_TEMP_2)
         } else {
             clearflag(FLAG_TEMP_2)
         }
     }
-    MAP_SCRIPT_ON_RESUME {
-        call(Meridian_StormSky)
-    }
     MAP_SCRIPT_ON_LOAD {
         call(MeridianCopperhold_UpdateRelays)
-        if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || var(VAR_0x800B) == 3) {
+        if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || var(VAR_0x800B) == 0x5103) {
             call(MeridianCopperhold_SetWindowsDark)
         } else {
             call(MeridianCopperhold_SetWindowsLit)
@@ -24,10 +25,10 @@ mapscripts MeridianCopperhold_MapScripts {
         }
     }
     MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
-        VAR_0x800B, 3: MeridianCopperhold_HidePlayerForCutaway
+        VAR_0x800B, 0x5103: MeridianCopperhold_HidePlayerForCutaway
     ]
     MAP_SCRIPT_ON_FRAME_TABLE [
-        VAR_0x800B, 3: MeridianCopperhold_Scene4LightsCutaway
+        VAR_0x800B, 0x5103: MeridianCopperhold_Scene4LightsCutaway
     ]
 }
 
@@ -114,7 +115,7 @@ script MeridianCopperhold_Scene4LightsCutaway {
     msgbox(format("Up in the city, one window flickers on. Then another.\pThen the whole street lights up, one house at a time."))
     closemessage
     special(RemoveCameraObject)
-    setvar(VAR_0x800B, 4)
+    setvar(VAR_0x800B, 0x5104)
     warpsilent(MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F, 24, 3)
     waitstate
     releaseall

@@ -36,6 +36,7 @@ PASSIVE_SPECIALS = {
     "HealPlayerParty", "SetUnlockedPokedexFlags", "WaitWeather", "ShakeCamera",
     "SpawnCameraObject", "RemoveCameraObject",
     "MeridianPlayRayquazaDescent", "DrawWholeMapView",
+    "MeridianFlashbackTintOn", "MeridianFlashbackTintOff",
     "MeridianSurveyFormatLog", "MeridianSurveyStageMoonlight", "MeridianSurveyEndMoonlight",
     "MeridianSurveyMarkWildFateful",
     "SavePlayerParty", "LoadPlayerParty", "ReducePlayerPartyToSelectedMons", "CallFrontierUtilFunc",

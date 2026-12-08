@@ -1,9 +1,13 @@
+// Cutaway markers exceed the NPC IDs also stored in VAR_0x800B.
 mapscripts MeridianBellmouth_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        setflag(FLAG_TEMP_5)
         if (!flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE)) {
             setflag(FLAG_TEMP_6)
         }
+    }
+
+    MAP_SCRIPT_ON_RESUME {
+        setflag(FLAG_TEMP_5)
     }
 
     MAP_SCRIPT_ON_LOAD {
@@ -14,13 +18,13 @@ mapscripts MeridianBellmouth_MapScripts {
     }
 
     MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
-        VAR_0x800B, 1: MeridianBellmouth_HidePlayerForCutaway
-        VAR_0x800B, 5: MeridianBellmouth_HidePlayerForCutaway
+        VAR_0x800B, 0x5101: MeridianBellmouth_HidePlayerForCutaway
+        VAR_0x800B, 0x5105: MeridianBellmouth_HidePlayerForCutaway
     ]
 
     MAP_SCRIPT_ON_FRAME_TABLE [
-        VAR_0x800B, 1: MeridianBellmouth_Scene2Cutaway
-        VAR_0x800B, 5: MeridianBellmouth_Scene6Cutaway
+        VAR_0x800B, 0x5101: MeridianBellmouth_Scene2Cutaway
+        VAR_0x800B, 0x5105: MeridianBellmouth_Scene6Cutaway
     ]
 }
 
@@ -51,7 +55,7 @@ script MeridianBellmouth_Scene2Cutaway {
     resetweather
     doweather
     special(RemoveCameraObject)
-    setvar(VAR_0x800B, 2)
+    setvar(VAR_0x800B, 0x5102)
     warpsilent(MAP_MERIDIAN_BELLMOUTH_SLUICE_2F, 6, 9)
     waitstate
     releaseall
@@ -86,7 +90,7 @@ script MeridianBellmouth_Scene6Cutaway {
     resetweather
     doweather
     special(RemoveCameraObject)
-    setvar(VAR_0x800B, 6)
+    setvar(VAR_0x800B, 0x5106)
     warpsilent(MAP_MERIDIAN_SIGNAL_TOWER_4F, 11, 10)
     waitstate
     releaseall
