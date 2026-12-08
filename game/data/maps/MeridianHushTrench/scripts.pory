@@ -42,11 +42,12 @@ script MeridianHushTrench_Healer {
     faceplayer
     msgbox(format("IONA sent me out to watch the gauge. Come sit a while.\pShall I rest your Pokémon?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
-        fadescreen(FADE_TO_BLACK)
+        // Same-map fade: swap buffers so the rain and night tint aren't baked into the palette (darker after every heal).
+        fadescreenswapbuffers(FADE_TO_BLACK)
         special(HealPlayerParty)
         playfanfare(MUS_HEAL)
         waitfanfare
-        fadescreen(FADE_FROM_BLACK)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
         msgbox(format("There. Stay with the stones on your way back."))
     }
     release
