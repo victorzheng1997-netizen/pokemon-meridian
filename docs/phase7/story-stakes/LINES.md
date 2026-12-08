@@ -34,7 +34,7 @@ Sign names that still say GAUGE (WEST GAUGE and so on) wait for the Task 8 sweep
 
 - [Task 4: Act 1](#task-4-act-1): intro, Seabell (scene 1), rival house, home, Lab, Lantern Town, Lantern Center, Reedbud, Bellmouth Sluice 2F (scene 2)
 - [Task 5: Badges 5 and 6](#task-5-badges-5-and-6): barge deck and hold (scene 3), Dry Dock, Copperhold and Relay HQ (scene 4), Copperline (scene 5)
-- Task 6: Badges 7 and 8: to come
+- [Task 6: Badges 7 and 8](#task-6-badges-7-and-8): Mast deck, Highmoor, Signal Tower 3F and 4F (scene 6), Storm Station 1F and 2F (scene 7), Coldrun Icehouse
 - Task 7: finale: to come
 - Task 8: rival voice and plain words: to come
 
@@ -549,3 +549,222 @@ Milestone: `FLAG_MERIDIAN_COPPERLINE_RESCUE`. The feather, net, brace and crank 
 > {RIVAL}: You did it! Easy, little one. We've got you.\pI'll run it to the Pokémon Center. PIP, you're on babysitting duty!\pSee you in HIGHMOOR TOWN, {PLAYER}!
 
 [Stage: as today, set the flag and remove the Wingull, the rival and PIP. The weather goes to `WEATHER_SHADE` here instead of sunny (Task 3 table), through `Meridian_StormSky`.]
+
+---
+
+## Task 6: Badges 7 and 8
+
+### Windbreak Mast deck: `MeridianWindbreakMastDeck` (the Mast line)
+
+Milestone: `FLAG_MERIDIAN_LENGTH_MAST_DONE`. The battle and the shutoff stay where they are.
+
+#### BRIGID
+
+Before the battle (replaces "I keep the ridge relays running"):
+
+> I'm BRIGID. I keep the signal towers on this ridge running.\pVANE says if they drop, the storm drops on all of us.\pSo who sent you up here?
+
+Lost text: unchanged.
+
+After the battle, before the milestone (the scene):
+
+> BRIGID: …Fine. Look at this board. One long signal at 05:40, the morning the birds went quiet.\pIt came in from the sea, and we passed it along the ridge. We pushed that storm away from the harbors.\pWe turned that storm inland. I never thought it'd reach the bridge.
+
+[Stage: switch sound, as today.]
+
+> BRIGID pulled the shutoff switch. The mast's hum died away.
+
+[Stage: a Wingull cry, as today.]
+
+> BRIGID: Hear that? A Wingull! I haven't heard one up here in days.
+
+[Stage: BRIGID turns to face south. If it's safe, pan the camera a few tiles south and back. No weather change.]
+
+> BRIGID: …But look. Out there, to the south.
+
+> Far past the ridge, a dark wall of storm clouds stands on the sea. It hasn't moved an inch.
+
+> BRIGID: The mast is off, and the storm is still out there. So we were never the ones holding it back.\pThe main machine must be under HUSH TRENCH.\pHere, take this. I won't need it where I'm going.
+
+(Heat Rock as today, with today's full-Bag line.)
+
+> BRIGID: I'm going up the line to the STORM STATION to see how bad it really is.\pHead east to HIGHMOOR TOWN. CORWIN should be back at the GYM now.
+
+#### Storm board (`MeridianWindbreakMastDeck_Board`)
+
+- Before the milestone:
+  > STORM BOARD\pThe line from the sea is still sending its signal.
+- After:
+  > STORM BOARD\p05:40, one long signal. Direction: out to sea. Mast switched off.
+
+#### VANE's note (`MeridianWindbreakMastDeck_Note`)
+
+Unchanged words.
+
+### Highmoor: `MeridianHighmoor`
+
+#### The rival (`MeridianHighmoor_Finn`)
+
+- Before `FLAG_MERIDIAN_LENGTH_MAST_DONE`:
+  > {RIVAL}: The little one's foot is better, but it still can't make a sound. Neither can PIP.\pThere's a signal tower up on WINDBREAK MAST, north of WINDBREAK VILLAGE. I bet it's part of this!
+- After the Mast, before `FLAG_MERIDIAN_HIGHMOOR_SURVEY`:
+  > {RIVAL}: Listen! Ever since the mast went quiet, the little one can call again! Isn't that great?!\p…PIP still can't, though. Maybe PIP's too close to the big machine. Or maybe it's just shy. Ha…\pPELL's up in the SIGNAL TOWER. See you at the top!
+- After `FLAG_MERIDIAN_HIGHMOOR_SURVEY`:
+  > {RIVAL}: That green shape… I can't stop thinking about it.\pCOLDRUN next, then the coast. Your mom's out there, {PLAYER}. We're getting close. I can feel it.
+
+#### The young Wingull (`MeridianHighmoor_Wingull`)
+
+- Before the Mast: no cry, and:
+  > WINGULL opens its beak wide.\p…\pNo sound comes out.
+- After the Mast: play the Wingull cry, then:
+  > WINGULL: Kree! Kree-kree!
+
+#### Old sailor (new NPC, appended ID; builder places it near the SIGNAL TOWER path)
+
+- Before `FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN`:
+  > When I was a boy, my granddad told me about the sky dragon.\pWhen a storm grows too big for the sea to hold, it comes down out of the clouds and fights it. Around and around, till the storm gives up.\pJust a tale, of course. …But I keep looking up, all the same.
+- After:
+  > I saw it! The sky dragon, right over HUSH TRENCH! My granddad was right all along. Ha!
+
+### Signal Tower 3F: `MeridianSignalTower3F` (PELL)
+
+After the tower reading, the survey hand-off (replaces the "raw survey" lines; same flag, same order):
+
+> PELL: I walked out of that shipping office in BELLMOUTH and went back to my notes. Nothing gets erased here.\pYou saw it too, didn't you? A long green shape, circling the storm. My notes caught it the morning the birds went quiet.\pMy grandmother had a tale about that. A sky dragon that comes down to fight the greatest storms. I always thought it was just a bedtime story…
+
+> {PLAYER} took a copy of PELL's notes.
+
+> PELL: The east gate is open. Take CLOUDSTEP PATH east.\pThe ICEHOUSE in COLDRUN VILLAGE writes everything down by hand.\pAnd if anyone can make sense of that storm, it's IONA, the CHAMPION. She charts the sea currents.
+
+After `FLAG_MERIDIAN_HIGHMOOR_SURVEY` (replaces "Ask at the ICEHOUSE if their logs are missing that same hour."):
+
+> PELL: Take CLOUDSTEP PATH east to COLDRUN VILLAGE.\pThe ICEHOUSE keeps its records by hand. See if their water kept flowing through that hour.
+
+Other PELL branches: change "ridge relay" to "ridge signal tower" only.
+
+### Signal Tower 4F: `MeridianSignalTower4F` (scene 6)
+
+Milestone: `FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION`. The rival is here (new appended object), visible while `FLAG_MERIDIAN_HIGHMOOR_SIGNAL` is set and the milestone is not. Hide the follower first and restore it after. Rain or thunder only inside the cutaway, then back.
+
+#### The rival, talked to before the reading
+
+> {RIVAL}: Made it! I took the stairs two at a time. Don't tell my legs.\pPELL says the storm needle's on that computer. Go on, you read it. I'll hold my breath.
+
+#### The reading (`MeridianSignalTower4F_Bearing`, the scene)
+
+> The needle swings past the harbor and stops. It's pointing straight at HUSH TRENCH.
+
+> {RIVAL}: HUSH TRENCH… That's where the storm wall is. Quick, look out the window!
+
+[Stage: cutaway outdoors, looking south. The storm wall; then the Rayquaza flyover reused, with extra moves so it visibly circles. Wind sound, no battle. Fade back to 4F.]
+
+> Far to the south, the storm wall fills the sky. It's bigger than before.\pHigh above it, something long and green is circling, around and around.
+
+> {RIVAL}: Whoa… What IS that? It's huge!\pIt's going around and around the storm, like it's keeping watch.\p…Okay. That's going in the notebook. Under: things nobody will believe.
+
+[Stage: radio crackle.]
+
+> The tower radio crackles.
+
+> MOM: …SEA LARK, calling anyone on the coast…\pThe wall keeps creeping closer. The sea's so rough now. We can't go forward, and we can't go back.\p{PLAYER}, if you can hear me… I'm all right. I'm coming home. I promise.
+
+[Stage: static, then silence.]
+
+> {RIVAL}: …She promised. So she's coming home. That's how promises work.\pRight! Go show PELL where the needle points. Race you down!
+
+[Stage: the rival runs to the stairs and is removed. Set the milestone. Restore the follower.]
+
+#### Repeatable
+
+- Bearing, after the milestone:
+  > STORM BEARING\pThe needle still points at HUSH TRENCH.
+- Window (`MeridianSignalTower4F_Windows`), after the milestone:
+  > Far to the south, the storm wall fills the sky.
+- Window before: unchanged.
+
+### Storm Station 1F: `MeridianStormStation1F` (scene 7, the board)
+
+The three forecast monitors turn red from `FLAG_MERIDIAN_LENGTH_STATION_DONE` on (tiles in 7e7e6363, rebuilt on load). The light-up plays once per visit when the player first steps off the stairs from 2F after the milestone: left monitor, middle, right, each with an alarm-like beep.
+
+> Downstairs, the forecast screens flash red, one after another.
+
+#### Forecast signs
+
+- West, before:
+  > COASTAL FORECAST\pHarbor stations all report clear water.
+- West, after:
+  > COASTAL FORECAST\pRED: SEABELL. RED: WRACKFORD PORT. RED: BELLMOUTH.\pThe storm wall is spilling over the coast.
+- Center, before:
+  > STORM TRACKS\pEvery storm bends out to sea before it reaches land.\pEvery track stops over HUSH TRENCH.
+- Center, after:
+  > STORM TRACKS\pAll the tracks have joined into one red wall, between HUSH TRENCH and the coast.\pA tiny boat mark sits on the far side of it: SEA LARK.
+- East, before (replaces "PRESSURE HISTORY"):
+  > STORM STRENGTH\pThe storm over HUSH TRENCH keeps growing. The oldest storm on the board is still there.
+- East, after:
+  > STORM STRENGTH\pOff the chart.
+
+The four crew trainers are unchanged.
+
+### Storm Station 2F: `MeridianStormStation2F` (scene 7, VANE)
+
+Milestone: `FLAG_MERIDIAN_LENGTH_STATION_DONE`. Before-battle and battle texts are unchanged.
+
+After the battle, before the milestone:
+
+> BRIGID: We kept each harbor clear. I thought that was the whole job.\pThat board scares me. Every storm we sent out is still there.
+
+(VANE arrives, as today, when `FLAG_MERIDIAN_LENGTH_VANE_STATION_SEEN` is clear.)
+
+> VANE: BRIGID.\pI counted the boats. I never counted the storms.
+
+> VANE: The machine can't hold it much longer. The wall's already spilling over the coast.
+
+> BRIGID: And it's sitting right between the boats at sea and home. As long as that machine holds it up, nobody gets through!
+
+> VANE: …I know.\pGo home, BRIGID. I'll go down to the trench.
+
+(VANE leaves as today.)
+
+> BRIGID: I'll have the crew open FROSTLINE TRAIL.\pIt runs east to COLDRUN VILLAGE.\pTake my storm log. Whoever charts the sea currents will know where to look.
+
+The received line and the rest are unchanged.
+
+#### Instruments
+
+- West (replaces "RELAY RETURN"):
+  > SIGNAL RETURN\pHUSH TRENCH. Same direction on every channel.
+- East (replaces "Every relay is down. The pressure…"):
+  > INSTRUMENT LOG\pEvery signal tower on the ridge is off. The storm over HUSH TRENCH is still growing.
+
+### Coldrun Icehouse: `MeridianColdrunIcehouse` (the thaw)
+
+Milestone: `FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG`, still before PETRA. The two reading spots become frozen water gates, same order, same `VAR_TEMP_1` steps. On each thaw: a crank or crack sound and a small `ShakeCamera`. If Claude later adds a staged ice and water tile pair, swap it there too; until then, sound and shake only.
+
+#### MINA
+
+- First talk (step 0 → 1):
+  > MINA: Oh, thank goodness, a helper! The cold off that storm wall froze both of my water gates solid.\pNothing's flowing, and the ice is piling up on the GYM stairs.\pThe upstream gate is on the north wall. Crank it hard and the ice should crack. Then do the downstream gate by the exit.
+- Step 2 (one gate done):
+  > MINA: One down! Now the downstream gate by the exit.
+- Step 3 (both done; sets the milestone):
+  > MINA: Listen to that water! You did it!\pHere, take a copy of my hand log, too. I write the water flow down every hour, by pencil. VANE's machine can't touch a pencil.\pIt says the water kept flowing right through that missing hour. Show PETRA.\pAnd set the WINTER INTAKE panel by the GYM stairs, and the ice on them will melt.
+  > {PLAYER} took a copy of MINA's hand log.
+- After the milestone: unchanged (`Set the WINTER INTAKE panel by the GYM stairs. And don't lose the log. Paper doesn't grow back like ice does.`).
+
+#### Upstream gate (`MeridianColdrunIcehouse_Upstream`)
+
+- Before MINA:
+  > UPSTREAM GATE\pFrozen solid. Ask MINA about it.
+- Step 1 (the thaw):
+  > You lean on the frozen crank. Creak… creak… CRACK!\pThe ice splits, and water rushes through the upstream gate!
+- Done:
+  > UPSTREAM GATE\pWater is flowing freely.
+
+#### Downstream gate (`MeridianColdrunIcehouse_Downstream`)
+
+- Before the upstream gate:
+  > DOWNSTREAM GATE\pFrozen solid. Start with the upstream gate on the north wall.
+- Step 2 (the thaw):
+  > You heave on the second crank. CRACK!\pWater pours through the downstream gate. You can hear it running all through the icehouse.
+- Done:
+  > DOWNSTREAM GATE\pWater is flowing freely.
