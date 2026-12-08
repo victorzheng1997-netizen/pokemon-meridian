@@ -6,11 +6,11 @@ Vic, 2026-12-08, near the end of his first full run: "right now i feel like im j
 
 Nearly every town plays the same beat: find a record, see that it skips 05:40, write it down. That happens about eight times. The danger is abstract (quiet birds, blank gauges), nothing gets worse while you play, nobody the player cares about is at risk, and VANE confesses at Badge 4, so Badges 5 to 8 collect proof of something already known.
 
-The real threat is already in the lore and in a few lines of the ROM, but only as text: in Storm Station, BRIGID says "Every storm we sent out is still there" and VANE says "I counted the boats. I never counted the storms." This design makes that pile of storms the visible, growing threat, turns the record-reading beats into things the player does, and gives the player a personal stake in it.
+The real threat is already in the lore and in a few lines of the ROM, but only as text: in Storm Station, BRIGID says "Every storm we sent out is still there" and VANE says "I counted the boats. I never counted the storms." This design makes those stuck storms, merged into one giant storm, the visible, growing threat, turns the record-reading beats into things the player does, and gives the player a personal stake in it.
 
 ## Goals
 
-- **One threat you can see and that grows:** the storm wall over HUSH TRENCH, the storms VANE pushed aside, piled up in one place.
+- **One threat you can see and that grows:** the giant storm over HUSH TRENCH. Every storm VANE pushed away from the harbors got stuck out there, and they have merged into one huge storm.
 - **A personal stake:** the player's mother's boat is held at sea by the weather, and late in the story she sails home through it.
 - **Action beats instead of record beats** from Badge 4 on: each town has Sluice doing something now, and the player stops it or saves someone.
 - **A finale with a real dilemma and a payoff:** VANE's argument has weight, the storm breaks when the switch is pulled, Rayquaza comes down into it and calms it, and the mother comes home.
@@ -41,10 +41,28 @@ The real threat is already in the lore and in a few lines of the ROM, but only a
 - Fix builds are `RELEASE=1`; every build gets validate, legality, save lock, smoke, a carry-over check, and a guide rebuild with both sweeps.
 - Vic's current save is past every scene changed here. He will only see the new story on a new game, so this ships after his run, as its own build.
 
+## Plain words (Vic, 12-08)
+
+"A 10 year old should understand whats happening." Every new or changed story line uses words a 10-year-old knows. Hard words get swapped for plain ones, or explained in the same line the first time:
+
+| Instead of | Say |
+|---|---|
+| pile (of storms) | the giant storm, the storm wall |
+| quay | dock, harbor |
+| berth | dock, pier ("dock three") |
+| transmitter | storm machine (VANE's machine) |
+| relay | signal tower |
+| pulse | signal |
+| gauge, drum, canister, ledger, manifest, carbon copy | weather machine, weather paper, record, notebook, list, copy |
+| substation | power station |
+| survey | map, notes |
+
+Place names that use these words (for example CINDER QUAY) are a separate call for Vic, outside this design.
+
 ## Approaches considered
 
 - **A. Make the cost visible.** Keep the plot and add consequences: lost flocks, a hurt Wingull, scared town Pokémon, the mother's boat going silent. Cheap, but it stays "things are sad" more than "things are dangerous".
-- **B. A ticking storm.** The storm pile becomes the threat, VANE refuses to stop at Bellmouth, the sky worsens, Rayquaza calms the storm at the end. Fixes stakes directly with what the lore already has.
+- **B. A ticking storm.** The giant storm becomes the threat, VANE refuses to stop at Bellmouth, the sky worsens, Rayquaza calms the storm at the end. Fixes stakes directly with what the lore already has.
 - **C. Bring back the mystery.** VANE stays hidden until HUSH TRENCH. Rewrites most dialogue from Badge 4 on and adds tension but not danger.
 - **Chosen: B, extended.** B's storm wall, A's mother's boat, and every Badge 4 to 8 record beat turned into an action beat. Vic approved this direction on 12-08.
 
@@ -52,9 +70,9 @@ The real threat is already in the lore and in a few lines of the ROM, but only a
 
 ### The story logic (Claude's call)
 
-- **The timeline.** The transmitter has hummed for weeks, since spring, nudging each storm away from the harbors. That is why the boats have come home. At 05:40 yesterday one storm was too big to nudge, so it ran at full power for an hour: that is the missing hour on every record, and the night the birds went silent. Lines that say the pile formed only yesterday get adjusted.
-- **Why the switch must still be pulled.** The pile is not stable. Every storm VANE turns joins it, so it grows each day, and the transmitter needs longer full-power runs to hold it. Waiting only makes the eventual break bigger, and the pulse keeps the migrating Pokémon lost. VANE's dilemma is "not today" ("one more week, until the boats are in"); the player's answer, voiced by IONA and the rival, is "it only gets worse". That keeps VANE sympathetic and makes the player's choice the responsible one, not a gamble.
-- **Why the relays can drop safely.** The relays only carry the pulse along the coast to widen its reach. The core is under HUSH TRENCH. Shutting the Mast or the Station shrinks the reach (some birds come back nearby) but does not release the pile. The crews believe otherwise, which is why they fight; BRIGID learns the truth on the Mast deck.
+- **The timeline.** The transmitter has hummed for weeks, since spring, nudging each storm away from the harbors. That is why the boats have come home. At 05:40 yesterday one storm was too big to nudge, so it ran at full power for an hour: that is the missing hour on every record, and the night the birds went silent. Lines that say the giant storm formed only yesterday get adjusted.
+- **Why the switch must still be pulled.** The giant storm can't stay stuck forever. Every storm VANE pushes away joins it, so it grows each day, and the transmitter needs longer full-power runs to hold it. Waiting only makes the eventual break bigger, and the pulse keeps the migrating Pokémon lost. VANE's dilemma is "not today" ("one more week, until the boats are in"); the player's answer, voiced by IONA and the rival, is "it only gets worse". That keeps VANE sympathetic and makes the player's choice the responsible one, not a gamble.
+- **Why the relays can drop safely.** The relays only carry the pulse along the coast to widen its reach. The core is under HUSH TRENCH. Shutting the Mast or the Station shrinks the reach (some birds come back nearby) but does not let the giant storm loose. The crews believe otherwise, which is why they fight; BRIGID learns the truth on the Mast deck.
 - **Rayquaza is a surprise, but foreshadowed.** PELL and an old sailor at Highmoor mention the tale of the sky dragon that comes down to quarrel with great storms. Nobody plans on it. When the wall breaks, Rayquaza comes, as the tale says.
 
 ### The through-line
@@ -68,13 +86,13 @@ The real threat is already in the lore and in a few lines of the ROM, but only a
 
 | Place | Today | New beat |
 |---|---|---|
-| Bellmouth (Badge 4) | VANE confesses; berth three call; RUSK admits he signed for pay | Confession plus the dilemma: switching off now lets the pile break. VANE orders the relays kept running. The berth three emergency stays and now reads as the storm's first strike. |
+| Bellmouth (Badge 4) | VANE confesses; berth three call; RUSK admits he signed for pay | Confession plus the dilemma: switching off now lets the giant storm loose on the coast. VANE orders the relays kept running. The berth three emergency stays and now reads as the storm's first strike. |
 | Wrackford barge (Badge 5) | A canister ticks the same time; the rival matches it to the blank hour | The barge carries a booster. The crew is about to run a second full-power hour to hold the wall back. The player stops it. The canister's time is one line of confirmation. CAL's rescue stays. |
 | Copperhold Relay HQ (Badge 6) | RUSK shows the power log that skips the hour | RUSK has diverted the city's power to the relays. The city is on emergency power, the tram is down, people are worried. The player restores it (this flow is mostly built: "Room power first, for my crew... Your tram will run."). The power log is one line. |
 | Copperline footbridge | The player and the rival rescue a Wingull | Same rescue, framed as a lost flock that can't hear its way home. |
 | Windbreak Mast | BRIGID shuts the mast relay | Keeps the action. Add the view: from the deck you see the dark wall far to the south. BRIGID's turn ("We turned that storm inland. I never thought it'd reach the bridge.") lands harder. |
 | Highmoor Signal Tower | PELL's survey shows the blank; the watch record names Rayquaza | From the top you see the storm wall, and a long green shape circling it. Rayquaza is drawn to the storm. PELL's survey is one line. |
-| Storm Station | The board; BRIGID and VANE's lines | The emotional peak before the finale. The board shows the pile still growing. VANE's line stays. He goes down to the trench. |
+| Storm Station | The board; BRIGID and VANE's lines | The emotional peak before the finale. The board shows the giant storm still growing. VANE's line stays. He goes down to the trench. |
 | Coldrun (Badge 8) | MINA's hand log proves water flowed through the missing hour | The cold off the storm wall has frozen the icehouse intake. The player helps MINA and PETRA. MINA's log becomes the one record VANE's gear couldn't touch, told in a line or two. |
 | Crown Landing | IONA matches MINA's log and clears the way to the trench; the ferry office gives Lapras | Boats tied up in the storm. The mother radios that she is sailing home through it. IONA clears the player into HUSH TRENCH because there is no time to wait for the patrol. (Surf stays RENN's gift at Wrackford, FB31.) |
 | Hush Trench | VANE defends the transmitter, loses, lets the player pull the switch; a Wingull calls | VANE's case has weight: the boats came home because of him. The player pulls the switch. The storm wall breaks (thunder, screen flashes). Rayquaza descends into it and calms it. The weather clears and a Wingull calls. |
@@ -110,7 +128,7 @@ Rayquaza's arrival moves earlier: it comes down into the storm at the HUSH TRENC
 
 ## How the threat is shown
 
-**Vic's call, open.** See the question in the hand-over message. The default if Vic has no preference: overworld weather plus short cutaways that reuse existing maps and the existing Rayquaza descent special, with no new art or tiles.
+**Vic chose option 1 (12-08):** overworld weather plus short cutaways at the key moments, reusing existing maps and the existing Rayquaza flyover. The cutaways show HUSH TRENCH under a thunderstorm and, from the Signal Tower on, Rayquaza circling it. No new art or tiles.
 
 ## Claude's calls (Vic can overrule)
 
