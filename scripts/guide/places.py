@@ -32,6 +32,7 @@ CURATED = {
     "MeridianCrownLandingFerryOffice": ("Ferry Office", "Gift Lapras after Iona's clearance.", "gift"),
     "MeridianCrownLandingTutorHouse": ("Move Deleter's house", "Makes a Pokémon forget a move, HMs included. Moves can be relearned any time from the Summary screen.", "service"),
     "MeridianBellmouthStore1F": ("Bellmouth Department Store", "Two floors of items. The stock is listed under Shops below.", "mart"),
+    "MeridianCrownLandingMarket": ("Late Market", "Three floors: everyday goods and Loto-ID on 1F, battle goods and vitamins on 2F, TMs and Mints on 3F. The stock is listed under Shops below.", "mart"),
     "MeridianCrownLandingBattleHall": ("Battle Hall", "A preview of the postgame Gauntlet.", "service"),
 }
 

@@ -2570,9 +2570,13 @@ def validate(warning_limit=12, *, on_story_state=None):
             "Crown Landing: IONA is unreachable after the Glacier Badge")
     require(interaction_reachable(chart, "MeridianCrownLandingChartHouse_Clerk", after_glacier),
             "Crown Landing: the chart keeper must be reachable to accept BRIGID's log after the shutdown")
-    market = maps["MAP_MERIDIAN_CROWN_LANDING_MARKET"]
-    for clerk in ("MeridianCrownLandingMarket_Clerk", "MeridianCrownLandingMarket_Clerk2"):
-        require(interaction_reachable(market, clerk, after_glacier), f"Crown Landing: {clerk} is unreachable")
+    # The Late Market has three floors (Vic note 60): every counter must be reachable once Crown Landing opens.
+    for floor, clerks in (("", ("Clerk", "Loto", "Guide")), ("_2F", ("2F_Clerk", "2F_VitaminClerk")),
+                          ("_3F", ("3F_TMClerk", "3F_MintClerk"))):
+        market = maps[f"MAP_MERIDIAN_CROWN_LANDING_MARKET{floor}"]
+        for clerk in clerks:
+            script = f"MeridianCrownLandingMarket{'_' if floor == '' else ''}{clerk}"
+            require(interaction_reachable(market, script, after_glacier), f"Crown Landing: {script} is unreachable")
     daycare = maps["MAP_MERIDIAN_CLAYTURN_DAY_CARE"]
     require(interaction_reachable(daycare, "Route117_PokemonDayCare_EventScript_DaycareWoman", after_kiln)
             and interaction_reachable(maps["MAP_MERIDIAN_CLAYTURN"], "MeridianClayturn_DayCareKeeper", after_kiln),

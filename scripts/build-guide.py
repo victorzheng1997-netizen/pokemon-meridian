@@ -161,8 +161,8 @@ def verify_integrity(
     shops_by_id = {sh["id"]: sh for sh in data["shops"]}
     if len(shops_by_id.get("BellmouthStore2F_TMStock", {}).get("stock", [])) != 8:
         errors.append("BellmouthStore2F_TMStock should have 8 TMs")
-    if len(shops_by_id.get("MeridianCrownLandingMarket_TMStock", {}).get("stock", [])) != 9:
-        errors.append("MeridianCrownLandingMarket_TMStock should have 9 TMs")
+    if len(shops_by_id.get("MeridianCrownLandingMarket3F_TMStock", {}).get("stock", [])) != 9:
+        errors.append("MeridianCrownLandingMarket3F_TMStock should have 9 TMs")
     if "MeridianColdrunSupplyStock" not in shops_by_id:
         errors.append("MeridianColdrunSupplyStock (Coldrun Mart & Clinic) missing from shops")
     if not any(b["id"] == "TRAINER_MERIDIAN_RIG_CHIEF" for b in data["bosses"]["story"]):

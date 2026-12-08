@@ -41,7 +41,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MeridianCrownLandingMarket_Clerk2",
+      "script": "MeridianCrownLandingMarket_Loto",
       "flag": "0"
     },
     {
@@ -75,7 +75,7 @@
     {
       "local_id": "LOCALID_MERIDIAN_CROWN_MARKET_TM_CLERK",
       "graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
-      "x": 9,
+      "x": 14,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -83,7 +83,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MeridianCrownLandingMarket_TMClerk",
+      "script": "MeridianCrownLandingMarket_Guide",
       "flag": "0"
     }
   ],
@@ -101,6 +101,13 @@
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_CROWN_LANDING",
       "dest_warp_id": "4"
+    },
+    {
+      "x": 16,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_CROWN_LANDING_MARKET_2F",
+      "dest_warp_id": "0"
     }
   ],
   "bg_events": []

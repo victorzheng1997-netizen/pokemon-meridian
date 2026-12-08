@@ -4209,6 +4209,8 @@
     "LAYOUT_MERIDIAN_CROWN_LANDING_HOUSE_A": 891,
     "LAYOUT_MERIDIAN_CROWN_LANDING_HOUSE_B": 892,
     "LAYOUT_MERIDIAN_CROWN_LANDING_MARKET": 887,
+    "LAYOUT_MERIDIAN_CROWN_LANDING_MARKET_2F": 948,
+    "LAYOUT_MERIDIAN_CROWN_LANDING_MARKET_3F": 949,
     "LAYOUT_MERIDIAN_CROWN_LANDING_TUTOR_HOUSE": 888,
     "LAYOUT_MERIDIAN_DROWNED_GAUGE_1F": 894,
     "LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F": 895,
@@ -5366,6 +5368,12 @@
     "LOCALID_MERIDIAN_CROWN_LAMPLIGHTER": 5,
     "LOCALID_MERIDIAN_CROWN_LITWICK": 14,
     "LOCALID_MERIDIAN_CROWN_MARILL": 17,
+    "LOCALID_MERIDIAN_CROWN_MARKET_2F_BLACK_BELT": 3,
+    "LOCALID_MERIDIAN_CROWN_MARKET_2F_CLERK": 1,
+    "LOCALID_MERIDIAN_CROWN_MARKET_2F_VITAMIN_CLERK": 2,
+    "LOCALID_MERIDIAN_CROWN_MARKET_3F_LASS": 3,
+    "LOCALID_MERIDIAN_CROWN_MARKET_3F_MINT_CLERK": 2,
+    "LOCALID_MERIDIAN_CROWN_MARKET_3F_TM_CLERK": 1,
     "LOCALID_MERIDIAN_CROWN_MARKET_CLERK": 1,
     "LOCALID_MERIDIAN_CROWN_MARKET_CLERK2": 2,
     "LOCALID_MERIDIAN_CROWN_MARKET_GIRL": 4,
@@ -15586,14 +15594,14 @@
       "layout": 887,
       "objects": [
         [1, "LOCALID_MERIDIAN_CROWN_MARKET_CLERK", "MeridianCrownLandingMarket_Clerk", 0],
-        [2, "LOCALID_MERIDIAN_CROWN_MARKET_CLERK2", "MeridianCrownLandingMarket_Clerk2", 0],
+        [2, "LOCALID_MERIDIAN_CROWN_MARKET_CLERK2", "MeridianCrownLandingMarket_Loto", 0],
         [3, "LOCALID_MERIDIAN_CROWN_MARKET_SHOPPER", "MeridianCrownLandingMarket_Shopper", 0],
         [4, "LOCALID_MERIDIAN_CROWN_MARKET_GIRL", "MeridianCrownLandingMarket_Girl", 0],
-        [5, "LOCALID_MERIDIAN_CROWN_MARKET_TM_CLERK", "MeridianCrownLandingMarket_TMClerk", 0]
+        [5, "LOCALID_MERIDIAN_CROWN_MARKET_TM_CLERK", "MeridianCrownLandingMarket_Guide", 0]
       ],
       "walkability": [
         "##################",
-        "##################",
+        "################0#",
         "333333#3333#333333",
         "333333######333333",
         "333333333333333333",
@@ -15603,7 +15611,53 @@
       ],
       "warps": [
         [8, 7, 0, 4, 98, 75],
-        [9, 7, 0, 4, 98, 75]
+        [9, 7, 0, 4, 98, 75],
+        [16, 1, 0, 0, 179, 75]
+      ]
+    },
+    "MeridianCrownLandingMarket2F": {
+      "id": [75, 179],
+      "layout": 948,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_CROWN_MARKET_2F_CLERK", "MeridianCrownLandingMarket2F_Clerk", 0],
+        [2, "LOCALID_MERIDIAN_CROWN_MARKET_2F_VITAMIN_CLERK", "MeridianCrownLandingMarket2F_VitaminClerk", 0],
+        [3, "LOCALID_MERIDIAN_CROWN_MARKET_2F_BLACK_BELT", "MeridianCrownLandingMarket2F_BlackBelt", 0]
+      ],
+      "walkability": [
+        "##################",
+        "#############0##0#",
+        "333333#3333#333333",
+        "333333######333333",
+        "33##3333333333##33",
+        "33##3333333333##33",
+        "33##3333333333##33",
+        "333333333333333333"
+      ],
+      "warps": [
+        [16, 1, 0, 2, 101, 75],
+        [13, 1, 0, 0, 180, 75]
+      ]
+    },
+    "MeridianCrownLandingMarket3F": {
+      "id": [75, 180],
+      "layout": 949,
+      "objects": [
+        [1, "LOCALID_MERIDIAN_CROWN_MARKET_3F_TM_CLERK", "MeridianCrownLandingMarket3F_TMClerk", 0],
+        [2, "LOCALID_MERIDIAN_CROWN_MARKET_3F_MINT_CLERK", "MeridianCrownLandingMarket3F_MintClerk", 0],
+        [3, "LOCALID_MERIDIAN_CROWN_MARKET_3F_LASS", "MeridianCrownLandingMarket3F_Lass", 0]
+      ],
+      "walkability": [
+        "##################",
+        "#############0####",
+        "333333333333333333",
+        "333333333333333333",
+        "33##3333333333##3#",
+        "33##33######33##33",
+        "33##33#3333#33##33",
+        "333333#3333#33333#"
+      ],
+      "warps": [
+        [13, 1, 0, 1, 179, 75]
       ]
     },
     "MeridianCrownLandingTutorHouse": {

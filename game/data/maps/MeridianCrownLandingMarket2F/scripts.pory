@@ -1,0 +1,47 @@
+mapscripts MeridianCrownLandingMarket2F_MapScripts {}
+
+mart MeridianCrownLandingMarket2F_Stock {
+    ITEM_X_ATTACK
+    ITEM_X_DEFENSE
+    ITEM_X_SP_ATK
+    ITEM_X_SP_DEF
+    ITEM_X_SPEED
+    ITEM_DUSK_STONE
+    ITEM_DEEP_SEA_TOOTH
+    ITEM_DEEP_SEA_SCALE
+    ITEM_RAZOR_CLAW
+    ITEM_PP_UP
+}
+
+script MeridianCrownLandingMarket2F_Clerk {
+    lock
+    faceplayer
+    message(format("Battle supplies on this counter. And a Dusk Stone or two, for the lamp folk."))
+    waitmessage
+    pokemart(MeridianCrownLandingMarket2F_Stock)
+    msgbox(format("Come back anytime. We stay open late."))
+    release
+}
+
+mart MeridianCrownLandingMarket2F_Vitamins {
+    ITEM_HP_UP
+    ITEM_PROTEIN
+    ITEM_IRON
+    ITEM_CALCIUM
+    ITEM_ZINC
+    ITEM_CARBOS
+}
+
+script MeridianCrownLandingMarket2F_VitaminClerk {
+    lock
+    faceplayer
+    message(format("Vitamins! Each one gives a Pokémon the training of a good long day of battles."))
+    waitmessage
+    pokemart(MeridianCrownLandingMarket2F_Vitamins)
+    msgbox(format("Pick the stat that counts and stick with it."))
+    release
+}
+
+script MeridianCrownLandingMarket2F_BlackBelt {
+    msgbox(format("Training in the wild builds the same strength as vitamins. It's just slower.\pI do both. Hiyah!"), MSGBOX_NPC)
+}

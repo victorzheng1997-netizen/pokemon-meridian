@@ -148,7 +148,9 @@ These are the latest category scores per map, collected from every category tabl
 | Coldrun House 7 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
 | Coldrun House 8 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
 | Coldrun Mart | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-coldrun-village-expansion-2026-12-02) |
-| Crown Landing late market | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
+| Crown Landing late market | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-crown-landing-late-market-three-floors-2026-12-07) |
+| Crown Landing late market 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-crown-landing-late-market-three-floors-2026-12-07) |
+| Crown Landing late market 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-crown-landing-late-market-three-floors-2026-12-07) |
 | Crown Landing tutor house | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing ferry office | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing battle hall | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -2069,4 +2071,17 @@ Vic asked for Rayquaza to get its own map (option A, [design](docs/superpowers/s
 - **G 8:** the clouds, pillars and circle are new art in native palettes, not native pieces.
 - **Map section:** the summit reuses MAPSEC_MERIDIAN_HEADLAND_LEDGE with no name popup, and the tablet names it. A new map section would be value 253, which is METLOC_SPECIAL_EGG, so a caught Rayquaza would show the Egg met location.
 - **Owed:** Neon's blind second check (Vic's 12-03 rule), if Vic okays it.
+
+## Claude review: Crown Landing late market, three floors (2026-12-07)
+
+Vic note 60: from outside it's the tall department store, but inside there was one room with every clerk at one counter. Vic picked option A and added vitamins and Mints. Two new 18x8 maps (179 and 180, layouts 947 and 948) were appended. They're built from native Lilycove department store pieces with the elevator walled over (`.local/qa/claude-market/compose.py`). 1F gets the native up-stair at (16,1), which is warp 2.
+
+| Floor | What's there |
+| --- | --- |
+| 1F | Everyday goods (Clerk), Loto-ID at the counter (CLERK2 object, same ID), a floor guide by the stairs (TM_CLERK object, same ID), the shopper and the girl |
+| 2F | Battle goods (X items, evolution items, PP Up) and vitamins (HP Up to Carbos, ₽10,000), a top counter between two shelves, and stairs down (16,1) and up (13,1) |
+| 3F | TMs and all 21 Mints (₽20,000) at the U counter, and stairs down (13,1) |
+
+- **mGBA** (`.local/qa/claude-fb67/run`, Vic's save): 1F to 2F to 3F and back by the stairs, and the vitamin and Mint shops open their Buy menus. Continue on Vic's newest save (Crown Landing), then save and Continue again (`carry`).
+- **Checks:** validator (181 maps, every counter reachable), save lock refreshed (two 1F object scripts changed, IDs unchanged), smoke 14/14, text, and guide sweeps with 0 problems.
 

@@ -68,8 +68,8 @@ EVOLUTION_SHOPS = {
     "MeridianReedbudMart": ("Reedbud Supply", "MeridianReedbudMart_Stock", "MeridianReedbudMart_Clerk"),
     "MeridianCinderMart": ("Quay Supply", "MeridianCinderMart_Stock", "MeridianCinderMart_Clerk"),
     "MeridianBellmouthStore2F": ("Bellmouth Store 2F", "BellmouthStore2F_Stock", "MeridianBellmouthStore2F_Idra"),
-    "MeridianCrownLandingMarket": ("Late Market's second counter", "MeridianCrownLandingMarket_Stock2",
-                                  "MeridianCrownLandingMarket_Clerk2"),
+    "MeridianCrownLandingMarket2F": ("Late Market 2F", "MeridianCrownLandingMarket2F_Stock",
+                                    "MeridianCrownLandingMarket2F_Clerk"),
     "MeridianSleetfoldClinic": ("Sleetfold Clinic", "MeridianSleetfoldClinic_Stock", "MeridianSleetfoldClinic_Clerk"),
 }
 EVOLUTION_PICKUPS = {

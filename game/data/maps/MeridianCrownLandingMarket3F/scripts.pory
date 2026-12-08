@@ -1,0 +1,61 @@
+mapscripts MeridianCrownLandingMarket3F_MapScripts {}
+
+mart MeridianCrownLandingMarket3F_TMStock {
+    ITEM_TM_FIRE_BLAST
+    ITEM_TM_THUNDER
+    ITEM_TM_BLIZZARD
+    ITEM_TM_HYPER_BEAM
+    ITEM_TM_SOLAR_BEAM
+    ITEM_TM_PLAY_ROUGH
+    ITEM_TM_DRAGON_PULSE
+    ITEM_TM_NASTY_PLOT
+    ITEM_TM_DRAGON_DANCE
+}
+
+script MeridianCrownLandingMarket3F_TMClerk {
+    lock
+    faceplayer
+    message(format("Heading for the LEAGUE? These are our heavy-hitting TMs, all reusable, built for the strait and the summit."))
+    waitmessage
+    pokemart(MeridianCrownLandingMarket3F_TMStock)
+    msgbox(format("Give the ELITE FOUR a match they'll remember!"))
+    release
+}
+
+mart MeridianCrownLandingMarket3F_Mints {
+    ITEM_LONELY_MINT
+    ITEM_ADAMANT_MINT
+    ITEM_NAUGHTY_MINT
+    ITEM_BRAVE_MINT
+    ITEM_BOLD_MINT
+    ITEM_IMPISH_MINT
+    ITEM_LAX_MINT
+    ITEM_RELAXED_MINT
+    ITEM_MODEST_MINT
+    ITEM_MILD_MINT
+    ITEM_RASH_MINT
+    ITEM_QUIET_MINT
+    ITEM_CALM_MINT
+    ITEM_GENTLE_MINT
+    ITEM_CAREFUL_MINT
+    ITEM_SASSY_MINT
+    ITEM_TIMID_MINT
+    ITEM_HASTY_MINT
+    ITEM_JOLLY_MINT
+    ITEM_NAIVE_MINT
+    ITEM_SERIOUS_MINT
+}
+
+script MeridianCrownLandingMarket3F_MintClerk {
+    lock
+    faceplayer
+    message(format("Mints! One sniff and a Pokémon's stats grow as if it had that nature.\pIts real nature stays the same, so pick the one you want."))
+    waitmessage
+    pokemart(MeridianCrownLandingMarket3F_Mints)
+    msgbox(format("Fresh stock every week. Mind the smell!"))
+    release
+}
+
+script MeridianCrownLandingMarket3F_Lass {
+    msgbox(format("A TM never runs out, so I bought one for every Pokémon I have.\pNow I need more Pokémon."), MSGBOX_NPC)
+}

@@ -11,40 +11,17 @@ mart MeridianCrownLandingMarket_Stock {
     ITEM_MAX_REPEL
 }
 
-mart MeridianCrownLandingMarket_Stock2 {
-    ITEM_X_ATTACK
-    ITEM_X_DEFENSE
-    ITEM_X_SP_ATK
-    ITEM_X_SP_DEF
-    ITEM_X_SPEED
-    ITEM_DUSK_STONE
-    ITEM_DEEP_SEA_TOOTH
-    ITEM_DEEP_SEA_SCALE
-    ITEM_RAZOR_CLAW
-    ITEM_PP_UP
-}
-
 script MeridianCrownLandingMarket_Clerk {
     lock
     faceplayer
-    message(format("Welcome to the LATE MARKET! Everything a trainer needs for the last stretch."))
+    message(format("Welcome to the LATE MARKET! Everyday supplies are right here on 1F."))
     waitmessage
     pokemart(MeridianCrownLandingMarket_Stock)
     msgbox(format("Good luck out there. The strait doesn't forgive much."))
     release
 }
 
-script MeridianCrownLandingMarket_Clerk2 {
-    lock
-    faceplayer
-    message(format("Battle supplies on this counter. And a Dusk Stone or two, for the lamp folk."))
-    waitmessage
-    pokemart(MeridianCrownLandingMarket_Stock2)
-    msgbox(format("Come back anytime. We stay open late."))
-    release
-}
-
-script MeridianCrownLandingMarket_Shopper {
+script MeridianCrownLandingMarket_Loto {
     lock
     faceplayer
     dotimebasedevents
@@ -93,24 +70,10 @@ script MeridianCrownLandingMarket_Girl {
     msgbox(format("Mom says the lamp by the chart house has a Pokémon living in it. A little candle one!"), MSGBOX_NPC)
 }
 
-mart MeridianCrownLandingMarket_TMStock {
-    ITEM_TM_FIRE_BLAST
-    ITEM_TM_THUNDER
-    ITEM_TM_BLIZZARD
-    ITEM_TM_HYPER_BEAM
-    ITEM_TM_SOLAR_BEAM
-    ITEM_TM_PLAY_ROUGH
-    ITEM_TM_DRAGON_PULSE
-    ITEM_TM_NASTY_PLOT
-    ITEM_TM_DRAGON_DANCE
+script MeridianCrownLandingMarket_Guide {
+    msgbox(format("Welcome to the LATE MARKET!\p1F has everyday supplies and LOTO-ID.\p2F has battle goods and vitamins. 3F has TMs and Mints."), MSGBOX_NPC)
 }
 
-script MeridianCrownLandingMarket_TMClerk {
-    lock
-    faceplayer
-    message(format("Heading for the LEAGUE? These are our heavy-hitting TMs, all reusable, built for the strait and the summit."))
-    waitmessage
-    pokemart(MeridianCrownLandingMarket_TMStock)
-    msgbox(format("Give the ELITE FOUR a match they'll remember!"))
-    release
+script MeridianCrownLandingMarket_Shopper {
+    msgbox(format("I only came in for a Potion.\pThen I went upstairs and spent my whole week on vitamins. Again."), MSGBOX_NPC)
 }
