@@ -252,8 +252,8 @@
   - The guide walkthrough and the New in Meridian text in `scripts/guide/`.
   - The Chart House, NELL and League Gate reactions.
 
-- [ ] **Step 1:** Update the docs and the guide. Rebuild the guide. Run both browser sweeps: 0 problems.
-- [ ] **Step 2:** Neon runs the full campaign walk on a new game, using the spec's QA section as the checklist, with the highest-risk scenes first. Report under `.local/qa/neon-story-stakes/`.
+- [x] **Step 1:** Update the docs and the guide. Rebuild the guide. Run both browser sweeps: 0 problems.
+- [x] **Step 2:** Neon runs the full campaign walk on a new game, using the spec's QA section as the checklist, with the highest-risk scenes first. Report under `.local/qa/neon-story-stakes/`.
 - [ ] **Step 3:** Run the carry-over: `save-carryover.py` from FB72 to the new build on Vic's final save. Expected: a clean load, no story regression, and a repeatable account at home.
-- [ ] **Step 4:** Claude scores any map whose tiles changed (Copperhold, Storm Station 1F) in `MAP_AUDIT.md`. Each must score 8 or more.
+- [x] **Step 4:** Claude scores any map whose tiles changed (Copperhold, Storm Station 1F) in `MAP_AUDIT.md`. Each must score 8 or more.
 - [ ] **Step 5:** Commit. Hand off to Vic with the ROM hash, what was tested and what wasn't. Install only when Vic says.
