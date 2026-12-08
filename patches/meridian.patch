@@ -93500,17 +93500,20 @@ diff --git a/src/overworld.c b/src/overworld.c
 diff --git a/include/constants/metatile_labels.h b/include/constants/metatile_labels.h
 --- a/include/constants/metatile_labels.h
 +++ b/include/constants/metatile_labels.h
-@@ -1080,4 +1080,16 @@
+@@ -1080,4 +1080,19 @@
  #define METATILE_RSMossdeepGym_Switch_Down           0x239
  #define METATILE_RSMossdeepGym_Switch_Up             0x238
  
 +// Story stakes: Copperhold (General/Slateport) and Storm Station (Building/Lab).
 +#define METATILE_Meridian_CopperholdWindow_Lit        0x013
 +#define METATILE_Meridian_CopperholdWindow_Dark       0x3C9
++#define METATILE_Meridian_CopperholdWindow_Glow       0x3CC
 +#define METATILE_Meridian_CopperholdSchoolWest_Lit    0x251
 +#define METATILE_Meridian_CopperholdSchoolWest_Dark   0x3CA
++#define METATILE_Meridian_CopperholdSchoolWest_Glow   0x3CD
 +#define METATILE_Meridian_CopperholdSchoolEast_Lit    0x253
 +#define METATILE_Meridian_CopperholdSchoolEast_Dark   0x3CB
++#define METATILE_Meridian_CopperholdSchoolEast_Glow   0x3CE
 +#define METATILE_Meridian_StationBoardLeft_Idle       0x290
 +#define METATILE_Meridian_StationBoardLeft_Red        0x29E
 +#define METATILE_Meridian_StationBoardRight_Idle      0x291

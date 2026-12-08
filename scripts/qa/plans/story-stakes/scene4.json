@@ -46,6 +46,26 @@
         ["tap", "b", 50]
       ]
     },
+    "blackout-night": {
+      "seed": {
+        "map": "MeridianCopperhold",
+        "point": [24, 34],
+        "clock_hour": 22,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true,
+          "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED": false,
+          "FLAG_BADGE06_GET": false,
+          "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": false
+        }
+      },
+      "actions": [
+        ["expect", "MeridianCopperhold", [24, 34]],
+        ["expect_flag", "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED", false],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["capture", "dark-night.png"]
+      ]
+    },
     "restore-day": {
       "seed": {
         "map": "MeridianCopperholdRelayHqB1F",
@@ -78,7 +98,11 @@
         ["tap", "b", 50],
         ["tap", "b", 50],
         ["tap", "b", 50],
-        ["step", 360],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["step", 337],
         ["capture", "lights-day.png"],
         ["tap", "b", 60],
         ["tap", "b", 60],
@@ -117,7 +141,7 @@
       "seed": {
         "map": "MeridianCopperholdRelayHqB1F",
         "point": [24, 3],
-        "clock_hour": 23,
+        "clock_hour": 22,
         "flags": {
           "FLAG_SYS_CLOCK_SET": true,
           "FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true,
@@ -143,8 +167,18 @@
         ["tap", "b", 50],
         ["tap", "b", 50],
         ["tap", "b", 50],
-        ["step", 360],
-        ["capture", "lights-night.png"],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["step", 7],
+        ["capture", "dark-tram-night.png"],
+        ["step", 246],
+        ["capture", "lights-first-south-night.png"],
+        ["step", 18],
+        ["capture", "lights-mid-night.png"],
+        ["step", 66],
+        ["capture", "lights-end-night.png"],
         ["tap", "b", 60],
         ["tap", "b", 60],
         ["tap", "b", 60],
