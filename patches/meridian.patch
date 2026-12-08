@@ -93088,3 +93088,18 @@ index 92809ae4..a7442011 100644
  
  === TRAINER_MERIDIAN_FINN_DRYDOCK ===
  Name: ROWAN
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index a7442011..5093bed8 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -21795,6 +21795,10 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Politoed
+ Level: 64
+ Ability: Drizzle
++- Hydro Pump
++- Ice Beam
++- Hypnosis
++- Protect
+ 
+ Lanturn
+ Level: 65
