@@ -137,9 +137,9 @@ Each beat sits on a step the player must already take, so nothing can be skipped
 
 ### The weather ramp
 
-**Open for Vic: should the storm change battles?** In this engine rain and snow carry into battles, and a thunderstorm also starts Electric Terrain. Sol and Claude recommend **looks only**: the battles Vic tuned stay the same.
+**Looks only (Vic, 12-08).** In this engine rain and snow carry into battles, and a thunderstorm also starts Electric Terrain, so the storm ramp must not change battles. The battles Vic tuned stay the same.
 
-With "looks only", playable maps use **shade** (dark clouds, no battle effect). Heavy rain and thunderstorms appear only inside locked scenes, and each map's existing weather stays as it is today. The main path runs Wrackford, Copperhold, Copperline, Windbreak (Mast), Highmoor, Cloudstep, Sleetfold (Storm Station), Frostline, Coldrun, Crown Landing, Hush Trench:
+Playable maps use **shade** (dark clouds, no battle effect). Heavy rain and thunderstorms appear only inside locked scenes, and each map's existing weather stays as it is today. The main path runs Wrackford, Copperhold, Copperline, Windbreak (Mast), Highmoor, Cloudstep, Sleetfold (Storm Station), Frostline, Coldrun, Crown Landing, Hush Trench:
 
 | Map | Before its story point | From its story point to the shutdown | After the shutdown |
 |---|---|---|---|
