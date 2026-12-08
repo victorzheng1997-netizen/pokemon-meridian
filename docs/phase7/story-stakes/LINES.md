@@ -35,7 +35,7 @@ Sign names that still say GAUGE (WEST GAUGE and so on) wait for the Task 8 sweep
 - [Task 4: Act 1](#task-4-act-1): intro, Seabell (scene 1), rival house, home, Lab, Lantern Town, Lantern Center, Reedbud, Bellmouth Sluice 2F (scene 2)
 - [Task 5: Badges 5 and 6](#task-5-badges-5-and-6): barge deck and hold (scene 3), Dry Dock, Copperhold and Relay HQ (scene 4), Copperline (scene 5)
 - [Task 6: Badges 7 and 8](#task-6-badges-7-and-8): Mast deck, Highmoor, Signal Tower 3F and 4F (scene 6), Storm Station 1F and 2F (scene 7), Coldrun Icehouse
-- Task 7: finale: to come
+- [Task 7: finale](#task-7-finale): Crown Landing and the Chart House (scene 8), Drowned Gauge 1F and B2F (scene 9), the reunion (9b), home, Victory Strait
 - Task 8: rival voice and plain words: to come
 
 ---
@@ -768,3 +768,251 @@ Milestone: `FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG`, still before PETRA. The two rea
   > You heave on the second crank. CRACK!\pWater pours through the downstream gate. You can hear it running all through the icehouse.
 - Done:
   > DOWNSTREAM GATE\pWater is flowing freely.
+
+---
+
+## Task 7: finale
+
+### Crown Landing: `MeridianCrownLanding`
+
+#### The rival battle (optional, sight trainer `TRAINER_MERIDIAN_FINN_CROWN`)
+
+Intro (`MeridianCrownLanding_FinnIntro`):
+
+> {RIVAL}: There you are! PETRA said you'd be right behind me.\pSee those boats? All tied up. Nobody's going out in this.\pBut you are, aren't you? Then I need to know you're ready. Battle me, for real this time!
+
+Rival-loses text (`MeridianCrownLanding_FinnLost`):
+
+> Ha… Okay. You're ready. You're really ready.
+
+After the battle, before `FLAG_MERIDIAN_TRENCH_CLEARANCE`:
+
+> {RIVAL}: Take MINA's log to IONA. Her CHART HOUSE is down by the dock.\pI'll be right behind you. …Probably.
+
+From `FLAG_MERIDIAN_TRENCH_CLEARANCE` until the reunion, the outside rival is hidden (the rival is at the CHART HOUSE radio).
+
+After `FLAG_MERIDIAN_PIER_REUNION_SEEN` (replaces the Pelipper line; the KYOGRE and GROUDON branch stays first, with "gauge" changed to "tide machine"):
+
+> {RIVAL}: Listen to PIP! It won't stop calling. Loudest bird on the whole coast. Told you!\pSee you at the LEAGUE gate, {PLAYER}. Our battle's just for fun now. Promise kept.
+
+#### Other Crown Landing lines
+
+- Patrol (`TrenchPatrol`):
+  > PATROL: Hold up! Nobody heads out to HUSH TRENCH without a pass.\pIONA can give you one. She's in the CHART HOUSE.
+- Avenue sign: `MARKET AVENUE\pPOKéMON CENTER and LATE MARKET on the high road.\pCHART HOUSE down by the dock.`
+- Dockhand, after the pass: `IONA gave you a pass for the trench? Then you'll need to swim it. Nothing that floats is going out there.`
+- Ferry notice, Fisher, Deckhand, Walker and the rest: unchanged.
+- Town Wingull (`_OwWingull`): same silent rule as Seabell until the shutdown.
+
+### Crown Landing Chart House: `MeridianCrownLandingChartHouse` (scene 8)
+
+Milestone: `FLAG_MERIDIAN_TRENCH_CLEARANCE`. This plays whether the player beat the rival, lost, or skipped the battle. Indoors, the storm is thunder sound and screen flashes only; no weather change. Hide the follower first and restore it after. The rival is a new appended object in the CHART HOUSE, visible from the milestone until `FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN`.
+
+#### IONA, the pass (replaces both first-visit boxes)
+
+> IONA: {PLAYER}? PETRA wrote to say you were coming.\pCome closer. Let's see MINA's log in the lamplight.
+
+> IONA: Here's the hour every other machine lost… But MINA's water kept running.\pAnd on my chart, that's the hour the storm wall started growing over HUSH TRENCH.\pThe old weather station still stands over the trench. VANE's machine must be under it.
+
+> IONA: The patrol wants to wait for calm water. There's no time for that. I'm giving you a pass for HUSH TRENCH myself.
+
+(Set the milestone.)
+
+> {PLAYER} received IONA's pass for HUSH TRENCH.
+
+[Stage: thunder sound, a white flash, a small `ShakeCamera`. Then a radio crackle.]
+
+> Thunder rolls over the harbor. The CHART HOUSE radio crackles.
+
+> MOM: …SEA LARK to CROWN LANDING… Can anyone hear me?\pThe storm wall's right on top of us. We can't wait any longer. We're coming home through it.\pWe can't see the rocks. Is anyone there to guide us in?
+
+[Stage: the door opens and the rival runs in, to the player's side.]
+
+> {RIVAL}: That's her! That's the SEA LARK!
+
+> IONA: The wall's already spilling over the coast. As long as that machine holds it up, the SEA LARK can never get through.\pIt has to be switched off, {PLAYER}. Today.\pAnd someone has to talk her in, rock by rock.
+
+If `TRAINER_MERIDIAN_FINN_CROWN` is defeated:
+
+> {RIVAL}: You beat me fair and square out there. You're ready. I'm…\p…I'm not.
+
+Otherwise (lost or skipped):
+
+> {RIVAL}: We never got our battle. …Maybe that's good. Because I'm…\p…I'm not ready.
+
+Then, for everyone:
+
+> {RIVAL}: I promised your mom I'd look after you. But out there? In that? I can't, {PLAYER}. My knees won't even stop shaking.\p…But I CAN do this. I've counted every boat on this coast since we were little. I know them all by name.\pIONA, give me that radio. I'll talk her in.
+
+> IONA: …All right. It's yours.
+
+[Stage: the rival steps to the radio and faces it.]
+
+> {RIVAL}: SEA LARK, this is CROWN LANDING. It's {RIVAL}. Yes, THAT {RIVAL}! Keep the lamp on your left and listen to me…
+
+[Stage: the rival half turns to the player.]
+
+> {RIVAL}: Go, {PLAYER}. Switch that machine off. I've got your mom. That's a promise.
+
+Then IONA's direction line (today's, plain words):
+
+> IONA: HUSH TRENCH is out past the lamp.\pSee how its beam lays a line across the water?\pFollow it out to the stones in a line. Keep close to the stones. They mark calm water.
+
+#### Repeatable, until the shutdown
+
+- The rival at the radio:
+  > {RIVAL}: …steady, SEA LARK, steady… Go on, {PLAYER}! I've got this!
+- IONA: the direction line above.
+
+#### BRIGID's log (`MeridianCrownLandingChartHouse_BrigidLog`)
+
+- Before the shutdown:
+  > IONA: Let me see BRIGID's log.\pLook here. Those storms never blew out. Every one turned toward HUSH TRENCH.\pFollow the lamp past the dock. Keep close to the stones.\pHere, for the swim out.
+- After the shutdown: unchanged.
+
+#### Clerk
+
+- After the shutdown, before `FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN`: not reachable any more (the arrival is set at the switch). Leave it.
+- After `FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN`:
+  > Did you see it? A green dragon came down right through the storm! IONA's out by the lamp. She'll want to hear all about it.
+
+### Drowned Gauge 1F: `MeridianDrownedGauge1F` (scene 9, entry cutaway)
+
+Milestone: `FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY`. Hide the follower first and restore it after.
+
+> RUSK: {PLAYER}! I sent the crew home. Well, most of them. A few won't leave until the pumps stop.\pI'm through fighting. And listen. Hear that?
+
+[Stage: radio crackle.]
+
+> RUSK's radio crackles. It's tuned to the harbor.
+
+[Stage: cutaway to the CROWN LANDING CHART HOUSE: the rival at the radio, rain on the window (flash and thunder only, indoors). Fade back.]
+
+> {RIVAL}: …SEA LARK, rock on your right, about a boat's length. Ease left. Easy… Good! You're doing great!\pFour more rocks, then the reef gap. I've counted them since I was six. Trust me.
+
+> RUSK: Your friend's good at that.\pThe high water will carry you to the far stairs. Once you're across, drain the wells from the other pump.\pThere's a door down there you'll never see with the water up.
+
+Repeatable RUSK line: unchanged.
+
+### Drowned Gauge B2F: `MeridianDrownedGaugeB2F` (scene 9, the switch)
+
+Milestone: `FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN`, which now also sets `FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN`. Hide the follower first and restore it after. Rain and thunder only inside the scene.
+
+#### VANE
+
+First meeting (`FLAG_MERIDIAN_VANE_INTRO_SEEN` clear; replaces the "05:40 yesterday" speech):
+
+> VANE: Ah, {PLAYER}! Come in, come in. Listen…\pHear that hum? That's the storm machine, holding the whole wall back. Every storm I ever pushed away is in it.\pI know it's spilling over. I know. But every day it holds, more deckhands get home for breakfast.\pWhen I was small, I'd wait on the dock for my father's boat. Hours and hours, I waited…\pAnd you want me to switch it off, with boats still out there? Then show me you know what you're asking!
+
+Rematch line and lost text: unchanged.
+
+After the battle:
+
+> VANE: Ha… My father used to listen for Wingull. Their calls told him how close he was to shore.\pThe SEA LARK can't get through that wall, can she? Not while I hold it.\p…Go on, then. You pull it.
+
+After the battle, talked to again: unchanged (`Go on. The switch is right there. I won't stop you.`).
+
+#### The switch (`ShutdownConsole`)
+
+- Locked: unchanged.
+- Ready:
+  > The switch is marked STORM MACHINE.\pCut the power?
+- After:
+  > The storm machine is silent.
+
+#### The shutdown scene (`CutPower`)
+
+[Stage: switch sound. Set the milestone. Open the shutter as today. The music stops.]
+
+> The hum stops.
+
+[Stage: a beat of silence. Then thunder, a hard `ShakeCamera`, three white flashes.]
+
+> Far above, the storm wall cracks open with a roar!
+
+> VANE: It's breaking… all at once. Just like I feared.
+
+[Stage: `special MeridianPlayRayquazaDescent`, with lightning around it. Set `FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN`.]
+
+> A huge green dragon dives into the heart of the storm. Around and around it goes, and the storm comes apart in its coils.
+
+> VANE: …The sky dragon. My father's old tale.\pIt's real.
+
+[Stage: cutaway to the CROWN LANDING pier. The sky is clearing. The rival stands at the edge with PIP (the Pelipper actor). PIP opens its beak, and the full Pelipper cry plays.]
+
+> On the pier at CROWN LANDING, PIP opens its beak…
+
+> PIP: Peli-PEEEER!
+
+> {RIVAL}: PIP! PIP, you did it! Listen to you!
+
+[Stage: several Wingull cries from off screen. Boat lights appear on the water one at a time (small sparkle or light objects, or flashes on the sea).]
+
+> Out over the water, the flock calls back. One by one, boat lights appear on the sea, heading home.
+
+> {RIVAL}: That's eight… nine… ten… and…\pThe SEA LARK! She's through!
+
+[Stage: fade back to B2F.]
+
+> VANE: …Listen. I'd forgotten how far that sound carries.\pI held that storm for weeks. It took you one pull, and a dragon from a bedtime story.\pIONA will be waiting by the lamp in CROWN LANDING. Go on. Somebody there is waiting for you.\pI think I'll take the stairs. I could use the walk.
+
+[Stage: VANE leaves with today's camera move. Restore the follower.]
+
+### Crown Landing, on return: `MeridianCrownLanding` (scene 9b, the reunion)
+
+New flag `FLAG_MERIDIAN_PIER_REUNION_SEEN` (0x9DF), set at the end. It plays after IONA's return lines, from the approach tiles or by talking to IONA. MOM uses Emerald's mom sprite; she and the rival are new appended objects, visible from `FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN` until the reunion flag. Hide the follower first and restore it after.
+
+#### IONA's return (replaces today's first box; same flag)
+
+> IONA: {PLAYER}, there you are!\pI watched the storm wall break apart, and something green came down right through the middle of it.\pThen I heard them. Wingull, all the way from the strait!
+
+> IONA: And look who just tied up at the dock.
+
+[Stage: the rival runs up from the pier, MOM walking behind.]
+
+> {RIVAL}: {PLAYER}! You did it! The whole sky just… opened up!\pAnd guess who talked the SEA LARK in, rock by rock?
+
+[Stage: MOM steps up to the player.]
+
+> MOM: {PLAYER}!\p…Look at you. So grown up. And a whole team of Pokémon, too!
+
+> MOM: I heard every word on that radio. {RIVAL} counted the rocks for us all the way in. Didn't miss a single one.
+
+> {RIVAL}: Ha! I've had practice. Remember?
+
+[Stage: the rival turns to face the sea.]
+
+> {RIVAL}: One more boat.
+
+> MOM: That's the one.
+
+> {RIVAL}: See? Promise kept. Cross my heart and hope to fly!
+
+> MOM: I'm going home to SEABELL to see JUNE. Come home soon, sweetie. I want to hear everything.
+
+[Stage: MOM and the rival walk off together and are removed. Set the flag.]
+
+> IONA: The patrol's brought its boat in. Head west through the reef gap.\pVICTORY STRAIT is open. The POKéMON LEAGUE is on the far side.
+
+Repeatable IONA line after the reunion: unchanged (`I think I'll leave the lamp lit a while longer. There are still boats to bring in.`).
+
+### Home: `MeridianHome` (the mother at home)
+
+MOM stands beside AUNT JUNE from `FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN` and `FLAG_MERIDIAN_IONA_RETURN_SEEN` on. This uses IONA's return, not the reunion flag, so saves already past IONA's return also get her and her account.
+
+- MOM (repeatable account):
+  > MOM: Welcome home, sweetie! Sit, sit. Tell me everything.\p…A storm machine? A sky dragon? And you switched it off yourself?\pOh, my goodness. I'm so proud of you.\pNow go on. The POKéMON LEAGUE won't wait forever!
+- AUNT JUNE, after the shutdown and IONA's return (heal unchanged):
+  > AUNT JUNE: There, all rested. Your mom hasn't stopped smiling since she got in.\pShe made enough soup for ten people. Don't tell her I said so.
+- AUNT JUNE, after the shutdown but before IONA's return:
+  > AUNT JUNE: There, all rested. Your mom radioed! The SEA LARK made it to CROWN LANDING.\pGo meet her at the dock, sweetie!
+
+### Victory Strait: `MeridianVictoryStrait` (the flyover, aftermath)
+
+The flyover trigger keys on `FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN`, plays once per visit at most, and never plays the descent. Clear sky. Replaces "Something huge came down on the headland…":
+
+> High above the strait, the green dragon glides toward the mountain peak.
+
+### Cloudbreak Summit
+
+No behavior change, no line change.
