@@ -74,7 +74,7 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
 | Highmoor Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
 | Coldrun Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
-| Copperhold City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-act-1-shops-and-copperhold-f-2026-12-02) |
+| Copperhold City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-story-stakes-staged-tiles-copperhold-and-storm-station-1f-2026-12-08) |
 | Copperhold Bike Shop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23) |
 | Copperhold Trainer School | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
 | Copperhold Move Tutor House | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
@@ -102,7 +102,7 @@ These are the latest category scores per map, collected from every category tabl
 | Sleetfold House 1 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Sleetfold House 2 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Sleetfold Shepherd's House | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
-| Storm Station 1F | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Storm Station 1F | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-story-stakes-staged-tiles-copperhold-and-storm-station-1f-2026-12-08) |
 | Storm Station 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Frostline Trail | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Coldrun Gym (Petra's Frozen Intake) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb25-coldrun-gym-petras-frozen-intake-2026-12-05) |
@@ -2085,3 +2085,26 @@ Vic note 60: from outside it's the tall department store, but inside there was o
 - **mGBA** (`.local/qa/claude-fb67/run`, Vic's save): 1F to 2F to 3F and back by the stairs, and the vitamin and Mint shops open their Buy menus. Continue on Vic's newest save (Crown Landing), then save and Continue again (`carry`).
 - **Checks:** validator (181 maps, every counter reachable), save lock refreshed (two 1F object scripts changed, IDs unchanged), smoke 14/14, text, and guide sweeps with 0 problems.
 
+## Claude review: story stakes staged tiles, Copperhold and Storm Station 1F (2026-12-08)
+
+This review covers the `story-stakes` branch only. The layouts are unchanged. Both maps swap staged metatiles at runtime with `setmetatile`, so the review scores the staged states.
+
+**Copperhold City, 9 in every category (unchanged).**
+- **Blackout:** the house windows swap to dark glass (0x3C9 to 0x3CB) until the tram feed is restored.
+- **Restoration cutaway:** the windows switch to the glow set (0x3CC to 0x3CE). The glow set uses palette 12, which is light-blended, so at night the windows glow warm against the dark tint. In daytime they match the ordinary windows.
+- The roofs, walls and frames keep their native colors in all four states: day, night, blackout and restored.
+- **Evidence** is in `.local/qa/sol-copperhold-glow/final/`:
+  - blackout day and night;
+  - restoration, day and night;
+  - Fly return and whiteout;
+  - repeat Continue.
+- No staged tile leaks after a reload.
+
+**Storm Station 1F, unchanged at T9 V9 W9 N9 R8 C9 F9 G9.**
+- The two monitors on the back counter swap from idle grey to red (0x29E/0x29F) for scene 7.
+- They stay red when you come back in, and after a Continue.
+- The red reads clearly at a glance, and it sits inside the native monitor frame, with no seams against the counter or the desk.
+- R stays 8 for the reason in the length-pass review. The story tiles don't touch rewards.
+- **Evidence** is in `.local/qa/sol-story-words/plans/scene7/`: board idle, board flashing, and red on re-entry and after a Continue.
+
+Both maps clear the 8 gate. Plan Task 9 Step 4 is done.
