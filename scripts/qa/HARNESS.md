@@ -21,6 +21,10 @@ clang -I .local/tools/mgba-source/include -I .local/tools/mgba-build/include \
 
 Pass a JSON plan like this to `native.py`. Omit `seed` to boot the input save as-is. Use `"slot": 1` in place of `point` for a pending warp-event slot. A walk may assert the original tile for a blocked direction or a different map and tile for a seam or door. `tap` sends a button press and waits the given frames, `step` advances frames with an optional held button, and `interact` presses A while facing an object and checks its dialogue. Advance or close the dialogue with further taps.
 
+`expect_flag` accepts a hex string or a `FLAG_` name and a Boolean. `expect_weather` waits for the named overworld weather. A plan can put multiple seed/action pairs in a named `cases` object. If the seed sets `FLAG_SYS_CLOCK_SET`, `clock_hour` can set the hour on that disposable copy. `capture` optionally takes a primary tileset animation phase and a sample count so comparisons can hold animation phase fixed.
+
+For the story effects prototype, run `scripts/qa/plans/story-stakes/build-proto.sh` in the private story worktree. Run `proto.json` against the ROM in `.local/qa/sol-story-stakes/proto-rom/` with the pre-Corwin fixture, then pass the capture folder to `scripts/qa/plans/story-stakes/check-proto.py`. Inspect the follower and staged tile frames from the same run. A regular build restores the normal scripts in the worktree ROM.
+
 ```json
 {
   "seed": {

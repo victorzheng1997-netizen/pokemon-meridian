@@ -1,0 +1,147 @@
+{
+  "requires_specials": ["MeridianFlashbackTintOn", "MeridianFlashbackTintOff"],
+  "cases": {
+    "night": {
+      "seed": {"map": "MeridianBreakwater", "point": [18, 20], "clock_hour": 23, "flags": {"FLAG_SYS_CLOCK_SET": true, "FLAG_SYS_POKEMON_GET": true, "FLAG_MERIDIAN_RIVAL_RESOLVED": true, "FLAG_MERIDIAN_SLUICE_VAULT_SCENE": false, "0x899": false}},
+      "actions": [
+        ["expect", "MeridianBreakwater", [18, 20]],
+        ["expect_flag", "0x20", true],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["step", 300],
+        ["walk", "left", "MeridianBreakwater", [18, 20]],
+        ["capture", "before.png", 240, 5],
+        ["tap", "a", 90],
+        ["capture", "tint.png"],
+        ["tap", "a", 120],
+        ["capture", "restored.png", 240, 5],
+        ["expect", "MeridianBreakwater", [18, 20]],
+        ["save"],
+        ["continue"],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["step", 300],
+        ["walk", "left", "MeridianBreakwater", [18, 20]],
+        ["capture", "continue-1.png", 240, 5],
+        ["continue"],
+        ["expect_weather", "WEATHER_SUNNY"],
+        ["step", 300],
+        ["walk", "left", "MeridianBreakwater", [18, 20]],
+        ["capture", "continue-2.png", 240, 5],
+        ["walk", "up", "MeridianBreakwater", [18, 19]],
+        ["walk", "down", "MeridianBreakwater", [18, 20]],
+        ["walk", "left", "MeridianBreakwater", [18, 20]],
+        ["capture", "follower-before.png"],
+        ["tap", "a", 90],
+        ["capture", "follower-tint.png"],
+        ["tap", "a", 120],
+        ["expect", "MeridianBreakwater", [18, 20]]
+      ]
+    },
+    "rain": {
+      "seed": {"map": "MeridianBreakwater", "point": [18, 20], "clock_hour": 12, "flags": {"FLAG_SYS_CLOCK_SET": true, "FLAG_SYS_POKEMON_GET": true, "FLAG_MERIDIAN_RIVAL_RESOLVED": true, "FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true, "0x899": false}},
+      "actions": [
+        ["expect", "MeridianBreakwater", [18, 20]],
+        ["expect_flag", "0x20", true],
+        ["expect_weather", "WEATHER_RAIN"],
+        ["step", 300],
+        ["walk", "left", "MeridianBreakwater", [18, 20]],
+        ["capture", "before.png", 240, 5],
+        ["tap", "a", 90],
+        ["capture", "tint.png"],
+        ["tap", "a", 120],
+        ["capture", "restored.png", 240, 5],
+        ["expect", "MeridianBreakwater", [18, 20]],
+        ["save"],
+        ["continue"],
+        ["expect_weather", "WEATHER_RAIN"],
+        ["step", 300],
+        ["walk", "left", "MeridianBreakwater", [18, 20]],
+        ["capture", "continue-1.png", 240, 5],
+        ["continue"],
+        ["expect_weather", "WEATHER_RAIN"],
+        ["step", 300],
+        ["walk", "left", "MeridianBreakwater", [18, 20]],
+        ["capture", "continue-2.png", 240, 5],
+        ["walk", "up", "MeridianBreakwater", [18, 19]],
+        ["walk", "down", "MeridianBreakwater", [18, 20]],
+        ["walk", "left", "MeridianBreakwater", [18, 20]],
+        ["capture", "follower-before.png"],
+        ["tap", "a", 90],
+        ["capture", "follower-tint.png"],
+        ["tap", "a", 120],
+        ["expect", "MeridianBreakwater", [18, 20]]
+      ]
+    },
+    "windows-tram-off": {
+      "seed": {"map": "MeridianCopperhold", "point": [19, 21], "clock_hour": 12, "flags": {"FLAG_SYS_CLOCK_SET": true, "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED": false}},
+      "actions": [
+        ["expect", "MeridianCopperhold", [19, 21]],
+        ["expect_flag", "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED", false],
+        ["step", 300],
+        ["capture", "staged.png"]
+      ]
+    },
+    "windows-tram-on": {
+      "seed": {"map": "MeridianCopperhold", "point": [19, 21], "clock_hour": 12, "flags": {"FLAG_SYS_CLOCK_SET": true, "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED": true}},
+      "actions": [
+        ["expect", "MeridianCopperhold", [19, 21]],
+        ["expect_flag", "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED", true],
+        ["step", 300],
+        ["capture", "staged.png"]
+      ]
+    },
+    "windows-west-off": {
+      "seed": {"map": "MeridianCopperhold", "point": [21, 35], "clock_hour": 12, "flags": {"FLAG_SYS_CLOCK_SET": true, "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED": false}},
+      "actions": [
+        ["expect", "MeridianCopperhold", [21, 35]],
+        ["expect_flag", "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED", false],
+        ["step", 300],
+        ["capture", "staged.png"]
+      ]
+    },
+    "windows-west-on": {
+      "seed": {"map": "MeridianCopperhold", "point": [21, 35], "clock_hour": 12, "flags": {"FLAG_SYS_CLOCK_SET": true, "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED": true}},
+      "actions": [
+        ["expect", "MeridianCopperhold", [21, 35]],
+        ["expect_flag", "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED", true],
+        ["step", 300],
+        ["capture", "staged.png"]
+      ]
+    },
+    "windows-east-off": {
+      "seed": {"map": "MeridianCopperhold", "point": [33, 35], "clock_hour": 12, "flags": {"FLAG_SYS_CLOCK_SET": true, "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED": false}},
+      "actions": [
+        ["expect", "MeridianCopperhold", [33, 35]],
+        ["expect_flag", "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED", false],
+        ["step", 300],
+        ["capture", "staged.png"]
+      ]
+    },
+    "windows-east-on": {
+      "seed": {"map": "MeridianCopperhold", "point": [33, 35], "clock_hour": 12, "flags": {"FLAG_SYS_CLOCK_SET": true, "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED": true}},
+      "actions": [
+        ["expect", "MeridianCopperhold", [33, 35]],
+        ["expect_flag", "FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED", true],
+        ["step", 300],
+        ["capture", "staged.png"]
+      ]
+    },
+    "boards-off": {
+      "seed": {"map": "MeridianStormStation1F", "point": [12, 4], "clock_hour": 12, "flags": {"FLAG_SYS_CLOCK_SET": true, "FLAG_MERIDIAN_LENGTH_STATION_DONE": false}},
+      "actions": [
+        ["expect", "MeridianStormStation1F", [12, 4]],
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_STATION_DONE", false],
+        ["step", 300],
+        ["capture", "staged.png"]
+      ]
+    },
+    "boards-on": {
+      "seed": {"map": "MeridianStormStation1F", "point": [12, 4], "clock_hour": 12, "flags": {"FLAG_SYS_CLOCK_SET": true, "FLAG_MERIDIAN_LENGTH_STATION_DONE": true}},
+      "actions": [
+        ["expect", "MeridianStormStation1F", [12, 4]],
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_STATION_DONE", true],
+        ["step", 300],
+        ["capture", "staged.png"]
+      ]
+    }
+  }
+}

@@ -93401,3 +93401,119 @@ diff --git a/src/data/battle_partners.party b/src/data/battle_partners.party
  Level: 63
  Ability: Keen Eye
  - Water Pulse
+diff --git a/src/meridian_story_fx.c b/src/meridian_story_fx.c
+new file mode 100644
+--- /dev/null
++++ b/src/meridian_story_fx.c
+@@ -0,0 +1,42 @@
++#include "global.h"
++#include "constants/rgb.h"
++#include "meridian_story_fx.h"
++#include "palette.h"
++
++static bool8 sFlashbackTint;
++
++void MeridianFlashbackTintOn(void)
++{
++    sFlashbackTint = TRUE;
++}
++
++void MeridianFlashbackTintOff(void)
++{
++    sFlashbackTint = FALSE;
++}
++
++void MeridianStoryFx_ApplyFlashbackTint(void)
++{
++    volatile u16 *const displayPalette = (volatile u16 *)PLTT;
++
++    if (!sFlashbackTint || gPaletteFade.bufferTransferDisabled)
++        return;
++
++    // The normal weather and time blend stays in the engine buffers. Tint
++    // only the display copy, so the next regular transfer restores the colors.
++    for (u32 palette = 0; palette < 32; palette++)
++    {
++        if (!((PALETTES_MAP | PALETTES_OBJECTS) & (1u << palette)))
++            continue;
++
++        for (u32 index = PLTT_ID(palette); index < PLTT_ID(palette + 1); index++)
++        {
++            u16 color = gPlttBufferFaded[index];
++            u32 red = color & 31;
++            u32 green = (color >> 5) & 31;
++            u32 blue = (color >> 10) & 31;
++            u32 gray = (5 * red + 9 * green + 2 * blue) >> 4;
++            displayPalette[index] = RGB(gray, gray, gray);
++        }
++    }
++}
+diff --git a/include/meridian_story_fx.h b/include/meridian_story_fx.h
+new file mode 100644
+--- /dev/null
++++ b/include/meridian_story_fx.h
+@@ -0,0 +1,8 @@
++#ifndef GUARD_MERIDIAN_STORY_FX_H
++#define GUARD_MERIDIAN_STORY_FX_H
++
++void MeridianFlashbackTintOn(void);
++void MeridianFlashbackTintOff(void);
++void MeridianStoryFx_ApplyFlashbackTint(void);
++
++#endif
+diff --git a/data/specials.inc b/data/specials.inc
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -666,3 +666,5 @@
+ 	def_special MeridianHyperTrainForCap
+ 	def_special MeridianTradeChartard
+ 	def_special MeridianCopperholdGymRedrawRelays
++	def_special MeridianFlashbackTintOn
++	def_special MeridianFlashbackTintOff
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -25,6 +25,7 @@
+ #include "field_specials.h"
+ #include "field_tasks.h"
+ #include "field_weather.h"
++#include "meridian_story_fx.h"
+ #include "fieldmap.h"
+ #include "fldeff.h"
+ #include "follower_npc.h"
+@@ -2956,6 +2957,7 @@
+ 
+ static void SetFieldVBlankCallback(void)
+ {
++    MeridianFlashbackTintOff();
+     SetVBlankCallback(VBlankCB_Field);
+ }
+ 
+@@ -2966,6 +2968,7 @@
+     ScanlineEffect_InitHBlankDmaTransfer();
+     FieldUpdateBgTilemapScroll();
+     TransferPlttBuffer();
++    MeridianStoryFx_ApplyFlashbackTint();
+     TransferTilesetAnimsBuffer();
+ }
+ 
+diff --git a/include/constants/metatile_labels.h b/include/constants/metatile_labels.h
+--- a/include/constants/metatile_labels.h
++++ b/include/constants/metatile_labels.h
+@@ -1080,4 +1080,16 @@
+ #define METATILE_RSMossdeepGym_Switch_Down           0x239
+ #define METATILE_RSMossdeepGym_Switch_Up             0x238
+ 
++// Story stakes: Copperhold (General/Slateport) and Storm Station (Building/Lab).
++#define METATILE_Meridian_CopperholdWindow_Lit        0x013
++#define METATILE_Meridian_CopperholdWindow_Dark       0x3C9
++#define METATILE_Meridian_CopperholdSchoolWest_Lit    0x251
++#define METATILE_Meridian_CopperholdSchoolWest_Dark   0x3CA
++#define METATILE_Meridian_CopperholdSchoolEast_Lit    0x253
++#define METATILE_Meridian_CopperholdSchoolEast_Dark   0x3CB
++#define METATILE_Meridian_StationBoardLeft_Idle       0x290
++#define METATILE_Meridian_StationBoardLeft_Red        0x29E
++#define METATILE_Meridian_StationBoardRight_Idle      0x291
++#define METATILE_Meridian_StationBoardRight_Red       0x29F
++
+ #endif // GUARD_METATILE_LABELS_H

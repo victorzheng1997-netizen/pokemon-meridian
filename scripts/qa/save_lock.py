@@ -72,12 +72,13 @@ SAVED_STRUCTS = """
     PokemonSubstruct0 PokemonSubstruct1 PokemonSubstruct2 PokemonSubstruct3
     Pokedex Coords16 WarpData ObjectEvent ObjectEventTemplate SaveSector
 """.split()
-RUNTIME_STRUCTS = "MapHeader MapLayout MapEvents WarpEvent Main PlayerAvatar Task Time RematchTrainer TmHmIndexKey".split()
+RUNTIME_STRUCTS = "MapHeader MapLayout MapEvents WarpEvent Main PlayerAvatar Task Time RematchTrainer TmHmIndexKey Weather".split()
 PROBE_HEADERS = """
-    global.h pokemon.h pokemon_storage_system.h save.h save_location.h task.h fieldmap.h item.h battle_setup.h
+    global.h pokemon.h pokemon_storage_system.h save.h save_location.h task.h fieldmap.h item.h battle_setup.h field_weather.h
     constants/flags.h constants/vars.h constants/trainers.h constants/items.h
     constants/species.h constants/moves.h constants/pokedex.h constants/maps.h
     constants/map_scripts.h constants/map_event_ids.h constants/event_objects.h constants/layouts.h
+    constants/weather.h
 """.split()
 
 
@@ -160,6 +161,7 @@ def probe(build):
     categories["rematch_ids"] = [name for name in categories["rematch_ids"]
                                   if name not in {"REMATCH_TABLE_ENTRIES", "REMATCHES_COUNT"}]
     constants = sorted(set(CONTRACT_CONSTANTS) | (LENGTH_BANK_CONSTANTS.keys() & names)
+                       | {name for name in names if name.startswith("WEATHER_")}
                        | {name for group in categories.values() for name in group})
     map_header = (build.engine / "include/constants/map_groups.h").read_text()
     constants = sorted(set(constants) | set(re.findall(r"(?m)^\s*(MAP_\w+)\s*=", map_header)))

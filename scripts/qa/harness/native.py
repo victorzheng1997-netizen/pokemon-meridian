@@ -37,7 +37,7 @@ def flag_storage(fmt, flag):
     return block, offset + index, 1 << (flag % 8)
 
 
-def make_fixture(fmt, source, name, coordinates, slot, flags):
+def make_fixture(fmt, source, name, coordinates, slot, flags, clock_hour=None):
     """Edit the latest checksummed slot. Preserve the remaining flash and RTC footer."""
     map_id(fmt, name)
     require((slot is None) != (coordinates is None), "Provide exactly one seed point or pending warp slot")
@@ -69,6 +69,20 @@ def make_fixture(fmt, source, name, coordinates, slot, flags):
             else:
                 raise ValueError(f"Flag {flag:#x} is outside the saved sector layout")
         data[address] = data[address] | mask if enabled else data[address] & ~mask
+    if clock_hour is not None:
+        require(type(clock_hour) is int and 0 <= clock_hour < 24, "Clock hour must be in 0–23")
+        require(flags.get(fmt.const["FLAG_SYS_CLOCK_SET"]), "A clock seed requires FLAG_SYS_CLOCK_SET")
+        # Discard mGBA's optional RTC footer so the runner's fixed noon is the
+        # clock origin instead of inheriting the source save's RTC offset.
+        del data[0x20000:]
+        sector = fmt.const["SECTOR_ID_SAVEBLOCK2"]
+        time, _ = fmt.field("SaveBlock2", "localTimeOffset")
+        for member, value in (("days", 0), ("hours", (12 - clock_hour) % 24),
+                              ("minutes", 0), ("seconds", 0)):
+            offset, width = fmt.field("Time", member)
+            address = entries[sector] + time + offset
+            data[address:address + width] = value.to_bytes(width, "little")
+        touched.add(sector)
     for sector in touched:
         base = entries[sector]
         checksum = SAVE["checksum"](data[base:base + fmt.chunks[sector][1]])
@@ -115,6 +129,24 @@ class NativeGame(Game):
         base = self.addr("gSaveblock3") if block == "SaveBlock3" else self.number("gSaveBlock1Ptr", 4)
         return bool(self.number_at(base + offset) & mask)
 
+    def expect_flag(self, identifier, enabled):
+        require(isinstance(enabled, bool), "Expected flag value must be true or false")
+        flag = self.fmt.const[identifier] if identifier.startswith("FLAG_") else int(identifier, 0)
+        require(self.flag(flag) == enabled, f"Expected flag {identifier} to be {enabled}")
+
+    def expect_weather(self, name):
+        expected = self.fmt.const[name]
+        require(name.startswith("WEATHER_") and expected < self.fmt.const["WEATHER_COUNT"],
+                f"Unknown overworld weather {name}")
+        offset, width = self.fmt.field("Weather", "currWeather")
+        address = self.number("gWeatherPtr", 4) + offset
+        for _ in range(60):
+            actual = self.number_at(address, width)
+            if actual == expected:
+                return
+            self.step(12)
+        raise ValueError(f"Expected {name} ({expected}), got weather {actual} at {self.where()}")
+
     def expect(self, name, point):
         expected = map_id(self.fmt, name), tuple(point)
         actual = self.where()
@@ -147,10 +179,22 @@ class NativeGame(Game):
         require(not self.idle() and text.casefold() in " ".join(message.split()).casefold(),
                 f"Expected dialogue {text!r}, got {message!r}")
 
-    def capture(self, filename):
+    def capture(self, filename, tileset_phase=None, samples=1):
         name = Path(filename)
         require(name.name == filename and name.suffix == ".png", "Use a plain PNG filename")
+        if tileset_phase is not None:
+            period = self.number("sPrimaryTilesetAnimCounterMax", 2)
+            require(0 <= tileset_phase < period, "Invalid primary tileset animation phase")
+            current = self.number("sPrimaryTilesetAnimCounter", 2)
+            delay = (tileset_phase - current) % period
+            if delay:
+                self.step(delay)
+        else:
+            require(samples == 1, "Multiple samples require a fixed tileset phase")
         self.emu.capture(self.output / name)
+        for sample in range(2, samples + 1):
+            self.step(period)
+            self.emu.capture(self.output / f"{name.stem}-{sample}.png")
 
 
 @contextmanager
@@ -176,12 +220,28 @@ def run_actions(runner, rom, build, fmt, save, output, actions):
                 elif operation == "flag":
                     number, enabled = args
                     require(game.flag(number) == enabled, f"Unexpected value for flag {number:#x}")
-                elif operation in ("expect", "walk", "tap", "step", "capture", "interact"):
+                elif operation in ("expect", "expect_flag", "expect_weather",
+                                   "walk", "tap", "step", "capture", "interact"):
                     getattr(game, operation)(*args)
                 else:
                     raise ValueError(f"Unknown action {operation}")
             else:
                 return
+
+
+def run_case(args, build, fmt, plan, output, data):
+    save = output / "field.sav"
+    if seed := plan.get("seed"):
+        flags = {fmt.const[flag] if flag.startswith("FLAG_") else int(flag, 0): enabled
+                 for flag, enabled in seed.get("flags", {}).items()}
+        data = make_fixture(fmt, data, seed["map"], seed.get("point"), seed.get("slot"),
+                            flags, seed.get("clock_hour"))
+    save.write_bytes(data)
+    counter, _, block1, block2 = fmt.flash(data)
+    print("Initial flash", counter, fmt.location(block1, block2), flush=True)
+    run_actions(args.runner, args.rom, build, fmt, save, output, plan["actions"])
+    counter, _, block1, block2 = fmt.flash(save.read_bytes())
+    print("PASS final flash", counter, fmt.location(block1, block2), flush=True)
 
 
 def main():
@@ -195,18 +255,18 @@ def main():
     plan = json.loads(args.plan.read_text())
     output = output_dir(args.out)
     build = load_pair(args.rom, args.elf, args.engine)
+    for special in plan.get("requires_specials", []):
+        require(build.matching_symbols(special), f"Unknown special {special}")
     fmt = load_format(build)
-    save = output / "field.sav"
     data = args.fixture.read_bytes()
-    if seed := plan.get("seed"):
-        data = make_fixture(fmt, data, seed["map"], seed.get("point"), seed.get("slot"),
-                            {int(flag, 0): enabled for flag, enabled in seed.get("flags", {}).items()})
-    save.write_bytes(data)
-    counter, _, block1, block2 = fmt.flash(data)
-    print("Initial flash", counter, fmt.location(block1, block2), flush=True)
-    run_actions(args.runner, args.rom, build, fmt, save, output, plan["actions"])
-    counter, _, block1, block2 = fmt.flash(save.read_bytes())
-    print("PASS final flash", counter, fmt.location(block1, block2), flush=True)
+    if "cases" in plan:
+        for name, case in plan["cases"].items():
+            require(re.fullmatch(r"[a-z0-9-]+", name), f"Invalid case name {name!r}")
+            case_output = output_dir(output / name)
+            print(f"Case {name}", flush=True)
+            run_case(args, build, fmt, case, case_output, data)
+    else:
+        run_case(args, build, fmt, plan, output, data)
 
 
 if __name__ == "__main__":
