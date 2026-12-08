@@ -36,11 +36,10 @@ script MeridianCrownLanding_TrenchPatrol {
 }
 
 script(local) MeridianCrownLanding_StoryActors {
-    if (!flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) || flag(FLAG_MERIDIAN_PIER_REUNION_SEEN)) {
-        setflag(FLAG_TEMP_3)
-    } else {
-        clearflag(FLAG_TEMP_3)
-    }
+    setflag(FLAG_TEMP_3)
+    // A save made before this change may still have both actors loaded.
+    removeobject(LOCALID_MERIDIAN_CROWN_REUNION_MOM)
+    removeobject(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL)
     setflag(FLAG_TEMP_4)
     callnative(MeridianStoryRefreshCrownRival)
 }
@@ -66,6 +65,7 @@ script MeridianCrownLanding_IonaReturn {
         }
         msgbox(format("IONA: And look who just tied up at the dock."))
         closemessage
+        clearflag(FLAG_TEMP_3)
         addobject(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL)
         addobject(LOCALID_MERIDIAN_CROWN_REUNION_MOM)
         applymovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL, moves(walk_fast_left, face_left))
@@ -85,12 +85,14 @@ script MeridianCrownLanding_IonaReturn {
         msgbox(format("{RIVAL}: See? Promise kept. Cross my heart and hope to fly!"))
         msgbox(format("MOM: I'm going home to SEABELL to see JUNE. Come home soon, sweetie. I want to hear everything."))
         closemessage
-        applymovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL, moves(walk_right * 2, walk_up * 3))
-        applymovement(LOCALID_MERIDIAN_CROWN_REUNION_MOM, moves(walk_right * 2, walk_up * 2))
+        // Use the two clear lanes east of the pier and finish beyond the camera.
+        applymovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL, moves(walk_right * 2, walk_up * 10))
+        applymovement(LOCALID_MERIDIAN_CROWN_REUNION_MOM, moves(walk_right, walk_up * 9))
         waitmovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL)
         waitmovement(LOCALID_MERIDIAN_CROWN_REUNION_MOM)
         removeobject(LOCALID_MERIDIAN_CROWN_REUNION_MOM)
         removeobject(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL)
+        setflag(FLAG_TEMP_3)
         setflag(FLAG_MERIDIAN_IONA_RETURN_SEEN)
         setflag(FLAG_MERIDIAN_PIER_REUNION_SEEN)
         callnative(MeridianStoryRefreshCrownRival)
