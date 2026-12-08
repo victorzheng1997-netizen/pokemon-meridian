@@ -91,7 +91,11 @@ for t in re.split(r'\n(?====)',party):
     for mon in re.split(r'\n\n+',t)[1:]:
         lines=[l for l in mon.strip().split('\n') if l]
         if not lines: continue
-        head=lines[0]; spn=re.split(r' @ | \(',head)[0].strip()
+        head=lines[0]
+        spn=head.partition(' @ ')[0].strip()
+        nickname=re.fullmatch(r'.+ \(([^()]+)\)',spn)
+        if nickname:
+            spn=nickname[1]
         sp='SPECIES_'+re.sub(r'[^A-Z0-9]+','_',spn.upper()).strip('_')
         sp=ALIAS.get(sp,sp)
         lv=next((int(l.split(':')[1]) for l in lines if l.startswith('Level:')),None)

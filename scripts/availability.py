@@ -153,6 +153,9 @@ def engine_species(engine):
     exp_yields = dict(re.findall(r"(?m)^[ \t]*#define[ \t]+(\w+_EXP_YIELD)[ \t]+(\d+)[ \t]*$", result.stdout))
     table = re.sub(r"(\.expYield\s*=\s*)(\w+_EXP_YIELD)\b",
                    lambda match: match[1] + exp_yields.get(match[2], match[2]), table)
+    vivillon = re.search(r"(?m)^#define VIVILLON_MISC_INFO\([^\n]*?\.expYield\s*=\s*([^,]+)", result.stdout)
+    if vivillon:
+        table = re.sub(r"VIVILLON_MISC_INFO\([^\n]*?\),", f".expYield = {vivillon[1]},", table)
     parts = re.split(r"(?m)^\s*\[SPECIES_(\w+)\]\s*=", table)
     blocks = {key: block.split("\n    },", 1)[0] for key, block in zip(parts[1::2], parts[2::2])}
     aliases = dict(re.findall(r"\bSPECIES_(\w+)\s*=\s*SPECIES_(\w+)\s*,", result.stdout))

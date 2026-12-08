@@ -70,9 +70,11 @@ def trainer_teams(*draft_parties):
     teams = {}
     for trainer, block in zip(fields[1::2], fields[2::2]):
         mons = re.findall(r"(?m)^([^\n]+)\nLevel: (\d+)$", block)
-        teams[trainer] = [
-            (identifier(name.split(" @ ")[0]), int(level)) for name, level in mons
-        ]
+        teams[trainer] = []
+        for head, level in mons:
+            species = head.partition(" @ ")[0].strip()
+            nickname = re.fullmatch(r".+ \(([^()]+)\)", species)
+            teams[trainer].append((identifier(nickname[1] if nickname else species), int(level)))
     return teams
 
 

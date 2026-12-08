@@ -93233,3 +93233,171 @@ index 5093bed8..68464276 100644
  Level: 79
  Ability: Clear Body
  - Meteor Mash
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -9823,7 +9823,7 @@
+ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Mystic Water
++PIP (Pelipper) @ Mystic Water
+ Level: 30
+ Ability: Keen Eye
+ - Water Pulse
+@@ -9882,7 +9882,7 @@
+ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Wingull
++PIP (Wingull)
+ Level: 20
+ - Water Gun
+ - Wing Attack
+@@ -9918,7 +9918,7 @@
+ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Mystic Water
++PIP (Pelipper) @ Mystic Water
+ Level: 30
+ Ability: Keen Eye
+ - Water Pulse
+@@ -9977,7 +9977,7 @@
+ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Sharp Beak
++PIP (Pelipper) @ Sharp Beak
+ Level: 62
+ Ability: Keen Eye
+ - Water Pulse
+@@ -10024,7 +10024,7 @@
+ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Sharp Beak
++PIP (Pelipper) @ Sharp Beak
+ Level: 44
+ Ability: Keen Eye
+ - Surf
+@@ -10084,7 +10084,7 @@
+ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Sharp Beak
++PIP (Pelipper) @ Sharp Beak
+ Level: 71
+ Ability: Keen Eye
+ - Water Pulse
+@@ -10131,7 +10131,7 @@
+ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Sharp Beak
++PIP (Pelipper) @ Sharp Beak
+ Level: 44
+ Ability: Keen Eye
+ - Surf
+@@ -10204,7 +10204,7 @@
+ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Sharp Beak
++PIP (Pelipper) @ Sharp Beak
+ Level: 57
+ Ability: Keen Eye
+ - Surf
+@@ -10277,7 +10277,7 @@
+ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Sharp Beak
++PIP (Pelipper) @ Sharp Beak
+ Level: 57
+ Ability: Keen Eye
+ - Surf
+@@ -15056,7 +15056,7 @@
+ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Sharp Beak
++PIP (Pelipper) @ Sharp Beak
+ Level: 70
+ Ability: Keen Eye
+ - Surf
+@@ -15175,7 +15175,7 @@
+ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Sharp Beak
++PIP (Pelipper) @ Sharp Beak
+ Level: 70
+ Ability: Keen Eye
+ - Surf
+@@ -18231,7 +18231,7 @@
+ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Wingull
++PIP (Wingull)
+ Level: 20
+ - Water Gun
+ - Wing Attack
+@@ -21205,7 +21205,7 @@
+ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Sharp Beak
++PIP (Pelipper) @ Sharp Beak
+ Level: 62
+ Ability: Keen Eye
+ - Water Pulse
+@@ -21745,7 +21745,7 @@
+ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Sharp Beak
++PIP (Pelipper) @ Sharp Beak
+ Level: 71
+ Ability: Keen Eye
+ - Water Pulse
+@@ -23672,7 +23672,7 @@
+ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Mystic Water
++PIP (Pelipper) @ Mystic Water
+ Level: 31
+ Ability: Keen Eye
+ - Water Pulse
+@@ -23711,7 +23711,7 @@
+ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Mystic Water
++PIP (Pelipper) @ Mystic Water
+ Level: 31
+ Ability: Keen Eye
+ - Water Pulse
+diff --git a/src/data/battle_partners.party b/src/data/battle_partners.party
+--- a/src/data/battle_partners.party
++++ b/src/data/battle_partners.party
+@@ -51,7 +51,7 @@
+ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper
++PIP (Pelipper)
+ Level: 63
+ Ability: Keen Eye
+ - Water Pulse
+@@ -83,7 +83,7 @@
+ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper
++PIP (Pelipper)
+ Level: 63
+ Ability: Keen Eye
+ - Water Pulse
