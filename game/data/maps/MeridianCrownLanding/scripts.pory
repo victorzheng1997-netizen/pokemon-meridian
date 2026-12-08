@@ -94,14 +94,14 @@ script MeridianCrownLanding_Finn {
     if (flag(FLAG_MERIDIAN_KYOGRE_CAUGHT) && flag(FLAG_MERIDIAN_GROUDON_CAUGHT)) {
         msgbox(format("{RIVAL}: The sea AND the land, both in your SURVEY LOG!\pAnd it all started with that old gauge by the bridge. Funny, huh?"), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("{RIVAL}: Did you hear that? The Wingull are back over the water.\pSee you at the LEAGUE gate, {PLAYER}."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: Did you hear that? The wild Wingull flocks are back over the water.\pMy Pelipper won't stop calling to them.\pSee you at the LEAGUE gate, {PLAYER}."), MSGBOX_NPC)
     } else {
         msgbox(format("Take MINA's log to IONA. Her CHART HOUSE is down by the quay.\pI'll catch up once I can feel my toes."), MSGBOX_NPC)
     }
 }
 
 text MeridianCrownLanding_FinnIntro {
-    format("{RIVAL}: There you are! PETRA said you'd be right behind me.\pI keep thinking about that Wingull we got off the bridge.\pIt flew straight back into the wind!\pNow every log points out to sea. My knees shake just looking at it.\pBattle me? That always helps. Lycanroc's already on its feet!")
+    format("{RIVAL}: There you are! PETRA said you'd be right behind me.\pRemember that wild Wingull we got off the bridge?\pIt flew straight back into the wind! My Pelipper watched it the whole way.\pNow every log points out to sea. My knees shake just looking at it.\pBattle me? That always helps. Lycanroc's already on its feet!")
 }
 
 text MeridianCrownLanding_FinnLost {

@@ -46,6 +46,11 @@ def title_from_const(name: str, prefix: str = "") -> str:
     return " ".join(w.capitalize() for w in name.split("_") if w)
 
 
+def rival_name(name: str) -> str:
+    """The ROM stores only Rowan's name; the boy player's rival is Marin."""
+    return "Rowan / Marin" if name == "Rowan" else name
+
+
 def pretty_gba_name(s: str) -> str:
     """Title-case all-caps GBA trainer/class names while preserving PkMn and mixed case."""
     if not s:
@@ -818,7 +823,7 @@ def extract_trainers_from_rom(
 
         trainers[tid] = {
             "id": tid,
-            "name": pretty_gba_name(raw["name"]) or title_from_const(tid, "TRAINER_"),
+            "name": rival_name(pretty_gba_name(raw["name"]) or title_from_const(tid, "TRAINER_")),
             "class": cls_name,
             "is_double": raw["is_double"],
             "items": bag_items,
@@ -906,7 +911,7 @@ def extract_frontier_brains_from_rom(
             "facility": fac_name,
             "facility_id": fac_const,
             "title": nice_class(tc["name"]),
-            "name": pretty_gba_name(tr["name"]) if tr else "",
+            "name": rival_name(pretty_gba_name(tr["name"])) if tr else "",
             "trainer_id": id_to_tid.get(tid_num, f"TRAINER_{tid_num}"),
             "silver": silver,
             "gold": gold,
