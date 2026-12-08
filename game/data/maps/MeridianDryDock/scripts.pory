@@ -1,7 +1,7 @@
 mapscripts MeridianDryDock_MapScripts {}
 
 script MeridianDryDock_Berth {
-    msgbox(format("DRY DOCK\pBerth three is below the crane. Board by the gangplank."), MSGBOX_SIGN)
+    msgbox(format("DRY DOCK\pDock three is below the crane. Board by the gangplank."), MSGBOX_SIGN)
 }
 
 script MeridianDryDock_Hoist {
@@ -12,30 +12,55 @@ script MeridianDryDock_Finn {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
-        msgbox(format("I'll copy the times while they're still clear. Head west back to WRACKFORD PORT. RENN's GYM is uphill from the dock."))
+        msgbox(format("{RIVAL}: I'm keeping that radio on, in case your mom calls back.\pHead west back to WRACKFORD PORT. RENN's GYM is uphill from the dock."))
     } elif (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ)) {
+        hidefollower(1)
         if (!defeated(TRAINER_MERIDIAN_FINN_DRYDOCK)) {
-            msgbox(format("{RIVAL}: That's the time off the canister? Here, hold this corner down.\pIt's missing the exact same hour as my tide logs!\pAnd I wrote that they'd moved on. Ugh, my head's spinning.\pOh! Look who evolved while you were down there!\pLycanroc's raring to go. Battle me, {PLAYER}? It'll clear my head."))
+            msgbox(format("{RIVAL}: You did it! I got the whole crew off. Even the Magnemite.\pIs that the strip off the booster? Let me see…\p05:40. Then nothing for a whole hour."))
+            msgbox(format("{RIVAL}: That's the same hole as in my notebook. Look, right here. I wrote: The Wingull have moved on. Nothing to worry about.\pI was so sure. I wrote it down, so it had to be true…"))
+            closemessage
+            applymovement(LOCALID_MERIDIAN_WRACKFORD_FINN, moves(face_up))
+            waitmovement(0)
+            playse(SE_DEX_PAGE)
+            delay(20)
+            msgbox(format("{RIVAL} tears the page out of the notebook."))
+            applymovement(LOCALID_MERIDIAN_WRACKFORD_FINN, moves(face_player))
+            waitmovement(0)
+            msgbox(format("{RIVAL}: There. No more trusting the notebook over my own eyes and ears.\pOh! Speaking of eyes. Look who got bigger while you were down there!\pPIP evolved! Still not a peep, though.\pBattle me, {PLAYER}? I need to clear my head."))
             trainerbattle_no_intro(TRAINER_MERIDIAN_FINN_DRYDOCK, MeridianDryDock_FinnLost)
+            hidefollower(0)
         }
-        msgbox(format("{RIVAL}: I'll leave a copy for RENN before anyone comes for that canister."))
+        playse(SE_POKENAV_ON)
+        delay(15)
+        playse(SE_POKENAV_ON)
+        delay(15)
+        msgbox(format("The radio in the crane cab crackles."))
+        msgbox(format("MOM: …this is the SEA LARK, calling SEABELL… Can anyone hear me?"))
+        applymovement(LOCALID_MERIDIAN_WRACKFORD_FINN, moves(emote_exclamation_mark))
+        waitmovement(0)
+        msgbox(format("{RIVAL}: That's your mom! {PLAYER}, quick, over here!"))
+        msgbox(format("MOM: The weather out past HUSH TRENCH has gone strange. Storm clouds everywhere, all bunched up into one big wall. We can't get around it.\pWe're safe. We'll wait for a gap. Tell JUNE not to worry, and tell {PLAYER}…"))
+        closemessage
+        playse(SE_POKENAV_OFF)
+        delay(30)
+        msgbox(format("{RIVAL}: She's gone. Just static.\p…Hey. She said she's safe. And I made her a promise, remember? I'm looking after you. That's not changing.\pI'll leave a copy of the strip for RENN. Head west back to WRACKFORD PORT. RENN's GYM is uphill from the dock.\pThe GYM crank should be unlocked once I send word."))
         setflag(FLAG_MERIDIAN_DOCK_LOGS)
-        msgbox(format("Head west back to WRACKFORD PORT. RENN's GYM is uphill from the dock. The GYM winch should be unlocked once I send word."))
+        callnative(UpdateFollowingPokemon)
     } else {
-        msgbox(format("You found berth three! I brought my old tide gauge records.\pRockruff carried one. It's a little damp.\pSee that cable running into the barge?\pI'll stay here with the papers. Can you see what it's hooked to?"))
+        msgbox(format("{RIVAL}: You made it to dock three! I brought all my old tide records. Rockruff carried one. It's a little damp.\pSee that cable running into the barge? It's been humming since I got here, and the crew won't let me near it.\pYou go find out what it's hooked to. I'll keep watch. If anything goes wrong, I'm coming in!"))
     }
     release
 }
 
 text MeridianDryDock_FinnLost {
-    format("Ha! Head's clear. Lycanroc, did you see that?")
+    format("Ha! Head's clear. PIP, you saw that, right?")
 }
 
 script MeridianDryDock_Device {
     if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
-        msgbox(format("The cable leads into the barge. {RIVAL} has the matching times from both logs."), MSGBOX_SIGN)
+        msgbox(format("The cable leads into the barge. The booster on the other end has gone cold."), MSGBOX_SIGN)
     } else {
-        msgbox(format("A new cable runs under the quay and disappears into the barge.\pThe gangplank is just past the end of the pier."), MSGBOX_SIGN)
+        msgbox(format("A new cable runs under the dock and disappears into the barge.\pThe gangplank is just past the end of the pier."), MSGBOX_SIGN)
     }
 }
 

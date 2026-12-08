@@ -89,6 +89,7 @@ script(local) MeridianBreakwater_TernMeet {
     addobject(LOCALID_MERIDIAN_BREAKWATER_FLASHBACK_BOY)
     addobject(LOCALID_MERIDIAN_BREAKWATER_FLASHBACK_GIRL)
     fadescreenswapbuffers(FADE_FROM_BLACK)
+    // Keep TintOn after FADE_FROM_BLACK: fades call SetFieldVBlankCallback, which clears it.
     special(MeridianFlashbackTintOn)
     delay(20)
     playse(SE_SHIP)

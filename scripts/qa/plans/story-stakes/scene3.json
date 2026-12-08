@@ -1,0 +1,239 @@
+{
+  "cases": {
+    "deck-day": {
+      "seed": {
+        "map": "MeridianSalvageBargeDeck",
+        "point": [1, 11],
+        "clock_hour": 12,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_BARGE_DEVICE_READ": false,
+          "FLAG_MERIDIAN_DOCK_LOGS": false
+        }
+      },
+      "actions": [
+        ["expect", "MeridianSalvageBargeDeck", [1, 11]],
+        ["step", 24, "up"],
+        ["step", 140],
+        ["capture", "deck-day.png"],
+        ["tap", "a", 50],
+        ["tap", "a", 50],
+        ["tap", "a", 50],
+        ["tap", "a", 50],
+        ["tap", "a", 50],
+        ["tap", "a", 50],
+        ["tap", "a", 50],
+        ["tap", "a", 50],
+        ["step", 60],
+        ["expect", "MeridianSalvageBargeDeck", [1, 10]],
+        ["walk", "right", "MeridianSalvageBargeDeck", [2, 10]],
+        ["walk", "right", "MeridianSalvageBargeDeck", [2, 10]],
+        ["interact", "WINGULL is staring the wrong way"],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianSalvageBargeDeck", [2, 10]],
+        ["continue"],
+        ["expect", "MeridianSalvageBargeDeck", [2, 10]]
+      ]
+    },
+    "hold-day": {
+      "seed": {
+        "map": "MeridianSalvageBargeHold",
+        "point": [1, 2],
+        "clock_hour": 12,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_BARGE_DEVICE_READ": false,
+          "FLAG_MERIDIAN_DOCK_LOGS": false
+        }
+      },
+      "actions": [
+        ["expect", "MeridianSalvageBargeHold", [1, 2]],
+        ["walk", "left", "MeridianSalvageBargeHold", [1, 2]],
+        ["interact", "BOOSTER. FULL POWER AT THE BELL"],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 80],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["step", 60],
+        ["expect_flag", "FLAG_MERIDIAN_BARGE_DEVICE_READ", true],
+        ["expect", "MeridianSalvageBargeHold", [1, 2]],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianSalvageBargeHold", [1, 2]],
+        ["continue"],
+        ["expect", "MeridianSalvageBargeHold", [1, 2]]
+      ]
+    },
+    "drydock-day": {
+      "seed": {
+        "map": "MeridianDryDock",
+        "point": [12, 17],
+        "clock_hour": 12,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true,
+          "FLAG_MERIDIAN_BARGE_DEVICE_READ": true,
+          "FLAG_MERIDIAN_DOCK_LOGS": false,
+          "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": false,
+          "FLAG_MERIDIAN_DRYDOCK_RIVAL_DEFEATED": true
+        }
+      },
+      "actions": [
+        ["expect", "MeridianDryDock", [12, 17]],
+        ["walk", "up", "MeridianDryDock", [12, 17]],
+        ["interact", "crane cab crackles"],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["step", 60],
+        ["expect_flag", "FLAG_MERIDIAN_DOCK_LOGS", true],
+        ["expect", "MeridianDryDock", [12, 17]],
+        ["capture", "after-day.png"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianDryDock", [12, 17]],
+        ["continue"],
+        ["expect", "MeridianDryDock", [12, 17]]
+      ]
+    },
+    "drydock-night": {
+      "seed": {
+        "map": "MeridianDryDock",
+        "point": [12, 17],
+        "clock_hour": 23,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_SLUICE_VAULT_SCENE": true,
+          "FLAG_MERIDIAN_BARGE_DEVICE_READ": true,
+          "FLAG_MERIDIAN_DOCK_LOGS": false,
+          "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": false,
+          "FLAG_MERIDIAN_DRYDOCK_RIVAL_DEFEATED": true
+        }
+      },
+      "actions": [
+        ["expect", "MeridianDryDock", [12, 17]],
+        ["walk", "up", "MeridianDryDock", [12, 17]],
+        ["interact", "crane cab crackles"],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["step", 60],
+        ["expect_flag", "FLAG_MERIDIAN_DOCK_LOGS", true],
+        ["expect", "MeridianDryDock", [12, 17]],
+        ["capture", "after-night.png"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianDryDock", [12, 17]],
+        ["continue"],
+        ["expect", "MeridianDryDock", [12, 17]],
+        ["capture", "continue2-night.png"]
+      ]
+    },
+    "pending-warp": {
+      "seed": {
+        "map": "MeridianDryDock",
+        "slot": 0,
+        "clock_hour": 12,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_BARGE_DEVICE_READ": true,
+          "FLAG_MERIDIAN_DOCK_LOGS": true
+        }
+      },
+      "actions": [
+        ["expect", "MeridianDryDock", [18, 23]],
+        ["expect_flag", "FLAG_MERIDIAN_DOCK_LOGS", true],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianDryDock", [18, 23]],
+        ["continue"],
+        ["expect", "MeridianDryDock", [18, 23]]
+      ]
+    },
+    "after-milestone": {
+      "seed": {
+        "map": "MeridianDryDock",
+        "point": [12, 17],
+        "clock_hour": 12,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_BARGE_DEVICE_READ": true,
+          "FLAG_MERIDIAN_DOCK_LOGS": true
+        }
+      },
+      "actions": [
+        ["expect", "MeridianDryDock", [12, 17]],
+        ["walk", "up", "MeridianDryDock", [12, 17]],
+        ["interact", "keeping that radio on"],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50]
+      ]
+    }
+  }
+}

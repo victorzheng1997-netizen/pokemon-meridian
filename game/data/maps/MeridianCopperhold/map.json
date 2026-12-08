@@ -305,6 +305,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeridianCopperhold_OwRoggenrola",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COPPERHOLD_KID_GIRL",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 26,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCopperhold_KidGirl",
+      "flag": "FLAG_TEMP_2"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_COPPERHOLD_KID_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 26,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MeridianCopperhold_KidBoy",
+      "flag": "FLAG_TEMP_2"
     }
   ],
   "warp_events": [

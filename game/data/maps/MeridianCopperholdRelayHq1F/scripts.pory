@@ -36,7 +36,7 @@ script MeridianCopperholdRelayHq1F_Drew {
     if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || flag(FLAG_BADGE06_GET)) {
         msgbox(format("I can hear the tram from here again. That's a good sound."), MSGBOX_NPC)
     } else {
-        msgbox(format("Take the stairs. There's a worker waiting on room power. The same panel runs the street feed."), MSGBOX_NPC)
+        msgbox(format("Take the stairs. There's a worker stuck down there with no lights. The same panel runs the city's power."), MSGBOX_NPC)
     }
 }
 

@@ -120,7 +120,7 @@ script MeridianBellmouthSluice2F_VaultSceneTrigger {
     closemessage
     setvar(VAR_0x800B, 1)
     setflag(FLAG_HIDE_MAP_NAME_POPUP)
-    warpsilent(MAP_MERIDIAN_BELLMOUTH, 19, 8)
+    warpsilent(MAP_MERIDIAN_BELLMOUTH, 19, 5)
     waitstate
     releaseall
 }

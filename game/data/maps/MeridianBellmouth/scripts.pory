@@ -28,16 +28,23 @@ script MeridianBellmouth_HidePlayerForCutaway {
 
 script MeridianBellmouth_Scene2Cutaway {
     lockall
-    setweather(WEATHER_RAIN_THUNDERSTORM)
+    setweather(WEATHER_DOWNPOUR)
     doweather
+    special(WaitWeather)
     special(SpawnCameraObject)
-    applymovement(LOCALID_CAMERA, moves(walk_up * 6))
+    applymovement(LOCALID_CAMERA, moves(walk_up * 5))
     waitmovement(0)
+    delay(20)
     playse(SE_THUNDER2)
-    delay(60)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    delay(20)
     msgbox(format("Far out past the harbor, a dark wall of cloud sits on the sea. It doesn't move. Lightning flickers deep inside it."))
     closemessage
-    delay(30)
+    playse(SE_THUNDER)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    delay(20)
     resetweather
     doweather
     special(RemoveCameraObject)
