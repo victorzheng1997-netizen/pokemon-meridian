@@ -23,6 +23,7 @@ from PIL import Image
 from guide.rom import CompiledROM
 from guide.stuck_steps import STUCK_STEPS
 from guide.places import build_places
+from guide.art import export_item_icons, export_tm_icons, export_trainer_pics
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -823,6 +824,7 @@ def extract_trainers_from_rom(
 
         trainers[tid] = {
             "id": tid,
+            "pic": rom.enums.get("TrainerPicID", {}).get(raw.get("pic_id"), ""),
             "name": rival_name(pretty_gba_name(raw["name"]) or title_from_const(tid, "TRAINER_")),
             "class": cls_name,
             "is_double": raw["is_double"],
@@ -1066,6 +1068,16 @@ def extract_all(
     mapsec_names = extract_mapsec_names(engine)
     trades_data = extract_trades(engine, items)
     trainers = extract_trainers_from_rom(rom, moves_by_idx, items_by_idx, abilities_by_idx, species_by_key)
+    # Trainer pictures and item icons, straight from the engine's graphics tables.
+    item_icons: dict[str, str] = {}
+    tm_icons: dict[str, str] = {}
+    if out_sprites_dir is not None:
+        assets = out_sprites_dir.parent
+        pic_urls = export_trainer_pics(engine, {t["pic"] for t in trainers.values() if t["pic"]}, assets / "trainers")
+        for t in trainers.values():
+            t["sprite"] = pic_urls.get(t["pic"])
+        item_icons = export_item_icons(engine, {c: v["name"] for c, v in items.items()}, assets / "items")
+        tm_icons = export_tm_icons(engine, assets / "items")
     # VS Seeker rematch rows: base trainer -> _DOCK / _GLACIER / _CHAMPION tiers (src/vs_seeker.c).
     vs_txt = (engine / "src/vs_seeker.c").read_text()
     rematch_bases = set(re.findall(r"FOGHORN_REMATCH\(\s*(TRAINER_\w+)\s*\)", vs_txt))
@@ -1385,11 +1397,30 @@ def extract_all(
         found_tids = [tm.group(1) for tm in re.finditer(r"trainerbattle(?:_single|_double|_no_intro|_rematch|_rematch_double|_earlyrival)?\s*\(\s*(TRAINER_\w+)", txt)]
         for mm in re.finditer(r"setmultitrainerbattle\s*\(\s*(TRAINER_\w+)\s*,\s*[^,]+\s*,\s*(TRAINER_\w+)", txt):
             found_tids.extend([mm.group(1), mm.group(2)])
+        # Where each trainer stands: the object whose script starts their battle (for map pins and sight lines).
+        label_tid = {}
+        for sm in re.finditer(r"(?ms)^script\s+(\w+)\s*\{(.*?)(?=^(?:script|text|movement|mart|mapscripts)\b|\Z)", txt):
+            bm = re.search(r"trainerbattle\w*\s*\(\s*(TRAINER_\w+)", sm.group(2))
+            if bm:
+                label_tid[sm.group(1)] = bm.group(1)
+        tid_pos = {}
+        for o in d.get("object_events", []) or []:
+            ltid = label_tid.get(o.get("script", ""))
+            if ltid and "x" in o and ltid not in tid_pos:
+                try:
+                    sight = int(str(o.get("trainer_sight_or_berry_tree_id", "0")), 0)
+                except ValueError:
+                    sight = 0
+                tid_pos[ltid] = {"x": o["x"], "y": o["y"], "sight": sight,
+                                 "move": o.get("movement_type", "").removeprefix("MOVEMENT_TYPE_"),
+                                 "trainer": o.get("trainer_type", "") == "TRAINER_TYPE_NORMAL"}
         for tid in found_tids:
             if tid in seen_t or tid not in trainers:
                 continue
             seen_t.add(tid)
             tinfo = dict(trainers[tid])
+            if tid in tid_pos:
+                tinfo["pos"] = tid_pos[tid]
             if tid in rematch_bases:
                 tinfo["rematches"] = [
                     {"label": label, "badge": tier_badge, "spoiler": tier_badge >= 9,
@@ -2019,6 +2050,8 @@ def extract_all(
         "abilities": abilities,
         "species": species_list,
         "extra_sprites": extra_sprites,
+        "item_icons": item_icons,
+        "tm_icons": tm_icons,
         "extra_species": extra_species,
         "locations": locations,
         "bosses": {

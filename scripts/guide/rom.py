@@ -168,7 +168,7 @@ enum DifficultyLevel _e_diff;
     wanted_enums = {
         "Type", "DamageCategory", "Move", "Item", "Ability", "Species",
         "GrowthRate", "EggGroup", "BattleMoveEffects", "Pocket", "TrainerBattleType",
-        "DifficultyLevel",
+        "DifficultyLevel", "TrainerPicID",
     }
 
     with tempfile.NamedTemporaryFile(suffix=".o", delete=False) as tf:
@@ -657,6 +657,7 @@ class CompiledROM:
         psize = self.read_field("Trainer", base, "partySize")
         pptr = self.read_field("Trainer", base, "party")
         tclass = self.read_field("Trainer", base, "trainerClass")
+        pic_id = self.read_field("Trainer", base, "trainerPic")
         btype = self.read_field("Trainer", base, "battleType")
         is_double = (btype == 1)  # TRAINER_BATTLE_TYPE_DOUBLES
         items = [x for x in self.read_array_field("Trainer", base, "items", 4) if x != 0]
@@ -700,6 +701,7 @@ class CompiledROM:
             "trainer_id_num": tid_num,
             "name": tname,
             "class_id": tclass,
+            "pic_id": pic_id,
             "is_double": is_double,
             "item_ids": items,
             "ai_flags": ai_flags,

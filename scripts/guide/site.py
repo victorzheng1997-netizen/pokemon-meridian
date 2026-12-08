@@ -599,7 +599,7 @@ a.evo-node:hover { border-color: var(--sea); text-decoration: none; }
 .jump button { font: 600 0.86rem var(--body); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--text); cursor: pointer; }
 .jump button:hover { border-color: var(--sea); }
 .map-frame { display: block; line-height: 0; cursor: zoom-in; }
-.map-frame img { display: block; max-width: 100%; height: auto; max-height: 640px; object-fit: contain; object-position: left top; border: 2px solid #18294F; border-radius: 4px; background: #000; image-rendering: pixelated; }
+.map-frame img { display: block; max-width: 100%; height: auto; max-height: 560px; object-fit: contain; object-position: left top; border: 2px solid #18294F; border-radius: 4px; background: #000; image-rendering: pixelated; }
 .method-h { display: flex; align-items: center; gap: 8px; margin: 18px 0 6px; font-size: 1.05rem; }
 .method-h:first-of-type { margin-top: 0; }
 .gift-line { margin: 6px 0; }
@@ -625,6 +625,42 @@ a.evo-node:hover { border-color: var(--sea); text-decoration: none; }
 .moves { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.85rem; }
 .moves li { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .tdot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+/* Trainer rows (place pages) and boss cards */
+.trainer.row { display: grid; grid-template-columns: 132px minmax(0, 1fr); padding: 0; overflow: hidden; }
+.tr-who { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 12px 10px; background: var(--paper-2); border-right: 1px solid var(--line); }
+.tr-id { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; }
+.tr-pic { width: 80px; height: 80px; image-rendering: pixelated; flex: none; }
+.tr-pic.big { width: 112px; height: 112px; }
+.trainer.row .tr-name { font-size: 1.15rem; }
+.tr-prize, .tr-note { font-size: 0.8rem; color: var(--muted); }
+.tr-prize b { color: var(--text); }
+.tr-who .chips { justify-content: center; margin-top: 4px; }
+.tr-num, .tr-pin { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 5px; background: #C8323C; color: #fff; font: 700 11px/1 system-ui, sans-serif; border: 2px solid #fff; box-shadow: 0 0 0 1px #18294F; box-sizing: border-box; }
+.tr-num { position: absolute; left: 8px; top: 8px; }
+.tr-body { padding: 10px 12px; min-width: 0; }
+.tr-body .party { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.tr-top { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 10px; }
+.tr-top-main { flex: 1; min-width: 0; }
+.tr-top .tr-facts { margin-bottom: 4px; }
+.tr-uses { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+.tr-uses .use { display: inline-flex; align-items: center; gap: 3px; color: var(--text); font-weight: 600; }
+.tr-pin { position: absolute; margin: -10px 0 0 -10px; cursor: pointer; pointer-events: auto; z-index: 2; }
+.tr-pin:hover { transform: scale(1.3); }
+.tr-sight { position: absolute; background: rgba(232, 48, 64, 0.42); box-shadow: inset 0 0 0 2px rgba(200, 30, 45, 0.9); pointer-events: none; }
+.tr-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #C8323C; box-shadow: 6px 0 0 rgba(200, 50, 60, 0.35); margin-right: 8px; flex: none; }
+/* Pokémon in a trainer's team */
+.slot-id { min-width: 0; }
+.slot-held { display: flex; align-items: center; gap: 2px; font-size: 0.8rem; font-weight: 600; margin-top: 4px; }
+.slot-held .iicon { width: 22px; height: 22px; margin: 0; }
+.mvs { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 3px; }
+.mv { display: flex; align-items: center; gap: 7px; min-width: 0; height: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 0 7px 0 0; font-size: 0.8rem; overflow: hidden; }
+.mv i { align-self: stretch; width: 5px; flex: none; }
+.mv-n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--text); }
+.mv-p { font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Item icons */
+.iicon { width: 24px; height: 24px; image-rendering: pixelated; vertical-align: middle; margin-right: 4px; flex: none; }
+.item-cell { white-space: nowrap; }
+span.item-cell { display: inline-flex; align-items: center; }
 .leader-index { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px; }
 .leader-index button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); cursor: pointer; font: inherit; color: var(--text); text-align: left; }
 .leader-index button:hover { border-color: var(--sea); }
@@ -702,6 +738,13 @@ tr.got td { background: var(--kelp-soft); }
   .leader-index { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
+  .trainer.row { grid-template-columns: 1fr; }
+  .tr-who { flex-direction: row; justify-content: flex-start; text-align: left; border-right: 0; border-bottom: 1px solid var(--line); gap: 10px; }
+  .tr-id { align-items: flex-start; }
+  .tr-who .chips { justify-content: flex-start; }
+  .tr-pic { width: 56px; height: 56px; }
+  .tr-pic.big { width: 72px; height: 72px; }
+  .tr-num { position: static; }
   h1 { font-size: 1.8rem; }
   .home-hero h1 { font-size: 2.3rem; }
   .leader-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -812,6 +855,11 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     app.querySelectorAll(`.place-pin[data-n="${n}"], .places li[data-n="${n}"]`).forEach(el => el.classList.add("lit"));
     if (fromPin) { const row = app.querySelector(`.places li[data-n="${n}"]`); if (row) row.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" }); }
   };
+  window.goTrainer = (id) => {
+    const el = document.getElementById("tr-" + id);
+    if (!el) return;
+    scrollToEl(el); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+  };
   window.zoomMap = (src) => {
     document.getElementById("lightbox-img").src = src;
     document.getElementById("lightbox").classList.remove("hidden");
@@ -872,6 +920,23 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   const monName = (key) => (speciesByKey[key] ? speciesByKey[key].name : key);
   const monLink = (key, name) => `<a class="mon-link" href="#pokemon/${esc(key)}">${spriteImg(key, "sprite-sm")}${esc(name || monName(key))}</a>`;
   const dexNo = (s) => (s.dex ? "#" + String(s.dex).padStart(3, "0") : "Form");
+  const tmTypeByCode = {};
+  (G.tms || []).forEach(t => { tmTypeByCode[t.code] = t.type; });
+  const iconImg = (u, cls = "iicon") => u ? `<img class="${cls}" src="${u}" alt="" loading="lazy" />` : "";
+  const tmIcon = (type) => iconImg((G.tm_icons || {})[type]);
+  const itemIcon = (name) => {
+    const u = (G.item_icons || {})[name];
+    if (u) return iconImg(u);
+    const tm = /^((?:TM|HM)\d+)/.exec(name || "");
+    return tm && tmTypeByCode[tm[1]] ? tmIcon(tmTypeByCode[tm[1]]) : "";
+  };
+  const trainerImg = (t, cls = "tr-pic") => t.sprite ? `<img class="${cls}" src="${t.sprite}" alt="" loading="lazy" />` : "";
+  const moveList = (moves) => `<ul class="mvs">${moves.map(mv => `<li class="mv" title="${esc(mv.type)}, ${esc(mv.category)}${mv.power ? ", power " + mv.power : ""}"><i class="type-${esc(mv.type)}"></i><span class="mv-n">${esc(mv.name)}</span><span class="mv-p">${mv.category === "Status" ? "Status" : (mv.power || "Varies")}</span></li>`).join("")}</ul>`;
+  const usesLine = (t) => {
+    if (!t.items || !t.items.length) return "";
+    const c = {}; t.items.forEach(i => { c[i] = (c[i] || 0) + 1; });
+    return `<div class="tr-uses"><span>Uses in battle:</span>${Object.entries(c).map(([n, k]) => `<span class="use">${itemIcon(n)}${k > 1 ? `${k} ${esc(n)}${/s$/.test(n) ? "" : "s"}` : esc(n)}</span>`).join("")}</div>`;
+  };
   const money = (n, cur = "₽") => cur === "BP" ? `${Number(n || 0).toLocaleString()} BP` : `₽${Number(n || 0).toLocaleString()}`;
   const lvRange = (a, b) => (a === b ? `Lv. ${a}` : `Lv. ${a} to ${b}`);
   const timeChip = (t) => `<span class="chip ${t === "Night" ? "night" : t === "Day" ? "day" : ""}">${esc(t === "Any" ? "Any time" : t)}</span>`;
@@ -1572,45 +1637,62 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
   }
 
   function monSlot(m) {
-    const sub = [m.held_item ? `Holds ${esc(m.held_item)}` : "", m.ability ? esc(m.ability) : "", m.nature ? `${esc(m.nature)} nature` : ""].filter(Boolean).join(", ");
+    const extras = [m.ability ? esc(m.ability) : "", m.nature ? `${esc(m.nature)} nature` : ""].filter(Boolean).join(", ");
     return `<div class="slot">
       <div class="slot-head">
         <a href="#pokemon/${m.species_key}">${spriteImg(m.species_key, "sprite-sm")}</a>
-        <div><a class="slot-name" href="#pokemon/${m.species_key}">${esc(m.species)}</a>${m.level ? `<span class="slot-lv">Lv. ${m.level}</span>` : ""}
-          ${m.types && m.types.length ? `<div class="slot-types">${m.types.map(typePill).join("")}</div>` : ""}
-          ${sub ? `<div class="slot-sub">${sub}</div>` : ""}
-          ${m.evs ? `<div class="slot-sub">EVs ${esc(m.evs)}</div>` : ""}</div>
+        <div class="slot-id"><a class="slot-name" href="#pokemon/${m.species_key}">${esc(m.species)}</a>${m.level ? `<span class="slot-lv">Lv. ${m.level}</span>` : ""}
+          ${m.types && m.types.length ? `<div class="slot-types">${m.types.map(typePill).join("")}</div>` : ""}</div>
       </div>
-      <ul class="moves">${m.moves.map(mv => `<li><i class="tdot type-${esc(mv.type)}" title="${esc(mv.type)}"></i>${esc(mv.name)}</li>`).join("")}</ul>
-      ${m.default_moves && m.moves.length ? `<div class="slot-sub">Usual moves at this level</div>` : ""}
+      ${m.held_item ? `<div class="slot-held">${itemIcon(m.held_item)}<span>${esc(m.held_item)}</span></div>` : ""}
+      ${extras ? `<div class="slot-sub">${extras}</div>` : ""}
+      ${m.evs ? `<div class="slot-sub">EVs ${esc(m.evs)}</div>` : ""}
+      ${m.moves.length ? moveList(m.moves) : ""}
     </div>`;
   }
 
-  function trainerCard(t, key = false) {
-    return `<article class="trainer ${key ? "key" : ""}" id="tr-${esc(t.id)}">
-      <div class="tr-head">
-        <div><span class="tr-class">${esc(t.class)}</span><span class="tr-name">${esc(t.name)}</span></div>
-        <div class="chips">
-          ${t.postgame ? '<span class="chip buoy">Postgame</span>' : ""}
-          ${t.badge_label ? `<span class="chip sand">${esc(t.badge_label)}</span>` : ""}
-          ${t.specialty ? typePill(t.specialty.split(" ")[0]) : ""}
-          ${t.role ? `<span class="chip">${esc(t.role)}</span>` : ""}
-          ${t.is_double ? '<span class="chip">Double battle</span>' : ""}
-        </div>
-      </div>
-      <div class="tr-facts">
-        ${t.map_name ? `<span>At <a href="#location/${t.map}">${esc(t.map_name)}</a></span>` : ""}
-        <span>Strongest <b>Lv. ${t.ace_level}</b></span>
-        ${t.prize_money ? `<span>Prize <b>${money(t.prize_money)}</b></span>` : ""}
-        ${t.reward ? `<span>Reward <b>${esc(t.reward)}</b></span>` : ""}
-      </div>
-      <div class="party">${t.party.map(monSlot).join("")}</div>
-      ${t.rematches && t.rematches.length ? `<details class="rematch"><summary>VS Seeker rematches (${t.rematches.length})</summary>
+  function trainerCard(t, key = false, num = 0) {
+    const allDefault = t.party.length && t.party.every(m => m.default_moves);
+    const chips = [t.postgame ? '<span class="chip buoy">Postgame</span>' : "", t.badge_label ? `<span class="chip sand">${esc(t.badge_label)}</span>` : "",
+      t.specialty ? typePill(t.specialty.split(" ")[0]) : "", t.role ? `<span class="chip">${esc(t.role)}</span>` : "",
+      t.is_double ? '<span class="chip">Double battle</span>' : ""].join("");
+    const rem = t.rematches && t.rematches.length ? `<details class="rematch"><summary>VS Seeker rematches (${t.rematches.length})</summary>
         ${t.rematches.map(r => hidden(r) ? `<p class="muted">${esc(r.label)}: hidden until spoilers are on.</p>` : `
           <h4>${esc(r.label)}${r.badge >= 9 ? ' <span class="chip buoy">Postgame</span>' : ""} <small class="muted">strongest Lv. ${r.ace_level}</small></h4>
           <div class="party">${r.party.map(monSlot).join("")}</div>`).join("")}
-      </details>` : ""}
-      ${t.prep_tip ? `<div class="note"><b>How to prepare.</b> ${esc(t.prep_tip)}</div>` : ""}
+      </details>` : "";
+    const prep = t.prep_tip ? `<div class="note"><b>How to prepare.</b> ${esc(t.prep_tip)}</div>` : "";
+    if (!key) return `<article class="trainer row" id="tr-${esc(t.id)}">
+      <div class="tr-who">
+        ${num ? `<span class="tr-num" title="Number ${num} on the map">${num}</span>` : ""}
+        ${trainerImg(t)}
+        <div class="tr-id"><span class="tr-class">${esc(t.class)}</span><span class="tr-name">${esc(t.name)}</span>
+        ${t.prize_money ? `<span class="tr-prize">Prize <b>${money(t.prize_money)}</b></span>` : ""}
+        ${chips ? `<div class="chips">${chips}</div>` : ""}
+        ${allDefault ? `<span class="tr-note">Usual moves for their level</span>` : ""}</div>
+      </div>
+      <div class="tr-body"><div class="party">${t.party.map(monSlot).join("")}</div>${usesLine(t)}${rem}${prep}</div>
+    </article>`;
+    return `<article class="trainer key" id="tr-${esc(t.id)}">
+      <div class="tr-top">
+        ${trainerImg(t, "tr-pic big")}
+        <div class="tr-top-main">
+          <div class="tr-head">
+            <div><span class="tr-class">${esc(t.class)}</span><span class="tr-name">${esc(t.name)}</span></div>
+            <div class="chips">${chips}</div>
+          </div>
+          <div class="tr-facts">
+            ${t.map_name ? `<span>At <a href="#location/${t.map}">${esc(t.map_name)}</a></span>` : ""}
+            <span>Strongest <b>Lv. ${t.ace_level}</b></span>
+            ${t.prize_money ? `<span>Prize <b>${money(t.prize_money)}</b></span>` : ""}
+            ${t.reward ? `<span>Reward <b>${esc(t.reward)}</b></span>` : ""}
+          </div>
+          ${usesLine(t)}
+          ${allDefault ? `<div class="tr-note">Usual moves for their level</div>` : ""}
+        </div>
+      </div>
+      <div class="party">${t.party.map(monSlot).join("")}</div>
+      ${rem}${prep}
     </article>`;
   }
 
@@ -1621,6 +1703,23 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     return l ? l.id : id;
   }
 
+  function trainerPin(t, n, mw, mh) {
+    const { x, y, sight, move } = t.pos;
+    const pct = (v, m) => (v / m * 100).toFixed(2) + "%";
+    const D = { DOWN: [0, 1], UP: [0, -1], LEFT: [-1, 0], RIGHT: [1, 0] };
+    let dirs = [];
+    if (/^FACE_/.test(move)) dirs = move.slice(5).split("_").filter(w => D[w]);
+    else if (/LOOK_AROUND|ROTATE/.test(move)) dirs = Object.keys(D);
+    if (!/^(FACE_|LOOK_AROUND|ROTATE)/.test(move)) dirs = [];
+    const cones = (t.pos.trainer && sight > 0) ? dirs.map(d => {
+      const [dx, dy] = D[d];
+      const x0 = dx < 0 ? x - sight : dx > 0 ? x + 1 : x, y0 = dy < 0 ? y - sight : dy > 0 ? y + 1 : y;
+      const w = dx ? sight : 1, h = dy ? sight : 1;
+      return `<span class="tr-sight" data-t="${esc(t.id)}" style="left:${pct(x0, mw)};top:${pct(y0, mh)};width:${pct(w, mw)};height:${pct(h, mh)}"></span>`;
+    }).join("") : "";
+    return cones + `<span class="tr-pin" data-t="${esc(t.id)}" style="left:${pct(x + 0.5, mw)};top:${pct(y + 0.5, mh)}" title="${n}. ${esc(t.class)} ${esc(t.name)}" onclick="event.stopPropagation();goTrainer('${esc(t.id)}')">${n}</span>`;
+  }
+
   function renderLocation(id, params) {
     const l = locById[resolveLoc(id)];
     if (!l) { app.innerHTML = `<p class="empty">That place isn't in this guide. <a href="#locations">Back to places</a></p>`; return; }
@@ -1628,6 +1727,9 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     if (hidden(l)) { app.innerHTML = `<a class="back" href="#locations">‹ Places</a>` + spoilerBanner(`This place`); return; }
     const gifts = l.gifts.filter(g => !hidden(g));
     const trainers = l.trainers.filter(t => !hidden(t));
+    let trN = 0;
+    const trNum = {};
+    trainers.forEach(t => { if (t.pos && t.map === l.id && l.map_size) trNum[t.id] = ++trN; });
     const trades = l.trades.filter(tr => !hidden(tr));
     const conns = l.connections.filter(c => !locHidden(c.map));
     const prevStop = l.prev_stop && !locHidden(l.prev_stop.map) ? l.prev_stop : null;
@@ -1682,8 +1784,9 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
           return `<div class="map-pins-wrap">
             <a class="map-frame" onclick="zoomMap('${l.map_image}')"><img src="${l.map_image}" alt="Map of ${esc(l.name)}" onerror="this.closest('.map-pins-wrap').style.display='none'" />
             ${pins.map(i => `<span class="map-pin ${i.kind === "Hidden Item" ? "hid" : ""}" style="left:${((i.coords[0] + 0.5) / mw * 100).toFixed(2)}%;top:${((i.coords[1] + 0.5) / mh * 100).toFixed(2)}%" title="${esc(i.name)}${i.kind === "Hidden Item" ? " (hidden)" : ""}"></span>`).join("")}
+            ${l.map_size ? trainers.filter(t => trNum[t.id]).map(t => trainerPin(t, trNum[t.id], mw, mh)).join("") : ""}
             ${l.map_size ? places.map(p => `<span class="place-pin" style="background:${placeColor(p.kind)};left:${((p.coords[0] + 0.5) / mw * 100).toFixed(2)}%;top:${((p.coords[1] + 0.5) / mh * 100).toFixed(2)}%" title="${p.n}. ${esc(p.name)}" data-n="${p.n}" onclick="event.stopPropagation();litPlace(${p.n},true)">${p.n}</span>`).join("") : ""}</a>
-            ${(pins.length || places.length) ? `<div class="map-key" style="margin-top:6px">${places.length ? `<span><i class="dot" style="background:#D94F4F"></i>Pokémon Center</span><span><i class="dot" style="background:#3F7FD9"></i>Shop</span><span><i class="dot" style="background:#8A5CD1"></i>Gym</span><span><i class="dot" style="background:#2E9E8F"></i>Gift, trade or service</span><span><i class="dot" style="background:#6B7A90"></i>Entrance</span>` : ""}${pins.length ? `<span><i class="dot" style="background:#F2C14E"></i>Item ball</span><span><i class="dot" style="background:#E0607E"></i>Hidden item</span>` : ""}</div>` : ""}
+            ${(pins.length || places.length || trN) ? `<div class="map-key" style="margin-top:6px">${places.length ? `<span><i class="dot" style="background:#D94F4F"></i>Pokémon Center</span><span><i class="dot" style="background:#3F7FD9"></i>Shop</span><span><i class="dot" style="background:#8A5CD1"></i>Gym</span><span><i class="dot" style="background:#2E9E8F"></i>Gift, trade or service</span><span><i class="dot" style="background:#6B7A90"></i>Entrance</span>` : ""}${pins.length ? `<span><i class="dot" style="background:#F2C14E"></i>Item ball</span><span><i class="dot" style="background:#E0607E"></i>Hidden item</span>` : ""}${trN ? `<span><i class="tr-key"></i>Trainer and what they see</span>` : ""}</div>` : ""}
           </div>`; })()}
         ${places.length ? `<section id="sec-places"><h2>What's here</h2><ol class="places">${places.map(p => `<li data-n="${p.n}" tabindex="0" onmouseenter="litPlace(${p.n})" onfocus="litPlace(${p.n})" onclick="litPlace(${p.n})"><span class="num" style="background:${placeColor(p.kind)}">${p.n}</span><span><b>${p.link ? `<a href="#location/${p.link}">${esc(p.name)}</a>` : esc(p.name)}</b><small>${esc(p.note)}</small></span></li>`).join("")}</ol></section>` : ""}
       </div>
@@ -1702,14 +1805,14 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
           </table></div>`).join("")}
       </section>` : ""}
 
-      ${trainers.length ? `<section class="section" id="sec-trainers"><h2>Trainers</h2>${trainers.map(t => trainerCard(t)).join("")}</section>` : ""}
+      ${trainers.length ? `<section class="section" id="sec-trainers"><h2>Trainers</h2>${trN ? `<p class="muted small">Numbers match the trainers on the map. Shaded tiles show what each trainer can see.</p>` : ""}${trainers.map(t => trainerCard(t, false, trNum[t.id] || 0)).join("")}</section>` : ""}
 
       ${(l.items.length || gifts.length || trades.length) ? `<section class="section" id="sec-items"><h2>Items and gifts</h2>
         ${gifts.map(g => `<p class="gift-line"><span class="chip kelp">Gift Pokémon</span> ${monLink(g.species_key, g.species)} ${esc(g.method)}</p>`).join("")}
         ${trades.map(tr => `<p class="gift-line"><span class="chip">Trade</span> Give ${tr.request_species ? monLink(tr.request_species, tr.request_name) : `<b>${esc(tr.request_name)}</b>`}, get ${monLink(tr.receive_species, tr.receive_name)}${tr.nickname ? ` named ${esc(tr.nickname)}` : ""}${tr.held_item_name ? `, holding <b>${esc(tr.held_item_name)}</b>` : ""}, from ${esc(tr.ot_name)}.</p>`).join("")}
         ${l.items.length ? `<div class="panel table-wrap" style="margin-top:10px"><table>
           <thead><tr><th>Item</th><th class="num">Qty</th><th>How</th><th>What it does</th></tr></thead>
-          <tbody>${l.items.map(i => `<tr><td><b>${esc(i.name)}</b></td><td class="num">${i.qty}</td><td>${esc(i.kind)}${i.coords ? ` <small>at ${i.coords[0]}, ${i.coords[1]}</small>` : ""}</td><td class="muted">${esc(i.description)}</td></tr>`).join("")}</tbody>
+          <tbody>${l.items.map(i => `<tr><td class="item-cell">${itemIcon(i.name)}<b>${esc(i.name)}</b></td><td class="num">${i.qty}</td><td>${esc(i.kind)}${i.coords ? ` <small>at ${i.coords[0]}, ${i.coords[1]}</small>` : ""}</td><td class="muted">${esc(i.description)}</td></tr>`).join("")}</tbody>
         </table></div>` : ""}
       </section>` : ""}
 
@@ -1731,7 +1834,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     return `<div class="panel shop">
       <h3>${sh.parent_map ? `<a href="#location/${sh.parent_map}">${esc(sh.name)}</a>` : esc(sh.name)}</h3>
       ${sh.act ? `<div class="sub">${esc(sh.act)}, ${sh.badge === 0 ? "from the start" : `after ${sh.badge} badge${sh.badge === 1 ? "" : "s"}`}</div>` : ""}
-      <table><tbody>${sh.stock.map(i => `<tr ${hiName && i.name === hiName ? 'style="background:var(--sand-soft)"' : ""}><td><b>${esc(i.name)}</b><span class="desc">${esc(i.description)}</span></td><td class="num">${money(i.price, sh.currency || "₽")}</td></tr>`).join("")}</tbody></table>
+      <table><tbody>${sh.stock.map(i => `<tr ${hiName && i.name === hiName ? 'style="background:var(--sand-soft)"' : ""}><td><span class="item-cell">${itemIcon(i.name)}<b>${esc(i.name)}</b></span><span class="desc">${esc(i.description)}</span></td><td class="num">${money(i.price, sh.currency || "₽")}</td></tr>`).join("")}</tbody></table>
     </div>`;
   }
 
@@ -1815,7 +1918,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
             </section>
             <section class="section"><h2>Find it <small>${pick.length} place${pick.length === 1 ? "" : "s"}</small></h2>
               ${pick.length ? `<div class="panel table-wrap"><table><thead><tr><th>Item</th><th class="num">Qty</th><th>How</th><th>Where</th></tr></thead><tbody>
-                ${pick.map(i => `<tr><td><b>${esc(i.name)}</b></td><td class="num">${i.qty}</td><td>${esc(i.kind)}</td><td><a href="#location/${i.parent_map}">${esc(i.map_name)}</a>${i.coords ? ` <small>at ${i.coords[0]}, ${i.coords[1]}</small>` : ""}</td></tr>`).join("")}
+                ${pick.map(i => `<tr><td class="item-cell">${itemIcon(i.name)}<b>${esc(i.name)}</b></td><td class="num">${i.qty}</td><td>${esc(i.kind)}</td><td><a href="#location/${i.parent_map}">${esc(i.map_name)}</a>${i.coords ? ` <small>at ${i.coords[0]}, ${i.coords[1]}</small>` : ""}</td></tr>`).join("")}
               </tbody></table></div>` : `<p class="empty">It isn't lying around anywhere.</p>`}
             </section>
             ${tm.length ? `<section class="section"><h2>TMs</h2><div class="panel table-wrap"><table><tbody>${tm.map(t => `<tr><td><b>${esc(t.code)}</b></td><td>${esc(t.move_name)}</td><td>${typePill(t.type)}</td><td><a href="#location/${t.map}">${esc(t.map_name)}</a> <small>${esc(t.method)}</small></td></tr>`).join("")}</tbody></table></div></section>` : ""}
@@ -1840,7 +1943,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
           const q = document.getElementById("tm-q").value.trim().toLowerCase();
           const rows = G.tms.map((t, idx) => ({ t, idx })).filter(({ t }) => !tmHidden(t)).filter(({ t }) => !q || t.code.toLowerCase().includes(q) || t.move_name.toLowerCase().includes(q) || t.type.toLowerCase() === q);
           document.getElementById("tm-body").innerHTML = rows.map(({ t, idx }) => `<tr>
-            <td><b>${esc(t.code)}</b></td><td><b>${esc(t.move_name)}</b></td><td>${typePill(t.type)}</td><td>${catPill(t.category)}</td>
+            <td class="item-cell">${tmIcon(t.type)}<b>${esc(t.code)}</b></td><td><b>${esc(t.move_name)}</b></td><td>${typePill(t.type)}</td><td>${catPill(t.category)}</td>
             <td class="num">${t.power || ""}</td><td class="num">${t.accuracy || ""}</td>
             <td><a href="#location/${t.map}">${esc(t.map_name)}</a><br><small>${esc(t.method)}</small></td>
             <td><button type="button" class="btn ghost small" data-x="${idx}" aria-expanded="false">${t.compatible.filter(k => !monHidden(k)).length} Pokémon</button></td>
@@ -1878,7 +1981,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
           const rows = G.items.filter(i => (!hidden(i)) && (!kind || i.kind === kind) && (!q || i.name.toLowerCase().includes(q) || i.map_name.toLowerCase().includes(q)));
           document.getElementById("it-count").textContent = `${rows.length} shown`;
           document.getElementById("it-body").innerHTML = rows.map(i => `<tr>
-            <td><b>${esc(i.name)}</b></td><td class="num">${i.qty}</td>
+            <td class="item-cell">${itemIcon(i.name)}<b>${esc(i.name)}</b></td><td class="num">${i.qty}</td>
             <td>${esc(i.kind)}${i.coords ? ` <small>at ${i.coords[0]}, ${i.coords[1]}</small>` : ""}</td>
             <td><a href="#location/${i.parent_map}">${esc(i.map_name)}</a></td>
             <td class="muted">${esc(i.description)}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">No item matches.</td></tr>`;
