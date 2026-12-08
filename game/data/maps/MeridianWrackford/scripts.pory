@@ -115,12 +115,12 @@ script MeridianWrackford_FlyRival {
 
 script(local) MeridianWrackford_FlyRivalGive {
     if (flag(FLAG_MERIDIAN_FLY_RECEIVED)) {
-        msgbox(format("{RIVAL}: Try it! Lycanroc wants to see something fly that isn't a Wingull."))
+        msgbox(format("{RIVAL}: Try it! Lycanroc wants to see something fly that isn't PIP."))
         releaseall
         end
     }
     if (var(VAR_TEMP_2) == 0) {
-        msgbox(format("{RIVAL}: {PLAYER}, you beat RENN?\pLycanroc saw you come out and nearly pulled my arm off!\pI've been running up and down the coast with my gauge records.\pA pilot at the dock gave me this so I'd stop wearing out my shoes.\pYou've got farther to go than me. Here!"))
+        msgbox(format("{RIVAL}: {PLAYER}, you beat RENN?\pLycanroc saw you come out and nearly pulled my arm off!\pI've been running up and down the coast so much, a pilot at the dock gave me this so I'd stop wearing out my shoes.\pBut you've got farther to go than me. Here! Don't argue. I promised your mom, remember?"))
     } else {
         msgbox(format("{RIVAL}: Made some room? Here, take it this time!"))
     }

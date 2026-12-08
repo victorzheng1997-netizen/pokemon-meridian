@@ -37,11 +37,11 @@ script MeridianColdrun_Pass {
 
 script MeridianColdrun_Finn {
     if (flag(FLAG_BADGE08_GET)) {
-        msgbox(format("Eight BADGES! COLDRUN PASS is open. I'm heading east to CROWN LANDING, and I bet I beat you there."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: Eight BADGES! COLDRUN PASS is open. I'm heading east to CROWN LANDING, and I bet I beat you there.\pLoser buys the Oran Berries!"), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)) {
-        msgbox(format("Ours missed a whole hour. MINA had water moving through it the whole time. How does a gauge forget that?"), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: MINA's water kept flowing right through the missing hour. A pencil beat VANE's whole machine! Ha!\pI'm writing that down. With a pencil."), MSGBOX_NPC)
     } else {
-        msgbox(format("I asked around. MINA keeps the ICEHOUSE log by hand, up the terraces.\pBet hers doesn't have any missing pages."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: I asked around. MINA keeps the ICEHOUSE records by hand, up the terraces.\pBet hers doesn't have any missing pages. …Bet it's frozen, though. Everything here is!"), MSGBOX_NPC)
     }
 }
 

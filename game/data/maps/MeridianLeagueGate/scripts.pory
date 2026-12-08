@@ -34,9 +34,9 @@ script MeridianLeagueGate_FinnApproach {
     }
     waitmovement(0)
     call(Meridian_PlayRivalEncounterMusic)
-    msgbox(format("{RIVAL}: Hear that? I used to write down the time before I even looked up.\pNow I wait to hear it again.\pOne more battle before the LEAGUE? Lycanroc and I want to see how far we've come."))
+    msgbox(format("{RIVAL}: Hear that? That's PIP! It hasn't stopped since the pier. PIP's loud now.\pPromise kept, so this one's just for fun. One more battle before the LEAGUE?\pHope you're ready!"))
     trainerbattle_no_intro(TRAINER_MERIDIAN_FINN_SUMMIT, MeridianLeagueGate_FinnLost)
-    msgbox(format("{RIVAL}: I still want to win. I think I always will.\pBut I'm glad it was you on the other side. Go on. I'll listen for you."))
+    msgbox(format("{RIVAL}: I still want to win. I think I always will.\pBut I'm glad it was you on the other side. Go on. PIP and I will be cheering. Loudly."))
     closemessage
 
     // Move to the same place after every lane so Continue restores the scene.
@@ -55,14 +55,14 @@ script MeridianLeagueGate_FinnApproach {
 }
 
 text MeridianLeagueGate_FinnLost {
-    format("Hear that, Lycanroc? We came a long way.")
+    format("Hear that, PIP? We came a long way.")
 }
 
 script MeridianLeagueGate_Finn {
     if (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)) {
-        msgbox(format("{RIVAL}: Did you see that huge green shape come down on the headland?\pEven my team went still.\pThe wild Wingull call every few minutes now. Go on, {PLAYER}."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: That green dragon is in my notebook now. Page one hundred and something.\pGo on, {PLAYER}. Go be CHAMPION."), MSGBOX_NPC)
     } else {
-        msgbox(format("{RIVAL}: The wild Wingull call every few minutes, and my Pelipper answers every time. I'll be here a while."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: PIP calls to every Wingull that flies over. I'll be here a while."), MSGBOX_NPC)
     }
 }
 

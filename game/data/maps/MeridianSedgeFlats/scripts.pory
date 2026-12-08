@@ -14,7 +14,7 @@ script MeridianSedgeFlats_Finn {
         if (var(VAR_MERIDIAN_POSTGAME_GAUGES) == MERIDIAN_SURVEY_ALL_GAUGES) {
             msgbox(format("{RIVAL}: All eight already? Hurry and show LARCH! I think I'll stay a while. The flats feel nice when the air is this calm."), MSGBOX_NPC)
         } else {
-            msgbox(format("{RIVAL}: Hey, {PLAYER}, back on my old route? Look how clear the water is. I can count every stone!\pThe old tide gauge is just up the track. I'll keep watch here."), MSGBOX_NPC)
+            msgbox(format("{RIVAL}: Hey, {PLAYER}, back on my old route? Look how clear the water is. I can count every stone!\pThe old tide machine is just up the track. I'll keep watch here."), MSGBOX_NPC)
         }
         end
     }
@@ -23,14 +23,14 @@ script MeridianSedgeFlats_Finn {
     }
     trainerbattle_single(TRAINER_MERIDIAN_FINN_REMATCH, MeridianSedgeFlats_FinnIntro, MeridianSedgeFlats_FinnLost, MeridianSedgeFlats_FinnWon)
     if (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
-        msgbox(format("{RIVAL}: They took a working paper drum from here, too? I put my name on this station. I was proud of it.\pI'm going back through my old gauge records. I need to see what I missed."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: They took a working paper roll from here, too? I put my name on this station. I was proud of it.\pI'm going back through my whole notebook. I need to see what I missed."), MSGBOX_NPC)
     } else {
-        msgbox(format("{RIVAL}: Take the receipt east to the KILN SHED in CINDER QUAY.\pShh… the gauge needle's about to move. I want to see if my timing's right."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: Take the receipt east to the KILN SHED in CINDER QUAY.\pShh… the pen's about to move. If anyone comes near this machine, PIP and I will… well, PIP will stare at them. Hard."), MSGBOX_NPC)
     }
 }
 
 script MeridianSedgeFlats_FinnWon {
-    msgbox(format("{RIVAL}: All right, you win. You get first look at the KILN SHED records. Head east to CINDER QUAY.\pI'm staying till this needle moves. I want to see it myself."))
+    msgbox(format("{RIVAL}: All right, you win. Fair and square. You get first look at the KILN SHED records. Head east to CINDER QUAY.\pI'm staying right here till that pen moves again. Nobody's touching my station twice!"))
     applymovement(LOCALID_MERIDIAN_FINN_REMATCH, moves(walk_up, face_down))
     waitmovement(0)
     setobjectxyperm(LOCALID_MERIDIAN_FINN_REMATCH, 21, 11)
@@ -39,19 +39,19 @@ script MeridianSedgeFlats_FinnWon {
 }
 
 text MeridianSedgeFlats_FinnIntro {
-    format("{RIVAL}: {PLAYER}! You beat ISLA? Rockruff, did you hear that? We've been out before breakfast every day.\pSomeone's swapping gauges on purpose? I've cleaned enough pens to know how easily they stick.\pAnyway, let's see if all those early mornings were worth it!")
+    format("{RIVAL}: {PLAYER}! You beat ISLA? Of course you did. That's going in the notebook too.\pBut forget that. Somebody swapped the paper roll in MY tide machine. My station! I check it every single morning!\pI'm so mad I could chew a rock. Rockruff, don't chew a rock.\pBattle me. I need to let off some steam!")
 }
 
 text MeridianSedgeFlats_RivalRematchIntro {
-    format("{RIVAL}: I was hoping you would ask. Ready for another round?")
+    format("{RIVAL}: Another round? I was hoping you'd ask!")
 }
 
 text MeridianSedgeFlats_FinnLost {
-    "You kept your footing that time!"
+    format("Okay… okay. Steam: let off.")
 }
 
 script MeridianSedgeFlats_GaugeSign {
-    msgbox("OLD TIDE GAUGE\nUp the short track", MSGBOX_SIGN)
+    msgbox("OLD TIDE MACHINE\nUp the short track", MSGBOX_SIGN)
 }
 
 script MeridianSedgeFlats_Gauge {
