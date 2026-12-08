@@ -91761,3 +91761,1330 @@ index 526fac13..6a176984 100644
                  "species": "SPECIES_BAGON"
                }
              ]
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 92809ae4..a7442011 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -9499,7 +9499,7 @@ Level: 43
+ Klang
+ Level: 45
+ 
+-Cradily
++Torkoal
+ Level: 47
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_RHO_CHAMPION ===
+@@ -9520,7 +9520,7 @@ Level: 54
+ Klinklang
+ Level: 56
+ 
+-Cradily
++Torkoal
+ Level: 58
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_THANE_GLACIER ===
+@@ -9531,13 +9531,13 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Cradily
++Breloom
+ Level: 43
+ 
+ Klang
+ Level: 45
+ 
+-Pawniard
++Machoke
+ Level: 47
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_THANE_CHAMPION ===
+@@ -9548,13 +9548,13 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Cradily
++Breloom
+ Level: 54
+ 
+ Klinklang
+ Level: 56
+ 
+-Kingambit
++Machamp
+ Level: 58
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_WREN_GLACIER ===
+@@ -9576,7 +9576,7 @@ Ability: Pressure
+ - Body Slam
+ - Screech
+ 
+-Yanmega
++Ninetales
+ Level: 47
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_WREN_CHAMPION ===
+@@ -9598,7 +9598,7 @@ Ability: Pressure
+ - Body Slam
+ - Screech
+ 
+-Yanmega
++Ninetales
+ Level: 58
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_AVERY_GLACIER ===
+@@ -10879,12 +10879,8 @@ Ability: Hyper Cutter
+ Drifblim
+ Level: 45
+ 
+-Yanmega
++Swellow
+ Level: 47
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+ 
+ === TRAINER_SOPHIA ===
+ Name: SOPHIA
+@@ -11025,12 +11021,8 @@ Ability: Hyper Cutter
+ Drifblim
+ Level: 56
+ 
+-Yanmega
++Swellow
+ Level: 58
+-- Air Slash
+-- Secret Power
+-- Steel Wing
+-- Quick Attack
+ 
+ === TRAINER_GRUNT_MT_PYRE_4 ===
+ Name: GRUNT
+@@ -11154,6 +11146,9 @@ Ability: Keen Eye
+ Gogoat
+ Level: 47
+ 
++Miltank
++Level: 46
++
+ === TRAINER_MERIDIAN_MOOR_GARTH_CHAMPION ===
+ Name: GARTH
+ Class: Pkmn Breeder
+@@ -11173,6 +11168,9 @@ Ability: Keen Eye
+ Gogoat
+ Level: 58
+ 
++Miltank
++Level: 57
++
+ === TRAINER_MERIDIAN_MOOR_CALLUM_GLACIER ===
+ Name: CALLUM
+ Class: Hiker
+@@ -11187,6 +11185,9 @@ Level: 45
+ Flygon
+ Level: 47
+ 
++Hariyama
++Level: 46
++
+ === TRAINER_GRUNT_MT_CHIMNEY_2 ===
+ Name: GRUNT
+ Class: Team Magma
+@@ -11214,6 +11215,9 @@ Level: 56
+ Flygon
+ Level: 58
+ 
++Hariyama
++Level: 57
++
+ === TRAINER_MERIDIAN_MOOR_ROAN_GLACIER ===
+ Name: ROAN
+ Class: Bird Keeper
+@@ -11238,6 +11242,9 @@ Ability: Intimidate
+ - Steel Wing
+ - Quick Attack
+ 
++Talonflame
++Level: 46
++
+ === TRAINER_NATE ===
+ Name: NATE
+ Class: Gentleman
+@@ -11430,6 +11437,9 @@ Ability: Intimidate
+ - Close Combat
+ - Quick Attack
+ 
++Talonflame
++Level: 57
++
+ === TRAINER_MERIDIAN_MOOR_MORAG_GLACIER ===
+ Name: MORAG
+ Class: Parasol Lady
+@@ -11454,6 +11464,9 @@ Ability: Natural Cure
+ - Shadow Ball
+ - Leech Seed
+ 
++Whimsicott
++Level: 46
++
+ === TRAINER_GRUNT_WEATHER_INST_5 ===
+ Name: GRUNT
+ Class: Team Aqua
+@@ -11520,6 +11533,9 @@ Ability: Natural Cure
+ - Shadow Ball
+ - Leech Seed
+ 
++Whimsicott
++Level: 57
++
+ === TRAINER_BRENDAN_RUSTBORO_TORCHIC ===
+ Name: BRENDAN
+ Class: Rival
+@@ -11622,6 +11638,9 @@ Ability: Sand Force
+ - Rock Slide
+ - Hone Claws
+ 
++Crustle
++Level: 46
++
+ === TRAINER_HALEY_1 ===
+ Name: HALEY
+ Class: Lass
+@@ -11663,6 +11682,9 @@ Ability: Sand Force
+ - Body Slam
+ - Hone Claws
+ 
++Crustle
++Level: 57
++
+ === TRAINER_VIVI ===
+ Name: VIVI
+ Class: Winstrate
+@@ -12138,6 +12160,9 @@ Ability: Thick Fat
+ - Crunch
+ - Swords Dance
+ 
++Kangaskhan
++Level: 46
++
+ === TRAINER_ERIC ===
+ Name: ERIC
+ Class: Hiker
+@@ -12179,6 +12204,9 @@ Ability: Thick Fat
+ - Body Slam
+ - Swords Dance
+ 
++Kangaskhan
++Level: 57
++
+ === TRAINER_MERIDIAN_CLOUDSTEP_TORIN_GLACIER ===
+ Name: TORIN
+ Class: Hiker
+@@ -12187,17 +12215,15 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Abomasnow
++Hariyama
+ Level: 45
+-Ability: Snow Warning
+-- Ice Punch
+-- Razor Leaf
+-- Strength
+-- Ice Shard
+ 
+ Flygon
+ Level: 47
+ 
++Torkoal
++Level: 46
++
+ === TRAINER_MIKE_2 ===
+ Name: MIKE
+ Class: Hiker
+@@ -12519,17 +12545,15 @@ Gender: Male
+ Music: Hiker
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Abomasnow
++Hariyama
+ Level: 56
+-Ability: Snow Warning
+-- Ice Punch
+-- Razor Leaf
+-- Body Slam
+-- Ice Shard
+ 
+ Flygon
+ Level: 58
+ 
++Torkoal
++Level: 57
++
+ === TRAINER_MERIDIAN_CLOUDSTEP_MAEVE_GLACIER ===
+ Name: MAEVE
+ Class: Pkmn Ranger
+@@ -12544,6 +12568,9 @@ Level: 45
+ Mawile
+ Level: 47
+ 
++Breloom
++Level: 46
++
+ === TRAINER_MERIDIAN_CLOUDSTEP_MAEVE_CHAMPION ===
+ Name: MAEVE
+ Class: Pkmn Ranger
+@@ -12558,6 +12585,9 @@ Level: 56
+ Mawile
+ Level: 58
+ 
++Breloom
++Level: 57
++
+ === TRAINER_FLINT ===
+ Name: FLINT
+ Class: Camper
+@@ -12978,6 +13008,9 @@ Ability: Ice Body
+ - Water Pulse
+ - Harden
+ 
++Scolipede
++Level: 46
++
+ === TRAINER_MERIDIAN_CLOUDSTEP_LEIF_CHAMPION ===
+ Name: LEIF
+ Class: Pkmn Ranger
+@@ -12997,6 +13030,9 @@ Ability: Ice Body
+ - Water Pulse
+ - Harden
+ 
++Scolipede
++Level: 57
++
+ === TRAINER_MERIDIAN_CLOUDSTEP_SONJA_GLACIER ===
+ Name: SONJA
+ Class: Cooltrainer
+@@ -13005,17 +13041,15 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Abomasnow
++Flareon
+ Level: 45
+-Ability: Snow Warning
+-- Ice Punch
+-- Razor Leaf
+-- Strength
+-- Ice Shard
+ 
+ Mismagius
+ Level: 47
+ 
++Medicham
++Level: 46
++
+ === TRAINER_MERIDIAN_CLOUDSTEP_SONJA_CHAMPION ===
+ Name: SONJA
+ Class: Cooltrainer
+@@ -13024,17 +13058,15 @@ Gender: Female
+ Music: Cool
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Abomasnow
++Flareon
+ Level: 56
+-Ability: Snow Warning
+-- Ice Punch
+-- Razor Leaf
+-- Body Slam
+-- Ice Shard
+ 
+ Mismagius
+ Level: 58
+ 
++Medicham
++Level: 57
++
+ === TRAINER_MERIDIAN_COLDRUN_PASS_SANDER_GLACIER ===
+ Name: SANDER
+ Class: Cooltrainer
+@@ -13099,6 +13131,9 @@ Level: 61
+ - Earthquake
+ - Iron Defense
+ 
++Golem
++Level: 60
++
+ === TRAINER_MERIDIAN_COLDRUN_PASS_BJORN_CHAMPION ===
+ Name: BJORN
+ Class: Hiker
+@@ -13122,6 +13157,9 @@ Level: 63
+ - Strength
+ - Iron Defense
+ 
++Golem
++Level: 62
++
+ === TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID_GLACIER ===
+ Name: SIGRID
+ Class: Expert
+@@ -13136,6 +13174,9 @@ Level: 59
+ Mismagius
+ Level: 61
+ 
++Houndoom
++Level: 60
++
+ === TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID_CHAMPION ===
+ Name: SIGRID
+ Class: Expert
+@@ -13150,6 +13191,9 @@ Level: 61
+ Mismagius
+ Level: 63
+ 
++Houndoom
++Level: 62
++
+ === TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS_GLACIER ===
+ Name: MAGNUS
+ Class: Bird Keeper
+@@ -13223,6 +13267,9 @@ Ability: Thick Fat
+ - Strength
+ - Bulk Up
+ 
++Hitmontop
++Level: 60
++
+ === TRAINER_JOHN_AND_JAY_1 ===
+ Name: JOHN & JAY
+ Class: Old Couple
+@@ -13367,6 +13414,9 @@ Ability: Thick Fat
+ - Earthquake
+ - Bulk Up
+ 
++Hitmontop
++Level: 62
++
+ === TRAINER_LILA_AND_ROY_1 ===
+ Name: LILA & ROY
+ Class: Sis And Bro
+@@ -13605,6 +13655,9 @@ Ability: Thick Fat
+ - Crunch
+ - Swords Dance
+ 
++Golduck
++Level: 62
++
+ === TRAINER_MERIDIAN_HUSH_EBB_CHAMPION ===
+ Name: EBB
+ Class: Swimmer M
+@@ -13624,6 +13677,9 @@ Ability: Thick Fat
+ - Body Slam
+ - Swords Dance
+ 
++Golduck
++Level: 64
++
+ === TRAINER_MERIDIAN_HUSH_DANE_GLACIER ===
+ Name: DANE
+ Class: Fisherman
+@@ -13643,6 +13699,9 @@ Ability: Storm Drain
+ - Strength
+ - Harden
+ 
++Sharpedo
++Level: 62
++
+ === TRAINER_MERIDIAN_HUSH_DANE_CHAMPION ===
+ Name: DANE
+ Class: Fisherman
+@@ -13662,6 +13721,9 @@ Ability: Storm Drain
+ - Sludge Bomb
+ - Harden
+ 
++Sharpedo
++Level: 64
++
+ === TRAINER_MERIDIAN_HUSH_MIRA_GLACIER ===
+ Name: MIRA
+ Class: Swimmer F
+@@ -13676,6 +13738,9 @@ Level: 61
+ Kingdra
+ Level: 63
+ 
++Azumarill
++Level: 62
++
+ === TRAINER_MERIDIAN_HUSH_MIRA_CHAMPION ===
+ Name: MIRA
+ Class: Swimmer F
+@@ -13690,6 +13755,9 @@ Level: 63
+ Kingdra
+ Level: 65
+ 
++Azumarill
++Level: 64
++
+ === TRAINER_TYRON ===
+ Name: TYRON
+ Class: Camper
+@@ -13758,9 +13826,12 @@ Ability: Strong Jaw
+ - Jaw Lock
+ - Rock Polish
+ 
+-Starmie
++Milotic
+ Level: 63
+ 
++Clawitzer
++Level: 62
++
+ === TRAINER_MERIDIAN_HUSH_BREA_CHAMPION ===
+ Name: BREA
+ Class: Swimmer F
+@@ -13788,9 +13859,12 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Lapras
+ Level: 63
+ 
+-Starmie
++Poliwrath
+ Level: 63
+ 
++Mantine
++Level: 62
++
+ === TRAINER_MERIDIAN_HUSH_NOAM_CHAMPION ===
+ Name: NOAM
+ Class: Swimmer M
+@@ -13859,6 +13933,9 @@ Ability: Sniper
+ - Focus Energy
+ - Yawn
+ 
++Seismitoad
++Level: 68
++
+ === TRAINER_MERIDIAN_STRAIT_TAVIS_CHAMPION ===
+ Name: TAVIS
+ Class: Fisherman
+@@ -13878,6 +13955,9 @@ Ability: Sniper
+ - Body Slam
+ - Yawn
+ 
++Seismitoad
++Level: 70
++
+ === TRAINER_GRUNT_MAGMA_HIDEOUT_1 ===
+ Name: GRUNT
+ Class: Team Magma
+@@ -14138,6 +14218,9 @@ Ability: Strong Jaw
+ Vaporeon
+ Level: 71
+ 
++Toxapex
++Level: 70
++
+ === TRAINER_MAXIE_MOSSDEEP ===
+ Name: MAXIE
+ Class: Magma Leader
+@@ -14179,6 +14262,9 @@ Ability: Strong Jaw
+ Vaporeon
+ Level: 73
+ 
++Toxapex
++Level: 72
++
+ === TRAINER_MERIDIAN_STRAIT_NAIA_GLACIER ===
+ Name: NAIA
+ Class: Swimmer F
+@@ -14198,6 +14284,9 @@ Ability: Intimidate
+ Starmie
+ Level: 70
+ 
++Milotic
++Level: 69
++
+ === TRAINER_ANDRES_1 ===
+ Name: ANDRES
+ Class: Ruin Maniac
+@@ -14413,6 +14502,9 @@ Ability: Volt Absorb
+ - Secret Power
+ - Confuse Ray
+ 
++Sharpedo
++Level: 68
++
+ === TRAINER_MERIDIAN_VR_MARL_CHAMPION ===
+ Name: MARL
+ Class: Fisherman
+@@ -14437,6 +14529,9 @@ Ability: Volt Absorb
+ - Take Down
+ - Confuse Ray
+ 
++Sharpedo
++Level: 70
++
+ === TRAINER_MERIDIAN_VR_NELL_GLACIER ===
+ Name: NELL
+ Class: Bird Keeper
+@@ -14456,6 +14551,9 @@ Ability: Natural Cure
+ - Body Slam
+ - Roost
+ 
++Staraptor
++Level: 69
++
+ === TRAINER_MERIDIAN_VR_NELL_CHAMPION ===
+ Name: NELL
+ Class: Bird Keeper
+@@ -14475,6 +14573,9 @@ Ability: Natural Cure
+ - Moonblast
+ - Take Down
+ 
++Staraptor
++Level: 71
++
+ === TRAINER_MERIDIAN_VR_GARRAN_GLACIER ===
+ Name: GARRAN
+ Class: Black Belt
+@@ -14548,6 +14649,9 @@ Ability: Pressure
+ - Thunder Punch
+ - Will-O-Wisp
+ 
++Chandelure
++Level: 70
++
+ === TRAINER_MERIDIAN_VR_VERA_CHAMPION ===
+ Name: VERA
+ Class: Hex Maniac
+@@ -14567,6 +14671,9 @@ Ability: Pressure
+ - Body Slam
+ - Will-O-Wisp
+ 
++Chandelure
++Level: 72
++
+ === TRAINER_MERIDIAN_HALL_GEMMA ===
+ Name: GEMMA
+ Class: Leader
+@@ -18660,12 +18767,8 @@ Level: 47
+ Beartic
+ Level: 47
+ 
+-Mamoswine
++Arcanine
+ Level: 48
+-Ability: Thick Fat
+-- Ice Fang
+-- Ice Shard
+-- Mud-Slap
+ 
+ === TRAINER_MERIDIAN_GYM_RUE ===
+ Name: RUE
+@@ -19955,9 +20058,12 @@ AI: Basic Trainer
+ Klang
+ Level: 46
+ 
+-Pelipper
++Swanna
+ Level: 47
+ 
++Heracross
++Level: 46
++
+ === TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_02 ===
+ Name: ANWEN
+ Class: Bird Keeper
+@@ -19972,6 +20078,9 @@ Level: 46
+ Emolga
+ Level: 47
+ 
++Togekiss
++Level: 46
++
+ === TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_03 ===
+ Name: LINET
+ Class: Cooltrainer
+@@ -19986,6 +20095,9 @@ Level: 46
+ Manectric
+ Level: 47
+ 
++Gallade
++Level: 46
++
+ === TRAINER_MERIDIAN_LENGTH_STATION_CREW_01 ===
+ Name: BRYNNA
+ Class: Sluice Worker
+@@ -20053,7 +20165,7 @@ AI: Basic Trainer
+ Coalossal
+ Level: 48
+ 
+-Walrein
++Houndoom
+ Level: 49
+ 
+ === TRAINER_MERIDIAN_LENGTH_STATION_CREW_06 ===
+@@ -20064,7 +20176,7 @@ Gender: Female
+ Music: Aqua
+ AI: Basic Trainer
+ 
+-Vanilluxe
++Hitmontop
+ Level: 49
+ 
+ Abomasnow
+@@ -20078,7 +20190,7 @@ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+ 
+-Magnezone
++Eelektross
+ Level: 49
+ 
+ Lanturn
+@@ -20098,6 +20210,9 @@ Level: 48
+ Furret
+ Level: 49
+ 
++Sylveon
++Level: 48
++
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_02 ===
+ Name: IVAR
+ Class: Hiker
+@@ -20112,6 +20227,9 @@ Level: 48
+ Aggron
+ Level: 49
+ 
++Ursaring
++Level: 48
++
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_03 ===
+ Name: SIGNE
+ Class: Cooltrainer
+@@ -20123,9 +20241,12 @@ AI: Basic Trainer
+ Vanilluxe
+ Level: 49
+ 
+-Glalie
++Azumarill
+ Level: 49
+ 
++Magmortar
++Level: 48
++
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_04 ===
+ Name: NILS
+ Class: Camper
+@@ -20137,9 +20258,12 @@ AI: Basic Trainer
+ Walrein
+ Level: 49
+ 
+-Mamoswine
++Camerupt
+ Level: 50
+ 
++Pinsir
++Level: 49
++
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_05 ===
+ Name: ASTA
+ Class: Picnicker
+@@ -20151,9 +20275,12 @@ AI: Basic Trainer
+ Roserade
+ Level: 49
+ 
+-Weavile
++Ninetales
+ Level: 50
+ 
++Vespiquen
++Level: 49
++
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_06 ===
+ Name: TORBEN
+ Class: Hiker
+@@ -20162,12 +20289,15 @@ Gender: Male
+ Music: Male
+ AI: Basic Trainer
+ 
+-Aggron
++Golem
+ Level: 49
+ 
+-Mamoswine
++Machamp
+ Level: 50
+ 
++Rhyperior
++Level: 49
++
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_07 ===
+ Name: LINNEA
+ Class: Cooltrainer
+@@ -20176,12 +20306,15 @@ Gender: Female
+ Music: Female
+ AI: Basic Trainer
+ 
+-Walrein
++Gallade
+ Level: 49
+ 
+ Glalie
+ Level: 50
+ 
++Arcanine
++Level: 49
++
+ === TRAINER_MERIDIAN_LENGTH_FROSTLINE_08 ===
+ Name: KJELL
+ Class: Cooltrainer
+@@ -20286,7 +20419,7 @@ Level: 38
+ Klang
+ Level: 39
+ 
+-Lileep
++Torkoal
+ Level: 38
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_THANE ===
+@@ -20297,13 +20430,13 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+ 
+-Lileep
++Breloom
+ Level: 35
+ 
+ Klink
+ Level: 35
+ 
+-Pawniard
++Machoke
+ Level: 36
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_WREN ===
+@@ -20320,7 +20453,7 @@ Level: 36
+ Corvisquire
+ Level: 37
+ 
+-Yanmega
++Ninetales
+ Level: 37
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_AVERY ===
+@@ -20375,7 +20508,7 @@ Level: 38
+ Drifblim
+ Level: 39
+ 
+-Yanmega
++Swellow
+ Level: 39
+ 
+ === TRAINER_MERIDIAN_JUNIOR_CORWIN_FINCH ===
+@@ -20478,16 +20611,15 @@ Gender: Female
+ Music: Cool
+ AI: Basic Trainer
+ 
+-Magnezone
++Luxray
+ Level: 44
+-Ability: Sturdy
+-- Spark
+-- Tri Attack
+-- Thunder Wave
+ 
+ Toxicroak
+ Level: 44
+ 
++Ninetales
++Level: 43
++
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_LARK ===
+ Name: LARK
+ Class: Bird Keeper
+@@ -20528,6 +20660,9 @@ Ability: Tough Claws
+ - Slash
+ - Hone Claws
+ 
++Exploud
++Level: 45
++
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_BRANT ===
+ Name: BRANT
+ Class: Bird Keeper
+@@ -20542,6 +20677,9 @@ Level: 46
+ Drifblim
+ Level: 46
+ 
++Pidgeot
++Level: 45
++
+ === TRAINER_MERIDIAN_SIGNAL_TOWER_ASTRID ===
+ Name: ASTRID
+ Class: Pkmn Ranger
+@@ -20564,6 +20702,9 @@ Ability: Unnerve
+ - Hone Claws
+ - Taunt
+ 
++Arcanine
++Level: 45
++
+ === TRAINER_MERIDIAN_CLOUDSTEP_SIV ===
+ Name: SIV
+ Class: Expert
+@@ -20604,6 +20745,9 @@ Ability: Thick Fat
+ - Aurora Beam
+ - Water Pulse
+ 
++Kangaskhan
++Level: 48
++
+ === TRAINER_MERIDIAN_CLOUDSTEP_TORIN ===
+ Name: TORIN
+ Class: Hiker
+@@ -20612,16 +20756,15 @@ Gender: Male
+ Music: Hiker
+ AI: Basic Trainer
+ 
+-Abomasnow
++Hariyama
+ Level: 45
+-Ability: Snow Warning
+-- Razor Leaf
+-- Icy Wind
+-- Ice Shard
+ 
+ Flygon
+ Level: 45
+ 
++Torkoal
++Level: 44
++
+ === TRAINER_MERIDIAN_CLOUDSTEP_MAEVE ===
+ Name: MAEVE
+ Class: Pkmn Ranger
+@@ -20636,6 +20779,9 @@ Level: 46
+ Mawile
+ Level: 46
+ 
++Breloom
++Level: 45
++
+ === TRAINER_MERIDIAN_CLOUDSTEP_LEIF ===
+ Name: LEIF
+ Class: Pkmn Ranger
+@@ -20654,6 +20800,9 @@ Ability: Ice Body
+ - Icy Wind
+ - Uproar
+ 
++Scolipede
++Level: 46
++
+ === TRAINER_MERIDIAN_CLOUDSTEP_SONJA ===
+ Name: SONJA
+ Class: Cooltrainer
+@@ -20662,16 +20811,15 @@ Gender: Female
+ Music: Cool
+ AI: Basic Trainer
+ 
+-Abomasnow
++Flareon
+ Level: 48
+-Ability: Snow Warning
+-- Razor Leaf
+-- Icy Wind
+-- Ingrain
+ 
+ Mismagius
+ Level: 49
+ 
++Medicham
++Level: 48
++
+ === TRAINER_MERIDIAN_JUNIOR_PETRA_ELSIE ===
+ Name: ELSIE
+ Class: Lass
+@@ -20759,6 +20907,9 @@ Ability: Keen Eye
+ Gogoat
+ Level: 37
+ 
++Miltank
++Level: 36
++
+ === TRAINER_MERIDIAN_MOOR_CALLUM ===
+ Name: CALLUM
+ Class: Hiker
+@@ -20773,6 +20924,9 @@ Level: 38
+ Vibrava
+ Level: 38
+ 
++Hariyama
++Level: 37
++
+ === TRAINER_MERIDIAN_MOOR_ROAN ===
+ Name: ROAN
+ Class: Bird Keeper
+@@ -20797,6 +20951,9 @@ Ability: Intimidate
+ - Quick Attack
+ - Close Combat
+ 
++Talonflame
++Level: 37
++
+ === TRAINER_MERIDIAN_MOOR_MORAG ===
+ Name: MORAG
+ Class: Parasol Lady
+@@ -20821,6 +20978,9 @@ Ability: Natural Cure
+ - Toxic Spikes
+ - Synthesis
+ 
++Whimsicott
++Level: 38
++
+ === TRAINER_MERIDIAN_MOOR_DUNCAN ===
+ Name: DUNCAN
+ Class: Ruin Maniac
+@@ -20845,6 +21005,9 @@ Ability: Sand Force
+ - Metal Claw
+ - Hone Claws
+ 
++Crustle
++Level: 38
++
+ === TRAINER_MERIDIAN_MOOR_FIONA ===
+ Name: FIONA
+ Class: Triathlete
+@@ -20898,6 +21061,9 @@ Ability: Thick Fat
+ Armaldo
+ Level: 59
+ 
++Golem
++Level: 58
++
+ === TRAINER_MERIDIAN_COLDRUN_PASS_SIGRID ===
+ Name: SIGRID
+ Class: Expert
+@@ -20912,6 +21078,9 @@ Level: 59
+ Mismagius
+ Level: 60
+ 
++Houndoom
++Level: 59
++
+ === TRAINER_MERIDIAN_COLDRUN_PASS_MAGNUS ===
+ Name: MAGNUS
+ Class: Bird Keeper
+@@ -20958,6 +21127,9 @@ Ability: Thick Fat
+ - Bulk Up
+ - Rock Slide
+ 
++Hitmontop
++Level: 60
++
+ === TRAINER_MERIDIAN_COLDRUN_PASS_INGRID ===
+ Name: INGRID
+ Class: Cooltrainer
+@@ -21090,6 +21262,9 @@ Ability: Thick Fat
+ - Water Pulse
+ - Body Slam
+ 
++Golduck
++Level: 60
++
+ === TRAINER_MERIDIAN_HUSH_DANE ===
+ Name: DANE
+ Class: Fisherman
+@@ -21108,6 +21283,9 @@ Ability: Storm Drain
+ - Earth Power
+ - Recover
+ 
++Sharpedo
++Level: 60
++
+ === TRAINER_MERIDIAN_HUSH_MIRA ===
+ Name: MIRA
+ Class: Swimmer F
+@@ -21122,6 +21300,9 @@ Level: 61
+ Kingdra
+ Level: 62
+ 
++Azumarill
++Level: 61
++
+ === TRAINER_MERIDIAN_HUSH_BREA ===
+ Name: BREA
+ Class: Swimmer F
+@@ -21137,9 +21318,12 @@ Ability: Strong Jaw
+ - Jaw Lock
+ - Razor Shell
+ 
+-Starmie
++Milotic
+ Level: 62
+ 
++Clawitzer
++Level: 61
++
+ === TRAINER_MERIDIAN_HUSH_NOAM ===
+ Name: NOAM
+ Class: Swimmer M
+@@ -21151,9 +21335,12 @@ AI: Basic Trainer
+ Lapras
+ Level: 62
+ 
+-Starmie
++Poliwrath
+ Level: 62
+ 
++Mantine
++Level: 61
++
+ === TRAINER_MERIDIAN_HUSH_KERR ===
+ Name: KERR
+ Class: Sluice Worker
+@@ -21183,7 +21370,7 @@ Gender: Male
+ Music: Aqua
+ AI: Basic Trainer
+ 
+-Magnezone
++Probopass
+ Level: 62
+ 
+ Roserade
+@@ -21255,9 +21442,8 @@ AI: Basic Trainer
+ Salazzle
+ Level: 62
+ 
+-Mamoswine
++Krookodile
+ Level: 62
+-Ability: Thick Fat
+ 
+ === TRAINER_MERIDIAN_DROWNED_GAUGE_CARYS ===
+ Name: CARYS
+@@ -21289,12 +21475,8 @@ Jolteon
+ Level: 63
+ Ability: Volt Absorb
+ 
+-Magnezone
++Electivire
+ Level: 63
+-Ability: Sturdy
+-- Discharge
+-- Flash Cannon
+-- Thunder Wave
+ 
+ === TRAINER_MERIDIAN_VANE ===
+ Name: VANE
+@@ -21374,6 +21556,9 @@ Ability: Sniper
+ - Dragon Pulse
+ - Focus Energy
+ 
++Seismitoad
++Level: 68
++
+ === TRAINER_MERIDIAN_STRAIT_MERRIT ===
+ Name: MERRIT
+ Class: Swimmer M
+@@ -21392,6 +21577,9 @@ Ability: Strong Jaw
+ Vaporeon
+ Level: 71
+ 
++Toxapex
++Level: 70
++
+ === TRAINER_MERIDIAN_STRAIT_NAIA ===
+ Name: NAIA
+ Class: Swimmer F
+@@ -21410,6 +21598,9 @@ Ability: Intimidate
+ Starmie
+ Level: 70
+ 
++Milotic
++Level: 69
++
+ === TRAINER_MERIDIAN_VR_BRAM ===
+ Name: BRAM
+ Class: Ruin Maniac
+@@ -21473,6 +21664,9 @@ Ability: Volt Absorb
+ - Surf
+ - Confuse Ray
+ 
++Sharpedo
++Level: 68
++
+ === TRAINER_MERIDIAN_VR_NELL ===
+ Name: NELL
+ Class: Bird Keeper
+@@ -21491,6 +21685,9 @@ Ability: Natural Cure
+ - Moonblast
+ - Cotton Guard
+ 
++Staraptor
++Level: 69
++
+ === TRAINER_MERIDIAN_VR_GARRAN ===
+ Name: GARRAN
+ Class: Black Belt
+@@ -21537,6 +21734,9 @@ Ability: Pressure
+ - Ice Punch
+ - Night Shade
+ 
++Chandelure
++Level: 70
++
+ === TRAINER_MERIDIAN_FINN_SUMMIT ===
+ Name: ROWAN
+ Class: Rival
+@@ -21592,13 +21792,9 @@ Gender: Female
+ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper
++Politoed
+ Level: 64
+ Ability: Drizzle
+-- Surf
+-- Air Slash
+-- Tailwind
+-- Protect
+ 
+ Lanturn
+ Level: 65
+@@ -22097,7 +22293,7 @@ Level: 36
+ Electrode
+ Level: 37
+ 
+-Pawniard
++Arcanine
+ Level: 37
+ 
+ Dragonair
+@@ -22136,7 +22332,7 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Vanillish
+ Level: 46
+ 
+-Mamoswine
++Lucario
+ Level: 47
+ 
+ Dusknoir
+@@ -22175,7 +22371,7 @@ Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Walrein
++Crawdaunt
+ Level: 61
+ 
+ Jolteon
+@@ -22742,9 +22938,8 @@ Ability: Sturdy
+ Electrode
+ Level: 45
+ 
+-Pawniard
++Arcanine
+ Level: 47
+-Ability: Pressure
+ 
+ Dragonair
+ Level: 43
+@@ -22769,9 +22964,8 @@ Ability: Sturdy
+ Electrode
+ Level: 56
+ 
+-Kingambit
++Arcanine
+ Level: 58
+-Ability: Pressure
+ 
+ Dragonair
+ Level: 54
+@@ -22865,13 +23059,8 @@ Ability: Ice Body
+ - Water Pulse
+ - Harden
+ 
+-Mamoswine
++Lucario
+ Level: 43
+-Ability: Oblivious
+-- Ice Fang
+-- Earthquake
+-- Strength
+-- Ice Shard
+ 
+ Dusknoir
+ Level: 45
+@@ -22901,13 +23090,8 @@ Ability: Ice Body
+ - Water Pulse
+ - Harden
+ 
+-Mamoswine
++Lucario
+ Level: 54
+-Ability: Oblivious
+-- Earthquake
+-- Ice Fang
+-- Take Down
+-- Ice Shard
+ 
+ Dusknoir
+ Level: 56
+@@ -22981,13 +23165,8 @@ Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Walrein
++Crawdaunt
+ Level: 61
+-Ability: Thick Fat
+-- Waterfall
+-- Aurora Beam
+-- Strength
+-- Body Slam
+ 
+ Jolteon
+ Level: 62
+@@ -23008,13 +23187,8 @@ Music: Swimmer
+ Double Battle: Yes
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Walrein
++Crawdaunt
+ Level: 57
+-Ability: Thick Fat
+-- Waterfall
+-- Aurora Beam
+-- Body Slam
+-- Swords Dance
+ 
+ Jolteon
+ Level: 59
+@@ -23391,6 +23565,8 @@ Level: 70
+ Aggron
+ Level: 71
+ 
++Rhyperior
++Level: 70
+ 
+ === TRAINER_MERIDIAN_VR_DEPTHS_KANE ===
+ Name: KANE
+@@ -23406,6 +23582,8 @@ Level: 71
+ Machamp
+ Level: 71
+ 
++Conkeldurr
++Level: 70
+ 
+ === TRAINER_MERIDIAN_VR_DEPTHS_VESPER ===
+ Name: VESPER
+@@ -23479,6 +23657,8 @@ Level: 71
+ Vaporeon
+ Level: 72
+ 
++Azumarill
++Level: 71
+ 
+ === TRAINER_MERIDIAN_FINN_DRYDOCK ===
+ Name: ROWAN
