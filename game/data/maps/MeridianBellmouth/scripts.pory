@@ -11,6 +11,40 @@ mapscripts MeridianBellmouth_MapScripts {
             setmetatile(58, 22, 0x33F, TRUE)
         }
     }
+
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_0x800B, 1: MeridianBellmouth_HidePlayerForCutaway
+    ]
+
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_0x800B, 1: MeridianBellmouth_Scene2Cutaway
+    ]
+}
+
+script MeridianBellmouth_HidePlayerForCutaway {
+    hideobjectat(LOCALID_PLAYER, MAP_MERIDIAN_BELLMOUTH)
+    hidefollower(0)
+}
+
+script MeridianBellmouth_Scene2Cutaway {
+    lockall
+    setweather(WEATHER_RAIN_THUNDERSTORM)
+    doweather
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, moves(walk_up * 6))
+    waitmovement(0)
+    playse(SE_THUNDER2)
+    delay(60)
+    msgbox(format("Far out past the harbor, a dark wall of cloud sits on the sea. It doesn't move. Lightning flickers deep inside it."))
+    closemessage
+    delay(30)
+    resetweather
+    doweather
+    special(RemoveCameraObject)
+    setvar(VAR_0x800B, 2)
+    warpsilent(MAP_MERIDIAN_BELLMOUTH_SLUICE_2F, 6, 9)
+    waitstate
+    releaseall
 }
 
 script MeridianBellmouth_Welcome {

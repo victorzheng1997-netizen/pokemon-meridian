@@ -10,8 +10,8 @@ gText_Birch_Pokemon::
 gText_Birch_MainSpeech::
 	.string "Most mornings I can hear Wingull\n"
 	.string "from the lab at first light.\p"
-	.string "The last three mornings, the coast\n"
-	.string "has been strangely quiet.\p"
+	.string "But all spring, the storms on our\n"
+	.string "coast have been acting strange.\p"
 	.string "$"
 
 gText_Birch_AndYouAre::

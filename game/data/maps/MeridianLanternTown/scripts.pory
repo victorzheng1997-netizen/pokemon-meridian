@@ -8,7 +8,7 @@ script MeridianLanternTown_Angler {
         setflag(FLAG_MERIDIAN_OLD_ROD_RECEIVED)
     }
     if (flag(FLAG_MERIDIAN_OLD_ROD_RECEIVED)) {
-        msgbox(format("I tried fishing from the beach once. Spent the whole morning catching my own boot."))
+        msgbox(format("Dark clouds rolled in again last night. Then, right before they hit the beach, they turned around and went back out to sea!\pFourth time this month. My granddad says storms don't do that.\p…Not that I'm complaining!"))
     } else {
         msgbox(format("I've watched this water all morning. I could use another pair of eyes!\pHere, take my Old Rod. When you get a bite, reel it in quick."))
         checkitemspace(ITEM_OLD_ROD, 1)
@@ -69,19 +69,27 @@ script MeridianLanternTown_OwWooper {
 script MeridianLanternTown_OwWingullKid {
     lock
     faceplayer
-    waitse
-    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
-    msgbox(format("WINGULL: Pihyoo!"))
-    waitmoncry
+    if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("WINGULL opens its beak wide.\p…\pNo sound comes out."))
+    } else {
+        waitse
+        playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+        msgbox(format("WINGULL: Pihyoo!"))
+        waitmoncry
+    }
     release
 }
 
 script MeridianLanternTown_OwWingullLamp {
     lock
     faceplayer
-    waitse
-    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
-    msgbox(format("WINGULL: Kree!"))
-    waitmoncry
+    if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("WINGULL opens its beak wide.\p…\pNo sound comes out."))
+    } else {
+        waitse
+        playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+        msgbox(format("WINGULL: Kree!"))
+        waitmoncry
+    }
     release
 }

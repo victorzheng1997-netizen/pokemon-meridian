@@ -171,7 +171,7 @@ script MeridianReedbud_NurseryKeeper {
             msgbox(format("Your Bag's full. I'll keep them in the shade for you."))
         }
     } elif (flag(FLAG_MERIDIAN_DAILY_NURSERY_BERRY)) {
-        msgbox(format("The reeds slow the current. Without them, last spring's sprouts would have washed out to sea.\pCome back tomorrow. I'll see what's ripe."))
+        msgbox(format("The reeds slow the current. Without them, last spring's sprouts would've washed out to sea.\pSee that dark sky, way off to the south? It's sat out there for weeks, and it never comes any closer. Funny old weather.\pCome back tomorrow. I'll see what's ripe."))
     } else {
         msgbox(format("I picked one for you this morning. Go on, take it!"))
         specialvar(VAR_0x8004, MeridianDailyBerry)

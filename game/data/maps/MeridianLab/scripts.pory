@@ -46,7 +46,7 @@ script MeridianLab_Sedge {
     if (flag(FLAG_IS_CHAMPION)) {
         call(MeridianLab_Survey)
     } elif (flag(FLAG_BADGE04_GET) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("LARCH: So VANE swapped those drums, and now he's run off to WRACKFORD PORT.\pBe careful out there, {PLAYER}. I'll watch the gauges here."))
+        msgbox(format("LARCH: So VANE has a storm machine under HUSH TRENCH, and he won't switch it off. Goodness.\pAnd that dark sky to the south is getting closer, isn't it? I can see it from my window now.\pBe careful out there, {PLAYER}. I'll keep my radio on."))
     } elif (flag(FLAG_BADGE03_GET)) {
         msgbox(format("LARCH: I keep thinking about the names on those forms. You don't swap out a working drum by mistake.\pKeep following that trail, {PLAYER}. I'll watch the gauges here."))
     } elif (flag(FLAG_MERIDIAN_CINDER_MANIFEST_READ)) {
@@ -66,7 +66,7 @@ script MeridianLab_Sedge {
     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD) || flag(FLAG_MERIDIAN_WEST_GAUGE_READ) || flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
         msgbox(format("LARCH: I need both readings. With only one, I'm guessing!\pCheck both tide gauges on LANTERN BRIDGE.\pIt's on ROUTE 2, east of LANTERN TOWN.\pTake both readings to NORA in SALTBLOOM TOWN."))
     } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
-        msgbox(format("LARCH: The keeper at LANTERN CENTER hears every cry on that road. Ask what they heard last night!\pJust follow ROUTE 1 east."))
+        msgbox(format("LARCH: {PLAYER}! Did you feel that shake? The Wingull outside my window all went silent at once!\pAnd my tide machine by the pier stopped drawing at 05:40. The paper's been blank ever since.\pThe lamp keeper at LANTERN CENTER hears every cry on that road. Ask what they heard this morning!\pJust follow ROUTE 1 east."))
     } elif (flag(FLAG_SYS_POKEMON_GET)) {
         msgbox(format("LARCH: {RIVAL}'s waiting on the east road. Say hello on your way out!"))
         msgbox(format("LARCH: Every Ability has its uses. It's how you use it that counts."))
@@ -78,7 +78,7 @@ script MeridianLab_Sedge {
 
 script(local) MeridianLab_OpeningBrief {
     if (var(VAR_TEMP_1) == 0) {
-        msgbox(format("LARCH: Ah, {PLAYER}! The Wingull have gone quiet… and every tide gauge on the coast has gone blank.\pEach gauge has a pen that marks a turning paper drum all night. A blank drum means something's wrong.\pWith your mom's boat due this week, I don't like it one bit.\pI have to stay by my radio. Will you check the gauges for me? Go east along ROUTE 1 to LANTERN TOWN, and ask the lamp keeper at the Pokémon Center.\pYou'll want a partner for the road. Go on, meet all three!"))
+        msgbox(format("LARCH: Ah, {PLAYER}! You're up early. Good! Listen… Hear them? The Wingull out on the harbor, right on time.\pBut something on this coast is odd. All spring, every storm has turned back out to sea just before it hit the shore.\pGood news for the boats, of course! But storms don't turn around all by themselves.\pAnd now your mom's boat is running late. I don't like it one bit.\pI have to stay by my radio, so I need a pair of eyes out there. And you'll want a partner for the road. Go on, meet all three!"))
         setvar(VAR_TEMP_1, 1)
     }
 }
@@ -213,7 +213,11 @@ script(local) MeridianLab_FinishChoice {
 }
 
 script MeridianLab_Log {
-    msgbox(format("Gauge 03. Yesterday, 05:40.\pThe last mark before the paper went blank."), MSGBOX_SIGN)
+    if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
+        msgbox(format("TIDE MACHINE 03. 05:40, this morning.\pThe last mark before the paper went blank."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("TIDE MACHINE 03. Neat tide marks all night long.\pThe pen is still drawing."), MSGBOX_SIGN)
+    }
 }
 
 script(local) MeridianLab_Survey {
