@@ -93103,3 +93103,133 @@ index a7442011..5093bed8 100644
  
  Lanturn
  Level: 65
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 5093bed8..68464276 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -4630,21 +4630,21 @@ Ability: Sturdy
+ - Drill Peck
+ - Spikes
+ 
+-Aggron
++Aggron @ Hard Stone
+ Level: 74
+ Ability: Rock Head
+ - Iron Head
+ - Rock Slide
+ - Earthquake
+ 
+-Bronzong
++Bronzong @ Leftovers
+ Level: 74
+ Ability: Levitate
+ - Gyro Ball
+ - Extrasensory
+ - Iron Defense
+ 
+-Excadrill @ Persim Berry
++Excadrill @ Life Orb
+ Level: 75
+ Ability: Mold Breaker
+ - Earthquake
+@@ -4676,21 +4676,21 @@ Ability: Insomnia
+ - Sucker Punch
+ - Will-O-Wisp
+ 
+-Dusclops
++Dusclops @ Eviolite
+ Level: 73
+ Ability: Pressure
+ - Night Shade
+ - Will-O-Wisp
+ - Shadow Sneak
+ 
+-Mismagius
++Mismagius @ Wise Glasses
+ Level: 73
+ Ability: Levitate
+ - Shadow Ball
+ - Power Gem
+ - Mystical Fire
+ 
+-Dusknoir
++Dusknoir @ Sitrus Berry
+ Level: 74
+ Ability: Pressure
+ - Shadow Punch
+@@ -4714,7 +4714,7 @@ Ability: Intimidate
+ - Iron Head
+ - Crunch
+ 
+-Azumarill
++Azumarill @ Leftovers
+ Level: 75
+ Ability: Huge Power
+ - Play Rough
+@@ -4728,14 +4728,14 @@ Ability: Magic Guard
+ - Moonlight
+ - Psychic
+ 
+-Gardevoir
++Gardevoir @ Twisted Spoon
+ Level: 76
+ Ability: Trace
+ - Moonblast
+ - Psychic
+ - Calm Mind
+ 
+-Sylveon
++Sylveon @ Pixie Plate
+ Level: 77
+ Ability: Cute Charm
+ - Moonblast
+@@ -4765,21 +4765,21 @@ Ability: Levitate
+ - Earthquake
+ - Crunch
+ 
+-Haxorus
++Haxorus @ Focus Sash
+ Level: 75
+ Ability: Mold Breaker
+ - Dragon Claw
+ - Crunch
+ - Scary Face
+ 
+-Dragonite
++Dragonite @ Lum Berry
+ Level: 76
+ Ability: Inner Focus
+ - Dragon Rush
+ - Hurricane
+ - Aqua Tail
+ 
+-Salamence
++Salamence @ Dragon Fang
+ Level: 76
+ Ability: Intimidate
+ - Dragon Claw
+@@ -6308,21 +6308,21 @@ Ability: Swift Swim
+ - Rock Slide
+ - Crunch
+ 
+-Kingdra
++Kingdra @ Scope Lens
+ Level: 76
+ Ability: Sniper
+ - Dragon Pulse
+ - Surf
+ - Ice Beam
+ 
+-Lapras
++Lapras @ Sitrus Berry
+ Level: 77
+ Ability: Water Absorb
+ - Ice Beam
+ - Surf
+ - Body Slam
+ 
+-Metagross
++Metagross @ Life Orb
+ Level: 79
+ Ability: Clear Body
+ - Meteor Mash
