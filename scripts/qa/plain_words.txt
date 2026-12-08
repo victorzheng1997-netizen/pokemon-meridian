@@ -1,0 +1,54 @@
+# Plain-words sweep rules for Pokémon Meridian.
+# Source: docs/superpowers/specs/2026-12-08-story-stakes-design.md (Plain words).
+# Format:
+#   banned_word -> plain_word
+#   allow: Exact Proper Name
+
+pile of storms -> the giant storm, the storm wall
+pile -> the giant storm, the storm wall
+quay -> dock, harbor
+berth -> dock, pier ("dock three")
+transmitter -> storm machine (VANE's machine)
+relay -> signal tower
+pulse -> signal
+gauge -> tide machine, meter
+drum -> paper roll
+canister -> metal box, timer box
+ledger -> record book
+manifest -> list
+carbon copy -> copy
+substation -> power station
+survey -> map, notes
+diverted -> took, cut
+intake -> water pipe, water gate
+quarrel -> fight, chase off
+migrating -> flying home, traveling
+migration -> flying home, traveling
+handset -> radio
+clearance -> pass, OK
+bearing -> direction
+pressure -> water flow, storm strength
+winch -> crank
+slack -> rope
+landfall -> hitting the shore
+emergency power -> backup power
+
+# Place names, shop/sign proper names, key items, and Pokémon move names
+allow: CINDER QUAY
+allow: QUAY SUPPLY
+allow: DROWNED GAUGE STATION
+allow: DROWNED GAUGE
+allow: SURVEY LOG
+allow: Survey Log
+allow: WINTER INTAKE
+allow: SUMMER INTAKE
+allow: STORM BEARING
+allow: Coastal Pokémon Survey
+allow: Dark Pulse
+allow: Water Pulse
+allow: Dragon Pulse
+allow: Heal Pulse
+allow: Terrain Pulse
+allow: Origin Pulse
+allow: Belly Drum
+allow: a little pressure of your own
