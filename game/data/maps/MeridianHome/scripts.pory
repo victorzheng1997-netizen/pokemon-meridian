@@ -1,4 +1,20 @@
-mapscripts MeridianHome_MapScripts {}
+mapscripts MeridianHome_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(MeridianHome_MomVisibility)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        call(MeridianHome_MomVisibility)
+    }
+}
+
+script(local) MeridianHome_MomVisibility {
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) && flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
+        clearflag(FLAG_TEMP_1)
+    } else {
+        setflag(FLAG_TEMP_1)
+        removeobject(LOCALID_MERIDIAN_HOME_MOM)
+    }
+}
 
 script MeridianHome_Mara {
     lock
@@ -7,14 +23,29 @@ script MeridianHome_Mara {
         call(Common_EventScript_OutOfCenterPartyHeal)
         incrementgamestat(GAME_STAT_RESTED_AT_HOME)
         if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-            msgbox(format("AUNT JUNE: There, all rested. Oh, and your mom's boat came in safe last night! I watched her tie up at the pier.\pShe's been asking all about you."))
+            if (flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
+                msgbox(format("AUNT JUNE: There, all rested. Your mom hasn't stopped smiling since she got in.\pShe made enough soup for ten people. Don't tell her I said so."))
+            } else {
+                msgbox(format("AUNT JUNE: There, all rested. Your mom radioed! The SEA LARK made it to CROWN LANDING.\pGo meet her at the dock, sweetie!"))
+            }
+        } elif (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE)) {
+            msgbox(format("AUNT JUNE: There, all rested.\pI keep the radio on all night now, in case your mom calls.\pGo do what you need to do, sweetie. I'll keep the porch light on for both of you."))
+        } elif (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE)) {
+            msgbox(format("AUNT JUNE: There, all rested.\pYour mom's last radio call was mostly crackles. She says there's a wall of storm clouds between her and home, and it keeps getting bigger.\pShe's safe where she is. …I just wish she were here."))
         } elif (flag(FLAG_BADGE01_GET)) {
-            msgbox(format("AUNT JUNE: Look at you, with BADGES and everything! Your team looks proud enough to burst.\pThere, all rested up. Come home whenever you need a breather."))
+            msgbox(format("AUNT JUNE: Look at you, with BADGES and everything! Your team looks proud enough to burst.\pThere, all rested up. Oh, your mom radioed! She's still waiting out that odd weather. She says hi to you and {RIVAL}."))
         } else {
             msgbox(format("AUNT JUNE: There, all better! Come home whenever you need a rest."))
         }
     } else {
-        msgbox(format("AUNT JUNE: Morning, sleepyhead! Your mom's cargo boat is due home this week.\pPROF. LARCH came knocking before I'd even put the kettle on.\pHis lab's the big building just north of the beacon. Go see what he needs."))
+        msgbox(format("AUNT JUNE: Up already? Good morning, sweetie!\pYour mom's boat, the SEA LARK, was due home yesterday. She radioed to say there's odd weather out past HUSH TRENCH, so she's waiting it out.\pDon't you worry. Your mom's been sailing since before you were born.\pPROF. LARCH came knocking before I'd even put the kettle on. His lab's the big building just north of the beacon. Go see what he needs!"))
     }
+    release
+}
+
+script MeridianHome_Mom {
+    lock
+    faceplayer
+    msgbox(format("MOM: Welcome home, sweetie! Sit, sit. Tell me everything.\p…A storm machine? A sky dragon? And you switched it off yourself?\pOh, my goodness. I'm so proud of you.\pNow go on. The POKéMON LEAGUE won't wait forever!"))
     release
 }

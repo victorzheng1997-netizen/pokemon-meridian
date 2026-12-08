@@ -769,9 +769,9 @@ def validate_victory_strait(crown, trench, strait, groups, registry):
     arrival_row = {(x, 56) for x in range(strait.width) if ocean_surfable(strait, x, 56)}
     require(len(triggers) == len(arrival_row) and {(event["x"], event["y"]) for event in triggers} == arrival_row
             and all(event["type"] == "trigger" and event["elevation"] == strait.elevation(event["x"], event["y"])
-                    and event["var"] == "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN" and event["var_value"] == "0"
+                    and event["var"] == "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN" and event["var_value"] == "1"
                     and event["script"] == "MeridianVictoryStrait_RayquazaArrival" for event in triggers),
-            "Victory Strait: cover every Surf cell on row 56 with the once-only arrival trigger")
+            "Victory Strait: cover every Surf cell on row 56 with the post-shutdown flyover trigger")
     require(approach not in flood({seam}, lambda tile: ocean_neighbors(strait, blocked | arrival_row, tile)),
             "Victory Strait: the cave approach bypasses the arrival row")
     reverse = {tile: [] for tile in reached}

@@ -1,20 +1,93 @@
-mapscripts MeridianCrownLandingChartHouse_MapScripts {}
+mapscripts MeridianCrownLandingChartHouse_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(MeridianCrownLandingChartHouse_RadioActor)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        call(MeridianCrownLandingChartHouse_RadioActor)
+    }
+}
+
+script(local) MeridianCrownLandingChartHouse_RadioActor {
+    if (!flag(FLAG_MERIDIAN_TRENCH_CLEARANCE) || flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        setflag(FLAG_TEMP_1)
+        removeobject(LOCALID_MERIDIAN_CHART_RADIO_RIVAL)
+    } else {
+        clearflag(FLAG_TEMP_1)
+    }
+}
 
 script MeridianCrownLandingChartHouse_Iona {
-    lock
+    lockall
     faceplayer
     if (!flag(FLAG_MERIDIAN_TRENCH_CLEARANCE)) {
-        msgbox(format("IONA: {PLAYER}? PETRA wrote to say you were coming.\pCome closer. Let's see MINA's log in the lamplight."))
-        msgbox(format("IONA: Here's the hour every other gauge lost…\pBut MINA's water kept running steady.\pAnd on my chart… there.\pThat's the hour the storm first gathered over HUSH TRENCH.\pWingull used to follow my boat out there, calling all the way.\pNow there's not a sound.\pThe old station still stands over the trench.\pIf something's silencing the gauges, I'd look there first."))
-        setflag(FLAG_MERIDIAN_TRENCH_CLEARANCE)
-        msgbox(format("IONA: I'll tell the patrol you're cleared for HUSH TRENCH.\pI'll keep the lamp lit for you."))
-        msgbox(format("{PLAYER} received IONA's clearance for HUSH TRENCH."))
+        hidefollower(1)
+        call(MeridianCrownLandingChartHouse_FirstPass)
+        callnative(UpdateFollowingPokemon)
     }
     if (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE) && !flag(FLAG_MERIDIAN_BRIGID_LOG_DELIVERED)) {
         call(MeridianCrownLandingChartHouse_BrigidLog)
     }
-    msgbox(format("IONA: HUSH TRENCH is out past the lamp.\pSee how its beam lays a line across the water?\pFollow it out to the stones in a line.\pKeep close to the stones. They mark quiet water."))
-    release
+    msgbox(format("IONA: HUSH TRENCH is out past the lamp.\pSee how its beam lays a line across the water?\pFollow it out to the stones in a line. Keep close to the stones. They mark calm water."))
+    releaseall
+}
+
+script(local) MeridianCrownLandingChartHouse_FirstPass {
+    msgbox(format("IONA: {PLAYER}? PETRA wrote to say you were coming.\pCome closer. Let's see MINA's log in the lamplight."))
+    msgbox(format("IONA: Here's the hour every other machine lost… But MINA's water kept running.\pAnd on my chart, that's the hour the storm wall started growing over HUSH TRENCH.\pThe old weather station still stands over the trench. VANE's machine must be under it."))
+    msgbox(format("IONA: The patrol wants to wait for calm water. There's no time for that. I'm giving you a pass for HUSH TRENCH myself."))
+    setflag(FLAG_MERIDIAN_TRENCH_CLEARANCE)
+    msgbox(format("{PLAYER} received IONA's pass for HUSH TRENCH."))
+    closemessage
+    playse(SE_THUNDER)
+    call(MeridianStory_FlashWhite)
+    setvar(VAR_0x8004, 1)
+    call(MeridianStory_ShakeCamera)
+    playse(SE_PC_LOGIN)
+    msgbox(format("Thunder rolls over the harbor. The CHART HOUSE radio crackles."))
+    msgbox(format("MOM: …SEA LARK to CROWN LANDING… Can anyone hear me?\pThe storm wall's right on top of us. We can't wait any longer. We're coming home through it.\pWe can't see the rocks. Is anyone there to guide us in?"))
+    closemessage
+    playse(SE_EXIT)
+    clearflag(FLAG_TEMP_1)
+    addobject(LOCALID_MERIDIAN_CHART_RADIO_RIVAL)
+    setobjectxy(LOCALID_MERIDIAN_CHART_RADIO_RIVAL, 10, 7)
+    applymovement(LOCALID_MERIDIAN_CHART_RADIO_RIVAL, moves(walk_fast_up * 2, face_player))
+    waitmovement(0)
+    msgbox(format("{RIVAL}: That's her! That's the SEA LARK!"))
+    msgbox(format("IONA: The wall's already spilling over the coast. As long as that machine holds it up, the SEA LARK can never get through.\pIt has to be switched off, {PLAYER}. Today.\pAnd someone has to talk her in, rock by rock."))
+    if (defeated(TRAINER_MERIDIAN_FINN_CROWN)) {
+        msgbox(format("{RIVAL}: You beat me fair and square out there. You're ready. I'm…\p…I'm not."))
+    } else {
+        msgbox(format("{RIVAL}: We never got our battle. …Maybe that's good. Because I'm…\p…I'm not ready."))
+    }
+    msgbox(format("{RIVAL}: I promised your mom I'd look after you. But out there? In that? I can't, {PLAYER}. My knees won't even stop shaking.\p…But I CAN do this. I've counted every boat on this coast since we were little. I know them all by name.\pIONA, give me that radio. I'll talk her in."))
+    msgbox(format("IONA: …All right. It's yours."))
+    closemessage
+    applymovement(LOCALID_MERIDIAN_CHART_RADIO_RIVAL, moves(walk_right, walk_up, face_up))
+    waitmovement(0)
+    msgbox(format("{RIVAL}: SEA LARK, this is CROWN LANDING. It's {RIVAL}. Yes, THAT {RIVAL}! Keep the lamp on your left and listen to me…"))
+    closemessage
+    applymovement(LOCALID_MERIDIAN_CHART_RADIO_RIVAL, moves(face_player))
+    waitmovement(0)
+    msgbox(format("{RIVAL}: Go, {PLAYER}. Switch that machine off. I've got your mom. That's a promise."))
+    closemessage
+    applymovement(LOCALID_MERIDIAN_CHART_RADIO_RIVAL, moves(face_up))
+    waitmovement(0)
+    return
+}
+
+script MeridianCrownLandingChartHouse_RadioRival {
+    msgbox(format("{RIVAL}: …steady, SEA LARK, steady… Go on, {PLAYER}! I've got this!"))
+}
+
+script MeridianCrownLandingChartHouse_RadioCutaway {
+    lockall
+    playse(SE_THUNDER2)
+    call(MeridianStory_FlashWhite)
+    playse(SE_PC_LOGIN)
+    msgbox(format("{RIVAL}: …SEA LARK, rock on your right, about a boat's length. Ease left. Easy… Good! You're doing great!\pFour more rocks, then the reef gap. I've counted them since I was six. Trust me."))
+    closemessage
+    callnative(MeridianStoryReturnFromCutaway)
+    end
 }
 
 script MeridianCrownLandingChartHouse_Clerk {
@@ -27,7 +100,7 @@ script MeridianCrownLandingChartHouse_Clerk {
     } elif (flag(FLAG_IS_CHAMPION)) {
         msgbox(format("Congratulations, CHAMPION. IONA left her charts with me for now."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)) {
-        msgbox(format("Something huge came down on the headland. IONA will want to hear all about it."), MSGBOX_NPC)
+        msgbox(format("Did you see it? A green dragon came down right through the storm! IONA's out by the lamp. She'll want to hear all about it."), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("IONA's out by the lamp. She said a chart could wait until she'd heard the birds for herself."), MSGBOX_NPC)
     } else {
@@ -44,7 +117,7 @@ script(local) MeridianCrownLandingChartHouse_BrigidLog {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("Ah, BRIGID's storm log. Look here. Every storm in it turned toward HUSH TRENCH.\pI'll leave this on IONA's desk. She'll want these storm tracks.\pTake this for your next trip out."))
     } else {
-        msgbox(format("IONA: Let me see BRIGID's log.\pLook here. Those storms never blew out. Every one turned toward HUSH TRENCH.\pFollow the lamp past the quay. Keep close to the stones.\pHere, for the swim out."))
+        msgbox(format("IONA: Let me see BRIGID's log.\pLook here. Those storms never blew out. Every one turned toward HUSH TRENCH.\pFollow the lamp past the dock. Keep close to the stones.\pHere, for the swim out."))
     }
     giveitem(ITEM_MAX_REPEL)
     if (var(VAR_RESULT) == TRUE) {

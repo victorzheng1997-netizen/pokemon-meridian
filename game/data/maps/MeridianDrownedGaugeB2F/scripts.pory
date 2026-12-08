@@ -28,11 +28,11 @@ script MeridianDrownedGaugeB2F_OpenShutter {
 script MeridianDrownedGaugeB2F_ShutdownConsole {
     lockall
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("The transmitter is silent."))
+        msgbox(format("The storm machine is silent."))
     } elif (!defeated(TRAINER_MERIDIAN_VANE)) {
         msgbox(format("The panel is locked from VANE's platform."))
     } else {
-        msgbox(format("The switch is marked TRANSMITTER.\pCut the power?"), MSGBOX_YESNO)
+        msgbox(format("The switch is marked STORM MACHINE.\pCut the power?"), MSGBOX_YESNO)
         if (var(VAR_RESULT) == YES) {
             call(MeridianDrownedGaugeB2F_CutPower)
         }
@@ -41,16 +41,42 @@ script MeridianDrownedGaugeB2F_ShutdownConsole {
 }
 
 script(local) MeridianDrownedGaugeB2F_CutPower {
+    lockall
+    hidefollower(1)
+    setflag(FLAG_TEMP_HIDE_FOLLOWER)
     playse(SE_PIN)
     setflag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)
     call(MeridianDrownedGaugeB2F_OpenShutter)
     special(DrawWholeMapView)
     fadeoutbgm(2)
     playbgm(MUS_NONE, TRUE)
-    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
-    waitmoncry
-    msgbox(format("Somewhere above the shaft, a Wingull calls out!"))
-    msgbox(format("VANE: …Oh. I'd forgotten how far that sound carries.\pThe storms I pushed aside piled up over the trench.\pNow they'll blow themselves out.\pIONA will be waiting by the lamp down in CROWN LANDING.\pI think I'll take the stairs. I could use the walk."))
+    msgbox(format("The hum stops."))
+    closemessage
+    delay(36)
+    setweather(WEATHER_RAIN_THUNDERSTORM)
+    doweather
+    playse(SE_THUNDER)
+    setvar(VAR_0x8004, 3)
+    call(MeridianStory_ShakeCamera)
+    call(MeridianStory_FlashWhite)
+    call(MeridianStory_FlashWhite)
+    call(MeridianStory_FlashWhite)
+    msgbox(format("Far above, the storm wall cracks open with a roar!"))
+    msgbox(format("VANE: It's breaking… all at once. Just like I feared."))
+    closemessage
+    resetweather
+    doweather
+    special(WaitWeather)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    special(MeridianPlayRayquazaDescent)
+    playbgm(MUS_NONE, TRUE)
+    setflag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)
+    msgbox(format("A huge green dragon dives into the heart of the storm. Around and around it goes, and the storm comes apart in its coils."))
+    msgbox(format("VANE: …The sky dragon. My father's old tale.\pIt's real."))
+    closemessage
+    callnative(MeridianStoryStartPierCutaway)
+    addobject(LOCALID_MERIDIAN_DROWNED_GAUGE_VANE)
+    msgbox(format("VANE: …Listen. I'd forgotten how far that sound carries.\pI held that storm for weeks. It took you one pull, and a dragon from a bedtime story.\pIONA will be waiting by the lamp in CROWN LANDING. Go on. Somebody there is waiting for you.\pI think I'll take the stairs. I could use the walk."))
     closemessage
     special(SpawnCameraObject)
     applymovement(LOCALID_CAMERA, moves(walk_down * 5))
@@ -60,6 +86,8 @@ script(local) MeridianDrownedGaugeB2F_CutPower {
     applymovement(LOCALID_CAMERA, moves(walk_up * 5))
     waitmovement(LOCALID_CAMERA)
     special(RemoveCameraObject)
+    clearflag(FLAG_TEMP_HIDE_FOLLOWER)
+    callnative(UpdateFollowingPokemon)
     return
 }
 
@@ -87,12 +115,12 @@ script MeridianDrownedGaugeB2F_Vane {
         if (flag(FLAG_MERIDIAN_VANE_INTRO_SEEN)) {
             msgbox(format("VANE: Back again? Good. Let's settle this properly, then!"))
         } else {
-            msgbox(format("VANE: Ah, {PLAYER}! Come in, come in. Listen…\pHear that hum? At 05:40 yesterday, I ran this at full power for one hour.\pIt turned a storm away from the coast. It's hummed ever since.\pOur new gauge heads lift their pens when they hear it, so they stay blank.\pEvery storm it turns aside means one more deckhand home for breakfast.\pWhen I was small, I'd wait on the quay for my father's boat.\pHours and hours, I waited…\pAnd you want me to switch it off? Then show me you know what you're asking!"))
+            msgbox(format("VANE: Ah, {PLAYER}! Come in, come in. Listen…\pHear that hum? That's the storm machine, holding the whole wall back. Every storm I ever pushed away is in it.\pI know it's spilling over. I know. But every day it holds, more deckhands get home for breakfast.\pWhen I was small, I'd wait on the dock for my father's boat. Hours and hours, I waited…\pAnd you want me to switch it off, with boats still out there? Then show me you know what you're asking!"))
             setflag(FLAG_MERIDIAN_VANE_INTRO_SEEN)
         }
         setrespawn(HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC)
         trainerbattle_no_intro(TRAINER_MERIDIAN_VANE, MeridianDrownedGaugeB2F_VaneLost, NO_MUSIC)
-        msgbox(format("VANE: Ha… My father used to listen for Wingull. Their calls told him how close he was to shore.\p…Go on, then. You pull it."))
+        msgbox(format("VANE: Ha… My father used to listen for Wingull. Their calls told him how close he was to shore.\pThe SEA LARK can't get through that wall, can she? Not while I hold it.\p…Go on, then. You pull it."))
     }
     releaseall
 }
@@ -130,4 +158,20 @@ script MeridianDrownedGaugeB2F_Tera {
 
 text MeridianDrownedGaugeB2F_TeraLost {
     format("Fine… The relay's yours.")
+}
+
+
+script MeridianStory_ShakeCamera {
+    copyvar(VAR_0x8005, VAR_0x8004)
+    setvar(VAR_0x8006, 6)
+    setvar(VAR_0x8007, 4)
+    special(ShakeCamera)
+    waitstate
+    return
+}
+
+script MeridianStory_FlashWhite {
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    return
 }

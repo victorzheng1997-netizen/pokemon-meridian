@@ -93549,3 +93549,201 @@ diff --git a/src/meridian_story_fx.c b/src/meridian_story_fx.c
 +    const struct WarpData *location = &gSaveBlock1Ptr->location;
 +    gSpecialVar_Result = ((u16)(u8)location->mapGroup << 8) | (u8)location->mapNum;
 +}
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1813,6 +1813,7 @@
+ #define FLAG_ITEM_MERIDIAN_MEGA_GARCHOMPITE_Z                    0x9D3
+ #define FLAG_MERIDIAN_MEGA_STARTER_STONE                         0x9D4 // FB59: Larch's starter stone delivered (or none for Turtwig)
+ #define FLAG_MERIDIAN_MEGA_CHOICE_STONE                          0x9D5 // FB59: Larch's choice stone delivered
++#define FLAG_MERIDIAN_PIER_REUNION_SEEN                          0x9DF
+ #define FLAG_ITEM_MERIDIAN_RED_ORB                               0x9D6 // FB59: Red Orb in Quarry Deep, shown after Groudon is caught
+ #define FLAG_ITEM_MERIDIAN_BLUE_ORB                              0x9D7 // FB59: Blue Orb in Trench Hollow, shown after Kyogre is caught
+ #define FLAG_ITEM_MERIDIAN_TIDETOP_PP_UP                                 0x9D8 // FB61: visible PP Up
+diff --git a/src/meridian_story_fx.c b/src/meridian_story_fx.c
+--- a/src/meridian_story_fx.c
++++ b/src/meridian_story_fx.c
+@@ -1,5 +1,14 @@
+ #include "global.h"
+ #include "constants/rgb.h"
++#include "constants/event_objects.h"
++#include "constants/map_event_ids.h"
++#include "constants/event_object_movement.h"
++#include "constants/maps.h"
++#include "constants/trainer_types.h"
++#include "event_object_movement.h"
++#include "field_player_avatar.h"
++#include "field_screen_effect.h"
++#include "overworld.h"
+ #include "event_data.h"
+ #include "meridian_story_fx.h"
+ #include "palette.h"
+@@ -48,3 +57,119 @@
+     const struct WarpData *location = &gSaveBlock1Ptr->location;
+     gSpecialVar_Result = ((u16)(u8)location->mapGroup << 8) | (u8)location->mapNum;
+ }
++
++extern const u8 MeridianCrownLandingChartHouse_RadioCutaway[];
++extern const u8 MeridianCrownLanding_PierCutaway[];
++
++static EWRAM_DATA struct
++{
++    struct ScriptContext originScript;
++    struct WarpData origin;
++    struct WarpData escapeWarp;
++    enum Direction facing;
++} sStoryCutaway;
++
++static void MeridianStoryCutawayField(void)
++{
++    bool32 pier = gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_CROWN_LANDING);
++
++    SetPlayerInvisibility(TRUE);
++    FlagSet(FLAG_TEMP_HIDE_FOLLOWER);
++    RemoveFollowingPokemon();
++    if (pier)
++    {
++        SetObjectInvisibility(LOCALID_MERIDIAN_CROWN_REUNION_MOM,
++                              MAP_NUM(MAP_MERIDIAN_CROWN_LANDING), MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING), TRUE);
++        TrySpawnObjectEvent(LOCALID_MERIDIAN_CROWN_PIER_PIP,
++                            MAP_NUM(MAP_MERIDIAN_CROWN_LANDING), MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING));
++    }
++    FadeInFromBlack();
++    ScriptContext_SetupScript(pier ? MeridianCrownLanding_PierCutaway : MeridianCrownLandingChartHouse_RadioCutaway);
++}
++
++static void MeridianStoryReturnField(void)
++{
++    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
++
++    gSaveBlock1Ptr->escapeWarp = sStoryCutaway.escapeWarp;
++    ObjectEventTurn(player, sStoryCutaway.facing);
++    FlagSet(FLAG_TEMP_HIDE_FOLLOWER);
++    RemoveFollowingPokemon();
++    if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_1F))
++        Overworld_PlaySpecialMapMusic();
++    FadeInFromBlack();
++    ScriptContext_ContinueScript(&sStoryCutaway.originScript);
++}
++
++static void MeridianStoryStartCutaway(struct ScriptContext *ctx, u16 map, s8 x, s8 y)
++{
++    sStoryCutaway.originScript = *ctx;
++    sStoryCutaway.origin = gSaveBlock1Ptr->location;
++    sStoryCutaway.origin.x = gSaveBlock1Ptr->pos.x;
++    sStoryCutaway.origin.y = gSaveBlock1Ptr->pos.y;
++    sStoryCutaway.escapeWarp = gSaveBlock1Ptr->escapeWarp;
++    sStoryCutaway.facing = GetPlayerFacingDirection();
++
++    SetWarpDestination(MAP_GROUP(map), MAP_NUM(map), WARP_ID_NONE, x, y);
++    DoDiveWarp();
++    ResetInitialPlayerAvatarState();
++    gFieldCallback = MeridianStoryCutawayField;
++    ScriptContext_Stop();
++    ctx->waitAfterCallNative = TRUE;
++}
++
++void MeridianStoryStartRadioCutaway(struct ScriptContext *ctx)
++{
++    MeridianStoryStartCutaway(ctx, MAP_MERIDIAN_CROWN_LANDING_CHART_HOUSE, 11, 4);
++}
++
++void MeridianStoryStartPierCutaway(struct ScriptContext *ctx)
++{
++    MeridianStoryStartCutaway(ctx, MAP_MERIDIAN_CROWN_LANDING, 55, 39);
++}
++
++void MeridianStoryReturnFromCutaway(struct ScriptContext *ctx)
++{
++    const struct WarpData *origin = &sStoryCutaway.origin;
++
++    SetWarpDestination(origin->mapGroup, origin->mapNum, WARP_ID_NONE, origin->x, origin->y);
++    DoDiveWarp();
++    ResetInitialPlayerAvatarState();
++    gFieldCallback = MeridianStoryReturnField;
++    ScriptContext_Stop();
++    ctx->waitAfterCallNative = TRUE;
++}
++
++void MeridianStoryRefreshCrownRival(struct ScriptContext *ctx)
++{
++    const struct WarpData *location = &gSaveBlock1Ptr->location;
++    bool32 cleared = FlagGet(FLAG_MERIDIAN_TRENCH_CLEARANCE) || FlagGet(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN);
++    bool32 hide = cleared && !FlagGet(FLAG_MERIDIAN_PIER_REUNION_SEEN);
++    u8 trainerType = cleared ? TRAINER_TYPE_NONE : TRAINER_TYPE_NORMAL;
++    u8 objectId;
++
++    // Use a rebuilt field flag in the live template. The map's saved identity
++    // and original trainer event stay compatible with old saves.
++    if (hide)
++        FlagSet(FLAG_TEMP_2);
++    else
++        FlagClear(FLAG_TEMP_2);
++    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
++    {
++        struct ObjectEventTemplate *event = &gSaveBlock1Ptr->objectEventTemplates[i];
++        if (event->localId == LOCALID_MERIDIAN_CROWN_FINN)
++        {
++            event->flagId = FLAG_TEMP_2;
++            event->trainerType = trainerType;
++            break;
++        }
++    }
++    if (!TryGetObjectEventIdByLocalIdAndMap(LOCALID_MERIDIAN_CROWN_FINN,
++                                          location->mapNum, location->mapGroup, &objectId))
++    {
++        if (hide)
++            RemoveObjectEvent(&gObjectEvents[objectId]);
++        else
++            gObjectEvents[objectId].trainerType = trainerType;
++    }
++}
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -591,6 +591,15 @@
+     for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+     {
+         savObjTemplates[i].script = mapHeaderObjTemplates[i].script;
++        // These three maps gained appended finale actors without replacing
++        // existing local IDs. Restore their templates on an older in-place save.
++        if (i < gMapHeader.events->objectEventCount
++         && savObjTemplates[i].localId == 0
++         && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING)
++         && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_CROWN_LANDING)
++          || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_CROWN_LANDING_CHART_HOUSE)
++          || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_HOME)))
++            savObjTemplates[i] = mapHeaderObjTemplates[i];
+         // A pre-update save still has the old rival graphics in its object template.
+         if (i < gMapHeader.events->objectEventCount
+          && savObjTemplates[i].localId == mapHeaderObjTemplates[i].localId
+diff --git a/src/meridian_story_fx.c b/src/meridian_story_fx.c
+--- a/src/meridian_story_fx.c
++++ b/src/meridian_story_fx.c
+@@ -83,8 +83,9 @@
+         TrySpawnObjectEvent(LOCALID_MERIDIAN_CROWN_PIER_PIP,
+                             MAP_NUM(MAP_MERIDIAN_CROWN_LANDING), MAP_GROUP(MAP_MERIDIAN_CROWN_LANDING));
+     }
+-    FadeInFromBlack();
+     ScriptContext_SetupScript(pier ? MeridianCrownLanding_PierCutaway : MeridianCrownLandingChartHouse_RadioCutaway);
++    ScriptContext_Stop();
++    FieldCB_ContinueScript();
+ }
+ 
+ static void MeridianStoryReturnField(void)
+@@ -95,10 +96,12 @@
+     ObjectEventTurn(player, sStoryCutaway.facing);
+     FlagSet(FLAG_TEMP_HIDE_FOLLOWER);
+     RemoveFollowingPokemon();
++    ScriptContext_ContinueScript(&sStoryCutaway.originScript);
++    ScriptContext_Stop();
+     if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN_DROWNED_GAUGE_1F))
+-        Overworld_PlaySpecialMapMusic();
+-    FadeInFromBlack();
+-    ScriptContext_ContinueScript(&sStoryCutaway.originScript);
++        FieldCB_ContinueScriptHandleMusic();
++    else
++        FieldCB_ContinueScript();
+ }
+ 
+ static void MeridianStoryStartCutaway(struct ScriptContext *ctx, u16 map, s8 x, s8 y)

@@ -7,9 +7,18 @@ mapscripts MeridianVictoryStrait_MapScripts {
         if (var(VAR_RESULT) == TRUE) {
             clearflag(FLAG_MERIDIAN_SURVEY_HIDE_A)
         }
-        if (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)) {
-            setweather(WEATHER_SUNNY_CLOUDS)
-        }
+        call(MeridianVictoryStrait_ClearSky)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        setflag(FLAG_TEMP_1)
+        call(MeridianVictoryStrait_ClearSky)
+    }
+}
+
+script(local) MeridianVictoryStrait_ClearSky {
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        setweather(WEATHER_SUNNY_CLOUDS)
+        doweather
     }
 }
 
@@ -28,20 +37,13 @@ script MeridianVictoryStrait_Latias {
 }
 
 script MeridianVictoryStrait_RayquazaArrival {
+    if (!flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) || flag(FLAG_TEMP_2)) {
+        end
+    }
     lockall
-    setvar(VAR_0x8004, 1)
-    setvar(VAR_0x8005, 1)
-    setvar(VAR_0x8006, 8)
-    setvar(VAR_0x8007, 4)
+    hidefollower(1)
+    setflag(FLAG_TEMP_2)
     playmoncry(SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER)
-    special(ShakeCamera)
-    waitstate
-    waitmoncry
-    fadescreen(FADE_TO_BLACK)
-    special(MeridianPlayRayquazaDescent)
-    setweather(WEATHER_SUNNY_CLOUDS)
-    doweather
-    special(WaitWeather)
 
     // Bring the flyover into view from either side of the strait.
     getplayerxy(VAR_0x8004, VAR_0x8005)
@@ -60,8 +62,11 @@ script MeridianVictoryStrait_RayquazaArrival {
     waitmovement(0)
     removeobject(LOCALID_MERIDIAN_STRAIT_RAYQUAZA)
 
-    msgbox(format("Something huge came down\non the headland…"), MSGBOX_DEFAULT)
+    msgbox(format("High above the strait, the green dragon glides toward the mountain peak."), MSGBOX_DEFAULT)
+    // Recover the Summit unlock for older saves that pulled the switch
+    // before the descent moved to the trench.
     setflag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)
+    callnative(UpdateFollowingPokemon)
     releaseall
 }
 

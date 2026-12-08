@@ -22,7 +22,16 @@ script MeridianDrownedGauge1F_RuskTrigger {
 script MeridianDrownedGauge1F_Rusk {
     lockall
     if (!flag(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)) {
-        msgbox(format("RUSK: {PLAYER}! I sent the crew home. Well, most of them. A few won't leave until the pumps stop.\pI'm through fighting. Listen. The high water will carry you to the far stairs.\pOnce you're across, drain the wells from the other pump.\pThere's a door down there you'll never see with the water up."))
+        hidefollower(1)
+        msgbox(format("RUSK: {PLAYER}! I sent the crew home. Well, most of them. A few won't leave until the pumps stop.\pI'm through fighting. And listen. Hear that?"))
+        closemessage
+        playse(SE_PC_LOGIN)
+        msgbox(format("RUSK's radio crackles. It's tuned to the harbor."))
+        closemessage
+        callnative(MeridianStoryStartRadioCutaway)
+        msgbox(format("RUSK: Your friend's good at that.\pThe high water will carry you to the far stairs. Once you're across, drain the wells from the other pump.\pThere's a door down there you'll never see with the water up."))
+        clearflag(FLAG_TEMP_HIDE_FOLLOWER)
+        callnative(UpdateFollowingPokemon)
         setflag(FLAG_MERIDIAN_DROWNED_GAUGE_ENTRY)
     } else {
         msgbox(format("RUSK: Water up to cross. Water down to find the door. That's all there is to it.\pCheck the east hall up here first. The crew left a Max Potion."))

@@ -1,14 +1,16 @@
 mapscripts MeridianCrownLanding_MapScripts {
     MAP_SCRIPT_ON_RESUME {
         call(Meridian_StormSky)
+        call(MeridianCrownLanding_StoryActors)
     }
     MAP_SCRIPT_ON_TRANSITION {
         call(Meridian_StormSky)
+        call(MeridianCrownLanding_StoryActors)
         special(MeridianPostgameSetFarwaterGate)
         if (!flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
             setflag(FLAG_TEMP_1)
         }
-        if (!flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) || flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
+        if (!flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) || flag(FLAG_MERIDIAN_PIER_REUNION_SEEN)) {
             setvar(VAR_TEMP_1, 1)
         }
     }
@@ -17,7 +19,7 @@ mapscripts MeridianCrownLanding_MapScripts {
 script MeridianCrownLanding_TrenchPatrol {
     setflag(FLAG_SAFE_FOLLOWER_MOVEMENT)
     lockall
-    msgbox(format("PATROL: Hold up! Nobody heads out to HUSH TRENCH without clearance.\pIONA can clear you. She's in the CHART HOUSE."))
+    msgbox(format("PATROL: Hold up! Nobody heads out to HUSH TRENCH without a pass.\pIONA can give you one. She's in the CHART HOUSE."))
     closemessage
     getplayerxy(VAR_0x8004, VAR_0x8005)
     if (var(VAR_0x8004) == 46) {
@@ -33,8 +35,18 @@ script MeridianCrownLanding_TrenchPatrol {
     clearflag(FLAG_SAFE_FOLLOWER_MOVEMENT)
 }
 
+script(local) MeridianCrownLanding_StoryActors {
+    if (!flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) || flag(FLAG_MERIDIAN_PIER_REUNION_SEEN)) {
+        setflag(FLAG_TEMP_3)
+    } else {
+        clearflag(FLAG_TEMP_3)
+    }
+    setflag(FLAG_TEMP_4)
+    callnative(MeridianStoryRefreshCrownRival)
+}
+
 script MeridianCrownLanding_IonaApproach {
-    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) && !flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN) && !flag(FLAG_MERIDIAN_PIER_REUNION_SEEN)) {
         call(MeridianCrownLanding_IonaReturn)
     }
     setvar(VAR_TEMP_1, 1)
@@ -44,13 +56,79 @@ script MeridianCrownLanding_IonaReturn {
     lockall
     applymovement(LOCALID_MERIDIAN_CROWN_IONA_RETURN, moves(face_player))
     waitmovement(0)
-    if (!flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
-        msgbox(format("IONA: {PLAYER}, there you are!\pI kept watching the dark water where the lamplight gives out…\pThen I heard them. Wingull, all the way from the strait!\pThe patrol's brought its boat in. Head west through the reef gap.\pVICTORY STRAIT is open. The POKéMON LEAGUE is on the far side."))
+    if (!flag(FLAG_MERIDIAN_PIER_REUNION_SEEN)) {
+        hidefollower(1)
+        if (!flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
+            msgbox(format("IONA: {PLAYER}, there you are!\pI watched the storm wall break apart, and something green came down right through the middle of it.\pThen I heard them. Wingull, all the way from the strait!"))
+        }
+        msgbox(format("IONA: And look who just tied up at the dock."))
+        closemessage
+        addobject(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL)
+        addobject(LOCALID_MERIDIAN_CROWN_REUNION_MOM)
+        applymovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL, moves(walk_fast_left, face_left))
+        waitmovement(0)
+        msgbox(format("{RIVAL}: {PLAYER}! You did it! The whole sky just… opened up!\pAnd guess who talked the SEA LARK in, rock by rock?"))
+        closemessage
+        applymovement(LOCALID_MERIDIAN_CROWN_REUNION_MOM, moves(walk_left, face_left))
+        waitmovement(0)
+        msgbox(format("MOM: {PLAYER}!\p…Look at you. So grown up. And a whole team of Pokémon, too!"))
+        msgbox(format("MOM: I heard every word on that radio. {RIVAL} counted the rocks for us all the way in. Didn't miss a single one."))
+        msgbox(format("{RIVAL}: Ha! I've had practice. Remember?"))
+        closemessage
+        applymovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL, moves(face_down))
+        waitmovement(0)
+        msgbox(format("{RIVAL}: One more boat."))
+        msgbox(format("MOM: That's the one."))
+        msgbox(format("{RIVAL}: See? Promise kept. Cross my heart and hope to fly!"))
+        msgbox(format("MOM: I'm going home to SEABELL to see JUNE. Come home soon, sweetie. I want to hear everything."))
+        closemessage
+        applymovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL, moves(walk_right * 2, walk_up * 3))
+        applymovement(LOCALID_MERIDIAN_CROWN_REUNION_MOM, moves(walk_right * 2, walk_up * 2))
+        waitmovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL)
+        waitmovement(LOCALID_MERIDIAN_CROWN_REUNION_MOM)
+        removeobject(LOCALID_MERIDIAN_CROWN_REUNION_MOM)
+        removeobject(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL)
         setflag(FLAG_MERIDIAN_IONA_RETURN_SEEN)
+        setflag(FLAG_MERIDIAN_PIER_REUNION_SEEN)
+        callnative(MeridianStoryRefreshCrownRival)
+        msgbox(format("IONA: The patrol's brought its boat in. Head west through the reef gap.\pVICTORY STRAIT is open. The POKéMON LEAGUE is on the far side."))
+        callnative(UpdateFollowingPokemon)
     } else {
         msgbox(format("IONA: I think I'll leave the lamp lit a while longer. There are still boats to bring in."))
     }
     releaseall
+}
+
+script MeridianCrownLanding_PierCutaway {
+    lockall
+    applymovement(LOCALID_MERIDIAN_CROWN_PIER_PIP, moves(jump_in_place_down))
+    waitmovement(0)
+    playmoncry(SPECIES_PELIPPER, CRY_MODE_NORMAL)
+    msgbox(format("On the pier at CROWN LANDING, PIP opens its beak…"))
+    msgbox(format("PIP: Peli-PEEEER!"))
+    waitmoncry
+    msgbox(format("{RIVAL}: PIP! PIP, you did it! Listen to you!"))
+    closemessage
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    setfieldeffectargument(0, 52)
+    setfieldeffectargument(1, 43)
+    setfieldeffectargument(2, 1)
+    dofieldeffect(FLDEFF_SPARKLE)
+    delay(20)
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    setfieldeffectargument(0, 55)
+    setfieldeffectargument(1, 43)
+    dofieldeffect(FLDEFF_SPARKLE)
+    delay(16)
+    setfieldeffectargument(0, 57)
+    setfieldeffectargument(1, 42)
+    dofieldeffect(FLDEFF_SPARKLE)
+    delay(24)
+    msgbox(format("Out over the water, the flock calls back. One by one, boat lights appear on the sea, heading home."))
+    msgbox(format("{RIVAL}: That's eight… nine… ten… and…\pThe SEA LARK! She's through!"))
+    closemessage
+    callnative(MeridianStoryReturnFromCutaway)
+    end
 }
 
 script MeridianCrownLanding_Sign {
@@ -58,7 +136,7 @@ script MeridianCrownLanding_Sign {
 }
 
 script MeridianCrownLanding_AvenueSign {
-    msgbox(format("MARKET AVENUE\pPOKéMON CENTER and LATE MARKET on the high road.\pCHART HOUSE down by the quay."), MSGBOX_SIGN)
+    msgbox(format("MARKET AVENUE\pPOKéMON CENTER and LATE MARKET on the high road.\pCHART HOUSE down by the dock."), MSGBOX_SIGN)
 }
 
 script MeridianCrownLanding_ChartSign {
@@ -83,7 +161,7 @@ script MeridianCrownLanding_Dockhand {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("Hear that? This morning we had to shout over the wind. Now it's all gulls!"), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_TRENCH_CLEARANCE)) {
-        msgbox(format("IONA cleared you for the trench? Then you'll need to swim it. Nothing that floats is going out there."), MSGBOX_NPC)
+        msgbox(format("IONA gave you a pass for the trench? Then you'll need to swim it. Nothing that floats is going out there."), MSGBOX_NPC)
     } else {
         msgbox(format("See the waves past the lamp? VICTORY STRAIT. No one's crossed in weeks."), MSGBOX_NPC)
     }
@@ -94,22 +172,24 @@ script MeridianCrownLanding_Walker {
 }
 
 script MeridianCrownLanding_Finn {
-    trainerbattle_single(TRAINER_MERIDIAN_FINN_CROWN, MeridianCrownLanding_FinnIntro, MeridianCrownLanding_FinnLost)
+    if (!flag(FLAG_MERIDIAN_TRENCH_CLEARANCE) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        trainerbattle_single(TRAINER_MERIDIAN_FINN_CROWN, MeridianCrownLanding_FinnIntro, MeridianCrownLanding_FinnLost)
+    }
     if (flag(FLAG_MERIDIAN_KYOGRE_CAUGHT) && flag(FLAG_MERIDIAN_GROUDON_CAUGHT)) {
-        msgbox(format("{RIVAL}: The sea AND the land, both in your SURVEY LOG!\pAnd it all started with that old gauge by the bridge. Funny, huh?"), MSGBOX_NPC)
-    } elif (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("{RIVAL}: Did you hear that? The wild Wingull flocks are back over the water.\pMy Pelipper won't stop calling to them.\pSee you at the LEAGUE gate, {PLAYER}."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: The sea AND the land, both in your SURVEY LOG!\pAnd it all started with that old tide machine by the bridge. Funny, huh?"), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_PIER_REUNION_SEEN)) {
+        msgbox(format("{RIVAL}: Listen to PIP! It won't stop calling. Loudest bird on the whole coast. Told you!\pSee you at the LEAGUE gate, {PLAYER}. Our battle's just for fun now. Promise kept."), MSGBOX_NPC)
     } else {
-        msgbox(format("Take MINA's log to IONA. Her CHART HOUSE is down by the quay.\pI'll catch up once I can feel my toes."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: Take MINA's log to IONA. Her CHART HOUSE is down by the dock.\pI'll be right behind you. …Probably."), MSGBOX_NPC)
     }
 }
 
 text MeridianCrownLanding_FinnIntro {
-    format("{RIVAL}: There you are! PETRA said you'd be right behind me.\pRemember that wild Wingull we got off the bridge?\pIt flew straight back into the wind! My Pelipper watched it the whole way.\pNow every log points out to sea. My knees shake just looking at it.\pBattle me? That always helps. Lycanroc's already on its feet!")
+    format("{RIVAL}: There you are! PETRA said you'd be right behind me.\pSee those boats? All tied up. Nobody's going out in this.\pBut you are, aren't you? Then I need to know you're ready. Battle me, for real this time!")
 }
 
 text MeridianCrownLanding_FinnLost {
-    format("Ha! There go the shakes. That was a good one, {PLAYER}.")
+    format("Ha… Okay. You're ready. You're really ready.")
 }
 
 script MeridianCrownLanding_Shopper {
@@ -167,10 +247,14 @@ script MeridianCrownLanding_OwLitwick {
 script MeridianCrownLanding_OwWingull {
     lock
     faceplayer
-    waitse
-    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
-    msgbox(format("WINGULL: Pihyoo!"))
-    waitmoncry
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        waitse
+        playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+        msgbox(format("WINGULL: Pihyoo!"))
+        waitmoncry
+    } else {
+        msgbox(format("WINGULL opens its beak wide.\p…\pNo sound comes out."))
+    }
     release
 }
 

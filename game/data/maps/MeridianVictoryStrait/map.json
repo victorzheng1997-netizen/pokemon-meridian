@@ -163,8 +163,8 @@
       "x": 2,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -172,8 +172,8 @@
       "x": 3,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -181,8 +181,8 @@
       "x": 4,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -190,8 +190,8 @@
       "x": 5,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -199,8 +199,8 @@
       "x": 6,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -208,8 +208,8 @@
       "x": 7,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -217,8 +217,8 @@
       "x": 8,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -226,8 +226,8 @@
       "x": 9,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -235,8 +235,8 @@
       "x": 10,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -244,8 +244,8 @@
       "x": 11,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -253,8 +253,8 @@
       "x": 12,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -262,8 +262,8 @@
       "x": 13,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -271,8 +271,8 @@
       "x": 14,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -280,8 +280,8 @@
       "x": 15,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -289,8 +289,8 @@
       "x": 16,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -298,8 +298,8 @@
       "x": 17,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -307,8 +307,8 @@
       "x": 18,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -316,8 +316,8 @@
       "x": 19,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -325,8 +325,8 @@
       "x": 20,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -334,8 +334,8 @@
       "x": 21,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -343,8 +343,8 @@
       "x": 22,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -352,8 +352,8 @@
       "x": 23,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -361,8 +361,8 @@
       "x": 24,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -370,8 +370,8 @@
       "x": 25,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -379,8 +379,8 @@
       "x": 26,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -388,8 +388,8 @@
       "x": 27,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -397,8 +397,8 @@
       "x": 28,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -406,8 +406,8 @@
       "x": 29,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -415,8 +415,8 @@
       "x": 30,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -424,8 +424,8 @@
       "x": 31,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -433,8 +433,8 @@
       "x": 32,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -442,8 +442,8 @@
       "x": 33,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -451,8 +451,8 @@
       "x": 34,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -460,8 +460,8 @@
       "x": 35,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -469,8 +469,8 @@
       "x": 36,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     },
     {
@@ -478,8 +478,8 @@
       "x": 37,
       "y": 56,
       "elevation": 1,
-      "var": "FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN",
-      "var_value": "0",
+      "var": "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN",
+      "var_value": "1",
       "script": "MeridianVictoryStrait_RayquazaArrival"
     }
   ],
