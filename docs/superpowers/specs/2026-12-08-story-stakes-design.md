@@ -15,11 +15,24 @@ The real threat is already in the lore and in a few lines of the ROM, but only a
 - **Action beats instead of record beats** from Badge 4 on: each town has Sluice doing something now, and the player stops it or saves someone.
 - **A finale with a real dilemma and a payoff:** VANE's argument has weight, the storm breaks when the switch is pulled, Rayquaza comes down into it and calms it, and the mother comes home.
 - **The 05:40 detail is told once or twice**, not eight times. Records become one-line confirmations or go away.
+- **A rival worth caring about:** a childhood best friend with a clear personality, their own stake (PIP) and a real job in the finale (see [The rival](#the-rival)).
+
+### Show, don't tell (Vic, 12-08)
+
+Vic: "I think its important to show, not tell." These rules apply to every scene in this design:
+
+1. **Show first, explain after (or never).** Every story beat opens with something the player sees happen. A line that only explains what the player just watched gets cut.
+2. **One thread to care about:** the quiet Wingull PIP and its flock. Gauges and records stay in the background.
+3. **Danger you can see growing:** worse weather and bigger cutaways town by town.
+4. **Short scenes:** about 20 to 40 seconds each, played once. Gen 3 scenes can't be skipped.
+5. **Plain words** (below).
+6. **Reuse Emerald assets first;** new art only where nothing native fits.
+7. **Safe:** no softlocks, Continue works mid-story, weather never hides a path.
 
 ## Non-goals
 
 - No new storyline, villain team or region order (Vic scrapped that, 12-08).
-- No new maps, Gyms, trainers, parties, levels, wild tables or items. Levels Vic tuned stay as they are.
+- No new maps, Gyms, trainers, parties, levels, wild tables or items. Levels Vic tuned stay as they are. The one party change is a nickname: the rival's Wingull line becomes PIP in every rival battle.
 - No fixed cap on scene length.
 - No postgame restructure. Postgame lines are touched only where they contradict the new main story.
 - Badges 1 to 3 keep their mystery shape (it works there); they only gain foreshadowing.
@@ -31,6 +44,8 @@ The real threat is already in the lore and in a few lines of the ROM, but only a
 - No softlock, no broken Continue, no new forced battle that can strand the player, no new field-move blocker.
 - No em or en dashes in game text.
 - Weather must never hide a path, an item or an exit, and no weather effect may stay stuck after the story moves on.
+- The rival is not a copy of any existing rival. The promise and the boat-counting game are what make them ours.
+- No scene runs with the follower Pokémon wandering through it, and no fade leaves the screen dark under weather or the day/night tint (the healer-darkening bug).
 
 ## Constraints
 
@@ -87,16 +102,16 @@ Place names that use these words (for example CINDER QUAY) are a separate call f
 | Place | Today | New beat |
 |---|---|---|
 | Bellmouth (Badge 4) | VANE confesses; berth three call; RUSK admits he signed for pay | Confession plus the dilemma: switching off now lets the giant storm loose on the coast. VANE orders the relays kept running. The berth three emergency stays and now reads as the storm's first strike. |
-| Wrackford barge (Badge 5) | A canister ticks the same time; the rival matches it to the blank hour | The barge carries a booster. The crew is about to run a second full-power hour to hold the wall back. The player stops it. The canister's time is one line of confirmation. CAL's rescue stays. |
-| Copperhold Relay HQ (Badge 6) | RUSK shows the power log that skips the hour | RUSK has diverted the city's power to the relays. The city is on emergency power, the tram is down, people are worried. The player restores it (this flow is mostly built: "Room power first, for my crew... Your tram will run."). The power log is one line. |
-| Copperline footbridge | The player and the rival rescue a Wingull | Same rescue, framed as a lost flock that can't hear its way home. |
+| Wrackford barge (Badge 5) | A canister ticks the same time; the rival matches it to the blank hour | The barge carries a booster. The crew is about to run a second full-power hour to hold the wall back. The player stops it while the rival gets the crew off the barge. The canister's time is one line of confirmation. The rival's turn: "I wrote they'd moved on. I was so sure." Then they tear the page out. CAL's rescue stays. |
+| Copperhold Relay HQ (Badge 6) | RUSK shows the power log that skips the hour | RUSK has diverted the city's power to the relays. The city is on emergency power, the tram is down, people are worried. The player restores it (this flow is mostly built: "Room power first, for my crew... Your tram will run."). The power log is one line. In the dark, the player finds the rival leading scared kids out with a lantern. When the power comes back, the lights return one house at a time. |
+| Copperline footbridge | The player and the rival rescue a Wingull | A young Wingull from the Seabell flock is stuck on the failing bridge. PIP flies out to it and tries to call it in, but no sound comes and the young one won't come. The player walks out on the planks and brings it in. |
 | Windbreak Mast | BRIGID shuts the mast relay | Keeps the action. Add the view: from the deck you see the dark wall far to the south. BRIGID's turn ("We turned that storm inland. I never thought it'd reach the bridge.") lands harder. |
 | Highmoor Signal Tower | PELL's survey shows the blank; the watch record names Rayquaza | From the top you see the storm wall, and a long green shape circling it. Rayquaza is drawn to the storm. PELL's survey is one line. |
 | Storm Station | The board; BRIGID and VANE's lines | The emotional peak before the finale. The board shows the giant storm still growing. VANE's line stays. He goes down to the trench. |
 | Coldrun (Badge 8) | MINA's hand log proves water flowed through the missing hour | The cold off the storm wall has frozen the icehouse intake. The player helps MINA and PETRA. MINA's log becomes the one record VANE's gear couldn't touch, told in a line or two. |
-| Crown Landing | IONA matches MINA's log and clears the way to the trench; the ferry office gives Lapras | Boats tied up in the storm. The mother radios that she is sailing home through it. IONA clears the player into HUSH TRENCH because there is no time to wait for the patrol. (Surf stays RENN's gift at Wrackford, FB31.) |
-| Hush Trench | VANE defends the transmitter, loses, lets the player pull the switch; a Wingull calls | VANE's case has weight: the boats came home because of him. The player pulls the switch. The storm wall breaks (thunder, screen flashes). Rayquaza descends into it and calms it. The weather clears and a Wingull calls. |
-| After the shutdown | AUNT JUNE says the mother's boat came in safe | The mother is there in person when the player next reaches the harbor. |
+| Crown Landing | The rival is shaken by the sea and battles; IONA matches MINA's log and clears the way to the trench; the ferry office gives Lapras | Boats tied up in the storm. The mother radios that the *Sea Lark* is sailing home through it. The rival battles the player to check they're ready, then the act cracks ("I promised your mom I'd look after you. I can't do it out there.") and they take the harbor radio, answering lost boats by name. IONA clears the player into HUSH TRENCH because there is no time to wait for the patrol. (Surf stays RENN's gift at Wrackford, FB31.) |
+| Hush Trench | VANE defends the transmitter, loses, lets the player pull the switch; a Wingull calls | One cutaway halfway down: the rival at the radio, rain on the window, guiding the *Sea Lark*. At the bottom, VANE's case has weight: the boats came home because of him. The player pulls the switch. The storm wall breaks (thunder, screen flashes). Rayquaza descends into it and calms it. Cutaway to the Crown Landing pier: PIP calls for the first time all game, the flock answers, and boat lights appear on the water one by one. |
+| After the shutdown | AUNT JUNE says the mother's boat came in safe | The *Sea Lark* comes into Crown Landing. The player, the rival and the mother meet on the pier. Rival: "One more boat." Mother: "That's the one." The mother then lives at home in Seabell, and AUNT JUNE's line changes to send the player to see her. |
 | Victory Strait | Rayquaza crosses the sky; the weather changes; it lands on the headland | Rayquaza has already come down at HUSH TRENCH. The strait scene becomes the aftermath: clear skies, and Rayquaza seen heading for the summit. The Cloudbreak Summit encounter (2026-12-07 design) is unchanged. |
 
 ### The weather ramp
@@ -118,9 +133,42 @@ Maps passed earlier keep their worse weather until the shutdown, so backtracking
 
 ### The mother
 
-- She is mentioned from the start (already in the lore) and her boat is the personal clock.
-- Her news reaches the player as short radio messages at key points: when the player reaches Wrackford, Highmoor and Crown Landing, and through AUNT JUNE on any visit home.
-- She appears in person after the shutdown at the harbor the player next reaches, using Emerald's native mom sprite.
+- She is mentioned from the start (already in the lore) and her boat, the *Sea Lark*, is the personal clock.
+- Before she sailed, she asked the rival to look out for the player.
+- Her news reaches the player as short radio messages at key points: when the player reaches Wrackford, Highmoor and Crown Landing, and through AUNT JUNE on any visit home. Her voice comes with a radio sound.
+- She comes home on the Crown Landing pier after the shutdown (see Town by town), using Emerald's native mom sprite, then lives in the Seabell house from then on.
+
+### The rival
+
+Vic (12-08): the rival is "pretty bland" and should have "a more personal connection" and a "drive to help us". The fixes:
+
+- **Who they are to the player.** Next-door neighbours and best friends since they were small. When the player's mother sailed out on long trips, the two of them sat on the Seabell dock every evening counting boats coming home. The rival made up the game: "One more boat, and then we go home." Their notebook started there, as a kid's way to cheer the player up, not as a work log.
+- **Personality (Vic chose A with a bit of C).** Bold, fast, loud, very competitive and fiercely loyal. They run everywhere (off screen at the end of scenes), keep a win tally in the notebook ("You 3, me 0. For now."), and step in front of the player when things get dangerous. They crack jokes when things get scary. The one quiet moment is at Crown Landing, when the joke stops working.
+- **Why they keep helping.** Two reasons: the promise to the player's mother, and getting PIP's voice back.
+- **Arc.** From "trust the notebook" to "trust what you see and hear". The turn is at Wrackford when they tear out the "moved on" page. The payoff is the radio: the boats they counted as a kid are the boats they talk home, by name.
+- **No sibling on the Sluice crew** (Vic said no). RUSK keeps his finale role at the pumps.
+
+| Where | What the rival does |
+|---|---|
+| Opening | A short gray flashback of the two of them as kids on the dock counting boats, then back to now. The flock scatters, PIP can't call, and the rival catches PIP rather than leave it alone. |
+| Seabell battle | "Our first real battle, like we always said. I'm writing this one down." |
+| Sedge Flats | Furious that their own station's drum was swapped. The battle is them letting off steam. |
+| Wrackford barge | Gets the crew off while the player stops the booster, then tears out the page. |
+| Copperhold blackout | Leads scared kids out with a lantern. |
+| Copperline | PIP fails to call the young Wingull in; the player brings it in. |
+| Crown Landing | The battle, the crack, then the radio. |
+| Hush Trench | Heard on the radio in one cutaway; PIP's call on the pier after the switch. |
+| Pier reunion | "One more boat." |
+| League gate | The promise is kept, so this battle is just for fun. The old "Now I wait to hear it again" becomes something like "PIP's loud now. Hope you're ready." |
+
+Their teams and levels don't change. The Wingull line is already on every rival team from Sedge Flats on (Wingull Lv. 20, Pelipper at the Dry Dock, Crown Landing and the League gate); it just gets the nickname PIP. Every rival line in the game (about 25 maps) is rewritten for the new voice; the battles stay where they are.
+
+### PIP, the quiet Wingull
+
+- The small Wingull the rival fed on the Seabell dock every morning. When the hum came, it lost its voice and the flock left it behind.
+- In story scenes it opens its beak and nothing comes out: a "…" emote and either no sound or the weak cry. When the switch is pulled, it plays the full cry.
+- It stays quiet after evolving into Pelipper. In battle the engine plays the normal send-out cry; that stays as it is (muting it means changing battle code).
+- It stays with the rival. It is not a gift and not a town Pokémon.
 
 ### Rayquaza
 
@@ -128,7 +176,25 @@ Rayquaza's arrival moves earlier: it comes down into the storm at the HUSH TRENC
 
 ## How the threat is shown
 
-**Vic chose option 1 (12-08):** overworld weather plus short cutaways at the key moments, reusing existing maps and the existing Rayquaza flyover. The cutaways show HUSH TRENCH under a thunderstorm and, from the Signal Tower on, Rayquaza circling it. No new art or tiles.
+**Vic chose option 1 (12-08):** overworld weather plus short cutaways at the key moments, reusing existing maps and the existing Rayquaza flyover. The cutaways show HUSH TRENCH under a thunderstorm and, from the Signal Tower on, Rayquaza circling it. Vic then asked for real cutscenes and allowed new assets; native Emerald assets come first.
+
+**Tools already in the engine:** scripted movement and camera pans, `special ShakeCamera`, screen flashes, weather changes, emote bubbles (`FLDEFF_EMOTE`), music changes and cries (including the weak cry). Emerald's full-screen storm, lightning and Rayquaza scenes in `src/rayquaza_scene.c`, already reused by `MeridianPlayRayquazaDescent`. Sprites: `OBJ_EVENT_GFX_WINGULL`, the Pelipper follower sprite, Emerald's mom and the little boy and girl NPCs.
+
+**The scenes (capped at these; add more only if one is clearly missing):**
+
+| # | Where | What the player sees |
+|---|---|---|
+| 1 | Seabell opening | Gray flashback of the two kids counting boats. Back to now: a flock overhead, a deep hum and a shake, the flock scatters, PIP drops onto the dock and can't call. The rival catches it. |
+| 2 | Bellmouth | The town bell rings on its own; cutaway to dark clouds far out at sea. The dock three alarm. |
+| 3 | Wrackford booster | A flash; Wingulls glide down and land in the wrong places, confused. |
+| 4 | Copperhold blackout | Lights out across town, the rival's lantern, then the lights coming back one house at a time. |
+| 5 | Copperline | PIP tries to call the young Wingull in, and nothing comes out. |
+| 6 | Highmoor tower | Cutaway to the giant storm with Rayquaza circling it. |
+| 7 | Storm Station | The big board lights up red, town after town. |
+| 8 | Crown Landing | Thunderstorm; the mother on the radio; the rival takes the handset. |
+| 9 | Hush Trench and the pier | Radio cutaway halfway down. The switch, the storm breaking (Emerald's full-screen storm scene), Rayquaza calming it, PIP's first call, the flock answering, boat lights. Then the pier reunion. |
+
+**Risks to prove first:** the gray flashback tint (if palette tinting misbehaves, it becomes a plain fade with the same scene), the follower hiding cleanly, fades under weather and night tint, and Continue at every step (each scene sets its flag before it starts).
 
 ## Claude's calls (Vic can overrule)
 
@@ -136,10 +202,13 @@ Rayquaza's arrival moves earlier: it comes down into the storm at the HUSH TRENC
 - The action beats add no new required steps and no new gates. They are new dialogue and staging around the existing battles and interactions, plus optional interactables placed in existing layouts. Small layout touches, if any, are Claude's and get the usual 8 out of 10 review.
 
 - The mother's news comes as radio messages, not a new phone system.
-- The mother appears in person after the shutdown. Placement is the builder's: the harbor the player most likely reaches next.
+- The mother appears in person after the shutdown, on the Crown Landing pier, then at home in Seabell (Vic approved 12-08).
+- The rival stays on the Crown Landing radio during the finale instead of entering the trench (Vic approved 12-08).
+- Names: PIP for the Wingull and *Sea Lark* for the mother's boat (Vic approved 12-08).
 - Rayquaza's descent moves to HUSH TRENCH; Victory Strait becomes the aftermath.
 - Badges 1 to 3 only gain foreshadowing.
 - Weather uses existing weather types only; no new effects.
+- PIP's battle cry stays the engine's normal cry.
 
 ## Left to the builder
 
