@@ -87,3 +87,9 @@ Each map was then reviewed by eye, and `overrides.json` fixes the spots the scor
 **Battles that were already forced** (Beck, Iris, Garran, Eda and Venn) stay forced, with new sight lines.
 
 The proposals, drafts and before-and-after renders are in `.local/qa/claude-trainers/` (`proposals.json`, `draft/`, `review/`). `apply.py proposals.json --game` writes them into `game/data/maps/*/map.json`. Sol installs them.
+
+## Indoor pass (FB72, 2026-12-08)
+
+Vic asked for the same check on indoor trainers. Gyms were left alone: their trainers already see more than Emerald's (2.6 tiles against 1.7), and the Gym layout sets up each fight. Indoor trainers saw 2.5 tiles on average against 4.0 in Emerald's buildings, and several faced a wall or saw a single tile.
+
+`propose.py` (copied to `.local/qa/claude-trainers-indoor/` with the indoor map kind) moved or turned 18 trainers in 10 buildings: Signal Tower 1F to 4F, Storm Station 1F and 2F, Windbreak Mast Deck and Gallery, Drowned Gauge 1F and Copperhold Relay HQ 1F. No new forced battles; forced battles stay forced. Two drafts were dropped: Jory in Bellmouth Sluice 1F guards a doorway and steps aside by script, and the two Salvage Barge trainers blocked the path to the cabin note (validate-content.py).
