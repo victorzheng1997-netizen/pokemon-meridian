@@ -49,6 +49,7 @@ Claude (Opus) leads review and map composition. Sol (Codex) leads gameplay syste
   - piece 15, items, shops and money. Sol reviews the mechanics, and Neon edits the shop, item, hidden-item and money data it needs in Sol's files for that piece;
   - piece 22, interiors and stand-in assemblies. Neon builds them and Claude scores them;
   - piece 34, the player's guide.
+  - story stakes, Tasks 4 to 6 (Vic, 2026-12-08): on the `story-stakes` branch, Neon installs the scene staging in those maps' `scripts.pory` from Claude's `LINES.md` word for word, using existing flags only. It also drafts the plain-words sweep and runs the final campaign walk. Sol reviews the scripts and Claude reviews the scenes.
 - **Map polish drafts:** Neon drafts fixes for the outdoor maps from Claude's deferred list. Claude finishes, installs and scores them, because outdoor composition stays Claude's.
 - **Commits and builds:** in its lanes Neon commits its own files by path. It builds in a private engine copy, and merges into the shared `.local/engine` only as the sole announced builder at handoff. Claude reviews every Neon commit.
 - **Fixes outside its lanes:** small bug fixes go through the trial fix lane: the owner approves the specific fix first.
