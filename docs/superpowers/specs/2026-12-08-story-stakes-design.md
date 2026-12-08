@@ -43,7 +43,7 @@ The real threat is already in the lore and in a few lines of the ROM, but only a
 
 ## Plain words (Vic, 12-08)
 
-"A 10 year old should understand whats happening." Every new or changed story line uses words a 10-year-old knows. Hard words get swapped for plain ones, or explained in the same line the first time:
+"A 10 year old should understand whats happening." This covers all game text, not only the lines this design changes: the build includes a plain-words sweep of every map script, sign and item description, plus `docs/STORY.md`. For example, "He grew up waiting on the quay for his father's boat" becomes "He grew up waiting on the dock for his dad's boat to come home." Hard words get swapped for plain ones, or explained in the same line the first time:
 
 | Instead of | Say |
 |---|---|
