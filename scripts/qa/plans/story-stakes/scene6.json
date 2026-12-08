@@ -1,0 +1,227 @@
+{
+  "cases": {
+    "day": {
+      "seed": {
+        "map": "MeridianSignalTower4F",
+        "point": [11, 10],
+        "clock_hour": 12,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_HIGHMOOR_SIGNAL": true,
+          "FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION": false,
+          "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": false
+        }
+      },
+      "actions": [
+        ["expect", "MeridianSignalTower4F", [11, 10]],
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION", false],
+        ["expect_weather", "WEATHER_NONE"],
+        ["walk", "left", "MeridianSignalTower4F", [11, 10]],
+        ["interact", "stairs two at a time"],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["walk", "up", "MeridianSignalTower4F", [11, 10]],
+        ["interact", "needle swings past the harbor"],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 90],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 120],
+        ["step", 320],
+        ["capture", "rayquaza-day.png"],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["step", 150],
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION", true],
+        ["expect_weather", "WEATHER_NONE"],
+        ["expect", "MeridianSignalTower4F", [11, 10]],
+        ["walk", "left", "MeridianSignalTower4F", [10, 10]],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianSignalTower4F", [10, 10]],
+        ["expect_weather", "WEATHER_NONE"],
+        ["continue"],
+        ["expect", "MeridianSignalTower4F", [10, 10]],
+        ["expect_weather", "WEATHER_NONE"]
+      ]
+    },
+    "night": {
+      "seed": {
+        "map": "MeridianSignalTower4F",
+        "point": [11, 10],
+        "clock_hour": 23,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_HIGHMOOR_SIGNAL": true,
+          "FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION": false,
+          "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": false
+        }
+      },
+      "actions": [
+        ["expect", "MeridianSignalTower4F", [11, 10]],
+        ["walk", "up", "MeridianSignalTower4F", [11, 10]],
+        ["interact", "needle swings past the harbor"],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 90],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 120],
+        ["step", 320],
+        ["capture", "rayquaza-night.png"],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["tap", "b", 55],
+        ["step", 150],
+        ["expect_flag", "FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION", true],
+        ["expect_weather", "WEATHER_NONE"],
+        ["expect", "MeridianSignalTower4F", [11, 10]],
+        ["capture", "after-night.png"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianSignalTower4F", [11, 10]],
+        ["expect_weather", "WEATHER_NONE"],
+        ["continue"],
+        ["expect", "MeridianSignalTower4F", [11, 10]],
+        ["capture", "continue2-night.png"]
+      ]
+    },
+    "highmoor-sailor": {
+      "seed": {
+        "map": "MeridianHighmoor",
+        "point": [29, 13],
+        "clock_hour": 12,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_LENGTH_MAST_DONE": true,
+          "FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN": false
+        }
+      },
+      "actions": [
+        ["expect", "MeridianHighmoor", [29, 13]],
+        ["expect_weather", "WEATHER_SHADE"],
+        ["walk", "up", "MeridianHighmoor", [29, 13]],
+        ["interact", "sky dragon"],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50]
+      ]
+    },
+    "pending-warp": {
+      "seed": {
+        "map": "MeridianSignalTower4F",
+        "slot": 0,
+        "clock_hour": 12,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_HIGHMOOR_SIGNAL": true,
+          "FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION": true
+        }
+      },
+      "actions": [
+        ["expect", "MeridianSignalTower4F", [7, 2]],
+        ["expect_weather", "WEATHER_NONE"],
+        ["save"],
+        ["continue"],
+        ["expect", "MeridianSignalTower4F", [7, 2]],
+        ["continue"],
+        ["expect", "MeridianSignalTower4F", [7, 2]]
+      ]
+    },
+    "after-milestone": {
+      "seed": {
+        "map": "MeridianSignalTower4F",
+        "point": [11, 10],
+        "clock_hour": 12,
+        "flags": {
+          "FLAG_SYS_CLOCK_SET": true,
+          "FLAG_MERIDIAN_HIGHMOOR_SIGNAL": true,
+          "FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION": true
+        }
+      },
+      "actions": [
+        ["expect", "MeridianSignalTower4F", [11, 10]],
+        ["walk", "up", "MeridianSignalTower4F", [11, 10]],
+        ["interact", "needle still points at HUSH TRENCH"],
+        ["tap", "b", 50],
+        ["tap", "b", 50],
+        ["tap", "b", 50]
+      ]
+    }
+  }
+}

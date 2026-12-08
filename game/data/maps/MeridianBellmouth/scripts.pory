@@ -1,5 +1,6 @@
 mapscripts MeridianBellmouth_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_5)
         if (!flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE)) {
             setflag(FLAG_TEMP_6)
         }
@@ -14,10 +15,12 @@ mapscripts MeridianBellmouth_MapScripts {
 
     MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
         VAR_0x800B, 1: MeridianBellmouth_HidePlayerForCutaway
+        VAR_0x800B, 5: MeridianBellmouth_HidePlayerForCutaway
     ]
 
     MAP_SCRIPT_ON_FRAME_TABLE [
         VAR_0x800B, 1: MeridianBellmouth_Scene2Cutaway
+        VAR_0x800B, 5: MeridianBellmouth_Scene6Cutaway
     ]
 }
 
@@ -50,6 +53,41 @@ script MeridianBellmouth_Scene2Cutaway {
     special(RemoveCameraObject)
     setvar(VAR_0x800B, 2)
     warpsilent(MAP_MERIDIAN_BELLMOUTH_SLUICE_2F, 6, 9)
+    waitstate
+    releaseall
+}
+
+script MeridianBellmouth_Scene6Cutaway {
+    lockall
+    setweather(WEATHER_DOWNPOUR)
+    doweather
+    special(WaitWeather)
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, moves(walk_up * 5))
+    waitmovement(0)
+    playse(SE_M_GUST)
+    clearflag(FLAG_TEMP_5)
+    addobject(LOCALID_MERIDIAN_BELLMOUTH_CUTAWAY_RAYQUAZA)
+    applymovement(LOCALID_MERIDIAN_BELLMOUTH_CUTAWAY_RAYQUAZA, moves(
+        disable_anim,
+        walk_fast_right * 4,
+        walk_fast_down * 2,
+        walk_fast_left * 4,
+        walk_fast_up * 2,
+        walk_fast_right * 4,
+        walk_fast_down * 2
+    ))
+    waitmovement(0)
+    playse(SE_M_GUST2)
+    msgbox(format("Far to the south, the storm wall fills the sky. It's bigger than before.\pHigh above it, something long and green is circling, around and around."))
+    closemessage
+    removeobject(LOCALID_MERIDIAN_BELLMOUTH_CUTAWAY_RAYQUAZA)
+    setflag(FLAG_TEMP_5)
+    resetweather
+    doweather
+    special(RemoveCameraObject)
+    setvar(VAR_0x800B, 6)
+    warpsilent(MAP_MERIDIAN_SIGNAL_TOWER_4F, 11, 10)
     waitstate
     releaseall
 }
