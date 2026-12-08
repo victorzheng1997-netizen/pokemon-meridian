@@ -1395,14 +1395,37 @@ def extract_all(
         # 6) Trainers in this map (including both foes of setmultitrainerbattle)
         seen_t = set()
         found_tids = [tm.group(1) for tm in re.finditer(r"trainerbattle(?:_single|_double|_no_intro|_rematch|_rematch_double|_earlyrival)?\s*\(\s*(TRAINER_\w+)", txt)]
+        partner_of = {}
         for mm in re.finditer(r"setmultitrainerbattle\s*\(\s*(TRAINER_\w+)\s*,\s*[^,]+\s*,\s*(TRAINER_\w+)", txt):
             found_tids.extend([mm.group(1), mm.group(2)])
+            partner_of[mm.group(1)], partner_of[mm.group(2)] = mm.group(2), mm.group(1)
         # Where each trainer stands: the object whose script starts their battle (for map pins and sight lines).
-        label_tid = {}
-        for sm in re.finditer(r"(?ms)^script\s+(\w+)\s*\{(.*?)(?=^(?:script|text|movement|mart|mapscripts)\b|\Z)", txt):
-            bm = re.search(r"trainerbattle\w*\s*\(\s*(TRAINER_\w+)", sm.group(2))
-            if bm:
-                label_tid[sm.group(1)] = bm.group(1)
+        label_body = {sm.group(1): sm.group(2) for sm in re.finditer(
+            r"(?ms)^script(?:\(\w+\))?\s+(\w+)\s*\{(.*?)(?=^(?:script|text|movement|mart|mapscripts)\b|\Z)", txt)}
+
+        def battles(label, depth=0, seen=None):
+            # Every trainer battle an object's script can start, following call/goto into helper scripts.
+            seen = set() if seen is None else seen
+            if label in seen:
+                return []
+            seen.add(label)
+            body = label_body.get(label, "")
+            out = [m.group(1) for m in re.finditer(r"(?:trainerbattle\w*|setmultitrainerbattle)\s*\(\s*(TRAINER_\w+)", body)]
+            out += [m.group(1) for m in re.finditer(r"setmultitrainerbattle\s*\(\s*TRAINER_\w+\s*,\s*[^,]+\s*,\s*(TRAINER_\w+)", body)]
+            if depth < 3:
+                for cm in re.finditer(r"\b(?:call|goto)(?:_if\w*)?\s*\(\s*(?:[^()]*\(\s*[^()]*\)\s*,\s*)?(\w+)\s*\)", body):
+                    out += battles(cm.group(1), depth + 1, seen)
+            return out
+
+        def first_battle(label):
+            # Pin an object only when its script leads to one trainer (or one two-on-one pair), not a menu host.
+            found = list(dict.fromkeys(battles(label)))
+            if len(found) == 1 or (len(found) == 2 and re.search(
+                    r"setmultitrainerbattle\s*\(\s*" + found[0] + r"\s*,\s*[^,]+\s*,\s*" + found[1], txt)):
+                return found[0]
+            return None
+
+        label_tid = {lb: tid for lb in label_body if (tid := first_battle(lb))}
         tid_pos = {}
         for o in d.get("object_events", []) or []:
             ltid = label_tid.get(o.get("script", ""))
@@ -1421,6 +1444,9 @@ def extract_all(
             tinfo = dict(trainers[tid])
             if tid in tid_pos:
                 tinfo["pos"] = tid_pos[tid]
+            if tid in partner_of and partner_of[tid] in trainers:
+                pt = trainers[partner_of[tid]]
+                tinfo["partner"] = f"{pt['class']} {pt['name']}"
             if tid in rematch_bases:
                 tinfo["rematches"] = [
                     {"label": label, "badge": tier_badge, "spoiler": tier_badge >= 9,

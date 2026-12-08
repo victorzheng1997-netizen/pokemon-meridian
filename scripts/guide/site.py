@@ -625,6 +625,16 @@ a.evo-node:hover { border-color: var(--sea); text-decoration: none; }
 .moves { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.85rem; }
 .moves li { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .tdot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+/* New in Meridian */
+.diff-sec { scroll-margin-top: 120px; }
+.diff-sec > h2 { display: flex; align-items: center; gap: 10px; }
+.diff-n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: var(--on-ink); font: 700 0.95rem var(--body); flex: none; }
+.diff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin: 10px 0 16px; }
+.diff-card { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--sea); border-radius: 10px; padding: 12px 14px; }
+.diff-card h3 { font: 700 1rem var(--body); margin: 0 0 6px; color: var(--ink); }
+.diff-card p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--text); }
+.diff-lead { color: var(--muted); max-width: 70ch; margin: 4px 0 0; }
+.diff-sub { font-size: 1.05rem; margin: 18px 0 2px; }
 /* Trainer rows (place pages) and boss cards */
 .trainer.row { display: grid; grid-template-columns: 132px minmax(0, 1fr); padding: 0; overflow: hidden; }
 .tr-who { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 12px 10px; background: var(--paper-2); border-right: 1px solid var(--line); }
@@ -1206,14 +1216,35 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     setTitle("New in Meridian");
     const all = G.emerald_differences || [];
     const vis = all.filter(s => !hidden(s));
+    // Each "- **Label:** text" bullet becomes a card; other lines become a lead-in or a subheading.
+    const cards = (body) => {
+      const out = []; let grid = [];
+      const flush = () => { if (grid.length) { out.push(`<div class="diff-grid">${grid.join("")}</div>`); grid = []; } };
+      for (const raw of String(body || "").split("\n")) {
+        const line = raw.trim();
+        if (!line) continue;
+        const b = /^- (?:\*\*([^*]+?)(?::\*\*|\*\*:)\s*)?(.*)$/.exec(line);
+        if (b) {
+          grid.push(`<div class="diff-card">${b[1] ? `<h3>${inline(b[1].replace(/:$/, ""))}</h3>` : ""}<p>${inline(b[2])}</p></div>`);
+          continue;
+        }
+        flush();
+        const h = /^\*\*(.+?):?\*\*:?$/.exec(line);
+        out.push(h ? `<h3 class="diff-sub">${inline(h[1])}</h3>` : `<p class="diff-lead">${inline(line)}</p>`);
+      }
+      flush();
+      return out.join("");
+    };
     app.innerHTML = `
       <header class="page-head frame">
         <h1>New in Meridian</h1>
         <p class="lede">What changes and what stays familiar if you already know Pokémon Emerald.</p>
       </header>
-      ${vis.map(s => `<article class="chapter"><h2>${esc(s.title)}</h2><div class="prose">${prose(s.body)}</div></article>`).join("")}
+      <nav class="jump" aria-label="On this page">${vis.map((s, i) => `<button type="button" data-to="diff-${i}">${esc(s.title)}</button>`).join("")}</nav>
+      ${vis.map((s, i) => `<section class="section diff-sec" id="diff-${i}"><h2><span class="diff-n">${i + 1}</span>${esc(s.title)}</h2>${cards(s.body)}</section>`).join("")}
       ${vis.length < all.length ? spoilerBanner("Postgame and Legendary details") : ""}
     `;
+    app.querySelectorAll(".jump button").forEach(b => b.addEventListener("click", () => scrollToEl(document.getElementById(b.dataset.to))));
   }
 
   // ---------------------------------------------------------------------
@@ -1655,7 +1686,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     const allDefault = t.party.length && t.party.every(m => m.default_moves);
     const chips = [t.postgame ? '<span class="chip buoy">Postgame</span>' : "", t.badge_label ? `<span class="chip sand">${esc(t.badge_label)}</span>` : "",
       t.specialty ? typePill(t.specialty.split(" ")[0]) : "", t.role ? `<span class="chip">${esc(t.role)}</span>` : "",
-      t.is_double ? '<span class="chip">Double battle</span>' : ""].join("");
+      t.is_double ? '<span class="chip">Double battle</span>' : "", t.partner ? `<span class="chip">Two on one with ${esc(t.partner)}</span>` : ""].join("");
     const rem = t.rematches && t.rematches.length ? `<details class="rematch"><summary>VS Seeker rematches (${t.rematches.length})</summary>
         ${t.rematches.map(r => hidden(r) ? `<p class="muted">${esc(r.label)}: hidden until spoilers are on.</p>` : `
           <h4>${esc(r.label)}${r.badge >= 9 ? ' <span class="chip buoy">Postgame</span>' : ""} <small class="muted">strongest Lv. ${r.ace_level}</small></h4>
@@ -1761,7 +1792,7 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
             ${nextStop ? `<a class="btn" href="#location/${nextStop.map}">Next stop: ${esc(nextStop.name)} ›</a>` : ""}
           </div>` : ""}
         </div>
-        ${conns.length ? `<div class="conn"><span class="lbl">Leads to</span>${conns.map(c => `<a class="chip" href="#location/${c.map}">${esc(c.direction === "warp" ? "" : c.direction[0].toUpperCase() + c.direction.slice(1) + ": ")}${esc(c.name)}</a>`).join("")}</div>` : ""}
+        ${conns.length ? `<div class="conn"><span class="lbl">Leads to</span>${conns.map(c => `<a class="chip" href="#location/${c.map}">${esc(c.direction === "warp" ? "" : (({up: "North", down: "South", left: "West", right: "East"})[c.direction] || c.direction[0].toUpperCase() + c.direction.slice(1)) + ": ")}${esc(c.name)}</a>`).join("")}</div>` : ""}
       </section>
 
       ${l.stuck && l.stuck.length ? `<section class="section stuck"><h2>Stuck? <small>step-by-step help, one step at a time</small></h2>
