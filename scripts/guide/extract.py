@@ -672,6 +672,7 @@ MAIN_PROGRESSION_ORDER = [
     ("MeridianVictoryRoad1F", 8, "Act 3", True),
     ("MeridianVictoryRoadDepths", 8, "Act 3", True),
     ("MeridianHeadlandLedge", 8, "Act 3", True),
+    ("MeridianCloudbreakSummit", 8, "Act 3", True),
     ("MeridianVictoryRoadUpper", 8, "Act 3", True),
     ("MeridianLeagueGate", 8, "Act 3", True),
     ("MeridianLeagueLobby", 8, "Act 3", True),
@@ -1137,6 +1138,8 @@ def extract_all(
             pretty = "Victory Road 1F"
         elif mname == "MeridianVictoryRoadDepths":
             pretty = "Victory Road Depths"
+        elif mname == "MeridianCloudbreakSummit":
+            pretty = "Cloudbreak Summit"
         elif mname == "MeridianVictoryRoadUpper":
             pretty = "Victory Road Upper"
         elif mname == "MeridianLeagueLobby":
@@ -1571,12 +1574,12 @@ def extract_all(
         {"species_key": "MANAPHY", "method": "Manaphy Egg on the Farwater Shoals (keep a party slot open)",
          "map": "MeridianRoute17FarwaterShoals", "map_name": "Farwater Shoals", "badge": 9, "spoiler": True},
     ]
-    # Rayquaza (Headland Ledge)
+    # Rayquaza (Cloudbreak Summit, up the stairs from the Headland Ledge terrace)
     gifts_list.append({
         "species_key": "RAYQUAZA",
-        "method": "Optional encounter on Headland Ledge (Lv. 49 pre-League; returns Lv. 70 post-HoF)",
-        "map": "MeridianHeadlandLedge",
-        "map_name": "Headland Ledge",
+        "method": "Optional encounter on Cloudbreak Summit, up the stairs from the Headland Ledge terrace (Lv. 65 pre-League; returns Lv. 70 post-HoF)",
+        "map": "MeridianCloudbreakSummit",
+        "map_name": "Cloudbreak Summit",
         "badge": 8,
         "spoiler": True,
     })

@@ -195,6 +195,12 @@ Vic's save (b619cf16) passed native Save and two Continues on FB17 in Sol's chec
 - 30: Highmoor Gym pillar caps walkable as in Fortree; the four gate-critical caps redrawn so they read as pillar.
 - 31: Blaziken nature Naughty (save edit). The save's stored view near Vic (Gym, 16,5) was refreshed so the new caps show on Continue.
 
+**FB65, Cloudbreak Summit (RELEASE=1 ROM 07d27cf9), installed 12-07.** Includes FB64.
+- Vic 12-07: Rayquaza "should have its own special map, right now its looking sad". He chose option A ([design](../superpowers/specs/2026-12-07-rayquaza-summit-design.md)). The nook on Headland Ledge now has stone steps up to CLOUDBREAK SUMMIT, a new map above the clouds. It has a ring of broken pillars, a walkway to a carved circle, and Rayquaza coiled on it. Crossing the plaza clears the clouds, shakes the screen and plays its cry, then the battle starts.
+- Rayquaza is Lv. 65 before the Hall of Fame (Vic 12-07, was 49) and Lv. 70 after. The retry and catch rules are unchanged. The tablet names the summit, and after a catch it points to the Dragon Ascent teacher in Gull's Rest.
+- New: map 178, layout 946 and tileset gTileset_MeridianSummit. No new flags or vars. Save lock refreshed.
+- Checks: validate, save lock, smoke 14/14, text (0 hard errors); Vic's save Continues and walks. In mGBA, the stairs work both ways, Continue works before and after the scene, the scene and battle play at Lv. 65, running away and returning both work, and the post-Hall of Fame retry is Lv. 70. The guide was rebuilt and the browser sweep is clean in both modes. Not played: the catch path (same code, moved) and the daytime look. Evidence is in `.local/qa/claude-rayquaza/` and `.local/qa/claude-fb65/`.
+
 **FB64, post-Petra levels (RELEASE=1 ROM 3b1cf5db), installed 12-07.** Note 55. Includes FB63.
 - Checks: validate, trainer legality 0 problems, save lock, smoke 14/14, Vic's save Continues (Coldrun Center) and walks, guide rebuilt from FB64 with browser sweep clean both modes. Not played: the raised battles (Vic tests balance). Evidence `.local/qa/claude-fb64/`.
 - Next: Victory Strait, Victory Road and the League after Vic's post-Vane team. Hush Trench wilds (41-48) and pre-League Rayquaza (Lv. 49) are still low; raised to Vic.

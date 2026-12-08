@@ -443,7 +443,7 @@ def script_sources(game, source_stages, item_requirements, starters, order):
             survey.append((name, level, site, clue))
             pokemon[name.upper()].append((HALL_OF_FAME_STAGE, f"{site} (Lv. {level}, {clue})"))
             expected_static_battles = 1
-        if path.parent.name == "MeridianHeadlandLedge":
+        if path.parent.name == "MeridianCloudbreakSummit":
             encounters = re.search(
                 r"if \(flag\(FLAG_IS_CHAMPION\)\) \{\s*setwildbattle\(SPECIES_RAYQUAZA, (\d+)\)"
                 r"\s*\} else \{\s*setwildbattle\(SPECIES_RAYQUAZA, (\d+)\)", script,
@@ -451,7 +451,7 @@ def script_sources(game, source_stages, item_requirements, starters, order):
             if encounters is None or "flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)" not in script:
                 raise ValueError("Could not verify the Rayquaza encounter after the arrival scene")
             pokemon["RAYQUAZA"].append((8,
-                f"Headland Ledge (Lv. {encounters[2]} after shutdown and arrival, "
+                f"Cloudbreak Summit (Lv. {encounters[2]} after shutdown and arrival, "
                 f"Lv. {encounters[1]} after the Hall of Fame)"
             ))
             expected_static_battles = 2

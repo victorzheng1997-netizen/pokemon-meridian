@@ -121,6 +121,7 @@ These are the latest category scores per map, collected from every category tabl
 | Victory Road 1F | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
 | Victory Road Depths | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-fb56-victory-road-depths-2026-12-07) |
 | Headland Ledge | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
+| Cloudbreak Summit | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-cloudbreak-summit-rayquazas-map-2026-12-07) |
 | Victory Road Upper | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-victory-road-upper-corners-2026-12-03) |
 | League Gate | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | League Lobby (native Ever Grande League 1F) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -2044,3 +2045,28 @@ No layout changed. New objects only, placed on open floor and checked in mGBA fr
 - **Tiles.** Ten new tiles appended to the Cave sheet (secondary 0x1B0 onward, after the lava animation slots) in General palette 1, plus three appended metatiles: 0x39E gauge on ice floor (covered layer, so sprites draw in front), 0x39F pipe on the wall face, 0x3A0 pipe on the ledge (jump-south behavior kept). Existing Cave metatiles are untouched. Composer: `.local/qa/claude-note52/gauge.py`.
 - **Checks.** Collision bits, bg events and scripts unchanged. Validate (178 maps), save lock, smoke and animzones pass. In mGBA (ROM `00e50064`) both gauges draw, the player stands in front of them, and both still read UPSTREAM / DOWNSTREAM GAUGE (`.local/qa/claude-fb62/frames/sheet.png`).
 - **Score.** Coldrun Icehouse stays at 9. The gauges now read as machinery, which fixes Vic's note.
+
+## Claude review: Cloudbreak Summit, Rayquaza's map (2026-12-07)
+
+Vic asked for Rayquaza to get its own map (option A, [design](docs/superpowers/specs/2026-12-07-rayquaza-summit-design.md)). This is a new 23x22 map, 178, with layout 946 appended. It uses a new secondary tileset, `gTileset_MeridianSummit`, because Pacifidlog has all 504 of its tiles in use. The new tileset keeps Pacifidlog's palettes and the Sky Pillar floor, rubble and step pieces, and adds drawn clouds (General palette 1 on the native sky), broken pillars, a carved circle and a tablet (Sky Pillar palette 6). The composer is `.local/qa/claude-rayquaza/summit.py`. On Headland Ledge, the nook where Rayquaza used to lie now has Sky Pillar steps and a stair through the rubble (0x29D, then 0x244 with MB_NON_ANIMATED_DOOR at (6, 4)). That stair is the new warp 2.
+
+| T | V | W | N | R | C | F | G |
+| -: | -: | -: | -: | -: | -: | -: | -: |
+| 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 |
+
+- **Landmark:** Rayquaza is coiled on a carved storm-dial circle with gold studs at the four winds. A ring of broken pillars and open sky with clouds surround it. The walkway runs straight from the stair to the circle.
+- **Scene:** a 15-cell step band on row 11, gated on VAR_TEMP_1, clears the weather, shakes the camera and plays the cry, then a line of text leads into the battle. The level is 65 before the Hall of Fame and 70 after. ON_TRANSITION hides Rayquaza and sets VAR_TEMP_1 once it has been tried or caught, so the scene never fires on an empty circle. No new flags: it reuses ARRIVAL_SEEN, TRIED, CAUGHT and the hide flag. Headland Ledge now always hides its old object.
+- **mGBA** (`.local/qa/claude-rayquaza/runA`, `runB`, from Vic's FB64 save with the route flags set):
+  - nook to summit and back;
+  - Continue before the scene;
+  - scene, battle at Lv. 65, then run: Rayquaza flies off and the text shows;
+  - Continue after the battle and walk;
+  - return visit: no scene and an empty circle;
+  - post-Hall of Fame retry: Lv. 70.
+- **Not played:** the catch path, which is the same ON_RESUME code moved from Headland Ledge, and the daytime overcast-to-sunny look (every capture ran at night).
+- **Evidence:** the tile-pair scan finds 0 suspects on the summit; its tiles are new, so the scanner has no native neighbours to compare them with. On Headland Ledge the only new pairings are the stair next to rubble and sky; the other hits there were already present. Walkcheck: only (6, 4) changes, from blocked to walkable. Reach from the stair is 191 cells with no sky cell reachable, and the validator checks both warps and reaching the circle.
+- **T 8:** the rim is one boulder piece all the way round. For the final pass, add a second rim variant and a toppled pillar.
+- **G 8:** the clouds, pillars and circle are new art in native palettes, not native pieces.
+- **Map section:** the summit reuses MAPSEC_MERIDIAN_HEADLAND_LEDGE with no name popup, and the tablet names it. A new map section would be value 253, which is METLOC_SPECIAL_EGG, so a caught Rayquaza would show the Egg met location.
+- **Owed:** Neon's blind second check (Vic's 12-03 rule), if Vic okays it.
+

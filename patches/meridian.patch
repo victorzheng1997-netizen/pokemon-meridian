@@ -89365,3 +89365,131 @@ index e740269a..526fac13 100644
                  "species": "SPECIES_WALREIN"
                }
              ]
+diff --git a/src/data/tilesets/graphics.h b/src/data/tilesets/graphics.h
+index e1a44dca..0cd6a8a6 100644
+--- a/src/data/tilesets/graphics.h
++++ b/src/data/tilesets/graphics.h
+@@ -308,6 +308,28 @@ const u16 gTilesetPalettes_Pacifidlog[][16] =
+     INCGFX_U16("data/tilesets/secondary/pacifidlog/palettes/15.pal", ".gbapal"),
+ };
+ 
++const u32 gTilesetTiles_MeridianSummit[] = INCGFX_U32("data/tilesets/secondary/meridian_summit/tiles.png", ".4bpp.fastSmol", "-num_tiles 155 -Wnum_tiles");
++
++const u16 gTilesetPalettes_MeridianSummit[][16] =
++{
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/00.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/01.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/02.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/03.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/04.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/05.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/06.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/07.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/08.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/09.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/10.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/11.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/12.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/13.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/14.pal", ".gbapal"),
++    INCGFX_U16("data/tilesets/secondary/meridian_summit/palettes/15.pal", ".gbapal"),
++};
++
+ const u32 gTilesetTiles_Sootopolis[] = INCGFX_U32("data/tilesets/secondary/sootopolis/tiles.png", ".4bpp.fastSmol", "-num_tiles 328 -Wnum_tiles");
+ 
+ const u16 gTilesetPalettes_Sootopolis[][16] =
+diff --git a/src/data/tilesets/metatiles.h b/src/data/tilesets/metatiles.h
+index f82ea00f..4c00c307 100644
+--- a/src/data/tilesets/metatiles.h
++++ b/src/data/tilesets/metatiles.h
+@@ -45,6 +45,9 @@ const u16 gMetatileAttributes_EverGrande[] = INCBIN_U16("data/tilesets/secondary
+ const u16 gMetatiles_Pacifidlog[] = INCBIN_U16("data/tilesets/secondary/pacifidlog/metatiles.bin");
+ const u16 gMetatileAttributes_Pacifidlog[] = INCBIN_U16("data/tilesets/secondary/pacifidlog/metatile_attributes.bin");
+ 
++const u16 gMetatiles_MeridianSummit[] = INCBIN_U16("data/tilesets/secondary/meridian_summit/metatiles.bin");
++const u16 gMetatileAttributes_MeridianSummit[] = INCBIN_U16("data/tilesets/secondary/meridian_summit/metatile_attributes.bin");
++
+ const u16 gMetatiles_Sootopolis[] = INCBIN_U16("data/tilesets/secondary/sootopolis/metatiles.bin");
+ const u16 gMetatileAttributes_Sootopolis[] = INCBIN_U16("data/tilesets/secondary/sootopolis/metatile_attributes.bin");
+ 
+diff --git a/src/data/tilesets/headers.h b/src/data/tilesets/headers.h
+index c7702c23..1a7ba5de 100644
+--- a/src/data/tilesets/headers.h
++++ b/src/data/tilesets/headers.h
+@@ -173,6 +173,17 @@ const struct Tileset gTileset_Pacifidlog =
+     .callback = InitTilesetAnim_Pacifidlog,
+ };
+ 
++const struct Tileset gTileset_MeridianSummit =
++{
++    .isCompressed = TRUE,
++    .isSecondary = TRUE,
++    .tiles = gTilesetTiles_MeridianSummit,
++    .palettes = gTilesetPalettes_MeridianSummit,
++    .metatiles = gMetatiles_MeridianSummit,
++    .metatileAttributes = gMetatileAttributes_MeridianSummit,
++    .callback = NULL,
++};
++
+ const struct Tileset gTileset_Sootopolis =
+ {
+     .isCompressed = TRUE,
+diff --git a/include/tilesets.h b/include/tilesets.h
+index a13a19cb..1be36476 100644
+--- a/include/tilesets.h
++++ b/include/tilesets.h
+@@ -23,6 +23,7 @@ extern const struct Tileset gTileset_Mossdeep;
+ extern const struct Tileset gTileset_Sootopolis;
+ extern const struct Tileset gTileset_EverGrande;
+ extern const struct Tileset gTileset_Pacifidlog;
++extern const struct Tileset gTileset_MeridianSummit;
+ extern const struct Tileset gTileset_PetalburgGym;
+ extern const struct Tileset gTileset_PokemonCenter;
+ extern const struct Tileset gTileset_InsideShip;
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+index 8be22e88..70c32d33 100644
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -11078,6 +11078,17 @@
+       "border_filepath": "data/layouts/MeridianVictoryRoadDepths/border.bin",
+       "blockdata_filepath": "data/layouts/MeridianVictoryRoadDepths/map.bin",
+       "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_MERIDIAN_CLOUDBREAK_SUMMIT",
++      "name": "MeridianCloudbreakSummit_Layout",
++      "width": 23,
++      "height": 22,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_MeridianSummit",
++      "border_filepath": "data/layouts/MeridianCloudbreakSummit/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianCloudbreakSummit/map.bin",
++      "layout_version": "emerald"
+     }
+   ]
+ }
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+index 30ead311..ed8d2840 100644
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -1340,6 +1340,7 @@
+     "MeridianWrackfordGymArena",
+     "MeridianColdrunGymB1F",
+     "MeridianCinderGymB1F",
+-    "MeridianVictoryRoadDepths"
++    "MeridianVictoryRoadDepths",
++    "MeridianCloudbreakSummit"
+   ]
+ }
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+index eb9882d9..8693911e 100644
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -308,6 +308,7 @@ gStdScripts_End::
+ 	.include "data/maps/MeridianColdrunGymB1F/scripts.inc"
+ 	.include "data/maps/MeridianCinderGymB1F/scripts.inc"
+ 	.include "data/maps/MeridianVictoryRoadDepths/scripts.inc"
++	.include "data/maps/MeridianCloudbreakSummit/scripts.inc"
+ 
+ 
+ 	.include "data/maps/PetalburgCity/scripts.inc"

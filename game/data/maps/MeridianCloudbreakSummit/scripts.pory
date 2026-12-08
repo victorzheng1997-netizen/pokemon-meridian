@@ -1,0 +1,84 @@
+mapscripts MeridianCloudbreakSummit_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)
+            && !flag(FLAG_MERIDIAN_RAYQUAZA_TRIED)
+            && !flag(FLAG_MERIDIAN_RAYQUAZA_CAUGHT)) {
+            clearflag(FLAG_HIDE_MERIDIAN_HEADLAND_RAYQUAZA)
+            setweather(WEATHER_SHADE)
+        } else {
+            setflag(FLAG_HIDE_MERIDIAN_HEADLAND_RAYQUAZA)
+            // Nothing waits on the dais, so the arrival never plays.
+            setvar(VAR_TEMP_1, 1)
+            if (flag(FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN)) {
+                setweather(WEATHER_SUNNY)
+            }
+        }
+    }
+    MAP_SCRIPT_ON_RESUME {
+        if (flag(FLAG_SYS_CTRL_OBJ_DELETE)) {
+            specialvar(VAR_RESULT, GetBattleOutcome)
+            if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+                setflag(FLAG_MERIDIAN_RAYQUAZA_CAUGHT)
+                removeobject(LOCALID_MERIDIAN_SUMMIT_RAYQUAZA)
+            }
+        }
+    }
+}
+
+// Step trigger across the plaza, two rows below the carved circle.
+script MeridianCloudbreakSummit_Arrival {
+    lockall
+    setvar(VAR_TEMP_1, 1)
+    setweather(WEATHER_SUNNY)
+    doweather
+    setvar(VAR_0x8004, 1)
+    setvar(VAR_0x8005, 1)
+    setvar(VAR_0x8006, 8)
+    setvar(VAR_0x8007, 4)
+    playmoncry(SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER)
+    special(ShakeCamera)
+    waitstate
+    waitmoncry
+    msgbox(format("The clouds split open.\pRayquaza lifts its head and looks right at you!"), MSGBOX_DEFAULT)
+    closemessage
+    call(MeridianCloudbreakSummit_Battle)
+    releaseall
+}
+
+script MeridianCloudbreakSummit_Rayquaza {
+    lockall
+    setvar(VAR_TEMP_1, 1)
+    playmoncry(SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    call(MeridianCloudbreakSummit_Battle)
+    releaseall
+}
+
+script MeridianCloudbreakSummit_Battle {
+    if (flag(FLAG_IS_CHAMPION)) {
+        setwildbattle(SPECIES_RAYQUAZA, 70)
+    } else {
+        setwildbattle(SPECIES_RAYQUAZA, 65)
+    }
+    // The script does not resume after a whiteout.
+    setflag(FLAG_MERIDIAN_RAYQUAZA_TRIED)
+    setflag(FLAG_SYS_CTRL_OBJ_DELETE)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    clearflag(FLAG_SYS_CTRL_OBJ_DELETE)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) != B_OUTCOME_CAUGHT) {
+        fadescreenswapbuffers(FADE_TO_BLACK)
+        removeobject(LOCALID_MERIDIAN_SUMMIT_RAYQUAZA)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
+        msgbox(format("Rayquaza flew out over the sea…"))
+    }
+}
+
+script MeridianCloudbreakSummit_Tablet {
+    msgbox(format("CLOUDBREAK SUMMIT\pThe old words are worn thin.\p“Where the storm breaks, the sky dragon rests. When it rises, the sea sounds like itself again.”"), MSGBOX_SIGN)
+    if (flag(FLAG_MERIDIAN_RAYQUAZA_CAUGHT)) {
+        msgbox(format("Underneath, someone scratched a newer line.\p“Ask the sky-watcher in GULL'S REST about the old climb.”"), MSGBOX_SIGN)
+    }
+}
