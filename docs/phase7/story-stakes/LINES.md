@@ -1080,3 +1080,23 @@ The Wingull flyby before the battle stays.
 ### Everything else with the rival's name
 
 Unchanged: Reedbud's gate lines, PELL's Bellmouth lines, the Copperhold Gym lines, the Windbreak bridge-crew line, and IONA's Hall of Fame line. They already fit.
+
+## Task 9: postgame signal (`MeridianLab`)
+
+The main machine is off after the shutdown, so the postgame signal has to come from somewhere else: RUSK's spare parts. Two lines change. Everything else in the postgame stays.
+
+#### VANE's first briefing (`MeridianLab_Vane`, the `else` branch)
+
+Replaces the whole first-visit line:
+
+> VANE: …CHAMPION. I don't blame you for staring.\pI used to tell my crew the sea owed us a living. Some of them believed me. RUSK most of all.\pMy storm machine is quiet now. But RUSK kept the spare parts, and they still send out a little signal.\pHe's sent crews after it, to the DROWNED GAUGE STATION, the COLDRUN ICEHOUSE and the old WRACKYARD works.\pAll three are sealed rooms. …I'm the one who taught them how to open them. That's why I came.
+
+The repeat line (`FLAG_MERIDIAN_VANE_BRIEFING_SEEN`) is unchanged.
+
+#### LARCH, all eight readings (`MeridianLab_Survey`)
+
+Replaces "Now, let me lay them side by side… Hm! I've seen this signal before. There's someone we ought to ask about it.":
+
+> LARCH: All eight readings! You've got a sharp eye, you know.\pNow, let me lay them side by side… Hm! A little signal, on and off. But the storm machine is switched off!\pThere's someone we ought to ask about it.
+
+Chart House clerk, Crown Landing walker, NELL and the League Gate: already right for the new story (Task 7 and 8 lines), no change.

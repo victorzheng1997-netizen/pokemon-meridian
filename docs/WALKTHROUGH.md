@@ -15,7 +15,7 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 
 ## Shoal Badge
 
-**What's going on:** The Wingull have gone quiet and every storm gauge on the coast has gone blank. Prof. Larch asks you to walk the coast and read the gauges.
+**What's going on:** At dawn the Wingull over Seabell went quiet, and your rival's Wingull, Pip, lost its voice. Every tide machine on the coast went blank for the same hour. Prof. Larch asks you to walk the coast and read the tide machines. Your mother's boat, the Sea Lark, is running late.
 
 1. **Get your first Pokémon at Prof. Larch's Lab.**
    You live in Seabell Town with Aunt June while your mom's cargo boat is at sea. The Lab is north of the beacon square. Choose Turtwig, Fennekin or Froakie, then choose its ability. Larch explains each one. A Protean Froakie becomes Battle Bond Greninja when it evolves. A Magician Fennekin steals held items, and wild Roggenrola often carry an Everstone, which stops evolution.
@@ -28,8 +28,8 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 4. **Walk east along Route 1 to Lantern Town.**
    Heal at the Pokémon Center. The angler on Lantern Jetty gives you the Old Rod, and the Survey House has the Dowsing Machine. Wren in the east house trades Machop for a Route 1 Zigzagoon.
    Get: Old Rod, Dowsing Machine
-5. **Read both tide gauges on Route 2 (Lantern Bridge).**
-   The west gauge logged crossings, but the east gauge went blank. Pick up the Wailmer Pail on the way.
+5. **Read both tide machines on Route 2 (Lantern Bridge).**
+   The west tide machine marked crossings, but the east one stayed blank. Pick up the Wailmer Pail on the way.
    Get: Wailmer Pail
 6. **Bring the readings to Nora in Saltbloom Town.**
    Heal at the Pokémon Center and grab the free Escape Rope inside. Brine House down the side lane has Oran Berries, and Saltbloom Mart sells supplies.
@@ -42,7 +42,7 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 
 ## Reed Badge
 
-**What's going on:** The inspection shelf in Tidepool Cave holds an old survey logbook that leads you inland toward the marsh towns.
+**What's going on:** The inspection shelf in Tidepool Cave holds an old logbook that leads you inland toward the marsh towns.
 
 1. **Read the logbook in Tidepool Cave and climb to Tidetop Trail.**
    The ladder is beside the inspection shelf. Grab TM28 Dig along the ridge.
@@ -54,8 +54,8 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
    Reedbud Supply sells the Water, Leaf, Sun and Shiny Stones.
 4. **Turn the red sluice wheel and clear the Reedbud Pump House.**
    The wheel at the head of the wooden deck lowers a plank across the channel. Inside the Pump House east of the deck, beat the three Sluice crew at the desk.
-5. **Find the receipt in the old gauge housing.**
-   Cross the plank and listen to the drum inside. Under the latch is a Cinder Quay replacement receipt. Finding it opens Reedbud Gym. The South Bank Nursery past the deck gives Pecha Berries and a daily Berry.
+5. **Find the receipt in the old tide machine.**
+   Cross the plank and listen to the paper roll turning inside. Under the latch is a Cinder Quay replacement receipt. Finding it opens Reedbud Gym. The South Bank Nursery past the deck gives Pecha Berries and a daily Berry.
    Get: Cinder Quay receipt
 6. **Beat Isla at Reedbud Gym.**
    Bring Fire, Flying, Ice or Bug moves. The Gym is three garden terraces joined by ramps: Basil at the first, Sorrel or Mallow on the middle one, and Taiga before Isla. The side ramps lead to dead-end pockets with a Paralyze Heal and a Super Potion. Hop down their ledges to get back. Winning opens Reedbud Town's east gate.
@@ -72,8 +72,8 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
    Get: TM06 Toxic
 2. **Reach Cinder Quay.**
    Quay Supply sells Fire Stones, Thunder Stones, Linking Cords and Razor Fangs. The Crew House has Burn Heals, and after you take them, Milo trades Chinchou for a Lantern Tunnel Rolycoly.
-3. **Optional: take on the double battle on the quay.**
-   Two Sluice loaders, Bea and Len, stand together on the quay.
+3. **Optional: take on the double battle on the dock.**
+   Two Sluice loaders, Bea and Len, stand together on the dock.
    Battle: DOUBLE_SLUICE_CINDER
 4. **Read Rusk's shipping list in the Kiln Shed.**
    The shed is beside the docks. The shipping list points to Sluice orders from Bellmouth City and opens Cinder Gym.
@@ -85,7 +85,7 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 
 ## Signal Badge
 
-**What's going on:** The Sluice orders came from Bellmouth City. Someone there has been swapping the storm drums.
+**What's going on:** The Sluice orders came from Bellmouth City. Someone there has been swapping the old paper rolls.
 
 1. **Head north up Kiln Road to Clayturn Town.**
    Pick up TM19 Giga Drain on the road. In Clayturn, Peta at Drivers' Rest gives you an Eevee, and Osa's house has TM60 Dazzling Gleam. The Pokémon Day Care is here too, and the Clay Ridges Safari Zone gate opens once you have the Signal Badge.
@@ -95,7 +95,7 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
    Get: Good Rod, Exp. Share, Amulet Coin, TM04 Calm Mind
 3. **Show Pell your receipt at the Shipping Office.**
 4. **Clear the Sluice office across the street.**
-   Battle up to the vault on 2F and grab TM64 Dark Pulse there. Vane admits to swapping the drums and runs off toward berth three.
+   Battle up to the vault on 2F and grab TM64 Dark Pulse there. When you walk into Vane's room, the bell rings on its own and the floor shakes. Vane admits to swapping the paper rolls, but he won't switch his storm machine off: the storms it has held back would all hit the coast at once. Then an alarm comes in from dock three, and he runs.
    Get: TM64 Dark Pulse
 5. **Beat Orrin at Bellmouth Gym.**
    The Gym is a dark corridor maze, and only a small circle around you is lit. Every junior you beat clears more of the fog. Mara, Rue and Nico each guard a turn on the way up. Fia and Bramley on the east branch are optional, and three dead ends hold items. Fighting moves work well. You need both the Badge and the vault record to pass Bellmouth's east gate.
@@ -106,20 +106,20 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 
 ## Dock Badge
 
-**What's going on:** Vane ran for berth three at Wrackford Port, where a salvage barge holds the missing storm hour.
+**What's going on:** Vane's storm machine is holding back a giant storm, and the sky is getting darker. At Wrackford Port, a Sluice barge at dock three is about to run a booster at full power.
 
 1. **Walk east along Foghorn Walk to Fogwatch Village.**
    Pick up TM56 Poison Jab and the Magnet on the way, and TM30 Shadow Ball in town. Fogwatch Shop sells Dusk Balls and Super Repels. Odile in the cottage trades a Duskull holding a Reaper Cloth for a Foghorn Walk Electrike.
    Get: TM56 Poison Jab, Magnet, TM30 Shadow Ball
-2. **Go to Wrackford Port and follow the quay east to Dry Dock.**
+2. **Go to Wrackford Port and follow the dock east to Dry Dock.**
    Get: TM59 Drain Punch
-3. **Board the Salvage Barge at berth three.**
-   Clear the crew on the Deck and in the Hold, and examine the looping canister below deck.
+3. **Board the Salvage Barge at dock three.**
+   Clear the crew on the Deck and in the Hold, and stop the booster below deck while your rival gets the crew off.
    Get: TM58 Iron Head
 4. **Talk to your rival back at Dry Dock.**
-   Together you log the blank hour, and Wrackford Gym opens.
+   Pip is a Pelipper now. Your mother calls on the radio, and Wrackford Gym opens.
 5. **Beat Renn at Wrackford Gym.**
-   Renn trains in a beached ship. Turn the winch on the gangway to raise the planks, then work down through the rooms. Each hatch opens once you beat the crew in that room, and you choose one of two hatches each time. Bring Grass or Electric moves for Renn's Drednaw. Talk to Renn after the battle for the Badge, a TM and HM03 Surf. Teach Surf to a Water type to cross the bays and harbors along the coast.
+   Renn trains in a beached ship. Turn the crank on the gangway to raise the planks, then work down through the rooms. Each hatch opens once you beat the crew in that room, and you choose one of two hatches each time. Bring Grass or Electric moves for Renn's Drednaw. Talk to Renn after the battle for the Badge, a TM and HM03 Surf. Teach Surf to a Water type to cross the bays and harbors along the coast.
    Battle: RENN
    Get: Dock Badge, TM03 Water Pulse, HM03 Surf
 6. **Pick up your gifts outside in Wrackford Port.**
@@ -128,7 +128,7 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 
 ## Copper Badge
 
-**What's going on:** Rusk, the Sluice boss, is running his signal through Copperhold's relays.
+**What's going on:** Rusk has cut Copperhold's power to keep the Sluice signal towers running. The tram is down and the city is dark.
 
 1. **Take the north road through Wrackyard to Copperhold City.**
    Grab TM36 Sludge Bomb, a Rocky Helmet and Soft Sand. Mack waits near the east exit.
@@ -140,8 +140,8 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
    Unlock the blast door on 1F and fight down to B1F, where TM24 Thunderbolt sits. After you beat Rusk, use the B1F console twice: first put the room on its own power so the trapped worker can leave, then send the power to the street and read the printed log.
    Battle: RELAY_HQ_RUSK
    Get: TM24 Thunderbolt
-4. **Reset the three tram relays and ride up.**
-   The relays are beside the Pokémon Center, the tram station and the east yard. Step through the red door at the lower depot to ride up. The red door under the green roof at the top brings you back down.
+4. **Reset the three tram switches and ride up.**
+   The switches are beside the Pokémon Center, the tram station and the east yard. Step through the red door at the lower depot to ride up. The red door under the green roof at the top brings you back down.
 5. **Beat Halda at Copperhold Gym.**
    Every floor switch swaps the red and green beams, and the switch you just pressed won't swap them back, so use another. Flip a hall switch, then a lane switch, then an alcove switch to reach the court, beating four juniors on the way. Ground types shine here. Winning opens the trail north into Copperline.
    Battle: HALDA
@@ -149,7 +149,7 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
 
 ## Summit Badge
 
-**What's going on:** A storm is battering the mountains. The Sluice has taken over a relay mast on the ridge.
+**What's going on:** A storm is battering the mountains. The Sluice has taken over a signal mast on the ridge.
 
 1. **Help your rival rescue a Wingull in Copperline.**
    A Wingull came down by the broken footbridge. Follow the wet feather and the torn net to the river, then brace the east side of the windbreak. If you pick the wrong side, you can try again. Your rival takes the winch while you bring the Wingull in, and then the way east is open.
@@ -166,13 +166,13 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
    The Gym opens once the Mast is shut down. Push a vane arm and the whole vane swings if nothing blocks it. Climb the middle of the maze, cross east through the center vane, then turn the two east vanes to reach the summit, beating four juniors on the way. Electric, Ice and Rock moves work well.
    Battle: CORWIN
    Get: Summit Badge, TM40 Aerial Ace
-6. **Note the storm bearing in Signal Tower.**
-   The tower is east of the Gym. Climb to 3F and reset the receiver (TM63 Air Slash is on 2F). Pell sends you up to 4F, where three watch trainers guard the bearing desk. Bring the bearing back to Pell for his survey. It points toward Hush Trench, and with it you can leave east along Cloudstep Path.
-   Get: TM63 Air Slash, Pell's survey
+6. **Read the storm direction in Signal Tower.**
+   The tower is east of the Gym. Climb to 3F and reset the receiver (TM63 Air Slash is on 2F). Pell sends you up to 4F, where three watch trainers guard the top floor. Read the storm direction there with your rival: you can see the storm wall, and something long and green circling it. Your mother calls again on the tower radio. Bring the reading back to Pell. It points toward Hush Trench, and with it you can leave east along Cloudstep Path.
+   Get: TM63 Air Slash, Pell's notes
 
 ## Glacier Badge
 
-**What's going on:** Pell's survey points east across the snow. The Sluice is holding the trail at a storm station.
+**What's going on:** Pell's notes point east across the snow. The Sluice is holding the trail at a storm station, and the storm wall is spilling over the coast.
 
 1. **Take Cloudstep Path east to Sleetfold Village.**
    Tess battles you at the foot of the west stairs. Grab TM29 Psychic on the way.
@@ -181,33 +181,33 @@ Off is the harder way to play. Only the Pokémon that battle earn Exp. Points, s
    It's the last village below the snow line, and you can Fly here. Heal and shop at the Pokémon Center. The keeper in the shepherd's house gives you a Riolu Egg (keep a party slot open).
    Get: Riolu Egg
 3. **Clear the Storm Station and beat Brigid again.**
-   The Station is at the top of the village. Four crew watch the forecast floor, and three more guard the loft upstairs. Brigid waits in the loft's west alcove. After the battle, she stands the station down.
+   The Station is at the top of the village. Four crew watch the forecast floor, and three more guard the loft upstairs. Brigid waits in the loft's west alcove. After the battle, she stands the station down, and the big board lights up red, town after town.
    Battle: BRIGID_STATION
    Get: Icy Rock, Smooth Rock
 4. **Cross Frostline Trail to Coldrun Village.**
    Climb onto the snowfield and take the ridge stairs to the upper terrace. Seven trainers line the way. Side paths hold a Big Pearl at the tarn, a Max Repel in the meadow and a Full Heal in the east wood.
-5. **Help Mina with her pressure test in Coldrun Icehouse.**
-   Take the upstream reading at the gauge on the north shelf and the downstream reading near the lower exit, then bring both back so she can sign the log. Never-Melt Ice is down a signed side slide, and TM31 Brick Break is inside too.
+5. **Help Mina thaw the water gates in Coldrun Icehouse.**
+   The cold off the storm wall froze both gates. Crank the upstream gate on the north wall first, then the downstream gate near the lower exit. Mina gives you a copy of her hand log. Never-Melt Ice is down a signed side slide, and TM31 Brick Break is inside too.
    Get: TM31 Brick Break, Never-Melt Ice
 6. **Beat Petra at Coldrun Gym.**
-   With Mina's log, read the winter intake sign to thaw the stairs. On each ice floor, a tile cracks on your first step and gives way on the second. Crack every tile to open the next stairs. If you fall, the cellar leads back to the entrance. Rock and Steel moves work well, but Fighting moves can't touch Froslass, so save an Electric type for Walrein. Winning opens Coldrun Pass.
+   With Mina's log, set the WINTER INTAKE panel to thaw the stairs. On each ice floor, a tile cracks on your first step and gives way on the second. Crack every tile to open the next stairs. If you fall, the cellar leads back to the entrance. Rock and Steel moves work well, but Fighting moves can't touch Froslass, so save an Electric type for Walrein. Winning opens Coldrun Pass.
    Battle: PETRA
    Get: Glacier Badge, TM13 Ice Beam
 
 ## Crown Landing
 
-**What's going on:** All eight Badges are yours. The storms are piling up over Hush Trench, and Iona in Crown Landing can clear you to go there.
+**What's going on:** All eight Badges are yours. The giant storm over Hush Trench is spilling over the coast, and your mother's boat is sailing home through it. Iona in Crown Landing can give you a pass into the trench.
 
 1. **Go through Coldrun Pass to Crown Landing.**
    Pick up the Dragon Fang in the Pass Tunnel.
    Get: Dragon Fang
 2. **Battle your rival in town.**
-   Their Kirlia is now a Gardevoir, so bring Poison, Steel or Ghost moves again.
+   Their Kirlia is now a Gardevoir, so bring Poison, Steel or Ghost moves again. Win or lose, your rival takes the harbor radio to talk the boats home.
    Battle: FINN_CROWN
 3. **Explore Crown Landing.**
    The Market sells Dusk Stones, Razor Claws and strong TMs, and runs a daily Lottery. Ansel in House A trades Graveler for a Coldrun Icehouse Spheal, and it evolves into Golem when it arrives. The Move Deleter is here, and the Battle Hall previews the postgame Gauntlet.
-4. **Get Iona's clearance at the Chart House.**
-   Iona matches Mina's log to the storm over Hush Trench. Until she clears you, the harbor patrol turns swimmers back at the trench.
+4. **Get Iona's pass at the Chart House.**
+   Iona matches Mina's log to the storm over Hush Trench. Until she gives you a pass, the harbor patrol turns swimmers back at the trench.
 5. **Pick up a Lapras at the Ferry Office.**
    Get: Lapras
 
@@ -231,7 +231,7 @@ For exact levels, stats, shop prices, and evolution details, see the Pokédex an
 - **Bellmouth City (Maritime Museum):** Choose Lileep (Root Fossil) or Anorith (Claw Fossil) from Umi after Badge 4.
 - **Copperhold City (Bike Shop):** Larvitar Egg from the mechanic (requires an open party slot).
 - **Sleetfold Village (shepherd's house):** Riolu Egg from the keeper (requires an open party slot).
-- **Crown Landing (Ferry Office):** Gift Lapras after Iona clears you for Hush Trench.
+- **Crown Landing (Ferry Office):** Gift Lapras after Iona gives you a pass into Hush Trench.
 
 **In-game trades (all nine):**
 - **Seabell Town (east cottage):** One-time trade for a shiny Charmander nicknamed Chartard in exchange for any non-Egg Pokémon (bring a spare Pokémon; its level matches the one you trade, minimum 5).
@@ -255,32 +255,34 @@ For exact levels, stats, shop prices, and evolution details, see the Pokédex an
 ## Hush Trench and Drowned Gauge Station
 <!-- spoiler -->
 
-**What's going on:** Vane is hiding at the bottom of a sunken gauge station, where his transmitter keeps the storms piled up.
+**What's going on:** Vane's storm machine is at the bottom of a sunken station under Hush Trench. Switching it off is the only way the Sea Lark can get home.
 
 1. **Surf south from Crown Landing into Hush Trench.**
-   Iona's clearance lets you past the patrol. Enter the Drowned Gauge Station.
+   Iona's pass gets you past the patrol. Enter the Drowned Gauge Station.
 2. **Drain B1F and go down to B2F.**
    Toggle the wells switch on 1F to drain B1F. TM65 Flash Cannon is on the drained floor.
    Get: TM65 Flash Cannon
-3. **Beat Vane and shut down the pulse.**
-   Vane stands in front of the transmitter. After the battle, pull the switch so the piled-up storms can clear.
+3. **Beat Vane and switch off the storm machine.**
+   Vane stands in front of his machine. After the battle, pull the switch. The storm wall breaks, and Rayquaza comes down into it.
    Battle: VANE
+4. **Walk back to Crown Landing.**
+   The Sea Lark is in. Meet your mother on the pier.
 
 ## Victory Strait, Victory Road, and Headland Ledge
 <!-- spoiler -->
 
-**What's going on:** With the storms gone, the way to the Pokémon League opens, and a Legendary Pokémon comes down from the sky.
+**What's going on:** With the storm gone, the way to the Pokémon League opens. Rayquaza flies off toward the mountain peaks.
 
 1. **Talk to Iona in Crown Landing.**
    The harbor patrol reopens Victory Strait south of town.
 2. **Surf south down Victory Strait.**
-   Rayquaza crosses the sky, parts the storm clouds and lands on Headland Ledge. TM02 Dragon Claw is along the way.
+   Under clear skies, Rayquaza flies toward Cloudbreak Summit. TM02 Dragon Claw is along the way.
    Get: TM02 Dragon Claw
 3. **Climb Victory Road.**
    TM26 Earthquake is on 1F. A side path leads onto Headland Ledge.
    Get: TM26 Earthquake
-4. **Optional: catch Rayquaza on Headland Ledge.**
-   If you walk past it, it waits for you. If you run, black out or knock it out, it comes back after you enter the Hall of Fame. Once you catch it, it's gone for good.
+4. **Optional: catch Rayquaza on Cloudbreak Summit.**
+   Take the stairs up from the Headland Ledge terrace. If you walk past it, it waits for you. If you run, black out or knock it out, it comes back after you enter the Hall of Fame. Once you catch it, it's gone for good.
 5. **Battle your rival at League Gate.**
    TM66 Stone Edge is in Victory Road Upper on the way.
    Battle: FINN_SUMMIT
@@ -300,19 +302,19 @@ Heal and stock up in the League Lobby before taking on the Elite Four and Champi
 ## Postgame — Survey Log and the five Legendary sites
 <!-- spoiler -->
 
-**What's going on:** Prof. Larch wants a full reading of every tide gauge, and some of the gauges are guarded by Legendary Pokémon.
+**What's going on:** Prof. Larch wants a full reading of every tide machine, and some of them are guarded by Legendary Pokémon.
 
 1. **Get the Survey Log from Prof. Larch in Seabell Town.**
    The clerk at the Crown Landing Pokémon Center points you there.
    Get: Survey Log
-2. **Check all eight tide gauges.**
-   Seabell Town and the two Route 2 bridge gauges give comparison readings. Five sites hold optional Legendary encounters: Suicune on Sedge Flats, Entei and Moltres on Kiln Road, Raikou on Foghorn Walk, Zapdos in Copperline and Articuno in Coldrun Pass.
+2. **Check all eight tide machines.**
+   Seabell Town and the two Route 2 bridge tide machines give comparison readings. Five sites hold optional Legendary encounters: Suicune on Sedge Flats, Entei and Moltres on Kiln Road, Raikou on Foghorn Walk, Zapdos in Copperline and Articuno in Coldrun Pass.
 3. **Report back to Larch.**
 
 ## Postgame — Vane and the Regi rooms
 <!-- spoiler -->
 
-**What's going on:** What's left of Rusk's crews is tracking live pulses toward three sealed rooms.
+**What's going on:** The storm machine is off, but Rusk kept spare parts that still send out a little signal. What's left of his crews follow it toward three sealed rooms.
 
 1. **Talk to Vane and Larch at the Lab in Seabell Town.**
 2. **Clear all three remnant crews, in any order.**
