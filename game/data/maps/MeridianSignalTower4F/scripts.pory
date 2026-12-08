@@ -1,7 +1,34 @@
-mapscripts MeridianSignalTower4F_MapScripts {}
+mapscripts MeridianSignalTower4F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_0x800B) == 6 || (flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL) && !flag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION))) {
+            clearflag(FLAG_TEMP_2)
+        } else {
+            setflag(FLAG_TEMP_2)
+        }
+    }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_0x800B, 6: MeridianSignalTower4F_ResumeFaceNorth
+    ]
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_0x800B, 6: MeridianSignalTower4F_AfterCutaway
+    ]
+}
+
+script MeridianSignalTower4F_ResumeFaceNorth {
+    turnobject(OBJ_EVENT_ID_PLAYER, DIR_NORTH)
+    hidefollower(0)
+}
+
+script MeridianSignalTower4F_Finn {
+    msgbox(format("{RIVAL}: Made it! I took the stairs two at a time. Don't tell my legs.\pPELL says the storm needle's on that computer. Go on, you read it. I'll hold my breath."), MSGBOX_NPC)
+}
 
 script MeridianSignalTower4F_Windows {
-    msgbox(format("On a clear day you can see the water over HUSH TRENCH from here."), MSGBOX_SIGN)
+    if (flag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION)) {
+        msgbox(format("Far to the south, the storm wall fills the sky."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("On a clear day you can see the water over HUSH TRENCH from here."), MSGBOX_SIGN)
+    }
 }
 
 script MeridianSignalTower4F_Feed {
@@ -13,14 +40,54 @@ script MeridianSignalTower4F_Feed {
 }
 
 script MeridianSignalTower4F_Bearing {
+    lockall
     if (!flag(FLAG_MERIDIAN_HIGHMOOR_SIGNAL)) {
-        msgbox(format("STORM BEARING\pNo reading. Reset the receiver downstairs first."), MSGBOX_SIGN)
+        msgbox(format("STORM BEARING\pNo reading. Reset the receiver downstairs first."))
     } elif (flag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION)) {
-        msgbox(format("STORM BEARING\pSignal holds over HUSH TRENCH."), MSGBOX_SIGN)
+        msgbox(format("STORM BEARING\pThe needle still points at HUSH TRENCH."))
     } else {
-        msgbox(format("The needle swings past the harbor and stops over HUSH TRENCH.\p{PLAYER} wrote down where it points, to show PELL."), MSGBOX_SIGN)
-        setflag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION)
+        hidefollower(1)
+        msgbox(format("The needle swings past the harbor and stops. It's pointing straight at HUSH TRENCH."))
+        applymovement(LOCALID_MERIDIAN_SIGNAL_TOWER_4F_FINN, moves(face_right, emote_exclamation_mark))
+        waitmovement(0)
+        msgbox(format("{RIVAL}: HUSH TRENCH… That's where the storm wall is. Quick, look out the window!"))
+        closemessage
+        setvar(VAR_0x800B, 5)
+        setflag(FLAG_HIDE_MAP_NAME_POPUP)
+        warpsilent(MAP_MERIDIAN_BELLMOUTH, 19, 5)
+        waitstate
     }
+    releaseall
+}
+
+script MeridianSignalTower4F_AfterCutaway {
+    lockall
+    setvar(VAR_0x800B, 0)
+    clearflag(FLAG_HIDE_MAP_NAME_POPUP)
+    hidefollower(1)
+    applymovement(LOCALID_MERIDIAN_SIGNAL_TOWER_4F_FINN, moves(face_right))
+    waitmovement(0)
+    msgbox(format("{RIVAL}: Whoa… What IS that? It's huge!\pIt's going around and around the storm, like it's keeping watch.\p…Okay. That's going in the notebook. Under: things nobody will believe."))
+    closemessage
+    playse(SE_POKENAV_ON)
+    delay(15)
+    playse(SE_POKENAV_ON)
+    delay(15)
+    msgbox(format("The tower radio crackles."))
+    msgbox(format("MOM: …SEA LARK, calling anyone on the coast…\pThe wall keeps creeping closer. The sea's so rough now. We can't go forward, and we can't go back.\p{PLAYER}, if you can hear me… I'm all right. I'm coming home. I promise."))
+    closemessage
+    playse(SE_POKENAV_OFF)
+    delay(30)
+    msgbox(format("{RIVAL}: …She promised. So she's coming home. That's how promises work.\pRight! Go show PELL where the needle points. Race you down!"))
+    closemessage
+    applymovement(LOCALID_MERIDIAN_SIGNAL_TOWER_4F_FINN, moves(walk_fast_up * 2, walk_fast_left * 3, walk_fast_up * 7))
+    waitmovement(0)
+    playse(SE_EXIT)
+    removeobject(LOCALID_MERIDIAN_SIGNAL_TOWER_4F_FINN)
+    setflag(FLAG_TEMP_2)
+    setflag(FLAG_MERIDIAN_LENGTH_TOWER_OBSERVATION)
+    callnative(UpdateFollowingPokemon)
+    releaseall
 }
 
 script MeridianSignalTower4F_Elixir {

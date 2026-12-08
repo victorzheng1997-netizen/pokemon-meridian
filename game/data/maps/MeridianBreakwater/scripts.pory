@@ -1,5 +1,8 @@
 mapscripts MeridianBreakwater_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_2)
+        setflag(FLAG_TEMP_3)
+        setflag(FLAG_TEMP_4)
         if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
             setvar(VAR_TEMP_1, 1)
         }
@@ -9,13 +12,15 @@ mapscripts MeridianBreakwater_MapScripts {
 script MeridianBreakwater_Dockhand {
     if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
         msgbox(format("So many Wingull! I need both hands and a few toes to count them."), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
+        msgbox(format("This morning the whole flock took off at once. Not one cry!\pA few came back. Used to need both hands to count them. Now? One hand.\p…And I'm not even using my thumb."), MSGBOX_NPC)
     } else {
-        msgbox(format("I count the Wingull on this pier every morning. Used to need both hands for the first flock alone!\pThis week? One hand.\p…And I'm not even using my thumb."), MSGBOX_NPC)
+        msgbox(format("Look at them all! I count the Wingull on this pier every morning. I need both hands just for the first flock!"), MSGBOX_NPC)
     }
 }
 
 script MeridianBreakwater_Tern {
-    lock
+    lockall
     faceplayer
     goto(MeridianBreakwater_TernMeet)
 }
@@ -27,25 +32,152 @@ script MeridianBreakwater_TernTrigger {
     goto(MeridianBreakwater_TernMeet)
 }
 
+script(local) MeridianBreakwater_PositionForScene1 {
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) == 31) {
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_left))
+        waitmovement(0)
+    }
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8005) == 12) {
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_down))
+        waitmovement(0)
+    }
+    while (var(VAR_0x8005) > 13) {
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_up))
+        waitmovement(0)
+        subvar(VAR_0x8005, 1)
+    }
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_right))
+    applymovement(LOCALID_MERIDIAN_TERN, moves(face_left))
+    waitmovement(0)
+    return
+}
+
+script(local) MeridianBreakwater_PipSilenceEmote {
+    setfieldeffectargument(0, LOCALID_MERIDIAN_BREAKWATER_PIP)
+    setfieldeffectargument(1, MAP_NUM(MAP_MERIDIAN_BREAKWATER))
+    setfieldeffectargument(2, MAP_GROUP(MAP_MERIDIAN_BREAKWATER))
+    setfieldeffectargument(7, 5)
+    dofieldeffect(FLDEFF_EMOTE)
+    waitfieldeffect(FLDEFF_EMOTE)
+    return
+}
+
 script(local) MeridianBreakwater_TernMeet {
     if (!flag(FLAG_SYS_POKEMON_GET)) {
-        msgbox(format("{RIVAL}: Hey, {PLAYER}! Wait… where's your partner?\pRockruff, stop wagging! It's not polite to show off.\pGo see PROF. LARCH already! We'll wait right here. …Won't we, Rockruff?"))
+        msgbox(format("{RIVAL}: Hey, {PLAYER}! You're up! Wait… where's your partner?\pRockruff, stop wagging! It's not polite to show off.\pGo see PROF. LARCH already! We'll wait right here. …Won't we, Rockruff?"))
         closemessage
         applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_left))
         waitmovement(0)
         releaseall
         end
     }
+    hidefollower(1)
+    call(MeridianBreakwater_PositionForScene1)
+    msgbox(format("{RIVAL}: There you are! And look at that, you've got a partner!\pHey, look out at the harbor. Remember when we were little? Every evening, right on the pier…"))
+    closemessage
+
+    // Flashback on the pier in grayscale.
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, moves(walk_faster_left * 12, walk_faster_down * 8))
+    waitmovement(0)
+    applymovement(LOCALID_MERIDIAN_DOCKHAND, moves(set_invisible))
+    waitmovement(0)
+    clearflag(FLAG_TEMP_2)
+    addobject(LOCALID_MERIDIAN_BREAKWATER_FLASHBACK_BOY)
+    addobject(LOCALID_MERIDIAN_BREAKWATER_FLASHBACK_GIRL)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    // Keep TintOn after FADE_FROM_BLACK: fades call SetFieldVBlankCallback, which clears it.
+    special(MeridianFlashbackTintOn)
+    delay(20)
+    playse(SE_SHIP)
+    waitse
+    msgbox(format("{RIVAL}: That's boat number eleven! Don't go home yet.\pOne more boat, and then we go home. Okay?"))
+    msgbox(format("MOM: {RIVAL}, I'm off to sea again tomorrow. Will you look after {PLAYER} for me while I'm gone?"))
+    msgbox(format("{RIVAL}: Promise! Cross my heart and hope to fly!"))
+    closemessage
+
+    // Back to the present on the east road.
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    special(MeridianFlashbackTintOff)
+    removeobject(LOCALID_MERIDIAN_BREAKWATER_FLASHBACK_BOY)
+    removeobject(LOCALID_MERIDIAN_BREAKWATER_FLASHBACK_GIRL)
+    setflag(FLAG_TEMP_2)
+    applymovement(LOCALID_MERIDIAN_DOCKHAND, moves(set_visible))
+    waitmovement(0)
+    applymovement(LOCALID_CAMERA, moves(walk_faster_up * 8, walk_faster_right * 12))
+    waitmovement(0)
+    special(RemoveCameraObject)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+
+    msgbox(format("{RIVAL}: Ha! I still keep count, you know. Boats, Wingull, battles… It's all in my notebook.\pOh! Here they come, right on time. Watch the little one. That's PIP. It always lands closest to me!"))
+    closemessage
+
+    // The flock flies in from the sea and PIP lands beside the rival.
+    clearflag(FLAG_TEMP_3)
+    clearflag(FLAG_TEMP_4)
+    addobject(LOCALID_MERIDIAN_BREAKWATER_FLOCK_1)
+    addobject(LOCALID_MERIDIAN_BREAKWATER_FLOCK_2)
+    addobject(LOCALID_MERIDIAN_BREAKWATER_FLOCK_3)
+    addobject(LOCALID_MERIDIAN_BREAKWATER_PIP)
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    applymovement(LOCALID_MERIDIAN_BREAKWATER_FLOCK_1, moves(walk_fast_up * 6, face_down))
+    applymovement(LOCALID_MERIDIAN_BREAKWATER_FLOCK_2, moves(walk_fast_up * 7, face_down))
+    applymovement(LOCALID_MERIDIAN_BREAKWATER_FLOCK_3, moves(walk_fast_up * 6, face_down))
+    applymovement(LOCALID_MERIDIAN_BREAKWATER_PIP, moves(walk_fast_up * 3, face_up))
+    applymovement(LOCALID_MERIDIAN_TERN, moves(face_down))
+    waitmovement(0)
+    waitmoncry
+
+    msgbox(format("{RIVAL}: I've fed PIP every morning since spring. Loudest bird on the whole coast. Go on, PIP, say hi!"))
+    closemessage
+
+    // The 05:40 blast: low hum, shake, flock scatters silently, PIP cannot call.
+    playse(SE_M_EARTHQUAKE)
+    setvar(VAR_0x8004, 1)
+    setvar(VAR_0x8005, 1)
+    setvar(VAR_0x8006, 10)
+    setvar(VAR_0x8007, 4)
+    special(ShakeCamera)
+    waitstate
+    applymovement(LOCALID_MERIDIAN_BREAKWATER_FLOCK_1, moves(walk_faster_up * 6))
+    applymovement(LOCALID_MERIDIAN_BREAKWATER_FLOCK_2, moves(walk_faster_up * 6))
+    applymovement(LOCALID_MERIDIAN_BREAKWATER_FLOCK_3, moves(walk_faster_up * 6))
+    applymovement(LOCALID_MERIDIAN_BREAKWATER_PIP, moves(jump_in_place_up, face_up))
+    waitmovement(0)
+    removeobject(LOCALID_MERIDIAN_BREAKWATER_FLOCK_1)
+    removeobject(LOCALID_MERIDIAN_BREAKWATER_FLOCK_2)
+    removeobject(LOCALID_MERIDIAN_BREAKWATER_FLOCK_3)
+    setflag(FLAG_TEMP_3)
+    call(MeridianBreakwater_PipSilenceEmote)
+
+    msgbox(format("{RIVAL}: Whoa! What was THAT?!\p…The whole flock just took off. And not one of them made a sound."))
+    msgbox(format("{RIVAL}: PIP? Hey, PIP. Say something."))
+    closemessage
+    call(MeridianBreakwater_PipSilenceEmote)
+
+    msgbox(format("{RIVAL}: It's trying. It's really trying! But nothing's coming out.\pAnd the flock left it behind…\pWell, I'm not leaving it! PIP, you're coming with me."))
+    closemessage
+    applymovement(LOCALID_MERIDIAN_TERN, moves(walk_in_place_faster_down))
+    waitmovement(0)
+    removeobject(LOCALID_MERIDIAN_BREAKWATER_PIP)
+    setflag(FLAG_TEMP_4)
+    applymovement(LOCALID_MERIDIAN_TERN, moves(face_left))
+    waitmovement(0)
+
+    msgbox(format("{RIVAL} gently scooped up PIP."))
+    msgbox(format("{RIVAL}: Don't worry, buddy. We'll find out what happened. Right, {PLAYER}?\p…Okay. Okay! Shaking it off!\pYour partner looks ready, and I need something else to think about. Our first real battle, like we always said!"))
     call(Meridian_PlayRivalEncounterMusic)
-    msgbox(format("{RIVAL}: Remember counting boats from the sea wall? You always stayed for one more.\pHey, your partner looks ready. Let's see who's quicker!"))
     trainerbattle_earlyrival(TRAINER_MERIDIAN_TERN, RIVAL_BATTLE_HEAL_AFTER, MeridianBreakwater_TernLost, MeridianBreakwater_TernWon)
     special(HealPlayerParty)
     setflag(FLAG_MERIDIAN_RIVAL_RESOLVED)
     setvar(VAR_TEMP_1, 1)
-    msgbox(format("{RIVAL}: Ha, not bad for our first real battle! …Oh no, my gauge shift. I'm due by noon.\pLANTERN TOWN is east along ROUTE 1. Last one to the Pokémon Center buys the Oran Berries!"))
+    msgbox(format("{RIVAL}: That one's going in the notebook. Page one!\p…That hum came from out at sea. PROF. LARCH has a tide machine by the pier. I bet it caught something.\pAnd the lamp keeper in LANTERN TOWN hears every Wingull on the coast. Let's ask what they heard!\pLANTERN TOWN is east along ROUTE 1. Last one to the Pokémon Center buys the Oran Berries!"))
     closemessage
     hidefollower(0)
-    applymovement(LOCALID_MERIDIAN_TERN, moves(walk_right * 8))
+    applymovement(LOCALID_MERIDIAN_TERN, moves(walk_fast_right * 8))
     waitmovement(0)
     removeobject(LOCALID_MERIDIAN_TERN)
     callnative(UpdateFollowingPokemon)
@@ -89,26 +221,38 @@ script MeridianBreakwater_Gauge {
         msgbox(format("The needle is steady. The cries of Wingull drift in from the harbor."), MSGBOX_SIGN)
         end
     }
-    msgbox(format("A tide gauge stands by the pier. A tag in LARCH's handwriting hangs from it:\pLeave this running, please. I'll be here at first light, even if the gauge is the only thing awake.\p- LARCH"), MSGBOX_SIGN)
+    if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED)) {
+        msgbox(format("The tide machine's pen stopped at 05:40 this morning.\pAfter that, the paper roll is blank."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("A tide machine stands by the pier. Its pen draws the rise and fall of the sea on a paper roll.\pA tag in LARCH's handwriting hangs from it:\pLeave this running, please. I'll be here at first light, even if the machine is the only thing awake.\p- LARCH"), MSGBOX_SIGN)
+    }
 }
 
 script MeridianBreakwater_OwWingullPier {
     lock
     faceplayer
-    waitse
-    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
-    msgbox(format("WINGULL: Pihyoo!"))
-    waitmoncry
+    if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("WINGULL opens its beak wide.\p…\pNo sound comes out."))
+    } else {
+        waitse
+        playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+        msgbox(format("WINGULL: Pihyoo!"))
+        waitmoncry
+    }
     release
 }
 
 script MeridianBreakwater_OwWingullQuay {
     lock
     faceplayer
-    waitse
-    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
-    msgbox(format("WINGULL: Kree-kree!"))
-    waitmoncry
+    if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("WINGULL opens its beak wide.\p…\pNo sound comes out."))
+    } else {
+        waitse
+        playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+        msgbox(format("WINGULL: Kree-kree!"))
+        waitmoncry
+    }
     release
 }
 

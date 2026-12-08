@@ -5,11 +5,11 @@ mapscripts MeridianStormStation2F_MapScripts {
 }
 
 script MeridianStormStation2F_InstrumentWest {
-    msgbox(format("RELAY RETURN\pHUSH TRENCH. Same bearing on every channel."), MSGBOX_SIGN)
+    msgbox(format("SIGNAL RETURN\pHUSH TRENCH. Same direction on every channel."), MSGBOX_SIGN)
 }
 
 script MeridianStormStation2F_InstrumentEast {
-    msgbox(format("INSTRUMENT LOG\pEvery relay is down. The pressure over HUSH TRENCH still hasn't risen."), MSGBOX_SIGN)
+    msgbox(format("INSTRUMENT LOG\pEvery signal tower on the ridge is off. The storm over HUSH TRENCH is still growing."), MSGBOX_SIGN)
 }
 
 script MeridianStormStation2F_Brigid {
@@ -20,20 +20,25 @@ script MeridianStormStation2F_Brigid {
         trainerbattle_no_intro(TRAINER_MERIDIAN_BRIGID_STATION, MeridianStormStation2F_BrigidLost)
     }
     if (!flag(FLAG_MERIDIAN_LENGTH_STATION_DONE)) {
+        hidefollower(1)
         msgbox(format("BRIGID: We kept each harbor clear. I thought that was the whole job.\pThat board scares me. Every storm we sent out is still there."))
         if (!flag(FLAG_MERIDIAN_LENGTH_VANE_STATION_SEEN)) {
             playse(SE_DOOR)
             clearflag(FLAG_TEMP_5)
             addobject(LOCALID_MERIDIAN_STORM_STATION_2F_VANE)
             msgbox(format("VANE: BRIGID.\pI counted the boats. I never counted the storms."))
-            msgbox(format("VANE: Go home, BRIGID. I'll go down to the trench."))
+            msgbox(format("VANE: The machine can't hold it much longer. The wall's already spilling over the coast."))
+            msgbox(format("BRIGID: And it's sitting right between the boats at sea and home. As long as that machine holds it up, nobody gets through!"))
+            msgbox(format("VANE: …I know.\pGo home, BRIGID. I'll go down to the trench."))
             setflag(FLAG_MERIDIAN_LENGTH_VANE_STATION_SEEN)
             setflag(FLAG_TEMP_5)
             removeobject(LOCALID_MERIDIAN_STORM_STATION_2F_VANE)
         }
-        msgbox(format("BRIGID: I'll have the crew open FROSTLINE TRAIL.\pIt runs east to COLDRUN VILLAGE.\pTake my storm log. Whoever charts the currents will know where to look."))
+        msgbox(format("BRIGID: I'll have the crew open FROSTLINE TRAIL.\pIt runs east to COLDRUN VILLAGE.\pTake my storm log. Whoever charts the sea currents will know where to look."))
         setflag(FLAG_MERIDIAN_LENGTH_STATION_DONE)
+        setvar(VAR_0x800B, 7)
         msgbox(format("{PLAYER} received BRIGID's storm log."))
+        callnative(UpdateFollowingPokemon)
     } elif (flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_ICY_ROCK) && flag(FLAG_ITEM_MERIDIAN_LENGTH_STATION_SMOOTH_ROCK)) {
         msgbox(format("BRIGID: The crew's opened FROSTLINE TRAIL east to COLDRUN VILLAGE. Go on, before the weather turns."))
     }

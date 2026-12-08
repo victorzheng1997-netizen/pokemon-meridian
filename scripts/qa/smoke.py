@@ -178,7 +178,8 @@ class Game(CARRY["Game"]):
         def controller(name):
             return self.number("gBattlerControllerFuncs", 4) & ~1 in self.controller_addrs[name]
 
-        self.wait(lambda: self.battle() and controller("HandleInputChooseAction"), "a", 35, 55)
+        # Scene 1 (flashback + flock + PIP) takes more presses before the battle starts.
+        self.wait(lambda: self.battle() and controller("HandleInputChooseAction"), "a", 35, 90)
         check(bool(self.number("gBattleTypeFlags", 4) & (1 << 3)) == trainer,
               "battle type differs from the expected trainer or wild encounter")
         if not trainer:

@@ -23,7 +23,7 @@ script MeridianSalvageBargeHold_BreckWon {
     setmetatileinrange(4, 9, 5, 9, 0x32E7)
     setmetatileinrange(4, 10, 5, 10, 0x320D)
     special(DrawWholeMapView)
-    msgbox(format("BRECK shoves the crates aside.\pBRECK: They said it was a depth gauge. I grew up on boats. I've never heard a gauge do that."))
+    msgbox(format("BRECK shoves the crates aside.\pBRECK: They told us it was for measuring the water. I grew up on boats.\pThat thing's no measuring tool. Listen to it!"))
     release
 }
 
@@ -51,14 +51,32 @@ text MeridianSalvageBargeHold_GannLost {
 script MeridianSalvageBargeHold_Device {
     lockall
     if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
-        msgbox(format("The canister keeps ticking. {RIVAL} has already copied its time beside the old gauge reading."))
+        msgbox(format("The booster sits cold and silent. Nobody's turning that back on."))
     } elif (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ)) {
-        msgbox(format("You copied the time from the paper strip. {RIVAL} is waiting with the gauge records back at DRY DOCK."))
+        msgbox(format("The booster sits cold and silent. {RIVAL} is waiting at DRY DOCK with the crew."))
     } elif (defeated(TRAINER_MERIDIAN_BARGE_BRECK)) {
-        msgbox(format("The sealed canister ticks a beat ahead of the waves on the hull.\pA paper strip feeds out the side.\pOne time is printed over and over. Then nothing for a whole hour.\pYou copy down the time for {RIVAL}, who's waiting at DRY DOCK."))
+        hidefollower(1)
+        playse(SE_ELEVATOR)
+        setvar(VAR_0x8004, 1)
+        setvar(VAR_0x8005, 1)
+        setvar(VAR_0x8006, 6)
+        setvar(VAR_0x8007, 4)
+        special(ShakeCamera)
+        waitstate
+        msgbox(format("A metal box is bolted to the hull, humming louder and louder. A sign on the lid reads:\pBOOSTER. FULL POWER AT THE BELL.\pIt's about to run another full-power hour, like the morning the birds went quiet!"))
+        msgbox(format("You yank the thick cable out of the box!"))
+        closemessage
+        playse(SE_SWITCH)
+        waitse
+        playse(SE_M_STAT_DECREASE)
+        waitse
+        msgbox(format("The hum winds down and stops."))
+        msgbox(format("Up on deck, you can hear {RIVAL} shouting.\p{RIVAL}: Everybody off the barge! Single file! Yes, you too, Mister Magnemite!"))
+        msgbox(format("A paper strip hangs out of the box. One time is printed over and over: 05:40.\pThen nothing for a whole hour.\pYou tear off the strip and head for DRY DOCK, where {RIVAL} took the crew."))
         setflag(FLAG_MERIDIAN_BARGE_DEVICE_READ)
+        callnative(UpdateFollowingPokemon)
     } else {
-        msgbox(format("The crew still has the device under guard."))
+        msgbox(format("The crew still has the machine under guard."))
     }
     releaseall
 }

@@ -1,6 +1,6 @@
 mapscripts MeridianCopperholdRelayHqB1F_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || flag(FLAG_BADGE06_GET)) {
+        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || flag(FLAG_BADGE06_GET) || var(VAR_0x800B) == 4) {
             setflag(FLAG_TEMP_3)
         }
     }
@@ -10,13 +10,26 @@ mapscripts MeridianCopperholdRelayHqB1F_MapScripts {
             call(MeridianCopperholdRelayHqB1F_GreenDown)
             setvar(VAR_TEMP_2, 1)
         }
-        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || var(VAR_0x800B) == 4) {
             call(MeridianCopperholdRelayHqB1F_GeneratorOn)
         }
         if (defeated(TRAINER_MERIDIAN_RELAY_HQ_GUARD) || flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
             setvar(VAR_TEMP_1, 1)
         }
     }
+
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_0x800B, 4: MeridianCopperholdRelayHqB1F_ResumeFaceNorth
+    ]
+
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_0x800B, 4: MeridianCopperholdRelayHqB1F_AfterLightsCutaway
+    ]
+}
+
+script MeridianCopperholdRelayHqB1F_ResumeFaceNorth {
+    turnobject(OBJ_EVENT_ID_PLAYER, DIR_NORTH)
+    hidefollower(0)
 }
 
 script(local) MeridianCopperholdRelayHqB1F_GreenDown {
@@ -99,15 +112,15 @@ script MeridianCopperholdRelayHqB1F_Rusk {
     } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
         msgbox(format("RUSK: Use the console by the generator. Room power first, for my crew."))
     } else {
-        msgbox(format("RUSK: The power's back on. Your tram will run.\pI've got a call to make about Cal's shift. Go on, now."))
+        msgbox(format("RUSK: The city's lit up again. The towers will have to make do.\pI've got a call to make about CAL's shift. Go on, now."))
     }
     release
 }
 
 script(local) MeridianCopperholdRelayHqB1F_RuskBattle {
-    msgbox(format("RUSK: {PLAYER}. I should've known it'd be you.\pI got orders to keep this room shut until the inspectors come.\pFeed off, log locked.\pI don't like it. But my crew still needs paying. So let's get this over with."))
+    msgbox(format("RUSK: {PLAYER}. I should've known it'd be you.\pVANE says every signal tower stays on. The towers need more power than we've got, so I took the city's.\pThe whole city's sitting in the dark because of me. I don't like it. But if the towers drop, that storm drops on all of us.\pSo let's get this over with."))
     trainerbattle_no_intro(TRAINER_MERIDIAN_RELAY_HQ_RUSK, MeridianCopperholdRelayHqB1F_RuskLost)
-    msgbox(format("RUSK: All right. The console runs the room and the street feed. Put the room back on first.\pI want my crew out before you touch the log."))
+    msgbox(format("RUSK: All right. The console runs the room and the city's power. Put the room back on first.\pI want my crew out before you touch anything else."))
     return
 }
 
@@ -118,7 +131,7 @@ text MeridianCopperholdRelayHqB1F_RuskLost {
 script MeridianCopperholdRelayHqB1F_PowerLog {
     lockall
     if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || flag(FLAG_BADGE06_GET)) {
-        msgbox(format("SUBSTATION POWER LOG\pOne line is blank. The next entry is an hour later."), MSGBOX_SIGN)
+        msgbox(format("POWER STATION RECORD\pOne line is blank. The next entry is an hour later."), MSGBOX_SIGN)
         call(MeridianCopperholdRelayHqB1F_WorkerThanks)
     } elif (!defeated(TRAINER_MERIDIAN_RELAY_HQ_RUSK)) {
         applymovement(LOCALID_MERIDIAN_RELAY_HQ_RUSK, moves(face_right))
@@ -127,6 +140,7 @@ script MeridianCopperholdRelayHqB1F_PowerLog {
         call(MeridianCopperholdRelayHqB1F_RuskBattle)
     } else {
         // One visit does both steps, so leaving the room can't undo half the job.
+        hidefollower(1)
         call(MeridianCopperholdRelayHqB1F_RestoreRoomPower)
         call(MeridianCopperholdRelayHqB1F_RestoreStreetFeed)
     }
@@ -152,19 +166,33 @@ script(local) MeridianCopperholdRelayHqB1F_RestoreRoomPower {
     waitmovement(0)
     removeobject(LOCALID_MERIDIAN_RELAY_HQ_ROOM_WORKER)
     setflag(FLAG_TEMP_3)
-    msgbox(format("RUSK: He's clear. Now send the power out to the street. The printer should come on with it."))
+    msgbox(format("RUSK: He's clear. Now send the power back out to the city."))
     closemessage
 }
 
 script(local) MeridianCopperholdRelayHqB1F_RestoreStreetFeed {
-    msgbox(format("POWER PANEL\pROOM POWER: ON.\pYou sent power back out to the street."))
+    msgbox(format("POWER PANEL\pROOM POWER: ON.\pYou sent the power back out to the city!"))
     closemessage
     playse(SE_PIN)
     call(MeridianCopperholdRelayHqB1F_GeneratorOn)
     special(DrawWholeMapView)
+    setvar(VAR_0x800B, 3)
+    setflag(FLAG_HIDE_MAP_NAME_POPUP)
+    warpsilent(MAP_MERIDIAN_COPPERHOLD, 21, 20)
+    waitstate
+}
+
+script MeridianCopperholdRelayHqB1F_AfterLightsCutaway {
+    lockall
+    setvar(VAR_0x800B, 0)
+    clearflag(FLAG_HIDE_MAP_NAME_POPUP)
+    hidefollower(1)
     setflag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)
-    msgbox(format("SUBSTATION POWER LOG\pFEED NORMAL. FEED NORMAL.\pOne line is blank. The next entry is an hour later."))
-    msgbox(format("RUSK: Same as the berth records. A whole hour, gone.\pAt least the street switches have power now. Head outside, reset the relays, and get your tram running."))
+    msgbox(format("POWER STATION RECORD\pOne line is blank. The next entry is an hour later."))
+    msgbox(format("RUSK: Same blank hour as everywhere else.\pGo on. Get your tram running. And {PLAYER}… tell them I'm sorry about the dark."))
+    closemessage
+    callnative(UpdateFollowingPokemon)
+    releaseall
 }
 
 script(local) MeridianCopperholdRelayHqB1F_WorkerThanks {
@@ -191,7 +219,7 @@ text MeridianCopperholdRelayHqB1F_CoraLost {
 
 script MeridianCopperholdRelayHqB1F_Kent {
     trainerbattle_single(TRAINER_MERIDIAN_RELAY_HQ_WORKER_3, MeridianCopperholdRelayHqB1F_KentIntro, MeridianCopperholdRelayHqB1F_KentLost)
-    msgbox(format("Nobody tells us why the feed's off. They just say keep quiet and wait."), MSGBOX_NPC)
+    msgbox(format("Nobody tells us why the power's off. They just say keep quiet and wait."), MSGBOX_NPC)
 }
 
 text MeridianCopperholdRelayHqB1F_KentIntro {

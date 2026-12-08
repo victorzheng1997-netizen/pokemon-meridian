@@ -64,14 +64,34 @@ script MeridianHighmoor_Cloudstep {
 
 script MeridianHighmoor_Finn {
     if (flag(FLAG_MERIDIAN_HIGHMOOR_SURVEY)) {
-        msgbox(format("PELL kept the original! I bet someone at the COLDRUN ICEHOUSE has seen a reading like that."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: That green shape… I can't stop thinking about it.\pCOLDRUN next, then the coast. Your mom's out there, {PLAYER}. We're getting close. I can feel it."), MSGBOX_NPC)
+    } elif (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
+        msgbox(format("{RIVAL}: Listen! Ever since the mast went quiet, the little one can call again! Isn't that great?!\p…PIP still can't, though. Maybe PIP's too close to the big machine. Or maybe it's just shy. Ha…\pPELL's up in the SIGNAL TOWER. See you at the top!"), MSGBOX_NPC)
     } else {
-        msgbox(format("Wingull's putting weight on that foot again.\pGood thing we didn't try that bridge alone."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: The little one's foot is better, but it still can't make a sound. Neither can PIP.\pThere's a signal tower up on WINDBREAK MAST, north of WINDBREAK VILLAGE. I bet it's part of this!"), MSGBOX_NPC)
     }
 }
 
 script MeridianHighmoor_Wingull {
-    msgbox(format("Wingull: Kree!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
+        waitse
+        playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+        msgbox(format("WINGULL: Kree! Kree-kree!"))
+        waitmoncry
+    } else {
+        msgbox(format("WINGULL opens its beak wide.\p…\pNo sound comes out."))
+    }
+    release
+}
+
+script MeridianHighmoor_OldSailor {
+    if (flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
+        msgbox(format("I saw it! The sky dragon, right over HUSH TRENCH! My granddad was right all along. Ha!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("When I was a boy, my granddad told me about the sky dragon.\pWhen a storm grows too big for the sea to hold, it comes down out of the clouds and fights it. Around and around, till the storm gives up.\pJust a tale, of course. …But I keep looking up, all the same."), MSGBOX_NPC)
+    }
 }
 
 script MeridianHighmoor_OwSwablu {

@@ -1,4 +1,52 @@
-mapscripts MeridianSalvageBargeDeck_MapScripts {}
+mapscripts MeridianSalvageBargeDeck_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_DOCK_LOGS)) {
+            setflag(FLAG_TEMP_2)
+            setvar(VAR_TEMP_1, 1)
+        } elif (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ)) {
+            clearflag(FLAG_TEMP_2)
+            setvar(VAR_TEMP_1, 1)
+        } else {
+            setflag(FLAG_TEMP_2)
+        }
+    }
+}
+
+script MeridianSalvageBargeDeck_FlashScene {
+    lockall
+    setvar(VAR_TEMP_1, 1)
+    if (flag(FLAG_MERIDIAN_BARGE_DEVICE_READ) || flag(FLAG_MERIDIAN_DOCK_LOGS)) {
+        releaseall
+        end
+    }
+    hidefollower(1)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    playse(SE_M_EARTHQUAKE)
+    clearflag(FLAG_TEMP_2)
+    addobject(LOCALID_MERIDIAN_BARGE_WINGULL_1)
+    addobject(LOCALID_MERIDIAN_BARGE_WINGULL_2)
+    addobject(LOCALID_MERIDIAN_BARGE_WINGULL_3)
+    setobjectxy(LOCALID_MERIDIAN_BARGE_WINGULL_1, 7, 4)
+    setobjectxy(LOCALID_MERIDIAN_BARGE_WINGULL_2, 0, 4)
+    setobjectxy(LOCALID_MERIDIAN_BARGE_WINGULL_3, 3, 5)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    applymovement(LOCALID_MERIDIAN_BARGE_WINGULL_1, moves(walk_fast_down * 5, face_down))
+    applymovement(LOCALID_MERIDIAN_BARGE_WINGULL_2, moves(walk_fast_down * 5, face_right))
+    applymovement(LOCALID_MERIDIAN_BARGE_WINGULL_3, moves(walk_fast_down * 5, face_left))
+    waitmovement(0)
+    applymovement(LOCALID_MERIDIAN_BARGE_WINGULL_1, moves(emote_question_mark))
+    applymovement(LOCALID_MERIDIAN_BARGE_WINGULL_2, moves(emote_question_mark))
+    applymovement(LOCALID_MERIDIAN_BARGE_WINGULL_3, moves(emote_question_mark))
+    waitmovement(0)
+    msgbox(format("A flash from out at sea! A few Wingull glide down onto the deck and land in all the wrong places.\pThey look around like they've forgotten which way is home."))
+    closemessage
+    callnative(UpdateFollowingPokemon)
+    releaseall
+}
+
+script MeridianSalvageBargeDeck_Wingull {
+    msgbox(format("WINGULL is staring the wrong way, out to sea. It opens its beak.\p…\pNo sound comes out."), MSGBOX_NPC)
+}
 
 script MeridianSalvageBargeDeck_ReturnSign {
     msgbox(format("Gangplank to DRY DOCK.\pThe hold stairs are farther along the deck."), MSGBOX_SIGN)
@@ -19,11 +67,11 @@ text MeridianSalvageBargeDeck_ToveLost {
 
 script MeridianSalvageBargeDeck_Hob {
     trainerbattle_single(TRAINER_MERIDIAN_BARGE_HOB, MeridianSalvageBargeDeck_HobIntro, MeridianSalvageBargeDeck_HobLost)
-    msgbox(format("I joined to haul scrap. Today I carried the same locked box three times."), MSGBOX_NPC)
+    msgbox(format("I joined to haul scrap. Today I carried the same humming box three times. It's down in the hold now.\pI don't like that hum. My Magnemite doesn't either."), MSGBOX_NPC)
 }
 
 text MeridianSalvageBargeDeck_HobIntro {
-    format("We've been told to stand by this pile since breakfast. How about we do something while we're still awake?")
+    format("We've been told to stand by this crate since breakfast. How about we do something while we're still awake?")
 }
 
 text MeridianSalvageBargeDeck_HobLost {

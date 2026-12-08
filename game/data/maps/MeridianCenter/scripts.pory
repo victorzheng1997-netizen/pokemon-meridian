@@ -27,9 +27,9 @@ script MeridianCenter_Keeper {
     } elif (flag(FLAG_MERIDIAN_WEST_GAUGE_READ) && flag(FLAG_MERIDIAN_EAST_GAUGE_READ)) {
         msgbox(format("You got both readings? Wonderful! NORA's by the square in SALTBLOOM TOWN.\pHurry, while the numbers are still fresh in your head!"))
     } elif (flag(FLAG_MERIDIAN_KEEPER_HEARD)) {
-        msgbox(format("Don't forget, there's a tide gauge at each end of LANTERN BRIDGE, east on ROUTE 2. They're easy to miss when you're watching the water!\pNORA in SALTBLOOM TOWN needs both readings."))
+        msgbox(format("Don't forget, there's a tide machine at each end of LANTERN BRIDGE, east on ROUTE 2. They're easy to miss when you're watching the water!\pNORA in SALTBLOOM TOWN needs both readings."))
     } else {
-        msgbox(format("I keep LANTERN TOWN's signal lamp for the sailors. Usually I know who's coming home just by the Wingull cries.\pAll night I thought I heard one. It was only the gauges ticking…\pThere's a tide gauge at each end of LANTERN BRIDGE, on ROUTE 2 just east of town. Could you read them both?\pThen take the readings east to NORA in SALTBLOOM TOWN. She'll know what the numbers mean."))
+        msgbox(format("I keep LANTERN TOWN's signal lamp for the sailors. Usually I know who's coming home just by the Wingull cries.\pThis morning, the whole flock went silent at once. Then the lamp glass rattled, all by itself!\pThere's a tide machine at each end of LANTERN BRIDGE, on ROUTE 2 just east of town. Each one draws the tide on a paper roll. Could you read them both?\pThen take the readings east to NORA in SALTBLOOM TOWN. She'll know what the numbers mean."))
     }
     setflag(FLAG_MERIDIAN_KEEPER_HEARD)
     release

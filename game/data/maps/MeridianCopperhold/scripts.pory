@@ -1,18 +1,123 @@
 mapscripts MeridianCopperhold_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         call(Meridian_StormSky)
+        if (flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) && var(VAR_0x800B) != 3) {
+            setflag(FLAG_TEMP_2)
+        } else {
+            clearflag(FLAG_TEMP_2)
+        }
     }
     MAP_SCRIPT_ON_RESUME {
         call(Meridian_StormSky)
     }
     MAP_SCRIPT_ON_LOAD {
         call(MeridianCopperhold_UpdateRelays)
+        if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED) || var(VAR_0x800B) == 3) {
+            call(MeridianCopperhold_SetWindowsDark)
+        } else {
+            call(MeridianCopperhold_SetWindowsLit)
+        }
         if (!flag(FLAG_BADGE06_GET)) {
             setmetatile(29, 7, 0x148, TRUE)
             setmetatile(30, 7, 0x149, TRUE)
             setmetatile(31, 7, 0x14A, TRUE)
         }
     }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_0x800B, 3: MeridianCopperhold_HidePlayerForCutaway
+    ]
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_0x800B, 3: MeridianCopperhold_Scene4LightsCutaway
+    ]
+}
+
+script(local) MeridianCopperhold_SetWindowsDark {
+    setmetatile(18, 17, METATILE_Meridian_CopperholdWindow_Dark, TRUE)
+    setmetatile(19, 17, METATILE_Meridian_CopperholdWindow_Dark, TRUE)
+    setmetatile(21, 17, METATILE_Meridian_CopperholdWindow_Dark, TRUE)
+    setmetatile(15, 33, METATILE_Meridian_CopperholdWindow_Dark, TRUE)
+    setmetatile(18, 33, METATILE_Meridian_CopperholdWindow_Dark, TRUE)
+    setmetatile(20, 33, METATILE_Meridian_CopperholdWindow_Dark, TRUE)
+    setmetatile(25, 32, METATILE_Meridian_CopperholdSchoolWest_Dark, TRUE)
+    setmetatile(27, 32, METATILE_Meridian_CopperholdSchoolEast_Dark, TRUE)
+    setmetatile(32, 33, METATILE_Meridian_CopperholdWindow_Dark, TRUE)
+    setmetatile(37, 33, METATILE_Meridian_CopperholdWindow_Dark, TRUE)
+    return
+}
+
+script(local) MeridianCopperhold_SetWindowsLit {
+    setmetatile(18, 17, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    setmetatile(19, 17, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    setmetatile(21, 17, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    setmetatile(15, 33, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    setmetatile(18, 33, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    setmetatile(20, 33, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    setmetatile(25, 32, METATILE_Meridian_CopperholdSchoolWest_Lit, TRUE)
+    setmetatile(27, 32, METATILE_Meridian_CopperholdSchoolEast_Lit, TRUE)
+    setmetatile(32, 33, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    setmetatile(37, 33, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    return
+}
+
+script MeridianCopperhold_HidePlayerForCutaway {
+    hideobjectat(LOCALID_PLAYER, MAP_MERIDIAN_COPPERHOLD)
+    hidefollower(0)
+}
+
+script MeridianCopperhold_Scene4LightsCutaway {
+    lockall
+    delay(20)
+    playse(SE_CLICK)
+    setmetatile(18, 17, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    special(DrawWholeMapView)
+    delay(18)
+    playse(SE_CLICK)
+    setmetatile(19, 17, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    special(DrawWholeMapView)
+    delay(18)
+    playse(SE_CLICK)
+    setmetatile(21, 17, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    special(DrawWholeMapView)
+    delay(20)
+    applymovement(LOCALID_MERIDIAN_COPPERHOLD_FINN, moves(emote_exclamation_mark, jump_in_place_down))
+    applymovement(LOCALID_MERIDIAN_COPPERHOLD_KID_GIRL, moves(jump_in_place_down * 2))
+    applymovement(LOCALID_MERIDIAN_COPPERHOLD_KID_BOY, moves(jump_in_place_down * 2))
+    waitmovement(0)
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, moves(walk_fast_down * 14, walk_fast_right * 3))
+    waitmovement(0)
+    playse(SE_CLICK)
+    setmetatile(15, 33, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    special(DrawWholeMapView)
+    delay(14)
+    playse(SE_CLICK)
+    setmetatile(18, 33, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    special(DrawWholeMapView)
+    delay(14)
+    playse(SE_CLICK)
+    setmetatile(20, 33, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    special(DrawWholeMapView)
+    delay(14)
+    playse(SE_CLICK)
+    setmetatile(25, 32, METATILE_Meridian_CopperholdSchoolWest_Lit, TRUE)
+    setmetatile(27, 32, METATILE_Meridian_CopperholdSchoolEast_Lit, TRUE)
+    special(DrawWholeMapView)
+    delay(16)
+    playse(SE_CLICK)
+    setmetatile(32, 33, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    special(DrawWholeMapView)
+    delay(14)
+    playse(SE_CLICK)
+    setmetatile(37, 33, METATILE_Meridian_CopperholdWindow_Lit, TRUE)
+    special(DrawWholeMapView)
+    delay(20)
+    msgbox(format("Up in the city, one window flickers on. Then another.\pThen the whole street lights up, one house at a time."))
+    closemessage
+    special(RemoveCameraObject)
+    setvar(VAR_0x800B, 4)
+    warpsilent(MAP_MERIDIAN_COPPERHOLD_RELAY_HQ_B1F, 24, 3)
+    waitstate
+    releaseall
 }
 
 script(local) MeridianCopperhold_UpdateRelays {
@@ -49,31 +154,39 @@ script MeridianCopperhold_Tramkeeper {
     } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
         msgbox(format("Hear that hum? That's the tram. Walk through the red door to board."), MSGBOX_NPC)
     } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
-        msgbox(format("The tram's dead. Check the substation at the east end of the street.\pTurn their room power back on first. Then they can restore the street."), MSGBOX_NPC)
+        msgbox(format("The tram's dead. The whole city is. Check the power station at the east end of the street.\pTurn their room power back on first. Then they can send power to the city."), MSGBOX_NPC)
     } else {
-        msgbox(format("Hear that hum? The power's back!\pReset all three relay switches.\pThey're by the Pokémon Center, by the tram, and east past the station.\pThen step through the red door."), MSGBOX_NPC)
+        msgbox(format("Hear that hum? The power's back!\pNow reset all three tram switches.\pThey're by the Pokémon Center, by the tram, and east past the station.\pThen step through the red door."), MSGBOX_NPC)
     }
 }
 
 script MeridianCopperhold_Finn {
     if (flag(FLAG_BADGE06_GET)) {
-        msgbox(format("I'll copy the times again for the crew. They can have the clean page. Mine's got grease on it."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: The kids made me a medal out of a bottle cap. Best one I've ever won.\p…Don't tell HALDA."), MSGBOX_NPC)
     } elif (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
-        msgbox(format("The whole street's dark, and the substation crew won't open up.\pIf anybody can get a look at that power log, it's you."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: {PLAYER}! Over here! Mind the step, it's really dark.\pThe SLUICE crew cut the whole city's power to keep their signal towers running. Everything's on backup power!\pThese two got stuck on the tram when it stopped. I'm walking them home. Hold the lantern up high, you two!\pThe power station is at the east end of the street. If anybody can get those lights back on, it's you. Go!"), MSGBOX_NPC)
     } else {
-        msgbox(format("The power log skips the same hour as the berth records.\pWe still need to find where VANE's signal comes from. I'll keep both copies this time."), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: Did you see the lights come on? One house at a time! The kids cheered so loud.\pThey're home safe. Now go win that BADGE. I'll cheer even louder than they did!"), MSGBOX_NPC)
     }
+}
+
+script MeridianCopperhold_KidGirl {
+    msgbox(format("{RIVAL} says the dark is just the day with its eyes shut.\p…I don't think that's true."), MSGBOX_NPC)
+}
+
+script MeridianCopperhold_KidBoy {
+    msgbox(format("Is the tram going to fall down? {RIVAL} says trams can't fall down.\p{RIVAL} also tells a lot of jokes, though."), MSGBOX_NPC)
 }
 
 script MeridianCopperhold_RelayOne {
     lockall
     if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
-        msgbox(format("The relay won't latch. No power is coming in from the substation."))
+        msgbox(format("The switch won't click in. No power is coming from the power station."))
     } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST)) {
-        msgbox(format("WEST RELAY\pPower is steady."))
+        msgbox(format("WEST SWITCH\pPower is steady."))
     } else {
         setflag(FLAG_MERIDIAN_TRAM_RELAY_WEST)
-        msgbox(format("The west relay clicks into place."))
+        msgbox(format("The west switch clicks into place."))
         call(MeridianCopperhold_Repair)
     }
     releaseall
@@ -82,12 +195,12 @@ script MeridianCopperhold_RelayOne {
 script MeridianCopperhold_RelayTwo {
     lockall
     if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
-        msgbox(format("The relay won't latch. No power is coming in from the substation."))
+        msgbox(format("The switch won't click in. No power is coming from the power station."))
     } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER)) {
-        msgbox(format("STATION RELAY\pPower is steady."))
+        msgbox(format("STATION SWITCH\pPower is steady."))
     } else {
         setflag(FLAG_MERIDIAN_TRAM_RELAY_CENTER)
-        msgbox(format("The station relay clicks into place."))
+        msgbox(format("The station switch clicks into place."))
         call(MeridianCopperhold_Repair)
     }
     releaseall
@@ -96,12 +209,12 @@ script MeridianCopperhold_RelayTwo {
 script MeridianCopperhold_RelayThree {
     lockall
     if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
-        msgbox(format("The relay won't latch. No power is coming in from the substation."))
+        msgbox(format("The switch won't click in. No power is coming from the power station."))
     } elif (flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
-        msgbox(format("EAST RELAY\pPower is steady."))
+        msgbox(format("EAST SWITCH\pPower is steady."))
     } else {
         setflag(FLAG_MERIDIAN_TRAM_RELAY_EAST)
-        msgbox(format("The east relay clicks into place."))
+        msgbox(format("The east switch clicks into place."))
         call(MeridianCopperhold_Repair)
     }
     releaseall
@@ -121,7 +234,7 @@ script MeridianCopperhold_LowerStation {
     if (flag(FLAG_MERIDIAN_TRAM_RELAY_WEST) && flag(FLAG_MERIDIAN_TRAM_RELAY_CENTER) && flag(FLAG_MERIDIAN_TRAM_RELAY_EAST)) {
         msgbox(format("LOWER TRAM STATION\pStep through the red door to go up."), MSGBOX_SIGN)
     } else {
-        msgbox(format("HILL TRAM\pOut of service. Reset all three relays to restore power."), MSGBOX_SIGN)
+        msgbox(format("HILL TRAM\pOut of service. Reset all three tram switches to restore power."), MSGBOX_SIGN)
     }
 }
 
@@ -150,11 +263,17 @@ script MeridianCopperhold_Hiker {
 }
 
 script MeridianCopperhold_LaneWoman {
-    msgbox(format("This lane runs south to the COMMONS.\pBike shop, Trainer School, move tutor…\pMy kids would live down there if I let them!"), MSGBOX_NPC)
+    if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("The whole city's on backup power. Just the Pokémon Center and a few street lamps.\pMy kids are scared of the dark. …So am I, a little."), MSGBOX_NPC)
+    } else {
+        msgbox(format("This lane runs south to the COMMONS.\pBike shop, Trainer School, move tutor…\pMy kids would live down there if I let them!"), MSGBOX_NPC)
+    }
 }
 
 script MeridianCopperhold_TramFan {
-    if (flag(FLAG_BADGE06_GET)) {
+    if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("The tram stopped halfway up the hill! With people on it!\p…Okay, they all climbed down. But still!"), MSGBOX_NPC)
+    } elif (flag(FLAG_BADGE06_GET)) {
         msgbox(format("You beat HALDA?! Did your hair stand straight up?\pMine did once, just from touching the tram's handrail!"), MSGBOX_NPC)
     } else {
         msgbox(format("I counted thirty-seven rivets on the tram car yesterday!\pWhen it climbs, you can hear the cables sing all the way down here."), MSGBOX_NPC)
@@ -166,7 +285,11 @@ script MeridianCopperhold_OldMiner {
 }
 
 script MeridianCopperhold_RelayCrew {
-    msgbox(format("Another double shift at the substation.\pAnd my tea's gone cold again.\pMind the cable spools, kid. I've got enough paperwork as it is."), MSGBOX_NPC)
+    if (!flag(FLAG_MERIDIAN_COPPERHOLD_FEED_RESTORED)) {
+        msgbox(format("They told us to cut the city's power and keep quiet about it.\pMy own house is dark, kid. My tea's gone cold, too."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Another double shift at the substation.\pAnd my tea's gone cold again.\pMind the cable spools, kid. I've got enough paperwork as it is."), MSGBOX_NPC)
+    }
 }
 
 script MeridianCopperhold_Hauler {
@@ -218,7 +341,7 @@ script MeridianCopperhold_Runner {
 }
 
 script MeridianCopperhold_HqGateSign {
-    msgbox(format("SLUICE RELAY STATION\pAuthorized crews only.\pCrews clock out once the feed is restored."), MSGBOX_SIGN)
+    msgbox(format("SLUICE SIGNAL STATION\pCrews only.\pCrews go home once the city's power is back."), MSGBOX_SIGN)
 }
 
 script MeridianCopperhold_CommonsSign {

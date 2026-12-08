@@ -2,6 +2,7 @@ mapscripts MeridianCopperline_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         call(Meridian_StormSky)
         call(MeridianCopperline_ZapdosVisibility)
+        setflag(FLAG_TEMP_4)
     }
     MAP_SCRIPT_ON_RESUME {
         call(Meridian_StormSky)
@@ -39,18 +40,18 @@ script MeridianCopperline_Finn {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_COPPERLINE_BRACE)) {
-        msgbox(format("I've got the winch! Get as close as the good planks let you."))
+        msgbox(format("{RIVAL}: I've got the crank! Get as close as the good planks let you."))
     } elif (var(VAR_TEMP_1) == 0) {
-        msgbox(format("A Wingull came down in the storm! I lost sight of it by the bridge.\pHelp me look for feathers in the grass?"))
+        msgbox(format("{RIVAL}: {PLAYER}! A young Wingull came down in the storm, out by the bridge! I think it's from SEABELL. One of PIP's flock!\pHelp me look for feathers in the grass?"))
     } elif (var(VAR_TEMP_1) == 1) {
-        msgbox(format("A feather? Try the bank by the winch. Something's caught down there!"))
+        msgbox(format("{RIVAL}: A feather? Try the bank by the crank. Something's caught down there!"))
     } else {
-        msgbox(format("The wind's coming hard off the ridge. Which side should we brace?"))
+        msgbox(format("{RIVAL}: The wind's coming hard off the ridge. Which side should we brace?"))
         dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, MeridianCopperline_EastBrace, MeridianCopperline_WestBrace, MeridianCopperline_Wait)
         if (var(VAR_RESULT) == 0) {
             setflag(FLAG_MERIDIAN_COPPERLINE_BRACE)
             playse(SE_PIN)
-            msgbox(format("That's holding! I'll take the winch.\pWalk out as far as the good planks go, and call it over!"))
+            msgbox(format("{RIVAL}: That's holding! I've got the crank.\pWalk out as far as the good planks go. PIP and I are right behind you!"))
             applymovement(LOCALID_MERIDIAN_COPPERLINE_FINN, moves(face_right))
             waitmovement(LOCALID_MERIDIAN_COPPERLINE_FINN)
         } elif (var(VAR_RESULT) == 1) {
@@ -84,18 +85,37 @@ script MeridianCopperline_TornNet {
 
 script MeridianCopperline_Winch {
     if (flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
-        msgbox(format("FOOTBRIDGE WINCH\pThe cable is holding tight."), MSGBOX_SIGN)
+        msgbox(format("FOOTBRIDGE CRANK\pThe rope is holding tight."), MSGBOX_SIGN)
     } elif (flag(FLAG_MERIDIAN_COPPERLINE_BRACE)) {
-        msgbox(format("{RIVAL} has the handle. The last sound plank's just ahead."), MSGBOX_SIGN)
+        msgbox(format("{RIVAL} has the handle. The last good plank is just ahead."), MSGBOX_SIGN)
     } else {
-        msgbox(format("FOOTBRIDGE WINCH\pThe handle rattles in the wind."), MSGBOX_SIGN)
+        msgbox(format("FOOTBRIDGE CRANK\pThe handle rattles in the wind."), MSGBOX_SIGN)
     }
+}
+
+script(local) MeridianCopperline_PipSilenceEmote {
+    setfieldeffectargument(0, LOCALID_MERIDIAN_COPPERLINE_PIP)
+    setfieldeffectargument(1, MAP_NUM(MAP_MERIDIAN_COPPERLINE))
+    setfieldeffectargument(2, MAP_GROUP(MAP_MERIDIAN_COPPERLINE))
+    setfieldeffectargument(7, 5)
+    dofieldeffect(FLDEFF_EMOTE)
+    waitfieldeffect(FLDEFF_EMOTE)
+    return
 }
 
 script MeridianCopperline_Recovery {
     if (flag(FLAG_MERIDIAN_COPPERLINE_BRACE) && !flag(FLAG_MERIDIAN_COPPERLINE_RESCUE)) {
         lockall
-        msgbox(format("{RIVAL}: Ready? I'm taking up the slack."))
+        hidefollower(1)
+        getplayerxy(VAR_0x8004, VAR_0x8005)
+        if (var(VAR_0x8005) == 13) {
+            applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_up, face_right))
+            waitmovement(0)
+        } else {
+            applymovement(OBJ_EVENT_ID_PLAYER, moves(face_right))
+            waitmovement(0)
+        }
+        msgbox(format("{RIVAL}: Ready? I'm pulling the rope tight!"))
         closemessage
         playse(SE_SWITCH)
         setmetatile(20, 12, 0x297, FALSE)
@@ -103,16 +123,41 @@ script MeridianCopperline_Recovery {
         setmetatile(20, 13, 0x29F, FALSE)
         setmetatile(21, 13, 0x29F, FALSE)
         special(DrawWholeMapView)
-        applymovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL, moves(jump_in_place_left, walk_left * 4))
+        applymovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL, moves(jump_in_place_left, walk_left * 2))
         waitmovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL)
-        msgbox(format("The cable draws tight. Wingull hops onto the firm planks."))
-        msgbox(format("{RIVAL}: Easy, little one. We've got you.\pI'll run it to the Pokémon Center. See you in HIGHMOOR TOWN!"))
+        clearflag(FLAG_TEMP_4)
+        addobject(LOCALID_MERIDIAN_COPPERLINE_PIP)
+        applymovement(LOCALID_MERIDIAN_COPPERLINE_PIP, moves(walk_fast_right * 5, face_up))
+        applymovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL, moves(face_down))
+        waitmovement(0)
+        msgbox(format("{RIVAL}: Go on, PIP! Call it in!"))
+        closemessage
+        call(MeridianCopperline_PipSilenceEmote)
+        delay(20)
+        call(MeridianCopperline_PipSilenceEmote)
+        msgbox(format("PIP opens its beak wide.\p…\pNothing comes out. The young Wingull doesn't move."))
+        msgbox(format("{RIVAL}: Come on, PIP… You can do it…"))
+        closemessage
+        applymovement(LOCALID_MERIDIAN_COPPERLINE_PIP, moves(face_left, walk_left * 5, face_down))
+        waitmovement(0)
+        msgbox(format("{RIVAL}: Hey. Hey, it's okay, buddy. It's not your fault.\p{PLAYER}, it's scared of the wind. Maybe it'll come to you. Go slow."))
+        closemessage
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_slow_right))
+        waitmovement(0)
+        applymovement(LOCALID_MERIDIAN_COPPERLINE_WINGULL, moves(face_left, jump_in_place_left, walk_left))
+        waitmovement(0)
+        msgbox(format("You hold out your hand. The young Wingull wobbles over the planks and tucks itself in against your feet."))
+        msgbox(format("{RIVAL}: You did it! Easy, little one. We've got you.\pI'll run it to the Pokémon Center. PIP, you're on babysitting duty!\pSee you in HIGHMOOR TOWN, {PLAYER}!"))
+        closemessage
         setflag(FLAG_MERIDIAN_COPPERLINE_RESCUE)
         removeobject(LOCALID_MERIDIAN_COPPERLINE_WINGULL)
         removeobject(LOCALID_MERIDIAN_COPPERLINE_FINN)
+        removeobject(LOCALID_MERIDIAN_COPPERLINE_PIP)
+        setflag(FLAG_TEMP_4)
         call(MeridianCopperline_ClearClueArt)
         special(DrawWholeMapView)
         call(Meridian_StormSky)
+        callnative(UpdateFollowingPokemon)
         releaseall
     }
 }

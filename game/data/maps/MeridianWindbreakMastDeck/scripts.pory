@@ -17,25 +17,43 @@ script MeridianWindbreakMastDeck_Brigid {
     lock
     faceplayer
     if (!defeated(TRAINER_MERIDIAN_BRIGID_MAST)) {
-        msgbox(format("I'm BRIGID. I keep the ridge relays running.\pThey told us turning the storm would spare the harbors…\pSo who sent you up here?"))
+        msgbox(format("I'm BRIGID. I keep the signal towers on this ridge running.\pVANE says if they drop, the storm drops on all of us.\pSo who sent you up here?"))
         trainerbattle_no_intro(TRAINER_MERIDIAN_BRIGID_MAST, MeridianWindbreakMastDeck_BrigidLost)
     }
     if (!flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
-        msgbox(format("Look at this. One long pulse at 05:40.\pIt came in from the sea, and we passed it on.\pWe turned that storm inland. I never thought it'd reach the bridge."))
+        hidefollower(1)
+        msgbox(format("BRIGID: …Fine. Look at this board. One long signal at 05:40, the morning the birds went quiet.\pIt came in from the sea, and we passed it along the ridge. We pushed that storm away from the harbors.\pWe turned that storm inland. I never thought it'd reach the bridge."))
         playse(SE_SWITCH)
         msgbox(format("BRIGID pulled the shutoff switch. The mast's hum died away."))
         closemessage
         playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
         waitmoncry
-        msgbox(format("Hear that? A Wingull! I haven't heard one up here in days.\pHere, take this. I won't need it where I'm going."))
+        msgbox(format("BRIGID: Hear that? A Wingull! I haven't heard one up here in days."))
+        closemessage
+        applymovement(LOCALID_MERIDIAN_WINDBREAK_MAST_DECK_BRIGID, moves(face_down))
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(face_down))
+        waitmovement(0)
+        special(SpawnCameraObject)
+        applymovement(LOCALID_CAMERA, moves(walk_down * 2))
+        waitmovement(0)
+        msgbox(format("BRIGID: …But look. Out there, to the south."))
+        msgbox(format("Far past the ridge, a dark wall of storm clouds stands on the sea. It hasn't moved an inch."))
+        closemessage
+        applymovement(LOCALID_CAMERA, moves(walk_up * 2))
+        waitmovement(0)
+        special(RemoveCameraObject)
+        applymovement(LOCALID_MERIDIAN_WINDBREAK_MAST_DECK_BRIGID, moves(face_player))
+        waitmovement(0)
+        msgbox(format("BRIGID: The mast is off, and the storm is still out there. So we were never the ones holding it back.\pThe main machine must be under HUSH TRENCH.\pHere, take this. I won't need it where I'm going."))
         call(MeridianWindbreakMastDeck_HeatRock)
         if (!flag(FLAG_ITEM_MERIDIAN_LENGTH_MAST_HEAT_ROCK)) {
             msgbox(format("Your Bag's full. I'll leave it by the board."))
         }
-        msgbox(format("I'm heading to the storm station up the line to find out what sent that pulse.\pTake this storm direction east to HIGHMOOR TOWN.\pCORWIN should be back at the GYM now."))
+        msgbox(format("BRIGID: I'm going up the line to the STORM STATION to see how bad it really is.\pHead east to HIGHMOOR TOWN. CORWIN should be back at the GYM now."))
         setflag(FLAG_MERIDIAN_LENGTH_MAST_DONE)
         setflag(FLAG_TEMP_1)
         removeobject(LOCALID_MERIDIAN_WINDBREAK_MAST_DECK_BRIGID)
+        callnative(UpdateFollowingPokemon)
     }
     release
 }
@@ -47,10 +65,10 @@ text MeridianWindbreakMastDeck_BrigidLost {
 script MeridianWindbreakMastDeck_Board {
     lockall
     if (flag(FLAG_MERIDIAN_LENGTH_MAST_DONE)) {
-        msgbox(format("STORM BOARD\p05:40, one long pulse. Bearing: out to sea. Mast stood down."))
+        msgbox(format("STORM BOARD\p05:40, one long signal. Direction: out to sea. Mast switched off."))
         call(MeridianWindbreakMastDeck_HeatRock)
     } else {
-        msgbox(format("STORM BOARD\pThe line from the sea is still pulsing."))
+        msgbox(format("STORM BOARD\pThe line from the sea is still sending its signal."))
     }
     releaseall
 }

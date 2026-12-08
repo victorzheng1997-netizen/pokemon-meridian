@@ -29,38 +29,58 @@ script MeridianColdrunIcehouse_Mina {
             msgbox(format("Set the WINTER INTAKE panel by the GYM stairs. And don't lose the log. Paper doesn't grow back like ice does."))
         }
     } elif (var(VAR_TEMP_1) == 3) {
-        msgbox(format("Steady at both gauges, right through the hour that's missing on PELL's survey.\pI'll sign this for PETRA. Take it to her at the GYM.\pSet the WINTER INTAKE panel by the GYM stairs, and the ice on them will melt."))
+        msgbox(format("MINA: Listen to that water! You did it!\pHere, take a copy of my hand log, too. I write the water flow down every hour, by pencil. VANE's machine can't touch a pencil.\pIt says the water kept flowing right through that missing hour. Show PETRA.\pAnd set the WINTER INTAKE panel by the GYM stairs, and the ice on them will melt."))
         setflag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG)
-        msgbox(format("{PLAYER} took a copy of MINA's pressure log."))
+        msgbox(format("{PLAYER} took a copy of MINA's hand log."))
         call(MeridianColdrunIcehouse_BrickBreak)
     } elif (var(VAR_TEMP_1) == 2) {
-        msgbox(format("Now check the downstream gauge by the exit. Then bring me both readings."))
+        msgbox(format("MINA: One down! Now the downstream gate by the exit."))
     } else {
         setvar(VAR_TEMP_1, 1)
-        msgbox(format("PELL's missing an hour? My gauge held steady all morning. Let's put two fresh readings beside it.\pCheck the upstream gauge on the north wall first. Then take the downstream reading by the exit."))
+        msgbox(format("MINA: Oh, thank goodness, a helper! The cold off that storm wall froze both of my water gates solid.\pNothing's flowing, and the ice is piling up on the GYM stairs.\pThe upstream gate is on the north wall. Crank it hard and the ice should crack. Then do the downstream gate by the exit."))
     }
     release
 }
 
 script MeridianColdrunIcehouse_Upstream {
     if (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG) || var(VAR_TEMP_1) >= 2) {
-        msgbox(format("UPSTREAM GAUGE\pSteady flow at the upper intake."), MSGBOX_SIGN)
+        msgbox(format("UPSTREAM GATE\pWater is flowing freely."), MSGBOX_SIGN)
     } elif (var(VAR_TEMP_1) == 1) {
+        lockall
+        playse(SE_ICE_CRACK)
+        setvar(VAR_0x8004, 1)
+        setvar(VAR_0x8005, 1)
+        setvar(VAR_0x8006, 5)
+        setvar(VAR_0x8007, 4)
+        special(ShakeCamera)
+        waitstate
+        playse(SE_ICE_BREAK)
         setvar(VAR_TEMP_1, 2)
-        msgbox(format("The upstream needle holds steady. {PLAYER} wrote down the reading."), MSGBOX_SIGN)
+        msgbox(format("You lean on the frozen crank. Creak… creak… CRACK!\pThe ice splits, and water rushes through the upstream gate!"))
+        releaseall
     } else {
-        msgbox(format("UPSTREAM GAUGE\pAsk MINA about taking a pressure reading."), MSGBOX_SIGN)
+        msgbox(format("UPSTREAM GATE\pFrozen solid. Ask MINA about it."), MSGBOX_SIGN)
     }
 }
 
 script MeridianColdrunIcehouse_Downstream {
     if (flag(FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG) || var(VAR_TEMP_1) == 3) {
-        msgbox(format("DOWNSTREAM GAUGE\pSteady flow at the lower intake."), MSGBOX_SIGN)
+        msgbox(format("DOWNSTREAM GATE\pWater is flowing freely."), MSGBOX_SIGN)
     } elif (var(VAR_TEMP_1) == 2) {
+        lockall
+        playse(SE_ICE_CRACK)
+        setvar(VAR_0x8004, 1)
+        setvar(VAR_0x8005, 1)
+        setvar(VAR_0x8006, 5)
+        setvar(VAR_0x8007, 4)
+        special(ShakeCamera)
+        waitstate
+        playse(SE_ICE_BREAK)
         setvar(VAR_TEMP_1, 3)
-        msgbox(format("The downstream reading matches. Bring both readings back to MINA."), MSGBOX_SIGN)
+        msgbox(format("You heave on the second crank. CRACK!\pWater pours through the downstream gate. You can hear it running all through the icehouse."))
+        releaseall
     } else {
-        msgbox(format("DOWNSTREAM GAUGE\pTake the upstream reading first. Its gauge is on the north wall."), MSGBOX_SIGN)
+        msgbox(format("DOWNSTREAM GATE\pFrozen solid. Start with the upstream gate on the north wall."), MSGBOX_SIGN)
     }
 }
 

@@ -1,7 +1,23 @@
 mapscripts MeridianBellmouthSluice2F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE) || var(VAR_0x800B) == 2) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
     MAP_SCRIPT_ON_LOAD {
         call_if_not_defeated(TRAINER_MERIDIAN_SLUICE_ARDEN, MeridianBellmouthSluice2F_LockVault)
     }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_0x800B, 2: MeridianBellmouthSluice2F_ResumeFaceNorth
+    ]
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_0x800B, 2: MeridianBellmouthSluice2F_Scene2AfterCutaway
+    ]
+}
+
+script MeridianBellmouthSluice2F_ResumeFaceNorth {
+    turnobject(OBJ_EVENT_ID_PLAYER, DIR_NORTH)
+    hidefollower(0)
 }
 
 script(local) MeridianBellmouthSluice2F_LockVault {
@@ -82,26 +98,70 @@ script MeridianBellmouthSluice2F_Rusk {
     msgbox(format("RUSK: Give him a minute. He counts every boat himself."), MSGBOX_NPC)
 }
 
-script MeridianBellmouthSluice2F_CarbonCopy {
+script MeridianBellmouthSluice2F_VaultSceneTrigger {
     lockall
+    setvar(VAR_TEMP_1, 1)
     if (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE)) {
-        msgbox(format("The carbon copy reads WRACKFORD PORT, BERTH THREE.\pThe logbook entry above it still says SCRAP."))
         releaseall
         end
     }
+    hidefollower(1)
+    playse(SE_M_HEAL_BELL)
+    setvar(VAR_0x8004, 1)
+    setvar(VAR_0x8005, 1)
+    setvar(VAR_0x8006, 8)
+    setvar(VAR_0x8007, 4)
+    special(ShakeCamera)
+    waitstate
+    applymovement(LOCALID_MERIDIAN_SLUICE_VANE, moves(face_up))
+    applymovement(LOCALID_MERIDIAN_SLUICE_RUSK, moves(face_up))
+    waitmovement(0)
+    msgbox(format("VANE: The bell… It's ringing by itself again."))
+    closemessage
+    setvar(VAR_0x800B, 1)
+    setflag(FLAG_HIDE_MAP_NAME_POPUP)
+    warpsilent(MAP_MERIDIAN_BELLMOUTH, 19, 5)
+    waitstate
+    releaseall
+}
 
+script MeridianBellmouthSluice2F_Scene2AfterCutaway {
+    lockall
+    setvar(VAR_0x800B, 0)
+    setvar(VAR_TEMP_1, 1)
+    clearflag(FLAG_HIDE_MAP_NAME_POPUP)
+    hidefollower(1)
+    applymovement(LOCALID_MERIDIAN_SLUICE_VANE, moves(face_down))
+    applymovement(LOCALID_MERIDIAN_SLUICE_RUSK, moves(face_down))
+    waitmovement(0)
+    msgbox(format("VANE: Ah. You must be the one following my paper trail. Come in.\pYou've earned the truth. I won't pretend anymore."))
+    closemessage
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_up, walk_left, face_up))
+    waitmovement(0)
+    applymovement(LOCALID_MERIDIAN_SLUICE_RUSK, moves(face_left))
+    waitmovement(0)
+    msgbox(format("VANE: Under HUSH TRENCH, there's a machine my crew built. A storm machine.\pIt sends out a signal that pushes storms away from the coast. All spring, every storm that came at us, I pushed back out to sea.\pThat's why the boats came home safe."))
+    msgbox(format("VANE: Then, the morning the birds went quiet, a storm came that was too big to push. So I ran the machine at full power. One whole hour, from 05:40.\pThat's the blank hour on every paper roll.\pAnd the birds… My signal is louder than whatever they listen to. It drowns them out."))
     applymovement(LOCALID_MERIDIAN_SLUICE_VANE, moves(face_right))
     waitmovement(0)
-    msgbox(format("VANE: Ah. Come here. See that little tug? Wait for it."))
-    playse(SE_SHIP)
-    waitse
-    msgbox(format("VANE: That's nine. When I was little, we kept the kettle on till we heard my father's horn.\pMy mother wore a groove between the stove and the window. You could feel it through your socks."))
-    msgbox(format("VANE: Is that the CINDER QUAY receipt? Look at that edge. PELL still uses the cheap blue paper."))
-    msgbox(format("VANE lays a carbon copy beside the receipt. The crate numbers match.\pThe logbook says SCRAP. The copy says WRACKFORD PORT, BERTH THREE."))
-    msgbox(format("VANE: You can have that. I signed the change.\pA Wingull came down on our roof. It was so tired I could pick it up. I carried it to the harbor. It flew right back to that roof."))
-    msgbox(format("VANE: When we send a storm past the headland, our signal goes with it. The birds hear us over whatever used to guide them.\pI promised to turn it down. Then the boats started coming home."))
-    msgbox(format("The phone clicks. VANE picks it up.\pVANE: Hello? No, put Cal on. He knows where the shutoff is.\pHello?"))
-    msgbox(format("VANE: Berth three, at WRACKFORD PORT. The water went still. I told them to get up on deck.\pMy boat's waiting. Down there, keep off the lower steps. Please."))
+    msgbox(format("VANE lays a copy beside the CINDER QUAY receipt. The crate numbers match.\pThe record book says SCRAP. The copy says WRACKFORD PORT, DOCK THREE."))
+    applymovement(LOCALID_MERIDIAN_SLUICE_VANE, moves(face_down))
+    waitmovement(0)
+    msgbox(format("VANE: I had the old tide machines swapped so nobody would see it. RUSK signed the papers. That's on me, not him.\pWhen I was little, we kept the kettle on till we heard my father's horn. Some nights, it never came.\pI swore no family on this coast would ever wait like that again."))
+    msgbox(format("VANE: You want me to switch it off. I can see it on your face.\pBut every storm I pushed away is still out there. They've all crashed together into one giant storm, past HUSH TRENCH.\pIf I switch it off now, that whole storm falls on the coast at once. Every harbor. Every boat.\pNot today. One more week, until the boats are in. Then I'll find another way."))
+    applymovement(LOCALID_MERIDIAN_SLUICE_VANE, moves(face_right))
+    waitmovement(0)
+    msgbox(format("VANE: RUSK, tell the crews. Every signal tower stays on, no matter who comes knocking."))
+    msgbox(format("RUSK: …Yes, boss."))
+    closemessage
+    playse(SE_POKENAV_CALL)
+    delay(30)
+    applymovement(LOCALID_MERIDIAN_SLUICE_VANE, moves(face_left))
+    waitmovement(0)
+    msgbox(format("VANE: Hello? CAL? Slow down…\pDock three, at WRACKFORD PORT? The water's gone flat and strange?\pGet everyone up on deck. Now!"))
+    applymovement(LOCALID_MERIDIAN_SLUICE_VANE, moves(face_down))
+    waitmovement(0)
+    msgbox(format("VANE: That's the storm reaching for the shore. I have to go.\pDown there, keep off the lower steps. Please."))
     closemessage
     applymovement(LOCALID_MERIDIAN_SLUICE_VANE, moves(walk_down, walk_right))
     waitmovement(0)
@@ -109,8 +169,7 @@ script MeridianBellmouthSluice2F_CarbonCopy {
     waitmovement(0)
     removeobject(LOCALID_MERIDIAN_SLUICE_VANE)
 
-    msgbox(format("RUSK: Who was that?\p…Berth three? I put Cal on that shift. His kid's waiting for him at the ferry."))
-    msgbox(format("RUSK smooths the edge of the copy.\pRUSK: Those old gauges worked. I knew they worked.\pI signed anyway. We hadn't had a full week's pay since March."))
+    msgbox(format("RUSK: Dock three… I put CAL on that shift. His kid's waiting for him at the ferry.\pThose old tide machines worked. I knew they worked.\pI signed anyway. We hadn't had a full week's pay since March."))
     closemessage
     applymovement(LOCALID_MERIDIAN_SLUICE_RUSK, moves(walk_left))
     waitmovement(0)
@@ -119,7 +178,16 @@ script MeridianBellmouthSluice2F_CarbonCopy {
     removeobject(LOCALID_MERIDIAN_SLUICE_RUSK)
     setflag(FLAG_MERIDIAN_PELL_RECORD_READ)
     setflag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE)
+    callnative(UpdateFollowingPokemon)
     releaseall
+}
+
+script MeridianBellmouthSluice2F_CarbonCopy {
+    if (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE)) {
+        msgbox(format("The copy reads WRACKFORD PORT, DOCK THREE.\pThe record book above it still says SCRAP."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("A copy of a shipping list, tucked under the record book."), MSGBOX_SIGN)
+    }
 }
 
 movement MeridianBellmouthSluice2F_ExitVault {
@@ -139,7 +207,11 @@ script MeridianBellmouthSluice2F_Manifest {
 }
 
 script MeridianBellmouthSluice2F_Window {
-    msgbox(format("From here you can see boats slide out of the harbor one at a time."), MSGBOX_SIGN)
+    if (flag(FLAG_MERIDIAN_SLUICE_VAULT_SCENE)) {
+        msgbox(format("Boats slide out of the harbor one at a time.\pFar beyond them, the dark wall of cloud hasn't moved."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("From here you can see boats slide out of the harbor one at a time."), MSGBOX_SIGN)
+    }
 }
 
 script MeridianBellmouthSluice2F_Tank {

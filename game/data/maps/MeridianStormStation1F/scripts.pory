@@ -1,15 +1,90 @@
-mapscripts MeridianStormStation1F_MapScripts {}
+mapscripts MeridianStormStation1F_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE) && var(VAR_0x800B) != 7) {
+            call(MeridianStormStation1F_SetBoardsRed)
+        } else {
+            call(MeridianStormStation1F_SetBoardsIdle)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_0x800B, 7: MeridianStormStation1F_BoardFlashRed
+    ]
+}
+
+script(local) MeridianStormStation1F_SetBoardsIdle {
+    setmetatile(8, 1, METATILE_Meridian_StationBoardLeft_Idle, TRUE)
+    setmetatile(9, 1, METATILE_Meridian_StationBoardRight_Idle, TRUE)
+    setmetatile(10, 1, METATILE_Meridian_StationBoardLeft_Idle, TRUE)
+    setmetatile(11, 1, METATILE_Meridian_StationBoardRight_Idle, TRUE)
+    setmetatile(13, 1, METATILE_Meridian_StationBoardLeft_Idle, TRUE)
+    setmetatile(14, 1, METATILE_Meridian_StationBoardRight_Idle, TRUE)
+    return
+}
+
+script(local) MeridianStormStation1F_SetBoardsRed {
+    setmetatile(8, 1, METATILE_Meridian_StationBoardLeft_Red, TRUE)
+    setmetatile(9, 1, METATILE_Meridian_StationBoardRight_Red, TRUE)
+    setmetatile(10, 1, METATILE_Meridian_StationBoardLeft_Red, TRUE)
+    setmetatile(11, 1, METATILE_Meridian_StationBoardRight_Red, TRUE)
+    setmetatile(13, 1, METATILE_Meridian_StationBoardLeft_Red, TRUE)
+    setmetatile(14, 1, METATILE_Meridian_StationBoardRight_Red, TRUE)
+    return
+}
+
+script MeridianStormStation1F_BoardFlashRed {
+    lockall
+    setvar(VAR_0x800B, 0)
+    hidefollower(1)
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, moves(walk_fast_left * 5))
+    waitmovement(0)
+    delay(15)
+    playse(SE_FAILURE)
+    setmetatile(8, 1, METATILE_Meridian_StationBoardLeft_Red, TRUE)
+    setmetatile(9, 1, METATILE_Meridian_StationBoardRight_Red, TRUE)
+    special(DrawWholeMapView)
+    delay(25)
+    playse(SE_FAILURE)
+    setmetatile(10, 1, METATILE_Meridian_StationBoardLeft_Red, TRUE)
+    setmetatile(11, 1, METATILE_Meridian_StationBoardRight_Red, TRUE)
+    special(DrawWholeMapView)
+    delay(25)
+    playse(SE_FAILURE)
+    setmetatile(13, 1, METATILE_Meridian_StationBoardLeft_Red, TRUE)
+    setmetatile(14, 1, METATILE_Meridian_StationBoardRight_Red, TRUE)
+    special(DrawWholeMapView)
+    delay(25)
+    msgbox(format("Downstairs, the forecast screens flash red, one after another."))
+    closemessage
+    applymovement(LOCALID_CAMERA, moves(walk_fast_right * 5))
+    waitmovement(0)
+    special(RemoveCameraObject)
+    callnative(UpdateFollowingPokemon)
+    releaseall
+}
 
 script MeridianStormStation1F_ForecastWest {
-    msgbox(format("COASTAL FORECAST\pHarbor stations all report clear water."), MSGBOX_SIGN)
+    if (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE)) {
+        msgbox(format("COASTAL FORECAST\pRED: SEABELL. RED: WRACKFORD PORT. RED: BELLMOUTH.\pThe storm wall is spilling over the coast."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("COASTAL FORECAST\pHarbor stations all report clear water."), MSGBOX_SIGN)
+    }
 }
 
 script MeridianStormStation1F_ForecastCenter {
-    msgbox(format("STORM TRACKS\pEvery storm bends out to sea before it reaches land.\pEvery track stops over HUSH TRENCH."), MSGBOX_SIGN)
+    if (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE)) {
+        msgbox(format("STORM TRACKS\pAll the tracks have joined into one red wall, between HUSH TRENCH and the coast.\pA tiny boat mark sits on the far side of it: SEA LARK."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("STORM TRACKS\pEvery storm bends out to sea before it reaches land.\pEvery track stops over HUSH TRENCH."), MSGBOX_SIGN)
+    }
 }
 
 script MeridianStormStation1F_ForecastEast {
-    msgbox(format("PRESSURE HISTORY\pPressure over HUSH TRENCH is still falling. The oldest storm on the board is still there."), MSGBOX_SIGN)
+    if (flag(FLAG_MERIDIAN_LENGTH_STATION_DONE)) {
+        msgbox(format("STORM STRENGTH\pOff the chart."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("STORM STRENGTH\pThe storm over HUSH TRENCH keeps growing. The oldest storm on the board is still there."), MSGBOX_SIGN)
+    }
 }
 
 script MeridianStormStation1F_Brynna {
