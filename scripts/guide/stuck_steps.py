@@ -7,7 +7,7 @@ Keyed by the place's map id. Each entry is one task:
 - "steps": revealed one at a time. Each step says where to go using screen directions
   (up, down, left, right) with the compass word, and names a landmark you can see.
 - "spoiler": hides postgame tasks until spoilers are on.
-- "image": a map id from scripts/guide/puzzles.py GYMS; shows that route picture (assets/puzzles/<id>.png).
+- "image": a picture id from scripts/guide/puzzles.py (GYMS or EXTRA); shows that route picture (assets/puzzles/<id>.png).
 
 Write for a 10-year-old: short sentences, one action per step, no dashes, at most one "!".
 Keep these in sync with the scripts and layouts when a map or puzzle changes. Directions were
@@ -252,7 +252,7 @@ STUCK_STEPS = {
     ],
     # ------------------------------------------------------------------ Copper Badge
     "MeridianCopperhold": [
-        {"title": "Getting the tram running", "goal": "The whole city has lost power, so the tram up to the Gym is stuck. Get the power back on.",
+        {"title": "Getting the tram running", "image": "MeridianCopperholdRelayHq1F", "goal": "The whole city has lost power, so the tram up to the Gym is stuck. Get the power back on.",
          "words": [["Relay", "A switch box that passes power along. Copperhold has three, and all three need resetting."],
                    ["Substation", "The building that sends power to the city. SLUICE crews have locked it."]],
          "steps": [
@@ -295,7 +295,7 @@ STUCK_STEPS = {
         ]},
     ],
     "MeridianWindbreakMastGallery": [
-        {"title": "The cable gallery", "goal": "Power up the lift to the top of the mast. A green floor button and a blue floor button control which doors are open.",
+        {"title": "The cable gallery", "image": "MeridianWindbreakMastGallery", "goal": "Power up the lift to the top of the mast. A green floor button and a blue floor button control which doors are open.",
          "steps": [
             "This floor has three rooms side by side. You come in at the top of the left room.",
             "Step on the green button on the floor in the bottom-left corner of the left room. The green bar on the right wall goes away, and a blue bar closes somewhere else.",
@@ -423,8 +423,17 @@ STUCK_STEPS = {
             "The top of Victory Road comes out at the League Gate. Your rival waits there for one last battle.",
         ]},
     ],
+    "MeridianVictoryRoad1F": [
+        {"title": "Getting through Victory Road", "image": "MeridianVictoryRoad1F", "goal": "Climb through Victory Road to the League Gate.",
+         "steps": [
+            "On 1F, go up the long east passage, then left along the top to the stairs down.",
+            "In the Depths, walk along the south shore of the pool, then up the east side and over the bridge at the top.",
+            "The stairs come out on Headland Ledge, outside. Climb the ledges with the stone steps, then go in the cave door at the top.",
+            "In the upper cave, go up the west side, then right along the steps to the exit at the top. The League Gate is outside.",
+         ]},
+    ],
     "MeridianDrownedGauge1F": [
-        {"title": "Getting through the Drowned Gauge Station", "goal": "Get down to the transmitter on the bottom floor and switch it off.",
+        {"title": "Getting through the Drowned Gauge Station", "image": "MeridianDrownedGauge1F", "goal": "Get down to the transmitter on the bottom floor and switch it off.",
          "words": [["Transmitter", "The machine that sends SLUICE's signal. It's what made the gauges go blank."],
                    ["Wells", "Deep pits in the floor. A pump fills them with water or empties them."]],
          "steps": [

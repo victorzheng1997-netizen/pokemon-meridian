@@ -37,10 +37,10 @@ DIRS = {"N": (0, -1), "S": (0, 1), "W": (-1, 0), "E": (1, 0)}
 # ---------------------------------------------------------------- map data
 
 class Area:
-    def __init__(self, engine: Path, name: str, registry: dict, behaviors: dict):
+    def __init__(self, engine: Path, name: str, registry: dict, behaviors: dict, layout_id: str | None = None):
         self.name = name
         self.json = json.loads((ROOT / "game/data/maps" / name / "map.json").read_text())
-        self.layout = registry[self.json["layout"]]
+        self.layout = registry[layout_id or self.json["layout"]]
         self.w, self.h = self.layout["width"], self.layout["height"]
         src = ROOT / "game" if (ROOT / "game" / self.layout["blockdata_filepath"]).exists() else engine
         raw = (src / self.layout["blockdata_filepath"]).read_bytes()
@@ -51,6 +51,13 @@ class Area:
         self.warps = {(w["x"], w["y"]): (w["dest_map"], w["dest_warp_id"]) for w in self.json.get("warp_events", [])}
         self.warp_list = [(w["x"], w["y"]) for w in self.json.get("warp_events", [])]
         self.coords = [(c["x"], c["y"]) for c in self.json.get("coord_events", [])]
+
+    def apply(self, changes):
+        """changes: {(x, y): ('id', metatile, impassable) or ('entry', word)} as the scripts write them."""
+        for (x, y), ch in changes.items():
+            i = y * self.w + x
+            if ch[0] == "entry": self.words[i] = ch[1]
+            else: self.words[i] = (self.words[i] & 0xF000) | ch[1] | (0x0C00 if ch[2] else 0)
 
     def tile(self, x, y): return self.words[y * self.w + x] & 0x3FF
     def collision(self, x, y): return (self.words[y * self.w + x] >> 10) & 3
@@ -83,7 +90,7 @@ def _behaviors(engine):
 
 
 def _map_const(name):
-    return "MAP_" + re.sub(r"(?<=[a-z])(?=[A-Z])", "_", name).upper()
+    return "MAP_" + re.sub(r"(?<=[a-z])(?=[A-Z0-9])", "_", name).upper()
 
 
 def _metatile_label(engine, name):
@@ -93,7 +100,12 @@ def _metatile_label(engine, name):
 
 # ---------------------------------------------------------------- generic search
 
-def search(areas, start, goal, mech=None, ext0=(), forbid=lambda a, x, y: False):
+WATER = ("MB_POND_WATER", "MB_INTERIOR_DEEP_WATER", "MB_DEEP_WATER", "MB_SEMI_DEEP_WATER", "MB_OCEAN_WATER",
+         "MB_NO_SURFACING", "MB_SOOTOPOLIS_DEEP_WATER", "MB_EASTWARD_CURRENT", "MB_WESTWARD_CURRENT",
+         "MB_NORTHWARD_CURRENT", "MB_SOUTHWARD_CURRENT")
+
+
+def search(areas, start, goal, mech=None, ext0=(), forbid=lambda a, x, y: False, surf=False):
     """Shortest route over (map, x, y, elevation, ext). Returns a list of steps
     (map, x, y, kind) with kind in walk/jump/warp/start."""
     a0, x0, y0 = start
@@ -123,8 +135,14 @@ def search(areas, start, goal, mech=None, ext0=(), forbid=lambda a, x, y: False)
             if kind == "walk":
                 if (nx, ny) in a.objects: continue
                 if a.collision(nx, ny) and not warp: continue
+                wet = {a.mb[k] for k in WATER if k in a.mb}
+                if a.behavior(nx, ny) in wet and not surf: continue
                 te = a.elevation(nx, ny)
-                if te not in (0, 15) and z not in (0, 15) and te != z: continue
+                into, outof = a.behavior(nx, ny) in wet, a.behavior(x, y) in wet
+                # Emerald: Surf starts only from height 3 ground and ends only onto height 3 ground.
+                if into and not outof and z != 3: continue
+                if outof and not into and te != 3: continue
+                if not (into != outof) and te not in (0, 15) and z not in (0, 15) and te != z: continue
             nz = a.elevation(nx, ny) if a.elevation(nx, ny) != 15 else z
             next_ext = ext
             if mech:
@@ -390,7 +408,7 @@ FLOOR = (255, 200, 0, 235)
 HOP = (40, 150, 255, 240)
 
 
-def draw_maps(renderer, engine, areas, steps, title, notes, extra=None):
+def draw_maps(renderer, engine, areas, steps, title, notes, extra=None, marks=()):
     """steps: list of (map, x, y, kind). One panel per map, in order of first visit."""
     order = []
     for m, *_ in steps:
@@ -421,6 +439,8 @@ def draw_maps(renderer, engine, areas, steps, title, notes, extra=None):
     if extra: extra(draws, panels)
     for m, xy, L in badges: _badge(draws[m], xy, L, (240, 140, 0, 255), r=15, size=17)
     m0, x0, y0, _ = steps[0]; _badge(draws[m0], _c(x0, y0), "GO", (30, 150, 60, 255), r=17, size=13)
+    for m, (x, y), n in marks:
+        if (m, x, y) != steps[-1][:3]: _badge(draws[m], _c(x, y), str(n), (130, 70, 200, 255), r=15, size=17)
     mz, xz, yz, _ = steps[-1]; _star(draws[mz], _c(xz, yz))
     return _compose([(areas[m], Image.alpha_composite(panels[m], overlays[m])) for m in order], title, notes)
 
@@ -432,7 +452,7 @@ def _compose(panels, title, notes):
     labels = []
     for area, _ in panels:
         n = area.name
-        labels.append(next((v for k, v in names.items() if n.endswith(k)), "Gym floor"))
+        labels.append(getattr(area, "label", None) or next((v for k, v in names.items() if n.endswith(k)), "Gym floor"))
     width = sum(im.width for _, im in panels) + pad * (len(panels) + 1)
     lines = []
     for n in notes:
@@ -484,6 +504,108 @@ GYMS = [
 ]
 
 
+# ---------------------------------------------------------------- puzzles outside the Gyms (Vic, 2026-12-07)
+
+def script_changes(map_name, script, branch=None):
+    """Metatile changes a script makes, read from its scripts.pory: setmetatile(x, y, TILE, TRUE/FALSE)
+    and setmetatileinrange(x0, y0, x1, y1, WORD). branch 'if' or 'else' picks one side of the script's
+    first if/else."""
+    text = (ROOT / "game/data/maps" / map_name / "scripts.pory").read_text()
+    m = re.search(rf"script(?:\(local\))?\s+{script}\s*\{{", text)
+    if not m: raise RuntimeError(f"puzzles.py: no script {script} in {map_name}")
+    i, depth = m.end(), 1
+    while depth:
+        depth += {"{": 1, "}": -1}.get(text[i], 0); i += 1
+    body = text[m.end():i - 1]
+    if branch:
+        k = body.index("} else {")
+        body = body[:k] if branch == "if" else body[k:]
+    labels = (ROOT / ".local/engine/include/constants/metatile_labels.h")
+    def val(tok):
+        tok = tok.strip()
+        if tok.startswith("0x"): return int(tok, 16)
+        return int(re.search(rf"#define {tok}\s+(0x[0-9A-Fa-f]+)", labels.read_text())[1], 16)
+    out = {}
+    for x, y, t, imp in re.findall(r"setmetatile\(\s*(\d+),\s*(\d+),\s*(\w+),\s*(TRUE|FALSE)\s*\)", body):
+        out[(int(x), int(y))] = ("id", val(t), imp == "TRUE")
+    for x0, y0, x1, y1, w in re.findall(r"setmetatileinrange\(\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+),\s*(\w+)\s*\)", body):
+        for yy in range(int(y0), int(y1) + 1):
+            for xx in range(int(x0), int(x1) + 1):
+                out[(xx, yy)] = ("entry", val(w))
+    if not out: raise RuntimeError(f"puzzles.py: {script} changes no metatiles")
+    return out
+
+
+EXTRA = [
+    # key (picture name), maps, layouts override, start warp map, cell size, surf, title, notes,
+    # initial script changes, avoid cells {map: cells}, legs [(map, goal, label, changes after)]
+    dict(key="MeridianWindbreakMastGallery", maps=["MeridianWindbreakMastGallery"], cell=32, surf=False,
+         title="Windbreak Mast: the cable gallery",
+         init=[("MeridianWindbreakMastGallery", "MeridianWindbreakMastGallery_DrawCircuits", "else")],
+         avoid={"MeridianWindbreakMastGallery": [(6, 15), (14, 13), (15, 9), (24, 9), (24, 2)]},
+         legs=[("MeridianWindbreakMastGallery", (6, 15), "Step on the green button. The green bar opens and a blue bar closes.",
+                [("MeridianWindbreakMastGallery", "MeridianWindbreakMastGallery_DrawCircuits", "if")]),
+               ("MeridianWindbreakMastGallery", (15, 9), "Step on the blue button. The blue bar opens again.",
+                [("MeridianWindbreakMastGallery", "MeridianWindbreakMastGallery_DrawCircuits", "else")]),
+               ("MeridianWindbreakMastGallery", (27, 6), "Face up and press A on the generator.", []),
+               ("MeridianWindbreakMastGallery", (24, 2), "Step onto the lift.", [])]),
+    dict(key="MeridianCopperholdRelayHq1F", maps=["MeridianCopperholdRelayHq1F", "MeridianCopperholdRelayHqB1F"], cell=32, surf=False,
+         title="Copperhold Relay HQ: the power",
+         labels={"MeridianCopperholdRelayHq1F": "1F", "MeridianCopperholdRelayHqB1F": "B1F"},
+         init=[], avoid={"MeridianCopperholdRelayHqB1F": [(17, 12)]},
+         legs=[
+               ("MeridianCopperholdRelayHqB1F", (17, 12), "Step on the green button. The green barriers drop.",
+                [("MeridianCopperholdRelayHqB1F", "MeridianCopperholdRelayHqB1F_GreenDown", None)]),
+               ("MeridianCopperholdRelayHqB1F", (24, 3), "Beat Vern and Rusk, then face up and use the console by the generator. (The LOBBY SHORTCUT switch on 1F only opens a shortcut. You don't need it.)", [])]),
+    dict(key="MeridianDrownedGauge1F", maps=["MeridianDrownedGauge1F", "MeridianDrownedGaugeB1F", "MeridianDrownedGaugeB2F"],
+         labels={"MeridianDrownedGauge1F": "1F", "MeridianDrownedGaugeB1F": "B1F, flooded", "MeridianDrownedGaugeB2F": "B2F"},
+         cell=24, surf=True, title="Drowned Gauge Station: down to the transmitter",
+         init=[], avoid={},
+         legs=[("MeridianDrownedGauge1F", (23, 2), "Go down the left stairs, Surf across the flooded well to the far stairs and come back up. Face up, press A on a pump switch and drain the wells.",
+                [("layout", "MeridianDrownedGaugeB1F", "LAYOUT_MERIDIAN_DROWNED_GAUGE_B1F_DRAINED", "B1F, drained")]),
+               ("MeridianDrownedGaugeB2F", (14, 4), "Walk the drained floor to the stairs down. Battle Vane, then face up and press A on the switch to cut the power.", [])]),
+    dict(key="MeridianVictoryRoad1F", maps=["MeridianVictoryRoad1F", "MeridianVictoryRoadDepths", "MeridianHeadlandLedge", "MeridianVictoryRoadUpper"],
+         labels={"MeridianVictoryRoad1F": "1F", "MeridianVictoryRoadDepths": "Depths", "MeridianHeadlandLedge": "Headland Ledge", "MeridianVictoryRoadUpper": "Upper"},
+         cell=16, surf=False, title="Victory Road: the way through",
+         init=[], avoid={},
+         legs=[("MeridianVictoryRoadUpper", (31, 2), "The exit to the League Gate.", [])]),
+]
+
+
+def _render_extra(renderer, engine, registry, mb, cfg):
+    global CELL
+    CELL = cfg["cell"]
+    lay, labels = cfg.get("layouts", {}), cfg.get("labels", {})
+    areas = {m: Area(engine, m, registry, mb, lay.get(m)) for m in cfg["maps"]}
+    for m, a in areas.items(): a.label = labels.get(m)
+    for m, scr, br in cfg["init"]: areas[m].apply(script_changes(m, scr, br))
+    shown, renames = dict(areas), {}
+    pos = (cfg["maps"][0], *areas[cfg["maps"][0]].warp_list[0])
+    steps, marks = [], []
+    for n, (m, goal, label, after) in enumerate(cfg["legs"], 1):
+        avoid = {(am, c) for am, cs in cfg["avoid"].items() for c in cs} - {(m, goal)}
+        leg = search(areas, pos, (m, *goal), forbid=lambda a, x, y, avoid=avoid: (a.name, (x, y)) in avoid, surf=cfg["surf"])
+        leg = [(renames.get(lm, lm), x, y, k) for lm, x, y, k in leg]
+        steps += leg if not steps else leg[1:]
+        marks.append((renames.get(m, m), goal, n))
+        for act in after:
+            if act[0] == "layout":
+                _, am, lid, lab = act
+                new = Area(engine, am, registry, mb, lid); new.label = lab
+                areas[am] = new; renames[am] = f"{am}@{n}"; shown[f"{am}@{n}"] = new
+            else:
+                am, scr, br = act
+                areas[am].apply(script_changes(am, scr, br))
+        pos = (m, *goal)
+    notes = [f"{n}. {label}" for n, (_, _, label, _) in enumerate(cfg["legs"], 1)] if len(cfg["legs"]) > 1 else [cfg["legs"][0][2]]
+    multi = len(cfg["legs"]) > 1
+    notes = ["Follow the red line from GO." + (" Numbered purple circles are the things to do, in order." if multi else "")
+             + (" Orange letters are stairs and doors: go in at A and you come out at A." if any(k == "warp" for *_, k in steps) else "")] + notes
+    img = draw_maps(renderer, engine, shown, steps, cfg["title"], notes, None, marks=marks if len(cfg["legs"]) > 1 else [])
+    CELL = 32
+    return img
+
+
 def render_all(engine: Path, out_dir: Path) -> list[str]:
     engine = engine.resolve()
     spec = importlib.util.spec_from_file_location("meridian_render_maps", ROOT / "scripts/qa/render-maps.py")
@@ -528,6 +650,9 @@ def render_all(engine: Path, out_dir: Path) -> list[str]:
             img = draw_maps(renderer, engine, areas, steps, title, notes, extra)
         img.save(out_dir / f"{key}.png", optimize=True)
         made.append(key)
+    for cfg in EXTRA:
+        _render_extra(renderer, engine, registry, mb, cfg).save(out_dir / f"{cfg['key']}.png", optimize=True)
+        made.append(cfg["key"])
     return made
 
 
