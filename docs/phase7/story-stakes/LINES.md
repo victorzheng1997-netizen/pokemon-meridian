@@ -36,7 +36,7 @@ Sign names that still say GAUGE (WEST GAUGE and so on) wait for the Task 8 sweep
 - [Task 5: Badges 5 and 6](#task-5-badges-5-and-6): barge deck and hold (scene 3), Dry Dock, Copperhold and Relay HQ (scene 4), Copperline (scene 5)
 - [Task 6: Badges 7 and 8](#task-6-badges-7-and-8): Mast deck, Highmoor, Signal Tower 3F and 4F (scene 6), Storm Station 1F and 2F (scene 7), Coldrun Icehouse
 - [Task 7: finale](#task-7-finale): Crown Landing and the Chart House (scene 8), Drowned Gauge 1F and B2F (scene 9), the reunion (9b), home, Victory Strait
-- Task 8: rival voice and plain words: to come
+- [Task 8: rival voice](#task-8-rival-voice-maps-not-covered-above): Sedge Flats, Wrackford and its Gym, Coldrun, League Gate. The wider plain-words sweep is Neon's draft.
 
 ---
 
@@ -1016,3 +1016,67 @@ The flyover trigger keys on `FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN`, plays once per
 ### Cloudbreak Summit
 
 No behavior change, no line change.
+
+---
+
+## Task 8: rival voice (maps not covered above)
+
+The rival's lines in Tasks 4 to 7 already use the new voice. These are the rest of the main story. Postgame rival lines (GULL'S REST, SALVAGE RIG, NEWMOON ISLET, the Rematch Hall) stay as they are, except that "gauge" becomes "tide machine". The wider plain-words sweep of every other map is Neon's draft (plan Task 8), in its own file, for Claude to edit.
+
+### Sedge Flats: `MeridianSedgeFlats`
+
+- Intro (`MeridianSedgeFlats_FinnIntro`):
+  > {RIVAL}: {PLAYER}! You beat ISLA? Of course you did. That's going in the notebook too.\pBut forget that. Somebody swapped the paper roll in MY tide machine. My station! I check it every single morning!\pI'm so mad I could chew a rock. Rockruff, don't chew a rock.\pBattle me. I need to let off some steam!
+- Rematch intro:
+  > {RIVAL}: Another round? I was hoping you'd ask!
+- Lost text:
+  > Okay… okay. Steam: let off.
+- Won (`MeridianSedgeFlats_FinnWon`):
+  > {RIVAL}: All right, you win. Fair and square. You get first look at the KILN SHED records. Head east to CINDER QUAY.\pI'm staying right here till that pen moves again. Nobody's touching my station twice!
+- After, before `FLAG_MERIDIAN_CINDER_MANIFEST_READ`:
+  > {RIVAL}: Take the receipt east to the KILN SHED in CINDER QUAY.\pShh… the pen's about to move. If anyone comes near this machine, PIP and I will… well, PIP will stare at them. Hard.
+- After `FLAG_MERIDIAN_CINDER_MANIFEST_READ`:
+  > {RIVAL}: They took a working paper roll from here, too? I put my name on this station. I was proud of it.\pI'm going back through my whole notebook. I need to see what I missed.
+- Postgame branches: "tide gauge" becomes "tide machine"; otherwise unchanged.
+- Sign: `OLD TIDE MACHINE\nUp the short track`
+
+### Wrackford: `MeridianWrackford` (the Fly gift)
+
+- The gift (replaces "I've been running up and down the coast with my gauge records…"):
+  > {RIVAL}: {PLAYER}, you beat RENN?\pLycanroc saw you come out and nearly pulled my arm off!\pI've been running up and down the coast so much, a pilot at the dock gave me this so I'd stop wearing out my shoes.\pBut you've got farther to go than me. Here! Don't argue. I promised your mom, remember?
+- After giving (replaces "something fly that isn't a Wingull"):
+  > {RIVAL}: Try it! Lycanroc wants to see something fly that isn't PIP.
+- The how-to-Fly line, the LARCH line, the full-Bag lines: unchanged.
+
+### Wrackford Gym: `MeridianWrackfordGym`
+
+- Replaces "RENN's waiting on a report from berth three.":
+  > RENN's waiting on a report from dock three.\pHead east along the dock to DRY DOCK and look for {RIVAL}.
+
+### Coldrun: `MeridianColdrun`
+
+- Before `FLAG_MERIDIAN_COLDRUN_PRESSURE_LOG`:
+  > {RIVAL}: I asked around. MINA keeps the ICEHOUSE records by hand, up the terraces.\pBet hers doesn't have any missing pages. …Bet it's frozen, though. Everything here is!
+- After it:
+  > {RIVAL}: MINA's water kept flowing right through the missing hour. A pencil beat VANE's whole machine! Ha!\pI'm writing that down. With a pencil.
+- After `FLAG_BADGE08_GET`:
+  > {RIVAL}: Eight BADGES! COLDRUN PASS is open. I'm heading east to CROWN LANDING, and I bet I beat you there.\pLoser buys the Oran Berries!
+
+### League Gate: `MeridianLeagueGate`
+
+The Wingull flyby before the battle stays.
+
+- Before the battle (replaces "Now I wait to hear it again."):
+  > {RIVAL}: Hear that? That's PIP! It hasn't stopped since the pier. PIP's loud now.\pPromise kept, so this one's just for fun. One more battle before the LEAGUE?\pHope you're ready!
+- Lost text:
+  > Hear that, PIP? We came a long way.
+- After the battle:
+  > {RIVAL}: I still want to win. I think I always will.\pBut I'm glad it was you on the other side. Go on. PIP and I will be cheering. Loudly.
+- Repeatable, after `FLAG_MERIDIAN_RAYQUAZA_ARRIVAL_SEEN`:
+  > {RIVAL}: That green dragon is in my notebook now. Page one hundred and something.\pGo on, {PLAYER}. Go be CHAMPION.
+- Repeatable otherwise:
+  > {RIVAL}: PIP calls to every Wingull that flies over. I'll be here a while.
+
+### Everything else with the rival's name
+
+Unchanged: Reedbud's gate lines, PELL's Bellmouth lines, the Copperhold Gym lines, the Windbreak bridge-crew line, and IONA's Hall of Fame line. They already fit.
