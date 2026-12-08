@@ -54,10 +54,13 @@ script MeridianCrownLanding_IonaApproach {
 
 script MeridianCrownLanding_IonaReturn {
     lockall
+    if (!flag(FLAG_MERIDIAN_PIER_REUNION_SEEN)) {
+        setflag(FLAG_TEMP_HIDE_FOLLOWER)
+        callnative(UpdateFollowingPokemon)
+    }
     applymovement(LOCALID_MERIDIAN_CROWN_IONA_RETURN, moves(face_player))
     waitmovement(0)
     if (!flag(FLAG_MERIDIAN_PIER_REUNION_SEEN)) {
-        hidefollower(1)
         if (!flag(FLAG_MERIDIAN_IONA_RETURN_SEEN)) {
             msgbox(format("IONA: {PLAYER}, there you are!\pI watched the storm wall break apart, and something green came down right through the middle of it.\pThen I heard them. Wingull, all the way from the strait!"))
         }
@@ -92,6 +95,7 @@ script MeridianCrownLanding_IonaReturn {
         setflag(FLAG_MERIDIAN_PIER_REUNION_SEEN)
         callnative(MeridianStoryRefreshCrownRival)
         msgbox(format("IONA: The patrol's brought its boat in. Head west through the reef gap.\pVICTORY STRAIT is open. The POKéMON LEAGUE is on the far side."))
+        clearflag(FLAG_TEMP_HIDE_FOLLOWER)
         callnative(UpdateFollowingPokemon)
     } else {
         msgbox(format("IONA: I think I'll leave the lamp lit a while longer. There are still boats to bring in."))
@@ -110,19 +114,18 @@ script MeridianCrownLanding_PierCutaway {
     msgbox(format("{RIVAL}: PIP! PIP, you did it! Listen to you!"))
     closemessage
     playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
-    setfieldeffectargument(0, 52)
-    setfieldeffectargument(1, 43)
-    setfieldeffectargument(2, 1)
-    dofieldeffect(FLDEFF_SPARKLE)
-    delay(20)
+    setvar(VAR_0x8004, 49)
+    setvar(VAR_0x8005, 44)
+    callnative(MeridianStoryShowBoatLight)
+    delay(24)
     playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
-    setfieldeffectargument(0, 55)
-    setfieldeffectargument(1, 43)
-    dofieldeffect(FLDEFF_SPARKLE)
-    delay(16)
-    setfieldeffectargument(0, 57)
-    setfieldeffectargument(1, 42)
-    dofieldeffect(FLDEFF_SPARKLE)
+    setvar(VAR_0x8004, 52)
+    setvar(VAR_0x8005, 43)
+    callnative(MeridianStoryShowBoatLight)
+    delay(24)
+    setvar(VAR_0x8004, 57)
+    setvar(VAR_0x8005, 42)
+    callnative(MeridianStoryShowBoatLight)
     delay(24)
     msgbox(format("Out over the water, the flock calls back. One by one, boat lights appear on the sea, heading home."))
     msgbox(format("{RIVAL}: That's eight… nine… ten… and…\pThe SEA LARK! She's through!"))

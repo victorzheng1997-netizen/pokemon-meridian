@@ -93747,3 +93747,88 @@ diff --git a/src/meridian_story_fx.c b/src/meridian_story_fx.c
  }
  
  static void MeridianStoryStartCutaway(struct ScriptContext *ctx, u16 map, s8 x, s8 y)
+diff --git a/src/meridian_story_fx.c b/src/meridian_story_fx.c
+--- a/src/meridian_story_fx.c
++++ b/src/meridian_story_fx.c
+@@ -8,6 +8,7 @@
+ #include "event_object_movement.h"
+ #include "field_player_avatar.h"
+ #include "field_screen_effect.h"
++#include "fieldmap.h"
+ #include "overworld.h"
+ #include "event_data.h"
+ #include "meridian_story_fx.h"
+@@ -67,6 +68,7 @@
+     struct WarpData origin;
+     struct WarpData escapeWarp;
+     enum Direction facing;
++    bool8 restoreMapNamePopup;
+ } sStoryCutaway;
+
+ static void MeridianStoryCutawayField(void)
+@@ -92,6 +94,8 @@
+ {
+     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+
++    if (sStoryCutaway.restoreMapNamePopup)
++        FlagClear(FLAG_HIDE_MAP_NAME_POPUP);
+     gSaveBlock1Ptr->escapeWarp = sStoryCutaway.escapeWarp;
+     ObjectEventTurn(player, sStoryCutaway.facing);
+     FlagSet(FLAG_TEMP_HIDE_FOLLOWER);
+@@ -112,6 +116,9 @@
+     sStoryCutaway.origin.y = gSaveBlock1Ptr->pos.y;
+     sStoryCutaway.escapeWarp = gSaveBlock1Ptr->escapeWarp;
+     sStoryCutaway.facing = GetPlayerFacingDirection();
++    sStoryCutaway.restoreMapNamePopup = map == MAP_MERIDIAN_CROWN_LANDING && !FlagGet(FLAG_HIDE_MAP_NAME_POPUP);
++    if (sStoryCutaway.restoreMapNamePopup)
++        FlagSet(FLAG_HIDE_MAP_NAME_POPUP);
+
+     SetWarpDestination(MAP_GROUP(map), MAP_NUM(map), WARP_ID_NONE, x, y);
+     DoDiveWarp();
+@@ -128,7 +135,45 @@
+
+ void MeridianStoryStartPierCutaway(struct ScriptContext *ctx)
+ {
+-    MeridianStoryStartCutaway(ctx, MAP_MERIDIAN_CROWN_LANDING, 55, 39);
++    MeridianStoryStartCutaway(ctx, MAP_MERIDIAN_CROWN_LANDING, 54, 43);
++}
++
++extern const struct SpriteTemplate gFieldEffectObjectTemplate_SmallSparkle;
++extern const struct SpritePalette gSpritePalette_SmallSparkle;
++
++static const union AnimCmd sBoatLightAnim[] =
++{
++    ANIMCMD_FRAME(1, 12),
++    ANIMCMD_FRAME(0, 28),
++    ANIMCMD_JUMP(0),
++};
++
++static const union AnimCmd *const sBoatLightAnims[] = {sBoatLightAnim};
++
++void MeridianStoryShowBoatLight(struct ScriptContext *ctx)
++{
++    s16 x = gSpecialVar_0x8004 + MAP_OFFSET;
++    s16 y = gSpecialVar_0x8005 + MAP_OFFSET;
++    // A boat lamp emits its own light even when the pier is dark.
++    struct SpritePalette boatPalette = gSpritePalette_SmallSparkle;
++    boatPalette.tag |= BLEND_IMMUNE_FLAG;
++    u8 palette = LoadSpritePalette(&boatPalette);
++    if (palette == 0xFF)
++        return;
++    SetSpritePosToOffsetMapCoords(&x, &y, 8, 8);
++
++    u32 spriteId = CreateSpriteAtEndUnchecked(&gFieldEffectObjectTemplate_SmallSparkle, x, y, 82);
++    if (spriteId == MAX_SPRITES)
++        return;
++
++    // Keep each native sparkle visible until the cutaway warp resets the sprites.
++    struct Sprite *sprite = &gSprites[spriteId];
++    sprite->callback = SpriteCallbackDummy;
++    sprite->anims = sBoatLightAnims;
++    sprite->oam.paletteNum = palette;
++    sprite->oam.priority = 1;
++    sprite->coordOffsetEnabled = TRUE;
++    StartSpriteAnim(sprite, 0);
+ }
+
+ void MeridianStoryReturnFromCutaway(struct ScriptContext *ctx)

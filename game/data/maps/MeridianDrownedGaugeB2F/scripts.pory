@@ -53,8 +53,6 @@ script(local) MeridianDrownedGaugeB2F_CutPower {
     msgbox(format("The hum stops."))
     closemessage
     delay(36)
-    setweather(WEATHER_RAIN_THUNDERSTORM)
-    doweather
     playse(SE_THUNDER)
     setvar(VAR_0x8004, 3)
     call(MeridianStory_ShakeCamera)
@@ -64,9 +62,6 @@ script(local) MeridianDrownedGaugeB2F_CutPower {
     msgbox(format("Far above, the storm wall cracks open with a roar!"))
     msgbox(format("VANE: It's breaking… all at once. Just like I feared."))
     closemessage
-    resetweather
-    doweather
-    special(WaitWeather)
     fadescreenswapbuffers(FADE_TO_BLACK)
     special(MeridianPlayRayquazaDescent)
     playbgm(MUS_NONE, TRUE)
