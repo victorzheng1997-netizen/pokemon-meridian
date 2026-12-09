@@ -1229,14 +1229,19 @@ def extract_all(
                 if dm and dm in PROG_META:
                     interior_parent[mname] = dm
                     break
-    # Second pass for 2F interiors like BellmouthStore2F
-    for mname, info in raw_maps.items():
-        if mname not in PROG_META and mname not in interior_parent and info["json"].get("map_type") == "MAP_TYPE_INDOOR":
-            for w in info["json"].get("warp_events", []):
-                dm = id_to_map.get(w.get("dest_map", ""))
-                if dm and dm in interior_parent:
-                    interior_parent[mname] = interior_parent[dm]
-                    break
+    # Further passes for chained interiors (BellmouthStore2F, and the League rooms,
+    # which run Lobby > Entry Hall > Mira > hall > Anvil > ... > Champion).
+    changed = True
+    while changed:
+        changed = False
+        for mname, info in raw_maps.items():
+            if mname not in PROG_META and mname not in interior_parent and info["json"].get("map_type") == "MAP_TYPE_INDOOR":
+                for w in info["json"].get("warp_events", []):
+                    dm = id_to_map.get(w.get("dest_map", ""))
+                    if dm and dm in interior_parent:
+                        interior_parent[mname] = interior_parent[dm]
+                        changed = True
+                        break
 
     for mname, info in raw_maps.items():
         d = info["json"]
