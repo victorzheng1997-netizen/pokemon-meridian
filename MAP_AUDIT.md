@@ -46,7 +46,7 @@ These are the latest category scores per map, collected from every category tabl
 | Bellmouth Store 1F/2F, Ferry, Houses A–D | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Bellmouth Name Rater | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-indoor-v-8-pass-2026-12-03) |
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
+| Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-fresh-walk-of-the-held-8s-2026-12-09) |
 | Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth Gym (Orrin's Fog Wharf) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-fb30-bellmouth-gym-re-tile-2026-12-05) |
 | Lantern Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-lantern-town-signal-lamp-2026-12-02) |
@@ -110,7 +110,7 @@ These are the latest category scores per map, collected from every category tabl
 | Moor Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
-| Coldrun Icehouse | 9 | 9 | 9 | 9 | 9 | — | — | 8 | [review](#claude-review-fb19-icehouse-gauges-sleetfold-counter-and-cabin-props-2026-12-05) |
+| Coldrun Icehouse | 9 | 9 | 9 | 9 | 9 | — | — | 9 | [review](#claude-review-final-polish-fresh-walk-of-the-held-8s-2026-12-09) |
 | Coldrun Pass tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Crown Landing | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Hush Trench | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-hush-trench-edges-2026-12-02) |
@@ -128,7 +128,7 @@ These are the latest category scores per map, collected from every category tabl
 | League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
 | Gull's Rest Harbor | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Gull's Rest Heights | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Gull's Rest Rematch Hall | 9 | 9 | 9 | 8 | 9 | — | — | 9 | [review](#claude-review-indoor-v-8-pass-2026-12-03) |
+| Gull's Rest Rematch Hall | 9 | 9 | 9 | 9 | 9 | — | — | 9 | [review](#claude-review-final-polish-fresh-walk-of-the-held-8s-2026-12-09) |
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
 | Route 17 Farwater Shoals | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
 | Newmoon Islet | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-rim-corners-2026-12-03) |
@@ -2148,7 +2148,7 @@ Reviewed on RELEASE=1 ROM `4a8a0ae5…` (FB80, `.local/qa/claude-fb80/`).
   - **Cinder Gym B1F V.** The Lavaridge set has no free-standing prop that isn't a warp vent (batch 1).
   - **Victory Strait N and G, Route 16 Ferry Run G, Route 17 Farwater T and G.** These need the side-by-side check against native sea-route sheets that the earlier reviews named. That's next.
   - **Salvage rig T and W.** The square silhouette needs native inward rail corners.
-  - **Gull's Rest Rematch Hall N, Coldrun Icehouse G and the Sluice field office G.** Their reasons were never recorded. They need a fresh walk before any change.
+  - ~~**Gull's Rest Rematch Hall N, Coldrun Icehouse G and the Sluice field office G.**~~ Walked fresh and raised to 9 on 2026-12-09 (see the next review).
   - **Headland Ledge G and Victory Road Upper G.** These are the sky-edge joins and the dais crystals, which have no native counterpart.
   - **Accepted by Vic as native-fidelity 8s (2026-12-03):** Drowned Gauge B1F and B2F, the Regi chambers, the League chambers, and the Clay Ridges Gate and Rest Hut.
 
@@ -2180,4 +2180,22 @@ Vic approved both held items. Reviewed on RELEASE=1 ROM `531f1d9e…` (FB81, `.l
   - Carry-over from FB80 on Vic's current save passes, using the intersection lock `lock-both.json` because the Farwater cells changed after FB80.
   - mGBA from Vic's save: the sign's text, from (15, 33) facing up, and the summit rim and fallen pillar from (8, 4) and (14, 4) (`.local/qa/claude-fb81/sign-run3`, `summit-run3`).
 - FB81 also carries the Farwater and Victory Strait changes from the sea-route check.
+
+## Claude review: final polish, fresh walk of the held 8s (2026-12-09)
+
+Reviewed on RELEASE=1 ROM `777b17e7…` (FB83, `.local/qa/claude-fb83/`). Renders, native comparisons and mGBA frames are in `.local/qa/claude-held3/` (`sheet.png` before, `after_sheet.png` and `hall_after.png` after). The fix script is `apply.py`.
+
+- **Sluice field office (G 8 → 9).** The fresh walk found the reason: the room is a Stern's Shipyard crop that had lost the shipyard's divider. On 1F a 7-tall stack of red shelf middles (`227`) stood in for the wall, and the bottom half had no divider at all, so the hex office floor ran straight into the workshop mesh. Column 9 is now the native white pillar wall, copied word for word from Stern's Shipyard 1F column 6 (`211 20A 20A 209 211 20A 209 210 220`, then the `212`/`208` doorway at rows 9–10, then `211 20A`). On 2F both girders repeated their base piece (`335 257 257`, and a 2-tall `335 257`). Each is now a native 3-piece stack (`335 25F 257`), with every cell's collision kept, so 2F walkability is unchanged.
+  - 1F walkability: (9,11) and (9,12) are now blocked. A flood fill from the door, with Jory standing aside at (11,5) as his script places him, reaches every walkable cell and the stairs. Jory's sight lane at x=12 is unchanged. The lock was refreshed for this map only (two cells).
+  - mGBA: the player and the follower walk through the doorway both ways, and (9,11) blocks.
+- **Coldrun Icehouse (G 8 → 9).** FB62 had already redrawn the two gauges. The leftover was Mina's safety chart at (6,15), a General sign post (`003`) standing on cave ice. It's now metatile `3A2`, appended to the Cave set: the wooden cave signpost from Victory Road 1F (`3A1`) drawn over the Icehouse's own ice floor (`385`'s bottom layer), so there's no brown square under it. No new tile art. Collision and the bg event are unchanged, and in mGBA it still reads ICEHOUSE SAFETY. The ledge strip with the downstream gauge's pipe at (12–15,16) is FB62's jump-south ledge and stays.
+- **Gull's Rest Rematch Hall (N 8 → 9).** The layout was already a faithful Battle Tower lobby crop. The N gap was that the room promised things it didn't do: the wall board and the PC did nothing when you pressed A. The board at (2,1) now reads "REMATCH HALL. Ask at the counter to battle a LEADER, your rival or the CHAMPION again. Use the PC to change your team." The PC at (10,1) runs `EventScript_PC`, so you can swap teams between rematches without walking back to the clinic. Both were tested in mGBA. These are two bg events and one sign script in Sol's files, reported to Sol.
+- **Checks.** Validator (181 maps), save lock, smoke, text (0 hard errors), guide rebuild and both browser sweeps pass. Vic's save carries from FB82 to FB83 with Save and two Continues.
+- **Not done:** Neon's blind second check of these three maps.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Coldrun Icehouse | 9 | 9 | 9 | 9 | 9 | — | — | 9 |
+| Gull's Rest Rematch Hall | 9 | 9 | 9 | 9 | 9 | — | — | 9 |
 

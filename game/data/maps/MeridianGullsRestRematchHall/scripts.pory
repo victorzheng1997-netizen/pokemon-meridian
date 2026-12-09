@@ -239,3 +239,8 @@ text(local) MeridianGullsRestRematchHall_IonaLost {
 text(local) MeridianGullsRestRematchHall_ExitName {
     "CANCEL"
 }
+
+script MeridianGullsRestRematchHall_Board {
+    msgbox(format("REMATCH HALL\pAsk at the counter to battle a LEADER, your rival or the CHAMPION again. Use the PC to change your team."), MSGBOX_SIGN)
+    end
+}
