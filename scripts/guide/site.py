@@ -626,15 +626,31 @@ a.evo-node:hover { border-color: var(--sea); text-decoration: none; }
 .moves li { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .tdot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
 /* New in Meridian */
-.diff-sec { scroll-margin-top: 120px; }
+.diff-sec, .diff-card { scroll-margin-top: 120px; }
 .diff-sec > h2 { display: flex; align-items: center; gap: 10px; }
 .diff-n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: var(--on-ink); font: 700 0.95rem var(--body); flex: none; }
-.diff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin: 10px 0 16px; }
-.diff-card { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--sea); border-radius: 10px; padding: 12px 14px; }
-.diff-card h3 { font: 700 1rem var(--body); margin: 0 0 6px; color: var(--ink); }
-.diff-card p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--text); }
+.glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 10px 0 18px; }
+.glance-tile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 14px 10px 12px; background: var(--paper); border: 1px solid var(--line); border-bottom: 4px solid var(--sea); border-radius: 12px; color: var(--text); font: inherit; cursor: pointer; min-width: 0; }
+.glance-tile:hover, .glance-tile:focus-visible { border-color: var(--sea); transform: translateY(-1px); }
+.glance-tile b { font: 700 1rem var(--body); color: var(--ink); }
+.glance-tile span { font-size: 0.85rem; line-height: 1.4; color: var(--muted); }
+.glance-art { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; }
+.diff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin: 10px 0 16px; align-items: start; }
+.diff-card { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--sea); border-radius: 10px; padding: 12px 14px; }
+.diff-card.no-art { grid-template-columns: minmax(0, 1fr); }
+.diff-art { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; }
+.diff-card h3 { font: 700 1rem var(--body); margin: 0 0 4px; color: var(--ink); }
+.diff-line { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text); }
+.diff-card details { margin-top: 8px; font-size: 0.88rem; }
+.diff-card summary { cursor: pointer; color: var(--sea); font-weight: 700; }
+.diff-card details ul { margin: 6px 0 0; padding-left: 18px; color: var(--text); line-height: 1.5; }
+.diff-card details li + li { margin-top: 4px; }
 .diff-lead { color: var(--muted); max-width: 70ch; margin: 4px 0 0; }
 .diff-sub { font-size: 1.05rem; margin: 18px 0 2px; }
+@media (max-width: 640px) {
+  .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diff-grid { grid-template-columns: minmax(0, 1fr); }
+}
 /* Trainer rows (place pages) and boss cards */
 .trainer.row { display: grid; grid-template-columns: 132px minmax(0, 1fr); padding: 0; overflow: hidden; }
 .tr-who { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 12px 10px; background: var(--paper-2); border-right: 1px solid var(--line); }
@@ -1216,35 +1232,43 @@ APP_JS = r"""/* Pokémon Meridian Player's Guide: offline single-page app */
     setTitle("New in Meridian");
     const all = G.emerald_differences || [];
     const vis = all.filter(s => !hidden(s));
-    // Each "- **Label:** text" bullet becomes a card; other lines become a lead-in or a subheading.
-    const cards = (body) => {
-      const out = []; let grid = [];
-      const flush = () => { if (grid.length) { out.push(`<div class="diff-grid">${grid.join("")}</div>`); grid = []; } };
-      for (const raw of String(body || "").split("\n")) {
-        const line = raw.trim();
-        if (!line) continue;
-        const b = /^- (?:\*\*([^*]+?)(?::\*\*|\*\*:)\s*)?(.*)$/.exec(line);
-        if (b) {
-          grid.push(`<div class="diff-card">${b[1] ? `<h3>${inline(b[1].replace(/:$/, ""))}</h3>` : ""}<p>${inline(b[2])}</p></div>`);
-          continue;
-        }
-        flush();
-        const h = /^\*\*(.+?):?\*\*:?$/.exec(line);
-        out.push(h ? `<h3 class="diff-sub">${inline(h[1])}</h3>` : `<p class="diff-lead">${inline(line)}</p>`);
-      }
-      flush();
-      return out.join("");
-    };
+    // Bold is handled by inline(); italics (*Sea Lark*) only appear on this page.
+    const rich = (t) => inline(t).replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>");
+    const art = (url, cls) => url ? `<img class="${cls}" src="${esc(url)}" alt="" loading="lazy" />` : "";
+    const glance = [];
+    const sectionHtml = (s, si) => (s.blocks || []).map((b, ci) => {
+      if (b.kind === "lead") return `<p class="diff-lead">${rich(b.text)}</p>`;
+      if (b.kind === "sub") return `<h3 class="diff-sub">${rich(b.text)}</h3>`;
+      const id = `diff-card-${si}-${ci}`;
+      if (b.glance) glance.push({ id, ...b });
+      const more = b.details.length
+        ? `<details><summary>More</summary><ul>${b.details.map(d => `<li>${rich(d)}</li>`).join("")}</ul></details>` : "";
+      return `<div class="diff-card${b.art_url ? "" : " no-art"}" id="${id}">${art(b.art_url, "diff-art")}<div class="diff-body"><h3>${rich(b.title)}</h3><p class="diff-line">${rich(b.line)}</p>${more}</div></div>`;
+    }).join("");
+    // Cards go in a grid; lead-ins and subheadings break the grid.
+    const grouped = (html) => html.replace(/((?:<div class="diff-card[\s\S]*?<\/div><\/div>)+)/g, '<div class="diff-grid">$1</div>');
+    const sections = vis.map((s, i) => `<section class="section diff-sec" id="diff-${i}"><h2><span class="diff-n">${i + 1}</span>${esc(s.title)}</h2>${grouped(sectionHtml(s, i))}</section>`).join("");
     app.innerHTML = `
       <header class="page-head frame">
         <h1>New in Meridian</h1>
         <p class="lede">What changes and what stays familiar if you already know Pokémon Emerald.</p>
       </header>
+      ${glance.length ? `<section class="section glance-sec"><h2>At a glance</h2><div class="glance">${glance.map(g => `<button type="button" class="glance-tile" data-to="${g.id}">${art(g.art_url, "glance-art")}<b>${rich(g.title)}</b><span>${rich(g.line)}</span></button>`).join("")}</div></section>` : ""}
       <nav class="jump" aria-label="On this page">${vis.map((s, i) => `<button type="button" data-to="diff-${i}">${esc(s.title)}</button>`).join("")}</nav>
-      ${vis.map((s, i) => `<section class="section diff-sec" id="diff-${i}"><h2><span class="diff-n">${i + 1}</span>${esc(s.title)}</h2>${cards(s.body)}</section>`).join("")}
+      ${sections}
       ${vis.length < all.length ? spoilerBanner("Postgame and Legendary details") : ""}
     `;
     app.querySelectorAll(".jump button").forEach(b => b.addEventListener("click", () => scrollToEl(document.getElementById(b.dataset.to))));
+    app.querySelectorAll(".glance-tile").forEach(b => b.addEventListener("click", () => {
+      const card = document.getElementById(b.dataset.to);
+      const more = card && card.querySelector("details");
+      if (more) more.open = true;
+      if (!card) return;
+      // Land below the sticky section bar, whose height changes with the screen width.
+      const nav = app.querySelector(".jump");
+      const cover = nav ? (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight + 12 : 0;
+      window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - cover, behavior: reduceMotion ? "auto" : "smooth" });
+    }));
   }
 
   // ---------------------------------------------------------------------
