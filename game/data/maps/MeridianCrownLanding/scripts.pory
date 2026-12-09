@@ -14,6 +14,69 @@ mapscripts MeridianCrownLanding_MapScripts {
             setvar(VAR_TEMP_1, 1)
         }
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_6, 0: MeridianCrownLanding_PostgameKickoff
+    ]
+}
+
+// Run note 81: the first time you're outside after the credits, MOM and the rival
+// meet you at the POKéMON CENTER and point you at LARCH and the GULL'S REST ferry.
+script MeridianCrownLanding_PostgameKickoff {
+    setvar(VAR_TEMP_6, 1)
+    if (!flag(FLAG_IS_CHAMPION) || var(VAR_MERIDIAN_POSTGAME_CHAPTER) != 0 || flag(FLAG_MERIDIAN_POSTGAME_KICKOFF_SEEN)) {
+        end
+    }
+    lockall
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) != 53 || var(VAR_0x8005) != 8) {
+        // A save made outside: start the scene in front of the POKéMON CENTER.
+        fadescreen(FADE_TO_BLACK)
+        warpsilent(MAP_MERIDIAN_CROWN_LANDING, 53, 8)
+        waitstate
+        releaseall
+        end
+    }
+    setflag(FLAG_TEMP_HIDE_FOLLOWER)
+    callnative(UpdateFollowingPokemon)
+    applymovement(LOCALID_PLAYER, moves(face_down))
+    waitmovement(0)
+    setobjectxyperm(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL, 45, 8)
+    setobjectxyperm(LOCALID_MERIDIAN_CROWN_REUNION_MOM, 45, 10)
+    clearflag(FLAG_TEMP_3)
+    addobject(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL)
+    addobject(LOCALID_MERIDIAN_CROWN_REUNION_MOM)
+    applymovement(LOCALID_MERIDIAN_CROWN_REUNION_MOM, moves(walk_right * 8, walk_up, face_up))
+    applymovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL, moves(delay_16, walk_right * 7, face_right))
+    waitmovement(LOCALID_MERIDIAN_CROWN_REUNION_MOM)
+    waitmovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL)
+    msgbox(format("MOM: There's my CHAMPION!"))
+    msgbox(format("MOM: I took the first boat over this morning. I couldn't sit at home and wait for the news!"))
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(face_left))
+    waitmovement(0)
+    msgbox(format("{RIVAL}: I waited at the gate all night! …You actually did it. I knew you would."))
+    msgbox(format("{RIVAL}: Oh! PROF. LARCH called the POKéMON CENTER. The tide machines back home are acting strange again."))
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(face_down))
+    waitmovement(0)
+    msgbox(format("MOM: The PROF wants you both at the lab in SEABELL TOWN. I'll sail home and get the soup on."))
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(face_left))
+    waitmovement(0)
+    msgbox(format("{RIVAL}: Fly home, and I'll race you there!"))
+    msgbox(format("{RIVAL}: And the ferry to GULL'S REST is sailing again. I heard the toughest trainers on the coast are waiting on that island."))
+    closemessage
+    applymovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL, moves(walk_fast_left * 9))
+    applymovement(LOCALID_MERIDIAN_CROWN_REUNION_MOM, moves(walk_down, walk_left * 9))
+    waitmovement(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL)
+    waitmovement(LOCALID_MERIDIAN_CROWN_REUNION_MOM)
+    removeobject(LOCALID_MERIDIAN_CROWN_REUNION_RIVAL)
+    removeobject(LOCALID_MERIDIAN_CROWN_REUNION_MOM)
+    setflag(FLAG_TEMP_3)
+    setflag(FLAG_MERIDIAN_POSTGAME_KICKOFF_SEEN)
+    clearflag(FLAG_TEMP_HIDE_FOLLOWER)
+    callnative(UpdateFollowingPokemon)
+    releaseall
 }
 
 script MeridianCrownLanding_TrenchPatrol {

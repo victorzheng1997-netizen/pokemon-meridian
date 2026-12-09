@@ -94403,3 +94403,12 @@ index 98a2e949..120f00f6 100644
  
  === TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_01 ===
  Name: RAFE
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1820,4 +1820,5 @@
+ #define MERIDIAN_STORY_FLAGS_END 0x9EF
+ #define MERIDIAN_STORY_FLAGS_BYTES ((MERIDIAN_STORY_FLAGS_END - MERIDIAN_STORY_FLAGS_START + 1) / 8)
+ #define FLAG_MERIDIAN_MASTER_BALL_RECEIVED                       0x9E0
++#define FLAG_MERIDIAN_POSTGAME_KICKOFF_SEEN                      0x9E1 // Run note 81: MOM and rival at the Crown Landing POKéMON CENTER after the credits
+ #define FLAG_ITEM_MERIDIAN_RED_ORB                               0x9D6 // FB59: Red Orb in Quarry Deep, shown after Groudon is caught

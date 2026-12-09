@@ -28,6 +28,10 @@ def flag_storage(fmt, flag):
         offset, width = fmt.field("SaveBlock3", "meridianLengthFlags")
         index = (flag - first) // 8
         block = "SaveBlock3"
+    elif (story := fmt.const.get("MERIDIAN_STORY_FLAGS_START")) is not None and story <= flag <= fmt.const["MERIDIAN_STORY_FLAGS_END"]:
+        offset, width = fmt.field("SaveBlock3", "meridianStoryFlags")
+        index = (flag - story) // 8
+        block = "SaveBlock3"
     else:
         require(0 < flag < fmt.const["FLAGS_COUNT"], f"Flag {flag:#x} has no saved flag bank")
         offset, width = fmt.field("SaveBlock1", "flags")
