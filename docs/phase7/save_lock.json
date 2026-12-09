@@ -23,6 +23,8 @@
     "MERIDIAN_STARTER_FENNEKIN": 2,
     "MERIDIAN_STARTER_FROAKIE": 3,
     "MERIDIAN_STARTER_TURTWIG": 1,
+    "MERIDIAN_STORY_FLAGS_END": 2543,
+    "MERIDIAN_STORY_FLAGS_START": 2528,
     "MERIDIAN_TRAINER_BANK_2_FIRST_ID": 923,
     "MERIDIAN_TRAINER_FLAGS_2_END": 1263,
     "MERIDIAN_TRAINER_FLAGS_2_START": 1171,
@@ -1699,6 +1701,7 @@
     "FLAG_MERIDIAN_LENGTH_VANE_STATION_SEEN": 2437,
     "FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED": 689,
     "FLAG_MERIDIAN_MANAPHY_EGG_RECEIVED": 690,
+    "FLAG_MERIDIAN_MASTER_BALL_RECEIVED": 2528,
     "FLAG_MERIDIAN_MEGA_CHOICE_STONE": 2517,
     "FLAG_MERIDIAN_MEGA_RING_RECEIVED": 2501,
     "FLAG_MERIDIAN_MEGA_STARTER_STONE": 2516,
@@ -1711,6 +1714,7 @@
     "FLAG_MERIDIAN_OLD_ROD_RECEIVED": 233,
     "FLAG_MERIDIAN_PELL_RECORD_READ": 56,
     "FLAG_MERIDIAN_PIER_REUNION_SEEN": 2527,
+    "FLAG_MERIDIAN_POSTGAME_KICKOFF_SEEN": 2529,
     "FLAG_MERIDIAN_QA_AI_VS_AI": 676,
     "FLAG_MERIDIAN_QUARRY_DEEP_OPEN": 683,
     "FLAG_MERIDIAN_QUARRY_LATCH_OPEN": 623,
@@ -5122,8 +5126,12 @@
     "LOCALID_MERIDIAN_BARGE_GANN": 2,
     "LOCALID_MERIDIAN_BARGE_HOB": 2,
     "LOCALID_MERIDIAN_BARGE_TOVE": 1,
+    "LOCALID_MERIDIAN_BARGE_WINGULL_1": 5,
+    "LOCALID_MERIDIAN_BARGE_WINGULL_2": 6,
+    "LOCALID_MERIDIAN_BARGE_WINGULL_3": 7,
     "LOCALID_MERIDIAN_BELLMOUTH_BEA": 10,
     "LOCALID_MERIDIAN_BELLMOUTH_CORA": 3,
+    "LOCALID_MERIDIAN_BELLMOUTH_CUTAWAY_RAYQUAZA": 24,
     "LOCALID_MERIDIAN_BELLMOUTH_DELLA": 1,
     "LOCALID_MERIDIAN_BELLMOUTH_DEV": 16,
     "LOCALID_MERIDIAN_BELLMOUTH_DOSS": 2,
@@ -5176,6 +5184,12 @@
     "LOCALID_MERIDIAN_BELL_MARA": 2,
     "LOCALID_MERIDIAN_BLUE_ORB": 2,
     "LOCALID_MERIDIAN_BRACKISH_PIP_SURSKIT": 6,
+    "LOCALID_MERIDIAN_BREAKWATER_FLASHBACK_BOY": 6,
+    "LOCALID_MERIDIAN_BREAKWATER_FLASHBACK_GIRL": 7,
+    "LOCALID_MERIDIAN_BREAKWATER_FLOCK_1": 8,
+    "LOCALID_MERIDIAN_BREAKWATER_FLOCK_2": 9,
+    "LOCALID_MERIDIAN_BREAKWATER_FLOCK_3": 10,
+    "LOCALID_MERIDIAN_BREAKWATER_PIP": 11,
     "LOCALID_MERIDIAN_BREAKWATER_WINGULL_PIER": 3,
     "LOCALID_MERIDIAN_BREAKWATER_WINGULL_QUAY": 4,
     "LOCALID_MERIDIAN_BREAKWATER_ZIGZAGOON": 5,
@@ -5193,6 +5207,7 @@
     "LOCALID_MERIDIAN_CAUSEWAY_SANDBAR_FISHER": 5,
     "LOCALID_MERIDIAN_CAVE_WARDEN": 3,
     "LOCALID_MERIDIAN_CHARTARD_TRADER": 1,
+    "LOCALID_MERIDIAN_CHART_RADIO_RIVAL": 3,
     "LOCALID_MERIDIAN_CINDER_BEA": 4,
     "LOCALID_MERIDIAN_CINDER_BUIZEL": 6,
     "LOCALID_MERIDIAN_CINDER_CLERK": 1,
@@ -5305,6 +5320,8 @@
     "LOCALID_MERIDIAN_COPPERHOLD_HIKER": 3,
     "LOCALID_MERIDIAN_COPPERHOLD_HOUSE_CHILD": 2,
     "LOCALID_MERIDIAN_COPPERHOLD_HOUSE_PARENT": 1,
+    "LOCALID_MERIDIAN_COPPERHOLD_KID_BOY": 22,
+    "LOCALID_MERIDIAN_COPPERHOLD_KID_GIRL": 21,
     "LOCALID_MERIDIAN_COPPERHOLD_LANE_WOMAN": 4,
     "LOCALID_MERIDIAN_COPPERHOLD_LENI": 8,
     "LOCALID_MERIDIAN_COPPERHOLD_LUCE": 2,
@@ -5337,6 +5354,7 @@
     "LOCALID_MERIDIAN_COPPERLINE_LIS": 5,
     "LOCALID_MERIDIAN_COPPERLINE_PERRIN": 11,
     "LOCALID_MERIDIAN_COPPERLINE_PERRIN_GLISCOR": 18,
+    "LOCALID_MERIDIAN_COPPERLINE_PIP": 21,
     "LOCALID_MERIDIAN_COPPERLINE_PP_UP": 12,
     "LOCALID_MERIDIAN_COPPERLINE_RHO": 6,
     "LOCALID_MERIDIAN_COPPERLINE_ROWAN": 10,
@@ -5385,6 +5403,9 @@
     "LOCALID_MERIDIAN_CROWN_NURSE": 1,
     "LOCALID_MERIDIAN_CROWN_OLD_MAN": 11,
     "LOCALID_MERIDIAN_CROWN_PATROL_BOAT": 12,
+    "LOCALID_MERIDIAN_CROWN_PIER_PIP": 20,
+    "LOCALID_MERIDIAN_CROWN_REUNION_MOM": 19,
+    "LOCALID_MERIDIAN_CROWN_REUNION_RIVAL": 18,
     "LOCALID_MERIDIAN_CROWN_SHOPPER": 4,
     "LOCALID_MERIDIAN_CROWN_WALKER": 3,
     "LOCALID_MERIDIAN_CROWN_WINGULL": 15,
@@ -5512,11 +5533,13 @@
     "LOCALID_MERIDIAN_HIGHMOOR_MART_CLERK": 2,
     "LOCALID_MERIDIAN_HIGHMOOR_NILA": 2,
     "LOCALID_MERIDIAN_HIGHMOOR_NURSE": 1,
+    "LOCALID_MERIDIAN_HIGHMOOR_OLD_SAILOR": 6,
     "LOCALID_MERIDIAN_HIGHMOOR_SKIDDO": 5,
     "LOCALID_MERIDIAN_HIGHMOOR_SWABLU": 3,
     "LOCALID_MERIDIAN_HIGHMOOR_TAILLOW": 4,
     "LOCALID_MERIDIAN_HIGHMOOR_WINGULL": 2,
     "LOCALID_MERIDIAN_HOLLIS": 1,
+    "LOCALID_MERIDIAN_HOME_MOM": 2,
     "LOCALID_MERIDIAN_HUSHTRENCH_DOUBLE_A": 12,
     "LOCALID_MERIDIAN_HUSHTRENCH_DOUBLE_B": 13,
     "LOCALID_MERIDIAN_HUSH_BEACH_ITEM": 11,
@@ -5703,6 +5726,7 @@
     "LOCALID_MERIDIAN_SEDGE_PP_UP": 8,
     "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ANWEN": 3,
     "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ELIXIR": 1,
+    "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_FINN": 5,
     "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ORLA": 4,
     "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_RAFE": 2,
     "LOCALID_MERIDIAN_SIGNAL_TOWER_ASTRID": 3,
@@ -13223,7 +13247,8 @@
         [20, "LOCALID_MERIDIAN_BELLMOUTH_WINGULL_NESSA", "MeridianBellmouth_OwWingullNessa", 0],
         [21, "LOCALID_MERIDIAN_BELLMOUTH_WINGULL_GUS", "MeridianBellmouth_OwWingullGus", 0],
         [22, "LOCALID_MERIDIAN_BELLMOUTH_WHISMUR", "MeridianBellmouth_OwWhismur", 0],
-        [23, "LOCALID_MERIDIAN_BELLMOUTH_MACHOP", "MeridianBellmouth_OwMachop", 0]
+        [23, "LOCALID_MERIDIAN_BELLMOUTH_MACHOP", "MeridianBellmouth_OwMachop", 0],
+        [24, "LOCALID_MERIDIAN_BELLMOUTH_CUTAWAY_RAYQUAZA", "NULL", 5]
       ],
       "walkability": [
         "###111111111111111111111111111111111111111111111111111111###",
@@ -13699,7 +13724,13 @@
         [2, "LOCALID_MERIDIAN_TERN", "MeridianBreakwater_Tern", 32],
         [3, "LOCALID_MERIDIAN_BREAKWATER_WINGULL_PIER", "MeridianBreakwater_OwWingullPier", 0],
         [4, "LOCALID_MERIDIAN_BREAKWATER_WINGULL_QUAY", "MeridianBreakwater_OwWingullQuay", 0],
-        [5, "LOCALID_MERIDIAN_BREAKWATER_ZIGZAGOON", "MeridianBreakwater_OwZigzagoon", 0]
+        [5, "LOCALID_MERIDIAN_BREAKWATER_ZIGZAGOON", "MeridianBreakwater_OwZigzagoon", 0],
+        [6, "LOCALID_MERIDIAN_BREAKWATER_FLASHBACK_BOY", "NULL", 2],
+        [7, "LOCALID_MERIDIAN_BREAKWATER_FLASHBACK_GIRL", "NULL", 2],
+        [8, "LOCALID_MERIDIAN_BREAKWATER_FLOCK_1", "NULL", 3],
+        [9, "LOCALID_MERIDIAN_BREAKWATER_FLOCK_2", "NULL", 3],
+        [10, "LOCALID_MERIDIAN_BREAKWATER_FLOCK_3", "NULL", 3],
+        [11, "LOCALID_MERIDIAN_BREAKWATER_PIP", "NULL", 4]
       ],
       "walkability": [
         "################################",
@@ -15008,7 +15039,9 @@
         [17, "LOCALID_MERIDIAN_COPPERHOLD_MAGNEMITE", "MeridianCopperhold_OwMagnemite", 0],
         [18, "LOCALID_MERIDIAN_COPPERHOLD_DEDENNE", "MeridianCopperhold_OwDedenne", 0],
         [19, "LOCALID_MERIDIAN_COPPERHOLD_ARON", "MeridianCopperhold_OwAron", 0],
-        [20, "LOCALID_MERIDIAN_COPPERHOLD_ROGGENROLA", "MeridianCopperhold_OwRoggenrola", 0]
+        [20, "LOCALID_MERIDIAN_COPPERHOLD_ROGGENROLA", "MeridianCopperhold_OwRoggenrola", 0],
+        [21, "LOCALID_MERIDIAN_COPPERHOLD_KID_GIRL", "MeridianCopperhold_KidGirl", 2],
+        [22, "LOCALID_MERIDIAN_COPPERHOLD_KID_BOY", "MeridianCopperhold_KidBoy", 2]
       ],
       "walkability": [
         "#############################333########1111111111####",
@@ -15148,7 +15181,7 @@
         "###33############33###",
         "###33############33###",
         "##333333333333333333##",
-        "##333333333333333333##",
+        "##333333#3333#333333##",
         "##333333333333333333##",
         "####33##########33####",
         "####33##########33####",
@@ -15331,7 +15364,8 @@
         [17, "LOCALID_MERIDIAN_COPPERLINE_TORN_NET", "MeridianCopperline_TornNet", 3],
         [18, "LOCALID_MERIDIAN_COPPERLINE_PERRIN_GLISCOR", "MeridianCopperline_OwPerrinGliscor", 0],
         [19, "LOCALID_MERIDIAN_COPPERLINE_WREN_SYLVEON", "MeridianCopperline_OwWrenSylveon", 0],
-        [20, "LOCALID_MERIDIAN_COPPERLINE_ROWAN_CORVISQUIRE", "MeridianCopperline_OwRowanCorvisquire", 0]
+        [20, "LOCALID_MERIDIAN_COPPERLINE_ROWAN_CORVISQUIRE", "MeridianCopperline_OwRowanCorvisquire", 0],
+        [21, "LOCALID_MERIDIAN_COPPERLINE_PIP", "NULL", 4]
       ],
       "walkability": [
         "##################111111############################################################",
@@ -15383,7 +15417,10 @@
         [14, "LOCALID_MERIDIAN_CROWN_LITWICK", "MeridianCrownLanding_OwLitwick", 0],
         [15, "LOCALID_MERIDIAN_CROWN_WINGULL", "MeridianCrownLanding_OwWingull", 0],
         [16, "LOCALID_MERIDIAN_CROWN_EEVEE", "MeridianCrownLanding_OwEevee", 0],
-        [17, "LOCALID_MERIDIAN_CROWN_MARILL", "MeridianCrownLanding_OwMarill", 0]
+        [17, "LOCALID_MERIDIAN_CROWN_MARILL", "MeridianCrownLanding_OwMarill", 0],
+        [18, "LOCALID_MERIDIAN_CROWN_REUNION_RIVAL", "NULL", 3],
+        [19, "LOCALID_MERIDIAN_CROWN_REUNION_MOM", "NULL", 3],
+        [20, "LOCALID_MERIDIAN_CROWN_PIER_PIP", "NULL", 4]
       ],
       "walkability": [
         "############################################################",
@@ -15475,7 +15512,8 @@
       "layout": 886,
       "objects": [
         [1, "LOCALID_MERIDIAN_CROWN_IONA", "MeridianCrownLandingChartHouse_Iona", 650],
-        [2, "LOCALID_MERIDIAN_CROWN_CHART_CLERK", "MeridianCrownLandingChartHouse_Clerk", 0]
+        [2, "LOCALID_MERIDIAN_CROWN_CHART_CLERK", "MeridianCrownLandingChartHouse_Clerk", 0],
+        [3, "LOCALID_MERIDIAN_CHART_RADIO_RIVAL", "MeridianCrownLandingChartHouse_RadioRival", 1]
       ],
       "walkability": [
         "####################",
@@ -15935,8 +15973,8 @@
         "######33###3#3333###3#3333333333333333333########3##",
         "######333##3333333##333333333333333333333########3##",
         "######33333333333333333333333333333333333########3##",
-        "######33333333333333333333333333##3333333########3##",
-        "######33333333333333333333333333##3033333########3##",
+        "######3333333333333333###3333333##3333333########3##",
+        "######3333333333333333###3333333##3033333########3##",
         "######3333333333333333333333333333#4#3333##0#####3##",
         "######1111111111111111111111111111#4#1#33333333333##",
         "######1111111111111111111##1111111#0#113333333##33##",
@@ -16409,7 +16447,8 @@
         [2, "LOCALID_MERIDIAN_HIGHMOOR_WINGULL", "MeridianHighmoor_Wingull", 0],
         [3, "LOCALID_MERIDIAN_HIGHMOOR_SWABLU", "MeridianHighmoor_OwSwablu", 0],
         [4, "LOCALID_MERIDIAN_HIGHMOOR_TAILLOW", "MeridianHighmoor_OwTaillow", 0],
-        [5, "LOCALID_MERIDIAN_HIGHMOOR_SKIDDO", "MeridianHighmoor_OwSkiddo", 0]
+        [5, "LOCALID_MERIDIAN_HIGHMOOR_SKIDDO", "MeridianHighmoor_OwSkiddo", 0],
+        [6, "LOCALID_MERIDIAN_HIGHMOOR_OLD_SAILOR", "MeridianHighmoor_OldSailor", 0]
       ],
       "walkability": [
         "###########################################",
@@ -16527,7 +16566,8 @@
       "id": [75, 1],
       "layout": 787,
       "objects": [
-        [1, "LOCALID_MERIDIAN_MARA", "MeridianHome_Mara", 0]
+        [1, "LOCALID_MERIDIAN_MARA", "MeridianHome_Mara", 0],
+        [2, "LOCALID_MERIDIAN_HOME_MOM", "MeridianHome_Mom", 1]
       ],
       "walkability": [
         "############",
@@ -17703,11 +17743,11 @@
         "#333333333333333333#",
         "#333333333333333333#",
         "#33##3333333333##33#",
-        "#33##3333333333##33#",
+        "#33##333#33#333##33#",
         "#333333333333333333#",
         "##############3#####",
         "#33333#333333#33333#",
-        "#33333#333333#33333#",
+        "#33#33#333333#33#33#",
         "#333333333333333333#",
         "#########00#########"
       ],
@@ -18406,7 +18446,10 @@
         [1, "LOCALID_MERIDIAN_BARGE_TOVE", "MeridianSalvageBargeDeck_Tove", 60],
         [2, "LOCALID_MERIDIAN_BARGE_HOB", "MeridianSalvageBargeDeck_Hob", 60],
         [3, "LOCALID_MERIDIANSALVAGEBARGEDECK_TM_IRONHEAD", "MeridianSalvageBargeDeck_TM_IronHead", 1049],
-        [4, "LOCALID_MERIDIAN_SALVAGE_BARGE_NUGGET", "MeridianSalvageBargeDeck_TreasureNugget", 1091]
+        [4, "LOCALID_MERIDIAN_SALVAGE_BARGE_NUGGET", "MeridianSalvageBargeDeck_TreasureNugget", 1091],
+        [5, "LOCALID_MERIDIAN_BARGE_WINGULL_1", "MeridianSalvageBargeDeck_Wingull", 2],
+        [6, "LOCALID_MERIDIAN_BARGE_WINGULL_2", "MeridianSalvageBargeDeck_Wingull", 2],
+        [7, "LOCALID_MERIDIAN_BARGE_WINGULL_3", "MeridianSalvageBargeDeck_Wingull", 2]
       ],
       "walkability": [
         "##################",
@@ -18640,7 +18683,8 @@
         [1, "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ELIXIR", "MeridianSignalTower4F_Elixir", 2449],
         [2, "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_RAFE", "MeridianSignalTower4F_Rafe", 0],
         [3, "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ANWEN", "MeridianSignalTower4F_Anwen", 0],
-        [4, "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ORLA", "MeridianSignalTower4F_Orla", 0]
+        [4, "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_ORLA", "MeridianSignalTower4F_Orla", 0],
+        [5, "LOCALID_MERIDIAN_SIGNAL_TOWER_4F_FINN", "MeridianSignalTower4F_Finn", 2]
       ],
       "walkability": [
         "################",
@@ -19573,9 +19617,9 @@
         "###333333############3333333333##########3333##3333#",
         "###333333##############333333############3333333333#",
         "#3333333333#############3333################3333####",
-        "#3333333333##########3333333333#############3333####",
+        "#333#33#333##########3333333333#############3333####",
         "#1111331111############333333############3333333333#",
-        "#1111331111#############3333#############3333333333#",
+        "#1111331111#############3333##############33333333##",
         "#1111331111##########3333333333##########1113333111#",
         "#1111331111##########3333333333##########1113333111#",
         "####################################################",
@@ -34635,6 +34679,8 @@
     "SPECIAL_MeridianCopperholdGymRedrawRelays": [644, 0],
     "SPECIAL_MeridianDailyBerry": [638, 0],
     "SPECIAL_MeridianDailyOutbreakReport": [639, 0],
+    "SPECIAL_MeridianFlashbackTintOff": [646, 0],
+    "SPECIAL_MeridianFlashbackTintOn": [645, 0],
     "SPECIAL_MeridianGetTrainingPrize": [640, 0],
     "SPECIAL_MeridianHyperTrainForCap": [642, 0],
     "SPECIAL_MeridianHyperTrainingStatus": [641, 0],
@@ -37015,7 +37061,8 @@
         "dexNavSearchLevels": [111, 255],
         "dexNavSearchLevelsExtra": [386, 16],
         "itemFlags": [1, 110],
-        "meridianLengthFlags": [368, 16]
+        "meridianLengthFlags": [368, 16],
+        "meridianStoryFlags": [402, 2]
       },
       "size": 404
     },

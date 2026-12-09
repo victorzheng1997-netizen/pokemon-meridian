@@ -24,7 +24,7 @@ These are the latest category scores per map, collected from every category tabl
 | Reedwater Loop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-reedwater-loop-pools-and-grass-2026-12-02) |
 | Reedbud Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-act-1-shops-and-copperhold-f-2026-12-02) |
 | Reedbud Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-act-1-shops-and-copperhold-f-2026-12-02) |
-| Reedbud Gym (Isla's Terraced Marsh) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb27-reedbud-gym-islas-terraced-marsh-2026-12-05) |
+| Reedbud Gym (Isla's Terraced Marsh) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-1-gyms-and-fogwatch-2026-12-08) |
 | Sedge Flats | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Cinder Quay | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-2-tidetop-to-old-quarry-road-2026-12-01) |
 | Cinder Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
@@ -58,7 +58,7 @@ These are the latest category scores per map, collected from every category tabl
 | Reedbud Pump House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Lantern Tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-3-lantern-tunnel-clayturn-nits-and-outdoor-drafts-2026-12-02) |
 | Old Quarry Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-old-quarry-road-cove-shoreline-2026-12-02) |
-| Fogwatch Village | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb21-fogwatch-expansion-2026-12-05) |
+| Fogwatch Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-1-gyms-and-fogwatch-2026-12-08) |
 | Fogwatch shop | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Fogwatch keepers' house | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb21-fogwatch-expansion-2026-12-05) |
 | Fogwatch west home | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-fb21-fogwatch-expansion-2026-12-05) |
@@ -67,7 +67,7 @@ These are the latest category scores per map, collected from every category tabl
 | Keeper's cottage | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Salvage barge deck | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
 | Salvage barge hold | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-piece-22-slice-1-salvage-barge-deck-and-hold-2026-12-02) |
-| Wrackford Gym (Renn's Hull) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb22-wrackford-gym-renns-hull-2026-12-05) |
+| Wrackford Gym (Renn's Hull) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-1-gyms-and-fogwatch-2026-12-08) |
 | Wrackford Gym arena (Renn's Hold) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-fb22-wrackford-gym-renns-hull-2026-12-05) |
 | Wrackyard | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-wrackyard-terrace-ledge-2026-12-02) |
 | Wrackford Clinic (with Mart counter) | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-neon-piece-15-clinic-mart-counters-2026-12-02) |
@@ -77,11 +77,11 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-story-stakes-staged-tiles-copperhold-and-storm-station-1f-2026-12-08) |
 | Copperhold Bike Shop | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-at-54--44-and-its-four-interiors-2026-11-23) |
 | Copperhold Trainer School | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
-| Copperhold Move Tutor House | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#copperhold-relay-hq-1f-b1f-and-the-gym-juniors-2026-11-23) |
+| Copperhold Move Tutor House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-1-gyms-and-fogwatch-2026-12-08) |
 | Copperhold House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Copperhold Relay HQ 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Copperhold Relay HQ B1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Copperhold Gym (Halda's Relay Hall) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb23-copperhold-gym-haldas-relay-hall-2026-12-05) |
+| Copperhold Gym (Halda's Relay Hall) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-1-gyms-and-fogwatch-2026-12-08) |
 | Copperline | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-copperline-saddle-mounds-and-band-2026-12-02) |
 | Windbreak Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
 | Windbreak Mast Yard | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
@@ -91,7 +91,7 @@ These are the latest category scores per map, collected from every category tabl
 | Windbreak Hearth House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Windbreak Bunkhouse | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Clayturn Day Care | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#badge-7-copperline-windbreak-village-the-clayturn-day-care-and-the-highmoor-gym-juniors-2026-11-23) |
-| Highmoor Gym (Corwin's Weather Vanes) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb24-highmoor-gym-corwins-weather-vanes-2026-12-05) |
+| Highmoor Gym (Corwin's Weather Vanes) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-1-gyms-and-fogwatch-2026-12-08) |
 | Signal Tower 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
@@ -2108,3 +2108,18 @@ This review covers the `story-stakes` branch only. The layouts are unchanged. Bo
 - **Evidence** is in `.local/qa/sol-story-words/plans/scene7/`: board idle, board flashing, and red on re-entry and after a Continue.
 
 Both maps clear the 8 gate. Plan Task 9 Step 4 is done.
+
+## Claude review: final polish, batch 1, Gyms and Fogwatch (2026-12-08)
+
+Vic asked for the final map polish (every 8 to 9). Batch 1 closes the V 8s that had a named fix. Every change uses a native assembly found in an Emerald layout. Reviewed on RELEASE=1 ROM `b12be033…` (`.local/qa/claude-polish/b1/`).
+
+- **Wrackford Gym (V 8 → 9).** Every room now has the SS Tidal shading: `21D` under the back wall and down the left wall on the grey floors, and `23A`/`23B`/`23D` on the orange floors, as SS Tidal's lower deck and cabins use them. Left-wall runs shorter than 3 cells are left plain. The Pump Room crates get their native `2E7` shadow, and two drums (`27F`) frame the bridge mouth. The Engine Room gets two drums at the pool corners. The Galley and Crew Cabins each get one lifebuoy on the back wall (`276` over `27E`, SS Tidal's cabin assembly). No warp, junior or door cell moved. The bridge mouths stay two wide.
+- **Copperhold Gym (V 8 → 9).** Two Mauville consoles stand on the landing below the north block, at x 8 and x 13: `216` over `21E`, with the native `209`/`24F`/`203` shading. Only (8,16) and (13,16) are newly blocked, and the corridor stays 4 wide between them. The lower landing is untouched, because the HallTwo trigger sits at (13,30).
+- **Highmoor Gym (V 8 → 9).** The centre column at x 10 is now Fortree's narrow shrub strip (`232`, `233`, `233`, `23B`), and the two west posts at (2,16) and (6,16) are Fortree's small shrubs (`238`, with the `230` shade top). Collision is identical cell for cell, so the vane solutions and sight lines are unchanged.
+- **Reedbud Gym (V 8 → 9).** There's a small-shrub pair on terrace 1 at (8,19) and (11,19), and one in each hall corner at (3,23) and (16,23), each with Fortree's `207`/`201`/`206` shade. Four cells are newly blocked, and none is on a route, a junior or the item balls.
+- **Copperhold Move Tutor House (V 8 → 9).** A framed window (`207` over `20F`) sits on the back wall at x 7, the pair native houses use on this wall.
+- **Fogwatch Village (V 8 → 9).** Slateport's rowboat (`220`–`222` over `228`–`22A`) sits on the lawn by the shore at x 22–24, rows 19–20. That's the one feature the FB21 review asked for, and it brings back no clutter.
+- **Checks.** `save_lock.py write` refreshed the walkability rows for these maps. The other entries it added (story flags, kickoff flag, story-stakes IDs) are additions from FB73–FB79. `check` passes. `validate-content.py` passes 181 maps with only the old advisories.
+- **mGBA.** Fourteen captures cover all eight Wrackford rooms, the Copperhold landing, the Reedbud hall and terrace, the Tutor House and the Fogwatch shore. Continue in Highmoor and Reedbud returns the player to the Gym entrance, so the Highmoor maze art was checked on the layout render. Its collision didn't change.
+- **Still 8 in this group:** Cinder Gym B1F V. The Lavaridge set's only props are the warp vents and the low walls, and the walls would seal pockets. It's held for a later idea.
+
