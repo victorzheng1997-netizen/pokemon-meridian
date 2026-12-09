@@ -129,8 +129,8 @@ These are the latest category scores per map, collected from every category tabl
 | Gull's Rest Harbor | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Gull's Rest Heights | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Gull's Rest Rematch Hall | 9 | 9 | 9 | 8 | 9 | — | — | 9 | [review](#claude-review-indoor-v-8-pass-2026-12-03) |
-| Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-ferry-run-reef-2026-12-02) |
-| Route 17 Farwater Shoals | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-farwater-sandbar-rocks-2026-12-02) |
+| Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
+| Route 17 Farwater Shoals | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
 | Newmoon Islet | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-rim-corners-2026-12-03) |
 | Salvage rig | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-salvage-rig-wash-landing-2026-12-03) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
@@ -2151,4 +2151,13 @@ Reviewed on RELEASE=1 ROM `4a8a0ae5…` (FB80, `.local/qa/claude-fb80/`).
   - **Gull's Rest Rematch Hall N, Coldrun Icehouse G and the Sluice field office G.** Their reasons were never recorded. They need a fresh walk before any change.
   - **Headland Ledge G and Victory Road Upper G.** These are the sky-edge joins and the dais crystals, which have no native counterpart.
   - **Accepted by Vic as native-fidelity 8s (2026-12-03):** Drowned Gauge B1F and B2F, the Regi chambers, the League chambers, and the Clay Ridges Gate and Rest Hut.
+
+## Claude review: final polish, sea routes against native sheets (2026-12-08)
+
+This is the side-by-side check the piece 20 reviews held for. Victory Strait, Ferry Run and Farwater were rendered next to Routes 108, 124, 129 and 132 (`.local/qa/claude-polish/sea_native.png`, `sea_ours.png`), and `scan-tile-pairs.py` was run on all three.
+
+- **Route 17 Farwater Shoals (T and G 8 → 9).** The strict scan's only finding was a deep-water edge column (`1B7` over `19C 19B`) that ran one or two rows below the deep body's bottom edge, at (6,8–11) and (6,26–27). Emerald never ends deep water in a one-cell stub. Both bodies now end on their own bottom row with the native corner (`19C` then `1AE`), and the stub cells are shallows. The strict scan is now 0. The sandbars in their shallows match Route 129's and 132's layout. The save lock was refreshed: the four former deep cells are now walkable shallows at elevation 3.
+- **Route 16 Ferry Run (G 8 → 9).** The scan is clean. The rocky islets with stepped cliff skirts and the sea rocks off them read like Routes 108 and 124's outcrops, and the island coast uses the same General cliff faces. No change was needed.
+- **Victory Strait (N and G stay 8).** The scan is clean, but the side-by-side shows a specific gap. Native open-sea routes break up their central water with rock ridges and curving chains of small rocks, and these also steer the player. The Strait's centre (x 5–30, rows 25–55) has only scattered single groups. The fix is one ridge or chain that leads from the race lane to the island beach. That's the next Strait job, so N and G stay at 8 until then.
+- Verified on a RELEASE=1 build: lock check, validator. Not installed. It ships with the next build.
 
