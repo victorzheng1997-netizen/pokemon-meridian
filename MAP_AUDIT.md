@@ -46,7 +46,7 @@ These are the latest category scores per map, collected from every category tabl
 | Bellmouth Store 1F/2F, Ferry, Houses A–D | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Bellmouth Name Rater | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-indoor-v-8-pass-2026-12-03) |
 | Bellmouth Museum | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-fresh-walk-of-the-held-8s-2026-12-09) |
+| Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neons-blind-check-of-the-fresh-walk-maps-2026-12-09) |
 | Foghorn Walk | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth Gym (Orrin's Fog Wharf) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-fb30-bellmouth-gym-re-tile-2026-12-05) |
 | Lantern Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-lantern-town-signal-lamp-2026-12-02) |
@@ -110,7 +110,7 @@ These are the latest category scores per map, collected from every category tabl
 | Moor Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
-| Coldrun Icehouse | 9 | 9 | 9 | 9 | 9 | — | — | 9 | [review](#claude-review-final-polish-fresh-walk-of-the-held-8s-2026-12-09) |
+| Coldrun Icehouse | 9 | 9 | 9 | 9 | 9 | — | — | 9 | [review](#claude-review-neons-blind-check-of-the-fresh-walk-maps-2026-12-09) |
 | Coldrun Pass tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Crown Landing | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Hush Trench | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-hush-trench-edges-2026-12-02) |
@@ -128,7 +128,7 @@ These are the latest category scores per map, collected from every category tabl
 | League chambers and halls (native, 10 maps) | 9 | 9 | 8 | 9 | — | 9 | 9 | 9 | [review](#claude-review-league-l1-2026-11-28) |
 | Gull's Rest Harbor | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Gull's Rest Heights | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Gull's Rest Rematch Hall | 9 | 9 | 9 | 9 | 9 | — | — | 9 | [review](#claude-review-final-polish-fresh-walk-of-the-held-8s-2026-12-09) |
+| Gull's Rest Rematch Hall | 9 | 9 | 9 | 9 | 9 | — | — | 9 | [review](#claude-review-neons-blind-check-of-the-fresh-walk-maps-2026-12-09) |
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
 | Route 17 Farwater Shoals | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
 | Newmoon Islet | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-rim-corners-2026-12-03) |
@@ -2192,6 +2192,47 @@ Reviewed on RELEASE=1 ROM `777b17e7…` (FB83, `.local/qa/claude-fb83/`). Render
 - **Gull's Rest Rematch Hall (N 8 → 9).** The layout was already a faithful Battle Tower lobby crop. The N gap was that the room promised things it didn't do: the wall board and the PC did nothing when you pressed A. The board at (2,1) now reads "REMATCH HALL. Ask at the counter to battle a LEADER, your rival or the CHAMPION again. Use the PC to change your team." The PC at (10,1) runs `EventScript_PC`, so you can swap teams between rematches without walking back to the clinic. Both were tested in mGBA. These are two bg events and one sign script in Sol's files, reported to Sol.
 - **Checks.** Validator (181 maps), save lock, smoke, text (0 hard errors), guide rebuild and both browser sweeps pass. Vic's save carries from FB82 to FB83 with Save and two Continues.
 - **Not done:** Neon's blind second check of these three maps.
+
+| Map | T | V | W | N | R | C | F | G |
+| --- | -: | -: | -: | -: | -: | -: | -: | -: |
+| Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Coldrun Icehouse | 9 | 9 | 9 | 9 | 9 | — | — | 9 |
+| Gull's Rest Rematch Hall | 9 | 9 | 9 | 9 | 9 | — | — | 9 |
+
+## Claude review: Neon's blind check of the fresh-walk maps (2026-12-09)
+
+Neon checked the first FB83 build (`777b17e7`) blind, at thought level medium, in thread `mcp:08fcadef` ([report](.local/qa/neon-held3/REPORT.md), local only). Neon's scores: Sluice 1F T6 V7 W7 N8 R8 C9 F7 G6; Sluice 2F T4 V5 W6 N8 R8 C4 F8 G4; Icehouse T6 V6 W7 N8 R7 C8 F7 G6; Rematch Hall T7 V8 W9 N8 C7 F9 G8. I had over-scored all three maps. Each finding was checked against the native map before acting. The fixes are rebuilt as FB83 `583b6877…` (`.local/qa/claude-held3/apply2.py`; frames in `.local/qa/claude-held3/neonfix_sheet.png` and `hall_exit.png`).
+
+- **Sluice 1F, fixed.**
+  - The wall consoles at (5–7,1) had lost their bottom halves. They now have them (`238 239 23A`, walkable, as Stern's 1F (8–10,2)).
+  - The two desk stools moved in front of their desks, from (2,5) and (2,8) to (1,6) and (1,9), as native desks place them.
+  - The west stack now ends on its `237` cap at (11,8).
+  - **Kept:** the hex walkway along row 2 in the east bay. Running the grate up to the wall leaves a hex stub under the stair base (`2B6/2B7` are hex pieces), which looked worse in the trial render.
+  - **Kept:** the STAFF ONLY line on the console at (6,1), which reads as the console's label.
+  - **Kept:** the side stool at the table at (2,11). Mossdeep Space Center seats tables from the side.
+- **Sluice 2F, fixed.**
+  - Neon's main point was right: the engine machinery sat cut off on open floor. Stern's 2F encloses it in a railed pit. The whole native pit (x8–15, y5–12) is now copied word for word to (10–17, 4–11), with a `204` shadow under its rail.
+  - This also undoes my girder change from earlier today. Native 2F draws the girders `335 257 257` seen from above, which is what the map had. My `25F` middle piece came from 1F. With the pit closed, the girders' walkable cells can't be reached, so Neon's walk-through finding is gone.
+  - The vault floor is teal (`202`) instead of grate, so the desks' teal margins no longer cut into it.
+  - The vault rail's two girder posts (`297`) are plain rail (`269`), and the floor under that rail is shadowed (`204`).
+  - Events: TAMSIN moved from (16,11) to (13,3), facing down above the pit rail, because the new rail row would otherwise shut her in. The TANK sign moved from (14,5) to the rail at (14,4) and still reads from (14,3). The southeast corner behind the pit is now closed off and holds no events.
+  - **Not a bug:** the walkable top of the timber stack at (0,10). Native Stern's 1F leaves `21F` walkable too (`21Fc` at (7,11) and (20,10)).
+- **Coldrun Icehouse, fixed.**
+  - The brown void frame (`023`) and the border are solid glacier (`381`), as in Shoal Cave's Low Tide Ice Room.
+  - The free-standing one-row ledge at (12–15,16) is gone. It was a ledge with flat snow on both sides, with the gauge pipe on top of it. It's plain snow now, and the downstream gauge stands on its own.
+  - The ICE SHELF sign at (4,14) sat on a rock and promised a side branch the room doesn't have, so its bg event and script were removed. The validator no longer requires it. Mina's ICEHOUSE SAFETY sign already covers sliding.
+  - **Kept:** the exit mat `207`. It's Emerald's own cave exit mat (behavior `0x65`), and Shoal Cave's only ice-room warp is a ladder (`37F`, `0x61`), so there's no ice exit piece to use instead.
+  - **Kept:** the rocks on snow and the (13,12) corner. At game scale neither shows a halo or step (`rock_cmp.png`). The Cave set's only snow-backed rock is `278`, a brown rock with a blue gem that no native map uses.
+- **Rematch Hall, fixed.**
+  - The exit moved from the corner (1–2,7) to the center (6–7,7), under the counter mat, as in the Battle Tower lobby. The left corner gets the lobby's plant pair (`26E 25F` over `276 267`), and the runner opens into an aisle at (6–7,6). Both warps keep their slots and their Harbor destination.
+  - In mGBA, going in from the Harbor lands on (6,7), and stepping off goes back out to the Harbor (27,31).
+  - **Not a bug:** walking onto the bench and the plant leaves. The native lobby has the same walkable bench (`228c 230c 238c`) and plant tops (`25Fc`).
+  - **Kept:** the cut counter shadow at (5,3). It comes from cropping the lobby to 8 rows, and restoring the row would move every event.
+- **Checks.**
+  - Validator (181 maps), text, smoke, guide rebuild and both browser sweeps pass.
+  - The lock was refreshed for Sluice 2F walkability, the Rematch Hall's walkability and warp positions, and the Icehouse.
+  - The A/B carry-over tool can't compare builds with moved warps without rebuilding FB82's whole engine tree. Instead, Vic's save (`b80732f2`) was played directly on FB83, as for FB67: Continue at Crown Landing Clinic (7,8), Save, then two Continues, all passing.
+- **Events changed in Sol's files** (reported to Sol): `MeridianBellmouthSluice2F/map.json` (TAMSIN, TANK), `MeridianColdrunIcehouse/map.json` and `scripts.pory` (ICE SHELF sign removed), `MeridianGullsRestRematchHall/map.json` (warp positions), and `scripts/validate-content.py` (Icehouse event list).
 
 | Map | T | V | W | N | R | C | F | G |
 | --- | -: | -: | -: | -: | -: | -: | -: | -: |

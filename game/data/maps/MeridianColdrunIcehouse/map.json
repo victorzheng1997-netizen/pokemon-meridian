@@ -113,14 +113,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "MeridianColdrunIcehouse_Downstream"
-    },
-    {
-      "type": "sign",
-      "x": 4,
-      "y": 14,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "MeridianColdrunIcehouse_ShelfSign"
     }
   ]
 }

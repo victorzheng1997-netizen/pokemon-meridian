@@ -2523,7 +2523,7 @@ def validate(warning_limit=12, *, on_story_state=None):
         require(interaction_reachable(area, f"{area.name}_{event}", after_summit),
                 f"Signal Tower {event} is unreachable after the Summit Badge")
     icehouse = maps["MAP_MERIDIAN_COLDRUN_ICEHOUSE"]
-    for event in ("Mina", "Ice", "ShelfSign", "TreasureStarPiece"):
+    for event in ("Mina", "Ice", "TreasureStarPiece"):
         require(interaction_reachable(icehouse, f"MeridianColdrunIcehouse_{event}", after_station),
                 f"Coldrun Icehouse {event} is unreachable")
     for event in ("Upstream", "Downstream"):

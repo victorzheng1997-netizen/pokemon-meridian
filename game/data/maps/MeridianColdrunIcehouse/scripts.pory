@@ -84,10 +84,6 @@ script MeridianColdrunIcehouse_Downstream {
     }
 }
 
-script MeridianColdrunIcehouse_ShelfSign {
-    msgbox(format("ICE SHELF\pSide branch with a long slide. Check the rock stops before crossing."), MSGBOX_SIGN)
-}
-
 script(local) MeridianColdrunIcehouse_BrickBreak {
     msgbox(format("One more thing. We use this to split ice blocks. It works on PETRA's team, too."))
     giveitem(ITEM_TM_BRICK_BREAK)

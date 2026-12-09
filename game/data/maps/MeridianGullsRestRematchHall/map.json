@@ -32,14 +32,14 @@
   ],
   "warp_events": [
     {
-      "x": 1,
+      "x": 6,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
       "dest_warp_id": "1"
     },
     {
-      "x": 2,
+      "x": 7,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_MERIDIAN_GULLS_REST_HARBOR",
