@@ -93914,3 +93914,24 @@ diff --git a/src/event_data.c b/src/event_data.c
      else if (id < SPECIAL_FLAGS_START)
          return NULL;
  #if TESTING
+diff --git a/src/data/object_events/object_event_pic_tables.h b/src/data/object_events/object_event_pic_tables.h
+index 612f3b6..5906cd0
+--- a/src/data/object_events/object_event_pic_tables.h
++++ b/src/data/object_events/object_event_pic_tables.h
+@@ -593,15 +593,7 @@ static const struct SpriteFrameImage sPicTable_Norman[] = {
+ };
+ 
+ static const struct SpriteFrameImage sPicTable_Winona[] = {
+-    overworld_frame(gObjectEventPic_Winona, 2, 4, 0),
+-    overworld_frame(gObjectEventPic_Winona, 2, 4, 1),
+-    overworld_frame(gObjectEventPic_Winona, 2, 4, 2),
+-    overworld_frame(gObjectEventPic_Winona, 2, 4, 0),
+-    overworld_frame(gObjectEventPic_Winona, 2, 4, 0),
+-    overworld_frame(gObjectEventPic_Winona, 2, 4, 1),
+-    overworld_frame(gObjectEventPic_Winona, 2, 4, 1),
+-    overworld_frame(gObjectEventPic_Winona, 2, 4, 2),
+-    overworld_frame(gObjectEventPic_Winona, 2, 4, 2),
++    overworld_ascending_frames(gObjectEventPic_Winona, 2, 4),
+ };
+ 
+ static const struct SpriteFrameImage sPicTable_Liza[] = {
