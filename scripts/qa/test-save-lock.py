@@ -4,7 +4,7 @@
 from copy import deepcopy
 import unittest
 
-from save_lock import changes, with_length_bank, with_relay_storage
+from save_lock import STORY_BANK_CONSTANTS, changes, with_length_bank, with_relay_storage
 
 
 class LengthBankTest(unittest.TestCase):
@@ -117,6 +117,31 @@ class LengthBankTest(unittest.TestCase):
         updated["vars"]["VAR_EXISTING"] = 0x4100
         errors = changes(original, updated)
         for prefix in ("structures.SaveBlock3.fields.copperholdLastSwitch:", "vars.VAR_EXISTING:"):
+            self.assertTrue(any(error.startswith(prefix) for error in errors), errors)
+
+
+    def test_story_flags_use_saveblock3_padding(self):
+        base = deepcopy(with_relay_storage(self.candidate | {"vars": {}}))
+        block = base["structures"]["SaveBlock3"]
+        block["fields"]["dexNavSearchLevelsExtra"] = [386, 16]
+        block["size"] = 404
+        base["flash"]["budgets"]["SaveBlock3"] = [404, 1624, 1220]
+
+        updated = deepcopy(base)
+        updated["constants"].update(STORY_BANK_CONSTANTS)
+        updated["structures"]["SaveBlock3"]["fields"]["meridianStoryFlags"] = [402, 2]
+        updated["flags"]["FLAG_MERIDIAN_MASTER_BALL_RECEIVED"] = 0x9E0
+        self.assertEqual(changes(base, updated), [])
+
+        updated["structures"]["SaveBlock3"]["size"] = 408
+        updated["structures"]["SaveBlock3"]["fields"]["meridianStoryFlags"] = [404, 2]
+        updated["structures"]["SaveBlock3"]["fields"]["copperholdLastSwitch"] = [382, 2]
+        updated["constants"]["MERIDIAN_STORY_FLAGS_END"] = 0x9FF
+        updated["flags"]["FLAG_MERIDIAN_MASTER_BALL_RECEIVED"] = 0x9F0
+        errors = changes(base, updated)
+        for prefix in ("structures.SaveBlock3.size:", "structures.SaveBlock3.fields.meridianStoryFlags:",
+                       "structures.SaveBlock3.fields.copperholdLastSwitch:", "constants.MERIDIAN_STORY_FLAGS_END:",
+                       "flags.FLAG_MERIDIAN_MASTER_BALL_RECEIVED:"):
             self.assertTrue(any(error.startswith(prefix) for error in errors), errors)
 
 

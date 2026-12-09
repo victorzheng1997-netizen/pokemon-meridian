@@ -67,6 +67,12 @@ RELAY_FLAG_END = 0x9DF
 RELAY_SWITCH_VAR = "VAR_MERIDIAN_COPPERHOLD_LAST_SWITCH"
 RELAY_SWITCH_FIELD = "copperholdLastSwitch"
 DEXNAV_EXTRA_FIELD = "dexNavSearchLevelsExtra"
+STORY_BANK_CONSTANTS = {
+    "MERIDIAN_STORY_FLAGS_START": 0x9E0,
+    "MERIDIAN_STORY_FLAGS_END": 0x9EF,
+}
+STORY_BANK_FIELD = "meridianStoryFlags"
+OPTIONAL_BANK_CONSTANTS = LENGTH_BANK_CONSTANTS.keys() | STORY_BANK_CONSTANTS.keys()
 SAVED_STRUCTS = """
     SaveBlock1 SaveBlock2 SaveBlock3 PokemonStorage Bag ItemSlot Pokemon BoxPokemon
     PokemonSubstruct0 PokemonSubstruct1 PokemonSubstruct2 PokemonSubstruct3
@@ -160,7 +166,7 @@ def probe(build):
                            and not name.startswith(("ITEM_USE_", "ITEM_TYPE_"))]
     categories["rematch_ids"] = [name for name in categories["rematch_ids"]
                                   if name not in {"REMATCH_TABLE_ENTRIES", "REMATCHES_COUNT"}]
-    constants = sorted(set(CONTRACT_CONSTANTS) | (LENGTH_BANK_CONSTANTS.keys() & names)
+    constants = sorted(set(CONTRACT_CONSTANTS) | (OPTIONAL_BANK_CONSTANTS & names)
                        | {name for name in names if name.startswith("WEATHER_")}
                        | {name for group in categories.values() for name in group})
     map_header = (build.engine / "include/constants/map_groups.h").read_text()
@@ -448,7 +454,7 @@ def extract(build):
     group_ids, maps = read_maps(build, layouts, values)
     specials, opcodes = read_script_slots(build)
     compiled_layout_ids(build, values)
-    constant_names = set(CONTRACT_CONSTANTS) | (values.keys() & LENGTH_BANK_CONSTANTS.keys())
+    constant_names = set(CONTRACT_CONSTANTS) | (values.keys() & OPTIONAL_BANK_CONSTANTS)
     contract = {"schema": SCHEMA_VERSION, "constants": {name: values[name] for name in constant_names}}
     for kind, names in categories.items():
         contract[kind] = {name: values[name] for name in names}
@@ -589,6 +595,20 @@ def with_dexnav_extra(locked, block):
     return locked | {"structures": structures, "flash": flash}
 
 
+def with_story_flags(locked):
+    """FB76 uses two trailing padding bytes without changing the SaveBlock3 size."""
+    old = locked["structures"]["SaveBlock3"]
+    offset = max(start + width for start, width in old["fields"].values())
+    if offset + 2 != old["size"]:
+        raise ValueError("The story flag bank must fit in the two SaveBlock3 padding bytes")
+    return locked | {
+        "constants": locked["constants"] | STORY_BANK_CONSTANTS,
+        "structures": locked["structures"] | {
+            "SaveBlock3": old | {"fields": old["fields"] | {STORY_BANK_FIELD: [offset, 2]}},
+        },
+    }
+
+
 def changes(locked, current):
     """Compare existing entries and check additions against released ID tails."""
     if locked.get("schema") != current.get("schema"):
@@ -605,6 +625,9 @@ def changes(locked, current):
     if (DEXNAV_EXTRA_FIELD in block.get("fields", {})
             and DEXNAV_EXTRA_FIELD not in locked["structures"]["SaveBlock3"]["fields"]):
         locked = with_dexnav_extra(locked, block)
+    if (STORY_BANK_CONSTANTS.keys() & current["constants"].keys()
+            and not STORY_BANK_CONSTANTS.keys() & locked["constants"].keys()):
+        locked = with_story_flags(locked)
     gym_exceptions = set(current.get("gym_walkability_exceptions", ()))
     if not set(locked.get("gym_walkability_exceptions", ())) <= gym_exceptions <= GYM_WALKABILITY_EXCEPTIONS:
         errors.append("gym_walkability_exceptions: unexpected or removed Gym exemption")
@@ -706,18 +729,19 @@ def changes(locked, current):
             used = {value for name, value in old.items() if daily <= value <= end and not UNUSED_FLAG.fullmatch(name)}
             renamed = renamed_unused_flags(locked, new)
             old = {renamed.get(name, name): value for name, value in old.items()}
-            allow = tail(dict(enumerate(used | {daily - 1})), additions, limit=end)
+            flag_ranges = []
             if has_length_bank:
-                bank_start = bounds["MERIDIAN_LENGTH_FLAGS_START"]
-                bank_end = bounds["MERIDIAN_LENGTH_FLAGS_END"]
                 trainer_bits = bounds["MERIDIAN_LENGTH_TRAINER_LAST"] - bounds["MERIDIAN_LENGTH_TRAINER_FIRST"] + 1
-                first_story_flag = bank_start + trainer_bits
-                occupied = {name: value for name, value in old.items() if first_story_flag <= value <= bank_end}
-                append_story = tail(occupied, additions, limit=bank_end)
-                mapping(key, old, new, lambda name, value: allow(name, value)
-                        or first_story_flag <= value and append_story(name, value))
-            else:
-                mapping(key, old, new, allow)
+                flag_ranges.append((bounds["MERIDIAN_LENGTH_FLAGS_START"] + trainer_bits,
+                                    bounds["MERIDIAN_LENGTH_FLAGS_END"]))
+            if STORY_BANK_CONSTANTS.keys() <= bounds.keys():
+                flag_ranges.append((bounds["MERIDIAN_STORY_FLAGS_START"], bounds["MERIDIAN_STORY_FLAGS_END"]))
+            allowed = [(daily, tail(dict(enumerate(used)), additions, limit=end))]
+            for start, end in flag_ranges:
+                occupied = {name: value for name, value in old.items() if start <= value <= end}
+                allowed.append((start, tail(occupied, additions, limit=end)))
+            mapping(key, old, new, lambda name, value: any(
+                start <= value and append(name, value) for start, append in allowed))
         elif key == "vars":
             mapping(key, old, new)
         elif key in limits:

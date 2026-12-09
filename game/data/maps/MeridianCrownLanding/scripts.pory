@@ -97,12 +97,29 @@ script MeridianCrownLanding_IonaReturn {
         setflag(FLAG_MERIDIAN_PIER_REUNION_SEEN)
         callnative(MeridianStoryRefreshCrownRival)
         msgbox(format("IONA: The patrol's brought its boat in. Head west through the reef gap.\pVICTORY STRAIT is open. The POKéMON LEAGUE is on the far side."))
+        call(MeridianCrownLanding_MasterBall)
         clearflag(FLAG_TEMP_HIDE_FOLLOWER)
         callnative(UpdateFollowingPokemon)
+    } elif (!flag(FLAG_MERIDIAN_MASTER_BALL_RECEIVED)) {
+        call(MeridianCrownLanding_MasterBall)
     } else {
         msgbox(format("IONA: I think I'll leave the lamp lit a while longer. There are still boats to bring in."))
     }
     releaseall
+}
+
+script(local) MeridianCrownLanding_MasterBall {
+    if (flag(FLAG_MERIDIAN_MASTER_BALL_RECEIVED)) {
+        return
+    }
+    msgbox(format("IONA: One more thing. That green dragon came down to help us. If you ever meet it again, take this."))
+    giveitem(ITEM_MASTER_BALL)
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_MERIDIAN_MASTER_BALL_RECEIVED)
+        msgbox(format("IONA: It never misses. Save it for a Pokémon that really matters to you."))
+    } else {
+        msgbox(format("IONA: Your Bag is full. Make some room, and I'll hold on to it for you."))
+    }
 }
 
 script MeridianCrownLanding_PierCutaway {

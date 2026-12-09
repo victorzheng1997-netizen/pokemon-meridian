@@ -93875,3 +93875,42 @@ diff --git a/include/config/battle.h b/include/config/battle.h
  #define B_TRAINER_CLASS_POKE_BALLS      GEN_LATEST // In Gen7+, Trainers will use certain kinds of Poké Balls depending on their Trainer class.
  #define B_TRAINER_MON_RANDOM_ABILITY    0          // If this is set to 0, trainers mons with no set ability only use the first ability of a mon. If set to 1 it will roll a random non-hidden ability. If set to 2, it will roll any ability (including hidden ability) with equal chance
  #define B_OBEDIENCE_MECHANICS           GEN_LATEST // In PLA onwards (GEN_8 here), obedience restrictions also apply to non-outsider Pokémon, albeit based on their met level rather than their current level.
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1814,6 +1814,12 @@
+ #define FLAG_MERIDIAN_MEGA_STARTER_STONE                         0x9D4 // FB59: Larch's starter stone delivered (or none for Turtwig)
+ #define FLAG_MERIDIAN_MEGA_CHOICE_STONE                          0x9D5 // FB59: Larch's choice stone delivered
+ #define FLAG_MERIDIAN_PIER_REUNION_SEEN                          0x9DF
++
++// Permanent story flags use the existing tail padding of SaveBlock3.
++#define MERIDIAN_STORY_FLAGS_START 0x9E0
++#define MERIDIAN_STORY_FLAGS_END 0x9EF
++#define MERIDIAN_STORY_FLAGS_BYTES ((MERIDIAN_STORY_FLAGS_END - MERIDIAN_STORY_FLAGS_START + 1) / 8)
++#define FLAG_MERIDIAN_MASTER_BALL_RECEIVED                       0x9E0
+ #define FLAG_ITEM_MERIDIAN_RED_ORB                               0x9D6 // FB59: Red Orb in Quarry Deep, shown after Groudon is caught
+ #define FLAG_ITEM_MERIDIAN_BLUE_ORB                              0x9D7 // FB59: Blue Orb in Trench Hollow, shown after Kyogre is caught
+ #define FLAG_ITEM_MERIDIAN_TIDETOP_PP_UP                                 0x9D8 // FB61: visible PP Up
+diff --git a/include/global.h b/include/global.h
+--- a/include/global.h
++++ b/include/global.h
+@@ -278,6 +278,7 @@
+ #if USE_DEXNAV_SEARCH_LEVELS == TRUE
+     u8 dexNavSearchLevelsExtra[DEXNAV_SEARCH_LEVEL_EXTRA]; // FB58: regional Dex numbers 256 and up.
+ #endif
++    u8 meridianStoryFlags[MERIDIAN_STORY_FLAGS_BYTES];
+ }; /* max size 1624 bytes */
+
+ extern struct SaveBlock3 *gSaveBlock3Ptr;
+diff --git a/src/event_data.c b/src/event_data.c
+--- a/src/event_data.c
++++ b/src/event_data.c
+@@ -216,6 +216,8 @@
+         return &gSaveBlock1Ptr->flags[id / 8];
+     else if (id >= MERIDIAN_LENGTH_FLAGS_START && id <= MERIDIAN_LENGTH_FLAGS_END)
+         return &gSaveBlock3Ptr->meridianLengthFlags[(id - MERIDIAN_LENGTH_FLAGS_START) / 8];
++    else if (id >= MERIDIAN_STORY_FLAGS_START && id <= MERIDIAN_STORY_FLAGS_END)
++        return &gSaveBlock3Ptr->meridianStoryFlags[(id - MERIDIAN_STORY_FLAGS_START) / 8];
+     else if (id < SPECIAL_FLAGS_START)
+         return NULL;
+ #if TESTING
