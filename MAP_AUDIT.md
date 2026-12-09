@@ -118,10 +118,10 @@ These are the latest category scores per map, collected from every category tabl
 | Drowned Gauge Station B1F (both states) | 9 | 8 | 8 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
 | Drowned Gauge Station B2F | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-shutter-plaques-2026-12-03) |
 | Victory Strait | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
-| Victory Road 1F | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
+| Victory Road 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-victory-road-1f-sign-and-cloudbreak-summit-art-2026-12-08) |
 | Victory Road Depths | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-3-victory-road-depths-and-the-held-8s-2026-12-08) |
 | Headland Ledge | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
-| Cloudbreak Summit | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-cloudbreak-summit-rayquazas-map-2026-12-07) |
+| Cloudbreak Summit | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-final-polish-victory-road-1f-sign-and-cloudbreak-summit-art-2026-12-08) |
 | Victory Road Upper | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-victory-road-upper-corners-2026-12-03) |
 | League Gate | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | League Lobby (native Ever Grande League 1F) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -2160,4 +2160,24 @@ This is the side-by-side check the piece 20 reviews held for. Victory Strait, Fe
 - **Route 16 Ferry Run (G 8 → 9).** The scan is clean. The rocky islets with stepped cliff skirts and the sea rocks off them read like Routes 108 and 124's outcrops, and the island coast uses the same General cliff faces. No change was needed.
 - **Victory Strait (N and G 8 → 9).** The scan was clean, but the side-by-side showed a gap. Native open-sea routes break up their central water with diagonal chains of 2×2 rocks, and these also steer the player. The Strait's centre had only scattered single groups. It now has a Route 124-style chain of four, alternating small peaks (`175 176` over `17D 17E`) and whitecaps (`150 151` over `158 159`), at (25,33), (27,35), (29,37) and (31,39). It runs from the north reach toward the island's approach. Surf reachability from the north seam lost only the 16 rock cells. The beach, the Victory Road mouth, all three items and all four trainers are still reachable, and the swimmer's sight row 42 is clear. The strict scan stays 0. mGBA from (24,31) and (30,41): `.local/qa/claude-polish/b5/sheet.png`.
 - **Checks** on RELEASE=1 `d8d4c5da…`: lock refreshed (Strait rock cells, Farwater elevations), validator passes. Farwater is postgame-gated (chapter 4+), and Vic's save is short of that, so its check is the layout render plus the scan. Not installed yet. It ships with the next build.
+
+## Claude review: final polish, Victory Road 1F sign and Cloudbreak Summit art (2026-12-08)
+
+Vic approved both held items. Reviewed on RELEASE=1 ROM `531f1d9e…` (FB81, `.local/qa/claude-fb81/`).
+
+- **Victory Road 1F (N 8 → 9).** A signpost now stands at the gallery foot, at (15, 32), tucked into the wall corner beside the entrance corridor from the Strait. It reads: "VICTORY ROAD / Follow this hall east. Climb the stairs and cross the bridge to go deeper." That matches the route: east along the hall, up the stairs at (33, 24) and west over the bridge to the Depths mouth at (16, 3).
+  - General's signpost `01B` sits on a grass base, which showed as a green patch in the cave. The Cave set now has one appended metatile, `3A1`: the Cave floor `201` under the General signpost's top layer. It is appended at the end, so no other cave map changes.
+  - **G stays 9.** Native caves have no signposts, but this is the native signpost art on the native floor, the pair scan finds 0, and Vic chose the sign over the strict cave rule.
+  - The bg event and the sign script are new in Sol's files (`map.json`, `scripts.pory`); no flags or IDs were added.
+- **Cloudbreak Summit (T 8 → 9).** There is new art in `gTileset_MeridianSummit` (tiles 0x29B–0x2A6, metatiles `235`–`238`):
+  - a second rim boulder, `235` (with the `204` top-row base as `236`): one large rock, a back rock and a pebble, lit from the top left like the first boulder and in its palette. It is mixed into the rim at 11 spots with uneven spacing;
+  - a toppled pillar, `237 238`, lying beside the broken stump at (5, 9), with its snapped end toward the stump and its capital away from it. It replaces the lone boulder at (6, 9) and blocks (7, 9).
+  - **G stays 8:** the summit is new art by design.
+- **Checks.**
+  - Walkcheck: only (7, 9) on the summit and (15, 32) in Victory Road 1F become blocked, and neither is on a route, a trigger row or a sight line. The top-row rim cells keep their elevation 3.
+  - The pair scan finds 0 on both maps. The validator passes 181 maps. Smoke passes, and the guide's sweeps show 0 problems in both spoiler modes.
+  - The save lock was refreshed (two blocked cells).
+  - Carry-over from FB80 on Vic's current save passes, using the intersection lock `lock-both.json` because the Farwater cells changed after FB80.
+  - mGBA from Vic's save: the sign's text, from (15, 33) facing up, and the summit rim and fallen pillar from (8, 4) and (14, 4) (`.local/qa/claude-fb81/sign-run3`, `summit-run3`).
+- FB81 also carries the Farwater and Victory Strait changes from the sea-route check.
 

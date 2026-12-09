@@ -66,3 +66,7 @@ script MeridianVictoryRoad1F_TM_Earthquake {
 script MeridianVictoryRoad1F_TreasureStarPiece {
     finditem(ITEM_STAR_PIECE)
 }
+
+script MeridianVictoryRoad1F_HallSign {
+    msgbox(format("VICTORY ROAD\pFollow this hall east. Climb the stairs and cross the bridge to go deeper."), MSGBOX_SIGN)
+}
