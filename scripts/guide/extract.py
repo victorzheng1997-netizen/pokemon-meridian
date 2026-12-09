@@ -24,6 +24,27 @@ from guide.rom import CompiledROM
 from guide.stuck_steps import STUCK_STEPS
 from guide.places import build_places
 from guide.art import export_item_icons, export_tm_icons, export_trainer_pics
+from guide.differences import parse_cards
+
+
+def difference_art_url(art: dict | None, engine: Path, out_sprites_dir: Path | None) -> str | None:
+    """Resolve a New in Meridian art tag to a guide URL. A tag that names a missing file stops the build."""
+    if art is None or out_sprites_dir is None:
+        return None
+    assets = out_sprites_dir.parent
+    kind, name = art["kind"], art["name"]
+    if kind == "map":
+        url, path = "assets/meridian-town-map.png", ROOT / "docs/maps/meridian-town-map.png"
+    elif kind == "trainer":
+        export_trainer_pics(engine, {f"TRAINER_PIC_{name.upper()}"}, assets / "trainers")
+        url = f"assets/trainers/{name}.png"
+        path = assets / "trainers" / f"{name}.png"
+    else:
+        folder = "items" if kind == "item" else "sprites"
+        url, path = f"assets/{folder}/{name}.png", assets / folder / f"{name}.png"
+    if not path.exists():
+        raise SystemExit(f"New in Meridian: missing art {kind} {name}")
+    return url
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -2055,6 +2076,11 @@ def extract_all(
     # Git commit SHA of repo (read-only metadata)
     git_sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, capture_output=True).stdout.strip()
 
+    # Sprites for extra species are exported above, so resolve card art last.
+    for section in emerald_differences_sections:
+        section["blocks"] = parse_cards(section["body"])
+        for card in (b for b in section["blocks"] if b["kind"] == "card"):
+            card["art_url"] = difference_art_url(card.pop("art"), engine, out_sprites_dir)
     data = {
         "meta": {
             "title": "Pokémon Meridian — Player's Guide",
