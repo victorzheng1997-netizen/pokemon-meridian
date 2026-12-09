@@ -132,7 +132,7 @@ script MeridianGullsRestHeights_Cresselia {
         if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {
             setrespawn(HEAL_LOCATION_MERIDIAN_GULLS_REST)
         }
-        setwildbattle(SPECIES_CRESSELIA, 65)
+        setwildbattle(SPECIES_CRESSELIA, 75)
         call(MeridianSurvey_StationaryBattle)
         if (!flag(FLAG_MERIDIAN_LUNAR_FEATHER_RECEIVED)) {
             call(MeridianGullsRestHeights_LunarFeather)

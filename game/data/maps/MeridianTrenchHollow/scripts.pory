@@ -34,7 +34,7 @@ script MeridianTrenchHollow_Kyogre {
     waitmovement(0)
     playmoncry(SPECIES_KYOGRE, CRY_MODE_ENCOUNTER)
     waitmoncry
-    setwildbattle(SPECIES_KYOGRE, 70)
+    setwildbattle(SPECIES_KYOGRE, 80)
     setflag(FLAG_SYS_CTRL_OBJ_DELETE)
     special(BattleSetup_StartLegendaryBattle)
     clearflag(FLAG_SYS_CTRL_OBJ_DELETE)

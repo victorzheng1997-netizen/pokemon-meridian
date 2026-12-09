@@ -20,7 +20,7 @@ script MeridianRoute16FerryRun_Latios {
         playmoncry(SPECIES_LATIOS, CRY_MODE_ENCOUNTER)
         waitmoncry
         setrespawn(HEAL_LOCATION_MERIDIAN_GULLS_REST)
-        setwildbattle(SPECIES_LATIOS, 65)
+        setwildbattle(SPECIES_LATIOS, 75)
         call(MeridianSurvey_StationaryBattle)
     }
     release

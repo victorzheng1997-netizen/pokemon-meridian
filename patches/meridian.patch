@@ -94426,3 +94426,936 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  #define FLAG_ITEM_MERIDIAN_RED_ORB                               0x9D6 // FB59: Red Orb in Quarry Deep, shown after Groudon is caught
  #define FLAG_ITEM_MERIDIAN_BLUE_ORB                              0x9D7 // FB59: Blue Orb in Trench Hollow, shown after Kyogre is caught
  #define FLAG_ITEM_MERIDIAN_TIDETOP_PP_UP                                 0x9D8 // FB61: visible PP Up
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 120f00f61b5bdab3dbded177a5b12fbbc9dba361..0e050aaa781893727aa50a2a7f0d7492919f46dc 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -14659,7 +14659,7 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Gigalith @ Smooth Rock
+-Level: 60
++Level: 75
+ Ability: Sand Stream
+ - Stealth Rock
+ - Rock Blast
+@@ -14667,7 +14667,7 @@ Ability: Sand Stream
+ - Heavy Slam
+ 
+ Barbaracle @ Barbaracite
+-Level: 61
++Level: 76
+ Ability: Tough Claws
+ - Razor Shell
+ - Rock Slide
+@@ -14675,7 +14675,7 @@ Ability: Tough Claws
+ - Cross Chop
+ 
+ Coalossal
+-Level: 61
++Level: 76
+ Ability: Flame Body
+ - Heat Crash
+ - Rock Blast
+@@ -14683,7 +14683,7 @@ Ability: Flame Body
+ - Stealth Rock
+ 
+ Glimmora
+-Level: 62
++Level: 77
+ Ability: Toxic Debris
+ - Power Gem
+ - Sludge Bomb
+@@ -14691,7 +14691,7 @@ Ability: Toxic Debris
+ - Spiky Shield
+ 
+ Lycanroc @ Sitrus Berry
+-Level: 64
++Level: 79
+ Ability: Keen Eye
+ - Stone Edge
+ - Accelerock
+@@ -14707,7 +14707,7 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Breloom @ Focus Sash
+-Level: 60
++Level: 75
+ Ability: Technician
+ - Bullet Seed
+ - Mach Punch
+@@ -14715,7 +14715,7 @@ Ability: Technician
+ - Rock Tomb
+ 
+ Ludicolo
+-Level: 61
++Level: 76
+ Ability: Swift Swim
+ - Hydro Pump
+ - Giga Drain
+@@ -14723,7 +14723,7 @@ Ability: Swift Swim
+ - Rain Dance
+ 
+ Appletun
+-Level: 62
++Level: 77
+ Ability: Thick Fat
+ - Apple Acid
+ - Recover
+@@ -14731,7 +14731,7 @@ Ability: Thick Fat
+ - Leech Seed
+ 
+ Lilligant
+-Level: 63
++Level: 78
+ Ability: Own Tempo
+ - Quiver Dance
+ - Petal Dance
+@@ -14739,7 +14739,7 @@ Ability: Own Tempo
+ - Synthesis
+ 
+ Roserade @ Black Sludge
+-Level: 65
++Level: 80
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -14755,7 +14755,7 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Torkoal @ Heat Rock
+-Level: 61
++Level: 76
+ Ability: Drought
+ - Lava Plume
+ - Yawn
+@@ -14763,7 +14763,7 @@ Ability: Drought
+ - Clear Smog
+ 
+ Arcanine
+-Level: 62
++Level: 77
+ Ability: Intimidate
+ - Flare Blitz
+ - Extreme Speed
+@@ -14771,7 +14771,7 @@ Ability: Intimidate
+ - Morning Sun
+ 
+ Camerupt
+-Level: 62
++Level: 77
+ Ability: Solid Rock
+ - Earth Power
+ - Lava Plume
+@@ -14779,7 +14779,7 @@ Ability: Solid Rock
+ - Yawn
+ 
+ Coalossal
+-Level: 63
++Level: 78
+ Ability: Steam Engine
+ - Rock Blast
+ - Heat Crash
+@@ -14787,7 +14787,7 @@ Ability: Steam Engine
+ - Earthquake
+ 
+ Chandelure @ Chandelurite
+-Level: 65
++Level: 80
+ Ability: Flash Fire
+ - Flamethrower
+ - Shadow Ball
+@@ -14803,10 +14803,10 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Dudunsparce
+-Level: 62
++Level: 77
+ 
+ Linoone @ Sitrus Berry
+-Level: 62
++Level: 77
+ Ability: Gluttony
+ - Belly Drum
+ - Double-Edge
+@@ -14814,10 +14814,10 @@ Ability: Gluttony
+ - Thunder Wave
+ 
+ Wyrdeer
+-Level: 63
++Level: 78
+ 
+ Farigiraf
+-Level: 64
++Level: 79
+ Ability: Armor Tail
+ - Twin Beam
+ - Hyper Beam
+@@ -14825,7 +14825,7 @@ Ability: Armor Tail
+ - Nasty Plot
+ 
+ Exploud @ Throat Spray
+-Level: 66
++Level: 81
+ Ability: Scrappy
+ - Hyper Voice
+ - Crunch
+@@ -14841,7 +14841,7 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Pelipper @ Damp Rock
+-Level: 62
++Level: 77
+ Ability: Drizzle
+ - Surf
+ - Hurricane
+@@ -14849,7 +14849,7 @@ Ability: Drizzle
+ - Roost
+ 
+ Ludicolo
+-Level: 63
++Level: 78
+ Ability: Swift Swim
+ - Hydro Pump
+ - Energy Ball
+@@ -14857,7 +14857,7 @@ Ability: Swift Swim
+ - Fake Out
+ 
+ Seismitoad
+-Level: 64
++Level: 79
+ Ability: Swift Swim
+ - Earth Power
+ - Muddy Water
+@@ -14865,7 +14865,7 @@ Ability: Swift Swim
+ - Drain Punch
+ 
+ Gastrodon
+-Level: 65
++Level: 80
+ Ability: Storm Drain
+ - Muddy Water
+ - Earth Power
+@@ -14873,7 +14873,7 @@ Ability: Storm Drain
+ - Clear Smog
+ 
+ Drednaw @ Sitrus Berry
+-Level: 67
++Level: 82
+ Ability: Swift Swim
+ - Liquidation
+ - Rock Slide
+@@ -14889,7 +14889,7 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Ampharos
+-Level: 63
++Level: 78
+ Ability: Static
+ - Cotton Guard
+ - Thunderbolt
+@@ -14897,7 +14897,7 @@ Ability: Static
+ - Thunder Wave
+ 
+ Lanturn
+-Level: 64
++Level: 79
+ Ability: Volt Absorb
+ - Surf
+ - Discharge
+@@ -14905,7 +14905,7 @@ Ability: Volt Absorb
+ - Confuse Ray
+ 
+ Dedenne @ Sitrus Berry
+-Level: 65
++Level: 80
+ Ability: Cheek Pouch
+ - Parabolic Charge
+ - Nuzzle
+@@ -14913,7 +14913,7 @@ Ability: Cheek Pouch
+ - Protect
+ 
+ Manectric @ Manectite
+-Level: 65
++Level: 80
+ Ability: Lightning Rod
+ - Flamethrower
+ - Thunder Wave
+@@ -14921,7 +14921,7 @@ Ability: Lightning Rod
+ - Thunderbolt
+ 
+ Magnezone @ Air Balloon
+-Level: 67
++Level: 82
+ Ability: Sturdy
+ - Flash Cannon
+ - Thunderbolt
+@@ -14937,7 +14937,7 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Swanna
+-Level: 63
++Level: 78
+ Ability: Keen Eye
+ - Hurricane
+ - Surf
+@@ -14945,7 +14945,7 @@ Ability: Keen Eye
+ - Tailwind
+ 
+ Corviknight @ Rocky Helmet
+-Level: 64
++Level: 79
+ Ability: Pressure
+ - Drill Peck
+ - Power Trip
+@@ -14953,7 +14953,7 @@ Ability: Pressure
+ - Roost
+ 
+ Swellow @ Flame Orb
+-Level: 65
++Level: 80
+ Ability: Guts
+ - Facade
+ - Brave Bird
+@@ -14961,7 +14961,7 @@ Ability: Guts
+ - Steel Wing
+ 
+ Talonflame
+-Level: 66
++Level: 81
+ Ability: Flame Body
+ - Flare Blitz
+ - Acrobatics
+@@ -14969,7 +14969,7 @@ Ability: Flame Body
+ - Roost
+ 
+ Staraptor @ Staraptite
+-Level: 68
++Level: 83
+ Ability: Intimidate
+ - Brave Bird
+ - Close Combat
+@@ -14985,7 +14985,7 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Abomasnow @ Light Clay
+-Level: 64
++Level: 79
+ Ability: Snow Warning
+ - Blizzard
+ - Wood Hammer
+@@ -14993,7 +14993,7 @@ Ability: Snow Warning
+ - Aurora Veil
+ 
+ Mamoswine
+-Level: 65
++Level: 80
+ Ability: Thick Fat
+ - Earthquake
+ - Icicle Crash
+@@ -15001,7 +15001,7 @@ Ability: Thick Fat
+ - Ice Shard
+ 
+ Vanilluxe
+-Level: 66
++Level: 81
+ Ability: Ice Body
+ - Ice Beam
+ - Acid Armor
+@@ -15009,7 +15009,7 @@ Ability: Ice Body
+ - Mirror Coat
+ 
+ Froslass @ Froslassite
+-Level: 67
++Level: 82
+ Ability: Cursed Body
+ - Shadow Ball
+ - Ice Beam
+@@ -15017,7 +15017,7 @@ Ability: Cursed Body
+ - Destiny Bond
+ 
+ Walrein @ Leftovers
+-Level: 69
++Level: 84
+ Ability: Thick Fat
+ - Surf
+ - Ice Beam
+@@ -15033,7 +15033,7 @@ Music: Rival Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ PIP (Pelipper) @ Sharp Beak
+-Level: 70
++Level: 78
+ Ability: Keen Eye
+ - Surf
+ - Hurricane
+@@ -15041,7 +15041,7 @@ Ability: Keen Eye
+ - Roost
+ 
+ Staraptor @ Sharp Beak
+-Level: 71
++Level: 79
+ Ability: Intimidate
+ - Brave Bird
+ - Close Combat
+@@ -15049,7 +15049,7 @@ Ability: Intimidate
+ - Double-Edge
+ 
+ Gardevoir @ Gardevoirite
+-Level: 73
++Level: 81
+ Ability: Trace
+ - Moonblast
+ - Psychic
+@@ -15057,7 +15057,7 @@ Ability: Trace
+ - Mystical Fire
+ 
+ Roserade @ Black Sludge
+-Level: 74
++Level: 82
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -15065,7 +15065,7 @@ Ability: Natural Cure
+ - Sleep Powder
+ 
+ Lycanroc @ Life Orb
+-Level: 76
++Level: 84
+ Ability: Keen Eye
+ - Stone Edge
+ - Accelerock
+@@ -15081,10 +15081,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Jellicent
+-Level: 56
++Level: 72
+ 
+ Swampert
+-Level: 58
++Level: 74
+ - Muddy Water
+ - Ice Punch
+ - Earthquake
+@@ -15098,10 +15098,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Starmie
+-Level: 57
++Level: 73
+ 
+ Jellicent
+-Level: 59
++Level: 75
+ Ability: Water Absorb
+ - Brine
+ - Shadow Ball
+@@ -15116,10 +15116,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Jellicent
+-Level: 58
++Level: 74
+ 
+ Kingdra
+-Level: 59
++Level: 75
+ Ability: Sniper
+ - Dragon Pulse
+ - Surf
+@@ -15152,7 +15152,7 @@ Music: Rival Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ PIP (Pelipper) @ Sharp Beak
+-Level: 70
++Level: 78
+ Ability: Keen Eye
+ - Surf
+ - Hurricane
+@@ -15160,7 +15160,7 @@ Ability: Keen Eye
+ - Roost
+ 
+ Staraptor @ Sharp Beak
+-Level: 71
++Level: 79
+ Ability: Intimidate
+ - Brave Bird
+ - Close Combat
+@@ -15168,7 +15168,7 @@ Ability: Intimidate
+ - Double-Edge
+ 
+ Gardevoir @ Gardevoirite
+-Level: 73
++Level: 81
+ Ability: Trace
+ - Moonblast
+ - Psychic
+@@ -15176,7 +15176,7 @@ Ability: Trace
+ - Mystical Fire
+ 
+ Roserade @ Black Sludge
+-Level: 74
++Level: 82
+ Ability: Natural Cure
+ - Giga Drain
+ - Sludge Bomb
+@@ -15184,7 +15184,7 @@ Ability: Natural Cure
+ - Sleep Powder
+ 
+ Lycanroc @ Life Orb
+-Level: 76
++Level: 84
+ Ability: Keen Eye
+ - Stone Edge
+ - Accelerock
+@@ -15200,17 +15200,17 @@ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Kingambit
+-Level: 57
++Level: 73
+ 
+ Sharpedo
+-Level: 58
++Level: 74
+ Ability: Rough Skin
+ - Crunch
+ - Aqua Jet
+ - Ice Fang
+ 
+ Machamp
+-Level: 60
++Level: 76
+ Ability: Guts
+ - Close Combat
+ - Knock Off
+@@ -21760,7 +21760,7 @@ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Politoed
+-Level: 64
++Level: 79
+ Ability: Drizzle
+ - Hydro Pump
+ - Ice Beam
+@@ -21768,7 +21768,7 @@ Ability: Drizzle
+ - Protect
+ 
+ Lanturn
+-Level: 65
++Level: 80
+ Ability: Volt Absorb
+ - Discharge
+ - Surf
+@@ -21776,7 +21776,7 @@ Ability: Volt Absorb
+ - Ice Beam
+ 
+ Toxicroak
+-Level: 66
++Level: 81
+ Ability: Dry Skin
+ - Poison Jab
+ - Drain Punch
+@@ -21784,7 +21784,7 @@ Ability: Dry Skin
+ - Swords Dance
+ 
+ Barraskewda @ Mystic Water
+-Level: 67
++Level: 82
+ Ability: Swift Swim
+ - Liquidation
+ - Double-Edge
+@@ -21800,7 +21800,7 @@ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Abomasnow
+-Level: 60
++Level: 75
+ Ability: Snow Warning
+ - Blizzard
+ - Giga Drain
+@@ -21808,7 +21808,7 @@ Ability: Snow Warning
+ - Protect
+ 
+ Froslass
+-Level: 61
++Level: 76
+ Ability: Cursed Body
+ - Ice Beam
+ - Shadow Ball
+@@ -21816,7 +21816,7 @@ Ability: Cursed Body
+ - Icy Wind
+ 
+ Glaceon
+-Level: 62
++Level: 77
+ Ability: Ice Body
+ - Freeze-Dry
+ - Shadow Ball
+@@ -21824,7 +21824,7 @@ Ability: Ice Body
+ - Protect
+ 
+ Mamoswine @ Never-Melt Ice
+-Level: 64
++Level: 79
+ Ability: Thick Fat
+ - Earthquake
+ - Icicle Crash
+@@ -21840,7 +21840,7 @@ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Skarmory
+-Level: 61
++Level: 76
+ Ability: Sturdy
+ - Steel Wing
+ - Brave Bird
+@@ -21848,7 +21848,7 @@ Ability: Sturdy
+ - Spikes
+ 
+ Perrserker
+-Level: 62
++Level: 77
+ Ability: Tough Claws
+ - Iron Head
+ - Fake Out
+@@ -21856,7 +21856,7 @@ Ability: Tough Claws
+ - Screech
+ 
+ Magnezone
+-Level: 63
++Level: 78
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+@@ -21864,7 +21864,7 @@ Ability: Sturdy
+ - Light Screen
+ 
+ Copperajah @ Sitrus Berry
+-Level: 65
++Level: 80
+ Ability: Sheer Force
+ - Iron Head
+ - High Horsepower
+@@ -21880,10 +21880,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Jellicent
+-Level: 60
++Level: 75
+ 
+ Sharpedo
+-Level: 61
++Level: 76
+ - Liquidation
+ - Crunch
+ - Double-Edge
+@@ -21897,13 +21897,13 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Greninja
+-Level: 61
++Level: 76
+ - Surf
+ - Dark Pulse
+ - Ice Beam
+ 
+ Sharpedo
+-Level: 62
++Level: 77
+ 
+ === TRAINER_MERIDIAN_FARWATER_RILL ===
+ Name: RILL
+@@ -21914,10 +21914,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Sharpedo
+-Level: 61
++Level: 76
+ 
+ Swampert
+-Level: 63
++Level: 78
+ - Waterfall
+ - Earthquake
+ - Ice Punch
+@@ -21931,10 +21931,10 @@ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Sharpedo
+-Level: 62
++Level: 77
+ 
+ Jellicent
+-Level: 64
++Level: 79
+ - Giga Drain
+ - Surf
+ - Ice Beam
+@@ -21948,10 +21948,10 @@ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Jellicent
+-Level: 62
++Level: 77
+ 
+ Aggron
+-Level: 63
++Level: 78
+ - Heavy Slam
+ - Earthquake
+ - Rock Slide
+@@ -21965,10 +21965,10 @@ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Sharpedo
+-Level: 62
++Level: 77
+ 
+ Probopass
+-Level: 63
++Level: 78
+ - Power Gem
+ - Flash Cannon
+ - Earth Power
+@@ -21982,13 +21982,13 @@ Music: Aqua
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Swampert
+-Level: 63
++Level: 78
+ - Waterfall
+ - Rock Slide
+ - Earthquake
+ 
+ Shiftry
+-Level: 64
++Level: 79
+ - Leaf Blade
+ - Sucker Punch
+ - Fake Out
+@@ -22003,7 +22003,7 @@ Multi Party: Half
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Camerupt
+-Level: 64
++Level: 79
+ Ability: Solid Rock
+ - Earth Power
+ - Incinerate
+@@ -22011,7 +22011,7 @@ Ability: Solid Rock
+ - Protect
+ 
+ Magnezone
+-Level: 65
++Level: 80
+ Ability: Sturdy
+ - Thunderbolt
+ - Flash Cannon
+@@ -22019,7 +22019,7 @@ Ability: Sturdy
+ - Protect
+ 
+ Krookodile
+-Level: 66
++Level: 81
+ Ability: Intimidate
+ - Crunch
+ - Earthquake
+@@ -22036,7 +22036,7 @@ Multi Party: Half
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Bronzong
+-Level: 63
++Level: 78
+ Ability: Levitate
+ - Gyro Ball
+ - Extrasensory
+@@ -22044,7 +22044,7 @@ Ability: Levitate
+ - Reflect
+ 
+ Crawdaunt
+-Level: 64
++Level: 79
+ Ability: Adaptability
+ - Crabhammer
+ - Aqua Jet
+@@ -22052,7 +22052,7 @@ Ability: Adaptability
+ - Protect
+ 
+ Drapion
+-Level: 65
++Level: 80
+ Ability: Battle Armor
+ - Cross Poison
+ - Night Slash
+@@ -22068,7 +22068,7 @@ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Politoed @ Damp Rock
+-Level: 77
++Level: 83
+ Ability: Drizzle
+ - Hydro Pump
+ - Ice Beam
+@@ -22076,7 +22076,7 @@ Ability: Drizzle
+ - Earth Power
+ 
+ Lanturn
+-Level: 77
++Level: 83
+ Ability: Volt Absorb
+ - Surf
+ - Discharge
+@@ -22084,14 +22084,14 @@ Ability: Volt Absorb
+ - Ice Beam
+ 
+ Drednaw
+-Level: 78
++Level: 84
+ Ability: Swift Swim
+ - Liquidation
+ - Rock Slide
+ - Crunch
+ 
+ Kingdra
+-Level: 79
++Level: 85
+ Ability: Swift Swim
+ - Surf
+ - Dragon Pulse
+@@ -22099,7 +22099,7 @@ Ability: Swift Swim
+ - Protect
+ 
+ Lapras @ Leftovers
+-Level: 79
++Level: 85
+ Ability: Water Absorb
+ - Freeze-Dry
+ - Surf
+@@ -22107,7 +22107,7 @@ Ability: Water Absorb
+ - Ice Shard
+ 
+ Metagross @ Metagrossite
+-Level: 81
++Level: 87
+ Ability: Clear Body
+ - Meteor Mash
+ - Zen Headbutt
+diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
+index 6a176984af7989272795579c782212f1471144ac..498ae93ad78d9ef037ee5723fa7781edf1f2e216 100644
+--- a/src/data/wild_encounters.json
++++ b/src/data/wild_encounters.json
+@@ -40550,28 +40550,28 @@
+             "encounter_rate": 4,
+             "mons": [
+               {
+-                "min_level": 51,
+-                "max_level": 55,
++                "min_level": 67,
++                "max_level": 71,
+                 "species": "SPECIES_PELIPPER"
+               },
+               {
+-                "min_level": 51,
+-                "max_level": 55,
++                "min_level": 67,
++                "max_level": 71,
+                 "species": "SPECIES_FRILLISH"
+               },
+               {
+-                "min_level": 53,
+-                "max_level": 56,
++                "min_level": 69,
++                "max_level": 72,
+                 "species": "SPECIES_TENTACRUEL"
+               },
+               {
+-                "min_level": 54,
+-                "max_level": 57,
++                "min_level": 70,
++                "max_level": 73,
+                 "species": "SPECIES_JELLICENT"
+               },
+               {
+-                "min_level": 55,
+-                "max_level": 58,
++                "min_level": 71,
++                "max_level": 74,
+                 "species": "SPECIES_SHARPEDO"
+               }
+             ]
+@@ -40580,53 +40580,53 @@
+             "encounter_rate": 30,
+             "mons": [
+               {
+-                "min_level": 45,
+-                "max_level": 48,
++                "min_level": 61,
++                "max_level": 64,
+                 "species": "SPECIES_MAGIKARP"
+               },
+               {
+-                "min_level": 46,
+-                "max_level": 50,
++                "min_level": 62,
++                "max_level": 66,
+                 "species": "SPECIES_CARVANHA"
+               },
+               {
+-                "min_level": 50,
+-                "max_level": 54,
++                "min_level": 66,
++                "max_level": 70,
+                 "species": "SPECIES_CARVANHA"
+               },
+               {
+-                "min_level": 51,
+-                "max_level": 54,
++                "min_level": 67,
++                "max_level": 70,
+                 "species": "SPECIES_FRILLISH"
+               },
+               {
+-                "min_level": 50,
+-                "max_level": 54,
++                "min_level": 66,
++                "max_level": 70,
+                 "species": "SPECIES_CHINCHOU"
+               },
+               {
+-                "min_level": 55,
+-                "max_level": 58,
++                "min_level": 71,
++                "max_level": 74,
+                 "species": "SPECIES_SHARPEDO"
+               },
+               {
+-                "min_level": 55,
+-                "max_level": 58,
++                "min_level": 71,
++                "max_level": 74,
+                 "species": "SPECIES_JELLICENT"
+               },
+               {
+-                "min_level": 54,
+-                "max_level": 57,
++                "min_level": 70,
++                "max_level": 73,
+                 "species": "SPECIES_LANTURN"
+               },
+               {
+-                "min_level": 56,
+-                "max_level": 59,
++                "min_level": 72,
++                "max_level": 75,
+                 "species": "SPECIES_GYARADOS"
+               },
+               {
+-                "min_level": 56,
+-                "max_level": 59,
++                "min_level": 72,
++                "max_level": 75,
+                 "species": "SPECIES_TENTACRUEL"
+               }
+             ]

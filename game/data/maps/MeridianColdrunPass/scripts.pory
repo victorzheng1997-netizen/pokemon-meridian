@@ -164,7 +164,7 @@ script MeridianColdrunPass_Articuno {
     if (var(VAR_RESULT) == TRUE) {
         playmoncry(SPECIES_ARTICUNO, CRY_MODE_ENCOUNTER)
         waitmoncry
-        setwildbattle(SPECIES_ARTICUNO, 60)
+        setwildbattle(SPECIES_ARTICUNO, 70)
         call(MeridianSurvey_StationaryBattle)
     }
     release

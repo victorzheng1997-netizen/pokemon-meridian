@@ -30,7 +30,7 @@ script MeridianVictoryStrait_Latias {
         playmoncry(SPECIES_LATIAS, CRY_MODE_ENCOUNTER)
         waitmoncry
         setrespawn(HEAL_LOCATION_MERIDIAN_CROWN_LANDING_CLINIC)
-        setwildbattle(SPECIES_LATIAS, 65)
+        setwildbattle(SPECIES_LATIAS, 75)
         call(MeridianSurvey_StationaryBattle)
     }
     release

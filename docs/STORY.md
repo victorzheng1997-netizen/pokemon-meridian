@@ -143,4 +143,4 @@ Built and accepted 2026-11-30: Sol's `4711633`, `d469f27` and `77fc774`, ROM `61
 
 ### Iona's Rematch
 
-Iona opens her final rematch at Gull's Rest Rematch Hall after the Farwater rig chapter. Her ace is Lv. 70. This is a late postgame battle. Train the whole party before you challenge her. If she's too much, train your lead to about Lv. 74 and the rest of your team to about Lv. 70. Bring answers to her rain team as well as Metagross.
+Iona opens her final rematch at Gull's Rest Rematch Hall after the Farwater rig chapter. Her ace is Lv. 87. This is a late postgame battle. Train the whole party before you challenge her. If she's too much, train your lead to about Lv. 85 and the rest of your team to about Lv. 80. Bring answers to her rain team as well as Metagross.

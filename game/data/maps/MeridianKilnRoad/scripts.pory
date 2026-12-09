@@ -164,7 +164,7 @@ script MeridianKilnRoad_Moltres {
     if (var(VAR_RESULT) == TRUE) {
         playmoncry(SPECIES_MOLTRES, CRY_MODE_ENCOUNTER)
         waitmoncry
-        setwildbattle(SPECIES_MOLTRES, 60)
+        setwildbattle(SPECIES_MOLTRES, 70)
         call(MeridianSurvey_StationaryBattle)
         call(MeridianKilnRoad_EnteiVisibility)
         if (!flag(FLAG_MERIDIAN_SURVEY_HIDE_B)) {
@@ -192,7 +192,7 @@ script MeridianKilnRoad_Entei {
     if (var(VAR_RESULT) == TRUE) {
         playmoncry(SPECIES_ENTEI, CRY_MODE_ENCOUNTER)
         waitmoncry
-        setwildbattle(SPECIES_ENTEI, 60)
+        setwildbattle(SPECIES_ENTEI, 70)
         call(MeridianSurvey_StationaryBattle)
     }
     release

@@ -57,7 +57,7 @@ script MeridianCloudbreakSummit_Rayquaza {
 
 script MeridianCloudbreakSummit_Battle {
     if (flag(FLAG_IS_CHAMPION)) {
-        setwildbattle(SPECIES_RAYQUAZA, 70)
+        setwildbattle(SPECIES_RAYQUAZA, 80)
     } else {
         setwildbattle(SPECIES_RAYQUAZA, 65)
     }

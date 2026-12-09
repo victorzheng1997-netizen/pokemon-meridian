@@ -20,7 +20,7 @@ script MeridianRegiceChamber_Regice {
     if (var(VAR_RESULT) == TRUE) {
         playmoncry(SPECIES_REGICE, CRY_MODE_ENCOUNTER)
         waitmoncry
-        setwildbattle(SPECIES_REGICE, 60)
+        setwildbattle(SPECIES_REGICE, 70)
         special(MeridianSurveyBeginEncounter)
         special(StartRegiBattle)
         call(MeridianSurvey_FinishStationaryBattle)

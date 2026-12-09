@@ -108,7 +108,7 @@ script MeridianSedgeFlats_Suicune {
     if (var(VAR_RESULT) == TRUE) {
         playmoncry(SPECIES_SUICUNE, CRY_MODE_ENCOUNTER)
         waitmoncry
-        setwildbattle(SPECIES_SUICUNE, 60)
+        setwildbattle(SPECIES_SUICUNE, 70)
         call(MeridianSurvey_StationaryBattle)
     }
     release

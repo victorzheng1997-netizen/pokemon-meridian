@@ -356,7 +356,7 @@ script MeridianCopperline_Zapdos {
     if (var(VAR_RESULT) == TRUE) {
         playmoncry(SPECIES_ZAPDOS, CRY_MODE_ENCOUNTER)
         waitmoncry
-        setwildbattle(SPECIES_ZAPDOS, 60)
+        setwildbattle(SPECIES_ZAPDOS, 70)
         call(MeridianSurvey_StationaryBattle)
     }
     release

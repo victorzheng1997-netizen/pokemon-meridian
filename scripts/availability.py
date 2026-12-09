@@ -18,18 +18,18 @@ HALL_OF_FAME_STAGE = 9
 CROWN_FERRY_OFFICE = "MeridianCrownLandingFerryOffice"
 CROWN_FERRY_CLERK = "MeridianCrownLandingFerryOffice_Clerk"
 SURVEY_SOURCES = {
-    "MeridianColdrunPass": ("Coldrun Pass", (("Articuno", 60, "outlet falls gauge"),)),
-    "MeridianCopperline": ("Copperline", (("Zapdos", 60, "lookout gauge"),)),
-    "MeridianKilnRoad": ("Kiln Road", (("Moltres", 60, "kiln gauge"), ("Entei", 60, "after the Moltres sighting"))),
-    "MeridianFoghornWalk": ("Foghorn Walk", (("Raikou", 60, "fog signal gauge"),)),
-    "MeridianSedgeFlats": ("Sedge Flats", (("Suicune", 60, "old tide gauge"),)),
-    "MeridianRegirockChamber": ("Tidepool Cave", (("Regirock", 60, "Drowned Gauge Station crew clear"),)),
-    "MeridianRegiceChamber": ("Coldrun Icehouse", (("Regice", 60, "Icehouse crew clear"),)),
-    "MeridianRegisteelChamber": ("Wrackyard", (("Registeel", 60, "Wrackyard crew clear"),)),
-    "MeridianGullsRestHeights": ("Gull's Rest Heights", (("Cresselia", 65, "full-moon survey"),)),
-    "MeridianNewmoonIslet": ("Newmoon Islet", (("Darkrai", 65, "Lunar Feather after the Cresselia sighting"),)),
-    "MeridianVictoryStrait": ("Victory Strait", (("Latias", 65, "restoration, west of the sand ring"),)),
-    "MeridianRoute16FerryRun": ("Ferry Run", (("Latios", 65, "restoration, beside the middle sandbar"),)),
+    "MeridianColdrunPass": ("Coldrun Pass", (("Articuno", 70, "outlet falls gauge"),)),
+    "MeridianCopperline": ("Copperline", (("Zapdos", 70, "lookout gauge"),)),
+    "MeridianKilnRoad": ("Kiln Road", (("Moltres", 70, "kiln gauge"), ("Entei", 60, "after the Moltres sighting"))),
+    "MeridianFoghornWalk": ("Foghorn Walk", (("Raikou", 70, "fog signal gauge"),)),
+    "MeridianSedgeFlats": ("Sedge Flats", (("Suicune", 70, "old tide gauge"),)),
+    "MeridianRegirockChamber": ("Tidepool Cave", (("Regirock", 70, "Drowned Gauge Station crew clear"),)),
+    "MeridianRegiceChamber": ("Coldrun Icehouse", (("Regice", 70, "Icehouse crew clear"),)),
+    "MeridianRegisteelChamber": ("Wrackyard", (("Registeel", 70, "Wrackyard crew clear"),)),
+    "MeridianGullsRestHeights": ("Gull's Rest Heights", (("Cresselia", 75, "full-moon survey"),)),
+    "MeridianNewmoonIslet": ("Newmoon Islet", (("Darkrai", 75, "Lunar Feather after the Cresselia sighting"),)),
+    "MeridianVictoryStrait": ("Victory Strait", (("Latias", 75, "restoration, west of the sand ring"),)),
+    "MeridianRoute16FerryRun": ("Ferry Run", (("Latios", 75, "restoration, beside the middle sandbar"),)),
 }
 OLD_PAIR_SOURCES = {
     "MeridianTrenchHollow": ("Trench Hollow in Hush Trench", "Kyogre"),
@@ -436,7 +436,7 @@ def script_sources(game, source_stages, item_requirements, starters, order):
         if path.parent.name in OLD_PAIR_SOURCES:
             site, name = OLD_PAIR_SOURCES[path.parent.name]
             label = f"{path.parent.name}_{name}"
-            level = 70
+            level = 80
             clue = "after Iona's Gull's Rest debrief"
             encounter = re.search(rf"(?m)^script {label} \{{\n([\s\S]*?)^\}}", script)
             if (encounter is None or f"setwildbattle(SPECIES_{name.upper()}, {level})" not in encounter[1]

@@ -20,7 +20,7 @@ script MeridianNewmoonIslet_Darkrai {
         if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {
             setrespawn(HEAL_LOCATION_MERIDIAN_GULLS_REST)
         }
-        setwildbattle(SPECIES_DARKRAI, 65)
+        setwildbattle(SPECIES_DARKRAI, 75)
         special(MeridianSurveyMarkWildFateful)
         call(MeridianSurvey_StationaryBattle)
         if (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 3) {

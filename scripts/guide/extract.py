@@ -1656,9 +1656,9 @@ def extract_all(
             })
     # The Old Pair and the Manaphy Egg (postgame)
     gifts_list += [
-        {"species_key": "KYOGRE", "method": "Postgame encounter in Trench Hollow, the cave mouth in Hush Trench (Lv. 70; returns until caught; leaves Blue Orb after capture)",
+        {"species_key": "KYOGRE", "method": "Postgame encounter in Trench Hollow, the cave mouth in Hush Trench (Lv. 80; returns until caught; leaves Blue Orb after capture)",
          "map": "MeridianTrenchHollow", "map_name": "Trench Hollow (Kyogre)", "badge": 9, "spoiler": True},
-        {"species_key": "GROUDON", "method": "Postgame encounter in Quarry Deep, the cavern on Old Quarry Road (Lv. 70; returns until caught; leaves Red Orb after capture)",
+        {"species_key": "GROUDON", "method": "Postgame encounter in Quarry Deep, the cavern on Old Quarry Road (Lv. 80; returns until caught; leaves Red Orb after capture)",
          "map": "MeridianQuarryDeep", "map_name": "Quarry Deep (Groudon)", "badge": 9, "spoiler": True},
         {"species_key": "MANAPHY", "method": "Manaphy Egg on the Farwater Shoals (keep a party slot open)",
          "map": "MeridianRoute17FarwaterShoals", "map_name": "Farwater Shoals", "badge": 9, "spoiler": True},
@@ -1666,7 +1666,7 @@ def extract_all(
     # Rayquaza (Cloudbreak Summit, up the stairs from the Headland Ledge terrace)
     gifts_list.append({
         "species_key": "RAYQUAZA",
-        "method": "Optional encounter on Cloudbreak Summit, up the stairs from the Headland Ledge terrace (Lv. 65 pre-League; returns Lv. 70 post-HoF)",
+        "method": "Optional encounter on Cloudbreak Summit, up the stairs from the Headland Ledge terrace (Lv. 65 pre-League; returns Lv. 80 post-HoF)",
         "map": "MeridianCloudbreakSummit",
         "map_name": "Cloudbreak Summit",
         "badge": 8,
