@@ -1550,7 +1550,7 @@ def extract_all(
                 referenced.add(m["species_key"])
         for tlist in map_trainers.values():
             for t in tlist:
-                for m in t["party"]:
+                for m in t["party"] + [m for r in t.get("rematches", []) for m in r.get("party", [])]:
                     referenced.add(m["species_key"])
         for sp_k in sorted(referenced):
             if sp_k not in species_by_key:
@@ -1564,7 +1564,8 @@ def extract_all(
     used_by: dict[str, list] = {}
     for tlist in map_trainers.values():
         for t_ in tlist:
-            for m in t_["party"]:
+            # Rematch tiers can bring species the first battle doesn't (Wailmer -> Wailord).
+            for m in t_["party"] + [m for r in t_.get("rematches", []) for m in r.get("party", [])]:
                 if m["species_key"] in species_by_key:
                     continue
                 lst = used_by.setdefault(m["species_key"], [])

@@ -93935,3 +93935,471 @@ index 612f3b6..5906cd0
  };
  
  static const struct SpriteFrameImage sPicTable_Liza[] = {
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 26df48c1..98a2e949 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -4617,35 +4617,35 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Magnezone
+-Level: 73
++Level: 75
+ Ability: Sturdy
+ - Discharge
+ - Flash Cannon
+ - Thunder Wave
+ 
+ Skarmory
+-Level: 72
++Level: 74
+ Ability: Sturdy
+ - Steel Wing
+ - Drill Peck
+ - Spikes
+ 
+ Aggron @ Hard Stone
+-Level: 74
++Level: 76
+ Ability: Rock Head
+ - Iron Head
+ - Rock Slide
+ - Earthquake
+ 
+ Bronzong @ Leftovers
+-Level: 74
++Level: 76
+ Ability: Levitate
+ - Gyro Ball
+ - Extrasensory
+ - Iron Defense
+ 
+ Excadrill @ Life Orb
+-Level: 75
++Level: 77
+ Ability: Mold Breaker
+ - Earthquake
+ - Metal Claw
+@@ -4662,7 +4662,7 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Sableye
+-Level: 72
++Level: 74
+ Ability: Keen Eye
+ - Fake Out
+ - Foul Play
+@@ -4670,28 +4670,28 @@ Ability: Keen Eye
+ - Recover
+ 
+ Banette
+-Level: 72
++Level: 74
+ Ability: Insomnia
+ - Shadow Ball
+ - Sucker Punch
+ - Will-O-Wisp
+ 
+ Dusclops @ Eviolite
+-Level: 73
++Level: 75
+ Ability: Pressure
+ - Night Shade
+ - Will-O-Wisp
+ - Shadow Sneak
+ 
+ Mismagius @ Wise Glasses
+-Level: 73
++Level: 75
+ Ability: Levitate
+ - Shadow Ball
+ - Power Gem
+ - Mystical Fire
+ 
+ Dusknoir @ Sitrus Berry
+-Level: 74
++Level: 76
+ Ability: Pressure
+ - Shadow Punch
+ - Ice Punch
+@@ -4708,35 +4708,35 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Mawile
+-Level: 74
++Level: 76
+ Ability: Intimidate
+ - Play Rough
+ - Iron Head
+ - Crunch
+ 
+ Azumarill @ Leftovers
+-Level: 75
++Level: 77
+ Ability: Huge Power
+ - Play Rough
+ - Aqua Tail
+ - Superpower
+ 
+ Clefable
+-Level: 75
++Level: 77
+ Ability: Magic Guard
+ - Moonblast
+ - Moonlight
+ - Psychic
+ 
+ Gardevoir @ Twisted Spoon
+-Level: 76
++Level: 78
+ Ability: Trace
+ - Moonblast
+ - Psychic
+ - Calm Mind
+ 
+ Sylveon @ Pixie Plate
+-Level: 77
++Level: 79
+ Ability: Cute Charm
+ - Moonblast
+ - Light Screen
+@@ -4752,35 +4752,35 @@ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+ Altaria
+-Level: 73
++Level: 75
+ Ability: Natural Cure
+ - Dragon Pulse
+ - Moonblast
+ - Cotton Guard
+ 
+ Flygon
+-Level: 74
++Level: 76
+ Ability: Levitate
+ - Dragon Claw
+ - Earthquake
+ - Crunch
+ 
+ Haxorus @ Focus Sash
+-Level: 75
++Level: 77
+ Ability: Mold Breaker
+ - Dragon Claw
+ - Crunch
+ - Scary Face
+ 
+ Dragonite @ Lum Berry
+-Level: 76
++Level: 78
+ Ability: Inner Focus
+ - Dragon Rush
+ - Hurricane
+ - Aqua Tail
+ 
+ Salamence @ Dragon Fang
+-Level: 76
++Level: 78
+ Ability: Intimidate
+ - Dragon Claw
+ - Headbutt
+@@ -6286,44 +6286,44 @@ Music: Female
+ Items: Full Restore
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper
+-Level: 75
++Politoed
++Level: 76
+ Ability: Drizzle
+-- Air Slash
+-- Water Pulse
+-- Tailwind
+-- Protect
++- Hydro Pump
++- Ice Beam
++- Hypnosis
++- Earth Power
+ 
+ Lanturn
+-Level: 75
++Level: 76
+ Ability: Volt Absorb
+ - Discharge
+ - Surf
+ - Confuse Ray
+ 
+ Drednaw
+-Level: 76
++Level: 77
+ Ability: Swift Swim
+ - Liquidation
+ - Rock Slide
+ - Crunch
+ 
+ Kingdra @ Scope Lens
+-Level: 76
++Level: 77
+ Ability: Sniper
+ - Dragon Pulse
+ - Surf
+ - Ice Beam
+ 
+ Lapras @ Sitrus Berry
+-Level: 77
++Level: 78
+ Ability: Water Absorb
+ - Ice Beam
+ - Surf
+ - Body Slam
+ 
+ Metagross @ Life Orb
+-Level: 79
++Level: 80
+ Ability: Clear Body
+ - Meteor Mash
+ - Zen Headbutt
+@@ -8338,12 +8338,8 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Horsea
+ Level: 31
+ 
+-Pelipper
++Octillery
+ Level: 33
+-Ability: Drizzle
+-- Water Pulse
+-- Wing Attack
+-- Quick Attack
+ 
+ === TRAINER_MERIDIAN_OLIN_GLACIER ===
+ Name: OLIN
+@@ -8356,12 +8352,8 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Kingdra
+ Level: 45
+ 
+-Pelipper
++Octillery
+ Level: 47
+-Ability: Drizzle
+-- Surf
+-- Air Slash
+-- Protect
+ 
+ === TRAINER_MERIDIAN_OLIN_CHAMPION ===
+ Name: OLIN
+@@ -8374,12 +8366,8 @@ AI: Check Bad Move / Try To Faint / Check Viability
+ Kingdra
+ Level: 56
+ 
+-Pelipper
++Octillery
+ Level: 58
+-Ability: Drizzle
+-- Surf
+-- Air Slash
+-- Protect
+ 
+ === TRAINER_MERIDIAN_FOGHORN_ALBA_DOCK ===
+ Name: ALBA
+@@ -8389,12 +8377,8 @@ Gender: Female
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper
++Wailmer
+ Level: 31
+-Ability: Drizzle
+-- Water Pulse
+-- Wing Attack
+-- Protect
+ 
+ Seaking
+ Level: 33
+@@ -8408,12 +8392,8 @@ Gender: Female
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper
++Wailord
+ Level: 45
+-Ability: Drizzle
+-- Surf
+-- Air Slash
+-- Protect
+ 
+ Seaking
+ Level: 47
+@@ -8427,12 +8407,8 @@ Gender: Female
+ Music: Swimmer
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper
++Wailord
+ Level: 56
+-Ability: Drizzle
+-- Surf
+-- Air Slash
+-- Protect
+ 
+ Seaking
+ Level: 58
+@@ -14960,11 +14936,11 @@ Gender: Male
+ Music: Male
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper
++Swanna
+ Level: 63
+ Ability: Keen Eye
+-- Surf
+ - Hurricane
++- Hydro Pump
+ - Roost
+ - Tailwind
+ 
+@@ -18395,12 +18371,8 @@ Music: Hiker
+ Horsea
+ Level: 26
+ 
+-Pelipper
++Octillery
+ Level: 26
+-Ability: Keen Eye
+-- Water Pulse
+-- Wing Attack
+-- Quick Attack
+ 
+ === TRAINER_MERIDIAN_LEDA ===
+ Name: LEDA
+@@ -18605,12 +18577,12 @@ Music: Male
+ Items: Hyper Potion / Hyper Potion
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Mystic Water
++Swanna @ Mystic Water
+ Level: 45
+ Ability: Keen Eye
+ - Air Slash
+-- Water Pulse
+-- U-turn
++- Bubble Beam
++- Roost
+ - Tailwind
+ 
+ Corviknight @ Rocky Helmet
+@@ -18872,7 +18844,7 @@ Music: Aqua
+ Graveler
+ Level: 28
+ 
+-Pelipper
++Quagsire
+ Level: 28
+ 
+ === TRAINER_MERIDIAN_SLUICE_ARDEN ===
+@@ -19018,11 +18990,8 @@ Pic: Swimmer F
+ Gender: Female
+ Music: Swimmer
+ 
+-Pelipper
++Wailmer
+ Level: 26
+-Ability: Keen Eye
+-- Water Pulse
+-- Wing Attack
+ 
+ Goldeen
+ Level: 27
+@@ -19236,7 +19205,7 @@ Ability: Guts
+ - Leer
+ - Focus Energy
+ 
+-Wingull
++Wooper
+ Level: 16
+ 
+ === TRAINER_MERIDIAN_PUMP_ETTA ===
+@@ -19604,7 +19573,7 @@ Level: 27
+ Aron
+ Level: 27
+ 
+-Pelipper
++Corphish
+ Level: 27
+ 
+ === TRAINER_MERIDIAN_WRACKYARD_BRYN ===
+@@ -20039,13 +20008,12 @@ Ability: Volt Absorb
+ - Confuse Ray
+ - Aqua Ring
+ 
+-Pelipper @ Sitrus Berry
++Mantine @ Sitrus Berry
+ Level: 45
+-Ability: Drizzle
+ - Surf
+ - Air Slash
+ - Roost
+-- Tailwind
++- Confuse Ray
+ 
+ === TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_01 ===
+ Name: RAFE
+@@ -20379,13 +20347,12 @@ Ability: Snow Warning
+ - Ice Shard
+ - Aurora Veil
+ 
+-Pelipper @ Sitrus Berry
++Mantine @ Sitrus Berry
+ Level: 53
+-Ability: Drizzle
+-- Surf
+-- Hurricane
++- Hydro Pump
++- Air Slash
+ - Roost
+-- Tailwind
++- Ice Beam
+ 
+ 
+ === TRAINER_MERIDIAN_COPPERLINE_LIS ===
+@@ -22100,13 +22067,13 @@ Gender: Female
+ Music: Female
+ AI: Check Bad Move / Try To Faint / Check Viability
+ 
+-Pelipper @ Damp Rock
++Politoed @ Damp Rock
+ Level: 77
+ Ability: Drizzle
+-- Surf
+-- Hurricane
+-- Tailwind
+-- Roost
++- Hydro Pump
++- Ice Beam
++- Hypnosis
++- Earth Power
+ 
+ Lanturn
+ Level: 77
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 98a2e949..120f00f6 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -14940,7 +14940,7 @@ Swanna
+ Level: 63
+ Ability: Keen Eye
+ - Hurricane
+-- Hydro Pump
++- Surf
+ - Roost
+ - Tailwind
+ 
+@@ -20013,7 +20013,7 @@ Level: 45
+ - Surf
+ - Air Slash
+ - Roost
+-- Confuse Ray
++- Bubble Beam
+ 
+ === TRAINER_MERIDIAN_LENGTH_TOWER_4F_WATCH_01 ===
+ Name: RAFE
