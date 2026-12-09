@@ -84,7 +84,7 @@ These are the latest category scores per map, collected from every category tabl
 | Copperhold Gym (Halda's Relay Hall) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-1-gyms-and-fogwatch-2026-12-08) |
 | Copperline | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-copperline-saddle-mounds-and-band-2026-12-02) |
 | Windbreak Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
-| Windbreak Mast Yard | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
+| Windbreak Mast Yard | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Windbreak Mast Cable Gallery | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
 | Windbreak Mast Deck | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-2-windbreak-mast-2026-12-04) |
 | Windbreak Watch House | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -96,22 +96,22 @@ These are the latest category scores per map, collected from every category tabl
 | Signal Tower 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](MAP_AUDIT_ARCHIVE.md#claudes-review-of-sols-phase-4-audit-2026-11-26) |
 | Signal Tower 3F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Signal Tower 4F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
-| Cloudstep Path | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-re-review-neons-full-blind-pass-2026-12-03) |
-| Sleetfold Village | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-fb57-sleetfold-back-wall-and-the-lone-tree-tips-2026-12-07) |
+| Cloudstep Path | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
+| Sleetfold Village | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Sleetfold Clinic | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-fb19-icehouse-gauges-sleetfold-counter-and-cabin-props-2026-12-05) |
 | Sleetfold House 1 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Sleetfold House 2 | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
 | Sleetfold Shepherd's House | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
-| Storm Station 1F | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-story-stakes-staged-tiles-copperhold-and-storm-station-1f-2026-12-08) |
+| Storm Station 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Storm Station 2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
-| Frostline Trail | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-length-pass-slice-3-sleetfold-frostline-and-the-storm-station-2026-12-04) |
+| Frostline Trail | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Coldrun Gym (Petra's Frozen Intake) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb25-coldrun-gym-petras-frozen-intake-2026-12-05) |
 | Coldrun Gym cellar | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb25-coldrun-gym-petras-frozen-intake-2026-12-05) |
-| Moor Road | 9 | 8 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
+| Moor Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
 | Coldrun Icehouse | 9 | 9 | 9 | 9 | 9 | — | — | 8 | [review](#claude-review-fb19-icehouse-gauges-sleetfold-counter-and-cabin-props-2026-12-05) |
-| Coldrun Pass tunnel | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
+| Coldrun Pass tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Crown Landing | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Hush Trench | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-hush-trench-edges-2026-12-02) |
 | Drowned Gauge Station 1F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-shutter-plaques-2026-12-03) |
@@ -156,7 +156,7 @@ These are the latest category scores per map, collected from every category tabl
 | Crown Landing battle hall | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing House A | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
 | Crown Landing House B | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-21-sols-rewards-and-interior-drafts-2026-12-02) |
-| Salvage Barge Cabin | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 9 | [review](#claude-review-fb19-icehouse-gauges-sleetfold-counter-and-cabin-props-2026-12-05) |
+| Salvage Barge Cabin | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 
 Some smaller interiors were scored as one overall number before category ratings existed, such as several clinics and houses. Every one of them is at 8 or above, according to the [8/10 gate review](MAP_AUDIT_ARCHIVE.md#shipping-records-and-the-810-gate-2026-11-20). Give each one a category row the next time it changes.
 
@@ -2122,4 +2122,17 @@ Vic asked for the final map polish (every 8 to 9). Batch 1 closes the V 8s that 
 - **Checks.** `save_lock.py write` refreshed the walkability rows for these maps. The other entries it added (story flags, kickoff flag, story-stakes IDs) are additions from FB73–FB79. `check` passes. `validate-content.py` passes 181 maps with only the old advisories.
 - **mGBA.** Fourteen captures cover all eight Wrackford rooms, the Copperhold landing, the Reedbud hall and terrace, the Tutor House and the Fogwatch shore. Continue in Highmoor and Reedbud returns the player to the Gym entrance, so the Highmoor maze art was checked on the layout render. Its collision didn't change.
 - **Still 8 in this group:** Cinder Gym B1F V. The Lavaridge set's only props are the warp vents and the low walls, and the walls would seal pockets. It's held for a later idea.
+
+## Claude review: final polish, batch 2, Act 3 outdoors and rewards (2026-12-08)
+
+Batch 2 of the final polish. Reviewed on RELEASE=1 ROM `53ea5a5f…` (`.local/qa/claude-polish/b2/`). Every rim and ledge piece is a native pairing found in Emerald's own layouts.
+
+- **Windbreak Mast Yard (V and R 8 → 9).** The south lawn is now a lower terrace. Two General ledge runs (`0D5`, `087` ×3, `0D6`) cross it at row 17, at x 8–12 and x 17–21, so the yard reads as a step above the lawn. The road stays open at x 13–15. Joss and Neve face along row 16, so their sight lines don't touch the ledges. A hidden Smooth Rock at (2,19) in the west pocket joins the Damp Rock as a weather-rock pair.
+- **Cloudstep Path (V 8 → 9).** The east mesa is no longer a box. The upper crag now steps down into the terrace's north-west corner (x 60–64, rows 4–7). The new rim uses `2D3`/`2E1` and Sootopolis's own inner corner `2E2` at (64,7), and the crag fill was solved against native pairs. Twelve terrace cells are now crag. Siv, Yara, Maeve, Leif, Sonja, the cairn and both stairs are all still reachable. Yara's up-and-down walk now stops at row 8.
+- **Frostline Trail (V 8 → 9).** The bottom rim bulges one row into the meadow at x 38–46, stepping down with `2D4` over `2E0` and back up with `2D3` over `2E2`, the way Sootopolis steps its rims. Signe (29–30, 20), Nils and the stairs are untouched. The only non-native pairs are rock against grass, which native Sootopolis maps never have.
+- **Moor Road (V, N and G 8 → 9).** The blind pass gave N 8 and G 8 for the rock grid and the square fenced pond, and both were replaced in job B. The last V note was busy grass. Single flowers were thinned, and tall-grass spurs, holes and fragments under 6 cells were merged in the central moor (26 cells). The road, the seams, the events and every sight line are unchanged.
+- **Coldrun Pass tunnel (V and G 8 → 9).** After job B's stepped walls, alcoves and spur, the last thing that didn't read as native was the boulder count. Four lone boulders were removed, at (5,6), (16,9), (20,11) and (3,11). Those cells are now open, and none is in a trainer's sight line.
+- **Sleetfold Village, Storm Station 1F and Salvage Barge Cabin (R 8 → 9).** Each has a hidden item: a Moomoo Milk in the west sheep fold (12,23), a Cell Battery in the station's lower corridor (18,11), and a Pearl String in the cabin's bin (12,8). The four new hidden-item flags are `0x9E2`–`0x9E5` in the story flag bank. They're additions only, and the save lock lists them. The bin pickup was verified in mGBA: the Pearl String message shows, and flag `0x9E5` is set.
+- **Checks.** `save_lock.py` was refreshed: the four flags plus walkability rows for Cloudstep, Frostline and the tunnel. The validator passes 181 maps. mGBA captures cover the Mast Yard, Cloudstep, Frostline, Moor Road, the tunnel, Sleetfold's fold and the Station corridor.
+- **Still 8 here:** Coldrun Pass V. The lower slab's straight south face uses the custom grass-tuft face tiles, and there's no native step pair for them. It's held.
 

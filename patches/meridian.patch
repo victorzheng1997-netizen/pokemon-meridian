@@ -94412,3 +94412,17 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  #define FLAG_MERIDIAN_MASTER_BALL_RECEIVED                       0x9E0
 +#define FLAG_MERIDIAN_POSTGAME_KICKOFF_SEEN                      0x9E1 // Run note 81: MOM and rival at the Crown Landing POKéMON CENTER after the credits
  #define FLAG_ITEM_MERIDIAN_RED_ORB                               0x9D6 // FB59: Red Orb in Quarry Deep, shown after Groudon is caught
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -1821,6 +1821,10 @@
+ #define MERIDIAN_STORY_FLAGS_BYTES ((MERIDIAN_STORY_FLAGS_END - MERIDIAN_STORY_FLAGS_START + 1) / 8)
+ #define FLAG_MERIDIAN_MASTER_BALL_RECEIVED                       0x9E0
+ #define FLAG_MERIDIAN_POSTGAME_KICKOFF_SEEN                      0x9E1 // Run note 81: MOM and rival at the Crown Landing POKéMON CENTER after the credits
++#define FLAG_HIDDEN_ITEM_MERIDIAN_SLEETFOLD_MOOMOO_MILK          0x9E2 // Final polish: hidden in the west sheep fold
++#define FLAG_HIDDEN_ITEM_MERIDIAN_MAST_YARD_SMOOTH_ROCK          0x9E3 // Final polish: hidden on the Mast Yard south lawn
++#define FLAG_HIDDEN_ITEM_MERIDIAN_STORM_STATION_CELL_BATTERY     0x9E4 // Final polish: hidden in the Storm Station 1F corridor
++#define FLAG_HIDDEN_ITEM_MERIDIAN_BARGE_CABIN_PEARL_STRING       0x9E5 // Final polish: hidden in the Salvage Barge cabin bin
+ #define FLAG_ITEM_MERIDIAN_RED_ORB                               0x9D6 // FB59: Red Orb in Quarry Deep, shown after Groudon is caught
+ #define FLAG_ITEM_MERIDIAN_BLUE_ORB                              0x9D7 // FB59: Blue Orb in Trench Hollow, shown after Kyogre is caught
+ #define FLAG_ITEM_MERIDIAN_TIDETOP_PP_UP                                 0x9D8 // FB61: visible PP Up
