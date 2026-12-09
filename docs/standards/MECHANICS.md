@@ -1,6 +1,6 @@
 # Mechanics and battle accuracy standards
 
-Moved verbatim from `AGENTS.md` on 2026-11-26 to keep the always-loaded file short. Read this before any mechanics, trainer, encounter, balance or pacing work, and include it in subagent briefs for that work.
+Read this before any mechanics, trainer, encounter, balance or pacing work, and include it in subagent briefs for that work.
 
 ## Mandatory Pokémon mechanics and battle accuracy standards
 

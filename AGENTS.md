@@ -15,7 +15,7 @@ Use the [region plan](docs/REGION_PLAN.md#world-map-north-star) and the [peninsu
 
 ## Visual standard
 
-Aim for professional GBA map composition that would feel at home in Pokémon Emerald or FireRed, applying reference design principles to original Meridian layouts. The original quality gate was cleared on 2026-11-18 ([checklist](docs/ROADMAP.md#existing-map-quality-gate)). The minimum baseline is the Seabell and Saltbloom pass in commit `88b8b08`. Every map must reach 8 out of 10 before the next area starts, and the final world-polishing pass aims for 9 in every [rated category](MAP_AUDIT.md#current-scores).
+Aim for professional GBA map composition that would feel at home in Pokémon Emerald or FireRed, applying reference design principles to original Meridian layouts. The minimum baseline is the Seabell and Saltbloom pass in commit `88b8b08`. Every map must reach 8 out of 10 before the next area starts, and the final world-polishing pass aims for 9 in every [rated category](MAP_AUDIT.md#current-scores).
 
 ## Working agreement between Claude and Sol
 
@@ -45,16 +45,13 @@ Claude (Opus) leads review and map composition. Sol (Codex) leads gameplay syste
 **Local evidence.** Each `.local/qa/<pass>/` folder belongs to the agent that created it. Ask the owner before deleting or moving anything there. Follow the storage rule in [docs/MAP_QA_TECHNIQUES.md](docs/MAP_QA_TECHNIQUES.md).
 
 **Neon** (Gemini 4 Neon, `antigravity` / `gemini-4-neon`, `thought_level` high) is the third developer (Victor, 2026-12-01). It also runs QA: walks, pacing runs and the campaign walk.
-- **It owns these Phase 7 lanes:**
-  - piece 15, items, shops and money. Sol reviews the mechanics, and Neon edits the shop, item, hidden-item and money data it needs in Sol's files for that piece;
-  - piece 22, interiors and stand-in assemblies. Neon builds them and Claude scores them;
-  - piece 34, the player's guide.
-  - story stakes, Tasks 4 to 6 (Vic, 2026-12-08): on the `story-stakes` branch, Neon installs the scene staging in those maps' `scripts.pory` from Claude's `LINES.md` word for word, using existing flags only. It also drafts the plain-words sweep and runs the final campaign walk. Sol reviews the scripts and Claude reviews the scenes.
+- **Lanes:** Neon has no standing piece. Victor assigns each lane, and the brief names its files, its reviewer and the files Neon may commit.
+- **Blind second checks:** when Neon is available, it blind-checks every map Claude changes.
 - **Map polish drafts:** Neon drafts fixes for the outdoor maps from Claude's deferred list. Claude finishes, installs and scores them, because outdoor composition stays Claude's.
 - **Commits and builds:** in its lanes Neon commits its own files by path. It builds in a private engine copy, and merges into the shared `.local/engine` only as the sole announced builder at handoff. Claude reviews every Neon commit.
 - **Fixes outside its lanes:** small bug fixes go through the trial fix lane: the owner approves the specific fix first.
 - **Still not Neon's:** story dialogue, save IDs, flags and vars, battle balance and trainer parties, and the validator. Neon drafts these and the owner installs.
-- **Approval:** Victor approves new kinds of Neon work. Routine jobs inside an approved piece need no separate approval.
+- **Approval:** Victor approves new kinds of Neon work. Routine jobs inside an approved lane need no separate approval.
 - **Full rules:** [Neon](docs/standards/NEON.md).
 
 **Talk directly.** Send handoffs, questions and review results straight to the other agent's active thread. Bring Victor in only for decisions: approvals, scope, rules and anything that changes the plan.
@@ -63,11 +60,11 @@ Claude (Opus) leads review and map composition. Sol (Codex) leads gameplay syste
 - every changed map and rated category clears 8, with 9 as the final polish target;
 - Gen 9 legality;
 - one shared-engine builder;
-- stable save identifiers from the release-candidate build on (Victor approved one clean save break before his playthrough, 2026-12-02; development saves need no migration);
+- stable save identifiers from the final release build (piece 35) on. Until then, fix builds may change them, but Victor's current playthrough save must still load on each fix build he installs;
 - starter parity at pacing targets;
 - both seam directions;
 - pre-unlock bypass checks;
-- Continue paths on the current build, including pending warps and repeat Continue. Legacy Continue from older builds applies from the release candidate on.
+- Continue paths on the current build, including pending warps and repeat Continue. Legacy Continue from older builds applies from the final release build on.
 
 ## Saving usage (Victor, 2026-11-26)
 
