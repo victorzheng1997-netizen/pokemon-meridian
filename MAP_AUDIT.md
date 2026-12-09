@@ -119,7 +119,7 @@ These are the latest category scores per map, collected from every category tabl
 | Drowned Gauge Station B2F | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-drowned-gauge-shutter-plaques-2026-12-03) |
 | Victory Strait | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 8 | [review](#claude-review-piece-20-act-3-fields-houses-and-the-strait-beach-2026-12-03) |
 | Victory Road 1F | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
-| Victory Road Depths | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-fb56-victory-road-depths-2026-12-07) |
+| Victory Road Depths | 9 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-3-victory-road-depths-and-the-held-8s-2026-12-08) |
 | Headland Ledge | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-victory-road-1f-and-headland-ledge-edges-2026-12-03) |
 | Cloudbreak Summit | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-cloudbreak-summit-rayquazas-map-2026-12-07) |
 | Victory Road Upper | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-victory-road-upper-corners-2026-12-03) |
@@ -2135,4 +2135,20 @@ Batch 2 of the final polish. Reviewed on RELEASE=1 ROM `53ea5a5f…` (`.local/qa
 - **Sleetfold Village, Storm Station 1F and Salvage Barge Cabin (R 8 → 9).** Each has a hidden item: a Moomoo Milk in the west sheep fold (12,23), a Cell Battery in the station's lower corridor (18,11), and a Pearl String in the cabin's bin (12,8). The four new hidden-item flags are `0x9E2`–`0x9E5` in the story flag bank. They're additions only, and the save lock lists them. The bin pickup was verified in mGBA: the Pearl String message shows, and flag `0x9E5` is set.
 - **Checks.** `save_lock.py` was refreshed: the four flags plus walkability rows for Cloudstep, Frostline and the tunnel. The validator passes 181 maps. mGBA captures cover the Mast Yard, Cloudstep, Frostline, Moor Road, the tunnel, Sleetfold's fold and the Station corridor.
 - **Still 8 here:** Coldrun Pass V. The lower slab's straight south face uses the custom grass-tuft face tiles, and there's no native step pair for them. It's held.
+
+## Claude review: final polish, batch 3, Victory Road Depths and the held 8s (2026-12-08)
+
+Reviewed on RELEASE=1 ROM `4a8a0ae5…` (FB80, `.local/qa/claude-fb80/`).
+
+- **Victory Road Depths (T 8 → 9).** There are three new rock groups on the plain floors: at (34,19) and (35,18) in the east column, at (29,24) and (30,25) in the south band, and at (12,26) in the west hall. The blocked ones are (34,19) and (29,24), and none is on a trainer's sight line or a route. Native Victory Road keeps its lower floor plain and gets its floor variety from raised `211` tiers, so rock groups were the faithful fix here. N stays 8: the optional west loop is by design.
+- **Held at 8, each with a reason:**
+  - **Victory Road 1F N.** The fix is a pointer sign at the gallery foot, but native caves have no signposts, so it would cost G. Vic's call.
+  - **Cloudbreak Summit T and G.** The summit set's two rim pieces (`204`, `205`) read the same at camera scale, so a real second rim variant and a fallen pillar need new tile art. G is new art by design.
+  - **Coldrun Pass V.** There's no native step pair for the grass-tuft face tiles (batch 2).
+  - **Cinder Gym B1F V.** The Lavaridge set has no free-standing prop that isn't a warp vent (batch 1).
+  - **Victory Strait N and G, Route 16 Ferry Run G, Route 17 Farwater T and G.** These need the side-by-side check against native sea-route sheets that the earlier reviews named. That's next.
+  - **Salvage rig T and W.** The square silhouette needs native inward rail corners.
+  - **Gull's Rest Rematch Hall N, Coldrun Icehouse G and the Sluice field office G.** Their reasons were never recorded. They need a fresh walk before any change.
+  - **Headland Ledge G and Victory Road Upper G.** These are the sky-edge joins and the dais crystals, which have no native counterpart.
+  - **Accepted by Vic as native-fidelity 8s (2026-12-03):** Drowned Gauge B1F and B2F, the Regi chambers, the League chambers, and the Clay Ridges Gate and Rest Hut.
 
