@@ -15,15 +15,15 @@ Pokémon Meridian is built on the Emerald engine (`pokeemerald-expansion`), so i
   - The Wingull went silent at 05:40 on the first morning, including your rival's Wingull, Pip.
   - The sky darkens town by town as you race from Bellmouth City through Wrackford Port, Copperhold City, Highmoor's Signal Tower and the Storm Station to Hush Trench.
   - At Hush Trench you pull the switch, and Rayquaza comes down to calm the storm.
-- **A harbor company, not a villain team:** Sluice Reclamation thinks it is protecting the boats. <!-- art: trainer aqua_admin_m -->
+- **A harbor company, not a villain team:** Sluice Reclamation, whose boss believes he is protecting the boats. <!-- art: trainer aqua_admin_m -->
   - It is a harbor engineering firm run by Director Marlow Vane.
   - Its crew wear Emerald's Team Aqua uniforms (male and female). Rusk the foreman uses the Aqua Admin portrait, and Vane uses Archie's art.
   - The game never calls them Team Aqua.
-- **Original rival:** Rowan or Marin, with you through the story and the postgame. <!-- art: trainer may -->
+- **Original rival:** Rowan or Marin, who shows up across the story and the postgame. <!-- art: trainer may -->
   - Your rival uses the other protagonist's art: **Rowan** if you play as a girl, **Marin** if you play as a boy.
 - **Optional side routes:** Five extra paths with TMs, Pokémon and shortcuts. <!-- art: item town_map -->
   - **Lantern Tunnel**, **Reedwater Loop**, **Old Quarry Road**, **Moor Road** and a postgame sea route.
-  - They branch off the main road. The main journey stays simple and is never blocked by them.
+  - They branch off the main road, and the main journey stays simple.
 
 ## Generation 9 battle mechanics and documented exceptions
 
@@ -56,10 +56,10 @@ Meridian uses **Generation 9 battle rules** inside the classic GBA look.
   - Works for all three Seabell starters (**Turtwig**, **Fennekin** and **Froakie**), both your first pick and the two Larch gives you later.
   - Also works for the Hoenn starters at Reedcross.
   - The hidden abilities are Shell Armor, Magician, Protean, Unburden, Speed Boost and Swift Swim.
-- **Battle Bond Greninja:** Your own Seabell Froakie can become Ash-Greninja. <!-- art: mon greninja_battle_bond -->
+- **Battle Bond Greninja:** Your own Seabell Froakie evolves into Battle Bond Greninja. <!-- art: mon greninja_battle_bond -->
   - Only your original Froakie, and only if it has Protean as Frogadier.
   - It uses the **Gen 7 Ash-Greninja transformation**, not Gen 9's stat boost.
-- **Mudkip-line Swift Swim:** Mudkip, Marshtomp and Swampert get Swift Swim as their hidden ability. <!-- art: mon mudkip -->
+- **Mudkip-line Swift Swim:** Mudkip, Marshtomp and base Swampert get Swift Swim as their hidden ability. <!-- art: mon mudkip -->
   - It replaces Damp, so the whole line shares Mega Swampert's rain ability.
 - **Faster repeat wins:** Beating the League again skips the credits. <!-- art: item rare_candy -->
 - **Cinder Gym vents:** A vent launches you straight up onto the spot above it. <!-- art: item max_repel -->
@@ -78,7 +78,7 @@ Meridian uses **Generation 9 battle rules** inside the classic GBA look.
 - **DexNav:** Search for Pokémon with better moves, abilities and items. <!-- art: mon riolu; glance -->
   - You get it in Saltbloom Town after Badge 1, and it opens from the Start menu (DEXNAV).
   - Press R for a quick search. Each species has a search level that raises the odds of Egg Moves, Hidden Abilities and held items.
-  - Chain searches, and watch for rustling grass with hidden Pokémon (ORAS style).
+  - Chain searches, and watch for rustling spots with hidden Pokémon (ORAS style). They use the route's grass or Surf Pokémon.
   - It doesn't work in the Safari Zone or the Battle Frontier.
 - **No HM blockers:** No Cut, Rock Smash, Flash or Strength. Only Surf and Fly, both at Badge 5. <!-- art: item tm_water; glance -->
   - **HM02 Fly** and **HM03 Surf** are the only field moves you need.
@@ -106,7 +106,7 @@ Meridian uses **Generation 9 battle rules** inside the classic GBA look.
   - The two Seabell starters you didn't pick (Larch's Lab after Badge 4).
   - A Riolu Egg (Sleetfold Village).
   - Lapras (Crown Landing Ferry Office).
-  - Every regional Pokémon can be caught or received on one save.
+  - Every qualifying regional Pokémon can be caught or received on one save.
 - **Nine in-game trades:** Trade with people in towns across the peninsula. <!-- art: mon machamp -->
   - In Seabell Town's east cottage, trade any Pokémon (not an Egg) once for a shiny Charmander nicknamed Chartard.
   - The others are in Lantern Town, Reedcross Village, Cinder Quay, Bellmouth City, Fogwatch Village, Copperhold City, Windbreak Village and Crown Landing.
@@ -145,9 +145,10 @@ Meridian uses **Generation 9 battle rules** inside the classic GBA look.
   - Explore **Farwater Shoals**, with the **Manaphy Egg** and a **tag battle** beside your rival on the Salvage Rig.
   - It ends with **Iona's debrief**: a gift **Beldum**, **Iona's rematch** and **The Old Pair**.
   - The Old Pair are **Kyogre** in Trench Hollow and **Groudon** in Quarry Deep, both optional. They come back if you knock them out or run.
-- **Rayquaza on Cloudbreak Summit:** Battle it up the old stair from Headland Ledge. <!-- art: mon rayquaza -->
-  - It waits there before the League, and comes back after the Hall of Fame.
-- **Gull's Rest Island:** The Battle Frontier and a Rematch Hall. <!-- art: trainer arena_tycoon_greta -->
+- **Rayquaza on Cloudbreak Summit:** An optional battle up the old stair from Headland Ledge. <!-- art: mon rayquaza -->
+  - It waits there before the League.
+  - If you knock it out or run, it comes back after the Hall of Fame.
+- **Gull's Rest Island:** The Gauntlet (the Battle Frontier) and a Rematch Hall. <!-- art: item bottle_cap -->
   - All seven Emerald **Battle Frontier** facilities, across Gull's Rest Harbor and Heights.
   - Your rival (**Rowan** or **Marin**) is the Arena Tycoon.
   - A bigger **Exchange Service Corner** sells Nature Mints, Ability Capsules, Ability Patches and Bottle Caps for BP.
