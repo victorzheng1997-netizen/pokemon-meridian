@@ -408,6 +408,8 @@ Phase 7's additions (doubles, the Safari Zone, trades, gifts and daily events) a
 
 **Measured so far (updated 2026-12-06).** Vic plays at normal speed and fights every optional trainer. His Trainer Card read 2h15m at Badge 1 and 5h30m at Badge 4. At that pace the main game projected to about 12 to 16 hours, so Vic approved the [length pass](phase7/LENGTH_PASS.md) for Badges 5 to 8 (built in FB14 to FB19, about +1.5 to 2.5 hours). The eight Gym redesigns (FB22 to FB29) add more walking and juniors. The current projection is about 15 to 19 hours to the Hall of Fame, inside the target. His times at Badges 6, 7 and 8 go in the [run notes](phase7/VIC_RUN_NOTES.md) as he reports them.
 
+**Measured: Hall of Fame at 17:36 (2026-12-08, [run note 82](phase7/VIC_RUN_NOTES.md)).** That is a developer's run: Vic knew every route and puzzle, built his team from Pokémon he already wanted without hunting for them, never had to grind (the level curve was tuned to his team as he went), and got a Salamence by save edit before Victory Road. A first-time player who catches a team, explores, reads the story and loses a few battles should land at about **22 to 28 hours** to the Hall of Fame, inside Emerald's usual range.
+
 ## Expansion idea (Victor, 2026-11-30)
 
 Victor asked about an expansion: a brand-new map with new trainers, new Pokémon and a new story. **Status: idea only.** Nothing is scheduled. It would be its own phase, after Phase 7 and the friend's release.
