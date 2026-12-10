@@ -1,6 +1,6 @@
 # Release sweep plan: maps and bugs
 
-> **Status:** started 2026-12-10. Vic said go, approved all three Neon jobs (the map looks, the bot runs and the fresh-eyes playthrough) and chose to run the sweep before the code cleanup. The cleanup follows the sweep and stays small: dead files and scripts only, no game code. Vic's postgame notes feed in as they come.
+> **Status:** done 2026-12-10. The final sweep ROM is FB86 (SHA-256 `84102304…`). Started 2026-12-10. Vic said go, approved all three Neon jobs (the map looks, the bot runs and the fresh-eyes playthrough) and chose to run the sweep before the code cleanup. The cleanup follows the sweep and stays small: dead files and scripts only, no game code. Vic's postgame notes feed in as they come.
 >
 > **Sweep ROM:** FB85, RELEASE=1, from `main` `50f17d4b`: `.local/keep/builds/FB85/Meridian-FB85.gba`, SHA-256 `b9a1f983b8d0810cd2cba66984c14fa2cc700ec5eb24665185f13537f3ed54f3`. Vic has this build on his Desktop.
 >
@@ -92,7 +92,7 @@ Small evidence: look at key or failing frames only, and keep contact sheets smal
 
 **Status (2026-12-10).**
 - **Bots:** 3b found 0 confirmed bugs. The Continue bot was sampled: 6 cells on each of 161 maps, plus 266 on Breakwater. The full 46,731-cell grid would take about 13 hours, and the piece 32 softlock sweep already covers Continue.
-- **Playthrough:** 3c Act 1 is done (N-020 to N-025), and Acts 2 and 3 are next.
+- **Playthrough:** 3c Acts 1 and 2 are done (N-020 to N-029). Vic chose to skip the scripted Act 3 run (2026-12-10): he had already played and tuned Act 3. Claude checked it without battles instead, and every direction and next-step line matches the map links.
 - **Words pass:** 3d's pass fixed the item, move and Pokémon casing and two leftover Clinic wordings (`e0d388a8`). The guide sample matches the game.
 
 **3d. Words and the guide (Claude).**
@@ -101,15 +101,15 @@ Small evidence: look at key or failing frames only, and keep contact sheets smal
 
 ### Step 4: Triage and fixes (Claude leads)
 
-- [ ] Claude merges all findings into one list, removes duplicates, and gives each finding a severity (below) and an owner.
-- [ ] **Vic decides** on anything that changes gameplay, story, levels, rewards, or a collision or elevation under the save lock.
-- [ ] Fixes go out in **batched fix builds**, highest severity first, installed on Vic's save as usual. The owner fixes their own files. Claude does every layout change.
-- [ ] Every fixed map is re-scored and gets a blind second look, as usual.
+- [x] Claude merges all findings into one list, removes duplicates, and gives each finding a severity (below) and an owner.
+- [x] **Vic decides** on anything that changes gameplay, story, levels, rewards, or a collision or elevation under the save lock.
+- [x] Fixes go out in **batched fix builds**, highest severity first, installed on Vic's save as usual. The owner fixes their own files. Claude does every layout change.
+- [x] Every fixed map is re-scored and gets a blind second look, as usual.
 
 ### Step 5: Regression (Sol, half a day)
 
-- [ ] Rerun every step 1 scan, plus the continue-everywhere and touch-everything bots, on the last fix build. Nothing new should be flagged, and every S1 and S2 finding is closed.
-- [ ] Record the final ROM hash. This is the input to the release package.
+- [x] Rerun every step 1 scan, plus the continue-everywhere and touch-everything bots, on the last fix build. Nothing new should be flagged, and every S1 and S2 finding is closed.
+- [x] Record the final ROM hash. This is the input to the release package.
 
 ## Findings
 

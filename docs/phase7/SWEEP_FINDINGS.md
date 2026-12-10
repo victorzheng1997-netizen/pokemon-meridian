@@ -95,3 +95,40 @@ Done already: N-008 (the Cinder B1F corner notch) shipped in FB85.
 | M-20, M-21 | Accepted, as planned. |
 
 Checks on the candidate: validator 0 (181 maps, gates through Coldrun Gym), text 0, save lock rewritten for the changed walkability. The wall scan matches FB85 exactly. The head-clip scan no longer lists Mast Yard or Copperline. The carry-over uses an FB85∩FB86 intersection lock.
+
+## Three-model sweep, bug part and close-out (2026-12-10)
+
+**Sources.**
+- Sol's 3a script and data audit: 0 new findings.
+- 3b bots (Neon on FB85): 0 confirmed game bugs. Sol fixed three bot issues in `6ff435de`, and all 22 Escape Rope cases now pass.
+- Neon's fresh-eyes Acts 1 and 2: N-020 to N-029.
+- Act 3: Claude's check without battles (Vic's call, because he had already played and tuned Act 3).
+- 3d words pass: `e0d388a8`.
+
+| ID | Sev. | Finding | Decision | Fix |
+| --- | --- | --- | --- | --- |
+| N-020 | S3 | Reedbud's welcome sign pointed west to Tidetop Trail | Fix | `c151b25e`: it now says REEDCROSS VILLAGE |
+| N-028 | S3 (Neon said S2) | Renn, Halda, Corwin and Petra gave the badge only on a second talk. Vic hit this on his own run | Fix | `7e25916e`: native Won scripts, with the old second-talk path kept for older saves |
+| N-023 | S4 | Checking the Reedbud drum before the Pump House meant walking back to it for the receipt | Vic approved | `cf277545`: Merrit hands over his copy. New flag `FLAG_MERIDIAN_REEDBUD_DRUM_INSPECTED` (0x9E6) |
+| N-029 | S3 | An all-Water team hits a wall at Halda's Electric Gym | Vic approved a hint only | `cf277545`: the Copperhold Hiker names Ground types and Wrackyard's grass. No level change |
+| N-021 | S3 | Grind before Isla | Vic approved grass, but it's not needed | Reedcross already has 34 grass cells, with the same levels as Tidetop. Neon's driver missed them |
+| N-022, N-024, N-026, N-027 | S3 | Grinding before Gemma, Marin (twice) and Orrin, plus a long Orrin battle | No change (Vic) | Vic tuned these levels on his own run, and the scripted driver plays worse than a person |
+| N-025 | S4 | The Tidetop twins sit on the main lane | No change | Placement Vic approved 12-06 |
+| 3d | S4 | Engine casing and leftover Clinic wordings | Fix | `e0d388a8` |
+
+**Step 5 regression (Sol, FB86, `.local/qa/sweep/sol/fb86/REPORT.md`).**
+- **Game bugs:** no new ones, and no S1. Both S2s are closed: S-001 (the PP Up) and N-028 (the badges).
+- **Scans:** 2,996 → 3,024 suspect cells (+39, −11), all from the planned edits. Head clips went from 14 to 11. There are no new seam, warp, sight-line or height findings.
+- **Touch bot:** 1,360 cases. The 154 raw failures repeat FB85, apart from one note verified by hand.
+- **Continue bot:** 1,080 samples, 0 failures. A native Surf replay covered Ferry Run.
+
+**Final sweep ROM:** FB86, SHA-256 `8410230414a841e4a59463993b87620fdd47a62474cb2d501bf4e4c44287118a` (sha1 `374a252a`), source `db1a70b4`. Its checks:
+- validator: 181 maps;
+- save lock;
+- text;
+- trainer legality;
+- smoke;
+- carry-over of Vic's save, using an FB85∩FB86 intersection lock;
+- the guide and both browser sweeps, with 0 problems.
+
+This is the input to the release package.
