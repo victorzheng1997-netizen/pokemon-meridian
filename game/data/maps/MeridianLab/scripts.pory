@@ -222,7 +222,7 @@ script MeridianLab_Log {
 
 script(local) MeridianLab_Survey {
     if (!flag(FLAG_MERIDIAN_SURVEY_LOG_RECEIVED)) {
-        msgbox(format("LARCH: Ah, welcome home, CHAMPION! The tide machines are finally calming down. But a few of the readings… Hm. I'd rather you saw them for yourself.\pHere, take this SURVEY LOG! It lists all eight stations. {RIVAL} already went ahead to SEDGE FLATS."))
+        msgbox(format("LARCH: Ah, welcome home, CHAMPION! The tide machines are finally calming down. But a few of the readings… Hm. I'd rather you saw them for yourself.\pHere, take this Survey Log! It lists all eight stations. {RIVAL} already went ahead to SEDGE FLATS."))
         checkitem(ITEM_MERIDIAN_SURVEY_LOG, 1)
         if (var(VAR_RESULT) == FALSE) {
             giveitem(ITEM_MERIDIAN_SURVEY_LOG)
@@ -244,7 +244,7 @@ script(local) MeridianLab_Survey {
             msgbox(format("LARCH: Oh, and if anything got away from you on your rounds, try its spot again. Those readings are still moving!"))
             msgbox(format("LARCH: VANE is waiting by the back bench. Go on, hear what he has to say."))
         } else {
-            msgbox(format("LARCH: Still a few blank stations. Your SURVEY LOG shows which ones."))
+            msgbox(format("LARCH: Still a few blank stations. Your Survey Log shows which ones."))
         }
     } elif (var(VAR_MERIDIAN_POSTGAME_CHAPTER) == 2) {
         call(MeridianLab_RemnantReport)
@@ -254,14 +254,14 @@ script(local) MeridianLab_Survey {
             msgbox(format("LARCH: Good timing! Two odd readings came in right after IONA got back."))
             msgbox(format("The sea is swelling at HUSH TRENCH, and there isn't a breath of wind!"))
             msgbox(format("And the old dig face at OLD QUARRY ROAD is warm. Warm, down in the dark!"))
-            msgbox(format("Rayquaza calmed the sky… Maybe something under it is waking up. I've put both readings in your SURVEY LOG!"))
+            msgbox(format("Rayquaza calmed the sky… Maybe something under it is waking up. I've put both readings in your Survey Log!"))
         } else {
             msgbox(format("LARCH: Thanks for coming back. The tide machines still catch a little flutter now and then."))
             msgbox(format("Try the old sites again if something got away. I'll update the log."))
         }
         special(MeridianSurveyRearmEncounters)
     } else {
-        msgbox(format("LARCH: I'll keep watching that signal. Your SURVEY LOG has every reading."))
+        msgbox(format("LARCH: I'll keep watching that signal. Your Survey Log has every reading."))
     }
     return
 }
@@ -420,7 +420,7 @@ script MeridianGift_GiveEgg {
 // FB59: each stone is given only when it fits, with its own flag, so a full Bag never loses one.
 script(local) MeridianLab_MegaRing {
     if (!flag(FLAG_MERIDIAN_MEGA_RING_RECEIVED)) {
-        msgbox(format("LARCH: Oh! Before I forget. A colleague overseas sent me this for our CHAMPION. It's called a MEGA RING.\pIf a Pokémon holds the right MEGA STONE, the ring lets it MEGA EVOLVE in battle. Just once per battle, mind you!"))
+        msgbox(format("LARCH: Oh! Before I forget. A colleague overseas sent me this for our CHAMPION. It's called a Mega Ring.\pIf a Pokémon holds the right Mega Stone, the ring lets it Mega Evolve in battle. Just once per battle, mind you!"))
         giveitem(ITEM_MEGA_RING)
         if (var(VAR_RESULT) != TRUE) {
             msgbox(format("LARCH: Your Bag is full! Make a little room, and I'll keep it safe till then."))
@@ -459,10 +459,10 @@ script(local) MeridianLab_MegaRing {
                         call(MeridianLab_StoneFull)
                         return
                     }
-                    msgbox(format("LARCH: One catch. A Greninja with Battle Bond already has a power of its own, so it can't MEGA EVOLVE."))
+                    msgbox(format("LARCH: One catch. A Greninja with Battle Bond already has a power of its own, so it can't Mega Evolve."))
                 }
             case MERIDIAN_STARTER_TURTWIG:
-                msgbox(format("LARCH: Torterra has no MEGA STONE, I'm afraid. Not yet, anyway!"))
+                msgbox(format("LARCH: Torterra has no Mega Stone, I'm afraid. Not yet, anyway!"))
         }
         setflag(FLAG_MERIDIAN_MEGA_STARTER_STONE)
     }
@@ -481,7 +481,7 @@ script(local) MeridianLab_MegaRing {
         msgbox(format("LARCH: And you can pick one more. I could never decide which one I liked best!"))
         setvar(VAR_RESULT, MULTI_B_PRESSED)
         while (var(VAR_RESULT) == MULTI_B_PRESSED) {
-            message(format("Which MEGA STONE will you take?"))
+            message(format("Which Mega Stone will you take?"))
             waitmessage
             dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, MeridianLab_Tyranitarite, MeridianLab_Garchompite, MeridianLab_Salamencite)
         }
@@ -513,13 +513,13 @@ script(local) MeridianLab_MegaRing {
             return
         }
         setflag(FLAG_MERIDIAN_MEGA_CHOICE_STONE)
-        msgbox(format("LARCH: There are more stones out there. The collector at the GULL'S REST CLINIC trades in them, and a few rare ones are hidden around the islands."))
+        msgbox(format("LARCH: There are more stones out there. The collector at the GULL'S REST POKéMON CENTER trades in them, and a few rare ones are hidden around the islands."))
     }
     return
 }
 
 script(local) MeridianLab_StoneFull {
-    msgbox(format("LARCH: I have a MEGA STONE for you too, but your Bag is full! Make a little room and come see me."))
+    msgbox(format("LARCH: I have a Mega Stone for you too, but your Bag is full! Make a little room and come see me."))
     return
 }
 

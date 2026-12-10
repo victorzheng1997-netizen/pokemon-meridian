@@ -17,7 +17,7 @@ text MeridianBrackish_PipLost {
 script MeridianBrackish_Lio {
     trainerbattle_single(TRAINER_MERIDIAN_LIO, MeridianBrackish_LioIntro, MeridianBrackish_LioLost)
     trainerbattle_rematch(TRAINER_MERIDIAN_LIO, MeridianBrackish_LioRematchIntro, MeridianBrackish_LioLost)
-    msgbox(format("Dry socks? LANTERN CENTER is east, in town. Already soaked? Might as well see SHELL COVE to the south."), MSGBOX_NPC)
+    msgbox(format("Dry socks? The Pokémon Center is east, in LANTERN TOWN. Already soaked? Might as well see SHELL COVE to the south."), MSGBOX_NPC)
 }
 
 text MeridianBrackish_LioIntro {

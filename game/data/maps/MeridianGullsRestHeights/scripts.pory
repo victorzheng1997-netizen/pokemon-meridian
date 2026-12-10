@@ -250,7 +250,7 @@ script MeridianGullsRestHeights_Florist {
     }
     setflag(FLAG_MERIDIAN_GIFT_ETERNAL_FLOETTE)
     call(MeridianGift_Received)
-    msgbox(format("It's holding a FLOETTITE. With a MEGA RING, that stone lets it MEGA EVOLVE. Take good care of each other."))
+    msgbox(format("It's holding a Floettite. With a Mega Ring, that stone lets it Mega Evolve. Take good care of each other."))
     release
 }
 
@@ -258,7 +258,7 @@ script MeridianGullsRestHeights_Florist {
 script MeridianGullsRestHeights_SkyWatcher {
     lock
     faceplayer
-    msgbox(format("I watch the sky over the headland every night.\pThe old sailors say Rayquaza once climbed so high, it came back changed. They called that move DRAGON ASCENT."))
+    msgbox(format("I watch the sky over the headland every night.\pThe old sailors say Rayquaza once climbed so high, it came back changed. They called that move Dragon Ascent."))
     move_tutor(MOVE_DRAGON_ASCENT, MeridianGullsRestHeights_Text_AscentTeach, MeridianGullsRestHeights_Text_AscentWhich, MeridianGullsRestHeights_AscentDeclined, MeridianGullsRestHeights_AscentTaught)
     release
 }
@@ -270,13 +270,13 @@ script MeridianGullsRestHeights_AscentDeclined {
 }
 
 script MeridianGullsRestHeights_AscentTaught {
-    msgbox(format("There! A Rayquaza that knows DRAGON ASCENT can MEGA EVOLVE without any stone, as long as you carry a MEGA RING."))
+    msgbox(format("There! A Rayquaza that knows Dragon Ascent can Mega Evolve without any stone, as long as you carry a Mega Ring."))
     release
     end
 }
 
 text MeridianGullsRestHeights_Text_AscentTeach {
-    format("I can teach DRAGON ASCENT to a Rayquaza. Shall I?")
+    format("I can teach Dragon Ascent to a Rayquaza. Shall I?")
 }
 
 text MeridianGullsRestHeights_Text_AscentWhich {

@@ -81,7 +81,7 @@ script MeridianHighmoor_Wingull {
         msgbox(format("WINGULL: Kree! Kree-kree!"))
         waitmoncry
     } else {
-        msgbox(format("WINGULL opens its beak wide.\p…\pNo sound comes out."))
+        msgbox(format("The Wingull opens its beak wide.\p…\pNo sound comes out."))
     }
     release
 }

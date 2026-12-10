@@ -261,7 +261,7 @@ script MeridianCrownLanding_Finn {
         trainerbattle_single(TRAINER_MERIDIAN_FINN_CROWN, MeridianCrownLanding_FinnIntro, MeridianCrownLanding_FinnLost)
     }
     if (flag(FLAG_MERIDIAN_KYOGRE_CAUGHT) && flag(FLAG_MERIDIAN_GROUDON_CAUGHT)) {
-        msgbox(format("{RIVAL}: The sea AND the land, both in your SURVEY LOG!\pAnd it all started with that old tide machine by the bridge. Funny, huh?"), MSGBOX_NPC)
+        msgbox(format("{RIVAL}: The sea AND the land, both in your Survey Log!\pAnd it all started with that old tide machine by the bridge. Funny, huh?"), MSGBOX_NPC)
     } elif (flag(FLAG_MERIDIAN_PIER_REUNION_SEEN)) {
         msgbox(format("{RIVAL}: Listen to PIP! It won't stop calling. Loudest bird on the whole coast. Told you!\pSee you at the LEAGUE gate, {PLAYER}. Our battle's just for fun now. Promise kept."), MSGBOX_NPC)
     } else {
@@ -338,7 +338,7 @@ script MeridianCrownLanding_OwWingull {
         msgbox(format("WINGULL: Pihyoo!"))
         waitmoncry
     } else {
-        msgbox(format("WINGULL opens its beak wide.\p…\pNo sound comes out."))
+        msgbox(format("The Wingull opens its beak wide.\p…\pNo sound comes out."))
     }
     release
 }

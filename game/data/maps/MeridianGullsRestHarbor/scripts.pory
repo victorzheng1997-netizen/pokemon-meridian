@@ -118,7 +118,7 @@ script MeridianGullsRestHarbor_OwGullsharborPelipper {
 script MeridianGullsRestHarbor_Islander {
     lock
     faceplayer
-    msgbox(format("Back on my home island, a Pikachu that touches a THUNDER STONE becomes a different RAICHU. It surfs along on its tail!\pFunny thing is, it works here at GULL'S REST too. Must be the sea air."))
+    msgbox(format("Back on my home island, a Pikachu that touches a Thunder Stone becomes a different Raichu. It surfs along on its tail!\pFunny thing is, it works here at GULL'S REST too. Must be the sea air."))
     release
 }
 

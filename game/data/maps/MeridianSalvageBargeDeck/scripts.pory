@@ -45,7 +45,7 @@ script MeridianSalvageBargeDeck_FlashScene {
 }
 
 script MeridianSalvageBargeDeck_Wingull {
-    msgbox(format("WINGULL is staring the wrong way, out to sea. It opens its beak.\p…\pNo sound comes out."), MSGBOX_NPC)
+    msgbox(format("The Wingull is staring the wrong way, out to sea. It opens its beak.\p…\pNo sound comes out."), MSGBOX_NPC)
 }
 
 script MeridianSalvageBargeDeck_ReturnSign {

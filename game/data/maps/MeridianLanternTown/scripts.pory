@@ -70,7 +70,7 @@ script MeridianLanternTown_OwWingullKid {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("WINGULL opens its beak wide.\p…\pNo sound comes out."))
+        msgbox(format("The Wingull opens its beak wide.\p…\pNo sound comes out."))
     } else {
         waitse
         playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
@@ -84,7 +84,7 @@ script MeridianLanternTown_OwWingullLamp {
     lock
     faceplayer
     if (flag(FLAG_MERIDIAN_RIVAL_RESOLVED) && !flag(FLAG_MERIDIAN_TRANSMITTER_SHUTDOWN)) {
-        msgbox(format("WINGULL opens its beak wide.\p…\pNo sound comes out."))
+        msgbox(format("The Wingull opens its beak wide.\p…\pNo sound comes out."))
     } else {
         waitse
         playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)

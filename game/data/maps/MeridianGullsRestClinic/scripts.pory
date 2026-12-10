@@ -45,7 +45,7 @@ script MeridianGullsRestClinic_Stones {
     lock
     faceplayer
     if (!flag(FLAG_MERIDIAN_MEGA_RING_RECEIVED)) {
-        msgbox(format("I collect MEGA STONES. Without a MEGA RING, though, they're only pretty rocks.\pPROF. LARCH in SEABELL TOWN might know where to find one."))
+        msgbox(format("I collect Mega Stones. Without a Mega Ring, though, they're only pretty rocks.\pPROF. LARCH in SEABELL TOWN might know where to find one."))
         release
         end
     }
