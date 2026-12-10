@@ -1,6 +1,8 @@
 # Release sweep plan: maps and bugs
 
-> **Status:** proposed by Claude, 2026-12-05. **Waiting on Vic** for the go and the start date. Every Neon job needs Vic's OK before it starts ([Neon](../standards/NEON.md)).
+> **Status:** started 2026-12-10. Vic said go, approved all three Neon jobs (the map looks, the bot runs and the fresh-eyes playthrough) and chose to run the sweep before the code cleanup. The cleanup follows the sweep and stays small: dead files and scripts only, no game code. Vic's postgame notes feed in as they come.
+>
+> **Sweep ROM:** FB85, RELEASE=1, from `main` `50f17d4b`: `.local/keep/builds/FB85/Meridian-FB85.gba`, SHA-256 `b9a1f983b8d0810cd2cba66984c14fa2cc700ec5eb24665185f13537f3ed54f3`. Vic has this build on his Desktop.
 >
 > **For agents:** follow [AGENTS.md](../../AGENTS.md) for ownership, commits and builds, and [Working pace](../standards/WORKING_PACE.md) for batches and handoffs. Tick the steps (`- [ ]`) as you go.
 
@@ -38,13 +40,13 @@ Neon must be back from its usage pause. If the sweep has to start without Neon, 
 
 ### Step 0: Prep (Claude, about half a day)
 
-- [ ] Freeze a **sweep ROM** (a `RELEASE=1` build from a clean `main`) and record its SHA-256 here. Every check in steps 1–3 runs on that one ROM.
-- [ ] Write the **map list**: every Meridian map, grouped into Act 1, Act 2, and Act 3 plus postgame, following the `MAP_AUDIT.md` table groups. Note the first and second reviewer for each group.
-- [ ] Move Claude's private scanners into `scripts/qa/` so every model can run them, and tell Sol first (shared-script rule):
+- [x] Freeze a **sweep ROM** (a `RELEASE=1` build from a clean `main`) and record its SHA-256 here. Every check in steps 1–3 runs on that one ROM.
+- [x] Write the **map list** ([SWEEP_MAPS.md](SWEEP_MAPS.md)): every Meridian map, grouped into Act 1, Act 2, and Act 3 plus postgame, following the `MAP_AUDIT.md` table groups. Note the first and second reviewer for each group.
+- [x] Move Claude's private scanners into `scripts/qa/` (`scan-invisible-walls.py`, `scan-head-clipping.py`, and its helper `scan-blocked-steps.py`) so every model can run them, and tell Sol first (shared-script rule):
   - the invisible-wall scanner (`.local/qa/claude-gate/walls2/scan.py`);
   - the head-under-object check (`.local/qa/claude-gate/walls/clipcheck.py`). Only PC doors (`0x059`) are expected.
-- [ ] Render every map once (`scripts/qa/render-maps.py`) into `.local/qa/sweep/renders/`, so all reviewers look at the same images.
-- [ ] Set up the findings folders (see [Findings](#findings)).
+- [x] Render every map once (`scripts/qa/render-maps.py`) into `.local/qa/sweep/renders/`, so all reviewers look at the same images.
+- [x] Set up the findings folders (see [Findings](#findings)).
 
 ### Step 1: Automatic scans (Sol, about a day)
 
