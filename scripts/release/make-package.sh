@@ -6,7 +6,9 @@
 #
 # VERSION is a short label such as FB87. ROM must be a RELEASE=1 build.
 # LAUNCHER_APP is a built "Play Pokémon Meridian.app" (it holds mGBA.app and the
-# icon; see build-launcher.sh). The zip never contains a .sav file.
+# icon; see build-launcher.sh). Both zips carry START HERE and the Licenses
+# folder (mGBA's MPL 2.0 license and its third-party notices). The zip never
+# contains a .sav file.
 set -eu
 MODE="$1"; VERSION="$2"; ROM="$3"; GUIDE="$4"
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -32,8 +34,8 @@ else
 POKÉMON MERIDIAN UPDATE ($VERSION)
 
 1. Quit the game (mGBA menu, then Quit mGBA).
-2. Drag "$NAME.gba" from here into your Pokémon Meridian folder and
-   choose Replace. Do the same with the "Player's Guide" folder.
+2. Drag everything in this folder into your Pokémon Meridian folder
+   and choose Replace for each one.
 3. Keep your "$NAME.sav"! Open the game and choose CONTINUE.
 
 If a spot looks odd, walk out of that area and back in.
@@ -41,6 +43,10 @@ EOF
   ZIP="$OUT/$NAME $VERSION update.zip"
 fi
 
+[ "$MODE" = full ] || sed "s/{VERSION}/$VERSION/" "$HERE/START HERE.txt" > "$DIR/START HERE.txt"
+mkdir "$DIR/Licenses"
+cp "$HERE/licenses/mGBA-LICENSE.txt" "$DIR/Licenses/mGBA LICENSE.txt"
+ditto --noextattr "$HERE/licenses/mgba-third-party" "$DIR/Licenses/mGBA third-party licenses"
 cp "$ROM" "$DIR/$NAME.gba"
 ditto --noextattr "$GUIDE" "$DIR/Player's Guide"
 find "$DIR" -name '*.sav' -o -name '.DS_Store' | while read -r f; do rm -f "$f"; done

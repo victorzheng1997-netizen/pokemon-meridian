@@ -38,13 +38,15 @@ Victor Zheng directs Meridian: he sets the design and scope, approves the work a
 | Sol | GPT-6.2 Sol, through OpenAI Codex | Gameplay systems and content: map scripts, events, warps and connections, the engine patch, trainers and encounters, the Pokédex, the content validator and the save lock. First drafts of the story dialogue. |
 | Neon | Gemini 4 Neon (Google) | QA runner (since 2026-11-20): mGBA walks, pacing runs and blind map reviews. Third developer (since 2026-12-01): items, shops and money, interiors, and the player's guide (`scripts/build-guide.py`). |
 
-GitHub's contributor list shows only Claude. It counts a model only when the address in its `Co-authored-by` line belongs to a GitHub account, and only Claude's address does. As of 2026-12-03 the history has 687 commits:
-- 443 credit Claude;
-- 6 credit Codex, 2 of them jointly with Claude;
-- 1 credits Neon;
-- 239 carry no credit line. Most of these are Sol's gameplay commits, and Neon's guide, shop and interior commits are among them.
+GitHub's contributor list shows only Claude. It counts a model only when the address in its `Co-authored-by` line belongs to a GitHub account, and only Claude's address does. As of 2026-12-10 the history has 1,214 commits:
+- 854 credit Claude;
+- 19 credit Codex or Sol, 2 of them jointly with Claude;
+- 4 credit Neon;
+- 341 carry no credit line. Most of these are Sol's gameplay commits, and Neon's guide, shop and interior commits are among them.
 
 Claude also installed many of Sol's and Neon's drafts under its own credit line, and those commit messages name the drafter.
+
+The in-game credits after the League name Victor, the three AI developers, the sprite artists below, Pokémon Emerald and pokeemerald-expansion. The player package carries the same credits in `START HERE.txt` and mGBA's licenses in a `Licenses` folder (`scripts/release/licenses`).
 
 The Ash-Greninja back sprite (`graphics/pokemon/greninja/ash/meridian_back.png`) adapts a community DPPt-style back by MM980, from PorousMist326's sprite resource.
 

@@ -95548,3 +95548,54 @@ index 79d8123b..430ddc3f 100644
  const u8 gText_PkmnAlreadyHoldingItemSwitch[] = _("{STR_VAR_1} is already holding\none {STR_VAR_2}.\pWould you like to switch the\ntwo items?");
  const u8 gText_PkmnNotHolding[] = _("{STR_VAR_1} isn't holding\nanything.{PAUSE_UNTIL_PRESS}");
  const u8 gText_ReceivedItemFromPkmn[] = _("Received the {STR_VAR_2}\nfrom {STR_VAR_1}.{PAUSE_UNTIL_PRESS}");
+diff --git a/src/credits.c b/src/credits.c
+index c3c17b28..54b3732e 100644
+--- a/src/credits.c
++++ b/src/credits.c
+@@ -793,8 +793,8 @@ static void Task_UpdatePage(u8 taskId)
+     case 3:
+         if (!gPaletteFade.active)
+         {
+-            // Recover the extra Meridian credit page's time without changing scene order.
+-            gTasks[taskId].tDelay = IsMeridianCredits() ? 112 : 115;
++            // Recover the extra Meridian credit pages' time without changing scene order.
++            gTasks[taskId].tDelay = IsMeridianCredits() ? 107 : 115;
+             gTasks[taskId].tState++;
+         }
+         return;
+diff --git a/src/data/credits.h b/src/data/credits.h
+index 4fbbc162..b60be644 100644
+--- a/src/data/credits.h
++++ b/src/data/credits.h
+@@ -791,6 +791,13 @@ static const u8 sMeridianCreditsBasedOn[] = _("Built on");
+ static const u8 sMeridianCreditsOriginal[] = _("POKéMON EMERALD by GAME FREAK");
+ static const u8 sMeridianCreditsExpansion[] = _("pokeemerald-expansion");
+ static const u8 sMeridianCreditsCommunity[] = _("ROM Hacking Hideout contributors");
++static const u8 sMeridianCreditsDevelopers[] = _("AI developers");
++static const u8 sMeridianCreditsClaude[] = _("Claude by Anthropic");
++static const u8 sMeridianCreditsSol[] = _("Sol by OpenAI");
++static const u8 sMeridianCreditsNeon[] = _("Neon by Google");
++static const u8 sMeridianCreditsSpriteArt[] = _("Sprite art");
++static const u8 sMeridianCreditsSpriteOne[] = _("Ash-Greninja back by MM980");
++static const u8 sMeridianCreditsSpriteTwo[] = _("from PorousMist326's resource");
+ 
+ static const struct CreditsEntry sMeridianTitleEntry     = {0, TRUE,  sMeridianCreditsTitle};
+ static const struct CreditsEntry sMeridianAuthorEntry    = {0, FALSE, sMeridianCreditsAuthor};
+@@ -798,8 +805,17 @@ static const struct CreditsEntry sMeridianBasedOnEntry   = {0, TRUE,  sMeridianC
+ static const struct CreditsEntry sMeridianOriginalEntry  = {0, FALSE, sMeridianCreditsOriginal};
+ static const struct CreditsEntry sMeridianExpansionEntry = {0, FALSE, sMeridianCreditsExpansion};
+ static const struct CreditsEntry sMeridianCommunityEntry = {0, FALSE, sMeridianCreditsCommunity};
++static const struct CreditsEntry sMeridianDevelopersEntry = {0, TRUE,  sMeridianCreditsDevelopers};
++static const struct CreditsEntry sMeridianClaudeEntry     = {0, FALSE, sMeridianCreditsClaude};
++static const struct CreditsEntry sMeridianSolEntry        = {0, FALSE, sMeridianCreditsSol};
++static const struct CreditsEntry sMeridianNeonEntry       = {0, FALSE, sMeridianCreditsNeon};
++static const struct CreditsEntry sMeridianSpriteArtEntry  = {0, TRUE,  sMeridianCreditsSpriteArt};
++static const struct CreditsEntry sMeridianSpriteOneEntry  = {0, FALSE, sMeridianCreditsSpriteOne};
++static const struct CreditsEntry sMeridianSpriteTwoEntry  = {0, FALSE, sMeridianCreditsSpriteTwo};
+ 
+ static const struct CreditsEntry *const sMeridianCreditsPages[][ENTRIES_PER_PAGE] = {
+     {&sCreditsEntry_EmptyString, &sMeridianTitleEntry, &sMeridianAuthorEntry, &sCreditsEntry_EmptyString, &sCreditsEntry_EmptyString},
++    {&sCreditsEntry_EmptyString, &sMeridianDevelopersEntry, &sMeridianClaudeEntry, &sMeridianSolEntry, &sMeridianNeonEntry},
++    {&sCreditsEntry_EmptyString, &sMeridianSpriteArtEntry, &sMeridianSpriteOneEntry, &sMeridianSpriteTwoEntry, &sCreditsEntry_EmptyString},
+     {&sMeridianBasedOnEntry, &sMeridianOriginalEntry, &sCreditsEntry_EmptyString, &sMeridianExpansionEntry, &sMeridianCommunityEntry},
+ };

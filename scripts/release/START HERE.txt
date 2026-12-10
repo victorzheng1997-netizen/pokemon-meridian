@@ -96,5 +96,25 @@ Each copy of the game keeps its own save. To start a second run:
      Load ROM, and pick your copy. It gets its own save file.
 
 
+8. CREDITS
+
+Pokémon Meridian is made by Victor Zheng, with AI developers Claude
+(Anthropic), Sol (OpenAI) and Neon (Google).
+
+It is built on Pokémon Emerald by Game Freak and on
+pokeemerald-expansion by the ROM Hacking Hideout contributors.
+Pokémon belongs to Nintendo, Creatures and Game Freak.
+
+The Ash-Greninja back sprite is by MM980, from PorousMist326's
+sprite resource.
+
+The game plays in mGBA 0.10.5 by Vicki Pfau (mgba.io). mGBA is free
+software under the Mozilla Public License 2.0. Its source code is at
+github.com/mgba-emu/mgba, and its licenses are in the Licenses folder.
+The Player's Guide uses the fonts Atkinson Hyperlegible Next and
+Pixelify Sans (SIL Open Font License; see Player's Guide, assets,
+fonts).
+
+
 This is a private fan game made for you. Please don't share it or
 post it online. Have fun out there!
