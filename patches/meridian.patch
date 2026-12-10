@@ -53190,8 +53190,8 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 +      "height": 9,
 +      "primary_tileset": "gTileset_Building",
 +      "secondary_tileset": "gTileset_GenericBuilding",
-+      "border_filepath": "data/layouts/MeridianCrownLandingHouseA/border.bin",
-+      "blockdata_filepath": "data/layouts/MeridianCrownLandingHouseA/map.bin",
++      "border_filepath": "data/layouts/MeridianColdrunHouse2/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianColdrunHouse2/map.bin",
 +      "layout_version": "emerald"
 +    },
 +    {
@@ -53212,8 +53212,8 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 +      "height": 9,
 +      "primary_tileset": "gTileset_Building",
 +      "secondary_tileset": "gTileset_GenericBuilding",
-+      "border_filepath": "data/layouts/MeridianWindbreakWatchHouse/border.bin",
-+      "blockdata_filepath": "data/layouts/MeridianWindbreakWatchHouse/map.bin",
++      "border_filepath": "data/layouts/MeridianColdrunHouse4/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianColdrunHouse4/map.bin",
 +      "layout_version": "emerald"
 +    },
 +    {
@@ -53223,8 +53223,8 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 +      "height": 8,
 +      "primary_tileset": "gTileset_Building",
 +      "secondary_tileset": "gTileset_GenericBuilding",
-+      "border_filepath": "data/layouts/MeridianLanternEastHouse/border.bin",
-+      "blockdata_filepath": "data/layouts/MeridianLanternEastHouse/map.bin",
++      "border_filepath": "data/layouts/MeridianColdrunHouse5/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianColdrunHouse5/map.bin",
 +      "layout_version": "emerald"
 +    },
 +    {
@@ -53256,8 +53256,8 @@ diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 +      "height": 8,
 +      "primary_tileset": "gTileset_Building",
 +      "secondary_tileset": "gTileset_GenericBuilding",
-+      "border_filepath": "data/layouts/MeridianLanternWestHouse/border.bin",
-+      "blockdata_filepath": "data/layouts/MeridianLanternWestHouse/map.bin",
++      "border_filepath": "data/layouts/MeridianColdrunHouse8/border.bin",
++      "blockdata_filepath": "data/layouts/MeridianColdrunHouse8/map.bin",
 +      "layout_version": "emerald"
 +    },
 +    {
