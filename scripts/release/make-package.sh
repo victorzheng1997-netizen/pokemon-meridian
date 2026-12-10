@@ -49,7 +49,7 @@ cp "$HERE/licenses/mGBA-LICENSE.txt" "$DIR/Licenses/mGBA LICENSE.txt"
 ditto --noextattr "$HERE/licenses/mgba-third-party" "$DIR/Licenses/mGBA third-party licenses"
 cp "$ROM" "$DIR/$NAME.gba"
 ditto --noextattr "$GUIDE" "$DIR/Player's Guide"
-find "$DIR" -name '*.sav' -o -name '.DS_Store' | while read -r f; do rm -f "$f"; done
+find "$DIR" \( -iname '*.sav' -o -iname '*.ss[0-9]' -o -name '.DS_Store' \) -print0 | xargs -0 rm -f
 rm -f "$ZIP"
 ditto -c -k --keepParent --norsrc --noextattr "$DIR" "$ZIP"
 echo "built: $ZIP"
