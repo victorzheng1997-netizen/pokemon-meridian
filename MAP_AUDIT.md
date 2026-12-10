@@ -132,7 +132,7 @@ These are the latest category scores per map, collected from every category tabl
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
 | Route 17 Farwater Shoals | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
 | Newmoon Islet | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-rim-corners-2026-12-03) |
-| Salvage rig | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-last-held-8s-2026-12-10) |
+| Salvage rig | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-last-held-8s-2026-12-10) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Trench Hollow (Kyogre) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
 | Quarry Deep (Groudon) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
@@ -2261,4 +2261,10 @@ Vic asked me to bring the last held 8s up to 9. Reviewed on RELEASE=1 ROM `23c84
   - Invisible-wall scan: no hits on the three maps.
   - Pair scan: Cinder has one new mirror pair, Coldrun Pass is unchanged apart from the custom tuft tiles, and the rig went from 5 to 3 cells.
   - Not done yet: Neon's blind second check.
+- **Salvage rig W (8 → 9, Vic approved the corner tile on 2026-12-10).**
+  - **New corner.** `0x3EC` was a blank, unused Facility slot. It now holds an inward rail corner: the vertical rail from above (`260`'s shaded floor and bar column) turns west into a top rail, using `26A`'s own corner tiles (`2BF`/`2CF`) in the left column. Every 8×8 tile is an existing Facility tile, so no new pixel art was drawn, and G stays 9.
+  - **West wing.** With that corner, the rig gets a west wing at x 3–6, rows 18–22. Its rails are `25D`, `269`, the new corner at (6,18), `260` down the west side and `268` at the bottom. Below it, the front wall continues with a `218`/`220` pillar at x 3, the shelf extends west, and one crate stands against the rail at (4,19). The sea rock that sat at (2–3, 16–17) moved to (1–2, 14–15) so it doesn't crowd the corner. The outline now steps out on both sides, a low west wing and a taller east wing, and no longer reads as a square block.
+  - **Walkability.** The deck flood fill from (16,20) reaches 165 cells, up from 152. Every walkable cell is reached, and the new cells are the wing and its shelf. The deck crew's sight row (8–9, 20) is unchanged.
+  - **Checks.** RELEASE=1 ROM `0e9adb2f…`. The save lock was refreshed (rig rows only), and the validator and smoke pass. The pair scan is unchanged at 3 cells: the new corner is custom, so the scan doesn't judge it. The invisible-wall scan has no rig hits.
+  - **mGBA.** On the RC1 postgame fixture I walked into the wing to (4,20), went up past the crate to (7,18), then did Save and Continue (`walk/sheet3.png`).
 
