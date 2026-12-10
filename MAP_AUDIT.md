@@ -31,7 +31,7 @@ These are the latest category scores per map, collected from every category tabl
 | Quay Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Kiln Shed | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-kiln-shed-rebuild-2026-12-03) |
 | Cinder Gym (Tilda's Ash Pits) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb28-cinder-gym-tildas-ash-pits-2026-12-05) |
-| Cinder Gym B1F (flues) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-held4-blind-check-fixes-2026-12-10) |
+| Cinder Gym B1F (flues) | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-held4-blind-check-fixes-2026-12-10) |
 | Wrackford Port | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Dry Dock | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
@@ -2309,3 +2309,9 @@ Neon blind-checked the three maps on `0e9adb2f…` (`.local/qa/neon-held4/REPORT
   - Coldrun Pass, at night: I walked from (11,19) to (21,19).
   - Cinder: I dropped through the 1F hole. The frames are in `run_rig_d/`, `run_pass_d/` and `run_cinder_d/`.
 - **Scores.** All three maps stay 9 in every category, pending Neon's re-check of these specific fixes.
+- **Neon re-check (held4d, `.local/qa/neon-held4d/REPORT.md`).**
+  - **Coldrun Pass and the salvage rig: 9 in every category.** The pair scan is 0 on both. In mGBA Neon confirmed the rig's Surf landing in both directions, out from (15,27) to (15,28) and (15,29) and back, and stepped onto every opened cell.
+  - **Cinder Gym B1F: T 8, V 8, G 8, held.** I take Neon's lower score. Where a stub meets its band, the `229` T-top leaves a small open cap at (5,7), (8,7), (10,7) and (14,7).
+  - **Why it stays.** Native Lavaridge B1F never ends a band mid-room: every band runs wall to wall, and there is no L-corner for this band style. The only corner in the tileset, `22E`, belongs to the thin-wall set and doesn't match the `22B`/`233` band. The secondary tileset is full at 61 metatiles. Closing the caps needs new corner art, which is Vic's call, as with Cloudbreak.
+  - **What Neon passed.** The ledge end `228→225` and the outer T at (0,11) and (19,11) read cleanly in game.
+  - **Save.** Vic's current save (`.local/qa/claude-fb83/vic-now.sav`, unchanged on the Desktop since 12-08 21:50) loads and Continues on held4d.
