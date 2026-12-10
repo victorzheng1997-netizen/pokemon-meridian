@@ -31,7 +31,7 @@ These are the latest category scores per map, collected from every category tabl
 | Quay Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Kiln Shed | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-kiln-shed-rebuild-2026-12-03) |
 | Cinder Gym (Tilda's Ash Pits) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb28-cinder-gym-tildas-ash-pits-2026-12-05) |
-| Cinder Gym B1F (flues) | 8 | 8 | 9 | 9 | 9 | 9 | 9 | 8 | [review](#claude-review-neon-held4-blind-check-fixes-2026-12-10) |
+| Cinder Gym B1F (flues) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-held4-blind-check-fixes-2026-12-10) |
 | Wrackford Port | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Dry Dock | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
@@ -2315,3 +2315,12 @@ Neon blind-checked the three maps on `0e9adb2f…` (`.local/qa/neon-held4/REPORT
   - **Why it stays.** Native Lavaridge B1F never ends a band mid-room: every band runs wall to wall, and there is no L-corner for this band style. The only corner in the tileset, `22E`, belongs to the thin-wall set and doesn't match the `22B`/`233` band. The secondary tileset is full at 61 metatiles. Closing the caps needs new corner art, which is Vic's call, as with Cloudbreak.
   - **What Neon passed.** The ledge end `228→225` and the outer T at (0,11) and (19,11) read cleanly in game.
   - **Save.** Vic's current save (`.local/qa/claude-fb83/vic-now.sav`, unchanged on the Desktop since 12-08 21:50) loads and Continues on held4d.
+- **Cinder Gym B1F corner tiles (T, V, G 8 → 9; Vic approved the corner tile on 2026-12-10).**
+  - **New corners.** The Lavaridge Gym secondary tileset is now mirrored into `game/data/tilesets/secondary/lavaridge_gym/` and has two new metatiles after its last slot:
+    - `0x23D`, the left band end: `229` with its top-left quarter swapped for tile `203` flipped.
+    - `0x23E`, the right band end: `229` with its top-right quarter swapped for tile `203`.
+  - **No new art.** Tile `203` is the band's own end corner from the native tile sheet, where the top edge turns down the side, and no native metatile places it at a band end. Every pixel is an existing tile, and the outline and inner bevel line up with `211`, the column below.
+  - **Placement.** The corners sit at (5,7) and (10,7) (left ends) and (8,7) and (14,7) (right ends). The collision and elevation bits are unchanged, so the walkability and the solver route are the same.
+  - **Checks.** RELEASE=1 ROM `1f0884c4…` (held4e). The save lock `check` passes, and the validator and smoke pass. The invisible-wall scan has no hits on Cinder. The pair scan drops from 12 suspect cells to 7, because the new corners are custom and the scan doesn't judge them.
+  - **mGBA.** On Vic's save, with junior Asha's beaten flag set in the test copy only, I took the real route: down hole A, over the ledge, up the west vent, across 1F, then down the hole at (7,9) into the flue hall. All four band ends read as closed U-shaped walls, with Clay at (9,10) (`run_flue8/flue_hall.png`, `flue_hall2.png`).
+  - **Neon.** A blind re-check of the corners is pending.
