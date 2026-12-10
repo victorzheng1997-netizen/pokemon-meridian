@@ -141,6 +141,7 @@ script MeridianReedbud_Drum {
         msgbox(format("The paper roll inside the old tide machine still turns. A receipt on the side is stamped CINDER QUAY."))
     } elif (!flag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)) {
         msgbox(format("An old tide machine. Inside, the paper roll gives a little clack… It's still turning just fine.\pA SLUICE crew wants it gone. Their pump house is east of the deck."))
+        setflag(FLAG_MERIDIAN_REEDBUD_DRUM_INSPECTED)
     } else {
         msgbox(format("Inside the old tide machine, the paper roll turns cleanly. It's still covered in tide marks.\pA replacement receipt is tucked under the latch, stamped CINDER QUAY.\pISLA at the GYM north of town will want to see this."))
         setflag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)

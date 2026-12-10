@@ -65,7 +65,13 @@ script MeridianReedbudPumpHouse_Desk {
         msgbox(format("SLUICE WORKS ORDER\pREEDBUD PAPER ROLL. Tested: works fine. Roll turns freely.\pSCRAP WHEN THE CART COMES. Replacement sent from CINDER QUAY."))
         applymovement(LOCALID_MERIDIAN_PUMP_MERRIT, moves(face_left))
         waitmovement(LOCALID_MERIDIAN_PUMP_MERRIT)
-        msgbox(format("MERRIT: I was there for the test. It passed clean, and they sent the scrap cart anyway.\p…Call off the cart. BESS can keep her paper roll. Go and hear it yourself."))
+        msgbox(format("MERRIT: I was there for the test. It passed clean, and they sent the scrap cart anyway.\p…Call off the cart. BESS can keep her paper roll."))
+        if (flag(FLAG_MERIDIAN_REEDBUD_DRUM_INSPECTED)) {
+            msgbox(format("MERRIT: You've heard it running, haven't you? Here's my copy of the CINDER QUAY receipt.\pTake it to ISLA at the GYM north of town."))
+            setflag(FLAG_MERIDIAN_REEDBUD_DRUM_READ)
+        } else {
+            msgbox(format("MERRIT: Go and hear it yourself."))
+        }
         fadescreen(FADE_TO_BLACK)
         setflag(FLAG_MERIDIAN_REEDBUD_PUMP_CREW_GONE)
         removeobject(LOCALID_MERIDIAN_PUMP_NOLL)

@@ -260,7 +260,7 @@ script MeridianCopperhold_Viewpoint {
 }
 
 script MeridianCopperhold_Hiker {
-    msgbox(format("Whew! WRACKYARD is all grit and gravel.\pIf your Pokémon are worn out, the Pokémon Center is east up the street."), MSGBOX_NPC)
+    msgbox(format("Whew! WRACKYARD is all grit and gravel.\pIf your Pokémon are worn out, the Pokémon Center is east up the street.\pElectric moves can't touch Ground types. Try the grass in WRACKYARD for Drilbur or Mudbray."), MSGBOX_NPC)
 }
 
 script MeridianCopperhold_LaneWoman {
