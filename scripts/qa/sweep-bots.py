@@ -89,9 +89,14 @@ def runtime_offsets(build, folder):
         ("cursor_x", "__builtin_offsetof(struct RegionMap, cursorPosX)"),
         ("cursor_y", "__builtin_offsetof(struct RegionMap, cursorPosY)"),
         ("key_pocket", "POCKET_KEY_ITEMS"),
+        ("rope_pocket", "I_KEY_ESCAPE_ROPE >= GEN_8 ? POCKET_KEY_ITEMS : POCKET_ITEMS"),
+        ("bag_pocket", "__builtin_offsetof(struct BagPosition, pocket)"),
+        ("bag_cursor", "__builtin_offsetof(struct BagPosition, cursorPosition)"),
+        ("bag_scroll", "__builtin_offsetof(struct BagPosition, scrollPosition)"),
         ("fly_move", "FIELD_MOVE_FLY"),
     )
-    source = '#include "global.h"\n#include "battle.h"\n#include "region_map.h"\n#include "constants/field_move.h"\n'
+    source = ('#include "global.h"\n#include "battle.h"\n#include "item_menu.h"\n#include "region_map.h"\n'
+              '#include "constants/field_move.h"\n')
     source += "const unsigned offsets[] = {" + ",".join(expr for _, expr in fields) + "};\n"
     obj, raw = folder / "abi.o", folder / "abi.bin"
     build.tool("gcc", "-DMODERN=1", "-DTESTING=0", "-DEMERALD", "-mthumb",
@@ -202,22 +207,37 @@ class SweepGame(NativeGame):
 
     def face_target(self, direction, target):
         """Face an object using controller input and report any movement."""
+        avatar = self.read("gPlayerAvatar", self.fmt.layout["PlayerAvatar"]["size"])
+        player = self.fmt.number(avatar, "PlayerAvatar", "objectEventId")
+        size = self.fmt.layout["ObjectEvent"]["size"]
+        offset, width, shift, bits = self.fmt.layout["ObjectEvent"]["fields"]["facingDirection"]
+        field = self.number_at(self.addr("gObjectEvents") + player * size + offset, width)
+        facing = (field >> shift) & ((1 << bits) - 1)
+        if facing == FACE_CODES[direction]:
+            return
         origin = self.where()
         self.step(1, direction)
         self.step(22)
         require(self.where() == origin, f"Facing {direction} moved from {origin} toward {target}")
 
-    def settle_scene(self, offsets, battle_keys):
+    def settle_scene(self, offsets, battle_keys, *, exit_bag=False):
+        cancel_menus = {"CB2_BuyMenu", "CB2_PokeStorage"}
+        if exit_bag:
+            cancel_menus.add("CB2_BagMenuRun")
+        cancel_callbacks = {address & ~1 for name in cancel_menus
+                            for address, _, _ in self.build.matching_symbols(name)}
         for _ in range(130):
-            if self.idle():
-                return
             if self.in_battle():
                 self.resolve_battle(offsets, battle_keys)
                 require(self.number("gBattleOutcome") == 1, "interaction test battle did not end in a win")
                 return
-            if any(self.has_task(name) for name in ("Task_BagMenu_HandleInput", "Task_HandleChooseMonInput",
-                                                     "Task_HandleMartMenuInput", "Task_HandleMainMenuInput")):
+            if self.callback() in cancel_callbacks or any(self.has_task(name) for name in (
+                "Task_BagMenu_HandleInput", "Task_HandleChooseMonInput",
+                "Task_HandleMainMenuInput", "Task_PCMainMenu", "Task_ShopMenu",
+            )):
                 self.press("b", 1, 25)
+            elif self.idle():
+                return
             else:
                 self.press("a", 1, 22)
         raise ValueError(f"event did not return to field, callback {self.callback():#x}")
@@ -355,7 +375,60 @@ class Sweep:
 
     def points(self, name):
         area = self.maps[name]
-        return [(x, y) for y in range(area.height) for x in range(area.width) if area.walkable(x, y)]
+        reachable = self.reachable_floor(name) if self.args.mode in ("continue", "touch", "follower") else None
+        return [(x, y) for y in range(area.height) for x in range(area.width)
+                if area.walkable(x, y) and (reachable is None or (x, y) in reachable)]
+
+    @cache
+    def entrances(self, name):
+        area = self.maps[name]
+        v = self.audit.v
+        def stand_or_surf(layout, point):
+            return layout.walkable(*point) or v.ocean_surfable(layout, *point)
+
+        starts = {v.warp_access_position(area, *point) for point in area.warp_tiles}
+        if name in self.heals:
+            starts.add(self.heals[name])
+        if name in self.fly:
+            starts.add(self.fly[name][1])
+        for connection in area.connections:
+            neighbor_name = self.map_names.get(connection["map"])
+            delta = DIRECTIONS.get(connection["direction"])
+            if neighbor_name is None or delta is None:
+                continue
+            neighbor = self.maps[neighbor_name]
+            if delta[0]:
+                edge = ((0 if delta[0] < 0 else area.width - 1, y) for y in range(area.height))
+            else:
+                edge = ((x, 0 if delta[1] < 0 else area.height - 1) for x in range(area.width))
+            for point in edge:
+                other = v.crossing(area, neighbor, connection, *add(point, delta))
+                if not (stand_or_surf(area, point) and stand_or_surf(neighbor, other)):
+                    continue
+                z, other_z = area.elevation(*point), neighbor.elevation(*other)
+                if v.compatible_elevations(z, other_z) or {z, other_z} == {1, 3}:
+                    starts.add(point)
+        # Some rooms are entered directly by an event rather than through a map warp.
+        for origin in self.inventory["maps"].values():
+            for entry in origin["script_sites"]:
+                args = entry["args"]
+                if (entry["command"].startswith("warp") and len(args) == 3 and args[0] == area.id
+                        and all(arg.isdecimal() for arg in args[1:])):
+                    starts.add(tuple(map(int, args[1:])))
+        return {point for point in starts if stand_or_surf(area, point)}
+
+    @cache
+    def reachable_floor(self, name):
+        area = self.maps[name]
+        # Conditional objects and gates may be open in another valid story state.
+        open_flags = {obj["flag"] for obj in area.objects if obj["flag"] not in ("0", "0x0")}
+        open_flags.update(self.audit.v.GATE_TRIGGERS.values())
+        entries = self.entrances(name)
+        land_entries = {point for point in entries if area.walkable(*point)}
+        # Surf-only approaches can reach land on islands and offshore decks.
+        graph = self.escape_graph(self.audit.v, {area.id: area}, open_flags, {}, (), surf=not land_entries)
+        starts = {node for point in land_entries or entries if (node := graph.move((area.id, *point), None, None))}
+        return {(x, y) for _, x, y, _, _ in self.audit.v.flood(starts, graph.neighbors)}
 
     def standing_point(self, name):
         area = self.maps[name]
@@ -363,22 +436,40 @@ class Sweep:
                  for e in area.data[kind]}
         center = (area.width // 2, area.height // 2)
         return min((p for p in self.points(name) if p not in avoid),
-                   key=lambda p: abs(p[0] - center[0]) + abs(p[1] - center[1]))
+                   key=lambda p: abs(p[0] - center[0]) + abs(p[1] - center[1]), default=None)
 
     def approaches(self, name, event):
         area = self.maps[name]
         target = event["x"], event["y"]
-        facing = event.get("player_facing_dir", "BG_EVENT_PLAYER_FACING_ANY").split("_")[-1].lower()
+        compass = {"NORTH": "up", "SOUTH": "down", "EAST": "right", "WEST": "left"}
+        facing = compass.get(event.get("player_facing_dir", "").split("_")[-1])
+        reachable = self.reachable_floor(name) if self.args.mode in ("touch", "follower") else None
+        wanted = int(event.get("elevation", 0))
+
+        def accessible(point):
+            return (area.walkable(*point) and (reachable is None or point in reachable)
+                    and self.audit.v.compatible_elevations(wanted, area.elevation(*point)))
+
         for direction, delta in DIRECTIONS.items():
-            if facing in DIRECTIONS and facing != direction:
+            if facing and facing != direction:
                 continue
             point = add(target, delta, -1)
-            if not area.walkable(*point):
-                continue
-            z = area.elevation(*point)
-            wanted = int(event.get("elevation", 0))
-            if self.audit.v.compatible_elevations(wanted, z):
+            if accessible(point):
                 yield point, direction
+            if ("local_id" in event and area.in_bounds(*point)
+                    and area.behavior(*point) == self.audit.v.COUNTER):
+                across = add(target, delta, -2)
+                if accessible(across):
+                    yield across, direction
+        # A walkable desk can repeat a north-facing script on its back row.
+        # The engine still interacts with the event ahead, not the square underfoot.
+        if facing == "up" and accessible(target) and any(
+            (e["x"], e["y"]) == add(target, DIRECTIONS["up"])
+            and e.get("script") == event.get("script")
+            and e.get("player_facing_dir") == event["player_facing_dir"]
+            for e in area.data["bg_events"]
+        ):
+            yield target, "up"
 
     def scene_names(self, name):
         """Include visible entry points and triggers on maps that run movement or scenes."""
@@ -582,6 +673,8 @@ class Sweep:
         return None
 
     def touch(self, case, path, capture):
+        if case.point is None:
+            raise SkipCase("no floor reachable from a registered entrance")
         kind, i, event, followers_off = case.data
         flags = {} if followers_off is None else {self.follower_flag: followers_off}
         name = case.area
@@ -607,7 +700,8 @@ class Sweep:
         for approach, direction in approaches:
             previous = add(approach, DIRECTIONS[direction], -1)
             area = self.maps[name]
-            route_from_behind = area.walkable(*previous) and previous not in area.warp_tiles
+            route_from_behind = (area.walkable(*previous) and previous in self.reachable_floor(name)
+                                 and previous not in area.warp_tiles)
             context = self.continued(path, capture, name, previous if route_from_behind else approach, flags)
             with context as game:
                 self.require_follower_setting(game, followers_off)
@@ -824,18 +918,42 @@ class Sweep:
                     queue.append(other)
         return None
 
-    def register_key_item(self, game, item_name):
+    def ensure_bag_item(self, game, item_name, pocket_id, *, first_slot=False):
         item = self.fmt.const[item_name]
-        pocket = game.addr("gBagPockets") + self.offsets["key_pocket"] * 8
+        pocket = game.addr("gBagPockets") + pocket_id * 8
         slots, count = game.number_at(pocket, 4), game.number_at(pocket + 4, 2) & 1023
-        require(count > 0, "key item pocket is absent")
-        current = list(struct.iter_unpack("<HH", game.emu.read(slots, 4 * count)))
-        index = next((i for i, (item, _) in enumerate(current) if item == item), None)
-        if index is None:
-            index = next((i for i, (item, _) in enumerate(current) if item == 0), count - 1)
+        require(count > 0, f"Bag pocket {pocket_id} is absent")
+        current = struct.unpack(f"<{count}I", game.emu.read(slots, 4 * count))
+        index = next((i for i, slot in enumerate(current) if slot & 0xFFFF == item), None)
+        if index is not None:
+            stack = current[index]
+        else:
+            index = next((i for i, slot in enumerate(current) if slot & 0xFFFF == 0), count - 1)
             key = game.number_at(game.saveblock("SaveBlock2", "encryptionKey"), 2)
-            game.write(slots + index * 4, item | ((1 ^ key) << 16), 4)
+            stack = item | ((1 ^ key) << 16)
+        if first_slot and index:
+            game.write(slots + index * 4, current[0], 4)
+            index = 0
+        game.write(slots + index * 4, stack, 4)
+        return item
+
+    def register_key_item(self, game, item_name):
+        item = self.ensure_bag_item(game, item_name, self.offsets["key_pocket"])
         game.write(game.saveblock("SaveBlock1", "registeredItem"), item, 2)
+
+    def use_escape_rope(self, game):
+        pocket = self.offsets["rope_pocket"]
+        item = self.ensure_bag_item(game, "ITEM_ESCAPE_ROPE", pocket, first_slot=True)
+        bag = game.addr("gBagPosition")
+        game.write(bag + self.offsets["bag_pocket"], pocket)
+        for position in ("bag_cursor", "bag_scroll"):
+            game.write(bag + self.offsets[position] + 2 * pocket, 0, 2)
+        self.start_menu_pick(game, 2)  # MENU_ACTION_BAG
+        game.wait(lambda: game.has_task("Task_BagMenu_HandleInput"), None, 12, 60)
+        game.step(25)
+        game.tap("a", 35)
+        require(game.number("gSpecialVar_ItemId", 2) == item, "Bag did not select Escape Rope")
+        game.tap("a", 35)  # USE
 
     def escape(self, case, path, capture):
         with self.continued(path, capture, case.area, case.point) as game:
@@ -847,10 +965,8 @@ class Sweep:
                 raise SkipCase("no outdoor entrance warp found for the Escape Rope return probe")
             if target:
                 game.write_warp("escapeWarp", *target)
-            self.register_key_item(game, "ITEM_ESCAPE_ROPE")
-            game.tap("select", 45)
-            require(not game.idle(), f"pressing Select did not start a Rope response at {start}")
-            game.settle_scene(self.offsets, self.battle_keys)
+            self.use_escape_rope(game)
+            game.settle_scene(self.offsets, self.battle_keys, exit_bag=True)
             expected = target if can_escape else start
             require(game.where_name() == expected, f"Escape Rope from {start} landed at {game.where_name()}, expected {expected}")
             require(game.can_leave(), f"softlock after Escape Rope at {expected}")
