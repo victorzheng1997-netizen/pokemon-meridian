@@ -11,6 +11,7 @@
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/meridian_survey.h"
+#include "constants/moves.h"
 #include "constants/pokemon.h"
 #include "constants/species.h"
 #include "constants/vars.h"
@@ -108,10 +109,44 @@ bool32 MeridianSurveyEncounterReady(void)
         && IsEncounterUnlocked(encounter);
 }
 
+static void SetSurveyWildMoves(u16 encounter)
+{
+    // Use the last four level-up moves that do not require the user to faint.
+    static const enum Move sCresseliaMoves[] = {
+        MOVE_PSYCHIC, MOVE_MOONBLAST, MOVE_FUTURE_SIGHT, MOVE_LUNAR_BLESSING,
+    };
+    static const enum Move sLatiasMoves[] = {
+        MOVE_HEAL_PULSE, MOVE_REFLECT_TYPE, MOVE_PSYCHIC, MOVE_GUARD_SPLIT,
+    };
+    static const enum Move sLatiosMoves[] = {
+        MOVE_HEAL_PULSE, MOVE_SIMPLE_BEAM, MOVE_PSYCHIC, MOVE_POWER_SPLIT,
+    };
+    const enum Move *moves;
+
+    switch (encounter)
+    {
+    case MERIDIAN_SURVEY_CRESSELIA:
+        moves = sCresseliaMoves;
+        break;
+    case MERIDIAN_SURVEY_LATIAS:
+        moves = sLatiasMoves;
+        break;
+    case MERIDIAN_SURVEY_LATIOS:
+        moves = sLatiosMoves;
+        break;
+    default:
+        return;
+    }
+
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], moves[slot], slot);
+}
+
 void MeridianSurveyBeginEncounter(void)
 {
     u16 encounter = gSpecialVar_0x8004;
 
+    SetSurveyWildMoves(encounter);
     VarSet(VAR_TEMP_C, encounter);
     VarSet(VAR_MERIDIAN_POSTGAME_TRIED, VarGet(VAR_MERIDIAN_POSTGAME_TRIED) | encounter);
 
