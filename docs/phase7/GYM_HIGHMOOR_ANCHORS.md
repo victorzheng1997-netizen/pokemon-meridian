@@ -56,7 +56,7 @@ Add `PUZZLE_MERIDIAN_HIGHMOOR_GYM` to `rotating_gate.c`, next to Reedbud, with t
 | Shear | (21,20) | left | 2 | east dead end beside the climb; sees (19,20) and (20,20) |
 | Kite | (15,16) | up | 2 | centre crossing; sees (15,14) and (15,15) |
 | Eider | (5,10) | left | 3 | west decoy dead end: optional |
-| Sidra | (19,5) | left | 2 | summit court: becomes a sight trainer (`TRAINER_TYPE_NORMAL`); every run fights Sidra |
+| Sidra | (19,6) | left | 2 | summit court: a sight trainer (`TRAINER_TYPE_NORMAL`) on the entry row, so the only way in, (17,7) to (17,6), crosses her sight. Every run fights Sidra. Moved from (19,5) in FB89: from there, a route along row 6 slipped past her (Sol, piece 35 re-check). |
 
 - **Forced fights.** `juniors.py` gives exactly 4 for every route: Finch, Shear, Kite and Sidra. Eider is optional. No junior stands on a cell any route needs.
 
