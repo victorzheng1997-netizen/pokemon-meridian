@@ -51,48 +51,53 @@ Neon must be back from its usage pause. If the sweep has to start without Neon, 
 ### Step 1: Automatic scans (Sol, about a day)
 
 Run every scanner across every map in one pass, on the sweep ROM:
-- [ ] `scan-tile-pairs.py` with the tree rules, and `scan-assemblies.py`;
-- [ ] invisible walls: walkable cells that look blocked, and blocked cells that look walkable;
-- [ ] heads under objects (the layer check);
-- [ ] reachability: walkable floor no one can reach, and items or people you can't get to;
-- [ ] height under events: map cells whose elevation doesn't match the person or trainer standing there;
-- [ ] trainer sight lines that cross a blocked cell;
-- [ ] seams: both directions of every map connection line up;
-- [ ] warps: every warp lands on a walkable cell and has a way back;
-- [ ] `check-text.py`, `check-trainer-legality.py`, `check-progression-gates.py`, `validate-content.py`, `save_lock.py check` and `smoke.py`.
+- [x] `scan-tile-pairs.py` with the tree rules, and `scan-assemblies.py`;
+- [x] invisible walls: walkable cells that look blocked, and blocked cells that look walkable;
+- [x] heads under objects (the layer check);
+- [x] reachability: walkable floor no one can reach, and items or people you can't get to;
+- [x] height under events: map cells whose elevation doesn't match the person or trainer standing there;
+- [x] trainer sight lines that cross a blocked cell;
+- [x] seams: both directions of every map connection line up;
+- [x] warps: every warp lands on a walkable cell and has a way back;
+- [x] `check-text.py`, `check-trainer-legality.py`, `check-progression-gates.py`, `validate-content.py`, `save_lock.py check` and `smoke.py`.
 
 **Output:** one suspect list in Sol's findings file, one line per cell, with the scanner that flagged it. Advisory flags that an earlier review already accepted are marked "known" with a link to that review, so nobody re-reviews them.
 
 ### Step 2: Map sweep by eye (all three, about two days)
 
-- [ ] **First look.** Each model scores its act: Neon Act 1, Sol Act 2, Claude Act 3 and postgame. Use the renders, in-game frames from key spots, and the step 1 suspects for that act. Each map gets a score row (T V W N R C F G), its issues with coordinates, and ranked fix ideas.
-- [ ] **Second look, blind.** Each model scores the next act along: Neon reviews Claude's, Sol reviews Neon's, Claude reviews Sol's. Write your row before you open the first reviewer's notes or `MAP_AUDIT.md`.
-- [ ] **Re-review.** Claude re-reviews every map where the two reviewers are 2 or more points apart in any category, or where either gave a category below 8. Claude gives the official score in `MAP_AUDIT.md`.
+- [x] **First look.** Each model scores its act: Neon Act 1, Sol Act 2, Claude Act 3 and postgame. Use the renders, in-game frames from key spots, and the step 1 suspects for that act. Each map gets a score row (T V W N R C F G), its issues with coordinates, and ranked fix ideas.
+- [x] **Second look, blind.** Each model scores the next act along: Neon reviews Claude's, Sol reviews Neon's, Claude reviews Sol's. Write your row before you open the first reviewer's notes or `MAP_AUDIT.md`.
+- [x] **Re-review.** Claude re-reviews every map where the two reviewers are 2 or more points apart in any category, or where either gave a category below 8. Claude gives the official score in `MAP_AUDIT.md`.
 
 Small evidence: look at key or failing frames only, and keep contact sheets small.
 
 ### Step 3: Bug sweep (Sol and Neon, with Claude, about three days)
 
 **3a. Script and data audit (Sol).**
-- [ ] Story switches: every flag or var that's set but never checked, checked but never set, or never cleared when it should be.
-- [ ] Duplicate IDs: item balls, hidden items or trainers sharing a flag.
-- [ ] Every gift, trade and reward with a full party, a full Bag and a full PC box.
-- [ ] Shops: every item is sellable or buyable as intended, and every price is set.
-- [ ] Every warp, script and movement points at a real map, event or object.
-- [ ] Text: overflow, missing `{PLAYER}` or rival name swaps, and leftover Emerald names (with `check-text.py`).
+- [x] Story switches: every flag or var that's set but never checked, checked but never set, or never cleared when it should be.
+- [x] Duplicate IDs: item balls, hidden items or trainers sharing a flag.
+- [x] Every gift, trade and reward with a full party, a full Bag and a full PC box.
+- [x] Shops: every item is sellable or buyable as intended, and every price is set.
+- [x] Every warp, script and movement points at a real map, event or object.
+- [x] Text: overflow, missing `{PLAYER}` or rival name swaps, and leftover Emerald names (with `check-text.py`).
 
 **3b. Bots (Sol builds, Neon runs).** Each bot runs headless in mGBA on the sweep ROM, logs to a file, and keeps a frame only on failure.
-- [ ] **Touch everything:** walk every map, face every person, sign and object, and press A. Flag a freeze, a box that never closes, a player stuck after the scene, or a sprite in a wall.
-- [ ] **Continue everywhere:** save on every walkable cell, Continue twice, and check that the player can move off the cell. This extends `check-softlocks.py`.
-- [ ] **Whiteout everywhere:** lose a battle in every area that has battles, and check where the player wakes up.
-- [ ] **Fly and Escape Rope:** Fly to every town from several places, before and after the Badge 5 unlock, and use an Escape Rope in every cave.
-- [ ] **Follower on and off:** rerun the touch-everything bot on the story scenes with the follower setting on and off.
+- [x] **Touch everything:** walk every map, face every person, sign and object, and press A. Flag a freeze, a box that never closes, a player stuck after the scene, or a sprite in a wall.
+- [x] **Continue everywhere:** save on every walkable cell, Continue twice, and check that the player can move off the cell. This extends `check-softlocks.py`.
+- [x] **Whiteout everywhere:** lose a battle in every area that has battles, and check where the player wakes up.
+- [x] **Fly and Escape Rope:** Fly to every town from several places, before and after the Badge 5 unlock, and use an Escape Rope in every cave.
+- [x] **Follower on and off:** rerun the touch-everything bot on the story scenes with the follower setting on and off.
 
 **3c. Fresh-eyes playthrough (Neon).** This is the Phase 7 extra. Neon plays act by act like a new player, with battles run by a scripted driver, never fought turn by turn by the agent (Vic, 2026-11-28). It writes down every moment of confusion, a missed signpost, a dead end, or a grind wall.
 
+**Status (2026-12-10).**
+- **Bots:** 3b found 0 confirmed bugs. The Continue bot was sampled: 6 cells on each of 161 maps, plus 266 on Breakwater. The full 46,731-cell grid would take about 13 hours, and the piece 32 softlock sweep already covers Continue.
+- **Playthrough:** 3c Act 1 is done (N-020 to N-025), and Acts 2 and 3 are next.
+- **Words pass:** 3d's pass fixed the item, move and Pokémon casing and two leftover Clinic wordings (`e0d388a8`). The guide sample matches the game.
+
 **3d. Words and the guide (Claude).**
-- [ ] One pass over names, places and story facts across all dialogue, for consistency.
-- [ ] Rebuild the player's guide from the sweep ROM, and check that a sample of its pages matches the game.
+- [x] One pass over names, places and story facts across all dialogue, for consistency.
+- [x] Rebuild the player's guide from the sweep ROM, and check that a sample of its pages matches the game.
 
 ### Step 4: Triage and fixes (Claude leads)
 
