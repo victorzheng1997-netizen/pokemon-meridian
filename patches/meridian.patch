@@ -95376,3 +95376,175 @@ diff --git a/src/overworld.c b/src/overworld.c
       || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY) && position.x == 1 && position.y == 7))
      {
          position = sResumePositions[location->mapNum];
+diff --git a/data/battle_scripts_1.s b/data/battle_scripts_1.s
+index 4745ed0f..fff756db 100644
+--- a/data/battle_scripts_1.s
++++ b/data/battle_scripts_1.s
+@@ -3093,6 +3093,7 @@ BattleScript_LevelUp::
+ 	printstring STRINGID_PKMNGREWTOLV
+ 	setbyte sLVLBOX_STATE, 0
+ 	drawlvlupbox
++	callnative BS_MeridianTryEverstoneWarning
+ 	handlelearnnewmove BattleScript_LearnedNewMove, BattleScript_LearnMoveReturn, TRUE
+ 	goto BattleScript_AskToLearnMove
+ BattleScript_TryLearnMoveLoop::
+@@ -3127,6 +3128,12 @@ BattleScript_LearnedNewMove::
+ BattleScript_LearnMoveReturn::
+ 	return
+ 
++@ Meridian: tell the player a held Everstone stopped a level-up evolution.
++BattleScript_MeridianEverstoneWarning::
++	printstring STRINGID_MERIDIAN_EVERSTONE_NO_EVO
++	waitmessage B_WAIT_TIME_LONG
++	return
++
+ BattleScript_WeatherAbilityActivates::
+ 	pause B_WAIT_TIME_SHORT
+ 	call BattleScript_AbilityPopUp
+diff --git a/include/battle_scripts.h b/include/battle_scripts.h
+index f52800db..8bfa7d7b 100644
+--- a/include/battle_scripts.h
++++ b/include/battle_scripts.h
+@@ -48,6 +48,7 @@ extern const u8 BattleScript_DoSwitchOut[];
+ extern const u8 BattleScript_MoveSwitchOpenPartyScreen[];
+ extern const u8 BattleScript_Pausex20[];
+ extern const u8 BattleScript_LevelUp[];
++extern const u8 BattleScript_MeridianEverstoneWarning[];
+ extern const u8 BattleScript_WeatherContinues[];
+ extern const u8 BattleScript_WeatherFaded[];
+ extern const u8 BattleScript_DamagingWeather[];
+diff --git a/include/constants/battle_string_ids.h b/include/constants/battle_string_ids.h
+index a1214e31..6535f60d 100644
+--- a/include/constants/battle_string_ids.h
++++ b/include/constants/battle_string_ids.h
+@@ -725,6 +725,7 @@ enum StringID
+     STRINGID_S,
+     STRINGID_LOSTSOMEOFITSHP,
+     STRINGID_BELCHCANTUSE,
++    STRINGID_MERIDIAN_EVERSTONE_NO_EVO, // Meridian: level-up evolution stopped by a held Everstone
+     STRINGID_COUNT
+ };
+ 
+diff --git a/include/pokemon.h b/include/pokemon.h
+index 09ddeaf2..c98e8113 100644
+--- a/include/pokemon.h
++++ b/include/pokemon.h
+@@ -882,6 +882,7 @@ u8 GetNatureFromPersonality(u32 personality);
+ enum Species GetGMaxTargetSpecies(enum Species species);
+ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct EvolutionParam *params, struct Pokemon *tradePartner, u32 partyId, bool32 *canStopEvo, enum EvoState evoState);
+ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode mode, enum Item evolutionItem, struct Pokemon *tradePartner, bool32 *canStopEvo, enum EvoState evoState);
++bool32 MeridianEverstoneBlocksEvolution(struct Pokemon *mon);
+ bool8 IsMonPastEvolutionLevel(struct Pokemon *mon);
+ enum Species NationalPokedexNumToSpecies(enum NationalDexOrder nationalNum);
+ u32 NationalToRegionalOrder(enum NationalDexOrder nationalNum);
+diff --git a/include/strings.h b/include/strings.h
+index 18d5569c..460f90d1 100644
+--- a/include/strings.h
++++ b/include/strings.h
+@@ -249,6 +249,7 @@ extern const u8 gText_PkmnHPRestoredByVar2[];
+ extern const u8 gText_CantBeUsedOnPkmn[];
+ extern const u8 gText_CancelParticipation[];
+ extern const u8 gText_PkmnWasGivenItem[];
++extern const u8 gText_MeridianEverstoneNoEvo[];
+ extern const u8 gText_ReceivedItemFromPkmn[];
+ extern const u8 gText_PkmnAlreadyHoldingItemSwitch[];
+ extern const u8 gText_SwitchedPkmnItem[];
+diff --git a/src/battle_message.c b/src/battle_message.c
+index 1082a56d..1873af86 100644
+--- a/src/battle_message.c
++++ b/src/battle_message.c
+@@ -904,6 +904,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
+     [STRINGID_S]                                    = COMPOUND_STRING("s"),
+     [STRINGID_LOSTSOMEOFITSHP]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lost some of its HP!"),
+     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
++    [STRINGID_MERIDIAN_EVERSTONE_NO_EVO]            = COMPOUND_STRING("{B_BUFF1} is holding an Everstone, so it can't evolve!\p"),
+ };
+ 
+ const u16 gTrainerUsedItemStringIds[] =
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+index b78f4806..9e71cd7f 100644
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -9176,6 +9176,21 @@ void BS_RestoreAttacker(void)
+     gBattlescriptCurrInstr = cmd->nextInstr;
+ }
+ 
++// Meridian: after a level-up, warn when a held Everstone is the only thing stopping evolution.
++void BS_MeridianTryEverstoneWarning(void)
++{
++    NATIVE_ARGS();
++    u32 monId = gBattleStruct->expGetterMonId;
++
++    if (monId < PARTY_SIZE && MeridianEverstoneBlocksEvolution(&gParties[B_TRAINER_PLAYER][monId]))
++    {
++        BattleScriptPush(cmd->nextInstr);
++        gBattlescriptCurrInstr = BattleScript_MeridianEverstoneWarning;
++        return;
++    }
++    gBattlescriptCurrInstr = cmd->nextInstr;
++}
++
+ void BS_JumpIfMoreThanHalfHP(void)
+ {
+     NATIVE_ARGS(u8 battler, const u8 *jumpInstr);
+diff --git a/src/party_menu.c b/src/party_menu.c
+index 7c6393d6..cc486b61 100644
+--- a/src/party_menu.c
++++ b/src/party_menu.c
+@@ -6058,6 +6058,14 @@ static void PartyMenuTryEvolution(u8 taskId)
+     }
+     else
+     {
++        // Meridian: say why a due evolution did not happen.
++        if (MeridianEverstoneBlocksEvolution(mon))
++        {
++            GetMonNickname(mon, gStringVar1);
++            StringExpandPlaceholders(gStringVar4, gText_MeridianEverstoneNoEvo);
++            DisplayPartyMenuMessage(gStringVar4, TRUE);
++            ScheduleBgCopyTilemapToVram(2);
++        }
+         if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(gSpecialVar_ItemId, 1))
+             gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+         else
+diff --git a/src/pokemon.c b/src/pokemon.c
+index 83b4dede..4132e413 100644
+--- a/src/pokemon.c
++++ b/src/pokemon.c
+@@ -4416,6 +4416,25 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
+     return TRUE;
+ }
+ 
++// Meridian: TRUE when a level-up evolution is due and a held Everstone is the only thing stopping it.
++bool32 MeridianEverstoneBlocksEvolution(struct Pokemon *mon)
++{
++    enum Item heldItem = GetMonData(mon, MON_DATA_HELD_ITEM);
++    enum Item noItem = ITEM_NONE;
++    bool32 canStopEvo = TRUE;
++    enum Species targetSpecies;
++
++    if (GetMonData(mon, MON_DATA_IS_EGG) || GetItemHoldEffect(heldItem) != HOLD_EFFECT_PREVENT_EVOLVE)
++        return FALSE;
++    if (GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, CHECK_EVO) != SPECIES_NONE)
++        return FALSE; // This species ignores the Everstone.
++
++    SetMonData(mon, MON_DATA_HELD_ITEM, &noItem);
++    targetSpecies = GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, CHECK_EVO);
++    SetMonData(mon, MON_DATA_HELD_ITEM, &heldItem);
++    return targetSpecies != SPECIES_NONE;
++}
++
+ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode mode, enum Item evolutionItem, struct Pokemon *tradePartner, bool32 *canStopEvo, enum EvoState evoState)
+ {
+     int i;
+diff --git a/src/strings.c b/src/strings.c
+index 79d8123b..430ddc3f 100644
+--- a/src/strings.c
++++ b/src/strings.c
+@@ -198,6 +198,7 @@ const u8 gText_PCMailboxFull[] = _("Your PC's MAILBOX is full.{PAUSE_UNTIL_PRESS
+ const u8 gText_MailMessageWillBeLost[] = _("If the MAIL is removed, the\nmessage will be lost. Okay?");
+ const u8 gText_RemoveMailBeforeItem[] = _("MAIL must be removed before\nholding an item.{PAUSE_UNTIL_PRESS}");
+ const u8 gText_PkmnWasGivenItem[] = _("{STR_VAR_1} was given the\n{STR_VAR_2} to hold.{PAUSE_UNTIL_PRESS}");
++const u8 gText_MeridianEverstoneNoEvo[] = _("{STR_VAR_1} is holding an\nEverstone, so it can't evolve!{PAUSE_UNTIL_PRESS}");
+ const u8 gText_PkmnAlreadyHoldingItemSwitch[] = _("{STR_VAR_1} is already holding\none {STR_VAR_2}.\pWould you like to switch the\ntwo items?");
+ const u8 gText_PkmnNotHolding[] = _("{STR_VAR_1} isn't holding\nanything.{PAUSE_UNTIL_PRESS}");
+ const u8 gText_ReceivedItemFromPkmn[] = _("Received the {STR_VAR_2}\nfrom {STR_VAR_1}.{PAUSE_UNTIL_PRESS}");

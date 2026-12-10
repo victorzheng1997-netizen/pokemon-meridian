@@ -511,6 +511,18 @@ def extract_species(engine: Path, rom: CompiledROM, avail_mod, abilities_by_idx:
                 "Standard Greninja (Torrent / Hidden Ability Protean) evolves from any Frogadier except "
                 "a Lv. 5 starter Froakie with Protean, which evolves into Battle Bond Greninja instead."
             )
+        elif key == "FENNEKIN":
+            # Piece 29 found a Magician Fennekin stuck unevolved behind a stolen Everstone.
+            ability_note = (
+                "Magician tip: a Magician Fennekin takes the wild Pokémon's held item when its attack hits. "
+                "Wild Roggenrola often hold an Everstone, and a Pokémon holding one can't evolve. "
+                "If Fennekin picks one up, take it off in the party menu so it can evolve at Lv. 16."
+            )
+        elif key == "ROGGENROLA":
+            ability_note = (
+                "Wild Roggenrola often hold an Everstone. A Pokémon holding one can't evolve, so watch "
+                "for it if your Pokémon has Magician or you use Thief or Covet."
+            )
         elif key == "GRENINJA_BATTLE_BOND":
             ability_note = (
                 "Starter-only form: Obtained only by evolving your Lv. 5 starter Froakie with Protean "
