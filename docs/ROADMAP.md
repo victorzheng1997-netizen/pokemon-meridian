@@ -429,6 +429,17 @@ Meridian uses only a few hundred of those species, counting the regional Pokéde
 - **Saves:** a 1.0 save continues straight into the expansion. The existing save rule (stable IDs, legacy Continue) already covers this.
 - **Process:** the same way as Phases 4–6: a region plan and north-star map first, Victor's approval, then built stretch by stretch to the 8/10 gate.
 
+## Starter kit for future fan games (Victor, 2026-12-10; after piece 35)
+
+After the release, pull the general tools out of Meridian into a clean starter kit (a template repo or folder) with a short "start a new game" doc. About a day of Claude's time. Many tools have Meridian map names, flag numbers and map lists built in, so each one needs those made into settings.
+
+- **Build:** the pinned pokeemerald-expansion setup, the patch workflow, `build-rom` with `RELEASE=1`, and the macOS setup script.
+- **Checks:** the save lock, smoke test, carry-over harness, softlock/escape checker, text checker, trainer legality check and validator skeleton.
+- **Emulator harness:** the native field plans, the battle batch runner, the bots, and the write-capable runner for save editing.
+- **Map tools:** the head-clip, invisible-wall, blocked-step and seam scanners, plus the tip, shoreline and walk-check fixers.
+- **Guide and release:** the guide builder, its browser sweep, the launcher with preset keys and a START HERE template.
+- **Rulebook:** the map, mechanics, dialogue and working-pace standards, with the agent work split, written for any region.
+
 ### Unused entrances (future hooks)
 
 The 2026-12-03 invisible-wall scan found three entrance-shaped spots that lead nowhere. They're closed off for now, with flavour text where it fits. Any of them could open later into a side area, a postgame room or an expansion link. Opening one needs a warp and a destination map (Sol), plus the art and collision change below (Claude).
