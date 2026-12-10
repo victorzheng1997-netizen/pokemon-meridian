@@ -1,5 +1,5 @@
 POKÉMON MERIDIAN
-START HERE
+START HERE                                     Version: {VERSION}
 
 Hi! This folder has everything you need to play. Nothing to install.
 
@@ -46,6 +46,10 @@ Save inside the game: press Return, choose SAVE, and say YES.
 The game writes "Pokémon Meridian.sav" next to the game file.
 That file IS your progress. To back it up, copy it somewhere else.
 
+Always use the game's own SAVE. mGBA also has "save states" in its
+File menu. They're handy for a quick retry, but they only work on
+one version of the game and won't carry over to an update.
+
 
 4. STUCK OR CURIOUS?
 
@@ -58,11 +62,31 @@ step at a time. Spoilers stay hidden until you switch them on.
 
 5. GETTING AN UPDATE
 
-If you get a newer "Pokémon Meridian.gba", drag it into this folder
-and choose Replace. Keep your .sav file! Your progress carries over.
+Updates come as a small zip with a new "Pokémon Meridian.gba" (and
+sometimes a new Player's Guide).
+
+  1. Quit the game first (mGBA menu, then Quit mGBA).
+  2. Drag the new "Pokémon Meridian.gba" into this folder and choose
+     Replace. If there's a new Player's Guide, replace that folder too.
+  3. Keep your .sav file! Open the game and choose CONTINUE.
+
+If a spot looks odd right after an update, walk out of that area and
+back in. The screen can remember the old look around where you saved.
 
 
-6. MORE THAN ONE ADVENTURE AT ONCE
+6. FOUND A BUG?
+
+Send a message with:
+
+  - what happened, and where you were
+  - a screenshot if you can (press Shift + Command + 4 on your Mac
+    and drag a box around the game)
+  - your "Pokémon Meridian.sav" file, from this folder
+
+The save file lets us load your exact spot and fix it.
+
+
+7. MORE THAN ONE ADVENTURE AT ONCE
 
 Each copy of the game keeps its own save. To start a second run:
 
