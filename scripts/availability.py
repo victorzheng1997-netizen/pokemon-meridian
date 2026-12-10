@@ -20,7 +20,7 @@ CROWN_FERRY_CLERK = "MeridianCrownLandingFerryOffice_Clerk"
 SURVEY_SOURCES = {
     "MeridianColdrunPass": ("Coldrun Pass", (("Articuno", 70, "outlet falls gauge"),)),
     "MeridianCopperline": ("Copperline", (("Zapdos", 70, "lookout gauge"),)),
-    "MeridianKilnRoad": ("Kiln Road", (("Moltres", 70, "kiln gauge"), ("Entei", 60, "after the Moltres sighting"))),
+    "MeridianKilnRoad": ("Kiln Road", (("Moltres", 70, "kiln gauge"), ("Entei", 70, "after the Moltres sighting"))),
     "MeridianFoghornWalk": ("Foghorn Walk", (("Raikou", 70, "fog signal gauge"),)),
     "MeridianSedgeFlats": ("Sedge Flats", (("Suicune", 70, "old tide gauge"),)),
     "MeridianRegirockChamber": ("Tidepool Cave", (("Regirock", 70, "Drowned Gauge Station crew clear"),)),

@@ -95359,3 +95359,19 @@ index 6a176984af7989272795579c782212f1471144ac..498ae93ad78d9ef037ee5723fa7781ed
                  "species": "SPECIES_TENTACRUEL"
                }
              ]
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2842,8 +2842,11 @@
+                              || location->mapNum == MAP_NUM(MAP_MERIDIAN_SALTWICK_MART)
+                              || location->mapNum == MAP_NUM(MAP_MERIDIAN_COLDRUN_MART)
+                              || location->mapNum == MAP_NUM(MAP_MERIDIAN_SLEETFOLD_CLINIC));
++    // Older Sluice saves can resume on floor cells isolated by the pit rail.
++    bool32 behindSluiceRail = location->mapNum == MAP_NUM(MAP_MERIDIAN_BELLMOUTH_SLUICE_2F)
++                           && position.x >= 12 && position.y >= 9;
+     if (position.x < 0 || position.x >= layout->width || position.y < 0 || position.y >= layout->height
+-     || behindMartCounter
++     || behindMartCounter || behindSluiceRail
+      || (location->mapNum == MAP_NUM(MAP_MERIDIAN_LEAGUE_LOBBY) && position.x == 1 && position.y == 7))
+     {
+         position = sResumePositions[location->mapNum];
