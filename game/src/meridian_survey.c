@@ -111,15 +111,16 @@ bool32 MeridianSurveyEncounterReady(void)
 
 static void SetSurveyWildMoves(u16 encounter)
 {
-    // Use the last four level-up moves that do not require the user to faint.
     static const enum Move sCresseliaMoves[] = {
         MOVE_PSYCHIC, MOVE_MOONBLAST, MOVE_FUTURE_SIGHT, MOVE_LUNAR_BLESSING,
     };
+    // Latias and Latios use their signature move, Dragon Pulse, Psychic, and Recover.
+    // These sets omit self-KO and ally-only moves for the solo wild battles.
     static const enum Move sLatiasMoves[] = {
-        MOVE_HEAL_PULSE, MOVE_REFLECT_TYPE, MOVE_PSYCHIC, MOVE_GUARD_SPLIT,
+        MOVE_MIST_BALL, MOVE_DRAGON_PULSE, MOVE_PSYCHIC, MOVE_RECOVER,
     };
     static const enum Move sLatiosMoves[] = {
-        MOVE_HEAL_PULSE, MOVE_SIMPLE_BEAM, MOVE_PSYCHIC, MOVE_POWER_SPLIT,
+        MOVE_LUSTER_PURGE, MOVE_DRAGON_PULSE, MOVE_PSYCHIC, MOVE_RECOVER,
     };
     const enum Move *moves;
 
