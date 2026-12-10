@@ -60,3 +60,38 @@ For carry-over, pair each build with its source headers using `--a-engine` and `
 ```
 
 Use the development ELF for battle symbols. Supply `--source-revision` for pacing evidence. `--trigger up` takes a step into a sight line or trigger tile. Use the type IDs from the build's headers. The batch advances the native RNG with distinct frame delays. Forecasts guide inputs and approximate some reserve matchups. The engine resolves all moves and effects. The batch measures the supplied party at one target. Follow the [fair-player protocol](../../docs/phase5/FAIR_PLAYER.md) for its approach, training and supplies before treating the results as campaign pacing evidence.
+
+## FB85 release-sweep bots
+
+Use the frozen ROM, its matching ELF, and a prepared private engine checkout that still contains FB85's source data and generated headers. The ROM and ELF must be in the same directory unless you pass `--elf`. The engine path supplies the map inventory and ARM layouts, so do not point a frozen run at an engine already updated for a fix build. The runner below compiles against the existing headless mGBA library. It does not build the ROM.
+
+```sh
+mkdir -p .local/qa/sweep/neon
+clang -I .local/tools/mgba-source/include -I .local/tools/mgba-build/include \
+  -L .local/tools/mgba-build -Wl,-rpath,"$PWD/.local/tools/mgba-build" \
+  scripts/qa/harness/mgba-batch.c -lmgba -o .local/qa/sweep/neon/runner
+
+# Use Neon's own prepared FB85 engine and a disposable copy of a stage save.
+sweep_engine=.local/qa/sweep/neon/engine
+sweep_fixture=.local/keep/rc1/saves/QuarryDeep-postgame.sav
+
+for sweep_mode in touch continue whiteout travel follower; do
+  .local/venv/bin/python scripts/qa/sweep-bots.py "$sweep_mode" \
+    --rom .local/keep/builds/FB85/Meridian-FB85.gba \
+    --engine "$sweep_engine" --fixture "$sweep_fixture" \
+    --runner .local/qa/sweep/neon/runner --jobs 6 \
+    --out ".local/qa/sweep/neon/fb85-${sweep_mode}"
+done
+```
+
+| Mode | Native check |
+| --- | --- |
+| `touch` | Steps on each map, approaches visible people and other objects, reads signs and checks hidden items. Confirms that the interaction ends and the player can move. A live object on a solid cell is a triage candidate. |
+| `continue` | Enumerates walkable land cells and tries the position, then uses the normal Save menu followed by two fresh boots. Checks movement after both Continues. Uses the directed softlock graph for Gym redirects, including the Cinder drops and vents. |
+| `whiteout` | Tries battle scripts and land, Surf or rod encounters. Drives a loss through the battle controller and checks the clinic and landing coordinates against the saved heal record. Add `--heal SaltwickClinic` to exercise a particular registered heal point. |
+| `travel` | Tries Fly before and after Badge 5 from Breakwater, Bellmouth and Crown Landing. The unlocked case visits each registered destination. Cave cases use a registered Escape Rope and check the exit or intended refusal. Add repeatable `--fly-from MAP` to choose origins. |
+| `follower` | Replays touch and coordinate events on maps with scripted movement or scenes, once with the follower enabled and once disabled. Checks control recovery, records the visible party follower, and reports hooks that require a different story state. |
+
+Use repeatable `--map MAP` to shard by map. `--limit N` bounds cases **per map** for a quick smoke, and `--case REGEX` selects case labels for a replay. Use matching stage fixtures for inactive scenes. When a fixture is close, the repeatable `--flag FLAG_NAME=0` or `=1` and `--var VAR_NAME=VALUE` options let you set the relevant story state on the disposable copy. For example, on a post-barge fixture, select `follower --map DryDock --case 'object_events-1-'` with `FLAG_MERIDIAN_DOCK_LOGS=0` and `FLAG_MERIDIAN_BARGE_DEVICE_READ=1` to replay Finn's radio scene.
+
+Each run writes one `MODE.jsonl` log and retains a PNG only for a failure captured in mGBA. It removes its scratch saves. `FAIL` rows are candidates to reproduce, and `SKIP` rows need a different fixture or approach. Typical skips include inactive objects, an occupied cell, a Save-disabled facility, and a Continue redirect without a usable path back to the requested cell. An all-skipped run exits nonzero. Keep the late fixture for settled maps and add early, Gym, Safari and facility fixtures for gated branches. The whiteout and Fly probes use test-only party adjustments to control the outcome and reach the native menus. Escape Rope checks a recorded return point derived from a registered entrance. These probes leave the input save and release files untouched.

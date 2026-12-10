@@ -5,6 +5,7 @@
 
 #include <mgba/core/core.h>
 #include <mgba/core/log.h>
+#include <mgba/internal/gba/gba.h>
 #include <mgba-util/vfs.h>
 
 enum { WIDTH = 240, HEIGHT = 160 };
@@ -106,13 +107,38 @@ int main(int argc, char **argv)
                 printf("%02x", core->busRead8(core, address + i));
             putchar('\n');
         }
+        else if (strncmp(line, "write ", 6) == 0)
+        {
+            unsigned value;
+            if (sscanf(line + 6, "%x %u %x", &address, &count, &value) != 3
+                || (count != 1 && count != 2 && count != 4)
+                || (address % count)
+                || !((address >= 0x02000000 && address <= 0x02040000 - count)
+                     || (address >= 0x03000000 && address <= 0x03008000 - count)))
+            {
+                result = 10;
+                break;
+            }
+            if (count == 1)
+                core->busWrite8(core, address, value);
+            else if (count == 2)
+                core->busWrite16(core, address, value);
+            else
+                core->busWrite32(core, address, value);
+        }
         else if (sscanf(line, "capture %999[^\n]", path) == 1)
         {
+            mCoreConfigSetIntValue(&core->config, "frameskip", 0);
+            core->reloadConfigOption(core, "frameskip", &core->config);
+            ((struct GBA *) core->board)->video.frameskipCounter = 0;
+            Step(core, 0, 2);
             if (!Capture(path))
             {
                 result = 6;
                 break;
             }
+            mCoreConfigSetIntValue(&core->config, "frameskip", 1000000);
+            core->reloadConfigOption(core, "frameskip", &core->config);
         }
         else if (strcmp(line, "save\n") == 0)
         {

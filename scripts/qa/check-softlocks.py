@@ -76,11 +76,14 @@ def inventory(audit, engine):
                                 "command": op.op, "args": op.args})
         reports[area.name] = {
             "region": events["region_map_section"],
+            "map_type": events["map_type"],
+            "allow_escaping": events["allow_escaping"],
             "warps": [w for w in area.warps if not audit.v.reserved_warp(w)],
             "connections": area.connections,
             "objects": [{k: obj[k] for k in ("local_id", "x", "y", "flag", "trainer_type", "script")}
                         for obj in area.objects],
             "coord_events": events["coord_events"],
+            "bg_events": events["bg_events"],
             "hooks": program.hooks[area.name],
             "script_sites": effects,
             "drop_tiles": drops_by_layout,
@@ -104,7 +107,7 @@ def inventory_totals(report):
     total = Counter(maps=len(maps), heal_points=len(report["heal_locations"]),
                     regions=len({m["region"] for m in maps}))
     for area in maps:
-        for key in ("warps", "connections", "objects", "coord_events", "hooks"):
+        for key in ("warps", "connections", "objects", "coord_events", "bg_events", "hooks"):
             total[key] += len(area[key])
         total.update(site["kind"] for site in area["script_sites"])
         total["maps_with_directed_tiles"] += any(area["drop_tiles"].values())
@@ -246,6 +249,32 @@ class EscapeGraph:
         for direction in self.v.DIRECTIONS.values():
             if target := self.directed_step(node, direction, behavior):
                 yield target
+
+    def route(self, start, goal):
+        """Return native directional inputs for a reachable tile, without scripted hatches."""
+        origin = self.move(start, None, None)
+        if origin is None:
+            return None
+        pending = deque([origin])
+        parents = {origin: None}
+        while pending:
+            node = pending.popleft()
+            if node[:3] == goal:
+                result = []
+                while parents[node] is not None:
+                    previous, direction = parents[node]
+                    result.append((direction, node[:3]))
+                    node = previous
+                return result[::-1]
+            behavior, _, _ = self.geometry(node[:3])
+            forced = self.v.SURF_CURRENTS.get(behavior) or DIRECTED.get(behavior) or node[4]
+            directions = (forced,) if forced and self.directed_step(node, forced, behavior) else self.v.DIRECTIONS.values()
+            for direction in directions:
+                target = self.directed_step(node, direction, behavior)
+                if target is not None and target not in parents:
+                    parents[target] = node, direction
+                    pending.append(target)
+        return None
 
     def escape(self, starts, exits):
         seeds = {node for xy in starts if (node := self.move(xy, None, None))}
