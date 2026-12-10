@@ -123,7 +123,8 @@ script MeridianBellmouth_FoghornSign {
 }
 
 script MeridianBellmouth_DockWatch {
-    if (flag(FLAG_BADGE03_GET) && !flag(FLAG_MERIDIAN_GOOD_ROD_RECEIVED)) {
+    // Older saves may have the receipt flag from Coldrun's Ice Heals.
+    if (flag(FLAG_BADGE03_GET) && checkitem(ITEM_GOOD_ROD, 1) == FALSE) {
         lock
         faceplayer
         msgbox(format("Late again. I brought this rod to pass the time, but I can't hear the bell over my own reel.\pHere, you take it. It'll reach the deeper water."))

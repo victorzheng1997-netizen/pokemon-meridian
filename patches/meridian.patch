@@ -53323,7 +53323,7 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
  #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
  
 -#define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
-+#define FLAG_MERIDIAN_COLDRUN_ICE_HEALS_RECEIVED                 0x1AA
++#define FLAG_MERIDIAN_COLDRUN_ICE_HEALS_RECEIVED                 0x1AA // Legacy alias of FLAG_MERIDIAN_GOOD_ROD_RECEIVED.
  #define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
  
  #define FLAG_DEFEATED_DEOXYS                 0x1AC
@@ -86319,7 +86319,7 @@ diff --git a/src/data.c b/src/data.c
 diff --git a/src/data/trainers.party b/src/data/trainers.party
 --- a/src/data/trainers.party
 +++ b/src/data/trainers.party
-@@ -23358,3 +23358,202 @@ Level: 26
+@@ -23358,3 +23358,201 @@ Level: 26
  - Super Fang
  - Bullet Seed
  - Play Rough
@@ -86521,7 +86521,6 @@ diff --git a/src/data/trainers.party b/src/data/trainers.party
 +- Rock Slide
 +- Bite
 +- Howl
-+
 diff --git a/src/data/wild_encounters.json b/src/data/wild_encounters.json
 --- a/src/data/wild_encounters.json
 +++ b/src/data/wild_encounters.json
@@ -94415,7 +94414,7 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
 diff --git a/include/constants/flags.h b/include/constants/flags.h
 --- a/include/constants/flags.h
 +++ b/include/constants/flags.h
-@@ -1821,6 +1821,11 @@
+@@ -1821,6 +1821,12 @@
  #define MERIDIAN_STORY_FLAGS_BYTES ((MERIDIAN_STORY_FLAGS_END - MERIDIAN_STORY_FLAGS_START + 1) / 8)
  #define FLAG_MERIDIAN_MASTER_BALL_RECEIVED                       0x9E0
  #define FLAG_MERIDIAN_POSTGAME_KICKOFF_SEEN                      0x9E1 // Run note 81: MOM and rival at the Crown Landing POKéMON CENTER after the credits
@@ -94424,6 +94423,7 @@ diff --git a/include/constants/flags.h b/include/constants/flags.h
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_STORM_STATION_CELL_BATTERY     0x9E4 // Final polish: hidden in the Storm Station 1F corridor
 +#define FLAG_HIDDEN_ITEM_MERIDIAN_BARGE_CABIN_PEARL_STRING       0x9E5 // Final polish: hidden in the Salvage Barge cabin bin
 +#define FLAG_MERIDIAN_REEDBUD_DRUM_INSPECTED                      0x9E6
++#define FLAG_MERIDIAN_COLDRUN_HOUSE7_ICE_HEALS_RECEIVED            0x9E7
  #define FLAG_ITEM_MERIDIAN_RED_ORB                               0x9D6 // FB59: Red Orb in Quarry Deep, shown after Groudon is caught
  #define FLAG_ITEM_MERIDIAN_BLUE_ORB                              0x9D7 // FB59: Blue Orb in Trench Hollow, shown after Kyogre is caught
  #define FLAG_ITEM_MERIDIAN_TIDETOP_PP_UP                                 0x9D8 // FB61: visible PP Up
@@ -95599,3 +95599,36 @@ index 4fbbc162..b60be644 100644
 +    {&sCreditsEntry_EmptyString, &sMeridianSpriteArtEntry, &sMeridianSpriteOneEntry, &sMeridianSpriteTwoEntry, &sCreditsEntry_EmptyString},
      {&sMeridianBasedOnEntry, &sMeridianOriginalEntry, &sCreditsEntry_EmptyString, &sMeridianExpansionEntry, &sMeridianCommunityEntry},
  };
+diff --git a/data/maps/BattleFrontier_BattleDomeLobby/scripts.inc b/data/maps/BattleFrontier_BattleDomeLobby/scripts.inc
+index 45e7211a..afb5c67b 100644
+--- a/data/maps/BattleFrontier_BattleDomeLobby/scripts.inc
++++ b/data/maps/BattleFrontier_BattleDomeLobby/scripts.inc
+@@ -605,7 +605,7 @@ BattleFrontier_BattleDomeLobby_Text_LastWinnerWasTough:
+ 	.string "on the monitor beside the PC.$"
+ 
+ BattleFrontier_OutsideWest_Text_LongDreamedAboutBattleFrontier:
+-	.string "The BATTLE FRONTIER…\n"
++	.string "The GAUNTLET…\n"
+ 	.string "I've long dreamed about a place like it.$"
+ 
+ @ Functionally unused
+diff --git a/src/overworld.c b/src/overworld.c
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2437,6 +2437,16 @@
+         visitFlag = FLAG_VISITED_MERIDIAN_FOG_WHARF;
+     bool32 doorSlot = pending && resume->warpId >= 0 && resume->warpId <= 1;
+     bool32 legacyGym = visitFlag && !FlagGet(visitFlag) && !doorSlot;
++    // An in-place save from before Sidra moved still has her old sightline.
++    // Re-enter once to refresh her template before a first Corwin battle.
++    if (!pending && entrance == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM)
++     && !FlagGet(FLAG_BADGE07_GET)
++     && !HasTrainerBeenFought(TRAINER_MERIDIAN_CORWIN)
++     && !HasTrainerBeenFought(TRAINER_MERIDIAN_LENGTH_HIGHMOOR_JUNIOR_1))
++    {
++        const struct ObjectEventTemplate *sidra = GetObjectEventTemplate(LOCALID_MERIDIAN_HIGHMOOR_GYM_SIDRA);
++        legacyGym = legacyGym || (sidra->x == 19 && sidra->y == 5);
++    }
+     bool32 pendingVaneRoom = pending && !doorSlot && entrance == MAP_NUM(MAP_MERIDIAN_HIGHMOOR_GYM);
+     bool32 beyondGangway = wrackford && !FlagGet(FLAG_MERIDIAN_DOCK_BRIDGE)
+                          && (resume->mapNum != entrance || position.y < 48);

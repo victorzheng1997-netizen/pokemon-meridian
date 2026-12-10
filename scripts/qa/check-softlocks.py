@@ -493,17 +493,25 @@ def check_coldrun_intake(v, maps):
             {point[1:] for point in v.trainer_sight_tiles(floor, obj["script"], "0")}
             for obj in trainers
         ]
+        all_defeated = (1 << len(trainers)) - 1
 
         def enter(point, cleared, positions):
+            before_battle = cleared
             for i, (anchor, sight) in enumerate(zip(anchors, sights, strict=True)):
                 if not (cleared & (1 << i)) and point in sight:
                     x, y = point
                     stop = (x - (1 if x > anchor[0] else -1), y)
                     positions = positions[:i] + (stop,) + positions[i + 1:]
                     cleared |= 1 << i
+            # Shared sight starts the landing double. The return-to-field script
+            # sends both defeated trainers home unless the player is on an anchor.
+            if len(anchors) == 2 and cleared == all_defeated and cleared != before_battle:
+                positions = tuple(position if point == anchor else anchor
+                                  for anchor, position in zip(anchors, positions, strict=True))
             return cleared, positions
 
-        start = (*entry, 0, 0, anchors)
+        cleared, positions = enter(entry, 0, anchors)
+        start = (*entry, 0, cleared, positions)
         parent = {start: None}
         back = defaultdict(set)
         queue = deque([start])
@@ -529,7 +537,7 @@ def check_coldrun_intake(v, maps):
                 if target not in parent:
                     parent[target] = (state, direction)
                     queue.append(target)
-        if not successes or any(state[3] != (1 << len(trainers)) - 1 for state in successes):
+        if not successes or any(state[3] != all_defeated for state in successes):
             raise ValueError(f"Coldrun stage {index}: no clear, or a clear skips a landing junior")
         if falls != ice:
             raise ValueError(f"Coldrun stage {index}: no fall path from {sorted(ice - falls)}")

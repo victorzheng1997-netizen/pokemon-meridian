@@ -117,7 +117,7 @@
       "local_id": "LOCALID_MERIDIAN_HIGHMOOR_GYM_SIDRA",
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
       "x": 19,
-      "y": 5,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
