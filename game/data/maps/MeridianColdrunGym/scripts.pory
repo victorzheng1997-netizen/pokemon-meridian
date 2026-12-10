@@ -129,22 +129,39 @@ text MeridianColdrunGym_SkyeLost {
 }
 
 script MeridianColdrunGym_Petra {
-    trainerbattle_single(TRAINER_MERIDIAN_PETRA, MeridianColdrunGym_PetraIntro, MeridianColdrunGym_PetraLost, NULL, NO_MUSIC)
+    trainerbattle_single(TRAINER_MERIDIAN_PETRA, MeridianColdrunGym_PetraIntro, MeridianColdrunGym_PetraLost, MeridianColdrunGym_PetraWon, NO_MUSIC)
     lock
     faceplayer
     if (!flag(FLAG_BADGE08_GET)) {
         setflag(FLAG_BADGE08_GET)
-        playfanfare(MUS_OBTAIN_BADGE)
-        msgbox(format("PETRA handed you the GLACIER BADGE!"))
-        waitfanfare
-        msgbox(format("That's eight. You earned every one.\pI'll send MINA's log to PELL. It proves the water never stopped.\pThat gap came from SLUICE's signal. Now we need to find its source.\pCOLDRUN PASS is open. Take it east to CROWN LANDING and show IONA."))
-        call(MeridianColdrunGym_GiveTM)
+        call(MeridianColdrunGym_PresentBadge)
+        if (!flag(FLAG_MERIDIAN_COLDRUN_ICE_BEAM)) {
+            call(MeridianColdrunGym_GiveTM)
+        }
     } elif (!flag(FLAG_MERIDIAN_COLDRUN_ICE_BEAM)) {
         call(MeridianColdrunGym_GiveTM)
     } else {
         msgbox(format("COLDRUN PASS is open now. The east road takes you over to CROWN LANDING."))
     }
     release
+}
+
+script MeridianColdrunGym_PetraWon {
+    setflag(FLAG_BADGE08_GET)
+    call(MeridianColdrunGym_PresentBadge)
+    if (!flag(FLAG_MERIDIAN_COLDRUN_ICE_BEAM)) {
+        call(MeridianColdrunGym_GiveTM)
+    }
+    release
+}
+
+script(local) MeridianColdrunGym_PresentBadge {
+    message(format("PETRA handed you the GLACIER BADGE!"))
+    waitmessage
+    call(Common_EventScript_PlayGymBadgeFanfare)
+    waitbuttonpress
+    msgbox(format("That's eight. You earned every one.\pI'll send MINA's log to PELL. It proves the water never stopped.\pThat gap came from SLUICE's signal. Now we need to find its source.\pCOLDRUN PASS is open. Take it east to CROWN LANDING and show IONA."))
+    return
 }
 
 script(local) MeridianColdrunGym_GiveTM {
@@ -163,7 +180,7 @@ text MeridianColdrunGym_PetraIntro {
 }
 
 text MeridianColdrunGym_PetraLost {
-    "Well handled. Come get your BADGE."
+    "You held steady under pressure."
 }
 
 script MeridianColdrunGym_Elsie {

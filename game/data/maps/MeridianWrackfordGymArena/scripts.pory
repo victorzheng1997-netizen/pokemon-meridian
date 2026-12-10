@@ -14,15 +14,12 @@ text MeridianWrackfordGym_LedaLost {
 }
 
 script MeridianWrackfordGym_Renn {
-    trainerbattle_single(TRAINER_MERIDIAN_RENN, MeridianWrackfordGym_RennIntro, MeridianWrackfordGym_RennLost, NULL, NO_MUSIC)
+    trainerbattle_single(TRAINER_MERIDIAN_RENN, MeridianWrackfordGym_RennIntro, MeridianWrackfordGym_RennLost, MeridianWrackfordGym_RennWon, NO_MUSIC)
     lock
     faceplayer
     if (!flag(FLAG_BADGE05_GET)) {
         setflag(FLAG_BADGE05_GET)
-        playfanfare(MUS_OBTAIN_BADGE)
-        msgbox(format("RENN handed you the DOCK BADGE!"))
-        waitfanfare
-        msgbox(format("You read the current. That's what keeps a crew on its feet.\pI'll keep watch at dock three. WRACKYARD's road is clear now. Follow it north to COPPERHOLD CITY."))
+        call(MeridianWrackfordGym_PresentBadge)
     } elif (flag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED) && flag(FLAG_MERIDIAN_SURF_RECEIVED)) {
         msgbox(format("I'll watch dock three. The road north through WRACKYARD is clear."))
     }
@@ -33,6 +30,27 @@ script MeridianWrackfordGym_Renn {
         call(MeridianWrackfordGym_GiveSurf)
     }
     release
+}
+
+script MeridianWrackfordGym_RennWon {
+    setflag(FLAG_BADGE05_GET)
+    call(MeridianWrackfordGym_PresentBadge)
+    if (!flag(FLAG_MERIDIAN_WATER_PULSE_RECEIVED)) {
+        call(MeridianWrackfordGym_GiveTM)
+    }
+    if (!flag(FLAG_MERIDIAN_SURF_RECEIVED)) {
+        call(MeridianWrackfordGym_GiveSurf)
+    }
+    release
+}
+
+script(local) MeridianWrackfordGym_PresentBadge {
+    message(format("RENN handed you the DOCK BADGE!"))
+    waitmessage
+    call(Common_EventScript_PlayGymBadgeFanfare)
+    waitbuttonpress
+    msgbox(format("You read the current. That's what keeps a crew on its feet.\pI'll keep watch at dock three. WRACKYARD's road is clear now. Follow it north to COPPERHOLD CITY."))
+    return
 }
 
 script(local) MeridianWrackfordGym_GiveTM {
@@ -63,7 +81,7 @@ text MeridianWrackfordGym_RennIntro {
 }
 
 text MeridianWrackfordGym_RennLost {
-    "You read that current well.\pCome see me for your BADGE."
+    "You read that current well."
 }
 
 script MeridianWrackfordGymArena_Statue {

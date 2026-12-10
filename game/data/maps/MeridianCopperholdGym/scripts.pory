@@ -91,24 +91,41 @@ text MeridianCopperholdGym_LuceLost {
 }
 
 script MeridianCopperholdGym_Halda {
-    trainerbattle_single(TRAINER_MERIDIAN_HALDA, MeridianCopperholdGym_HaldaIntro, MeridianCopperholdGym_HaldaLost, NULL, NO_MUSIC)
+    trainerbattle_single(TRAINER_MERIDIAN_HALDA, MeridianCopperholdGym_HaldaIntro, MeridianCopperholdGym_HaldaLost, MeridianCopperholdGym_HaldaWon, NO_MUSIC)
     lock
     faceplayer
     if (!flag(FLAG_BADGE06_GET)) {
         setflag(FLAG_BADGE06_GET)
-        special(MeridianCopperholdGymRedrawRelays)
-        special(DrawWholeMapView)
-        playfanfare(MUS_OBTAIN_BADGE)
-        msgbox(format("HALDA handed you the COPPER BADGE!"))
-        waitfanfare
-        msgbox(format("You kept your footing! The crew cleared the north trail onto COPPERLINE.\p{RIVAL} went up to check the footbridge toward HIGHMOOR TOWN."))
-        call(MeridianCopperholdGym_GiveTM)
+        call(MeridianCopperholdGym_PresentBadge)
+        if (!flag(FLAG_MERIDIAN_SHOCK_WAVE_RECEIVED)) {
+            call(MeridianCopperholdGym_GiveTM)
+        }
     } elif (!flag(FLAG_MERIDIAN_SHOCK_WAVE_RECEIVED)) {
         call(MeridianCopperholdGym_GiveTM)
     } else {
         msgbox(format("COPPERLINE starts up the north trail toward HIGHMOOR TOWN. Keep an eye out for {RIVAL}."))
     }
     release
+}
+
+script MeridianCopperholdGym_HaldaWon {
+    setflag(FLAG_BADGE06_GET)
+    call(MeridianCopperholdGym_PresentBadge)
+    if (!flag(FLAG_MERIDIAN_SHOCK_WAVE_RECEIVED)) {
+        call(MeridianCopperholdGym_GiveTM)
+    }
+    release
+}
+
+script(local) MeridianCopperholdGym_PresentBadge {
+    special(MeridianCopperholdGymRedrawRelays)
+    special(DrawWholeMapView)
+    message(format("HALDA handed you the COPPER BADGE!"))
+    waitmessage
+    call(Common_EventScript_PlayGymBadgeFanfare)
+    waitbuttonpress
+    msgbox(format("You kept your footing! The crew cleared the north trail onto COPPERLINE.\p{RIVAL} went up to check the footbridge toward HIGHMOOR TOWN."))
+    return
 }
 
 script(local) MeridianCopperholdGym_GiveTM {
@@ -127,7 +144,7 @@ text MeridianCopperholdGym_HaldaIntro {
 }
 
 text MeridianCopperholdGym_HaldaLost {
-    "You kept up just fine.\pCome see me for your BADGE."
+    "You kept up just fine."
 }
 
 script MeridianCopperholdGym_Coil {
