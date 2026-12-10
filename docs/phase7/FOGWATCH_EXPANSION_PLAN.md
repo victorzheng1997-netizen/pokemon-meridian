@@ -44,7 +44,7 @@
 
 - [ ] **Step 1:** In a private engine copy (`cp -Rc .local/engine $SCRATCH/engine-fogwatch`), set the Fogwatch layout to 52×38. Compose the map with `mapkit.py`, using the Slateport and General assemblies for the houses, sea wall, net loft and pier.
 - [ ] **Step 2: Lock test.** Run `save_lock.py check` against the private build. **Expected:** no `maps.MeridianFogwatch.walkability` or warp error.
-- [ ] **Step 3: Map checks.** Run `clipcheck.py`, `wallscan.py`, `reachz.py`, `scan-tile-pairs.py` and `scan-assemblies.py` on Fogwatch. **Expected:** no new invisible walls and no heads under objects. Every door, the pier tip and the hidden-item cells can be reached from both seams, and the basin water connects to the east water.
+- [ ] **Step 3: Map checks.** Run `scan-head-clipping.py`, `scan-invisible-walls.py`, `reachz.py`, `scan-tile-pairs.py` and `scan-assemblies.py` on Fogwatch. **Expected:** no new invisible walls and no heads under objects. Every door, the pier tip and the hidden-item cells can be reached from both seams, and the basin water connects to the east water.
 - [ ] **Step 4: Visual review.** Look at a full render, plus mGBA captures at the west seam, the plaza, the row-4 lane, the keepers' terrace and the pier. Self-score in every category, with 8 or more in each.
 - [ ] **Step 5: Commit by path.** Commit `map.bin` and the anchors doc. Sol owns the layout dimensions in the patch and registers them in Task 3, so the committed `map.bin` waits for Task 3 to build.
 
@@ -58,7 +58,7 @@
 - Produces, for each interior: its size, its primary and secondary tilesets, the door/mat cell (warp 0, back to Fogwatch slots 2–5), and the NPC and sign cells.
 
 - [ ] **Step 1:** Start each room from a native Emerald room that fits: the keepers' house from a two-room house with logbooks and a lamp bench, both homes from small houses, and the net loft from a shed or boathouse.
-- [ ] **Step 2:** Run `clipcheck.py` and `scan-assemblies.py`, and render each room. **Expected:** no heads under objects, and the mat is centred under the door.
+- [ ] **Step 2:** Run `scan-head-clipping.py` and `scan-assemblies.py`, and render each room. **Expected:** no heads under objects, and the mat is centred under the door.
 - [ ] **Step 3:** Commit by path.
 
 ### Task 3: Wiring and the fix build (Sol, new Business thread)

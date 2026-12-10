@@ -50,7 +50,8 @@ for l in layouts:
             out.append(dict(map=name, x=i % W, y=i // W, word=hex(w), mid=hex(mid), kind="invisible-wall", vanilla=f"{walk}w/{solid}s"))
         elif not (w & 0xC00) and solid / n >= RATIO:
             out.append(dict(map=name, x=i % W, y=i // W, word=hex(w), mid=hex(mid), kind="walk-through", vanilla=f"{walk}w/{solid}s"))
-json.dump(out, open(Path(__file__).with_name("findings.json"), "w"), indent=1)
+OUT = ROOT / ".local/qa/scans"; OUT.mkdir(parents=True, exist_ok=True)
+json.dump(out, open(OUT / "invisible-walls-findings.json", "w"), indent=1)
 from collections import Counter
 print(len(out), Counter(o["kind"] for o in out))
 for (m, k), c in sorted(Counter((o["map"], o["kind"]) for o in out).items()):
@@ -91,7 +92,7 @@ for l in layouts:
         if o["map"] == name and o["kind"] == "invisible-wall":
             if any((o["x"] + dx, o["y"] + dy) in seen and walk(o["x"] + dx, o["y"] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                 reach_out.append(o)
-json.dump(reach_out, open(Path(__file__).with_name("reachable.json"), "w"), indent=1)
+json.dump(reach_out, open(OUT / "invisible-walls-reachable.json", "w"), indent=1)
 print("\nreachable invisible walls:", len(reach_out))
 for (m, mid, va), c in sorted(Counter((o["map"], o["mid"], o["vanilla"]) for o in reach_out).items()):
     print(f"{c:4} {m:28} {mid:6} {va}")

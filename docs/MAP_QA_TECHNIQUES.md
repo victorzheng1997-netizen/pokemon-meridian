@@ -94,19 +94,17 @@ The 2026-12-06 sweep (FB42 and FB43) fixed flat-topped trees and broken sand edg
 | `autotile.py` (no `--apply`) | Sand cells with no native piece for their neighbourhood. Most of these are one-tile sand rims around ponds. Emerald never builds them, but they look clean. |
 | `walkcheck.py` | Every cell whose collision, elevation or behaviour differs from HEAD. Each one must be intended. |
 
-**Fixers**, in the order `redo.sh` runs them:
-1. `hand-edits.sh`: hand composition edits applied before the auto-tiler.
-2. `autotile.py --apply`: learns from Emerald which grass-sand or water-sand piece goes with each set of neighbours, and re-pieces our sand to match. It only swaps pieces with the same behaviour, so water stays water.
-3. `hand-post.sh`: hand fixes the auto-tiler mustn't touch, such as the Tidetop tide pools and the Reedbud bank. Add new hand fixes here.
-4. `seamfix.py --apply`: for each cell on a bad seam, tries every water-sand piece with the same behaviour and keeps the one with the fewest sand-against-water border pixels.
-5. `tipper.py --apply`: adds the missing tip above a crown on any surface (sand, road, flowers) by copying the base metatile and putting the tip in its free top quarter. Copies go into the map's secondary tileset and are reused. A cell's covered layer becomes split.
-6. `snowtip.py --apply`: for snowy cliff rims, which use both layers, merges each top quarter into its bottom quarter when the palettes match, freeing the top slot for the tip.
-7. `tipmerge.py --apply`: tips for the rest.
+**Fixers** (each one edits layouts or tilesets in place; review the diff, then sync and validate after every run):
+1. `autotile.py --apply`: learns from Emerald which grass-sand or water-sand piece goes with each set of neighbours, and re-pieces our sand to match. It only swaps pieces with the same behaviour, so water stays water. Check its diff for hand-placed sand it shouldn't touch, such as the Tidetop tide pools and the Reedbud bank.
+2. `seamfix.py --apply`: for each cell on a bad seam, tries every water-sand piece with the same behaviour and keeps the one with the fewest sand-against-water border pixels.
+3. `tipper.py --apply`: adds the missing tip above a crown on any surface (sand, road, flowers) by copying the base metatile and putting the tip in its free top quarter. Copies go into the map's secondary tileset and are reused. A cell's covered layer becomes split.
+4. `snowtip.py --apply`: for snowy cliff rims, which use both layers, merges each top quarter into its bottom quarter when the palettes match, freeing the top slot for the tip.
+5. `tipmerge.py --apply`: tips for the rest.
    - If the base tile shares the tip's palette, the tip is painted into it.
    - Under a fence, ledge or railing on another palette, the tip's outline is cut out of the top tile so the crown draws in front.
    - Where the palettes differ, it flattens the quarter into the top tile's palette. A colour with no close match there is filled from the nearest top pixel. This covers the Saltwick pond corners and the Coldrun Pass and Frostline rims.
 
-`reset-tilesets.sh` puts `game/` tilesets back to HEAD and restores the engine's vanilla secondary sheets wherever `game/` has no copy. Without it, a rerun reuses tiles that only exist in a stale engine sheet and won't be in a clean build. Sync and validate after every run.
+The one-time scripts that replayed the whole 12-06 sweep from its base commit (`redo.sh`, `hand-edits.sh`, `hand-post.sh`, `reset-tilesets.sh`) were removed in the 12-10 cleanup. They checked out the old layouts, which would undo every later map change. They are in git history before that commit.
 
 **Helpers:**
 - `edit.py MAP x,y,TILE[,ELEV[,COLL]]`: sets cells.

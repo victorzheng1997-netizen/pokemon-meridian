@@ -23,8 +23,6 @@ Pass a JSON plan like this to `native.py`. Omit `seed` to boot the input save as
 
 `expect_flag` accepts a hex string or a `FLAG_` name and a Boolean. `expect_weather` waits for the named overworld weather. A plan can put multiple seed/action pairs in a named `cases` object. If the seed sets `FLAG_SYS_CLOCK_SET`, `clock_hour` can set the hour on that disposable copy. `capture` optionally takes a primary tileset animation phase and a sample count so comparisons can hold animation phase fixed.
 
-For the story effects prototype, run `scripts/qa/plans/story-stakes/build-proto.sh` in the private story worktree. Run `proto.json` against the ROM in `.local/qa/sol-story-stakes/proto-rom/` with the pre-Corwin fixture, then pass the capture folder to `scripts/qa/plans/story-stakes/check-proto.py`. Inspect the follower and staged tile frames from the same run. A regular build restores the normal scripts in the worktree ROM.
-
 ```json
 {
   "seed": {

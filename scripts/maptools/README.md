@@ -19,9 +19,9 @@ Claude's layout and map-check tools. They were moved here from `.local/qa/claude
 
 | Tool | What it does |
 | --- | --- |
-| `clipcheck.py` | Heads under objects: walkable cells under a blocked object tile that uses the normal layer. Only PC doors (`0x059`) are expected. Uses `clipscan.py`. |
-| `clipscan.py` | Whole-game invisible-wall scan (the library `clipcheck.py` loads). |
-| `wallscan.py` | Invisible walls: cells marked solid whose metatile vanilla maps treat as walkable, plus a reachability report. It writes to `.local/qa/maptools/`. |
+| `scripts/qa/scan-head-clipping.py` | Heads under objects: walkable cells under a blocked object tile that uses the normal layer. Only PC doors (`0x059`) are expected. Uses `scripts/qa/scan-blocked-steps.py`. |
+| `scripts/qa/scan-blocked-steps.py` | Whole-game blocked-step scan (the library the head-clip check loads). |
+| `scripts/qa/scan-invisible-walls.py` | Invisible walls: cells marked solid whose metatile vanilla maps treat as walkable, plus a reachability report. It writes to `.local/qa/scans/`. |
 | `reachz.py` | Height-aware flood fill. Height 0 connects to anything, and two different nonzero heights don't connect. |
 | `walklib.py` | Real D-pad walks in headless mGBA on a disposable save. Its default fixture is `.local/keep/fixtures/highmoor-survey.sav`. |
 
