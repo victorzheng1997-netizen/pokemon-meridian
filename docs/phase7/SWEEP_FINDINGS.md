@@ -41,7 +41,7 @@ The sweep ROM is FB85 (SHA-256 `b9a1f983…`). Every one of the 181 maps had two
 
 **Scanner advisories.** Sol's step 1 list has 2,996 cells: 577 known, 2,415 advisory and 4 confirmed. The advisories went to the map reviewers as hints. Only the cells a reviewer confirmed by eye or in mGBA are listed below. The rest stay advisory and aren't fixed.
 
-**Merged map findings.** IDs start with M so they don't clash with the 12-06 pass. All of them are open.
+**Merged map findings.** IDs start with M so they don't clash with the 12-06 pass. The results of the fix build are in the table under this one.
 
 | ID | From | Map | Cell | Sev. | What's wrong | Owner | Plan |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -68,3 +68,30 @@ The sweep ROM is FB85 (SHA-256 `b9a1f983…`). Every one of the 181 maps had two
 | M-21 | S-2997 | Fogwatch Home West | (8–9,1) | S4 | A forced Continue strands the player behind the plants (diagnostic only) | none | Accepted: you can't reach those cells in play |
 
 Done already: N-008 (the Cinder B1F corner notch) shipped in FB85.
+
+**Map fix results (FB86 candidate, 2026-12-10).** The candidate ROM `de7c11a8…` was built from `70ccf726` plus these layouts. Neon's blind check of the changed maps comes before any map counts as closed.
+
+| ID | Result |
+| --- | --- |
+| M-01 | Fixed by Sol in `70ccf726`. The PP Up moves to (2,25), with the same local ID, flag, script and elevation. Sol walked both approaches on FB85. |
+| M-02 | Fixed. Mossdeep `0x3D9` now has a covered top layer, so the box draws under the player. |
+| M-03 | Fixed. Fortree `0x321` and `0x322` now have covered top layers. |
+| M-04 | Fixed. The hedge stack is gone. (35,4) and (35,5) are lawn. (35,6) has to stay solid, because otherwise you can walk around the Kiln Road block before Badge 3 (Sol caught this with the validator). It is now a grass-backed boulder `0E0`, which goes with the rocks beside it. |
+| M-05 | Fixed. Row 1 at x7–11 reads `213 214 215 216 217` over `21B–21F`, the native Fortree top assembly. |
+| M-06 | Fixed. There's plain wall at the rail post (`26E 216 205` down x0), and `21E` sits above each sink. Coldrun House 6 shares Saltwick Brine House's file, so it's fixed too. |
+| M-07 | No change. On a second look the pine joins use native tree-edge pieces and read fine. |
+| M-08 | No change. `2FD` is the correct SE corner piece at both cells. |
+| M-09 | Fixed. The cliff sides are swapped to the correct edges (`072` at x5 and `070` at x9, rows 13–19), and the six boulders are grass-backed `0E0`. The west sky sliver at x3 stays as is: it's the custom edge already held at G 8. |
+| M-10 | Fixed. (14,3) and (15,3) are the native console base `26B 26C`. |
+| M-11 | No change. These are the current tiles you ride, so they're gameplay. They use Emerald's straight-band current style (Pacifidlog `283`/`284`). |
+| M-12 | No change. `04D` then `04E` is the native fence end cap. |
+| M-13 | No change. The edge pieces are native Abandoned Ship deck pieces. |
+| M-14 | No change. Emerald has no snow exit mat. Shoal Cave's ice room uses a ladder. |
+| M-15 | No change. The wall piece reads correctly in game. |
+| M-16 | Fixed. (9,4) is the shaded `2B4`. |
+| M-17 | No change. The pair sits on the map edge, where collision doesn't matter in play. |
+| M-18 | Fixed (Vic approved). Coldrun Houses 2, 4, 5 and 8 used to share a file with a house in another town. Each now has its own file (Sol rewired the patch in `70ccf726`): grey Coldrun carpet in 2 and 4, the hut rearranged in 5, and the tile floor rearranged in 8 without the bare rug. Sleetfold House 1 uses the native Dewford-style mat room. Sleetfold House 2 and Fogwatch Home West are rearranged around a long table. Doors, warps and NPC cells are unchanged. A flood fill reaches every floor cell and every NPC from the door. |
+| M-19 | Fixed (Vic approved). There are two clearings in the Route 16 forest: x24–28, rows 18–22 and x26–29, rows 28–32. |
+| M-20, M-21 | Accepted, as planned. |
+
+Checks on the candidate: validator 0 (181 maps, gates through Coldrun Gym), text 0, save lock rewritten for the changed walkability. The wall scan matches FB85 exactly. The head-clip scan no longer lists Mast Yard or Copperline. The carry-over uses an FB85∩FB86 intersection lock.
