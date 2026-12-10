@@ -31,7 +31,7 @@ These are the latest category scores per map, collected from every category tabl
 | Quay Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Kiln Shed | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-kiln-shed-rebuild-2026-12-03) |
 | Cinder Gym (Tilda's Ash Pits) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb28-cinder-gym-tildas-ash-pits-2026-12-05) |
-| Cinder Gym B1F (flues) | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb28-cinder-gym-tildas-ash-pits-2026-12-05) |
+| Cinder Gym B1F (flues) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-last-held-8s-2026-12-10) |
 | Wrackford Port | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Dry Dock | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
@@ -109,7 +109,7 @@ These are the latest category scores per map, collected from every category tabl
 | Coldrun Gym cellar | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb25-coldrun-gym-petras-frozen-intake-2026-12-05) |
 | Moor Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
-| Coldrun Pass | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-job-b-polish-drafts-2026-12-03) |
+| Coldrun Pass | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-last-held-8s-2026-12-10) |
 | Coldrun Icehouse | 9 | 9 | 9 | 9 | 9 | — | — | 9 | [review](#claude-review-neons-blind-check-of-the-fresh-walk-maps-2026-12-09) |
 | Coldrun Pass tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Crown Landing | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -132,7 +132,7 @@ These are the latest category scores per map, collected from every category tabl
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
 | Route 17 Farwater Shoals | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
 | Newmoon Islet | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-rim-corners-2026-12-03) |
-| Salvage rig | 8 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-salvage-rig-wash-landing-2026-12-03) |
+| Salvage rig | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-last-held-8s-2026-12-10) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Trench Hollow (Kyogre) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
 | Quarry Deep (Groudon) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
@@ -2239,4 +2239,26 @@ Neon checked the first FB83 build (`777b17e7`) blind, at thought level medium, i
 | Sluice field office 1F/2F | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
 | Coldrun Icehouse | 9 | 9 | 9 | 9 | 9 | — | — | 9 |
 | Gull's Rest Rematch Hall | 9 | 9 | 9 | 9 | 9 | — | — | 9 |
+
+## Claude review: final polish, last held 8s (2026-12-10)
+
+Vic asked me to bring the last held 8s up to 9. Reviewed on RELEASE=1 ROM `23c84161…`, built from `64ab6d72` plus these layouts. The evidence is in `.local/qa/claude-held4/`: the apply scripts, the renders, the native comparisons and the mGBA frames `walk/sheet1.png` and `walk/sheet2.png`.
+
+- **Cinder Gym B1F (V 8 → 9).** The centre flue room now has a native Lavaridge south-ledge band across row 20: `225` at x 6, then `226` from x 7 to x 13, set between the two column ends. Native Lavaridge B1F breaks up its floors with exactly these bands, and the "low walls" I had held back for are really one-way south ledges, so a band seals nothing. Above the band, the floor stays 208/209 as it does natively. The right end, `226→228`, is a native pair. The left end, `228→225`, is its mirror.
+  - **Solver.** I re-ran the hole- and vent-aware solver with the band. The route is 46 steps and there are no traps or unreachable floor. Avoiding Clay, both juniors in the basement, or Kit and Pyra still blocks every route. The band only makes the centre room one way, from the vents down to the exits at (5,22) and (14,22).
+  - **mGBA.** I dropped through hole A west from the 1F hall, walked down and jumped the band to (7,21). Up was blocked there, and the west exit worked.
+- **Coldrun Pass (V 8 → 9).** The lower slab's long straight south face now steps up into two grassy bays, at x 9–13 and x 20–22. In each bay the tuft face runs one row higher, on row 21. Each side of a bay uses the slab's own edge pieces: `2D8` over `30A` on the left and `2DA` over `308` on the right. The floor of each bay is the forest-floor tile `30B`, which is solid and isolated. Only the 12 bay cells were lost from the walkable area. The flood fill from the west seam reaches every walkable cell. The hidden item (12,20), the item ball (32,21), Bjorn and Sigrid are unaffected. mGBA at night from (11,20) and (21,20): the bays read as recesses between the cliff and the trees.
+- **Salvage rig (T 8 → 9; W stays 8).**
+  - **Right-hand rails.** They are now the native right rail `2A4` (25E↓2A4↓26A, as in Aqua Hideout's closed rail rectangles) in place of `262`.
+  - **Upper deck front.** It now has `218`/`220` pillars at both ends and beside the stairs (x 9, 14, 17, 22). That is the assembly the rig's own lower deck and the Abandoned Ship deck use, so `26A↓3C9` and `266↓3C9` are gone.
+  - **Pair scan.** The pair scan went from 5 cells to 3. Two are `26A↓218` at the right ends, the mirror of the native `268↓218`. The third is the T-join `2A4→265` where the east wing meets the deck.
+  - **W stays 8.** Emerald's rail set has no inward corner piece. I checked `286`, `295`, `296` and `297`, and each is a corner, end cap or T from above. Without an inward corner, the outline can only step through that one T-join, so the square silhouette stays. Raising W needs one new inward-corner metatile, which is Vic's call (as with the Cloudbreak art).
+  - **mGBA.** Checked on the RC1 postgame fixture from (16,20) and (19,19).
+- **Still 8, with reasons unchanged:** Cloudbreak Summit G, Headland Ledge G and Victory Road Upper G are custom art or joins that have no native counterpart. Victory Road Depths N is by design. The native-fidelity 8s were accepted by Vic on 2026-12-03.
+- **Checks.**
+  - Save lock: refreshed. The only changes are two walkability rows, Cinder B1F row 20 and Coldrun Pass row 21. `check` passes.
+  - Validator: passes 181 maps. Smoke: passes.
+  - Invisible-wall scan: no hits on the three maps.
+  - Pair scan: Cinder has one new mirror pair, Coldrun Pass is unchanged apart from the custom tuft tiles, and the rig went from 5 to 3 cells.
+  - Not done yet: Neon's blind second check.
 
