@@ -31,7 +31,7 @@ These are the latest category scores per map, collected from every category tabl
 | Quay Supply | 9 | 9 | 9 | 9 | — | 9 | 9 | 9 | [review](#claude-review-piece-18-slice-3-act-1-gyms-and-interiors-2026-12-02) |
 | Kiln Shed | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-kiln-shed-rebuild-2026-12-03) |
 | Cinder Gym (Tilda's Ash Pits) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb28-cinder-gym-tildas-ash-pits-2026-12-05) |
-| Cinder Gym B1F (flues) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-last-held-8s-2026-12-10) |
+| Cinder Gym B1F (flues) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-held4-blind-check-fixes-2026-12-10) |
 | Wrackford Port | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
 | Dry Dock | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-1-act-2-outdoor-maps-2026-12-02) |
 | Bellmouth City | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-19-slice-2-act-2-gyms-and-r-re-scores-2026-12-02) |
@@ -109,7 +109,7 @@ These are the latest category scores per map, collected from every category tabl
 | Coldrun Gym cellar | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-fb25-coldrun-gym-petras-frozen-intake-2026-12-05) |
 | Moor Road | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Highmoor Town | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
-| Coldrun Pass | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-last-held-8s-2026-12-10) |
+| Coldrun Pass | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-held4-blind-check-fixes-2026-12-10) |
 | Coldrun Icehouse | 9 | 9 | 9 | 9 | 9 | — | — | 9 | [review](#claude-review-neons-blind-check-of-the-fresh-walk-maps-2026-12-09) |
 | Coldrun Pass tunnel | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-batch-2-act-3-outdoors-and-rewards-2026-12-08) |
 | Crown Landing | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-20-sols-act-3-interior-and-town-drafts-2026-12-02) |
@@ -132,7 +132,7 @@ These are the latest category scores per map, collected from every category tabl
 | Route 16 Ferry Run | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
 | Route 17 Farwater Shoals | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-sea-routes-against-native-sheets-2026-12-08) |
 | Newmoon Islet | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-newmoon-islet-rim-corners-2026-12-03) |
-| Salvage rig | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-final-polish-last-held-8s-2026-12-10) |
+| Salvage rig | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-neon-held4-blind-check-fixes-2026-12-10) |
 | Regi chambers (native, 3 maps) | 9 | 8 | 8 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-survey-chapter-2-and-the-regi-chambers-2026-11-29) |
 | Trench Hollow (Kyogre) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
 | Quarry Deep (Groudon) | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | [review](#claude-review-piece-36-kyogre-and-groudon-2026-12-03) |
@@ -2268,3 +2268,44 @@ Vic asked me to bring the last held 8s up to 9. Reviewed on RELEASE=1 ROM `23c84
   - **Checks.** RELEASE=1 ROM `0e9adb2f…`. The save lock was refreshed (rig rows only), and the validator and smoke pass. The pair scan is unchanged at 3 cells: the new corner is custom, so the scan doesn't judge it. The invisible-wall scan has no rig hits.
   - **mGBA.** On the RC1 postgame fixture I walked into the wing to (4,20), went up past the crate to (7,18), then did Save and Continue (`walk/sheet3.png`).
 
+
+## Claude review: Neon held4 blind-check fixes (2026-12-10)
+
+Neon blind-checked the three maps on `0e9adb2f…` (`.local/qa/neon-held4/REPORT.md`) and scored them lower: Cinder B1F T 7 / G 7, Coldrun Pass T 6 / G 7, and the rig T 5 / V 6 / G 5. I checked every frame Neon cited, and each issue held up except the two noted below. I fixed the rest. Reviewed on RELEASE=1 ROM `19059777…` (held4d). The evidence is in `.local/qa/claude-held4/`.
+
+- **Cinder Gym B1F.**
+  - **Floating bands.** The flue-hall bands at rows 7–8 now end in native Lavaridge column stubs instead of open ends. At x 5 and x 14 the stub is `229`, then `228`, then a `230` cap. At x 8 and x 10 it is `229`, then a `230` cap. The floor under each cap is shaded `210`, with `20A` to its right. The gap at x 9 stays open, because Clay stands on (9,10).
+  - **Solver.** The route is 46 steps, with 551 cells reachable and no traps. Every attempt to dodge the juniors is still blocked.
+  - **Not changed.** The outer T at (0,11) and (19,11) stays, because native Lavaridge B1F has no outer border column to copy. The `228→225` ledge end is the mirror of the native `226→228`, as in the previous section.
+- **Coldrun Pass.**
+  - **Bay floors.** The two bays now use the snow-with-tufts floor `300`/`301` instead of `30B`, which looked like water.
+  - **East edge.** (53,5) changed from `2FD` to `2D8`, so the edge runs unbroken.
+  - **Pink pixel.** The Sootopolis override corner `30A` showed a stray pink pixel. Its bottom-layer tiles moved from palette 3 to palette 7, which fixes both slab corners, (35,22) and (53,11). Frostline Trail uses the same tile once and gets the same fix.
+- **Salvage rig.**
+  - **East outline.** The east outline now uses mirrored copies of the west rail set, placed in blank Facility slots:
+    - `3F7`: the north-east corner, mirroring `25D`.
+    - `3EB`: the east rail, mirroring `260`.
+    - `3D5`: the south-east corner over the pillars, mirroring `268`.
+    - `3B1`: a T-join where the east wing meets the deck at (22,12).
+
+    Each is built only from existing tiles flipped horizontally, and the dark edge now faces the sea.
+  - **Upper deck.**
+    - The shaded floor `22A` runs along the wall base on row 19, with the pillar-base shadow `333` under each pillar.
+    - The severed consoles at (15–16,10) are now crates, so a row of four crates sits against the rail.
+  - **Shallow shelf.** The rectangle is now stepped. Rows 26–27 stay as the full shelf, and a bulge on row 28 at x 9–18 uses the native inner corners `1A3` and `1A4`. The Surf landing under the stairs moved down to (14–17,28).
+  - **West wing and Vic's screenshot.** Vic flagged the tile beside the deck hand at (11,20). It was `3C8`, the Abandoned Ship deck-damage tile, which only looks right on a brown deck. That tile and its twin at (22,20) are now crates, and both stay solid. The gas cylinder `21A` is a wall-mounted piece, so native maps use it only on row 0 against a wall. The one at (7,20) was also walkable, and it is now a solid crate.
+  - **Hidden walls.** I found three solid floor cells and opened them:
+    - (20,19): the old scorch cell, under the new shading.
+    - (19,14) and (20,14): under the striped column, solid since before this pass.
+
+    Every neighbouring cell was already open, so no new route appears.
+- **Checks.**
+  - The save lock is refreshed and `check` passes. Only rig, Cinder and Coldrun rows changed.
+  - The validator (181 maps) and smoke both pass.
+  - The invisible-wall scan has no hits on the three maps.
+  - Pair scan: the rig and Coldrun Pass have 0 suspect cells. Cinder has 12, all of them the new stub pairs, which are native pieces in a new arrangement.
+- **mGBA (held4d).**
+  - Rig, on the RC1 postgame fixture: I walked row 21 past the deck hand. Up at (7,21) is blocked by the crate, and right at (21,20) is blocked by the east crate. I stepped onto (19,14) and (20,14).
+  - Coldrun Pass, at night: I walked from (11,19) to (21,19).
+  - Cinder: I dropped through the 1F hole. The frames are in `run_rig_d/`, `run_pass_d/` and `run_cinder_d/`.
+- **Scores.** All three maps stay 9 in every category, pending Neon's re-check of these specific fixes.
