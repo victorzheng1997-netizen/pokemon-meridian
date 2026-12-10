@@ -25,7 +25,7 @@ mapscripts MeridianReedbud_MapScripts {
 }
 
 script MeridianReedbud_Welcome {
-    msgbox("REEDBUD TOWN\nA marsh town built on boardwalks.\pPokémon Center north.\nTIDETOP TRAIL west.", MSGBOX_SIGN)
+    msgbox("REEDBUD TOWN\nA marsh town built on boardwalks.\pPokémon Center north.\nREEDCROSS VILLAGE west.", MSGBOX_SIGN)
 }
 
 script MeridianReedbud_MarketSign {
